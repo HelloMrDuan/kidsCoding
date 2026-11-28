@@ -4445,7 +4445,7 @@
       "title": "Blockly V3 全课程教学质量、计算思维及知识衔接统一优化（29 节 / 137 关）",
       "priority": "P0",
       "category": "OPS",
-      "status": "in_progress",
+      "status": "in_review",
       "dependencies": [
         "OPS-057"
       ],
@@ -4458,10 +4458,11 @@
         "不改 OPS-057 分支、#588、运行判定、进度奖励、作品机制与其他 Agent 成果；不自行合并、不部署，等待独立审核与用户验收"
       ],
       "evidence": {
-        "localTests": "本地真实运行（Node 20 构建）：Vitest 定向 grid-v3/event-v3/launch-v3/workspace 39 文件 503 条通过；全量 Vitest 292 文件 2917 通过、3 失败、2 expected fail，4 个失败文件（scripts/lesson-scaffold、g2-u3-l02、g2-u3-l03、g2-u3-l05 judge.vm）均未被本任务改动，复跑结果一致；ESLint 改动文件 0 错误；next build 通过；Playwright ops-058 规格 desktop 项目 9/9 通过（3 引擎 × 3 断点，含逐层提示、无整课任务体、无横向溢出），截图见 docs/roadmap/OPS-058-evidence/。",
-        "gaps": "PR 与 CI 尚未创建；全量 Vitest 4 个失败文件为基线既有，未在本任务修复，不得计为通过。"
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/592（Draft，base main，head 66394c5a）",
+        "localTests": "本地真实运行：Vitest 定向 grid-v3/event-v3/launch-v3/workspace/studio 41 文件 530 条通过（含 137 关全量 coach 断言、六类可达、无后续关标题）；全量 Vitest 292 文件 2918 通过、3 失败、2 expected fail，4 个失败文件（scripts/lesson-scaffold、g2-u3-l02、g2-u3-l03、g2-u3-l05 judge.vm）均未被本任务改动，单独复跑结果一致，属基线既有；ESLint 改动文件 0 错误；Node 20 next build 通过；Playwright ops-058 规格 desktop 项目 9/9 通过（3 引擎 × 1440×900 / 768×1024 / 375×812，含逐层提示、无整课任务体、无自动提示、无横向溢出），before/after 截图见 docs/roadmap/OPS-058-evidence/。",
+        "gaps": "PR CI 尚未完成，未计为通过；全量 Vitest 4 个失败文件为基线既有，未在本任务修复。OPS-057 台账仍为 in_review（#588 已合并），属主 Muse 范围，本任务未修改。"
       },
-      "notes": "2026-11-28 按正式裁定从 32de763d 干净基线新建 worktree 与分支 codex/ops-058-blockly-v3-pedagogy；旧混合工作区未复用、未迁移 StepGuideCard。"
+      "notes": "2026-11-28 按正式裁定从 32de763d 干净基线新建 worktree 与分支 codex/ops-058-blockly-v3-pedagogy；旧混合工作区未复用、未迁移 StepGuideCard。2026-11-29 提交 66394c5a 并创建 Draft PR #592，状态改为 in_review，等待独立审核与 PR CI。"
     }
     ]
 }
