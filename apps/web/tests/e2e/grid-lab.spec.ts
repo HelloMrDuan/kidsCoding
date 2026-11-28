@@ -410,7 +410,7 @@ test('G0-U3-L05 V3 desktop frees editor space, keeps the workspace and stops wit
   // Expanding gives the task panel back at its original size, still the same editor.
   await toggle.click()
   await expect(page.getByTestId('ws-grid')).not.toHaveClass(/is-mission-collapsed/)
-  await expect(page.getByTestId('v3-mission-portal')).toBeVisible()
+  await expect(page.getByTestId('grid-step-title')).toBeVisible()
   await expect.poll(async () => Math.abs((await editor.boundingBox())!.width - initialSize.width)).toBeLessThan(2)
   expect(await editor.evaluate((current, prior) => current.isSameNode(prior), mount)).toBe(true)
   await expect(blocks).toHaveCount(blockCount)
