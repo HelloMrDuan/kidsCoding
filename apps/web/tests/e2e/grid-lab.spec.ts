@@ -394,7 +394,7 @@ test('G0-U3-L05 V3 desktop frees editor space, keeps the workspace and stops wit
   await expect(page.getByTestId('ws-grid')).toHaveClass(/is-mission-collapsed/)
   await expect(toggle).toHaveText('展开任务')
   await expect(toggle).toHaveAttribute('aria-expanded', 'false')
-  await expect(page.getByTestId('v3-mission-body')).toBeHidden()
+  await expect(page.getByTestId('grid-step-title')).toBeHidden()
   await expect.poll(async () => (await editor.boundingBox())!.width).toBeGreaterThan(initialSize.width + 190)
   const collapsedSize = (await editor.boundingBox())!
   await expect(scene).toBeVisible()
@@ -410,8 +410,7 @@ test('G0-U3-L05 V3 desktop frees editor space, keeps the workspace and stops wit
   // Expanding gives the task panel back at its original size, still the same editor.
   await toggle.click()
   await expect(page.getByTestId('ws-grid')).not.toHaveClass(/is-mission-collapsed/)
-  await expect(page.getByTestId('v3-mission-body')).toBeVisible()
-  await expect(page.getByTestId('grid-step-title')).toBeVisible()
+  await expect(page.getByTestId('v3-mission-portal')).toBeVisible()
   await expect.poll(async () => Math.abs((await editor.boundingBox())!.width - initialSize.width)).toBeLessThan(2)
   expect(await editor.evaluate((current, prior) => current.isSameNode(prior), mount)).toBe(true)
   await expect(blocks).toHaveCount(blockCount)
@@ -462,7 +461,7 @@ test('OPS-054 event V3 studio (G0-U3-L04) collapses the task panel without rebui
   await page.setViewportSize({ width: 375, height: 812 })
   await expect(page.getByTestId('v3-mobiletabs')).toBeVisible()
   await page.getByTestId('v3-pane-task').click()
-  await expect(page.getByTestId('v3-mission-body')).toBeVisible()
+  await expect(page.getByTestId('grid-step-title')).toBeVisible()
   await page.getByTestId('v3-pane-code').click()
   await expect(editor).toBeVisible()
   expect(await editor.evaluate((current, prior) => current.isSameNode(prior), mount)).toBe(true)
