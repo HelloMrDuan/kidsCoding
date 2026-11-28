@@ -150,14 +150,15 @@ for (const viewport of [{ name: 'desktop', width: 1440, height: 900 }, { name: '
     await expect(page.getByTestId('duo-bear-speech-record')).toHaveText('还没有说话')
     await page.getByTestId('lesson-playable-stage').screenshot({ path: testInfo.outputPath(`${viewport.name}-error.png`) })
     // TQ-015: the designed mistake above is the experiment. Two more real
-    // failed runs stay failures; V3 hints are revealed by the child, level by level.
+    // failed runs stay failures; OPS-058 keeps the tiers manual on the step card.
     await pressRun(page)
     await expectFailure(page, '对白给错人')
     await pressRun(page)
     await expectFailure(page, '对白给错人')
-    await clickLessonControl(page, 'ws-hint-reveal-1')
-    await clickLessonControl(page, 'ws-hint-reveal-2')
-    await expect(page.getByTestId('ws-task-content')).toContainText('每个角色有自己的对白')
+    await showLessonPane(page, 'task')
+    await clickLessonControl(page, 'launch-step-coach-show')
+    await clickLessonControl(page, 'launch-step-coach-more')
+    await expect(page.getByTestId('launch-step-coach-hint-2')).toContainText('只作用于当前操作的朋友')
     await program(page, [...movement, 'say_line'])
     await run(page)
     await next(page, 5)

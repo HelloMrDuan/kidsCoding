@@ -163,14 +163,15 @@ for (const viewport of [{ name: 'desktop', width: 1440, height: 900 }, { name: '
     await expect(page.getByTestId('duo-debug-task')).toContainText('已观察')
     await page.getByTestId('lesson-playable-stage').screenshot({ path: testInfo.outputPath(`${viewport.name}-error.png`) })
     // TQ-015: the designed mistake above is the experiment. Two more real
-    // failed runs stay failures; V3 hints are revealed by the child, level by level.
+    // failed runs stay failures; OPS-058 keeps the tiers manual on the step card.
     await press(page, 'run-code-button')
     await expectFailure(page, '还差 100 步')
     await press(page, 'run-code-button')
     await expectFailure(page, '还差 100 步')
-    await press(page, 'ws-hint-reveal-1')
-    await press(page, 'ws-hint-reveal-2')
-    await expect(page.getByTestId('ws-task-content')).toContainText('只重复当前角色的移动')
+    await showLessonPane(page, 'task')
+    await page.getByTestId('launch-step-coach-show').click()
+    await page.getByTestId('launch-step-coach-more').click()
+    await expect(page.getByTestId('launch-step-coach-hint-2')).toContainText('只重复当前角色的移动')
     await add(page, ['repeat_twice'])
     await run(page)
     await next(page, 5)

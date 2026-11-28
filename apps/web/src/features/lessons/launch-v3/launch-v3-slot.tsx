@@ -41,6 +41,8 @@ import { scopedLessonDraftKey } from '@/features/lessons/scoped-draft-key'
 import { getMainCharacterLabel } from '@/features/lessons/playable-stage/playable-stage'
 import { BlocklyStudioMission, BlocklyStudioSteps } from '@/features/lessons/workspace/blockly-studio-layout'
 import { draftKeyFor } from '@/features/lessons/workspace/lesson-contract'
+import { StepCoachCard } from '@/features/lessons/workspace/step-coach-card'
+import { compactTask } from '@/features/lessons/workspace/step-coach'
 import type { EditorSlotProps, JudgmentResult } from '@/features/lessons/workspace/workspace-slots'
 import { readGuestProgress } from '@/features/progress/local-progress'
 
@@ -50,7 +52,7 @@ import {
   moveLaunchBlock,
   rebuildLaunchProgram,
 } from './launch-v3-blockly-ops'
-import { buildLaunchHelp, launchV3IsClickLesson, launchV3Steps } from './launch-v3-contract'
+import { launchV3IsClickLesson, launchV3Steps } from './launch-v3-contract'
 import {
   coerceLaunchDraft,
   emptyLaunchDraft,
@@ -66,6 +68,7 @@ import {
   type LegacyLaunchImport,
 } from './launch-v3-legacy'
 import { getLaunchV3Lesson, getLaunchV3Template, launchV3DuoMode } from './launch-v3-lessons'
+import { buildLaunchCoach } from './launch-v3-coach'
 import { useLaunchSession, useLaunchSessionState } from './launch-v3-session'
 import { launchDuoStepReady } from './launch-v3-stage'
 
@@ -124,7 +127,6 @@ export function LaunchEditorSlot({ initial, onChange, editable, shell, onJudgmen
   const duoMode = launchV3DuoMode(lessonId)
   const clickLesson = launchV3IsClickLesson(lessonId)
   const characterLabel = getMainCharacterLabel(template)
-  const help = useMemo(() => buildLaunchHelp(lessonId), [lessonId])
 
   const [draft, setDraft] = useState<LaunchSlotData>(() => coerceLaunchDraft(lessonId, initial))
   const draftRef = useRef(draft)
@@ -262,8 +264,8 @@ export function LaunchEditorSlot({ initial, onChange, editable, shell, onJudgmen
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resumedAtFollowUp])
   const hintState = buildHintState({ failedAttempts: draft.failures, hintLayers: lesson?.hintLayers ?? [] })
-  const hintCopy =
-    practiceStep && hintState.tier > 0 && hintState.tier < 3 ? practiceStep.hint : hintState.activeHint?.copy
+  const coach = buildLaunchCoach(lessonId, safeIndex, sessionState.observed.includes(stepId))
+  const remedialCopy = coach?.hints[2] ?? '先读当前关卡片，再试一次。'
   const remedialLessonId = hintState.showRemedialJump
     ? getRemedialIdForLesson(lessonId, hintState.activeHint?.remedialLessonId)
     : undefined
@@ -620,8 +622,9 @@ export function LaunchEditorSlot({ initial, onChange, editable, shell, onJudgmen
           />
           <div className="kc-v3-task-copy">
             <h2 data-testid="launch-v3-step-title"><span className="sr-only">第 {safeIndex + 1} 关：</span>{step.title}</h2>
-            <p data-testid="launch-v3-instruction">{step.instruction}</p>
+            <p data-testid="launch-v3-instruction">{compactTask(step.instruction)}</p>
           </div>
+          {coach ? <StepCoachCard key={step.id} coach={coach} testId="launch-step-coach" /> : null}
           <button
             type="button"
             data-testid="launch-v3-complete-step"
@@ -642,15 +645,10 @@ export function LaunchEditorSlot({ initial, onChange, editable, shell, onJudgmen
             <p className="mt-1" data-testid="lesson-feedback-preview">{stepFeedback}</p>
           </div>
         ) : null}
-        {hintCopy ? (
-          <div className="kc-hint" data-hint-tier={hintState.tier} data-testid="lesson-hint">
-            卡住时提示：{hintCopy}
-          </div>
-        ) : null}
-        {hintCopy && (remedialLessonId || remedialMicroScript) ? (
+        {remedialLessonId || remedialMicroScript ? (
           <div className="mt-3">
             <RemedialLinkCard
-              copy={hintCopy}
+              copy={remedialCopy}
               onStartRemedial={handleStartRemedial}
               remedialLessonId={remedialLessonId}
               remedialMicroScript={remedialMicroScript}
@@ -692,14 +690,9 @@ export function LaunchEditorSlot({ initial, onChange, editable, shell, onJudgmen
       />
 
       <details className="kc-v3-editor-details">
-        <summary>本关指引与积木顺序</summary>
+        <summary>本关语音与积木清单</summary>
         <div data-testid="launch-v3-step-guide">
           <p data-testid="launch-v3-voiceover">主语音：{step.voiceover}</p>
-          <div data-testid="launch-v3-help">
-            {help.body.map((line, i) => (
-              <p key={i}>{line}</p>
-            ))}
-          </div>
           {clickLesson && <p data-testid="launch-v3-click-note">点击课：按运行只会启动程序，要在舞台上亲自点一下角色才会开始动。</p>}
         </div>
 

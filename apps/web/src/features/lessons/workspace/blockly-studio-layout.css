@@ -777,3 +777,64 @@
   .kc-v3-mission-portal .kc-v3-task { flex-wrap: wrap; }
   .kc-v3-mission-portal .kc-v3-task button { width: 100%; max-width: none; }
 }
+
+/* ---------- OPS-058 current-step mission panel ---------- */
+/* Slot-owned lessons render only the current step card in the mission
+   column, so the portal becomes the scroll region (the generic body is
+   omitted entirely by BlocklyStudioLayout). */
+.kc-v3-mission.is-slot-only .kc-v3-mission-portal {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: #d6e0ec transparent;
+}
+.kc-v3-mission.is-slot-only .kc-v3-mission-portal .kc-v3-task {
+  grid-template-areas: "index action" "copy copy" "coach coach";
+  align-items: start;
+  border-bottom: 0;
+}
+.kc-v3-step-coach {
+  grid-area: coach; min-width: 0;
+  padding: 10px 11px;
+  border: 1px solid #e3ebf7; border-radius: 11px;
+  background: #f7faff;
+  overflow-wrap: anywhere;
+}
+.kc-v3-step-coach-kind {
+  display: inline-block; margin: 0 0 6px;
+  padding: 3px 8px; border-radius: 999px;
+  background: #e8efff; color: #2356b7;
+  font-size: 11px; font-weight: 800; line-height: 1.4;
+}
+.kc-v3-step-coach[data-kind="debug"] .kc-v3-step-coach-kind { background: #fdeede; color: #8a5a12; }
+.kc-v3-step-coach[data-kind="create"] .kc-v3-step-coach-kind { background: #e7f6ec; color: #1f6b3c; }
+.kc-v3-step-coach-question { margin: 0 0 7px; font-size: 12px; font-weight: 750; line-height: 1.65; color: #243f63; }
+.kc-v3-step-coach-hints { display: grid; gap: 6px; }
+.kc-v3-step-coach-hint {
+  margin: 0; padding: 8px 9px;
+  border-radius: 8px; background: #fff4dc; color: #7c5216;
+  font-size: 12px; line-height: 1.65;
+}
+.kc-v3-step-coach-done { margin: 0; font-size: 11px; color: #7189a5; }
+.kc-v3-step-coach-btn {
+  justify-self: start; min-height: 36px; padding: 0 12px;
+  border: 1px solid #d9c08e; border-radius: 8px;
+  background: #fff8e8; color: #7c5216;
+  font-size: 12px; font-weight: 750; cursor: pointer;
+}
+.kc-v3-step-coach-btn:hover { background: #fff1d1; }
+/* The shared step-card button rule paints every button in the card blue and
+   pins it to the action cell; the hint buttons keep their own amber style. */
+.kc-v3-mission-portal .kc-v3-task .kc-v3-step-coach button {
+  grid-area: auto; justify-self: start; max-width: none; width: auto;
+  min-height: 36px; padding: 0 12px;
+  border: 1px solid #d9c08e; border-radius: 8px;
+  background: #fff8e8; color: #7c5216; box-shadow: none;
+  font-size: 12px; font-weight: 750; line-height: 1.4;
+}
+.kc-v3-mission-portal .kc-v3-task .kc-v3-step-coach button:hover { background: #fff1d1; }
+@media (max-width: 670px) {
+  .kc-v3-mission.is-slot-only .kc-v3-mission-portal .kc-v3-task { flex-wrap: nowrap; }
+  .kc-v3-step-coach { padding: 9px 10px; }
+  .kc-v3-step-coach-question,
+  .kc-v3-step-coach-hint { font-size: 12px; }
+  .kc-v3-mission-portal .kc-v3-task .kc-v3-step-coach button { width: 100%; min-height: 44px; }
+}
