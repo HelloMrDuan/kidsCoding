@@ -4458,11 +4458,11 @@
         "不改 OPS-057 分支、#588、运行判定、进度奖励、作品机制与其他 Agent 成果；不自行合并、不部署，等待独立审核与用户验收"
       ],
       "evidence": {
-        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/592（Draft，base main，head 33cd6f40）",
-        "localTests": "本地真实运行（阶段复审整改后 HEAD 33cd6f40）：Vitest 定向矩阵/coach/card 28 条通过（含 137 关全量断言、错误实验默认不泄露答案、四节已知泄露关、按知识点提示、启蒙当前关点击语义）；全量 Vitest 293 文件 2929 通过、3 失败、2 expected fail，4 个失败文件（scripts/lesson-scaffold、g2-u3-l02、g2-u3-l03、g2-u3-l05 judge.vm）均未被本任务改动，属基线既有，未计为通过；ESLint 改动文件 0 错误；tsc 改动文件 0 新增错误；Node 20 next build 通过；Playwright ops-058 规格 desktop 13/13 通过（9 条三断点视图 + 4 条当前关切换/刷新/错误实验/知识点/启蒙点击/作品模式语义）；既有运行/判定/进度/作品回归 25 条中 24 条直接通过，另 1 条因错误实验默认文案已按任务改为中性观察、更新断言后单独通过。整改前后截图见 docs/roadmap/OPS-058-evidence/remediation/before/ 与 after/（网格 L01、事件 U2-L03、事件 U3-L06、启蒙 L09 第 4 关，各含默认态与三层展开态）。",
-        "gaps": "PR CI 在 33cd6f40 上尚未完成，未计为通过；全量 Vitest 4 个失败文件为基线既有，未在本任务修复。OPS-058 Playwright 规格尚未接入 workflow：deploy.yml 的 e2e-blockly 固定 SPECS 与 lesson-workspace-e2e.yml 均未包含 ops-058-step-coach.spec.ts，需另立 CI 任务接入，本任务未改 workflow。OPS-057 台账仍为 in_review（#588 已合并），属主 Muse 范围，本任务未修改。"
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/592（Draft，base main；教学整改 33cd6f40，证据 3b78b227）",
+        "localTests": "本地真实运行（阶段复审整改后 HEAD 33cd6f40）：Vitest 定向矩阵/coach/card 28 条通过（含 137 关全量断言、错误实验默认不泄露答案、四节已知泄露关、按知识点提示、启蒙当前关点击语义）；全量 Vitest 293 文件 2929 通过、3 失败、2 expected fail，4 个失败文件（scripts/lesson-scaffold、g2-u3-l02、g2-u3-l03、g2-u3-l05 judge.vm）均未被本任务改动，属基线既有，未计为通过；ESLint 改动文件 0 错误；tsc 改动文件 0 新增错误；Node 20 next build 通过；Playwright ops-058 规格 desktop 13/13 通过（9 条三断点视图 + 4 条当前关切换/刷新/错误实验/知识点/启蒙点击/作品模式语义）；既有运行/判定/进度/作品回归 25 条中 24 条直接通过，另 1 条因错误实验默认文案已按任务改为中性观察、更新断言后单独通过。PR CI（3b78b227）：62 项检查 60 success / 2 skipped / 0 failure / 0 pending；2 项 skipped 为 deploy-pipeline 设计跳过。整改前后截图见 docs/roadmap/OPS-058-evidence/remediation/before/ 与 after/（网格 L01、事件 U2-L03、事件 U3-L06、启蒙 L09 第 4 关，各含默认态与三层展开态）。",
+        "gaps": "全量 Vitest 4 个失败文件为基线既有，未在本任务修复，未计为通过。OPS-058 Playwright 规格尚未接入 workflow：deploy.yml 的 e2e-blockly 固定 SPECS 与 lesson-workspace-e2e.yml 均未包含 ops-058-step-coach.spec.ts，需另立 CI 任务接入，本任务未改 workflow。OPS-057 台账仍为 in_review（#588 已合并），属主 Muse 范围，本任务未修改。"
       },
-      "notes": "2026-11-28 按正式裁定从 32de763d 干净基线新建 worktree 与分支 codex/ops-058-blockly-v3-pedagogy；旧混合工作区未复用、未迁移 StepGuideCard。2026-11-29 提交 66394c5a 并创建 Draft PR #592；阶段复审后提交 33cd6f40，整改错误实验默认文案、按知识点提示、启蒙当前关语义、矩阵生成器与新增语义测试，状态保持 in_review，等待独立审核与新 HEAD CI。"
+      "notes": "2026-11-28 按正式裁定从 32de763d 干净基线新建 worktree 与分支 codex/ops-058-blockly-v3-pedagogy；旧混合工作区未复用、未迁移 StepGuideCard。2026-11-29 提交 66394c5a 并创建 Draft PR #592；阶段复审后提交 33cd6f40，整改错误实验默认文案、按知识点提示、启蒙当前关语义、矩阵生成器与新增语义测试；3b78b227 补齐整改前后截图与台账证据，PR CI 60 success / 2 skipped / 0 failure。状态保持 in_review，等待独立审核，不合并、不部署。"
     }
     ]
 }
