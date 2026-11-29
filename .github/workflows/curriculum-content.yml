@@ -1253,8 +1253,10 @@ jobs:
         run: |
           command -v google-chrome
           google-chrome --version
-      - name: Verify ffprobe for the audio audit
+      - name: Install ffmpeg for the audio audit (ffprobe is not preinstalled on the runner)
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
           command -v ffprobe
           ffprobe -version | head -1
       - name: Audit OPS-059 coach audio (742 static MP3 integrity, manifest coverage, no generation)
