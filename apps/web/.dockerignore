@@ -1,0 +1,7 @@
+# OPS-059 temporary (duan 2026-11-30): keep the unauthorised Edge-TTS coach
+# audio out of the production image until the audio authorisation is
+# resolved. The files stay in the repo for internal acceptance and CI;
+# the production build must not publish them. The player falls back to
+# browser speech when an MP3 is absent. Remove this entry when the repo
+# privatisation and the audio authorisation are handled together.
+public/audio/coach/
