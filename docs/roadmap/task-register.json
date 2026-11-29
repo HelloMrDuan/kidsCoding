@@ -4448,7 +4448,7 @@
       "title": "Blockly V3 全课程教学质量、计算思维及知识衔接统一优化（29 节 / 137 关）",
       "priority": "P0",
       "category": "OPS",
-      "status": "in_review",
+      "status": "completed",
       "dependencies": [
         "OPS-057"
       ],
@@ -4461,11 +4461,15 @@
         "不改 OPS-057 分支、#588、运行判定、进度奖励、作品机制与其他 Agent 成果；不自行合并、不部署，等待独立审核与用户验收"
       ],
       "evidence": {
-        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/592（Draft，base main；教学整改 33cd6f40，证据 3b78b227，第二轮 21569728 + 8e4e9283，main 对齐 a2a6202c（#591 关账后最新 main，merge-base 已核实）；最终集成 CI 接线（本提交）：curriculum-content 新增 ops-058-step-coach 门禁与 OPS-058 unit tests 步，验收基线 91a9fa29）",
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/592（最终集成头 988b7106，base main，父 91a9fa29；用户产品验收通过（验收 HEAD 91a9fa29，八项标准全部 PASS）；ChatGPT 最终集成终审 PASS（2026-11-29）；duan 2026-11-29 批准解除 Draft、合并及生产部署；已合并，merge 8112f0a7，parents a2a6202c + 988b7106）",
+        "prCI": "最终头 988b7106：https://github.com/HelloMrDuan/kidsCoding/actions/runs/46221622446 63 项检查 61 成功 + 2 跳过（build、wake-machine），0 失败；ops-058-step-coach 门禁 success；curriculum-content https://github.com/HelloMrDuan/kidsCoding/actions/runs/46221622513 completed/success；task-ledger success，申报恰为 {OPS-058}。gate 在合并前唯一失败原因为 Draft（已解除），合并时复核通过后合并成功",
+        "mergeCommit": "8112f0a7749d16180bb533c36001a47a936c1ca1",
+        "mainCI": "课程 https://github.com/HelloMrDuan/kidsCoding/actions/runs/46228600706 / 追踪 https://github.com/HelloMrDuan/kidsCoding/actions/runs/46228600697 / 部署 https://github.com/HelloMrDuan/kidsCoding/actions/runs/46228600678（head 8112f0a7 push 触发，全部 completed/success，0 failure；另 lesson-workspace-e2e 46228600691 completed/success）",
+        "tests": "ops-058-step-coach 13/13（curriculum-content 门禁，main CI）；OPS-058 unit tests 8 文件 93 条通过；定向 Vitest 32 条通过（见 localTests）；生产真实浏览器核验（2026-11-29，部署 8112f0a7，访客环境，云浏览器 Environment 2）：①只展示当前关 ②默认不展示全部提示 ③三层提示逐层展开 ⑤错误实验不公布答案 ⑥lesson-12 第一关只观察和预测 ⑦作品模式无教练卡 ⑧运行正常无回归，7 项 PASS；④切换关卡后内容更新生产未验证（见 gaps）",
         "localTests": "本地真实运行（第二轮整改提交 21569728 + 补充 8e4e9283，已普通 merge 对齐 #591 关账后的 origin/main a2a6202c）：定向 Vitest 32 条通过（矩阵生成器 + 137 关 coach + 卡片，含 18 个 practice-B 找错关默认只观察、facing-check 要求观察最终朝向、第三层逐关高于第二层、lesson-12 第 1 关观察/预测）；连同 launch-v3-slot 回归共 90 条通过；全量 Vitest 293 文件 2933 通过、3 失败、2 expected fail（2938 tests），4 个失败文件（scripts/lesson-scaffold、g2-u3-l02、g2-u3-l03、g2-u3-l05 judge.vm）均为基线既有，未计为通过；ESLint 改动文件 0 错误；tsc 改动文件 0 新增错误；Node 20 next build 通过；Playwright ops-058 desktop 13/13 通过（新增 practice-B 默认不泄露与 lesson-12 第 1 关断言）；真实构建服务 29 节课程入口全部 HTTP 200。截图见 docs/roadmap/OPS-058-evidence/remediation2/。",
-        "gaps": "全量 Vitest 4 个失败文件为基线既有，未在本任务修复，未计为通过。OPS-058 Playwright 规格已由主 Muse 在最终集成接线：curriculum-content 新增 ops-058-step-coach 门禁（--project=desktop，13 条一次跑完）与 OPS-058 unit tests 步；deploy.yml e2e-blockly 固定 SPECS 未加（OPS-057 同例，且该 job 按 mobile+desktop 各跑一遍会把 9 条视口测试重复跑两遍而不增加语义覆盖）；lesson-workspace-e2e.yml 未动（只服务 lesson-workspace.spec.ts）。已对齐 #591 关账后的 main a2a6202c，OPS-057 保持 completed；本任务未改 OPS-057 条目。"
+        "gaps": "全量 Vitest 4 个失败文件为基线既有，未在本任务修复，未计为通过。生产定向验收第 4 项（切换关卡后教学内容更新与提示重置）生产未验证：访客纯界面操作下 Grid 第 1 关点“完成这一关”无反馈，疑似需先完成本关任务才生效，未硬做题；同行为由 main CI 的 ops-058-step-coach 切换测试覆盖（13/13 通过），不阻塞关账。lesson-12 第一关提示与关卡目标不一致，记为后续集中教学引导优化，不阻塞（OPS-057 遗留，仍未改）。OPS-058 Playwright 规格已由主 Muse 在最终集成接线：curriculum-content 新增 ops-058-step-coach 门禁（--project=desktop，13 条一次跑完）与 OPS-058 unit tests 步；deploy.yml e2e-blockly 固定 SPECS 未加（OPS-057 同例）；lesson-workspace-e2e.yml 未动（只服务 lesson-workspace.spec.ts）。OPS-057 保持 completed；本任务未改 OPS-057 条目。"
       },
-      "notes": "2026-11-28 按正式裁定从 32de763d 干净基线新建 worktree 与分支 codex/ops-058-blockly-v3-pedagogy；旧混合工作区未复用、未迁移 StepGuideCard。2026-11-29 提交 66394c5a 并创建 Draft PR #592；阶段复审后提交 33cd6f40，整改错误实验默认文案、按知识点提示、启蒙当前关语义、矩阵生成器与新增语义测试；3b78b227 补齐整改前后截图与台账证据，PR CI 60 success / 2 skipped / 0 failure。2026-11-29 第二轮复审整改：提交 21569728 + 8e4e9283，18 个 practice-B 找错关默认只观察、修复留在第 3 层；lesson-12 第 1 关明确只观察起点和预测、不用拼完整毕业节目；全 137 关第 3 层逐关校验；movement 观察补上最终朝向，facing-check 归 movement；矩阵重新生成，定向 32 条（含 slot 回归 90 条）、E2E 13/13、29 入口 HTTP 200。以普通 merge 7225d4c4 对齐 #591 关账后的 main a2a6202c（未强推），OPS-057 保持 completed。状态保持 in_review，等待独立审核，不合并、不部署。"
+      "notes": "2026-11-28 按正式裁定从 32de763d 干净基线新建 worktree 与分支 codex/ops-058-blockly-v3-pedagogy；旧混合工作区未复用、未迁移 StepGuideCard。2026-11-29 提交 66394c5a 并创建 Draft PR #592；阶段复审后提交 33cd6f40，整改错误实验默认文案、按知识点提示、启蒙当前关语义、矩阵生成器与新增语义测试；3b78b227 补齐整改前后截图与台账证据，PR CI 60 success / 2 skipped / 0 failure。2026-11-29 第二轮复审整改：提交 21569728 + 8e4e9283，18 个 practice-B 找错关默认只观察、修复留在第 3 层；lesson-12 第 1 关明确只观察起点和预测、不用拼完整毕业节目；全 137 关第 3 层逐关校验；movement 观察补上最终朝向，facing-check 归 movement；矩阵重新生成，定向 32 条（含 slot 回归 90 条）、E2E 13/13、29 入口 HTTP 200。以普通 merge 7225d4c4 对齐 #591 关账后的 main a2a6202c（未强推），OPS-057 保持 completed。状态保持 in_review，等待独立审核，不合并、不部署。 2026-11-29 关账：#592 已合并（merge 8112f0a7，parents a2a6202c + 988b7106），生产部署完成（deploys.log 14:31:20 CST DEPLOYED，镜像 sha256:af15784f…，/api/health 200），生产真实浏览器核验 ①②③⑤⑥⑦⑧ PASS、④切换关卡生产未验证（见 gaps），OPS-058 completed；教学规范冻结（29节137关基线、StepCoach 公共机制、六类教学方式、三级提示规范、跨课程知识衔接规范、137关矩阵生成机制、后续课程统一开发模板）；关账 PR 仅改台账，不重新部署生产。"
     }
     ]
 }
