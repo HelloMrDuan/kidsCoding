@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 import { showLessonPane } from './lesson-pane-helpers'
 
@@ -87,3 +87,218 @@ for (const viewport of VIEWPORTS) {
     })
   }
 }
+
+const DRAFT_KEY = (lessonId: string) =>
+  `kids-lesson-owner-v1:guest:kidscoding-draft:${lessonId}`
+
+/** Seed a real owner-scoped draft envelope before opening the studio route. */
+async function seedDraft(
+  page: Page,
+  lessonId: string,
+  script: Record<string, unknown>,
+) {
+  await page.goto('/')
+  await page.evaluate(
+    ({ key, value }) => window.localStorage.setItem(key, value),
+    {
+      key: DRAFT_KEY(lessonId),
+      value: JSON.stringify({
+        lessonId,
+        savedAt: '2026-11-29T00:00:00.000Z',
+        script,
+      }),
+    },
+  )
+}
+
+test('OPS-058 switching steps replaces guidance and resets expanded tiers; refresh keeps the current step', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'current-step semantics run once, on desktop')
+  test.setTimeout(120_000)
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await seedDraft(page, 'G0-U1-L01', {
+    version: 1,
+    lessonId: 'G0-U1-L01',
+    stepIndex: 0,
+    programs: {},
+    passed: ['leave-treehouse'],
+    observed: ['leave-treehouse'],
+    failures: 0,
+  })
+  await page.goto('/studio/blockly/grid/G0-U1-L01')
+  await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
+  await showLessonPane(page, 'task')
+
+  const title = page.getByTestId('grid-step-title')
+  const instruction = page.getByTestId('grid-instruction')
+  await expect(page.getByTestId('grid-step-progress')).toContainText('第 1 /')
+  // The first step is the start-event error lab: the default text asks for an
+  // observation only, not the missing "开始时" or how to add it.
+  await expect(instruction).toContainText('先不要改积木')
+  await expect(instruction).not.toContainText('开始时')
+  await expect(instruction).not.toContainText('添上')
+  await expect(page.getByTestId('grid-step-coach-question')).not.toContainText('开始时')
+  const firstTitle = (await title.innerText()).trim()
+  const firstInstruction = (await instruction.innerText()).trim()
+
+  // Expand all three tiers on step 1, then complete the already-passed step.
+  await page.getByTestId('grid-step-coach-show').click()
+  await page.getByTestId('grid-step-coach-more').click()
+  await page.getByTestId('grid-step-coach-more').click()
+  await expect(page.getByTestId('grid-step-coach-hint-3')).toContainText('添上')
+  await page.getByTestId('grid-complete-step').click()
+
+  // Step 2 is a different real step, and the previous step's expanded tiers do
+  // not survive the switch.
+  await expect(page.getByTestId('grid-step-progress')).toContainText('第 2 /')
+  await expect(title).not.toHaveText(firstTitle)
+  await expect(instruction).not.toHaveText(firstInstruction)
+  await expect(page.getByTestId('grid-step-coach-hint-1')).toHaveCount(0)
+  await expect(page.getByTestId('grid-step-coach-hint-3')).toHaveCount(0)
+  const secondTitle = (await title.innerText()).trim().replace(/\s+/g, '')
+  const secondInstruction = (await instruction.innerText()).trim().replace(/\s+/g, '')
+
+  // Refresh: the draft's current step is restored, with its own collapsed card.
+  // Wait for the session's debounced draft save before reloading.
+  await expect
+    .poll(() =>
+      page.evaluate((key) => {
+        const raw = window.localStorage.getItem(key)
+        return raw ? (JSON.parse(raw) as { script?: { stepIndex?: number } }).script?.stepIndex : -1
+      }, DRAFT_KEY('G0-U1-L01')),
+    )
+    .toBe(1)
+  await page.reload()
+  await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
+  await showLessonPane(page, 'task')
+  await expect(page.getByTestId('grid-step-progress')).toContainText('第 2 /')
+  expect((await page.getByTestId('grid-step-title').innerText()).replace(/\s+/g, '')).toBe(secondTitle)
+  expect((await page.getByTestId('grid-instruction').innerText()).replace(/\s+/g, '')).toBe(secondInstruction)
+  await expect(page.getByTestId('grid-step-coach-hint-1')).toHaveCount(0)
+})
+
+test('OPS-058 event error labs hide the answer and message/rhythm practice hints avoid movement copy', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'knowledge-domain semantics run once, on desktop')
+  test.setTimeout(180_000)
+  await page.setViewportSize({ width: 1440, height: 900 })
+
+  const openStep = async (lessonId: string, stepIndex: number) => {
+    await seedDraft(page, lessonId, {
+      version: 1,
+      lessonId,
+      stepIndex,
+      programs: {},
+      passed: [],
+      failures: 0,
+    })
+    await page.goto(`/studio/blockly/event/${lessonId}`)
+    await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
+    await showLessonPane(page, 'task')
+  }
+
+  // G0-U2-L03 error lab: no default statement of the swapped sender/receiver.
+  await openStep('G0-U2-L03', 0)
+  await expect(page.getByTestId('grid-instruction')).toContainText('先不要改积木')
+  await expect(page.getByTestId('grid-instruction')).not.toContainText('铃铛')
+  await expect(page.getByTestId('grid-instruction')).not.toContainText(/换回来|弄反/)
+  await expect(page.getByTestId('event-step-coach-question')).not.toContainText('铃铛')
+
+  // G0-U2-L03 practice A: a message-domain tier 3, not "where did it stop".
+  await openStep('G0-U2-L03', 2)
+  await page.getByTestId('event-step-coach-show').click()
+  await page.getByTestId('event-step-coach-more').click()
+  await page.getByTestId('event-step-coach-more').click()
+  const messageTier = page.getByTestId('event-step-coach-hint-3')
+  await expect(messageTier).toContainText('消息')
+  await expect(messageTier).not.toContainText(/停在哪里|差几步/)
+
+  // G0-U3-L06 error lab: no default beat/loop answer.
+  await openStep('G0-U3-L06', 0)
+  await expect(page.getByTestId('grid-instruction')).toContainText('先不要改积木')
+  await expect(page.getByTestId('grid-instruction')).not.toContainText('敲鼓、敲鼓、跳一下')
+  await expect(page.getByTestId('grid-instruction')).not.toContainText('放进重复')
+  await expect(page.getByTestId('event-step-coach-question')).not.toContainText('空的')
+
+  // G0-U3-L06 practice A: a rhythm-domain tier 3, not movement distance.
+  await openStep('G0-U3-L06', 2)
+  await page.getByTestId('event-step-coach-show').click()
+  await page.getByTestId('event-step-coach-more').click()
+  await page.getByTestId('event-step-coach-more').click()
+  const rhythmTier = page.getByTestId('event-step-coach-hint-3')
+  await expect(rhythmTier).toContainText(/鼓点|节拍|同步/)
+  await expect(rhythmTier).not.toContainText(/停在哪里|差几步/)
+})
+
+test('OPS-058 launch click wording follows the current step, not another click step', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'current-step semantics run once, on desktop')
+  test.setTimeout(120_000)
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const lessonId = 'lesson-08-garden-dialogue'
+  await seedDraft(page, lessonId, {
+    version: 1,
+    lessonId,
+    stepIndex: 2,
+    programs: {},
+    passed: [],
+    failures: 0,
+  })
+  await page.goto(`/studio/blockly/launch/${lessonId}`)
+  await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
+  await showLessonPane(page, 'task')
+  await expect(page.getByTestId('launch-step-coach')).toBeVisible()
+  // Step 3 is the "when the flag rises" practice: it must not be labelled as
+  // a click step just because step 1 of the same lesson uses "when clicked".
+  await expect(page.getByTestId('launch-step-coach-question')).not.toContainText('等你点击')
+  await expect(page.getByTestId('launch-step-coach-kind')).toHaveText('自己做')
+  await page.getByTestId('launch-step-coach-show').click()
+  await page.getByTestId('launch-step-coach-more').click()
+  await page.getByTestId('launch-step-coach-more').click()
+  await expect(page.getByTestId('launch-step-coach-hint-3')).toBeVisible()
+  await expect(page.getByTestId('launch-step-coach-hint-3')).not.toContainText('等你点击')
+})
+
+test('OPS-058 work mode shows no classroom coach card or teaching judgment', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'work-mode semantics run once, on desktop')
+  test.setTimeout(120_000)
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const GRID = 'G0-U3-L05'
+  await page.goto('/')
+  await page.evaluate(
+    ({ key, value }) => window.localStorage.setItem(key, value),
+    {
+      key: DRAFT_KEY(GRID),
+      value: JSON.stringify({
+        lessonId: GRID,
+        savedAt: '2026-11-01T00:00:00.000Z',
+        version: 1,
+        script: {
+          version: 1,
+          lessonId: GRID,
+          stepIndex: 4,
+          programs: {
+            'my-fence': [
+              { type: 'when_start' },
+              {
+                type: 'repeat_times',
+                times: 4,
+                body: [{ type: 'move_forward' }, { type: 'move_forward' }, { type: 'turn_right' }],
+              },
+            ],
+          },
+          passed: ['my-fence'],
+          failures: 0,
+          creative: { 'my-fence': { goal: { x: 0, y: 0 } } },
+          finished: false,
+        },
+      }),
+    },
+  )
+  await page.goto(`/studio/blockly/project/grid/${GRID}`)
+  await expect(page.getByTestId('grid-work-mode')).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByTestId('grid-step-title')).toContainText('为花圃选一个围栏')
+  await showLessonPane(page, 'task')
+  await expect(page.getByTestId('grid-work-note')).toBeVisible()
+  await expect(page.getByTestId('grid-step-coach')).toHaveCount(0)
+  await expect(page.getByTestId('grid-instruction')).toHaveCount(0)
+  await expect(page.getByTestId('grid-predict')).toHaveCount(0)
+  await expect(page.getByTestId('grid-complete-step')).toHaveCount(0)
+})

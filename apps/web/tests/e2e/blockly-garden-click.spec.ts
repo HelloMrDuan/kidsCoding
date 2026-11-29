@@ -167,7 +167,10 @@ test('TQ-008: lesson 9 第 4 关 accepts following the instruction literally (fl
   await seedLaunchV3Draft(page,'lesson-09-garden-story',3,{'step-4':[{type:'when_clicked'},{type:'say_line'},{type:'move_right'},{type:'repeat_twice'}]})
   await openLaunch(page,'lesson-09-garden-story')
   await expectStep(page,4)
-  await expect(page.getByTestId('launch-v3-step-header')).toContainText('一共飞两次')
+  // OPS-058: the error lab keeps its title and opens with a neutral observation,
+  // never the old instruction's “把说一句话挪到…” repair.
+  await expect(page.getByTestId('launch-v3-step-header')).toContainText('回应太早？找错再修好')
+  await expect(page.getByTestId('launch-v3-step-header')).not.toContainText('挪到')
   await solveMistakeStep(page,{expectCode:'say-too-early',answer:'before-fly',fix:['when_clicked','move_right','repeat_twice','say_line'],garden:true,predict:false,wrongWaitsForClick:true})
   await expectStageWalk(page,200)
   await expect(page.getByTestId('stage-character-main')).toContainText('蝴蝶收到你的点击啦！')

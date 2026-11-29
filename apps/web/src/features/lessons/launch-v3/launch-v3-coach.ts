@@ -6,12 +6,26 @@
  * on later steps (notably lesson-12 step 1). This module never uses them:
  * every tier is derived from the current step, its practice/mistake design or
  * the real duo-lesson semantics.
+ *
+ * `requiredBlockTypes` is treated as "which blocks this step needs", never as a
+ * verified execution order. Only the practice design has a validated reference
+ * order, so only `practice.hint` may spell one out.
  */
 import { getMistakeStep } from '@/content/curriculum/mistake-steps'
 import { getPracticeStepFor } from '@/content/curriculum/practice-steps'
 import { getKidsBlockLabel, motionVerbForLesson } from '@/features/lessons/blockly/block-labels'
 
-import { createHint, type StepCoach, type StepCoachKind } from '../workspace/step-coach'
+import {
+  compactTask,
+  createHint,
+  debugClue,
+  observeQuestion,
+  observeTask,
+  selfTryHint,
+  type CoachDomain,
+  type StepCoach,
+  type StepCoachKind,
+} from '../workspace/step-coach'
 import { getLaunchV3Lesson, launchV3DuoMode } from './launch-v3-lessons'
 
 type LaunchStep = NonNullable<ReturnType<typeof getLaunchV3Lesson>>['steps'][number]
@@ -20,6 +34,12 @@ function actorName(lessonId: string): string {
   if (launchV3DuoMode(lessonId)) return '两位朋友'
   if (lessonId.startsWith('lesson-07') || lessonId.startsWith('lesson-08') || lessonId.startsWith('lesson-09')) return '蝴蝶'
   return '小狐狸'
+}
+
+function launchDomain(lessonId: string): CoachDomain {
+  if (launchV3DuoMode(lessonId)) return 'duo'
+  if (lessonId.startsWith('lesson-07') || lessonId.startsWith('lesson-08') || lessonId.startsWith('lesson-09')) return 'event'
+  return 'story'
 }
 
 function launchKind(lessonId: string, step: LaunchStep, index: number, practice: boolean, mistake: boolean): StepCoachKind {
@@ -36,11 +56,42 @@ function blockLabels(lessonId: string, step: LaunchStep): string[] {
   return step.requiredBlockTypes.map((type) => getKidsBlockLabel(type, verb))
 }
 
+/** The current step's trigger, read from this step only, never the whole lesson. */
+export function launchStepUsesClick(step: LaunchStep): boolean {
+  return step.requiredBlockTypes[0] === 'when_clicked'
+}
+
+function stepQuestion(lessonId: string, step: LaunchStep, actor: string): string {
+  if (launchStepUsesClick(step)) return '先想：这一步要等你点击，还是一开始就运行？'
+  if (step.requiredBlockTypes.includes('repeat_twice')) return '先猜一猜：这一次“重复”会让谁多走、走几次？'
+  if (step.requiredBlockTypes.includes('switch_character')) return '先猜一猜：切换角色后，下一步动作会交给谁？'
+  if (step.requiredBlockTypes.includes('say_line')) return '先猜一猜：这句台词会让谁开口？'
+  if (step.requiredBlockTypes.includes('move_right')) return `先猜一猜：运行后${actor}会走到哪里？`
+  if (launchV3DuoMode(lessonId)) return '先猜一猜：运行后两位朋友会各自走到哪里？'
+  return '先猜一猜：运行后舞台上会发生什么？'
+}
+
+/** Concrete, current-step operation. Never a whole-program ordered sequence. */
+function concreteHint(labels: string[], domain: CoachDomain): string {
+  const parts: string[] = []
+  if (labels[0] === '被点击时') parts.push('最上面先放“被点击时”')
+  else if (labels[0] === '开始时') parts.push('最上面先放“开始时”')
+  if (labels.includes('切换到另一位朋友')) parts.push('在需要换人的位置接“切换到另一位朋友”')
+  if (labels.includes('说一句话')) parts.push('在要说话的朋友当前操作时放“说一句话”')
+  if (labels.includes('重复 2 次')) parts.push('把要重复的移动放进“重复 2 次”')
+  if (parts.length === 0) parts.push('按当前关卡片把这一关需要的积木接好')
+  const advice = `${parts.join('；')}，再运行看结果。`
+  if (domain === 'duo') {
+    return `${advice}“切换”前后的动作分属两位朋友，不会一起重做。`
+  }
+  return advice
+}
+
 function duoHints(lessonId: string, index: number): string[] {
   if (index === 0) {
     return [
       '先看两条轨道，别急着拼。',
-      '移动积木只交给当前操作的朋友；切换角色后的动作交给下一位。',
+      '移动、说话和重复都只作用于当前操作的朋友；“切换角色”之后才轮到下一位。',
       '先选一个猜想，再运行验证；这一关不要求拼新积木。',
     ]
   }
@@ -75,32 +126,40 @@ export function buildLaunchCoach(lessonId: string, stepIndex: number, observedMi
   const mistake = getMistakeStep(lessonId, step.id)
   const kind = launchKind(lessonId, step, stepIndex, Boolean(practice), Boolean(mistake))
   const actor = actorName(lessonId)
+  const domain = launchDomain(lessonId)
   const labels = blockLabels(lessonId, step)
 
   let question: string | undefined
   let hints: string[]
+  let task = compactTask(step.instruction)
 
   if (practice) {
     question = practice.question
     hints = [
       '先想：这一关和上一关哪里不一样？',
-      labels.length > 0 ? `这一关会用到：${labels.join('、')}；先自己排一排顺序。` : '先自己排一排积木的顺序。',
+      labels.length > 0 ? `这一关会用到：${labels.join('、')}；先自己排一排先后关系。` : '先自己排一排积木的先后关系。',
       practice.hint,
     ]
   } else if (mistake || (duo !== null && stepIndex === 3)) {
-    question = mistake && observedMistake ? mistake.question : '先按原样运行一次，看看舞台上发生了什么？'
+    task = observeTask(domain, actor)
+    question = mistake && observedMistake ? mistake.question : observeQuestion(domain, actor)
     hints = mistake
-      ? ['先按原样运行，别急着改。', '看看哪块积木出现得太早或太晚。', mistake.fix]
+      ? ['先按原样运行，别急着改。', debugClue(domain, actor), mistake.fix]
       : duoHints(lessonId, stepIndex)
   } else if (duo !== null && stepIndex === 0) {
-    question = '先看两位朋友的起点，猜一猜：切换角色后，谁还会再走？'
+    question =
+      lessonId.startsWith('lesson-11')
+        ? '先看两位朋友都在 0 步起点，猜一猜：切换到小熊后，说话会让谁开口？'
+        : lessonId.startsWith('lesson-12')
+          ? '先看两位朋友都在 0 步起点，猜一猜：切换后接“重复”，重复的移动会交给谁？'
+          : '先看两位朋友都在 0 步起点，猜一猜：第一次移动会让谁走？'
     hints = duoHints(lessonId, stepIndex)
   } else if (duo !== null && stepIndex === 4) {
     question = '你想给今天的作品加一个什么动作或一句话？'
     hints = [
       '先决定要让谁做什么。',
       '用“说一句话”或移动收尾；切换后的动作只交给小熊。',
-      createHint(),
+      createHint('duo'),
     ]
   } else if (kind === 'review') {
     question = '先运行一次，看看这一关和上一关哪里一样、哪里不一样？'
@@ -110,29 +169,16 @@ export function buildLaunchCoach(lessonId: string, stepIndex: number, observedMi
       '先自己试；还不对，再点开“玩法帮助”看通用操作。',
     ]
   } else {
-    const sequence = labels.join(' → ')
-    question = labelClickStep(lessonId)
-      ? '先想：这一步要等你点击，还是一开始就运行？'
-      : `先猜一猜：按这个顺序运行，${actor}最后会停在哪里或说什么？`
+    question = stepQuestion(lessonId, step, actor)
     hints = [
       `先想：这一关要让${actor}做什么？`,
-      labels.length > 0 ? `这一关会用到：${labels.join('、')}。` : '先看看工具箱里有哪些积木。',
-      labels.length > 0
-        ? `从工具箱拖出这些积木，按“${sequence}”的顺序接好，再运行；不对就对比舞台结果改一改。`
-        : '按当前关的指导拼好，再运行看结果。',
+      labels.length > 0 ? `这一关会用到：${labels.join('、')}；先想想它们应该出现的先后关系。` : '先看看工具箱里有哪些积木。',
+      labels.length > 0 ? concreteHint(labels, domain) : '按当前关的指导拼好，再运行看结果。',
     ]
-    if (labelClickStep(lessonId) && labels[0] === '被点击时') {
-      hints[1] = '开头用“被点击时”，下面的积木才会等你点。'
-    }
-    if (labels.includes('切换到另一位朋友')) {
-      hints[2] = `${hints[2]}“切换到另一位朋友”后面的动作交给下一位，前面的动作不会重做。`
+    if (kind === 'solo') {
+      hints[2] = selfTryHint(actor, domain)
     }
   }
 
-  return { kind, question, hints }
-}
-
-function labelClickStep(lessonId: string): boolean {
-  const lesson = getLaunchV3Lesson(lessonId)
-  return (lesson?.steps ?? []).some((step) => step.requiredBlockTypes[0] === 'when_clicked')
+  return { kind, domain, task, question, hints }
 }

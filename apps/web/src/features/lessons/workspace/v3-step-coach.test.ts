@@ -8,10 +8,9 @@ import { buildEventCoach } from '../event-v3/event-v3-coach'
 import { EVENT_V3_LESSON_IDS, getEventV3Lesson } from '../event-v3/event-v3-lessons'
 import { buildGridCoach } from '../grid-v3/grid-v3-coach'
 import { GRID_V3_LESSON_IDS, getGridV3Lesson } from '../grid-v3/grid-v3-lessons'
-import { buildLaunchCoach } from '../launch-v3/launch-v3-coach'
+import { buildLaunchCoach, launchStepUsesClick } from '../launch-v3/launch-v3-coach'
 import { getLaunchV3Lesson, LAUNCH_V3_LESSON_IDS } from '../launch-v3/launch-v3-lessons'
 import { createHint } from './step-coach'
-
 function expectNoLaterTitle(coach: { question?: string; hints: string[] }, laterTitles: string[]) {
   const text = [coach.question ?? '', ...coach.hints].join('\n')
   for (const title of laterTitles) expect(text).not.toContain(title)
@@ -55,24 +54,27 @@ describe('OPS-058 grid current-step coaching (10 lessons / 50 steps)', () => {
     expect([...kinds].sort()).toEqual(['apply', 'create', 'debug', 'solo'])
   })
 
-  it('independent practice keeps only the first two observation hints and adds a self-try hint', () => {
-    const lesson = getGridV3Lesson('G0-U1-L05')!
+  it('independent practice keeps only the first two observation hints and adds a movement self-try hint', () => {
+    const lesson = getGridV3Lesson('G0-U1-L03')!
     const index = lesson.steps.findIndex((step) => step.kind === 'practice-a')
     const step = lesson.steps[index]
     const coach = buildGridCoach(lesson, step, index)
     expect(coach.kind).toBe('solo')
+    expect(coach.domain).toBe('movement')
     expect(coach.hints.slice(0, 2)).toEqual(step.hints.slice(0, 2))
     expect(coach.hints[2]).not.toBe(step.hints[2])
     expect(coach.hints[2]).toContain('先自己拼一次')
+    expect(coach.hints[2]).toContain('停在哪里')
   })
 
-  it('creative steps close with an open-ended, non-answer hint', () => {
+  it('creative steps close with an open-ended, non-answer hint for their real domain', () => {
     for (const id of GRID_V3_LESSON_IDS) {
       const lesson = getGridV3Lesson(id)!
       const index = lesson.steps.findIndex((step) => step.kind === 'creative')
       if (index < 0) continue
       const step = lesson.steps[index]
-      expect(buildGridCoach(lesson, step, index).hints[2]).toBe(createHint())
+      const coach = buildGridCoach(lesson, step, index)
+      expect(coach.hints[2]).toBe(createHint(coach.domain))
     }
   })
 })
@@ -105,13 +107,16 @@ describe('OPS-058 event current-step coaching (8 lessons / 40 steps)', () => {
     }
   })
 
-  it('practice never repeats the third data hint, which may give the full answer', () => {
+  it('practice in a message lesson uses message knowledge, not movement-distance copy', () => {
     const lesson = g0u2EventLessons['G0-U2-L03']
     const index = lesson.steps.findIndex((step) => step.kind === 'practice-a')
     const step = lesson.steps[index]
     const coach = buildEventCoach(lesson, step, index)
+    expect(coach.domain).toBe('message')
     expect(coach.hints[2]).not.toBe(step.hints[2])
-    expect(coach.hints[2]).toContain('先自己拼一次')
+    expect(coach.hints[2]).toContain('先自己接一次')
+    expect(coach.hints[2]).toContain('消息')
+    expect(coach.hints[2]).not.toMatch(/停在哪里|差几步/)
   })
 })
 
@@ -134,11 +139,12 @@ describe('OPS-058 launch current-step coaching (11 lessons / 47 steps)', () => {
     expect(steps).toBe(47)
   })
 
-  it('lesson-12 step 1 asks the real prediction question instead of leaking the bear-distance answer', () => {
+  it('lesson-12 step 1 asks the real repeat/switch prediction question instead of leaking the bear-distance answer', () => {
     const lesson = getLaunchV3Lesson('lesson-12-graduation-show')!
     const coach = buildLaunchCoach('lesson-12-graduation-show', 0)!
     expect(coach.kind).toBe('review')
-    expect(coach.question).toContain('切换角色后，谁还会再走')
+    expect(coach.question).toContain('切换后接“重复”')
+    expect(coach.question).toContain('会交给谁')
     expect(coach.hints.join('\n')).not.toContain('小熊的距离')
     expect(coach.hints.join('\n')).not.toContain(lesson.hintLayers[0].copy)
   })
@@ -163,7 +169,7 @@ describe('OPS-058 launch current-step coaching (11 lessons / 47 steps)', () => {
       expect(buildLaunchCoach(id, 0)!.kind).toBe('review')
       expect(buildLaunchCoach(id, 3)!.kind).toBe('debug')
       expect(buildLaunchCoach(id, 4)!.kind).toBe('create')
-      expect(buildLaunchCoach(id, 4)!.hints[2]).toBe(createHint())
+      expect(buildLaunchCoach(id, 4)!.hints[2]).toBe(createHint('duo'))
     }
   })
 
@@ -189,5 +195,217 @@ describe('OPS-058 all 29 lessons together cover the six approved teaching kinds'
       lesson.steps.forEach((_, index) => kinds.add(buildLaunchCoach(id, index)!.kind))
     }
     expect([...kinds].sort()).toEqual(['apply', 'create', 'debug', 'learn', 'review', 'solo'])
+  })
+})
+
+const FIX_WORDS = /添上|换成|换回|放进|挪到|移到|修好|补上|接在.{0,10}下面|把.{0,20}(?:放|接|移|换)/
+
+describe('OPS-058 semantic remediation: error-lab default copy', () => {
+  it('every debug default states only observation, never the cause or fix', () => {
+    for (const id of GRID_V3_LESSON_IDS) {
+      const lesson = getGridV3Lesson(id)!
+      lesson.steps.forEach((step, index) => {
+        const coach = buildGridCoach(lesson, step, index)
+        if (coach.kind !== 'debug') return
+        expect(coach.task).toBeTruthy()
+        expect(coach.task).toContain('先不要改积木')
+        expect(coach.task).not.toMatch(FIX_WORDS)
+        expect(coach.question).toContain('先猜一猜')
+        expect(coach.question).not.toMatch(FIX_WORDS)
+        expect(coach.hints).not.toContain(coach.task)
+      })
+    }
+    for (const id of EVENT_V3_LESSON_IDS) {
+      const lesson = getEventV3Lesson(id)!
+      lesson.steps.forEach((step, index) => {
+        const coach = buildEventCoach(lesson, step, index)
+        if (coach.kind !== 'debug') return
+        expect(coach.task).toContain('先不要改积木')
+        expect(coach.task).not.toMatch(FIX_WORDS)
+        expect(coach.question).toContain('先猜一猜')
+        expect(coach.question).not.toMatch(FIX_WORDS)
+        expect(coach.hints).not.toContain(coach.task)
+      })
+    }
+    for (const id of LAUNCH_V3_LESSON_IDS) {
+      const lesson = getLaunchV3Lesson(id)!
+      lesson.steps.forEach((_, index) => {
+        const coach = buildLaunchCoach(id, index)!
+        if (coach.kind !== 'debug') return
+        expect(coach.task).toContain('先不要改积木')
+        expect(coach.task).not.toMatch(FIX_WORDS)
+        expect(coach.question).toContain('先猜一猜')
+        expect(coach.question).not.toMatch(FIX_WORDS)
+        expect(coach.hints).not.toContain(coach.task)
+      })
+    }
+  })
+
+  it('the four audited error labs no longer publish their known answer by default', () => {
+    const gridStart = getGridV3Lesson('G0-U1-L01')!
+    const startCoach = buildGridCoach(gridStart, gridStart.steps[0], 0)
+    expect(startCoach.kind).toBe('debug')
+    expect(startCoach.domain).toBe('event')
+    expect(startCoach.task).not.toContain('开始时')
+    expect(startCoach.question).not.toContain('开始时')
+    expect(startCoach.hints[1]).toContain('开始或触发积木')
+    expect(startCoach.hints[2]).toContain('添上')
+
+    const gridWrongWay = getGridV3Lesson('G0-U1-L02')!
+    const wayCoach = buildGridCoach(gridWrongWay, gridWrongWay.steps[0], 0)
+    expect(wayCoach.domain).toBe('movement')
+    expect(wayCoach.task).not.toContain('向下')
+    expect(wayCoach.task).not.toContain('方向改对')
+
+    const swapped = g0u2EventLessons['G0-U2-L03']
+    const swappedCoach = buildEventCoach(swapped, swapped.steps[0], 0)
+    expect(swappedCoach.domain).toBe('message')
+    expect(swappedCoach.task).not.toContain('铃铛')
+    expect(swappedCoach.task).not.toMatch(/换回来|弄反/)
+    expect(swappedCoach.question).not.toContain('铃铛')
+    expect(swappedCoach.question).not.toMatch(/换回来|弄反/)
+
+    const rhythm = g0u3EventLessons['G0-U3-L06']
+    const rhythmCoach = buildEventCoach(rhythm, rhythm.steps[0], 0)
+    expect(rhythmCoach.domain).toBe('rhythm')
+    expect(rhythmCoach.task).not.toContain('敲鼓、敲鼓、跳一下')
+    expect(rhythmCoach.task).not.toContain('放进重复')
+    expect(rhythmCoach.question).not.toContain('敲鼓、敲鼓、跳一下')
+    expect(rhythmCoach.question).not.toContain('空的')
+  })
+})
+
+describe('OPS-058 semantic remediation: knowledge-point hints', () => {
+  it('classifies each lesson by its real concept', () => {
+    expect(buildGridCoach(getGridV3Lesson('G0-U1-L02')!, getGridV3Lesson('G0-U1-L02')!.steps[0], 0).domain).toBe('movement')
+    const loop = getGridV3Lesson('G0-U3-L01')!
+    expect(buildGridCoach(loop, loop.steps[0], 0).domain).toBe('loop')
+    const keyLesson = getGridV3Lesson('G0-U1-L05')!
+    const keyIndex = keyLesson.steps.findIndex((step) => step.kind === 'practice-a')
+    const keyCoach = buildGridCoach(keyLesson, keyLesson.steps[keyIndex], keyIndex)
+    expect(keyCoach.domain).toBe('sequence')
+    expect(keyCoach.hints[2]).toMatch(/顺序|前提条件/)
+    expect(keyCoach.hints[2]).not.toContain('触发积木')
+
+    const startLesson = getGridV3Lesson('G0-U1-L01')!
+    const stopIndex = startLesson.steps.findIndex((step) => step.kind === 'practice-a')
+    const stopCoach = buildGridCoach(startLesson, startLesson.steps[stopIndex], stopIndex)
+    expect(stopCoach.domain).toBe('movement')
+    expect(stopCoach.hints[2]).toContain('停在哪里')
+
+    const message = g0u2EventLessons['G0-U2-L03']
+    expect(buildEventCoach(message, message.steps[0], 0).domain).toBe('message')
+    const story = g0u3EventLessons['G0-U3-L06']
+    expect(buildEventCoach(story, story.steps[0], 0).domain).toBe('rhythm')
+    expect(buildLaunchCoach('lesson-02-forest-greeting', 0)!.domain).toBe('story')
+    expect(buildLaunchCoach('lesson-07-garden-click', 0)!.domain).toBe('event')
+    expect(buildLaunchCoach('lesson-10-second-friend', 0)!.domain).toBe('duo')
+  })
+
+  it('message and rhythm practice hint tiers never reuse movement-distance copy', () => {
+    const messageLesson = g0u2EventLessons['G0-U2-L03']
+    const messageIndex = messageLesson.steps.findIndex((step) => step.kind === 'practice-a')
+    const messageCoach = buildEventCoach(messageLesson, messageLesson.steps[messageIndex], messageIndex)
+    expect(messageCoach.domain).toBe('message')
+    expect(messageCoach.hints[2]).toContain('消息')
+    expect(messageCoach.hints[2]).not.toMatch(/停在哪里|差几步/)
+
+    const rhythmLesson = g0u3EventLessons['G0-U3-L06']
+    const rhythmIndex = rhythmLesson.steps.findIndex((step) => step.kind === 'practice-a')
+    const rhythmCoach = buildEventCoach(rhythmLesson, rhythmLesson.steps[rhythmIndex], rhythmIndex)
+    expect(rhythmCoach.domain).toBe('rhythm')
+    expect(rhythmCoach.hints[2]).toMatch(/鼓点|节拍|同步/)
+    expect(rhythmCoach.hints[2]).not.toMatch(/停在哪里|差几步/)
+  })
+
+  it('launch tiers help concretely without printing an unverified full order', () => {
+    for (const id of LAUNCH_V3_LESSON_IDS) {
+      const lesson = getLaunchV3Lesson(id)!
+      lesson.steps.forEach((step, index) => {
+        const coach = buildLaunchCoach(id, index)!
+        const practice = getPracticeStepFor(id, step)
+        if (practice) {
+          expect(coach.hints[1]).not.toContain(' → ')
+          expect(coach.hints[2]).toBe(practice.hint)
+          return
+        }
+        if (coach.kind !== 'apply' && coach.kind !== 'learn') return
+        expect(coach.hints[2]).not.toContain(' → ')
+        expect(coach.hints[2]).toMatch(/再运行|运行看结果/)
+        expect(coach.hints[2]).not.toBe(coach.hints[1])
+      })
+    }
+  })
+
+  it('click guidance depends on the current step, not a click elsewhere in the lesson', () => {
+    for (const id of LAUNCH_V3_LESSON_IDS) {
+      const lesson = getLaunchV3Lesson(id)!
+      lesson.steps.forEach((step, index) => {
+        expect(launchStepUsesClick(step)).toBe(step.requiredBlockTypes[0] === 'when_clicked')
+        const coach = buildLaunchCoach(id, index)!
+        if (coach.question?.includes('等你点击')) {
+          expect(step.requiredBlockTypes[0]).toBe('when_clicked')
+        }
+      })
+    }
+    const lesson08 = getLaunchV3Lesson('lesson-08-garden-dialogue')!
+    expect(launchStepUsesClick(lesson08.steps[2])).toBe(false)
+    expect(buildLaunchCoach('lesson-08-garden-dialogue', 2)!.question).not.toContain('等你点击')
+    expect(launchStepUsesClick(lesson08.steps[0])).toBe(true)
+  })
+
+  it('duo mistake tiers match who really acts in each lesson', () => {
+    expect(buildLaunchCoach('lesson-10-second-friend', 3)!.hints[2]).toContain('插入“切换角色”')
+    expect(buildLaunchCoach('lesson-11-duo-rehearsal', 3)!.hints[2]).toContain('挪到“切换角色”之后')
+    expect(buildLaunchCoach('lesson-12-graduation-show', 3)!.hints[2]).toContain('补一块移动或“重复”')
+  })
+})
+
+describe('OPS-058 semantic remediation: coverage and current-step replacement', () => {
+  it('all 137 steps carry their own domain-aware task', () => {
+    let total = 0
+    const expectAdjacentChange = (coaches: Array<{ task?: string; question?: string; hints: string[] }>) => {
+      for (let index = 1; index < coaches.length; index += 1) {
+        const before = coaches[index - 1]
+        const after = coaches[index]
+        const changed =
+          before.task !== after.task ||
+          before.question !== after.question ||
+          before.hints.join('\n') !== after.hints.join('\n')
+        expect(changed).toBe(true)
+      }
+    }
+
+    for (const id of GRID_V3_LESSON_IDS) {
+      const lesson = getGridV3Lesson(id)!
+      const coaches = lesson.steps.map((step, index) => buildGridCoach(lesson, step, index))
+      expectAdjacentChange(coaches)
+      for (const coach of coaches) {
+        total += 1
+        expect(coach.domain).toBeTruthy()
+        expect(coach.task!.trim().length).toBeGreaterThan(8)
+      }
+    }
+    for (const id of EVENT_V3_LESSON_IDS) {
+      const lesson = getEventV3Lesson(id)!
+      const coaches = lesson.steps.map((step, index) => buildEventCoach(lesson, step, index))
+      expectAdjacentChange(coaches)
+      for (const coach of coaches) {
+        total += 1
+        expect(coach.domain).toBeTruthy()
+        expect(coach.task!.trim().length).toBeGreaterThan(8)
+      }
+    }
+    for (const id of LAUNCH_V3_LESSON_IDS) {
+      const lesson = getLaunchV3Lesson(id)!
+      const coaches = lesson.steps.map((_, index) => buildLaunchCoach(id, index)!)
+      expectAdjacentChange(coaches)
+      for (const coach of coaches) {
+        total += 1
+        expect(coach.domain).toBeTruthy()
+        expect(coach.task!.trim().length).toBeGreaterThan(8)
+      }
+    }
+    expect(total).toBe(137)
   })
 })

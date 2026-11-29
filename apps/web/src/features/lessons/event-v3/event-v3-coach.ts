@@ -3,7 +3,17 @@
  */
 import type { EventLesson, EventLessonStep } from '@/content/curriculum/g0-u2-event-lessons'
 
-import { createHint, selfTryHint, type StepCoach, type StepCoachKind } from '../workspace/step-coach'
+import {
+  compactTask,
+  createHint,
+  debugClue,
+  observeQuestion,
+  observeTask,
+  selfTryHint,
+  type CoachDomain,
+  type StepCoach,
+  type StepCoachKind,
+} from '../workspace/step-coach'
 import { eventActorName } from './event-v3-run-adapter'
 
 function eventKind(step: EventLessonStep, index: number): StepCoachKind {
@@ -14,18 +24,30 @@ function eventKind(step: EventLessonStep, index: number): StepCoachKind {
   return index === 0 ? 'learn' : 'apply'
 }
 
+/** Classify by the lesson's real concept, not by the engine that renders it. */
+export function eventDomain(lesson: EventLesson): CoachDomain {
+  if (/消息|发送|接收/.test(lesson.concept)) return 'message'
+  if (/节拍|节奏|同步/.test(lesson.concept)) return 'rhythm'
+  return 'event'
+}
+
 export function buildEventCoach(lesson: EventLesson, step: EventLessonStep, index: number): StepCoach {
   const kind = eventKind(step, index)
+  const domain = eventDomain(lesson)
   const actor = eventActorName(step, step.editable[0])
   const hints =
     kind === 'solo'
-      ? [...step.hints.slice(0, 2), selfTryHint(actor)]
+      ? [...step.hints.slice(0, 2), selfTryHint(actor, domain)]
       : kind === 'create'
-        ? [...step.hints.slice(0, 2), createHint()]
-        : [...step.hints]
+        ? [...step.hints.slice(0, 2), createHint(domain)]
+        : kind === 'debug'
+          ? [step.hints[0], debugClue(domain, actor), step.hints[2]]
+          : [...step.hints]
   return {
     kind,
-    question: step.predict,
+    domain,
+    task: kind === 'debug' ? observeTask(domain, actor) : compactTask(step.instruction),
+    question: kind === 'debug' ? observeQuestion(domain, actor) : step.predict,
     hints,
   }
 }

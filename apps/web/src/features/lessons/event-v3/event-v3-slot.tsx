@@ -101,6 +101,7 @@ export function EventEditorSlot({ initial, onChange, editable, shell, onJudgment
 
   const stepIndex = Math.min(Math.max(draft.stepIndex, 0), lesson.steps.length - 1)
   const step = lesson.steps[stepIndex]
+  const coach = buildEventCoach(lesson, step, stepIndex)
   const stepId = step.id
   const editing = sessionState.editing
   const actor: EventActorId = editing && step.editable.includes(editing) ? editing : step.editable[0]
@@ -330,13 +331,9 @@ export function EventEditorSlot({ initial, onChange, editable, shell, onJudgment
               <span className="sr-only">第 {stepIndex + 1} 关：</span>
               {step.title}
             </h2>
-            <p data-testid="grid-instruction">{compactTask(step.instruction)}</p>
+            <p data-testid="grid-instruction">{coach.task ?? compactTask(step.instruction)}</p>
           </div>
-          <StepCoachCard
-            key={step.id}
-            coach={buildEventCoach(lesson, step, stepIndex)}
-            testId="event-step-coach"
-          />
+          <StepCoachCard key={step.id} coach={coach} testId="event-step-coach" />
           <button type="button" data-testid="grid-complete-step" disabled={playing || running} onClick={handleComplete}>
             {isLastStep ? '完成本课' : '完成这一关'}
           </button>

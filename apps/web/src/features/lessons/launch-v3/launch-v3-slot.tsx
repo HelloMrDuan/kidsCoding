@@ -622,7 +622,7 @@ export function LaunchEditorSlot({ initial, onChange, editable, shell, onJudgmen
           />
           <div className="kc-v3-task-copy">
             <h2 data-testid="launch-v3-step-title"><span className="sr-only">第 {safeIndex + 1} 关：</span>{step.title}</h2>
-            <p data-testid="launch-v3-instruction">{compactTask(step.instruction)}</p>
+            <p data-testid="launch-v3-instruction">{coach?.task ?? compactTask(step.instruction)}</p>
           </div>
           {coach ? <StepCoachCard key={step.id} coach={coach} testId="launch-step-coach" /> : null}
           <button
