@@ -91,6 +91,7 @@ on:
       - 'apps/web/tests/e2e/launch-v3-forest-greeting.spec.ts'
       - 'apps/web/tests/e2e/launch-v3-legacy-owner.spec.ts'
       - 'apps/web/tests/e2e/ops-057-project-edit.spec.ts'
+      - 'apps/web/tests/e2e/ops-058-step-coach.spec.ts'
       - 'apps/web/tests/e2e/unit-project.spec.ts'
       - 'apps/web/src/app/project/**'
       - 'apps/web/src/features/projects/**'
@@ -197,6 +198,9 @@ jobs:
 
       - name: OPS-057 unit tests (launch-v3 modules, event-v3 audio, playable-stage external v3, workspace draft store)
         run: npx vitest run src/features/lessons/launch-v3 src/features/lessons/event-v3/event-v3-audio.test.ts src/features/lessons/event-v3/event-v3-run-adapter-drum.test.ts src/features/lessons/playable-stage/playable-stage-external-v3.test.tsx src/features/lessons/workspace/workspace-draft-store.test.tsx
+
+      - name: OPS-058 unit tests (step-coach matrix generator, 137-lesson coach, coach card, layout, engine contracts)
+        run: npx vitest run scripts/ops-058-matrix-gen.test.ts src/features/lessons/workspace/v3-step-coach.test.ts src/features/lessons/workspace/step-coach-card.test.tsx src/features/lessons/workspace/blockly-studio-layout.test.tsx src/features/lessons/workspace/lesson-contract.test.ts src/features/lessons/studio/studio-lesson.test.ts src/features/lessons/event-v3/event-v3-contract.test.ts src/features/lessons/grid-v3/grid-v3-contract.test.ts
 
   scratch-rls-postgres:
     runs-on: ubuntu-latest
@@ -1198,6 +1202,32 @@ jobs:
         if: always()
         with:
           name: ops-057-project-edit-evidence
+          path: apps/web/test-results/
+
+  ops-058-step-coach:
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify preinstalled real Chrome (avoid 9-minute apt install)
+        run: |
+          command -v google-chrome
+          google-chrome --version
+      - name: Run OPS-058 step-coach spec (current-step card, three engines, three viewports, desktop semantics)
+        run: npx playwright test tests/e2e/ops-058-step-coach.spec.ts --project=desktop --workers=2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ops-058-step-coach-evidence
           path: apps/web/test-results/
 
   scratch-vm-local:
