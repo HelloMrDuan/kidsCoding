@@ -69,9 +69,9 @@ test('TQ-011: lesson 4 第 3 关 — predict where the scene changes, a wrong or
   await clickLessonControl(page,'lesson-add-move_right')
   await clickLessonControl(page,'run-code-button')
   await expect(page.getByTestId('stage-run-reason')).toContainText('换场景换早啦！先在森林走 200 步，再去草地。',{timeout:20_000})
-  // Same as the old classroom: one real failure is recorded and lesson-hint reaches tier 1.
+  // OPS-058: a real failure is recorded, but no hint pops up automatically.
   await expect.poll(()=>draftFailures(page,lessonId),{timeout:20_000}).toBe(1)
-  await expect(page.getByTestId('lesson-hint')).toHaveAttribute('data-hint-tier','1',{timeout:10_000})
+  await expect(page.getByTestId('lesson-hint')).toHaveCount(0)
   await expect(page.getByTestId('practice-done')).toHaveCount(0)
   // Rebuild in the right order.
   await clickLessonControl(page,'lesson-clear-program')
@@ -162,12 +162,11 @@ test('TQ-011: lesson 6 第 3 关 — speaking in the forest changes what the fox
 })
 
 /**
- * OPS-056 复审 HOLD P1 (restored): the old classroom showed the practice step's own hint after a
- * failed run and “刚完成的小结果” for the main build; V3 renders both again. The original
- * assertions run unchanged; the only V3 mapping is opening the 任务 pane before checking that
- * the card is visible (phones show one pane at a time).
+ * OPS-058: the practice step's own hint is still real, but it is now the third
+ * tier of the current-step card and only appears after three manual clicks;
+ * the “刚完成的小结果” card is unchanged.
  */
-test('OPS-056: V3 shows the practice step\'s own hint and “刚完成的小结果” (restored)',async({page})=>{
+test('OPS-058: V3 keeps the practice hint as the third coaching tier and shows “刚完成的小结果”',async({page})=>{
   test.setTimeout(90_000)
   await resumeAtPractice(page,'lesson-04-meadow-scene',[{type:'when_start'},{type:'move_right'},{type:'switch_scene'}])
   await showLessonPane(page,'stage')
@@ -175,9 +174,13 @@ test('OPS-056: V3 shows the practice step\'s own hint and “刚完成的小结�
   await clickLessonControl(page,'lesson-add-move_right')
   await clickLessonControl(page,'run-code-button')
   await expect(page.getByTestId('stage-run-reason')).toContainText('换场景换早啦！',{timeout:20_000})
-  await expect(page.getByTestId('lesson-hint')).toHaveAttribute('data-hint-tier','1',{timeout:10_000})
-  await expect(page.getByTestId('lesson-hint')).toContainText('两块“向右走 100 步”都放在“切换场景”上面')
   await showLessonPane(page,'task')
+  await expect(page.getByTestId('lesson-hint')).toHaveCount(0)
+  await clickLessonControl(page,'launch-step-coach-show')
+  await expect(page.getByTestId('launch-step-coach-hint-1')).toBeVisible()
+  await clickLessonControl(page,'launch-step-coach-more')
+  await clickLessonControl(page,'launch-step-coach-more')
+  await expect(page.getByTestId('launch-step-coach-hint-3')).toContainText('两块“向右走 100 步”都放在“切换场景”上面')
   await expect(page.getByTestId('lesson-feedback-preview')).toBeVisible()
 })
 

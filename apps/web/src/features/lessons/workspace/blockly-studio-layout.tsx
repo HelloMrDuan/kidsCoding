@@ -27,7 +27,7 @@ const PANES: { id: StudioPane; label: string }[] = [
  * re-measures Blockly when its pane is shown again.
  */
 export function BlocklyStudioLayout({ mission, editor, stage, missionMeta, stageVisible = true, pane: controlledPane, onPaneChange, paneTestIdPrefix = 'v3-pane', missionCollapsed = false, onMissionToggle }: {
-  mission: ReactNode
+  mission: ReactNode | null
   editor: ReactNode
   stage?: ReactNode
   /** Secondary label in the 学习任务 panel head, e.g. "LEVEL 01 · 4 关". */
@@ -81,7 +81,7 @@ export function BlocklyStudioLayout({ mission, editor, stage, missionMeta, stage
           ))}
         </div>
         <div className={`kc-v3-regions${missionCollapsed ? ' is-mission-collapsed' : ''}`} id="v3-panes" data-testid="ws-grid" data-pane={pane}>
-          <aside className="kc-v3-mission" data-pane="task" aria-label="学习任务" data-testid="v3-mission">
+          <aside className={`kc-v3-mission${mission == null ? ' is-slot-only' : ''}`} data-pane="task" aria-label="学习任务" data-testid="v3-mission">
             <header className="kc-v3-panelhead">
               <span className="kc-v3-paneltitle">
                 <span className="kc-v3-headerglyph" aria-hidden="true">◎</span>
@@ -103,9 +103,11 @@ export function BlocklyStudioLayout({ mission, editor, stage, missionMeta, stage
               </span>
             </header>
             <div className="kc-v3-mission-portal" ref={setMissionHost} />
-            <div className="kc-v3-mission-body" data-testid="v3-mission-body">
-              <div data-testid="ws-task-panel">{mission}</div>
-            </div>
+            {mission != null && (
+              <div className="kc-v3-mission-body" data-testid="v3-mission-body">
+                <div data-testid="ws-task-panel">{mission}</div>
+              </div>
+            )}
           </aside>
           <div className="kc-v3-editor-region" data-pane="code">{editor}</div>
           {stage && <div className="kc-v3-stage-column" data-pane="stage">{stage}</div>}

@@ -55,4 +55,12 @@ describe('lesson-contract validation', () => {
       'foldTaskExtras 必须是布尔值',
     )
   })
+
+  it('accepts taskPanelMode default/slot (OPS-058) and rejects anything else', () => {
+    expect(validateLessonContract({ ...DEMO_A.contract, taskPanelMode: 'default' })).toEqual([])
+    expect(validateLessonContract({ ...DEMO_A.contract, taskPanelMode: 'slot' })).toEqual([])
+    expect(validateLessonContract({ ...DEMO_A.contract, taskPanelMode: 'compact' })).toContain(
+      'taskPanelMode 必须是 default 或 slot',
+    )
+  })
 })

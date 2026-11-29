@@ -48,6 +48,9 @@ import {
 } from './event-v3-draft'
 import { eventActorName } from './event-v3-run-adapter'
 import { useEventSession, useEventSessionState } from './event-v3-session'
+import { buildEventCoach } from './event-v3-coach'
+import { StepCoachCard } from '../workspace/step-coach-card'
+import { compactTask } from '../workspace/step-coach'
 
 const BlocklyWorkspace = dynamic(
   () => import('@/features/lessons/blockly/blockly-workspace').then((m) => m.BlocklyWorkspace),
@@ -98,6 +101,7 @@ export function EventEditorSlot({ initial, onChange, editable, shell, onJudgment
 
   const stepIndex = Math.min(Math.max(draft.stepIndex, 0), lesson.steps.length - 1)
   const step = lesson.steps[stepIndex]
+  const coach = buildEventCoach(lesson, step, stepIndex)
   const stepId = step.id
   const editing = sessionState.editing
   const actor: EventActorId = editing && step.editable.includes(editing) ? editing : step.editable[0]
@@ -327,8 +331,9 @@ export function EventEditorSlot({ initial, onChange, editable, shell, onJudgment
               <span className="sr-only">第 {stepIndex + 1} 关：</span>
               {step.title}
             </h2>
-            <p data-testid="grid-instruction">{step.instruction}</p>
+            <p data-testid="grid-instruction">{coach.task ?? compactTask(step.instruction)}</p>
           </div>
+          <StepCoachCard key={step.id} coach={coach} testId="event-step-coach" />
           <button type="button" data-testid="grid-complete-step" disabled={playing || running} onClick={handleComplete}>
             {isLastStep ? '完成本课' : '完成这一关'}
           </button>
@@ -399,24 +404,7 @@ export function EventEditorSlot({ initial, onChange, editable, shell, onJudgment
       />
 
       <details className="kc-v3-editor-details">
-        <summary>本关目标、三级提示与积木清单</summary>
-        <div data-testid="grid-step-guide">
-          <div data-testid="grid-objectives">
-            <b>学习目标</b>
-            <ul>
-              {lesson.objectives.map((text) => (
-                <li key={text}>{text}</li>
-              ))}
-            </ul>
-          </div>
-          <ol data-testid="grid-hints">
-            {step.hints.map((text, index) => (
-              <li key={text} data-testid={`grid-hint-${index + 1}`}>
-                第 {index + 1} 层：{text}
-              </li>
-            ))}
-          </ol>
-        </div>
+        <summary>积木清单与保存</summary>
         <ol data-testid="grid-block-list" data-actor={actor}>
           {blocks.map((block, index) => (
             <li key={`${block.type}-${index}`} data-testid={`grid-block-${index}`} data-block={block.type}>

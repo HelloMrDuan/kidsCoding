@@ -2671,7 +2671,7 @@ export function LessonWorkspace({
           switches never remount the adapter. */}
       {blocklyV3 ? (
         <BlocklyStudioLayout
-          mission={taskContent}
+          mission={contract.taskPanelMode === 'slot' ? null : taskContent}
           editor={scriptPanel}
           stageVisible={hasStage && stageVisible}
           stage={hasStage && <div className="kc-v3-stage-region" data-testid="v3-stage-region" hidden={!stageVisible}>{stagePanel}</div>}

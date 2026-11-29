@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { foundationVoiceovers } from '@/content/curriculum/foundation-voiceovers'
 
 import { validateLessonContract } from '../workspace/lesson-contract'
+import { V3_CURRENT_STEP_NOTE, V3_GENERIC_HINTS } from '../workspace/step-coach'
 import {
-  buildLaunchActivities,
   buildLaunchContract,
   buildLaunchGoal5,
   buildLaunchHelp,
@@ -22,7 +22,8 @@ describe('OPS-056 launch-v3 contract', () => {
     expect(contract!.draftKey).toBe(`kidscoding-draft:${id}`)
     expect(contract!.engine).toBe('slot')
     expect(contract!.title).toBe(getLaunchV3Lesson(id)!.title)
-    expect(contract!.hints.every((hint) => hint.length > 0)).toBe(true)
+    expect(contract!.hints).toEqual([...V3_GENERIC_HINTS])
+    expect(contract!.taskPanelMode).toBe('slot')
   })
 
   it.each(LAUNCH_V3_LESSON_IDS)('%s: steps and voiceovers come from the curriculum data verbatim', (id) => {
@@ -35,7 +36,19 @@ describe('OPS-056 launch-v3 contract', () => {
     )
     const goal5 = buildLaunchGoal5(id)
     expect(goal5[0]).toBe(`今天学什么：${lesson.goal}`)
-    expect(goal5[4]).toContain(lesson.steps.map((step) => step.title).join('、'))
+    expect(goal5[4]).toBe(`当前要完成哪一步：${V3_CURRENT_STEP_NOTE}`)
+  })
+
+  it.each(LAUNCH_V3_LESSON_IDS)('%s: no later-step title or whole-lesson checklist leaks into the contract', (id) => {
+    const contract = buildLaunchContract(id)!
+    const lesson = getLaunchV3Lesson(id)!
+    const whole = [contract.brief, ...contract.goal5, ...contract.hints].join('\n')
+    for (const step of lesson.steps.slice(1)) expect(whole).not.toContain(step.title)
+    expect(whole).not.toMatch(/走完 \d+ 关/)
+    expect(whole).not.toMatch(/第 \d+ 关（/)
+    expect(contract.structuredHints).toBeUndefined()
+    expect(contract.methodSteps).toBeUndefined()
+    expect(contract.activities).toBeUndefined()
   })
 
   it('links each lesson to the previous launch lesson and its unit position', () => {
@@ -44,17 +57,19 @@ describe('OPS-056 launch-v3 contract', () => {
     expect(buildLaunchGoal5('lesson-10-second-friend')[3]).toContain('《动物朋友合作演出》单元的第 1 课（共 3 课）')
   })
 
-  it('activities only list step kinds that really exist; duo lessons keep the predict/mistake steps', () => {
-    for (const id of LAUNCH_V3_LESSON_IDS) {
-      const levels = buildLaunchActivities(id).map((activity) => activity.level)
-      expect(levels).toEqual([1, 2, 3])
-    }
-  })
-
   it('click lessons are L07-L09 only and their help says to click the character', () => {
     const click = LAUNCH_V3_LESSON_IDS.filter((id) => launchV3IsClickLesson(id))
     expect(click).toEqual(['lesson-07-garden-click', 'lesson-08-garden-dialogue', 'lesson-09-garden-story'])
     expect(buildLaunchHelp('lesson-07-garden-click').body[0]).toContain('被点击时')
+  })
+
+  it('help stays generic and never replays another step', () => {
+    for (const id of LAUNCH_V3_LESSON_IDS) {
+      const help = buildLaunchHelp(id)
+      expect(help.body).toHaveLength(3)
+      const text = help.body.join('\n')
+      for (const step of getLaunchV3Lesson(id)!.steps) expect(text).not.toContain(step.title)
+    }
   })
 
   it('an unregistered lesson has no contract (fail-closed)', () => {

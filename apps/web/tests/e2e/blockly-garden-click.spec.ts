@@ -167,7 +167,10 @@ test('TQ-008: lesson 9 第 4 关 accepts following the instruction literally (fl
   await seedLaunchV3Draft(page,'lesson-09-garden-story',3,{'step-4':[{type:'when_clicked'},{type:'say_line'},{type:'move_right'},{type:'repeat_twice'}]})
   await openLaunch(page,'lesson-09-garden-story')
   await expectStep(page,4)
-  await expect(page.getByTestId('launch-v3-step-header')).toContainText('一共飞两次')
+  // OPS-058: the error lab keeps its title and opens with a neutral observation,
+  // never the old instruction's “把说一句话挪到…” repair.
+  await expect(page.getByTestId('launch-v3-step-header')).toContainText('回应太早？找错再修好')
+  await expect(page.getByTestId('launch-v3-step-header')).not.toContainText('挪到')
   await solveMistakeStep(page,{expectCode:'say-too-early',answer:'before-fly',fix:['when_clicked','move_right','repeat_twice','say_line'],garden:true,predict:false,wrongWaitsForClick:true})
   await expectStageWalk(page,200)
   await expect(page.getByTestId('stage-character-main')).toContainText('蝴蝶收到你的点击啦！')
@@ -189,8 +192,12 @@ test('TQ-008/TQ-010: lesson 9 第 4 关 rejects replying before flying with a sp
   await expect(page.getByTestId('mistake-run-result')).toHaveAttribute('data-failure-code','say-too-early',{timeout:20_000})
   await expect(page.getByTestId('stage-run-error')).toHaveCount(0)
   await expect(page.getByTestId('mistake-observed')).toBeVisible()
-  // Old: lesson-hint count 0. V3: no hint is unlocked and the real draft counts no failure.
-  await expect(page.getByTestId('ws-hint-reveal-2')).toBeDisabled()
+  // OPS-058: no automatic hint and no old reveal buttons; the coaching card stays collapsed.
+  await showLessonPane(page,'task')
+  await expect(page.getByTestId('ws-hint-reveal-2')).toHaveCount(0)
+  await expect(page.getByTestId('lesson-hint')).toHaveCount(0)
+  await expect(page.getByTestId('launch-step-coach-show')).toBeVisible()
+  await expect(page.getByTestId('launch-step-coach-hint-1')).toHaveCount(0)
   await expect.poll(()=>draftFailures(page,lessonId),{timeout:10_000}).toBe(0)
   await clickLessonControl(page,'lesson-complete-step')
   await expect(page).toHaveURL(/\/studio\/blockly\/launch\/lesson-09-garden-story/)
@@ -265,8 +272,11 @@ test('TQ-010: lesson 7 第 4 关 — “开始时” makes the butterfly fly wit
   await expect(page.getByTestId('mistake-run-result')).toHaveAttribute('data-failure-code','needs-click-trigger',{timeout:20_000})
   await expect(page.getByTestId('stage-run-error')).toHaveCount(0)
   await expect(page.getByTestId('stage-walked-distance')).toContainText('小蝴蝶已飞 100 步')
-  // Old: lesson-hint count 0. V3: no hint is unlocked and the real draft counts no failure.
-  await expect(page.getByTestId('ws-hint-reveal-2')).toBeDisabled()
+  // OPS-058: no automatic hint; the current-step card is collapsed until asked.
+  await showLessonPane(page,'task')
+  await expect(page.getByTestId('ws-hint-reveal-2')).toHaveCount(0)
+  await expect(page.getByTestId('lesson-hint')).toHaveCount(0)
+  await expect(page.getByTestId('launch-step-coach-show')).toBeVisible()
   await expect.poll(()=>draftFailures(page,lessonId),{timeout:10_000}).toBe(0)
   await showLessonPane(page,'stage')
   await expect(page.getByTestId('mistake-question')).toContainText('你还没点蝴蝶，它怎么了？')

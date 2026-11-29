@@ -7,6 +7,8 @@ import type { ProgramBlock } from '@/features/lessons/blockly/observable-run'
 import { getSayLineChoices } from '@/features/lessons/blockly/step-judge-options'
 import { LessonDraftOwnerContext } from '@/features/lessons/lesson-draft-boundary'
 import { LESSON_DRAFT_OWNER_STORAGE_KEY } from '@/features/lessons/scoped-draft-key'
+import { compactTask } from '@/features/lessons/workspace/step-coach'
+import { buildLaunchCoach } from '@/features/lessons/launch-v3/launch-v3-coach'
 import type { EditorSlotProps } from '@/features/lessons/workspace/workspace-slots'
 
 const { push, surface } = vi.hoisted(() => ({
@@ -168,7 +170,9 @@ describe('OPS-056 LaunchEditorSlot (mocked Blockly surface)', () => {
     expect(root.style.overflowY).toBe('auto')
     expect(screen.getByTestId('launch-v3-step-progress')).toHaveTextContent(`第 1 / ${lesson.steps.length} 关`)
     expect(screen.getByTestId('launch-v3-step-title')).toHaveTextContent(lesson.steps[0].title)
-    expect(screen.getByTestId('launch-v3-instruction')).toHaveTextContent(lesson.steps[0].instruction)
+    expect(screen.getByTestId('launch-v3-instruction')).toHaveTextContent(
+      buildLaunchCoach(id, 0)?.task ?? compactTask(lesson.steps[0].instruction),
+    )
     expect(surface.props?.allowedBlocks).toEqual(lesson.steps[0].allowedBlocks)
     expect(surface.props?.sayLineChoices).toEqual(getSayLineChoices(id))
   })
@@ -719,11 +723,12 @@ describe('OPS-056 复审 HOLD P1：失败计数、分级提示、补救入口与
     const { rerenderWith } = renderSlot(SINGLE, draft)
     await screen.findByTestId('mock-blockly')
     expect(screen.queryByTestId('lesson-hint')).toBeNull()
+    expect(screen.getByTestId('launch-step-coach')).toBeInTheDocument()
     for (let attempt = 1; attempt <= 3; attempt += 1) {
       rerenderWith(fakeShell({ judgment: buildLaunchJudgment(result) }))
       await screen.findByTestId('mock-blockly')
-      expect(screen.getByTestId('lesson-hint')).toHaveAttribute('data-hint-tier', String(attempt))
-      expect(screen.getByTestId('lesson-hint').textContent).toContain('卡住时提示：')
+      expect(screen.queryByTestId('lesson-hint')).toBeNull()
+      if (attempt < 3) expect(screen.queryByTestId('lesson-remedial-link')).toBeNull()
       rerenderWith(fakeShell({ judgment: null }))
     }
     const link = screen.getByTestId('lesson-remedial-link')
@@ -732,23 +737,24 @@ describe('OPS-056 复审 HOLD P1：失败计数、分级提示、补救入口与
     expect(push).toHaveBeenCalledWith(`/learn/remedial/remedial-start-sequence?from=${SINGLE}&step=${step.id}`)
   })
 
-  it('no remedial link before tier 3', async () => {
+  it('no remedial link before tier 3 and no failure popup', async () => {
     const { result, draft } = failingSetup()
     const { rerenderWith } = renderSlot(SINGLE, draft)
     await screen.findByTestId('mock-blockly')
     rerenderWith(fakeShell({ judgment: buildLaunchJudgment(result) }))
     await screen.findByTestId('mock-blockly')
-    expect(screen.getByTestId('lesson-hint')).toHaveAttribute('data-hint-tier', '1')
+    expect(screen.queryByTestId('lesson-hint')).toBeNull()
     expect(screen.queryByTestId('lesson-remedial-link')).toBeNull()
+    expect(screen.getByTestId('launch-step-coach')).toBeInTheDocument()
   })
 
-  it('passing a step resets failures, clears the hint and shows the "刚完成的小结果" card', async () => {
+  it('passing a step resets failures and shows the "刚完成的小结果" card', async () => {
     const { result, draft, step, index } = failingSetup()
     const { onChange, rerenderWith } = renderSlot(SINGLE, draft)
     await screen.findByTestId('mock-blockly')
     rerenderWith(fakeShell({ judgment: buildLaunchJudgment(result) }))
     rerenderWith(fakeShell({ judgment: null }))
-    expect(screen.getByTestId('lesson-hint')).toBeInTheDocument()
+    expect(screen.queryByTestId('lesson-hint')).toBeNull()
     expect(screen.queryByTestId('lesson-feedback-card')).toBeNull()
 
     const good = withLine(SINGLE, b(...step.requiredBlockTypes))
@@ -765,7 +771,7 @@ describe('OPS-056 复审 HOLD P1：失败计数、分级提示、补救入口与
     expect(screen.getByTestId('lesson-feedback-preview').textContent?.length ?? 0).toBeGreaterThan(0)
   })
 
-  it('practice steps use their own hint copy at tiers 1–2', async () => {
+  it('practice steps keep their own hint as the third coaching tier', async () => {
     const lessonId = 'lesson-04-meadow-scene'
     const target = getLaunchV3Lesson(lessonId)!
     const index = target.steps.findIndex((s) => getPracticeStepFor(lessonId, s))
@@ -781,8 +787,12 @@ describe('OPS-056 复审 HOLD P1：失败计数、分级提示、补救入口与
     await screen.findByTestId('mock-blockly')
     rerenderWith(fakeShell({ judgment: buildLaunchJudgment(result) }))
     await screen.findByTestId('mock-blockly')
-    expect(screen.getByTestId('lesson-hint')).toHaveAttribute('data-hint-tier', '1')
-    expect(screen.getByTestId('lesson-hint')).toHaveTextContent(practice.hint)
+    expect(screen.queryByTestId('lesson-hint')).toBeNull()
+    fireEvent.click(screen.getByTestId('launch-step-coach-show'))
+    expect(screen.getByTestId('launch-step-coach-hint-1')).toBeInTheDocument()
+    fireEvent.click(screen.getByTestId('launch-step-coach-more'))
+    fireEvent.click(screen.getByTestId('launch-step-coach-more'))
+    expect(screen.getByTestId('launch-step-coach-hint-3')).toHaveTextContent(practice.hint)
   })
 })
 

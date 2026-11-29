@@ -130,14 +130,15 @@ for (const viewport of [{ name: 'desktop', width: 1440, height: 900 }, { name: '
     await positions(page, 200, 0)
     await page.getByTestId('lesson-playable-stage').screenshot({ path: testInfo.outputPath(`${viewport.name}-error.png`) })
     // TQ-015: the designed mistake above is the experiment. Two more real
-    // failed runs stay failures; V3 hints are revealed by the child, level by level.
+    // failed runs stay failures; OPS-058 keeps the tiers manual on the step card.
     await pressRun(page)
     await expectFailure(page, '小熊还没动')
     await pressRun(page)
     await expectFailure(page, '小熊还没动')
-    await clickLessonControl(page, 'ws-hint-reveal-1')
-    await clickLessonControl(page, 'ws-hint-reveal-2')
-    await expect(page.getByTestId('ws-task-content')).toContainText('每个角色有自己的位置')
+    await showLessonPane(page, 'task')
+    await clickLessonControl(page, 'launch-step-coach-show')
+    await clickLessonControl(page, 'launch-step-coach-more')
+    await expect(page.getByTestId('launch-step-coach-hint-2')).toContainText('移动积木只交给当前操作的朋友')
     await clickLessonControl(page, 'lesson-remove-last')
     await add(page, 'switch_character', 'move_right')
     await run(page, 100, 100)
@@ -196,15 +197,19 @@ test('TQ-015 (V3): duo lesson failed runs keep manual hint levels; the character
     await pressRun(page)
     await expectFailure(page, '还没切换角色')
   }
-  // The workspace's own hint cards stay manual: the child reveals them in order.
-  await clickLessonControl(page, 'ws-hint-reveal-1')
-  await clickLessonControl(page, 'ws-hint-reveal-2')
-  await clickLessonControl(page, 'ws-hint-reveal-3')
-  await expect(page.getByTestId('ws-task-content')).toContainText('删掉多余移动')
+  // OPS-058: the workspace's old auto hint card is gone; the current-step card
+  // keeps the same three tiers behind manual clicks, one tier per click.
+  await showLessonPane(page, 'task')
+  await expect(page.getByTestId('lesson-hint')).toHaveCount(0)
+  await expect(page.getByTestId('launch-step-coach')).toBeVisible()
+  await clickLessonControl(page, 'launch-step-coach-show')
+  await expect(page.getByTestId('launch-step-coach-hint-1')).toBeVisible()
+  await clickLessonControl(page, 'launch-step-coach-more')
+  await clickLessonControl(page, 'launch-step-coach-more')
+  await expect(page.getByTestId('launch-step-coach-hint-3')).toContainText('切换到另一位朋友')
   // 复审 HOLD P1 (restored): three real failures reach tier 3, and the in-lesson remedial link
   // opens the character-switch practice (same URL the old classroom pushed).
-  await showLessonPane(page, 'task')
-  await expect(page.getByTestId('lesson-hint')).toHaveAttribute('data-hint-tier', '3', { timeout: 12_000 })
+  await expect(page.getByTestId('lesson-hint')).toHaveCount(0)
   const remedialLink = page.getByTestId('lesson-remedial-link')
   await expect(remedialLink).toHaveAttribute('data-remedial-id', 'remedial-switch-character')
   await remedialLink.click()

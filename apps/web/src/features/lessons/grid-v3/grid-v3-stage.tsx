@@ -168,9 +168,6 @@ export function GridStageSlot({ sceneActions }: StageSlotProps) {
 
   const feedback = workFeedback ?? teachingFeedback
 
-  const hintLayer = draft.failures === 0 ? -1 : Math.min(draft.failures - 1, 2)
-  const hintCopy = hintLayer >= 0 ? `（第 ${hintLayer + 1} 层）${step.hints[hintLayer]}` : undefined
-
   function updateDraft(next: GridSlotData) {
     store.setState({ draft: next })
   }
@@ -215,10 +212,6 @@ export function GridStageSlot({ sceneActions }: StageSlotProps) {
       },
       editorRevision: store.getState().editorRevision + 1,
     })
-  }
-
-  function showMoreHint() {
-    updateDraft({ ...draft, failures: draft.failures + 1 })
   }
 
   function replayStep(index: number) {
@@ -382,19 +375,13 @@ export function GridStageSlot({ sceneActions }: StageSlotProps) {
             <span className="flex-1">{feedback.text}</span>
             {feedback.tone === 'error' || feedback.tone === 'success' ? (
               <ReadAloudButton
-                key={`${feedback.text}${hintCopy ?? ''}`}
+                key={feedback.text}
                 testId="grid-read-feedback"
-                text={hintCopy ? `${feedback.text} 提示：${hintCopy}` : feedback.text}
+                text={feedback.text}
               />
             ) : null}
           </div>
         </div>
-
-        {!workMode && hintCopy ? (
-          <p className="kc-hint" data-testid="lesson-hint">
-            {hintCopy}
-          </p>
-        ) : null}
 
         {!workMode ? (
           <div className="kc-run-actions flex-wrap">
@@ -409,16 +396,6 @@ export function GridStageSlot({ sceneActions }: StageSlotProps) {
               onClick={restoreStarter}
             >
               换回原来的错误程序
-            </button>
-          ) : null}
-          {draft.failures > 0 && hintLayer < 2 ? (
-            <button
-              type="button"
-              className="kc-action-surface kc-btn-outline"
-              data-testid="grid-more-hint"
-              onClick={showMoreHint}
-            >
-              再给点提示
             </button>
           ) : null}
           </div>

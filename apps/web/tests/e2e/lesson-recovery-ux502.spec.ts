@@ -93,11 +93,15 @@ test('remedial return restores the failed lesson step and program', async ({ pag
   await expect(page.getByTestId('launch-v3-step-progress')).toContainText(/第 2 \/ \d+ 关/)
 })
 
-test('OPS-056: V3 offers the tier-3 hint and remedial link after three failures (restored)', async ({ page }) => {
+test('OPS-056/OPS-058: V3 offers a manual tier-3 hint and a remedial link after three failures', async ({ page }) => {
   test.setTimeout(90_000)
   await failLesson5ThreeTimes(page)
   await showLessonPane(page, 'task')
-  await expect(page.getByTestId('lesson-hint')).toHaveAttribute('data-hint-tier', '3', { timeout: 12_000 })
+  await expect(page.getByTestId('lesson-hint')).toHaveCount(0)
+  await page.getByTestId('launch-step-coach-show').click()
+  await page.getByTestId('launch-step-coach-more').click()
+  await page.getByTestId('launch-step-coach-more').click()
+  await expect(page.getByTestId('launch-step-coach-hint-3')).toBeVisible()
   await expect(page.getByTestId('lesson-remedial-link')).toHaveAttribute('data-remedial-id', 'remedial-scene-switch')
   await page.getByTestId('lesson-remedial-link').click()
   await page.waitForURL('**/learn/remedial/**')

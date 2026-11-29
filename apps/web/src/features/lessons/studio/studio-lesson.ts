@@ -120,5 +120,6 @@ export function toLessonContract(lesson: StudioLesson): LessonContract {
   if (lesson.activities !== undefined) contract.activities = lesson.activities
   if (lesson.fileCapabilities !== undefined) contract.fileCapabilities = lesson.fileCapabilities
   if (lesson.hasStage !== undefined) contract.hasStage = lesson.hasStage
+  if (lesson.taskPanelMode !== undefined) contract.taskPanelMode = lesson.taskPanelMode
   return contract
 }

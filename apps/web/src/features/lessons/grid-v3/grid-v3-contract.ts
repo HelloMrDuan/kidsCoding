@@ -20,6 +20,7 @@
 import type { GridLesson, GridLessonStep } from '@/content/curriculum/g0-u1-grid-lessons'
 
 import { draftKeyFor, type LessonContract } from '../workspace/lesson-contract'
+import { V3_CURRENT_STEP_NOTE, V3_GENERIC_HINTS } from '../workspace/step-coach'
 import type { StudioLesson } from '../studio/studio-lesson'
 import { v3PreviousLessonLine } from '../v3-unit-context'
 import { gridLessonActorName, gridLessonGoalPhrase } from './grid-v3-actor'
@@ -58,81 +59,12 @@ export function buildGridGoal5(lesson: GridLesson): [string, string, string, str
     `要解决什么问题：${lesson.steps[0]?.predict ?? lesson.story}`,
     `学完能做什么：${lesson.objectives[0] ?? lesson.concept}`,
     relation,
-    gridStepText(lesson),
+    gridStepText(),
   ]
 }
 
-export function gridStepText(lesson: GridLesson): string {
-  return `走完 ${lesson.steps.length} 关：${lesson.steps.map((step) => step.title).join('、')}。`
-}
-
-export const GRID_HINT_TITLES = [
-  '一级提示：看到什么',
-  '二级提示：知识点与积木',
-  '三级提示：局部示范与调试线索',
-] as const
-
-/** 三级提示：取第一关的三层提示原文（课程数据本身按三层编写）。 */
-export function buildGridHints(
-  lesson: GridLesson,
-): { level: 1 | 2 | 3; title: string; text: string }[] {
-  const first = lesson.steps[0]
-  if (!first) return []
-  return first.hints.map((text, index) => ({
-    level: (index + 1) as 1 | 2 | 3,
-    title: GRID_HINT_TITLES[index],
-    text: `以第一关“${first.title}”为例：${text}`,
-  }))
-}
-
-/** 方法步骤：每关标题 + 指导原文。 */
-export function buildGridMethodSteps(lesson: GridLesson): string[] {
-  return lesson.steps.map(
-    (step) => `第 ${gridStepNumber(lesson, step.id)} 关（${gridStepKindLabel(step)}）${step.title}：${step.instruction}`,
-  )
-}
-
-/**
- * 活动分层（契约 1/2/3 级）：按课程数据里真实存在的关型分组，不虚构
- * 活动；某层没有对应关型时省略该条。
- */
-export function buildGridActivities(
-  lesson: GridLesson,
-): { level: 1 | 2 | 3; title: string; text: string }[] {
-  const list = (
-    kinds: GridLessonStep['kind'][],
-  ): GridLessonStep[] => lesson.steps.filter((step) => kinds.includes(step.kind))
-  const titles = (steps: GridLessonStep[]) => steps.map((step) => step.title).join('、')
-  const actor = gridLessonActorName(lesson)
-  const goal = gridLessonGoalPhrase(lesson)
-  const activities: { level: 1 | 2 | 3; title: string; text: string }[] = []
-  const guided = list(['guided'])
-  if (guided.length > 0) {
-    activities.push({
-      level: 1,
-      title: '探索预测：先猜再运行',
-      text: `${titles(guided)}：先猜${actor}会怎么走，再按“运行”看真实结果。`,
-    })
-  }
-  const practice = list(['practice-a', 'practice-b'])
-  if (practice.length > 0) {
-    activities.push({
-      level: 2,
-      title: '独立解决：自己搭建并验收',
-      text: goal === '走到目标格'
-        ? `${titles(practice)}：自己拼出路线，真实运行到目标格。`
-        : `${titles(practice)}：自己拼出程序，真实运行并${goal}。`,
-    })
-  }
-  const transfer = list(['error-lab', 'creative'])
-  if (transfer.length > 0) {
-    activities.push({
-      level: 3,
-      title: '找错与创造：修好程序、设计自己的路线',
-      text: `${titles(transfer)}：先看清错误再修好；创意关自己决定目标格，再写出能走到的程序。`,
-    })
-  }
-  return activities
+export function gridStepText(): string {
+  return V3_CURRENT_STEP_NOTE
 }
 
 export function buildGridScopeGap(lesson: GridLesson): string {
@@ -141,8 +73,6 @@ export function buildGridScopeGap(lesson: GridLesson): string {
 
 /** 课程契约（不含 studio 路由附加字段）。 */
 export function buildGridContract(lesson: GridLesson): LessonContract {
-  const hints = buildGridHints(lesson)
-  const methodSteps = buildGridMethodSteps(lesson)
   const goal5 = buildGridGoal5(lesson)
   const actor = gridLessonActorName(lesson)
   const goal = gridLessonGoalPhrase(lesson)
@@ -152,12 +82,8 @@ export function buildGridContract(lesson: GridLesson): LessonContract {
     title: lesson.title,
     goal5,
     brief: `目标：${lesson.objectives.join('；')}。`,
-    step: gridStepText(lesson),
-    hints: [
-      hints[0]?.text ?? lesson.steps[0]?.hints[0] ?? '',
-      hints[1]?.text ?? lesson.steps[0]?.hints[1] ?? '',
-      hints[2]?.text ?? lesson.steps[0]?.hints[2] ?? '',
-    ] as [string, string, string],
+    step: gridStepText(),
+    hints: [...V3_GENERIC_HINTS],
     engine: 'slot',
     judging: {
       stageRule: `运行后${actor}真的按积木${goal}${creativeNote}。`,
@@ -166,10 +92,8 @@ export function buildGridContract(lesson: GridLesson): LessonContract {
       scopeLabel: '教学定向',
     },
     draftKey: draftKeyFor(lesson.id),
-    structuredHints: hints,
-    methodSteps,
     scopeGap: buildGridScopeGap(lesson),
-    activities: buildGridActivities(lesson),
+    taskPanelMode: 'slot',
     fileCapabilities: {
       canNew: true,
       canSave: true,
@@ -180,7 +104,7 @@ export function buildGridContract(lesson: GridLesson): LessonContract {
   }
 }
 
-/** 玩法帮助（StudioShell 抽屉）：真实玩法 + 每关标题与指导。 */
+/** 玩法帮助（StudioShell 抽屉）：只给通用玩法，不罗列其他关的步骤。 */
 export function buildGridHelp(lesson: GridLesson): { title: string; body: string[] } {
   const actor = gridLessonActorName(lesson)
   const goal = gridLessonGoalPhrase(lesson)
@@ -189,7 +113,7 @@ export function buildGridHelp(lesson: GridLesson): { title: string; body: string
     body: [
       `玩法：把积木从左边的工具箱拖到画布上，接在“开始时”下面，再按“运行”。${actor}会按积木一步一步走；${goal}才算这一关通过。`,
       '改积木：选中积木后可以删除，也可以拖回工具箱；想从头来，按壳里的“恢复初始”。',
-      ...buildGridMethodSteps(lesson),
+      '提示：先读当前关卡片；卡住了再点“卡住了？看提示”，一次只看一层。',
     ],
   }
 }

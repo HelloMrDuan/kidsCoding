@@ -453,9 +453,13 @@ export async function solveMistakeStep(
   await expect(page.getByTestId('stage-run-error')).toHaveCount(0)
   await expect(page.getByTestId('mistake-observed')).toBeVisible()
   // The designed mistake is the experiment, not a failed attempt: no hint tier is raised.
-  // The old classroom has an auto-escalating `lesson-hint`; the V3 studio has no automatic
-  // hint at all, so the equivalent promise is that tier 2 stays locked until the child asks.
-  if (isForestV3(page) || isLaunchV3(page)) {
+  // OPS-058 removed the launch studio's old auto hint and its reveal buttons; the
+  // current-step card starts collapsed and has no revealed tier until the child asks.
+  if (isLaunchV3(page)) {
+    await expect(page.getByTestId('lesson-hint')).toHaveCount(0)
+    await expect(page.getByTestId('ws-hint-reveal-2')).toHaveCount(0)
+    await expect(page.getByTestId('launch-step-coach-hint-1')).toHaveCount(0)
+  } else if (isForestV3(page)) {
     await expect(page.getByTestId('ws-hint-reveal-2')).toBeDisabled()
   } else {
     await expect(page.getByTestId('lesson-hint')).toHaveCount(0)

@@ -14,17 +14,10 @@
 import { foundationUnits } from '@/content/curriculum/foundation-units'
 import { foundationVoiceovers } from '@/content/curriculum/foundation-voiceovers'
 import { launchLessons } from '@/content/curriculum/launch-lessons'
-import { getMistakeStep } from '@/content/curriculum/mistake-steps'
-import { practiceSteps } from '@/content/curriculum/practice-steps'
 
 import { draftKeyFor, type LessonContract } from '../workspace/lesson-contract'
+import { V3_CURRENT_STEP_NOTE, V3_GENERIC_HINTS } from '../workspace/step-coach'
 import { getLaunchV3Lesson, getLaunchV3Template, launchV3DuoMode } from './launch-v3-lessons'
-
-export const LAUNCH_HINT_TITLES = [
-  '一级提示：方向',
-  '二级提示：知识点与积木',
-  '三级提示：局部示范与调试线索',
-] as const
 
 type LaunchLesson = NonNullable<ReturnType<typeof getLaunchV3Lesson>>
 
@@ -63,8 +56,8 @@ export function launchV3IsClickLesson(lessonId: string): boolean {
   )
 }
 
-function stepText(lesson: LaunchLesson): string {
-  return `走完 ${lesson.steps.length} 关：${lesson.steps.map((step) => step.title).join('、')}。`
+function stepText(): string {
+  return V3_CURRENT_STEP_NOTE
 }
 
 /** “和上节课的联系”：上一节启蒙课按 sortOrder 取，单元序号按 foundation-units 取。 */
@@ -94,72 +87,8 @@ export function buildLaunchGoal5(lessonId: string): [string, string, string, str
     `要解决什么问题：${first ? `第 1 关“${first.title}”——${first.instruction}` : lesson.goal}`,
     `学完能做什么：${unit?.summary ?? lesson.goal}`,
     relationLine(lesson),
-    `当前要完成哪一步：${stepText(lesson)}`,
+    `当前要完成哪一步：${stepText()}`,
   ]
-}
-
-/** 三级提示：hintLayers 三级 copy 原文；标题与 forest-hello 同一分工。 */
-export function buildLaunchHints(lessonId: string): { level: 1 | 2 | 3; title: string; text: string }[] {
-  return (getLaunchV3Lesson(lessonId)?.hintLayers ?? []).slice(0, 3).map((layer, index) => ({
-    level: (index + 1) as 1 | 2 | 3,
-    title: LAUNCH_HINT_TITLES[index],
-    text: layer.copy,
-  }))
-}
-
-/** 方法步骤：每关标题 + 指导原文。 */
-export function buildLaunchMethodSteps(lessonId: string): string[] {
-  return launchV3Steps(lessonId).map(
-    (step, index) => `第 ${index + 1} 关 ${step.title}：${step.instruction}`,
-  )
-}
-
-/** 活动分层：只按课程数据里真实存在的关型分组（预测练习 / 主线搭建 / 错误实验），缺则省略。 */
-export function buildLaunchActivities(lessonId: string): { level: 1 | 2 | 3; title: string; text: string }[] {
-  const lesson = getLaunchV3Lesson(lessonId)
-  if (!lesson) return []
-  const duo = launchV3DuoMode(lessonId)
-  const practiceIds = new Set(
-    practiceSteps.filter((item) => item.lessonId === lessonId).map((item) => item.stepId),
-  )
-  const mistakeIds = new Set(
-    lesson.steps.filter((step) => getMistakeStep(lessonId, step.id)).map((step) => step.id),
-  )
-  // 双角色课的错误实验在第 4 关、预测在第 1 关（与旧课堂 DuoStage 一致）。
-  if (duo) {
-    lesson.steps.forEach((step, index) => {
-      if (index === 0) practiceIds.add(step.id)
-      if (index === 3) mistakeIds.add(step.id)
-    })
-  }
-  const titlesOf = (ids: Set<string>) =>
-    lesson.steps.filter((step) => ids.has(step.id)).map((step) => step.title).join('、')
-  const main = new Set(
-    lesson.steps.filter((step) => !practiceIds.has(step.id) && !mistakeIds.has(step.id)).map((step) => step.id),
-  )
-  const activities: { level: 1 | 2 | 3; title: string; text: string }[] = []
-  if (practiceIds.size > 0) {
-    activities.push({
-      level: 1,
-      title: '探索预测：先猜再运行',
-      text: `${titlesOf(practiceIds)}：先猜一猜会发生什么，再运行看真实结果。`,
-    })
-  }
-  if (main.size > 0) {
-    activities.push({
-      level: 2,
-      title: '独立解决：自己搭建并验收',
-      text: `${titlesOf(main)}：自己拼好本关积木并运行验证。`,
-    })
-  }
-  if (mistakeIds.size > 0) {
-    activities.push({
-      level: 3,
-      title: '迁移创作：找错再修好',
-      text: `${titlesOf(mistakeIds)}：先原样运行看到错误，再把程序修好。`,
-    })
-  }
-  return activities
 }
 
 export function buildLaunchScopeGap(lessonId: string): string {
@@ -169,7 +98,8 @@ export function buildLaunchScopeGap(lessonId: string): string {
 }
 
 function judgingFor(lessonId: string): LessonContract['judging'] {
-  const hints = buildLaunchHints(lessonId)
+  const lesson = getLaunchV3Lesson(lessonId)
+  const unit = foundationUnits.find((item) => item.lessonIds.includes(lessonId))
   const duo = launchV3DuoMode(lessonId)
   const click = launchV3IsClickLesson(lessonId)
   const stageRule = duo
@@ -180,7 +110,7 @@ function judgingFor(lessonId: string): LessonContract['judging'] {
   return {
     stageRule,
     taskRule: '在当前关拼出本关要求的积木并运行成功；错误实验关须先原样运行看到错误，再修好。',
-    knowledgeRule: `本课知识点：${hints[1]?.text ?? getLaunchV3Lesson(lessonId)?.goal ?? ''}`,
+    knowledgeRule: `本课知识点：${unit?.summary ?? lesson?.goal ?? ''}`,
     scopeLabel: '教学定向',
   }
 }
@@ -189,23 +119,18 @@ function judgingFor(lessonId: string): LessonContract['judging'] {
 export function buildLaunchContract(lessonId: string): LessonContract | null {
   const lesson = getLaunchV3Lesson(lessonId)
   if (!lesson) return null
-  const hints = buildLaunchHints(lessonId)
   return {
     lessonId: lesson.id,
     title: lesson.title,
     goal5: buildLaunchGoal5(lessonId),
     brief: `目标：${lesson.goal}`,
-    step: stepText(lesson),
-    hints: [0, 1, 2].map((index) =>
-      hints[index] ? `${hints[index].title}：${hints[index].text}` : '',
-    ) as [string, string, string],
+    step: stepText(),
+    hints: [...V3_GENERIC_HINTS],
     engine: 'slot',
     judging: judgingFor(lessonId),
     draftKey: draftKeyFor(lesson.id),
-    structuredHints: hints,
-    methodSteps: buildLaunchMethodSteps(lessonId),
     scopeGap: buildLaunchScopeGap(lessonId),
-    activities: buildLaunchActivities(lessonId),
+    taskPanelMode: 'slot',
     fileCapabilities: {
       canNew: true,
       canSave: true,
@@ -216,7 +141,7 @@ export function buildLaunchContract(lessonId: string): LessonContract | null {
   }
 }
 
-/** 玩法帮助（StudioShell 抽屉）：真实玩法 + 每关标题与指导。 */
+/** 玩法帮助（StudioShell 抽屉）：只给通用玩法，不罗列其他关的步骤。 */
 export function buildLaunchHelp(lessonId: string): { title: string; body: string[] } {
   const lesson = getLaunchV3Lesson(lessonId)
   const click = launchV3IsClickLesson(lessonId)
@@ -229,6 +154,10 @@ export function buildLaunchHelp(lessonId: string): { title: string; body: string
       : '玩法：把积木从左边的工具箱拖到画布上，接在“开始时”下面，再按运行。'
   return {
     title: `${lesson?.title ?? lessonId}${template ? ` · ${template.name}` : ''} · 玩法帮助`,
-    body: [play, ...buildLaunchMethodSteps(lessonId)],
+    body: [
+      play,
+      '改积木：选中积木后可以删除，也可以拖回工具箱；想从头来，按壳里的“恢复初始”。',
+      '提示：先读当前关卡片；卡住了再点“卡住了？看提示”，一次只看一层。',
+    ],
   }
 }

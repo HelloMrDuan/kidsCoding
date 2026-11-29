@@ -80,6 +80,13 @@ export type LessonContract = {
    * shared lessons keep their current task panel.
    */
   foldTaskExtras?: boolean
+  /**
+   * V3 slot lessons: the engine slot owns the permanent mission card, so the
+   * shell must not render its generic brief / whole-lesson step list / hints
+   * underneath it. 'slot' hides that generic body; the drawer and the slot's
+   * own current-step card remain. Default 'default' keeps shared lessons as-is.
+   */
+  taskPanelMode?: 'default' | 'slot'
   fileCapabilities?: FileCapabilities
   hasStage?: boolean
 }
@@ -214,6 +221,9 @@ export function validateLessonContract(contract: unknown): string[] {
   }
   if (c.foldTaskExtras !== undefined && typeof c.foldTaskExtras !== 'boolean') {
     errors.push('foldTaskExtras 必须是布尔值')
+  }
+  if (c.taskPanelMode !== undefined && c.taskPanelMode !== 'default' && c.taskPanelMode !== 'slot') {
+    errors.push('taskPanelMode 必须是 default 或 slot')
   }
   return errors
 }

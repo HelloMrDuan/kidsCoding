@@ -151,9 +151,6 @@ export function EventStageSlot({ sceneActions }: StageSlotProps) {
     return { tone: 'error', text: `${guessNote}${diagnosis}${who}` }
   }, [needsPick, stopped, check, play, step, passedHere, checkPlan, done, guess, observedHere, lesson])
 
-  const hintLayer = draft.failures === 0 ? -1 : Math.min(draft.failures - 1, 2)
-  const hintCopy = hintLayer >= 0 ? `（第 ${hintLayer + 1} 层）${step.hints[hintLayer]}` : undefined
-
   function updateDraft(next: EventSlotData) {
     store.setState({ draft: next })
   }
@@ -207,10 +204,6 @@ export function EventStageSlot({ sceneActions }: StageSlotProps) {
       },
       editorRevision: store.getState().editorRevision + 1,
     })
-  }
-
-  function showMoreHint() {
-    updateDraft({ ...draft, failures: draft.failures + 1 })
   }
 
   function replayStep(index: number) {
@@ -354,19 +347,13 @@ export function EventStageSlot({ sceneActions }: StageSlotProps) {
             <span className="flex-1">{feedback.text}</span>
             {feedback.tone === 'error' || feedback.tone === 'success' ? (
               <ReadAloudButton
-                key={`${feedback.text}${hintCopy ?? ''}`}
+                key={feedback.text}
                 testId="grid-read-feedback"
-                text={hintCopy ? `${feedback.text} 提示：${hintCopy}` : feedback.text}
+                text={feedback.text}
               />
             ) : null}
           </div>
         </div>
-
-        {hintCopy ? (
-          <p className="kc-hint" data-testid="lesson-hint">
-            {hintCopy}
-          </p>
-        ) : null}
 
         <div className="kc-run-actions flex-wrap">
           <button
@@ -387,16 +374,6 @@ export function EventStageSlot({ sceneActions }: StageSlotProps) {
               onClick={restoreStarter}
             >
               换回原来的错误程序
-            </button>
-          ) : null}
-          {draft.failures > 0 && hintLayer < 2 ? (
-            <button
-              type="button"
-              className="kc-action-surface kc-btn-outline"
-              data-testid="grid-more-hint"
-              onClick={showMoreHint}
-            >
-              再给点提示
             </button>
           ) : null}
         </div>
