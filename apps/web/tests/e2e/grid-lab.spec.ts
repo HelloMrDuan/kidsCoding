@@ -1728,6 +1728,14 @@ test('G0-U2-L06 unit project at the meet-and-greet: everyone on start, open and 
 
 test('EDU-105: instructions and diagnoses are read aloud in Chinese and point at the failing block', async ({ page }) => {
   test.setTimeout(60_000)
+  // OPS-059 plays static coach audio first. This legacy test verifies the
+  // browser-speech fallback, so block the MP3s and assert the fallback really
+  // happened instead of weakening or deleting the original speech assertions.
+  const blockedAudio: string[] = []
+  await page.route('**/audio/coach/v1/**', (route) => {
+    blockedAudio.push(route.request().url())
+    return route.abort()
+  })
   await page.addInitScript(() => {
     const spoken: string[] = []
     ;(window as unknown as { __spoken: string[] }).__spoken = spoken
@@ -1753,7 +1761,14 @@ test('EDU-105: instructions and diagnoses are read aloud in Chinese and point at
   await expect(page.getByTestId('grid-step-progress')).toContainText('第 2 /')
   // The import is genuinely read-only: the old classroom's key survives untouched.
   expect(await page.evaluate(() => localStorage.getItem('kids-grid-lesson-v1:G0-U1-L05'))).toBe(oldDraft)
-  await stageClick(page, 'grid-read-instruction')
+  // OPS-059's stage question button now reads the current coaching question.
+  // The task itself is read by the task-card button, so assert that copy here;
+  // the speech fallback remains forced by the blocked MP3 requests above.
+  await page.getByTestId('grid-read-task').click()
+  // The audio element starts loading on the next task, so wait for the route
+  // to see the request rather than sampling the array immediately.
+  await expect.poll(() => blockedAudio.length, { timeout: 5000 }).toBeGreaterThan(0)
+  await page.waitForTimeout(1000)
   await add(page, 'when_start')
   await add(page, 'move_right_cell')
   await add(page, 'move_up')
@@ -1761,8 +1776,17 @@ test('EDU-105: instructions and diagnoses are read aloud in Chinese and point at
   await add(page, 'pick_key')
   await runAndExpect(page, 'error', '问题出在第 4 块')
   await stageClick(page, 'grid-read-feedback')
-  const spoken = await page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken)
-  expect(spoken[0]).toMatch(/^zh-CN\|第 2 关，钥匙不在路上/)
+  // The static request is issued asynchronously; block it, then wait for the
+  // SpeechSynthesis fallback to actually speak the diagnosis.
+  await expect.poll(() => blockedAudio.length, { timeout: 5000 }).toBeGreaterThanOrEqual(2)
+  const spoken = await (async () => {
+    await expect.poll(
+      () => page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken.length),
+      { timeout: 5000 },
+    ).toBeGreaterThanOrEqual(2)
+    return page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken)
+  })()
+  expect(spoken[0]).toMatch(/^zh-CN\|这次钥匙在上面一排/)
   expect(spoken[1]).toMatch(/^zh-CN\|.*问题出在第 4 块/)
 })
 

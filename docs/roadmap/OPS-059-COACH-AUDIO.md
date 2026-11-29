@@ -131,3 +131,50 @@ Grid/Event/Launch 的真实课程列表，`buildAudioSourcePlan()` 会自动纳�
 3. 切换关卡、返回课程列表，确认上一条音频立即停止。
 4. 断网或临时移走一个 MP3，确认回退浏览器朗读；再关掉浏览器语音，确认课程仍可学习。
 5. 播放森林节奏课鼓点，确认教学音频不会打断或改变鼓点机制。
+
+## 10. 定向整改（2026-11-29）
+
+### Blockly 图标与内置音效
+
+真实 Chrome 复现：`/studio/blockly/launch/lesson-03-forest-story` 的原生缩放/复位/垃圾桶图标
+显示为绿色模糊块，`click.mp3`、`disconnect.mp3`、`delete.mp3` 请求失败。根因不是 OPS-059
+代码，而是本地服务曾直接用 `next build --webpack` 重建 `.next`，绕过了 `package.json` 的
+`prebuild`，导致被 `.gitignore` 忽略的生成目录 `apps/web/public/blockly-media/` 不存在。
+Blockly 的 `media: BLOCKLY_MEDIA_PATH`（`/blockly-media/`）因此 404。
+
+- CI 使用 `npm run build`，会自动执行 `prebuild`（`copy-blockly-media.mjs`，16 个文件）。
+- `deploy/Dockerfile.web` 同样执行 `npm run build` 并把 `/app/public` 带入运行镜像。
+- 修复方式：先执行仓内 `npm run prebuild` 生成 `public/blockly-media/`，再用
+  `npm run build` 重建并重启 3100；不隐藏图标、不关闭音效、不删除资源、不屏蔽控制台。
+- 修复后真实 Chrome（1440×900 / 768×1024 / 375×812）：`sprites.png` 200 image/png；
+  `click.mp3`、`disconnect.mp3`、`delete.mp3` 200 audio/mpeg；三个音频均
+  `decodeAudioData` 成功，AudioContext 为 running；拖积木进垃圾桶后主工作区积木数
+  2 → 1，删除时 `click` 与 `delete` 缓冲真实 `start`。桌面/平板原生缩放 0.9 → 1.08 →
+  0.9（复位）；手机按 V2 冻结规则隐藏原生缩放，使用既有 `kc-v3-touch-zoom`，
+  同样 0.9 → 1.08 → 0.9。证据见 `docs/roadmap/OPS-059-evidence/blockly-after-*`。
+- 浏览器扩展来源排查：源码、`.next/static`、Blockly 包内均无 `v2_upload`；干净
+  Playwright Chrome 无该请求或失败。用户 DevTools 中的 `v2_upload`、`kv` 不属于本产品，
+  判定为浏览器扩展请求；未在产品侧做任何屏蔽。
+
+### EDU-105 旧测试适配
+
+`tests/e2e/grid-lab.spec.ts` 的 EDU-105 原先只断言 `SpeechSynthesis`。OPS-059 改为静态
+优先后，该用例改为拦截 `**/audio/coach/v1/**` 强制走浏览器朗读，并保留原中文任务与
+诊断内容断言：`这次钥匙在上面一排…`、`问题出在第 4 块…`。同时轮询等待任务与反馈两条
+MP3 请求都被拦截、两条朗读真正入队，证明回退路径确实发生，而不是放宽断言。OPS-059
+专用静态播放测试不变。
+
+### CI 集成缺口
+
+`.github/workflows/` 目前没有 OPS-059 专用 Job：11 条 `tests/e2e/ops-059-coach-audio.spec.ts`
+与 742 个 MP3/manifest 完整性审计未进入正式 CI。建议主 Muse 在 SYS-108 框架内另立任务，
+按真实套件耗时增加显式文件清单分片，不修改现有 workflow 规则。
+
+本地命令（Node 20）：
+
+```powershell
+npm run prebuild
+npm run build
+npx playwright test tests/e2e/ops-059-coach-audio.spec.ts --project=desktop
+npx playwright test tests/e2e/grid-lab.spec.ts --project=desktop --workers=2 --grep "OPS-052|OPS-053|OPS-054|EDU-105"
+```
