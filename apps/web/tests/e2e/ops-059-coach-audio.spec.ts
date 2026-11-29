@@ -117,6 +117,22 @@ for (const viewport of VIEWPORTS) {
       await hint.click()
       await expect(hint).toHaveAttribute('data-speaking', 'false')
 
+      // OPS-059 UX consolidation: status/notice copy is text-only. Every
+      // remaining read-aloud button belongs to a teaching entry, and the same
+      // question is not offered twice in the task and stage areas.
+      const statusButtons = page.getByRole('button', { name: /听(提醒|通知|保存|状态|切换)/ })
+      await expect(statusButtons).toHaveCount(0)
+      await expect(page.locator('.kc-read-aloud').first()).toBeVisible()
+      if (item.name === 'launch') {
+        await page.getByTestId('launch-v3-complete-step').click()
+        await expect(page.getByTestId('launch-v3-notice')).toBeVisible()
+        await expect(page.getByTestId('launch-read-notice')).toHaveCount(0)
+        await expect(statusButtons).toHaveCount(0)
+      } else {
+        await expect(page.getByTestId('grid-read-instruction')).toHaveCount(0)
+        await expect(page.getByTestId(`${item.coach}-read-question`)).toBeVisible()
+      }
+
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
       expect(overflow).toBeLessThanOrEqual(1)
       await page.screenshot({ path: path.join(EVIDENCE_DIR, `${item.name}-${viewport.name}-audio.png`) })
@@ -159,4 +175,34 @@ test('OPS-059 switching steps stops the clip and resets the button', async ({ pa
   await task.click()
   await expect(task).toHaveAttribute('data-audio-source', 'static')
   await expect(task).toHaveAttribute('data-speaking', 'true')
+})
+
+test('OPS-059 lesson-03 progression notice is text-only', async ({ page }) => {
+  test.setTimeout(120_000)
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/studio/blockly/launch/lesson-03-forest-story')
+  await expect(page.getByTestId('launch-v3-slot')).toBeAttached({ timeout: 30_000 })
+
+  await showLessonPane(page, 'code')
+  const tools = page.getByTestId('golden-block-tools')
+  if (await tools.count()) {
+    const details = tools.locator('xpath=..')
+    if (!(await details.evaluate((el) => (el as HTMLDetailsElement).open))) await tools.click()
+  }
+  for (const type of ['when_start', 'move_right', 'move_right']) {
+    await page.getByTestId(`lesson-add-${type}`).click()
+  }
+
+  await showLessonPane(page, 'stage')
+  await page.getByTestId('ws-run-toggle').click()
+  await expect(page.getByTestId('lesson-playable-stage')).toContainText('运行成功', { timeout: 20_000 })
+
+  await showLessonPane(page, 'task')
+  await page.getByTestId('launch-v3-complete-step').click()
+  await expect(page.getByTestId('launch-v3-notice')).toContainText('第 1 关已完成', { timeout: 10_000 })
+  // The reported “听提醒” button must be gone while the notice text stays.
+  await expect(page.getByTestId('launch-read-notice')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /听提醒/ })).toHaveCount(0)
+  await page.getByTestId('launch-v3-notice').scrollIntoViewIfNeeded()
+  await page.getByTestId('launch-v3-notice').screenshot({ path: path.join(EVIDENCE_DIR, 'launch-notice-no-read-button.png') })
 })

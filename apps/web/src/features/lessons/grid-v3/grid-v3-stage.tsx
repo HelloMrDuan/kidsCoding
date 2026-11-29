@@ -30,7 +30,6 @@ import { runGridProgram, type GridFailure, type GridRun } from '../grid/grid-eng
 import { failingBlockNote, MISTAKE_LABELS, stepLevel } from '../grid/grid-lab'
 import { GridStage, useGridPlayback, type GridStageState } from '../grid/grid-stage'
 import { gridStarterProgram, type GridSlotData } from './grid-v3-draft'
-import { buildGridCoach } from './grid-v3-coach'
 import { useGridSession, useGridSessionState } from './grid-v3-session'
 import { gridActorName, gridStageLabel } from './grid-v3-actor'
 
@@ -66,7 +65,6 @@ export function GridStageSlot({ sceneActions }: StageSlotProps) {
   const observation = runAdapter.getExecutionSnapshot()
   const step = lesson.steps[activeStepIndex]
   const stepId = step.id
-  const coach = useMemo(() => buildGridCoach(lesson, step, activeStepIndex), [lesson, step, activeStepIndex])
   const blocks: ProgramBlock[] = draft.programs[stepId] ?? gridStarterProgram(step)
   const passedHere = draft.passed.includes(stepId)
   const observedHere = !step.errorLab || !!draft.observed?.includes(stepId)
@@ -291,13 +289,8 @@ export function GridStageSlot({ sceneActions }: StageSlotProps) {
           data-testid="grid-predict"
         >
           <span className="flex-1">🤔 {step.predict}</span>
-          <ReadAloudButton
-            key={step.id}
-            testId="grid-read-instruction"
-            text={coach.question ?? step.predict}
-            speaker="xiaoyi"
-            audioKey={`${lesson.id}/${step.id}/${coach.kind === 'create' ? 'creative-question' : 'question'}`}
-          />
+          {/* OPS-059 UX 收口：同一个问题已在任务区 StepCoachCard 提供朗读，
+              舞台这里只保留文字，避免同一内容两处重复朗读。 */}
           {step.predictChoices ? (
             <div className="grid w-full gap-2 sm:grid-cols-2" data-testid="grid-predict-choices">
               {step.predictChoices.map((choice, choiceIndex) => (

@@ -47,7 +47,6 @@ import {
 import { EventStage, useEventPlayback } from '../event/event-stage'
 import { EventDrumKit } from './event-v3-audio'
 import { eventStarterPrograms, isStarterProgram, type EventSlotData } from './event-v3-draft'
-import { buildEventCoach } from './event-v3-coach'
 import {
   describeEventInteractions,
   eventActorName,
@@ -86,7 +85,6 @@ export function EventStageSlot({ sceneActions }: StageSlotProps) {
   const activeStepIndex = Math.min(Math.max(draft.stepIndex, 0), lesson.steps.length - 1)
   const step = lesson.steps[activeStepIndex]
   const stepId = step.id
-  const coach = useMemo(() => buildEventCoach(lesson, step, activeStepIndex), [lesson, step, activeStepIndex])
   const target = draft.creative?.[stepId]?.target
   const needsPick = !!step.creative && !target
   const passedHere = draft.passed.includes(stepId)
@@ -279,13 +277,8 @@ export function EventStageSlot({ sceneActions }: StageSlotProps) {
         data-testid="grid-predict"
       >
         <span className="flex-1">🤔 {step.predict}</span>
-        <ReadAloudButton
-          key={step.id}
-          testId="grid-read-instruction"
-          text={coach.question ?? step.predict}
-          speaker="xiaoyi"
-          audioKey={`${lesson.id}/${step.id}/${coach.kind === 'create' ? 'creative-question' : 'question'}`}
-        />
+        {/* OPS-059 UX 收口：同一个问题已在任务区 StepCoachCard 提供朗读，
+            舞台这里只保留文字，避免同一内容两处重复朗读。 */}
         {step.predictChoices ? (
           <div className="grid w-full gap-2 sm:grid-cols-2" data-testid="grid-predict-choices">
             {step.predictChoices.map((choice, choiceIndex) => (

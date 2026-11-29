@@ -810,17 +810,7 @@ export function LaunchEditorSlot({ initial, onChange, editable, shell, onJudgmen
       ) : null}
 
       {notice ? (
-        <div className="flex flex-wrap items-start gap-2">
-          <p className="kc-v3-alert flex-1" data-testid="launch-v3-notice" role="status">{notice}</p>
-          <ReadAloudButton
-            key={notice}
-            text={notice}
-            testId="launch-read-notice"
-            label="听提醒"
-            speaker="xiaoxiao"
-            className="kc-read-aloud-sm"
-          />
-        </div>
+        <p className="kc-v3-alert" data-testid="launch-v3-notice" role="status">{notice}</p>
       ) : null}
     </div>
   )

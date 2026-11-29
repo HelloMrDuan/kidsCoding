@@ -178,3 +178,56 @@ npm run build
 npx playwright test tests/e2e/ops-059-coach-audio.spec.ts --project=desktop
 npx playwright test tests/e2e/grid-lab.spec.ts --project=desktop --workers=2 --grep "OPS-052|OPS-053|OPS-054|EDU-105"
 ```
+
+## 11. 语音入口全局收口（2026-11-29）
+
+用户反馈《森林里的第一次见面》底部“第 1 关已完成，开始下一关吧！”旁的“听提醒”
+仍用浏览器/非验收音色。根因不是课程单独配音，而是 `launch-v3-slot.tsx` 给所有
+`notice` 状态文案（关卡完成、保存、导入、完成失败等）都渲染了 `ReadAloudButton`；
+这些文案没有静态教学片段，点击后只能走 `SpeechSynthesis`，与晓晓/晓伊音色不一致。
+
+### 统一规则
+
+保留自然配音（晓晓/晓伊静态 MP3）的教学入口：
+
+- 课程开场、当前关任务；
+- 思考问题（`StepCoachCard`）；
+- 三级提示（仅在对应层展开后）；
+- 教学诊断（运行错误/成功反馈）；
+- 创意引导（创意提示）；
+- 通关鼓励（整课完成卡片）。
+
+取消朗读、只保留文字的非教学入口：
+
+- 关卡完成/切换通知、保存通知、导入提示、完成失败等 `notice` 状态；
+- 舞台区重复展示的同一思考问题。
+
+Grid/Event/Launch 仍全部通过共享 `ReadAloudButton` + `readAloud.tsx` 单例播放器；
+本次只删除非教学调用和重复调用，没有逐课打补丁，也没有新增平行朗读实现。
+`SpeechSynthesis` 只保留在共享播放器内部，作为静态 MP3 加载/解码/播放异常时的降级，
+不再是任何状态提醒的默认声音。
+
+### 具体改动
+
+- `launch-v3-slot.tsx`：`launch-v3-notice` 改为纯文本 `role="status"`，移除
+  `launch-read-notice`（“听提醒”）；任务、StepCoachCard、整课完成入口不变。
+- `grid-v3-stage.tsx` / `event-v3-stage.tsx`：移除舞台预测区的
+  `grid-read-instruction` 按钮；同一问题由任务区 `StepCoachCard` 提供唯一的朗读入口，
+  舞台文字和选项保持不变。
+- 旧课堂 `grid-lab.tsx` / `event-lab.tsx` 的任务、反馈、反思朗读均为教学内容，保留。
+- 未重新生成任何 MP3，未更换音色，未改教学文案、运行/判定、进度/奖励、草稿或作品机制。
+
+### 定向测试
+
+- `launch-v3-slot.test.tsx` 新增：注入 `speechSynthesis` 后，教学任务按钮存在；
+  状态通知出现时没有 `launch-read-notice`，也没有“听提醒”按钮。
+- `ops-059-coach-audio.spec.ts` 对 Grid/Event/Launch × 桌面/平板/手机断言：
+  所有 `听提醒|通知|保存|状态|切换` 按钮为 0；Grid/Event 舞台重复问题按钮为 0，
+  `StepCoachCard` 问题朗读仍可见；Launch 状态通知出现后仍为纯文本；
+  核心任务/提示静态播放、回退与切关停止继续通过。
+- 本地真实构建（Node 20）+ 3100 生产服务：OPS-059 12/12 通过（含 lesson-03
+  “第 1 关已完成”定向用例）；受影响单元套件
+  `voice / step-coach-card / grid-v3 / event-v3 / launch-v3` 20 文件 329 条通过；
+  `launch-v3-slot.test.tsx` 59 条通过；ESLint 改动文件 0 错误。定向证据：
+  `docs/roadmap/OPS-059-evidence/launch-notice-no-read-button.png`（通知文字仍在，
+  旁边没有“听提醒”按钮）。
