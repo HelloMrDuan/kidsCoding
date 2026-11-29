@@ -98,6 +98,16 @@ describe('OPS-058 grid current-step coaching (10 lessons / 50 steps)', () => {
     }
     expect(count).toBe(10)
   })
+
+  it('facing repair asks for the final direction, not only the final position', () => {
+    const lesson = getGridV3Lesson('G0-U3-L05')!
+    const index = lesson.steps.findIndex((step) => step.id === 'facing-check')
+    expect(index).toBeGreaterThanOrEqual(0)
+    const coach = buildGridCoach(lesson, lesson.steps[index], index)
+    expect(coach.task).toContain('脸朝哪边')
+    expect(coach.question).toContain('脸朝哪边')
+    expect(coach.task).not.toMatch(FIX_WORDS)
+  })
 })
 
 describe('OPS-058 event current-step coaching (8 lessons / 40 steps)', () => {

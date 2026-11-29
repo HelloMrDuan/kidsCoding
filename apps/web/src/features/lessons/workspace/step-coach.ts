@@ -76,7 +76,7 @@ export function observeTask(domain: CoachDomain, actor?: string): string {
       return '先按原样运行，看看故事走到哪一步和你想的不一样；先不要改积木。'
     case 'movement':
     default:
-      return `先按积木区里的程序原样运行一次，看看${who}会往哪里走、最后停在哪里；先不要改积木。`
+      return `先按积木区里的程序原样运行一次，看看${who}会往哪里走、最后停在哪里、脸朝哪边；先不要改积木。`
   }
 }
 
@@ -104,7 +104,7 @@ export function observeQuestion(domain: CoachDomain, actor?: string): string {
       return '先猜一猜：按原样运行后，故事会怎么发展？'
     case 'movement':
     default:
-      return `先猜一猜：按原样运行后，${who}会走到哪里、最后停在哪里？`
+      return `先猜一猜：按原样运行后，${who}会走到哪里、最后停在哪里、脸朝哪边？`
   }
 }
 

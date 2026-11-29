@@ -38,6 +38,9 @@ export function gridDomain(lesson: GridLesson): CoachDomain {
  * still has counting/route practice steps, and those must get movement hints.
  */
 export function gridStepDomain(lesson: GridLesson, step: GridLessonStep): CoachDomain {
+  // The fence lesson is conceptually about loops, but this repair asks about
+  // the fox's final facing; loop-count copy would miss the actual observation.
+  if (step.id === 'facing-check') return 'movement'
   if (/重复|循环|批量/.test(lesson.concept)) return 'loop'
   if (/先后顺序与前提|方向、顺序、调试综合/.test(lesson.concept)) return 'sequence'
   if (/开始事件|触发/.test(lesson.concept)) {
