@@ -542,10 +542,7 @@ function EventReflectionCheck({
     <section className="kc-surface-3d mt-4 rounded-[18px] p-5" data-testid="grid-reflection">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-lg font-black">💭 想一想：{check.question}</h3>
-        <ReadAloudButton
-          testId="grid-read-reflection"
-          text={`想一想，${check.question} ${check.options.map((option, index) => `第${index + 1}个，${option.text}`).join('。')}`}
-        />
+        {/* OPS-059：课后反思没有已验收的静态片段，保留文字，不用浏览器语音兜底。 */}
       </div>
       <div className="mt-3 grid gap-2 sm:grid-cols-3">
         {check.options.map((option, index) => (

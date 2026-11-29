@@ -213,8 +213,10 @@ Grid/Event/Launch 仍全部通过共享 `ReadAloudButton` + `readAloud.tsx` 单�
   `launch-read-notice`（“听提醒”）；任务、StepCoachCard、整课完成入口不变。
 - `grid-v3-stage.tsx` / `event-v3-stage.tsx`：移除舞台预测区的
   `grid-read-instruction` 按钮；同一问题由任务区 `StepCoachCard` 提供唯一的朗读入口，
-  舞台文字和选项保持不变。
-- 旧课堂 `grid-lab.tsx` / `event-lab.tsx` 的任务、反馈、反思朗读均为教学内容，保留。
+  舞台文字和选项保持不变。课后“想一想”反思同样没有已验收的静态片段，保留文字与选项，
+  移除 `grid-read-reflection`，避免默认落到浏览器语音。
+- 旧课堂 `grid-lab.tsx` / `event-lab.tsx` 的任务、反馈、反思朗读均为教学内容，保留；
+  这些旧入口对已登记 V3 课程 308 跳转到新工作台，不再暴露给 29 节正式课程。
 - 未重新生成任何 MP3，未更换音色，未改教学文案、运行/判定、进度/奖励、草稿或作品机制。
 
 ### 定向测试
