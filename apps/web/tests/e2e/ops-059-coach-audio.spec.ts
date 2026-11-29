@@ -1,6 +1,6 @@
 import path from 'node:path'
 
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 import { showLessonPane } from './lesson-pane-helpers'
 
@@ -44,6 +44,31 @@ const CASES = [
 ] as const
 
 const EVIDENCE_DIR = path.resolve(__dirname, '../../../../docs/roadmap/OPS-059-evidence')
+
+const DRAFT_KEY = (lessonId: string) => `kids-lesson-owner-v1:guest:kidscoding-draft:${lessonId}`
+
+async function seedPassedFirstStep(page: Page, lessonId: string, stepId: string) {
+  await page.goto('/')
+  await page.evaluate(
+    ({ key, value }) => window.localStorage.setItem(key, value),
+    {
+      key: DRAFT_KEY(lessonId),
+      value: JSON.stringify({
+        lessonId,
+        savedAt: '2026-11-29T00:00:00.000Z',
+        script: {
+          version: 1,
+          lessonId,
+          stepIndex: 0,
+          programs: {},
+          passed: [stepId],
+          observed: [stepId],
+          failures: 0,
+        },
+      }),
+    },
+  )
+}
 
 for (const viewport of VIEWPORTS) {
   for (const item of CASES) {
@@ -102,3 +127,36 @@ for (const viewport of VIEWPORTS) {
     })
   }
 }
+
+test('OPS-059 falls back to the browser voice when the MP3 is blocked', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.route('**/audio/coach/v1/**', (route) => route.abort())
+  await page.goto('/studio/blockly/grid/G0-U1-L01')
+  await showLessonPane(page, 'task')
+  const opening = page.getByTestId('grid-read-opening')
+  await expect(opening).toBeVisible({ timeout: 30_000 })
+  await opening.click()
+  await expect(opening).toHaveAttribute('data-audio-source', 'speech')
+  await expect(opening).toHaveAttribute('data-speaking', 'true')
+  // The teaching copy is still on screen; fallback must never block the lesson.
+  await expect(page.getByTestId('grid-step-coach-question')).toBeVisible()
+  await page.screenshot({ path: path.join(EVIDENCE_DIR, 'grid-desktop-fallback.png') })
+})
+
+test('OPS-059 switching steps stops the clip and resets the button', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await seedPassedFirstStep(page, 'G0-U1-L01', 'leave-treehouse')
+  await page.goto('/studio/blockly/grid/G0-U1-L01')
+  await showLessonPane(page, 'task')
+  const task = page.getByTestId('grid-read-task')
+  await expect(task).toBeVisible({ timeout: 30_000 })
+  await task.click()
+  await expect(task).toHaveAttribute('data-speaking', 'true')
+  await page.getByTestId('grid-complete-step').click()
+  await expect(page.getByTestId('grid-step-progress')).toContainText('第 2 /')
+  await expect(task).toHaveAttribute('data-speaking', 'false')
+  await expect(task).not.toHaveText(/停一停/)
+  await task.click()
+  await expect(task).toHaveAttribute('data-audio-source', 'static')
+  await expect(task).toHaveAttribute('data-speaking', 'true')
+})

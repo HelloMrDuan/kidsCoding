@@ -25,6 +25,7 @@ type PlayOptions = {
   speaker?: CoachSpeakerId
   audioKey?: string
   onEnd?: () => void
+  onSource?: (source: 'static' | 'speech') => void
 }
 
 type ActiveSession = {
@@ -96,6 +97,7 @@ function playSpeech(options: PlayOptions): boolean {
   activeSession = session
   try {
     synth.speak(utterance)
+    options.onSource?.('speech')
     return true
   } catch {
     activeSession = null
@@ -140,6 +142,7 @@ function playStatic(entry: { file: string }, options: PlayOptions): boolean {
   audio.onended = () => finish(session)
   audio.onerror = fallback
   activeSession = session
+  options.onSource?.('static')
   try {
     const promise = audio.play()
     if (promise && typeof promise.catch === 'function') promise.catch(fallback)
@@ -236,11 +239,11 @@ export function ReadAloudButton({
           setSource(null)
           return
         }
-        const nextSource = coachAudioSourceFor({ text, speaker, audioKey })
         const started = playCoachAudio({
           text,
           speaker,
           audioKey,
+          onSource: setSource,
           onEnd: () => {
             ownsPlayback.current = false
             setSpeaking(false)
@@ -250,7 +253,6 @@ export function ReadAloudButton({
         if (started) {
           ownsPlayback.current = true
           setSpeaking(true)
-          setSource(nextSource)
         }
       }}
     >

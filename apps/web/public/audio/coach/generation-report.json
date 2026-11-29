@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T09:30:20.739Z",
+  "generatedAt": "2026-11-29T09:46:34.569Z",
   "provider": {
     "id": "edge",
     "engine": "Microsoft Edge Read Aloud (edge-tts 7.3.1)"
@@ -14,7 +14,7 @@
   "requestedOccurrences": 982,
   "uniqueClips": 742,
   "generated": 0,
-  "skipped": 0,
+  "skipped": 742,
   "failed": [],
   "missing": [],
   "summary": {

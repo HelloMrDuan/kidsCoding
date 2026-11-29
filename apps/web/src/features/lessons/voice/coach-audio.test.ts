@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
 
 import { describe, expect, it } from 'vitest'
@@ -20,9 +20,12 @@ type ManifestEntry = {
   rate: string
   pitch: string
   available: boolean
+  bytes: number
 }
 type Manifest = {
   summary: { lessons: number; steps: number; missingClips: number }
+  usage: string
+  productionApproved: boolean
   entries: ManifestEntry[]
 }
 const coachAudioManifest = rawManifest as unknown as Manifest
@@ -53,12 +56,23 @@ describe('OPS-059 static coach audio', () => {
       expect(entry!.file).toMatch(/^\/audio\/coach\/v1\/[a-f0-9]{24}\.mp3$/)
       const onDisk = path.join(WEB_ROOT, 'public', entry!.file.replace(/^\//, ''))
       expect(existsSync(onDisk), onDisk).toBe(true)
+      expect(entry!.bytes).toBeGreaterThan(0)
+      expect(statSync(onDisk).size).toBe(entry!.bytes)
       const indexed = indexByKey.get(source.audioKey)
       expect(indexed, `${source.audioKey} missing from runtime index`).toBeDefined()
       expect(indexed!.text).toBe(source.text)
       expect(indexed!.file).toBe(entry!.file)
     }
     expect(coachAudioManifest.summary.missingClips).toBe(0)
+  })
+
+  it('has no orphan MP3 outside the manifest and one file per unique hash', () => {
+    const manifestFiles = new Set(coachAudioManifest.entries.map((entry) => entry.file))
+    const diskFiles = readdirSync(path.join(WEB_ROOT, 'public/audio/coach/v1'))
+      .filter((name) => name.endsWith('.mp3'))
+      .map((name) => `/audio/coach/v1/${name}`)
+    expect(manifestFiles.size).toBe(742)
+    expect(diskFiles.sort()).toEqual([...manifestFiles].sort())
   })
 
   it('deduplicates identical text+voice to one hash and one file', () => {
@@ -87,6 +101,11 @@ describe('OPS-059 static coach audio', () => {
     )!
     const dynamic = `你猜“向右走一格”，猜对了！${diagnosis.text}（看看小狐狸的积木）`
     expect(findCoachAudio({ text: dynamic, speaker: diagnosis.speaker })?.text).toBe(diagnosis.text)
+  })
+
+  it('keeps the unverified Edge-TTS batch out of production approval', () => {
+    expect(coachAudioManifest.usage).toBe('internal-acceptance-only')
+    expect(coachAudioManifest.productionApproved).toBe(false)
   })
 
   it('returns nothing for a text that no clip teaches', () => {

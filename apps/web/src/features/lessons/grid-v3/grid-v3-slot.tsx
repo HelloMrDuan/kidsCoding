@@ -416,6 +416,7 @@ export function GridEditorSlot({ initial, onChange, editable, shell, onJudgment 
                 <div className="kc-v3-task-audio" data-testid="grid-task-audio">
                   {stepIndex === 0 ? (
                     <ReadAloudButton
+                      key={`${lesson.id}/opening`}
                       text={coachOpeningText(lesson.title, lesson.story)}
                       testId="grid-read-opening"
                       label="听开场"
@@ -423,6 +424,7 @@ export function GridEditorSlot({ initial, onChange, editable, shell, onJudgment 
                     />
                   ) : null}
                   <ReadAloudButton
+                    key={`${lesson.id}/${step.id}/task`}
                     text={coach.task ?? compactTask(step.instruction)}
                     testId="grid-read-task"
                     label="听任务"

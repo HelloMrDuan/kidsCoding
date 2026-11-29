@@ -234,6 +234,7 @@ export function GridStageSlot({ sceneActions }: StageSlotProps) {
               🎉 {lesson.title}：{lesson.steps.length} 关全部真的跑通了！
             </p>
             <ReadAloudButton
+              key={`${lesson.id}/completion`}
               text={`🎉 ${lesson.title}：${lesson.steps.length} 关全部真的跑通了！`}
               testId="grid-read-completion"
               label="听鼓励"
@@ -325,6 +326,7 @@ export function GridStageSlot({ sceneActions }: StageSlotProps) {
           <div className="flex flex-wrap items-start gap-2">
             <p className="flex-1">🍄 {step.creative.prompt}</p>
             <ReadAloudButton
+              key={`${lesson.id}/${step.id}/creative-prompt`}
               text={step.creative.prompt}
               testId="grid-read-creative"
               label="听创意提示"
@@ -399,7 +401,7 @@ export function GridStageSlot({ sceneActions }: StageSlotProps) {
             <span className="flex-1">{feedback.text}</span>
             {feedback.tone === 'error' || feedback.tone === 'success' ? (
               <ReadAloudButton
-                key={feedback.text}
+                key={`${step.id}/${feedback.text}`}
                 testId="grid-read-feedback"
                 text={feedback.text}
                 speaker={feedback.tone === 'success' ? 'xiaoyi' : 'xiaoxiao'}

@@ -37,6 +37,7 @@ export function StepCoachCard({
             {coach.question}
           </p>
           <ReadAloudButton
+            key={coach.question}
             text={coach.question}
             testId={`${testId}-read-question`}
             label="听问题"
@@ -63,6 +64,7 @@ export function StepCoachCard({
                   第 {visible} 层提示：{coach.hints[visible - 1]}
                 </p>
                 <ReadAloudButton
+                  key={`hint-${visible}`}
                   text={coach.hints[visible - 1]}
                   testId={`${testId}-read-hint-${visible}`}
                   label={`听第 ${visible} 层提示`}

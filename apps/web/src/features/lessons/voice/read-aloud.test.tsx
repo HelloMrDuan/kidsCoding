@@ -70,19 +70,37 @@ describe('read aloud', () => {
   it('prefers the static MP3 for a known clip', () => {
     if (!STATIC_ENTRY) throw new Error('run scripts/ops-059-generate-audio.mjs before this test')
     const instances = stubAudio()
-    expect(playCoachAudio({ text: STATIC_ENTRY.text, speaker: STATIC_ENTRY.speaker, audioKey: STATIC_ENTRY.audioKey })).toBe(true)
+    const sources: string[] = []
+    expect(
+      playCoachAudio({
+        text: STATIC_ENTRY.text,
+        speaker: STATIC_ENTRY.speaker,
+        audioKey: STATIC_ENTRY.audioKey,
+        onSource: (source) => sources.push(source),
+      }),
+    ).toBe(true)
     expect(instances).toHaveLength(1)
     expect(instances[0].src).toBe(STATIC_ENTRY.file)
     expect(instances[0].preload).toBe('auto')
+    expect(sources).toEqual(['static'])
   })
 
   it('falls back to SpeechSynthesis when the MP3 cannot play', async () => {
     if (!STATIC_ENTRY) throw new Error('run scripts/ops-059-generate-audio.mjs before this test')
     stubAudio(async () => { throw new Error('decode failed') })
     const { spoken } = stubSpeech()
-    expect(playCoachAudio({ text: STATIC_ENTRY.text, speaker: STATIC_ENTRY.speaker, audioKey: STATIC_ENTRY.audioKey })).toBe(true)
+    const sources: string[] = []
+    expect(
+      playCoachAudio({
+        text: STATIC_ENTRY.text,
+        speaker: STATIC_ENTRY.speaker,
+        audioKey: STATIC_ENTRY.audioKey,
+        onSource: (source) => sources.push(source),
+      }),
+    ).toBe(true)
     await vi.waitFor(() => expect(spoken).toHaveLength(1))
     expect(spoken[0]).toEqual({ text: STATIC_ENTRY.text, lang: 'zh-CN' })
+    expect(sources).toEqual(['static', 'speech'])
   })
 
   it('speaks with a zh-CN utterance and cancels anything still playing', () => {

@@ -632,6 +632,7 @@ export function LaunchEditorSlot({ initial, onChange, editable, shell, onJudgmen
             <div className="kc-v3-task-audio" data-testid="launch-task-audio">
               {safeIndex === 0 ? (
                 <ReadAloudButton
+                  key={`${lesson.id}/opening`}
                   text={coachOpeningText(lesson.title, lesson.goal)}
                   testId="launch-read-opening"
                   label="听开场"
@@ -639,6 +640,7 @@ export function LaunchEditorSlot({ initial, onChange, editable, shell, onJudgmen
                 />
               ) : null}
               <ReadAloudButton
+                key={`${lesson.id}/${step.id}/task`}
                 text={coach?.task ?? compactTask(step.instruction)}
                 testId="launch-read-task"
                 label="听任务"
@@ -667,6 +669,7 @@ export function LaunchEditorSlot({ initial, onChange, editable, shell, onJudgmen
             <div className="flex flex-wrap items-start gap-2">
               <p className="mt-1 flex-1" data-testid="lesson-feedback-preview">{stepFeedback}</p>
               <ReadAloudButton
+                key={stepFeedback}
                 text={stepFeedback}
                 testId="launch-read-feedback"
                 label="听鼓励"
@@ -810,6 +813,7 @@ export function LaunchEditorSlot({ initial, onChange, editable, shell, onJudgmen
         <div className="flex flex-wrap items-start gap-2">
           <p className="kc-v3-alert flex-1" data-testid="launch-v3-notice" role="status">{notice}</p>
           <ReadAloudButton
+            key={notice}
             text={notice}
             testId="launch-read-notice"
             label="听提醒"

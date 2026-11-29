@@ -10,6 +10,8 @@
   Microsoft Edge 朗读服务、edge-tts 工具及生成音频在生产产品中的使用授权。
 - 不得把非公开免费端点当作生产实时 TTS 服务；本项目只交付预生成静态文件，运行时
   不调用任何付费或非公开 TTS 接口。
+- `public/audio/coach/` 是生成目录，SYS-105 课程素材门禁不把批量 MP3 当作逐件
+  课程素材扫描；授权状态以 `manifest.json` 的 `usage` / `productionApproved` 为准。
 
 ## 2. 声音与场景
 
