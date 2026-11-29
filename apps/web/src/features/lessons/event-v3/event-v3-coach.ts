@@ -35,9 +35,13 @@ export function buildEventCoach(lesson: EventLesson, step: EventLessonStep, inde
   const kind = eventKind(step, index)
   const domain = eventDomain(lesson)
   const actor = eventActorName(step, step.editable[0])
+  // practice-b always starts from a wrong program and asks for a repair. Its
+  // default must not publish the repair; the step's own tier 3 keeps the
+  // concrete local operation for a child who has clicked through every tier.
+  const repairPractice = step.kind === 'practice-b'
   const hints =
     kind === 'solo'
-      ? [...step.hints.slice(0, 2), selfTryHint(actor, domain)]
+      ? [...step.hints.slice(0, 2), repairPractice ? step.hints[2] : selfTryHint(actor, domain)]
       : kind === 'create'
         ? [...step.hints.slice(0, 2), createHint(domain)]
         : kind === 'debug'
@@ -46,8 +50,8 @@ export function buildEventCoach(lesson: EventLesson, step: EventLessonStep, inde
   return {
     kind,
     domain,
-    task: kind === 'debug' ? observeTask(domain, actor) : compactTask(step.instruction),
-    question: kind === 'debug' ? observeQuestion(domain, actor) : step.predict,
+    task: kind === 'debug' || repairPractice ? observeTask(domain, actor) : compactTask(step.instruction),
+    question: kind === 'debug' || repairPractice ? observeQuestion(domain, actor) : step.predict,
     hints,
   }
 }

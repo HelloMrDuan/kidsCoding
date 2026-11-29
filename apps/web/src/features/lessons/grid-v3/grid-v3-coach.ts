@@ -52,9 +52,13 @@ export function buildGridCoach(lesson: GridLesson, step: GridLessonStep, index: 
   const kind = gridKind(step, index)
   const domain = gridStepDomain(lesson, step)
   const actor = gridLessonActorName(lesson)
+  // Every practice-b in this curriculum starts from a deliberately wrong
+  // program and asks the child to find/fix it. Treat its default like an error
+  // lab (observation only) and keep the step's concrete local repair at tier 3.
+  const repairPractice = step.kind === 'practice-b'
   const hints =
     kind === 'solo'
-      ? [...step.hints.slice(0, 2), selfTryHint(actor, domain)]
+      ? [...step.hints.slice(0, 2), repairPractice ? step.hints[2] : selfTryHint(actor, domain)]
       : kind === 'create'
         ? [...step.hints.slice(0, 2), createHint(domain)]
         : kind === 'debug'
@@ -63,8 +67,8 @@ export function buildGridCoach(lesson: GridLesson, step: GridLessonStep, index: 
   return {
     kind,
     domain,
-    task: kind === 'debug' ? observeTask(domain, actor) : compactTask(step.instruction),
-    question: kind === 'debug' ? observeQuestion(domain, actor) : step.predict,
+    task: kind === 'debug' || repairPractice ? observeTask(domain, actor) : compactTask(step.instruction),
+    question: kind === 'debug' || repairPractice ? observeQuestion(domain, actor) : step.predict,
     hints,
   }
 }

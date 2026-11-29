@@ -77,6 +77,27 @@ describe('OPS-058 grid current-step coaching (10 lessons / 50 steps)', () => {
       expect(coach.hints[2]).toBe(createHint(coach.domain))
     }
   })
+
+  it('practice-b repair labs hide the repair by default and keep a concrete local tier 3', () => {
+    let count = 0
+    for (const id of GRID_V3_LESSON_IDS) {
+      const lesson = getGridV3Lesson(id)!
+      lesson.steps.forEach((step, index) => {
+        if (step.kind !== 'practice-b') return
+        count += 1
+        const coach = buildGridCoach(lesson, step, index)
+        expect(coach.task).toContain('先不要改积木')
+        expect(coach.task).not.toMatch(FIX_WORDS)
+        expect(coach.question).toContain('先猜一猜')
+        expect(coach.question).not.toMatch(FIX_WORDS)
+        // Tier 3 is the step's own concrete local operation, not a generic
+        // "try it yourself" line; it is only visible after three clicks.
+        expect(coach.hints[2]).toBe(step.hints[2])
+        expect(coach.hints[2].length).toBeGreaterThan(10)
+      })
+    }
+    expect(count).toBe(10)
+  })
 })
 
 describe('OPS-058 event current-step coaching (8 lessons / 40 steps)', () => {
@@ -118,6 +139,24 @@ describe('OPS-058 event current-step coaching (8 lessons / 40 steps)', () => {
     expect(coach.hints[2]).toContain('消息')
     expect(coach.hints[2]).not.toMatch(/停在哪里|差几步/)
   })
+
+  it('practice-b repair labs hide the repair by default and keep a concrete local tier 3', () => {
+    let count = 0
+    for (const lesson of [...Object.values(g0u2EventLessons), ...Object.values(g0u3EventLessons)]) {
+      lesson.steps.forEach((step, index) => {
+        if (step.kind !== 'practice-b') return
+        count += 1
+        const coach = buildEventCoach(lesson, step, index)
+        expect(coach.task).toContain('先不要改积木')
+        expect(coach.task).not.toMatch(FIX_WORDS)
+        expect(coach.question).toContain('先猜一猜')
+        expect(coach.question).not.toMatch(FIX_WORDS)
+        expect(coach.hints[2]).toBe(step.hints[2])
+        expect(coach.hints[2].length).toBeGreaterThan(10)
+      })
+    }
+    expect(count).toBe(8)
+  })
 })
 
 describe('OPS-058 launch current-step coaching (11 lessons / 47 steps)', () => {
@@ -143,6 +182,9 @@ describe('OPS-058 launch current-step coaching (11 lessons / 47 steps)', () => {
     const lesson = getLaunchV3Lesson('lesson-12-graduation-show')!
     const coach = buildLaunchCoach('lesson-12-graduation-show', 0)!
     expect(coach.kind).toBe('review')
+    expect(coach.task).toContain('只观察起点')
+    expect(coach.task).toContain('做预测')
+    expect(coach.task).toContain('不用拼完整毕业节目')
     expect(coach.question).toContain('切换后接“重复”')
     expect(coach.question).toContain('会交给谁')
     expect(coach.hints.join('\n')).not.toContain('小熊的距离')
@@ -407,5 +449,28 @@ describe('OPS-058 semantic remediation: coverage and current-step replacement', 
       }
     }
     expect(total).toBe(137)
+  })
+
+  it('every third tier adds real help beyond tier 2, never a bare “try it yourself”', () => {
+    const assertTier3 = (coach: { kind: string; hints: string[] }) => {
+      const third = coach.hints[2]
+      expect(third.trim().length).toBeGreaterThan(10)
+      expect(third).not.toBe('先自己试一试。')
+      expect(third).not.toBe('先自己试一试')
+      expect(third).not.toContain('玩法帮助')
+      expect(third).not.toBe(coach.hints[1])
+      expect(third).toMatch(/运行|看看|数|接|检查|对照|放|拖|换|补|转|走|敲|说|切|向|格|块|改|删|加|选|点|按/)
+    }
+    for (const id of GRID_V3_LESSON_IDS) {
+      const lesson = getGridV3Lesson(id)!
+      lesson.steps.forEach((step, index) => assertTier3(buildGridCoach(lesson, step, index)))
+    }
+    for (const id of EVENT_V3_LESSON_IDS) {
+      const lesson = getEventV3Lesson(id)!
+      lesson.steps.forEach((step, index) => assertTier3(buildEventCoach(lesson, step, index)))
+    }
+    for (const id of LAUNCH_V3_LESSON_IDS) {
+      getLaunchV3Lesson(id)!.steps.forEach((_, index) => assertTier3(buildLaunchCoach(id, index)!))
+    }
   })
 })

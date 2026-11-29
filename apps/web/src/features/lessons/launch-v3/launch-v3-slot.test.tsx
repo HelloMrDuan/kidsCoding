@@ -8,6 +8,7 @@ import { getSayLineChoices } from '@/features/lessons/blockly/step-judge-options
 import { LessonDraftOwnerContext } from '@/features/lessons/lesson-draft-boundary'
 import { LESSON_DRAFT_OWNER_STORAGE_KEY } from '@/features/lessons/scoped-draft-key'
 import { compactTask } from '@/features/lessons/workspace/step-coach'
+import { buildLaunchCoach } from '@/features/lessons/launch-v3/launch-v3-coach'
 import type { EditorSlotProps } from '@/features/lessons/workspace/workspace-slots'
 
 const { push, surface } = vi.hoisted(() => ({
@@ -169,7 +170,9 @@ describe('OPS-056 LaunchEditorSlot (mocked Blockly surface)', () => {
     expect(root.style.overflowY).toBe('auto')
     expect(screen.getByTestId('launch-v3-step-progress')).toHaveTextContent(`第 1 / ${lesson.steps.length} 关`)
     expect(screen.getByTestId('launch-v3-step-title')).toHaveTextContent(lesson.steps[0].title)
-    expect(screen.getByTestId('launch-v3-instruction')).toHaveTextContent(compactTask(lesson.steps[0].instruction))
+    expect(screen.getByTestId('launch-v3-instruction')).toHaveTextContent(
+      buildLaunchCoach(id, 0)?.task ?? compactTask(lesson.steps[0].instruction),
+    )
     expect(surface.props?.allowedBlocks).toEqual(lesson.steps[0].allowedBlocks)
     expect(surface.props?.sayLineChoices).toEqual(getSayLineChoices(id))
   })

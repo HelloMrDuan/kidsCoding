@@ -132,6 +132,11 @@ export function buildLaunchCoach(lessonId: string, stepIndex: number, observedMi
   let question: string | undefined
   let hints: string[]
   let task = compactTask(step.instruction)
+  if (lessonId.startsWith('lesson-12') && stepIndex === 0) {
+    // This is the graduation unit's observation step, not the build step: make
+    // that explicit so the child does not try to finish the whole show now.
+    task = '两个朋友都在 0 步起点。这一关先只观察起点并做预测：切换后“重复”会交给谁？不用拼完整毕业节目。'
+  }
 
   if (practice) {
     question = practice.question
@@ -166,7 +171,9 @@ export function buildLaunchCoach(lessonId: string, stepIndex: number, observedMi
     hints = [
       '先运行一次，看看结果。',
       '回想上一关用过的积木和顺序。',
-      '先自己试；还不对，再点开“玩法帮助”看通用操作。',
+      lessonId.startsWith('lesson-12') && stepIndex === 0
+        ? '先只放“开始时”，运行观察两位朋友是不是都还在 0 步；再猜“重复”归谁，本关不用拼新积木。'
+        : concreteHint(labels, domain),
     ]
   } else {
     question = stepQuestion(lessonId, step, actor)

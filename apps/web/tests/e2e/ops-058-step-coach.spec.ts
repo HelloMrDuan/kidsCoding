@@ -211,6 +211,13 @@ test('OPS-058 event error labs hide the answer and message/rhythm practice hints
   await expect(messageTier).toContainText('消息')
   await expect(messageTier).not.toContainText(/停在哪里|差几步/)
 
+  // G0-U2-L03 practice B is also a repair lab: its default must hide the fix.
+  await openStep('G0-U2-L03', 3)
+  await expect(page.getByTestId('grid-instruction')).toContainText('先不要改积木')
+  await expect(page.getByTestId('grid-instruction')).not.toContainText('铃铛')
+  await expect(page.getByTestId('grid-instruction')).not.toContainText(/换成|只留|再改好/)
+  await expect(page.getByTestId('event-step-coach-question')).not.toContainText('铃铛')
+
   // G0-U3-L06 error lab: no default beat/loop answer.
   await openStep('G0-U3-L06', 0)
   await expect(page.getByTestId('grid-instruction')).toContainText('先不要改积木')
@@ -254,6 +261,23 @@ test('OPS-058 launch click wording follows the current step, not another click s
   await page.getByTestId('launch-step-coach-more').click()
   await expect(page.getByTestId('launch-step-coach-hint-3')).toBeVisible()
   await expect(page.getByTestId('launch-step-coach-hint-3')).not.toContainText('等你点击')
+
+  // lesson-12 step 1 is an observation/prediction step, not the full graduation build.
+  const graduation = 'lesson-12-graduation-show'
+  await seedDraft(page, graduation, {
+    version: 1,
+    lessonId: graduation,
+    stepIndex: 0,
+    programs: {},
+    passed: [],
+    failures: 0,
+  })
+  await page.goto(`/studio/blockly/launch/${graduation}`)
+  await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
+  await showLessonPane(page, 'task')
+  await expect(page.getByTestId('launch-v3-instruction')).toContainText('只观察起点')
+  await expect(page.getByTestId('launch-v3-instruction')).toContainText('不用拼完整毕业节目')
+  await expect(page.getByTestId('launch-v3-instruction')).not.toContainText('小熊去 200 步找礼物')
 })
 
 test('OPS-058 work mode shows no classroom coach card or teaching judgment', async ({ page }, testInfo) => {
