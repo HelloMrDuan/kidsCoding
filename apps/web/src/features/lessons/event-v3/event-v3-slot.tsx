@@ -31,6 +31,8 @@ import { Fragment, useCallback, useContext, useEffect, useRef, useState } from '
 
 import { getKidsBlockLabel } from '@/features/lessons/blockly/register-kids-blocks'
 import { LessonDraftOwnerContext } from '@/features/lessons/lesson-draft-boundary'
+import { coachOpeningText } from '@/features/lessons/voice/coach-opening'
+import { ReadAloudButton, stopCoachAudio } from '@/features/lessons/voice/read-aloud'
 import { BlocklyStudioMission, BlocklyStudioSteps } from '@/features/lessons/workspace/blockly-studio-layout'
 import type { EditorSlotProps, JudgmentResult } from '@/features/lessons/workspace/workspace-slots'
 
@@ -103,6 +105,10 @@ export function EventEditorSlot({ initial, onChange, editable, shell, onJudgment
   const step = lesson.steps[stepIndex]
   const coach = buildEventCoach(lesson, step, stepIndex)
   const stepId = step.id
+  useEffect(() => {
+    stopCoachAudio(false)
+    return () => stopCoachAudio(false)
+  }, [stepId])
   const editing = sessionState.editing
   const actor: EventActorId = editing && step.editable.includes(editing) ? editing : step.editable[0]
   const actorRef = useRef(actor)
@@ -332,8 +338,24 @@ export function EventEditorSlot({ initial, onChange, editable, shell, onJudgment
               {step.title}
             </h2>
             <p data-testid="grid-instruction">{coach.task ?? compactTask(step.instruction)}</p>
+            <div className="kc-v3-task-audio" data-testid="event-task-audio">
+              {stepIndex === 0 ? (
+                <ReadAloudButton
+                  text={coachOpeningText(lesson.title, lesson.story)}
+                  testId="event-read-opening"
+                  label="听开场"
+                  audioKey={`${lesson.id}/opening`}
+                />
+              ) : null}
+              <ReadAloudButton
+                text={coach.task ?? compactTask(step.instruction)}
+                testId="event-read-task"
+                label="听任务"
+                audioKey={`${lesson.id}/${step.id}/task`}
+              />
+            </div>
           </div>
-          <StepCoachCard key={step.id} coach={coach} testId="event-step-coach" />
+          <StepCoachCard key={step.id} coach={coach} testId="event-step-coach" audioKeyPrefix={`${lesson.id}/${step.id}`} />
           <button type="button" data-testid="grid-complete-step" disabled={playing || running} onClick={handleComplete}>
             {isLastStep ? '完成本课' : '完成这一关'}
           </button>

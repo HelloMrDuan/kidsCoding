@@ -1,26 +1,108 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { readAloud, speakableText } from './read-aloud'
+
+import { coachAudioIndex } from './coach-audio'
+import { playCoachAudio, readAloud, speakableText, stopCoachAudio } from './read-aloud'
+
+type FakeAudioInstance = {
+  src: string
+  preload: string
+  onended: (() => void) | null
+  onerror: (() => void) | null
+  play: ReturnType<typeof vi.fn>
+  pause: ReturnType<typeof vi.fn>
+  removeAttribute: ReturnType<typeof vi.fn>
+  load: ReturnType<typeof vi.fn>
+}
+
+function stubSpeech() {
+  const spoken: Array<{ text: string; lang: string }> = []
+  const cancel = vi.fn()
+  class Utterance {
+    lang = ''
+    rate = 1
+    pitch = 1
+    voice: unknown = null
+    onend: (() => void) | null = null
+    onerror: (() => void) | null = null
+    constructor(public text: string) {}
+  }
+  vi.stubGlobal('SpeechSynthesisUtterance', Utterance)
+  vi.stubGlobal('speechSynthesis', {
+    cancel,
+    getVoices: () => [],
+    speak: (utterance: Utterance) => spoken.push({ text: utterance.text, lang: utterance.lang }),
+  })
+  return { spoken, cancel }
+}
+
+function stubAudio(play: () => Promise<void> = async () => {}) {
+  const instances: FakeAudioInstance[] = []
+  class AudioMock {
+    src: string
+    preload = ''
+    onended: (() => void) | null = null
+    onerror: (() => void) | null = null
+    play = vi.fn(play)
+    pause = vi.fn()
+    removeAttribute = vi.fn()
+    load = vi.fn()
+    constructor(src: string) {
+      this.src = src
+      instances.push(this)
+    }
+  }
+  vi.stubGlobal('Audio', AudioMock)
+  return instances
+}
+
+const STATIC_ENTRY = coachAudioIndex.entries[0]
 
 describe('read aloud', () => {
-  afterEach(() => vi.unstubAllGlobals())
+  afterEach(() => {
+    stopCoachAudio(false)
+    vi.unstubAllGlobals()
+  })
 
   it('reads clean Chinese text without emoji or hint-layer labels', () => {
     expect(speakableText('🎉（第 2 层）向右 2 → 捡起钥匙')).toBe('向右 2 ，然后 捡起钥匙')
   })
 
+  it('prefers the static MP3 for a known clip', () => {
+    if (!STATIC_ENTRY) throw new Error('run scripts/ops-059-generate-audio.mjs before this test')
+    const instances = stubAudio()
+    expect(playCoachAudio({ text: STATIC_ENTRY.text, speaker: STATIC_ENTRY.speaker, audioKey: STATIC_ENTRY.audioKey })).toBe(true)
+    expect(instances).toHaveLength(1)
+    expect(instances[0].src).toBe(STATIC_ENTRY.file)
+    expect(instances[0].preload).toBe('auto')
+  })
+
+  it('falls back to SpeechSynthesis when the MP3 cannot play', async () => {
+    if (!STATIC_ENTRY) throw new Error('run scripts/ops-059-generate-audio.mjs before this test')
+    stubAudio(async () => { throw new Error('decode failed') })
+    const { spoken } = stubSpeech()
+    expect(playCoachAudio({ text: STATIC_ENTRY.text, speaker: STATIC_ENTRY.speaker, audioKey: STATIC_ENTRY.audioKey })).toBe(true)
+    await vi.waitFor(() => expect(spoken).toHaveLength(1))
+    expect(spoken[0]).toEqual({ text: STATIC_ENTRY.text, lang: 'zh-CN' })
+  })
+
   it('speaks with a zh-CN utterance and cancels anything still playing', () => {
-    const spoken: Array<{ text: string; lang: string }> = []
-    const cancel = vi.fn()
-    class Utterance { lang = ''; rate = 1; pitch = 1; voice: unknown = null; onend: (() => void) | null = null; onerror: (() => void) | null = null; constructor(public text: string) {} }
-    vi.stubGlobal('SpeechSynthesisUtterance', Utterance)
-    vi.stubGlobal('speechSynthesis', { cancel, getVoices: () => [], speak: (u: Utterance) => spoken.push({ text: u.text, lang: u.lang }) })
+    const { spoken, cancel } = stubSpeech()
     expect(readAloud('先猜一猜🤔')).toBe(true)
     expect(cancel).toHaveBeenCalled()
     expect(spoken).toEqual([{ text: '先猜一猜', lang: 'zh-CN' }])
   })
 
-  it('reports false when the browser has no speech synthesis', () => {
+  it('stops the previous clip when another one starts', () => {
+    if (!STATIC_ENTRY) throw new Error('run scripts/ops-059-generate-audio.mjs before this test')
+    const instances = stubAudio()
+    playCoachAudio({ text: STATIC_ENTRY.text, speaker: STATIC_ENTRY.speaker, audioKey: STATIC_ENTRY.audioKey })
+    playCoachAudio({ text: STATIC_ENTRY.text, speaker: STATIC_ENTRY.speaker, audioKey: STATIC_ENTRY.audioKey })
+    expect(instances).toHaveLength(2)
+    expect(instances[0].pause).toHaveBeenCalled()
+  })
+
+  it('reports false when the browser has neither a clip nor speech synthesis', () => {
     vi.stubGlobal('speechSynthesis', undefined)
-    expect(readAloud('你好')).toBe(false)
+    expect(readAloud('这段文字没有静态配音，也没有浏览器朗读')).toBe(false)
   })
 })

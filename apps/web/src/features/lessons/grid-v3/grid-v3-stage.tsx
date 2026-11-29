@@ -30,6 +30,7 @@ import { runGridProgram, type GridFailure, type GridRun } from '../grid/grid-eng
 import { failingBlockNote, MISTAKE_LABELS, stepLevel } from '../grid/grid-lab'
 import { GridStage, useGridPlayback, type GridStageState } from '../grid/grid-stage'
 import { gridStarterProgram, type GridSlotData } from './grid-v3-draft'
+import { buildGridCoach } from './grid-v3-coach'
 import { useGridSession, useGridSessionState } from './grid-v3-session'
 import { gridActorName, gridStageLabel } from './grid-v3-actor'
 
@@ -65,6 +66,7 @@ export function GridStageSlot({ sceneActions }: StageSlotProps) {
   const observation = runAdapter.getExecutionSnapshot()
   const step = lesson.steps[activeStepIndex]
   const stepId = step.id
+  const coach = useMemo(() => buildGridCoach(lesson, step, activeStepIndex), [lesson, step, activeStepIndex])
   const blocks: ProgramBlock[] = draft.programs[stepId] ?? gridStarterProgram(step)
   const passedHere = draft.passed.includes(stepId)
   const observedHere = !step.errorLab || !!draft.observed?.includes(stepId)
@@ -227,9 +229,19 @@ export function GridStageSlot({ sceneActions }: StageSlotProps) {
     return (
       <section className="kc-lesson-shell p-6" data-testid="grid-lesson-finished">
         <div className="kc-feedback kc-feedback-success">
-          <p className="kc-feedback-title">
-            🎉 {lesson.title}：{lesson.steps.length} 关全部真的跑通了！
-          </p>
+          <div className="flex flex-wrap items-start gap-2">
+            <p className="kc-feedback-title flex-1">
+              🎉 {lesson.title}：{lesson.steps.length} 关全部真的跑通了！
+            </p>
+            <ReadAloudButton
+              text={`🎉 ${lesson.title}：${lesson.steps.length} 关全部真的跑通了！`}
+              testId="grid-read-completion"
+              label="听鼓励"
+              speaker="xiaoyi"
+              audioKey={`${lesson.id}/completion`}
+              className="kc-read-aloud-sm"
+            />
+          </div>
           {lesson.completionBadge ? (
             <p className="mt-2" data-testid="grid-completion-badge">
               本机成就 · {lesson.completionBadge}
@@ -281,7 +293,9 @@ export function GridStageSlot({ sceneActions }: StageSlotProps) {
           <ReadAloudButton
             key={step.id}
             testId="grid-read-instruction"
-            text={`第 ${draft.stepIndex + 1} 关，${step.title}。${step.instruction}。${step.predict}`}
+            text={coach.question ?? step.predict}
+            speaker="xiaoyi"
+            audioKey={`${lesson.id}/${step.id}/${coach.kind === 'create' ? 'creative-question' : 'question'}`}
           />
           {step.predictChoices ? (
             <div className="grid w-full gap-2 sm:grid-cols-2" data-testid="grid-predict-choices">
@@ -308,7 +322,17 @@ export function GridStageSlot({ sceneActions }: StageSlotProps) {
           className="mt-3 rounded-[8px] border border-sky-200 bg-sky-50 p-3 text-sm font-bold text-sky-950"
           data-testid="grid-creative"
         >
-          <p>🍄 {step.creative.prompt}</p>
+          <div className="flex flex-wrap items-start gap-2">
+            <p className="flex-1">🍄 {step.creative.prompt}</p>
+            <ReadAloudButton
+              text={step.creative.prompt}
+              testId="grid-read-creative"
+              label="听创意提示"
+              speaker="xiaoyi"
+              audioKey={`${lesson.id}/${step.id}/creative-prompt`}
+              className="kc-read-aloud-sm"
+            />
+          </div>
           <div
             className={`mt-2 grid grid-cols-2 gap-2 ${step.creative.labels ? '' : 'sm:grid-cols-4'}`}
             data-testid="grid-goal-choices"
@@ -378,6 +402,7 @@ export function GridStageSlot({ sceneActions }: StageSlotProps) {
                 key={feedback.text}
                 testId="grid-read-feedback"
                 text={feedback.text}
+                speaker={feedback.tone === 'success' ? 'xiaoyi' : 'xiaoxiao'}
               />
             ) : null}
           </div>

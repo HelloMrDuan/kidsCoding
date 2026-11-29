@@ -1,9 +1,19 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { StepCoachCard } from './step-coach-card'
 
-afterEach(cleanup)
+beforeEach(() => {
+  // jsdom has no speech engine; the card's audio buttons still need to show so
+  // this test can verify which tiers are exposed.
+  vi.stubGlobal('SpeechSynthesisUtterance', class {})
+  vi.stubGlobal('speechSynthesis', { cancel: () => {}, getVoices: () => [], speak: () => {} })
+})
+
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+})
 
 const COACH = {
   kind: 'solo' as const,
@@ -50,5 +60,17 @@ describe('OPS-058 StepCoachCard', () => {
     render(<StepCoachCard coach={{ kind: 'learn', hints: [] }} />)
     expect(screen.getByTestId('step-coach-kind')).toHaveTextContent('学一学')
     expect(screen.queryByTestId('step-coach-hints')).toBeNull()
+  })
+
+  it('offers audio only for the visible question and the revealed hint tier', async () => {
+    render(<StepCoachCard coach={COACH} audioKeyPrefix="lesson/step" />)
+    expect(await screen.findByTestId('step-coach-read-question')).toBeInTheDocument()
+    expect(screen.queryByTestId('step-coach-read-hint-1')).toBeNull()
+    fireEvent.click(screen.getByTestId('step-coach-show'))
+    expect(await screen.findByTestId('step-coach-read-hint-1')).toBeInTheDocument()
+    expect(screen.queryByTestId('step-coach-read-hint-2')).toBeNull()
+    fireEvent.click(screen.getByTestId('step-coach-more'))
+    expect(await screen.findByTestId('step-coach-read-hint-2')).toBeInTheDocument()
+    expect(screen.queryByTestId('step-coach-read-hint-3')).toBeNull()
   })
 })

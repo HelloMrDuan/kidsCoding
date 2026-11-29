@@ -807,6 +807,21 @@
 .kc-v3-step-coach[data-kind="debug"] .kc-v3-step-coach-kind { background: #fdeede; color: #8a5a12; }
 .kc-v3-step-coach[data-kind="create"] .kc-v3-step-coach-kind { background: #e7f6ec; color: #1f6b3c; }
 .kc-v3-step-coach-question { margin: 0 0 7px; font-size: 12px; font-weight: 750; line-height: 1.65; color: #243f63; }
+.kc-v3-step-coach-question-row,
+.kc-v3-step-coach-hint-row {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 7px;
+}
+.kc-v3-step-coach-question-row .kc-v3-step-coach-question,
+.kc-v3-step-coach-hint-row .kc-v3-step-coach-hint { flex: 1 1 170px; min-width: 0; }
+.kc-v3-step-coach-hint-row .kc-v3-step-coach-hint { margin: 0; }
+.kc-read-aloud-sm { min-height: 32px; padding: 3px 9px; font-size: 12px; }
+.kc-v3-task-audio { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.kc-v3-mission-portal .kc-v3-task .kc-v3-task-audio .kc-read-aloud {
+  grid-area: auto; justify-self: start; width: auto; min-height: 34px; padding: 4px 11px;
+  border: 2px solid #ffd27a; border-radius: 999px; background: #fff8e6; color: #8a5a00;
+  box-shadow: none; font-size: 13px;
+}
+.kc-v3-mission-portal .kc-v3-task .kc-v3-task-audio .kc-read-aloud:hover { background: #ffefc2; }
 .kc-v3-step-coach-hints { display: grid; gap: 6px; }
 .kc-v3-step-coach-hint {
   margin: 0; padding: 8px 9px;
