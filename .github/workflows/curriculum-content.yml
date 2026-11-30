@@ -92,6 +92,8 @@ on:
       - 'apps/web/tests/e2e/launch-v3-legacy-owner.spec.ts'
       - 'apps/web/tests/e2e/ops-057-project-edit.spec.ts'
       - 'apps/web/tests/e2e/ops-058-step-coach.spec.ts'
+      - 'apps/web/tests/e2e/ops-059-coach-audio.spec.ts'
+      - 'apps/web/scripts/ops-059-*'
       - 'apps/web/tests/e2e/unit-project.spec.ts'
       - 'apps/web/src/app/project/**'
       - 'apps/web/src/features/projects/**'
@@ -201,6 +203,9 @@ jobs:
 
       - name: OPS-058 unit tests (step-coach matrix generator, 137-lesson coach, coach card, layout, engine contracts)
         run: npx vitest run scripts/ops-058-matrix-gen.test.ts src/features/lessons/workspace/v3-step-coach.test.ts src/features/lessons/workspace/step-coach-card.test.tsx src/features/lessons/workspace/blockly-studio-layout.test.tsx src/features/lessons/workspace/lesson-contract.test.ts src/features/lessons/studio/studio-lesson.test.ts src/features/lessons/event-v3/event-v3-contract.test.ts src/features/lessons/grid-v3/grid-v3-contract.test.ts
+
+      - name: OPS-059 unit tests (coach audio manifest/index/disk audit, no orphans, production-approval guard)
+        run: npx vitest run src/features/lessons/voice/coach-audio.test.ts
 
   scratch-rls-postgres:
     runs-on: ubuntu-latest
@@ -1228,6 +1233,40 @@ jobs:
         if: always()
         with:
           name: ops-058-step-coach-evidence
+          path: apps/web/test-results/
+
+  ops-059-coach-audio:
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify preinstalled real Chrome (avoid 9-minute apt install)
+        run: |
+          command -v google-chrome
+          google-chrome --version
+      - name: Install ffmpeg for the audio audit (ffprobe is not preinstalled on the runner)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          command -v ffprobe
+          ffprobe -version | head -1
+      - name: Audit OPS-059 coach audio (742 static MP3 integrity, manifest coverage, no generation)
+        run: node scripts/ops-059-generate-audio.mjs --check
+      - name: Run OPS-059 coach audio spec (static playback, three engines, three viewports, fallback, step switch, lesson-03 notice)
+        run: npx playwright test tests/e2e/ops-059-coach-audio.spec.ts --project=desktop --workers=2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ops-059-coach-audio-evidence
           path: apps/web/test-results/
 
   scratch-vm-local:

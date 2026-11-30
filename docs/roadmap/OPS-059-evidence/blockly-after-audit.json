@@ -1,0 +1,848 @@
+{
+  "desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "controls": {
+      "zoom": [
+        {
+          "cls": "blocklyZoom blocklyZoomOut",
+          "href": "/blockly-media/sprites.png",
+          "point": {
+            "x": 1033,
+            "y": 697
+          },
+          "display": "inline"
+        },
+        {
+          "cls": "blocklyZoom blocklyZoomIn",
+          "href": "/blockly-media/sprites.png",
+          "point": {
+            "x": 1033,
+            "y": 663
+          },
+          "display": "inline"
+        },
+        {
+          "cls": "blocklyZoom blocklyZoomReset",
+          "href": "/blockly-media/sprites.png",
+          "point": {
+            "x": 1033,
+            "y": 620
+          },
+          "display": "inline"
+        }
+      ],
+      "touch": [
+        {
+          "label": "缩小脚本",
+          "display": "inline-block",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "label": "重置脚本缩放",
+          "display": "inline-block",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "label": "放大脚本",
+          "display": "inline-block",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    "before": {
+      "scale": "0.9",
+      "blocks": 1,
+      "played": []
+    },
+    "steps": [
+      {
+        "op": "zoomIn",
+        "via": "blockly",
+        "scale": "1.08",
+        "audio": [
+          {
+            "kind": "decoded",
+            "duration": 0.009791666666666667,
+            "state": "running"
+          },
+          {
+            "kind": "decoded",
+            "duration": 0.04016666666666667,
+            "state": "running"
+          },
+          {
+            "kind": "decoded",
+            "duration": 0.10139583333333334,
+            "state": "running"
+          }
+        ]
+      },
+      {
+        "op": "zoomOut",
+        "via": "blockly",
+        "scale": "0.9000000000000001",
+        "audio": [
+          {
+            "kind": "decoded",
+            "duration": 0.009791666666666667,
+            "state": "running"
+          },
+          {
+            "kind": "decoded",
+            "duration": 0.04016666666666667,
+            "state": "running"
+          },
+          {
+            "kind": "decoded",
+            "duration": 0.10139583333333334,
+            "state": "running"
+          }
+        ]
+      },
+      {
+        "op": "reset",
+        "via": "blockly",
+        "scale": "0.9",
+        "audio": [
+          {
+            "kind": "decoded",
+            "duration": 0.009791666666666667,
+            "state": "running"
+          },
+          {
+            "kind": "decoded",
+            "duration": 0.04016666666666667,
+            "state": "running"
+          },
+          {
+            "kind": "decoded",
+            "duration": 0.10139583333333334,
+            "state": "running"
+          }
+        ]
+      }
+    ],
+    "afterAdd": {
+      "blocks": [
+        {
+          "id": "t`bWZZK/LJ@,?0-@4CX{",
+          "box": {
+            "x": 544,
+            "y": 206,
+            "width": 141.93505859375,
+            "height": 108.45001220703125,
+            "top": 206,
+            "right": 685.93505859375,
+            "bottom": 314.45001220703125,
+            "left": 544
+          }
+        },
+        {
+          "id": "[d661J#k@[57}%gd/-wl",
+          "box": {
+            "x": 544,
+            "y": 264.04998779296875,
+            "width": 141.93505859375,
+            "height": 50.4000244140625,
+            "top": 264.04998779296875,
+            "right": 685.93505859375,
+            "bottom": 314.45001220703125,
+            "left": 544
+          }
+        }
+      ],
+      "audio": [
+        {
+          "kind": "decoded",
+          "duration": 0.009791666666666667,
+          "state": "running"
+        },
+        {
+          "kind": "decoded",
+          "duration": 0.04016666666666667,
+          "state": "running"
+        },
+        {
+          "kind": "decoded",
+          "duration": 0.10139583333333334,
+          "state": "running"
+        }
+      ]
+    },
+    "trashResult": {
+      "dragFrom": {
+        "x": 614.967529296875,
+        "y": 289.25
+      },
+      "trashPoint": {
+        "x": 1018,
+        "y": 691
+      },
+      "remainingMainBlocks": 1,
+      "audio": [
+        {
+          "kind": "decoded",
+          "duration": 0.009791666666666667,
+          "state": "running"
+        },
+        {
+          "kind": "decoded",
+          "duration": 0.04016666666666667,
+          "state": "running"
+        },
+        {
+          "kind": "decoded",
+          "duration": 0.10139583333333334,
+          "state": "running"
+        },
+        {
+          "kind": "start",
+          "duration": 0.009791666666666667,
+          "state": "running"
+        },
+        {
+          "kind": "start",
+          "duration": 0.10139583333333334,
+          "state": "running"
+        }
+      ]
+    },
+    "requests": [
+      {
+        "url": "http://127.0.0.1:3100/blockly-media/sprites.png",
+        "status": 200,
+        "type": "image/png"
+      },
+      {
+        "url": "http://127.0.0.1:3100/blockly-media/click.mp3",
+        "status": 200,
+        "type": "audio/mpeg"
+      },
+      {
+        "url": "http://127.0.0.1:3100/blockly-media/disconnect.mp3",
+        "status": 200,
+        "type": "audio/mpeg"
+      },
+      {
+        "url": "http://127.0.0.1:3100/blockly-media/delete.mp3",
+        "status": 200,
+        "type": "audio/mpeg"
+      },
+      {
+        "url": "http://127.0.0.1:3100/blockly-media/handdelete.cur",
+        "status": 200,
+        "type": "application/octet-stream"
+      }
+    ],
+    "failed": [],
+    "v2": [],
+    "audio": [
+      {
+        "kind": "decoded",
+        "duration": 0.009791666666666667,
+        "state": "running"
+      },
+      {
+        "kind": "decoded",
+        "duration": 0.04016666666666667,
+        "state": "running"
+      },
+      {
+        "kind": "decoded",
+        "duration": 0.10139583333333334,
+        "state": "running"
+      },
+      {
+        "kind": "start",
+        "duration": 0.009791666666666667,
+        "state": "running"
+      },
+      {
+        "kind": "start",
+        "duration": 0.10139583333333334,
+        "state": "running"
+      }
+    ]
+  },
+  "tablet": {
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "controls": {
+      "zoom": [
+        {
+          "cls": "blocklyZoom blocklyZoomOut",
+          "href": "/blockly-media/sprites.png",
+          "point": {
+            "x": 721,
+            "y": 826
+          },
+          "display": "inline"
+        },
+        {
+          "cls": "blocklyZoom blocklyZoomIn",
+          "href": "/blockly-media/sprites.png",
+          "point": {
+            "x": 721,
+            "y": 792
+          },
+          "display": "inline"
+        },
+        {
+          "cls": "blocklyZoom blocklyZoomReset",
+          "href": "/blockly-media/sprites.png",
+          "point": {
+            "x": 721,
+            "y": 749
+          },
+          "display": "inline"
+        }
+      ],
+      "touch": [
+        {
+          "label": "缩小脚本",
+          "display": "inline-block",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "label": "重置脚本缩放",
+          "display": "inline-block",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "label": "放大脚本",
+          "display": "inline-block",
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ]
+    },
+    "before": {
+      "scale": "0.9",
+      "blocks": 1,
+      "played": []
+    },
+    "steps": [
+      {
+        "op": "zoomIn",
+        "via": "blockly",
+        "scale": "1.08",
+        "audio": [
+          {
+            "kind": "decoded",
+            "duration": 0.009791666666666667,
+            "state": "running"
+          },
+          {
+            "kind": "decoded",
+            "duration": 0.04016666666666667,
+            "state": "running"
+          },
+          {
+            "kind": "decoded",
+            "duration": 0.10139583333333334,
+            "state": "running"
+          }
+        ]
+      },
+      {
+        "op": "zoomOut",
+        "via": "blockly",
+        "scale": "0.9000000000000001",
+        "audio": [
+          {
+            "kind": "decoded",
+            "duration": 0.009791666666666667,
+            "state": "running"
+          },
+          {
+            "kind": "decoded",
+            "duration": 0.04016666666666667,
+            "state": "running"
+          },
+          {
+            "kind": "decoded",
+            "duration": 0.10139583333333334,
+            "state": "running"
+          }
+        ]
+      },
+      {
+        "op": "reset",
+        "via": "blockly",
+        "scale": "0.9",
+        "audio": [
+          {
+            "kind": "decoded",
+            "duration": 0.009791666666666667,
+            "state": "running"
+          },
+          {
+            "kind": "decoded",
+            "duration": 0.04016666666666667,
+            "state": "running"
+          },
+          {
+            "kind": "decoded",
+            "duration": 0.10139583333333334,
+            "state": "running"
+          }
+        ]
+      }
+    ],
+    "afterAdd": {
+      "blocks": [
+        {
+          "id": "F$OP_cBbr|/ZbS2Ft1?j",
+          "box": {
+            "x": 326,
+            "y": 240,
+            "width": 141.93508911132812,
+            "height": 108.45001220703125,
+            "top": 240,
+            "right": 467.9350891113281,
+            "bottom": 348.45001220703125,
+            "left": 326
+          }
+        },
+        {
+          "id": "n.#+j*~OLs4~POag%k+o",
+          "box": {
+            "x": 326,
+            "y": 298.04998779296875,
+            "width": 141.93508911132812,
+            "height": 50.4000244140625,
+            "top": 298.04998779296875,
+            "right": 467.9350891113281,
+            "bottom": 348.45001220703125,
+            "left": 326
+          }
+        }
+      ],
+      "audio": [
+        {
+          "kind": "decoded",
+          "duration": 0.009791666666666667,
+          "state": "running"
+        },
+        {
+          "kind": "decoded",
+          "duration": 0.04016666666666667,
+          "state": "running"
+        },
+        {
+          "kind": "decoded",
+          "duration": 0.10139583333333334,
+          "state": "running"
+        }
+      ]
+    },
+    "trashResult": {
+      "dragFrom": {
+        "x": 396.96754455566406,
+        "y": 323.25
+      },
+      "trashPoint": {
+        "x": 706,
+        "y": 820
+      },
+      "remainingMainBlocks": 1,
+      "audio": [
+        {
+          "kind": "decoded",
+          "duration": 0.009791666666666667,
+          "state": "running"
+        },
+        {
+          "kind": "decoded",
+          "duration": 0.04016666666666667,
+          "state": "running"
+        },
+        {
+          "kind": "decoded",
+          "duration": 0.10139583333333334,
+          "state": "running"
+        },
+        {
+          "kind": "start",
+          "duration": 0.009791666666666667,
+          "state": "running"
+        },
+        {
+          "kind": "start",
+          "duration": 0.10139583333333334,
+          "state": "running"
+        }
+      ]
+    },
+    "requests": [
+      {
+        "url": "http://127.0.0.1:3100/blockly-media/sprites.png",
+        "status": 200,
+        "type": "image/png"
+      },
+      {
+        "url": "http://127.0.0.1:3100/blockly-media/disconnect.mp3",
+        "status": 200,
+        "type": "audio/mpeg"
+      },
+      {
+        "url": "http://127.0.0.1:3100/blockly-media/click.mp3",
+        "status": 200,
+        "type": "audio/mpeg"
+      },
+      {
+        "url": "http://127.0.0.1:3100/blockly-media/delete.mp3",
+        "status": 200,
+        "type": "audio/mpeg"
+      },
+      {
+        "url": "http://127.0.0.1:3100/blockly-media/handdelete.cur",
+        "status": 200,
+        "type": "application/octet-stream"
+      }
+    ],
+    "failed": [],
+    "v2": [],
+    "audio": [
+      {
+        "kind": "decoded",
+        "duration": 0.009791666666666667,
+        "state": "running"
+      },
+      {
+        "kind": "decoded",
+        "duration": 0.04016666666666667,
+        "state": "running"
+      },
+      {
+        "kind": "decoded",
+        "duration": 0.10139583333333334,
+        "state": "running"
+      },
+      {
+        "kind": "start",
+        "duration": 0.009791666666666667,
+        "state": "running"
+      },
+      {
+        "kind": "start",
+        "duration": 0.10139583333333334,
+        "state": "running"
+      }
+    ]
+  },
+  "phone": {
+    "viewport": {
+      "width": 375,
+      "height": 812
+    },
+    "controls": {
+      "zoom": [
+        {
+          "cls": "blocklyZoom blocklyZoomOut",
+          "href": "/blockly-media/sprites.png",
+          "point": {
+            "x": 330,
+            "y": 598
+          },
+          "display": "none"
+        },
+        {
+          "cls": "blocklyZoom blocklyZoomIn",
+          "href": "/blockly-media/sprites.png",
+          "point": {
+            "x": 330,
+            "y": 564
+          },
+          "display": "none"
+        },
+        {
+          "cls": "blocklyZoom blocklyZoomReset",
+          "href": "/blockly-media/sprites.png",
+          "point": {
+            "x": 330,
+            "y": 521
+          },
+          "display": "none"
+        }
+      ],
+      "touch": [
+        {
+          "label": "缩小脚本",
+          "display": "block",
+          "box": {
+            "x": 216,
+            "y": 714.953125,
+            "width": 44,
+            "height": 44,
+            "top": 714.953125,
+            "right": 260,
+            "bottom": 758.953125,
+            "left": 216
+          }
+        },
+        {
+          "label": "重置脚本缩放",
+          "display": "block",
+          "box": {
+            "x": 264,
+            "y": 714.953125,
+            "width": 44,
+            "height": 44,
+            "top": 714.953125,
+            "right": 308,
+            "bottom": 758.953125,
+            "left": 264
+          }
+        },
+        {
+          "label": "放大脚本",
+          "display": "block",
+          "box": {
+            "x": 312,
+            "y": 714.953125,
+            "width": 44,
+            "height": 44,
+            "top": 714.953125,
+            "right": 356,
+            "bottom": 758.953125,
+            "left": 312
+          }
+        }
+      ]
+    },
+    "before": {
+      "scale": "0.9",
+      "blocks": 1,
+      "played": []
+    },
+    "steps": [
+      {
+        "op": "zoomIn",
+        "skipped": "hidden"
+      },
+      {
+        "op": "zoomOut",
+        "skipped": "hidden"
+      },
+      {
+        "op": "reset",
+        "skipped": "hidden"
+      },
+      {
+        "op": "zoomIn",
+        "via": "touch",
+        "scale": "1.08"
+      },
+      {
+        "op": "zoomOut",
+        "via": "touch",
+        "scale": "0.9000000000000001"
+      },
+      {
+        "op": "reset",
+        "via": "touch",
+        "scale": "0.9"
+      }
+    ],
+    "afterAdd": {
+      "blocks": [
+        {
+          "id": "EH]Sum;D76)w?F:r3x`x",
+          "box": {
+            "x": 246.93507385253906,
+            "y": 220,
+            "width": 94.62339782714844,
+            "height": 72.29998779296875,
+            "top": 220,
+            "right": 341.5584716796875,
+            "bottom": 292.29998779296875,
+            "left": 246.93507385253906
+          }
+        },
+        {
+          "id": "!q836NYY=KJg@|WK@9iO",
+          "box": {
+            "x": 246.93507385253906,
+            "y": 258.70001220703125,
+            "width": 94.62339782714844,
+            "height": 33.5999755859375,
+            "top": 258.70001220703125,
+            "right": 341.5584716796875,
+            "bottom": 292.29998779296875,
+            "left": 246.93507385253906
+          }
+        }
+      ],
+      "audio": [
+        {
+          "kind": "decoded",
+          "duration": 0.009791666666666667,
+          "state": "running"
+        },
+        {
+          "kind": "decoded",
+          "duration": 0.04016666666666667,
+          "state": "running"
+        },
+        {
+          "kind": "decoded",
+          "duration": 0.10139583333333334,
+          "state": "running"
+        }
+      ]
+    },
+    "trashResult": {
+      "dragFrom": {
+        "x": 294.2467727661133,
+        "y": 275.5
+      },
+      "trashPoint": {
+        "x": 315,
+        "y": 544
+      },
+      "remainingMainBlocks": 1,
+      "audio": [
+        {
+          "kind": "decoded",
+          "duration": 0.009791666666666667,
+          "state": "running"
+        },
+        {
+          "kind": "decoded",
+          "duration": 0.04016666666666667,
+          "state": "running"
+        },
+        {
+          "kind": "decoded",
+          "duration": 0.10139583333333334,
+          "state": "running"
+        },
+        {
+          "kind": "start",
+          "duration": 0.009791666666666667,
+          "state": "running"
+        },
+        {
+          "kind": "start",
+          "duration": 0.10139583333333334,
+          "state": "running"
+        }
+      ]
+    },
+    "requests": [
+      {
+        "url": "http://127.0.0.1:3100/blockly-media/sprites.png",
+        "status": 200,
+        "type": "image/png"
+      },
+      {
+        "url": "http://127.0.0.1:3100/blockly-media/click.mp3",
+        "status": 200,
+        "type": "audio/mpeg"
+      },
+      {
+        "url": "http://127.0.0.1:3100/blockly-media/disconnect.mp3",
+        "status": 200,
+        "type": "audio/mpeg"
+      },
+      {
+        "url": "http://127.0.0.1:3100/blockly-media/delete.mp3",
+        "status": 200,
+        "type": "audio/mpeg"
+      },
+      {
+        "url": "http://127.0.0.1:3100/blockly-media/handdelete.cur",
+        "status": 200,
+        "type": "application/octet-stream"
+      }
+    ],
+    "failed": [],
+    "v2": [],
+    "audio": [
+      {
+        "kind": "decoded",
+        "duration": 0.009791666666666667,
+        "state": "running"
+      },
+      {
+        "kind": "decoded",
+        "duration": 0.04016666666666667,
+        "state": "running"
+      },
+      {
+        "kind": "decoded",
+        "duration": 0.10139583333333334,
+        "state": "running"
+      },
+      {
+        "kind": "start",
+        "duration": 0.009791666666666667,
+        "state": "running"
+      },
+      {
+        "kind": "start",
+        "duration": 0.10139583333333334,
+        "state": "running"
+      }
+    ]
+  }
+}

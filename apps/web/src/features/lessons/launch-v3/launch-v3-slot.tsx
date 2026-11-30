@@ -39,6 +39,8 @@ import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 import { LessonDraftOwnerContext } from '@/features/lessons/lesson-draft-boundary'
 import { scopedLessonDraftKey } from '@/features/lessons/scoped-draft-key'
 import { getMainCharacterLabel } from '@/features/lessons/playable-stage/playable-stage'
+import { coachOpeningText } from '@/features/lessons/voice/coach-opening'
+import { ReadAloudButton, stopCoachAudio } from '@/features/lessons/voice/read-aloud'
 import { BlocklyStudioMission, BlocklyStudioSteps } from '@/features/lessons/workspace/blockly-studio-layout'
 import { draftKeyFor } from '@/features/lessons/workspace/lesson-contract'
 import { StepCoachCard } from '@/features/lessons/workspace/step-coach-card'
@@ -239,6 +241,10 @@ export function LaunchEditorSlot({ initial, onChange, editable, shell, onJudgmen
     steps.length > 0 ? Math.round(Math.min(100, Math.max(0, ((safeIndex + 1) / steps.length) * 100))) : 0
   const step = steps[safeIndex]
   const stepId = step?.id ?? ''
+  useEffect(() => {
+    stopCoachAudio(false)
+    return () => stopCoachAudio(false)
+  }, [stepId])
   const savedBlocks = draft.programs[stepId]
   const blocks: ProgramBlock[] = savedBlocks ?? launchStarterProgram(lessonId, stepId)
   const passedHere = draft.passed.includes(stepId)
@@ -623,8 +629,26 @@ export function LaunchEditorSlot({ initial, onChange, editable, shell, onJudgmen
           <div className="kc-v3-task-copy">
             <h2 data-testid="launch-v3-step-title"><span className="sr-only">第 {safeIndex + 1} 关：</span>{step.title}</h2>
             <p data-testid="launch-v3-instruction">{coach?.task ?? compactTask(step.instruction)}</p>
+            <div className="kc-v3-task-audio" data-testid="launch-task-audio">
+              {safeIndex === 0 ? (
+                <ReadAloudButton
+                  key={`${lesson.id}/opening`}
+                  text={coachOpeningText(lesson.title, lesson.goal)}
+                  testId="launch-read-opening"
+                  label="听开场"
+                  audioKey={`${lesson.id}/opening`}
+                />
+              ) : null}
+              <ReadAloudButton
+                key={`${lesson.id}/${step.id}/task`}
+                text={coach?.task ?? compactTask(step.instruction)}
+                testId="launch-read-task"
+                label="听任务"
+                audioKey={`${lesson.id}/${step.id}/task`}
+              />
+            </div>
           </div>
-          {coach ? <StepCoachCard key={step.id} coach={coach} testId="launch-step-coach" /> : null}
+          {coach ? <StepCoachCard key={step.id} coach={coach} testId="launch-step-coach" audioKeyPrefix={`${lesson.id}/${step.id}`} /> : null}
           <button
             type="button"
             data-testid="launch-v3-complete-step"
@@ -642,7 +666,18 @@ export function LaunchEditorSlot({ initial, onChange, editable, shell, onJudgmen
         {stepFeedback ? (
           <div className="kc-feedback kc-feedback-success" data-testid="lesson-feedback-card">
             <p className="kc-feedback-title">刚完成的小结果</p>
-            <p className="mt-1" data-testid="lesson-feedback-preview">{stepFeedback}</p>
+            <div className="flex flex-wrap items-start gap-2">
+              <p className="mt-1 flex-1" data-testid="lesson-feedback-preview">{stepFeedback}</p>
+              <ReadAloudButton
+                key={stepFeedback}
+                text={stepFeedback}
+                testId="launch-read-feedback"
+                label="听鼓励"
+                speaker="xiaoyi"
+                audioKey={`${lesson.id}/completion`}
+                className="kc-read-aloud-sm"
+              />
+            </div>
           </div>
         ) : null}
         {remedialLessonId || remedialMicroScript ? (
@@ -774,7 +809,9 @@ export function LaunchEditorSlot({ initial, onChange, editable, shell, onJudgmen
         </p>
       ) : null}
 
-      {notice && <p className="kc-v3-alert" data-testid="launch-v3-notice">{notice}</p>}
+      {notice ? (
+        <p className="kc-v3-alert" data-testid="launch-v3-notice" role="status">{notice}</p>
+      ) : null}
     </div>
   )
 }

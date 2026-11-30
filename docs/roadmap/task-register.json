@@ -4470,6 +4470,31 @@
         "gaps": "全量 Vitest 4 个失败文件为基线既有，未在本任务修复，未计为通过。生产定向验收第 4 项（切换关卡后教学内容更新与提示重置）生产未验证：访客纯界面操作下 Grid 第 1 关点“完成这一关”无反馈，疑似需先完成本关任务才生效，未硬做题；同行为由 main CI 的 ops-058-step-coach 切换测试覆盖（13/13 通过），不阻塞关账。lesson-12 第一关提示与关卡目标不一致的问题已由 OPS-058 修复，用户产品验收及生产定向验收通过。OPS-058 Playwright 规格已由主 Muse 在最终集成接线：curriculum-content 新增 ops-058-step-coach 门禁（--project=desktop，13 条一次跑完）与 OPS-058 unit tests 步；deploy.yml e2e-blockly 固定 SPECS 未加（OPS-057 同例）；lesson-workspace-e2e.yml 未动（只服务 lesson-workspace.spec.ts）。OPS-057 保持 completed；本任务未改 OPS-057 条目。"
       },
       "notes": "2026-11-28 按正式裁定从 32de763d 干净基线新建 worktree 与分支 codex/ops-058-blockly-v3-pedagogy；旧混合工作区未复用、未迁移 StepGuideCard。2026-11-29 提交 66394c5a 并创建 Draft PR #592；阶段复审后提交 33cd6f40，整改错误实验默认文案、按知识点提示、启蒙当前关语义、矩阵生成器与新增语义测试；3b78b227 补齐整改前后截图与台账证据，PR CI 60 success / 2 skipped / 0 failure。2026-11-29 第二轮复审整改：提交 21569728 + 8e4e9283，18 个 practice-B 找错关默认只观察、修复留在第 3 层；lesson-12 第 1 关明确只观察起点和预测、不用拼完整毕业节目；全 137 关第 3 层逐关校验；movement 观察补上最终朝向，facing-check 归 movement；矩阵重新生成，定向 32 条（含 slot 回归 90 条）、E2E 13/13、29 入口 HTTP 200。以普通 merge 7225d4c4 对齐 #591 关账后的 main a2a6202c（未强推），OPS-057 保持 completed。状态保持 in_review，等待独立审核，不合并、不部署。 2026-11-29 关账：#592 已合并（merge 8112f0a7，parents a2a6202c + 988b7106），生产部署完成（deploys.log 14:31:20 CST DEPLOYED，镜像 sha256:af15784f…，/api/health 200），生产真实浏览器核验 ①②③⑤⑥⑦⑧ PASS、④切换关卡生产未验证（见 gaps），OPS-058 completed；教学规范冻结（29节137关基线、StepCoach 公共机制、六类教学方式、三级提示规范、跨课程知识衔接规范、137关矩阵生成机制、后续课程统一开发模板）；关账 PR 仅改台账，不重新部署生产。"
+    },
+    {
+      "id": "OPS-059",
+      "title": "Blockly V3 全课程自然情感静态配音（29 节 / 137 关）",
+      "priority": "P1",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [
+        "OPS-058"
+      ],
+      "scope": "按项目负责人正式裁定：为 Grid V3 10 节 50 关、Event V3 8 节 40 关、Launch V3 11 节 47 关，共 29 节 137 关增加自然情感静态配音。晓晓负责课程开场、当前关任务、三层提示与错误提醒；晓伊负责思考问题、完成鼓励与创意引导；语速/音高沿用已验收参数。文本只取真实 lesson/step/StepCoach/practice/mistake 数据，不虚构、不重复生成，保留 OPS-058 已验收教学文案与知识结构。预生成 742 个唯一 MP3（982 条教学语句按内容哈希去重），生成器支持增量、跳过有效文件、失败重试、resume、ffprobe 解码/非空校验、manifest 与运行时精简索引，并提供可替换 provider 与后续 432 课复用路径。播放器静态优先、点击按需加载、全局单例、切关与离课停止、隐藏提示不渲染音频按钮、失败回退 SpeechSynthesis 且不阻塞学习；不触碰森林节奏 Web Audio 与真实运行机制。不改工作台布局、运行判定、进度奖励、作品编辑模式、Scratch/Python；不引入生产实时 TTS 或复杂语音后台。",
+      "acceptance": [
+        "29 节 137 关的音频覆盖可审计：982 条语句对应 742 个唯一 MP3，每条语句可从真实课程/StepCoach 数据追溯到 audioKey 与文件，无缺失、无孤儿文件",
+        "音频只读当前关教学文本：开场、任务、问题、已展开提示、错误提醒、完成鼓励、创意引导；隐藏的进阶提示没有音频按钮，播放不泄露后续关或完整答案",
+        "静态 MP3 优先；切换关卡或离开课程立即停止上一条；任意时刻只有一个教学音频；手动停止/重播可用；缺失、404、解码失败或自动播放被拒时回退浏览器朗读，两者都不可用也不阻塞课程",
+        "工作台视觉、StepCoach 文案、运行/判定/进度/奖励/作品模式、森林节奏鼓点与 Scratch/Python 工作台无回归；不引入生产实时 TTS 服务",
+        "真实 Vitest、ESLint、TypeScript、Node 20 生产构建与真实 Chrome 1440×900 / 768×1024 / 375×812 三断点音频播放测试均有真实结果；失败如实记录，不删测试、不降标准",
+        "Edge-TTS 授权未核实前只作内部验收；不得把试听通过当作商业授权通过；不自行合并、不部署，等待用户产品验收与主 Muse 最终集成"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/594",
+        "localTests": "2026-11-29 本机真实运行：生成器回查 generated=0 skipped=742 failed=0（982 条语句 / 742 唯一片段 / 32,080,896 bytes / 5346.87 秒，全部 ffprobe 可解码）；定向 Vitest 4 文件 26 条通过（静态优先、失败回退、单例停止、隐藏提示无按钮、manifest/索引/文件/无孤儿审计、课程 schema）；三引擎与工作区回归 39 文件 516 条通过；全量 Vitest（最终 HEAD 重跑）289 文件 2943 条通过、4 条失败、2 条 expected fail，失败为 4 个基线既有文件（lesson-scaffold、g2-u3-l02/l03、g2-u3-l05），另有 OPS-058 矩阵测试在 Windows 工作区因 CRLF 与生成器 LF 不一致失败，归一化行尾后内容逐字一致（Linux CI 为 LF）；ESLint 改动文件 0 错误；TypeScript 过滤改动文件 0 错误；Node 20 `next build --webpack` 成功（worktree 的 node_modules 软链导致 Turbopack 拒绝跨目录，CI 全新检出默认构建）；真实构建服务 29/29 条 V3 课程 URL HTTP 200，MP3 返回 200 audio/mpeg；真实 Chrome Playwright 12/12 通过（三引擎 × 三断点 + MP3 被拦截回退浏览器朗读 + 切关停止旧音频并复位按钮 + lesson-03 “第 1 关已完成”状态通知无“听提醒”）。2026-11-29 用户反馈语音入口整改后，受影响单元套件 20 文件 329 条通过、launch 插槽 59 条通过、OPS-052/053/054/EDU-105 22 条通过。截图见 docs/roadmap/OPS-059-evidence/。主 Muse 最终集成 CI 接线：curriculum-content 新增 ops-059-coach-audio 门禁（生成器 --check 审计 742 个 MP3 完整性 + 12 条专项 E2E，--project=desktop）与 curriculum-web OPS-059 unit tests 步（coach-audio.test.ts：manifest/索引/文件/无孤儿审计与 productionApproved=false 守卫）；未改授权标记，manifest 仍为 internal-acceptance-only、productionApproved=false。回退测试修复：CI 环境无语音，SpeechSynthesis 朗读会瞬间结束、speech 状态观测不到，测试内以 addInitScript 桩住 speak 使回退状态可断言；断言本身不变，未改产品代码。",
+        "gaps": "Edge-TTS 内部试听通过，但 Microsoft Edge 朗读服务、edge-tts 工具与生成音频的正式商业使用授权尚未取得核实；manifest 标记 usage=internal-acceptance-only、productionApproved=false。自动化测试只证明资源与播放机制，不代替人工听感验收；真实儿童试听待用户完成。全量 Vitest 另有 4 个基线既有失败文件（lesson-scaffold、g2-u3-l02/l03、g2-u3-l05）与 OPS-058 矩阵的 Windows CRLF 差异（内容未变，Linux CI 为 LF），均未计为通过。"
+      },
+      "notes": "2026-11-29 在 OPS-058 / #592 合并及 #593 关账后，从 origin/main ed545b55 新建独立 worktree kids-ops059 与分支 codex/ops-059-coach-audio；未修改 #592/#593 或其他 Agent 成果。使用尚未占用的 OPS-059 编号。"
     }
     ]
 }

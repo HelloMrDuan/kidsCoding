@@ -82,7 +82,8 @@ export function EventStageSlot({ sceneActions }: StageSlotProps) {
   }, [runAdapter, draft.stepIndex])
 
   const observation = runAdapter.getExecutionSnapshot()
-  const step = lesson.steps[Math.min(Math.max(draft.stepIndex, 0), lesson.steps.length - 1)]
+  const activeStepIndex = Math.min(Math.max(draft.stepIndex, 0), lesson.steps.length - 1)
+  const step = lesson.steps[activeStepIndex]
   const stepId = step.id
   const target = draft.creative?.[stepId]?.target
   const needsPick = !!step.creative && !target
@@ -220,9 +221,20 @@ export function EventStageSlot({ sceneActions }: StageSlotProps) {
     return (
       <section className="kc-lesson-shell p-6" data-testid="grid-lesson-finished">
         <div className="kc-feedback kc-feedback-success">
-          <p className="kc-feedback-title">
-            🎉 {lesson.title}：{lesson.steps.length} 关全部真的检查通过了！
-          </p>
+          <div className="flex flex-wrap items-start gap-2">
+            <p className="kc-feedback-title flex-1">
+              🎉 {lesson.title}：{lesson.steps.length} 关全部真的检查通过了！
+            </p>
+            <ReadAloudButton
+              key={`${lesson.id}/completion`}
+              text={`🎉 ${lesson.title}：${lesson.steps.length} 关全部真的检查通过了！`}
+              testId="event-read-completion"
+              label="听鼓励"
+              speaker="xiaoyi"
+              audioKey={`${lesson.id}/completion`}
+              className="kc-read-aloud-sm"
+            />
+          </div>
           <p className="mt-2 kc-text-muted">给家长：{lesson.parentQuestion}</p>
           <p className="mt-2 kc-text-muted">这是实验课，成绩只保存在本机，不是正式课程成绩。</p>
         </div>
@@ -265,11 +277,8 @@ export function EventStageSlot({ sceneActions }: StageSlotProps) {
         data-testid="grid-predict"
       >
         <span className="flex-1">🤔 {step.predict}</span>
-        <ReadAloudButton
-          key={step.id}
-          testId="grid-read-instruction"
-          text={`第 ${draft.stepIndex + 1} 关，${step.title}。${step.instruction}。${step.predict}`}
-        />
+        {/* OPS-059 UX 收口：同一个问题已在任务区 StepCoachCard 提供朗读，
+            舞台这里只保留文字，避免同一内容两处重复朗读。 */}
         {step.predictChoices ? (
           <div className="grid w-full gap-2 sm:grid-cols-2" data-testid="grid-predict-choices">
             {step.predictChoices.map((choice, choiceIndex) => (
@@ -294,7 +303,18 @@ export function EventStageSlot({ sceneActions }: StageSlotProps) {
           className="mt-3 rounded-[8px] border border-sky-200 bg-sky-50 p-3 text-sm font-bold text-sky-950"
           data-testid="grid-creative"
         >
-          <p>🌟 {step.creative.prompt}</p>
+          <div className="flex flex-wrap items-start gap-2">
+            <p className="flex-1">🌟 {step.creative.prompt}</p>
+            <ReadAloudButton
+              key={`${lesson.id}/${step.id}/creative-prompt`}
+              text={step.creative.prompt}
+              testId="event-read-creative"
+              label="听创意提示"
+              speaker="xiaoyi"
+              audioKey={`${lesson.id}/${step.id}/creative-prompt`}
+              className="kc-read-aloud-sm"
+            />
+          </div>
           <div className="mt-2 grid grid-cols-3 gap-2" data-testid="grid-goal-choices">
             {step.creative.choices.map((id, choiceIndex) => (
               <button
@@ -347,9 +367,10 @@ export function EventStageSlot({ sceneActions }: StageSlotProps) {
             <span className="flex-1">{feedback.text}</span>
             {feedback.tone === 'error' || feedback.tone === 'success' ? (
               <ReadAloudButton
-                key={feedback.text}
+                key={`${step.id}/${feedback.text}`}
                 testId="grid-read-feedback"
                 text={feedback.text}
+                speaker={feedback.tone === 'success' ? 'xiaoyi' : 'xiaoxiao'}
               />
             ) : null}
           </div>
@@ -521,10 +542,7 @@ function EventReflectionCheck({
     <section className="kc-surface-3d mt-4 rounded-[18px] p-5" data-testid="grid-reflection">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-lg font-black">💭 想一想：{check.question}</h3>
-        <ReadAloudButton
-          testId="grid-read-reflection"
-          text={`想一想，${check.question} ${check.options.map((option, index) => `第${index + 1}个，${option.text}`).join('。')}`}
-        />
+        {/* OPS-059：课后反思没有已验收的静态片段，保留文字，不用浏览器语音兜底。 */}
       </div>
       <div className="mt-3 grid gap-2 sm:grid-cols-3">
         {check.options.map((option, index) => (

@@ -1,0 +1,33 @@
+# OPS-059 本地真实构建入口（http://127.0.0.1:3100）
+
+2026-11-29 生产构建 `next build --webpack` 后逐条请求，29/29 返回 HTTP 200。
+
+200 /studio/blockly/grid/G0-U1-L01
+200 /studio/blockly/grid/G0-U1-L02
+200 /studio/blockly/grid/G0-U1-L03
+200 /studio/blockly/grid/G0-U1-L04
+200 /studio/blockly/grid/G0-U1-L05
+200 /studio/blockly/grid/G0-U1-L06
+200 /studio/blockly/grid/G0-U3-L01
+200 /studio/blockly/grid/G0-U3-L02
+200 /studio/blockly/grid/G0-U3-L03
+200 /studio/blockly/grid/G0-U3-L05
+200 /studio/blockly/event/G0-U2-L01
+200 /studio/blockly/event/G0-U2-L02
+200 /studio/blockly/event/G0-U2-L03
+200 /studio/blockly/event/G0-U2-L04
+200 /studio/blockly/event/G0-U2-L05
+200 /studio/blockly/event/G0-U2-L06
+200 /studio/blockly/event/G0-U3-L04
+200 /studio/blockly/event/G0-U3-L06
+200 /studio/blockly/launch/lesson-02-forest-greeting
+200 /studio/blockly/launch/lesson-03-forest-story
+200 /studio/blockly/launch/lesson-04-meadow-scene
+200 /studio/blockly/launch/lesson-05-meadow-order
+200 /studio/blockly/launch/lesson-06-meadow-story
+200 /studio/blockly/launch/lesson-07-garden-click
+200 /studio/blockly/launch/lesson-08-garden-dialogue
+200 /studio/blockly/launch/lesson-09-garden-story
+200 /studio/blockly/launch/lesson-10-second-friend
+200 /studio/blockly/launch/lesson-11-duo-rehearsal
+200 /studio/blockly/launch/lesson-12-graduation-show

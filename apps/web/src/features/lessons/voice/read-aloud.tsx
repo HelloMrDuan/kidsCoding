@@ -1,67 +1,259 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+
+import {
+  coachAudioSourceFor,
+  findCoachAudio,
+  type CoachSpeakerId,
+} from './coach-audio'
+import { speakableText } from './speakable-text'
+
+export { speakableText }
 
 /**
- * EDU-105: 5–7 year olds read slowly, so every instruction, prediction,
- * diagnosis and hint can be read aloud with the browser's own Chinese voice.
- * Nothing is recorded or uploaded; unsupported browsers simply hide the button.
+ * OPS-059: static-audio-first read aloud with a browser-voice fallback.
+ *
+ * One module-level session owns all teaching playback. Starting any clip stops
+ * the previous one; a missing/corrupt MP3 falls back to SpeechSynthesis; if
+ * neither works the button disappears and the lesson keeps working. This
+ * controller never touches Web Audio, so the forest-rhythm drum sounds and the
+ * real run mechanics are unaffected.
  */
-export function canReadAloud(): boolean {
+type PlayOptions = {
+  text: string
+  speaker?: CoachSpeakerId
+  audioKey?: string
+  onEnd?: () => void
+  onSource?: (source: 'static' | 'speech') => void
+}
+
+type ActiveSession = {
+  id: number
+  stop: () => void
+  onEnd?: () => void
+}
+
+let activeSession: ActiveSession | null = null
+let nextSessionId = 1
+
+function canSpeech(): boolean {
   return typeof window !== 'undefined' && !!window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function'
 }
 
-/** Strip emoji and layer labels so the voice reads only the words a child needs. */
-export function speakableText(text: string): string {
-  return text
-    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '')
-    .replace(/（第\s*\d\s*层）/g, '')
-    .replace(/→/g, '，然后')
-    .replace(/\s+/g, ' ')
-    .trim()
+/** Browser fallback support, kept for existing callers/tests. */
+export function canReadAloud(): boolean {
+  return canSpeech()
 }
 
-export function readAloud(text: string, onEnd?: () => void): boolean {
-  if (!canReadAloud()) return false
+/** Stop the one teaching clip (or fallback utterance) that is playing. */
+export function stopCoachAudio(notify = true): void {
+  const session = activeSession
+  activeSession = null
+  if (!session) return
+  try {
+    session.stop()
+  } catch {
+    // A stopped or disposed media element must never break the lesson.
+  }
+  if (notify) session.onEnd?.()
+}
+
+function finish(session: ActiveSession): void {
+  if (activeSession?.id !== session.id) return
+  activeSession = null
+  session.onEnd?.()
+}
+
+function playSpeech(options: PlayOptions): boolean {
+  if (!canSpeech()) return false
   const synth = window.speechSynthesis
-  synth.cancel()
-  const utterance = new window.SpeechSynthesisUtterance(speakableText(text))
+  const utterance = new window.SpeechSynthesisUtterance(speakableText(options.text))
   utterance.lang = 'zh-CN'
-  utterance.rate = 0.85
-  utterance.pitch = 1.1
-  const voice = synth.getVoices?.().find(v => v.lang?.toLowerCase().startsWith('zh'))
+  utterance.rate = 0.9
+  utterance.pitch = 1.05
+  const voice = synth.getVoices?.().find((item) => item.lang?.toLowerCase().startsWith('zh'))
   if (voice) utterance.voice = voice
-  utterance.onend = () => onEnd?.()
-  utterance.onerror = () => onEnd?.()
-  synth.speak(utterance)
+
+  try {
+    synth.cancel()
+  } catch {
+    // Some embedded browsers expose speechSynthesis but throw on cancel.
+  }
+
+  const session: ActiveSession = {
+    id: nextSessionId++,
+    stop: () => {
+      try {
+        synth.cancel()
+      } catch {
+        // Ignore; the button state still resets through onEnd / unmount.
+      }
+    },
+    onEnd: () => options.onEnd?.(),
+  }
+  utterance.onend = () => finish(session)
+  utterance.onerror = () => finish(session)
+  activeSession = session
+  try {
+    synth.speak(utterance)
+    options.onSource?.('speech')
+    return true
+  } catch {
+    activeSession = null
+    return false
+  }
+}
+
+function playStatic(entry: { file: string }, options: PlayOptions): boolean {
+  if (typeof window === 'undefined' || typeof Audio !== 'function') return playSpeech(options)
+  let audio: HTMLAudioElement
+  try {
+    audio = new Audio(entry.file)
+  } catch {
+    return playSpeech(options)
+  }
+  audio.preload = 'auto'
+  const session: ActiveSession = {
+    id: nextSessionId++,
+    stop: () => {
+      try {
+        audio.pause()
+        audio.removeAttribute('src')
+        audio.load()
+      } catch {
+        // Never let media cleanup throw into React.
+      }
+    },
+    onEnd: () => options.onEnd?.(),
+  }
+  let failed = false
+  const fallback = () => {
+    if (failed || activeSession?.id !== session.id) return
+    failed = true
+    activeSession = null
+    try {
+      session.stop()
+    } catch {
+      // Ignore.
+    }
+    if (!playSpeech(options)) options.onEnd?.()
+  }
+  audio.onended = () => finish(session)
+  audio.onerror = fallback
+  activeSession = session
+  options.onSource?.('static')
+  try {
+    const promise = audio.play()
+    if (promise && typeof promise.catch === 'function') promise.catch(fallback)
+  } catch {
+    fallback()
+  }
   return true
 }
 
-export function ReadAloudButton({ text, testId, label = '听一听' }: { text: string; testId: string; label?: string }) {
-  const [supported, setSupported] = useState(false)
+/**
+ * Play one teaching text. Returns false when neither a static clip nor the
+ * browser voice is available; the caller keeps the lesson usable.
+ */
+export function playCoachAudio(options: PlayOptions): boolean {
+  if (typeof window === 'undefined') return false
+  stopCoachAudio()
+  const entry = findCoachAudio({
+    text: options.text,
+    speaker: options.speaker,
+    audioKey: options.audioKey,
+  })
+  if (entry) return playStatic(entry, options)
+  return playSpeech(options)
+}
+
+/** Backwards-compatible wrapper used by existing stage buttons. */
+export function readAloud(
+  text: string,
+  onEnd?: () => void,
+  options: { speaker?: CoachSpeakerId; audioKey?: string } = {},
+): boolean {
+  return playCoachAudio({
+    text,
+    onEnd,
+    speaker: options.speaker ?? 'xiaoxiao',
+    audioKey: options.audioKey,
+  })
+}
+
+/** No external subscription: capability is static for the life of the page. */
+function subscribeNoop() {
+  return () => {}
+}
+
+export function ReadAloudButton({
+  text,
+  testId,
+  label = '听一听',
+  speaker = 'xiaoxiao',
+  audioKey,
+  className = '',
+}: {
+  text: string
+  testId: string
+  label?: string
+  speaker?: CoachSpeakerId
+  audioKey?: string
+  className?: string
+}) {
+  const supported = useSyncExternalStore(
+    subscribeNoop,
+    () => !!text && coachAudioSourceFor({ text, speaker, audioKey }) !== null,
+    () => false,
+  )
   const [speaking, setSpeaking] = useState(false)
+  const [source, setSource] = useState<'static' | 'speech' | null>(null)
+  const ownsPlayback = useRef(false)
+
   useEffect(() => {
-    const timer = window.setTimeout(() => setSupported(canReadAloud()), 0)
     return () => {
-      clearTimeout(timer)
-      if (canReadAloud()) window.speechSynthesis.cancel()
+      if (ownsPlayback.current) {
+        ownsPlayback.current = false
+        stopCoachAudio(false)
+      }
     }
   }, [])
+
   if (!supported || !text) return null
+
   return (
     <button
       type="button"
-      className="kc-read-aloud"
+      className={`kc-read-aloud${className ? ` ${className}` : ''}`}
       data-testid={testId}
       data-speaking={speaking ? 'true' : 'false'}
+      data-audio-source={source ?? undefined}
       aria-label={`${label}：把这段话读出来`}
+      aria-pressed={speaking}
       onClick={() => {
         if (speaking) {
-          window.speechSynthesis.cancel()
+          ownsPlayback.current = false
+          stopCoachAudio()
           setSpeaking(false)
+          setSource(null)
           return
         }
-        if (readAloud(text, () => setSpeaking(false))) setSpeaking(true)
+        const started = playCoachAudio({
+          text,
+          speaker,
+          audioKey,
+          onSource: setSource,
+          onEnd: () => {
+            ownsPlayback.current = false
+            setSpeaking(false)
+            setSource(null)
+          },
+        })
+        if (started) {
+          ownsPlayback.current = true
+          setSpeaking(true)
+        }
       }}
     >
       {speaking ? '⏹ 停一停' : `🔊 ${label}`}

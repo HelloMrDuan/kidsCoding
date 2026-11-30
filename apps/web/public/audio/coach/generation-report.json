@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-11-29T09:46:34.569Z",
+  "provider": {
+    "id": "edge",
+    "engine": "Microsoft Edge Read Aloud (edge-tts 7.3.1)"
+  },
+  "options": {
+    "force": false,
+    "only": null,
+    "limit": null,
+    "concurrency": 4,
+    "retries": 2
+  },
+  "requestedOccurrences": 982,
+  "uniqueClips": 742,
+  "generated": 0,
+  "skipped": 742,
+  "failed": [],
+  "missing": [],
+  "summary": {
+    "lessons": 29,
+    "steps": 137,
+    "occurrences": 982,
+    "uniqueClips": 742,
+    "availableClips": 742,
+    "missingClips": 0,
+    "totalBytes": 32080896,
+    "totalDurationSeconds": 5346.87
+  }
+}

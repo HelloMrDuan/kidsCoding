@@ -37,6 +37,8 @@ import type { GridLesson } from '@/content/curriculum/g0-u1-grid-lessons'
 import { getKidsBlockLabel } from '@/features/lessons/blockly/register-kids-blocks'
 import type { ProgramBlock } from '@/features/lessons/blockly/program-tree'
 import { LessonDraftOwnerContext } from '@/features/lessons/lesson-draft-boundary'
+import { coachOpeningText } from '@/features/lessons/voice/coach-opening'
+import { ReadAloudButton, stopCoachAudio } from '@/features/lessons/voice/read-aloud'
 import { BlocklyStudioMission, BlocklyStudioSteps } from '@/features/lessons/workspace/blockly-studio-layout'
 import type { EditorSlotProps, JudgmentResult } from '@/features/lessons/workspace/workspace-slots'
 
@@ -136,6 +138,12 @@ export function GridEditorSlot({ initial, onChange, editable, shell, onJudgment 
   const step = lesson.steps[stepIndex]
   const coach = buildGridCoach(lesson, step, stepIndex)
   const stepId = step.id
+  // OPS-059: switching the current step (or leaving the lesson) stops the one
+  // teaching clip. The shared controller never touches run/drum sound effects.
+  useEffect(() => {
+    stopCoachAudio(false)
+    return () => stopCoachAudio(false)
+  }, [stepId])
   const blocks: ProgramBlock[] = draft.programs[stepId] ?? gridStarterProgram(step)
   const passedHere = draft.passed.includes(stepId)
   const isLastStep = stepIndex >= lesson.steps.length - 1
@@ -405,8 +413,26 @@ export function GridEditorSlot({ initial, onChange, editable, shell, onJudgment 
                   {step.title}
                 </h2>
                 <p data-testid="grid-instruction">{coach.task ?? compactTask(step.instruction)}</p>
+                <div className="kc-v3-task-audio" data-testid="grid-task-audio">
+                  {stepIndex === 0 ? (
+                    <ReadAloudButton
+                      key={`${lesson.id}/opening`}
+                      text={coachOpeningText(lesson.title, lesson.story)}
+                      testId="grid-read-opening"
+                      label="听开场"
+                      audioKey={`${lesson.id}/opening`}
+                    />
+                  ) : null}
+                  <ReadAloudButton
+                    key={`${lesson.id}/${step.id}/task`}
+                    text={coach.task ?? compactTask(step.instruction)}
+                    testId="grid-read-task"
+                    label="听任务"
+                    audioKey={`${lesson.id}/${step.id}/task`}
+                  />
+                </div>
               </div>
-              <StepCoachCard key={step.id} coach={coach} testId="grid-step-coach" />
+              <StepCoachCard key={step.id} coach={coach} testId="grid-step-coach" audioKeyPrefix={`${lesson.id}/${step.id}`} />
               <button
                 type="button"
                 data-testid="grid-complete-step"

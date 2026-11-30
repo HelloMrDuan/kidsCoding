@@ -190,6 +190,35 @@ describe('OPS-056 LaunchEditorSlot (mocked Blockly surface)', () => {
     expect(persisted.stepIndex).toBe(1)
   })
 
+  it('keeps read-aloud on teaching copy only, never on status notices', async () => {
+    class Utterance {
+      lang = ''
+      rate = 1
+      pitch = 1
+      voice: unknown = null
+      onend: (() => void) | null = null
+      onerror: (() => void) | null = null
+      constructor(public text: string) {}
+    }
+    vi.stubGlobal('SpeechSynthesisUtterance', Utterance)
+    vi.stubGlobal('speechSynthesis', {
+      cancel: vi.fn(),
+      getVoices: () => [],
+      speak: vi.fn(),
+    })
+
+    renderSlot(SINGLE, emptyLaunchDraft(SINGLE))
+    await screen.findByTestId('mock-blockly')
+    // The task keeps its static teaching audio.
+    expect(screen.getByTestId('launch-read-task')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByTestId('launch-v3-complete-step'))
+    expect(screen.getByTestId('launch-v3-notice')).toBeInTheDocument()
+    // A status/progression notice is text-only: no button and no speech entry.
+    expect(screen.queryByTestId('launch-read-notice')).toBeNull()
+    expect(screen.queryByRole('button', { name: /听提醒/ })).toBeNull()
+  })
+
   it('complete is blocked before a successful run, then advances after a passed judgment', async () => {
     const lesson = getLaunchV3Lesson(SINGLE)!
     const index = plainMiddleStep(SINGLE)
