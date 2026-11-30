@@ -52,6 +52,9 @@ env:
   NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
   NEXT_PUBLIC_SCRATCH_GUI_URL: ${{ vars.NEXT_PUBLIC_SCRATCH_GUI_URL }}
   NEXT_PUBLIC_DANCE_SHOW_STARTER_URL: ${{ vars.NEXT_PUBLIC_DANCE_SHOW_STARTER_URL }}
+  # Server-side GUI address for force-dynamic lesson pages (G2-U4, creation
+  # center). Same address as NEXT_PUBLIC_SCRATCH_GUI_URL; no separate host.
+  SCRATCH_CREATE_GUI_URL: ${{ vars.NEXT_PUBLIC_SCRATCH_GUI_URL }}
 
 jobs:
   config-check:
@@ -81,7 +84,7 @@ jobs:
       - name: Verify build configuration is real and complete
         run: |
           fail=0
-          for name in NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_APP_URL NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY NEXT_PUBLIC_SCRATCH_GUI_URL NEXT_PUBLIC_DANCE_SHOW_STARTER_URL; do
+          for name in NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_APP_URL NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY NEXT_PUBLIC_SCRATCH_GUI_URL NEXT_PUBLIC_DANCE_SHOW_STARTER_URL SCRATCH_CREATE_GUI_URL; do
             value="${!name:-}"
             if [ -z "$value" ]; then echo "::error::$name is missing or empty"; fail=1; fi
           done
@@ -96,6 +99,10 @@ jobs:
           case "${NEXT_PUBLIC_SCRATCH_GUI_URL:-}" in
             https://*) ;;
             *) echo "::error::NEXT_PUBLIC_SCRATCH_GUI_URL must be an https URL"; fail=1 ;;
+          esac
+          case "${SCRATCH_CREATE_GUI_URL:-}" in
+            https://*) ;;
+            *) echo "::error::SCRATCH_CREATE_GUI_URL must be an https URL"; fail=1 ;;
           esac
           case "${NEXT_PUBLIC_DANCE_SHOW_STARTER_URL:-}" in
             https://*) ;;
@@ -214,6 +221,7 @@ jobs:
             NEXT_PUBLIC_APP_URL=${{ vars.NEXT_PUBLIC_APP_URL }}
             NEXT_PUBLIC_SCRATCH_GUI_URL=${{ vars.NEXT_PUBLIC_SCRATCH_GUI_URL }}
             NEXT_PUBLIC_DANCE_SHOW_STARTER_URL=${{ vars.NEXT_PUBLIC_DANCE_SHOW_STARTER_URL }}
+            SCRATCH_CREATE_GUI_URL=${{ vars.NEXT_PUBLIC_SCRATCH_GUI_URL }}
 
       # Honest status: this is where the workflow's responsibility
       # ends. Deployment (for the designated active branch only) is

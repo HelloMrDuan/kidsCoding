@@ -14,6 +14,7 @@ describe('createEnvCheckReport', () => {
         STRIPE_WEBHOOK_SECRET: 'whsec_123',
         NEXT_PUBLIC_APP_URL: 'https://kidscoding.example.com',
         NEXT_PUBLIC_SCRATCH_GUI_URL: 'https://gui.example.com/standalone.html',
+        SCRATCH_CREATE_GUI_URL: 'https://gui.example.com/standalone.html',
         NEXT_PUBLIC_DANCE_SHOW_STARTER_URL:
           'https://gui.example.com/dance-show-starter.sb3',
         PAYMENT_PROVIDER_DEFAULT: 'stripe',
@@ -170,6 +171,7 @@ describe('createEnvCheckReport', () => {
         SUPABASE_SERVICE_ROLE_KEY: 'sb-service',
         NEXT_PUBLIC_APP_URL: 'https://kidscoding.example.com',
         NEXT_PUBLIC_SCRATCH_GUI_URL: 'https://gui.example.com/standalone.html',
+        SCRATCH_CREATE_GUI_URL: 'https://gui.example.com/standalone.html',
         NEXT_PUBLIC_DANCE_SHOW_STARTER_URL:
           'https://gui.example.com/dance-show-starter.sb3',
       },
@@ -180,6 +182,37 @@ describe('createEnvCheckReport', () => {
     expect(
       guiGroup?.items.find(
         (item) => item.field === 'NEXT_PUBLIC_DANCE_SHOW_STARTER_URL',
+      )?.status,
+    ).toBe('OK')
+    expect(
+      guiGroup?.items.find((item) => item.field === 'SCRATCH_CREATE_GUI_URL')
+        ?.status,
+    ).toBe('OK')
+  })
+
+  it('fails the scratch-gui group in production when SCRATCH_CREATE_GUI_URL is missing', () => {
+    const report = createEnvCheckReport({
+      mode: 'production',
+      env: {
+        NEXT_PUBLIC_SUPABASE_URL: 'https://demo.supabase.co',
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb-publishable',
+        SUPABASE_SERVICE_ROLE_KEY: 'sb-service',
+        NEXT_PUBLIC_APP_URL: 'https://kidscoding.example.com',
+        NEXT_PUBLIC_SCRATCH_GUI_URL: 'https://gui.example.com/standalone.html',
+        NEXT_PUBLIC_DANCE_SHOW_STARTER_URL:
+          'https://gui.example.com/dance-show-starter.sb3',
+      },
+    })
+
+    const guiGroup = report.groups.find((group) => group.id === 'scratch-gui')
+    expect(guiGroup?.status).toBe('FAIL')
+    expect(
+      guiGroup?.items.find((item) => item.field === 'SCRATCH_CREATE_GUI_URL')
+        ?.status,
+    ).toBe('FAIL')
+    expect(
+      guiGroup?.items.find(
+        (item) => item.field === 'NEXT_PUBLIC_SCRATCH_GUI_URL',
       )?.status,
     ).toBe('OK')
   })

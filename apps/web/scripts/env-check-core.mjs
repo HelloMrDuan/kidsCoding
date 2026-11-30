@@ -295,6 +295,13 @@ export function createEnvCheckReport({ env, mode }) {
           validator: isValidUrl,
         }),
         buildFieldResult({
+          field: 'SCRATCH_CREATE_GUI_URL',
+          value: env.SCRATCH_CREATE_GUI_URL,
+          mode,
+          hint: 'G2-U4 lesson pages and the creation center show "not configured" without a GUI URL',
+          validator: isValidUrl,
+        }),
+        buildFieldResult({
           field: 'NEXT_PUBLIC_DANCE_SHOW_STARTER_URL',
           value: env.NEXT_PUBLIC_DANCE_SHOW_STARTER_URL,
           mode,
