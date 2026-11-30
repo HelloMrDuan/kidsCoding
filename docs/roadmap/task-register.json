@@ -2543,11 +2543,11 @@
       "title": "剩余课程按能力逐批建设",
       "priority": "P1",
       "category": "RELEASE",
-      "status": "todo",
+      "status": "in_progress",
       "dependencies": [
         "SYS-105"
       ],
-      "scope": "18路线432课的独立注册表",
+      "scope": "18路线432课的独立注册表；2026-11-30 批次：G2-U4 游戏创作六节（L01 游戏规则说明书、L02 设计三种障碍、L03 制作胜负提示、L04 给游戏加难度、L05 试玩记录与修复、L06 发布个人第一款游戏），复用已冻结的共享 LessonWorkspace 与真实 Scratch VM，不复制工作台、不改引擎、不重做 G0/G1/G2 已验收课",
       "acceptance": [
         "每次选一课实现真引擎+双练习+边界+作品+PR，不能批量标完成"
       ],
@@ -2558,7 +2558,7 @@
         "tests": [],
         "reviewer": null
       },
-      "notes": ""
+      "notes": "2026-11-30 开工：独立分支 codex/release-105-g2-u4 自 origin/main 9619b893 创建，独立工作区 kids-release-105。归属核对：G2 长期归 3 号，但 G2-U4 单元无任何 open PR/分支覆盖（3 号当前在 #568 G2-U1-L03、#492 G2-U3-L02）；本批只在 RELEASE-105 内推进 G2-U4，不触碰其进行中文件。前置 G2-U3-L06 已实现。"
     },
     {
       "id": "OPS-010",
