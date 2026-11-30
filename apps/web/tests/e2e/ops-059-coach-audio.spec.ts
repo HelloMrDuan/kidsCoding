@@ -146,6 +146,15 @@ for (const viewport of VIEWPORTS) {
 
 test('OPS-059 falls back to the browser voice when the MP3 is blocked', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
+  // The CI runner has no speech voices installed, so a real
+  // SpeechSynthesis utterance ends the instant it starts and the speech
+  // state is never observable (the button goes static -> idle and the
+  // assertion cannot see 'speech'). Hold the utterance by stubbing speak;
+  // the assertion itself (speech source + speaking) is unchanged and the
+  // product code is untouched.
+  await page.addInitScript(() => {
+    window.speechSynthesis.speak = () => {}
+  })
   await page.route('**/audio/coach/v1/**', (route) => route.abort())
   await page.goto('/studio/blockly/grid/G0-U1-L01')
   await showLessonPane(page, 'task')
