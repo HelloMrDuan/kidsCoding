@@ -50,6 +50,11 @@
     { "path": "kc-scenes/mushroom-path.svg", "license": "original", "source": "本项目新绘 SVG，G0-U3-L01 故事场景（小熊的蘑菇路牌，红蓝红蓝四个脚印），与 grid-stage.tsx 内联 MushroomPath 几何一致" },
     { "path": "kc-scenes/puddle-sign.svg", "license": "original", "source": "本项目新绘 SVG，G0-U3-L02 故事场景（小兔子的水坑路牌，两下跳跃越过两个水坑），与 grid-stage.tsx 内联 PuddleSign 几何一致" },
     { "path": "kc-scenes/watering-plan.svg", "license": "original", "source": "本项目新绘 SVG，G0-U3-L03 故事场景（浇水机器人的巡回计划，四盆花各一份水），与 grid-stage.tsx 内联 WateringPlan 几何一致" },
-    { "path": "kc-scenes/firefly-night.svg", "license": "original", "source": "本项目新绘 SVG，G0-U3-L04 故事场景（池塘边的萤火虫夜晚），与 event-stage.tsx 内联 FireflyNight 几何一致" }
+    { "path": "kc-scenes/firefly-night.svg", "license": "original", "source": "本项目新绘 SVG，G0-U3-L04 故事场景（池塘边的萤火虫夜晚），与 event-stage.tsx 内联 FireflyNight 几何一致" },
+    { "path": "scratch-samples/g3-u1-l01-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U1-L01 Scratch 初始作品（硬编码移动步长的画笔示例，供学生接上尺寸参数），素材源自同项目 PR #260 的课程样例" },
+    { "path": "scratch-samples/g3-u1-l03-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U1-L03 Scratch 初始作品（列表背包），由 apps/web/scripts/g3/build.mjs 与原创 SVG 素材生成" },
+    { "path": "scratch-samples/g3-u1-l04-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U1-L04 Scratch 初始作品（状态与造型），由 apps/web/scripts/g3/build.mjs 与原创 SVG 素材生成" },
+    { "path": "scratch-samples/g3-u1-l05-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U1-L05 Scratch 初始作品（克隆敌机编队），由 apps/web/scripts/g3/build.mjs 与原创 SVG 素材生成" },
+    { "path": "scratch-samples/g3-u1-l06-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U1-L06 Scratch 初始作品（星际防御游戏），由 apps/web/scripts/g3/build.mjs 与原创 SVG 素材生成" }
   ]
 }

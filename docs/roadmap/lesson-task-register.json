@@ -2030,7 +2030,7 @@
       "unitId": "G3-U1",
       "focusConcept": "自制积木",
       "plannedLearningOutcome": "能使用自制积木解释并完成「用自制积木画图」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [],
@@ -2084,7 +2084,7 @@
       "unitId": "G3-U1",
       "focusConcept": "克隆",
       "plannedLearningOutcome": "能使用克隆解释并完成「列表管理背包」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2112,7 +2112,7 @@
       "unitId": "G3-U1",
       "focusConcept": "克隆",
       "plannedLearningOutcome": "能使用克隆解释并完成「角色状态切换」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2140,7 +2140,7 @@
       "unitId": "G3-U1",
       "focusConcept": "列表",
       "plannedLearningOutcome": "能使用列表解释并完成「批量生成敌人」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2168,7 +2168,7 @@
       "unitId": "G3-U1",
       "focusConcept": "列表",
       "plannedLearningOutcome": "能使用列表解释并完成「星际防御小游戏」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
