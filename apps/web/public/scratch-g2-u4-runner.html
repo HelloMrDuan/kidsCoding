@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<!-- 与全站 Scratch 沙箱同一 CSP：不联网，脚本只来自本源与内联，SVG 转位图需要 img-src data:。 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; connect-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>G2-U4 真实运行判定器</title>
+<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:transparent}canvas{display:block;width:100%;height:100%}</style>
+<script src="/scratch-vm/scratch-vm.js"></script>
+<script src="/scratch-vm/scratch-storage.min.js"></script>
+<script src="/scratch-vm/scratch-render.js"></script>
+</head>
+<body>
+<script>
+/**
+ * G2-U4 通用真实运行器（六节课共用）。
+ *
+ * 父页面把真实 .sb3（学生作品或关卡初始工程）和输入脚本发进来，本页：
+ * 1. 用真实 scratch-vm 加载作品，用真实 scratch-render 渲染（碰撞检测必需）；
+ * 2. 用虚拟时钟逐帧执行，按帧注入鼠标位置/按下/松开、再次点绿旗；
+ * 3. 只观测、不改行为：包裹 VM 自己的原语，记录变量写入、说话、广播、
+ *    碰撞、移动、克隆等真实执行事件，最后附上变量与角色快照。
+ *
+ * 判定在父页面完成；本页不判对错，也不预置任何答案。
+ */
+(() => {
+  const STEP_MS = 1000 / 30;
+  const FRAME_BATCH = 60;
+  const SKIN_WAIT_MS = 4000;
+
+  const send = (kind, info = {}) => window.parent.postMessage({ kind, ...info }, '*');
+  const clampNum = (n) => (Number.isFinite(n) ? n : 0);
+
+  // ---- 虚拟时钟：同一程序每次运行轨迹一致；等待积木与帧严格对应 ----
+  const VIRTUAL_START = 1000000;
+  let virtualNow = VIRTUAL_START;
+  const realDateNow = Date.now.bind(Date);
+  Date.now = () => virtualNow;
+  const realPerfNow = performance.now.bind(performance);
+  try {
+    const perfBase = performance.now();
+    Object.defineProperty(performance, 'now', {
+      value: () => perfBase + (virtualNow - VIRTUAL_START),
+      configurable: true,
+    });
+  } catch (_e) { /* VM 主要读 Date.now */ }
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  let vm = null, renderer = null, canvasEl = null, current = null;
+
+  function targetName(util) {
+    try {
+      return util.target && util.target.sprite ? String(util.target.sprite.name) : '';
+    } catch (_e) { return ''; }
+  }
+
+  function baseTrace(meta) {
+    return {
+      levelId: String(meta.levelId || ''),
+      runId: Number(meta.id) || 0,
+      seed: meta.seed | 0,
+      framesRun: 0,
+      endReason: 'error',
+      error: null,
+      flags: [],
+      mouseEvents: [],
+      varSets: [],
+      varChanges: [],
+      says: [],
+      broadcasts: [],
+      touches: [],
+      motions: [],
+      clones: [],
+      sizes: {},
+      finalVars: {},
+      finalTargets: [],
+    };
+  }
+
+  function attachObservers(machine, run) {
+    const p = machine.runtime._primitives;
+    const wrap = (name, record) => {
+      const orig = p[name];
+      if (typeof orig !== 'function') return;
+      p[name] = function (args, util) {
+        const out = orig.call(this, args, util);
+        try { if (machine === vm && run.live && run.trace) record(args, util, out); } catch (_e) { /* 观察失败不影响运行 */ }
+        return out;
+      };
+    };
+    const variableInfo = (args, util) => {
+      const v = args && args.VARIABLE;
+      if (!v || typeof v !== 'object') return null;
+      const varId = String(v.id || '');
+      // 原语参数里的 VARIABLE 只是 {id, name} 引用；真实值必须按 id
+      // 从目标作用域（角色 → 舞台）重新查，不能读 args.VARIABLE.value。
+      const live = util && util.target && util.target.lookupVariableById
+        ? util.target.lookupVariableById(varId) : null;
+      return { varId, varName: String(v.name || ''), value: live ? live.value : undefined };
+    };
+    wrap('data_setvariableto', (args, util) => {
+      const info = variableInfo(args, util);
+      if (!info) return;
+      const value = info.value;
+      run.trace.varSets.push({
+        frame: run.frame, target: targetName(util), varId: info.varId, varName: info.varName,
+        value: typeof value === 'number' ? value : (Number.isFinite(Number(value)) ? Number(value) : String(value)),
+      });
+    });
+    wrap('data_changevariableby', (args, util) => {
+      const info = variableInfo(args, util);
+      if (!info) return;
+      const after = info.value;
+      run.trace.varChanges.push({
+        frame: run.frame, target: targetName(util), varId: info.varId, varName: info.varName,
+        by: clampNum(Number(args.VALUE)), after: Number.isFinite(Number(after)) ? Number(after) : String(after),
+      });
+    });
+    wrap('looks_say', (args, util) => {
+      run.trace.says.push({ frame: run.frame, target: targetName(util), text: String(args.MESSAGE) });
+    });
+    wrap('looks_sayforsecs', (args, util) => {
+      run.trace.says.push({ frame: run.frame, target: targetName(util), text: String(args.MESSAGE) });
+    });
+    const broadcastName = (args) => {
+      // 编译后的广播参数叫 BROADCAST_OPTION；旧构建里是 BROADCAST_INPUT。
+      const msg = args.BROADCAST_OPTION !== undefined ? args.BROADCAST_OPTION : args.BROADCAST_INPUT;
+      return msg && typeof msg === 'object' ? String(msg.name || '') : String(msg || '');
+    };
+    wrap('event_broadcast', (args, util) => {
+      run.trace.broadcasts.push({ frame: run.frame, target: targetName(util), name: broadcastName(args) });
+    });
+    wrap('event_broadcastandwait', (args, util) => {
+      run.trace.broadcasts.push({ frame: run.frame, target: targetName(util), name: broadcastName(args) });
+    });
+    wrap('sensing_touchingobject', (args, util, out) => {
+      run.trace.touches.push({
+        frame: run.frame, target: targetName(util), who: String(args.TOUCHINGOBJECTMENU || ''),
+        result: out === true,
+      });
+    });
+    const motion = (op) => (args, util) => {
+      const t = util && util.target;
+      run.trace.motions.push({
+        frame: run.frame, target: targetName(util), op,
+        x: t ? Number(t.x) : 0, y: t ? Number(t.y) : 0,
+        arg: clampNum(Number(args.DX !== undefined ? args.DX : args.DY !== undefined ? args.DY : args.STEPS !== undefined ? args.STEPS : args.X !== undefined ? args.X : args.Y)),
+      });
+    };
+    wrap('motion_changeyby', motion('changeyby'));
+    wrap('motion_changexby', motion('changexby'));
+    wrap('motion_setx', motion('setx'));
+    wrap('motion_sety', motion('sety'));
+    wrap('motion_gotoxy', motion('gotoxy'));
+    wrap('motion_movesteps', motion('movesteps'));
+    wrap('control_create_clone_of', (args, util) => {
+      const opt = args.CLONE_OPTION;
+      run.trace.clones.push({ frame: run.frame, target: targetName(util), of: String(opt || '') });
+    });
+    // 虚拟时钟下调度器会反复轮询等待线程；每执行一遍线程就请求重绘，避免一帧内死循环。
+    const stepThread = machine.runtime.sequencer.stepThread;
+    machine.runtime.sequencer.stepThread = function (...a) {
+      const out = stepThread.apply(this, a);
+      try { machine.runtime.requestRedraw(); } catch (_e) { /* ignore */ }
+      return out;
+    };
+  }
+
+  function snapshot(machine, run) {
+    const stage = machine.runtime.getTargetForStage();
+    const vars = {};
+    if (stage && stage.variables) {
+      for (const key of Object.keys(stage.variables)) {
+        const v = stage.variables[key];
+        if (v && typeof v === 'object') vars[String(v.name)] = v.value;
+      }
+    }
+    const targets = [];
+    for (const t of machine.runtime.targets) {
+      if (!t || t.isStage) continue;
+      targets.push({
+        name: t.sprite ? String(t.sprite.name) : '',
+        x: Number(t.x), y: Number(t.y), visible: !!t.visible, size: Number(t.size),
+        isClone: !t.isOriginal,
+      });
+    }
+    run.trace.finalVars = vars;
+    run.trace.finalTargets = targets;
+  }
+
+  function stopTimer() {
+    if (current && current.timer !== null) { clearTimeout(current.timer); current.timer = null; }
+  }
+
+  function disposeMachine() {
+    if (vm) { try { vm.stopAll(); } catch (_e) { /* ignore */ } try { vm.quit(); } catch (_e) { /* ignore */ } }
+    if (renderer) {
+      try {
+        const gl = renderer.gl;
+        const ext = gl && gl.getExtension && gl.getExtension('WEBGL_lose_context');
+        if (ext) ext.loseContext();
+      } catch (_e) { /* ignore */ }
+    }
+    if (canvasEl && canvasEl.parentNode) canvasEl.parentNode.removeChild(canvasEl);
+    vm = null; renderer = null; canvasEl = null;
+  }
+
+  function finish(run, reason, error) {
+    if (run !== current || !run.live) return;
+    run.live = false;
+    stopTimer();
+    run.trace.endReason = reason;
+    run.trace.framesRun = run.frame;
+    if (error) run.trace.error = String((error && error.message) || error).slice(0, 300);
+    try { if (vm) snapshot(vm, run); } catch (_e) { /* ignore */ }
+    try { window.__u4LastTrace = run.trace; } catch (_e) { /* ignore */ }
+    disposeMachine();
+    send('DONE', { id: run.id, trace: run.trace });
+  }
+
+  function newMachine() {
+    const Storage = typeof window.ScratchStorage === 'function' ? window.ScratchStorage : window.ScratchStorage.ScratchStorage;
+    const machine = new window.VirtualMachine();
+    machine.attachStorage(new Storage());
+    canvasEl = document.createElement('canvas');
+    canvasEl.width = 480; canvasEl.height = 360;
+    canvasEl.style.width = '480px'; canvasEl.style.height = '360px';
+    document.body.appendChild(canvasEl);
+    renderer = new window.ScratchRender(canvasEl);
+    renderer.setLayerGroupOrdering(['group1']);
+    machine.attachRenderer(renderer);
+    return machine;
+  }
+
+  async function waitForSkins(machine, run) {
+    const ready = () => machine.runtime.targets
+      .filter((t) => !t.isStage && t.sprite && t.sprite.costumes && t.sprite.costumes.length)
+      .every((t) => {
+        const b = t.getBounds && t.getBounds();
+        return b && Number.isFinite(b.left) && Number.isFinite(b.right) && (b.right - b.left) > 0.5 && (b.top - b.bottom) > 0.5;
+      });
+    const t0 = realPerfNow();
+    while (!ready()) {
+      if (current !== run || !run.live) return false;
+      if (realPerfNow() - t0 > SKIN_WAIT_MS) throw new Error('造型没有在限定时间内就绪，无法判定碰撞');
+      await new Promise((r) => setTimeout(r, 10));
+    }
+    return true;
+  }
+
+  function applyEvents(run) {
+    const events = run.eventsByFrame.get(run.frame) || [];
+    for (const ev of events) {
+      if (ev.type === 'mouse') {
+        run.mouse.x = Number.isFinite(ev.x) ? ev.x : run.mouse.x;
+        run.mouse.y = Number.isFinite(ev.y) ? ev.y : run.mouse.y;
+        if (typeof ev.down === 'boolean') run.mouse.down = ev.down;
+        run.trace.mouseEvents.push({ frame: run.frame, x: run.mouse.x, y: run.mouse.y, down: run.mouse.down });
+      } else if (ev.type === 'flag') {
+        run.trace.flags.push({ frame: run.frame });
+        try { vm.greenFlag(); } catch (_e) { /* ignore */ }
+      }
+    }
+    try {
+      vm.postIOData('mouse', {
+        x: run.mouse.x, y: run.mouse.y, isDown: run.mouse.down,
+        canvasWidth: 480, canvasHeight: 360,
+      });
+    } catch (_e) { /* ignore */ }
+  }
+
+  function stepOnce(run) {
+    if (run !== current || !run.live) return;
+    try {
+      const batchEnd = Math.min(run.frame + FRAME_BATCH, run.maxFrames);
+      while (run.frame < batchEnd && run.live) {
+        run.frame += 1;
+        virtualNow += STEP_MS;
+        applyEvents(run);
+        vm.runtime.currentStepTime = STEP_MS;
+        vm.runtime._step();
+        renderer.draw();
+        run.trace.framesRun = run.frame;
+      }
+      if (run.frame >= run.maxFrames) { finish(run, 'frameCap'); return; }
+      // 还有尚未注入的鼠标/绿旗事件时不能提前结束：第二轮绿旗必须真的点到。
+      const hasPendingEvents = Array.from(run.eventsByFrame.keys()).some((f) => f > run.frame);
+      if (vm.runtime.threads.length === 0 && !hasPendingEvents) { finish(run, 'finished'); return; }
+      run.timer = setTimeout(() => stepOnce(run), 0);
+    } catch (error) {
+      finish(run, 'error', error);
+    }
+  }
+
+  async function startRun(data) {
+    if (current) { current.live = false; stopTimer(); }
+    disposeMachine();
+    const id = data.id;
+    if (!Number.isInteger(id) || id < 1) { send('ERROR', { id: 0, error: '运行编号不对' }); return; }
+    if (!(data.sb3 instanceof ArrayBuffer) || data.sb3.byteLength === 0) {
+      send('ERROR', { id, error: '作品文件为空' }); return;
+    }
+    if (typeof window.VirtualMachine !== 'function' || !window.ScratchStorage) {
+      send('ERROR', { id, error: 'Scratch VM 脚本没有加载' }); return;
+    }
+    if (typeof window.ScratchRender !== 'function') {
+      send('ERROR', { id, error: '渲染器脚本没有加载，无法判定碰撞' }); return;
+    }
+    const events = Array.isArray(data.events) ? data.events : [];
+    const eventsByFrame = new Map();
+    for (const ev of events) {
+      const f = Math.max(1, Math.floor(Number(ev.frame) || 1));
+      if (!eventsByFrame.has(f)) eventsByFrame.set(f, []);
+      eventsByFrame.get(f).push(ev);
+    }
+    const run = {
+      id, frame: 0, live: true, timer: null,
+      maxFrames: Math.max(1, Math.min(2400, Math.floor(Number(data.maxFrames) || 900))),
+      eventsByFrame,
+      mouse: { x: 240, y: 180, down: false },
+      trace: baseTrace(data),
+    };
+    current = run;
+    try {
+      Math.random = mulberry32(Number(data.seed) || 20261130);
+      virtualNow = VIRTUAL_START;
+      const machine = newMachine();
+      vm = machine;
+      await machine.loadProject(data.sb3);
+      if (current !== run || !run.live) return;
+      await waitForSkins(machine, run);
+      if (current !== run || !run.live) return;
+      const sizes = {};
+      for (const t of machine.runtime.targets) {
+        if (t.isStage || !t.sprite) continue;
+        const b = t.getBounds && t.getBounds();
+        if (b) sizes[String(t.sprite.name)] = [Math.round(b.right - b.left), Math.round(b.top - b.bottom)];
+      }
+      run.trace.sizes = sizes;
+      attachObservers(machine, run);
+      run.trace.flags.push({ frame: 0 });
+      machine.greenFlag();
+      send('STARTED', { id, sizes });
+      stepOnce(run);
+    } catch (error) {
+      if (current === run) {
+        run.live = false;
+        disposeMachine();
+        send('ERROR', { id, error: String((error && error.message) || error).slice(0, 300) });
+      }
+    }
+  }
+
+  window.addEventListener('message', (event) => {
+    if (event.source !== window.parent || !event.data || typeof event.data !== 'object') return;
+    const data = event.data;
+    if (data.kind === 'PING') {
+      send('READY', {
+        available: typeof window.VirtualMachine === 'function' && !!window.ScratchStorage && typeof window.ScratchRender === 'function',
+      });
+      return;
+    }
+    if (data.kind === 'RUN') { void startRun(data); return; }
+    if (data.kind === 'STOP') {
+      if (!current || data.id !== current.id) return;
+      if (current.live) finish(current, 'stopped');
+      return;
+    }
+    if (data.kind === 'DISPOSE') {
+      if (current) { current.live = false; stopTimer(); }
+      disposeMachine();
+      send('DISPOSED', { id: data.id, vmNull: vm === null, rendererNull: renderer === null, canvasCount: document.querySelectorAll('canvas').length });
+    }
+  });
+})();
+</script>
+</body>
+</html>
