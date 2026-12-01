@@ -10,6 +10,7 @@ import { g0u3EventLessons } from '@/content/curriculum/g0-u3-event-loop-lessons'
 import { g0u3LoopLessons } from '@/content/curriculum/g0-u3-loop-lessons'
 import { openingStoryChecks } from '@/content/curriculum/g1-u1-story-lessons'
 import { g2ScratchLessons } from '@/content/curriculum/g2-u1-scratch-lessons'
+import { g3U1GoldenLessons } from '@/content/curriculum/g3-u1-golden-lessons'
 import { launchLessons } from '@/content/curriculum/launch-lessons'
 import { blocklyEngineCapabilities } from './engine-capabilities'
 import { EXAMPLE_DEBT_BASELINE, type CurriculumSnapshot } from './lesson-schema'
@@ -80,7 +81,9 @@ export function readCurriculumSnapshot(): CurriculumSnapshot {
       lessonId: 'G1-U1-L01', stepId: step.id, positiveExamples: step.solutions.length, negativeExamples: step.counterExamples.length,
     }))).concat(a0u1L01SnapshotSteps.map(step => ({
       lessonId: 'A0-U1-L01', stepId: step.id, positiveExamples: step.positiveExamples.length, negativeExamples: step.negativeExamples.length,
-    }))),
+    }))).concat(Object.values(g3U1GoldenLessons).flatMap(lesson => lesson.steps.map(step => ({
+      lessonId: lesson.id, stepId: step.id, positiveExamples: step.solutions.length, negativeExamples: step.counterExamples.length,
+    })))),
     exampleDebt: [...EXAMPLE_DEBT_BASELINE],
   }
 }
