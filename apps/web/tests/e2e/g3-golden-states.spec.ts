@@ -28,6 +28,8 @@ test.describe('G3-U1-L04 角色状态切换', () => {
     const script = workspace(frame)
 
     // 0. 把“换成奔跑造型”拖进状态 1 的空槽，再用下拉框选中奔跑。
+    // 先把遮挡源 g3t39 绿旗堆栈移开（第 3 轮换方向，不再同坐标重拖，见 moveFlagStackDown）。
+    await moveFlagStackDown(page, frame)
     const state1 = script.locator('[data-id="g3t30"] > path.blocklyPath').first()
     await state1.evaluate(element => element.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }))
     const slot = (await state1.boundingBox())!
@@ -40,15 +42,12 @@ test.describe('G3-U1-L04 角色状态切换', () => {
     expect(index, `积木 id：${ids.join(',')}`).toBeGreaterThan(-1)
     const state1Switch = switches.nth(index)
     const state1Id = (await state1Switch.getAttribute('data-id'))!
-    // 拖放落点受工作台滚动/吸附时序影响：新积木偶发落在绿旗积木堆叠下方，
-    // 此时下拉框被遮挡、点击永远无法成功（#604/#606 日志：441 次重试仍被
-    // g3t39 拦截，单测 240 秒超时）。落点校验 + 有界重拖，不放宽断言、
-    // 不重试断言本身；重拖后仍被遮挡则由原 pickCostume 点击如实失败。
-    for (let attempt = 0; attempt < 3; attempt++) {
+    // 拖放会顶开 g3t23 堆栈，字段落点随之浮动；若移开绿旗后仍被遮挡（移动
+    // 不到位或其他遮挡源），把装着新积木的 g3t23 堆栈整体右移，带字段离开
+    // 遮挡区——不再重拖新积木：同坐标重拖改变不了吸附后的落点（第 2 轮已证实）。
+    for (let nudge = 0; nudge < 2; nudge++) {
       if (await isFieldClickable(state1Switch)) break
-      const retrySlot = (await state1.boundingBox())!
-      const retryBox = (await state1Switch.boundingBox())!
-      await drag(page, state1Switch, retrySlot.x + 8, retrySlot.y + 40 + retryBox.height / 2)
+      await nudgeStackRight(page, frame, 'g3t23', 200)
     }
     await pickCostume(frame, state1Switch, '奔跑')
 
@@ -89,6 +88,69 @@ test.describe('G3-U1-L04 角色状态切换', () => {
     }
   })
 })
+
+/** 工作区画布的缩放倍数（工作区单位 → 视口 px）。 */
+async function workspaceScale(frame: FrameLocator): Promise<number> {
+  const transform = (await frame.locator('svg.blocklySvg .blocklyBlockCanvas').first().getAttribute('transform')) ?? ''
+  return Number(/scale\(([\d.]+)\)/.exec(transform)?.[1] ?? 1)
+}
+
+/** g3t39 堆栈顶在工作区坐标中的 y（量移动是否到位的依据，与滚动无关）。 */
+async function flagStackWorkspaceY(frame: FrameLocator): Promise<number> {
+  const transform = (await frame.locator('svg.blocklySvg .blocklyBlockCanvas').first().locator('[data-id="g3t39"]').getAttribute('transform')) ?? ''
+  return Number(/translate\([^,]+,\s*([^)]+)\)/.exec(transform)?.[1] ?? NaN)
+}
+
+/**
+ * 把 g3t39 绿旗堆栈整体下移 400 工作区单位（抓帽积木路径拖动，堆栈不断开）。
+ *
+ * 遮挡几何（CI run 46873489888 日志 + 本地真实 Chrome 实测）：
+ * - 被点的下拉框属于新拖入的造型积木，它已正确吸附进 g3t30 子槽（本地实测
+ *   祖先链 g3t30 → g3t25 → g3t24 → g3t23），字段中心工作区坐标约 (490, 575)。
+ * - 拦截者是 g3t39 绿旗帽积木的实心路径，工作区矩形 x 30..472、y 400..464。
+ *   本地字段落在该矩形右下方（x 差约 15、y 差约 110），但拖放会顶开 g3t23
+ *   堆栈（本地实测 +65..+73 x、-12..-15 y），顶开量随 runner 时序变化；
+ *   CI 失败反推顶开量约 (-18+, -111+)，正好把字段顶进该矩形内，之后 447 次
+ *   点击重试全部被同一路径拦截、单测 240 秒超时。失败的是点击目标本身被
+ *   遮挡，不是拖放落点被遮挡——落点仍在槽位附近。
+ * - 第 2 轮的同坐标重拖无效：吸附后落点由槽位决定，重拖落回同一位置。
+ * 因此换方向：先把遮挡源整个移开再拖新积木。下移 400 单位后帽路径落在
+ * y 800..864，字段标称 y 575、顶开量以拖入积木尺寸计不过约 150，仍有
+ * 75 单位以上净空。抓帽积木路径而非堆栈根：根的中部抓点落在嵌套积木
+ * （重复执行）上、拖动语义不明确；抓顶积木本地实测两次均分毫不差
+ * （+100 视口 px = +148.15 工作区单位）。
+ * 判定器只读程序语义（造型时间线、状态变量、移动记录），不读积木位置，
+ * 移堆栈不影响判定；保存/刷新只核对造型文字，同样不受影响。
+ */
+async function moveFlagStackDown(page: Page, frame: FrameLocator) {
+  const script = workspace(frame)
+  const hat = script.locator('[data-id="g3t39"] > path.blocklyPath').first()
+  await hat.evaluate((element) => element.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }))
+  const before = await flagStackWorkspaceY(frame)
+  const scale = await workspaceScale(frame)
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const moved = (await flagStackWorkspaceY(frame)) - before
+    if (moved >= 250) break
+    const box = (await hat.boundingBox())!
+    // 鼠标终点须留在 900 高视口内（留 40px 裕量）：超出 iframe 的鼠标事件
+    // 到不了工作区，拖动会失控。一次没移够再补一次；仍不够由后续 hit-test
+    // + 右移兜底，不在此处抛错掩盖原测试。
+    const gripY = box.y + box.height / 2
+    const remainingWs = 400 - Math.max(0, moved)
+    const deltaVp = Math.max(0, Math.min(remainingWs * scale, 860 - gripY))
+    if (deltaVp <= 0) break
+    await drag(page, hat, box.x, box.y + deltaVp + box.height / 2)
+  }
+}
+
+/** 把指定堆栈整体右移（抓帽积木路径，堆栈不断开），带其中的字段离开遮挡区。 */
+async function nudgeStackRight(page: Page, frame: FrameLocator, blockId: string, viewportDelta: number) {
+  const script = workspace(frame)
+  const hat = script.locator(`[data-id="${blockId}"] > path.blocklyPath`).first()
+  await hat.evaluate((element) => element.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }))
+  const box = (await hat.boundingBox())!
+  await drag(page, hat, box.x + viewportDelta, box.y + box.height / 2)
+}
 
 /** 下拉框中心点是否真实落在该积木自身上（未被别的积木遮挡）。 */
 async function isFieldClickable(block: import('@playwright/test').Locator) {
