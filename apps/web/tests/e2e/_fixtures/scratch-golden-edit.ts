@@ -21,6 +21,7 @@ export async function selectStage(frame: FrameLocator) {
 }
 
 export async function editField(page: Page, field: Locator, value: string) {
+  await revealInWorkspace(page, field)
   await field.click()
   const input = gui(page).locator('input.blocklyHtmlInput')
   await input.fill(value)
