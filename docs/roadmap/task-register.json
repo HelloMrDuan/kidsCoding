@@ -4495,6 +4495,24 @@
         "gaps": "Edge-TTS 内部试听通过，但 Microsoft Edge 朗读服务、edge-tts 工具与生成音频的正式商业使用授权尚未取得核实；manifest 标记 usage=internal-acceptance-only、productionApproved=false。自动化测试只证明资源与播放机制，不代替人工听感验收；真实儿童试听待用户完成。全量 Vitest 另有 4 个基线既有失败文件（lesson-scaffold、g2-u3-l02/l03、g2-u3-l05）与 OPS-058 矩阵的 Windows CRLF 差异（内容未变，Linux CI 为 LF），均未计为通过。"
       },
       "notes": "2026-11-29 在 OPS-058 / #592 合并及 #593 关账后，从 origin/main ed545b55 新建独立 worktree kids-ops059 与分支 codex/ops-059-coach-audio；未修改 #592/#593 或其他 Agent 成果。使用尚未占用的 OPS-059 编号。"
+    },
+    {
+      "id": "OPS-062",
+      "title": "偶发 GUI 加载失败：load-project 有界重试（最多 2 次）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_progress",
+      "dependencies": [],
+      "scope": "RELEASE-105 产品问题 3（2026-12-03 项目负责人下令修复；2026-12-02 真实浏览器逐页验收时曾出现两次偶发加载失败、重试后恢复）：ScratchBridgeClient.request 目前单次尝试、15 秒超时、无自动重试。修复：只对幂等的加载操作 load-project 增加有界重试（默认最多再试 2 次、共 3 次发送，间隔 300ms），重试条件仅为 request() 抛错（超时、桥接报错回复、postMessage 抛错）；发出前的 5MB 载荷自检失败不重试，回复类型异常不重试（协议错配）；get-project 不重试（调用方已有轮询）；不碰变更类操作。G2-U4 的 loadWithBridge 自己已循环 30 次，调用时传 { retries: 0 }，避免内外两层相乘拖长失败耗时（30×3 次×6 秒超时）。其余单次调用方（黄金样板编辑器、scratch-create 编辑器、舞蹈秀 studio 页）自动获得默认重试。",
+      "acceptance": [
+        "第一次超时、第二次成功：共发 2 次，返回 targets；第一次桥接报错（busy）、第二次成功：同样重试并返回",
+        "三次都超时：共发 3 次后拒绝；retries: 0 时只发 1 次；retries 传入 5 也最多只补 2 次",
+        "定向 Vitest（gui-bridge.test.ts，新增 4 条）与 dance-show / golden-scratch / g2-u4 回归套件真实通过；ESLint 与 TypeScript 改动文件 0 错误；不删测试、不放宽断言",
+        "loadWithBridge 仍保持 30 次外层循环语义不变；不改其它加载路径与判定标准",
+        "PR CI 全绿后由合并执行 agent 合并"
+      ],
+      "evidence": {},
+      "notes": "2026-12-03 从 main 83fb307 新建分支 fix/ops-062-load-project-retry；使用尚未占用的 OPS-062 编号；不碰 #604/#610/#530/#605/#606/#607/#608/#609/#615/#616 的分支。"
     }
     ]
 }

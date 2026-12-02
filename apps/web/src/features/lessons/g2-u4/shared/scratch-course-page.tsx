@@ -45,7 +45,9 @@ async function loadWithBridge(client: ScratchBridgeClient, data: ArrayBuffer): P
   let lastError: unknown = null
   for (let attempt = 0; attempt < 30; attempt += 1) {
     try {
-      await client.loadProject({ format: 'sb3', data })
+      // OPS-062：本函数自己已循环 30 次，loadProject 内层不再重试，
+      // 避免内外两层相乘（30×3 次、每次 6 秒超时）拖长失败耗时。
+      await client.loadProject({ format: 'sb3', data }, { retries: 0 })
       return
     } catch (error) {
       lastError = error
