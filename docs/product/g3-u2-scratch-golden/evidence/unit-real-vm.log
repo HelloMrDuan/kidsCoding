@@ -1,0 +1,9 @@
+
+ RUN  v4.1.2 C:/Users/段治军/Documents/ChatGPT/kids/kids-g3-u2/apps/web
+
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  10:15:05
+   Duration  15.22s (transform 2.10s, setup 836ms, import 2.04s, tests 3.18s, environment 8.53s)
+

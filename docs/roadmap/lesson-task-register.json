@@ -2196,7 +2196,7 @@
       "unitId": "G3-U2",
       "focusConcept": "状态机",
       "plannedLearningOutcome": "能使用状态机解释并完成「设计关卡入口」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2209,13 +2209,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/601",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u2-golden-l01.spec.ts（真实 Chrome：拖入“换成塔楼背景”+“广播 出发”并下拉选择 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u2-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u2-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：空格切塔楼背景并广播出发 / 重复按空格不重开 / 走到庭院置状态 2 并切胜利庭院；判定分舞台·任务·知识三层，覆盖错误、边界、重复运行与刷新重开；真实 Chrome 完成拖入“换成塔楼背景”+“广播 出发”并下拉选择，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u2-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U2-L02",
@@ -2224,7 +2224,7 @@
       "unitId": "G3-U2",
       "focusConcept": "状态机",
       "plannedLearningOutcome": "能使用状态机解释并完成「多背景切换」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2237,13 +2237,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/601",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u2-golden-l02.spec.ts（真实 Chrome：把舞台三个接收广播的下拉改为 出发→塔楼、失败→地牢、胜利→胜利庭院 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u2-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u2-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：三个广播与背景对上 / 记录当前背景名 / 同一次出发只切一次；判定分舞台·任务·知识三层，覆盖错误、边界、重复运行与刷新重开；真实 Chrome 完成把舞台三个接收广播的下拉改为 出发→塔楼、失败→地牢、胜利→胜利庭院，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u2-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U2-L03",
@@ -2252,7 +2252,7 @@
       "unitId": "G3-U2",
       "focusConcept": "关卡",
       "plannedLearningOutcome": "能使用关卡解释并完成「收集与解锁道具」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2265,13 +2265,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/601",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u2-golden-l03.spec.ts（真实 Chrome：给钥匙 3 加上“将钥匙3加入背包”与“隐藏” → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u2-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u2-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：第三把钥匙进背包 / 每次重来先清空背包 / 集齐三把开门通关；判定分舞台·任务·知识三层，覆盖错误、边界、重复运行与刷新重开；真实 Chrome 完成给钥匙 3 加上“将钥匙3加入背包”与“隐藏”，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u2-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U2-L04",
@@ -2280,7 +2280,7 @@
       "unitId": "G3-U2",
       "focusConcept": "关卡",
       "plannedLearningOutcome": "能使用关卡解释并完成「制作移动平台」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2293,13 +2293,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/601",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u2-golden-l04.spec.ts（真实 Chrome：把右边界“将平台速度设为 2”改为 -2 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u2-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u2-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：石台左右巡逻 / 勇者跟随平台不坠落 / 起跳后落回平台；判定分舞台·任务·知识三层，覆盖错误、边界、重复运行与刷新重开；真实 Chrome 完成把右边界“将平台速度设为 2”改为 -2，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u2-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U2-L05",
@@ -2308,7 +2308,7 @@
       "unitId": "G3-U2",
       "focusConcept": "碰撞",
       "plannedLearningOutcome": "能使用碰撞解释并完成「失败后重新挑战」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2321,13 +2321,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/601",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u2-golden-l05.spec.ts（真实 Chrome：把受伤分支“将受伤冷却设为 0”改为 8 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u2-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u2-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：一次碰撞只扣一条命 / 生命归零切地牢说失败 / 按 R 重置生命背景与重试次数；判定分舞台·任务·知识三层，覆盖错误、边界、重复运行与刷新重开；真实 Chrome 完成把受伤分支“将受伤冷却设为 0”改为 8，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u2-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U2-L06",
@@ -2336,7 +2336,7 @@
       "unitId": "G3-U2",
       "focusConcept": "碰撞",
       "plannedLearningOutcome": "能使用碰撞解释并完成「奇幻城堡冒险」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2349,13 +2349,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/601",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u2-golden-l06.spec.ts（真实 Chrome：把开门条件从 2 把钥匙改为 3 把 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u2-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u2-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：三把钥匙才开门 / 受伤冷却 / 失败后完整重置状态、背景、生命与背包；判定分舞台·任务·知识三层，覆盖错误、边界、重复运行与刷新重开；真实 Chrome 完成把开门条件从 2 把钥匙改为 3 把，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u2-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U3-L01",

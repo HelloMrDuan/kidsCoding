@@ -1,0 +1,11 @@
+
+Running 6 tests using 1 worker
+
+  ok 1 tests\e2e\g3u2-golden-l01.spec.ts:13:7 › G3-U2-L01 设计关卡入口 › 给空格接上切背景与广播，判定、保存与刷新 (14.6s)
+  ok 2 tests\e2e\g3u2-golden-l02.spec.ts:12:7 › G3-U2-L02 多背景切换 › 修正三个接收广播的背景，判定、保存与刷新 (11.5s)
+  ok 3 tests\e2e\g3u2-golden-l03.spec.ts:13:7 › G3-U2-L03 收集与解锁道具 › 把第三把钥匙放进背包并隐藏，判定、保存与刷新 (19.0s)
+  ok 4 tests\e2e\g3u2-golden-l04.spec.ts:12:7 › G3-U2-L04 制作移动平台 › 把右边界速度改成负数，判定、保存与刷新 (10.7s)
+  ok 5 tests\e2e\g3u2-golden-l05.spec.ts:12:7 › G3-U2-L05 失败后重新挑战 › 给受伤补上冷却赋值，判定、保存与刷新 (11.0s)
+  ok 6 tests\e2e\g3u2-golden-l06.spec.ts:12:7 › G3-U2-L06 奇幻城堡冒险 › 把开门条件改成三把钥匙，判定、保存与刷新 (11.9s)
+
+  6 passed (1.5m)
