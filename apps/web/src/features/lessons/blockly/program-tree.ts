@@ -14,9 +14,22 @@ export type ProgramBlock = {
   times?: number
   /** SYS-107: blocks inside a `repeat_times` block, in order. */
   body?: ProgramBlock[]
+  /**
+   * RELEASE-105 G1: dropdown/number choices on story blocks (scene, actor side,
+   * coordinate, rotation, speed, condition, variable value...). Old lessons
+   * never set this field and keep parsing unchanged.
+   */
+  fields?: Record<string, string | number | boolean>
+  /** RELEASE-105 G1: the otherwise branch of a story if/else block. */
+  elseBody?: ProgramBlock[]
+  /** RELEASE-105 G1: the second actor's lane of a story parallel block. */
+  bodyB?: ProgramBlock[]
 }
 
 export const REPEAT_BLOCK = 'repeat_times'
+/** RELEASE-105 G1 story branches. Kept here so drafts/engines share one name. */
+export const STORY_IF_BLOCK = 'story_if'
+export const STORY_PARALLEL_BLOCK = 'story_parallel'
 /** Counts a child may pick on the repeat block (kept small for 5–7 year olds). */
 export const REPEAT_TIMES_OPTIONS = [2, 3, 4, 5, 6, 8] as const
 export const DEFAULT_REPEAT_TIMES = 2
@@ -37,6 +50,8 @@ export function walkProgram(blocks: ProgramBlock[], visit: (block: ProgramBlock,
   for (const block of blocks) {
     visit(block, depth)
     if (block.body) walkProgram(block.body, visit, depth + 1)
+    if (block.elseBody) walkProgram(block.elseBody, visit, depth + 1)
+    if (block.bodyB) walkProgram(block.bodyB, visit, depth + 1)
   }
 }
 
@@ -48,7 +63,11 @@ export function countBlocks(blocks: ProgramBlock[]) {
 
 export function programDepth(blocks: ProgramBlock[]) {
   let max = 0
-  walkProgram(blocks, (block, depth) => { if (isRepeat(block)) max = Math.max(max, depth + 1) })
+  walkProgram(blocks, (block, depth) => {
+    if (isRepeat(block) || block.type === STORY_IF_BLOCK || block.type === STORY_PARALLEL_BLOCK) {
+      max = Math.max(max, depth + 1)
+    }
+  })
   return max
 }
 
@@ -104,14 +123,41 @@ export function sanitizeProgram(raw: unknown, known: ReadonlySet<string>, maxBlo
     const out: ProgramBlock[] = []
     for (const item of list) {
       if (budget <= 0) break
-      const b = item as { type?: unknown; disconnected?: unknown; times?: unknown; body?: unknown }
+      const b = item as {
+        type?: unknown
+        disconnected?: unknown
+        times?: unknown
+        body?: unknown
+        elseBody?: unknown
+        bodyB?: unknown
+        fields?: unknown
+        line?: unknown
+      }
       if (!b || typeof b.type !== 'string' || !known.has(b.type)) continue
       budget -= 1
       const block: ProgramBlock = { type: b.type }
       if (top && b.disconnected === true) block.disconnected = true
+      if (typeof b.line === 'string' && b.line) block.line = b.line
+      if (b.fields && typeof b.fields === 'object' && !Array.isArray(b.fields)) {
+        const fields: Record<string, string | number | boolean> = {}
+        for (const [key, value] of Object.entries(b.fields)) {
+          if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
+            fields[key] = value
+          }
+        }
+        if (Object.keys(fields).length > 0) block.fields = fields
+      }
       if (b.type === REPEAT_BLOCK) {
         block.times = repeatTimes({ type: b.type, times: b.times as number })
         block.body = depth + 1 < MAX_REPEAT_DEPTH + 1 ? parse(b.body, depth + 1, false) : []
+      }
+      if (b.type === STORY_IF_BLOCK) {
+        block.body = depth + 1 < MAX_REPEAT_DEPTH + 1 ? parse(b.body, depth + 1, false) : []
+        block.elseBody = depth + 1 < MAX_REPEAT_DEPTH + 1 ? parse(b.elseBody, depth + 1, false) : []
+      }
+      if (b.type === STORY_PARALLEL_BLOCK) {
+        block.body = depth + 1 < MAX_REPEAT_DEPTH + 1 ? parse(b.body, depth + 1, false) : []
+        block.bodyB = depth + 1 < MAX_REPEAT_DEPTH + 1 ? parse(b.bodyB, depth + 1, false) : []
       }
       out.push(block)
     }

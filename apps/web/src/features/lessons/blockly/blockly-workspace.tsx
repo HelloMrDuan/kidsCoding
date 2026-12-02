@@ -6,9 +6,9 @@ import { KeyboardNavigation } from '@blockly/keyboard-navigation'
 
 import { BLOCKLY_MEDIA_PATH } from './blockly-media'
 import { VERB_LABELLED_BLOCKS, type MotionVerb } from './block-labels'
-import { buildSnapshot, LINE_FIELD, REPEAT_BODY_INPUT, REPEAT_TIMES_FIELD } from './blockly-snapshot'
+import { buildSnapshot, LINE_FIELD, REPEAT_BODY_INPUT, REPEAT_TIMES_FIELD, STORY_LINE_BLOCKS } from './blockly-snapshot'
 import { BLOCK_LABEL_FIELD, buildKidsToolboxCategories, getKidsBlockLabel, getKidsBlockTheme, getScratchBlockTheme, registerKidsBlocks, SCRATCH_CATEGORY_COLOURS } from './register-kids-blocks'
-import { DEFAULT_REPEAT_TIMES, REPEAT_BLOCK, REPEAT_TIMES_OPTIONS, type ProgramBlock } from './program-tree'
+import { DEFAULT_REPEAT_TIMES, REPEAT_BLOCK, REPEAT_TIMES_OPTIONS, STORY_IF_BLOCK, STORY_PARALLEL_BLOCK, type ProgramBlock } from './program-tree'
 import { restoreBlockSequence } from './restore-block-sequence'
 import type { SayLinePreset } from './say-line-presets'
 
@@ -317,7 +317,7 @@ function applyMotionLabel(block: Blockly.Block, verb: MotionVerb) {
   if (field && field.getValue() !== label) field.setValue(label)
 }
 
-/** SYS-107: build a restored block (and, for a repeat, everything inside it). */
+/** SYS-107: build a restored block (and, for repeat/branches, everything inside it). */
 function createRestoredBlock(
   workspace: Blockly.WorkspaceSvg,
   snapshot: BlockSnapshot,
@@ -327,17 +327,37 @@ function createRestoredBlock(
   if (snapshot.type === REPEAT_BLOCK) {
     block.setFieldValue(String(snapshot.times ?? DEFAULT_REPEAT_TIMES), REPEAT_TIMES_FIELD)
   }
+  // RELEASE-105 G1: restore dropdown/number choices (scene, coordinate, speed...).
+  if (snapshot.fields) {
+    for (const [name, value] of Object.entries(snapshot.fields)) {
+      try {
+        block.setFieldValue(String(value), name)
+      } catch {
+        // A field removed by a later block revision is ignored; the block stays.
+      }
+    }
+  }
   decorate(block, snapshot)
   block.initSvg()
   block.render()
-  if (snapshot.type === REPEAT_BLOCK && snapshot.body?.length) {
+  const restoreInto = (children: BlockSnapshot[] | undefined, inputName: string) => {
+    if (!children?.length) return
     let previous: Blockly.BlockSvg | null = null
-    for (const child of snapshot.body) {
+    for (const child of children) {
       const childBlock = createRestoredBlock(workspace, child, decorate)
-      const target = previous ? previous.nextConnection : block.getInput(REPEAT_BODY_INPUT)?.connection
+      const target = previous ? previous.nextConnection : block.getInput(inputName)?.connection
       if (target && childBlock.previousConnection) target.connect(childBlock.previousConnection)
       previous = childBlock
     }
+  }
+  if (snapshot.type === REPEAT_BLOCK) restoreInto(snapshot.body, REPEAT_BODY_INPUT)
+  if (snapshot.type === STORY_IF_BLOCK) {
+    restoreInto(snapshot.body, 'DO')
+    restoreInto(snapshot.elseBody, 'ELSE')
+  }
+  if (snapshot.type === STORY_PARALLEL_BLOCK) {
+    restoreInto(snapshot.body, 'DO_A')
+    restoreInto(snapshot.bodyB, 'DO_B')
   }
   return block
 }
@@ -347,7 +367,7 @@ function createRestoredBlock(
  * dropdown of the preset lines (no free text). Appending a field fires no Blockly event.
  */
 function ensureLineField(block: Blockly.Block, choices: readonly SayLinePreset[], lineId: string) {
-  if (block.type !== 'say_line' || block.getField(LINE_FIELD)) return
+  if (!STORY_LINE_BLOCKS.has(block.type) || block.getField(LINE_FIELD)) return
   const dropdown = new Blockly.FieldDropdown(choices.map((choice) => [choice.text, choice.id] as [string, string]))
   dropdown.setValue(choices.some((choice) => choice.id === lineId) ? lineId : choices[0].id)
   // Own row under “说一句话”, so the block stays narrow enough for the phone workspace.
