@@ -165,9 +165,15 @@ export function finalPosition(actor: StoryActorId, x: number, y = 0, tolerance =
     })
 }
 
-export function passesPoints(actor: StoryActorId, points: Array<[number, number]>, tolerance = 8): StoryCheck {
+export function passesPoints(
+  actor: StoryActorId,
+  points: Array<[number, number]>,
+  tolerance = 8,
+  failure = 'wrong_path',
+  detail = '按顺序经过每个目标点，别跳步也别人走错方向。',
+): StoryCheck {
   return check(`path_${actor}`, `沿路线经过 ${points.map((point) => point.join(',')).join(' → ')}`,
-    'wrong_path', '按顺序经过每个目标点，别跳步也别人走错方向。',
+    failure, detail,
     (sim) => {
       let from = 0
       for (const [x, y] of points) {
@@ -179,6 +185,16 @@ export function passesPoints(actor: StoryActorId, points: Array<[number, number]
         from = index + 1
       }
       return true
+    })
+}
+
+export function finalHeading(actor: StoryActorId, degrees: number): StoryCheck {
+  return check(`heading_${actor}_${degrees}`, `${actor} 最后面向 ${degrees}°`, 'wrong_final_heading',
+    `转完一圈后要回到起始朝向 ${degrees}°。`,
+    (sim) => {
+      const rotation = sim.final.actors[actor]?.rotation
+      if (rotation === undefined) return false
+      return Math.abs(((rotation - degrees + 540) % 360) - 180) <= 1
     })
 }
 
@@ -205,6 +221,27 @@ export function speedDifference(slow: StoryActorId, fast: StoryActorId): StoryCh
       const slowSpeed = sim.final.actors[slow]?.speed ?? 0
       const fastSpeed = sim.final.actors[fast]?.speed ?? 0
       return moved(slow) && moved(fast) && fastSpeed > slowSpeed
+    })
+}
+
+export function sameTimeDoubleDisplacement(fast: StoryActorId, slow: StoryActorId, steps = 40): StoryCheck {
+  return check('same_distance_double_speed', `${fast} 用一半时间走完同样的 ${steps} 步`, 'wrong_displacement_ratio',
+    '两位角色要走同样的步数；速度 4 的角色用时应是速度 2 的一半，同一时间里位移才是两倍。',
+    (sim) => {
+      const moveOf = (actor: StoryActorId) => sim.events.find((event) => event.type === 'move' && event.actor === actor)
+      const fastMove = moveOf(fast)
+      const slowMove = moveOf(slow)
+      if (!fastMove?.from || !fastMove.to || !slowMove?.from || !slowMove.to) return false
+      const distanceOf = (event: StoryEvent) => Math.hypot(event.to!.x - event.from!.x, event.to!.y - event.from!.y)
+      const speedOf = (actor: StoryActorId) => sim.final.actors[actor]?.speed ?? 0
+      const fastSpeed = speedOf(fast)
+      const slowSpeed = speedOf(slow)
+      if (fastSpeed <= 0 || slowSpeed <= 0) return false
+      const fastMs = (distanceOf(fastMove) / fastSpeed) * 20
+      const slowMs = (distanceOf(slowMove) / slowSpeed) * 20
+      return distanceOf(fastMove) >= steps - 1
+        && Math.abs(distanceOf(fastMove) - distanceOf(slowMove)) <= 2
+        && Math.abs(fastMs * 2 - slowMs) <= 12
     })
 }
 
@@ -259,6 +296,37 @@ export function announcement(lineId: string): StoryCheck {
   return check('announcement', `播报“${lineId}”`, 'no_announcement',
     `结尾要真的播报“${lineId}”。`,
     (sim) => sim.events.some((event) => event.type === 'announce' && event.value === lineId))
+}
+
+export function announcementBeforeFirstMove(lineId: string): StoryCheck {
+  return check('announce_before_move', `出发前先播报“${lineId}”`, 'start_announcement_missing',
+    '比赛开始时先播报出发口令，再让角色移动。',
+    (sim) => hasOrder(sim, [
+      (event) => event.type === 'announce' && event.value === lineId,
+      (event) => event.type === 'move',
+    ]))
+}
+
+export function announcementAfterLastMove(lineId: string): StoryCheck {
+  return check('announce_after_move', `到达终点后再播报“${lineId}”`, 'result_before_finish',
+    '要等角色真的到达终点，最后才播报比赛结果。',
+    (sim) => {
+      const announceIndex = sim.events.findIndex((event) => event.type === 'announce' && event.value === lineId)
+      const lastMove = sim.events.map((event) => event.type).lastIndexOf('move')
+      return announceIndex >= 0 && lastMove >= 0 && announceIndex > lastMove
+    })
+}
+
+export function waitedAtLeast(ms: number): StoryCheck {
+  return check('waited_at_least', `至少等待 ${ms} 毫秒`, 'wait_not_long_enough',
+    `把计时等待调到 ${ms} 毫秒以上，让比赛真的经过一段时间。`,
+    (sim) => sim.events.some((event) => event.type === 'wait' && Number(event.value) >= ms))
+}
+
+export function reachedAtLeastX(actor: StoryActorId, x: number): StoryCheck {
+  return check(`reached_x_${x}`, `${actor} 跑到 x ≥ ${x}`, 'not_at_finish',
+    `让 ${actor} 真的跑到终点线 x = ${x} 附近再播报结果。`,
+    (sim) => (sim.final.actors[actor]?.x ?? -Infinity) >= x)
 }
 
 export function raceWonBy(actor: StoryActorId, finishX: number): StoryCheck {

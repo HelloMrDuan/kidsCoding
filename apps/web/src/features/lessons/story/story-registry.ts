@@ -9,9 +9,10 @@ import { getStoryLesson as getOriginalStoryLesson } from '@/content/curriculum/g
 
 import type { StoryLesson } from './story-model'
 import { G1_U1_REST_LESSONS } from './g1-u1-story-lessons-rest'
+import { G1_U2_LESSONS } from './g1-u2-story-lessons'
 
 const NEW_LESSONS = new Map<string, StoryLesson>(
-  [...G1_U1_REST_LESSONS].map((lesson) => [lesson.id, lesson]),
+  [...G1_U1_REST_LESSONS, ...G1_U2_LESSONS].map((lesson) => [lesson.id, lesson]),
 )
 
 export function getStoryLesson(id: string): StoryLesson | null {

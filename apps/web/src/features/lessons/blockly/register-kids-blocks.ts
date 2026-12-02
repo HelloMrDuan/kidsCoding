@@ -466,7 +466,7 @@ const KIDS_BLOCK_DEFINITIONS = [
       message0: '%1 ' + kidsBlockLabels.story_change_x + ' %2',
       args0: [
         { type: 'field_image', src: ICONS.arrow, width: 22, height: 22, alt: '' },
-        { type: 'field_dropdown', name: 'DX', options: ['-40', '-20', '20', '40'].map((n) => [n, n]) },
+        { type: 'field_dropdown', name: 'DX', options: ['-40', '-20', '20', '40', '80'].map((n) => [n, n]) },
       ],
       previousStatement: null,
       nextStatement: null,
@@ -488,7 +488,7 @@ const KIDS_BLOCK_DEFINITIONS = [
       message0: '%1 ' + kidsBlockLabels.story_change_y + ' %2',
       args0: [
         { type: 'field_image', src: ICONS.arrowUp, width: 22, height: 22, alt: '' },
-        { type: 'field_dropdown', name: 'DY', options: ['-40', '-20', '20', '40'].map((n) => [n, n]) },
+        { type: 'field_dropdown', name: 'DY', options: ['-40', '-20', '20', '40', '80'].map((n) => [n, n]) },
       ],
       previousStatement: null,
       nextStatement: null,

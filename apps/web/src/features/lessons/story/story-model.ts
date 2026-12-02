@@ -93,6 +93,10 @@ export type StoryLesson = {
   actors: StoryActorSpec[]
   props: StoryPropSpec[]
   steps: StoryStep[]
+  /** RELEASE-105 G1-U2: show the x/y teaching grid on this lesson's stage. */
+  showGrid?: boolean
+  /** RELEASE-105 G1-U2: show the simulated elapsed time (race timing). */
+  showClock?: boolean
 }
 
 export type StoryActorState = {

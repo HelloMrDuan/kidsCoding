@@ -23,10 +23,15 @@ import { getStoryLesson } from './story-registry'
 const CLICK_EVENT = 'kc-story-click'
 
 function initialStage(lesson: StoryLesson): Record<string, number | string | boolean> {
-  return stageRecord(lesson, emptyStoryState(lesson), 0)
+  return stageRecord(lesson, emptyStoryState(lesson), 0, 0)
 }
 
-function stageRecord(lesson: StoryLesson, state: StoryState, frameIndex: number): Record<string, number | string | boolean> {
+function stageRecord(
+  lesson: StoryLesson,
+  state: StoryState,
+  frameIndex: number,
+  elapsed: number,
+): Record<string, number | string | boolean> {
   const actors: Record<string, unknown> = {}
   for (const actor of lesson.actors) {
     const value = state.actors[actor.id]
@@ -48,6 +53,7 @@ function stageRecord(lesson: StoryLesson, state: StoryState, frameIndex: number)
     chestOpen: state.chestOpen,
     collected: JSON.stringify(state.collected),
     frameIndex,
+    elapsed,
     foxX: fox?.x ?? 0,
     actors: JSON.stringify(actors),
   }
@@ -102,7 +108,7 @@ export class StoryLessonRunAdapter implements SlotRunAdapter {
     this.frames = []
     this.index = 0
     this.state = { x: 0, score: 0, running: true, frames: 0 }
-    this.stage = stageRecord(lesson, emptyStoryState(lesson), 0)
+    this.stage = stageRecord(lesson, emptyStoryState(lesson), 0, 0)
     // The editor shows the starter until the child changes it; the adapter
     // must run exactly what the editor shows (never an empty program).
     const blocks = programForStep(draft, step)
@@ -154,7 +160,7 @@ export class StoryLessonRunAdapter implements SlotRunAdapter {
   private applyFrame(index: number) {
     const frame = this.frames[index]
     if (!frame || !this.lesson) return
-    this.stage = stageRecord(this.lesson, frame.state, index)
+    this.stage = stageRecord(this.lesson, frame.state, index, frame.t)
     const fox = this.stage.foxX
     this.state = {
       x: typeof fox === 'number' ? fox : 0,

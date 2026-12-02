@@ -856,7 +856,7 @@
       "unitId": "G1-U2",
       "focusConcept": "坐标",
       "plannedLearningOutcome": "能使用坐标解释并完成「认识舞台坐标」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -869,13 +869,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/606",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u2-story.spec.ts › L01 desktop/tablet/phone；2026-12-02 本机真实 Chrome：原样初始程序失败诊断（先 y 后 x 错过 (60,0)）、程序列表真实调整顺序后通过、坐标网格显示狐狸 (60,40)、进入引导关补块通过、保存刷新恢复，三视口通过（桌面 1440×900、平板 768×1024、手机 375×812），截图 docs/product/g1-u2-story/evidence/",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U2 批次 U2；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U2-L02",
@@ -884,7 +884,7 @@
       "unitId": "G1-U2",
       "focusConcept": "坐标",
       "plannedLearningOutcome": "能使用坐标解释并完成「移动到目标点」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -897,13 +897,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/606",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u2-story.spec.ts › L02 desktop；2026-12-02 本机真实 Chrome：原样初始程序停在 (80,20) 的失败诊断、程序列表真实把 x 改为 -80 后通过，舞台兔子 data-x=-80",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U2 批次 U2；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U2-L03",
@@ -912,7 +912,7 @@
       "unitId": "G1-U2",
       "focusConcept": "移动",
       "plannedLearningOutcome": "能使用移动解释并完成「让角色沿路走」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -925,13 +925,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/606",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u2-story.spec.ts › L03 desktop；2026-12-02 本机真实 Chrome：三段相对位移顺序错误诊断、程序列表真实上移“y 增加”积木后通过，终点 (100,40)",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U2 批次 U2；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U2-L04",
@@ -940,7 +940,7 @@
       "unitId": "G1-U2",
       "focusConcept": "移动",
       "plannedLearningOutcome": "能使用移动解释并完成「快慢不同的追逐」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -953,13 +953,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/606",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u2-story.spec.ts › L04 desktop；2026-12-02 本机真实 Chrome：两位角色同速的失败诊断、程序列表深入并行通道真实把狐狸速度改为 4 后通过，计时器可见",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U2 批次 U2；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U2-L05",
@@ -968,7 +968,7 @@
       "unitId": "G1-U2",
       "focusConcept": "速度",
       "plannedLearningOutcome": "能使用速度解释并完成「角色朝向与旋转」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -981,13 +981,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/606",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u2-story.spec.ts › L05 desktop；2026-12-02 本机真实 Chrome：三次转向停在 270° 的失败诊断、真实补第四次 90° 转向后通过，舞台最终朝向 0°",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U2 批次 U2；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U2-L06",
@@ -996,7 +996,7 @@
       "unitId": "G1-U2",
       "focusConcept": "速度",
       "plannedLearningOutcome": "能使用速度解释并完成「小兔子运动会」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1009,13 +1009,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/606",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u2-story.spec.ts › L06 desktop；2026-12-02 本机真实 Chrome：结果早于终点的失败诊断、程序列表真实把结果播报移到终点后通过，计时器可见",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U2 批次 U2；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U3-L01",
