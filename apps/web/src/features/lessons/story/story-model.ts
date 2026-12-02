@@ -76,6 +76,8 @@ export type StoryStep = {
   reflection?: StoryReflection
   allowedBlocks: string[]
   starterBlocks: ProgramBlock[]
+  /** RELEASE-105 G1-U3: how many real clicks this level's trigger needs. */
+  requiredClicks?: number
   /** Preset lines for say/subtitle/narration/announcement blocks on this level. */
   sayChoices: StorySayChoice[]
   goal: StoryGoal
@@ -174,6 +176,7 @@ export type StorySim = {
   duration: number
   runtimeErrors: string[]
   clicked: string | null
+  clicks: string[]
   requiresClick: boolean
 }
 

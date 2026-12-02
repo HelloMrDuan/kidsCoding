@@ -434,10 +434,15 @@ export function simulateStory(
   lesson: StoryLesson,
   step: StoryStep,
   program: ProgramBlock[],
-  options: { clicked?: string | null } = {},
+  options: { clicked?: string | null; clicks?: string[] } = {},
 ): StorySim {
   const clean = sanitizeProgram(program, KNOWN_BLOCKS, MAX_BLOCKS)
-  const initial = emptyStoryState(lesson, options.clicked ?? null)
+  const clicks = options.clicks?.length
+    ? options.clicks
+    : options.clicked
+      ? [options.clicked]
+      : []
+  const initial = emptyStoryState(lesson, clicks[0] ?? null)
   const planning = cloneStoryState(initial)
   const ops: Op[] = []
   const ctx: Ctx = {
@@ -451,14 +456,22 @@ export function simulateStory(
     actorOrder: lesson.actors.map((actor) => actor.id),
     opsLimitHit: false,
   }
-  if (options.clicked) {
-    ops.push({
-      t: 0,
-      event: { t: 0, type: 'click', value: options.clicked },
-      apply: (state) => { state.clicked = options.clicked ?? null },
-    })
+  // Each real click runs the clicked program once, on the state left by the
+  // previous click. That is what lets a toggle really return to day on the
+  // second click. Without any click the program still simulates once so the
+  // editor can show the diagnosis, but judging reports not_clicked.
+  if (clicks.length > 0) {
+    for (const id of clicks) {
+      ops.push({
+        t: ctx.clock.t,
+        event: { t: ctx.clock.t, type: 'click', value: id },
+        apply: (state) => { state.clicked = id },
+      })
+      executeSequence(clean, ctx, 0)
+    }
+  } else {
+    executeSequence(clean, ctx, 0)
   }
-  executeSequence(clean, ctx, 0)
   if (ctx.opsLimitHit) ctx.errors.push('too_many_steps')
 
   // A click-triggered program only runs after a real click. Without one the
@@ -478,7 +491,7 @@ export function simulateStory(
   const duration = sorted.length > 0 ? sorted[sorted.length - 1].t : 0
   frames.push({ t: duration, duration: 0, state: cloneStoryState(replay) })
   const events = sorted.map((op) => op.event)
-  if (requiresClick && !options.clicked) events.unshift({ t: 0, type: 'click', value: '__missing__' })
+  if (requiresClick && clicks.length === 0) events.unshift({ t: 0, type: 'click', value: '__missing__' })
 
   return {
     events,
@@ -486,7 +499,8 @@ export function simulateStory(
     final: replay,
     duration,
     runtimeErrors: ctx.errors,
-    clicked: options.clicked ?? null,
+    clicked: clicks[clicks.length - 1] ?? null,
+    clicks,
     requiresClick,
   }
 }

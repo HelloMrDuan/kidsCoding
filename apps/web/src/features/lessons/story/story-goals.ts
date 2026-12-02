@@ -59,6 +59,12 @@ export const exited = (actor: StoryActorId, side?: string): Predicate => (event)
 export const sceneIs = (scene: string): Predicate => (event) =>
   event.type === 'scene' && event.value === scene
 
+export function finalScene(scene: string): StoryCheck {
+  return check(`final_scene_${scene}`, `最后停在 ${scene}`, 'wrong_final_scene',
+    `程序结束时背景应为“${scene}”。`,
+    (sim) => sim.final.scene === scene)
+}
+
 export function check(
   id: string,
   label: string,
@@ -353,7 +359,7 @@ export function judgeStory(
   lesson: StoryLesson,
   step: StoryStep,
   program: ProgramBlock[],
-  options: { clicked?: string | null } = {},
+  options: { clicked?: string | null; clicks?: string[] } = {},
 ): StoryJudgment {
   const sim = simulateStory(lesson, step, program, options)
   const results = step.goal.checks.map((item) => {
@@ -375,7 +381,8 @@ export function judgeStory(
         }
       })()
     : true
-  const clickMissing = sim.requiresClick && sim.clicked === null
+  const requiredClicks = Math.max(1, step.requiredClicks ?? 1)
+  const clickMissing = sim.requiresClick && sim.clicks.length < requiredClicks
   const runPassed = !clickMissing && sim.runtimeErrors.length === 0 && sim.events.some((event) => event.type !== 'click')
   const goalPassed = results.every((result) => result.passed)
   const passed = runPassed && goalPassed && extensionResult
@@ -385,7 +392,9 @@ export function judgeStory(
       ? sim.runtimeErrors[0] ?? 'no_run'
       : firstFailure?.item.failure ?? (!extensionResult ? 'no_extension' : null)
   const message = clickMissing
-    ? '这次要真的点击舞台上的宝箱/按钮，程序才会开始。'
+    ? requiredClicks > 1
+      ? `这次要真的点击舞台上的按钮 ${requiredClicks} 次，程序才会开始切换。`
+      : '这次要真的点击舞台上的宝箱/按钮，程序才会开始。'
     : !runPassed
       ? '程序还没有产生可观察的舞台结果。'
       : firstFailure
