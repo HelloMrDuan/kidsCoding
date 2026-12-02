@@ -2364,7 +2364,7 @@
       "unitId": "G3-U3",
       "focusConcept": "模型",
       "plannedLearningOutcome": "能使用模型解释并完成「模拟昼夜温度」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2377,13 +2377,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/602",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u3-golden-l01.spec.ts（真实 Chrome：把太阳脚本「时间 大于 24」改为 17.9 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u3-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u3-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：让太阳按时落山 / 让太阳在天空移动 / 记录最高温和最低温；判定分舞台·任务·知识三层，覆盖「大于 24 永远不成立」错误、时间归零与温度 5..35 钳制边界、重复运行与刷新重开；真实 Chrome 完成把太阳脚本「时间 大于 24」改为 17.9，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u3-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U3-L02",
@@ -2392,7 +2392,7 @@
       "unitId": "G3-U3",
       "focusConcept": "模型",
       "plannedLearningOutcome": "能使用模型解释并完成「雨滴落下规律」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2405,13 +2405,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/602",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u3-golden-l02.spec.ts（真实 Chrome：把雨滴下落「将 y 坐标增加 8」改为 −8 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u3-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u3-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：让雨滴往下落 / 让雨滴从不同位置出生 / 每 5 滴报一次雨势；判定分舞台·任务·知识三层，覆盖下落方向反了、落地 y<−140 边界、克隆雨滴计数与重复运行、刷新重开；真实 Chrome 完成把雨滴下落「将 y 坐标增加 8」改为 −8，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u3-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U3-L03",
@@ -2420,7 +2420,7 @@
       "unitId": "G3-U3",
       "focusConcept": "变量",
       "plannedLearningOutcome": "能使用变量解释并完成「掷骰子概率实验」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2433,13 +2433,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/602",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u3-golden-l03.spec.ts（真实 Chrome：把骰子随机数「1 到 5」改为 1 到 6 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u3-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u3-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：让骰子掷出 1 到 6 / 记录每次结果 / 统计并播报 6 的次数；判定分舞台·任务·知识三层，覆盖随机范围少一面、列表长度与计数一致性、空格驱动边界、重复运行与刷新重开；真实 Chrome 完成把骰子随机数「1 到 5」改为 1 到 6，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u3-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U3-L04",
@@ -2448,7 +2448,7 @@
       "unitId": "G3-U3",
       "focusConcept": "变量",
       "plannedLearningOutcome": "能使用变量解释并完成「小球反弹物理」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2461,13 +2461,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/602",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u3-golden-l04.spec.ts（真实 Chrome：把小球下边界分支「将速度y 设为 −2」改为 2 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u3-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u3-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：让小球从下边界弹回 / 每次反弹快一点 / 播报反弹次数；判定分舞台·任务·知识三层，覆盖下边界速度符号错、左右上下四条边界、反弹次数与速度递增、重复运行与刷新重开；真实 Chrome 完成把小球下边界分支「将速度y 设为 −2」改为 2，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u3-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U3-L05",
@@ -2476,7 +2476,7 @@
       "unitId": "G3-U3",
       "focusConcept": "数据",
       "plannedLearningOutcome": "能使用数据解释并完成「生态食物链模拟」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2489,13 +2489,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/602",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u3-golden-l05.spec.ts（真实 Chrome：把兔子脚本「兔 大于 30」改为 3 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u3-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u3-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：狐狸只吃兔子 / 兔子按草量繁殖 / 每 10 年记录兔子数量；判定分舞台·任务·知识三层，覆盖狐狸繁殖门槛过高、草与兔数量不为负、按草量繁殖与每 10 年记录、重复运行与刷新重开；真实 Chrome 完成把兔子脚本「兔 大于 30」改为 3，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u3-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U3-L06",
@@ -2504,7 +2504,7 @@
       "unitId": "G3-U3",
       "focusConcept": "数据",
       "plannedLearningOutcome": "能使用数据解释并完成「科学互动展板」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2517,13 +2517,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/602",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u3-golden-l06.spec.ts（真实 Chrome：把骰子展板脚本里「设置当前展区」与「加入参观记录」两处「雨滴」都改为「骰子」 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u3-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u3-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：修好骰子展板 / 每块展板说出知识 / 集齐三块展板；判定分舞台·任务·知识三层，覆盖按键 1/2/3 三展区、复制后忘改名、集章列表长度边界、两次运行与刷新重开；真实 Chrome 完成把骰子展板脚本里「设置当前展区」与「加入参观记录」两处「雨滴」都改为「骰子」，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u3-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U4-L01",
