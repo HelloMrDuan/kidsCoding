@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "apps/web/src/content/curriculum/full-catalog-v1.json",
-  "updatedAt": "2026-10-11",
+  "updatedAt": "2026-12-01",
   "courseCount": 432,
   "lessons": [
     {
@@ -2532,7 +2532,7 @@
       "unitId": "G3-U4",
       "focusConcept": "设计思维",
       "plannedLearningOutcome": "能使用设计思维解释并完成「提出自己的游戏点子」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2545,13 +2545,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/603",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u4-golden-l01.spec.ts；真实 VM 单测 apps/web/src/features/lessons/g3-u4/courses/courses.test.ts",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "三关：随机抽点子（上界 3→4）、列表取项与理由、记录已抽点子。starter 的随机上界少一个，真实 GUI 编辑修复后由 scratch-vm 分层判定通过；已提交 PR #603 待独立审核，目录仍为 outline_not_playable。"
     },
     {
       "id": "G3-U4-L02",
@@ -2560,7 +2560,7 @@
       "unitId": "G3-U4",
       "focusConcept": "设计思维",
       "plannedLearningOutcome": "能使用设计思维解释并完成「制作角色与世界观」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2573,13 +2573,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/603",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u4-golden-l02.spec.ts；真实 VM 单测 apps/web/src/features/lessons/g3-u4/courses/courses.test.ts",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "三关：背景与角色服装配成森林世界、出生位置落到 y=−80、右方向键走到舞台中央并限位。starter 背景与机器人服装不配对且悬空，真实 GUI 编辑修复后由 scratch-vm 判定通过；已提交 PR #603 待独立审核，目录仍为 outline_not_playable。"
     },
     {
       "id": "G3-U4-L03",
@@ -2588,7 +2588,7 @@
       "unitId": "G3-U4",
       "focusConcept": "协作",
       "plannedLearningOutcome": "能使用协作解释并完成「完成试玩版本」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2601,13 +2601,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/603",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u4-golden-l03.spec.ts；真实 VM 单测 apps/web/src/features/lessons/g3-u4/courses/courses.test.ts",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "三关：把通关判断从“分数 = 0”改成 5、按顺序记录收集、通关播报星星徽章。starter 开局即误判成功，真实 GUI 编辑修复后由 scratch-vm 双轮追逐判定通过；已提交 PR #603 待独立审核，目录仍为 outline_not_playable。"
     },
     {
       "id": "G3-U4-L04",
@@ -2616,7 +2616,7 @@
       "unitId": "G3-U4",
       "focusConcept": "协作",
       "plannedLearningOutcome": "能使用协作解释并完成「三轮用户反馈」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2629,13 +2629,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/603",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u4-golden-l04.spec.ts；真实 VM 单测 apps/web/src/features/lessons/g3-u4/courses/courses.test.ts",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "三关：修正第三位测试员编号（第2位→第3位）、按键 1/2/3 去重累计、三条反馈后汇总播报。starter 第三位复制了第二位的话，真实 GUI 编辑修复后由 scratch-vm 判定通过；已提交 PR #603 待独立审核，目录仍为 outline_not_playable。"
     },
     {
       "id": "G3-U4-L05",
@@ -2644,7 +2644,7 @@
       "unitId": "G3-U4",
       "focusConcept": "迭代",
       "plannedLearningOutcome": "能使用迭代解释并完成「优化玩法与表现」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2657,13 +2657,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/603",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u4-golden-l05.spec.ts；真实 VM 单测 apps/web/src/features/lessons/g3-u4/courses/courses.test.ts",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "三关：速度乘数 0→1 让陨石随分数加速、速度越高换炽热服装、速度上限 12。starter 速度恒为 1，真实 GUI 编辑修复后由 scratch-vm 逐帧速度判定通过；已提交 PR #603 待独立审核，目录仍为 outline_not_playable。"
     },
     {
       "id": "G3-U4-L06",
@@ -2672,7 +2672,7 @@
       "unitId": "G3-U4",
       "focusConcept": "迭代",
       "plannedLearningOutcome": "能使用迭代解释并完成「个人创作发布会」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2685,13 +2685,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/603",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u4-golden-l06.spec.ts；真实 VM 单测 apps/web/src/features/lessons/g3-u4/courses/courses.test.ts",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "三关：游戏名 未命名→星星大冒险、补类型与目标介绍、广播谢幕并放三条彩带。starter 开场白仍说占位名，真实 GUI 编辑修复后由 scratch-vm 广播与克隆判定通过；已提交 PR #603 待独立审核，目录仍为 outline_not_playable。"
     },
     {
       "id": "P0-U1-L01",
