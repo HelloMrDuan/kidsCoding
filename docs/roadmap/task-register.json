@@ -4495,6 +4495,24 @@
         "gaps": "Edge-TTS 内部试听通过，但 Microsoft Edge 朗读服务、edge-tts 工具与生成音频的正式商业使用授权尚未取得核实；manifest 标记 usage=internal-acceptance-only、productionApproved=false。自动化测试只证明资源与播放机制，不代替人工听感验收；真实儿童试听待用户完成。全量 Vitest 另有 4 个基线既有失败文件（lesson-scaffold、g2-u3-l02/l03、g2-u3-l05）与 OPS-058 矩阵的 Windows CRLF 差异（内容未变，Linux CI 为 LF），均未计为通过。"
       },
       "notes": "2026-11-29 在 OPS-058 / #592 合并及 #593 关账后，从 origin/main ed545b55 新建独立 worktree kids-ops059 与分支 codex/ops-059-coach-audio；未修改 #592/#593 或其他 Agent 成果。使用尚未占用的 OPS-059 编号。"
+    },
+    {
+      "id": "OPS-061",
+      "title": "Judge VM 悬空积木引用：读取层前置校验给中文提示",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_progress",
+      "dependencies": [],
+      "scope": "RELEASE-105 产品问题 2（2026-12-03 项目负责人下令修复；#610 专查已排除为 U4-L01 事故原因，列为后续跟进）：学生作品里某块积木的输入引用了已被删除的积木（输入槽里留着不存在的块 id，如 V5/V8）时，judge VM 执行到这块积木直接崩溃，报错是英文原文 Cannot read properties of null (reading '_isHat')（scratch-vm 执行缓存里取不到被引用的块），检查抽取 0 次。修复：G3 judge VM（apps/web/src/features/lessons/g3-u4/shared/trace.ts 的 runG3Project）在 vm.loadProject 之前先读 project.json 做纯数据前置校验——每个角色每块积木的输入引用（块 id 与影子 id，含原始数组与已反序列化两种形态）、next、parent 必须指向本角色已有的块 id；有一处悬空就直接抛中文错（请在编辑器里找到断开的积木、重新连接后保存，再点检查），不让 VM 读坏工程、不让英文报错原样抛给学生。校验只读不改，不放宽任何判定标准。G2-U4 浏览器运行器（public/scratch-g2-u4-runner.html）与 Node 测试 harness（vm-harness.ts）的同类加固另行跟进。",
+      "acceptance": [
+        "悬空输入引用（删除被引用的随机数积木、变量积木）的工程：检查器报中文错、不含 Cannot read 或 _isHat，抽取 0 次但属于明确的中文提示而非崩溃",
+        "next / parent 悬空同样被前置校验拦下并给中文错；完好工程无错、能正常抽取",
+        "L01 检查器面向学生的结论含中文提示，不含英文原文；通过条件一字未改",
+        "定向 Vitest（纯函数校验 6 条 + 真实 VM 4 条 + 检查器 1 条，共 11 条）与 G3-U4 回归套件真实通过；ESLint 与 TypeScript 改动文件 0 错误；不删测试、不放宽断言",
+        "不改判定标准、不改其它课程与 VM 本身；PR CI 全绿后由合并执行 agent 合并"
+      ],
+      "evidence": {},
+      "notes": "2026-12-03 从 main 83fb307 新建分支 fix/ops-061-dangling-block-refs；使用尚未占用的 OPS-061 编号；不碰 #604/#610/#530/#605/#606/#607/#608/#609/#615 的分支。"
     }
     ]
 }
