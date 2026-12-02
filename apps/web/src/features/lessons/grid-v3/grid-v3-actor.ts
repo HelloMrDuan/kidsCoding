@@ -32,6 +32,10 @@ export function gridLessonActorName(lesson: GridLesson): string {
 export function gridStepGoalPhrase(step: Pick<GridLessonStep, 'level' | 'creative'>): string {
   const level = step.level
   if (level.route?.length) return '沿虚线围栏走完一圈，最后朝对方向'
+  if (level.pinecones?.length) return `捡够 ${level.needPinecones ?? level.pinecones.length} 颗松果，并走到目标格`
+  if (level.bridge?.length) return '拉下开关放下木桥，并走到目标格'
+  if (level.crosswalk?.length) return '等信号灯变绿，安全过马路到目标格'
+  if (level.door) return '拿到金钥匙、打开树洞门，并走到目标格'
   if (level.pots?.length || step.creative?.pots) return '给每盆花各浇一次水，并走到目标格'
   if (level.footprints?.length || step.creative?.patterns) return '按规律留下脚印，并走到目标格'
   return '走到目标格'
