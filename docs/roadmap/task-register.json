@@ -4541,9 +4541,9 @@
       ],
       "evidence": {
         "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/614",
-        "head": "f93e9b22057c4093bc4686d0a07162639bac1a73",
+        "head": "e24fce2a87b4852630929f15e2ac421a069b80a0",
         "dependency": "基线 db23c984（PR #611 堆叠基线）；G3-U4 在 #603 合并 main 后可用，但该基线未更新，未复制，待基线更新后补齐",
-        "verification": "2026-12-03：npx vitest run src/features/practice/g3-practice.test.ts 1 文件 7 tests 全通过；真实 Chrome（Playwright，channel=chrome，dev 3503 + Scratch GUI host 8610）G3 练习规格 9 tests 全通过（基础/进阶/创作真实判定、保存刷新恢复、作品中心重开、单元项目、课程登记冒烟、三断点）；tsc 与 eslint 改动文件 0 错误；证据见 docs/roadmap/OPS-064-evidence/。"
+        "verification": "2026-12-03：npx vitest run src/features/practice 4 文件 24 tests 全通过（G3 新增 7 + G0 回归 17）；真实 Chrome（Playwright，channel=chrome，dev 3503 + Scratch GUI host 8610）G3 练习规格 9 tests 全通过（基础/进阶/创作真实判定、保存刷新恢复、作品中心重开、单元项目、课程登记冒烟、三断点）；tsc 与 eslint 改动文件 0 错误；证据见 docs/roadmap/OPS-064-evidence/。"
       },
       "notes": "2026-12-03 基于 codex/post-practice-g0 的 db23c984 新建 worktree kids-post-practice-g3 与分支 codex/post-practice-g3；复用真实课堂 judge 与真实 GUI，仅新增练习场景/目标/提示/归档键；17 个课程文件仅拆出 *.course.ts 纯数据以避开 RSC 客户端引用，judge 与组件行为不变。独立审核未进行，未合并、未部署。"
     }
