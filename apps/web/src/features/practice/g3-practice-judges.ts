@@ -5,6 +5,7 @@
  * 1 / 2 / 最后一关的同一判定，不改判定标准、不新增静态判定。
  */
 import { judge as judgeG1L01 } from '@/features/lessons/g3/courses/l01-star-flags'
+import { judge as judgeG1L02 } from '@/features/lessons/golden-scratch/meteor-course'
 import { judge as judgeG1L03 } from '@/features/lessons/g3/courses/l03-backpack'
 import { judge as judgeG1L04 } from '@/features/lessons/g3/courses/l04-states'
 import { judge as judgeG1L05 } from '@/features/lessons/g3/courses/l05-enemies'
@@ -21,12 +22,19 @@ import { judge as judgeG3L03 } from '@/features/lessons/g3-u3/courses/l03-dice-p
 import { judge as judgeG3L04 } from '@/features/lessons/g3-u3/courses/l04-ball-bounce'
 import { judge as judgeG3L05 } from '@/features/lessons/g3-u3/courses/l05-food-chain'
 import { judge as judgeG3L06 } from '@/features/lessons/g3-u3/courses/l06-science-board'
+import { judge as judgeG4L01 } from '@/features/lessons/g3-u4/courses/l01-idea-spin'
+import { judge as judgeG4L02 } from '@/features/lessons/g3-u4/courses/l02-world-stage'
+import { judge as judgeG4L03 } from '@/features/lessons/g3-u4/courses/l03-playtest'
+import { judge as judgeG4L04 } from '@/features/lessons/g3-u4/courses/l04-feedback'
+import { judge as judgeG4L05 } from '@/features/lessons/g3-u4/courses/l05-difficulty'
+import { judge as judgeG4L06 } from '@/features/lessons/g3-u4/courses/l06-launch'
 import type { CourseJudgment } from '@/features/lessons/golden-scratch/scratch-course-editor'
 
-export type G3Judge = (bytes: ArrayBuffer, step: number) => Promise<CourseJudgment>
+export type G3Judge = (bytes: ArrayBuffer, step: number, observed?: boolean) => Promise<CourseJudgment>
 
 export const G3_GOLDEN_JUDGES: Record<string, G3Judge> = {
   'G3-U1-L01': judgeG1L01,
+  'G3-U1-L02': judgeG1L02,
   'G3-U1-L03': judgeG1L03,
   'G3-U1-L04': judgeG1L04,
   'G3-U1-L05': judgeG1L05,
@@ -43,4 +51,10 @@ export const G3_GOLDEN_JUDGES: Record<string, G3Judge> = {
   'G3-U3-L04': judgeG3L04,
   'G3-U3-L05': judgeG3L05,
   'G3-U3-L06': judgeG3L06,
+  'G3-U4-L01': judgeG4L01,
+  'G3-U4-L02': judgeG4L02,
+  'G3-U4-L03': judgeG4L03,
+  'G3-U4-L04': judgeG4L04,
+  'G3-U4-L05': judgeG4L05,
+  'G3-U4-L06': judgeG4L06,
 }

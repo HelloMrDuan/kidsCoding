@@ -83,13 +83,15 @@ export function G3PracticeRunner({
     } catch {
       // The editor already reports its own save failure; the envelope is metadata only.
     }
-  }, [archiveKey, exercise, onSaved, owner])
+  }, [archiveKey, exercise, mode, onSaved, owner])
 
-  const judge = useCallback(async (bytes: ArrayBuffer): Promise<CourseJudgment> => {
+  const judge = useCallback(async (bytes: ArrayBuffer, _stepIndex: number, observed: boolean): Promise<CourseJudgment> => {
     const realJudge = G3_GOLDEN_JUDGES[exercise.sourceLessonId]
     if (!realJudge || !entry) return { passed: false, detail: '这节练习依赖的 Scratch 课堂还没有集成。' }
     const step = Math.min(exercise.sourceStep ?? 0, entry.course.activities.length - 1)
-    return realJudge(bytes, step)
+    // Practice derives a one-activity course, so classroom observation gates
+    // (e.g. meteor "see the pile first") are treated as already met.
+    return realJudge(bytes, step, observed || step > 0)
   }, [entry, exercise.sourceLessonId, exercise.sourceStep])
 
   if (!entry || !course) {

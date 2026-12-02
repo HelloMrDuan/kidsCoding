@@ -8,6 +8,8 @@ import {
   G3_U2_PROJECT,
   G3_U3_PRACTICE,
   G3_U3_PROJECT,
+  G3_U4_PRACTICE,
+  G3_U4_PROJECT,
   archiveKeyFor,
 } from './g3-practice'
 import { getPracticeLevel, getUnitPracticeProject } from './practice-registry'
@@ -16,14 +18,16 @@ import { collectPracticeWorks, parsePracticeDraft, savePracticeDraft } from './p
 const U1 = Object.values(G3_U1_PRACTICE)
 const U2 = Object.values(G3_U2_PRACTICE)
 const U3 = Object.values(G3_U3_PRACTICE)
-const ALL = [...U1, ...U2, ...U3]
+const U4 = Object.values(G3_U4_PRACTICE)
+const ALL = [...U1, ...U2, ...U3, ...U4]
 
 describe('G3 post-lesson practice', () => {
   it('covers every merged G3 golden lesson with three exercises', () => {
-    expect(U1.map((level) => level.lessonId)).toEqual(['G3-U1-L01', 'G3-U1-L03', 'G3-U1-L04', 'G3-U1-L05', 'G3-U1-L06'])
+    expect(U1.map((level) => level.lessonId)).toEqual(['G3-U1-L01', 'G3-U1-L02', 'G3-U1-L03', 'G3-U1-L04', 'G3-U1-L05', 'G3-U1-L06'])
     expect(U2).toHaveLength(6)
     expect(U3).toHaveLength(6)
-    expect(ALL).toHaveLength(17)
+    expect(U4).toHaveLength(6)
+    expect(ALL).toHaveLength(24)
     for (const level of ALL) {
       expect(level.track).toBe('G3')
       expect(level.exercises.map((exercise) => exercise.kind)).toEqual(['basic', 'advanced', 'creative'])
@@ -40,7 +44,7 @@ describe('G3 post-lesson practice', () => {
       const entry = G3_GOLDEN_COURSES[level.lessonId]
       expect(entry, level.lessonId).toBeTruthy()
       const last = entry.course.activities.length - 1
-      const expected = { basic: 0, advanced: 1, creative: last } as const
+      const expected = { basic: 0, advanced: level.lessonId === 'G3-U1-L02' ? 2 : 1, creative: last } as const
       for (const exercise of level.exercises) {
         expect(exercise.sourceLessonId).toBe(level.lessonId)
         const step = exercise.sourceStep!
@@ -70,7 +74,7 @@ describe('G3 post-lesson practice', () => {
   })
 
   it('maps each unit project onto the real final judge step', () => {
-    for (const project of [G3_U1_PROJECT, G3_U2_PROJECT, G3_U3_PROJECT]) {
+    for (const project of [G3_U1_PROJECT, G3_U2_PROJECT, G3_U3_PROJECT, G3_U4_PROJECT]) {
       const entry = G3_GOLDEN_COURSES[project.sourceLessonId!]
       expect(entry).toBeTruthy()
       expect(project.engine).toBe('scratch')
@@ -90,7 +94,8 @@ describe('G3 post-lesson practice', () => {
     expect(archiveKeyFor('G3-U1/project', 'G3-U1')).toBe('G3-U1-project')
     expect(archiveKeyFor('G3-U2/project', 'G3-U2-L06')).toBe('G3-U2-project')
     expect(getPracticeLevel('G3-U1-L01')?.lessonId).toBe('G3-U1-L01')
-    expect(getPracticeLevel('G3-U1-L02')).toBeNull()
+    expect(getPracticeLevel('G3-U1-L02')?.lessonId).toBe('G3-U1-L02')
+    expect(getPracticeLevel('G3-U4-L06')?.lessonId).toBe('G3-U4-L06')
   })
 
   it('stores a Scratch envelope pointing only at the practice archive', () => {

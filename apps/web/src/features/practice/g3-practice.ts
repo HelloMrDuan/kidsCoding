@@ -10,6 +10,7 @@
  *   能客观确认的部分，审美与同伴反馈保持开放。
  */
 import { course as g1l01 } from '@/features/lessons/g3/courses/l01-star-flags.course'
+import { course as g1l02 } from '@/features/lessons/golden-scratch/meteor-course.course'
 import { course as g1l03 } from '@/features/lessons/g3/courses/l03-backpack.course'
 import { course as g1l04 } from '@/features/lessons/g3/courses/l04-states.course'
 import { course as g1l05 } from '@/features/lessons/g3/courses/l05-enemies.course'
@@ -26,6 +27,12 @@ import { course as g3l03 } from '@/features/lessons/g3-u3/courses/l03-dice-proba
 import { course as g3l04 } from '@/features/lessons/g3-u3/courses/l04-ball-bounce.course'
 import { course as g3l05 } from '@/features/lessons/g3-u3/courses/l05-food-chain.course'
 import { course as g3l06 } from '@/features/lessons/g3-u3/courses/l06-science-board.course'
+import { course as g4l01 } from '@/features/lessons/g3-u4/courses/l01-idea-spin.course'
+import { course as g4l02 } from '@/features/lessons/g3-u4/courses/l02-world-stage.course'
+import { course as g4l03 } from '@/features/lessons/g3-u4/courses/l03-playtest.course'
+import { course as g4l04 } from '@/features/lessons/g3-u4/courses/l04-feedback.course'
+import { course as g4l05 } from '@/features/lessons/g3-u4/courses/l05-difficulty.course'
+import { course as g4l06 } from '@/features/lessons/g3-u4/courses/l06-launch.course'
 import type { ScratchGoldenCourse } from '@/features/lessons/golden-scratch/scratch-course-editor'
 
 import type { PracticeKind, ScratchPracticeExercise, ScratchPracticeLevel, UnitPracticeProject } from './practice-model'
@@ -37,6 +44,7 @@ export type G3GoldenEntry = {
 /** Only lessons with a merged, real Golden course are registered. */
 export const G3_GOLDEN_COURSES: Record<string, G3GoldenEntry> = {
   'G3-U1-L01': { course: g1l01 },
+  'G3-U1-L02': { course: g1l02 },
   'G3-U1-L03': { course: g1l03 },
   'G3-U1-L04': { course: g1l04 },
   'G3-U1-L05': { course: g1l05 },
@@ -53,11 +61,18 @@ export const G3_GOLDEN_COURSES: Record<string, G3GoldenEntry> = {
   'G3-U3-L04': { course: g3l04 },
   'G3-U3-L05': { course: g3l05 },
   'G3-U3-L06': { course: g3l06 },
+  'G3-U4-L01': { course: g4l01 },
+  'G3-U4-L02': { course: g4l02 },
+  'G3-U4-L03': { course: g4l03 },
+  'G3-U4-L04': { course: g4l04 },
+  'G3-U4-L05': { course: g4l05 },
+  'G3-U4-L06': { course: g4l06 },
 }
 
 /** The changed situation is per lesson; the classroom activity supplies the aligned real goal. */
 const BASIC_SCENARIO: Record<string, string> = {
   'G3-U1-L01': '课后，隔壁班想借这套画笔程序布置“毕业旗”。旧作品还是每面旗一样大，先自己运行看现象，再把它修好。',
+  'G3-U1-L02': '观测站临时加演一场流星雨：十颗流星要各自落到底部再退场。先独立跑一遍，找出留下不走的流星并修好。',
   'G3-U1-L03': '探险机器人换了一个背包：管理员又把装备写错、漏放。先独立整理好，再看程序真的让背包有序。',
   'G3-U1-L04': '训练室换了新计时器，主角一换状态造型就不对。先自己观察，再把状态和造型重新对上。',
   'G3-U1-L05': '防线今天要守第 3 关，敌机数量比课堂更多。先让这一关按规则放出正确数量的敌机。',
@@ -74,6 +89,12 @@ const BASIC_SCENARIO: Record<string, string> = {
   'G3-U3-L04': '实验箱换了新边界，小球到底部仍向下钻。先修好下边界的反弹方向。',
   'G3-U3-L05': '草地换了新的生态比例，狐狸永远等不到兔子。先修好繁殖门槛，让食物链继续运行。',
   'G3-U3-L06': '展厅新增第三块骰子展板，讲解员却报出“雨滴”。先修好这块展板自己的名字和知识。',
+  'G3-U4-L01': '新游戏小组第一次开会，点子灯却只转出三个点子。先让第四个点子也能被抽到，再把自己的选择讲清楚。',
+  'G3-U4-L02': '游戏换了新舞台，按开始却还停在旧场景。先让舞台、角色和广播重新对上，再开始试玩。',
+  'G3-U4-L03': '试玩员报告“第一关走不通”。先自己玩一遍，找到卡住的那一步，再修到能通关。',
+  'G3-U4-L04': '体验官留下三条意见，反馈墙却只亮了一盏灯。先让每条意见都能被记录和展示。',
+  'G3-U4-L05': '游戏一开始太难，试玩员第一关就放弃。先调整难度曲线，让前面能过、后面有挑战。',
+  'G3-U4-L06': '发布会彩排：主持人还没报出游戏名和类型。先把自己的游戏信息说完整，再让彩带谢幕。',
 }
 
 const KIND: Record<PracticeKind, { minutes: [number, number]; open: boolean }> = {
@@ -88,15 +109,20 @@ const TRANSFER: Record<PracticeKind, string> = {
   creative: '课堂最后一关给出完整情境；练习把主题、角色和参数交给孩子设计，自动检查只覆盖真实 VM 能客观确认的部分。',
 }
 
-function stepFor(kind: PracticeKind, last: number): number {
+/** Lessons whose second classroom step is observation-only use a later build step instead. */
+const ADVANCED_STEP: Record<string, number> = {
+  'G3-U1-L02': 2,
+}
+
+function stepFor(lessonId: string, kind: PracticeKind, last: number): number {
   if (kind === 'basic') return 0
-  if (kind === 'advanced') return 1
+  if (kind === 'advanced') return Math.min(ADVANCED_STEP[lessonId] ?? 1, last)
   return last
 }
 
 function makeExercise(entry: G3GoldenEntry, lessonId: string, unitId: string, kind: PracticeKind): ScratchPracticeExercise {
   const last = entry.course.activities.length - 1
-  const step = stepFor(kind, last)
+  const step = stepFor(lessonId, kind, last)
   const activity = entry.course.activities[step]
   if (!activity) throw new Error(`${lessonId} 缺少第 ${step + 1} 关活动`)
   const advancedScene = `在修好的作品上再进一步：完成「${activity.title}」，条件已经变化，参数和做法由你决定。`
@@ -155,9 +181,10 @@ function unit(unitId: string, lessonIds: string[]): Record<string, ScratchPracti
   }))
 }
 
-export const G3_U1_PRACTICE = unit('G3-U1', ['G3-U1-L01', 'G3-U1-L03', 'G3-U1-L04', 'G3-U1-L05', 'G3-U1-L06'])
+export const G3_U1_PRACTICE = unit('G3-U1', ['G3-U1-L01', 'G3-U1-L02', 'G3-U1-L03', 'G3-U1-L04', 'G3-U1-L05', 'G3-U1-L06'])
 export const G3_U2_PRACTICE = unit('G3-U2', ['G3-U2-L01', 'G3-U2-L02', 'G3-U2-L03', 'G3-U2-L04', 'G3-U2-L05', 'G3-U2-L06'])
 export const G3_U3_PRACTICE = unit('G3-U3', ['G3-U3-L01', 'G3-U3-L02', 'G3-U3-L03', 'G3-U3-L04', 'G3-U3-L05', 'G3-U3-L06'])
+export const G3_U4_PRACTICE = unit('G3-U4', ['G3-U4-L01', 'G3-U4-L02', 'G3-U4-L03', 'G3-U4-L04', 'G3-U4-L05', 'G3-U4-L06'])
 
 function project(spec: {
   unitId: string
@@ -261,4 +288,26 @@ export const G3_U3_PROJECT = project({
   creativeExtensions: ['增加第四个实验', '把结论做成自己的讲解词', '加入观众按键选择'],
   showcase: '作品保存在本机作品中心，可重新打开继续编辑；讲解表现由课堂展示环节人工评价。',
   sourceLessonId: 'G3-U3-L06',
+})
+
+export const G3_U4_PROJECT = project({
+  unitId: 'G3-U4',
+  title: '我的游戏发布会',
+  theme: '把自己设计的游戏从点子、舞台、试玩、反馈和难度调整，整理成一场能说清楚、能演示的发布会。',
+  knowledge: ['随机与列表记录', '广播与舞台切换', '试玩与缺陷修复', '反馈记录与展示', '难度调整与发布'],
+  goals: ['能说出自己的游戏名、类型和目标', '演示一次完整试玩并说明关卡目标', '展示至少一条体验反馈及对应修改', '谢幕广播触发彩带并结束发布会'],
+  objectiveAcceptance: [
+    PROJECT_ACCEPTANCE,
+    '游戏名、类型、目标和谢幕内容都能在真实运行轨迹中观察到',
+    '作品保存到独立练习草稿，重新打开后可继续编辑',
+    '游戏主题、关卡设计和讲解词由孩子决定，机器不评价好看或同伴意见',
+  ],
+  suggestions: [
+    '先写一张发布会流程卡：名字、类型、目标、演示、反馈、谢幕。',
+    '先让主持人完整说一遍，再接彩带和谢幕。',
+    '卡住时回看 L06 的真实判定结果，按缺口逐项补。',
+  ],
+  creativeExtensions: ['增加现场试玩环节', '加入第二段谢幕动画', '设计观众提问按键'],
+  showcase: '作品保存在本机作品中心，可重新打开继续编辑；发布会表现由课堂展示环节人工评价。',
+  sourceLessonId: 'G3-U4-L06',
 })

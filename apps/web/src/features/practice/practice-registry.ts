@@ -6,7 +6,7 @@
 import { G0_U1_PRACTICE, G0_U1_PROJECT } from './g0-u1-practice'
 import { G0_U2_PRACTICE, G0_U2_PROJECT } from './g0-u2-practice'
 import { G0_U3_EVENT_PRACTICE, G0_U3_GRID_PRACTICE, G0_U3_PROJECT } from './g0-u3-practice'
-import { G3_U1_PRACTICE, G3_U1_PROJECT, G3_U2_PRACTICE, G3_U2_PROJECT, G3_U3_PRACTICE, G3_U3_PROJECT } from './g3-practice'
+import { G3_U1_PRACTICE, G3_U1_PROJECT, G3_U2_PRACTICE, G3_U2_PROJECT, G3_U3_PRACTICE, G3_U3_PROJECT, G3_U4_PRACTICE, G3_U4_PROJECT } from './g3-practice'
 import type { GridPracticeLevel, PracticeExercise, PracticeKind, PracticeLevel, ScratchPracticeLevel, UnitPracticeProject } from './practice-model'
 
 const PRACTICE_LEVELS: Record<string, PracticeLevel> = {
@@ -17,6 +17,7 @@ const PRACTICE_LEVELS: Record<string, PracticeLevel> = {
   ...G3_U1_PRACTICE,
   ...G3_U2_PRACTICE,
   ...G3_U3_PRACTICE,
+  ...G3_U4_PRACTICE,
 }
 
 const UNIT_PROJECTS: Record<string, UnitPracticeProject> = {
@@ -26,6 +27,7 @@ const UNIT_PROJECTS: Record<string, UnitPracticeProject> = {
   [G3_U1_PROJECT.unitId]: G3_U1_PROJECT,
   [G3_U2_PROJECT.unitId]: G3_U2_PROJECT,
   [G3_U3_PROJECT.unitId]: G3_U3_PROJECT,
+  [G3_U4_PROJECT.unitId]: G3_U4_PROJECT,
 }
 
 export function getPracticeLevel(lessonId: string): PracticeLevel | null {

@@ -215,6 +215,79 @@ test.describe('G3 Scratch 课后练习', () => {
     expect(overflow).toBeLessThanOrEqual(1)
   })
 
+  test('新增课程 G3-U1-L02：修好流星发生器，保存刷新恢复并重开作品', async ({ page }, testInfo) => {
+    test.setTimeout(300_000)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await openPractice(page, '/learn/practice/G3-U1-L02')
+    await expect(page.getByTestId('practice-runner-basic')).toBeVisible()
+    await expect(page.getByTestId('practice-goal')).toContainText('生成十颗')
+
+    await check(page).click()
+    await expect(status(page)).toContainText('颗分身', { timeout: 30_000 })
+    await collapse(page)
+
+    const frame = gui(page)
+    await selectSprite(frame, '流星')
+    const spawn = workspace(frame).locator('.control_repeat').filter({ hasText: '6' }).first()
+    await expect(spawn).toBeVisible()
+    await editNumber(page, spawn, '6', '10')
+    await check(page).click()
+    await expect(status(page)).toContainText('发生器', { timeout: 30_000 })
+    await expect(page.getByTestId('practice-runner-basic')).toContainText('当前作品已通过检查', { timeout: 30_000 })
+    await page.screenshot({ path: testInfo.outputPath('G3-U1-L02-basic-desktop-passed.png'), fullPage: true })
+
+    await page.getByRole('button', { name: '保存', exact: true }).click()
+    await expect(status(page)).toContainText('作品已保存到本机')
+    await page.reload()
+    await expect(check(page)).toBeEnabled({ timeout: 45_000 })
+    await expect(page.getByTestId('practice-runner-basic')).toContainText('当前作品已通过检查', { timeout: 30_000 })
+    await selectSprite(gui(page), '流星')
+    await expect(workspace(gui(page)).locator('.control_repeat').filter({ hasText: '10' }).first()).toContainText('10')
+
+    await page.goto('/learn/portfolio')
+    await expect(page.getByText('校准发生器').first()).toBeVisible({ timeout: 30_000 })
+    await page.getByRole('link', { name: '继续编辑作品 →' }).first().click()
+    await expect(page.getByTestId('practice-tab-basic')).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.getByTestId('practice-runner-basic')).toContainText('当前作品已通过检查', { timeout: 30_000 })
+  })
+
+  test('新增课程 G3-U4-L01：让第四个点子出现，真实判定通过', async ({ page }, testInfo) => {
+    test.setTimeout(300_000)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await openPractice(page, '/learn/practice/G3-U4-L01')
+    await expect(page.getByTestId('practice-runner-basic')).toBeVisible()
+    await expect(page.getByTestId('practice-goal')).toContainText('随机上界')
+
+    await check(page).click()
+    await expect(status(page)).toContainText('点子转盘还没转全', { timeout: 30_000 })
+    await collapse(page)
+
+    const frame = gui(page)
+    await selectSprite(frame, '点子灯')
+    const random = workspace(frame).locator('.operator_random').first()
+    await expect(random).toBeVisible()
+    await editNumber(page, random, '3', '4')
+    await check(page).click()
+    await expect(status(page)).toContainText('四个点子', { timeout: 30_000 })
+    await expect(page.getByTestId('practice-runner-basic')).toContainText('当前作品已通过检查', { timeout: 30_000 })
+    await page.screenshot({ path: testInfo.outputPath('G3-U4-L01-basic-desktop-passed.png'), fullPage: true })
+  })
+
+  test('单元项目：G3-U4 项目页与真实 GUI，不预置练习作品', async ({ page }) => {
+    test.setTimeout(300_000)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/learn/practice/unit/G3-U4')
+    await expect(page.getByRole('heading', { name: '我的游戏发布会' }).first()).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByText('知识清单')).toBeVisible()
+    await expect(page.getByTestId('practice-runner-creative')).toBeVisible()
+    await expect(page.getByTestId('practice-goal')).toContainText('游戏名')
+    expect(await practiceKeys(page)).toEqual([])
+    await expect(check(page)).toBeEnabled({ timeout: 45_000 })
+    await expect(gui(page).locator('svg.blocklySvg').first()).toBeVisible({ timeout: 45_000 })
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+    expect(overflow).toBeLessThanOrEqual(1)
+  })
+
   for (const lesson of ['G3-U2-L01', 'G3-U1-L01']) {
     test(`真实课程登记：${lesson} 练习页加载真实 GUI 且初始不通过`, async ({ page }) => {
       test.setTimeout(300_000)
