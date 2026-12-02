@@ -1,0 +1,11 @@
+
+Running 6 tests using 1 worker
+
+  ok 1 tests\e2e\g3u4-golden-viewports.spec.ts:22:9 › G3-U4 三端布局与真实判定 › L01 在三种屏幕宽度下加载编辑器并真实判定 (14.0s)
+  ok 2 tests\e2e\g3u4-golden-viewports.spec.ts:22:9 › G3-U4 三端布局与真实判定 › L02 在三种屏幕宽度下加载编辑器并真实判定 (12.7s)
+  ok 3 tests\e2e\g3u4-golden-viewports.spec.ts:22:9 › G3-U4 三端布局与真实判定 › L03 在三种屏幕宽度下加载编辑器并真实判定 (11.5s)
+  ok 4 tests\e2e\g3u4-golden-viewports.spec.ts:22:9 › G3-U4 三端布局与真实判定 › L04 在三种屏幕宽度下加载编辑器并真实判定 (11.4s)
+  ok 5 tests\e2e\g3u4-golden-viewports.spec.ts:22:9 › G3-U4 三端布局与真实判定 › L05 在三种屏幕宽度下加载编辑器并真实判定 (12.2s)
+  ok 6 tests\e2e\g3u4-golden-viewports.spec.ts:22:9 › G3-U4 三端布局与真实判定 › L06 在三种屏幕宽度下加载编辑器并真实判定 (13.6s)
+
+  6 passed (1.4m)
