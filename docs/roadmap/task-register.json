@@ -4501,7 +4501,7 @@
       "title": "Scratch 键盘焦点：宿主按键转发进跨域 GUI 舞台",
       "priority": "P0",
       "category": "OPS",
-      "status": "in_progress",
+      "status": "in_review",
       "dependencies": [],
       "scope": "RELEASE-105 产品问题 1（2026-12-03 项目负责人下令修复）：GUI 是跨域 iframe，全仓无键盘转发／焦点管理；焦点落在宿主文档时空格、数字键、方向键到不了舞台，学生程序的按键脚本不触发（检查器模拟按键直接调 VM，不走这条路）。修复：宿主在 window 上监听 keydown/keyup，把空格、方向键、回车、单字符键经已有桥接信封以 fire-and-forget 的 'key' 消息发给 GUI 宿主页面（apps/scratch-host/host.js），对端在自己的 window 上补发同样的 KeyboardEvent，GUI 自带键盘监听交给 VM；焦点已在 GUI 里时宿主收不到按键，不重复；可编辑元素里打字、组合键、功能键、重复 keydown 不转发；转发空格、方向键、回车时 preventDefault 防滚动与误触宿主按钮。接线 G2-U4 宿主页与 G3 golden 编辑器（ScratchCourseEditor）；不改 GUI 本身、不建新架构、不改判定标准。舞蹈秀与自由创作中心的同类接线另行跟进。",
       "acceptance": [
@@ -4511,7 +4511,10 @@
         "定向 Vitest（桥接按键单元测试）与相关回归套件真实通过；ESLint 与 TypeScript 改动文件 0 错误；不删测试、不放宽断言",
         "不改 GUI 本身、不改判定标准、不改其它课程；PR CI 全绿后由合并执行 agent 合并"
       ],
-      "evidence": {},
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/615",
+        "localTests": "2026-12-03 本机真实运行：定向 Vitest gui-bridge.test.ts 26/26 通过（新增 6 条按键转发测试）；dance-show + golden-scratch + g2-u4 回归 11 文件 100/100 通过；ESLint 改动文件 0 错误；TypeScript 改动文件 0 错误（全仓 95 个既有错误均在未动文件）；Node 20+ 生产构建成功；真实浏览器 E2E scratch-keyboard-forward.spec.ts 1/1 通过、--repeat-each=2 2/2 通过；阴性对照：同一 spec 在旧 host.js（无 key 处理）下 15 秒超时失败，在 window.dispatchEvent 版本下同样失败，在 document.dispatchEvent 版本下通过。"
+      },
       "notes": "2026-12-03 从 main 83fb307（#604 合并后）新建分支 fix/ops-060-scratch-keyboard-forward；使用尚未占用的 OPS-060 编号；不碰 #604/#610/#530/#605/#606/#607/#608/#609 的分支。"
     }
     ]
