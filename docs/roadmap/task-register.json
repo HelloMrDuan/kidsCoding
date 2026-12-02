@@ -4519,6 +4519,27 @@
         "verification": "2026-12-02：vitest src/features/practice 3 个文件 17 tests 全通过；真实 Chrome（Playwright，channel=chrome，dev 3500）G0-U1 7 项、G0-U2/U3 9 项桌面功能与三断点测试通过；截图与保存/恢复、作品中心重开、停止重跑证据见 docs/roadmap/OPS-061-evidence/。"
       },
       "notes": "2026-12-02 从 origin/main fdb59429 新建 worktree kids-post-practice-g0 与分支 codex/post-practice-g0；已完成 G0-U1/U2/U3 共 18 节、54 道练习（基础/进阶/创作各 18）与 3 个单元项目，复用 Grid/Event 真实引擎、Blockly V3、商品作品中心与 owner 隔离；G0-U4 未合并依赖已记录。"
+    },
+    {
+      "id": "OPS-063",
+      "title": "G2 课后练习（G2-U1 六课 × 3 题 + 单元项目，真实 Scratch VM）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_progress",
+      "dependencies": [],
+      "scope": "按项目负责人 2026-12-02 指令建设 G2 课后练习。本批覆盖 main 已合并的 G2-U1 六节 Scratch VM 课程：每课基础/进阶/创作各 1 题，共 18 题；另加 G2-U1 单元综合项目。复用现有 scratch-g2 真实 Scratch VM 实验台、课程 .sb3.b64 样本、课堂真实任务判定（practiceB/debug/create）、IndexedDB .sb3 草稿、PR #611 的练习信封与作品中心；只新增练习数据、练习页面适配、独立草稿键与最小存储/作品扩展。不复制课程实现，不重建编辑器、VM、判定或作品系统，不修改未合并课程。G2-U2/U3 同一实验台可继续补齐；G2-U4 官方 Scratch GUI 练习适配未在本批实现，均已如实记录。",
+      "acceptance": [
+        "G2-U1 六课各含基础/进阶/创作，题目指向真实存在的课堂任务，starter 不预置答案",
+        "基础/进阶/创作均由真实 Scratch VM 结果判定，不使用静态图、预置答案或积木数量判定",
+        "创作保存到既有作品中心与现有 .sb3 草稿，可重开继续编辑；练习键与课堂草稿完全分开",
+        "真实 Chrome 正反、边界、停止/重跑、保存/恢复、作品中心重开与三断点证据齐全，失败如实记录",
+        "不修改未合并课程、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
+      ],
+      "evidence": {
+        "dependency": "基底 PR #611（练习基础设施）head db23c984；G2-U1 课程与 scratch-g2 实验台已在 main；G2-U4 #596 官方 Scratch GUI 课程已合并但本批未做练习适配。",
+        "verification": "2026-12-02：vitest src/features/practice 与 scratch-g2-draft 共 5 文件 27 tests 全通过；真实 Chrome（Playwright channel=chrome，dev 3502）22 项通过，含 L01 三题真实通过、保存恢复、作品中心重开、单元项目与 L02-L06 全题真实 VM 加载/未预置答案/三断点；截图见 docs/roadmap/OPS-063-evidence/。"
+      },
+      "notes": "2026-12-02 从 codex/post-practice-g0 head db23c984 新建 worktree kids-post-practice-g2 与分支 codex/post-practice-g2；本批先完成 G2-U1 全量六课 18 题与 1 个单元项目，验证真实运行/保存/恢复/三断点后再继续；未自行合并。"
     }
     ]
 }

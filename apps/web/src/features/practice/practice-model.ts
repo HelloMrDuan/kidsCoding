@@ -86,10 +86,14 @@ export type StoryPracticeExercise = PracticeBase & {
   successText: string
 }
 
+export type ScratchPracticeTaskId = 'practiceA' | 'practiceB' | 'debug' | 'create'
+
 export type ScratchPracticeExercise = PracticeBase & {
   engine: 'scratch'
   /** Existing G2/G3 course id whose real VM project and editor adapter are reused. */
   sourceLessonId: string
+  /** The existing lesson task whose real VM judgment this exercise reuses. */
+  taskId?: ScratchPracticeTaskId
   /** Objective checks the VM can really make; empty for open creative work. */
   requiredCapabilities: string[]
   openEnded: boolean
@@ -114,6 +118,10 @@ export type GridPracticeLevel = Omit<PracticeLevel, 'exercises'> & {
 
 export type EventPracticeLevel = Omit<PracticeLevel, 'exercises'> & {
   exercises: [EventPracticeExercise, EventPracticeExercise, EventPracticeExercise]
+}
+
+export type ScratchPracticeLevel = Omit<PracticeLevel, 'exercises'> & {
+  exercises: [ScratchPracticeExercise, ScratchPracticeExercise, ScratchPracticeExercise]
 }
 
 export type UnitPracticeProject = {
@@ -146,6 +154,8 @@ export type UnitPracticeProject = {
   choices?: Array<{ target: EventActorId; label: string }>
   sourceLessonId?: string
   sourceStepId?: string
+  /** Scratch project: the existing lesson task that objective acceptance reuses. */
+  sourceTaskId?: ScratchPracticeTaskId
 }
 
 /**

@@ -4,7 +4,7 @@ import Link from 'next/link'
 import {useCallback, useEffect, useRef, useState, type CSSProperties} from 'react'
 import {
   emptyG2Observations, evaluateG2Lesson, observedPrediction,
-  type G2Lesson, type G2Observations, type G2Point,
+  type G2Lesson, type G2Observations, type G2Point, type G2Task,
 } from '@/content/curriculum/g2-u1-scratch-lessons'
 import {beatSummary, filmSummary, flightSummary, syncSummary, L12_FILM_MIN_MS, L12_FILM_MAX_MS, L07_TOO_FAST_MS, L07_VISIBLE_MS} from '@/content/curriculum/g2-u2-scratch-lessons'
 import {ScratchG2Blocks} from './scratch-g2-blocks'
@@ -85,7 +85,16 @@ function summarizeFrames(frames: Record<string, {count: number; first: number; l
   }]))
 }
 
-export function ScratchG2Lab({lesson}: {lesson: G2Lesson}) {
+export type G2PracticeBinding = {
+  /** Separate IndexedDB key: never shares the classroom draft. */
+  draftKey: string
+  /** The existing lesson task that this post-lesson exercise really checks. */
+  taskId: G2Task['id']
+  /** Called once when the real VM evaluator reports that task done. */
+  onPassed: () => void
+}
+
+export function ScratchG2Lab({lesson, practice}: {lesson: G2Lesson; practice?: G2PracticeBinding}) {
   const frame = useRef<HTMLIFrameElement>(null)
   const id = useRef(0)
   const [loaded, setLoaded] = useState(false)
@@ -156,6 +165,15 @@ export function ScratchG2Lab({lesson}: {lesson: G2Lesson}) {
   const boatX = boatSpriteName ? sprites.find(s => s.name === boatSpriteName)?.x : undefined
   const tasks = evaluateG2Lesson(lesson.id, obs, boatX)
   const observed = observedPrediction(lesson.id, obs, boatX)
+  const draftKey = practice?.draftKey ?? lesson.id
+  const practiceTaskDone = practice ? !!tasks?.[practice.taskId] : false
+  const practicePassed = useRef(false)
+  const practiceOnPassed = practice?.onPassed
+  useEffect(() => {
+    if (!practiceOnPassed || !practiceTaskDone || practicePassed.current) return
+    practicePassed.current = true
+    practiceOnPassed()
+  }, [practiceOnPassed, practiceTaskDone])
 
   const post = useCallback((message: Record<string, unknown>, transfer?: Transferable[]) => {
     frame.current?.contentWindow?.postMessage(message, '*', transfer ?? [])
@@ -179,7 +197,7 @@ export function ScratchG2Lab({lesson}: {lesson: G2Lesson}) {
       started = true
       try {
         let saved: ArrayBuffer | null = null
-        try { saved = await readG2Draft(lesson.id) } catch { /* IndexedDB may be unavailable; the sample still loads. */ }
+        try { saved = await readG2Draft(draftKey) } catch { /* IndexedDB may be unavailable; the sample still loads. */ }
         if (destroyed) return
         if (saved) {
           loadingSaved = true
@@ -457,7 +475,7 @@ export function ScratchG2Lab({lesson}: {lesson: G2Lesson}) {
           setSaving(false)
           setDraftStatus('Scratch VM 返回的草稿无效，本机原草稿没有改动。')
         } else {
-          void saveG2Draft(lesson.id, msg.archive).then(() => {
+          void saveG2Draft(draftKey, msg.archive).then(() => {
             if (!destroyed) setDraftStatus('已在本机自动保存真实 Scratch .sb3，刷新或关闭页面后仍可恢复。')
           }).catch(error => {
             if (!destroyed) setDraftStatus('本机自动保存失败：' + String(error))
@@ -520,7 +538,7 @@ export function ScratchG2Lab({lesson}: {lesson: G2Lesson}) {
       window.removeEventListener('message', listener)
       iframe?.contentWindow?.postMessage({kind: 'STOP', id: id.current}, '*')
     }
-  }, [lesson.id, lesson.exportName, lesson.showFilm, loadArchive, loadSample, post])
+  }, [draftKey, lesson.exportName, lesson.showFilm, loadArchive, loadSample, post])
 
   function select(name: string) {
     if (name === selected) return
@@ -549,7 +567,7 @@ export function ScratchG2Lab({lesson}: {lesson: G2Lesson}) {
     if (busy) return
     setImporting(true)
     try {
-      await removeG2Draft(lesson.id)
+      await removeG2Draft(draftKey)
       setDraftStatus('已清理这台设备保存的本课草稿。')
       await loadSample()
     } catch (error) {
@@ -601,24 +619,26 @@ export function ScratchG2Lab({lesson}: {lesson: G2Lesson}) {
             {lesson.limitations.map(line => <li key={line}>{line}</li>)}
           </ul>
         </header>
-        <section className="rounded-[2rem] bg-white p-6 shadow-sm" data-testid="g2-predict">
-          <h2 className="text-xl font-black">先预测</h2>
-          <p className="mt-2 text-sm leading-7 text-slate-700">{lesson.predict.question}</p>
-          <div className="mt-3 flex flex-wrap gap-3">
-            {lesson.predict.options.map(option => (
-              <button key={option} data-testid="g2-predict-option" type="button" aria-pressed={prediction === option}
-                onClick={() => setPrediction(option)}
-                className={`rounded-full px-5 py-2 text-sm font-bold ${prediction === option ? 'bg-indigo-700 text-white' : 'bg-indigo-100 text-indigo-900'}`}>{option}</button>
-            ))}
-          </div>
-          {prediction && (
-            <p data-testid="g2-predict-result" className="mt-3 text-sm leading-7 text-slate-700">
-              {observed === null
-                ? `你预测：${prediction}。现在去舞台上点一点验证吧，猜错也没关系。`
-                : `你预测：${prediction}；Scratch VM 实际：${observed}。${prediction === observed ? '猜对了！' : '和预测不一样，这正是要弄懂的地方。'}${lesson.predict.explain}`}
-            </p>
-          )}
-        </section>
+        {!practice ? (
+          <section className="rounded-[2rem] bg-white p-6 shadow-sm" data-testid="g2-predict">
+            <h2 className="text-xl font-black">先预测</h2>
+            <p className="mt-2 text-sm leading-7 text-slate-700">{lesson.predict.question}</p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              {lesson.predict.options.map(option => (
+                <button key={option} data-testid="g2-predict-option" type="button" aria-pressed={prediction === option}
+                  onClick={() => setPrediction(option)}
+                  className={`rounded-full px-5 py-2 text-sm font-bold ${prediction === option ? 'bg-indigo-700 text-white' : 'bg-indigo-100 text-indigo-900'}`}>{option}</button>
+              ))}
+            </div>
+            {prediction && (
+              <p data-testid="g2-predict-result" className="mt-3 text-sm leading-7 text-slate-700">
+                {observed === null
+                  ? `你预测：${prediction}。现在去舞台上点一点验证吧，猜错也没关系。`
+                  : `你预测：${prediction}；Scratch VM 实际：${observed}。${prediction === observed ? '猜对了！' : '和预测不一样，这正是要弄懂的地方。'}${lesson.predict.explain}`}
+              </p>
+            )}
+          </section>
+        ) : null}
         <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr]">
           <section className="rounded-[2rem] bg-white p-5 shadow-sm">
             <div data-testid="g2-stage-backdrop" role="button" tabIndex={0} aria-label="舞台背景"
@@ -860,7 +880,7 @@ export function ScratchG2Lab({lesson}: {lesson: G2Lesson}) {
           </section>
         </div>
         <section className="rounded-[2rem] bg-white p-6 shadow-sm" data-testid="g2-tasks">
-          <h2 className="text-xl font-black">本课任务</h2>
+          <h2 className="text-xl font-black">{practice ? '本练习目标' : '本课任务'}</h2>
           <ol className="mt-3 space-y-3">
             {lesson.tasks.map(task => {
               const done = !!tasks?.[task.id]
@@ -875,7 +895,7 @@ export function ScratchG2Lab({lesson}: {lesson: G2Lesson}) {
         </section>
         <section className="rounded-[2rem] bg-white p-6 shadow-sm" data-testid="g2-hints">
           <h2 className="text-xl font-black">分层提示</h2>
-          <p className="mt-2 text-sm text-slate-600">做“找错”任务卡住时，一层一层打开提示：先看现象，再想原因，最后才看怎么改。</p>
+          <p className="mt-2 text-sm text-slate-600">{practice ? '提示默认收起，一次只揭示一层；最后一层也不直接给答案。' : '做“找错”任务卡住时，一层一层打开提示：先看现象，再想原因，最后才看怎么改。'}</p>
           <ol className="mt-3 space-y-2">
             {lesson.hints.slice(0, hintLevel).map((hint, index) => (
               <li key={hint} data-testid={`g2-hint-${index + 1}`} className="rounded-xl bg-amber-50 p-3 text-sm leading-6 text-amber-950">第 {index + 1} 层：{hint}</li>
