@@ -67,7 +67,13 @@
     { "path": "scratch-samples/g3-u3-l03-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U3-L03 掷骰子概率示例作品，全部 SVG（实验室/天空/草地/骰子/小球/兔子/狐狸/展板）由 apps/web/scripts/g3u3/assets-u3.mjs 内联生成，由同目录 build.mjs 打包" },
     { "path": "scratch-samples/g3-u3-l04-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U3-L04 小球反弹示例作品，全部 SVG（实验室/天空/草地/骰子/小球/兔子/狐狸/展板）由 apps/web/scripts/g3u3/assets-u3.mjs 内联生成，由同目录 build.mjs 打包" },
     { "path": "scratch-samples/g3-u3-l05-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U3-L05 生态食物链示例作品，全部 SVG（实验室/天空/草地/骰子/小球/兔子/狐狸/展板）由 apps/web/scripts/g3u3/assets-u3.mjs 内联生成，由同目录 build.mjs 打包" },
-    { "path": "scratch-samples/g3-u3-l06-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U3-L06 科学互动展板示例作品，全部 SVG（实验室/天空/草地/骰子/小球/兔子/狐狸/展板）由 apps/web/scripts/g3u3/assets-u3.mjs 内联生成，由同目录 build.mjs 打包" }
+    { "path": "scratch-samples/g3-u3-l06-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U3-L06 科学互动展板示例作品，全部 SVG（实验室/天空/草地/骰子/小球/兔子/狐狸/展板）由 apps/web/scripts/g3u3/assets-u3.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u4-l01-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U4-L01 提出自己的游戏点子示例作品，全部 SVG（工作室/森林/太空背景与点子灯、小猫、机器人、星星、陨石、测试员、主持人、彩带）由 apps/web/scripts/g3u4/assets-u4.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u4-l02-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U4-L02 制作角色与世界观示例作品，全部 SVG（工作室/森林/太空背景与点子灯、小猫、机器人、星星、陨石、测试员、主持人、彩带）由 apps/web/scripts/g3u4/assets-u4.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u4-l03-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U4-L03 完成试玩版本示例作品，全部 SVG（工作室/森林/太空背景与点子灯、小猫、机器人、星星、陨石、测试员、主持人、彩带）由 apps/web/scripts/g3u4/assets-u4.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u4-l04-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U4-L04 三轮用户反馈示例作品，全部 SVG（工作室/森林/太空背景与点子灯、小猫、机器人、星星、陨石、测试员、主持人、彩带）由 apps/web/scripts/g3u4/assets-u4.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u4-l05-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U4-L05 优化玩法与表现示例作品，全部 SVG（工作室/森林/太空背景与点子灯、小猫、机器人、星星、陨石、测试员、主持人、彩带）由 apps/web/scripts/g3u4/assets-u4.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u4-l06-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U4-L06 个人创作发布会示例作品，全部 SVG（工作室/森林/太空背景与点子灯、小猫、机器人、星星、陨石、测试员、主持人、彩带）由 apps/web/scripts/g3u4/assets-u4.mjs 内联生成，由同目录 build.mjs 打包" }
 
   ]
 }
