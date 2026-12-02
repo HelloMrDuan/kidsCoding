@@ -8,7 +8,7 @@ import { BLOCKLY_MEDIA_PATH } from './blockly-media'
 import { VERB_LABELLED_BLOCKS, type MotionVerb } from './block-labels'
 import { buildSnapshot, LINE_FIELD, REPEAT_BODY_INPUT, REPEAT_TIMES_FIELD } from './blockly-snapshot'
 import { BLOCK_LABEL_FIELD, buildKidsToolboxCategories, getKidsBlockLabel, getKidsBlockTheme, getScratchBlockTheme, registerKidsBlocks, SCRATCH_CATEGORY_COLOURS } from './register-kids-blocks'
-import { DEFAULT_REPEAT_TIMES, REPEAT_BLOCK, REPEAT_TIMES_OPTIONS, type ProgramBlock } from './program-tree'
+import { DEFAULT_IF_CONDITION, DEFAULT_REPEAT_TIMES, IF_BLOCK, IF_CONDITION_FIELD, IF_ELSE_INPUT, IF_THEN_INPUT, REPEAT_BLOCK, REPEAT_TIMES_OPTIONS, type ProgramBlock } from './program-tree'
 import { restoreBlockSequence } from './restore-block-sequence'
 import type { SayLinePreset } from './say-line-presets'
 
@@ -327,17 +327,26 @@ function createRestoredBlock(
   if (snapshot.type === REPEAT_BLOCK) {
     block.setFieldValue(String(snapshot.times ?? DEFAULT_REPEAT_TIMES), REPEAT_TIMES_FIELD)
   }
+  if (snapshot.type === IF_BLOCK) {
+    block.setFieldValue(String(snapshot.condition ?? DEFAULT_IF_CONDITION), IF_CONDITION_FIELD)
+  }
   decorate(block, snapshot)
   block.initSvg()
   block.render()
-  if (snapshot.type === REPEAT_BLOCK && snapshot.body?.length) {
+  const connectSequence = (children: BlockSnapshot[] | undefined, inputName: string) => {
+    if (!children?.length) return
     let previous: Blockly.BlockSvg | null = null
-    for (const child of snapshot.body) {
+    for (const child of children) {
       const childBlock = createRestoredBlock(workspace, child, decorate)
-      const target = previous ? previous.nextConnection : block.getInput(REPEAT_BODY_INPUT)?.connection
+      const target = previous ? previous.nextConnection : block.getInput(inputName)?.connection
       if (target && childBlock.previousConnection) target.connect(childBlock.previousConnection)
       previous = childBlock
     }
+  }
+  if (snapshot.type === REPEAT_BLOCK) connectSequence(snapshot.body, REPEAT_BODY_INPUT)
+  if (snapshot.type === IF_BLOCK) {
+    connectSequence(snapshot.then, IF_THEN_INPUT)
+    connectSequence(snapshot.else, IF_ELSE_INPUT)
   }
   return block
 }

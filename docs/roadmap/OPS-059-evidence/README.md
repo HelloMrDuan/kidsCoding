@@ -41,3 +41,27 @@ E2E 覆盖：Grid / Event / Launch 三引擎 × 三断点；开场、任务、�
   `SpeechSynthesis`，教学卡片和舞台均正常。
 
 自动化证据只证明资源、查找、播放会话、停止与回退机制；**不能代替人工听感**。
+
+## 2026-12-02 增量补齐（RELEASE-105 G0-U4）
+
+G0-U4 六课接入后，`buildAudioSourcePlan()` 覆盖 35 节课 / 167 关 /
+1184 个教学出现位置；按内容哈希去重后需要 901 个唯一片段，原有 742 个，
+缺 159 个。使用同一生成脚本、同一音色与参数，只增量生成缺失片段：
+
+```powershell
+node scripts/ops-059-generate-audio.mjs --concurrency=4 --retries=2
+# -> generated=159 skipped=742 failed=0
+# -> lessons=35 steps=167 occurrences=1184 uniqueClips=901
+# -> availableClips=901 missingClips=0
+```
+
+- 原有 742 个 MP3 全部保留并逐文件回查，未重新生成。
+- `public/audio/coach/manifest.json`、`generation-report.json` 与
+  `src/features/lessons/voice/coach-audio-index.json` 已同步更新；磁盘上
+  901 个 MP3 与 manifest 一一对应，无孤立文件。
+- 覆盖测试不再硬编码 29/137/742：课程与关卡总数由真实音频计划推导，
+  唯一片段数由 manifest 的 hash 集合动态校验；逐条校验文本、说话人、
+  分类、文件存在性、字节数、index 一致性与缺失数为 0。
+- 音色提供方、播放器、`usage=internal-acceptance-only` 与
+  `productionApproved=false` 均未改变；人工听感验收仍未完成。
+

@@ -326,11 +326,76 @@ function HopArc({ x, y, facing }: { x: number; y: number; facing: Facing }) {
   return <path data-grid-item="hop" d={`M${ax} ${ay} Q${mx} ${my} ${bx} ${by}`} fill="none" stroke="#ff8a3d" strokeWidth="4" strokeLinecap="round" strokeDasharray="6 6" />
 }
 
-export type GridStageState = { x: number; y: number; facing: Facing; hasKey: boolean; doorOpen: boolean; bump?: Cell; /** the block that produced this frame (G0-U3-L02 draws the hop arc). */ action?: string }
+/** OPS-060: a drawbridge over the river; closed planks sit upright, open planks lie flat. */
+function Bridge({ x, y, open }: Cell & { open: boolean }) {
+  return (
+    <g transform={`translate(${x * T} ${y * T})`} data-grid-item="bridge" data-open={open ? 'true' : 'false'}>
+      {open ? (
+        <>
+          <rect x="4" y="14" width={T - 8} height="36" rx="5" fill="#c98a4b" stroke="#7a4a1f" strokeWidth="2.5" />
+          <path d="M8 22h48M8 32h48M8 42h48" stroke="#8f5b27" strokeWidth="2" opacity=".7" />
+        </>
+      ) : (
+        <>
+          <rect x="8" y="4" width="12" height="22" rx="3" fill="#c98a4b" stroke="#7a4a1f" strokeWidth="2.5" transform="rotate(-38 14 15)" />
+          <rect x="44" y="4" width="12" height="22" rx="3" fill="#c98a4b" stroke="#7a4a1f" strokeWidth="2.5" transform="rotate(38 50 15)" />
+          <path d="M12 50h40" stroke="#7a4a1f" strokeWidth="3" strokeLinecap="round" opacity=".6" />
+        </>
+      )}
+    </g>
+  )
+}
 
-export function GridStage({ level, state, trail = [], stamps = [], watered = [], label }: { level: GridLevel; state: GridStageState; trail?: Cell[]; /** G0-U3: footprints already stamped. */ stamps?: Footprint[]; /** G0-U3-L03: pots already watered. */ watered?: Cell[]; label?: string }) {
+/** OPS-060: a pinecone; faded with a tick once collected. */
+function Pinecone({ x, y, collected }: Cell & { collected: boolean }) {
+  return (
+    <g transform={`translate(${x * T + 18} ${y * T + 12})`} data-grid-item="pinecone" data-collected={collected ? 'true' : 'false'} opacity={collected ? 0.35 : 1}>
+      <ellipse cx="14" cy="28" rx="10" ry="14" fill="#b5763a" stroke="#6e431c" strokeWidth="2.5" />
+      <path d="M14 16v22M7 22l14 8M21 22l-14 8M9 15l5 5 5-5" fill="none" stroke="#7d4d21" strokeWidth="2" strokeLinecap="round" />
+      {collected ? <path d="M8 30l5 5 8-10" fill="none" stroke="#2f7d3a" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /> : null}
+    </g>
+  )
+}
+
+/** OPS-060: the bridge lever; pulled means the bridge is open. */
+function Lever({ x, y, open }: Cell & { open: boolean }) {
+  return (
+    <g transform={`translate(${x * T} ${y * T})`} data-grid-item="lever" data-open={open ? 'true' : 'false'}>
+      <rect x="12" y="48" width="40" height="8" rx="4" fill="#8f5b27" stroke="#5e3b1c" strokeWidth="2" />
+      <path d={open ? 'M32 50L20 26' : 'M32 50L44 26'} stroke="#7a4a1f" strokeWidth="5" strokeLinecap="round" />
+      <circle cx={open ? 20 : 44} cy="25" r="7" fill={open ? '#4cd964' : '#e5484d'} stroke="#fff" strokeWidth="2.5" />
+    </g>
+  )
+}
+
+/** OPS-060: a zebra crossing that turns green when the signal is green. */
+function Crosswalk({ x, y, green }: Cell & { green: boolean }) {
+  return (
+    <g transform={`translate(${x * T} ${y * T})`} data-grid-item="crosswalk" data-green={green ? 'true' : 'false'}>
+      <rect x="3" y="3" width={T - 6} height={T - 6} rx="10" fill="#6f7d92" />
+      {[10, 22, 34, 46].map((sx) => <rect key={sx} x={sx} y="8" width="8" height="48" rx="3" fill="#fff" opacity={green ? 0.95 : 0.55} />)}
+    </g>
+  )
+}
+
+/** OPS-060: the signal button; the lamp shows the live state. */
+function SignalButton({ x, y, signal }: Cell & { signal: 'green' | 'red' }) {
+  return (
+    <g transform={`translate(${x * T} ${y * T})`} data-grid-item="signal-button" data-signal={signal}>
+      <rect x="20" y="6" width="24" height="46" rx="8" fill="#334155" stroke="#1e293b" strokeWidth="2.5" />
+      <circle cx="32" cy="18" r="6" fill={signal === 'red' ? '#ff5d6c' : '#5b6472'} />
+      <circle cx="32" cy="34" r="6" fill={signal === 'green' ? '#4cd964' : '#5b6472'} />
+      <rect x="24" y="50" width="16" height="8" rx="4" fill="#8f5b27" />
+    </g>
+  )
+}
+
+export type GridStageState = { x: number; y: number; facing: Facing; hasKey: boolean; doorOpen: boolean; bump?: Cell; /** the block that produced this frame (G0-U3-L02 draws the hop arc). */ action?: string; /** OPS-060 live condition state. */ bridgeOpen?: boolean; pinecones?: number; signal?: 'green' | 'red' }
+
+export function GridStage({ level, state, trail = [], stamps = [], watered = [], collected = [], label }: { level: GridLevel; state: GridStageState; trail?: Cell[]; /** G0-U3: footprints already stamped. */ stamps?: Footprint[]; /** G0-U3-L03: pots already watered. */ watered?: Cell[]; /** OPS-060: pinecones already picked up. */ collected?: Cell[]; label?: string }) {
   const w = level.cols * T
   const h = level.rows * T
+  const signal = state.signal ?? level.signal ?? 'red'
   // Story scenery sits just left of the map, so the fox visibly leaves home or the post office; it is never a cell.
   const left = level.scenery ? 64 : 0
   const tiles = []
@@ -351,11 +416,19 @@ export function GridStage({ level, state, trail = [], stamps = [], watered = [],
       data-fox-facing={state.facing}
       data-stamps={stamps.map(p => p.color[0]).join('')}
       data-watered={watered.length}
+      data-bridge-open={state.bridgeOpen ? 'true' : 'false'}
+      data-pinecones={state.pinecones ?? 0}
+      data-signal={signal}
     >
       {left ? <g transform={`translate(${-left - 2} 2)`}>{level.scenery === 'signpost' ? <Signpost /> : level.scenery === 'counting' ? <CountingBoard /> : level.scenery === 'turnsign' ? <TurnSign /> : level.scenery === 'keyhook' ? <KeyHook /> : level.scenery === 'guidemap' ? <GuideMap /> : level.scenery === 'mushroompath' ? <MushroomPath /> : level.scenery === 'puddlesign' ? <PuddleSign /> : level.scenery === 'wateringplan' ? <WateringPlan /> : <Treehouse />}</g> : null}
       <rect x="-8" y="-8" width={w + 16} height={h + 16} rx="22" fill="#7cc35b" />
       {tiles}
       {level.water?.map(c => <Water key={`w${c.x}-${c.y}`} {...c} />)}
+      {level.bridge?.map(c => <Bridge key={`bridge${c.x}-${c.y}`} {...c} open={!!state.bridgeOpen} />)}
+      {level.crosswalk?.map(c => <Crosswalk key={`cross${c.x}-${c.y}`} {...c} green={signal === 'green'} />)}
+      {level.pinecones?.map(c => <Pinecone key={`cone${c.x}-${c.y}`} {...c} collected={collected.some(item => item.x === c.x && item.y === c.y)} />)}
+      {level.lever ? <Lever {...level.lever} open={!!state.bridgeOpen} /> : null}
+      {level.signalButton ? <SignalButton {...level.signalButton} signal={signal} /> : null}
       {level.route ? (
         <>
           <polyline data-grid-item="route-target" points={level.route.map(c => `${c.x * T + 32},${c.y * T + 32}`).join(' ')} fill="none" stroke="#fff" strokeWidth="8" strokeDasharray="8 7" strokeLinejoin="round" />

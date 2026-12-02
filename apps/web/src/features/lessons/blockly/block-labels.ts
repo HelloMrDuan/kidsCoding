@@ -52,6 +52,21 @@ export const kidsBlockLabels: Record<string, string> = {
   // G0-U3-L06: forest rhythm show
   drum_beat: '敲鼓',
   jump: '跳一下',
+  // OPS-060 G0-U4: real state, counting and condition blocks
+  if_else: '如果',
+  pull_lever: '拉下木桥开关',
+  pick_pinecone: '捡起松果',
+  press_signal: '按一下信号灯',
+}
+
+/** OPS-060: child-facing condition names on the if block. */
+export const ifConditionLabels: Record<string, string> = {
+  front_clear: '前面没有石头和水',
+  bridge_open: '木桥已经放下',
+  signal_green: '信号灯是绿色的',
+  pinecone_here: '脚下有松果',
+  pinecones_done: '松果已经捡够',
+  has_key: '手里有钥匙',
 }
 
 /** Labels that change when the character flies instead of walks. */

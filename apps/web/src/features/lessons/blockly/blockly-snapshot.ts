@@ -17,7 +17,7 @@
  */
 import type * as Blockly from 'blockly'
 
-import { DEFAULT_REPEAT_TIMES, REPEAT_BLOCK, type ProgramBlock } from './program-tree'
+import { DEFAULT_IF_CONDITION, DEFAULT_REPEAT_TIMES, IF_BLOCK, IF_CONDITION_FIELD, IF_ELSE_INPUT, IF_THEN_INPUT, REPEAT_BLOCK, type ProgramBlock } from './program-tree'
 
 /** say_line 积木的台词字段名。 */
 export const LINE_FIELD = 'LINE'
@@ -38,6 +38,16 @@ function collectSequence(block: Blockly.Block | null, result: ProgramBlock[]) {
       const body: ProgramBlock[] = []
       collectSequence(current.getInputTargetBlock(REPEAT_BODY_INPUT), body)
       item.body = body
+    }
+    if (current.type === IF_BLOCK) {
+      // OPS-060: the chosen condition and both real branches.
+      item.condition = String(current.getFieldValue(IF_CONDITION_FIELD) || DEFAULT_IF_CONDITION)
+      const thenBlocks: ProgramBlock[] = []
+      collectSequence(current.getInputTargetBlock(IF_THEN_INPUT), thenBlocks)
+      item.then = thenBlocks
+      const elseBlocks: ProgramBlock[] = []
+      collectSequence(current.getInputTargetBlock(IF_ELSE_INPUT), elseBlocks)
+      item.else = elseBlocks
     }
     result.push(item)
     current = current.getNextBlock()
