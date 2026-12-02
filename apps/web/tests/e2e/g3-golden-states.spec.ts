@@ -40,6 +40,16 @@ test.describe('G3-U1-L04 角色状态切换', () => {
     expect(index, `积木 id：${ids.join(',')}`).toBeGreaterThan(-1)
     const state1Switch = switches.nth(index)
     const state1Id = (await state1Switch.getAttribute('data-id'))!
+    // 拖放落点受工作台滚动/吸附时序影响：新积木偶发落在绿旗积木堆叠下方，
+    // 此时下拉框被遮挡、点击永远无法成功（#604/#606 日志：441 次重试仍被
+    // g3t39 拦截，单测 240 秒超时）。落点校验 + 有界重拖，不放宽断言、
+    // 不重试断言本身；重拖后仍被遮挡则由原 pickCostume 点击如实失败。
+    for (let attempt = 0; attempt < 3; attempt++) {
+      if (await isFieldClickable(state1Switch)) break
+      const retrySlot = (await state1.boundingBox())!
+      const retryBox = (await state1Switch.boundingBox())!
+      await drag(page, state1Switch, retrySlot.x + 8, retrySlot.y + 40 + retryBox.height / 2)
+    }
     await pickCostume(frame, state1Switch, '奔跑')
 
     // 1. 状态 2 的下拉框从待机改成受伤。
@@ -79,6 +89,17 @@ test.describe('G3-U1-L04 角色状态切换', () => {
     }
   })
 })
+
+/** 下拉框中心点是否真实落在该积木自身上（未被别的积木遮挡）。 */
+async function isFieldClickable(block: import('@playwright/test').Locator) {
+  const field = block.locator('.blocklyEditableField').first()
+  return field.evaluate((element) => {
+    const rect = element.getBoundingClientRect()
+    if (rect.width === 0 || rect.height === 0) return false
+    const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)
+    return Boolean(hit && element.contains(hit))
+  })
+}
 
 async function pickCostume(frame: FrameLocator, block: import('@playwright/test').Locator, costume: string) {
   await block.locator('.blocklyEditableField').first().click()
