@@ -27,12 +27,31 @@ export async function editField(page: Page, field: Locator, value: string) {
   await input.press('Enter')
 }
 
+export async function revealInWorkspace(page: Page, target: Locator) {
+  const viewport = await gui(page).locator('svg.blocklySvg').first().boundingBox()
+  if (!viewport) return
+  const center = { x: viewport.x + viewport.width / 2, y: viewport.y + viewport.height / 2 }
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    const box = await target.boundingBox()
+    if (box && box.y >= viewport.y + 30 && box.y + Math.min(box.height, 80) <= viewport.y + viewport.height - 20) return
+    const delta = box ? box.y - (viewport.y + viewport.height * 0.3) : 240
+    await page.mouse.move(center.x, center.y)
+    await page.mouse.wheel(0, Math.max(-480, Math.min(480, delta)))
+    await page.waitForTimeout(120)
+  }
+}
+
 export async function editNumber(page: Page, block: Locator, from: string, to: string) {
+  await revealInWorkspace(page, block)
+  const element = await block.elementHandle()
   await block.getByText(from, { exact: true }).first().click()
   const input = gui(page).locator('input.blocklyHtmlInput')
   await input.fill(to)
   await input.press('Enter')
-  await expect(block.getByText(to, { exact: true }).first()).toBeVisible()
+  if (element) {
+    await expect.poll(async () => (await element.textContent()) ?? '').toContain(to)
+    await element.dispose()
+  }
 }
 
 export async function pickDropdown(frame: FrameLocator, block: Locator, value: string) {

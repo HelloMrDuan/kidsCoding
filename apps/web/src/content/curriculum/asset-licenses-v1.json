@@ -61,7 +61,13 @@
     { "path": "scratch-samples/g3-u2-l03-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U2-L03 收集与解锁示例作品，全部 SVG（城堡大厅/胜利庭院、勇者、钥匙、门）由 apps/web/scripts/g3u2/assets-u2.mjs 内联生成，由同目录 build.mjs 打包" },
     { "path": "scratch-samples/g3-u2-l04-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U2-L04 移动平台示例作品，全部 SVG（城堡大厅/塔楼、勇者、石台）由 apps/web/scripts/g3u2/assets-u2.mjs 内联生成，由同目录 build.mjs 打包" },
     { "path": "scratch-samples/g3-u2-l05-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U2-L05 失败重来示例作品，全部 SVG（城堡大厅/地牢、勇者、尖刺、金币）由 apps/web/scripts/g3u2/assets-u2.mjs 内联生成，由同目录 build.mjs 打包" },
-    { "path": "scratch-samples/g3-u2-l06-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U2-L06 奇幻城堡冒险示例作品，全部 SVG（城堡大厅/地牢/胜利庭院、勇者、钥匙、门、尖刺）由 apps/web/scripts/g3u2/assets-u2.mjs 内联生成，由同目录 build.mjs 打包" }
+    { "path": "scratch-samples/g3-u2-l06-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U2-L06 奇幻城堡冒险示例作品，全部 SVG（城堡大厅/地牢/胜利庭院、勇者、钥匙、门、尖刺）由 apps/web/scripts/g3u2/assets-u2.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u3-l01-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U3-L01 模拟昼夜示例作品，全部 SVG（实验室/天空/草地/骰子/小球/兔子/狐狸/展板）由 apps/web/scripts/g3u3/assets-u3.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u3-l02-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U3-L02 雨滴落下示例作品，全部 SVG（实验室/天空/草地/骰子/小球/兔子/狐狸/展板）由 apps/web/scripts/g3u3/assets-u3.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u3-l03-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U3-L03 掷骰子概率示例作品，全部 SVG（实验室/天空/草地/骰子/小球/兔子/狐狸/展板）由 apps/web/scripts/g3u3/assets-u3.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u3-l04-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U3-L04 小球反弹示例作品，全部 SVG（实验室/天空/草地/骰子/小球/兔子/狐狸/展板）由 apps/web/scripts/g3u3/assets-u3.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u3-l05-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U3-L05 生态食物链示例作品，全部 SVG（实验室/天空/草地/骰子/小球/兔子/狐狸/展板）由 apps/web/scripts/g3u3/assets-u3.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u3-l06-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U3-L06 科学互动展板示例作品，全部 SVG（实验室/天空/草地/骰子/小球/兔子/狐狸/展板）由 apps/web/scripts/g3u3/assets-u3.mjs 内联生成，由同目录 build.mjs 打包" }
 
   ]
 }

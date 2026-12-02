@@ -1,0 +1,839 @@
+
+ RUN  v4.1.2 C:/Users/段治军/Documents/ChatGPT/kids/kids-g3-u3/apps/web
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  白天
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  夜晚
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太阳
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  月亮
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  温度计
+
+ ✓ src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 初始工程达不到第一关 2092ms
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  白天
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  夜晚
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太阳
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  月亮
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  温度计
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  白天
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  夜晚
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太阳
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  月亮
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  温度计
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  白天
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  夜晚
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太阳
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  月亮
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  温度计
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  白天
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  夜晚
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太阳
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  月亮
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  温度计
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  白天
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  夜晚
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太阳
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  月亮
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  温度计
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  白天
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  夜晚
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太阳
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  月亮
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  温度计
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  白天
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  夜晚
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太阳
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  月亮
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  温度计
+
+ ✓ src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 每步示范工程只通过当前步，再往后会暴露下一步 168ms
+ ✓ src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L01' '模拟昼夜温度' > 完整作品从第一关起全部通过 75ms
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨天
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  云
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨滴
+
+ ✓ src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 初始工程达不到第一关 3557ms
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨天
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  云
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨滴
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨天
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  云
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨滴
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨天
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  云
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨滴
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨天
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  云
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨滴
+
+ ✓ src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 每步示范工程只通过当前步，再往后会暴露下一步 12060ms
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨天
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  云
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨滴
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨天
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  云
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨滴
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨天
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  云
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨滴
+
+ ✓ src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L02' '雨滴落下规律' > 完整作品从第一关起全部通过 9047ms
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  实验桌
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子1
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子2
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子3
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子4
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子5
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子6
+
+ ✓ src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 初始工程达不到第一关 5541ms
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  实验桌
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子1
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子2
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子3
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子4
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子5
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子6
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  实验桌
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子1
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子2
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子3
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子4
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子5
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子6
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  实验桌
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子1
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子2
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子3
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子4
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子5
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子6
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  实验桌
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子1
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子2
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子3
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子4
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子5
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子6
+
+ ✓ src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 每步示范工程只通过当前步，再往后会暴露下一步 22153ms
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  实验桌
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子1
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子2
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子3
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子4
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子5
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子6
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  实验桌
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子1
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子2
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子3
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子4
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子5
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子6
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  实验桌
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子1
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子2
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子3
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子4
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子5
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子6
+
+ ✓ src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L03' '掷骰子概率实验' > 完整作品从第一关起全部通过 16616ms
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  科学展厅
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  小球
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  科学展厅
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  小球
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  科学展厅
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  小球
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  科学展厅
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  小球
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  科学展厅
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  小球
+
+ ✓ src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 初始工程达不到第一关 25ms
+ ✓ src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 每步示范工程只通过当前步，再往后会暴露下一步 75ms
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  科学展厅
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  小球
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  科学展厅
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  小球
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  科学展厅
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  小球
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  草地
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  草
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  兔子
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  狐狸
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  草地
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  草
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  兔子
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  狐狸
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  草地
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  草
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  兔子
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  狐狸
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  草地
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  草
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  兔子
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  狐狸
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  草地
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  草
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  兔子
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  狐狸
+
+ ✓ src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L04' '小球反弹物理' > 完整作品从第一关起全部通过 62ms
+ ✓ src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 初始工程达不到第一关 35ms
+ ✓ src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 每步示范工程只通过当前步，再往后会暴露下一步 111ms
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  草地
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  草
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  兔子
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  狐狸
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  草地
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  草
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  兔子
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  狐狸
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  草地
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  草
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  兔子
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  狐狸
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  科学展厅
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太阳展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨滴展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  讲解员
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  科学展厅
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太阳展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨滴展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  讲解员
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+ ✓ src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L05' '生态食物链模拟' > 完整作品从第一关起全部通过 86ms
+ ✓ src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 初始工程达不到第一关 7ms
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  科学展厅
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太阳展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨滴展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  讲解员
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  科学展厅
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太阳展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨滴展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  讲解员
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  科学展厅
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太阳展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨滴展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  讲解员
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  科学展厅
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太阳展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨滴展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  讲解员
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  科学展厅
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太阳展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨滴展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  讲解员
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  科学展厅
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太阳展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  雨滴展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  骰子展板
+
+stdout | src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  讲解员
+
+ ✓ src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 每步示范工程只通过当前步，再往后会暴露下一步 35ms
+ ✓ src/features/lessons/g3-u3/courses/courses.test.ts > 'G3-U3-L06' '科学互动展板' > 完整作品从第一关起全部通过 25ms
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  11:22:24
+   Duration  81.26s (transform 1.39s, setup 750ms, import 1.72s, tests 71.78s, environment 6.41s)
+
