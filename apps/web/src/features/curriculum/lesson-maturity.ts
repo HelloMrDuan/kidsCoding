@@ -55,6 +55,13 @@ export const trialIntegrations: Record<string, TrialIntegration> = {
   'G3-U1-L04': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U1-L04/golden', e2eSpec: 'tests/e2e/g3-golden-states.spec.ts' },
   'G3-U1-L05': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U1-L05/golden', e2eSpec: 'tests/e2e/g3-golden-enemies.spec.ts' },
   'G3-U1-L06': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U1-L06/golden', e2eSpec: 'tests/e2e/g3-golden-defense.spec.ts' },
+  'G3-U2-L01': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U2-L01/golden', e2eSpec: 'tests/e2e/g3u2-golden-l01.spec.ts' },
+  'G3-U2-L02': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U2-L02/golden', e2eSpec: 'tests/e2e/g3u2-golden-l02.spec.ts' },
+  'G3-U2-L03': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U2-L03/golden', e2eSpec: 'tests/e2e/g3u2-golden-l03.spec.ts' },
+  'G3-U2-L04': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U2-L04/golden', e2eSpec: 'tests/e2e/g3u2-golden-l04.spec.ts' },
+  'G3-U2-L05': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U2-L05/golden', e2eSpec: 'tests/e2e/g3u2-golden-l05.spec.ts' },
+  'G3-U2-L06': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U2-L06/golden', e2eSpec: 'tests/e2e/g3u2-golden-l06.spec.ts' },
+
   // G2 lessons (U1 + U2; one shared spec file) on the restricted G2 Scratch VM lab (scratch-g2-sandbox.html).
   ...Object.fromEntries(
     Object.keys(g2ScratchLessons).map((id) => [
