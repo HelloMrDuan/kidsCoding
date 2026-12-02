@@ -39,7 +39,46 @@
     if (request?.protocol !== protocol || request.version !== 1 ||
         typeof request.requestId !== 'string' || !request.requestId || request.requestId.length > 128) return
     const { type, requestId, payload } = request
-    if (type !== 'get-project' && type !== 'load-project') return
+    if (type !== 'get-project' && type !== 'load-project' && type !== 'key') return
+    // OPS-060：宿主转发的按键。焦点落在宿主文档时，真实按键到不了这个
+    // 跨域 iframe；这里按原样在 GUI 自己的 document 上补发一个 KeyboardEvent，
+    // GUI 自带的键盘监听（document，capture）随即把它交给 VM 的键盘设备，
+    // 舞台上的按键脚本随即触发。合成事件只走监听器，不伪造用户手势。
+    // 校验与 get/load 同一标准：来源、协议、版本、requestId 已在上方验过；
+    // 这里只验载荷（kind/key/code），不合规就丢弃。按键不走 loading 守卫：
+    // 载入期间按下的键也应送达，不应被 busy 吞掉。
+    if (type === 'key') {
+      const keyPayload = payload ?? {}
+      const kind = keyPayload.kind
+      const key = keyPayload.key
+      const code = keyPayload.code
+      if (
+        (kind === 'keydown' || kind === 'keyup') &&
+        typeof key === 'string' && key.length > 0 && key.length <= 32 &&
+        (code === undefined || (typeof code === 'string' && code.length <= 32))
+      ) {
+        // 必须发在 document 上：GUI 的键盘监听挂在 document（capture），
+        // 且只处理 target 是 document/body/SVG 元素的按键；发在 window 上
+        // 时 target 是 window，会被 GUI 的 target 检查直接丢弃。
+        // keyCode 也要带上：GUI 靠它判断空格/方向键并阻止页面滚动。
+        const keyCode =
+          key === ' ' ? 32 :
+          key === 'ArrowLeft' ? 37 :
+          key === 'ArrowUp' ? 38 :
+          key === 'ArrowRight' ? 39 :
+          key === 'ArrowDown' ? 40 :
+          key === 'Enter' ? 13 :
+          key.length === 1 ? key.toUpperCase().charCodeAt(0) : 0
+        document.dispatchEvent(new KeyboardEvent(kind, {
+          key,
+          code: typeof code === 'string' ? code : '',
+          keyCode,
+          bubbles: true,
+          cancelable: true,
+        }))
+      }
+      return
+    }
     if (loading || (type === 'get-project' && !vm.runtime.getTargetForStage())) {
       reply('error', requestId, { code: 'busy', detail: 'Scratch 正在载入，请稍候。' })
       return

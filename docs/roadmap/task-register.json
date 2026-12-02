@@ -4495,6 +4495,24 @@
         "gaps": "Edge-TTS 内部试听通过，但 Microsoft Edge 朗读服务、edge-tts 工具与生成音频的正式商业使用授权尚未取得核实；manifest 标记 usage=internal-acceptance-only、productionApproved=false。自动化测试只证明资源与播放机制，不代替人工听感验收；真实儿童试听待用户完成。全量 Vitest 另有 4 个基线既有失败文件（lesson-scaffold、g2-u3-l02/l03、g2-u3-l05）与 OPS-058 矩阵的 Windows CRLF 差异（内容未变，Linux CI 为 LF），均未计为通过。"
       },
       "notes": "2026-11-29 在 OPS-058 / #592 合并及 #593 关账后，从 origin/main ed545b55 新建独立 worktree kids-ops059 与分支 codex/ops-059-coach-audio；未修改 #592/#593 或其他 Agent 成果。使用尚未占用的 OPS-059 编号。"
+    },
+    {
+      "id": "OPS-060",
+      "title": "Scratch 键盘焦点：宿主按键转发进跨域 GUI 舞台",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_progress",
+      "dependencies": [],
+      "scope": "RELEASE-105 产品问题 1（2026-12-03 项目负责人下令修复）：GUI 是跨域 iframe，全仓无键盘转发／焦点管理；焦点落在宿主文档时空格、数字键、方向键到不了舞台，学生程序的按键脚本不触发（检查器模拟按键直接调 VM，不走这条路）。修复：宿主在 window 上监听 keydown/keyup，把空格、方向键、回车、单字符键经已有桥接信封以 fire-and-forget 的 'key' 消息发给 GUI 宿主页面（apps/scratch-host/host.js），对端在自己的 window 上补发同样的 KeyboardEvent，GUI 自带键盘监听交给 VM；焦点已在 GUI 里时宿主收不到按键，不重复；可编辑元素里打字、组合键、功能键、重复 keydown 不转发；转发空格、方向键、回车时 preventDefault 防滚动与误触宿主按钮。接线 G2-U4 宿主页与 G3 golden 编辑器（ScratchCourseEditor）；不改 GUI 本身、不建新架构、不改判定标准。舞蹈秀与自由创作中心的同类接线另行跟进。",
+      "acceptance": [
+        "焦点在宿主文档时按空格、数字键、方向键，舞台上对应的按键脚本真实触发（G3-U4-L01 真实浏览器 E2E：按空格后舞台说词气泡出现，截图前后不同）",
+        "焦点已在 GUI 里时按键仍只触发一次，不重复；可编辑元素里打字不受影响；组合键与功能键不转发",
+        "转发只走白名单 origin 与明确 targetOrigin，不用 '*'；畸形按键载荷在宿主与 GUI 两端都被丢弃",
+        "定向 Vitest（桥接按键单元测试）与相关回归套件真实通过；ESLint 与 TypeScript 改动文件 0 错误；不删测试、不放宽断言",
+        "不改 GUI 本身、不改判定标准、不改其它课程；PR CI 全绿后由合并执行 agent 合并"
+      ],
+      "evidence": {},
+      "notes": "2026-12-03 从 main 83fb307（#604 合并后）新建分支 fix/ops-060-scratch-keyboard-forward；使用尚未占用的 OPS-060 编号；不碰 #604/#610/#530/#605/#606/#607/#608/#609 的分支。"
     }
     ]
 }
