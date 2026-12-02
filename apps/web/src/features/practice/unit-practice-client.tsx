@@ -2,8 +2,9 @@
 
 import Link from 'next/link'
 
-import type { EventPracticeExercise, GridPracticeExercise, UnitPracticeProject } from './practice-model'
+import type { EventPracticeExercise, GridPracticeExercise, ScratchPracticeExercise, UnitPracticeProject } from './practice-model'
 import { EventPracticeRunner } from './event-practice-runner'
+import { G3PracticeRunner } from './g3-practice-runner'
 import { GridPracticeRunner } from './grid-practice-runner'
 
 function projectAsExercise(project: UnitPracticeProject): GridPracticeExercise {
@@ -54,8 +55,36 @@ function projectAsEventExercise(project: UnitPracticeProject): EventPracticeExer
   }
 }
 
-export function UnitPracticeClient({ project, owner }: { project: UnitPracticeProject; owner: string | null }) {
-  const exercise = project.engine === 'event' ? projectAsEventExercise(project) : projectAsExercise(project)
+function projectAsScratchExercise(project: UnitPracticeProject): ScratchPracticeExercise {
+  return {
+    id: project.id,
+    lessonId: project.unitId,
+    unitId: project.unitId,
+    track: project.track,
+    kind: 'creative',
+    engine: 'scratch',
+    title: project.title,
+    scenario: project.theme,
+    goal: project.goals.join('；'),
+    minutes: [20, 40],
+    hints: project.suggestions,
+    allowedBlocks: [],
+    starterBlocks: [],
+    transfer: '单元综合项目：把本单元知识组合成自己的作品，自动检查只覆盖真实 VM 能客观确认的部分。',
+    sourceLessonId: project.sourceLessonId!,
+    sourceStep: project.sourceStep ?? 0,
+    platform: 'g3-golden',
+    requiredCapabilities: project.objectiveAcceptance,
+    openEnded: true,
+  }
+}
+
+export function UnitPracticeClient({ project, owner, host }: { project: UnitPracticeProject; owner: string | null; host?: string }) {
+  const exercise = project.engine === 'event'
+    ? projectAsEventExercise(project)
+    : project.engine === 'scratch'
+      ? projectAsScratchExercise(project)
+      : projectAsExercise(project)
   return (
     <main className="min-h-screen bg-[linear-gradient(150deg,#eaf7f0_0%,#f7faff_65%,#fff9ea_100%)] px-4 py-6 md:px-8">
       <div className="mx-auto max-w-6xl space-y-4">
@@ -104,6 +133,8 @@ export function UnitPracticeClient({ project, owner }: { project: UnitPracticePr
 
         {exercise.engine === 'event' ? (
           <EventPracticeRunner key={project.id} exercise={exercise} owner={owner} onSaved={() => undefined} mode="project" />
+        ) : exercise.engine === 'scratch' ? (
+          <G3PracticeRunner key={project.id} exercise={exercise} owner={owner} host={host} onSaved={() => undefined} mode="project" />
         ) : (
           <GridPracticeRunner key={project.id} exercise={exercise} owner={owner} onSaved={() => undefined} mode="project" />
         )}

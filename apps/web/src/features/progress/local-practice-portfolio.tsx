@@ -11,7 +11,8 @@ import { buildScratchWork } from './scratch-portfolio'
 import { readScratchDraftMeta, removeScratchDraft } from '@/features/scratch-vm/scratch-local-draft'
 import { findUploadConflicts } from './cloud-upload-conflict'
 import { collectGridWorks, removeGridWork } from './grid-portfolio'
-import { collectPracticeWorks, removePracticeDraft } from '@/features/practice/practice-storage'
+import { collectPracticeWorks, readPracticeDraft, removePracticeDraft } from '@/features/practice/practice-storage'
+import { removeCourseProject } from '@/features/lessons/golden-scratch/course-project-store'
 import { removeLaunchProjectDraft } from '@/features/lessons/launch-v3/launch-v3-project'
 import { useDraftOwnerLock } from '@/features/lessons/use-draft-owner-lock'
 
@@ -194,7 +195,12 @@ export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | nul
         window.localStorage.removeItem(PRACTICE_STORAGE_PREFIX + work.lessonId)
         refresh()
       } else if (work.id.startsWith('practice:')) {
-        removePracticeDraft(window.localStorage, gridOwner, work.id.slice('practice:'.length))
+        const exerciseId = work.id.slice('practice:'.length)
+        const draft = readPracticeDraft(window.localStorage, progressOwner, exerciseId)
+        removePracticeDraft(window.localStorage, progressOwner, exerciseId)
+        if (draft?.engine === 'scratch' && draft.archiveKey?.startsWith('G3-')) {
+          await removeCourseProject(progressOwner ?? 'guest', draft.archiveKey)
+        }
         refresh()
       } else if (work.id.startsWith('grid:')) {
         if (gridLocked) return

@@ -90,6 +90,11 @@ export type ScratchPracticeExercise = PracticeBase & {
   engine: 'scratch'
   /** Existing G2/G3 course id whose real VM project and editor adapter are reused. */
   sourceLessonId: string
+  /** G2 lab task id; G3 golden courses use the real classroom judge at `sourceStep`. */
+  taskId?: 'practiceA' | 'practiceB' | 'debug' | 'create'
+  /** G3 golden course activity index whose real judge this practice reuses. */
+  sourceStep?: number
+  platform?: 'g2-lab' | 'g3-golden'
   /** Objective checks the VM can really make; empty for open creative work. */
   requiredCapabilities: string[]
   openEnded: boolean
@@ -114,6 +119,10 @@ export type GridPracticeLevel = Omit<PracticeLevel, 'exercises'> & {
 
 export type EventPracticeLevel = Omit<PracticeLevel, 'exercises'> & {
   exercises: [EventPracticeExercise, EventPracticeExercise, EventPracticeExercise]
+}
+
+export type ScratchPracticeLevel = Omit<PracticeLevel, 'exercises'> & {
+  exercises: [ScratchPracticeExercise, ScratchPracticeExercise, ScratchPracticeExercise]
 }
 
 export type UnitPracticeProject = {
@@ -146,6 +155,9 @@ export type UnitPracticeProject = {
   choices?: Array<{ target: EventActorId; label: string }>
   sourceLessonId?: string
   sourceStepId?: string
+  /** G3 Scratch golden unit project: the real course judge step reused as acceptance. */
+  sourceStep?: number
+  platform?: 'g2-lab' | 'g3-golden'
 }
 
 /**

@@ -7,6 +7,7 @@ import type { PracticeKind, PracticeLevel } from './practice-model'
 import { getUnitPracticeProject, unitPracticeRoute } from './practice-registry'
 import { PRACTICE_CHANGED_EVENT, readPracticeDraft } from './practice-storage'
 import { EventPracticeRunner } from './event-practice-runner'
+import { G3PracticeRunner } from './g3-practice-runner'
 import { GridPracticeRunner } from './grid-practice-runner'
 
 const KINDS: Array<{ kind: PracticeKind; label: string; hint: string }> = [
@@ -41,10 +42,12 @@ export function PracticeHub({
   level,
   owner,
   initialExercise,
+  host,
 }: {
   level: PracticeLevel
   owner: string | null
   initialExercise?: string
+  host?: string
 }) {
   const initialKind = KINDS.find((item) => initialExercise === `${level.lessonId}/${item.kind}`)?.kind ?? 'basic'
   const [kind, setKind] = useState<PracticeKind>(initialKind)
@@ -70,7 +73,7 @@ export function PracticeHub({
               <p className="mt-2 text-sm leading-7 text-slate-600">这里不是课堂的重播：基础换场景、进阶改条件、创作由你决定。只有真实运行通过才算练习完成，并且单独记录，不影响正式课程进度。</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Link href={exercise.engine === 'event' ? `/studio/blockly/event/${level.lessonId}` : `/studio/blockly/grid/${level.lessonId}`} className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">回课堂</Link>
+              <Link href={exercise.engine === 'scratch' ? `/learn/scratch-lab/${exercise.sourceLessonId}/golden` : exercise.engine === 'event' ? `/studio/blockly/event/${level.lessonId}` : `/studio/blockly/grid/${level.lessonId}`} className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">回课堂</Link>
               <Link href="/learn/map" className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">返回学习地图</Link>
               <Link href="/learn/portfolio" className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">查看我的作品</Link>
             </div>
@@ -103,6 +106,8 @@ export function PracticeHub({
           <EventPracticeRunner key={exercise.id} exercise={exercise} owner={owner} onSaved={() => {}} />
         ) : exercise.engine === 'grid' ? (
           <GridPracticeRunner key={exercise.id} exercise={exercise} owner={owner} onSaved={() => {}} />
+        ) : exercise.engine === 'scratch' ? (
+          <G3PracticeRunner key={exercise.id} exercise={exercise} owner={owner} host={host} onSaved={() => {}} />
         ) : (
           <p className="rounded-2xl bg-white p-5 text-sm text-slate-600">这类练习暂时只在单元的正式课堂中使用。</p>
         )}

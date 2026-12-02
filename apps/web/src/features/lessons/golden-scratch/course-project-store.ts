@@ -66,3 +66,19 @@ export async function saveCourseProject(owner: string, lessonId: string, next: S
     db.close()
   }
 }
+
+/** Remove only the practice archive; classroom keys use a different lessonId and are untouched. */
+export async function removeCourseProject(owner: string, lessonId: string) {
+  const db = await database()
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readwrite')
+      tx.objectStore(STORE).delete([owner, lessonId])
+      tx.oncomplete = () => resolve()
+      tx.onerror = () => reject(tx.error)
+      tx.onabort = () => reject(tx.error)
+    })
+  } finally {
+    db.close()
+  }
+}

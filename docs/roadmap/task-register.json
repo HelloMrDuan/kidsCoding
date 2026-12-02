@@ -4519,6 +4519,33 @@
         "verification": "2026-12-02：vitest src/features/practice 3 个文件 17 tests 全通过；真实 Chrome（Playwright，channel=chrome，dev 3500）G0-U1 7 项、G0-U2/U3 9 项桌面功能与三断点测试通过；截图与保存/恢复、作品中心重开、停止重跑证据见 docs/roadmap/OPS-061-evidence/。"
       },
       "notes": "2026-12-02 从 origin/main fdb59429 新建 worktree kids-post-practice-g0 与分支 codex/post-practice-g0；已完成 G0-U1/U2/U3 共 18 节、54 道练习（基础/进阶/创作各 18）与 3 个单元项目，复用 Grid/Event 真实引擎、Blockly V3、商品作品中心与 owner 隔离；G0-U4 未合并依赖已记录。"
+    },
+    {
+      "id": "OPS-064",
+      "title": "G3 课后练习与单元项目（17 节真实 Scratch Golden 课程 / 51 道练习 / 3 个单元项目）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [
+        "OPS-061"
+      ],
+      "scope": "按项目负责人 2026-12-02 指令建设 G3 课后练习与创作实践。仅覆盖本任务基线 db23c984 已有的真实 Scratch Golden 课程：G3-U1 五节（L01、L03、L04、L05、L06）、G3-U2 六节、G3-U3 六节，共 17 节。G3-U4 不在该基线（#603 已合并 main，但堆叠基线 #611 尚未更新），不复制其引擎或课程，记录依赖待基线更新后补齐。复用现有 ScratchCourseEditor、真实 Scratch GUI iframe、官方 scratch-vm 课堂 judge、course-project-store IndexedDB .sb3 草稿、练习信封与既有作品中心，不重建编辑器/运行时/判定/作品系统。每节三题：基础复用第 1 关 judge 换场景独立完成；进阶复用第 2 关 judge 叠加前项能力并改变条件；创作复用最后一关 judge，主题/角色/参数由孩子决定。另为 G3-U1/U2/U3 各建一个单元项目（我的星际防御作品、我的奇幻城堡关卡、我的科学实验展板）。练习使用独立归档键与独立信封，不写正式课程进度、不锁下一课、不冒充课程完成。",
+      "acceptance": [
+        "G3-U1/U2/U3 已登记 17 节每节三题，题面、目标、三层默认收起提示与真实课堂 judge 来源齐全；starter 不含完整答案",
+        "基础与进阶至少各有一条真实通过路径和一条真实失败反例，由官方 scratch-vm 运行孩子导出的 .sb3 真实判定",
+        "创作题目标由孩子选择，客观部分真实判定，不伪造审美或同伴反馈；单元项目不提供完整答案",
+        "练习进度与课程进度分离；练习完成不写课程完成、不锁下一课",
+        "作品保存到既有作品中心并可重新打开编辑；练习归档键与课堂草稿键隔离，不同 owner 隔离",
+        "真实 Chrome 三断点、正反与恢复测试、保存恢复证据、CI 状态真实记录；失败如实记录",
+        "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/614",
+        "head": "f93e9b22057c4093bc4686d0a07162639bac1a73",
+        "dependency": "基线 db23c984（PR #611 堆叠基线）；G3-U4 在 #603 合并 main 后可用，但该基线未更新，未复制，待基线更新后补齐",
+        "verification": "2026-12-03：npx vitest run src/features/practice/g3-practice.test.ts 1 文件 7 tests 全通过；真实 Chrome（Playwright，channel=chrome，dev 3503 + Scratch GUI host 8610）G3 练习规格 9 tests 全通过（基础/进阶/创作真实判定、保存刷新恢复、作品中心重开、单元项目、课程登记冒烟、三断点）；tsc 与 eslint 改动文件 0 错误；证据见 docs/roadmap/OPS-064-evidence/。"
+      },
+      "notes": "2026-12-03 基于 codex/post-practice-g0 的 db23c984 新建 worktree kids-post-practice-g3 与分支 codex/post-practice-g3；复用真实课堂 judge 与真实 GUI，仅新增练习场景/目标/提示/归档键；17 个课程文件仅拆出 *.course.ts 纯数据以避开 RSC 客户端引用，judge 与组件行为不变。独立审核未进行，未合并、未部署。"
     }
     ]
 }

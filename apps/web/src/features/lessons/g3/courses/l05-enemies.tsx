@@ -4,46 +4,7 @@ import {
   check, clonesOf, listsOf, patchProjectVariables, runG3Project, toCourseJudgment, varsOf,
 } from '../shared/trace'
 import { ScratchCourseEditor, type CourseJudgment, type ScratchGoldenCourse } from '../../golden-scratch/scratch-course-editor'
-
-const course: ScratchGoldenCourse = {
-  id: 'G3-U1-L05',
-  title: '批量生成敌人',
-  story: '太空防线要按关卡放出敌机。每架敌机都从上空出现、沿自己的跑道下降，碰到防御网后只退场一次，名单和计数不能乱。',
-  sample: '/scratch-samples/g3-u1-l05-golden-starter.sb3',
-  fitPhone: true,
-  completionTitle: '敌机编队完成',
-  badge: '编队指挥官',
-  nextLessonId: 'G3-U1-L06',
-  activities: [
-    {
-      title: '按关卡放出敌机',
-      goal: '运行后数一数：现在只出现 3 架。把生成次数改成“3 + 关卡”，让第 2 关出现 5 架。',
-      hints: [
-        '关卡变量已经是 2。',
-        '生成次数决定克隆体数量，不能直接写 5。',
-        '把重复次数换成“3 + 关卡”的加法积木，再运行。',
-      ],
-    },
-    {
-      title: '每架敌机只退场一次',
-      goal: '检查敌机是不是都沿不同跑道下降，碰到防御网后消失，并且存活变 0、已消灭变 5。名单开头还多着一架不存在的“敌人0”，把这块积木拿掉，并让每架敌机退场后真的删除克隆体。',
-      hints: [
-        '名单监视器里第一项是不是“敌人0”？那是上次失败尝试留下的积木，不是克隆体加的。',
-        '碰到防御网后先减少存活、增加已消灭，再删除克隆体。',
-        '删掉“将敌人0加入敌人名单”，再把“删除此克隆体”接到克隆体脚本末尾。',
-      ],
-    },
-    {
-      title: '重复运行也保持五架',
-      goal: '连点两次绿旗。观察敌人名单会不会变成十项。在绿旗开头清空名单，再让每次运行都得到敌人 1 到敌人 5。',
-      hints: [
-        '名单和变量在重新运行时会保留上一次的值。',
-        '列表分类有“删除敌人名单的全部项目”。',
-        '把清空放到生成循环之前，然后连续检查两次。',
-      ],
-    },
-  ],
-}
+import { course } from './l05-enemies.course'
 
 function lastOf(events: ReturnType<typeof varsOf>) {
   return events.length > 0 ? Number(events[events.length - 1].value) : 0

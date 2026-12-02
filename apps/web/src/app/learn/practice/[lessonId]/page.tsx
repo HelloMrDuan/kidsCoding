@@ -23,5 +23,5 @@ export default async function LessonPracticePage({
   const level = getPracticeLevel(lessonId)
   if (!level) notFound()
   const owner = await currentLessonDraftOwner()
-  return <PracticeHub level={level} owner={owner} initialExercise={exercise} />
+  return <PracticeHub level={level} owner={owner} initialExercise={exercise} host={process.env.SCRATCH_CREATE_GUI_URL} />
 }

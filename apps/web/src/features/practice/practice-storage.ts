@@ -33,7 +33,12 @@ export type PracticeDraft = {
   savedAt: string
   /** Creative/project only: the child's own title or one-line explanation. */
   workTitle?: string
+  /** Scratch practice: the real .sb3 lives in the existing editor store under this key. */
+  engine?: 'scratch'
+  archiveKey?: string
 }
+
+const SCRATCH_ARCHIVE_KEY = /^(?:G[23]-U\d-L\d{2}-(?:basic|advanced|creative|project)|G3-U\d-project)$/
 
 function ownerToken(owner?: string | null): string {
   return owner && owner.length > 0 ? owner : 'guest'
@@ -96,6 +101,11 @@ export function parsePracticeDraft(raw: string | null): PracticeDraft | null {
     const cleanGoal = goal && Number.isInteger(goal.x) && Number.isInteger(goal.y)
       ? { x: goal.x as number, y: goal.y as number }
       : undefined
+    const scratch = draft.engine === 'scratch'
+    if (draft.engine !== undefined && !scratch) return null
+    const archiveKey = typeof draft.archiveKey === 'string' ? draft.archiveKey : undefined
+    if (scratch && (!archiveKey || !SCRATCH_ARCHIVE_KEY.test(archiveKey))) return null
+    if (!scratch && archiveKey !== undefined) return null
     return {
       version: 1,
       exerciseId: draft.exerciseId,
@@ -109,6 +119,7 @@ export function parsePracticeDraft(raw: string | null): PracticeDraft | null {
       passed: draft.passed === true,
       savedAt: draft.savedAt,
       ...(typeof draft.workTitle === 'string' ? { workTitle: draft.workTitle.slice(0, 80) } : {}),
+      ...(scratch ? { engine: 'scratch' as const, archiveKey: archiveKey! } : {}),
     }
   } catch {
     return null
@@ -182,14 +193,16 @@ export function collectPracticeWorks(storage: Pick<Storage, 'getItem' | 'length'
       if (!key?.startsWith(prefix)) continue
       const draft = parsePracticeDraft(storage.getItem(key))
       if (!draft) continue
+      const isScratch = draft.engine === 'scratch'
       const hasProgram = draft.blocks.length > 0 || Object.values(draft.scripts ?? {}).some((blocks) => blocks.length > 0)
-      if (!hasProgram) continue
+      if (!hasProgram && !isScratch) continue
+      const kindLabel = { basic: '基础', advanced: '进阶', creative: '创作' }[draft.kind as 'basic' | 'advanced' | 'creative'] ?? '练习'
       works.push({
         id: `practice:${draft.exerciseId}`,
-        kind: 'blockly',
+        kind: isScratch ? 'scratch' : 'blockly',
         lessonId: draft.lessonId,
         title: draft.workTitle || draft.title,
-        meta: draft.kind === 'project' ? '单元项目 · 森林寻路' : `课后练习 · ${{ basic: '基础', advanced: '进阶', creative: '创作' }[draft.kind] ?? '练习'}`,
+        meta: draft.kind === 'project' ? `单元项目 · ${draft.title}` : `${isScratch ? 'Scratch 课后练习' : '课后练习'} · ${kindLabel}`,
         updatedAt: draft.savedAt,
         source: 'local',
         href: draft.kind === 'project' ? `/learn/practice/unit/${draft.unitId}` : `/learn/practice/${draft.lessonId}?exercise=${encodeURIComponent(draft.exerciseId)}`,
