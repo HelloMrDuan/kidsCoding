@@ -1677,6 +1677,105 @@ jobs:
           path: apps/web/test-results/
 
 
+  g3-u4-unit:
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: G3-U4 unit tests (real VM judging, 6 lessons)
+        run: npx vitest run src/features/lessons/g3-u4/courses --testTimeout=30000
+
+  # G3-U4真实浏览器：真实 Scratch GUI 宿主 + 真实 Chrome +
+  # 真实 VM 判定（功能 E2E 6 项 + 三视口 E2E 6 项，共 12 项）。
+  # 沿用 playwright.scratch-create.config.ts（显式文件列表，不用 testMatch）；
+  # CI 现场准备两台服务器：apps/scratch-host/serve.mjs（GUI，8610）与 next start（3120）。
+  # 宿主发行包不进仓库：npm pack 官方 scratch-gui 15.3.0，prepare.mjs 验 SHA-512 后解包。
+  # SYS-108：Job 目标 ≤12 分钟、硬限 15 分钟；测试步骤上限 8 分钟，超时即失败不静默。
+
+  g3-u4-browser-trial:
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify runner Google Chrome with Playwright
+        run: timeout --kill-after=5s 60s node scripts/verify-runner-chrome.mjs
+      - name: Prepare the pinned Scratch GUI host (npm pack + SHA-512 verified unpack)
+        working-directory: apps/scratch-host
+        run: |
+          npm pack @scratch/scratch-gui@15.3.0
+          node prepare.mjs scratch-scratch-gui-15.3.0.tgz
+      - name: Production build (GUI host URL for the lesson pages)
+        timeout-minutes: 6
+        env:
+          SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
+        run: npm run build
+      - name: Start the Scratch GUI host and the web app
+        timeout-minutes: 3
+        env:
+          SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
+        run: |
+          SCRATCH_PARENT_ORIGIN=http://127.0.0.1:3120 nohup node ../scratch-host/serve.mjs > /tmp/scratch-host.log 2>&1 &
+          nohup npm run start -- --hostname 127.0.0.1 --port 3120 > /tmp/next-start.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8610/host.html >/dev/null 2>&1 && curl -fsS http://127.0.0.1:3120/learn/scratch-lab/G3-U4-L01/golden >/dev/null 2>&1; then
+              echo "servers ready"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "servers did not become ready"
+          echo "--- scratch-host log ---"; cat /tmp/scratch-host.log || true
+          echo "--- next start log ---"; tail -100 /tmp/next-start.log || true
+          exit 1
+      - name: Run G3-U4 course and three-viewport specs with real Chrome
+        timeout-minutes: 8
+        env:
+          G3_GOLDEN_E2E: '1'
+          KC_SCRATCH_E2E_ORIGIN: http://127.0.0.1:3120
+          PLAYWRIGHT_JUNIT_OUTPUT_NAME: test-results/g3-u4/junit.xml
+        run: npx playwright test -c playwright.scratch-create.config.ts tests/e2e/g3u4-golden-l01.spec.ts tests/e2e/g3u4-golden-l02.spec.ts tests/e2e/g3u4-golden-l03.spec.ts tests/e2e/g3u4-golden-l04.spec.ts tests/e2e/g3u4-golden-l05.spec.ts tests/e2e/g3u4-golden-l06.spec.ts tests/e2e/g3u4-golden-viewports.spec.ts --workers=1 --reporter=list,junit --trace=retain-on-failure --output=test-results/g3-u4
+      - name: Verify the executed counts (no silent skipping or shrinking)
+        timeout-minutes: 1
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse('test-results/g3-u4/junit.xml').getroot()
+          suites = [root] if root.tag == 'testsuite' else list(root.iter('testsuite'))
+          tests = sum(int(s.get('tests', 0)) for s in suites)
+          failures = sum(int(s.get('failures', 0)) for s in suites)
+          errors = sum(int(s.get('errors', 0)) for s in suites)
+          skipped = sum(int(s.get('skipped', 0)) for s in suites)
+          passed = tests - failures - errors - skipped
+          print(f'G3-U4 browser: total={tests} passed={passed} skipped={skipped} failed={failures} errors={errors}')
+          assert failures == 0 and errors == 0, 'failures present'
+          assert skipped == 0, f'unexpected skipped count: {skipped}'
+          assert passed == 12, f'unexpected passed count: {passed}'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g3-u4-chrome-evidence
+          path: apps/web/test-results/
+
+
   scratch-vm-local:
     # OPS-024: the G2 lab must load from the self-hosted VM with the old CDN
     # host unreachable (regression for CI run 41983605834, shard s2).
