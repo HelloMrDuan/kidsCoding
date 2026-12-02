@@ -230,7 +230,7 @@ export function ScratchCourseEditor({ course, owner, host, judge }: {
       </header>
       <p role={error || sessionLocked ? 'alert' : 'status'} className="kc-scratch-course-status">
         {sessionLocked ? '当前账号无法确认，课堂作品已锁定。请恢复原账号或返回课程。' :
-          error || (!address ? 'Scratch 编辑服务尚未配置。' : !ready ? '正在加载 Scratch 编辑器…' : result || '在 Scratch 中用绿旗运行、用红色按钮停止，再检查任务。')}
+          error || (!address ? 'Scratch 编辑服务尚未配置。' : !ready ? '正在加载 Scratch 编辑器…' : result || '在 Scratch 中用绿旗运行、用红色按钮停止，再检查任务。按空格或数字键前，先点一下 Scratch 舞台（键盘只发给获得焦点的窗口，点过页面其它按钮后按键到不了舞台）。')}
         {error && !ready && <button type="button" onClick={() => { setError(''); setInitialized(false); setLoaded(undefined); setAttempt(n => n + 1) }}>重试</button>}
       </p>
       <div className="kc-scratch-course-editor" hidden={sessionLocked} inert={sessionLocked}>
