@@ -335,6 +335,41 @@ export function reachedAtLeastX(actor: StoryActorId, x: number): StoryCheck {
     (sim) => (sim.final.actors[actor]?.x ?? -Infinity) >= x)
 }
 
+/** RELEASE-105 G1-U4: the storyboard caption must appear before its backdrop. */
+export function subtitleBeforeScene(scene: string): StoryCheck {
+  return check(`subtitle_before_${scene}`, `进入 ${scene} 前先出现分镜字幕`, 'caption_after_scene',
+    `把这一场的分镜字幕放在切换“${scene}”之前。`,
+    (sim) => {
+      const sceneIndex = sim.events.findIndex((event) => event.type === 'scene' && event.value === scene)
+      if (sceneIndex < 0) return false
+      return sim.events.slice(0, sceneIndex).some((event) => event.type === 'subtitle')
+    })
+}
+
+/** Dialogue lines must be spoken in the planned order, by any assigned actor. */
+export function linesInOrder(lineIds: string[]): StoryCheck {
+  return check(`lines_${lineIds.join('_')}`, `台词顺序：${lineIds.join(' → ')}`, 'wrong_line_order',
+    `按“${lineIds.join(' → ')}”的顺序说台词，别让后面的句子先出现。`,
+    (sim) => {
+      let from = 0
+      for (const line of lineIds) {
+        const index = sim.events.findIndex((event, i) => i >= from && event.type === 'say' && event.value === line)
+        if (index < 0) return false
+        from = index + 1
+      }
+      return true
+    })
+}
+
+/** An actor really moved or was placed somewhere new. */
+export function actorMoved(actor: StoryActorId): StoryCheck {
+  return check(`moved_${actor}`, `${actor} 完成了一个动作`, 'actor_not_moved',
+    `给 ${actor} 分配一个移动任务，让它真的在舞台上动起来。`,
+    (sim) => sim.events.some((event) =>
+      (event.type === 'move' || event.type === 'set') && event.actor === actor
+      && (!event.from || !event.to || event.from.x !== event.to.x || event.from.y !== event.to.y)))
+}
+
 export function raceWonBy(actor: StoryActorId, finishX: number): StoryCheck {
   return check(`race_${actor}`, `${actor} 先到终点`, 'wrong_race_winner',
     '按速度和计时比较到达终点的先后，检查谁真的先到。',

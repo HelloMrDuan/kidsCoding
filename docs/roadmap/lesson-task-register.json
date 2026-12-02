@@ -1192,7 +1192,7 @@
       "unitId": "G1-U4",
       "focusConcept": "剧情",
       "plannedLearningOutcome": "能使用剧情解释并完成「规划三幕故事」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1205,13 +1205,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/608",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u4-story.spec.ts › L01 desktop；2026-12-02 本机真实 Chrome：初始程序缺少第三幕的失败诊断，真实补“切换森林 + 结尾台词”后通过；进入引导关补块再次通过，保存刷新恢复；任务卡静态音频按钮可见；截图 docs/product/g1-u4-story/evidence/L01-desktop.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U4 批次 U4；真实浏览器验收与教学音频已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U4-L02",
@@ -1220,7 +1220,7 @@
       "unitId": "G1-U4",
       "focusConcept": "剧情",
       "plannedLearningOutcome": "能使用剧情解释并完成「绘制场景草图」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1233,13 +1233,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/608",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u4-story.spec.ts › L02 desktop；2026-12-02 本机真实 Chrome：第二场背景为山洞的失败诊断，程序列表改为树屋后字幕先于换景、最终河边通过；截图 docs/product/g1-u4-story/evidence/L02-desktop.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U4 批次 U4；真实浏览器验收与教学音频已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U4-L03",
@@ -1248,7 +1248,7 @@
       "unitId": "G1-U4",
       "focusConcept": "调试",
       "plannedLearningOutcome": "能使用调试解释并完成「给人物分配任务」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1261,13 +1261,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/608",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u4-story.spec.ts › L03 desktop；2026-12-02 本机真实 Chrome：三句台词都由狐狸说出的失败诊断，真实补两块“换角色”并上移后兔子、小鸟分别说话通过；截图 docs/product/g1-u4-story/evidence/L03-desktop.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U4 批次 U4；真实浏览器验收与教学音频已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U4-L04",
@@ -1276,7 +1276,7 @@
       "unitId": "G1-U4",
       "focusConcept": "调试",
       "plannedLearningOutcome": "能使用调试解释并完成「修复对白顺序」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1289,13 +1289,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/608",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u4-story.spec.ts › L04 desktop/tablet/phone；2026-12-02 本机真实 Chrome：先说话后上场的失败诊断，程序列表上移“上场”后通过；768×1024、375×812 同流程，截图 docs/product/g1-u4-story/evidence/L04-*.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U4 批次 U4；真实浏览器验收与教学音频已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U4-L05",
@@ -1304,7 +1304,7 @@
       "unitId": "G1-U4",
       "focusConcept": "发布",
       "plannedLearningOutcome": "能使用发布解释并完成「邀请朋友试玩」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1317,13 +1317,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/608",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u4-story.spec.ts › L05 desktop；2026-12-02 本机真实 Chrome：结果早于移动/等待的失败诊断，程序列表下移结果播报后兔子 x=40 且播报在移动后通过；截图 docs/product/g1-u4-story/evidence/L05-desktop.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U4 批次 U4；真实浏览器验收与教学音频已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U4-L06",
@@ -1332,7 +1332,7 @@
       "unitId": "G1-U4",
       "focusConcept": "发布",
       "plannedLearningOutcome": "能使用发布解释并完成「森林剧场首映」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1345,13 +1345,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/608",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u4-story.spec.ts › L06 desktop；2026-12-02 本机真实 Chrome：缺少河边第三幕的失败诊断，真实补“切换河边 + 首映完成播报”后三幕/两位演员/结尾通过；截图 docs/product/g1-u4-story/evidence/L06-desktop.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U4 批次 U4；真实浏览器验收与教学音频已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G2-U1-L01",
