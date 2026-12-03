@@ -37,11 +37,13 @@ function run(command, args) {
 
 export function createEdgeProvider(env = process.env) {
   const python = env.OPS059_PYTHON || env.EDGE_TTS_PYTHON || 'python'
+  // Optional outbound proxy for restricted networks; no effect when unset.
+  const proxy = env.OPS059_PROXY || ''
   return {
     ...edgeProviderInfo,
     async generate({ text, voice, rate, pitch }, outputPath) {
       await mkdir(path.dirname(outputPath), { recursive: true })
-      await run(python, [
+      const args = [
         '-m',
         'edge_tts',
         '--voice', voice,
@@ -51,7 +53,9 @@ export function createEdgeProvider(env = process.env) {
         '--text', text,
         '--write-media', outputPath,
         '--no-progress',
-      ])
+      ]
+      if (proxy) args.push('--proxy', proxy)
+      await run(python, args)
     },
   }
 }
