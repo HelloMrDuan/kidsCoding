@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { g2u1ScratchLessons } from '@/content/curriculum/g2-u1-scratch-lessons'
 
 import { G2_U1_PRACTICE, G2_U1_PROJECT } from './g2-u1-practice'
+import { practiceCheckFor } from './g2-practice-checks'
 import { collectPracticeWorks, parsePracticeDraft, savePracticeDraft } from './practice-storage'
 
 const levels = Object.values(G2_U1_PRACTICE)
@@ -21,7 +22,7 @@ describe('G2-U1 post-lesson practice', () => {
     }
   })
 
-  it('reuses a real, existing lesson task for every objective judgment', () => {
+  it('reuses real blocks and tasks, but judges a practice goal that differs from the classroom', () => {
     const expected = { basic: 'practiceB', advanced: 'debug', creative: 'create' } as const
     for (const level of levels) {
       const lesson = g2u1ScratchLessons[level.lessonId]
@@ -31,8 +32,12 @@ describe('G2-U1 post-lesson practice', () => {
         expect(exercise.taskId).toBe(expected[exercise.kind])
         const task = lesson.tasks.find((item) => item.id === exercise.taskId)
         expect(task, `${exercise.id} task`).toBeTruthy()
-        expect(exercise.goal).toBe(task!.goal)
+        // The child sees a practice goal, not the classroom task's goal text.
+        expect(exercise.goal).not.toBe(task!.goal)
+        expect(exercise.goal.length).toBeGreaterThan(10)
         expect(exercise.requiredCapabilities).toEqual([task!.skill])
+        // And it is judged by a practice-specific evaluator, never the classroom one.
+        expect(practiceCheckFor(exercise.id), `${exercise.id} check`).toBeTypeOf('function')
       }
     }
   })

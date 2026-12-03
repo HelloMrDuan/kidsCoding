@@ -28,9 +28,11 @@ test('OPS-063 基础：小鸟回窝由真实 VM 判定，保存后刷新恢复',
   await expect(page.getByTestId('practice-goal')).toContainText('鸟窝')
   await waitVm(page)
 
-  // Starter is not an answer: the real lesson sample leaves the bird outside the nest.
+  // Practice goal needs both beats: bird in the nest AND the cat clicked.
   await expect(page.getByTestId('g2-task-practiceB')).toHaveAttribute('data-done', 'false')
-  await expect(page.getByTestId('g2-hint-1')).toHaveCount(0)
+  await page.locator('[data-testid="g2-stage-sprite"][data-name="小橘猫"]').click()
+  await expect(page.locator('[data-testid="g2-bubble"][data-name="小橘猫"]')).toBeVisible({ timeout: 15_000 })
+  await expect(page.getByTestId('g2-task-practiceB')).toHaveAttribute('data-done', 'false')
 
   await selectTarget(page, '小鸟')
   await page.getByTestId('g2-edit-x').fill('110')
@@ -59,6 +61,9 @@ test('OPS-063 基础：小鸟回窝由真实 VM 判定，保存后刷新恢复',
   await waitVm(page)
   await page.getByTestId('g2-green-flag').click()
   await expect(page.locator('[data-testid="g2-sprite-state"][data-name="小鸟"]')).toContainText('x 110 · y 60', { timeout: 15_000 })
+  // VM observations are not persisted: the child repeats the click beat after reload.
+  await expect(page.getByTestId('g2-task-practiceB')).toHaveAttribute('data-done', 'false')
+  await page.locator('[data-testid="g2-stage-sprite"][data-name="小橘猫"]').click()
   await expect(page.getByTestId('g2-task-practiceB')).toHaveAttribute('data-done', 'true', { timeout: 20_000 })
 
   const keys = await page.evaluate(() => Object.keys(window.localStorage))
@@ -80,6 +85,14 @@ test('OPS-063 进阶：舞台移动是真实 no-op，修复判定来自 VM 坐�
   await page.getByTestId('g2-edit-y').fill('40')
   await page.getByTestId('g2-apply-blocks').click()
   await expect(page.getByTestId('g2-move-result')).toContainText('舞台没有移动', { timeout: 20_000 })
+  // The practice goal also requires the repaired bird to reach the nest.
+  await expect(page.getByTestId('g2-task-debug')).toHaveAttribute('data-done', 'false')
+  await selectTarget(page, '小鸟')
+  await page.getByTestId('g2-edit-x').fill('110')
+  await page.getByTestId('g2-edit-y').fill('60')
+  await page.getByTestId('g2-apply-blocks').click()
+  await page.getByTestId('g2-green-flag').click()
+  await expect(page.locator('[data-testid="g2-sprite-state"][data-name="小鸟"]')).toContainText('x 110 · y 60', { timeout: 15_000 })
   await expect(page.getByTestId('g2-task-debug')).toHaveAttribute('data-done', 'true', { timeout: 15_000 })
   await expect(page.getByTestId('practice-pass')).toBeVisible({ timeout: 15_000 })
   await page.screenshot({ path: testInfo.outputPath('G2-U1-L01-advanced-desktop-passed.png'), fullPage: true })
@@ -97,6 +110,14 @@ test('OPS-063 创作：自己的台词、作品名与作品中心重开', async 
   await page.getByTestId('g2-edit-say').fill('今晚一起看星星吧')
   await page.getByTestId('g2-apply-blocks').click()
   await expect(page.getByTestId('g2-vm-status')).toContainText('积木已写入真实 Scratch VM', { timeout: 20_000 })
+  // The practice goal also needs the bird in the nest during a real green-flag run.
+  await selectTarget(page, '小鸟')
+  await page.getByTestId('g2-edit-x').fill('110')
+  await page.getByTestId('g2-edit-y').fill('60')
+  await page.getByTestId('g2-apply-blocks').click()
+  await page.getByTestId('g2-green-flag').click()
+  await expect(page.locator('[data-testid="g2-sprite-state"][data-name="小鸟"]')).toContainText('x 110 · y 60', { timeout: 15_000 })
+  await expect(page.getByTestId('g2-task-create')).toHaveAttribute('data-done', 'false')
   await page.locator('[data-testid="g2-stage-sprite"][data-name="小橘猫"]').click()
   await expect(page.locator('[data-testid="g2-bubble"][data-name="小橘猫"]')).toHaveText('今晚一起看星星吧', { timeout: 15_000 })
   await expect(page.getByTestId('g2-task-create')).toHaveAttribute('data-done', 'true', { timeout: 15_000 })
@@ -115,6 +136,8 @@ test('OPS-063 创作：自己的台词、作品名与作品中心重开', async 
   await expect(page.getByTestId('practice-pass')).toBeVisible({ timeout: 20_000 })
   await expect(page.getByTestId('practice-work-title')).toHaveValue('我的公园夜话')
   await waitVm(page)
+  await page.getByTestId('g2-green-flag').click()
+  await expect(page.locator('[data-testid="g2-sprite-state"][data-name="小鸟"]')).toContainText('x 110 · y 60', { timeout: 15_000 })
   await page.locator('[data-testid="g2-stage-sprite"][data-name="小橘猫"]').click()
   await expect(page.locator('[data-testid="g2-bubble"][data-name="小橘猫"]')).toHaveText('今晚一起看星星吧', { timeout: 15_000 })
   await expect(page.getByTestId('g2-task-create')).toHaveAttribute('data-done', 'true', { timeout: 20_000 })
@@ -172,3 +195,37 @@ for (const lessonId of ['G2-U1-L02', 'G2-U1-L03', 'G2-U1-L04', 'G2-U1-L05', 'G2-
     })
   }
 }
+
+test('OPS-063 G2-U2-L01 基础：一次运行里走完整圈并看清每一帧', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'desktop functional pass')
+  test.setTimeout(180_000)
+  const lesson = 'G2-U2-L01'
+  await page.goto(`/learn/practice/${lesson}`)
+  await expect(page.getByTestId('practice-runner-basic')).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByTestId('practice-goal')).toContainText('4 帧')
+  await waitVm(page)
+
+  // The starter loop is too fast and not a whole multiple of four frames.
+  await expect(page.getByTestId('g2-task-practiceA')).toHaveAttribute('data-done', 'false', { timeout: 30_000 })
+
+  await selectTarget(page, '小橘猫')
+  await page.getByTestId('g2-edit-times').fill('8')
+  await page.getByTestId('g2-edit-wait').fill('0.3')
+  await page.getByTestId('g2-apply-blocks').click()
+  await expect(page.getByTestId('g2-vm-status')).toContainText('积木已写入真实 Scratch VM', { timeout: 20_000 })
+  await page.getByTestId('g2-green-flag').click()
+  await expect(page.getByTestId('g2-task-practiceA')).toHaveAttribute('data-done', 'true', { timeout: 30_000 })
+  await expect(page.getByTestId('practice-pass')).toBeVisible({ timeout: 15_000 })
+  await expect(page.getByTestId('practice-save-state')).toHaveAttribute('data-state', 'saved')
+  await page.screenshot({ path: testInfo.outputPath('G2-U2-L01-basic-desktop-passed.png'), fullPage: true })
+
+  await page.reload()
+  await expect(page.getByTestId('practice-pass')).toBeVisible({ timeout: 20_000 })
+  await waitVm(page)
+  await page.getByTestId('g2-green-flag').click()
+  await expect(page.getByTestId('g2-task-practiceA')).toHaveAttribute('data-done', 'true', { timeout: 30_000 })
+
+  const keys = await page.evaluate(() => Object.keys(window.localStorage))
+  expect(keys.some((key) => key === 'kids-post-practice-v1:guest:G2-U2-L01_basic')).toBe(true)
+  expect(keys.some((key) => key.startsWith('kidscoding-draft:'))).toBe(false)
+})

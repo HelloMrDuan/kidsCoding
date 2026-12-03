@@ -88,9 +88,16 @@ function summarizeFrames(frames: Record<string, {count: number; first: number; l
 export type G2PracticeBinding = {
   /** Separate IndexedDB key: never shares the classroom draft. */
   draftKey: string
-  /** The existing lesson task that this post-lesson exercise really checks. */
+  /** The existing lesson task whose blocks/editor this exercise reuses. */
   taskId: G2Task['id']
-  /** Called once when the real VM evaluator reports that task done. */
+  /**
+   * Practice-specific evaluator over the same real VM observations.
+   * Post-lesson practice must check a goal, initial state or run condition
+   * that differs from the classroom task; without this the classroom
+   * evaluator for taskId is used (legacy direct-mapping exercises only).
+   */
+  evaluate?: (obs: G2Observations, boatX: number | null) => boolean
+  /** Called once when the real VM evaluator reports the practice goal done. */
   onPassed: () => void
 }
 
@@ -166,7 +173,9 @@ export function ScratchG2Lab({lesson, practice}: {lesson: G2Lesson; practice?: G
   const tasks = evaluateG2Lesson(lesson.id, obs, boatX)
   const observed = observedPrediction(lesson.id, obs, boatX)
   const draftKey = practice?.draftKey ?? lesson.id
-  const practiceTaskDone = practice ? !!tasks?.[practice.taskId] : false
+  const practiceTaskDone = practice
+    ? (practice.evaluate ? practice.evaluate(obs, boatX ?? null) : !!tasks?.[practice.taskId])
+    : false
   const practicePassed = useRef(false)
   const practiceOnPassed = practice?.onPassed
   useEffect(() => {
@@ -883,7 +892,7 @@ export function ScratchG2Lab({lesson, practice}: {lesson: G2Lesson; practice?: G
           <h2 className="text-xl font-black">{practice ? '本练习目标' : '本课任务'}</h2>
           <ol className="mt-3 space-y-3">
             {lesson.tasks.map(task => {
-              const done = !!tasks?.[task.id]
+              const done = practice && task.id === practice.taskId ? practiceTaskDone : !!tasks?.[task.id]
               return <li key={task.id} data-testid={`g2-task-${task.id}`} data-done={done ? 'true' : 'false'}
                 className={`rounded-2xl border-2 p-4 ${done ? 'border-emerald-400 bg-emerald-50' : 'border-slate-200'}`}>
                 <p className="font-black">{done ? '✓ ' : ''}{task.title}<span className="ml-2 text-xs font-bold text-slate-500">练的是：{task.skill}</span></p>

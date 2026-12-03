@@ -13,6 +13,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { getG2ScratchLesson, type G2Lesson, type G2Task } from '@/content/curriculum/g2-u1-scratch-lessons'
 import { ScratchG2Lab } from '@/features/scratch-g2/scratch-g2-lab'
 
+import { practiceCheckFor } from './g2-practice-checks'
 import type { ScratchPracticeExercise } from './practice-model'
 import {
   PRACTICE_CHANGED_EVENT,
@@ -178,7 +179,7 @@ export function ScratchPracticeRunner({
 
       <ScratchG2Lab
         lesson={shown}
-        practice={{ draftKey: archiveKey, taskId, onPassed: handlePassed }}
+        practice={{ draftKey: archiveKey, taskId, evaluate: practiceCheckFor(exercise.id), onPassed: handlePassed }}
       />
     </div>
   )
