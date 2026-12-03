@@ -1,0 +1,251 @@
+/**
+ * RELEASE-105 G1 slot run adapter for the configurable story classroom.
+ *
+ * Executes the slot's current draft through the shared story runtime, plays
+ * its real frames on stage, waits for a real click on click-triggered lessons,
+ * and exposes the runtime's judgment. It never writes drafts or shell state.
+ */
+import type {
+  EngineState,
+  RunEvent,
+  SlotRunAdapter,
+} from '@/features/lessons/workspace/workspace-adapters'
+import type { JudgmentResult } from '@/features/lessons/workspace/workspace-slots'
+
+import type { StoryDraft } from './story-draft'
+import { coerceStoryDraft, programForStep } from './story-draft'
+import { judgeStory } from './story-goals'
+import type { StoryJudgment, StoryLesson, StorySim, StoryState, StoryStep } from './story-model'
+import { emptyStoryState } from './story-model'
+import { programNeedsClick } from './story-runtime'
+import { getStoryLesson } from './story-registry'
+
+const CLICK_EVENT = 'kc-story-click'
+
+function initialStage(lesson: StoryLesson): Record<string, number | string | boolean> {
+  return stageRecord(lesson, emptyStoryState(lesson), 0)
+}
+
+function stageRecord(lesson: StoryLesson, state: StoryState, frameIndex: number): Record<string, number | string | boolean> {
+  const actors: Record<string, unknown> = {}
+  for (const actor of lesson.actors) {
+    const value = state.actors[actor.id]
+    if (!value) continue
+    actors[actor.id] = value
+  }
+  const fox = state.actors.fox ?? state.actors[lesson.actors[0]?.id ?? 'fox']
+  return {
+    scene: state.scene,
+    subtitle: state.subtitle ?? '',
+    narration: state.narration ?? '',
+    announcement: state.announcement ?? '',
+    speaker: state.speaker ?? '',
+    bubble: state.bubble ?? '',
+    variables: JSON.stringify(state.variables),
+    clicked: state.clicked ?? '',
+    collided: state.collided,
+    doorOpen: state.doorOpen,
+    chestOpen: state.chestOpen,
+    collected: JSON.stringify(state.collected),
+    frameIndex,
+    foxX: fox?.x ?? 0,
+    actors: JSON.stringify(actors),
+  }
+}
+
+export class StoryLessonRunAdapter implements SlotRunAdapter {
+  private lesson: StoryLesson | null = null
+  private step: StoryStep | null = null
+  private program: StoryDraft | null = null
+  private onEvent: ((event: RunEvent) => void) | null = null
+  private timer: ReturnType<typeof setTimeout> | null = null
+  private pendingClick = false
+  private clickListener: ((event: Event) => void) | null = null
+  private frames: StorySim['frames'] = []
+  private index = 0
+  private state: EngineState = { x: 0, score: 0, running: false, frames: 0 }
+  private stage: Record<string, number | string | boolean> = {}
+  private judgment: StoryJudgment | null = null
+  private lastJudgment: JudgmentResult | null = null
+  private error: string | null = null
+
+  /** Bind the lesson before the shell's first draft-restore effect runs. */
+  constructor(lesson?: StoryLesson) {
+    if (lesson) this.setLesson(lesson)
+  }
+
+  runProgram(program: unknown, onEvent: (event: RunEvent) => void): void {
+    this.stop()
+    const rawLessonId = (program as { lessonId?: unknown } | null)?.lessonId
+    const resolved = this.lesson ?? (typeof rawLessonId === 'string' ? getStoryLesson(rawLessonId) : null)
+    if (resolved) this.lesson = resolved
+    const lesson = this.lesson
+    if (!lesson) {
+      this.error = '课程还没有准备好。'
+      onEvent({ kind: 'finished', state: { x: 0, score: 0, running: false, frames: 0 } })
+      return
+    }
+    const draft = coerceStoryDraft(program, lesson)
+    if (!draft) {
+      this.error = '草稿数据无效，已停止运行。'
+      onEvent({ kind: 'finished', state: { x: 0, score: 0, running: false, frames: 0 } })
+      return
+    }
+    const step = lesson.steps[draft.stepIndex]
+    if (!step) return
+    this.program = draft
+    this.step = step
+    this.onEvent = onEvent
+    this.error = null
+    this.judgment = null
+    this.lastJudgment = null
+    this.frames = []
+    this.index = 0
+    this.state = { x: 0, score: 0, running: true, frames: 0 }
+    this.stage = stageRecord(lesson, emptyStoryState(lesson), 0)
+    // The editor shows the starter until the child changes it; the adapter
+    // must run exactly what the editor shows (never an empty program).
+    const blocks = programForStep(draft, step)
+    onEvent({ kind: 'frame', state: { ...this.state } })
+
+    if (programNeedsClick(blocks)) {
+      this.pendingClick = true
+      this.clickListener = (event: Event) => {
+        const detail = (event as CustomEvent<{ id?: string }>).detail
+        const id = detail?.id
+        if (!id) return
+        this.removeClickListener()
+        this.pendingClick = false
+        this.start(blocks, id)
+      }
+      window.addEventListener(CLICK_EVENT, this.clickListener)
+      return
+    }
+    this.start(blocks, null)
+  }
+
+  private start(blocks: StoryDraft['programs'][string], clicked: string | null) {
+    if (!this.lesson || !this.step) return
+    this.judgment = judgeStory(this.lesson, this.step, blocks, { clicked })
+    this.lastJudgment = toJudgmentResult(this.judgment)
+    this.frames = this.judgment.sim.frames
+    this.index = 0
+    this.state = { ...this.state, running: true, frames: 0 }
+    this.applyFrame(0)
+    this.schedule()
+  }
+
+  private schedule() {
+    this.clearTimer()
+    const next = this.frames[this.index + 1]
+    if (!next) {
+      this.finish()
+      return
+    }
+    const delay = Math.max(150, Math.min(900, next.duration))
+    this.timer = setTimeout(() => {
+      this.index += 1
+      this.applyFrame(this.index)
+      if (this.index >= this.frames.length - 1) this.finish()
+      else this.schedule()
+    }, delay)
+  }
+
+  private applyFrame(index: number) {
+    const frame = this.frames[index]
+    if (!frame || !this.lesson) return
+    this.stage = stageRecord(this.lesson, frame.state, index)
+    const fox = this.stage.foxX
+    this.state = {
+      x: typeof fox === 'number' ? fox : 0,
+      score: Number((frame.state.variables.score as number | undefined) ?? 0),
+      running: !frame.state.finished,
+      frames: index,
+    }
+    this.onEvent?.({ kind: 'frame', state: { ...this.state } })
+  }
+
+  private finish() {
+    this.clearTimer()
+    this.removeClickListener()
+    this.pendingClick = false
+    this.state = { ...this.state, running: false }
+    this.onEvent?.({ kind: 'finished', state: { ...this.state } })
+  }
+
+  stop(): void {
+    this.clearTimer()
+    this.removeClickListener()
+    this.pendingClick = false
+    this.state = { ...this.state, running: false }
+  }
+
+  reset(): void {
+    this.stop()
+    this.judgment = null
+    this.lastJudgment = null
+    this.frames = []
+    this.index = 0
+    if (this.lesson) this.stage = initialStage(this.lesson)
+    this.state = { x: 0, score: 0, running: false, frames: 0 }
+  }
+
+  getState(): EngineState {
+    return { ...this.state }
+  }
+
+  /**
+   * Arrow property on purpose: the shell passes this validator around as a
+   * bare function, so `this` must not depend on the call site.
+   */
+  validateDraft = (data: unknown): boolean => {
+    const rawLessonId = (data as { lessonId?: unknown } | null)?.lessonId
+    const lesson = this.lesson ?? (typeof rawLessonId === 'string' ? getStoryLesson(rawLessonId) : null)
+    return lesson ? coerceStoryDraft(data, lesson) !== null : false
+  }
+
+  getJudgmentResult(): JudgmentResult | null {
+    return this.lastJudgment
+  }
+
+  getStageState(): Record<string, number | string | boolean> {
+    return { ...this.stage }
+  }
+
+  getLastRunError(): string | null {
+    return this.error
+  }
+
+  setLesson(lesson: StoryLesson) {
+    if (this.lesson?.id !== lesson.id) {
+      this.reset()
+      this.lesson = lesson
+      this.stage = initialStage(lesson)
+    }
+  }
+
+  private clearTimer() {
+    if (this.timer !== null) {
+      clearTimeout(this.timer)
+      this.timer = null
+    }
+  }
+
+  private removeClickListener() {
+    if (this.clickListener) window.removeEventListener(CLICK_EVENT, this.clickListener)
+    this.clickListener = null
+  }
+}
+
+function toJudgmentResult(judgment: StoryJudgment): JudgmentResult {
+  return {
+    passed: judgment.passed,
+    conclusion: judgment.message,
+    layers: judgment.layers.map((layer) => ({
+      id: layer.id,
+      label: layer.label,
+      passed: layer.passed,
+      detail: layer.detail,
+    })),
+  }
+}
