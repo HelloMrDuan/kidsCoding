@@ -17,6 +17,7 @@ import {
   type GridLesson,
 } from '@/content/curriculum/g0-u1-grid-lessons'
 import { g0u3LoopLessons } from '@/content/curriculum/g0-u3-loop-lessons'
+import { g0u4ConditionLessons } from '@/content/curriculum/g0-u4-condition-lessons'
 
 /**
  * 已迁入 V3 的网格课节（顺序与课程数据登记顺序一致）。
@@ -35,6 +36,12 @@ export const GRID_V3_LESSON_IDS = [
   'G0-U3-L02',
   'G0-U3-L03',
   'G0-U3-L05',
+  'G0-U4-L01',
+  'G0-U4-L02',
+  'G0-U4-L03',
+  'G0-U4-L04',
+  'G0-U4-L05',
+  'G0-U4-L06',
 ] as const
 
 export type GridV3LessonId = (typeof GRID_V3_LESSON_IDS)[number]
@@ -55,7 +62,7 @@ export function isGridV3LessonId(value: string): value is GridV3LessonId {
 /** 已登记课节数据；未登记的 id 返回 null（调用方 notFound）。 */
 export function getGridV3Lesson(lessonId: string): GridLesson | null {
   if (!isGridV3LessonId(lessonId)) return null
-  return g0u1GridLessons[lessonId] ?? g0u3LoopLessons[lessonId] ?? null
+  return g0u1GridLessons[lessonId] ?? g0u3LoopLessons[lessonId] ?? g0u4ConditionLessons[lessonId] ?? null
 }
 
 /** 本课在已登记网格课中的位置（0 起）；单元内序号请用 v3-unit-context。 */

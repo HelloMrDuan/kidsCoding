@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { g0u1GridLessons } from '@/content/curriculum/g0-u1-grid-lessons'
 import { g0u3LoopLessons } from '@/content/curriculum/g0-u3-loop-lessons'
 import { g0u3EventLessons } from '@/content/curriculum/g0-u3-event-loop-lessons'
+import { g0u4ConditionLessons } from '@/content/curriculum/g0-u4-condition-lessons'
 import { V3_CURRENT_STEP_NOTE, V3_GENERIC_HINTS } from '../workspace/step-coach'
 import { validateLessonContract } from '../workspace/lesson-contract'
 import {
@@ -18,8 +19,8 @@ import { GRID_V3_LESSON_IDS, getGridV3Lesson, isGridV3LessonId } from './grid-v3
 const L01 = g0u1GridLessons['G0-U1-L01']
 const L05 = g0u1GridLessons['G0-U1-L05']
 
-describe('grid-v3 lesson registry (batch 1 + batch 3 grid lessons)', () => {
-  it('registers the six G0-U1 lessons and the four G0-U3 grid lessons, in curriculum order', () => {
+describe('grid-v3 lesson registry (batch 1 + batch 3 + OPS-060 grid lessons)', () => {
+  it('registers the six G0-U1, four G0-U3 and six G0-U4 lessons, in curriculum order', () => {
     expect(GRID_V3_LESSON_IDS).toEqual([
       'G0-U1-L01',
       'G0-U1-L02',
@@ -31,10 +32,16 @@ describe('grid-v3 lesson registry (batch 1 + batch 3 grid lessons)', () => {
       'G0-U3-L02',
       'G0-U3-L03',
       'G0-U3-L05',
+      'G0-U4-L01',
+      'G0-U4-L02',
+      'G0-U4-L03',
+      'G0-U4-L04',
+      'G0-U4-L05',
+      'G0-U4-L06',
     ])
     expect(Object.keys(g0u1GridLessons)).toHaveLength(6)
     for (const id of GRID_V3_LESSON_IDS) {
-      expect(getGridV3Lesson(id)).toBe(g0u1GridLessons[id] ?? g0u3LoopLessons[id])
+      expect(getGridV3Lesson(id)).toBe(g0u1GridLessons[id] ?? g0u3LoopLessons[id] ?? g0u4ConditionLessons[id])
     }
   })
 
