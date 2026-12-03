@@ -154,6 +154,125 @@ function touchingTarget(runtime: any, target: any, who: string): boolean {
   return runtime.targets.some((other: any) => other !== target && nameOf(other) === who && overlaps(self, box(other)))
 }
 
+/* =====================================================================
+ * OPS-061（RELEASE-105 产品问题 2）：悬空积木引用的前置校验。
+ *
+ * 事故：学生作品里某块积木的输入引用了已被删除的积木（输入槽里留着
+ * 不存在的块 id，如 V5/V8）时，judge VM 在执行到这块积木时直接崩溃，
+ * 报错是英文原文 `Cannot read properties of null (reading '_isHat')`
+ * （scratch-vm 执行缓存里取不到被引用的块），检查抽取 0 次，学生看到
+ * 的就是这句英文报错。
+ *
+ * 修复：VM 读工程之前，先读 project.json 做纯数据校验——每个角色的
+ * 每块积木的输入引用（块 id 与影子 id）、next、parent 必须指向本角色
+ * 已有的块 id；有一处悬空就直接抛中文错，不让 VM 去读这份坏工程，
+ * 也不让英文报错原样抛给学生。校验只读不改，不放宽任何判定标准：
+ * 悬空的作品本来就跑不起来，中文提示只是把“崩溃”换成“告诉孩子
+ * 去编辑器里重新连好这块积木”。
+ * ===================================================================== */
+
+export type DanglingReferenceKind = 'input' | 'shadow' | 'next' | 'parent'
+export type DanglingReference = {
+  /** 引用所在的角色名。 */
+  target: string
+  /** 引用所在的积木 id。 */
+  blockId: string
+  kind: DanglingReferenceKind
+  /** 悬空的输入槽名（kind 为 input/shadow 时才有）。 */
+  input?: string
+  /** 被引用但不存在的积木 id。 */
+  ref: string
+}
+
+/**
+ * 找出工程里全部悬空的积木引用（纯函数，不读 VM、不改工程）。
+ * 覆盖原始 sb3 的输入数组描述（[1, id]、[2, 块 id, 影子 id]、
+ * [3, 块 id, 影子]，影子是原始值数组时不校验）与已反序列化的
+ * {block, shadow} 对象两种形态，以及 next / parent。
+ */
+export function findDanglingBlockReferences(project: unknown): DanglingReference[] {
+  const found: DanglingReference[] = []
+  if (!project || typeof project !== 'object') return found
+  const targets = (project as { targets?: unknown }).targets
+  if (!Array.isArray(targets)) return found
+  for (const target of targets) {
+    if (!target || typeof target !== 'object') continue
+    const t = target as { name?: unknown; blocks?: unknown }
+    const targetName = typeof t.name === 'string' ? t.name : '（未命名角色）'
+    const blocks = t.blocks
+    if (!blocks || typeof blocks !== 'object') continue
+    const byId = blocks as Record<string, unknown>
+    const ids = new Set(Object.keys(byId))
+    for (const [blockId, raw] of Object.entries(byId)) {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) continue
+      const block = raw as { inputs?: unknown; next?: unknown; parent?: unknown }
+      if (block.inputs && typeof block.inputs === 'object') {
+        for (const [inputName, desc] of Object.entries(block.inputs as Record<string, unknown>)) {
+          if (Array.isArray(desc)) {
+            const kind = desc[0]
+            if (kind === 1 && typeof desc[1] === 'string' && !ids.has(desc[1])) {
+              found.push({ target: targetName, blockId, kind: 'input', input: inputName, ref: desc[1] })
+            } else if ((kind === 2 || kind === 3) && typeof desc[1] === 'string' && !ids.has(desc[1])) {
+              found.push({ target: targetName, blockId, kind: 'input', input: inputName, ref: desc[1] })
+            }
+            if ((kind === 2 || kind === 3) && typeof desc[2] === 'string' && !ids.has(desc[2])) {
+              found.push({ target: targetName, blockId, kind: 'shadow', input: inputName, ref: desc[2] })
+            }
+          } else if (desc && typeof desc === 'object') {
+            const d = desc as { block?: unknown; shadow?: unknown }
+            if (typeof d.block === 'string' && !ids.has(d.block)) {
+              found.push({ target: targetName, blockId, kind: 'input', input: inputName, ref: d.block })
+            }
+            if (typeof d.shadow === 'string' && !ids.has(d.shadow)) {
+              found.push({ target: targetName, blockId, kind: 'shadow', input: inputName, ref: d.shadow })
+            }
+          }
+        }
+      }
+      if (typeof block.next === 'string' && !ids.has(block.next)) {
+        found.push({ target: targetName, blockId, kind: 'next', ref: block.next })
+      }
+      if (typeof block.parent === 'string' && !ids.has(block.parent)) {
+        found.push({ target: targetName, blockId, kind: 'parent', ref: block.parent })
+      }
+    }
+  }
+  return found
+}
+
+/** 有一处悬空引用就抛中文错（附前 3 处定位，不贴英文原文）。 */
+export function validateProjectBlocks(project: unknown): void {
+  const dangling = findDanglingBlockReferences(project)
+  if (dangling.length === 0) return
+  const first = dangling.slice(0, 3).map((d) => {
+    const where =
+      d.kind === 'input' ? `输入「${d.input ?? ''}」` :
+      d.kind === 'shadow' ? `输入「${d.input ?? ''}」的影子积木` :
+      d.kind === 'next' ? '下一块' : '上一块'
+    return `「${d.target}」的积木${where}引用了不存在的积木`
+  }).join('；')
+  throw new Error(
+    `作品里有积木引用了已经被删除的积木（${first}${dangling.length > 3 ? `，共 ${dangling.length} 处` : ''}），请在编辑器里找到断开的积木、重新连接后保存，再点检查。`,
+  )
+}
+
+/** 从 .sb3 里读 project.json（读不到或解析失败同样给中文错）。 */
+async function readProjectJson(bytes: ArrayBuffer): Promise<unknown> {
+  let zip: JSZip
+  try {
+    zip = await JSZip.loadAsync(bytes)
+  } catch {
+    throw new Error('作品文件损坏，读不到工程内容，请重新保存作品再检查。')
+  }
+  const file = zip.file('project.json')
+  if (!file) throw new Error('作品里没有 project.json，请重新保存作品再检查。')
+  try {
+    return JSON.parse(await file.async('string')) as unknown
+  } catch {
+    throw new Error('作品里的 project.json 损坏，请重新保存作品再检查。')
+  }
+}
+
 export async function runG3Project(bytes: ArrayBuffer, options: G3RunOptions = {}): Promise<G3Trace> {
   const { VirtualMachine, ScratchStorage } = await loadVmEngine()
   const vm: any = new VirtualMachine()
@@ -443,6 +562,9 @@ export async function runG3Project(bytes: ArrayBuffer, options: G3RunOptions = {
 
   try {
     vm.attachStorage(new ScratchStorage())
+    // OPS-061：先做悬空引用前置校验，再让 VM 读工程。悬空的作品 VM 读到
+    // 会以英文报错崩溃（_isHat），这里直接给中文错，不进 VM。
+    validateProjectBlocks(await readProjectJson(bytes))
     await vm.loadProject(bytes.slice(0))
     runtime = vm.runtime
     runtime.currentStepTime = FRAME_MS

@@ -15,7 +15,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-import { ScratchBridgeClient } from '@/features/lessons/dance-show/gui-bridge'
+import { ScratchBridgeClient, createGuiKeyboardForwarder } from '@/features/lessons/dance-show/gui-bridge'
 import { parseSb3File } from '@/features/lessons/dance-show/evaluate-project'
 import { StudioShell } from '@/features/lessons/studio/studio-shell'
 import type { StudioLesson } from '@/features/lessons/studio/studio-lesson'
@@ -220,6 +220,13 @@ function CoursePage({
     }
     clientRef.current = client
     client.start()
+    // OPS-060：焦点在宿主文档时，空格/数字/方向键经桥接转发进 GUI 驱动舞台；
+    // 焦点已在 GUI 里时宿主收不到按键，不会重复。随本 effect 清理而停止。
+    const stopKeyForward = createGuiKeyboardForwarder({
+      iframe,
+      targetOrigin: origin,
+      allowlist: [origin],
+    })
 
     const setup = async () => {
       try {
@@ -264,6 +271,7 @@ function CoursePage({
     void setup()
     return () => {
       cancelled = true
+      stopKeyForward()
       client.dispose()
       clientRef.current = null
     }

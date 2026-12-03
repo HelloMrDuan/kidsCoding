@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T01:58:12.438Z",
+  "generatedAt": "2026-12-02T08:43:26.028Z",
   "provider": {
     "id": "edge",
     "engine": "Microsoft Edge Read Aloud (edge-tts 7.3.1)"
@@ -11,20 +11,20 @@
     "concurrency": 4,
     "retries": 2
   },
-  "requestedOccurrences": 1184,
-  "uniqueClips": 901,
+  "requestedOccurrences": 1734,
+  "uniqueClips": 1408,
   "generated": 0,
   "skipped": 0,
   "failed": [],
   "missing": [],
   "summary": {
-    "lessons": 35,
-    "steps": 167,
-    "occurrences": 1184,
-    "uniqueClips": 901,
-    "availableClips": 901,
+    "lessons": 57,
+    "steps": 277,
+    "occurrences": 1734,
+    "uniqueClips": 1408,
+    "availableClips": 1408,
     "missingClips": 0,
-    "totalBytes": 38292192,
-    "totalDurationSeconds": 6382.09
+    "totalBytes": 63551952,
+    "totalDurationSeconds": 10592.17
   }
 }

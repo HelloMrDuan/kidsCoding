@@ -142,6 +142,143 @@ export function postToGui(
   return true
 }
 
+/* =====================================================================
+ * OPS-060（RELEASE-105 产品问题 1）：宿主 → GUI 键盘转发。
+ *
+ * 事故：GUI 是跨域 iframe，宿主页没有任何键盘转发／焦点管理；焦点落在
+ * 宿主文档时（例如刚点过“检查我的作品”或任务面板），空格、数字键、方向键
+ * 到不了 GUI 里的舞台，学生程序的按键脚本不触发——检查器自身的模拟按键
+ * 是直接调 VM 的，不走这条路，所以检查器复现时正常。
+ *
+ * 修复（不改 GUI 本身、不建新架构）：
+ * - 宿主在 window 上监听 keydown/keyup，把可玩按键（空格、方向键、回车、
+ *   单字符键）经已有桥接信封以 fire-and-forget 的 'key' 消息发给 GUI
+ *   宿主页面（apps/scratch-host/host.js），对端在自己的 window 上补发一个
+ *   同样的 KeyboardEvent，GUI 自带的键盘监听随即把它交给 VM。
+ * - 焦点在 iframe 里时按键本来就直达 GUI，宿主根本收不到这次按键，不会
+ *   重复转发；焦点在宿主文档的可编辑元素（输入框/文本域/下拉框）里时不
+ *   转发，保证打字不受影响；带 Ctrl/Meta/Alt 的组合键不转发（那是浏览器
+ *   或页面快捷键）；按住不放的重复 keydown 只发一次。
+ * - 转发空格/方向键/回车时 preventDefault，避免页面滚动或误触获得焦点的
+ *   宿主按钮（空格点按钮、回车点按钮），让这次按键只驱动舞台。
+ * ===================================================================== */
+
+/** 宿主 → GUI 的按键转发消息（fire-and-forget，不等回复）。 */
+export type BridgeKeyKind = 'keydown' | 'keyup'
+export interface BridgeKeyPayload {
+  kind: BridgeKeyKind
+  /** 按键的 event.key（空格是 ' '，方向键是 'ArrowLeft' 等）。 */
+  key: string
+  /** 按键的 event.code（物理键位，如 'Space'），可为空。 */
+  code: string
+}
+
+/** 严格的按键载荷校验：kind 必须是 keydown/keyup，key 必须是非空短字符串。 */
+export function isValidBridgeKeyPayload(payload: unknown): payload is BridgeKeyPayload {
+  if (!payload || typeof payload !== 'object') return false
+  const p = payload as Record<string, unknown>
+  if (p.kind !== 'keydown' && p.kind !== 'keyup') return false
+  if (typeof p.key !== 'string' || p.key.length === 0 || p.key.length > 32) return false
+  if (typeof p.code !== 'string' || p.code.length > 32) return false
+  return true
+}
+
+/** 构造一条按键转发信封（与桥接协议同一信封格式，type 为 'key'）。 */
+export function buildBridgeKeyMessage(
+  kind: BridgeKeyKind,
+  key: string,
+  code: string,
+  requestId: string,
+): BridgeEnvelope {
+  return {
+    protocol: BRIDGE_PROTOCOL,
+    version: BRIDGE_VERSION,
+    type: 'key',
+    requestId,
+    payload: { kind, key, code },
+  }
+}
+
+export interface GuiKeyboardForwardOptions {
+  iframe: HTMLIFrameElement
+  targetOrigin: string
+  allowlist: string[]
+}
+
+/** 按键是否落在可编辑元素上（输入框/文本域/下拉框/可编辑区）：是则不转发。 */
+function isEditableTarget(target: EventTarget | null): boolean {
+  if (!target || typeof target !== 'object') return false
+  const el = target as HTMLElement
+  if (el.isContentEditable) return true
+  const tag = (el.tagName ?? '').toUpperCase()
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT'
+}
+
+/**
+ * 是否是学生程序能用的按键：空格、方向键、回车，或单个字符
+ * （数字、字母与符号，VM 按首字符大写匹配）。组合键与功能键不转发。
+ */
+export function isForwardableKey(event: KeyboardEvent): boolean {
+  if (event.ctrlKey || event.metaKey || event.altKey) return false
+  const key = event.key
+  if (
+    key === ' ' ||
+    key === 'Enter' ||
+    key === 'ArrowLeft' ||
+    key === 'ArrowRight' ||
+    key === 'ArrowUp' ||
+    key === 'ArrowDown'
+  ) {
+    return true
+  }
+  return key.length === 1
+}
+
+/**
+ * 在宿主 window 上监听按键并转发给 GUI iframe。返回清理函数（移除监听器）。
+ * 焦点在 iframe 里时宿主收不到按键，不会重复；焦点在可编辑元素里时不转发。
+ */
+export function createGuiKeyboardForwarder(
+  options: GuiKeyboardForwardOptions,
+): () => void {
+  const { iframe, targetOrigin, allowlist } = options
+  let counter = 0
+  const onKey = (kind: BridgeKeyKind) => (event: KeyboardEvent) => {
+    // 按住不放的重复 keydown 只发一次（键已处于按下状态）。
+    if (kind === 'keydown' && event.repeat) return
+    if (isEditableTarget(event.target)) return
+    if (!isForwardableKey(event)) return
+    const sent = postToGui(
+      iframe,
+      buildBridgeKeyMessage(kind, event.key, event.code ?? '', `key-${(counter += 1)}`),
+      targetOrigin,
+      allowlist,
+    )
+    // 转发的按键不再触发宿主默认行为：空格/方向键会滚动页面、空格与回车
+    // 会激活获得焦点的按钮——这次按键只应驱动舞台。
+    if (
+      sent &&
+      kind === 'keydown' &&
+      (event.key === ' ' ||
+        event.key === 'Enter' ||
+        event.key === 'ArrowLeft' ||
+        event.key === 'ArrowRight' ||
+        event.key === 'ArrowUp' ||
+        event.key === 'ArrowDown')
+    ) {
+      event.preventDefault()
+    }
+  }
+  const onKeyDown = onKey('keydown')
+  const onKeyUp = onKey('keyup')
+  window.addEventListener('keydown', onKeyDown)
+  window.addEventListener('keyup', onKeyUp)
+  return () => {
+    window.removeEventListener('keydown', onKeyDown)
+    window.removeEventListener('keyup', onKeyUp)
+  }
+}
+
 /**
  * 同源时读取 GUI iframe 的 DOM 文本（用于实时提示，非权威评价）。
  * 跨源时浏览器会抛错，返回 null（调用方改走通道一的文件评价）。
@@ -202,7 +339,8 @@ export const LOAD_PROJECT_MAX_RETRIES = 2
 
 export type BridgeRequestType = 'get-project' | 'load-project'
 export type BridgeResponseType = 'ready' | 'project' | 'loaded' | 'error'
-export type BridgeMessageType = BridgeRequestType | BridgeResponseType
+/** 'key' 是宿主 → GUI 的按键转发（OPS-060），fire-and-forget，不等回复。 */
+export type BridgeMessageType = BridgeRequestType | BridgeResponseType | 'key'
 
 export interface BridgeEnvelope {
   protocol: string
@@ -244,6 +382,8 @@ const BRIDGE_TYPES: readonly string[] = [
   'project',
   'loaded',
   'error',
+  // OPS-060：宿主 → GUI 的按键转发（fire-and-forget，客户端不接收、不等待）。
+  'key',
 ]
 
 /** 严格的桥接信封校验：protocol/version/type/requestId 必须全部合规。 */
