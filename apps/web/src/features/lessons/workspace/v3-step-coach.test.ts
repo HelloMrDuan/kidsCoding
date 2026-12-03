@@ -18,7 +18,7 @@ function expectNoLaterTitle(coach: { question?: string; hints: string[] }, later
   expect(text).not.toMatch(/第 \d+ 关（/)
 }
 
-describe('OPS-058 grid current-step coaching (10 lessons / 50 steps)', () => {
+describe('OPS-058 grid current-step coaching (16 lessons / 80 steps)', () => {
   it('builds a card for every step and never leaks a later step title', () => {
     let steps = 0
     for (const id of GRID_V3_LESSON_IDS) {
@@ -32,7 +32,7 @@ describe('OPS-058 grid current-step coaching (10 lessons / 50 steps)', () => {
         expectNoLaterTitle(coach, lesson.steps.slice(index + 1).map((item) => item.title))
       })
     }
-    expect(steps).toBe(50)
+    expect(steps).toBe(80)
   })
 
   it('maps the six real teaching kinds without inventing a new one', () => {
@@ -96,7 +96,7 @@ describe('OPS-058 grid current-step coaching (10 lessons / 50 steps)', () => {
         expect(coach.hints[2].length).toBeGreaterThan(10)
       })
     }
-    expect(count).toBe(10)
+    expect(count).toBe(16)
   })
 
   it('facing repair asks for the final direction, not only the final position', () => {
@@ -414,7 +414,7 @@ describe('OPS-058 semantic remediation: knowledge-point hints', () => {
 })
 
 describe('OPS-058 semantic remediation: coverage and current-step replacement', () => {
-  it('all 137 steps carry their own domain-aware task', () => {
+  it('all 167 steps carry their own domain-aware task', () => {
     let total = 0
     const expectAdjacentChange = (coaches: Array<{ task?: string; question?: string; hints: string[] }>) => {
       for (let index = 1; index < coaches.length; index += 1) {
@@ -458,7 +458,7 @@ describe('OPS-058 semantic remediation: coverage and current-step replacement', 
         expect(coach.task!.trim().length).toBeGreaterThan(8)
       }
     }
-    expect(total).toBe(137)
+    expect(total).toBe(167)
   })
 
   it('every third tier adds real help beyond tier 2, never a bare “try it yourself”', () => {
