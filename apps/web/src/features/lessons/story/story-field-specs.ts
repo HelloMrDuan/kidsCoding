@@ -34,7 +34,7 @@ const STEPS = options([['20 步', '20'], ['40 步', '40'], ['60 步', '60'], ['8
 const WAITS = options([['0.5 秒', '500'], ['1 秒', '1000'], ['2 秒', '2000']])
 const X_VALUES = options(['-80', '-60', '-40', '-20', '0', '20', '40', '60', '80'].map((n) => [n, n]))
 const Y_VALUES = options(['0', '20', '40', '60', '80'].map((n) => [n, n]))
-const DELTAS = options(['-40', '-20', '20', '40'].map((n) => [n, n]))
+const DELTAS = options(['-40', '-20', '20', '40', '80'].map((n) => [n, n]))
 const CONDITIONS = options([
   ['拿到了钥匙', 'has_key'],
   ['分数至少 3', 'score_3'],

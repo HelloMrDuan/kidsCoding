@@ -29,6 +29,59 @@ function lineLabel(choiceId: string | undefined, step: StoryStep) {
   return step.sayChoices.find((choice) => choice.id === choiceId)?.text ?? '未选台词'
 }
 
+/** Blocks whose LINE dropdown picks a preset line for this level. */
+const LINE_BLOCKS = new Set(['say_line', 'story_subtitle', 'story_narrate', 'story_announce'])
+
+type TuneStep = { key: 'root' | 'body' | 'elseBody' | 'bodyB'; index: number }
+type TunePath = TuneStep[]
+type TuneEntry = { block: ProgramBlock; path: TunePath }
+
+/**
+ * RELEASE-105 G1-U2: the program list must reach inside “同时开始” lanes and
+ * if/else mouths, otherwise a child cannot retune the speed of one racer.
+ */
+function flattenProgram(blocks: ProgramBlock[]): TuneEntry[] {
+  const entries: TuneEntry[] = []
+  const visit = (list: ProgramBlock[], prefix: TunePath, key: TuneStep['key']) => {
+    list.forEach((block, index) => {
+      const path = [...prefix, { key, index }]
+      entries.push({ block, path })
+      if (block.body?.length) visit(block.body, path, 'body')
+      if (block.elseBody?.length) visit(block.elseBody, path, 'elseBody')
+      if (block.bodyB?.length) visit(block.bodyB, path, 'bodyB')
+    })
+  }
+  visit(blocks, [], 'root')
+  return entries
+}
+
+/** The sibling list that holds the block named by `path`. */
+function listAt(blocks: ProgramBlock[], path: TunePath): ProgramBlock[] {
+  let list = blocks
+  for (let i = 0; i < path.length - 1; i += 1) {
+    const block = list[path[i].index]
+    const childKey = path[i + 1].key
+    if (childKey === 'root') break
+    list = (block?.[childKey] as ProgramBlock[] | undefined) ?? []
+  }
+  return list
+}
+
+/** Immutably replace the sibling list named by `path` and return the program. */
+function replaceListAt(blocks: ProgramBlock[], path: TunePath, next: ProgramBlock[]): ProgramBlock[] {
+  const update = (list: ProgramBlock[], depth: number): ProgramBlock[] => {
+    if (depth === path.length - 1) return next
+    const childKey = path[depth + 1].key
+    if (childKey === 'root') return next
+    const childIndex = path[depth].index
+    return list.map((block, index) =>
+      index === childIndex
+        ? { ...block, [childKey]: update((block[childKey] as ProgramBlock[] | undefined) ?? [], depth + 1) }
+        : block)
+  }
+  return update(blocks, 0)
+}
+
 export function StoryLessonEditorSlot({
   lessonId,
   initial,
@@ -62,6 +115,7 @@ export function StoryLessonEditorSlot({
 
   const step = draft && lesson ? lesson.steps[Math.min(draft.stepIndex, lesson.steps.length - 1)] : null
   const blocks: ProgramBlock[] = draft && step ? programForStep(draft, step) : []
+  const tuneEntries = flattenProgram(blocks)
   const judgment = shell?.judgment ?? null
   const passedHere = Boolean(draft && step && draft.passed.includes(step.id))
   const observedHere = Boolean(draft && step && (!step.kind.startsWith('error') || draft.observed.includes(step.id)))
@@ -156,19 +210,30 @@ export function StoryLessonEditorSlot({
     setTuneRevision((value) => value + 1)
   }
 
-  function tuneField(index: number, name: string, value: string) {
-    const next = blocks.map((block, i) =>
-      i === index ? { ...block, fields: { ...(block.fields ?? {}), [name]: value } } : block)
-    persistProgram(next)
+  function tuneField(entry: TuneEntry, name: string, value: string) {
+    const list = listAt(blocks, entry.path)
+    const target = entry.path[entry.path.length - 1].index
+    const next = list.map((block, i) =>
+      i === target ? { ...block, fields: { ...(block.fields ?? {}), [name]: value } } : block)
+    persistProgram(replaceListAt(blocks, entry.path, next))
   }
 
-  function moveBlock(index: number, delta: number) {
-    const target = index + delta
-    if (target < 0 || target >= blocks.length) return
-    const next = [...blocks]
-    const [item] = next.splice(index, 1)
-    next.splice(target, 0, item)
-    persistProgram(next)
+  function tuneLine(entry: TuneEntry, line: string) {
+    const list = listAt(blocks, entry.path)
+    const target = entry.path[entry.path.length - 1].index
+    const next = list.map((block, i) => (i === target ? { ...block, line } : block))
+    persistProgram(replaceListAt(blocks, entry.path, next))
+  }
+
+  function moveBlock(entry: TuneEntry, delta: number) {
+    const list = listAt(blocks, entry.path)
+    const from = entry.path[entry.path.length - 1].index
+    const to = from + delta
+    if (to < 0 || to >= list.length) return
+    const next = [...list]
+    const [item] = next.splice(from, 1)
+    next.splice(to, 0, item)
+    persistProgram(replaceListAt(blocks, entry.path, next))
   }
 
   function complete() {
@@ -288,28 +353,44 @@ export function StoryLessonEditorSlot({
           <p style={{ color: '#5b6b82' }}>画布还是空的，先用上面的积木按钮添加。</p>
         ) : (
           <ol data-testid="story-tuner-list" style={{ paddingLeft: 20 }}>
-            {blocks.map((block, index) => {
-              const specs = STORY_FIELD_SPECS[block.type] ?? []
-              const line = block.line
-                ? step.sayChoices.find((choice) => choice.id === block.line)?.text
+            {tuneEntries.map((entry, index) => {
+              const specs = STORY_FIELD_SPECS[entry.block.type] ?? []
+              const siblings = listAt(blocks, entry.path)
+              const position = entry.path[entry.path.length - 1].index
+              const line = entry.block.line
+                ? step.sayChoices.find((choice) => choice.id === entry.block.line)?.text
                 : undefined
               return (
-                <li key={`${block.type}-${index}`} data-testid={`story-tuner-block-${index}`} style={{ margin: '8px 0' }}>
+                <li key={`${entry.block.type}-${index}`} data-testid={`story-tuner-block-${index}`} style={{ margin: '8px 0' }}>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
-                    <b>{index + 1}. {getKidsBlockLabel(block.type)}</b>
+                    <b>{index + 1}. {getKidsBlockLabel(entry.block.type)}</b>
                     {line ? <span style={{ color: '#31527a' }}>：{line}</span> : null}
-                    <button type="button" data-testid={`story-tuner-up-${index}`} disabled={index === 0}
-                      onClick={() => moveBlock(index, -1)} aria-label={`上移第 ${index + 1} 块`}>↑</button>
-                    <button type="button" data-testid={`story-tuner-down-${index}`} disabled={index === blocks.length - 1}
-                      onClick={() => moveBlock(index, 1)} aria-label={`下移第 ${index + 1} 块`}>↓</button>
+                    <button type="button" data-testid={`story-tuner-up-${index}`} disabled={position === 0}
+                      onClick={() => moveBlock(entry, -1)} aria-label={`上移第 ${index + 1} 块`}>↑</button>
+                    <button type="button" data-testid={`story-tuner-down-${index}`} disabled={position === siblings.length - 1}
+                      onClick={() => moveBlock(entry, 1)} aria-label={`下移第 ${index + 1} 块`}>↓</button>
                   </div>
+                  {LINE_BLOCKS.has(entry.block.type) && step.sayChoices.length > 0 ? (
+                    <label style={{ display: 'inline-flex', gap: 4, alignItems: 'center', margin: '4px 12px 0 0' }}>
+                      台词
+                      <select
+                        data-testid={`story-tuner-${index}-LINE`}
+                        value={entry.block.line ?? step.sayChoices[0].id}
+                        onChange={(event) => tuneLine(entry, event.target.value)}
+                      >
+                        {step.sayChoices.map((choice) => (
+                          <option key={choice.id} value={choice.id}>{choice.text}</option>
+                        ))}
+                      </select>
+                    </label>
+                  ) : null}
                   {specs.map((spec) => (
                     <label key={spec.name} style={{ display: 'inline-flex', gap: 4, alignItems: 'center', margin: '4px 12px 0 0' }}>
                       {spec.label}
                       <select
                         data-testid={`story-tuner-${index}-${spec.name}`}
-                        value={storyFieldValue(block.type, block.fields, spec)}
-                        onChange={(event) => tuneField(index, spec.name, event.target.value)}
+                        value={storyFieldValue(entry.block.type, entry.block.fields, spec)}
+                        onChange={(event) => tuneField(entry, spec.name, event.target.value)}
                       >
                         {spec.options.map((option) => (
                           <option key={option.value} value={option.value}>{option.label}</option>
