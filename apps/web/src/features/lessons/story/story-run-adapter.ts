@@ -23,10 +23,10 @@ import { getStoryLesson } from './story-registry'
 const CLICK_EVENT = 'kc-story-click'
 
 function initialStage(lesson: StoryLesson): Record<string, number | string | boolean> {
-  return stageRecord(lesson, emptyStoryState(lesson), 0, 0)
+  return storyStageState(lesson, emptyStoryState(lesson), 0, 0)
 }
 
-function stageRecord(
+export function storyStageState(
   lesson: StoryLesson,
   state: StoryState,
   frameIndex: number,
@@ -109,7 +109,7 @@ export class StoryLessonRunAdapter implements SlotRunAdapter {
     this.frames = []
     this.index = 0
     this.state = { x: 0, score: 0, running: true, frames: 0 }
-    this.stage = stageRecord(lesson, emptyStoryState(lesson), 0, 0)
+    this.stage = storyStageState(lesson, emptyStoryState(lesson), 0, 0)
     // The editor shows the starter until the child changes it; the adapter
     // must run exactly what the editor shows (never an empty program).
     const blocks = programForStep(draft, step)
@@ -165,7 +165,7 @@ export class StoryLessonRunAdapter implements SlotRunAdapter {
   private applyFrame(index: number) {
     const frame = this.frames[index]
     if (!frame || !this.lesson) return
-    this.stage = stageRecord(this.lesson, frame.state, index, frame.t)
+    this.stage = storyStageState(this.lesson, frame.state, index, frame.t)
     const fox = this.stage.foxX
     this.state = {
       x: typeof fox === 'number' ? fox : 0,

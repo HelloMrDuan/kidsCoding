@@ -1228,6 +1228,34 @@ jobs:
           name: ops-057-project-edit-evidence
           path: apps/web/test-results/
 
+  practice-e2e:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify preinstalled real Chrome (avoid 9-minute apt install)
+        run: |
+          command -v google-chrome
+          google-chrome --version
+      - name: Run post-practice specs (OPS-063 G0 + OPS-064 G1, real Chrome)
+        env:
+          PRACTICE_E2E_BASE: http://127.0.0.1:3100
+        run: npx playwright test tests/e2e/ops-063-post-practice-g0.spec.ts tests/e2e/ops-063-post-practice-g0-expanded.spec.ts tests/e2e/ops-063-post-practice-g0-u4.spec.ts tests/e2e/ops-064-post-practice-g1.spec.ts tests/e2e/ops-064-g1-story-shared.spec.ts --project=desktop --workers=2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: practice-e2e-evidence
+          path: apps/web/test-results/
+
   ops-058-step-coach:
     timeout-minutes: 12
     runs-on: ubuntu-latest

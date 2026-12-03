@@ -29,6 +29,8 @@ export type PracticeDraft = {
   /** Event practice: one program per character (flat blocks stay empty). */
   scripts?: Record<string, ProgramBlock[]>
   goal?: { x: number; y: number }
+  /** Story practice: which child-selected goal version the saved program passed. */
+  goalId?: string
   passed: boolean
   savedAt: string
   /** Creative/project only: the child's own title or one-line explanation. */
@@ -43,10 +45,44 @@ export function practiceDraftKey(owner: string | null | undefined, exerciseId: s
   return `${PRACTICE_DRAFT_PREFIX}:${ownerToken(owner)}:${exerciseId.replace(/[^A-Za-z0-9_-]+/g, '_')}`
 }
 
-function cleanBlocks(value: unknown): ProgramBlock[] | null {
-  if (!Array.isArray(value) || value.length > MAX_BLOCKS) return null
+const MAX_BLOCK_DEPTH = 5
+const MAX_FIELDS = 16
+const FIELD_KEY = /^[A-Za-z0-9_]{1,40}$/
+
+/**
+ * Story blocks (scene / coordinate / rotation / speed / variable...) carry
+ * dropdown choices in `fields`. Older flat drafts have none and keep parsing;
+ * a malformed field map rejects the whole draft instead of silently changing
+ * the saved program.
+ */
+function cleanFields(value: unknown): Record<string, string | number | boolean> | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null
+  const entries = Object.entries(value as Record<string, unknown>)
+  if (entries.length > MAX_FIELDS) return null
+  const out: Record<string, string | number | boolean> = {}
+  for (const [key, raw] of entries) {
+    if (!FIELD_KEY.test(key)) return null
+    if (typeof raw === 'string') {
+      if (raw.length > 80) return null
+      out[key] = raw
+    } else if (typeof raw === 'number') {
+      if (!Number.isFinite(raw)) return null
+      out[key] = raw
+    } else if (typeof raw === 'boolean') {
+      out[key] = raw
+    } else {
+      return null
+    }
+  }
+  return out
+}
+
+function cleanBlocks(value: unknown, depth = 0, count = { total: 0 }): ProgramBlock[] | null {
+  if (!Array.isArray(value) || value.length > MAX_BLOCKS || depth > MAX_BLOCK_DEPTH) return null
   const out: ProgramBlock[] = []
   for (const item of value) {
+    count.total += 1
+    if (count.total > MAX_BLOCKS) return null
     if (!item || typeof item !== 'object') return null
     const block = item as Record<string, unknown>
     if (typeof block.type !== 'string' || block.type.length === 0 || block.type.length > 40) return null
@@ -54,10 +90,17 @@ function cleanBlocks(value: unknown): ProgramBlock[] | null {
     if (block.disconnected === true) next.disconnected = true
     if (typeof block.line === 'string' && block.line.length <= 80) next.line = block.line
     if (typeof block.times === 'number' && Number.isInteger(block.times)) next.times = block.times
-    if (block.body !== undefined) {
-      const body = cleanBlocks(block.body)
-      if (!body) return null
-      next.body = body
+    if (typeof block.condition === 'string' && block.condition.length <= 40) next.condition = block.condition
+    if (block.fields !== undefined) {
+      const fields = cleanFields(block.fields)
+      if (!fields) return null
+      next.fields = fields
+    }
+    for (const branch of ['body', 'then', 'else', 'elseBody', 'bodyB'] as const) {
+      if (block[branch] === undefined) continue
+      const children = cleanBlocks(block[branch], depth + 1, count)
+      if (!children) return null
+      next[branch] = children
     }
     out.push(next)
   }
@@ -96,6 +139,9 @@ export function parsePracticeDraft(raw: string | null): PracticeDraft | null {
     const cleanGoal = goal && Number.isInteger(goal.x) && Number.isInteger(goal.y)
       ? { x: goal.x as number, y: goal.y as number }
       : undefined
+    const cleanGoalId = typeof draft.goalId === 'string' && /^[a-z0-9-]{1,40}$/.test(draft.goalId)
+      ? draft.goalId
+      : undefined
     return {
       version: 1,
       exerciseId: draft.exerciseId,
@@ -106,6 +152,7 @@ export function parsePracticeDraft(raw: string | null): PracticeDraft | null {
       blocks,
       ...(scripts ? { scripts } : {}),
       ...(cleanGoal ? { goal: cleanGoal } : {}),
+      ...(cleanGoalId ? { goalId: cleanGoalId } : {}),
       passed: draft.passed === true,
       savedAt: draft.savedAt,
       ...(typeof draft.workTitle === 'string' ? { workTitle: draft.workTitle.slice(0, 80) } : {}),
