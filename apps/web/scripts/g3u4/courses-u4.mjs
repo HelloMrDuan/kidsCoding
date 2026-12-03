@@ -42,7 +42,7 @@ function l01({ solution = false, step = 99 } = {}) {
         name: '点子灯', costume: 'idea', x: 0, y: 20,
         scripts: [
           { x: 20, y: 20, blocks: [flag(), gotoXY(0, 20), show(), say('按空格，抽出你的游戏点子！')] },
-          { x: 20, y: 130, blocks: [whenKey('space'),
+          { x: 20, y: 220, blocks: [whenKey('space'),
             setVar('点子编号', random(1, bound)),
             setVar('选中点子', itemOfList('点子库', V('点子编号'))),
             say(join('我的点子：', V('选中点子'))),

@@ -257,7 +257,7 @@ export function validateProjectBlocks(project: unknown): void {
 }
 
 /** 从 .sb3 里读 project.json（读不到或解析失败同样给中文错）。 */
-async function readProjectJson(bytes: ArrayBuffer): Promise<unknown> {
+export async function readProjectJson(bytes: ArrayBuffer): Promise<unknown> {
   let zip: JSZip
   try {
     zip = await JSZip.loadAsync(bytes)

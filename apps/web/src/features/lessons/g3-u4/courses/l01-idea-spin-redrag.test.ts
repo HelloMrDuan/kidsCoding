@@ -27,6 +27,7 @@ import { readFile } from 'node:fs/promises'
 import JSZip from 'jszip'
 import { describe, expect, it } from 'vitest'
 import { judge } from './l01-idea-spin'
+import { buildUnit4Project } from '../../../../../scripts/g3u4/courses-u4.mjs'
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyProject = { targets: Array<Record<string, any>> }
@@ -197,6 +198,8 @@ describe('G3-U4-L01 重新拖入随机数积木', () => {
     expect(result.detail).toContain('抽了 38 次，出现 无；编号范围 0~0')
     expect(result.detail).toContain('点子编号每次都是 0')
     expect(result.detail).toContain('重新检查')
+    // 没有游离积木时不写“没有连进去”，避免把删块说成没连上。
+    expect(result.detail).not.toContain('没有连进去')
   })
 
   it('新积木未连入输入、输入为空影子：判失败并给出定位提示', { timeout: 60_000 }, async () => {
@@ -215,6 +218,9 @@ describe('G3-U4-L01 重新拖入随机数积木', () => {
     expect(result.passed, result.detail).toBe(false)
     expect(result.detail).toContain('抽了 38 次，出现 无；编号范围 0~0')
     expect(result.detail).toContain('点子编号每次都是 0')
+    // 游离积木形态：提示须写明积木没有连进去、要拖出来重连。
+    expect(result.detail).toContain('没有连进去')
+    expect(result.detail).toContain('拖出来')
   })
 
   it('随机数积木输入缺失：判失败并给出定位提示', { timeout: 60_000 }, async () => {
@@ -254,5 +260,30 @@ describe('G3-U4-L01 重新拖入随机数积木', () => {
     })
     const result = await judge(bytes, 0)
     expect(result.passed, result.detail).toBe(false)
+  })
+})
+
+describe('G3-U4-L01 初始工程两段脚本纵向不重叠', () => {
+  it('生成器：空格脚本与绿旗脚本纵向间距不小于 150', () => {
+    const spec = buildUnit4Project('G3-U4-L01', {}) as unknown as {
+      sprites: { scripts: { x: number; y: number }[] }[]
+    }
+    const ys = spec.sprites[0].scripts.map((script) => script.y).sort((a, b) => a - b)
+    expect(ys.length).toBe(2)
+    // 四块积木的脚本约占 140px；110 的旧间距（y 20 与 y 130）在打开时即重叠。
+    expect(ys[1] - ys[0]).toBeGreaterThanOrEqual(150)
+  })
+
+  it('已提交的初始 .sb3：两段顶层脚本纵向间距不小于 150', async () => {
+    const zip = await JSZip.loadAsync(await starterBytes())
+    const project = JSON.parse(await zip.file('project.json')!.async('string')) as AnyProject
+    const sprite = spriteOf(project)
+    const blocks = sprite.blocks as Record<string, { topLevel?: boolean; y?: number }>
+    const ys = Object.values(blocks)
+      .filter((block) => block.topLevel)
+      .map((block) => block.y as number)
+      .sort((a, b) => a - b)
+    expect(ys).toEqual([20, 220])
+    expect(ys[1] - ys[0]).toBeGreaterThanOrEqual(150)
   })
 })
