@@ -4516,6 +4516,27 @@
         "localTests": "2026-12-03 本机真实运行：定向 Vitest gui-bridge.test.ts 26/26 通过（新增 6 条按键转发测试）；dance-show + golden-scratch + g2-u4 回归 11 文件 100/100 通过；ESLint 改动文件 0 错误；TypeScript 改动文件 0 错误（全仓 95 个既有错误均在未动文件）；Node 20+ 生产构建成功；真实浏览器 E2E scratch-keyboard-forward.spec.ts 1/1 通过、--repeat-each=2 2/2 通过；阴性对照：同一 spec 在旧 host.js（无 key 处理）下 15 秒超时失败，在 window.dispatchEvent 版本下同样失败，在 document.dispatchEvent 版本下通过。"
       },
       "notes": "2026-12-03 从 main 83fb307（#604 合并后）新建分支 fix/ops-060-scratch-keyboard-forward；使用尚未占用的 OPS-060 编号；不碰 #604/#610/#530/#605/#606/#607/#608/#609 的分支。"
+    },
+    {
+      "id": "OPS-061",
+      "title": "Judge VM 悬空积木引用：读取层前置校验给中文提示",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "RELEASE-105 产品问题 2（2026-12-03 项目负责人下令修复；#610 专查已排除为 U4-L01 事故原因，列为后续跟进）：学生作品里某块积木的输入引用了已被删除的积木（输入槽里留着不存在的块 id，如 V5/V8）时，judge VM 执行到这块积木直接崩溃，报错是英文原文 Cannot read properties of null (reading '_isHat')（scratch-vm 执行缓存里取不到被引用的块），检查抽取 0 次。修复：G3 judge VM（apps/web/src/features/lessons/g3-u4/shared/trace.ts 的 runG3Project）在 vm.loadProject 之前先读 project.json 做纯数据前置校验——每个角色每块积木的输入引用（块 id 与影子 id，含原始数组与已反序列化两种形态）、next、parent 必须指向本角色已有的块 id；有一处悬空就直接抛中文错（请在编辑器里找到断开的积木、重新连接后保存，再点检查），不让 VM 读坏工程、不让英文报错原样抛给学生。校验只读不改，不放宽任何判定标准。G2-U4 浏览器运行器（public/scratch-g2-u4-runner.html）与 Node 测试 harness（vm-harness.ts）的同类加固另行跟进。",
+      "acceptance": [
+        "悬空输入引用（删除被引用的随机数积木、变量积木）的工程：检查器报中文错、不含 Cannot read 或 _isHat，抽取 0 次但属于明确的中文提示而非崩溃",
+        "next / parent 悬空同样被前置校验拦下并给中文错；完好工程无错、能正常抽取",
+        "L01 检查器面向学生的结论含中文提示，不含英文原文；通过条件一字未改",
+        "定向 Vitest（纯函数校验 6 条 + 真实 VM 4 条 + 检查器 1 条，共 11 条）与 G3-U4 回归套件真实通过；ESLint 与 TypeScript 改动文件 0 错误；不删测试、不放宽断言",
+        "不改判定标准、不改其它课程与 VM 本身；PR CI 全绿后由合并执行 agent 合并"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/616",
+        "localTests": "2026-12-03 本机真实运行：修前复现悬空 VALUE/INDEX 引用工程走 runG3Project（L01 同款空格驱动）得 endReason error、Cannot read properties of null (reading '_isHat')、事件仅 5-6 条、抽取 0 次；修后定向 Vitest trace.test.ts 11/11 通过（纯函数 6 条、真实 VM 4 条、L01 检查器 1 条）；G3-U4 回归 2 文件 29/29 通过；ESLint 改动文件 0 错误；TypeScript 改动文件 0 错误。"
+      },
+      "notes": "2026-12-03 从 main 83fb307 新建分支 fix/ops-061-dangling-block-refs；使用尚未占用的 OPS-061 编号；不碰 #604/#610/#530/#605/#606/#607/#608/#609/#615 的分支。"
     }
     ]
 }
