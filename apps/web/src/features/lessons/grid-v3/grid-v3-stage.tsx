@@ -82,6 +82,9 @@ export function GridStageSlot({ sceneActions }: StageSlotProps) {
     facing: level.start.facing,
     hasKey: false,
     doorOpen: !level.door,
+    bridgeOpen: false,
+    pinecones: 0,
+    signal: level.signal ?? (level.crosswalk ? 'red' : 'green'),
   }
   const display: GridStageState = index >= 0 ? frames[index] ?? start : start
   const trail = [
@@ -90,6 +93,7 @@ export function GridStageSlot({ sceneActions }: StageSlotProps) {
   ]
   const stamps = frames.slice(0, index + 1).flatMap((item) => (item.stamp ? [item.stamp] : []))
   const watered = frames.slice(0, index + 1).flatMap((item) => (item.water ? [item.water] : []))
+  const collected = frames.slice(0, index + 1).flatMap((item) => (item.pinecone ? [item.pinecone] : []))
   const done = !!run && index >= frames.length - 1
   const playing = !!run && !done && observation.playing
   // 外壳“停止”后适配器进入 idle 且保留本次 run（stop 不清快照）；
@@ -364,6 +368,7 @@ export function GridStageSlot({ sceneActions }: StageSlotProps) {
           trail={run ? trail : []}
           stamps={run ? stamps : []}
           watered={run ? watered : []}
+          collected={run ? collected : []}
           label={stageLabel}
         />
       </div>

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T09:46:34.569Z",
+  "generatedAt": "2026-12-02T01:58:12.438Z",
   "entries": [
     {
       "audioKey": "G0-U1-L01/completion",
@@ -4663,6 +4663,1420 @@
       "category": "task",
       "text": "先按原样运行，听一听或数一数鼓点，看看动作和节奏哪里对不上；先不要改积木。",
       "file": "/audio/coach/v1/d06ae359813c4a48bd6aa874.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "遇到河流怎么办：5 关全部真的跑通了！",
+      "file": "/audio/coach/v1/0720c7575569f4d4cb903dd8.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/diagnosis/bridge_closed",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "木桥还立着，前面就是小河。先走到开关那一格，拉下木桥开关，再往前走。",
+      "file": "/audio/coach/v1/0af9d94208faa285d4e247ae.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/diagnosis/fell_in_water",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "桥还没放下就往前走，掉进小河了。先拉开关，再检查桥是否放下。",
+      "file": "/audio/coach/v1/9110f1bf8c8164351fb2f9fc.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/diagnosis/no_lever_here",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "这里没有木桥开关。开关在河边的第一格，先走到那里再拉。",
+      "file": "/audio/coach/v1/371a0ef1c72a30ae58e766c2.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/diagnosis/not_at_goal",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "桥放下了，但小狐狸还没走到对岸的树屋。数一数还差几格。",
+      "file": "/audio/coach/v1/4b0b606bb554b60ac239346b.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/diagnosis/out_of_bounds",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "走过头了，树屋就在桥后的那一格。数一数桥后还要走几格。",
+      "file": "/audio/coach/v1/f8f5e765c8618cd14aeddfac.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/fix-empty-branch/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "小狐狸停在开关旁边：条件是真的，但“就”里面没有动作。",
+      "file": "/audio/coach/v1/c8b07c64dca36222c5d59a2c.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/fix-empty-branch/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "“如果”只执行条件为真的那一支；空的支什么也不做。",
+      "file": "/audio/coach/v1/9baf62bb4726cbe54b209371.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/fix-empty-branch/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把向前走三格放进“木桥已经放下”的“就”里，把“否则”里的动作移出去。",
+      "file": "/audio/coach/v1/8e3644281c77e209e8b6b2eb.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/fix-empty-branch/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：按原样运行后，小狐狸会走到哪里、最后停在哪里、脸朝哪边？",
+      "file": "/audio/coach/v1/cd204ea7443af65d8c0dde2a.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/fix-empty-branch/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先按积木区里的程序原样运行一次，看看小狐狸会往哪里走、最后停在哪里、脸朝哪边；先不要改积木。",
+      "file": "/audio/coach/v1/711d4e04543ca7224b8508ce.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/if-bridge-open/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "“如果”里面的条件要去舞台上找答案：看看桥是立着还是放下的。",
+      "file": "/audio/coach/v1/2ffe887e9cf46babddb1c536.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/if-bridge-open/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先拉开关，条件“木桥已经放下”才会变成真的。",
+      "file": "/audio/coach/v1/38e335a0c811b0ad50892472.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/if-bridge-open/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先自己拼一次并运行，看看小狐狸最后停在哪里；还不对，再对照目标数一数差几步。",
+      "file": "/audio/coach/v1/53780c34453af7c6dbe9128c.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/if-bridge-open/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：拉下开关后，“木桥已经放下”这个条件是真的还是假的？",
+      "file": "/audio/coach/v1/6e139e87f0d1c8dd7508c076.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/if-bridge-open/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "这次用“如果”积木：如果木桥已经放下，就走过河；否则先停一停。先把开关拉下，再让判断决定能不能走。",
+      "file": "/audio/coach/v1/45c5e251ddc83cafcb2cf809.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/my-bridge-path/creative-prompt",
+      "speaker": "xiaoyi",
+      "category": "creative",
+      "text": "把树屋搬到桥后的哪一格？",
+      "file": "/audio/coach/v1/277cbc4e61fedc79b74d3f30.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/my-bridge-path/creative-question",
+      "speaker": "xiaoyi",
+      "category": "creative",
+      "text": "先猜一猜：树屋搬远一格，“就”里面要多放几块“向前走一格”？",
+      "file": "/audio/coach/v1/f32595368aa75e82e188b008.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/my-bridge-path/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先看树屋在哪一格，再看木桥有没有放下。",
+      "file": "/audio/coach/v1/d96d9fb071c84dcb65f612af.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/my-bridge-path/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "开关只需要拉一次；桥放下后，条件就一直是真的。",
+      "file": "/audio/coach/v1/08e88de40edfb812b716de10.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/my-bridge-path/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先选好你要走到的目标位置或路线，再拼一条自己的方案；只要真实运行达到目标就算通过，不要求和示例一样。",
+      "file": "/audio/coach/v1/66d6a21e90b209c50613dfb2.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/my-bridge-path/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "树屋可以搬到桥后的不同格子。先选一个位置，再让程序先拉桥、再按条件过桥；树屋越远，条件为真时要走的格数越多。",
+      "file": "/audio/coach/v1/492cbc301a32d50bb9de8d43.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/no-bridge/error-lab",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "预想：如果木桥放下了，小狐狸能走过河到树屋。 实际：木桥还立着，小狐狸走到河边就停住了：桥没放下，不能过河。 现在把它修好吧。",
+      "file": "/audio/coach/v1/0b3d728bcfbaa890f61491e2.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/no-bridge/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "小狐狸停在河边，木桥还是立着的。",
+      "file": "/audio/coach/v1/367d2f72d3f38a57ecbee05b.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/no-bridge/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "对照目标，看看小狐狸是方向不对、走多了还是走少了；先只查你发现的这一处。",
+      "file": "/audio/coach/v1/6e60689617ec1203de485733.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/no-bridge/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先接“向前走一格”到开关，再接“拉下木桥开关”，最后往前走三格。",
+      "file": "/audio/coach/v1/1120feb68bf115d5c485a497.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/no-bridge/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：按原样运行后，小狐狸会走到哪里、最后停在哪里、脸朝哪边？",
+      "file": "/audio/coach/v1/cd204ea7443af65d8c0dde2a.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/no-bridge/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先按积木区里的程序原样运行一次，看看小狐狸会往哪里走、最后停在哪里、脸朝哪边；先不要改积木。",
+      "file": "/audio/coach/v1/711d4e04543ca7224b8508ce.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "欢迎来到《遇到河流怎么办》。森林里的小河挡住了去路，河上有一座可以拉起的木桥。小狐狸要先找到桥边的开关，把桥放下，才能安全走到对岸的树屋。",
+      "file": "/audio/coach/v1/57fd4c91f0fe20e3e659eeeb.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/pull-and-cross/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "走到第一格以后，先别急着过河。",
+      "file": "/audio/coach/v1/35e61d6350e747a558309742.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/pull-and-cross/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "“拉下木桥开关”只有在开关那一格才有用。",
+      "file": "/audio/coach/v1/24d12d8ed5130e4148021ac1.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/pull-and-cross/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "接：向前走一格 ，然后 拉下木桥开关 ，然后 向前走一格 ，然后 向前走一格。",
+      "file": "/audio/coach/v1/316f5529530ece98df92774c.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/pull-and-cross/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：拉下开关以后，河面会变成什么样？",
+      "file": "/audio/coach/v1/4944ff8128b7e67340d91b77.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/pull-and-cross/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "开关就在第一格。先走到开关，拉下它；听见“咔哒”一声，木桥就放下了。",
+      "file": "/audio/coach/v1/2a0f7c41bc86b2510c5a0203.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/collect-three/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "看看舞台：小狐狸还差几颗松果？",
+      "file": "/audio/coach/v1/04ff0691e08adde8dc6415a7.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/collect-three/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "三颗松果分别在走 1、3、5 格以后的那一格。",
+      "file": "/audio/coach/v1/871d390e7adbe685ed6f10fe.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/collect-three/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先自己拼一次并运行，看看小狐狸最后停在哪里；还不对，再对照目标数一数差几步。",
+      "file": "/audio/coach/v1/53780c34453af7c6dbe9128c.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/collect-three/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：走完整条小路，一共要停下来捡几次？",
+      "file": "/audio/coach/v1/bd864ed19626241b15b8469d.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/collect-three/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "小路上有三颗松果。看着舞台数一数：每一颗松果在哪一格？",
+      "file": "/audio/coach/v1/f50a0400690c48a847485d86.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "收集三颗松果：5 关全部真的跑通了！",
+      "file": "/audio/coach/v1/72c9c65b43050ab435b97775.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/diagnosis/no_pinecone_here",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "脚下没有松果。先走到松果那一格，再捡起来。",
+      "file": "/audio/coach/v1/7d0cf06b8778373ee69571f0.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/diagnosis/not_at_goal",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "松果捡够了，但还没回到树洞。数一数还差几格。",
+      "file": "/audio/coach/v1/1052d2ef2f1c8a2785115f0d.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/diagnosis/out_of_bounds",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "走过头了，树洞就在小路尽头。数一数松果之间的格数。",
+      "file": "/audio/coach/v1/7dc4cd7c167b804f647dd935.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/diagnosis/pinecone_twice",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "这颗松果已经捡过了，再捡一次不会变多。捡完就继续往前走。",
+      "file": "/audio/coach/v1/c07ae9c6d195880ffc80b316.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/diagnosis/pinecones_missed",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "松果还没捡够。数一数路上有几颗松果，每一颗都要停下来捡一次。",
+      "file": "/audio/coach/v1/3e0d4e9e2d8e06f9b80769e6.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/my-pinecone-trail/creative-prompt",
+      "speaker": "xiaoyi",
+      "category": "creative",
+      "text": "把树洞搬到哪一格？",
+      "file": "/audio/coach/v1/f520832722a875c1f8600a6e.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/my-pinecone-trail/creative-question",
+      "speaker": "xiaoyi",
+      "category": "creative",
+      "text": "先猜一猜：树洞搬远一格，最后要多走几格？",
+      "file": "/audio/coach/v1/ffe009eb0aca3a3ca2109576.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/my-pinecone-trail/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先看树洞在第几格，再看三颗松果有没有都捡到。",
+      "file": "/audio/coach/v1/eb5a088030054bc486268702.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/my-pinecone-trail/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "三颗松果的位置不变，变的只是最后还要走几格。",
+      "file": "/audio/coach/v1/70d807d77939edaa68b59244.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/my-pinecone-trail/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先选好你要走到的目标位置或路线，再拼一条自己的方案；只要真实运行达到目标就算通过，不要求和示例一样。",
+      "file": "/audio/coach/v1/66d6a21e90b209c50613dfb2.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/my-pinecone-trail/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "树洞可以搬到更远的地方。选一个位置，再沿着三颗松果把路走完；多出来的格数要补上“向前走一格”。",
+      "file": "/audio/coach/v1/9799b8553f39e506f14dff91.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/one-pinecone/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "松果在第 2 格，小狐狸要先走到那一格。",
+      "file": "/audio/coach/v1/7fdaa70111616b6146009e31.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/one-pinecone/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "“捡起松果”只对脚下的松果有效。",
+      "file": "/audio/coach/v1/7c2328f177ad37cf1242015a.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/one-pinecone/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "接：向前走一格 ，然后 捡起松果 ，然后 向前走一格。",
+      "file": "/audio/coach/v1/d7413a558e9e3fdb8b05ceb4.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/one-pinecone/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：站在松果旁边、不走到它那一格，能捡起来吗？",
+      "file": "/audio/coach/v1/bd25ba99f85c795e137583a2.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/one-pinecone/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "路上只有一颗松果。走到松果那一格，停下来，用“捡起松果”；再走到树洞。",
+      "file": "/audio/coach/v1/9fecc784a70460a5ade65dc4.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/only-one-cone/error-lab",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "预想：如果三颗松果都捡到，小狐狸能带着三颗松果回到树洞。 实际：只捡到一颗松果：另外两颗松果经过时没有停下来捡。 现在把它修好吧。",
+      "file": "/audio/coach/v1/618d932e0421a78c36e749ec.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/only-one-cone/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "舞台只显示捡到一颗松果，路上还有两颗。",
+      "file": "/audio/coach/v1/854d8c31a4684c6f73fc9eae.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/only-one-cone/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "对照目标，看看小狐狸是方向不对、走多了还是走少了；先只查你发现的这一处。",
+      "file": "/audio/coach/v1/6e60689617ec1203de485733.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/only-one-cone/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在第二颗、第三颗松果的格子上各补一块“捡起松果”。",
+      "file": "/audio/coach/v1/fcff7c18a46c3bc09d60989d.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/only-one-cone/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：按原样运行后，小狐狸会走到哪里、最后停在哪里、脸朝哪边？",
+      "file": "/audio/coach/v1/cd204ea7443af65d8c0dde2a.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/only-one-cone/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先按积木区里的程序原样运行一次，看看小狐狸会往哪里走、最后停在哪里、脸朝哪边；先不要改积木。",
+      "file": "/audio/coach/v1/711d4e04543ca7224b8508ce.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "欢迎来到《收集三颗松果》。小松鼠把三颗松果藏在林间小路上。小狐狸要一边走一边捡，捡够三颗才能回到树洞。每颗松果只能捡一次，重复捡不会变多。",
+      "file": "/audio/coach/v1/ff7b9867464de066a6d92aeb.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/pick-with-condition/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "起点脚下没有松果，所以第一块“捡起松果”失败了。",
+      "file": "/audio/coach/v1/2207ef80fa6192adc239e625.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/pick-with-condition/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "“如果脚下有松果，就捡起来”，可以把捡的动作放到正确的位置。",
+      "file": "/audio/coach/v1/77d42e8b8ff4fd756075d6a9.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/pick-with-condition/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先向前走一格，再“如果脚下有松果，就捡起松果”，然后继续走。",
+      "file": "/audio/coach/v1/23f8b9aa851cf3f9db51dcea.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/pick-with-condition/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：按原样运行后，小狐狸会走到哪里、最后停在哪里、脸朝哪边？",
+      "file": "/audio/coach/v1/cd204ea7443af65d8c0dde2a.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/pick-with-condition/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先按积木区里的程序原样运行一次，看看小狐狸会往哪里走、最后停在哪里、脸朝哪边；先不要改积木。",
+      "file": "/audio/coach/v1/711d4e04543ca7224b8508ce.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "红绿灯过马路：5 关全部真的跑通了！",
+      "file": "/audio/coach/v1/f542648dc79fa30a2581e279.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/diagnosis/no_signal_here",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "这里没有信号灯按钮。走到按钮那一格再按。",
+      "file": "/audio/coach/v1/dc8a8b2177c4979dd9737e1b.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/diagnosis/not_at_goal",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "过了马路，但还没走到目标格。数一数还差几格。",
+      "file": "/audio/coach/v1/2d5761aeb6623ab453f83ddb.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/diagnosis/out_of_bounds",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "走过头了，目标就在马路对面。数一数过马路后还要走几格。",
+      "file": "/audio/coach/v1/0e3f5a13022f909cc8946459.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/diagnosis/red_light",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "红灯亮着，不能过马路。先按一下信号灯按钮，等它变绿再走。",
+      "file": "/audio/coach/v1/ee452bc6ada7bde5d12a847c.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/double-press/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "按一次变绿，再按一次又变回红色。",
+      "file": "/audio/coach/v1/3d940c90e32a25391374844b.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/double-press/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "按钮是“切换”状态：每按一次，红绿互换。",
+      "file": "/audio/coach/v1/5f0fa5c119bb71ce56dcae57.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/double-press/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "只按一次；把多出来的那块“按一下信号灯”删掉。",
+      "file": "/audio/coach/v1/5c7fffd5b6125d93c408e425.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/double-press/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：按原样运行后，小狐狸会走到哪里、最后停在哪里、脸朝哪边？",
+      "file": "/audio/coach/v1/cd204ea7443af65d8c0dde2a.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/double-press/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先按积木区里的程序原样运行一次，看看小狐狸会往哪里走、最后停在哪里、脸朝哪边；先不要改积木。",
+      "file": "/audio/coach/v1/711d4e04543ca7224b8508ce.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/if-green/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "“如果”的条件来自舞台上的信号灯，不是猜出来的。",
+      "file": "/audio/coach/v1/5b28603fc713390026ee7e7a.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/if-green/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "按按钮以后，灯变绿，条件才为真。",
+      "file": "/audio/coach/v1/ecd410de6bf41ee0a3cbc832.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/if-green/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先自己拼一次并运行，看看小狐狸最后停在哪里；还不对，再对照目标数一数差几步。",
+      "file": "/audio/coach/v1/53780c34453af7c6dbe9128c.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/if-green/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：按按钮之前，“信号灯是绿色的”这个条件是真的还是假的？",
+      "file": "/audio/coach/v1/11f27bc86ea69b0f4fab30eb.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/if-green/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "用“如果信号灯是绿色的”来决定过不过马路。先按按钮，再让条件检查灯的颜色。",
+      "file": "/audio/coach/v1/ba63caaf144567e882d524c7.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/my-safe-crossing/creative-prompt",
+      "speaker": "xiaoyi",
+      "category": "creative",
+      "text": "把目标搬到马路对面的哪一格？",
+      "file": "/audio/coach/v1/8f05ae01fed8d6207175a12a.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/my-safe-crossing/creative-question",
+      "speaker": "xiaoyi",
+      "category": "creative",
+      "text": "先猜一猜：目标搬远一格，绿灯后要多走几格？",
+      "file": "/audio/coach/v1/ac373d95ccf68f3fc0f13cad.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/my-safe-crossing/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先看目标在哪一格，再确认灯是不是绿色。",
+      "file": "/audio/coach/v1/49ae8d260970558894a1410a.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/my-safe-crossing/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "按钮只按一次；红灯时不要走上斑马线。",
+      "file": "/audio/coach/v1/47cb1757ece92de053c6847d.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/my-safe-crossing/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先选好你要走到的目标位置或路线，再拼一条自己的方案；只要真实运行达到目标就算通过，不要求和示例一样。",
+      "file": "/audio/coach/v1/66d6a21e90b209c50613dfb2.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/my-safe-crossing/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "目标可以搬到马路对面的不同位置。先选一个目标，再按按钮、等绿灯、走过斑马线；目标越远，绿灯后要多走几格。",
+      "file": "/audio/coach/v1/cc741075588f7a5bd5c064d7.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "欢迎来到《红绿灯过马路》。森林路口新装了一盏信号灯。小狐狸要按一下按钮，等灯变绿，才能走过斑马线。红灯时硬闯，会被路口的交警拦住。",
+      "file": "/audio/coach/v1/06a66739057f0b4853aa46cf.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/press-and-cross/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "信号灯现在是红色的，斑马线不能走。",
+      "file": "/audio/coach/v1/11a875badf856a72a5da413e.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/press-and-cross/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "“按一下信号灯”会改变灯的颜色，按钮在第二格。",
+      "file": "/audio/coach/v1/725ec94c5a6e9af8493e1dba.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/press-and-cross/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "接：向前走一格 ，然后 按一下信号灯 ，然后 向前走一格 ，然后 向前走一格。",
+      "file": "/audio/coach/v1/3b6a4c9e93fed3802e497583.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/press-and-cross/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：按一下按钮，信号灯会从红变成什么颜色？",
+      "file": "/audio/coach/v1/c87164701b6592218ef51add.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/press-and-cross/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "按钮在斑马线前面。走到按钮，按一下，看看灯变成什么颜色；变绿以后再走过斑马线。",
+      "file": "/audio/coach/v1/9782607566c9eba7b2a7a338.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/red-light-error/error-lab",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "预想：如果先按按钮把灯变绿，小狐狸能安全走过斑马线。 实际：红灯还亮着，小狐狸刚踏上斑马线就被拦住了：红灯不能过马路。 现在把它修好吧。",
+      "file": "/audio/coach/v1/36b61dd0057ee63319b3d24e.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/red-light-error/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "小狐狸在斑马线前停住了，信号灯还是红色的。",
+      "file": "/audio/coach/v1/ae1d2a8dc1e10eec6fbc0a67.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/red-light-error/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "对照目标，看看小狐狸是方向不对、走多了还是走少了；先只查你发现的这一处。",
+      "file": "/audio/coach/v1/6e60689617ec1203de485733.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/red-light-error/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "接：向前走一格 ，然后 按一下信号灯 ，然后 向前走三格。",
+      "file": "/audio/coach/v1/1ba1acdf2f7733f43f3d8bde.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/red-light-error/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：按原样运行后，小狐狸会走到哪里、最后停在哪里、脸朝哪边？",
+      "file": "/audio/coach/v1/cd204ea7443af65d8c0dde2a.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/red-light-error/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先按积木区里的程序原样运行一次，看看小狐狸会往哪里走、最后停在哪里、脸朝哪边；先不要改积木。",
+      "file": "/audio/coach/v1/711d4e04543ca7224b8508ce.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/choose-walk-or-jump/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "起点前面是水，所以“前面没有石头和水”是假的。",
+      "file": "/audio/coach/v1/4ef9809d9163ab47926c1e4c.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/choose-walk-or-jump/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "条件为假时执行“否则”里的动作。",
+      "file": "/audio/coach/v1/80b782a4fa45d0ee9cfd6fa9.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/choose-walk-or-jump/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "接：如果前面干净就向前走；否则向前跳一下。最后再向前走一格。",
+      "file": "/audio/coach/v1/c59312635a7ee3a7e3147e00.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/choose-walk-or-jump/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：起点前面有水，条件会走“就”还是“否则”？",
+      "file": "/audio/coach/v1/fb2ba1179f1c0506f1019ab6.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/choose-walk-or-jump/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "前面是水坑。用“如果前面没有石头和水”判断：条件为假就走“否则”，用“向前跳一下”跳过水坑。",
+      "file": "/audio/coach/v1/7d93cb412e88bb7ba00e8682.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "迷宫找错路线：5 关全部真的跑通了！",
+      "file": "/audio/coach/v1/75c640d26367f8fa77f7d7c0.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/diagnosis/fell_in_water",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "前面是水坑，直接走会掉下去。先用“如果”检查，再决定走还是跳。",
+      "file": "/audio/coach/v1/7b466ab58178e7fc4dd75f53.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/diagnosis/hit_rock",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "前面有石头，走不过去。条件为假时应该换一条路或跳过障碍。",
+      "file": "/audio/coach/v1/2fcb0ba3ed1f1b4d6f02da34.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/diagnosis/not_at_goal",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "没走到目标格。看看条件为真或为假时，分支里是不是少了一块动作。",
+      "file": "/audio/coach/v1/09c036532b0532ca8dc62913.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/diagnosis/out_of_bounds",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "跳过头了，目标就在前面。数一数水坑有几格、还要走几格。",
+      "file": "/audio/coach/v1/cba82adaedb4ef1d0c270055.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/my-gap-route/creative-prompt",
+      "speaker": "xiaoyi",
+      "category": "creative",
+      "text": "把目标放到哪里？",
+      "file": "/audio/coach/v1/6f336cedb4cb9fe2b759882d.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/my-gap-route/creative-question",
+      "speaker": "xiaoyi",
+      "category": "creative",
+      "text": "先猜一猜：目标越远，要判断几次？",
+      "file": "/audio/coach/v1/5bca053ff0fc632735d3697a.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/my-gap-route/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先数一数中间有几个水坑，再数目标后面还要走几格。",
+      "file": "/audio/coach/v1/86fbb7a4b1d66457be188b91.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/my-gap-route/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "每遇到一格都先判断：前面干就走，前面是水就跳。",
+      "file": "/audio/coach/v1/9ea30802fea4a015232bd181.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/my-gap-route/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先选好你要走到的目标位置或路线，再拼一条自己的方案；只要真实运行达到目标就算通过，不要求和示例一样。",
+      "file": "/audio/coach/v1/66d6a21e90b209c50613dfb2.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/my-gap-route/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "选一个目标格，水坑会跟着位置变化。先用“如果”检查每一格，再决定走还是跳，把路线安全走完。",
+      "file": "/audio/coach/v1/d8bf518e419b93c6d592e871.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "欢迎来到《迷宫找错路线》。雨后的林间小路多了一个水坑。小狐狸要先用“如果”看看前面干不干净：干净就走，不干净就跳过去。",
+      "file": "/audio/coach/v1/39f4743ea8fe097f0f8e0a0a.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/two-puddles/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "起点前面是水，第一下要跳；跳到第 3 格后，前面又是水。",
+      "file": "/audio/coach/v1/8131cf773442e33bbd436338.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/two-puddles/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "每一格的条件都要重新判断，不能只判断一次。",
+      "file": "/audio/coach/v1/d77eb34c11c73c3e3f38fd4f.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/two-puddles/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先自己拼一次并运行，看看小狐狸最后停在哪里；还不对，再对照目标数一数差几步。",
+      "file": "/audio/coach/v1/53780c34453af7c6dbe9128c.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/two-puddles/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：跳过一次以后，前面还有没有水坑？",
+      "file": "/audio/coach/v1/cd1bfc6eca885ef7c00a05f7.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/two-puddles/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "这条路上有两个分开的水坑。每一格都先检查，再决定走还是跳。",
+      "file": "/audio/coach/v1/9ac204ab6a4d6c3e0a74ad8a.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/walk-into-water/error-lab",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "预想：如果先判断前面是水，就跳过去，小狐狸能到目标格。 实际：小狐狸直接走进水坑，掉下去了：它没有先检查前面。 现在把它修好吧。",
+      "file": "/audio/coach/v1/e267cfa16a5b3b2f4ee33358.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/walk-into-water/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "小狐狸在第一格就掉进了水坑。",
+      "file": "/audio/coach/v1/05fa61c0ed708bc52c85d9c8.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/walk-into-water/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "对照目标，看看小狐狸是方向不对、走多了还是走少了；先只查你发现的这一处。",
+      "file": "/audio/coach/v1/6e60689617ec1203de485733.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/walk-into-water/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "接：如果前面干净就走，否则向前跳一下；跳过水坑后再向前走一格。",
+      "file": "/audio/coach/v1/4c1e1471a62a3855df8bf334.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/walk-into-water/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：按原样运行后，小狐狸会走到哪里、最后停在哪里、脸朝哪边？",
+      "file": "/audio/coach/v1/cd204ea7443af65d8c0dde2a.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/walk-into-water/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先按积木区里的程序原样运行一次，看看小狐狸会往哪里走、最后停在哪里、脸朝哪边；先不要改积木。",
+      "file": "/audio/coach/v1/711d4e04543ca7224b8508ce.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/wrong-condition/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "这里没有木桥，所以条件一直是假，程序每次都走“否则”跳。",
+      "file": "/audio/coach/v1/0c9985890764e4cf4dd47309.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/wrong-condition/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "要判断的是前面的格子干不干净，不是桥放没放下。",
+      "file": "/audio/coach/v1/47160d95d2d972883a132b6e.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/wrong-condition/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把条件改成“前面没有石头和水”，保留走和跳两个分支。",
+      "file": "/audio/coach/v1/67714ae2ffef0588f013e995.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/wrong-condition/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：按原样运行后，小狐狸会走到哪里、最后停在哪里、脸朝哪边？",
+      "file": "/audio/coach/v1/cd204ea7443af65d8c0dde2a.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/wrong-condition/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先按积木区里的程序原样运行一次，看看小狐狸会往哪里走、最后停在哪里、脸朝哪边；先不要改积木。",
+      "file": "/audio/coach/v1/711d4e04543ca7224b8508ce.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/branch-in-wrong-place/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "起点没有钥匙，程序走“否则”，于是直接在远处开门。",
+      "file": "/audio/coach/v1/668547bc94a3fece009e0c36.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/branch-in-wrong-place/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先捡钥匙，再走到门旁边，条件为真时才开门。",
+      "file": "/audio/coach/v1/5a36dd0e8ad453854a47f780.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/branch-in-wrong-place/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把“打开树洞门”和向前走的动作放进“手里有钥匙”的“就”里。",
+      "file": "/audio/coach/v1/1e2fdff22e1d5b1a9d61499c.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/branch-in-wrong-place/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：按原样运行后，小狐狸会走到哪里、最后停在哪里、脸朝哪边？",
+      "file": "/audio/coach/v1/cd204ea7443af65d8c0dde2a.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/branch-in-wrong-place/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先按积木区里的程序原样运行一次，看看小狐狸会往哪里走、最后停在哪里、脸朝哪边；先不要改积木。",
+      "file": "/audio/coach/v1/711d4e04543ca7224b8508ce.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "救援落单小鸟：5 关全部真的跑通了！",
+      "file": "/audio/coach/v1/49d91336a17b8c2376622ce3.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/diagnosis/door_locked",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "门还关着，撞门过不去。先拿钥匙、再开门，最后才往前走。",
+      "file": "/audio/coach/v1/2eef15fb4b56e4467759094a.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/diagnosis/need_key",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "门锁着，小狐狸手里还没有钥匙。先去捡钥匙，再回来开门。",
+      "file": "/audio/coach/v1/1fabb4acb1eedabef123151f.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/diagnosis/no_key_here",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "这里没有钥匙。先走到金钥匙那一格。",
+      "file": "/audio/coach/v1/ad54a1c63a14d3ca7351d1b3.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/diagnosis/not_at_door",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "离树洞门太远了。走到门旁边的格子再开门。",
+      "file": "/audio/coach/v1/82bf459bd0267886403bc384.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/diagnosis/not_at_goal",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "门开了，但还没走到小鸟那里。数一数还差几格。",
+      "file": "/audio/coach/v1/1f74f6006fd49690de2a56e5.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/door-without-key/error-lab",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "预想：如果先捡钥匙、再开门，小狐狸能穿过门救出小鸟。 实际：小狐狸撞在门上：手里没有钥匙，门打不开。 现在把它修好吧。",
+      "file": "/audio/coach/v1/de26f7ba47050572b7177f3b.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/door-without-key/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "小狐狸在门前停住了，钥匙还在第一格。",
+      "file": "/audio/coach/v1/1d67b7ba2aec602004487e8a.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/door-without-key/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "对照目标，看看小狐狸是方向不对、走多了还是走少了；先只查你发现的这一处。",
+      "file": "/audio/coach/v1/6e60689617ec1203de485733.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/door-without-key/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "接：向前走一格捡钥匙 ，然后 向前走一格 ，然后 打开树洞门 ，然后 向前走两格。",
+      "file": "/audio/coach/v1/165cba19732a4ee3770cd9a0.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/door-without-key/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：按原样运行后，小狐狸会走到哪里、最后停在哪里、脸朝哪边？",
+      "file": "/audio/coach/v1/cd204ea7443af65d8c0dde2a.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/door-without-key/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先按积木区里的程序原样运行一次，看看小狐狸会往哪里走、最后停在哪里、脸朝哪边；先不要改积木。",
+      "file": "/audio/coach/v1/711d4e04543ca7224b8508ce.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/if-has-key/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "捡钥匙之前条件为假，捡到以后才为真。",
+      "file": "/audio/coach/v1/3e96269034c2416740bcb797.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/if-has-key/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "站在门旁边时，条件为真才能执行“打开树洞门”。",
+      "file": "/audio/coach/v1/656113a080a1d460b127ec36.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/if-has-key/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先自己拼一次并运行，看看小狐狸最后停在哪里；还不对，再对照目标数一数差几步。",
+      "file": "/audio/coach/v1/53780c34453af7c6dbe9128c.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/if-has-key/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：捡到钥匙前后，“手里有钥匙”的条件有什么变化？",
+      "file": "/audio/coach/v1/70ccc5f5790fc61780f8e075.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/if-has-key/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "用“如果手里有钥匙”来决定开门。先走到钥匙、捡起来，再走到门旁边，让条件判断能不能开。",
+      "file": "/audio/coach/v1/6c2429319efdf7ebb4d12cd3.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/key-then-door/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "钥匙在第一格，门在第四格。",
+      "file": "/audio/coach/v1/a66d582cef22d6e72ee89989.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/key-then-door/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "开门要站在门旁边的格子。",
+      "file": "/audio/coach/v1/61ba8d793c3efed7fc880e9c.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/key-then-door/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "接：向前走一格 ，然后 捡起钥匙 ，然后 向前走一格 ，然后 打开树洞门 ，然后 向前走两格。",
+      "file": "/audio/coach/v1/519ca9b9891e4642cd6f0d38.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/key-then-door/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：捡到钥匙以后，小狐狸身上会多出什么？",
+      "file": "/audio/coach/v1/2238bd8dccc054a4b9144deb.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/key-then-door/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "金钥匙在第一格，树洞门在后面。先走到钥匙格捡起它，再走到门旁边开门，最后走进树洞。",
+      "file": "/audio/coach/v1/e1a225b032fa0f427f3683c1.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/my-rescue-plan/creative-prompt",
+      "speaker": "xiaoyi",
+      "category": "creative",
+      "text": "把小鸟的树洞搬到哪里？",
+      "file": "/audio/coach/v1/800557ca251bf6a1368e23a8.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/my-rescue-plan/creative-question",
+      "speaker": "xiaoyi",
+      "category": "creative",
+      "text": "先猜一猜：树洞搬远一格，最后要多走几格？",
+      "file": "/audio/coach/v1/ffe009eb0aca3a3ca2109576.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/my-rescue-plan/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "钥匙和门的位置不变，变的只是门后要走的格数。",
+      "file": "/audio/coach/v1/071238f9aceca450ecc0d78f.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/my-rescue-plan/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先捡钥匙，再走到门旁边，确认手里有钥匙再开门。",
+      "file": "/audio/coach/v1/b48250e959ff9fd4dd9c2352.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/my-rescue-plan/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先选好你要走到的目标位置或路线，再拼一条自己的方案；只要真实运行达到目标就算通过，不要求和示例一样。",
+      "file": "/audio/coach/v1/66d6a21e90b209c50613dfb2.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/my-rescue-plan/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "小鸟的树洞可以搬到不同的位置。先选一个目标，再按“捡钥匙 ，然后 开门 ，然后 走过去”的顺序救人；目标越远，最后多走几格。",
+      "file": "/audio/coach/v1/4b0784e51c9d5b29b90f06f0.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "欢迎来到《救援落单小鸟》。一只小鸟被树洞门挡住了。小狐狸要先找到金钥匙，再用“如果手里有钥匙”打开门，才能救出小鸟。",
+      "file": "/audio/coach/v1/ec77d8f73c88bda043aae6ab.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "制作森林毕业冒险：5 关全部真的跑通了！",
+      "file": "/audio/coach/v1/d4c0b3726e1a4a38546649fc.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/diagnosis/empty_repeat",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "“重复”里面是空的：把前进和捡松果的动作放进去。",
+      "file": "/audio/coach/v1/c32d031120472d1ed82acafc.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/diagnosis/no_pinecone_here",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "捡松果时脚下没有松果。先向前走到松果格，再捡。",
+      "file": "/audio/coach/v1/d1c78b43f26e9ccbcd84419f.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/diagnosis/not_at_goal",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "冒险还没走到毕业树屋。数一数最后还差几格。",
+      "file": "/audio/coach/v1/ccdb881262c6e7605094cf2f.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/diagnosis/out_of_bounds",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "重复次数太多，走出地图了。看看树屋在第几格。",
+      "file": "/audio/coach/v1/c2f6ce4c7ca6cf3465ff37fe.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/diagnosis/pinecones_missed",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "松果没捡够。数一数重复了几次，重复里是不是每颗松果都停下来捡了。",
+      "file": "/audio/coach/v1/22b12455f272167e6faf1703.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/my-graduation-adventure/creative-prompt",
+      "speaker": "xiaoyi",
+      "category": "creative",
+      "text": "把毕业树屋搬到哪里？",
+      "file": "/audio/coach/v1/92b696bd6924ffdf29aba622.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/my-graduation-adventure/creative-question",
+      "speaker": "xiaoyi",
+      "category": "creative",
+      "text": "先猜一猜：树屋搬远一格，重复次数要改吗？",
+      "file": "/audio/coach/v1/547cb44f786d32ef488710da.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/my-graduation-adventure/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "三颗松果的位置不变，重复三次仍然处理三颗。",
+      "file": "/audio/coach/v1/677afb8728e0c3f105ff608e.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/my-graduation-adventure/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "树屋更远时，重复后面再补一块“向前走一格”。",
+      "file": "/audio/coach/v1/e66c3e1c581faff6e2f2f9d2.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/my-graduation-adventure/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先选好要重复的动作和次数，再拼一条自己的方案；只要真实运行达到目标就算通过，不要求和示例一样。",
+      "file": "/audio/coach/v1/a58fff541c120f699f4c58de.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/my-graduation-adventure/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "毕业树屋可以再远一点。选一个目标，用重复处理三颗松果，再补上最后多出来的路。",
+      "file": "/audio/coach/v1/bba723ef5a4aac897ae97478.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/only-two-rounds/error-lab",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "预想：如果重复三次，每轮走、捡、走、走，小狐狸能捡够三颗到树屋。 实际：只重复两次，捡到两颗松果就停了：第三颗还没捡。 现在把它修好吧。",
+      "file": "/audio/coach/v1/ecef2f769586a324c434189d.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/only-two-rounds/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "舞台显示只捡到两颗松果，第三颗还在前面。",
+      "file": "/audio/coach/v1/3d74c2d1ddadcb3109b4ad28.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/only-two-rounds/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "数一数重复的次数和放进重复里的动作，看看哪一处和你要的次数或顺序不一样。",
+      "file": "/audio/coach/v1/f7fbfca4eba2b94dfd2251bd.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/only-two-rounds/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把“重复”的次数从 2 改成 3。",
+      "file": "/audio/coach/v1/68d550e719448a83aae36228.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/only-two-rounds/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：按原样运行后，重复的动作会做几次？每次做了什么？",
+      "file": "/audio/coach/v1/921027e31a166a05273a67f4.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/only-two-rounds/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先按原样运行，数一数重复的动作做了几次、每次做了什么；先不要改积木。",
+      "file": "/audio/coach/v1/e9054687af7deeed9c24a1c2.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "欢迎来到《制作森林毕业冒险》。森林毕业冒险开始了：小狐狸要沿着小路前进，每遇到一颗松果就捡起来，最后带着三颗松果走到毕业树屋。顺序、重复和条件都要配合好。",
+      "file": "/audio/coach/v1/73fe24e335202b8db1ce530b.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/repeat-three/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先走一格才到松果，捡完还要走两格。",
+      "file": "/audio/coach/v1/c00bae0d60dc148caf0e6ea4.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/repeat-three/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "重复里的顺序是：向前走、捡松果、向前走、向前走。",
+      "file": "/audio/coach/v1/090fddfc6e42e5668cce3b07.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/repeat-three/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "接：重复 3 次（向前走一格、捡起松果、向前走一格、向前走一格）。",
+      "file": "/audio/coach/v1/cffb083f535636bac700b6ab.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/repeat-three/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：重复里的四个动作，顺序能不能换？",
+      "file": "/audio/coach/v1/cb00d546d3423e1feee16488.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/repeat-three/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "每一轮都是：向前走到松果、捡起来、再走两格到下一颗。把这一轮放进“重复”，次数设成三。",
+      "file": "/audio/coach/v1/d839af5aea72c8b907650694.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/unrolled-adventure/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "每一轮都是四个动作，三轮就是十二块。",
+      "file": "/audio/coach/v1/0964606f0689a8df0d68bfcb.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/unrolled-adventure/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "每捡完一颗松果，下一块“向前走一格”会把你带到下一颗。",
+      "file": "/audio/coach/v1/e8c5c323e6fef64b90a7f585.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/unrolled-adventure/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先自己接一次并运行，数一数重复做了几次、每次做了什么；还不对，再检查重复次数和重复里的动作。",
+      "file": "/audio/coach/v1/6522ce84e2040254d9596725.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/unrolled-adventure/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：重复三次和一块一块接十二块，走的结果一样吗？",
+      "file": "/audio/coach/v1/26c15651185f15d6b7fa7aad.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/unrolled-adventure/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先不用重复，把三轮动作一块一块接起来。接完再和重复版比一比，哪种更短、更清楚。",
+      "file": "/audio/coach/v1/1279e192efb802af998ce4d7.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/wrong-order/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "起点没有松果，第一块“捡起松果”就失败了。",
+      "file": "/audio/coach/v1/311495ab7a6001acc8bf8d4f.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/wrong-order/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "每一轮要先向前走一格，才会站到松果上。",
+      "file": "/audio/coach/v1/d04eeb183f27b524817a2360.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/wrong-order/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把“向前走一格”移到“捡起松果”前面。",
+      "file": "/audio/coach/v1/5157746d87500c2f57c646d6.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/wrong-order/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：按原样运行后，重复的动作会做几次？每次做了什么？",
+      "file": "/audio/coach/v1/921027e31a166a05273a67f4.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/wrong-order/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先按原样运行，数一数重复的动作做了几次、每次做了什么；先不要改积木。",
+      "file": "/audio/coach/v1/e9054687af7deeed9c24a1c2.mp3"
     },
     {
       "audioKey": "lesson-02-forest-greeting/completion",
