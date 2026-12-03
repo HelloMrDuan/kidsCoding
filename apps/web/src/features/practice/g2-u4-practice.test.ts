@@ -3,7 +3,7 @@
  *
  * 练习不复制课程和判定：每道题复用对应课堂关卡的 starter、事件注入与
  * 真实 judge，只替换孩子看到的目标、步骤与提示，并使用独立草稿键。
- * 真实浏览器证据在 tests/e2e/ops-063-g2-u4-gui-practice.spec.ts。
+ * 真实浏览器证据在 tests/e2e/ops-065-g2-u4-gui-practice.spec.ts。
  */
 import { describe, expect, it } from 'vitest'
 

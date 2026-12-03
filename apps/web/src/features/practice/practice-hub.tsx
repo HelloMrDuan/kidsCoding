@@ -8,6 +8,8 @@ import { getPracticeLevel, getUnitPracticeProject, unitPracticeRoute } from './p
 import { PRACTICE_CHANGED_EVENT, readPracticeDraft } from './practice-storage'
 import { EventPracticeRunner } from './event-practice-runner'
 import { GridPracticeRunner } from './grid-practice-runner'
+import { SharedStoryPracticeRunner } from './g1-story-practice-runner'
+import { StoryPracticeRunner } from './story-practice-runner'
 import { ScratchPracticeRunner } from './scratch-practice-runner'
 import { U4PracticeRunner } from './u4-practice-runner'
 import { WorkspacePracticeRunner } from './workspace-practice-runner'
@@ -41,8 +43,8 @@ function usePracticePassed(owner: string | null, exerciseId: string): boolean {
 }
 
 /**
- * The page passes only ids: the registry holds exercise objects whose
- * `evaluate` functions cannot cross the server/client boundary.
+ * Server pages pass the lesson id only: story/grid/event exercise data carries
+ * judging functions, so the client resolves the registered level itself.
  */
 export function PracticeHub({
   lessonId,
@@ -59,14 +61,14 @@ export function PracticeHub({
   if (!level) {
     return (
       <main className="min-h-screen bg-[linear-gradient(150deg,#eaf7f0_0%,#f7faff_65%,#fff9ea_100%)] px-4 py-6 md:px-8">
-        <p className="mx-auto max-w-6xl rounded-2xl bg-white p-5 text-sm text-slate-600">这节练习还没有登记。</p>
+        <p className="mx-auto max-w-6xl rounded-2xl bg-white p-5 text-sm text-slate-600">这节课还没有登记真实课后练习。</p>
       </main>
     )
   }
-  return <PracticeHubView level={level} owner={owner} initialExercise={initialExercise} host={host} />
+  return <PracticeHubBody level={level} owner={owner} initialExercise={initialExercise} host={host} />
 }
 
-function PracticeHubView({
+function PracticeHubBody({
   level,
   owner,
   initialExercise,
@@ -101,7 +103,7 @@ function PracticeHubView({
               <p className="mt-2 text-sm leading-7 text-slate-600">这里不是课堂的重播：基础换场景、进阶改条件、创作由你决定。只有真实运行通过才算练习完成，并且单独记录，不影响正式课程进度。</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Link href={exercise.engine === 'event' ? `/studio/blockly/event/${level.lessonId}` : exercise.engine === 'scratch' ? `/learn/scratch-lab/${level.lessonId}` : exercise.engine === 'workspace' || exercise.engine === 'u4' ? `/learn/${level.lessonId.toLowerCase()}` : `/studio/blockly/grid/${level.lessonId}`} className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">回课堂</Link>
+              <Link href={exercise.engine === 'story' ? `/learn/story-lab/${level.lessonId}` : exercise.engine === 'event' ? `/studio/blockly/event/${level.lessonId}` : exercise.engine === 'scratch' ? `/learn/scratch-lab/${level.lessonId}` : exercise.engine === 'workspace' || exercise.engine === 'u4' ? `/learn/${level.lessonId.toLowerCase()}` : `/studio/blockly/grid/${level.lessonId}`} className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">回课堂</Link>
               <Link href="/learn/map" className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">返回学习地图</Link>
               <Link href="/learn/portfolio" className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">查看我的作品</Link>
             </div>
@@ -130,7 +132,11 @@ function PracticeHubView({
           </nav>
         </header>
 
-        {exercise.engine === 'event' ? (
+        {exercise.engine === 'story' && exercise.lessonId === 'G1-U1-L01' ? (
+          <StoryPracticeRunner key={exercise.id} exercise={exercise} owner={owner} onSaved={() => {}} />
+        ) : exercise.engine === 'story' ? (
+          <SharedStoryPracticeRunner key={exercise.id} exercise={exercise} owner={owner} onSaved={() => {}} />
+        ) : exercise.engine === 'event' ? (
           <EventPracticeRunner key={exercise.id} exercise={exercise} owner={owner} onSaved={() => {}} />
         ) : exercise.engine === 'grid' ? (
           <GridPracticeRunner key={exercise.id} exercise={exercise} owner={owner} onSaved={() => {}} />

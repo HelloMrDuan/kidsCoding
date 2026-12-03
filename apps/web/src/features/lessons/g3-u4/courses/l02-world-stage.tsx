@@ -92,11 +92,15 @@ export async function judge(bytes: ArrayBuffer, step: number): Promise<CourseJud
     checks.push(check('walk', 'task', '主角能走到舞台中央', walkOk,
       `主角 x 从 ${start?.x ?? '未知'} 走到 ${end?.x ?? '未知'}（需要前进 100 以上且不超过 190）`))
   }
+  // 检查提示按关卡区分：只提当前关及之前关的任务，不提前要求后续关内容。
+  let failLine = '角色和世界还没搭好：先换森林舞台和探险装。'
+  if (step >= 1) failLine = '角色和世界还没搭好：先换森林舞台和探险装，再调站位。'
+  if (step >= 2) failLine = '角色和世界还没搭好：先换森林舞台和探险装，再调站位和走动。'
   return toCourseJudgment(
     checks,
     `背景最终 ${backdropsFor(0).at(-1) ?? '未知'}，主角服装 ${endOf(0)?.costume ?? '未知'}，位置 (${endOf(0)?.x ?? '?'}, ${endOf(0)?.y ?? '?'})。`,
     '森林营地和探险小猫配成了一套，主角站在地上，还能走到舞台中央。',
-    '角色和世界还没搭好：先换森林舞台和探险装，再调站位和走动。',
+    failLine,
   )
 }
 

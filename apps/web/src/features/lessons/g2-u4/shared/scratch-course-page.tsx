@@ -15,7 +15,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-import { ScratchBridgeClient } from '@/features/lessons/dance-show/gui-bridge'
+import { ScratchBridgeClient, createGuiKeyboardForwarder } from '@/features/lessons/dance-show/gui-bridge'
 import { parseSb3File } from '@/features/lessons/dance-show/evaluate-project'
 import { StudioShell } from '@/features/lessons/studio/studio-shell'
 import type { StudioLesson } from '@/features/lessons/studio/studio-lesson'
@@ -45,7 +45,9 @@ async function loadWithBridge(client: ScratchBridgeClient, data: ArrayBuffer): P
   let lastError: unknown = null
   for (let attempt = 0; attempt < 30; attempt += 1) {
     try {
-      await client.loadProject({ format: 'sb3', data })
+      // OPS-062：本函数自己已循环 30 次，loadProject 内层不再重试，
+      // 避免内外两层相乘（30×3 次、每次 6 秒超时）拖长失败耗时。
+      await client.loadProject({ format: 'sb3', data }, { retries: 0 })
       return
     } catch (error) {
       lastError = error
@@ -242,6 +244,13 @@ function CoursePage({
     }
     clientRef.current = client
     client.start()
+    // OPS-060：焦点在宿主文档时，空格/数字/方向键经桥接转发进 GUI 驱动舞台；
+    // 焦点已在 GUI 里时宿主收不到按键，不会重复。随本 effect 清理而停止。
+    const stopKeyForward = createGuiKeyboardForwarder({
+      iframe,
+      targetOrigin: origin,
+      allowlist: [origin],
+    })
 
     const setup = async () => {
       try {
@@ -286,6 +295,7 @@ function CoursePage({
     void setup()
     return () => {
       cancelled = true
+      stopKeyForward()
       client.dispose()
       clientRef.current = null
     }

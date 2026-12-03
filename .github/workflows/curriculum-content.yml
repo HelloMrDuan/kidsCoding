@@ -1228,6 +1228,97 @@ jobs:
           name: ops-057-project-edit-evidence
           path: apps/web/test-results/
 
+  practice-e2e:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify preinstalled real Chrome (avoid 9-minute apt install)
+        run: |
+          command -v google-chrome
+          google-chrome --version
+      - name: Run post-practice specs (OPS-063 G0 + OPS-064 G1, real Chrome)
+        env:
+          PRACTICE_E2E_BASE: http://127.0.0.1:3100
+        run: npx playwright test tests/e2e/ops-063-post-practice-g0.spec.ts tests/e2e/ops-063-post-practice-g0-expanded.spec.ts tests/e2e/ops-063-post-practice-g0-u4.spec.ts tests/e2e/ops-064-post-practice-g1.spec.ts tests/e2e/ops-064-g1-story-shared.spec.ts --project=desktop --workers=2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: practice-e2e-evidence
+          path: apps/web/test-results/
+
+  # OPS-065: G2 practice needs the real Scratch GUI host (the U4 spec drives
+  # the standalone GUI) and localhost (the workspace spec requires the dynamic
+  # workspace to hydrate on localhost), so it runs in its own job instead of
+  # the app-server-only practice-e2e job. Server startup mirrors the g3
+  # browser-trial jobs (serve.mjs + production build + next start).
+  practice-e2e-g2:
+    name: practice-e2e-g2
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify preinstalled real Chrome (avoid 9-minute apt install)
+        run: |
+          command -v google-chrome
+          google-chrome --version
+      - name: Prepare the pinned Scratch GUI host (npm pack + SHA-512 verified unpack)
+        working-directory: apps/scratch-host
+        run: |
+          npm pack @scratch/scratch-gui@15.3.0
+          node prepare.mjs scratch-scratch-gui-15.3.0.tgz
+      - name: Production build (GUI host URL for the lesson pages)
+        timeout-minutes: 6
+        env:
+          SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
+        run: npm run build
+      - name: Start the Scratch GUI host and the web app
+        timeout-minutes: 3
+        env:
+          SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
+        run: |
+          SCRATCH_PARENT_ORIGIN=http://localhost:3100 nohup node ../scratch-host/serve.mjs > /tmp/scratch-host.log 2>&1 &
+          nohup npm run start -- --hostname 127.0.0.1 --port 3100 > /tmp/next-start.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8610/host.html >/dev/null 2>&1 && curl -fsS http://127.0.0.1:3100/ >/dev/null 2>&1; then
+              echo "servers ready"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "servers did not become ready"
+          echo "--- scratch-host log ---"; cat /tmp/scratch-host.log || true
+          echo "--- next start log ---"; tail -100 /tmp/next-start.log || true
+          exit 1
+      - name: Run G2 practice specs (OPS-065, real Chrome, localhost base)
+        timeout-minutes: 8
+        env:
+          PRACTICE_E2E_BASE: http://localhost:3100
+        run: npx playwright test -c playwright.practice-g2.config.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: practice-e2e-g2-evidence
+          path: apps/web/test-results/
+
   ops-058-step-coach:
     timeout-minutes: 12
     runs-on: ubuntu-latest

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
-import { BRIDGE_PROTOCOL, BRIDGE_VERSION, ScratchBridgeClient } from '@/features/lessons/dance-show/gui-bridge'
+import { BRIDGE_PROTOCOL, BRIDGE_VERSION, ScratchBridgeClient, createGuiKeyboardForwarder } from '@/features/lessons/dance-show/gui-bridge'
 import { decodeSampleArchive } from '@/features/scratch-g2/scratch-g2-draft'
 import { scratchGuiUrl } from '@/features/scratch-create/gui-origin'
 import { readScratchImport } from '@/features/scratch-create/read-project'
@@ -115,9 +115,18 @@ export function ScratchCourseEditor({ course, owner, host, judge }: {
     }
     window.addEventListener('message', projectChanged)
     client.start()
-    void client.loadProject({ format: 'sb3', data: archive }).then(targets => {
+    // OPS-060：焦点在宿主文档时，空格/数字/方向键经桥接转发进 GUI 驱动舞台；
+    // 焦点已在 GUI 里时宿主收不到按键，不会重复。随本 effect 清理而停止。
+    const stopKeyForward = createGuiKeyboardForwarder({ iframe, targetOrigin: origin, allowlist: [origin] })
+    // 冷启动时 load-project 回 'loaded' 后，首个 get-project 仍可能读到
+    // 载入中的瞬时工程（0 targets / 舞台未就位），直接启用检查会让首测
+    // 被 readScratchImport 以“缺少有效舞台”拒收、无判定可出（G3-U2-L01
+    // 首测 5 败 1 胜）。先轮询到作品结构有效再启用检查按钮与编辑事件。
+    void client.loadProject({ format: 'sb3', data: archive }).then(async targets => {
       if (!active) return
       if (!targets.length) throw new Error('Scratch 没有恢复作品舞台。')
+      await client.waitUntilProjectValid()
+      if (!active) return
       acceptsEdits = true
       setReady(true)
     }).catch(cause => { if (active) setError(cause instanceof Error ? cause.message : 'Scratch 加载失败。') })
@@ -125,6 +134,7 @@ export function ScratchCourseEditor({ course, owner, host, judge }: {
       active = false
       acceptsEdits = false
       window.removeEventListener('message', projectChanged)
+      stopKeyForward()
       client.dispose()
       bridge.current = null
     }
@@ -230,7 +240,7 @@ export function ScratchCourseEditor({ course, owner, host, judge }: {
       </header>
       <p role={error || sessionLocked ? 'alert' : 'status'} className="kc-scratch-course-status">
         {sessionLocked ? '当前账号无法确认，课堂作品已锁定。请恢复原账号或返回课程。' :
-          error || (!address ? 'Scratch 编辑服务尚未配置。' : !ready ? '正在加载 Scratch 编辑器…' : result || '在 Scratch 中用绿旗运行、用红色按钮停止，再检查任务。按空格或数字键前，先点一下 Scratch 舞台（键盘只发给获得焦点的窗口，点过页面其它按钮后按键到不了舞台）。')}
+          error || (!address ? 'Scratch 编辑服务尚未配置。' : !ready ? '正在加载 Scratch 编辑器…' : result || '在 Scratch 中用绿旗运行、用红色按钮停止，再检查任务。空格、数字与方向键不用先点进编辑器。')}
         {error && !ready && <button type="button" onClick={() => { setError(''); setInitialized(false); setLoaded(undefined); setAttempt(n => n + 1) }}>重试</button>}
       </p>
       <div className="kc-scratch-course-editor" hidden={sessionLocked} inert={sessionLocked}>

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-11-15",
   "policy": "11-TASK-EXECUTION-POLICY.md",
   "tasks": [
     {
@@ -2558,7 +2558,7 @@
         "tests": "主号集成验证（2026-11-30，本地 Node 24）：npx vitest run src/features/lessons/g2-u4 --testTimeout=30000 → 4 文件 38 条全部通过（含真实 VM vm.test.ts 10 条、judge/project/storage）；PR 正文原称 8 文件 87 条与实测不符，已按实测更正。E2E 本地复核（2026-11-30，真实 Chrome 158 + next start + scratch-host）：npx playwright test -c playwright.g2-u4.config.ts → 23 passed (5.8m)，0 跳过（功能 5 项 + 三视口 18 项）；新增 g2-u4-browser-trial Job 在 CI 再验。生产定向验收与修复重验（2026-11-30）：#596 合并部署后六页读 SCRATCH_CREATE_GUI_URL 未配置致编辑器缺失；修复 PR #597（merge 3bf84c35d5d0251bed807cc1456d6db725eba389，main CI 全绿 deploy-pipeline 46394222574 / task-accountability 46394222597 / curriculum-content 46394222589，镜像 digest sha256:36c4519363e3dd681371a16fbaf5e05cc0d21122e62b357ff4f525fd4b271169）已合并重部署。真实浏览器重验（Environment 2，18:17–18:49 与 20:51–20:55）：六课均加载真 Scratch GUI、无“未配置”；L01 完整流程 PASS（编辑、运行、正确/错误判定、保存刷新恢复）；L03 保存恢复 PASS；舞蹈秀（Dance Space 真实播放 8 秒）、G2-U3-L02、自由创作中心均 PASS。",
         "reviewer": null
       },
-      "notes": "2026-11-30 开工：独立分支 codex/release-105-g2-u4 自 origin/main 9619b893 创建，独立工作区 kids-release-105。归属核对：G2 长期归 3 号，但 G2-U4 单元无任何 open PR/分支覆盖（3 号当前在 #568 G2-U1-L03、#492 G2-U3-L02）；本批只在 RELEASE-105 内推进 G2-U4，不触碰其进行中文件。前置 G2-U3-L06 已实现。G2-U4 六节（L01 游戏规则说明书、L02 设计三种障碍、L03 制作胜负提示、L04 给游戏加难度、L05 试玩记录与修复、L06 发布个人第一款游戏）已完成真引擎、三关/三级提示、真实 VM 判定与三视口测试，提交 PR #596；主号集成接线 g2-u4-unit + g2-u4-browser-trial 两 Job（CI 待跑），六节课节台账已同步为 in_review，独立审核未完成，未标 completed。2026-11-30 #596 已合并（aebdebad）并部署；生产定向验收 FAIL：六页读 SCRATCH_CREATE_GUI_URL，部署未配该变量致编辑器缺失；本修复 PR 在 deploy.yml/Dockerfile/部署校验中补该变量（复用 NEXT_PUBLIC_SCRATCH_GUI_URL 地址）。2026-11-30 关账核实：目录保持未开放——track 文件六节 published 全 false、runtimeVerified 全 false；课节台账六节 in_review、catalogStatus outline_not_playable、无独立教研、无儿童试学；目录详情页仍显示“L1 详案已备，暂不开放直接闯关”。待办（课节内容，非部署问题）：L03 判定不认嵌套等价形式，单个“如果 生命<1 且 状态=0”形式因拖拽精度未拼装验证，留课节作者后续处理。2026-12-02 G3-U4-L01 检查器专查：真实浏览器验收唯一未通过项——学生把随机上界改成 1 到 4、代码区显示 1 到 4，检查 5 次都算出“抽了 38 次，出现 无；编号范围 0~0”。定位：检查器+真实 VM+桥接 get-project+草稿存取+经 blocklyListen 复刻的 GUI 编辑全部实测无误，忠实形态（只改上界/重新拖入新积木/保存刷新往返）均判通过；失败文案只在“将 点子编号 设为”的输入每次算出 0 时出现，即检查器读到的工程里随机数积木没有连进输入框，与代码区显示不一致，属 GUI 工作区与 VM 保存状态 diverged，判定标准未改（1 到 4 仍须通过）。修复：失败形态下检查文案追加定位提示（重拖积木、保存、再检查）；补 11 条回归单测；编辑器状态行追加键盘焦点提示（iframe 焦点问题，见 PR 正文）。真实浏览器复验待主 Muse。"
+      "notes": "2026-11-30 开工：独立分支 codex/release-105-g2-u4 自 origin/main 9619b893 创建，独立工作区 kids-release-105。归属核对：G2 长期归 3 号，但 G2-U4 单元无任何 open PR/分支覆盖（3 号当前在 #568 G2-U1-L03、#492 G2-U3-L02）；本批只在 RELEASE-105 内推进 G2-U4，不触碰其进行中文件。前置 G2-U3-L06 已实现。G2-U4 六节（L01 游戏规则说明书、L02 设计三种障碍、L03 制作胜负提示、L04 给游戏加难度、L05 试玩记录与修复、L06 发布个人第一款游戏）已完成真引擎、三关/三级提示、真实 VM 判定与三视口测试，提交 PR #596；主号集成接线 g2-u4-unit + g2-u4-browser-trial 两 Job（CI 待跑），六节课节台账已同步为 in_review，独立审核未完成，未标 completed。2026-11-30 #596 已合并（aebdebad）并部署；生产定向验收 FAIL：六页读 SCRATCH_CREATE_GUI_URL，部署未配该变量致编辑器缺失；本修复 PR 在 deploy.yml/Dockerfile/部署校验中补该变量（复用 NEXT_PUBLIC_SCRATCH_GUI_URL 地址）。2026-11-30 关账核实：目录保持未开放——track 文件六节 published 全 false、runtimeVerified 全 false；课节台账六节 in_review、catalogStatus outline_not_playable、无独立教研、无儿童试学；目录详情页仍显示“L1 详案已备，暂不开放直接闯关”。待办（课节内容，非部署问题）：L03 判定不认嵌套等价形式，单个“如果 生命<1 且 状态=0”形式因拖拽精度未拼装验证，留课节作者后续处理。2026-12-02 G3-U4-L01 检查器专查：真实浏览器验收唯一未通过项——学生把随机上界改成 1 到 4、代码区显示 1 到 4，检查 5 次都算出“抽了 38 次，出现 无；编号范围 0~0”。定位：检查器+真实 VM+桥接 get-project+草稿存取+经 blocklyListen 复刻的 GUI 编辑全部实测无误，忠实形态（只改上界/重新拖入新积木/保存刷新往返）均判通过；失败文案只在“将 点子编号 设为”的输入每次算出 0 时出现，即检查器读到的工程里随机数积木没有连进输入框，与代码区显示不一致，属 GUI 工作区与 VM 保存状态 diverged，判定标准未改（1 到 4 仍须通过）。修复：失败形态下检查文案追加定位提示（重拖积木、保存、再检查）；补 11 条回归单测；编辑器状态行追加键盘焦点提示（iframe 焦点问题，见 PR 正文）。真实浏览器复验待主 Muse。2026-12-02 G3 全合后 trace.ts 清理：g3-u2/u3/u4 三份与 g3/shared 完全相同的 trace.ts（671 行）改为 re-export 指向 g3/shared/trace.ts，不改运行与判定逻辑；清理 PR 待合并。2026-12-03 G3-U4-L01 根因复验（15:59–16:07 真实浏览器）：第 1 关仍 FAIL，形态与 12-02 相同——输入只剩空文本影子、游离随机数积木一块，检查器读到的工程即此形态，判定无误；另证实键盘转发在该页无效：Web 侧转发已接线且随 #615 部署，但线上 GUI 宿主仍是 OPS-038 旧版 bridge.js（type 'key' 直接拒收），#615 的 host.js 从未部署到 GUI 宿主（deploy.yml 只构建 apps/web，无 GUI 宿主部署流程）。修复：初始工程两段脚本在生成器里纵向错开（空格脚本 y 130→220，消除重叠导致的拖拽误判）、检查提示区分“游离积木未连进”形态；键盘转发须重建并重部署 GUI 宿主（另行部署操作，不在本 PR）。第二批脚本重叠修复：G3-U4-L02/L04/L06、G3-U1-L01/L04/L05/L06、G3-U2-L01/L05/L06 初始工程两段脚本纵向错开（生成器与已提交 .sb3 同步，failLine 按关卡区分）；U1-L04 (300,260) 约 2px、U3-L01 与 U3-L06 各约 4px 三处临界未改，待 GUI 目视确认。2026-12-03 G3-U2-L01 首测检查无返回修复：冷启动时 load-project 回 loaded 后首个 get-project 仍读到载入中瞬时工程（0 targets/舞台未就位），被 readScratchImport 以“缺少有效舞台”拒收、检查无判定可出——U1/U2/U3 首测失败快照同款告警、三次复现同一签名，与 #620 改动及初始工程重叠均无关；修复为载入后先轮询到作品结构有效（恰 1 舞台、无外部扩展）再启用检查按钮（gui-bridge 新增 waitUntilProjectValid 及单测，编辑器载入流程接线），不改判定标准、不改其他课节；本 PR 须先于 #620 合并，合入后 #620 再变基重跑 U2 验证。2026-12-03 host.js 默认作品修复：仓库现版 host.js 只调 createStandaloneRoot + render、不加载默认作品，VM 永远 0 targets，舞蹈秀等非空会 30 秒超时锁死；修复 PR（draft）在 render 后补一行 editorState.dispatch(GUI.setProjectId(GUI.defaultProjectId))，与旧 bridge-host.html 同款做法，金课页先 load-project 不受影响；合后须按 runbook 重部署 back-instabox 宿主再浏览器复验。2026-12-03 main 回归（#620×#622 竞态）：#620 合并后 main 6bf200fa 上 g3-u1/u2/u4 首测同款失败——检查按钮 45 秒不启用；根因是 GUI 启动默认作品载入与课程层 load-project 在同一 VM 上并发调 vm.loadProject，两次载入交错把工程合并（2 舞台＋课节角色与默认 Sprite1 共存），waitUntilProjectValid 30 秒始终见“舞台数量不是 1 个”而报错；修复为宿主首次 load-project 先等 VM 工程静止（projectJson 连续 500ms 不变，上限 10 秒）再执行课节载入（host.js ＋ node:test 回归测试，deploy.yml test job 接线），不改判定标准、不改其他课节。"
     },
     {
       "id": "OPS-010",
@@ -4497,7 +4497,70 @@
       "notes": "2026-11-29 在 OPS-058 / #592 合并及 #593 关账后，从 origin/main ed545b55 新建独立 worktree kids-ops059 与分支 codex/ops-059-coach-audio；未修改 #592/#593 或其他 Agent 成果。使用尚未占用的 OPS-059 编号。"
     },
     {
+      "id": "OPS-060",
+      "title": "Scratch 键盘焦点：宿主按键转发进跨域 GUI 舞台",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "RELEASE-105 产品问题 1（2026-12-03 项目负责人下令修复）：GUI 是跨域 iframe，全仓无键盘转发／焦点管理；焦点落在宿主文档时空格、数字键、方向键到不了舞台，学生程序的按键脚本不触发（检查器模拟按键直接调 VM，不走这条路）。修复：宿主在 window 上监听 keydown/keyup，把空格、方向键、回车、单字符键经已有桥接信封以 fire-and-forget 的 'key' 消息发给 GUI 宿主页面（apps/scratch-host/host.js），对端在自己的 window 上补发同样的 KeyboardEvent，GUI 自带键盘监听交给 VM；焦点已在 GUI 里时宿主收不到按键，不重复；可编辑元素里打字、组合键、功能键、重复 keydown 不转发；转发空格、方向键、回车时 preventDefault 防滚动与误触宿主按钮。接线 G2-U4 宿主页与 G3 golden 编辑器（ScratchCourseEditor）；不改 GUI 本身、不建新架构、不改判定标准。舞蹈秀与自由创作中心的同类接线另行跟进。",
+      "acceptance": [
+        "焦点在宿主文档时按空格、数字键、方向键，舞台上对应的按键脚本真实触发（G3-U4-L01 真实浏览器 E2E：按空格后舞台说词气泡出现，截图前后不同）",
+        "焦点已在 GUI 里时按键仍只触发一次，不重复；可编辑元素里打字不受影响；组合键与功能键不转发",
+        "转发只走白名单 origin 与明确 targetOrigin，不用 '*'；畸形按键载荷在宿主与 GUI 两端都被丢弃",
+        "定向 Vitest（桥接按键单元测试）与相关回归套件真实通过；ESLint 与 TypeScript 改动文件 0 错误；不删测试、不放宽断言",
+        "不改 GUI 本身、不改判定标准、不改其它课程；PR CI 全绿后由合并执行 agent 合并"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/615",
+        "localTests": "2026-12-03 本机真实运行：定向 Vitest gui-bridge.test.ts 26/26 通过（新增 6 条按键转发测试）；dance-show + golden-scratch + g2-u4 回归 11 文件 100/100 通过；ESLint 改动文件 0 错误；TypeScript 改动文件 0 错误（全仓 95 个既有错误均在未动文件）；Node 20+ 生产构建成功；真实浏览器 E2E scratch-keyboard-forward.spec.ts 1/1 通过、--repeat-each=2 2/2 通过；阴性对照：同一 spec 在旧 host.js（无 key 处理）下 15 秒超时失败，在 window.dispatchEvent 版本下同样失败，在 document.dispatchEvent 版本下通过。"
+      },
+      "notes": "2026-12-03 从 main 83fb307（#604 合并后）新建分支 fix/ops-060-scratch-keyboard-forward；使用尚未占用的 OPS-060 编号；不碰 #604/#610/#530/#605/#606/#607/#608/#609 的分支。"
+    },
+    {
       "id": "OPS-061",
+      "title": "Judge VM 悬空积木引用：读取层前置校验给中文提示",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "RELEASE-105 产品问题 2（2026-12-03 项目负责人下令修复；#610 专查已排除为 U4-L01 事故原因，列为后续跟进）：学生作品里某块积木的输入引用了已被删除的积木（输入槽里留着不存在的块 id，如 V5/V8）时，judge VM 执行到这块积木直接崩溃，报错是英文原文 Cannot read properties of null (reading '_isHat')（scratch-vm 执行缓存里取不到被引用的块），检查抽取 0 次。修复：G3 judge VM（apps/web/src/features/lessons/g3-u4/shared/trace.ts 的 runG3Project）在 vm.loadProject 之前先读 project.json 做纯数据前置校验——每个角色每块积木的输入引用（块 id 与影子 id，含原始数组与已反序列化两种形态）、next、parent 必须指向本角色已有的块 id；有一处悬空就直接抛中文错（请在编辑器里找到断开的积木、重新连接后保存，再点检查），不让 VM 读坏工程、不让英文报错原样抛给学生。校验只读不改，不放宽任何判定标准。G2-U4 浏览器运行器（public/scratch-g2-u4-runner.html）与 Node 测试 harness（vm-harness.ts）的同类加固另行跟进。",
+      "acceptance": [
+        "悬空输入引用（删除被引用的随机数积木、变量积木）的工程：检查器报中文错、不含 Cannot read 或 _isHat，抽取 0 次但属于明确的中文提示而非崩溃",
+        "next / parent 悬空同样被前置校验拦下并给中文错；完好工程无错、能正常抽取",
+        "L01 检查器面向学生的结论含中文提示，不含英文原文；通过条件一字未改",
+        "定向 Vitest（纯函数校验 6 条 + 真实 VM 4 条 + 检查器 1 条，共 11 条）与 G3-U4 回归套件真实通过；ESLint 与 TypeScript 改动文件 0 错误；不删测试、不放宽断言",
+        "不改判定标准、不改其它课程与 VM 本身；PR CI 全绿后由合并执行 agent 合并"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/616",
+        "localTests": "2026-12-03 本机真实运行：修前复现悬空 VALUE/INDEX 引用工程走 runG3Project（L01 同款空格驱动）得 endReason error、Cannot read properties of null (reading '_isHat')、事件仅 5-6 条、抽取 0 次；修后定向 Vitest trace.test.ts 11/11 通过（纯函数 6 条、真实 VM 4 条、L01 检查器 1 条）；G3-U4 回归 2 文件 29/29 通过；ESLint 改动文件 0 错误；TypeScript 改动文件 0 错误。"
+      },
+      "notes": "2026-12-03 从 main 83fb307 新建分支 fix/ops-061-dangling-block-refs；使用尚未占用的 OPS-061 编号；不碰 #604/#610/#530/#605/#606/#607/#608/#609/#615 的分支。"
+    },
+    {
+      "id": "OPS-062",
+      "title": "偶发 GUI 加载失败：load-project 有界重试（最多 2 次）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "RELEASE-105 产品问题 3（2026-12-03 项目负责人下令修复；2026-12-02 真实浏览器逐页验收时曾出现两次偶发加载失败、重试后恢复）：ScratchBridgeClient.request 目前单次尝试、15 秒超时、无自动重试。修复：只对幂等的加载操作 load-project 增加有界重试（默认最多再试 2 次、共 3 次发送，间隔 300ms），重试条件仅为 request() 抛错（超时、桥接报错回复、postMessage 抛错）；发出前的 5MB 载荷自检失败不重试，回复类型异常不重试（协议错配）；get-project 不重试（调用方已有轮询）；不碰变更类操作。G2-U4 的 loadWithBridge 自己已循环 30 次，调用时传 { retries: 0 }，避免内外两层相乘拖长失败耗时（30×3 次×6 秒超时）。其余单次调用方（黄金样板编辑器、scratch-create 编辑器、舞蹈秀 studio 页）自动获得默认重试。",
+      "acceptance": [
+        "第一次超时、第二次成功：共发 2 次，返回 targets；第一次桥接报错（busy）、第二次成功：同样重试并返回",
+        "三次都超时：共发 3 次后拒绝；retries: 0 时只发 1 次；retries 传入 5 也最多只补 2 次",
+        "定向 Vitest（gui-bridge.test.ts，新增 4 条）与 dance-show / golden-scratch / g2-u4 回归套件真实通过；ESLint 与 TypeScript 改动文件 0 错误；不删测试、不放宽断言",
+        "loadWithBridge 仍保持 30 次外层循环语义不变；不改其它加载路径与判定标准",
+        "PR CI 全绿后由合并执行 agent 合并"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/617",
+        "localTests": "2026-12-03 本机真实运行：定向 Vitest gui-bridge.test.ts 24/24 通过（主线 20 条 + 新增 OPS-062 4 条：第一次超时第二次成功共发 2 次、第一次 busy 报错第二次成功、三次超时共发 3 次后拒绝、retries: 0 只发 1 次、retries: 5 也最多补 2 次）；dance-show / golden-scratch / g2-u4 回归 11 文件 98/98 通过；ESLint 改动文件 0 错误；TypeScript 改动文件 0 错误。"
+      },
+      "notes": "2026-12-03 从 main 83fb307 新建分支 fix/ops-062-load-project-retry；使用尚未占用的 OPS-062 编号；不碰 #604/#610/#530/#605/#606/#607/#608/#609/#615/#616 的分支。"
+    },
+    {
+      "id": "OPS-063",
       "title": "G0 课后练习与单元项目（24 节可玩课程 / 72 道练习 / 4 个单元项目）",
       "priority": "P0",
       "category": "OPS",
@@ -4516,12 +4579,37 @@
       "evidence": {
         "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/611",
         "dependency": "无（G0-U4 依赖 #604 已并入 origin/main d44c0f8b）",
-        "verification": "2026-12-03：vitest src/features/practice 4 个文件 21 tests 全通过（含 G0-U4 六课按实际关卡逐条验证解与反例）；真实 Chrome（Playwright，channel=chrome，dev localhost:3500）G0 全套 23 项通过（4.7m），含 G0-U4 基础真实失败修复、进阶钥匙门、创作保存与作品中心重开、单元项目、三断点；截图与保存/恢复证据见 docs/roadmap/OPS-061-evidence/。"
+        "verification": "2026-12-03：vitest src/features/practice 4 个文件 21 tests 全通过（含 G0-U4 六课按实际关卡逐条验证解与反例）；真实 Chrome（Playwright，channel=chrome，dev localhost:3500）G0 全套 23 项通过（4.7m），含 G0-U4 基础真实失败修复、进阶钥匙门、创作保存与作品中心重开、单元项目、三断点；截图与保存/恢复证据见 docs/roadmap/OPS-063-evidence/。"
       },
       "notes": "2026-12-02 从 origin/main fdb59429 新建 worktree kids-post-practice-g0 与分支 codex/post-practice-g0；2026-12-03 同步 origin/main d44c0f8b（含 #604/#530/#605），补齐 G0-U4 六节 18 题与第 4 个单元项目，达到 G0 24 节 / 72 题 / 4 项目，复用 Grid/Event 真实引擎、Blockly V3、共享作品中心与 owner 隔离；未改课程、引擎与课堂路径。"
     },
     {
-      "id": "OPS-063",
+      "id": "OPS-064",
+      "title": "G1 课后练习与单元项目（24 课 / 72 题 / 4 项目）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "按项目负责人 2026-12-02/03 指令完成 G1 课后练习全部覆盖：G1 24 课 × 3 题 = 72 题，G1-U1～U4 各 1 个单元综合项目（4 个）。G1-U1-L01 沿用课堂自有判定；G1-U1-L02 复用 judgeTurnTakingProgram；G1-U1-L03 起复用共享故事引擎 judgeStory 在源课程真实 simulateStory 上判定，只组合练习目标，不复制课程数据、不建平行引擎。共享运行器复用课程舞台与真实点击事件；练习草稿使用独立键 kids-post-practice-v1:，不写课程草稿/进度、不锁下一课、不冒充正式课程完成。作品保存到既有作品中心并可重新打开。依赖 #605～#608 已合并（origin/main 00e69d2b），无未合并 G1 课程依赖。",
+      "acceptance": [
+        "G1 24 课 72 题与 4 个单元项目齐全；每题可解析到真实源课程关卡或 L02 对白判定，starter 不含完整答案",
+        "基础/进阶/创作区分明确：基础独立巩固，进阶真实错误修复，创作开放目标；练习检查 id 与课堂目标不同",
+        "所有参考解由真实引擎逐题通过，反例按约定失败码失败；点击类关卡必须真实点击舞台道具后才判定",
+        "练习进度与课程进度分离；练习完成不写课程完成、不锁下一课；只写 kids-post-practice-v1: 键",
+        "作品保存到既有作品中心并可重新打开；故事积木下拉字段与分支随草稿完整恢复",
+        "真实 Chrome 三断点、正反与恢复测试、保存恢复证据真实记录；失败如实记录",
+        "不修改未合并课程、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/612",
+        "head": "0f6b2c96d1774bd62e28f8cfb5553cb5e7abbad7",
+        "dependency": "origin/main 00e69d2b（含 #605～#608 已合并 G1 课程）；无未合并依赖。",
+        "verification": "2026-12-03：vitest src/features/practice 6 文件 36 tests 全通过（本批新增 g1-story-practice 10 条、practice-storage 3 条）；next build --webpack 成功后以 next start 3503 跑真实 Chrome（Playwright channel=chrome）13 条：共享练习 7 条 + L01 回归 6 条全通过，含真实失败→修复→通过、点击判定、字段草稿恢复、单元项目保存到作品中心、三断点无横向溢出；截图见 docs/roadmap/OPS-064-evidence/。PR #612 CI run 47061412462 实际结果：config-check/build/test/e2e-blockly 全部 pass，wake-machine skipping（未记为通过）。"
+      },
+      "notes": "2026-12-02 从 codex/post-practice-g0 db23c984 新建工作树；2026-12-03 同步 origin/main 00e69d2b 后完成 G1 其余 23 课与 4 个项目，未复制 #605～#608 代码。新增共享运行器 g1-story-practice-runner.tsx；practice-storage 扩展保留 fields/condition/全部分支（旧扁平草稿兼容）。本机 dev server 出现 Jest worker 子进程崩溃，验收改用生产构建，未以 dev 结果替代。"
+    },
+    {
+      "id": "OPS-065",
       "title": "G2 课后练习（G2-U1/U2/U3/U4 全量，独立练习判定）",
       "priority": "P0",
       "category": "OPS",
@@ -4529,18 +4617,18 @@
       "dependencies": [],
       "scope": "按项目负责人 2026-12-02 指令建设 G2 课后练习，2026-12-03 按新基线继续并在原分支 / PR #613 上补齐。当前覆盖 main 已合并的 G2-U1、G2-U2、G2-U3、G2-U4 各六课：24 课 × 3 题 = 72 题，另加四个单元项目。G2-U1/U2/L01 复用 scratch-g2 真实 Scratch VM 实验台、课程 .sb3.b64 样本、IndexedDB .sb3 草稿、PR #611 练习信封与作品中心；G2-U3-L02–L06 复用各课自己的 LessonWorkspace/真实 VM/judgeRun，新增共享练习桥 workspace-practice.ts（withWorkspacePractice / practiceContract / practiceDraftStore）与 WorkspacePracticeRunner；G2-U4 只给共享 scratch-course-page.tsx 增加可选 practice 配置与 U4PracticeRunner，复用官方 Scratch GUI、课堂 starter/events/seed/form 与真实 judge，仅替换练习目标/步骤/提示并使用独立草稿行。质量整改：G2PracticeBinding.evaluate 与 g2-practice-checks.ts 为 U1/U2/L01 每题提供独立练习判定，要求课堂没有的组合，不再直接复用课堂 practiceB/debug/create 的同一目标；U3-L02–L06 在课堂 judgeRun 真实结果上叠加练习附加条件；U4 复用课堂真实 judge 并换练习规格。正式课堂、课程草稿、进度与发布状态不受影响。",
       "acceptance": [
-        "G2-U1/U2/U3/U4 各六课均含基础/进阶/创作，复用真实课堂积木、编辑器与 VM，starter 不预置答案",
-        "每道练习具备独立于课堂任务的判定（U1/U2/L01 同次运行组合两拍、先错后修、连续两次或提高阈值；U3-L02–L06 在课堂 judgeRun 上叠加练习附加条件；U4 复用课堂真实 judge 但换练习规格与场景），不以只改标题/故事/提示冒充",
-        "基础/进阶/创作均由真实 Scratch VM 观察值判定，不使用静态图、预置答案或积木数量判定",
-        "创作保存到既有作品中心与现有 .sb3 / LessonWorkspace / U4 草稿，可重开继续编辑；练习键、练习草稿键与课堂草稿完全分开",
-        "真实 Chrome 正反、保存/恢复、作品中心重开与三断点证据齐全，失败如实记录",
-        "不修改未合并课程、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
+            "G2-U1/U2/U3/U4 各六课均含基础/进阶/创作，复用真实课堂积木、编辑器与 VM，starter 不预置答案",
+            "每道练习具备独立于课堂任务的判定（U1/U2/L01 同次运行组合两拍、先错后修、连续两次或提高阈值；U3-L02–L06 在课堂 judgeRun 上叠加练习附加条件；U4 复用课堂真实 judge 但换练习规格与场景），不以只改标题/故事/提示冒充",
+            "基础/进阶/创作均由真实 Scratch VM 观察值判定，不使用静态图、预置答案或积木数量判定",
+            "创作保存到既有作品中心与现有 .sb3 / LessonWorkspace / U4 草稿，可重开继续编辑；练习键、练习草稿键与课堂草稿完全分开",
+            "真实 Chrome 正反、保存/恢复、作品中心重开与三断点证据齐全，失败如实记录",
+            "不修改未合并课程、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
-        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/613",
-        "head": "def34d5a",
-        "dependency": "基底 origin/main 1b0e1553（含 #596 G2-U4、#601–#603 G3 课程、#604/#605）；练习基础设施 PR #611 head db23c984。G1 剩余 23 课依赖 #605–#608，尚未合并，本批未复制、未实现。",
-        "verification": "2026-12-03：vitest 5 文件 35 tests 全通过（g2-u1/u2/u3-practice + g2-u3-workspace-practice + g2-u4-practice）；真实 Chrome（Playwright channel=chrome，dev localhost:3502 + Scratch GUI host 127.0.0.1:8610）整套 54 passed（6.4m）：ops-063-post-practice-g2 23 条、ops-063-g2-u3-workspace-practice 22 条、ops-063-g2-u4-gui-practice 9 条（三端 + L01/L02/L04/L05/L06 真实判定 + 单元项目），含练习信封独立草稿键、课堂键不写入、刷新恢复；课堂回归 g2-u4-course L01 1 passed；tsc 与 eslint 过滤本批文件 0 错误；截图见 docs/roadmap/OPS-063-evidence/。"
+            "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/613",
+            "head": "054cc3d4",
+            "dependency": "基底 origin/main 1b0e1553（含 #596 G2-U4、#601–#603 G3 课程、#604/#605）；练习基础设施 PR #611 head db23c984。G1 剩余 23 课依赖 #605–#608，尚未合并，本批未复制、未实现。",
+            "verification": "2026-12-03：vitest 5 文件 35 tests 全通过（g2-u1/u2/u3-practice + g2-u3-workspace-practice + g2-u4-practice）；真实 Chrome（Playwright channel=chrome，dev localhost:3502 + Scratch GUI host 127.0.0.1:8610）整套 54 passed（6.4m）：ops-065-post-practice-g2 23 条、ops-065-g2-u3-workspace-practice 22 条、ops-065-g2-u4-gui-practice 9 条（三端 + L01/L02/L04/L05/L06 真实判定 + 单元项目），含练习信封独立草稿键、课堂键不写入、刷新恢复；课堂回归 g2-u4-course L01 1 passed；tsc 与 eslint 过滤本批文件 0 错误；截图见 docs/roadmap/OPS-065-evidence/。"
       },
       "notes": "2026-12-02 从 codex/post-practice-g0 head db23c984 新建 worktree 与分支 codex/post-practice-g2；2026-12-03 合并 origin/main 1b0e1553 后在原分支继续，保留 PR #613，不新建重复 PR。实际交付 G2 24/24 课、72/72 题、4/4 项目；G2-U3-L02–L06 以共享 LessonWorkspace 练习桥实现，G2-U4 以共享 Scratch GUI 页面可选 practice 配置实现，均未新建编辑器/运行时；G1 剩余 23 课依赖 #605–#608。未自行合并、部署或关账。"
     }

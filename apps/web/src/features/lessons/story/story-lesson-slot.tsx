@@ -13,6 +13,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { getKidsBlockLabel } from '@/features/lessons/blockly/block-labels'
 import type { ProgramBlock } from '@/features/lessons/blockly/program-tree'
+import { ReadAloudButton } from '@/features/lessons/voice/read-aloud'
 import type { EditorSlotProps, JudgmentResult } from '@/features/lessons/workspace/workspace-slots'
 
 import { coerceStoryDraft, emptyStoryDraft, programForStep, type StoryDraft } from './story-draft'
@@ -314,6 +315,12 @@ export function StoryLessonEditorSlot({
       >
         <p style={{ margin: 0, fontWeight: 800 }}>{step.title}</p>
         <p style={{ margin: '4px 0' }}>{step.instruction}</p>
+        <ReadAloudButton
+          text={step.instruction}
+          testId="story-read-task"
+          audioKey={`${lesson.id}/${step.id}/task`}
+          label="听任务"
+        />
         <p style={{ margin: 0, color: '#31527a' }}>关卡目标：{step.goalText}</p>
       </section>
 

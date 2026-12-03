@@ -78,11 +78,15 @@ export async function judge(bytes: ArrayBuffer, step: number): Promise<CourseJud
     checks.push(check('cap', 'task', '速度不超过上限 12', capOk,
       `两轮最大速度 ${maxima.join(' / ')}（上限 12）`))
   }
+  // 检查提示按关卡区分：只提当前关及之前关的任务，不提前要求后续关内容。
+  let failLine = '难度曲线还没做出来：先让速度跟着分数变快。'
+  if (step >= 1) failLine = '难度曲线还没做出来：先让速度跟着分数变快，再补表现。'
+  if (step >= 2) failLine = '难度曲线还没做出来：先让速度跟着分数变快，再补表现和上限。'
   return toCourseJudgment(
     checks,
     `两轮最大速度 ${runs.map((run) => Math.max(...speedsOf(run), 0)).join(' / ')}，陨石位移 ${runs.map((run) => motionOf(trace, '陨石', run).length).join(' / ')} 次。`,
     '速度随分数变快，陨石换上了炽热造型，速度也没有超过上限。',
-    '难度曲线还没做出来：先让速度跟着分数变快，再补表现和上限。',
+    failLine,
   )
 }
 

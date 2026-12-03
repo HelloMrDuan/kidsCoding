@@ -3,7 +3,7 @@
  *
  * 这些测试直接构造课堂 judgeRun 所消费的 RunTrace，用来核对“练习判定 = 课堂
  * 真实判定 + 练习附加条件”的组合逻辑；真实浏览器里的运行证据在
- * tests/e2e/ops-063-g2-u3-workspace-practice.spec.ts。
+ * tests/e2e/ops-065-g2-u3-workspace-practice.spec.ts。
  */
 import { describe, expect, it } from 'vitest'
 

@@ -4,11 +4,12 @@ import Link from 'next/link'
 
 import type { EventPracticeExercise, GridPracticeExercise, ScratchPracticeExercise, U4PracticeExercise, UnitPracticeProject, WorkspacePracticeExercise } from './practice-model'
 import { EventPracticeRunner } from './event-practice-runner'
+import { SharedStoryPracticeRunner } from './g1-story-practice-runner'
 import { GridPracticeRunner } from './grid-practice-runner'
 import { ScratchPracticeRunner } from './scratch-practice-runner'
-import { getUnitPracticeProject } from './practice-registry'
 import { U4PracticeRunner } from './u4-practice-runner'
 import { WorkspacePracticeRunner } from './workspace-practice-runner'
+import { getUnitPracticeProject } from './practice-registry'
 
 function projectAsExercise(project: UnitPracticeProject): GridPracticeExercise {
   return {
@@ -136,23 +137,15 @@ function projectAsU4Exercise(project: UnitPracticeProject): U4PracticeExercise {
   }
 }
 
-/**
- * The page passes only the unit id: projects may carry `workspaceEvaluate`
- * functions, which cannot cross the server/client boundary as props.
- */
 export function UnitPracticeClient({ unitId, owner, host }: { unitId: string; owner: string | null; host?: string }) {
   const project = getUnitPracticeProject(unitId)
   if (!project) {
     return (
       <main className="min-h-screen bg-[linear-gradient(150deg,#eaf7f0_0%,#f7faff_65%,#fff9ea_100%)] px-4 py-6 md:px-8">
-        <p className="mx-auto max-w-6xl rounded-2xl bg-white p-5 text-sm text-slate-600">这个单元还没有登记综合项目。</p>
+        <p className="mx-auto max-w-6xl rounded-2xl bg-white p-5 text-sm text-slate-600">这个单元还没有登记真实综合项目。</p>
       </main>
     )
   }
-  return <UnitPracticeView project={project} owner={owner} host={host} />
-}
-
-function UnitPracticeView({ project, owner, host }: { project: UnitPracticeProject; owner: string | null; host?: string }) {
   const exercise = project.engine === 'event'
     ? projectAsEventExercise(project)
     : project.engine === 'scratch'
@@ -208,7 +201,9 @@ function UnitPracticeView({ project, owner, host }: { project: UnitPracticeProje
           </details>
         </header>
 
-        {exercise.engine === 'event' ? (
+        {project.engine === 'story' && project.storyExercise ? (
+          <SharedStoryPracticeRunner key={project.id} exercise={project.storyExercise} owner={owner} onSaved={() => undefined} mode="project" />
+        ) : exercise.engine === 'event' ? (
           <EventPracticeRunner key={project.id} exercise={exercise} owner={owner} onSaved={() => undefined} mode="project" />
         ) : exercise.engine === 'scratch' ? (
           <ScratchPracticeRunner key={project.id} exercise={exercise} owner={owner} onSaved={() => undefined} mode="project" />
