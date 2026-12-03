@@ -57,6 +57,13 @@ const KNOWN_FAILURES = new Set<string>(
     pattern_short: true,
     wrong_route: true,
     wrong_facing: true,
+    bridge_closed: true,
+    no_lever_here: true,
+    no_pinecone_here: true,
+    pinecone_twice: true,
+    pinecones_missed: true,
+    red_light: true,
+    no_signal_here: true,
   } satisfies Record<GridFailure, true>),
 )
 
@@ -86,7 +93,7 @@ function cleanProgram(step: GridLessonStep, value: unknown): ProgramBlock[] {
   return sanitizeProgram(value, gridAllowedSet(step), MAX_PROGRAM_BLOCKS)
 }
 
-const PROGRAM_KEYS = new Set(['type', 'disconnected', 'times', 'body'])
+const PROGRAM_KEYS = new Set(['type', 'disconnected', 'times', 'body', 'condition', 'then', 'else'])
 
 /**
  * 严格结构比较：实际值必须与按白名单整形后的程序逐块相同（多余的键、
@@ -111,6 +118,19 @@ function sameCleanProgram(actual: unknown, clean: ProgramBlock[]): boolean {
     } else if (item.body !== undefined) {
       return false
     }
+    if (block.condition !== undefined) {
+      if (item.condition !== block.condition) return false
+    } else if (item.condition !== undefined) {
+      return false
+    }
+    for (const branch of ['then', 'else'] as const) {
+      const expected = block[branch]
+      if (expected) {
+        if (!sameCleanProgram(item[branch], expected)) return false
+      } else if (item[branch] !== undefined) {
+        return false
+      }
+    }
     return true
   })
 }
@@ -120,8 +140,11 @@ function cloneProgram(blocks: ProgramBlock[]): ProgramBlock[] {
     const copy: ProgramBlock = { type: block.type }
     if (typeof block.line === 'string') copy.line = block.line
     if (typeof block.times === 'number') copy.times = block.times
+    if (typeof block.condition === 'string') copy.condition = block.condition
     if (block.disconnected === true) copy.disconnected = true
     if (block.body) copy.body = cloneProgram(block.body)
+    if (block.then) copy.then = cloneProgram(block.then)
+    if (block.else) copy.else = cloneProgram(block.else)
     return copy
   })
 }

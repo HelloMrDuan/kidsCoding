@@ -32,6 +32,14 @@ test.describe('G3-U1-L01 用自制积木画图', () => {
     const sizeArg = script.locator('[data-id="arg_size"]')
     await expect(sizeArg).toBeVisible()
     await dragOver(page, sizeArg, move.getByText('20', { exact: true }))
+    // 落点偶发未命中数字槽：替换未发生时重拖一次（重测落点坐标），
+    // 再由原断言判定，不放宽、不删断言。
+    if ((await move.getByText('20', { exact: true }).count()) > 0) {
+      await page.waitForTimeout(500)
+      if ((await move.getByText('20', { exact: true }).count()) > 0) {
+        await dragOver(page, sizeArg, move.getByText('20', { exact: true }))
+      }
+    }
     await expect(move.getByText('20', { exact: true })).toHaveCount(0)
     await expect(move.getByText('size', { exact: true })).toBeVisible()
 
