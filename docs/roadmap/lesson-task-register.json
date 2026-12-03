@@ -1024,7 +1024,7 @@
       "unitId": "G1-U3",
       "focusConcept": "事件",
       "plannedLearningOutcome": "能使用事件解释并完成「点击打开宝箱」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1037,13 +1037,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/607",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u3-story.spec.ts › L01 desktop/mobile；2026-12-02 本机真实 Chrome：原样初始程序运行后真实点击宝箱，重复打开失败诊断、撤回重复积木后单击通过、进入引导关补块并再次点击通过、保存刷新恢复；桌面 1440×900 截图 docs/product/g1-u3-story/evidence/L01-desktop.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U3 批次 U3；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U3-L02",
@@ -1052,7 +1052,7 @@
       "unitId": "G1-U3",
       "focusConcept": "事件",
       "plannedLearningOutcome": "能使用事件解释并完成「判断是否拿钥匙」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1065,13 +1065,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/607",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u3-story.spec.ts › L02 desktop/mobile；2026-12-02 本机真实 Chrome：先开门失败诊断，程序列表真实把“拿起钥匙”移到开门前通过，截图 docs/product/g1-u3-story/evidence/L02-desktop.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U3 批次 U3；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U3-L03",
@@ -1080,7 +1080,7 @@
       "unitId": "G1-U3",
       "focusConcept": "条件",
       "plannedLearningOutcome": "能使用条件解释并完成「记录得到的星星」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1093,13 +1093,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/607",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u3-story.spec.ts › L03 desktop/mobile；2026-12-02 本机真实 Chrome：两颗星停在 2 分的失败诊断，真实补“x 增加 40 + 收集星星”后 score=3、狐狸到 x=80 通过，截图 docs/product/g1-u3-story/evidence/L03-desktop.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U3 批次 U3；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U3-L04",
@@ -1108,7 +1108,7 @@
       "unitId": "G1-U3",
       "focusConcept": "条件",
       "plannedLearningOutcome": "能使用条件解释并完成「碰到障碍停下来」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1121,13 +1121,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/607",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u3-story.spec.ts › L04 desktop/mobile；2026-12-02 本机真实 Chrome：朝北走偏未碰撞的失败诊断，程序列表把朝向改为东后真实碰撞、速度变 0、data-collided=true 通过，截图 docs/product/g1-u3-story/evidence/L04-desktop.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U3 批次 U3；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U3-L05",
@@ -1136,7 +1136,7 @@
       "unitId": "G1-U3",
       "focusConcept": "变量",
       "plannedLearningOutcome": "能使用变量解释并完成「按钮切换白天黑夜」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1149,13 +1149,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/607",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u3-story.spec.ts › L05 desktop/mobile 与 tablet/phone；2026-12-02 本机真实 Chrome：连续两次真实点击按钮，错误分支从未进入夜晚的失败诊断；把“否则”改为夜晚后两次点击回到白天通过；平板 768×1024、手机 375×812 同流程，截图 docs/product/g1-u3-story/evidence/L05-*.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U3 批次 U3；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U3-L06",
@@ -1164,7 +1164,7 @@
       "unitId": "G1-U3",
       "focusConcept": "变量",
       "plannedLearningOutcome": "能使用变量解释并完成「互动故事分支」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1177,13 +1177,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/607",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u3-story.spec.ts › L06 desktop/mobile；2026-12-02 本机真实 Chrome：choice=hill 走“否则”的失败诊断，程序列表改为 river 后走“就”分支、最终背景 riverbank 通过，截图 docs/product/g1-u3-story/evidence/L06-desktop.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U3 批次 U3；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U4-L01",

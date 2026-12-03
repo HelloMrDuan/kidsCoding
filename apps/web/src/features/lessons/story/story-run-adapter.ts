@@ -67,6 +67,7 @@ export class StoryLessonRunAdapter implements SlotRunAdapter {
   private timer: ReturnType<typeof setTimeout> | null = null
   private pendingClick = false
   private clickListener: ((event: Event) => void) | null = null
+  private clickIds: string[] = []
   private frames: StorySim['frames'] = []
   private index = 0
   private state: EngineState = { x: 0, score: 0, running: false, frames: 0 }
@@ -116,13 +117,17 @@ export class StoryLessonRunAdapter implements SlotRunAdapter {
 
     if (programNeedsClick(blocks)) {
       this.pendingClick = true
+      this.clickIds = []
+      const required = Math.max(1, step.requiredClicks ?? 1)
       this.clickListener = (event: Event) => {
         const detail = (event as CustomEvent<{ id?: string }>).detail
         const id = detail?.id
         if (!id) return
+        this.clickIds.push(id)
+        if (this.clickIds.length < required) return
         this.removeClickListener()
         this.pendingClick = false
-        this.start(blocks, id)
+        this.start(blocks, this.clickIds)
       }
       window.addEventListener(CLICK_EVENT, this.clickListener)
       return
@@ -130,9 +135,9 @@ export class StoryLessonRunAdapter implements SlotRunAdapter {
     this.start(blocks, null)
   }
 
-  private start(blocks: StoryDraft['programs'][string], clicked: string | null) {
+  private start(blocks: StoryDraft['programs'][string], clicks: string[] | null) {
     if (!this.lesson || !this.step) return
-    this.judgment = judgeStory(this.lesson, this.step, blocks, { clicked })
+    this.judgment = judgeStory(this.lesson, this.step, blocks, { clicks: clicks ?? undefined })
     this.lastJudgment = toJudgmentResult(this.judgment)
     this.frames = this.judgment.sim.frames
     this.index = 0
@@ -183,6 +188,7 @@ export class StoryLessonRunAdapter implements SlotRunAdapter {
     this.clearTimer()
     this.removeClickListener()
     this.pendingClick = false
+    this.clickIds = []
     this.state = { ...this.state, running: false }
   }
 
