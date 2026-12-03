@@ -21,6 +21,10 @@
   GUI.setAppElement(root)
   const editor = GUI.createStandaloneRoot(editorState, root)
   editor.render({ menuBarHidden: true, canSave: false, canShare: false, backpackVisible: false })
+  // 默认作品：createStandaloneRoot 不含 HashParserHOC、不调 setProjectId，
+  // 不补这一行 VM 永远空作品（0 targets），舞蹈秀等非空会 30 秒超时锁死。
+  // 与旧 bridge-host.html 同款做法（GUI.setProjectId(GUI.defaultProjectId)）。
+  editorState.dispatch(GUI.setProjectId(GUI.defaultProjectId))
 
   const vm = editorState.store.getState().scratchGui.vm
   const protocol = 'kidscoding-scratch-bridge'
