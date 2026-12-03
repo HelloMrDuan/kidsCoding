@@ -84,9 +84,9 @@ function l01({ solution = false, step = 99 } = {}) {
         name: '路牌', costume: 'sign', x: 0, y: 120,
         scripts: [
           { x: 20, y: 20, blocks: [flag(), gotoXY(0, 120), show(), say('按空格开始')] },
-          { x: 20, y: 140, blocks: [whenKey('space'),
+          { x: 20, y: 180, blocks: [whenKey('space'),
             ...(guard ? [ifThen(eq(V('游戏状态'), 0), startTransitions)] : startTransitions)] },
-          { x: 20, y: 280, blocks: [whenBroadcast('出发'), say('收到，出发！')] },
+          { x: 20, y: 330, blocks: [whenBroadcast('出发'), say('收到，出发！')] },
         ],
       },
       {
@@ -271,10 +271,10 @@ function l05({ solution = false, step = 99 } = {}) {
         x: START.x, y: START.y,
         scripts: [
           { x: 20, y: 20, blocks: [flag(), setVar('生命', 3), setVar('得分', 0), setVar('重试次数', 0), gotoXY(START.x, START.y), show()] },
-          heroMoveScripts()[1],
-          { x: 20, y: 300, blocks: [flag(), forever([ifThen(touching('尖刺'), hurt), wait(0.03)])] },
+          { ...heroMoveScripts()[1], y: 250 },
+          { x: 20, y: 780, blocks: [flag(), forever([ifThen(touching('尖刺'), hurt), wait(0.03)])] },
           { x: 420, y: 140, blocks: [flag(), forever([ifThen(gt(V('受伤冷却'), 0), [changeVar('受伤冷却', -1)]), wait(0.03)])] },
-          { x: 420, y: 300, blocks: [whenKey('r'), ...resetBlocks] },
+          { x: 420, y: 370, blocks: [whenKey('r'), ...resetBlocks] },
           { x: 620, y: 20, blocks: [flag(), forever([ifThen(lt(V('生命'), 1), [switchBackdrop('地牢'), say('失败'), stopAllU2()]), wait(0.03)])] },
         ],
       },
@@ -319,10 +319,10 @@ function l06({ solution = false, step = 99 } = {}) {
         x: START.x, y: START.y,
         scripts: [
           { x: 20, y: 20, blocks: [flag(), setVar('生命', 3), setVar('游戏状态', 0), gotoXY(START.x, START.y), show()] },
-          heroMoveScripts()[1],
+          { ...heroMoveScripts()[1], y: 220 },
           { x: 420, y: 20, blocks: [flag(), forever([ifThen(touching('尖刺'), hurt), wait(0.03)])] },
           ...(cooldown ? [{ x: 620, y: 20, blocks: [flag(), forever([ifThen(gt(V('受伤冷却'), 0), [changeVar('受伤冷却', -1)]), wait(0.03)])] }] : []),
-          { x: 420, y: 200, blocks: [whenKey('r'), ...resetBlocks] },
+          { x: 420, y: 280, blocks: [whenKey('r'), ...resetBlocks] },
           { x: 620, y: 200, blocks: [flag(), forever([ifThen(lt(V('生命'), 1), [switchBackdrop('地牢'), say('失败'), stopAllU2()]), wait(0.03)])] },
           { x: 820, y: 20, blocks: [flag(), forever([ifThen(and(eq(listLength('背包'), 3), touching('门')), [
             setVar('游戏状态', 2), switchBackdrop('胜利庭院'), broadcast('胜利'),

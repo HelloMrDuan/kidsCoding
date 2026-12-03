@@ -86,11 +86,15 @@ export async function judge(bytes: ArrayBuffer, step: number): Promise<CourseJud
     checks.push(check('summary', 'task', '最后总结收到三条反馈', summaryOk,
       runs[0]?.said.at(-1) ?? '没有总结'))
   }
+  // 检查提示按关卡区分：只提当前关及之前关的任务，不提前要求后续关内容。
+  let failLine = '反馈墙还没收齐：先把第三位测试员的编号改对。'
+  if (step >= 1) failLine = '反馈墙还没收齐：先把第三位测试员的编号改对，再补去重。'
+  if (step >= 2) failLine = '反馈墙还没收齐：先把第三位测试员的编号改对，再补去重和总结。'
   return toCourseJudgment(
     checks,
     `两轮反馈各 ${runs.map((run) => run.notes.length).join(' / ')} 条，反馈数 ${runs.map((run) => run.count).join(' / ')}。`,
     '三位测试员的反馈都收齐了，重复按键不会重复记录，也做了总结。',
-    '反馈墙还没收齐：先把第三位测试员的编号改对，再补去重和总结。',
+    failLine,
   )
 }
 
