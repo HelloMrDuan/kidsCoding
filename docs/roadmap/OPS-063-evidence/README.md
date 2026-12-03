@@ -52,7 +52,7 @@ npx vitest run src/features/practice/g2-u1-practice.test.ts \
 cd apps/web
 PRACTICE_E2E_BASE=http://127.0.0.1:3502 npx playwright test \
   --config=playwright.practice-g2.config.ts
-# 23 passed (2.5m)
+# 23 passed (1.6m)
 ```
 
 覆盖：
