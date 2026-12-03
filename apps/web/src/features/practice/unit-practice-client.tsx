@@ -4,6 +4,7 @@ import Link from 'next/link'
 
 import type { EventPracticeExercise, GridPracticeExercise, ScratchPracticeExercise, U4PracticeExercise, UnitPracticeProject, WorkspacePracticeExercise } from './practice-model'
 import { EventPracticeRunner } from './event-practice-runner'
+import { G3PracticeRunner } from './g3-practice-runner'
 import { SharedStoryPracticeRunner } from './g1-story-practice-runner'
 import { GridPracticeRunner } from './grid-practice-runner'
 import { ScratchPracticeRunner } from './scratch-practice-runner'
@@ -74,9 +75,13 @@ function projectAsScratchExercise(project: UnitPracticeProject): ScratchPractice
     hints: project.suggestions,
     allowedBlocks: [],
     starterBlocks: [],
-    transfer: '单元综合项目：把本单元的舞台、角色、造型、声音、广播和顺序组合成一场自己的演出。',
+    transfer: project.platform === 'g3-golden'
+      ? '单元综合项目：把本单元知识组合成自己的作品，自动检查只覆盖真实 VM 能客观确认的部分。'
+      : '单元综合项目：把本单元的舞台、角色、造型、声音、广播和顺序组合成一场自己的演出。',
     sourceLessonId: project.sourceLessonId ?? '',
     taskId: project.sourceTaskId ?? 'create',
+    sourceStep: project.sourceStep ?? 0,
+    platform: project.platform,
     requiredCapabilities: project.objectiveAcceptance,
     openEnded: true,
   }
@@ -205,6 +210,8 @@ export function UnitPracticeClient({ unitId, owner, host }: { unitId: string; ow
           <SharedStoryPracticeRunner key={project.id} exercise={project.storyExercise} owner={owner} onSaved={() => undefined} mode="project" />
         ) : exercise.engine === 'event' ? (
           <EventPracticeRunner key={project.id} exercise={exercise} owner={owner} onSaved={() => undefined} mode="project" />
+        ) : exercise.engine === 'scratch' && exercise.platform === 'g3-golden' ? (
+          <G3PracticeRunner key={project.id} exercise={exercise} owner={owner} host={host} onSaved={() => undefined} mode="project" />
         ) : exercise.engine === 'scratch' ? (
           <ScratchPracticeRunner key={project.id} exercise={exercise} owner={owner} onSaved={() => undefined} mode="project" />
         ) : exercise.engine === 'workspace' ? (

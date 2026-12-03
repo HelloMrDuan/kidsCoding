@@ -147,6 +147,9 @@ export type ScratchPracticeExercise = PracticeBase & {
   sourceLessonId: string
   /** The existing lesson task whose real VM judgment this exercise reuses. */
   taskId?: ScratchPracticeTaskId
+  /** G3 golden course activity index whose real judge this practice reuses. */
+  sourceStep?: number
+  platform?: 'g2-lab' | 'g3-golden'
   /** Objective checks the VM can really make; empty for open creative work. */
   requiredCapabilities: string[]
   openEnded: boolean
@@ -260,6 +263,9 @@ export type UnitPracticeProject = {
   choices?: Array<{ target: EventActorId; label: string }>
   sourceLessonId?: string
   sourceStepId?: string
+  /** G3 Scratch golden unit project: the real course judge step reused as acceptance. */
+  sourceStep?: number
+  platform?: 'g2-lab' | 'g3-golden'
   /** G1 故事单元项目：完整可运行的练习规格，由共享故事引擎真实判定。 */
   storyExercise?: StoryPracticeExercise
   /** Scratch project: the existing lesson task that objective acceptance reuses. */

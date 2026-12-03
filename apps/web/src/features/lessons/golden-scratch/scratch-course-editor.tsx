@@ -32,11 +32,27 @@ export type ScratchGoldenCourse = {
 
 export type CourseJudgment = { passed: boolean; detail: string; observed?: boolean }
 
-export function ScratchCourseEditor({ course, owner, host, judge }: {
+/**
+ * Optional practice presentation for the same real editor/judge. Practice uses
+ * its own draft key (course.id), shows a practice label instead of classroom
+ * steps, and reports saves/passes so the practice envelope can record them.
+ */
+export type CoursePracticeChrome = {
+  label: string
+  backHref: string
+  note: string
+  testId?: string
+  links?: ReadonlyArray<{ href: string; label: string }>
+}
+
+export function ScratchCourseEditor({ course, owner, host, judge, practice, onSaved, onPassed }: {
   course: ScratchGoldenCourse
   owner: string
   host?: string
   judge: (bytes: ArrayBuffer, stepIndex: number, observed: boolean) => Promise<CourseJudgment>
+  practice?: CoursePracticeChrome
+  onSaved?: (info: { verified: boolean }) => void
+  onPassed?: () => void
 }) {
   const hostUrl = scratchGuiUrl(host)
   if (course.fitPhone) hostUrl?.searchParams.set('layout', 'fit-phone')
@@ -159,6 +175,7 @@ export function ScratchCourseEditor({ course, owner, host, judge }: {
     initialArchive.current = bytes
     setDirty(edited.current !== captured)
     setVerified(progress.verified && edited.current === captured)
+    onSaved?.({ verified: progress.verified && edited.current === captured })
   }
 
   function check() {
@@ -185,6 +202,7 @@ export function ScratchCourseEditor({ course, owner, host, judge }: {
         setStepIndex(nextStep)
         setObserved(nextObserved)
         setAchievementEarned(earned)
+        if (checked && !verified) onPassed?.()
         if (outcome.passed) {
           setHint(0)
           setPrediction('')
@@ -215,11 +233,22 @@ export function ScratchCourseEditor({ course, owner, host, judge }: {
   }
 
   return (
-    <main className="kc-scratch-course">
+    <main className="kc-scratch-course" data-testid={practice?.testId} data-practice={practice ? 'true' : undefined}>
+      {practice && (
+        <section className="kc-scratch-course-practice" aria-label="练习目标">
+          <p className="kc-scratch-course-practice-eyebrow">{practice.label}</p>
+          <h2>{step.title}</h2>
+          <p data-testid="practice-goal">{step.goal}</p>
+          <p className="kc-scratch-course-practice-note">{practice.note}</p>
+        </section>
+      )}
       <header className="kc-scratch-course-toolbar">
-        <div><h1>{course.title}</h1><p>第 {stepIndex + 1} / {course.activities.length} 关 · {step.title} · {dirty ? '有改动未保存' : '本机作品'}{achievementEarned && (verified ? ' · 当前作品已通过检查' : ' · 当前作品待重新检查')}</p></div>
+        <div><h1>{course.title}</h1><p>{practice ? `${practice.label} · ${step.title} · ${practice.note} · ` : `第 ${stepIndex + 1} / ${course.activities.length} 关 · `}{dirty ? '有改动未保存' : '本机作品'}{achievementEarned && (verified ? ' · 当前作品已通过检查' : ' · 当前作品待重新检查')}</p></div>
         <div className="kc-scratch-course-actions">
-          <WorkspaceLink href={`/learn/catalog/${course.id}`} className="kc-action-surface kc-btn-outline kc-btn-sm">返回</WorkspaceLink>
+          <WorkspaceLink href={practice?.backHref ?? `/learn/catalog/${course.id}`} className="kc-action-surface kc-btn-outline kc-btn-sm">{practice ? '回课堂' : '返回'}</WorkspaceLink>
+          {practice?.links?.map((link) => (
+            <WorkspaceLink key={link.href} href={link.href} className="kc-action-surface kc-btn-outline kc-btn-sm">{link.label}</WorkspaceLink>
+          ))}
           <button className="kc-action-surface kc-btn-outline kc-btn-sm" type="button" onClick={() => setGuide(v => !v)} aria-expanded={guide}>任务指引</button>
           <button className="kc-action-surface kc-btn-outline kc-btn-sm" type="button" disabled={!canEdit} onClick={() => void act(async client => {
             const captured = edited.current
@@ -250,7 +279,7 @@ export function ScratchCourseEditor({ course, owner, host, judge }: {
           <button type="button" className="kc-action-surface kc-btn-outline kc-btn-sm" onClick={() => setGuide(false)}>收起指引</button>
           <p>{course.story}</p>
           <h2>{verified ? course.completionTitle : step.title}</h2>
-          {achievementEarned && <p>历史成就 · {course.badge}</p>}
+          {achievementEarned && !practice && <p>历史成就 · {course.badge}</p>}
           {verified && course.nextLessonId && <WorkspaceLink href={`/learn/catalog/${course.nextLessonId}`} className="kc-action-surface kc-btn-outline kc-btn-sm">下一课</WorkspaceLink>}
           {!verified && <p>{step.goal}</p>}
           {!verified && step.prediction && <label className="kc-scratch-course-prediction">

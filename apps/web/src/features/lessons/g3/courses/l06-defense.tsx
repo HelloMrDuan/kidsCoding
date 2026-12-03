@@ -4,55 +4,7 @@ import {
   broadcastsOf, check, clonesOf, fmt, runG3Project, saysOf, toCourseJudgment, varsOf, type G3Drive, type G3DriveContext, type G3Trace,
 } from '../shared/trace'
 import { ScratchCourseEditor, type CourseJudgment, type ScratchGoldenCourse } from '../../golden-scratch/scratch-course-editor'
-
-const course: ScratchGoldenCourse = {
-  id: 'G3-U1-L06',
-  title: '星际防御小游戏',
-  story: '最后一关：飞船要在敌机越过防线前把它们击落。凑齐五次命中就胜利，生命用完就失败，按 R 还能重新开始。把开火、胜负和重开连成完整游戏。',
-  sample: '/scratch-samples/g3-u1-l06-golden-starter.sb3',
-  fitPhone: true,
-  completionTitle: '星际防御完成',
-  badge: '游戏设计师',
-  activities: [
-    {
-      title: '让飞船开火',
-      goal: '按空格试试，现在只有冷却在变，没有光弹。在开火脚本里生成一枚光弹克隆体，让光弹从炮口向上飞。',
-      hints: [
-        '光弹角色已经有“作为克隆体启动”的脚本，缺的是生成。',
-        '在飞船的开火判断里找“创建光弹的克隆体”。',
-        '把它放在设置冷却之前，再按空格观察光弹从炮口出发。',
-      ],
-    },
-    {
-      title: '设计胜利条件',
-      goal: '击落五架敌机后游戏应该结束。加一段判断：得分大于 4 且还没结束时，把游戏结束设为 1，广播“胜利”，再广播“清理”。',
-      prediction: { question: '得分到达 5 后，敌机还会继续出现吗？', choices: ['会继续出现', '应该停止出现'] },
-      hints: [
-        '胜负判断要反复检查，所以放进“重复执行”。',
-        '结束前先判断“游戏结束 = 0”，避免重复触发。',
-        '依次设置游戏结束、广播胜利、广播清理，字幕员会显示胜利文字。',
-      ],
-    },
-    {
-      title: '设计失败条件',
-      goal: '三架敌机越过防线后，生命会变成 0。补上失败判断：生命小于 1 且游戏还没结束时，设置游戏结束、广播“失败”和“清理”。',
-      hints: [
-        '失败和胜利一样，只需要触发一次。',
-        '用“生命 < 1”和“游戏结束 = 0”一起判断。',
-        '设置游戏结束为 1，再广播失败和清理，让场上分身退场。',
-      ],
-    },
-    {
-      title: '修好重新挑战',
-      goal: '失败后按 R，现在只把得分清零，生命和结束状态还留着。让 R 键把得分、生命、游戏结束、冷却全部复位，广播“开始游戏”，并重新生成敌机。',
-      hints: [
-        '重新开始要回到和第一次绿旗相同的起点。',
-        '看着绿旗脚本，把漏掉的变量逐个补进 R 键脚本。',
-        '最后广播“开始游戏”，敌机生成循环才会重新工作。',
-      ],
-    },
-  ],
-}
+import { course } from './l06-defense.course'
 
 function skilledDriver() {
   return (context: G3DriveContext) => {

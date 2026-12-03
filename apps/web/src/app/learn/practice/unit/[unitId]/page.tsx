@@ -16,6 +16,7 @@ export default async function UnitPracticePage({ params }: { params: Promise<{ u
   if (!project) notFound()
   if (project.engine === 'grid' && !project.level) notFound()
   if (project.engine === 'event' && (!project.eventLevel || !project.goalSpec)) notFound()
+  if (project.engine === 'scratch' && project.platform === 'g3-golden' && (!project.sourceLessonId || project.sourceStep === undefined)) notFound()
   if (project.engine === 'story' && !project.storyExercise) notFound()
   const owner = await currentLessonDraftOwner()
   return <UnitPracticeClient unitId={project.unitId} owner={owner} host={process.env.SCRATCH_CREATE_GUI_URL} />

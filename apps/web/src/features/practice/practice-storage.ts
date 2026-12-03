@@ -148,7 +148,7 @@ export function parsePracticeDraft(raw: string | null): PracticeDraft | null {
       : undefined
     const cleanArchiveKey = typeof draft.archiveKey === 'string' &&
       (
-        (draft.engine === 'scratch' && /^G2-U\d-(?:L\d{2}-(?:basic|advanced|creative|project)|project)$/.test(draft.archiveKey)) ||
+        (draft.engine === 'scratch' && /^(?:G[23]-U\d-L\d{2}-(?:basic|advanced|creative|project)|G[23]-U\d-project)$/.test(draft.archiveKey)) ||
         (draft.engine === 'workspace' && /^[A-Za-z0-9-]{1,80}$/.test(draft.archiveKey))
       )
       ? draft.archiveKey
@@ -257,7 +257,7 @@ export function collectPracticeWorks(storage: Pick<Storage, 'getItem' | 'length'
         title: draft.workTitle || draft.title,
         meta: isSavedProject
           ? `Scratch 课后练习 · ${kindLabel}`
-          : draft.kind === 'project' ? '单元项目 · 森林寻路' : `课后练习 · ${kindLabel}`,
+          : draft.kind === 'project' ? `单元项目 · ${draft.title}` : `课后练习 · ${kindLabel}`,
         updatedAt: draft.savedAt,
         source: 'local',
         href: draft.kind === 'project' ? `/learn/practice/unit/${draft.unitId}` : `/learn/practice/${draft.lessonId}?exercise=${encodeURIComponent(draft.exerciseId)}`,

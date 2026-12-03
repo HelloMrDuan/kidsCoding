@@ -1,4 +1,9 @@
 .kc-scratch-course { min-width: 0; color: var(--kc-text); }
+.kc-scratch-course-practice { padding: 12px; border-bottom: 1px solid var(--kc-line); background: #fffbeb; }
+.kc-scratch-course-practice-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: #92400e; }
+.kc-scratch-course-practice h2 { margin-top: 4px; font-size: 18px; font-weight: 820; }
+.kc-scratch-course-practice > p + p { margin-top: 4px; }
+.kc-scratch-course-practice-note { font-size: 13px; color: #78716c; }
 .kc-scratch-course-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px; border-bottom: 1px solid var(--kc-line); background: white; }
 .kc-scratch-course-toolbar h1 { font-size: 20px; font-weight: 820; }
 .kc-scratch-course-actions { display: flex; flex-wrap: wrap; gap: 6px; }
