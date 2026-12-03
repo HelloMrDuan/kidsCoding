@@ -785,4 +785,46 @@ export class ScratchBridgeClient {
       await new Promise((r) => setTimeout(r, intervalMs))
     }
   }
+
+  /**
+   * 等作品结构有效：轮询 get-project，直到返回的 project 含恰好 1 个舞台
+   * 且无外部扩展（与 readScratchImport 的结构校验同一标准）。
+   * 冷启动时 load-project 回 'loaded' 后，首个 get-project 仍可能读到
+   * 载入中的瞬时工程（0 targets / 舞台未就位）：G3-U2-L01 首测即因此
+   * 被 readScratchImport 以“此文件缺少有效舞台或包含不支持的外部扩展”
+   * 拒收，检查无判定可出（U1/U2/U3 首测失败快照同款告警）。单次超时 /
+   * 报错 / 结构无效不直接失败，继续轮询到总超时；超时才抛错，不启用
+   * 检查按钮（与 waitUntilProjectNonEmpty 同款有界轮询）。
+   */
+  async waitUntilProjectValid(
+    timeoutMs = 30000,
+    intervalMs = 500,
+    attemptTimeoutMs = 5000,
+  ): Promise<BridgeProjectResult> {
+    const started = Date.now()
+    let lastError: Error | null = null
+    for (;;) {
+      try {
+        const res = await this.getProject(attemptTimeoutMs)
+        const stages = res.project.targets.filter((target) => target.isStage === true).length
+        const extensionURLs = (res.project as unknown as { extensionURLs?: Record<string, unknown> }).extensionURLs
+        if (
+          res.project.targets.length > 0 &&
+          stages === 1 &&
+          (!extensionURLs || Object.keys(extensionURLs).length === 0)
+        ) {
+          return res
+        }
+        lastError = new Error('作品结构暂无效：舞台数量不是 1 个，或含外部扩展。')
+      } catch (e) {
+        lastError = e instanceof Error ? e : new Error(String(e))
+      }
+      if (Date.now() - started > timeoutMs) {
+        throw new Error(
+          `GUI 作品结构一直未就绪（${lastError?.message ?? '舞台数量或扩展异常'}），请刷新页面重试`,
+        )
+      }
+      await new Promise((r) => setTimeout(r, intervalMs))
+    }
+  }
 }
