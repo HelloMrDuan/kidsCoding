@@ -60,6 +60,21 @@ async function loadWithBridge(client: ScratchBridgeClient, data: ArrayBuffer): P
 }
 
 /**
+ * After-class practice wrapper: the caller supplies a one-level lesson built
+ * from an existing classroom level (same starter, events, seed and real
+ * judge), an independent storage key, and the envelope callbacks.
+ */
+export type U4PracticePageConfig = {
+  lesson: U4LessonSpec
+  /** Independent IndexedDB key; never the classroom lesson id. */
+  draftKey: string
+  label: string
+  testId: string
+  onSaved?: (passed: boolean) => void
+  onPassed?: () => void
+}
+
+/**
  * 服务端页面只传课程编号：判定函数不能跨 RSC 边界序列化，
  * 课程配置（含 judge）统一在这个客户端组件里按编号取。
  */
@@ -67,11 +82,16 @@ export function ScratchCoursePage({
   lessonId,
   owner,
   host,
+  practice,
 }: {
-  lessonId: string
+  lessonId?: string
   owner: string
   host?: string
+  practice?: U4PracticePageConfig
 }) {
+  if (practice) {
+    return <CoursePage lesson={practice.lesson} owner={owner} host={host} practice={practice} />
+  }
   const lesson = U4_LESSONS.find((item) => item.id === lessonId)
   if (!lesson) {
     return (
@@ -87,11 +107,15 @@ function CoursePage({
   lesson,
   owner,
   host,
+  practice,
 }: {
   lesson: U4LessonSpec
   owner: string
   host?: string
+  practice?: U4PracticePageConfig
 }) {
+  /** Practice gets its own course draft row; the classroom draft stays untouched. */
+  const storageKey = practice?.draftKey ?? lesson.id
   const address = useMemo(() => scratchGuiUrl(host)?.href ?? '', [host])
   const origin = useMemo(() => {
     if (!address) return ''
@@ -103,7 +127,7 @@ function CoursePage({
   }, [address])
 
   const [levelId, setLevelId] = useState(lesson.levels[0].id)
-  const [panelOpen, setPanelOpen] = useState(false)
+  const [panelOpen, setPanelOpen] = useState(practice != null)
   const [projectReady, setProjectReady] = useState(false)
   const [restoring, setRestoring] = useState(false)
   const [checking, setChecking] = useState(false)
@@ -148,7 +172,7 @@ function CoursePage({
         form: formRef.current,
       })
       try {
-        const revision = await saveCourseDraft(owner, lesson.id, merged, prev?.revision ?? 0)
+        const revision = await saveCourseDraft(owner, storageKey, merged, prev?.revision ?? 0)
         const next = { ...merged, revision }
         draftRef.current = next
         setDraft(next)
@@ -161,7 +185,7 @@ function CoursePage({
         return false
       }
     },
-    [lesson.id, owner],
+    [owner, storageKey],
   )
 
   const persistLastLevel = useCallback(
@@ -173,7 +197,7 @@ function CoursePage({
         lastLevel: target,
       }
       try {
-        const revision = await saveCourseDraft(owner, lesson.id, merged, prev?.revision ?? 0)
+        const revision = await saveCourseDraft(owner, storageKey, merged, prev?.revision ?? 0)
         const next = { ...merged, revision }
         draftRef.current = next
         setDraft(next)
@@ -181,7 +205,7 @@ function CoursePage({
         // 只记住“上次关卡”这一步失败，不影响当前作品；下次打开回到第一关。
       }
     },
-    [lesson.id, owner],
+    [owner, storageKey],
   )
 
   const applyLoadedLevel = useCallback(
@@ -232,7 +256,7 @@ function CoursePage({
       try {
         if (cancelled) return
         setRestoring(true)
-        const stored = await loadCourseDraft(owner, lesson.id).catch(() => undefined)
+        const stored = await loadCourseDraft(owner, storageKey).catch(() => undefined)
         if (cancelled) return
         if (stored) {
           draftRef.current = stored
@@ -275,7 +299,7 @@ function CoursePage({
       client.dispose()
       clientRef.current = null
     }
-  }, [address, applyLoadedLevel, lesson.id, lesson.levels, origin, owner])
+  }, [address, applyLoadedLevel, lesson.levels, origin, owner, storageKey])
 
   const handleCheck = useCallback(async () => {
     const client = clientRef.current
@@ -305,9 +329,13 @@ function CoursePage({
       })
       const judged = spec.judge(trace, { form: formRef.current })
       setJudgments((prev) => ({ ...prev, [currentLevel]: judged }))
+      let recorded = saved
       if (judged.passed) {
-        await persistLevel(res.sb3, currentLevel, true)
+        recorded = (await persistLevel(res.sb3, currentLevel, true)) || saved
+        // Practice envelope and hub state are updated only after the real judge passes.
+        practice?.onPassed?.()
       }
+      if (recorded) practice?.onSaved?.(judged.passed)
       if (!saved) {
         setNotice('检查完成了，但这一版作品没能保存到本机（见顶栏保存状态）。判定只对这一版作品有效。')
       }
@@ -319,7 +347,7 @@ function CoursePage({
       setChecking(false)
       judgingRef.current = false
     }
-  }, [checking, judgments, lesson.levels, persistLevel, projectReady])
+  }, [checking, judgments, lesson.levels, persistLevel, practice, projectReady])
 
   const switchLevel = useCallback(
     async (targetId: string) => {
@@ -416,12 +444,12 @@ function CoursePage({
         knowledgeRule: '变量、条件与广播来自学生自己搭的积木',
         scopeLabel: '教学定向',
       },
-      draftKey: `kidscoding-draft:${lesson.id}`,
+      draftKey: `kidscoding-draft:${storageKey}`,
       backHref: lesson.backHref,
       help: lesson.guide,
       demo: false,
     }),
-    [lesson, level],
+    [lesson, level, storageKey],
   )
 
   const saveState: SaveState =
@@ -485,6 +513,8 @@ function CoursePage({
     <StudioShell lesson={studioLesson} saveState={saveState} saveMessage={saveMessage} shellControl={shellControl}>
       <div
         data-testid="u4-studio-main"
+        data-practice-testid={practice?.testId}
+        data-engine={practice ? 'u4' : undefined}
         style={{ position: 'relative', flex: 1, minHeight: 0, display: 'flex', background: '#fff' }}
       >
         <style>{`
@@ -558,7 +588,12 @@ function CoursePage({
         </p>
 
         {panelOpen && (
-          <aside data-testid="u4-panel" className="u4-panel" aria-label="关卡与提示">
+          <aside data-testid="u4-panel" className="u4-panel" aria-label={practice ? '练习目标与提示' : '关卡与提示'}>
+            {practice && (
+              <p data-testid="practice-mode-label" style={{ fontSize: 12, fontWeight: 700, color: '#0f766e' }}>
+                {practice.label} · 不计入正式课程完成
+              </p>
+            )}
             <p data-testid="u4-passed-count">
               已通过 {passedCount} / {lesson.levels.length} 关
             </p>

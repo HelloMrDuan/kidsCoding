@@ -21,7 +21,7 @@ import type { StoryCheck } from '@/features/lessons/story/story-model'
 
 export type PracticeTrack = 'G0' | 'G1' | 'G2' | 'G3'
 export type PracticeKind = 'basic' | 'advanced' | 'creative'
-export type PracticeEngine = 'grid' | 'event' | 'story' | 'scratch'
+export type PracticeEngine = 'grid' | 'event' | 'story' | 'scratch' | 'workspace' | 'u4'
 
 export type PracticeHints = readonly [string, string, string]
 
@@ -139,12 +139,55 @@ export type StoryPracticeExercise = PracticeBase & {
   diagnoses?: Partial<Record<StoryPracticeFailure, string>>
 }
 
+export type ScratchPracticeTaskId = 'practiceA' | 'practiceB' | 'debug' | 'create'
+
 export type ScratchPracticeExercise = PracticeBase & {
   engine: 'scratch'
   /** Existing G2/G3 course id whose real VM project and editor adapter are reused. */
   sourceLessonId: string
+  /** The existing lesson task whose real VM judgment this exercise reuses. */
+  taskId?: ScratchPracticeTaskId
   /** Objective checks the VM can really make; empty for open creative work. */
   requiredCapabilities: string[]
+  openEnded: boolean
+}
+
+/**
+ * A G2-U3 style lesson: LessonWorkspace + the lesson's own real Scratch VM
+ * adapter and slots. Practice reuses that runtime unchanged and only supplies
+ * an independent contract, start level, judge and draft key.
+ */
+export type WorkspacePracticeExercise = PracticeBase & {
+  engine: 'workspace'
+  sourceLessonId: string
+  /** Existing classroom level the child starts on; its approved params are untouched. */
+  initialLevel: string
+  /** Optional independent draft/contract id; unit projects use a stable project id. */
+  draftId?: string
+  /** Real VM trace -> practice verdict, built from the lesson's own judge. */
+  evaluate: (trace: unknown, levelId: string) => PracticeVerdict
+  openEnded: boolean
+}
+
+export type PracticeVerdict = { passed: boolean; detail: string }
+
+/**
+ * A G2-U4 lesson: the official Scratch GUI page shared by six lessons, each
+ * with three classroom levels whose starter, events and real VM judge live in
+ * the lesson module. Practice reuses that GUI, starter and judge unchanged and
+ * only supplies a practice-specific one-level spec plus an independent draft.
+ */
+export type U4PracticeExercise = PracticeBase & {
+  engine: 'u4'
+  sourceLessonId: string
+  /** Classroom level whose real starter, events, seed and judge are reused. */
+  sourceLevelId: string
+  /** Practice-only step line shown under the goal (never the answer). */
+  step: string
+  /** Objective capabilities the real judge confirms; empty checks stay open. */
+  objectiveCapabilities: string[]
+  /** Independent IndexedDB draft key, e.g. G2-U4-L01-basic or G2-U4-project. */
+  draftId: string
   openEnded: boolean
 }
 
@@ -153,6 +196,8 @@ export type PracticeExercise =
   | EventPracticeExercise
   | StoryPracticeExercise
   | ScratchPracticeExercise
+  | WorkspacePracticeExercise
+  | U4PracticeExercise
 
 export type PracticeLevel = {
   lessonId: string
@@ -173,6 +218,18 @@ export type StoryPracticeLevel = Omit<PracticeLevel, 'exercises'> & {
   exercises: [StoryPracticeExercise, StoryPracticeExercise, StoryPracticeExercise]
 }
 
+export type ScratchPracticeLevel = Omit<PracticeLevel, 'exercises'> & {
+  exercises: [ScratchPracticeExercise, ScratchPracticeExercise, ScratchPracticeExercise]
+}
+
+export type WorkspacePracticeLevel = Omit<PracticeLevel, 'exercises'> & {
+  exercises: [WorkspacePracticeExercise, WorkspacePracticeExercise, WorkspacePracticeExercise]
+}
+
+export type U4PracticeLevel = Omit<PracticeLevel, 'exercises'> & {
+  exercises: [U4PracticeExercise, U4PracticeExercise, U4PracticeExercise]
+}
+
 export type UnitPracticeProject = {
   id: string
   unitId: string
@@ -183,7 +240,7 @@ export type UnitPracticeProject = {
   knowledge: string[]
   /** Visible goals; no step-by-step solution. */
   goals: string[]
-  engine: 'grid' | 'event' | 'story' | 'scratch'
+  engine: 'grid' | 'event' | 'story' | 'scratch' | 'workspace' | 'u4'
   allowedBlocks: string[]
   starterBlocks: ProgramBlock[]
   /** Staged open suggestions, not an answer sequence. */
@@ -205,6 +262,14 @@ export type UnitPracticeProject = {
   sourceStepId?: string
   /** G1 故事单元项目：完整可运行的练习规格，由共享故事引擎真实判定。 */
   storyExercise?: StoryPracticeExercise
+  /** Scratch project: the existing lesson task that objective acceptance reuses. */
+  sourceTaskId?: ScratchPracticeTaskId
+  /** Workspace project: existing classroom level and its real judge-derived verdict. */
+  workspaceLevelId?: string
+  workspaceEvaluate?: (trace: unknown, levelId: string) => PracticeVerdict
+  /** U4 project: existing Scratch GUI lesson/level whose starter and real judge are reused. */
+  u4LevelId?: string
+  u4Step?: string
 }
 
 /**
