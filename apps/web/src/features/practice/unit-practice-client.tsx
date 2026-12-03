@@ -2,10 +2,12 @@
 
 import Link from 'next/link'
 
-import type { EventPracticeExercise, GridPracticeExercise, ScratchPracticeExercise, UnitPracticeProject } from './practice-model'
+import type { EventPracticeExercise, GridPracticeExercise, ScratchPracticeExercise, UnitPracticeProject, WorkspacePracticeExercise } from './practice-model'
 import { EventPracticeRunner } from './event-practice-runner'
 import { GridPracticeRunner } from './grid-practice-runner'
 import { ScratchPracticeRunner } from './scratch-practice-runner'
+import { getUnitPracticeProject } from './practice-registry'
+import { WorkspacePracticeRunner } from './workspace-practice-runner'
 
 function projectAsExercise(project: UnitPracticeProject): GridPracticeExercise {
   return {
@@ -78,12 +80,57 @@ function projectAsScratchExercise(project: UnitPracticeProject): ScratchPractice
   }
 }
 
-export function UnitPracticeClient({ project, owner }: { project: UnitPracticeProject; owner: string | null }) {
+function projectAsWorkspaceExercise(project: UnitPracticeProject): WorkspacePracticeExercise {
+  if (!project.sourceLessonId || !project.workspaceLevelId || !project.workspaceEvaluate) {
+    throw new Error(`${project.id} 缺少 LessonWorkspace 项目依赖`)
+  }
+  return {
+    id: project.id,
+    lessonId: project.unitId,
+    unitId: project.unitId,
+    track: project.track,
+    kind: 'creative',
+    engine: 'workspace',
+    title: project.title,
+    scenario: project.theme,
+    goal: project.goals.join('；'),
+    minutes: [20, 40],
+    hints: project.suggestions,
+    allowedBlocks: project.allowedBlocks,
+    starterBlocks: project.starterBlocks,
+    transfer: '单元综合项目：把本单元的随机、循环、判断与结束条件组合成一局完整的接力赛。',
+    sourceLessonId: project.sourceLessonId,
+    initialLevel: project.workspaceLevelId,
+    draftId: project.id.replace(/[^A-Za-z0-9-]+/g, '-'),
+    evaluate: project.workspaceEvaluate,
+    openEnded: true,
+  }
+}
+
+/**
+ * The page passes only the unit id: projects may carry `workspaceEvaluate`
+ * functions, which cannot cross the server/client boundary as props.
+ */
+export function UnitPracticeClient({ unitId, owner }: { unitId: string; owner: string | null }) {
+  const project = getUnitPracticeProject(unitId)
+  if (!project) {
+    return (
+      <main className="min-h-screen bg-[linear-gradient(150deg,#eaf7f0_0%,#f7faff_65%,#fff9ea_100%)] px-4 py-6 md:px-8">
+        <p className="mx-auto max-w-6xl rounded-2xl bg-white p-5 text-sm text-slate-600">这个单元还没有登记综合项目。</p>
+      </main>
+    )
+  }
+  return <UnitPracticeView project={project} owner={owner} />
+}
+
+function UnitPracticeView({ project, owner }: { project: UnitPracticeProject; owner: string | null }) {
   const exercise = project.engine === 'event'
     ? projectAsEventExercise(project)
     : project.engine === 'scratch'
       ? projectAsScratchExercise(project)
-      : projectAsExercise(project)
+      : project.engine === 'workspace'
+        ? projectAsWorkspaceExercise(project)
+        : projectAsExercise(project)
   return (
     <main className="min-h-screen bg-[linear-gradient(150deg,#eaf7f0_0%,#f7faff_65%,#fff9ea_100%)] px-4 py-6 md:px-8">
       <div className="mx-auto max-w-6xl space-y-4">
@@ -134,6 +181,8 @@ export function UnitPracticeClient({ project, owner }: { project: UnitPracticePr
           <EventPracticeRunner key={project.id} exercise={exercise} owner={owner} onSaved={() => undefined} mode="project" />
         ) : exercise.engine === 'scratch' ? (
           <ScratchPracticeRunner key={project.id} exercise={exercise} owner={owner} onSaved={() => undefined} mode="project" />
+        ) : exercise.engine === 'workspace' ? (
+          <WorkspacePracticeRunner key={project.id} exercise={exercise} owner={owner} onSaved={() => undefined} mode="project" />
         ) : (
           <GridPracticeRunner key={project.id} exercise={exercise} owner={owner} onSaved={() => undefined} mode="project" />
         )}

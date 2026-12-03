@@ -17,5 +17,5 @@ export default async function UnitPracticePage({ params }: { params: Promise<{ u
   if (project.engine === 'grid' && !project.level) notFound()
   if (project.engine === 'event' && (!project.eventLevel || !project.goalSpec)) notFound()
   const owner = await currentLessonDraftOwner()
-  return <UnitPracticeClient project={project} owner={owner} />
+  return <UnitPracticeClient unitId={project.unitId} owner={owner} />
 }

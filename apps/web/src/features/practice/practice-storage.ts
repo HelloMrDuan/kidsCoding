@@ -30,7 +30,8 @@ export type PracticeDraft = {
   scripts?: Record<string, ProgramBlock[]>
   goal?: { x: number; y: number }
   /** Scratch practice: the real .sb3 draft lives in the existing G2 IndexedDB store. */
-  engine?: 'scratch'
+  /** Workspace practice: the real .sb3 draft lives under the independent practice draft key. */
+  engine?: 'scratch' | 'workspace'
   archiveKey?: string
   passed: boolean
   savedAt: string
@@ -100,11 +101,14 @@ export function parsePracticeDraft(raw: string | null): PracticeDraft | null {
       ? { x: goal.x as number, y: goal.y as number }
       : undefined
     const cleanArchiveKey = typeof draft.archiveKey === 'string' &&
-      /^G2-U\d-L\d{2}-(?:basic|advanced|creative|project)$/.test(draft.archiveKey)
+      (
+        (draft.engine === 'scratch' && /^G2-U\d-L\d{2}-(?:basic|advanced|creative|project)$/.test(draft.archiveKey)) ||
+        (draft.engine === 'workspace' && /^[A-Za-z0-9-]{1,80}$/.test(draft.archiveKey))
+      )
       ? draft.archiveKey
       : undefined
-    if (draft.engine !== undefined && draft.engine !== 'scratch') return null
-    if (draft.engine === 'scratch' && !cleanArchiveKey) return null
+    if (draft.engine !== undefined && draft.engine !== 'scratch' && draft.engine !== 'workspace') return null
+    if ((draft.engine === 'scratch' || draft.engine === 'workspace') && !cleanArchiveKey) return null
     return {
       version: 1,
       exerciseId: draft.exerciseId,
@@ -116,6 +120,7 @@ export function parsePracticeDraft(raw: string | null): PracticeDraft | null {
       ...(scripts ? { scripts } : {}),
       ...(cleanGoal ? { goal: cleanGoal } : {}),
       ...(draft.engine === 'scratch' && cleanArchiveKey ? { engine: 'scratch' as const, archiveKey: cleanArchiveKey } : {}),
+      ...(draft.engine === 'workspace' && cleanArchiveKey ? { engine: 'workspace' as const, archiveKey: cleanArchiveKey } : {}),
       passed: draft.passed === true,
       savedAt: draft.savedAt,
       ...(typeof draft.workTitle === 'string' ? { workTitle: draft.workTitle.slice(0, 80) } : {}),
@@ -193,17 +198,17 @@ export function collectPracticeWorks(storage: Pick<Storage, 'getItem' | 'length'
       const draft = parsePracticeDraft(storage.getItem(key))
       if (!draft) continue
       const hasProgram = draft.blocks.length > 0 || Object.values(draft.scripts ?? {}).some((blocks) => blocks.length > 0)
-      const isScratch = draft.engine === 'scratch' && !!draft.archiveKey
-      if (!hasProgram && !isScratch) continue
+      const isSavedProject = (draft.engine === 'scratch' || draft.engine === 'workspace') && !!draft.archiveKey
+      if (!hasProgram && !isSavedProject) continue
       const kindLabel = draft.kind === 'project'
         ? '单元项目'
         : { basic: '基础', advanced: '进阶', creative: '创作' }[draft.kind]
       works.push({
         id: `practice:${draft.exerciseId}`,
-        kind: isScratch ? 'scratch' : 'blockly',
+        kind: isSavedProject ? 'scratch' : 'blockly',
         lessonId: draft.lessonId,
         title: draft.workTitle || draft.title,
-        meta: isScratch
+        meta: isSavedProject
           ? `Scratch 课后练习 · ${kindLabel}`
           : draft.kind === 'project' ? '单元项目 · 森林寻路' : `课后练习 · ${kindLabel}`,
         updatedAt: draft.savedAt,

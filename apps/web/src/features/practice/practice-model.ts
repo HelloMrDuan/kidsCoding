@@ -19,7 +19,7 @@ import type { Cell, GridFailure, GridLevel } from '@/features/lessons/grid/grid-
 
 export type PracticeTrack = 'G0' | 'G1' | 'G2' | 'G3'
 export type PracticeKind = 'basic' | 'advanced' | 'creative'
-export type PracticeEngine = 'grid' | 'event' | 'story' | 'scratch'
+export type PracticeEngine = 'grid' | 'event' | 'story' | 'scratch' | 'workspace'
 
 export type PracticeHints = readonly [string, string, string]
 
@@ -99,11 +99,31 @@ export type ScratchPracticeExercise = PracticeBase & {
   openEnded: boolean
 }
 
+/**
+ * A G2-U3 style lesson: LessonWorkspace + the lesson's own real Scratch VM
+ * adapter and slots. Practice reuses that runtime unchanged and only supplies
+ * an independent contract, start level, judge and draft key.
+ */
+export type WorkspacePracticeExercise = PracticeBase & {
+  engine: 'workspace'
+  sourceLessonId: string
+  /** Existing classroom level the child starts on; its approved params are untouched. */
+  initialLevel: string
+  /** Optional independent draft/contract id; unit projects use a stable project id. */
+  draftId?: string
+  /** Real VM trace -> practice verdict, built from the lesson's own judge. */
+  evaluate: (trace: unknown, levelId: string) => PracticeVerdict
+  openEnded: boolean
+}
+
+export type PracticeVerdict = { passed: boolean; detail: string }
+
 export type PracticeExercise =
   | GridPracticeExercise
   | EventPracticeExercise
   | StoryPracticeExercise
   | ScratchPracticeExercise
+  | WorkspacePracticeExercise
 
 export type PracticeLevel = {
   lessonId: string
@@ -124,6 +144,10 @@ export type ScratchPracticeLevel = Omit<PracticeLevel, 'exercises'> & {
   exercises: [ScratchPracticeExercise, ScratchPracticeExercise, ScratchPracticeExercise]
 }
 
+export type WorkspacePracticeLevel = Omit<PracticeLevel, 'exercises'> & {
+  exercises: [WorkspacePracticeExercise, WorkspacePracticeExercise, WorkspacePracticeExercise]
+}
+
 export type UnitPracticeProject = {
   id: string
   unitId: string
@@ -134,7 +158,7 @@ export type UnitPracticeProject = {
   knowledge: string[]
   /** Visible goals; no step-by-step solution. */
   goals: string[]
-  engine: 'grid' | 'event' | 'story' | 'scratch'
+  engine: 'grid' | 'event' | 'story' | 'scratch' | 'workspace'
   allowedBlocks: string[]
   starterBlocks: ProgramBlock[]
   /** Staged open suggestions, not an answer sequence. */
@@ -156,6 +180,9 @@ export type UnitPracticeProject = {
   sourceStepId?: string
   /** Scratch project: the existing lesson task that objective acceptance reuses. */
   sourceTaskId?: ScratchPracticeTaskId
+  /** Workspace project: existing classroom level and its real judge-derived verdict. */
+  workspaceLevelId?: string
+  workspaceEvaluate?: (trace: unknown, levelId: string) => PracticeVerdict
 }
 
 /**

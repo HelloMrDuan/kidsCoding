@@ -1,18 +1,32 @@
-# OPS-063 G2 课后练习验收证据（G2-U1 全量 + G2-U2 全量 + G2-U3-L01）
+# OPS-063 G2 课后练习验收证据（G2-U1/U2 全量 + G2-U3 全量 L01–L06）
 
-日期：2026-12-03（首批 2026-12-02）
+日期：2026-12-03（首批 2026-12-02；G2-U3-L02–L06 于 2026-12-03 补齐）
 分支：`codex/post-practice-g2`
 基底：main `b478c661`（含 #596 G2-U4、#601–#603 G3 课程）；练习基础设施 PR #611
-课程依赖：main 上已合并的 G2-U1 / G2-U2 / G2-U3-L01 真实 Scratch VM 课程
-环境：Windows 11、Node 20.17.0（dev/E2E）、Node 22.22.3（Vitest/tsc）、真实 Chrome（Playwright `channel=chrome`）、dev server `127.0.0.1:3502`。
+课程依赖：main 上已合并的 G2-U1 / G2-U2 真实 Scratch VM 课程，以及 G2-U3-L02–L06 的 `LessonWorkspace` 课程
+环境：Windows 11、Node 20.17.0（dev/E2E）、Node 22.22.3（Vitest/tsc）、真实 Chrome（Playwright `channel=chrome`）、dev server `localhost:3502`。
 
 ## 覆盖范围
 
 - G2-U1 六课 × 3 题 = 18 道练习（已完成质量整改）
-- G2-U2 六课 × 3 题 = 18 道练习（本批新增）
-- G2-U3-L01 三题（本批新增）
-- 单元项目：G2-U1「我的第一场 Scratch 小剧场」、G2-U2「我的动画音乐短片」
-- 合计：13 课 / 39 题 / 2 个单元项目
+- G2-U2 六课 × 3 题 = 18 道练习
+- G2-U3 六课 × 3 题 = 18 道练习（L01 复用 scratch-g2；L02–L06 使用 LessonWorkspace 练习模式）
+- 单元项目：G2-U1「我的第一场 Scratch 小剧场」、G2-U2「我的动画音乐短片」、G2-U3「水果接力挑战赛」
+- 合计：18 课 / 54 题 / 3 个单元项目
+
+复用：真实 Scratch VM（scratch-vm 5.0.300 iframe）、`ScratchG2Lab`、课程 `.sb3.b64` 样本、IndexedDB `.sb3` 草稿、练习独立 localStorage 信封、作品中心。未重建编辑器、VM、课程数据或判定；未复制未合并课程。
+
+## G2-U3-L02–L06：LessonWorkspace 练习模式
+
+五节课原本是独立的 `LessonWorkspace`（契约 + session + 真实 VM + 三个槽位）。本批新增共享练习桥 `workspace-practice.ts`，只扩展一层练习语义，不新建编辑器或运行时：
+
+- `withWorkspacePractice(inner, config)`：包装课堂适配器，启动时切到指定课堂关卡，运行结束后读取同一会话的真实 `RunTrace`，调用该课自己的 `judgeRun`，把结论作为练习判定交给共享壳。
+- `practiceContract(...)`：从课堂契约派生练习契约（独立标题、目标、提示、`scopeLabel`、草稿键）；课堂契约与课程进度不被改写。
+- `practiceDraftStore(...)`：练习草稿写入独立键 `kidscoding-draft:<lessonId>-practice-<kind>`；保存成功后同步练习信封。
+- `WorkspacePracticeRunner`：只渲染练习头部、目标、作品名与保存状态，下方复用该课自己的 `PracticePage`（同一个 VM、编辑器、舞台、角色槽位）。
+- 练习进度写入 `kids-post-practice-v1:<owner>:<exerciseId>`，与课堂草稿、课程进度、星星/卡片完全分开；作品中心可按练习记录重新打开。
+
+练习判定不是课堂任务的复述：基础/进阶换到课堂没有作为当前任务的关卡与条件组合，创作只在真实结果之上加必要的客观约束（例如 L02 进阶要求全部位移来自循环且至少 3 次；L03 基础要求只出现在右半边 0～180；L04 创作允许自定 1～9 分但必须一球一次；L05 创作允许自定时长与写法；L06 创作只要求真实结束）。
 
 复用：真实 Scratch VM（scratch-vm 5.0.300 iframe）、`ScratchG2Lab`、课程 `.sb3.b64` 样本、IndexedDB `.sb3` 草稿、练习独立 localStorage 信封、作品中心。未重建编辑器、VM、课程数据或判定；未复制未合并课程。
 
@@ -42,16 +56,36 @@ U3-L01 要求“出去再回来”“两段往返”“左右都改成非默认�
 cd apps/web
 npx vitest run src/features/practice/g2-u1-practice.test.ts \
   src/features/practice/g2-u2-practice.test.ts \
-  src/features/practice/g2-u3-practice.test.ts
-# 3 files / 20 tests passed
+  src/features/practice/g2-u3-practice.test.ts \
+  src/features/practice/g2-u3-workspace-practice.test.ts
+# 4 files / 29 tests passed
 ```
 
-覆盖：13 课三题齐全；每题有独立练习判定；练习目标文本不复制课堂目标；空观察值不通过；U1/U2/U3 代表题的正反例（帧速阈值、昼夜 + 停止、4 小节稳定、720° + 帧数、同步 + 新台词、踩点 + 30–60 秒、三段往返、非默认步数回车原点）；项目映射；练习信封与 `.sb3` 草稿键隔离。
+覆盖：18 课三题齐全；每题有独立练习判定；练习目标文本不复制课堂目标；空观察值不通过；U1/U2/U3-L01 代表题的正反例（帧速阈值、昼夜 + 停止、4 小节稳定、720° + 帧数、同步 + 新台词、踩点 + 30–60 秒、三段往返、非默认步数回车原点）；U3-L02–L06 的练习契约校验、独立草稿键、各课 judge 组合的正反例（2 次 × 75 不满足 L02 进阶、右半边范围、2 分 + 隐藏、6 秒起点、接力规则与创作结束条件）；项目映射；练习信封与 `.sb3` / LessonWorkspace 草稿键隔离。
+
+```bash
+cd apps/web
+PRACTICE_E2E_BASE=http://localhost:3502 npx playwright test \
+  --config=playwright.practice-g2.config.ts ops-063-g2-u3-workspace-practice.spec.ts
+# 22 passed (3.6m)
+```
+
+G2-U3-L02–L06 共 22 条真实 Chrome 用例（三断点 × 7 条 + 单元项目），覆盖：
+
+- L02 基础：左半边水果，循环 2 次 × -50 接住；练习信封 `passed:true`、独立草稿键存在、课堂键不存在；刷新后恢复程序与完成状态；三端均通过。
+- L02 进阶：2 次 × 75 课堂可接住但违反“至少 3 次循环移动”的练习条件 → 不通过；3 次 × 50 全部由循环完成 → 通过；三端均验证。
+- L03 基础：真实随机 0～180 取值 10 次 → 任务达标；课堂键不写入；三端均通过。
+- L04 基础：慢球重复 50 次 + 如果 + 1 分 + 隐藏 → 红球一次、蓝球零次 → 通过；三端均通过。
+- L05 基础：10 秒倒计时 + 重复直到 + 广播 → 真实虚拟时钟数到 0 → 通过；三端均通过。
+- L06 基础：点按搭出完整接力程序并真实运行到结束条件 → 规则与随机都达标；三端均通过。
+- G2-U3 单元项目：复用 L06 真实 VM，练习信封 `engine:'workspace'`、`archiveKey:'G2-U3-project'`、独立草稿键 `kidscoding-draft:G2-U3-project`。
+
+G2-U1/U2/L01 既有验收（`ops-063-post-practice-g2.spec.ts`）：
 
 ```bash
 cd apps/web
 PRACTICE_E2E_BASE=http://127.0.0.1:3502 npx playwright test \
-  --config=playwright.practice-g2.config.ts
+  --config=playwright.practice-g2.config.ts ops-063-post-practice-g2.spec.ts
 # 23 passed (1.6m)
 ```
 
@@ -72,14 +106,18 @@ PRACTICE_E2E_BASE=http://127.0.0.1:3502 npx playwright test \
 | `G2-U1-L01-advanced-desktop-passed.png` | 进阶：舞台 no-op 后修复小鸟并通过 |
 | `G2-U1-L01-creative-desktop-passed.png` | 创作：自写台词 + 小鸟回窝 |
 | `G2-U2-L01-basic-desktop-passed.png` | U2 基础：完整一圈 + 每帧可见 |
+| `G2-U3-L02-basic-{desktop,tablet,phone}-passed.png` | U3-L02 基础：左半边接住 + 三断点 |
+| `G2-U3-L03-basic-desktop-passed.png` | U3-L03 基础：右半边随机 10 次 |
+| `G2-U3-L04-basic-desktop-passed.png` | U3-L04 基础：慢球 + 判断 + 隐藏 |
+| `G2-U3-L05-basic-desktop-passed.png` | U3-L05 基础：10 秒倒计时 + 广播 |
+| `G2-U3-L06-basic-desktop-passed.png` | U3-L06 基础：完整接力一局 |
+| `G2-U3-project-desktop.png` | U3 单元项目：真实 VM + 独立项目草稿 |
 | `G2-U1-L01-desktop.png` / `-tablet.png` / `-phone.png` | 三断点 |
 
 ## 未覆盖与后续依赖（如实记录）
 
-- G2-U3-L02–L06：五节课是独立的 `LessonWorkspace` + 契约/参数/判定架构，练习若只换文案仍会执行课堂同一关；需要把练习参数（初始水果位置、篮子位置、运行条件）接入每课的 session/judge，属于跨五课的结构改造，本批未实现，未冒充完成。
 - G2-U4：真实官方 Scratch GUI 课程（#596）已有三关与真实 VM 判定；练习需要独立的课程规格（不同 starter/判定）与官方 GUI 练习适配、独立草稿键，本批未实现。
-- 因此 G2 本批实际交付 13/24 课、39/72 题、2/4 个项目；未达到 G2 全量 24/72/4。
-- 2026-12-03 复核：按继续开发指令优先评估 G2-U3-L02–L06 与 G2-U4。前者每课是独立的 `LessonWorkspace` 会话 / 关卡参数 / 契约判定，练习必须能覆盖关卡初始值并换用练习判定，不能只换标题；后者是官方 Scratch GUI 课程页，需要独立的练习存档键、练习关卡规格与作品中心接线。两项都属于跨课结构改造，本批未实现，也不以“只改文案”冒充完成，保持 13/24 如实记录。
+- 因此 G2 本批实际交付 18/24 课、54/72 题、3/4 个项目；未达到 G2 全量 24/72/4。
 - G0-U4 依赖 #604，G1 剩余 23 课依赖 #605–#608；两处均未合并，本批未复制、未实现。
 - 本批未修改 workflow、部署或正式发布状态；未自行合并、部署或关账。
 
