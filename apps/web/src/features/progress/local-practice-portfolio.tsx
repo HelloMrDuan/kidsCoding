@@ -11,6 +11,7 @@ import { buildScratchWork } from './scratch-portfolio'
 import { readScratchDraftMeta, removeScratchDraft } from '@/features/scratch-vm/scratch-local-draft'
 import { findUploadConflicts } from './cloud-upload-conflict'
 import { collectGridWorks, removeGridWork } from './grid-portfolio'
+import { collectPracticeWorks, removePracticeDraft } from '@/features/practice/practice-storage'
 import { removeLaunchProjectDraft } from '@/features/lessons/launch-v3/launch-v3-project'
 import { useDraftOwnerLock } from '@/features/lessons/use-draft-owner-lock'
 
@@ -29,6 +30,7 @@ export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | nul
   const [page, setPage] = useState(1)
   const [scratchWorks, setScratchWorks] = useState<PortfolioWork[]>([])
   const [gridWorks, setGridWorks] = useState<PortfolioWork[]>([])
+  const [practiceWorks, setPracticeWorks] = useState<PortfolioWork[]>([])
   const [deleteMessage, setDeleteMessage] = useState('')
   const progress = useSyncExternalStore(
     subscribeGuestProgress,
@@ -40,9 +42,11 @@ export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | nul
     try {
       setItems(collectLocalPractices(window.localStorage))
       setGridWorks(collectGridWorks(window.localStorage, gridOwner))
+      setPracticeWorks(collectPracticeWorks(window.localStorage, gridOwner))
     } catch {
       setItems([])
       setGridWorks([])
+      setPracticeWorks([])
     }
     setLoaded(true)
   }
@@ -189,6 +193,9 @@ export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | nul
       } else if (work.kind === 'python') {
         window.localStorage.removeItem(PRACTICE_STORAGE_PREFIX + work.lessonId)
         refresh()
+      } else if (work.id.startsWith('practice:')) {
+        removePracticeDraft(window.localStorage, gridOwner, work.id.slice('practice:'.length))
+        refresh()
       } else if (work.id.startsWith('grid:')) {
         if (gridLocked) return
         removeGridWork(window.localStorage, work.lessonId, gridOwner)
@@ -206,9 +213,9 @@ export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | nul
   }
 
   const works = useMemo(() => {
-    const merged = [...buildPortfolioWorks({ progress, practices: items, cloudDrafts }), ...scratchWorks, ...(gridLocked ? [] : gridWorks)]
+    const merged = [...buildPortfolioWorks({ progress, practices: items, cloudDrafts }), ...scratchWorks, ...(gridLocked ? [] : gridWorks), ...practiceWorks]
     return merged.sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
-  }, [progress, items, cloudDrafts, scratchWorks, gridWorks, gridLocked])
+  }, [progress, items, cloudDrafts, scratchWorks, gridWorks, gridLocked, practiceWorks])
   const shown = filter === 'all' ? works : works.filter((work) => work.kind === filter)
   const pages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE))
   const current = Math.min(page, pages)

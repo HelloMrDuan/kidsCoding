@@ -6,6 +6,7 @@ import { getCatalogLesson, getUnitProject } from '@/features/curriculum/full-cat
 import { getLessonMaturity } from '@/features/curriculum/lesson-maturity'
 import { g0u3LoopLessons } from '@/content/curriculum/g0-u3-loop-lessons'
 import { EVENT_V3_ROUTE_PREFIX } from '@/features/lessons/event-v3/event-v3-lessons'
+import { getPracticeLevel, practiceRoute } from '@/features/practice/practice-registry'
 
 export default async function CatalogLessonPage({ params }: { params: Promise<{ lessonId: string }> }) {
   const { lessonId } = await params
@@ -16,6 +17,7 @@ export default async function CatalogLessonPage({ params }: { params: Promise<{ 
   const maturity = getLessonMaturity(lesson.id)!
   const trial = maturity.trialAvailable ? maturity.trialRoute : null
   const gridIntroduction = g0u3LoopLessons[lesson.id]?.trialIntroduction
+  const practice = getPracticeLevel(lesson.id)
   // OPS-053/OPS-054/OPS-055: G0-U2 event lessons, G0-U3-L04 and G0-U3-L06 open the V3 studio
   // (/studio/blockly/event/<id>); any unmigrated event lesson keeps /learn/event-lab/<id>.
   // Both keep the same event card.
@@ -106,6 +108,20 @@ export default async function CatalogLessonPage({ params }: { params: Promise<{ 
             <h2 className="mt-2 text-xl font-black">试试亲手运行第一段 Python 程序</h2>
             <p className="mt-2 text-sm leading-7 text-slate-600">提供可修改的代码、实际 Python 标准输出和本地自动反馈。该入口不是正式课程发布，也不会提交成绩。</p>
             <Link data-testid="python-trial-entry" href={trial} className="mt-4 inline-flex rounded-full bg-emerald-700 px-6 py-3 font-bold text-white">进入 Python 实验室 →</Link>
+          </section>
+        ) : null}
+        {practice ? (
+          <section className="rounded-[2rem] border-2 border-sky-200 bg-white p-6 shadow-sm" data-testid="practice-entry">
+            <p className="text-xs font-bold text-sky-700">课后练习 · 独立记录，不影响正式课程进度</p>
+            <h2 className="mt-2 text-xl font-black">学完再来三题：基础、进阶、创作</h2>
+            <p className="mt-2 text-sm leading-7 text-slate-600">换一个场景独立完成、改条件修错误，再自己决定目标和做法。每题都有三层收起提示，只有真实运行通过才算完成；作品会保存到“我的作品”。</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {practice.exercises.map((exercise) => (
+                <Link key={exercise.id} href={practiceRoute(lesson.id, exercise.kind)} data-testid={`practice-entry-${exercise.kind}`} className="rounded-full border border-sky-300 bg-sky-50 px-4 py-2 text-sm font-bold text-sky-900">
+                  {{ basic: '基础练习', advanced: '进阶练习', creative: '创作练习' }[exercise.kind]} →
+                </Link>
+              ))}
+            </div>
           </section>
         ) : null}
         <div className="flex flex-wrap gap-3">

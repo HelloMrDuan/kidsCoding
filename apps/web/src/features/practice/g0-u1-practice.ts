@@ -1,0 +1,635 @@
+/**
+ * G0-U1 课后练习：森林寻路。
+ *
+ * 每课三题：
+ * - 基础：同一概念，换一个场景 / 参数 / 目标，独立完成；
+ * - 进阶：把本课与前一课组合，改条件、修错误或处理边界；
+ * - 创作：孩子自己选目标格并编排，客观部分由真实网格引擎判定，
+ *   审美与讲述保持开放。
+ *
+ * 教室关卡数据不在这里复制；本文件只写课后练习自己的关卡、程序与文案。
+ */
+import type { ProgramBlock } from '@/features/lessons/blockly/program-tree'
+import type { GridFailure } from '@/features/lessons/grid/grid-engine'
+
+import type {
+  GridPracticeLevel,
+  GridPracticeExercise,
+  UnitPracticeProject,
+} from './practice-model'
+
+const P = (...types: string[]): ProgramBlock[] => [
+  { type: 'when_start' },
+  ...types.map((type) => ({ type })),
+]
+const R = 'move_right_cell'
+const L = 'move_left'
+const U = 'move_up'
+const D = 'move_down'
+const F = 'move_forward'
+const TL = 'turn_left'
+const TR = 'turn_right'
+const K = 'pick_key'
+const O = 'open_door'
+
+const base = {
+  track: 'G0' as const,
+  unitId: 'G0-U1',
+  engine: 'grid' as const,
+  allowedBlocks: ['when_start', R, U, D, L, F],
+}
+
+function failure(diagnoses: Partial<Record<GridFailure, string>>) {
+  return diagnoses
+}
+
+const L01: GridPracticeExercise[] = [
+  {
+    ...base,
+    id: 'G0-U1-L01/basic',
+    lessonId: 'G0-U1-L01',
+    kind: 'basic',
+    title: '给奶奶送蘑菇',
+    scenario: '小狐狸要去第 3 棵树下给奶奶送蘑菇。树屋门口到奶奶家隔着两格草地。',
+    goal: '让“开始时”带着箭头，刚好停在第 3 棵树。',
+    minutes: [5, 10],
+    hints: [
+      '先看奶奶家离小狐狸几格，再决定接几块箭头。',
+      '每块“向右走一格”或“向前走一格”只走一格。',
+      '从小狐狸开始数：1、2，接 2 块箭头，再运行。',
+    ],
+    starterBlocks: [],
+    transfer: '换了收件人和目标格（第 3 棵树下），仍然只考“开始事件 + 数步数”。',
+    level: { cols: 4, rows: 1, start: { x: 0, y: 0, facing: 'right' }, goal: { x: 2, y: 0 }, scenery: 'treehouse' },
+    solutions: [P(R, R), P(F, F)],
+    counterExamples: [
+      { program: P(R), failure: 'not_at_goal' },
+      { program: P(R, R, R, R), failure: 'out_of_bounds' },
+    ],
+  },
+  {
+    ...base,
+    id: 'G0-U1-L01/advanced',
+    lessonId: 'G0-U1-L01',
+    kind: 'advanced',
+    title: '绕开水洼',
+    scenario: '雨后草地中间积了一个水洼。小伙伴住在右上角，直着走会踩进水里。',
+    goal: '先向上走一格，再向右走到小伙伴家，不能踩进水洼。',
+    minutes: [10, 15],
+    hints: [
+      '这段程序第一步就往右，正好踩进了水洼。',
+      '先把方向换成“向上”，绕过水洼后再向右。',
+      '试试：向上 1 格，再向右 2 格。',
+    ],
+    starterBlocks: P(R, R),
+    transfer: '把基础题的直路改成 2 行地图并加入水洼，必须先换方向再走，属于条件变化与错误修复。',
+    level: {
+      cols: 3,
+      rows: 2,
+      start: { x: 0, y: 1, facing: 'right' },
+      goal: { x: 2, y: 0 },
+      water: [{ x: 1, y: 1 }],
+      scenery: 'treehouse',
+    },
+    solutions: [P(U, R, R)],
+    counterExamples: [{ program: P(R, R), failure: 'fell_in_water' }],
+    diagnoses: failure({ fell_in_water: '扑通！第一步向右就踩进了水洼。先向上绕过去。' }),
+  },
+  {
+    ...base,
+    id: 'G0-U1-L01/creative',
+    lessonId: 'G0-U1-L01',
+    kind: 'creative',
+    title: '今天去谁家',
+    scenario: '小狐狸要挑一位朋友送蘑菇。朋友家在水洼的另一边，路线由你决定；可以走上面，也可以先绕到右边再回来。',
+    goal: '选一位朋友，把蘑菇屋放到那一格，再拼一条不踩水洼的路线。',
+    minutes: [15, 30],
+    hints: [
+      '先选朋友，再看朋友家在左边还是右边、上面还是下面。',
+      '水洼在中间，直着走会掉进去；可以分两段走。',
+      '例如选最右边的朋友：先向右 2 格，再向下 1 格绕过水洼，再向右 2 格，最后向上回到朋友家。',
+    ],
+    starterBlocks: [],
+    transfer: '目标格、路线和讲述都由孩子决定；引擎只检查“安全到达所选朋友家”，没有唯一答案。',
+    level: {
+      cols: 6,
+      rows: 2,
+      start: { x: 0, y: 0, facing: 'right' },
+      goal: { x: 2, y: 0 },
+      water: [{ x: 3, y: 0 }],
+      scenery: 'treehouse',
+    },
+    goalChoices: [
+      { cell: { x: 2, y: 0 }, label: '小刺猬 · 水洼前' },
+      { cell: { x: 4, y: 0 }, label: '小松鼠 · 水洼后' },
+      { cell: { x: 5, y: 0 }, label: '小鹿 · 最右边' },
+    ],
+    solutions: [P(R, R)],
+    counterExamples: [{ program: P(R, R, R), failure: 'fell_in_water' }],
+  },
+]
+
+const L02: GridPracticeExercise[] = [
+  {
+    ...base,
+    id: 'G0-U1-L02/basic',
+    lessonId: 'G0-U1-L02',
+    kind: 'basic',
+    title: '把信送到树顶',
+    scenario: '邮差今天要把信送到正上方的树屋。树屋在头顶两格，左右两边都没有路。',
+    goal: '用向上或向前的箭头，刚好走到正上方的树屋。',
+    minutes: [5, 10],
+    hints: [
+      '树屋在小狐狸的正上方，不在左边或右边。',
+      '“向上走一格”每块只往上走一格。',
+      '接 2 块“向上走一格”，再运行。',
+    ],
+    starterBlocks: [],
+    transfer: '从横向送信改为纵向两格，考同一组方向积木的选择。',
+    level: { cols: 3, rows: 3, start: { x: 0, y: 2, facing: 'up' }, goal: { x: 0, y: 0 }, scenery: 'signpost' },
+    solutions: [P(U, U)],
+    counterExamples: [
+      { program: P(U), failure: 'not_at_goal' },
+      { program: P(L), failure: 'out_of_bounds' },
+    ],
+  },
+  {
+    ...base,
+    id: 'G0-U1-L02/advanced',
+    lessonId: 'G0-U1-L02',
+    kind: 'advanced',
+    title: '池塘边的邮路',
+    scenario: '池塘挡住了中间两列。小伙伴住在右上角，邮差必须沿着干地绕过去。',
+    goal: '从池塘外侧绕到右上角，全程不能踩水。',
+    minutes: [10, 15],
+    hints: [
+      '沿最下面一排向右走到头，再向上走，能绕开整片池塘。',
+      '也可以先沿左边向上走到顶，再向右走到头。',
+      '先修掉“向右 1 格后马上向上”的那一步。',
+    ],
+    starterBlocks: P(R, U, U, R, R),
+    transfer: '把上一课的 2 行水洼扩大到 4×4 池塘，路线要分成“贴边走 + 到角落再转”两段。',
+    level: {
+      cols: 4,
+      rows: 4,
+      start: { x: 0, y: 3, facing: 'right' },
+      goal: { x: 3, y: 0 },
+      water: [
+        { x: 1, y: 2 },
+        { x: 2, y: 2 },
+        { x: 1, y: 1 },
+      ],
+      scenery: 'signpost',
+    },
+    solutions: [P(R, R, R, U, U, U), P(U, U, U, R, R, R)],
+    counterExamples: [{ program: P(R, U, U, R, R), failure: 'fell_in_water' }],
+  },
+  {
+    ...base,
+    id: 'G0-U1-L02/creative',
+    lessonId: 'G0-U1-L02',
+    kind: 'creative',
+    title: '这封信送给谁',
+    scenario: '邮局收到三封没有写地址的信。你替邮差决定收信人，再自己选一条不经过池塘的路。',
+    goal: '选一位收信人，把信送到他家；路线要避开池塘。',
+    minutes: [15, 30],
+    hints: [
+      '先看收信人在小狐狸的哪一边，横着差几格、竖着差几格。',
+      '池塘在左下角，可以从上面或右边绕。',
+      '例如送右上角：先沿下边向右 3 格，再向上 2 格。',
+    ],
+    starterBlocks: [],
+    transfer: '收信人、目标格和路线都由孩子决定；只客观检查是否安全到达。',
+    level: {
+      cols: 4,
+      rows: 3,
+      start: { x: 0, y: 2, facing: 'right' },
+      goal: { x: 3, y: 0 },
+      water: [{ x: 1, y: 1 }],
+      scenery: 'signpost',
+    },
+    goalChoices: [
+      { cell: { x: 3, y: 0 }, label: '小熊 · 右上角' },
+      { cell: { x: 0, y: 0 }, label: '小兔 · 正上方' },
+      { cell: { x: 2, y: 0 }, label: '小松鼠 · 上排中间' },
+    ],
+    solutions: [P(R, R, R, U, U)],
+    counterExamples: [{ program: P(R, U), failure: 'fell_in_water' }],
+  },
+]
+
+const L03: GridPracticeExercise[] = [
+  {
+    ...base,
+    id: 'G0-U1-L03/basic',
+    lessonId: 'G0-U1-L03',
+    kind: 'basic',
+    title: '数到第五颗橡果',
+    scenario: '松鼠把五颗橡果排成一条线，每走一格捡一颗。小狐狸要从第一格走到第五颗橡果。',
+    goal: '刚好停在第 5 颗橡果上，不多也不少。',
+    minutes: [5, 10],
+    hints: [
+      '从第 1 格数到第 5 颗橡果，中间隔了 4 格。',
+      '接几块就走几格，别按橡果的编号来数。',
+      '接 4 块“向右走一格”。',
+    ],
+    starterBlocks: [],
+    transfer: '目标从第 4 格改到第 5 格，并换成数橡果的场景，考的仍是“格数 = 积木数”。',
+    level: { cols: 6, rows: 1, start: { x: 0, y: 0, facing: 'right' }, goal: { x: 4, y: 0 }, scenery: 'counting' },
+    solutions: [P(R, R, R, R), P(F, F, F, F)],
+    counterExamples: [
+      { program: P(R, R, R), failure: 'not_at_goal' },
+      { program: P(R, R, R, R, R), failure: 'not_at_goal' },
+    ],
+  },
+  {
+    ...base,
+    id: 'G0-U1-L03/advanced',
+    lessonId: 'G0-U1-L03',
+    kind: 'advanced',
+    title: '倒着数回家',
+    scenario: '小狐狸在路的最右边，脸朝左。家在第 2 格，最左边第 1 格后面就是小河。',
+    goal: '从最右边走回家，不能多走一步掉进河里。',
+    minutes: [10, 15],
+    hints: [
+      '先数清楚从第 6 格到第 2 格要走几格。',
+      '脸朝左时，“向前走一格”就是向左走。',
+      '现在只接了 3 块，还差 1 块；补 1 块“向左走一格”。',
+    ],
+    starterBlocks: P(L, L, L),
+    transfer: '方向反转为向左，并把地图边界换成小河；多走一步会真实掉水，考边界条件。',
+    level: {
+      cols: 6,
+      rows: 1,
+      start: { x: 5, y: 0, facing: 'left' },
+      goal: { x: 1, y: 0 },
+      water: [{ x: 0, y: 0 }],
+      scenery: 'counting',
+    },
+    solutions: [P(L, L, L, L), P(F, F, F, F)],
+    counterExamples: [{ program: P(L, L, L, L, L), failure: 'fell_in_water' }],
+  },
+  {
+    ...base,
+    id: 'G0-U1-L03/creative',
+    lessonId: 'G0-U1-L03',
+    kind: 'creative',
+    title: '把家安在哪里',
+    scenario: '小狐狸站在路中间，今天由你决定把家安在哪一格。左边、右边都可以，但要刚好走到。',
+    goal: '选一格安家，再拼出刚好走到的程序。',
+    minutes: [15, 30],
+    hints: [
+      '先看家在左边还是右边，选同一边的箭头。',
+      '从第 4 格开始数，隔几格就接几块。',
+      '例如家在最后一格：在右边，隔 3 格，接 3 块“向右走一格”。',
+    ],
+    starterBlocks: [],
+    transfer: '目标格由孩子决定，左右方向都开放；只检查“刚好到达”，没有固定答案。',
+    level: { cols: 7, rows: 1, start: { x: 3, y: 0, facing: 'right' }, goal: { x: 6, y: 0 }, scenery: 'counting' },
+    goalChoices: [
+      { cell: { x: 6, y: 0 }, label: '最右边的大树' },
+      { cell: { x: 5, y: 0 }, label: '右边第二格' },
+      { cell: { x: 0, y: 0 }, label: '最左边的树洞' },
+    ],
+    solutions: [P(R, R, R)],
+    counterExamples: [
+      { program: P(R, R), failure: 'not_at_goal' },
+      { program: P(R, R, R, R), failure: 'out_of_bounds' },
+    ],
+  },
+]
+
+const L04: GridPracticeExercise[] = [
+  {
+    ...base,
+    allowedBlocks: ['when_start', TL, TR, F, U, R],
+    id: 'G0-U1-L04/basic',
+    lessonId: 'G0-U1-L04',
+    kind: 'basic',
+    title: '转身爬上烟囱',
+    scenario: '小狐狸来到房子正面，烟囱在它头顶。它脸朝右，直接向前走会撞墙。',
+    goal: '先转身面向烟囱，再向前走两格爬上去。',
+    minutes: [5, 10],
+    hints: [
+      '烟囱在头顶，不在右边。',
+      '脸朝右时，“向左转”会变成朝上。',
+      '试试：向左转 1 次，再向前走 2 格。',
+    ],
+    starterBlocks: [],
+    transfer: '从“绕石头”改为“转身登高”，只考转身后朝向改变，不复制教室地图。',
+    level: { cols: 3, rows: 3, start: { x: 0, y: 2, facing: 'right' }, goal: { x: 0, y: 0 }, scenery: 'turnsign' },
+    solutions: [P(TL, F, F), P(U, U), P(TL, F, U)],
+    counterExamples: [{ program: P(F, F), failure: 'not_at_goal' }],
+  },
+  {
+    ...base,
+    allowedBlocks: ['when_start', TL, TR, F, U, R, L],
+    id: 'G0-U1-L04/advanced',
+    lessonId: 'G0-U1-L04',
+    kind: 'advanced',
+    title: '石墙外的果园',
+    scenario: '两块大石头挡住了近路，果园在右上角。小狐狸只能先沿左边绕到顶上，再横着走。',
+    goal: '绕过两块石头，走到右上角的果园。',
+    minutes: [10, 15],
+    hints: [
+      '第一步向右就撞上了石头。',
+      '先沿最左边一列向上走到顶，再向右走。',
+      '试试：向上 2 格，再向右 3 格。',
+    ],
+    starterBlocks: P(R, R),
+    transfer: '把单块石头扩大成石墙，必须完整绕行；starter 是真实撞石错误，孩子先跑再修。',
+    level: {
+      cols: 4,
+      rows: 3,
+      start: { x: 0, y: 2, facing: 'right' },
+      goal: { x: 3, y: 0 },
+      rocks: [
+        { x: 1, y: 2 },
+        { x: 2, y: 1 },
+      ],
+      scenery: 'turnsign',
+    },
+    solutions: [P(U, U, R, R, R), P(TL, F, F, TR, F, F, F)],
+    counterExamples: [{ program: P(R), failure: 'hit_rock' }],
+  },
+  {
+    ...base,
+    allowedBlocks: ['when_start', TL, TR, F, U, D, R, L],
+    id: 'G0-U1-L04/creative',
+    lessonId: 'G0-U1-L04',
+    kind: 'creative',
+    title: '给谁送伞',
+    scenario: '森林里下起了雨，三位朋友分别在三个方向。你挑一位朋友，自己决定怎么转弯绕开水洼。',
+    goal: '选一位朋友，把伞送到他家；路上不能踩进水洼。',
+    minutes: [15, 30],
+    hints: [
+      '先选朋友，再看他家在小狐狸的哪一边。',
+      '水洼在右下角，走上面一排能绕开。',
+      '例如送最远的朋友：先向上 2 格，再向右 4 格。',
+    ],
+    starterBlocks: [],
+    transfer: '朋友位置、转向时机和路线都由孩子决定；只验证安全到达所选朋友家。',
+    level: {
+      cols: 5,
+      rows: 3,
+      start: { x: 0, y: 2, facing: 'right' },
+      goal: { x: 4, y: 0 },
+      water: [{ x: 2, y: 2 }],
+      scenery: 'turnsign',
+    },
+    goalChoices: [
+      { cell: { x: 4, y: 0 }, label: '小鹿 · 右上角' },
+      { cell: { x: 0, y: 0 }, label: '小兔 · 正上方' },
+      { cell: { x: 4, y: 2 }, label: '小獾 · 右下角' },
+    ],
+    solutions: [P(U, U, R, R, R, R)],
+    counterExamples: [{ program: P(R, R), failure: 'fell_in_water' }],
+  },
+]
+
+const L05: GridPracticeExercise[] = [
+  {
+    ...base,
+    allowedBlocks: ['when_start', R, F, K, O],
+    id: 'G0-U1-L05/basic',
+    lessonId: 'G0-U1-L05',
+    kind: 'basic',
+    title: '借书证开门',
+    scenario: '图书馆的门锁着，借书证掉在门口第 2 格。拿到证才能开门进去还书。',
+    goal: '先捡借书证，再开门，最后走进书架。',
+    minutes: [5, 10],
+    hints: [
+      '门不会自己开，先要走到借书证那格。',
+      '捡到证后，要站在门旁边才能开门。',
+      '试试：向右 1 格捡证，向右 1 格，开门，再向右走到书架。',
+    ],
+    starterBlocks: [],
+    transfer: '把钥匙/树洞门换成借书证/图书馆门，考同一“先拿再开”的前提顺序。',
+    level: {
+      cols: 5,
+      rows: 1,
+      start: { x: 0, y: 0, facing: 'right' },
+      goal: { x: 4, y: 0 },
+      key: { x: 1, y: 0 },
+      door: { x: 3, y: 0 },
+      scenery: 'keyhook',
+    },
+    solutions: [P(R, K, R, O, R, R), P(F, K, F, O, F, F)],
+    counterExamples: [{ program: P(R, R, O), failure: 'need_key' }],
+  },
+  {
+    ...base,
+    allowedBlocks: ['when_start', R, U, D, L, F, K, O],
+    id: 'G0-U1-L05/advanced',
+    lessonId: 'G0-U1-L05',
+    kind: 'advanced',
+    title: '绕过水塘拿钥匙',
+    scenario: '钥匙不在直路上，门前的草地还积了水。小狐狸必须先拐上去拿钥匙，再回到门边。',
+    goal: '拿到钥匙、打开门，走到门后的家。',
+    minutes: [10, 15],
+    hints: [
+      '直着向右会踩进水塘，钥匙却在上方那一格。',
+      '先向上、再向右接近钥匙，然后回到门旁边。',
+      '试试：右 1 格捡钥匙，上 1 格，右 2 格，开门，再向右、向上。',
+    ],
+    starterBlocks: P(R, K, R, O),
+    transfer: '钥匙离开直路，水塘封住近路；需要“拿钥匙—绕行—开门—到达”的组合顺序。',
+    level: {
+      cols: 5,
+      rows: 3,
+      start: { x: 0, y: 2, facing: 'right' },
+      goal: { x: 4, y: 0 },
+      key: { x: 1, y: 2 },
+      door: { x: 3, y: 1 },
+      water: [{ x: 2, y: 2 }],
+      scenery: 'keyhook',
+    },
+    solutions: [P(R, K, U, R, O, R, R, U)],
+    counterExamples: [{ program: P(R, K, R, O), failure: 'fell_in_water' }],
+  },
+  {
+    ...base,
+    allowedBlocks: ['when_start', R, U, D, L, F, K, O],
+    id: 'G0-U1-L05/creative',
+    lessonId: 'G0-U1-L05',
+    kind: 'creative',
+    title: '门后住着谁',
+    scenario: '树林里有一扇上锁的门，门后住着不同朋友。你决定去找谁，再自己安排拿钥匙和开门的路线。',
+    goal: '选一位门后的朋友，拿钥匙、开门并走到他家。',
+    minutes: [15, 30],
+    hints: [
+      '钥匙在门口下方，不在通往门的直路上。',
+      '先拿钥匙，再走到门旁边，才能开门。',
+      '例如找右上角的朋友：右 1 格捡钥匙，上 1 格，右 2 格，开门，再向右、向上。',
+    ],
+    starterBlocks: [],
+    transfer: '门后目标由孩子选择，路线自己编排；只验证“先拿钥匙再开门”的客观能力。',
+    level: {
+      cols: 5,
+      rows: 3,
+      start: { x: 0, y: 2, facing: 'right' },
+      goal: { x: 4, y: 0 },
+      key: { x: 1, y: 2 },
+      door: { x: 3, y: 1 },
+      water: [{ x: 2, y: 2 }],
+      scenery: 'keyhook',
+    },
+    goalChoices: [
+      { cell: { x: 4, y: 0 }, label: '小松鼠 · 门后右上' },
+      { cell: { x: 3, y: 0 }, label: '小兔 · 门后上方' },
+      { cell: { x: 4, y: 2 }, label: '小獾 · 门后右下' },
+    ],
+    solutions: [P(R, K, U, R, O, R, R, U)],
+    counterExamples: [{ program: P(R, K, R), failure: 'fell_in_water' }],
+  },
+]
+
+const L06: GridPracticeExercise[] = [
+  {
+    ...base,
+    allowedBlocks: ['when_start', R, U, D, L, F],
+    id: 'G0-U1-L06/basic',
+    lessonId: 'G0-U1-L06',
+    kind: 'basic',
+    title: '穿过石阵',
+    scenario: '回家的小路中间立着两块石头，右边还有一滩水。小狐狸要从左下角走到右下角的树洞。',
+    goal: '绕开石头和水，走到右下角的树洞。',
+    minutes: [5, 10],
+    hints: [
+      '最上面一排被石头挡住，最下面一排是干的。',
+      '可以先向下走到最下面一排，再一直向右。',
+      '试试：向下 2 格，再向右 5 格。',
+    ],
+    starterBlocks: [],
+    transfer: '综合前三课的方向与步数，在 6×3 地图上同时避开石头和水。',
+    level: {
+      cols: 6,
+      rows: 3,
+      start: { x: 0, y: 0, facing: 'right' },
+      goal: { x: 5, y: 2 },
+      rocks: [
+        { x: 2, y: 0 },
+        { x: 2, y: 1 },
+      ],
+      water: [{ x: 4, y: 1 }],
+      scenery: 'guidemap',
+    },
+    solutions: [P(D, D, R, R, R, R, R)],
+    counterExamples: [{ program: P(R, R), failure: 'hit_rock' }],
+  },
+  {
+    ...base,
+    allowedBlocks: ['when_start', R, U, D, L, F, TL, TR, K, O],
+    id: 'G0-U1-L06/advanced',
+    lessonId: 'G0-U1-L06',
+    kind: 'advanced',
+    title: '修好巡林员的寻路卡',
+    scenario: '巡林员留下的寻路卡顺序乱了：先开门后拿钥匙，还撞上了石头。小狐狸需要你修好它，才能回到瞭望台。',
+    goal: '修好整张寻路卡：拿钥匙、开门、绕石头，最后到瞭望台。',
+    minutes: [10, 15],
+    hints: [
+      '门锁着的时候不能先开门，要先走到钥匙那格。',
+      '石头在第二列上方，可以先从下面绕。',
+      '先捡钥匙，再绕到门旁边开门，最后向上到瞭望台。',
+    ],
+    starterBlocks: P(O, R, K, R, U),
+    transfer: '把前五课的钥匙、门、石头、转向组合成一条错误路线，要求孩子真实运行后修复。',
+    level: {
+      cols: 5,
+      rows: 3,
+      start: { x: 0, y: 2, facing: 'right' },
+      goal: { x: 4, y: 0 },
+      key: { x: 1, y: 2 },
+      door: { x: 3, y: 1 },
+      rocks: [{ x: 2, y: 0 }],
+      water: [{ x: 2, y: 2 }],
+      scenery: 'guidemap',
+    },
+    solutions: [P(R, K, U, R, O, R, R, U)],
+    counterExamples: [{ program: P(O, R, K), failure: 'not_at_door' }],
+  },
+  {
+    ...base,
+    allowedBlocks: ['when_start', R, U, D, L, F, TL, TR],
+    id: 'G0-U1-L06/creative',
+    lessonId: 'G0-U1-L06',
+    kind: 'creative',
+    title: '设计一张寻路卡',
+    scenario: '森林向导要你设计一张新的寻路卡：你来选终点，再自己安排石头和水洼之间的路。',
+    goal: '选一个终点，设计一条安全路线，并给它起一个名字。',
+    minutes: [15, 30],
+    hints: [
+      '先选终点，再看它在石阵的哪一边。',
+      '石头不能穿过，水洼不能踩，可以分几段绕。',
+      '例如选最远的树屋：先向下 2 格，沿最下面一排向右，再向上。',
+    ],
+    starterBlocks: [],
+    transfer: '终点、路线、作品名和玩法说明都由孩子决定；只检查安全到达，不规定唯一路线。',
+    level: {
+      cols: 6,
+      rows: 3,
+      start: { x: 0, y: 0, facing: 'right' },
+      goal: { x: 5, y: 0 },
+      rocks: [{ x: 2, y: 0 }],
+      water: [{ x: 3, y: 2 }],
+      scenery: 'guidemap',
+    },
+    goalChoices: [
+      { cell: { x: 5, y: 0 }, label: '右上角瞭望台' },
+      { cell: { x: 5, y: 2 }, label: '右下角树洞' },
+      { cell: { x: 0, y: 2 }, label: '左下角营地' },
+    ],
+    solutions: [P(D, D, R, R, U, R, U, R, R)],
+    counterExamples: [{ program: P(R, R), failure: 'hit_rock' }],
+  },
+]
+
+export const G0_U1_PRACTICE: Record<string, GridPracticeLevel> = {
+  'G0-U1-L01': { lessonId: 'G0-U1-L01', unitId: 'G0-U1', track: 'G0', exercises: [L01[0], L01[1], L01[2]] },
+  'G0-U1-L02': { lessonId: 'G0-U1-L02', unitId: 'G0-U1', track: 'G0', exercises: [L02[0], L02[1], L02[2]] },
+  'G0-U1-L03': { lessonId: 'G0-U1-L03', unitId: 'G0-U1', track: 'G0', exercises: [L03[0], L03[1], L03[2]] },
+  'G0-U1-L04': { lessonId: 'G0-U1-L04', unitId: 'G0-U1', track: 'G0', exercises: [L04[0], L04[1], L04[2]] },
+  'G0-U1-L05': { lessonId: 'G0-U1-L05', unitId: 'G0-U1', track: 'G0', exercises: [L05[0], L05[1], L05[2]] },
+  'G0-U1-L06': { lessonId: 'G0-U1-L06', unitId: 'G0-U1', track: 'G0', exercises: [L06[0], L06[1], L06[2]] },
+}
+
+export const G0_U1_PROJECT: UnitPracticeProject = {
+  id: 'G0-U1/project',
+  unitId: 'G0-U1',
+  track: 'G0',
+  title: '森林邮局大冒险',
+  theme: '小狐狸当上森林邮差：要拿钥匙、开树洞门，把信送到最远的瞭望台。',
+  knowledge: ['开始时与动作顺序', '上下左右方向', '数格数与边界', '转向绕石头', '先拿钥匙再开门', '综合调试'],
+  goals: [
+    '设计一条从小狐狸家到瞭望台的路线',
+    '必须拿到钥匙并打开树洞门',
+    '不能撞石头，也不能踩水洼',
+    '完成后给作品起名，并说出路线分成哪几段',
+  ],
+  engine: 'grid',
+  allowedBlocks: ['when_start', R, U, D, L, F, TL, TR, K, O],
+  starterBlocks: P(R),
+  suggestions: [
+    '先站在小狐狸的位置，用眼睛走一遍：钥匙在哪？门在哪？',
+    '把路线分成“拿钥匙”“去门边”“进门后到终点”三小段。',
+    '先跑一次看看卡在哪一段，只改那一段。',
+  ],
+  objectiveAcceptance: ['真实运行到瞭望台', '运行记录里包含拿到钥匙和打开门', '没有撞石头或掉进水'],
+  creativeExtensions: ['给邮局设计第二个收件人', '换一条更长的安全路线', '给作品写一句邮差口号'],
+  showcase: '保存后出现在“我的作品”里，可以重新打开继续改。',
+  level: {
+    cols: 6,
+    rows: 3,
+    start: { x: 0, y: 2, facing: 'right' },
+    goal: { x: 5, y: 0 },
+    key: { x: 1, y: 2 },
+    door: { x: 3, y: 1 },
+    rocks: [{ x: 4, y: 2 }],
+    water: [{ x: 2, y: 1 }],
+    scenery: 'guidemap',
+  },
+  solutions: [P(R, K, U, U, R, R, O, D, R, R, U)],
+  counterExamples: [{ program: P(R, K, U, R), failure: 'fell_in_water' }],
+}
+
+export const G0_U1_PRACTICE_LIST = Object.values(G0_U1_PRACTICE)
