@@ -4,7 +4,9 @@ import Link from 'next/link'
 
 import type { EventPracticeExercise, GridPracticeExercise, UnitPracticeProject } from './practice-model'
 import { EventPracticeRunner } from './event-practice-runner'
+import { SharedStoryPracticeRunner } from './g1-story-practice-runner'
 import { GridPracticeRunner } from './grid-practice-runner'
+import { getUnitPracticeProject } from './practice-registry'
 
 function projectAsExercise(project: UnitPracticeProject): GridPracticeExercise {
   return {
@@ -54,7 +56,15 @@ function projectAsEventExercise(project: UnitPracticeProject): EventPracticeExer
   }
 }
 
-export function UnitPracticeClient({ project, owner }: { project: UnitPracticeProject; owner: string | null }) {
+export function UnitPracticeClient({ unitId, owner }: { unitId: string; owner: string | null }) {
+  const project = getUnitPracticeProject(unitId)
+  if (!project) {
+    return (
+      <main className="min-h-screen bg-[linear-gradient(150deg,#eaf7f0_0%,#f7faff_65%,#fff9ea_100%)] px-4 py-6 md:px-8">
+        <p className="mx-auto max-w-6xl rounded-2xl bg-white p-5 text-sm text-slate-600">这个单元还没有登记真实综合项目。</p>
+      </main>
+    )
+  }
   const exercise = project.engine === 'event' ? projectAsEventExercise(project) : projectAsExercise(project)
   return (
     <main className="min-h-screen bg-[linear-gradient(150deg,#eaf7f0_0%,#f7faff_65%,#fff9ea_100%)] px-4 py-6 md:px-8">
@@ -102,7 +112,9 @@ export function UnitPracticeClient({ project, owner }: { project: UnitPracticePr
           </details>
         </header>
 
-        {exercise.engine === 'event' ? (
+        {project.engine === 'story' && project.storyExercise ? (
+          <SharedStoryPracticeRunner key={project.id} exercise={project.storyExercise} owner={owner} onSaved={() => undefined} mode="project" />
+        ) : exercise.engine === 'event' ? (
           <EventPracticeRunner key={project.id} exercise={exercise} owner={owner} onSaved={() => undefined} mode="project" />
         ) : (
           <GridPracticeRunner key={project.id} exercise={exercise} owner={owner} onSaved={() => undefined} mode="project" />
