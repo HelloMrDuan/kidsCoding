@@ -626,6 +626,94 @@ describe('ScratchBridgeClient（桥接发送端）', () => {
       iframe.remove()
     }
   })
+
+  it('waitUntilProjectValid 轮询跳过瞬时无效工程，结构有效才返回', async () => {
+    const { posted, client, reply, cleanup } = setupClient()
+    try {
+      // 冷启动复现：0 targets → 2 个舞台 → 含外部扩展 → 有效工程。
+      const p = client.waitUntilProjectValid(5000, 10)
+      const projectReply = (projectJson: string) => {
+        const id = (posted[posted.length - 1].msg as Record<string, unknown>)
+          .requestId as string
+        reply({
+          protocol: 'kidscoding-scratch-bridge',
+          version: 1,
+          type: 'project',
+          requestId: id,
+          payload: {
+            format: 'sb3',
+            byteLength: 3,
+            projectJson,
+            data: new ArrayBuffer(3),
+          },
+        })
+      }
+      await vi.waitFor(() => expect(posted.length).toBeGreaterThanOrEqual(1))
+      projectReply(JSON.stringify({ targets: [] }))
+      await vi.waitFor(() => expect(posted.length).toBeGreaterThanOrEqual(2))
+      projectReply(
+        JSON.stringify({
+          targets: [
+            { isStage: true, name: 'Stage' },
+            { isStage: true, name: 'Stage2' },
+          ],
+        }),
+      )
+      await vi.waitFor(() => expect(posted.length).toBeGreaterThanOrEqual(3))
+      projectReply(
+        JSON.stringify({
+          targets: [{ isStage: true, name: 'Stage' }],
+          extensionURLs: { 'ext-1': 'https://example.com/ext.js' },
+        }),
+      )
+      await vi.waitFor(() => expect(posted.length).toBeGreaterThanOrEqual(4))
+      projectReply(
+        JSON.stringify({
+          targets: [
+            { isStage: true, name: 'Stage' },
+            { isStage: false, name: 'Sprite1' },
+          ],
+        }),
+      )
+      const res = await p
+      expect(res.project.targets).toHaveLength(2)
+      expect(res.project.targets.filter((t) => t.isStage).length).toBe(1)
+      expect(posted).toHaveLength(4)
+    } finally {
+      cleanup()
+    }
+  })
+
+  it('waitUntilProjectValid 一直无效时有界超时并抛错', async () => {
+    const { posted, client, reply, cleanup } = setupClient()
+    let timer: ReturnType<typeof setInterval> | undefined
+    try {
+      const p = client.waitUntilProjectValid(200, 10)
+      // 每个轮询都回 0 targets：不直接失败，轮询到总超时才抛错。
+      timer = setInterval(() => {
+        const last = posted[posted.length - 1]
+        if (!last) return
+        const id = (last.msg as Record<string, unknown>).requestId as string
+        reply({
+          protocol: 'kidscoding-scratch-bridge',
+          version: 1,
+          type: 'project',
+          requestId: id,
+          payload: {
+            format: 'sb3',
+            byteLength: 3,
+            projectJson: JSON.stringify({ targets: [] }),
+            data: new ArrayBuffer(3),
+          },
+        })
+      }, 5)
+      await expect(p).rejects.toThrow(/未就绪/)
+      expect(posted.length).toBeGreaterThanOrEqual(2)
+    } finally {
+      if (timer) clearInterval(timer)
+      cleanup()
+    }
+  })
 })
 
 describe('OPS-060 键盘转发（宿主 → GUI）', () => {
