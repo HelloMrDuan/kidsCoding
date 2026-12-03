@@ -140,6 +140,8 @@ jobs:
 
       - name: Run unit tests (vitest)
         run: npm run test:run
+      - name: Scratch host settle test (node:test)
+        run: node --test ../scratch-host/host.settle.test.mjs
 
   e2e-blockly:
     name: e2e-blockly (mobile gate)
