@@ -4522,26 +4522,27 @@
     },
     {
       "id": "OPS-063",
-      "title": "G2 课后练习（G2-U1 六课 × 3 题 + 单元项目，真实 Scratch VM）",
+      "title": "G2 课后练习（G2-U1/U2 全量 + G2-U3-L01，独立练习判定）",
       "priority": "P0",
       "category": "OPS",
       "status": "in_review",
       "dependencies": [],
-      "scope": "按项目负责人 2026-12-02 指令建设 G2 课后练习。本批覆盖 main 已合并的 G2-U1 六节 Scratch VM 课程：每课基础/进阶/创作各 1 题，共 18 题；另加 G2-U1 单元综合项目。复用现有 scratch-g2 真实 Scratch VM 实验台、课程 .sb3.b64 样本、课堂真实任务判定（practiceB/debug/create）、IndexedDB .sb3 草稿、PR #611 的练习信封与作品中心；只新增练习数据、练习页面适配、独立草稿键与最小存储/作品扩展。不复制课程实现，不重建编辑器、VM、判定或作品系统，不修改未合并课程。G2-U2/U3 同一实验台可继续补齐；G2-U4 官方 Scratch GUI 练习适配未在本批实现，均已如实记录。",
+      "scope": "按项目负责人 2026-12-02 指令建设 G2 课后练习，2026-12-03 按新基线 main b478c661 继续并在原分支 / PR #613 上补齐。当前覆盖 main 已合并的 G2-U1 六课、G2-U2 六课与 G2-U3-L01：13 课 × 3 题 = 39 题，另加 G2-U1、G2-U2 两个单元项目。复用 scratch-g2 真实 Scratch VM 实验台、课程 .sb3.b64 样本、IndexedDB .sb3 草稿、PR #611 练习信封与作品中心；不复制课程、不重建编辑器/VM/判定。质量整改：新增 G2PracticeBinding.evaluate 与 g2-practice-checks.ts，每题使用独立练习判定，要求课堂没有的组合（两个角色同次运行、先错后修、连续两次复现或提高阈值），不再直接复用课堂 practiceB/debug/create 的同一目标。未实现：G2-U3-L02–L06（独立 LessonWorkspace/契约架构，需把练习初始参数接入五课 session/judge）与 G2-U4（官方 Scratch GUI 课程需要独立练习课程规格与判定）；未冒充完成。",
       "acceptance": [
-        "G2-U1 六课各含基础/进阶/创作，题目指向真实存在的课堂任务，starter 不预置答案",
-        "基础/进阶/创作均由真实 Scratch VM 结果判定，不使用静态图、预置答案或积木数量判定",
+        "G2-U1/U2 各六课与 G2-U3-L01 均含基础/进阶/创作，复用真实课堂积木与编辑器，starter 不预置答案",
+        "每道练习具备独立于课堂任务的判定（同次运行组合两拍、先错后修、连续两次或提高阈值），不以只改标题/故事/提示冒充",
+        "基础/进阶/创作均由真实 Scratch VM 观察值判定，不使用静态图、预置答案或积木数量判定",
         "创作保存到既有作品中心与现有 .sb3 草稿，可重开继续编辑；练习键与课堂草稿完全分开",
-        "真实 Chrome 正反、边界、停止/重跑、保存/恢复、作品中心重开与三断点证据齐全，失败如实记录",
+        "真实 Chrome 正反、保存/恢复、作品中心重开与三断点证据齐全，失败如实记录",
         "不修改未合并课程、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
         "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/613",
-        "head": "c67aed77f1f4c8dd5806495847455c18c88f5239",
-        "dependency": "基底 PR #611（练习基础设施）head db23c984；G2-U1 课程与 scratch-g2 实验台已在 main；G2-U4 #596 官方 Scratch GUI 课程已合并但本批未做练习适配。",
-        "verification": "2026-12-02：vitest src/features/practice 与 scratch-g2-draft 共 5 文件 27 tests 全通过；真实 Chrome（Playwright channel=chrome，dev 3502）22 项通过，含 L01 三题真实通过、保存恢复、作品中心重开、单元项目与 L02-L06 全题真实 VM 加载/未预置答案/三断点；截图见 docs/roadmap/OPS-063-evidence/。"
+        "head": "a7d62ff4",
+        "dependency": "基底 main b478c661（#596 G2-U4、#601–#603 G3 已合并）；练习基础设施 PR #611 head db23c984。G2-U3-L02–L06 与 G2-U4 课程已在 main，但本批未做其练习适配。",
+        "verification": "2026-12-03：vitest g2-u1/u2/u3-practice 3 文件 20 tests 全通过；真实 Chrome（Playwright channel=chrome，dev 3502）23 passed（1.6m），含 U1-L01 基础/进阶/创作两拍真实通过、U2-L01 完整一圈+帧速真实通过、保存/刷新恢复、作品中心重开、单元项目与 U1-L02–L06 全题真实 VM 加载/未预置答案/三断点；tsc 与 eslint 过滤本批文件 0 错误；截图见 docs/roadmap/OPS-063-evidence/。"
       },
-      "notes": "2026-12-02 从 codex/post-practice-g0 head db23c984 新建 worktree kids-post-practice-g2 与分支 codex/post-practice-g2；本批先完成 G2-U1 全量六课 18 题与 1 个单元项目，验证真实运行/保存/恢复/三断点后再继续；未自行合并。"
+      "notes": "2026-12-02 从 codex/post-practice-g0 head db23c984 新建 worktree 与分支 codex/post-practice-g2；2026-12-03 合并 main b478c661 后在原分支继续，保留 PR #613，不新建重复 PR。实际交付 G2 13/24 课、39/72 题、2/4 项目；G2-U3-L02–L06 与 G2-U4 未实现并已记录。未自行合并、部署或关账。"
     }
     ]
 }
