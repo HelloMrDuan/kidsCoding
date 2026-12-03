@@ -2,10 +2,15 @@
 
 import Link from 'next/link'
 
-import type { EventPracticeExercise, GridPracticeExercise, ScratchPracticeExercise, UnitPracticeProject } from './practice-model'
+import type { EventPracticeExercise, GridPracticeExercise, ScratchPracticeExercise, U4PracticeExercise, UnitPracticeProject, WorkspacePracticeExercise } from './practice-model'
 import { EventPracticeRunner } from './event-practice-runner'
 import { G3PracticeRunner } from './g3-practice-runner'
+import { SharedStoryPracticeRunner } from './g1-story-practice-runner'
 import { GridPracticeRunner } from './grid-practice-runner'
+import { ScratchPracticeRunner } from './scratch-practice-runner'
+import { U4PracticeRunner } from './u4-practice-runner'
+import { WorkspacePracticeRunner } from './workspace-practice-runner'
+import { getUnitPracticeProject } from './practice-registry'
 
 function projectAsExercise(project: UnitPracticeProject): GridPracticeExercise {
   return {
@@ -70,21 +75,91 @@ function projectAsScratchExercise(project: UnitPracticeProject): ScratchPractice
     hints: project.suggestions,
     allowedBlocks: [],
     starterBlocks: [],
-    transfer: '单元综合项目：把本单元知识组合成自己的作品，自动检查只覆盖真实 VM 能客观确认的部分。',
-    sourceLessonId: project.sourceLessonId!,
+    transfer: project.platform === 'g3-golden'
+      ? '单元综合项目：把本单元知识组合成自己的作品，自动检查只覆盖真实 VM 能客观确认的部分。'
+      : '单元综合项目：把本单元的舞台、角色、造型、声音、广播和顺序组合成一场自己的演出。',
+    sourceLessonId: project.sourceLessonId ?? '',
+    taskId: project.sourceTaskId ?? 'create',
     sourceStep: project.sourceStep ?? 0,
-    platform: 'g3-golden',
+    platform: project.platform,
     requiredCapabilities: project.objectiveAcceptance,
     openEnded: true,
   }
 }
 
-export function UnitPracticeClient({ project, owner, host }: { project: UnitPracticeProject; owner: string | null; host?: string }) {
+function projectAsWorkspaceExercise(project: UnitPracticeProject): WorkspacePracticeExercise {
+  if (!project.sourceLessonId || !project.workspaceLevelId || !project.workspaceEvaluate) {
+    throw new Error(`${project.id} 缺少 LessonWorkspace 项目依赖`)
+  }
+  return {
+    id: project.id,
+    lessonId: project.unitId,
+    unitId: project.unitId,
+    track: project.track,
+    kind: 'creative',
+    engine: 'workspace',
+    title: project.title,
+    scenario: project.theme,
+    goal: project.goals.join('；'),
+    minutes: [20, 40],
+    hints: project.suggestions,
+    allowedBlocks: project.allowedBlocks,
+    starterBlocks: project.starterBlocks,
+    transfer: '单元综合项目：把本单元的随机、循环、判断与结束条件组合成一局完整的接力赛。',
+    sourceLessonId: project.sourceLessonId,
+    initialLevel: project.workspaceLevelId,
+    draftId: project.id.replace(/[^A-Za-z0-9-]+/g, '-'),
+    evaluate: project.workspaceEvaluate,
+    openEnded: true,
+  }
+}
+
+function projectAsU4Exercise(project: UnitPracticeProject): U4PracticeExercise {
+  if (!project.sourceLessonId || !project.u4LevelId) {
+    throw new Error(`${project.id} 缺少 Scratch GUI 项目依赖`)
+  }
+  return {
+    id: project.id,
+    lessonId: project.unitId,
+    unitId: project.unitId,
+    track: project.track,
+    kind: 'creative',
+    engine: 'u4',
+    title: project.title,
+    scenario: project.theme,
+    goal: project.goals.join('；'),
+    minutes: [20, 40],
+    hints: project.suggestions,
+    allowedBlocks: [],
+    starterBlocks: [],
+    transfer: '单元综合项目：把操作、规则、得分、胜负和重开组合成一个能完整玩两轮的作品。',
+    sourceLessonId: project.sourceLessonId,
+    sourceLevelId: project.u4LevelId,
+    step: project.u4Step ?? '先按验收清单检查一次，再逐项补上缺的部分。',
+    objectiveCapabilities: project.objectiveAcceptance,
+    draftId: project.id.replace(/[^A-Za-z0-9-]+/g, '-'),
+    openEnded: true,
+  }
+}
+
+export function UnitPracticeClient({ unitId, owner, host }: { unitId: string; owner: string | null; host?: string }) {
+  const project = getUnitPracticeProject(unitId)
+  if (!project) {
+    return (
+      <main className="min-h-screen bg-[linear-gradient(150deg,#eaf7f0_0%,#f7faff_65%,#fff9ea_100%)] px-4 py-6 md:px-8">
+        <p className="mx-auto max-w-6xl rounded-2xl bg-white p-5 text-sm text-slate-600">这个单元还没有登记真实综合项目。</p>
+      </main>
+    )
+  }
   const exercise = project.engine === 'event'
     ? projectAsEventExercise(project)
     : project.engine === 'scratch'
       ? projectAsScratchExercise(project)
-      : projectAsExercise(project)
+      : project.engine === 'workspace'
+        ? projectAsWorkspaceExercise(project)
+        : project.engine === 'u4'
+          ? projectAsU4Exercise(project)
+          : projectAsExercise(project)
   return (
     <main className="min-h-screen bg-[linear-gradient(150deg,#eaf7f0_0%,#f7faff_65%,#fff9ea_100%)] px-4 py-6 md:px-8">
       <div className="mx-auto max-w-6xl space-y-4">
@@ -131,10 +206,18 @@ export function UnitPracticeClient({ project, owner, host }: { project: UnitPrac
           </details>
         </header>
 
-        {exercise.engine === 'event' ? (
+        {project.engine === 'story' && project.storyExercise ? (
+          <SharedStoryPracticeRunner key={project.id} exercise={project.storyExercise} owner={owner} onSaved={() => undefined} mode="project" />
+        ) : exercise.engine === 'event' ? (
           <EventPracticeRunner key={project.id} exercise={exercise} owner={owner} onSaved={() => undefined} mode="project" />
-        ) : exercise.engine === 'scratch' ? (
+        ) : exercise.engine === 'scratch' && exercise.platform === 'g3-golden' ? (
           <G3PracticeRunner key={project.id} exercise={exercise} owner={owner} host={host} onSaved={() => undefined} mode="project" />
+        ) : exercise.engine === 'scratch' ? (
+          <ScratchPracticeRunner key={project.id} exercise={exercise} owner={owner} onSaved={() => undefined} mode="project" />
+        ) : exercise.engine === 'workspace' ? (
+          <WorkspacePracticeRunner key={project.id} exercise={exercise} owner={owner} onSaved={() => undefined} mode="project" />
+        ) : exercise.engine === 'u4' ? (
+          <U4PracticeRunner key={project.id} exercise={exercise} owner={owner} host={host} onSaved={() => undefined} mode="project" />
         ) : (
           <GridPracticeRunner key={project.id} exercise={exercise} owner={owner} onSaved={() => undefined} mode="project" />
         )}

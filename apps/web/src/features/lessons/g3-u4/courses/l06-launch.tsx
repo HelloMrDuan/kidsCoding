@@ -35,11 +35,15 @@ export async function judge(bytes: ArrayBuffer, step: number): Promise<CourseJud
     checks.push(check('finale', 'task', '谢幕广播和彩带都到位', finaleOk,
       `广播 ${runs[0]?.broadcasts.length ?? 0} 次，彩带克隆 ${runs[0]?.clones.length ?? 0} 条，结束语：${runs[0]?.said.at(-1) ?? '无'}`))
   }
+  // 检查提示按关卡区分：只提当前关及之前关的任务，不提前要求后续关内容。
+  let failLine = '发布会还没准备好：先给游戏起名。'
+  if (step >= 1) failLine = '发布会还没准备好：先给游戏起名，再补类型和目标。'
+  if (step >= 2) failLine = '发布会还没准备好：先给游戏起名，再补类型、目标和谢幕。'
   return toCourseJudgment(
     checks,
     `游戏名“${runs[0]?.name ?? ''}”，广播 ${runs.map((run) => run.broadcasts.length).join(' / ')} 次，彩带 ${runs.map((run) => run.clones.length).join(' / ')} 条。`,
     '游戏名、类型和目标都介绍清楚了，谢幕广播也放出了彩带。',
-    '发布会还没准备好：先给游戏起名，再补类型、目标和谢幕。',
+    failLine,
   )
 }
 

@@ -4,7 +4,7 @@
 // coloured circles standing in for them.
 
 export type CharacterId = 'fox' | 'rabbit' | 'bird' | 'butterfly' | 'frog' | 'bear' | 'robot'
-export type SceneId = 'forest' | 'meadow' | 'garden'
+export type SceneId = 'forest' | 'meadow' | 'garden' | 'night_forest' | 'treehouse' | 'snow_mountain' | 'riverbank' | 'cave'
 
 // Chibi proportions: big head, small round body, stubby feet, glossy eyes.
 const shadow = <ellipse cx="50" cy="104" rx="30" ry="5" fill="#305a43" opacity=".22" />
@@ -213,10 +213,106 @@ export function SceneBackdrop({ scene }: { scene: SceneId }) {
     forest: { sky: ['#bcdcf7', '#e7f5fd'], hill: '#8ebba6', ground: ['#5d916e', '#649d78'], tree: '#4f8a66' },
     meadow: { sky: ['#c6e8ff', '#f2fbef'], hill: '#a8d39a', ground: ['#7cb26a', '#86bb73'], tree: '#69a35d' },
     garden: { sky: ['#f6e3f4', '#fdf6ec'], hill: '#c2dcb0', ground: ['#78ad74', '#82b67e'], tree: '#6aa069' },
+    night_forest: { sky: ['#1b2b55', '#4a5f96'], hill: '#28433c', ground: ['#1f3a2e', '#244434'], tree: '#183029' },
+    treehouse: { sky: ['#d6ecff', '#f7f1dd'], hill: '#9bc79c', ground: ['#7aa869', '#84b171'], tree: '#7a5a35' },
+    snow_mountain: { sky: ['#cfe8ff', '#f4fbff'], hill: '#d9ecf9', ground: ['#eaf4fb', '#f7fbff'], tree: '#5b7f74' },
+    riverbank: { sky: ['#c8e8ff', '#effaf0'], hill: '#9dc9a0', ground: ['#82b37a', '#8cbc83'], tree: '#5c9660' },
+    cave: { sky: ['#2d241f', '#57443a'], hill: '#3d2f27', ground: ['#4b3a2f', '#554236'], tree: '#5c4636' },
   }[scene]
   // TQ-011: the meadow is its own place (open grass, sun, flowers) — not the forest's mountains and pines,
   // so “切换场景” visibly takes the story somewhere new.
   if (scene === 'meadow') return <MeadowBackdrop />
+  // RELEASE-105 G1: original story backdrops, drawn in the same V2 flat style.
+  if (scene === 'night_forest') {
+    return (
+      <svg className="kc-scene-backdrop" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="kc-sky-night_forest" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#142249" /><stop offset="1" stopColor="#54678f" />
+          </linearGradient>
+        </defs>
+        <rect width="400" height="240" fill="url(#kc-sky-night_forest)" />
+        <circle cx="320" cy="44" r="24" fill="#fff6cf" />
+        <circle cx="311" cy="37" r="22" fill="#1b2b55" />
+        <g fill="#fff6cf">
+          <circle cx="60" cy="30" r="2" /><circle cx="112" cy="58" r="1.6" /><circle cx="170" cy="24" r="2.2" />
+          <circle cx="235" cy="52" r="1.5" /><circle cx="280" cy="20" r="1.8" /><circle cx="366" cy="88" r="1.6" />
+        </g>
+        <path d="M0 172 Q80 120 150 168 Q220 118 300 164 Q350 138 400 160 V240H0Z" fill="#213c34" />
+        <g fill="#16281f">
+          <path d="M34 190 L54 112 L76 190Z" /><path d="M120 194 L144 102 L170 194Z" />
+          <path d="M252 192 L276 108 L300 192Z" /><path d="M330 196 L352 124 L376 196Z" />
+        </g>
+        <rect y="196" width="400" height="44" fill="#1d362b" />
+      </svg>
+    )
+  }
+  if (scene === 'treehouse') {
+    return (
+      <svg className="kc-scene-backdrop" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <rect width="400" height="240" fill="#dff1ff" />
+        <ellipse cx="90" cy="46" rx="40" ry="10" fill="#fff" opacity=".8" />
+        <path d="M0 180 Q100 132 200 176 Q300 130 400 172 V240H0Z" fill="#a7d2a4" />
+        <rect x="168" y="120" width="64" height="104" rx="10" fill="#8a6238" />
+        <path d="M148 124 L200 70 L252 124Z" fill="#5c8f5a" />
+        <rect x="182" y="140" width="36" height="34" rx="6" fill="#f4d08a" stroke="#7a4d28" strokeWidth="4" />
+        <path d="M200 147 V167 M188 157 H212" stroke="#7a4d28" strokeWidth="3" />
+        <rect x="190" y="188" width="20" height="36" rx="3" fill="#6f4826" />
+        <g fill="#6baa63">
+          <circle cx="148" cy="112" r="26" /><circle cx="252" cy="110" r="28" /><circle cx="200" cy="86" r="30" />
+        </g>
+        <rect y="206" width="400" height="34" fill="#7cb26a" />
+      </svg>
+    )
+  }
+  if (scene === 'snow_mountain') {
+    return (
+      <svg className="kc-scene-backdrop" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <rect width="400" height="240" fill="#d6ecff" />
+        <circle cx="338" cy="42" r="22" fill="#fff4c8" />
+        <path d="M-20 196 L90 60 L170 196Z" fill="#b8d7ea" />
+        <path d="M70 92 L90 60 L112 92 L90 106Z" fill="#ffffff" />
+        <path d="M130 196 L240 50 L350 196Z" fill="#a9cde4" />
+        <path d="M218 82 L240 50 L264 82 L240 98Z" fill="#ffffff" />
+        <path d="M280 196 L370 92 L430 196Z" fill="#c0dcef" />
+        <rect y="196" width="400" height="44" fill="#eef8ff" />
+        <g fill="#4f7f6e"><path d="M44 196 L58 150 L72 196Z" /><path d="M70 200 L84 158 L98 200Z" /></g>
+      </svg>
+    )
+  }
+  if (scene === 'riverbank') {
+    return (
+      <svg className="kc-scene-backdrop" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <rect width="400" height="240" fill="#d7f0ff" />
+        <ellipse cx="90" cy="40" rx="36" ry="9" fill="#fff" opacity=".8" />
+        <path d="M0 150 Q90 118 180 146 Q290 112 400 144 V240H0Z" fill="#9ed09b" />
+        <path d="M0 186 Q80 168 160 188 Q250 168 400 184 V214 Q260 198 160 214 Q80 198 0 214Z" fill="#6db8e6" />
+        <path d="M0 214 Q100 200 200 216 Q300 200 400 214 V240H0Z" fill="#8cc47e" />
+        <g stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".8">
+          <path d="M40 192 Q60 186 80 192" /><path d="M230 190 Q250 184 270 190" /><path d="M320 196 Q340 190 360 196" />
+        </g>
+        <g fill="#4f8a66"><path d="M20 184 L34 140 L48 184Z" /><path d="M356 182 L370 138 L384 182Z" /></g>
+      </svg>
+    )
+  }
+  if (scene === 'cave') {
+    return (
+      <svg className="kc-scene-backdrop" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="kc-cave" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#33281f" /><stop offset="1" stopColor="#6a5142" />
+          </linearGradient>
+        </defs>
+        <rect width="400" height="240" fill="url(#kc-cave)" />
+        <path d="M0 0 H400 V46 L350 96 L320 48 L270 104 L222 50 L180 98 L140 44 L96 100 L52 46 L0 96Z" fill="#241b15" />
+        <g fill="#f2c14e" opacity=".85">
+          <circle cx="86" cy="82" r="4" /><circle cx="306" cy="90" r="3" /><circle cx="200" cy="120" r="3.4" />
+        </g>
+        <path d="M0 200 Q110 176 200 198 Q300 176 400 200 V240H0Z" fill="#5a4638" />
+        <g fill="#8b6b4f"><ellipse cx="60" cy="212" rx="26" ry="9" /><ellipse cx="330" cy="214" rx="30" ry="10" /></g>
+      </svg>
+    )
+  }
   return (
     <svg className="kc-scene-backdrop" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <defs>

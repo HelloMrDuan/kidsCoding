@@ -29,16 +29,17 @@ export type PracticeDraft = {
   /** Event practice: one program per character (flat blocks stay empty). */
   scripts?: Record<string, ProgramBlock[]>
   goal?: { x: number; y: number }
+  /** Story practice: which child-selected goal version the saved program passed. */
+  goalId?: string
+  /** Scratch practice: the real .sb3 draft lives in the existing G2 IndexedDB store. */
+  /** Workspace practice: the real .sb3 draft lives under the independent practice draft key. */
+  engine?: 'scratch' | 'workspace'
+  archiveKey?: string
   passed: boolean
   savedAt: string
   /** Creative/project only: the child's own title or one-line explanation. */
   workTitle?: string
-  /** Scratch practice: the real .sb3 lives in the existing editor store under this key. */
-  engine?: 'scratch'
-  archiveKey?: string
 }
-
-const SCRATCH_ARCHIVE_KEY = /^(?:G[23]-U\d-L\d{2}-(?:basic|advanced|creative|project)|G3-U\d-project)$/
 
 function ownerToken(owner?: string | null): string {
   return owner && owner.length > 0 ? owner : 'guest'
@@ -48,10 +49,44 @@ export function practiceDraftKey(owner: string | null | undefined, exerciseId: s
   return `${PRACTICE_DRAFT_PREFIX}:${ownerToken(owner)}:${exerciseId.replace(/[^A-Za-z0-9_-]+/g, '_')}`
 }
 
-function cleanBlocks(value: unknown): ProgramBlock[] | null {
-  if (!Array.isArray(value) || value.length > MAX_BLOCKS) return null
+const MAX_BLOCK_DEPTH = 5
+const MAX_FIELDS = 16
+const FIELD_KEY = /^[A-Za-z0-9_]{1,40}$/
+
+/**
+ * Story blocks (scene / coordinate / rotation / speed / variable...) carry
+ * dropdown choices in `fields`. Older flat drafts have none and keep parsing;
+ * a malformed field map rejects the whole draft instead of silently changing
+ * the saved program.
+ */
+function cleanFields(value: unknown): Record<string, string | number | boolean> | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null
+  const entries = Object.entries(value as Record<string, unknown>)
+  if (entries.length > MAX_FIELDS) return null
+  const out: Record<string, string | number | boolean> = {}
+  for (const [key, raw] of entries) {
+    if (!FIELD_KEY.test(key)) return null
+    if (typeof raw === 'string') {
+      if (raw.length > 80) return null
+      out[key] = raw
+    } else if (typeof raw === 'number') {
+      if (!Number.isFinite(raw)) return null
+      out[key] = raw
+    } else if (typeof raw === 'boolean') {
+      out[key] = raw
+    } else {
+      return null
+    }
+  }
+  return out
+}
+
+function cleanBlocks(value: unknown, depth = 0, count = { total: 0 }): ProgramBlock[] | null {
+  if (!Array.isArray(value) || value.length > MAX_BLOCKS || depth > MAX_BLOCK_DEPTH) return null
   const out: ProgramBlock[] = []
   for (const item of value) {
+    count.total += 1
+    if (count.total > MAX_BLOCKS) return null
     if (!item || typeof item !== 'object') return null
     const block = item as Record<string, unknown>
     if (typeof block.type !== 'string' || block.type.length === 0 || block.type.length > 40) return null
@@ -59,10 +94,17 @@ function cleanBlocks(value: unknown): ProgramBlock[] | null {
     if (block.disconnected === true) next.disconnected = true
     if (typeof block.line === 'string' && block.line.length <= 80) next.line = block.line
     if (typeof block.times === 'number' && Number.isInteger(block.times)) next.times = block.times
-    if (block.body !== undefined) {
-      const body = cleanBlocks(block.body)
-      if (!body) return null
-      next.body = body
+    if (typeof block.condition === 'string' && block.condition.length <= 40) next.condition = block.condition
+    if (block.fields !== undefined) {
+      const fields = cleanFields(block.fields)
+      if (!fields) return null
+      next.fields = fields
+    }
+    for (const branch of ['body', 'then', 'else', 'elseBody', 'bodyB'] as const) {
+      if (block[branch] === undefined) continue
+      const children = cleanBlocks(block[branch], depth + 1, count)
+      if (!children) return null
+      next[branch] = children
     }
     out.push(next)
   }
@@ -101,11 +143,18 @@ export function parsePracticeDraft(raw: string | null): PracticeDraft | null {
     const cleanGoal = goal && Number.isInteger(goal.x) && Number.isInteger(goal.y)
       ? { x: goal.x as number, y: goal.y as number }
       : undefined
-    const scratch = draft.engine === 'scratch'
-    if (draft.engine !== undefined && !scratch) return null
-    const archiveKey = typeof draft.archiveKey === 'string' ? draft.archiveKey : undefined
-    if (scratch && (!archiveKey || !SCRATCH_ARCHIVE_KEY.test(archiveKey))) return null
-    if (!scratch && archiveKey !== undefined) return null
+    const cleanGoalId = typeof draft.goalId === 'string' && /^[a-z0-9-]{1,40}$/.test(draft.goalId)
+      ? draft.goalId
+      : undefined
+    const cleanArchiveKey = typeof draft.archiveKey === 'string' &&
+      (
+        (draft.engine === 'scratch' && /^(?:G[23]-U\d-L\d{2}-(?:basic|advanced|creative|project)|G[23]-U\d-project)$/.test(draft.archiveKey)) ||
+        (draft.engine === 'workspace' && /^[A-Za-z0-9-]{1,80}$/.test(draft.archiveKey))
+      )
+      ? draft.archiveKey
+      : undefined
+    if (draft.engine !== undefined && draft.engine !== 'scratch' && draft.engine !== 'workspace') return null
+    if ((draft.engine === 'scratch' || draft.engine === 'workspace') && !cleanArchiveKey) return null
     return {
       version: 1,
       exerciseId: draft.exerciseId,
@@ -116,10 +165,12 @@ export function parsePracticeDraft(raw: string | null): PracticeDraft | null {
       blocks,
       ...(scripts ? { scripts } : {}),
       ...(cleanGoal ? { goal: cleanGoal } : {}),
+      ...(cleanGoalId ? { goalId: cleanGoalId } : {}),
+      ...(draft.engine === 'scratch' && cleanArchiveKey ? { engine: 'scratch' as const, archiveKey: cleanArchiveKey } : {}),
+      ...(draft.engine === 'workspace' && cleanArchiveKey ? { engine: 'workspace' as const, archiveKey: cleanArchiveKey } : {}),
       passed: draft.passed === true,
       savedAt: draft.savedAt,
       ...(typeof draft.workTitle === 'string' ? { workTitle: draft.workTitle.slice(0, 80) } : {}),
-      ...(scratch ? { engine: 'scratch' as const, archiveKey: archiveKey! } : {}),
     }
   } catch {
     return null
@@ -193,16 +244,20 @@ export function collectPracticeWorks(storage: Pick<Storage, 'getItem' | 'length'
       if (!key?.startsWith(prefix)) continue
       const draft = parsePracticeDraft(storage.getItem(key))
       if (!draft) continue
-      const isScratch = draft.engine === 'scratch'
       const hasProgram = draft.blocks.length > 0 || Object.values(draft.scripts ?? {}).some((blocks) => blocks.length > 0)
-      if (!hasProgram && !isScratch) continue
-      const kindLabel = { basic: '基础', advanced: '进阶', creative: '创作' }[draft.kind as 'basic' | 'advanced' | 'creative'] ?? '练习'
+      const isSavedProject = (draft.engine === 'scratch' || draft.engine === 'workspace') && !!draft.archiveKey
+      if (!hasProgram && !isSavedProject) continue
+      const kindLabel = draft.kind === 'project'
+        ? '单元项目'
+        : { basic: '基础', advanced: '进阶', creative: '创作' }[draft.kind]
       works.push({
         id: `practice:${draft.exerciseId}`,
-        kind: isScratch ? 'scratch' : 'blockly',
+        kind: isSavedProject ? 'scratch' : 'blockly',
         lessonId: draft.lessonId,
         title: draft.workTitle || draft.title,
-        meta: draft.kind === 'project' ? `单元项目 · ${draft.title}` : `${isScratch ? 'Scratch 课后练习' : '课后练习'} · ${kindLabel}`,
+        meta: isSavedProject
+          ? `Scratch 课后练习 · ${kindLabel}`
+          : draft.kind === 'project' ? `单元项目 · ${draft.title}` : `课后练习 · ${kindLabel}`,
         updatedAt: draft.savedAt,
         source: 'local',
         href: draft.kind === 'project' ? `/learn/practice/unit/${draft.unitId}` : `/learn/practice/${draft.lessonId}?exercise=${encodeURIComponent(draft.exerciseId)}`,

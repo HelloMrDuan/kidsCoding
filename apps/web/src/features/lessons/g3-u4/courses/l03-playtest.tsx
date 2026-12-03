@@ -61,11 +61,15 @@ export async function judge(bytes: ArrayBuffer, step: number): Promise<CourseJud
     checks.push(check('badge', 'task', '通关后播报星星徽章', badgeOk,
       runs[0]?.successes.at(-1)?.text ?? '没有通关播报'))
   }
+  // 检查提示按关卡区分：只提当前关及之前关的任务，不提前要求后续关内容。
+  let failLine = '试玩版还没通关：先修通关条件。'
+  if (step >= 1) failLine = '试玩版还没通关：先修通关条件，再补收集记录。'
+  if (step >= 2) failLine = '试玩版还没通关：先修通关条件，再补收集记录和通关播报。'
   return toCourseJudgment(
     checks,
     `两轮分别收集 ${runs.map((run) => run.final).join(' / ')} 颗星，记录 ${runs.map((run) => run.records.length).join(' / ')} 项。`,
     '集满 5 颗星才通关，收集过程按顺序记录，通关后也播报了徽章。',
-    '试玩版还没通关：先修通关条件，再补收集记录和通关播报。',
+    failLine,
   )
 }
 

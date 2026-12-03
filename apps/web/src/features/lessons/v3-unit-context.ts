@@ -9,6 +9,7 @@ import { g0u1GridLessons } from '@/content/curriculum/g0-u1-grid-lessons'
 import { g0u2EventLessons } from '@/content/curriculum/g0-u2-event-lessons'
 import { g0u3LoopLessons } from '@/content/curriculum/g0-u3-loop-lessons'
 import { g0u3EventLessons } from '@/content/curriculum/g0-u3-event-loop-lessons'
+import { g0u4ConditionLessons } from '@/content/curriculum/g0-u4-condition-lessons'
 
 type UnitLessonRef = { title: string; concept: string }
 
@@ -32,6 +33,10 @@ const UNITS: Record<string, V3Unit> = {
     name: 'G0 循环与规律单元',
     lessonIds: ['G0-U3-L01', 'G0-U3-L02', 'G0-U3-L03', 'G0-U3-L04', 'G0-U3-L05', 'G0-U3-L06'],
   },
+  'G0-U4': {
+    name: 'G0 条件与小游戏单元',
+    lessonIds: ['G0-U4-L01', 'G0-U4-L02', 'G0-U4-L03', 'G0-U4-L04', 'G0-U4-L05', 'G0-U4-L06'],
+  },
 }
 
 function lessonRef(lessonId: string): UnitLessonRef | null {
@@ -39,7 +44,8 @@ function lessonRef(lessonId: string): UnitLessonRef | null {
     g0u1GridLessons[lessonId] ??
     g0u2EventLessons[lessonId] ??
     g0u3LoopLessons[lessonId] ??
-    g0u3EventLessons[lessonId]
+    g0u3EventLessons[lessonId] ??
+    g0u4ConditionLessons[lessonId]
   return lesson ? { title: lesson.title, concept: lesson.concept } : null
 }
 

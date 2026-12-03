@@ -13,6 +13,7 @@ import { findUploadConflicts } from './cloud-upload-conflict'
 import { collectGridWorks, removeGridWork } from './grid-portfolio'
 import { collectPracticeWorks, readPracticeDraft, removePracticeDraft } from '@/features/practice/practice-storage'
 import { removeCourseProject } from '@/features/lessons/golden-scratch/course-project-store'
+import { removeG2Draft } from '@/features/scratch-g2/scratch-g2-draft'
 import { removeLaunchProjectDraft } from '@/features/lessons/launch-v3/launch-v3-project'
 import { useDraftOwnerLock } from '@/features/lessons/use-draft-owner-lock'
 
@@ -188,7 +189,13 @@ export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | nul
       : false
     if (!window.confirm(`确定删除《${work.title}》吗？本机保存的内容会被删除${cloudCopy ? '，但账号云端仍有副本，卡片会继续显示为云端作品' : '，且无法恢复'}。`)) return
     try {
-      if (work.kind === 'scratch') {
+      if (work.id.startsWith('practice:')) {
+        const exerciseId = work.id.slice('practice:'.length)
+        const draft = readPracticeDraft(window.localStorage, gridOwner, exerciseId)
+        removePracticeDraft(window.localStorage, gridOwner, exerciseId)
+        if (draft?.engine === 'scratch' && draft.archiveKey) await removeG2Draft(draft.archiveKey)
+        refresh()
+      } else if (work.kind === 'scratch') {
         await removeScratchDraft()
         setScratchWorks([])
       } else if (work.kind === 'python') {

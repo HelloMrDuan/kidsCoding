@@ -16,10 +16,12 @@ import type {
   EventLevel,
 } from '@/features/lessons/event/event-engine'
 import type { Cell, GridFailure, GridLevel } from '@/features/lessons/grid/grid-engine'
+import type { StoryFailure } from '@/features/lessons/story/g1-u1-l01-judging'
+import type { StoryCheck } from '@/features/lessons/story/story-model'
 
 export type PracticeTrack = 'G0' | 'G1' | 'G2' | 'G3'
 export type PracticeKind = 'basic' | 'advanced' | 'creative'
-export type PracticeEngine = 'grid' | 'event' | 'story' | 'scratch'
+export type PracticeEngine = 'grid' | 'event' | 'story' | 'scratch' | 'workspace' | 'u4'
 
 export type PracticeHints = readonly [string, string, string]
 
@@ -77,6 +79,37 @@ export type EventPracticeExercise = PracticeBase & {
   diagnoses?: Partial<Record<EventFailure, string>>
 }
 
+export type StoryPracticeGoal = {
+  id: string
+  label: string
+  /** Practice-only acceptance layered on top of the real story judge. */
+  minFoxPosition?: number
+  minAudiencePosition?: number
+  minSayCount?: number
+  requireExtension?: boolean
+  /** Complete programs that really pass this goal. */
+  solutions: ProgramBlock[][]
+}
+
+export type StoryPracticeFailure =
+  | StoryFailure
+  | 'missing_extension'
+  | 'fox_not_far_enough'
+  | 'audience_not_moved'
+  | 'too_few_lines'
+  /** G1-U1-L02 轮流说话练习：第三句缺失或说话人不对。 */
+  | 'third_line_missing'
+  | 'third_line_wrong_actor'
+  /** 共享故事引擎练习：由真实 StoryCheck 报告的失败码。 */
+  | (string & {})
+
+export type StoryPracticeGoalSpec = {
+  /** Practice-only acceptance, evaluated by the real story runtime. */
+  checks: StoryCheck[]
+  /** Optional extra requirement; never a hidden answer. */
+  extension?: StoryCheck
+}
+
 export type StoryPracticeExercise = PracticeBase & {
   engine: 'story'
   /** The registered story lesson and the one step whose runtime this practice reuses. */
@@ -84,14 +117,36 @@ export type StoryPracticeExercise = PracticeBase & {
   sourceStepId: string
   /** Additional child-facing goal; the story runtime still runs the real step. */
   successText: string
+  /** L01 专属：在课堂判定之上叠加练习指标；其余课节用 practiceGoal/dialogueExpected。 */
+  goals?: StoryPracticeGoal[]
+  /** 共享故事引擎（G1-U1-L03 起）：在真实 StoryLesson/StoryStep 上运行的练习判定。 */
+  practiceGoal?: StoryPracticeGoalSpec
+  /** G1-U1-L02 轮流说话判定：练习要求的前两句（可不同于课堂顺序）。 */
+  dialogueExpected?: ReadonlyArray<{ actor: 'fox' | 'rabbit'; text: string }>
+  /** G1-U1-L02：至少说出几句（创作练习用）。 */
+  minLines?: number
+  /** G1-U1-L02：第三句必须由谁说出（进阶练习用）。 */
+  thirdActor?: 'fox' | 'rabbit'
+  /** G1-U1-L02：每位角色至少说几句，例如 { fox: 2, rabbit: 2 }。 */
+  minActorLines?: Partial<Record<'fox' | 'rabbit', number>>
+  /** 练习可用的对白/字幕/播报选项；Blockly 与逐块下拉框共用。 */
+  sayChoices?: ReadonlyArray<{ id: string; text: string }>
+  /** 共享引擎点击类关卡：真实点击多少次后才开始判定。 */
+  requiredClicks?: number
+  /** 完整通过程序；由练习单测真实执行，证明判定不是空壳。 */
+  solutions?: ProgramBlock[][]
+  counterExamples: Array<{ program: ProgramBlock[]; failure: StoryPracticeFailure; goalId?: string }>
+  diagnoses?: Partial<Record<StoryPracticeFailure, string>>
 }
+
+export type ScratchPracticeTaskId = 'practiceA' | 'practiceB' | 'debug' | 'create'
 
 export type ScratchPracticeExercise = PracticeBase & {
   engine: 'scratch'
   /** Existing G2/G3 course id whose real VM project and editor adapter are reused. */
   sourceLessonId: string
-  /** G2 lab task id; G3 golden courses use the real classroom judge at `sourceStep`. */
-  taskId?: 'practiceA' | 'practiceB' | 'debug' | 'create'
+  /** The existing lesson task whose real VM judgment this exercise reuses. */
+  taskId?: ScratchPracticeTaskId
   /** G3 golden course activity index whose real judge this practice reuses. */
   sourceStep?: number
   platform?: 'g2-lab' | 'g3-golden'
@@ -100,11 +155,52 @@ export type ScratchPracticeExercise = PracticeBase & {
   openEnded: boolean
 }
 
+/**
+ * A G2-U3 style lesson: LessonWorkspace + the lesson's own real Scratch VM
+ * adapter and slots. Practice reuses that runtime unchanged and only supplies
+ * an independent contract, start level, judge and draft key.
+ */
+export type WorkspacePracticeExercise = PracticeBase & {
+  engine: 'workspace'
+  sourceLessonId: string
+  /** Existing classroom level the child starts on; its approved params are untouched. */
+  initialLevel: string
+  /** Optional independent draft/contract id; unit projects use a stable project id. */
+  draftId?: string
+  /** Real VM trace -> practice verdict, built from the lesson's own judge. */
+  evaluate: (trace: unknown, levelId: string) => PracticeVerdict
+  openEnded: boolean
+}
+
+export type PracticeVerdict = { passed: boolean; detail: string }
+
+/**
+ * A G2-U4 lesson: the official Scratch GUI page shared by six lessons, each
+ * with three classroom levels whose starter, events and real VM judge live in
+ * the lesson module. Practice reuses that GUI, starter and judge unchanged and
+ * only supplies a practice-specific one-level spec plus an independent draft.
+ */
+export type U4PracticeExercise = PracticeBase & {
+  engine: 'u4'
+  sourceLessonId: string
+  /** Classroom level whose real starter, events, seed and judge are reused. */
+  sourceLevelId: string
+  /** Practice-only step line shown under the goal (never the answer). */
+  step: string
+  /** Objective capabilities the real judge confirms; empty checks stay open. */
+  objectiveCapabilities: string[]
+  /** Independent IndexedDB draft key, e.g. G2-U4-L01-basic or G2-U4-project. */
+  draftId: string
+  openEnded: boolean
+}
+
 export type PracticeExercise =
   | GridPracticeExercise
   | EventPracticeExercise
   | StoryPracticeExercise
   | ScratchPracticeExercise
+  | WorkspacePracticeExercise
+  | U4PracticeExercise
 
 export type PracticeLevel = {
   lessonId: string
@@ -121,8 +217,20 @@ export type EventPracticeLevel = Omit<PracticeLevel, 'exercises'> & {
   exercises: [EventPracticeExercise, EventPracticeExercise, EventPracticeExercise]
 }
 
+export type StoryPracticeLevel = Omit<PracticeLevel, 'exercises'> & {
+  exercises: [StoryPracticeExercise, StoryPracticeExercise, StoryPracticeExercise]
+}
+
 export type ScratchPracticeLevel = Omit<PracticeLevel, 'exercises'> & {
   exercises: [ScratchPracticeExercise, ScratchPracticeExercise, ScratchPracticeExercise]
+}
+
+export type WorkspacePracticeLevel = Omit<PracticeLevel, 'exercises'> & {
+  exercises: [WorkspacePracticeExercise, WorkspacePracticeExercise, WorkspacePracticeExercise]
+}
+
+export type U4PracticeLevel = Omit<PracticeLevel, 'exercises'> & {
+  exercises: [U4PracticeExercise, U4PracticeExercise, U4PracticeExercise]
 }
 
 export type UnitPracticeProject = {
@@ -135,7 +243,7 @@ export type UnitPracticeProject = {
   knowledge: string[]
   /** Visible goals; no step-by-step solution. */
   goals: string[]
-  engine: 'grid' | 'event' | 'story' | 'scratch'
+  engine: 'grid' | 'event' | 'story' | 'scratch' | 'workspace' | 'u4'
   allowedBlocks: string[]
   starterBlocks: ProgramBlock[]
   /** Staged open suggestions, not an answer sequence. */
@@ -158,6 +266,16 @@ export type UnitPracticeProject = {
   /** G3 Scratch golden unit project: the real course judge step reused as acceptance. */
   sourceStep?: number
   platform?: 'g2-lab' | 'g3-golden'
+  /** G1 故事单元项目：完整可运行的练习规格，由共享故事引擎真实判定。 */
+  storyExercise?: StoryPracticeExercise
+  /** Scratch project: the existing lesson task that objective acceptance reuses. */
+  sourceTaskId?: ScratchPracticeTaskId
+  /** Workspace project: existing classroom level and its real judge-derived verdict. */
+  workspaceLevelId?: string
+  workspaceEvaluate?: (trace: unknown, levelId: string) => PracticeVerdict
+  /** U4 project: existing Scratch GUI lesson/level whose starter and real judge are reused. */
+  u4LevelId?: string
+  u4Step?: string
 }
 
 /**
@@ -205,6 +323,10 @@ export function starterIsAnswer(exercise: PracticeExercise): boolean {
     // check each actor's accepted script against its starter directly.
     return false
   }
+  if (exercise.engine === 'story') {
+    const goalSolutions = (exercise.goals ?? []).flatMap((goal) => goal.solutions)
+    return [...goalSolutions, ...(exercise.solutions ?? [])].some((solution) => sameProgram(exercise.starterBlocks, solution))
+  }
   return false
 }
 
@@ -217,9 +339,26 @@ function sameProgram(a: ProgramBlock[], b: ProgramBlock[]): boolean {
       block.disconnected === other.disconnected &&
       block.times === other.times &&
       block.line === other.line &&
-      sameProgram(block.body ?? [], other.body ?? [])
+      block.condition === other.condition &&
+      sameFields(block.fields, other.fields) &&
+      sameProgram(block.body ?? [], other.body ?? []) &&
+      sameProgram(block.elseBody ?? [], other.elseBody ?? []) &&
+      sameProgram(block.bodyB ?? [], other.bodyB ?? []) &&
+      sameProgram(block.then ?? [], other.then ?? []) &&
+      sameProgram(block.else ?? [], other.else ?? [])
     )
   })
+}
+
+function sameFields(
+  a: ProgramBlock['fields'],
+  b: ProgramBlock['fields'],
+): boolean {
+  const left = a ?? {}
+  const right = b ?? {}
+  const keys = Object.keys(left)
+  if (keys.length !== Object.keys(right).length) return false
+  return keys.every((key) => left[key] === right[key])
 }
 
 /** Formal classroom step ids are recorded for traceability, never edited. */

@@ -4,11 +4,16 @@ import Link from 'next/link'
 import { useCallback, useState, useSyncExternalStore } from 'react'
 
 import type { PracticeKind, PracticeLevel } from './practice-model'
-import { getUnitPracticeProject, unitPracticeRoute } from './practice-registry'
+import { getPracticeLevel, getUnitPracticeProject, unitPracticeRoute } from './practice-registry'
 import { PRACTICE_CHANGED_EVENT, readPracticeDraft } from './practice-storage'
 import { EventPracticeRunner } from './event-practice-runner'
 import { G3PracticeRunner } from './g3-practice-runner'
 import { GridPracticeRunner } from './grid-practice-runner'
+import { SharedStoryPracticeRunner } from './g1-story-practice-runner'
+import { StoryPracticeRunner } from './story-practice-runner'
+import { ScratchPracticeRunner } from './scratch-practice-runner'
+import { U4PracticeRunner } from './u4-practice-runner'
+import { WorkspacePracticeRunner } from './workspace-practice-runner'
 
 const KINDS: Array<{ kind: PracticeKind; label: string; hint: string }> = [
   { kind: 'basic', label: '基础', hint: '同一概念，换一个场景独立完成' },
@@ -38,7 +43,33 @@ function usePracticePassed(owner: string | null, exerciseId: string): boolean {
   )
 }
 
+/**
+ * Server pages pass the lesson id only: story/grid/event exercise data carries
+ * judging functions, so the client resolves the registered level itself.
+ */
 export function PracticeHub({
+  lessonId,
+  owner,
+  initialExercise,
+  host,
+}: {
+  lessonId: string
+  owner: string | null
+  initialExercise?: string
+  host?: string
+}) {
+  const level = getPracticeLevel(lessonId)
+  if (!level) {
+    return (
+      <main className="min-h-screen bg-[linear-gradient(150deg,#eaf7f0_0%,#f7faff_65%,#fff9ea_100%)] px-4 py-6 md:px-8">
+        <p className="mx-auto max-w-6xl rounded-2xl bg-white p-5 text-sm text-slate-600">这节课还没有登记真实课后练习。</p>
+      </main>
+    )
+  }
+  return <PracticeHubBody level={level} owner={owner} initialExercise={initialExercise} host={host} />
+}
+
+function PracticeHubBody({
   level,
   owner,
   initialExercise,
@@ -73,7 +104,7 @@ export function PracticeHub({
               <p className="mt-2 text-sm leading-7 text-slate-600">这里不是课堂的重播：基础换场景、进阶改条件、创作由你决定。只有真实运行通过才算练习完成，并且单独记录，不影响正式课程进度。</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Link href={exercise.engine === 'scratch' ? `/learn/scratch-lab/${exercise.sourceLessonId}/golden` : exercise.engine === 'event' ? `/studio/blockly/event/${level.lessonId}` : `/studio/blockly/grid/${level.lessonId}`} className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">回课堂</Link>
+              <Link href={exercise.engine === 'scratch' && exercise.platform === 'g3-golden' ? `/learn/scratch-lab/${exercise.sourceLessonId}/golden` : exercise.engine === 'story' ? `/learn/story-lab/${level.lessonId}` : exercise.engine === 'event' ? `/studio/blockly/event/${level.lessonId}` : exercise.engine === 'scratch' ? `/learn/scratch-lab/${level.lessonId}` : exercise.engine === 'workspace' || exercise.engine === 'u4' ? `/learn/${level.lessonId.toLowerCase()}` : `/studio/blockly/grid/${level.lessonId}`} className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">回课堂</Link>
               <Link href="/learn/map" className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">返回学习地图</Link>
               <Link href="/learn/portfolio" className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">查看我的作品</Link>
             </div>
@@ -102,12 +133,22 @@ export function PracticeHub({
           </nav>
         </header>
 
-        {exercise.engine === 'event' ? (
+        {exercise.engine === 'story' && exercise.lessonId === 'G1-U1-L01' ? (
+          <StoryPracticeRunner key={exercise.id} exercise={exercise} owner={owner} onSaved={() => {}} />
+        ) : exercise.engine === 'story' ? (
+          <SharedStoryPracticeRunner key={exercise.id} exercise={exercise} owner={owner} onSaved={() => {}} />
+        ) : exercise.engine === 'event' ? (
           <EventPracticeRunner key={exercise.id} exercise={exercise} owner={owner} onSaved={() => {}} />
         ) : exercise.engine === 'grid' ? (
           <GridPracticeRunner key={exercise.id} exercise={exercise} owner={owner} onSaved={() => {}} />
-        ) : exercise.engine === 'scratch' ? (
+        ) : exercise.engine === 'scratch' && exercise.platform === 'g3-golden' ? (
           <G3PracticeRunner key={exercise.id} exercise={exercise} owner={owner} host={host} onSaved={() => {}} />
+        ) : exercise.engine === 'scratch' ? (
+          <ScratchPracticeRunner key={exercise.id} exercise={exercise} owner={owner} onSaved={() => {}} />
+        ) : exercise.engine === 'workspace' ? (
+          <WorkspacePracticeRunner key={exercise.id} exercise={exercise} owner={owner} onSaved={() => {}} />
+        ) : exercise.engine === 'u4' ? (
+          <U4PracticeRunner key={exercise.id} exercise={exercise} owner={owner} host={host} onSaved={() => {}} />
         ) : (
           <p className="rounded-2xl bg-white p-5 text-sm text-slate-600">这类练习暂时只在单元的正式课堂中使用。</p>
         )}

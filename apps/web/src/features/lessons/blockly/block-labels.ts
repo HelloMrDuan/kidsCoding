@@ -52,6 +52,46 @@ export const kidsBlockLabels: Record<string, string> = {
   // G0-U3-L06: forest rhythm show
   drum_beat: '敲鼓',
   jump: '跳一下',
+  // OPS-060 G0-U4: real state, counting and condition blocks
+  if_else: '如果',
+  pull_lever: '拉下木桥开关',
+  pick_pinecone: '捡起松果',
+  press_signal: '按一下信号灯',
+}
+
+/** OPS-060: child-facing condition names on the if block. */
+export const ifConditionLabels: Record<string, string> = {
+  front_clear: '前面没有石头和水',
+  bridge_open: '木桥已经放下',
+  signal_green: '信号灯是绿色的',
+  pinecone_here: '脚下有松果',
+  pinecones_done: '松果已经捡够',
+  has_key: '手里有钥匙',
+  // RELEASE-105 G1 story classroom (new block ids; old courses unchanged)
+  story_switch_scene: '切换故事背景',
+  story_enter: '走上舞台',
+  story_exit: '走下舞台',
+  story_subtitle: '显示字幕',
+  story_narrate: '说旁白',
+  story_set_x: '把 x 设为',
+  story_change_x: 'x 增加',
+  story_set_y: '把 y 设为',
+  story_change_y: 'y 增加',
+  story_set_rotation: '面向',
+  story_turn: '旋转',
+  story_set_speed: '把速度设为',
+  story_move_forward: '向前移动',
+  story_wait: '等待',
+  story_if: '如果',
+  story_set_var: '把变量设为',
+  story_change_var: '变量增加',
+  story_pick_star: '收集脚下的星星',
+  story_pick_key: '拿起钥匙',
+  story_open_door: '用钥匙开门',
+  story_announce: '播报结果',
+  story_apply_scene_mode: '按场景变量换背景',
+  story_open_chest: '打开宝箱',
+  story_parallel: '同时开始',
 }
 
 /** Labels that change when the character flies instead of walks. */
