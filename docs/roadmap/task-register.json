@@ -4522,27 +4522,27 @@
     },
     {
       "id": "OPS-063",
-      "title": "G2 课后练习（G2-U1/U2 全量 + G2-U3-L01，独立练习判定）",
+      "title": "G2 课后练习（G2-U1/U2/U3 全量，独立练习判定）",
       "priority": "P0",
       "category": "OPS",
       "status": "in_review",
       "dependencies": [],
-      "scope": "按项目负责人 2026-12-02 指令建设 G2 课后练习，2026-12-03 按新基线 main b478c661 继续并在原分支 / PR #613 上补齐。当前覆盖 main 已合并的 G2-U1 六课、G2-U2 六课与 G2-U3-L01：13 课 × 3 题 = 39 题，另加 G2-U1、G2-U2 两个单元项目。复用 scratch-g2 真实 Scratch VM 实验台、课程 .sb3.b64 样本、IndexedDB .sb3 草稿、PR #611 练习信封与作品中心；不复制课程、不重建编辑器/VM/判定。质量整改：新增 G2PracticeBinding.evaluate 与 g2-practice-checks.ts，每题使用独立练习判定，要求课堂没有的组合（两个角色同次运行、先错后修、连续两次复现或提高阈值），不再直接复用课堂 practiceB/debug/create 的同一目标。未实现：G2-U3-L02–L06（独立 LessonWorkspace/契约架构，需把练习初始参数接入五课 session/judge）与 G2-U4（官方 Scratch GUI 课程需要独立练习课程规格与判定）；未冒充完成。",
+      "scope": "按项目负责人 2026-12-02 指令建设 G2 课后练习，2026-12-03 按新基线继续并在原分支 / PR #613 上补齐。当前覆盖 main 已合并的 G2-U1 六课、G2-U2 六课与 G2-U3 六课：18 课 × 3 题 = 54 题，另加 G2-U1、G2-U2、G2-U3 三个单元项目。G2-U1/U2/L01 复用 scratch-g2 真实 Scratch VM 实验台、课程 .sb3.b64 样本、IndexedDB .sb3 草稿、PR #611 练习信封与作品中心；G2-U3-L02–L06 复用各课自己的 LessonWorkspace/真实 VM/judgeRun，新增共享练习桥 workspace-practice.ts（withWorkspacePractice / practiceContract / practiceDraftStore）与 WorkspacePracticeRunner，仅追加练习语义（初始关卡参数、独立目标、练习判定、独立草稿键、保存/完成回调），课堂行为与契约不变。质量整改：G2PracticeBinding.evaluate 与 g2-practice-checks.ts 为 U1/U2/L01 每题提供独立练习判定，要求课堂没有的组合（两个角色同次运行、先错后修、连续两次复现或提高阈值），不再直接复用课堂 practiceB/debug/create 的同一目标；U3-L02–L06 在课堂 judgeRun 真实结果上叠加练习附加条件。未实现：G2-U4（官方 Scratch GUI 课程需要独立练习课程规格与判定，另批处理）；未冒充完成。",
       "acceptance": [
-        "G2-U1/U2 各六课与 G2-U3-L01 均含基础/进阶/创作，复用真实课堂积木与编辑器，starter 不预置答案",
-        "每道练习具备独立于课堂任务的判定（同次运行组合两拍、先错后修、连续两次或提高阈值），不以只改标题/故事/提示冒充",
+        "G2-U1/U2/U3 各六课均含基础/进阶/创作，复用真实课堂积木、编辑器与 VM，starter 不预置答案",
+        "每道练习具备独立于课堂任务的判定（U1/U2/L01 同次运行组合两拍、先错后修、连续两次或提高阈值；U3-L02–L06 在课堂 judgeRun 上叠加练习附加条件），不以只改标题/故事/提示冒充",
         "基础/进阶/创作均由真实 Scratch VM 观察值判定，不使用静态图、预置答案或积木数量判定",
-        "创作保存到既有作品中心与现有 .sb3 草稿，可重开继续编辑；练习键与课堂草稿完全分开",
+        "创作保存到既有作品中心与现有 .sb3 / LessonWorkspace 草稿，可重开继续编辑；练习键、练习草稿键与课堂草稿完全分开",
         "真实 Chrome 正反、保存/恢复、作品中心重开与三断点证据齐全，失败如实记录",
         "不修改未合并课程、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
         "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/613",
-        "head": "a7d62ff4",
-        "dependency": "基底 main b478c661（#596 G2-U4、#601–#603 G3 已合并）；练习基础设施 PR #611 head db23c984。G2-U3-L02–L06 与 G2-U4 课程已在 main，但本批未做其练习适配。",
-        "verification": "2026-12-03：vitest g2-u1/u2/u3-practice 3 文件 20 tests 全通过；真实 Chrome（Playwright channel=chrome，dev 3502）23 passed（1.6m），含 U1-L01 基础/进阶/创作两拍真实通过、U2-L01 完整一圈+帧速真实通过、保存/刷新恢复、作品中心重开、单元项目与 U1-L02–L06 全题真实 VM 加载/未预置答案/三断点；tsc 与 eslint 过滤本批文件 0 错误；截图见 docs/roadmap/OPS-063-evidence/。"
+        "head": "06a35389",
+        "dependency": "基底 origin/main 1b0e1553（含 #596 G2-U4、#601–#603 G3 课程、#604/#605）；练习基础设施 PR #611 head db23c984。G2-U4 课程已在 main，但本批未做其练习适配，需另批扩展 g2-u4/shared/scratch-course-page.tsx 练习模式。",
+        "verification": "2026-12-03：vitest 4 文件 29 tests 全通过（g2-u1/u2/u3-practice + g2-u3-workspace-practice）；真实 Chrome（Playwright channel=chrome，dev localhost:3502）ops-063-g2-u3-workspace-practice.spec.ts 22 passed（3.6m），三断点 × 7 条 + 单元项目，含 L02 基础/进阶正反、L03 真实随机范围、L04 慢球计分、L05 倒计时、L06 接力真实运行、练习信封与独立草稿键、课堂键不写入；ops-063-post-practice-g2.spec.ts 23 passed（1.6m）；tsc 与 eslint 过滤本批文件 0 错误；截图见 docs/roadmap/OPS-063-evidence/。"
       },
-      "notes": "2026-12-02 从 codex/post-practice-g0 head db23c984 新建 worktree 与分支 codex/post-practice-g2；2026-12-03 合并 main b478c661 后在原分支继续，保留 PR #613，不新建重复 PR。实际交付 G2 13/24 课、39/72 题、2/4 项目；G2-U3-L02–L06 与 G2-U4 未实现并已记录。未自行合并、部署或关账。"
+      "notes": "2026-12-02 从 codex/post-practice-g0 head db23c984 新建 worktree 与分支 codex/post-practice-g2；2026-12-03 合并 origin/main 1b0e1553 后在原分支继续，保留 PR #613，不新建重复 PR。实际交付 G2 18/24 课、54/72 题、3/4 项目；G2-U3-L02–L06 以共享 LessonWorkspace 练习桥实现，未新建编辑器/运行时；G2-U4 与 G1 剩余课未实现并已记录。未自行合并、部署或关账。"
     }
     ]
 }
