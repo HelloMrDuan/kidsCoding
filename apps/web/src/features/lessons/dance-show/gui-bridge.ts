@@ -332,6 +332,10 @@ export const BRIDGE_VERSION = 1
 /** 单条消息载荷上限（与原型 bridge.js 的 MAX_PAYLOAD_BYTES 一致）。 */
 export const BRIDGE_MAX_PAYLOAD_BYTES = 5 * 1024 * 1024
 export const BRIDGE_MAX_REQUEST_ID_LEN = 128
+/** OPS-062：load-project 有界重试的两次尝试间隔（毫秒）。 */
+export const LOAD_PROJECT_RETRY_DELAY_MS = 300
+/** OPS-062：load-project 最多再试次数（共 1 + 2 次发送）。 */
+export const LOAD_PROJECT_MAX_RETRIES = 2
 
 export type BridgeRequestType = 'get-project' | 'load-project'
 export type BridgeResponseType = 'ready' | 'project' | 'loaded' | 'error'
@@ -694,11 +698,22 @@ export class ScratchBridgeClient {
    * 把作品载入 GUI（load-project）。
    * .sb3 以 base64 字符串传（对端协议要求）；发出前先做 5MB 载荷自检。
    * project.json 字符串直传亦可（format 'project.json'）。
+   *
+   * OPS-062：偶发 GUI 加载失败——request 目前单次尝试，超时或桥接报错
+   * 就直接失败。load-project 是幂等的（同一份作品反复载入结果相同，
+   * 对端先 stopAll 再 loadProject），只对它做有界重试：默认最多再试
+   * 2 次（共 3 次），每次间隔 300ms；发出前的 5MB 自检失败不重试
+   * （重试同一份超大载荷没有意义），回复类型异常也不重试（那是协议
+   * 错配，不是偶发失败）。get-project 不重试（调用方已有轮询），
+   * 变更类操作本文件里没有，不存在误重试变更的风险。
+   * 调用方已有外层重试时可传 { retries: 0 }（如 G2-U4 的 loadWithBridge
+   * 自己循环 30 次），避免内外两层相乘拖长失败耗时。
    */
   async loadProject(
     input:
       | { format: 'sb3'; data: ArrayBuffer }
       | { format: 'project.json'; data: string },
+    options?: { retries?: number },
   ): Promise<string[]> {
     const data =
       input.format === 'sb3'
@@ -709,10 +724,26 @@ export class ScratchBridgeClient {
         `要载入的作品超过 5MB 单条载荷上限（${data.length} 字符），已拒绝发送`,
       )
     }
-    const msg = await this.request('load-project', {
-      format: input.format,
-      data,
-    })
+    const maxRetries = Math.max(0, Math.min(LOAD_PROJECT_MAX_RETRIES, Math.floor(options?.retries ?? LOAD_PROJECT_MAX_RETRIES)))
+    let lastError: unknown = null
+    let msg: BridgeEnvelope | null = null
+    for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+      try {
+        msg = await this.request('load-project', {
+          format: input.format,
+          data,
+        })
+        break
+      } catch (error) {
+        lastError = error
+        if (attempt < maxRetries) {
+          await new Promise((resolve) => setTimeout(resolve, LOAD_PROJECT_RETRY_DELAY_MS))
+        }
+      }
+    }
+    if (!msg) {
+      throw lastError instanceof Error ? lastError : new Error(String(lastError))
+    }
     if (msg.type !== 'loaded') {
       throw new Error(`桥接载入回复类型异常：${msg.type}`)
     }

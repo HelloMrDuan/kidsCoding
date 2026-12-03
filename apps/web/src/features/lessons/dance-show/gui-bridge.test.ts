@@ -763,3 +763,119 @@ describe('OPS-060 键盘转发（宿主 → GUI）', () => {
     }
   })
 })
+
+describe('OPS-062 load-project 有界重试（只重试加载操作）', () => {
+  const ORIGIN = 'http://localhost:8903'
+  const ALLOWLIST = [ORIGIN]
+
+  /** 与 ScratchBridgeClient 套件同款的假 iframe 客户端，超时可配（重试测试用 50ms）。 */
+  function setupRetryClient(requestTimeoutMs = 50) {
+    const iframe = document.createElement('iframe')
+    document.body.appendChild(iframe)
+    const posted: Array<{ msg: Record<string, unknown>; target: string }> = []
+    const win = iframe.contentWindow
+    if (!win) throw new Error('测试环境没有 iframe contentWindow')
+    win.postMessage = ((msg: Record<string, unknown>, target: string) => {
+      posted.push({ msg, target })
+    }) as typeof win.postMessage
+    const client = new ScratchBridgeClient({
+      iframe,
+      targetOrigin: ORIGIN,
+      allowlist: ALLOWLIST,
+      requestTimeoutMs,
+    })
+    client.start()
+    const reply = (data: unknown) => {
+      window.dispatchEvent(
+        new MessageEvent('message', { origin: ORIGIN, source: win, data }),
+      )
+    }
+    const cleanup = () => {
+      client.dispose()
+      iframe.remove()
+    }
+    return { posted, client, reply, cleanup }
+  }
+
+  const bytes = new Uint8Array([80, 75, 3, 4, 9, 9, 9])
+  const load = (client: ScratchBridgeClient, options?: { retries?: number }) =>
+    client.loadProject({ format: 'sb3', data: bytes.buffer as ArrayBuffer }, options)
+
+  it('第一次超时、第二次成功：共发 2 次，返回 targets', async () => {
+    const { posted, client, reply, cleanup } = setupRetryClient()
+    try {
+      const p = load(client)
+      // 第一次 50ms 超时 + 300ms 间隔后发出第二次。
+      await vi.waitFor(() => expect(posted.length).toBeGreaterThanOrEqual(2))
+      const id2 = posted[1].msg.requestId as string
+      reply({
+        protocol: 'kidscoding-scratch-bridge',
+        version: 1,
+        type: 'loaded',
+        requestId: id2,
+        payload: { targets: ['Stage', 'Abby'] },
+      })
+      await expect(p).resolves.toEqual(['Stage', 'Abby'])
+      expect(posted).toHaveLength(2)
+      expect(posted[0].msg.type).toBe('load-project')
+      expect(posted[1].msg.type).toBe('load-project')
+    } finally {
+      cleanup()
+    }
+  })
+
+  it('第一次桥接报错（busy）、第二次成功：同样重试并返回', async () => {
+    const { posted, client, reply, cleanup } = setupRetryClient()
+    try {
+      const p = load(client)
+      await vi.waitFor(() => expect(posted.length).toBeGreaterThanOrEqual(1))
+      const id1 = posted[0].msg.requestId as string
+      reply({
+        protocol: 'kidscoding-scratch-bridge',
+        version: 1,
+        type: 'error',
+        requestId: id1,
+        payload: { code: 'busy', detail: 'Scratch 正在载入，请稍候。' },
+      })
+      await vi.waitFor(() => expect(posted.length).toBeGreaterThanOrEqual(2))
+      const id2 = posted[1].msg.requestId as string
+      reply({
+        protocol: 'kidscoding-scratch-bridge',
+        version: 1,
+        type: 'loaded',
+        requestId: id2,
+        payload: { targets: ['Stage'] },
+      })
+      await expect(p).resolves.toEqual(['Stage'])
+    } finally {
+      cleanup()
+    }
+  })
+
+  it('三次都超时：共发 3 次（初次 + 2 次重试）后拒绝', async () => {
+    const { posted, client, cleanup } = setupRetryClient()
+    try {
+      await expect(load(client)).rejects.toThrow(/超时/)
+      expect(posted).toHaveLength(3)
+    } finally {
+      cleanup()
+    }
+  })
+
+  it('retries: 0 时只发 1 次；retries 传入 5 也最多只补 2 次', async () => {
+    const { posted, client, cleanup } = setupRetryClient()
+    try {
+      await expect(load(client, { retries: 0 })).rejects.toThrow(/超时/)
+      expect(posted).toHaveLength(1)
+    } finally {
+      cleanup()
+    }
+    const second = setupRetryClient()
+    try {
+      await expect(load(second.client, { retries: 5 })).rejects.toThrow(/超时/)
+      expect(second.posted).toHaveLength(3)
+    } finally {
+      second.cleanup()
+    }
+  })
+})
