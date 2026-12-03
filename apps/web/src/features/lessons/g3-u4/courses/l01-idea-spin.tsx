@@ -129,11 +129,15 @@ export async function judge(bytes: ArrayBuffer, step: number): Promise<CourseJud
     checks.push(check('reason', 'task', '每次选择都有理由', reasonOk,
       `理由播报 ${reasonSays.length} 次，对应抽了 ${draws} 次`))
   }
+  // 检查提示按关卡区分：只提当前关及之前关的任务，不提前要求后续关内容。
+  let failLine = '点子转盘还没转全：先修随机范围。'
+  if (step >= 1) failLine = '点子转盘还没转全：先修随机范围，再补抽取记录。'
+  if (step >= 2) failLine = '点子转盘还没转全：先修随机范围，再补抽取记录和理由。'
   return toCourseJudgment(
     checks,
     `抽了 ${draws} 次，出现过 ${[...new Set(chosen)].length} 个不同点子，已抽列表 ${savedList.length} 项。`,
     '四个点子都能被抽到，抽过的点子和选择理由都记下来了。',
-    '点子转盘还没转全：先修随机范围，再补抽取记录和理由。',
+    failLine,
   )
 }
 

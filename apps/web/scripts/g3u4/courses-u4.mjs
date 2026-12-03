@@ -76,7 +76,7 @@ function l02({ solution = false, step = 99 } = {}) {
         scripts: [
           { x: 20, y: 20, blocks: [flag(), gotoXY(-120, startY), show(), switchCostume(heroCostume)] },
           ...(walk
-            ? [{ x: 20, y: 130, blocks: [flag(), forever([
+            ? [{ x: 20, y: 220, blocks: [flag(), forever([
               ifThen(keyPressed('right arrow'), [changeXBy(10)]),
               ifThen(gt(xPosition(), 180), [setX(180)]),
               wait(0.03),
@@ -169,9 +169,9 @@ function l04({ solution = false, step = 99 } = {}) {
         name: '测试员', costume: 'tester', x: 0, y: 0,
         scripts: [
           { x: 20, y: 20, blocks: [flag(), deleteAllOfList('反馈'), setVar('反馈数', 0), show()] },
-          { x: 20, y: 130, blocks: note('1', '第1位：很好玩') },
+          { x: 20, y: 220, blocks: note('1', '第1位：很好玩') },
           { x: 240, y: 130, blocks: note('2', '第2位：有点难') },
-          { x: 20, y: 280, blocks: note('3', third) },
+          { x: 20, y: 370, blocks: note('3', third) },
         ],
       },
     ],
@@ -258,7 +258,7 @@ function l06({ solution = false, step = 99 } = {}) {
             createCloneOf('_myself_'),
             wait(0.02),
           ])] },
-          { x: 20, y: 140, blocks: [whenClone(), gotoXY(0, 150), show(), repeatUntil(lt(yPosition(), -150), [
+          { x: 20, y: 220, blocks: [whenClone(), gotoXY(0, 150), show(), repeatUntil(lt(yPosition(), -150), [
             changeYBy(-8),
           ]), deleteClone()] },
         ],

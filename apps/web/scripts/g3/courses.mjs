@@ -99,10 +99,10 @@ function l04({ solution, step }) {
         rotationStyle: 'left-right',
         scripts: [
           script(30, 30, [flag(), setVar(STATE, 0), setVar(LIFE, 3), gotoXY(-160, -50), switchCostumeByName('待机'), show()]),
-          script(30, 230, [flag(), movement]),
+          script(30, 260, [flag(), movement]),
           script(300, 30, [flag(), hazard]),
           ...(costumes ? [script(300, 260, [flag(), costumes])] : []),
-          script(30, 400, [
+          script(30, 490, [
             flag(),
             forever([
               ifThen(and(keyPressed('right arrow'), not(eq(varOf(STATE), 2))), [setVar(STATE, 1)]),
@@ -158,7 +158,7 @@ function l05({ solution, step }) {
         visible: false,
         scripts: [
           script(40, 40, spawn),
-          script(40, 300, [
+          script(40, 380, [
             whenClone(),
             changeVar('存活', 1),
             addToList(ROSTER, join('敌人', varOf('编号'))),
@@ -229,7 +229,7 @@ function l06({ solution, step }) {
         y: -145,
         scripts: [
           script(30, 30, [flag(), setVar('得分', 0), setVar(LIFE, 3), setVar('游戏结束', 0), setVar('冷却', 0), gotoXY(0, -145), broadcast('开始游戏')]),
-          script(30, 250, [
+          script(30, 300, [
             flag(),
             forever([
               ifThen(keyPressed('left arrow'), [changeXBy(-8)]),
@@ -240,7 +240,7 @@ function l06({ solution, step }) {
               wait(0.03),
             ]),
           ]),
-          script(30, 520, fire),
+          script(30, 800, fire),
           script(330, 520, restart),
           ...win,
           ...lose,
@@ -266,7 +266,7 @@ function l06({ solution, step }) {
             ifElse(touching('光弹'), [changeVar('得分', 1)], [changeVar(LIFE, -1)]),
             deleteClone(),
           ]),
-          script(40, 520, [whenBroadcast('清理'), deleteClone()]),
+          script(40, 720, [whenBroadcast('清理'), deleteClone()]),
         ],
       },
       {
@@ -284,7 +284,7 @@ function l06({ solution, step }) {
             repeatUntil(gt(yPosition(), 175), [changeYBy(12), wait(0.02)]),
             deleteClone(),
           ]),
-          script(40, 320, [whenBroadcast('清理'), deleteClone()]),
+          script(40, 460, [whenBroadcast('清理'), deleteClone()]),
         ],
       },
       {
