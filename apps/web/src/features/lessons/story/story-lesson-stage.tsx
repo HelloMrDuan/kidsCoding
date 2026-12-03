@@ -34,6 +34,27 @@ function parseCollected(raw: unknown): string[] {
   }
 }
 
+const X_GRID = [-80, -60, -40, -20, 0, 20, 40, 60, 80]
+const Y_GRID = [0, 20, 40, 60, 80]
+
+/** RELEASE-105 G1-U2: optional coordinate grid drawn with the same mapping as actors. */
+function CoordinateGrid() {
+  return (
+    <div data-testid="story-coordinate-grid" style={{ position: 'absolute', inset: 0, zIndex: 2, pointerEvents: 'none' }}>
+      {X_GRID.map((x) => (
+        <div key={`x${x}`} style={{ position: 'absolute', left: `${50 + x * 0.45}%`, top: 0, bottom: 0, borderLeft: '1px dashed rgba(36,59,83,.22)' }}>
+          <span style={{ position: 'absolute', bottom: 2, left: 2, fontSize: 10, color: 'rgba(36,59,83,.62)', fontWeight: 700 }}>{x}</span>
+        </div>
+      ))}
+      {Y_GRID.map((y) => (
+        <div key={`y${y}`} style={{ position: 'absolute', bottom: `${12 + y * 0.62}%`, left: 0, right: 0, borderTop: '1px dashed rgba(36,59,83,.22)' }}>
+          <span style={{ position: 'absolute', top: -13, left: 3, fontSize: 10, color: 'rgba(36,59,83,.62)', fontWeight: 700 }}>{y}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function PropArt({ kind }: { kind: StoryPropSpec['kind'] }) {
   if (kind === 'star') {
     return <svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true"><path d="M20 3l5 11 12 1.6-9 8.4 2.2 12L20 30l-10.2 6 2.2-12-9-8.4L15 14z" fill="#ffd64d" stroke="#c79217" strokeWidth="2" strokeLinejoin="round" /></svg>
@@ -64,6 +85,7 @@ export function StoryLessonStage({ lessonId, stageState, running }: StageSlotPro
   const narration = String(stageState?.narration ?? '')
   const announcement = String(stageState?.announcement ?? '')
   const clicked = String(stageState?.clicked ?? '')
+  const elapsed = Number(stageState?.elapsed ?? 0)
   const props = (lesson?.props ?? []).filter((prop) => !prop.scene || prop.scene === scene)
 
   const positions = Object.values(actors)
@@ -79,6 +101,7 @@ export function StoryLessonStage({ lessonId, stageState, running }: StageSlotPro
       data-clicked={clicked}
       data-collided={stageState?.collided === true ? 'true' : 'false'}
       data-running={running ? 'true' : 'false'}
+      data-elapsed={elapsed}
       style={{
         position: 'relative',
         overflow: 'hidden',
@@ -91,6 +114,21 @@ export function StoryLessonStage({ lessonId, stageState, running }: StageSlotPro
       <div style={{ position: 'absolute', inset: 0 }}>
         <SceneBackdrop scene={scene} />
       </div>
+
+      {lesson?.showGrid ? <CoordinateGrid /> : null}
+
+      {lesson?.showClock ? (
+        <div
+          data-testid="story-clock"
+          style={{
+            position: 'absolute', top: 12, right: 12, zIndex: 9,
+            background: 'rgba(24, 40, 66, .82)', color: '#fff',
+            padding: '5px 10px', borderRadius: 10, fontSize: 13, fontWeight: 800,
+          }}
+        >
+          计时 {(elapsed / 1000).toFixed(1)} 秒
+        </div>
+      ) : null}
 
       {props.map((prop) => {
         if (collected.includes(prop.id)) return null
@@ -139,6 +177,7 @@ export function StoryLessonStage({ lessonId, stageState, running }: StageSlotPro
             data-testid={`story-actor-${actor.id}`}
             data-x={actor.x}
             data-y={actor.y}
+            data-rotation={actor.rotation}
             style={{
               position: 'absolute',
               left: `${50 + actor.x * 0.45}%`,

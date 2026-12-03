@@ -10,10 +10,14 @@ import {
   arrayBufferToBase64,
   base64ToArrayBuffer,
   bridgePayloadSize,
+  buildBridgeKeyMessage,
+  createGuiKeyboardForwarder,
   createGuiMessageListener,
   isAllowedGuiOrigin,
   isBridgeMessageOversized,
+  isForwardableKey,
   isValidBridgeEnvelope,
+  isValidBridgeKeyPayload,
   isValidGuiMessage,
   postToGui,
 } from './gui-bridge'
@@ -620,6 +624,258 @@ describe('ScratchBridgeClient（桥接发送端）', () => {
     } finally {
       client.dispose()
       iframe.remove()
+    }
+  })
+})
+
+describe('OPS-060 键盘转发（宿主 → GUI）', () => {
+  const ORIGIN = 'http://localhost:8903'
+
+  /** 挂载一个真 iframe，截获它发出的 postMessage，返回转发器与清理函数。 */
+  function setupForwarder(allowlist: string[] = [ORIGIN]) {
+    const iframe = document.createElement('iframe')
+    document.body.appendChild(iframe)
+    const posted: Array<{ msg: Record<string, unknown>; target: string }> = []
+    const win = iframe.contentWindow
+    if (!win) throw new Error('测试环境没有 iframe contentWindow')
+    win.postMessage = ((msg: Record<string, unknown>, target: string) => {
+      posted.push({ msg, target })
+    }) as typeof win.postMessage
+    const stop = createGuiKeyboardForwarder({ iframe, targetOrigin: ORIGIN, allowlist })
+    return {
+      posted,
+      cleanup: () => {
+        stop()
+        iframe.remove()
+      },
+    }
+  }
+
+  function key(type: 'keydown' | 'keyup', init: KeyboardEventInit): KeyboardEvent {
+    return new KeyboardEvent(type, { bubbles: true, cancelable: true, ...init })
+  }
+
+  it('isValidBridgeKeyPayload：合规载荷通过，其余拒绝', () => {
+    expect(isValidBridgeKeyPayload({ kind: 'keydown', key: ' ', code: 'Space' })).toBe(true)
+    expect(isValidBridgeKeyPayload({ kind: 'keyup', key: '1', code: 'Digit1' })).toBe(true)
+    expect(isValidBridgeKeyPayload({ kind: 'keypress', key: ' ', code: 'Space' })).toBe(false)
+    expect(isValidBridgeKeyPayload({ kind: 'keydown', key: '', code: 'Space' })).toBe(false)
+    expect(isValidBridgeKeyPayload({ kind: 'keydown', key: 'x'.repeat(33), code: '' })).toBe(false)
+    expect(isValidBridgeKeyPayload({ kind: 'keydown', key: 'a', code: 1 })).toBe(false)
+    expect(isValidBridgeKeyPayload(null)).toBe(false)
+  })
+
+  it('buildBridgeKeyMessage：信封格式与桥接协议一致，type 为 key', () => {
+    const msg = buildBridgeKeyMessage('keydown', ' ', 'Space', 'key-1')
+    expect(msg.protocol).toBe('kidscoding-scratch-bridge')
+    expect(msg.version).toBe(1)
+    expect(msg.type).toBe('key')
+    expect(msg.requestId).toBe('key-1')
+    expect(msg.payload).toEqual({ kind: 'keydown', key: ' ', code: 'Space' })
+    expect(isValidBridgeEnvelope(msg)).toBe(true)
+  })
+
+  it('isForwardableKey：空格/数字/字母/方向键/回车转发，功能键与组合键不转发', () => {
+    const forwardable = (init: KeyboardEventInit) =>
+      isForwardableKey(new KeyboardEvent('keydown', init))
+    expect(forwardable({ key: ' ' })).toBe(true)
+    expect(forwardable({ key: '1' })).toBe(true)
+    expect(forwardable({ key: 'a' })).toBe(true)
+    expect(forwardable({ key: 'ArrowLeft' })).toBe(true)
+    expect(forwardable({ key: 'ArrowUp' })).toBe(true)
+    expect(forwardable({ key: 'Enter' })).toBe(true)
+    expect(forwardable({ key: 'Control' })).toBe(false)
+    expect(forwardable({ key: 'Shift' })).toBe(false)
+    expect(forwardable({ key: 'F1' })).toBe(false)
+    expect(forwardable({ key: 'Escape' })).toBe(false)
+    expect(forwardable({ key: 'a', ctrlKey: true })).toBe(false)
+    expect(forwardable({ key: 'a', metaKey: true })).toBe(false)
+    expect(forwardable({ key: 'a', altKey: true })).toBe(false)
+  })
+
+  it('空格、数字键、方向键的 keydown/keyup 都转发，且空格 keydown 阻止默认行为', () => {
+    const { posted, cleanup } = setupForwarder()
+    try {
+      const spaceDown = key('keydown', { key: ' ', code: 'Space' })
+      window.dispatchEvent(spaceDown)
+      const oneDown = key('keydown', { key: '1', code: 'Digit1' })
+      window.dispatchEvent(oneDown)
+      const arrowDown = key('keydown', { key: 'ArrowLeft', code: 'ArrowLeft' })
+      window.dispatchEvent(arrowDown)
+      const spaceUp = key('keyup', { key: ' ', code: 'Space' })
+      window.dispatchEvent(spaceUp)
+      expect(posted).toHaveLength(4)
+      expect(posted[0].target).toBe(ORIGIN)
+      const kinds = posted.map((p) => (p.msg.payload as Record<string, unknown>).kind)
+      expect(kinds).toEqual(['keydown', 'keydown', 'keydown', 'keyup'])
+      const keys = posted.map((p) => (p.msg.payload as Record<string, unknown>).key)
+      expect(keys).toEqual([' ', '1', 'ArrowLeft', ' '])
+      expect(posted.every((p) => p.msg.type === 'key')).toBe(true)
+      expect(spaceDown.defaultPrevented).toBe(true)
+      expect(arrowDown.defaultPrevented).toBe(true)
+      expect(oneDown.defaultPrevented).toBe(false)
+      expect(spaceUp.defaultPrevented).toBe(false)
+    } finally {
+      cleanup()
+    }
+  })
+
+  it('可编辑元素里打字不转发；组合键、功能键、重复 keydown 不转发', () => {
+    const { posted, cleanup } = setupForwarder()
+    try {
+      const input = document.createElement('input')
+      document.body.appendChild(input)
+      input.dispatchEvent(key('keydown', { key: '1', code: 'Digit1' }))
+      const textarea = document.createElement('textarea')
+      document.body.appendChild(textarea)
+      textarea.dispatchEvent(key('keydown', { key: ' ', code: 'Space' }))
+      window.dispatchEvent(key('keydown', { key: 'a', code: 'KeyA', ctrlKey: true }))
+      window.dispatchEvent(key('keydown', { key: 'Control', code: 'ControlLeft' }))
+      window.dispatchEvent(key('keydown', { key: 'F5', code: 'F5' }))
+      window.dispatchEvent(key('keydown', { key: 'b', code: 'KeyB' }))
+      window.dispatchEvent(key('keydown', { key: 'b', code: 'KeyB', repeat: true }))
+      expect(posted).toHaveLength(1)
+      expect((posted[0].msg.payload as Record<string, unknown>).key).toBe('b')
+      input.remove()
+      textarea.remove()
+    } finally {
+      cleanup()
+    }
+  })
+
+  it('targetOrigin 不在白名单时不转发；清理后不再转发', () => {
+    const { posted, cleanup } = setupForwarder(['https://other.example.com'])
+    try {
+      window.dispatchEvent(key('keydown', { key: ' ', code: 'Space' }))
+      expect(posted).toHaveLength(0)
+    } finally {
+      cleanup()
+    }
+    // 清理后：同一按键不再产生任何消息。
+    const { posted: posted2, cleanup: cleanup2 } = setupForwarder()
+    try {
+      cleanup2()
+      window.dispatchEvent(key('keydown', { key: ' ', code: 'Space' }))
+      expect(posted2).toHaveLength(0)
+    } finally {
+      // 已清理，幂等再调一次也不抛错。
+      cleanup2()
+    }
+  })
+})
+
+describe('OPS-062 load-project 有界重试（只重试加载操作）', () => {
+  const ORIGIN = 'http://localhost:8903'
+  const ALLOWLIST = [ORIGIN]
+
+  /** 与 ScratchBridgeClient 套件同款的假 iframe 客户端，超时可配（重试测试用 50ms）。 */
+  function setupRetryClient(requestTimeoutMs = 50) {
+    const iframe = document.createElement('iframe')
+    document.body.appendChild(iframe)
+    const posted: Array<{ msg: Record<string, unknown>; target: string }> = []
+    const win = iframe.contentWindow
+    if (!win) throw new Error('测试环境没有 iframe contentWindow')
+    win.postMessage = ((msg: Record<string, unknown>, target: string) => {
+      posted.push({ msg, target })
+    }) as typeof win.postMessage
+    const client = new ScratchBridgeClient({
+      iframe,
+      targetOrigin: ORIGIN,
+      allowlist: ALLOWLIST,
+      requestTimeoutMs,
+    })
+    client.start()
+    const reply = (data: unknown) => {
+      window.dispatchEvent(
+        new MessageEvent('message', { origin: ORIGIN, source: win, data }),
+      )
+    }
+    const cleanup = () => {
+      client.dispose()
+      iframe.remove()
+    }
+    return { posted, client, reply, cleanup }
+  }
+
+  const bytes = new Uint8Array([80, 75, 3, 4, 9, 9, 9])
+  const load = (client: ScratchBridgeClient, options?: { retries?: number }) =>
+    client.loadProject({ format: 'sb3', data: bytes.buffer as ArrayBuffer }, options)
+
+  it('第一次超时、第二次成功：共发 2 次，返回 targets', async () => {
+    const { posted, client, reply, cleanup } = setupRetryClient()
+    try {
+      const p = load(client)
+      // 第一次 50ms 超时 + 300ms 间隔后发出第二次。
+      await vi.waitFor(() => expect(posted.length).toBeGreaterThanOrEqual(2))
+      const id2 = posted[1].msg.requestId as string
+      reply({
+        protocol: 'kidscoding-scratch-bridge',
+        version: 1,
+        type: 'loaded',
+        requestId: id2,
+        payload: { targets: ['Stage', 'Abby'] },
+      })
+      await expect(p).resolves.toEqual(['Stage', 'Abby'])
+      expect(posted).toHaveLength(2)
+      expect(posted[0].msg.type).toBe('load-project')
+      expect(posted[1].msg.type).toBe('load-project')
+    } finally {
+      cleanup()
+    }
+  })
+
+  it('第一次桥接报错（busy）、第二次成功：同样重试并返回', async () => {
+    const { posted, client, reply, cleanup } = setupRetryClient()
+    try {
+      const p = load(client)
+      await vi.waitFor(() => expect(posted.length).toBeGreaterThanOrEqual(1))
+      const id1 = posted[0].msg.requestId as string
+      reply({
+        protocol: 'kidscoding-scratch-bridge',
+        version: 1,
+        type: 'error',
+        requestId: id1,
+        payload: { code: 'busy', detail: 'Scratch 正在载入，请稍候。' },
+      })
+      await vi.waitFor(() => expect(posted.length).toBeGreaterThanOrEqual(2))
+      const id2 = posted[1].msg.requestId as string
+      reply({
+        protocol: 'kidscoding-scratch-bridge',
+        version: 1,
+        type: 'loaded',
+        requestId: id2,
+        payload: { targets: ['Stage'] },
+      })
+      await expect(p).resolves.toEqual(['Stage'])
+    } finally {
+      cleanup()
+    }
+  })
+
+  it('三次都超时：共发 3 次（初次 + 2 次重试）后拒绝', async () => {
+    const { posted, client, cleanup } = setupRetryClient()
+    try {
+      await expect(load(client)).rejects.toThrow(/超时/)
+      expect(posted).toHaveLength(3)
+    } finally {
+      cleanup()
+    }
+  })
+
+  it('retries: 0 时只发 1 次；retries 传入 5 也最多只补 2 次', async () => {
+    const { posted, client, cleanup } = setupRetryClient()
+    try {
+      await expect(load(client, { retries: 0 })).rejects.toThrow(/超时/)
+      expect(posted).toHaveLength(1)
+    } finally {
+      cleanup()
+    }
+    const second = setupRetryClient()
+    try {
+      await expect(load(second.client, { retries: 5 })).rejects.toThrow(/超时/)
+      expect(second.posted).toHaveLength(3)
+    } finally {
+      second.cleanup()
     }
   })
 })
