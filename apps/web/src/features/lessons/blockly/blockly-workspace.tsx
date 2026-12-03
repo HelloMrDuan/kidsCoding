@@ -8,7 +8,7 @@ import { BLOCKLY_MEDIA_PATH } from './blockly-media'
 import { VERB_LABELLED_BLOCKS, type MotionVerb } from './block-labels'
 import { buildSnapshot, LINE_FIELD, REPEAT_BODY_INPUT, REPEAT_TIMES_FIELD, STORY_LINE_BLOCKS } from './blockly-snapshot'
 import { BLOCK_LABEL_FIELD, buildKidsToolboxCategories, getKidsBlockLabel, getKidsBlockTheme, getScratchBlockTheme, registerKidsBlocks, SCRATCH_CATEGORY_COLOURS } from './register-kids-blocks'
-import { DEFAULT_REPEAT_TIMES, REPEAT_BLOCK, REPEAT_TIMES_OPTIONS, STORY_IF_BLOCK, STORY_PARALLEL_BLOCK, type ProgramBlock } from './program-tree'
+import { DEFAULT_IF_CONDITION, DEFAULT_REPEAT_TIMES, IF_BLOCK, IF_CONDITION_FIELD, IF_ELSE_INPUT, IF_THEN_INPUT, REPEAT_BLOCK, REPEAT_TIMES_OPTIONS, STORY_IF_BLOCK, STORY_PARALLEL_BLOCK, type ProgramBlock } from './program-tree'
 import { restoreBlockSequence } from './restore-block-sequence'
 import type { SayLinePreset } from './say-line-presets'
 
@@ -337,10 +337,13 @@ function createRestoredBlock(
       }
     }
   }
+  if (snapshot.type === IF_BLOCK) {
+    block.setFieldValue(String(snapshot.condition ?? DEFAULT_IF_CONDITION), IF_CONDITION_FIELD)
+  }
   decorate(block, snapshot)
   block.initSvg()
   block.render()
-  const restoreInto = (children: BlockSnapshot[] | undefined, inputName: string) => {
+  const connectSequence = (children: BlockSnapshot[] | undefined, inputName: string) => {
     if (!children?.length) return
     let previous: Blockly.BlockSvg | null = null
     for (const child of children) {
@@ -350,14 +353,18 @@ function createRestoredBlock(
       previous = childBlock
     }
   }
-  if (snapshot.type === REPEAT_BLOCK) restoreInto(snapshot.body, REPEAT_BODY_INPUT)
+  if (snapshot.type === REPEAT_BLOCK) connectSequence(snapshot.body, REPEAT_BODY_INPUT)
+  if (snapshot.type === IF_BLOCK) {
+    connectSequence(snapshot.then, IF_THEN_INPUT)
+    connectSequence(snapshot.else, IF_ELSE_INPUT)
+  }
   if (snapshot.type === STORY_IF_BLOCK) {
-    restoreInto(snapshot.body, 'DO')
-    restoreInto(snapshot.elseBody, 'ELSE')
+    connectSequence(snapshot.body, 'DO')
+    connectSequence(snapshot.elseBody, 'ELSE')
   }
   if (snapshot.type === STORY_PARALLEL_BLOCK) {
-    restoreInto(snapshot.body, 'DO_A')
-    restoreInto(snapshot.bodyB, 'DO_B')
+    connectSequence(snapshot.body, 'DO_A')
+    connectSequence(snapshot.bodyB, 'DO_B')
   }
   return block
 }
