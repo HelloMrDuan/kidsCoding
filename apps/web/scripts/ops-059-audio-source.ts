@@ -14,6 +14,7 @@ import { buildGridCoach } from '@/features/lessons/grid-v3/grid-v3-coach'
 import { GRID_V3_LESSON_IDS, getGridV3Lesson } from '@/features/lessons/grid-v3/grid-v3-lessons'
 import { buildLaunchCoach } from '@/features/lessons/launch-v3/launch-v3-coach'
 import { getLaunchV3Lesson, LAUNCH_V3_LESSON_IDS } from '@/features/lessons/launch-v3/launch-v3-lessons'
+import { listStoryLessons } from '@/features/lessons/story/story-registry'
 import { coachOpeningText } from '@/features/lessons/voice/coach-opening'
 import { speakableText } from '@/features/lessons/voice/speakable-text'
 
@@ -209,6 +210,36 @@ export function buildAudioSourcePlan(): AudioSourcePlan {
     })
     add(lesson.id, lesson.title, 'error', 'xiaoxiao', getFoundationLessonFeedback(lesson.id, 'retry'), 'retry')
     add(lesson.id, lesson.title, 'completion', 'xiaoyi', getFoundationLessonFeedback(lesson.id, 'progress'), 'completion')
+    lessons.push({ lessonId: lesson.id, title: lesson.title, steps: lesson.steps.length, counts: {} })
+  }
+
+  // RELEASE-105 G1: every new story lesson comes from the shared registry, so
+  // U1-rest/U2/U3/U4 all enter the same plan without per-unit hardcoding.
+  for (const lesson of listStoryLessons()) {
+    add(lesson.id, lesson.title, 'opening', 'xiaoxiao', coachOpeningText(lesson.title, lesson.story), 'opening')
+    lesson.steps.forEach((step, index) => {
+      add(lesson.id, lesson.title, 'task', 'xiaoxiao', step.instruction, `${step.id}/task`, step.id, index)
+      step.hints.forEach((hint, hintIndex) => {
+        add(lesson.id, lesson.title, 'hint', 'xiaoxiao', hint, `${step.id}/hint-${hintIndex + 1}`, step.id, index)
+      })
+      if (step.kind === 'review' && step.reflection) {
+        add(lesson.id, lesson.title, 'question', 'xiaoyi', step.reflection.question, `${step.id}/question`, step.id, index)
+      }
+      if (step.kind === 'creative' && lesson.extension) {
+        add(lesson.id, lesson.title, 'creative', 'xiaoyi', lesson.extension, `${step.id}/creative-prompt`, step.id, index)
+      }
+      if (step.kind === 'error') {
+        add(lesson.id, lesson.title, 'error', 'xiaoxiao', step.instruction, `${step.id}/error-lab`, step.id, index)
+      }
+    })
+    add(
+      lesson.id,
+      lesson.title,
+      'completion',
+      'xiaoyi',
+      `🎉 ${lesson.title}：${lesson.steps.length} 关全部真的跑通了！`,
+      'completion',
+    )
     lessons.push({ lessonId: lesson.id, title: lesson.title, steps: lesson.steps.length, counts: {} })
   }
 

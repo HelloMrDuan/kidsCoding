@@ -5,6 +5,14 @@ import { describe, expect, it } from 'vitest'
 
 import { buildAudioSourcePlan } from '../../../../scripts/ops-059-audio-source'
 import rawManifest from '../../../../public/audio/coach/manifest.json'
+import { EVENT_V3_LESSON_IDS } from '../event-v3/event-v3-lessons'
+import { GRID_V3_LESSON_IDS } from '../grid-v3/grid-v3-lessons'
+import { LAUNCH_V3_LESSON_IDS } from '../launch-v3/launch-v3-lessons'
+import { G1_U1_REST_LESSONS } from '../story/g1-u1-story-lessons-rest'
+import { G1_U2_LESSONS } from '../story/g1-u2-story-lessons'
+import { G1_U3_LESSONS } from '../story/g1-u3-story-lessons'
+import { G1_U4_LESSONS } from '../story/g1-u4-story-lessons'
+import { listStoryLessons } from '../story/story-registry'
 import { coachAudioIndex, findCoachAudio } from './coach-audio'
 
 const WEB_ROOT = process.cwd()
@@ -23,7 +31,14 @@ type ManifestEntry = {
   bytes: number
 }
 type Manifest = {
-  summary: { lessons: number; steps: number; missingClips: number }
+  summary: {
+    lessons: number
+    steps: number
+    occurrences: number
+    uniqueClips: number
+    availableClips: number
+    missingClips: number
+  }
   usage: string
   productionApproved: boolean
   entries: ManifestEntry[]
@@ -31,14 +46,58 @@ type Manifest = {
 const coachAudioManifest = rawManifest as unknown as Manifest
 
 describe('OPS-059 static coach audio', () => {
-  it('covers all 29 V3 courses and 137 real steps', () => {
+  it('covers every course and step in the current audio plan', () => {
     const plan = buildAudioSourcePlan()
-    expect(plan.lessons).toHaveLength(29)
-    expect(plan.steps).toBe(137)
-    expect(coachAudioManifest.summary.lessons).toBe(29)
-    expect(coachAudioManifest.summary.steps).toBe(137)
+    const plannedLessonIds = new Set(plan.entries.map((entry) => entry.lessonId))
+    const plannedStepKeys = new Set(
+      plan.entries
+        .filter((entry) => entry.stepId)
+        .map((entry) => `${entry.lessonId}:${entry.stepId}`),
+    )
+    // The plan is generated from the real curriculum, so these totals follow new
+    // courses automatically instead of pinning a hand-maintained number.
+    expect(plan.lessons.map((lesson) => lesson.lessonId).sort()).toEqual([...plannedLessonIds].sort())
+    expect(plan.steps).toBe(plan.lessons.reduce((sum, lesson) => sum + lesson.steps, 0))
+    expect(plannedStepKeys.size).toBeGreaterThan(0)
+    expect(coachAudioManifest.summary.lessons).toBe(plan.lessons.length)
+    expect(coachAudioManifest.summary.steps).toBe(plan.steps)
     expect(coachAudioManifest.entries).toHaveLength(plan.entries.length)
     expect(coachAudioIndex.entries).toHaveLength(plan.entries.length)
+  })
+
+  it('includes the complete expected course ID set, not just a self-consistent plan', () => {
+    const plan = buildAudioSourcePlan()
+    const storyUnits = [G1_U1_REST_LESSONS, G1_U2_LESSONS, G1_U3_LESSONS, G1_U4_LESSONS]
+    const storyUnitIds = storyUnits.flatMap((unit) => unit.map((lesson) => lesson.id))
+    const storyRegistryIds = listStoryLessons().map((lesson) => lesson.id)
+    const expected = new Set([
+      ...GRID_V3_LESSON_IDS,
+      ...EVENT_V3_LESSON_IDS,
+      ...LAUNCH_V3_LESSON_IDS,
+      ...storyUnitIds,
+    ])
+    const plannedIds = plan.lessons.map((lesson) => lesson.lessonId)
+
+    for (const unit of storyUnits) expect(unit.length).toBeGreaterThan(0)
+    expect(new Set(storyUnitIds)).toEqual(new Set(storyRegistryIds))
+    expect(new Set(plannedIds).size).toBe(plannedIds.length)
+    expect(new Set(plannedIds)).toEqual(expected)
+    for (const lesson of listStoryLessons()) {
+      expect(plannedIds, lesson.id).toContain(lesson.id)
+      expect(lesson.steps.length).toBeGreaterThan(0)
+    }
+  })
+
+  it('resolves every story task card to its generated static clip', () => {
+    for (const lesson of listStoryLessons()) {
+      for (const step of lesson.steps) {
+        const audioKey = `${lesson.id}/${step.id}/task`
+        const entry = findCoachAudio({ text: step.instruction, audioKey })
+        expect(entry, audioKey).not.toBeNull()
+        expect(entry!.audioKey).toBe(audioKey)
+        expect(entry!.file).toMatch(/^\/audio\/coach\/v1\/[a-f0-9]{24}\.mp3$/)
+      }
+    }
   })
 
   it('has one manifest record per current teaching occurrence, all generated and on disk', () => {
@@ -64,14 +123,26 @@ describe('OPS-059 static coach audio', () => {
       expect(indexed!.file).toBe(entry!.file)
     }
     expect(coachAudioManifest.summary.missingClips).toBe(0)
+    expect(coachAudioManifest.summary.occurrences).toBe(plan.entries.length)
+    expect(coachAudioManifest.summary.availableClips).toBe(
+      new Set(coachAudioManifest.entries.map((entry) => entry.hash)).size,
+    )
   })
 
   it('has no orphan MP3 outside the manifest and one file per unique hash', () => {
     const manifestFiles = new Set(coachAudioManifest.entries.map((entry) => entry.file))
+    const manifestHashes = new Set(coachAudioManifest.entries.map((entry) => entry.hash))
     const diskFiles = readdirSync(path.join(WEB_ROOT, 'public/audio/coach/v1'))
       .filter((name) => name.endsWith('.mp3'))
       .map((name) => `/audio/coach/v1/${name}`)
-    expect(manifestFiles.size).toBe(742)
+    // Unique clip totals are read from the generated data, not hand-maintained:
+    // a new course only needs its missing audio generated.
+    expect(manifestFiles.size).toBeGreaterThan(0)
+    expect(manifestFiles.size).toBeLessThanOrEqual(coachAudioManifest.entries.length)
+    expect(manifestFiles.size).toBe(manifestHashes.size)
+    expect(coachAudioManifest.summary.uniqueClips).toBe(manifestHashes.size)
+    expect(coachAudioManifest.summary.availableClips).toBe(manifestHashes.size)
+    expect(diskFiles).toHaveLength(manifestFiles.size)
     expect(diskFiles.sort()).toEqual([...manifestFiles].sort())
   })
 

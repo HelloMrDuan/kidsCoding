@@ -236,13 +236,13 @@ export function buildMatrix(): string {
       const { coach } = step
       const hints = coach.hints.length === 3 ? coach.hints : [...coach.hints, '', '', ''].slice(0, 3)
       lines.push(
-        `| ${rowNumber} | ${course.id} | ${escapeCell(course.title)} | ${step.id} | ${escapeCell(step.title)} | ${STEP_COACH_LABEL[coach.kind]} | ${escapeCell(course.concept)} | ${GOAL_BY_KIND[coach.kind]} | ${escapeCell(coach.task ?? '')} | ${escapeCell(hints[0])} | ${escapeCell(hints[1])} | ${escapeCell(hints[2])} | ${leakCell(coach.kind, hints[2])} | 是：未改判定，仍由 ${course.adapter} 真实运行检查 | 当前关教练卡；137 关全量断言 |`,
+        `| ${rowNumber} | ${course.id} | ${escapeCell(course.title)} | ${step.id} | ${escapeCell(step.title)} | ${STEP_COACH_LABEL[coach.kind]} | ${escapeCell(course.concept)} | ${GOAL_BY_KIND[coach.kind]} | ${escapeCell(coach.task ?? '')} | ${escapeCell(hints[0])} | ${escapeCell(hints[1])} | ${escapeCell(hints[2])} | ${leakCell(coach.kind, hints[2])} | 是：未改判定，仍由 ${course.adapter} 真实运行检查 | 当前关教练卡；${totalSteps} 关全量断言 |`,
       )
     }
   }
 
   lines.push('')
-  lines.push('## 3. 知识衔接（29 课）')
+  lines.push(`## 3. 知识衔接（${courses.length} 课）`)
   lines.push('')
   lines.push('| # | 课程 ID | 课程 | 引擎 | 已学（上一课） | 复用 | 新学 | 培养能力 | 下一步 |')
   lines.push('|---|---|---|---|---|---|---|---|---|')
@@ -307,11 +307,11 @@ describe('OPS-058 generated step matrix', () => {
     expect(readFileSync(MATRIX_PATH, 'utf8')).toBe(generated)
   })
 
-  it('covers 29 courses and 137 steps from real data', () => {
+  it('covers 35 courses and 167 steps from real data', () => {
     const matrix = buildMatrix()
-    expect(matrix).toContain('- 课程：29（网格 10 / 事件 8 / 启蒙 11）')
-    expect(matrix).toContain('- 关卡：137（网格 50 / 事件 40 / 启蒙 47）')
-    expect(matrix.match(/^\| \d+ \| /gm)?.length).toBeGreaterThanOrEqual(137)
+    expect(matrix).toContain('- 课程：35（网格 16 / 事件 8 / 启蒙 11）')
+    expect(matrix).toContain('- 关卡：167（网格 80 / 事件 40 / 启蒙 47）')
+    expect(matrix.match(/^\| \d+ \| /gm)?.length).toBeGreaterThanOrEqual(167)
   })
 
   it('keeps concrete continuity instead of copying the previous whole goal', () => {
