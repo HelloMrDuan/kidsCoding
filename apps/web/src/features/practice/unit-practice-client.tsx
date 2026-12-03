@@ -2,11 +2,12 @@
 
 import Link from 'next/link'
 
-import type { EventPracticeExercise, GridPracticeExercise, ScratchPracticeExercise, UnitPracticeProject, WorkspacePracticeExercise } from './practice-model'
+import type { EventPracticeExercise, GridPracticeExercise, ScratchPracticeExercise, U4PracticeExercise, UnitPracticeProject, WorkspacePracticeExercise } from './practice-model'
 import { EventPracticeRunner } from './event-practice-runner'
 import { GridPracticeRunner } from './grid-practice-runner'
 import { ScratchPracticeRunner } from './scratch-practice-runner'
 import { getUnitPracticeProject } from './practice-registry'
+import { U4PracticeRunner } from './u4-practice-runner'
 import { WorkspacePracticeRunner } from './workspace-practice-runner'
 
 function projectAsExercise(project: UnitPracticeProject): GridPracticeExercise {
@@ -107,11 +108,39 @@ function projectAsWorkspaceExercise(project: UnitPracticeProject): WorkspacePrac
   }
 }
 
+function projectAsU4Exercise(project: UnitPracticeProject): U4PracticeExercise {
+  if (!project.sourceLessonId || !project.u4LevelId) {
+    throw new Error(`${project.id} 缺少 Scratch GUI 项目依赖`)
+  }
+  return {
+    id: project.id,
+    lessonId: project.unitId,
+    unitId: project.unitId,
+    track: project.track,
+    kind: 'creative',
+    engine: 'u4',
+    title: project.title,
+    scenario: project.theme,
+    goal: project.goals.join('；'),
+    minutes: [20, 40],
+    hints: project.suggestions,
+    allowedBlocks: [],
+    starterBlocks: [],
+    transfer: '单元综合项目：把操作、规则、得分、胜负和重开组合成一个能完整玩两轮的作品。',
+    sourceLessonId: project.sourceLessonId,
+    sourceLevelId: project.u4LevelId,
+    step: project.u4Step ?? '先按验收清单检查一次，再逐项补上缺的部分。',
+    objectiveCapabilities: project.objectiveAcceptance,
+    draftId: project.id.replace(/[^A-Za-z0-9-]+/g, '-'),
+    openEnded: true,
+  }
+}
+
 /**
  * The page passes only the unit id: projects may carry `workspaceEvaluate`
  * functions, which cannot cross the server/client boundary as props.
  */
-export function UnitPracticeClient({ unitId, owner }: { unitId: string; owner: string | null }) {
+export function UnitPracticeClient({ unitId, owner, host }: { unitId: string; owner: string | null; host?: string }) {
   const project = getUnitPracticeProject(unitId)
   if (!project) {
     return (
@@ -120,17 +149,19 @@ export function UnitPracticeClient({ unitId, owner }: { unitId: string; owner: s
       </main>
     )
   }
-  return <UnitPracticeView project={project} owner={owner} />
+  return <UnitPracticeView project={project} owner={owner} host={host} />
 }
 
-function UnitPracticeView({ project, owner }: { project: UnitPracticeProject; owner: string | null }) {
+function UnitPracticeView({ project, owner, host }: { project: UnitPracticeProject; owner: string | null; host?: string }) {
   const exercise = project.engine === 'event'
     ? projectAsEventExercise(project)
     : project.engine === 'scratch'
       ? projectAsScratchExercise(project)
       : project.engine === 'workspace'
         ? projectAsWorkspaceExercise(project)
-        : projectAsExercise(project)
+        : project.engine === 'u4'
+          ? projectAsU4Exercise(project)
+          : projectAsExercise(project)
   return (
     <main className="min-h-screen bg-[linear-gradient(150deg,#eaf7f0_0%,#f7faff_65%,#fff9ea_100%)] px-4 py-6 md:px-8">
       <div className="mx-auto max-w-6xl space-y-4">
@@ -183,6 +214,8 @@ function UnitPracticeView({ project, owner }: { project: UnitPracticeProject; ow
           <ScratchPracticeRunner key={project.id} exercise={exercise} owner={owner} onSaved={() => undefined} mode="project" />
         ) : exercise.engine === 'workspace' ? (
           <WorkspacePracticeRunner key={project.id} exercise={exercise} owner={owner} onSaved={() => undefined} mode="project" />
+        ) : exercise.engine === 'u4' ? (
+          <U4PracticeRunner key={project.id} exercise={exercise} owner={owner} host={host} onSaved={() => undefined} mode="project" />
         ) : (
           <GridPracticeRunner key={project.id} exercise={exercise} owner={owner} onSaved={() => undefined} mode="project" />
         )}

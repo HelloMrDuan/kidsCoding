@@ -102,7 +102,7 @@ export function parsePracticeDraft(raw: string | null): PracticeDraft | null {
       : undefined
     const cleanArchiveKey = typeof draft.archiveKey === 'string' &&
       (
-        (draft.engine === 'scratch' && /^G2-U\d-L\d{2}-(?:basic|advanced|creative|project)$/.test(draft.archiveKey)) ||
+        (draft.engine === 'scratch' && /^G2-U\d-(?:L\d{2}-(?:basic|advanced|creative|project)|project)$/.test(draft.archiveKey)) ||
         (draft.engine === 'workspace' && /^[A-Za-z0-9-]{1,80}$/.test(draft.archiveKey))
       )
       ? draft.archiveKey

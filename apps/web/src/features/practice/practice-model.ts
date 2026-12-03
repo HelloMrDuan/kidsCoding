@@ -19,7 +19,7 @@ import type { Cell, GridFailure, GridLevel } from '@/features/lessons/grid/grid-
 
 export type PracticeTrack = 'G0' | 'G1' | 'G2' | 'G3'
 export type PracticeKind = 'basic' | 'advanced' | 'creative'
-export type PracticeEngine = 'grid' | 'event' | 'story' | 'scratch' | 'workspace'
+export type PracticeEngine = 'grid' | 'event' | 'story' | 'scratch' | 'workspace' | 'u4'
 
 export type PracticeHints = readonly [string, string, string]
 
@@ -118,12 +118,33 @@ export type WorkspacePracticeExercise = PracticeBase & {
 
 export type PracticeVerdict = { passed: boolean; detail: string }
 
+/**
+ * A G2-U4 lesson: the official Scratch GUI page shared by six lessons, each
+ * with three classroom levels whose starter, events and real VM judge live in
+ * the lesson module. Practice reuses that GUI, starter and judge unchanged and
+ * only supplies a practice-specific one-level spec plus an independent draft.
+ */
+export type U4PracticeExercise = PracticeBase & {
+  engine: 'u4'
+  sourceLessonId: string
+  /** Classroom level whose real starter, events, seed and judge are reused. */
+  sourceLevelId: string
+  /** Practice-only step line shown under the goal (never the answer). */
+  step: string
+  /** Objective capabilities the real judge confirms; empty checks stay open. */
+  objectiveCapabilities: string[]
+  /** Independent IndexedDB draft key, e.g. G2-U4-L01-basic or G2-U4-project. */
+  draftId: string
+  openEnded: boolean
+}
+
 export type PracticeExercise =
   | GridPracticeExercise
   | EventPracticeExercise
   | StoryPracticeExercise
   | ScratchPracticeExercise
   | WorkspacePracticeExercise
+  | U4PracticeExercise
 
 export type PracticeLevel = {
   lessonId: string
@@ -148,6 +169,10 @@ export type WorkspacePracticeLevel = Omit<PracticeLevel, 'exercises'> & {
   exercises: [WorkspacePracticeExercise, WorkspacePracticeExercise, WorkspacePracticeExercise]
 }
 
+export type U4PracticeLevel = Omit<PracticeLevel, 'exercises'> & {
+  exercises: [U4PracticeExercise, U4PracticeExercise, U4PracticeExercise]
+}
+
 export type UnitPracticeProject = {
   id: string
   unitId: string
@@ -158,7 +183,7 @@ export type UnitPracticeProject = {
   knowledge: string[]
   /** Visible goals; no step-by-step solution. */
   goals: string[]
-  engine: 'grid' | 'event' | 'story' | 'scratch' | 'workspace'
+  engine: 'grid' | 'event' | 'story' | 'scratch' | 'workspace' | 'u4'
   allowedBlocks: string[]
   starterBlocks: ProgramBlock[]
   /** Staged open suggestions, not an answer sequence. */
@@ -183,6 +208,9 @@ export type UnitPracticeProject = {
   /** Workspace project: existing classroom level and its real judge-derived verdict. */
   workspaceLevelId?: string
   workspaceEvaluate?: (trace: unknown, levelId: string) => PracticeVerdict
+  /** U4 project: existing Scratch GUI lesson/level whose starter and real judge are reused. */
+  u4LevelId?: string
+  u4Step?: string
 }
 
 /**
