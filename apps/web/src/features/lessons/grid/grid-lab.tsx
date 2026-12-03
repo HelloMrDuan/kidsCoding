@@ -85,6 +85,13 @@ export const MISTAKE_LABELS: Record<GridFailure, string> = {
   not_at_door: '离门太远',
   need_key: '没拿钥匙就开门',
   not_at_goal: '没走到目标',
+  bridge_closed: '木桥还没放下',
+  no_lever_here: '这里没有木桥开关',
+  no_pinecone_here: '这里没有松果',
+  pinecone_twice: '同一颗松果捡了两次',
+  pinecones_missed: '松果没捡够',
+  red_light: '红灯时过马路',
+  no_signal_here: '这里没有信号灯',
 }
 
 /**
