@@ -40,6 +40,13 @@ const ICONS: Record<string, string> = {
   pawBlue: 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%2215.5%22%20rx%3D%225%22%20ry%3D%224.2%22%20fill%3D%22%233e7bfa%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%229%22%20r%3D%222.2%22%20fill%3D%22%233e7bfa%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%225.6%22%20r%3D%222.2%22%20fill%3D%22%233e7bfa%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%225.6%22%20r%3D%222.2%22%20fill%3D%22%233e7bfa%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%229%22%20r%3D%222.2%22%20fill%3D%22%233e7bfa%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%2F%3E%3C%2Fsvg%3E',
 }
 
+/** OPS-060 G0-U4: original icons for the condition/state blocks. */
+const OPS060_ICONS = {
+  lever: 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%224%22%20y%3D%2218%22%20width%3D%2216%22%20height%3D%223%22%20rx%3D%221.5%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M12%2018V7%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%226%22%20r%3D%224%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E',
+  pinecone: 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2021c-5-2-7-7-7-11%200-4%203-7%207-7s7%203%207%207c0%204-2%209-7%2011z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M12%204v15M7%209l10%205M17%209L7%2014M9%205l3%203%203-3%22%20stroke%3D%22%23a0522d%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E',
+  signal: 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%2210%22%20height%3D%2220%22%20rx%3D%224%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%227%22%20r%3D%222.2%22%20fill%3D%22%23e5484d%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.2%22%20fill%3D%22%23ffc94a%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2217%22%20r%3D%222.2%22%20fill%3D%22%234cd964%22%2F%3E%3C%2Fsvg%3E',
+}
+
 /**
  * Cartoon, child-friendly block theme: Scratch-like chunky "zelos" shapes,
  * one bright colour per category and a small white icon on every block.
@@ -392,6 +399,59 @@ const KIDS_BLOCK_DEFINITIONS = [
       previousStatement: null,
       nextStatement: null,
       style: 'kc_motion',
+    },
+    // OPS-060 G0-U4: a real condition with two statement branches. The dropdown
+    // chooses which fact about the live level to test (front cell, bridge, light,
+    // pinecones, key); both branches are ordinary block sequences.
+    {
+      type: 'if_else',
+      message0: '%1 %2',
+      args0: [
+        { type: 'field_image', src: ICONS.repeat, width: 22, height: 22, alt: '' },
+        {
+          type: 'field_dropdown',
+          name: 'CONDITION',
+          options: [
+            ['前面没有石头和水', 'front_clear'],
+            ['木桥已经放下', 'bridge_open'],
+            ['信号灯是绿色的', 'signal_green'],
+            ['脚下有松果', 'pinecone_here'],
+            ['松果已经捡够', 'pinecones_done'],
+            ['手里有钥匙', 'has_key'],
+          ],
+        },
+      ],
+      message1: '就 %1',
+      args1: [{ type: 'input_statement', name: 'THEN' }],
+      message2: '否则 %1',
+      args2: [{ type: 'input_statement', name: 'ELSE' }],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_control',
+    },
+    {
+      type: 'pull_lever',
+      message0: '%1 ' + kidsBlockLabels.pull_lever,
+      args0: [{ type: 'field_image', src: OPS060_ICONS.lever, width: 22, height: 22, alt: '' }],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_item',
+    },
+    {
+      type: 'pick_pinecone',
+      message0: '%1 ' + kidsBlockLabels.pick_pinecone,
+      args0: [{ type: 'field_image', src: OPS060_ICONS.pinecone, width: 22, height: 22, alt: '' }],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_item',
+    },
+    {
+      type: 'press_signal',
+      message0: '%1 ' + kidsBlockLabels.press_signal,
+      args0: [{ type: 'field_image', src: OPS060_ICONS.signal, width: 22, height: 22, alt: '' }],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_control',
     },
     /* ------------------------------------------------------------------ */
     /* RELEASE-105 G1 story classroom blocks.                             */

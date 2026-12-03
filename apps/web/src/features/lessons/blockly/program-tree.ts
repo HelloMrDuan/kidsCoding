@@ -14,6 +14,12 @@ export type ProgramBlock = {
   times?: number
   /** SYS-107: blocks inside a `repeat_times` block, in order. */
   body?: ProgramBlock[]
+  /** OPS-060: condition chosen on an `if_else` block. */
+  condition?: string
+  /** OPS-060: blocks in the “就” branch. */
+  then?: ProgramBlock[]
+  /** OPS-060: blocks in the “否则” branch (optional). */
+  else?: ProgramBlock[]
   /**
    * RELEASE-105 G1: dropdown/number choices on story blocks (scene, actor side,
    * coordinate, rotation, speed, condition, variable value...). Old lessons
@@ -27,6 +33,36 @@ export type ProgramBlock = {
 }
 
 export const REPEAT_BLOCK = 'repeat_times'
+/** OPS-060: the conditional block shared by G0-U4 grid lessons. */
+export const IF_BLOCK = 'if_else'
+/** Condition field on the if block, and its child input names. */
+export const IF_CONDITION_FIELD = 'CONDITION'
+export const IF_THEN_INPUT = 'THEN'
+export const IF_ELSE_INPUT = 'ELSE'
+
+export const IF_CONDITIONS = [
+  'front_clear',
+  'bridge_open',
+  'signal_green',
+  'pinecone_here',
+  'pinecones_done',
+  'has_key',
+] as const
+export type IfCondition = (typeof IF_CONDITIONS)[number]
+export const DEFAULT_IF_CONDITION: IfCondition = 'front_clear'
+/** A condition inside a condition is allowed once (two levels), never deeper. */
+export const MAX_BRANCH_DEPTH = 2
+
+export function isIf(block: ProgramBlock) {
+  return block.type === IF_BLOCK
+}
+
+export function ifCondition(block: ProgramBlock): IfCondition {
+  return (IF_CONDITIONS as readonly string[]).includes(block.condition ?? '')
+    ? (block.condition as IfCondition)
+    : DEFAULT_IF_CONDITION
+}
+
 /** RELEASE-105 G1 story branches. Kept here so drafts/engines share one name. */
 export const STORY_IF_BLOCK = 'story_if'
 export const STORY_PARALLEL_BLOCK = 'story_parallel'
@@ -50,6 +86,8 @@ export function walkProgram(blocks: ProgramBlock[], visit: (block: ProgramBlock,
   for (const block of blocks) {
     visit(block, depth)
     if (block.body) walkProgram(block.body, visit, depth + 1)
+    if (block.then) walkProgram(block.then, visit, depth + 1)
+    if (block.else) walkProgram(block.else, visit, depth + 1)
     if (block.elseBody) walkProgram(block.elseBody, visit, depth + 1)
     if (block.bodyB) walkProgram(block.bodyB, visit, depth + 1)
   }
@@ -70,6 +108,14 @@ export function programDepth(blocks: ProgramBlock[]) {
   })
   return max
 }
+
+/** OPS-060: deepest nesting of if blocks (a condition inside a condition). */
+export function branchDepth(blocks: ProgramBlock[]) {
+  let max = 0
+  walkProgram(blocks, (block, depth) => { if (isIf(block)) max = Math.max(max, depth + 1) })
+  return max
+}
+
 
 export type ExpandedStep = {
   block: ProgramBlock
@@ -128,6 +174,9 @@ export function sanitizeProgram(raw: unknown, known: ReadonlySet<string>, maxBlo
         disconnected?: unknown
         times?: unknown
         body?: unknown
+        condition?: unknown
+        then?: unknown
+        else?: unknown
         elseBody?: unknown
         bodyB?: unknown
         fields?: unknown
@@ -158,6 +207,18 @@ export function sanitizeProgram(raw: unknown, known: ReadonlySet<string>, maxBlo
       if (b.type === STORY_PARALLEL_BLOCK) {
         block.body = depth + 1 < MAX_REPEAT_DEPTH + 1 ? parse(b.body, depth + 1, false) : []
         block.bodyB = depth + 1 < MAX_REPEAT_DEPTH + 1 ? parse(b.bodyB, depth + 1, false) : []
+      }
+      if (b.type === IF_BLOCK) {
+        block.condition = (IF_CONDITIONS as readonly string[]).includes(String(b.condition ?? ''))
+          ? String(b.condition)
+          : DEFAULT_IF_CONDITION
+        if (depth + 1 <= MAX_BRANCH_DEPTH) {
+          block.then = parse(b.then, depth + 1, false)
+          block.else = parse(b.else, depth + 1, false)
+        } else {
+          block.then = []
+          block.else = []
+        }
       }
       out.push(block)
     }

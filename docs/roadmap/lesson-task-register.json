@@ -513,7 +513,7 @@
       "unitId": "G0-U4",
       "focusConcept": "判断",
       "plannedLearningOutcome": "能使用判断解释并完成「遇到河流怎么办」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -526,13 +526,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/604",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本地真实 Chrome：apps/web/tests/e2e/ops-060-g0-u4-real-edit.spec.ts 16 passed（六课真实错误→清空重拼→运行→保存→刷新恢复；逐课验证缩放/垃圾桶/本站素材；L01 拖拽删除；L02 停止/再运行；L01 平板/手机含缩放条）；ops-060-g0-u4.spec.ts 3 passed；定向单元 66 passed；引擎/课程回归 576 passed；截图 docs/product/g0-u4-blockly/evidence/",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G0 批次 1：G0-U4-L01《遇到河流怎么办》五关已接入 V3 真实网格执行器并通过本地单元/回归/真实 Chrome 验收。PR #604 提交独立审核；尚未合并、未复核 main CI、未儿童试学、未发布，全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G0-U4-L02",
@@ -541,7 +541,7 @@
       "unitId": "G0-U4",
       "focusConcept": "判断",
       "plannedLearningOutcome": "能使用判断解释并完成「收集三颗松果」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -554,13 +554,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/604",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本地真实 Chrome：apps/web/tests/e2e/ops-060-g0-u4-real-edit.spec.ts 16 passed（六课真实错误→清空重拼→运行→保存→刷新恢复；逐课验证缩放/垃圾桶/本站素材；L01 拖拽删除；L02 停止/再运行；L01 平板/手机含缩放条）；ops-060-g0-u4.spec.ts 3 passed；定向单元 66 passed；引擎/课程回归 576 passed；截图 docs/product/g0-u4-blockly/evidence/",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G0 批次 1：G0-U4-L02《收集三颗松果》五关已接入 V3 真实网格执行器并通过本地单元/回归/真实 Chrome 验收。PR #604 提交独立审核；尚未合并、未复核 main CI、未儿童试学、未发布，全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G0-U4-L03",
@@ -569,7 +569,7 @@
       "unitId": "G0-U4",
       "focusConcept": "调试",
       "plannedLearningOutcome": "能使用调试解释并完成「红绿灯过马路」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -582,13 +582,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/604",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本地真实 Chrome：apps/web/tests/e2e/ops-060-g0-u4-real-edit.spec.ts 16 passed（六课真实错误→清空重拼→运行→保存→刷新恢复；逐课验证缩放/垃圾桶/本站素材；L01 拖拽删除；L02 停止/再运行；L01 平板/手机含缩放条）；ops-060-g0-u4.spec.ts 3 passed；定向单元 66 passed；引擎/课程回归 576 passed；截图 docs/product/g0-u4-blockly/evidence/",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G0 批次 1：G0-U4-L03《红绿灯过马路》五关已接入 V3 真实网格执行器并通过本地单元/回归/真实 Chrome 验收。PR #604 提交独立审核；尚未合并、未复核 main CI、未儿童试学、未发布，全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G0-U4-L04",
@@ -597,7 +597,7 @@
       "unitId": "G0-U4",
       "focusConcept": "调试",
       "plannedLearningOutcome": "能使用调试解释并完成「迷宫找错路线」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -610,13 +610,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/604",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本地真实 Chrome：apps/web/tests/e2e/ops-060-g0-u4-real-edit.spec.ts 16 passed（六课真实错误→清空重拼→运行→保存→刷新恢复；逐课验证缩放/垃圾桶/本站素材；L01 拖拽删除；L02 停止/再运行；L01 平板/手机含缩放条）；ops-060-g0-u4.spec.ts 3 passed；定向单元 66 passed；引擎/课程回归 576 passed；截图 docs/product/g0-u4-blockly/evidence/",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G0 批次 1：G0-U4-L04《迷宫找错路线》五关已接入 V3 真实网格执行器并通过本地单元/回归/真实 Chrome 验收。PR #604 提交独立审核；尚未合并、未复核 main CI、未儿童试学、未发布，全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G0-U4-L05",
@@ -625,7 +625,7 @@
       "unitId": "G0-U4",
       "focusConcept": "创作",
       "plannedLearningOutcome": "能使用创作解释并完成「救援落单小鸟」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -638,13 +638,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/604",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本地真实 Chrome：apps/web/tests/e2e/ops-060-g0-u4-real-edit.spec.ts 16 passed（六课真实错误→清空重拼→运行→保存→刷新恢复；逐课验证缩放/垃圾桶/本站素材；L01 拖拽删除；L02 停止/再运行；L01 平板/手机含缩放条）；ops-060-g0-u4.spec.ts 3 passed；定向单元 66 passed；引擎/课程回归 576 passed；截图 docs/product/g0-u4-blockly/evidence/",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G0 批次 1：G0-U4-L05《救援落单小鸟》五关已接入 V3 真实网格执行器并通过本地单元/回归/真实 Chrome 验收。PR #604 提交独立审核；尚未合并、未复核 main CI、未儿童试学、未发布，全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G0-U4-L06",
@@ -653,7 +653,7 @@
       "unitId": "G0-U4",
       "focusConcept": "创作",
       "plannedLearningOutcome": "能使用创作解释并完成「制作森林毕业冒险」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -666,13 +666,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/604",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本地真实 Chrome：apps/web/tests/e2e/ops-060-g0-u4-real-edit.spec.ts 16 passed（六课真实错误→清空重拼→运行→保存→刷新恢复；逐课验证缩放/垃圾桶/本站素材；L01 拖拽删除；L02 停止/再运行；L01 平板/手机含缩放条）；ops-060-g0-u4.spec.ts 3 passed；定向单元 66 passed；引擎/课程回归 576 passed；截图 docs/product/g0-u4-blockly/evidence/",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G0 批次 1：G0-U4-L06《制作森林毕业冒险》五关已接入 V3 真实网格执行器并通过本地单元/回归/真实 Chrome 验收。PR #604 提交独立审核；尚未合并、未复核 main CI、未儿童试学、未发布，全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U1-L01",
@@ -716,7 +716,7 @@
       "unitId": "G1-U1",
       "focusConcept": "对白",
       "plannedLearningOutcome": "能使用对白解释并完成「与兔子轮流说话」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -729,7 +729,7 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/530",
         "mergeCommit": null,
         "mainCI": null,
         "realE2E": null,

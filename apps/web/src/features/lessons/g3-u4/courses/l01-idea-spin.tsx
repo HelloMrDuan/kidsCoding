@@ -61,13 +61,20 @@ export async function judge(bytes: ArrayBuffer, step: number): Promise<CourseJud
   const coverage = new Set(chosen).size === LIBRARY.length
   const savedList = (trace.finalLists['已抽点子'] ?? []).map(String)
   const listOk = savedList.length === draws && savedList.every((name, index) => name === chosen[index])
+  // 2026-12-02 真实浏览器验收：学生把随机上界改成 1 到 4、代码区也显示
+  // 1 到 4，检查却 5 次都算出“编号范围 0~0”。复现证明：检查器读到的
+  // 工程里“将 点子编号 设为”的输入每次都算出 0（随机数积木没有连进
+  // 输入框，或上下限被置空），与代码区显示不一致时就会出现本形态。
+  // 判定标准不动（1 到 4 仍须通过），只在该形态下把失败原因说清楚，
+  // 让学生知道该重拖积木、保存、再检查，而不是反复点检查。
+  const allZero = draws > 0 && numbers.every((value) => value === 0)
   const reasonSays = saysOf(trace).filter((event) => event.text.startsWith('理由：'))
   const reasonOk = reasonSays.length >= draws
     && reasonSays.every((event) => REASONS.includes(event.text.slice('理由：'.length)))
   const checks = [
     check('run', 'stage', '程序跑完', !trace.error, trace.error ?? `运行 ${trace.frames} 帧，没有报错`),
     check('coverage', 'task', '四个点子都能抽到', inBounds && aligned && coverage,
-      `抽了 ${draws} 次，出现 ${[...new Set(chosen)].join('、') || '无'}；编号范围 ${draws ? `${Math.min(...numbers)}~${Math.max(...numbers)}` : '无'}`),
+      `抽了 ${draws} 次，出现 ${[...new Set(chosen)].join('、') || '无'}；编号范围 ${draws ? `${Math.min(...numbers)}~${Math.max(...numbers)}` : '无'}${allZero ? '。点子编号每次都是 0：请检查随机数积木是不是真的连进了“将 点子编号 设为”、上下限是不是 1 和 4，改好后点“保存”，再重新检查' : ''}`),
   ]
   if (step >= 1) {
     checks.push(check('record', 'knowledge', '抽过的点子按顺序记录', listOk,
