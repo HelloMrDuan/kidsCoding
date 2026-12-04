@@ -139,7 +139,13 @@ export function StoryEditorSlot({ initial, onChange, editable, shell, onJudgment
   const handleSnapshot = useCallback(
     (next: ProgramBlock[]) => {
       const current = draftRef.current
-      const key = lesson.steps[Math.min(current.stepIndex, lesson.steps.length - 1)].id
+      const stepNow = lesson.steps[Math.min(current.stepIndex, lesson.steps.length - 1)]
+      const key = stepNow.id
+      // OPS-078: entering a step must not flip the save state to “未保存”.
+      // When the step has no saved program yet and the snapshot is exactly
+      // its starter, the workspace only rebuilt the starter — the child
+      // changed nothing, so there is nothing to persist.
+      if (current.programs[key] === undefined && JSON.stringify(next) === JSON.stringify(stepNow.starterBlocks ?? [])) return
       if (JSON.stringify(current.programs[key] ?? null) === JSON.stringify(next)) return
       persist({
         ...current,
@@ -236,6 +242,9 @@ export function StoryEditorSlot({ initial, onChange, editable, shell, onJudgment
     const current = draftRef.current
     setGuess(null)
     setNotice(null)
+    // OPS-078: clear the previous step's leftover bubbles and run state
+    // before the new step renders.
+    shell?.resetStage?.()
     persist({
       ...current,
       stepIndex: index,
@@ -257,6 +266,13 @@ export function StoryEditorSlot({ initial, onChange, editable, shell, onJudgment
 
   function handleComplete() {
     const current = draftRef.current
+    // OPS-078: a step that asks the child to predict must not complete
+    // un-guessed — the old code advanced from step 1 on an empty program
+    // with no prediction picked at all.
+    if (step.predictChoices && guess === null) {
+      setNotice('先选一个预测，再完成这一关。')
+      return
+    }
     if (goldenLayout && step.kind === 'review') {
       const missing = openingStoryChecks.find(activity => !current.passed.includes(activity.id))
       const creative = judgeStoryProgram(current.programs['creative-encore'] ?? [])
@@ -270,6 +286,12 @@ export function StoryEditorSlot({ initial, onChange, editable, shell, onJudgment
       }
     }
     if (step.kind === 'guided' || step.kind === 'design' || step.kind === 'review') {
+      // OPS-078: the classic review step must not auto-advance either — the
+      // child has to pick the explanation that is actually right first.
+      if (step.kind === 'review' && (current.reflection === undefined || !lesson.reflection.options[current.reflection]?.correct)) {
+        setNotice('请选择能解释这场演出为什么成功的答案。')
+        return
+      }
       const passed = current.passed.includes(step.id) ? current.passed : [...current.passed, step.id]
       if (current.stepIndex < lesson.steps.length - 1) goToStep(current.stepIndex + 1, step.id)
       else {
@@ -342,6 +364,18 @@ export function StoryEditorSlot({ initial, onChange, editable, shell, onJudgment
   }
 
   const guessPicked = guess === null ? null : step.predictChoices?.[guess]
+  /**
+   * OPS-078: did the child's prediction match the last run? `when` is
+   * 'pass' or the exact failure code the judge returns, so the guess is
+   * right exactly when the run matches it. Null until the child has both
+   * picked a prediction and run the program.
+   */
+  const predictCorrect =
+    guessPicked && lastRun
+      ? guessPicked.when === 'pass'
+        ? lastRun.passed
+        : lastRun.failure === guessPicked.when
+      : null
 
   /**
    * V3 step nav reuses the approved G0 step pills (dot = number or ✓,
@@ -408,6 +442,18 @@ export function StoryEditorSlot({ initial, onChange, editable, shell, onJudgment
           </div>
         ) : null}
         {guessPicked ? <p>你猜“{guessPicked.text}”。运行后对照一下，猜错也没关系。</p> : null}
+        {/* OPS-078: the old text promised a comparison after running but
+            nothing ever compared the guess with the run outcome. `when`
+            is 'pass' or the exact failure code the judge returns, so the
+            guess is right exactly when the run matches it. */}
+        {guessPicked && lastRun && predictCorrect !== null ? (
+          <p
+            data-testid="g1-u1-l01-predict-result"
+            data-correct={String(predictCorrect)}
+          >
+            {predictCorrect ? '✅ 猜对了！运行结果和你猜的一样。' : '❌ 猜错了，再看看运行结果，想一想为什么。'}
+          </p>
+        ) : null}
       </div>
 
       {step.creative ? (
@@ -420,7 +466,7 @@ export function StoryEditorSlot({ initial, onChange, editable, shell, onJudgment
 
   const lineNote = (
     <p data-testid="g1-u1-l01-line-note">
-      提醒：“选一句对白”按钮会改写全部“说一句话”积木；要给两块各配一句，用每块积木自己的
+      提醒：下面“新‘说一句话’的默认对白”只影响新加的积木，不会改已经搭好的积木；要给两块各配一句，用每块积木自己的
       下拉框（点积木上的对白小箭头），或下面列表里每块后面的选句。
     </p>
   )
@@ -531,6 +577,9 @@ export function StoryEditorSlot({ initial, onChange, editable, shell, onJudgment
       </div>
       {draft.reflection !== undefined ? (
         <p data-testid="g1-u1-l01-reflection-result" data-correct={lesson.reflection.options[draft.reflection].correct ? 'true' : 'false'}>
+          {/* OPS-078: the answer used to render with no right/wrong signal
+              at all — only the data-correct attribute said so. */}
+          {lesson.reflection.options[draft.reflection].correct ? '✅ 答对了！' : '❌ 还不对，再想想：'}
           {lesson.reflection.why}
         </p>
       ) : null}

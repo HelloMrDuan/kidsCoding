@@ -4677,6 +4677,31 @@
         "verification": "2026-12-04：本地 npx vitest run src/features/practice/practice-storage.test.ts 7 passed（3 旧 + 4 新）；npx vitest run src/features/practice 14 文件 89 passed；npx tsc --noEmit 改动文件 0 错误；npx eslint 改动 4 文件 0 错误。"
       },
       "notes": "2026-12-04 从 main 39453147 新建分支 ops-067-portfolio-unit-project-route；验收依据为 2026-12-04 16 批真实验收（B-G2-U1/U2/U3 三批均报同一断链）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。"
+    },
+    {
+      "id": "OPS-078",
+      "title": "G1 故事工作台公共根因修复（标签本地化、对白作用域、切关清理、清空重拼、判定收紧）",
+      "priority": "P1",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "按项目负责人 2026-12-04 最终整改指令第二批 P1，统一修复 G1 故事工作台的公共根因（2026-12-04 16 批真实验收 17 项发现中的 15 项）：① story_* 标签从 ifConditionLabels 移入 kidsBlockLabels 单源；② 对白选择只改后续新加积木的默认值，不再全局改写；③ 切关经 ShellControl.resetStage 清理旧气泡与运行状态（L01/L02 adapter 补 reset()，TTS 随 audioKey 复位）；④ 清空重拼保留事件帽块；⑤ L05 进阶/创意判定核具体台词（captionLinesInOrder/subtitleLine）；⑦ 换景帧至少停留 600ms；⑧ 完成关须先选预测，经典布局复盘须先选对答案；⑨ story_turn 只换标签（90=向左，-90=向右），值与判定不动；⑩ 调音器计数含嵌套；⑪ 预测与运行结果对照、error-lab 指引不再泄题；⑫ 复盘即时对错反馈；⑬ 切关重建 starter 不再误标未保存；⑭ run-verify/review 用完整程序播种；⑮ 退场调音器与画布统一为“向哪边”；⑯ U4-L06 第 1 关目标文案补“并播报结束”，判定不动。⑥ 下拉框裁剪与 ⑰ 首页仪表盘口径未修（见 PR 正文剩余缺口）。不改任何正确判定标准，不动 #626 文件，不动 V2 视觉。",
+      "acceptance": [
+        "全部 story 积木标签为中文，不出现 undefined 或英文原名",
+        "对白选择只影响新加积木，已搭积木的台词不变",
+        "切换关卡清除上一关气泡、运行状态与 TTS 播放",
+        "清空重拼保留事件帽块，恢复到可继续搭建的初始状态",
+        "L05 进阶/创意判定核具体台词文本；U4-L06 第 1 关 6 事件不通过、7 事件通过",
+        "换景帧可见停留；转向标签与运行时方向一致；调音器计数含嵌套",
+        "预测、复盘有即时对错反馈；完成关有预测/复盘门控；切关不误标未保存",
+        "回归测试覆盖每项修复；story/blockly/workspace/voice/practice/curriculum 套件通过；改动文件 tsc/eslint 0 错误",
+        "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/635",
+        "verification": "2026-12-04：本地 npx vitest run src/features/lessons/story src/features/lessons/blockly src/features/lessons/workspace src/features/lessons/voice 53 文件 477 passed；npx vitest run src/features/practice src/content/curriculum 33 文件 440 passed；新 ops-078-story-workbench.test.ts 12 passed（含 ⑦ 停留测试反向验证：撤掉 hold 后失败）；改动文件 npx tsc --noEmit 0 错误（全仓 106 个既有错误均在未动文件）；npx eslint 改动文件 0 错误（4 个既有警告在未动行）。"
+      },
+      "notes": "2026-12-04 从 main 9789099c 新建分支 ops-078-story-workbench；验收依据为 2026-12-04 16 批真实验收 G1 故事工作台 17 项发现。OPS-068–075（P0 #625–#632）尚未合入 main，待其落地后本条目须重建为追加在 OPS-075 之后。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。无真实浏览器：⑥⑦⑰ 及其他需真机验证的项记为待 chief 浏览器复验。"
     }
     ]
 }

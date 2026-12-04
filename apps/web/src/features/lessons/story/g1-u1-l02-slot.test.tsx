@@ -140,6 +140,8 @@ describe('TurnTakingEditorSlot (mocked Blockly surface)', () => {
     await screen.findByTestId('mock-blockly')
     fireEvent.click(screen.getByTestId('g1-u1-l02-goto-error-lab'))
     expect(screen.getByTestId('g1-u1-l02-step-title')).toHaveTextContent('错误实验：边界与修复')
+    // OPS-078: completing a step now requires its prediction first.
+    fireEvent.click(screen.getByTestId('g1-u1-l02-predict-choice-0'))
     fireEvent.click(screen.getByTestId('mock-snapshot-reversed'))
     const failJudgment = buildTurnTakingJudgment(judgeTurnTakingProgram(REVERSED))
     rerender(
@@ -185,6 +187,76 @@ describe('TurnTakingEditorSlot (mocked Blockly surface)', () => {
     expect(await screen.findByTestId('g1-u1-l02-finished')).toHaveTextContent('只保存在本机')
     fireEvent.click(screen.getByTestId('g1-u1-l02-replay-build-turn-taking'))
     expect(screen.getByTestId('g1-u1-l02-step-title')).toHaveTextContent('搭建：编码与搭建')
+  })
+
+  it('OPS-078: completing step 1 without a prediction is blocked', async () => {
+    const { onChange } = renderSlot()
+    await screen.findByTestId('mock-blockly')
+    fireEvent.click(screen.getByTestId('g1-u1-l02-complete-step'))
+    expect(screen.getByTestId('g1-u1-l02-notice')).toHaveTextContent('先选一个预测，再完成这一关。')
+    expect(onChange.mock.calls.some((call) => (call[0] as { stepIndex: number }).stepIndex === 1)).toBe(false)
+    expect(screen.getByTestId('g1-u1-l02-step-title')).toHaveTextContent('引导：观察与预测')
+  })
+
+  it('OPS-078: switching steps calls shell.resetStage so old bubbles do not carry over', async () => {
+    const resetStage = vi.fn()
+    renderSlot(fakeShell({ resetStage }))
+    await screen.findByTestId('mock-blockly')
+    fireEvent.click(screen.getByTestId('g1-u1-l02-goto-build-turn-taking'))
+    expect(resetStage).toHaveBeenCalledTimes(1)
+    expect(screen.getByTestId('g1-u1-l02-step-title')).toHaveTextContent('搭建：编码与搭建')
+  })
+
+  it('OPS-078: the prediction is judged against the run, not just noted', async () => {
+    const { onChange, rerender } = renderSlot()
+    await screen.findByTestId('mock-blockly')
+    fireEvent.click(screen.getByTestId('g1-u1-l02-goto-error-lab'))
+    fireEvent.click(screen.getByTestId('g1-u1-l02-predict-choice-0'))
+    fireEvent.click(screen.getByTestId('mock-snapshot-reversed'))
+    const failJudgment = buildTurnTakingJudgment(judgeTurnTakingProgram(REVERSED))
+    rerender(
+      <TurnTakingEditorSlot
+        lessonId="G1-U1-L02"
+        initial={emptyStoryDraft()}
+        onChange={onChange}
+        editable
+        shell={fakeShell({ judgment: failJudgment })}
+      />,
+    )
+    const right = screen.getByTestId('g1-u1-l02-predict-result')
+    expect(right).toHaveAttribute('data-correct', 'true')
+    expect(right).toHaveTextContent('猜对了')
+    fireEvent.click(screen.getByTestId('g1-u1-l02-predict-choice-1'))
+    const wrong = screen.getByTestId('g1-u1-l02-predict-result')
+    expect(wrong).toHaveAttribute('data-correct', 'false')
+    expect(wrong).toHaveTextContent('猜错了')
+  })
+
+  it('OPS-078: the review answer says right or wrong at once, and a wrong answer blocks completion', async () => {
+    const { onChange } = renderSlot()
+    await screen.findByTestId('mock-blockly')
+    fireEvent.click(screen.getByTestId('g1-u1-l02-goto-review'))
+    fireEvent.click(screen.getByTestId('g1-u1-l02-reflection-option-1'))
+    const wrong = screen.getByTestId('g1-u1-l02-reflection-result')
+    expect(wrong).toHaveAttribute('data-correct', 'false')
+    expect(wrong).toHaveTextContent('还不对')
+    fireEvent.click(screen.getByTestId('g1-u1-l02-complete-step'))
+    expect(screen.getByTestId('g1-u1-l02-notice')).toHaveTextContent('请选择能解释这次轮流说话为什么成功的答案。')
+    expect(onChange.mock.calls.some((call) => (call[0] as { finished?: boolean }).finished === true)).toBe(false)
+    fireEvent.click(screen.getByTestId('g1-u1-l02-reflection-option-0'))
+    expect(screen.getByTestId('g1-u1-l02-reflection-result')).toHaveTextContent('答对了')
+  })
+
+  it('OPS-078: entering review does not persist the starter snapshot as a change', async () => {
+    const { onChange } = renderSlot()
+    await screen.findByTestId('mock-blockly')
+    fireEvent.click(screen.getByTestId('g1-u1-l02-goto-review'))
+    const callsAfterEnter = onChange.mock.calls.length
+    // The mock's “pass” program is exactly the review starter
+    // (CORRECT_TURN_TAKING): rebuilding it must not count as an edit, or
+    // the save state flips.
+    fireEvent.click(screen.getByTestId('mock-snapshot-pass'))
+    expect(onChange.mock.calls.length).toBe(callsAfterEnter)
   })
 
   it('rejects a foreign-lesson import on mount and echoes back a G1 draft', async () => {

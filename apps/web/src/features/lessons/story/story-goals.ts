@@ -361,6 +361,26 @@ export function linesInOrder(lineIds: string[]): StoryCheck {
     })
 }
 
+/**
+ * OPS-078: caption lines must appear in the planned order, across
+ * subtitle / narrate / say events. `linesInOrder` only matches say events;
+ * a subtitle or a narration carrying the right text is a different event
+ * type, so the type must be matched as well as the line id.
+ */
+export function captionLinesInOrder(steps: Array<{ type: 'subtitle' | 'narrate' | 'say'; line: string }>): StoryCheck {
+  return check(`caption_lines_${steps.map((step) => step.line).join('_')}`,
+    `台词顺序：${steps.map((step) => step.line).join(' → ')}`, 'wrong_caption_line_order',
+    '按字幕、旁白、对白的顺序，用规定的台词，别让后面的句子先出现。',
+    (sim) => hasOrder(sim, steps.map((step) => (event) => event.type === step.type && event.value === step.line)))
+}
+
+/** A subtitle event must carry exactly this line (accessibility caption). */
+export function subtitleLine(lineId: string, text = lineId): StoryCheck {
+  return check(`subtitle_line_${lineId}`, `说明字幕“${text}”`, 'missing_subtitle_line',
+    `加一句说明字幕“${text}”，说清楚画面里在发生什么。`,
+    (sim) => sim.events.some((event) => event.type === 'subtitle' && event.value === lineId))
+}
+
 /** An actor really moved or was placed somewhere new. */
 export function actorMoved(actor: StoryActorId): StoryCheck {
   return check(`moved_${actor}`, `${actor} 完成了一个动作`, 'actor_not_moved',
