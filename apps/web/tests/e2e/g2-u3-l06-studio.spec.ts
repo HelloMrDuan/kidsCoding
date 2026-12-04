@@ -4,9 +4,9 @@
  * 覆盖（与任务书一一对应）：
  * 1. Studio 路由 200 且 GUI iframe 挂载（GUI 未配置时页面如实显示
  *    未配置面板，本用例只断言路由 200 与两种诚实状态之一）。
- * 2. 课程详情页出现试玩入口并链到 Studio——写断言不跑（fixme）：
- *    依赖协调员后续在 lesson-maturity.ts 注册
- *    G2-U3-L06 → /studio/scratch/g2-u3-l06，注册落地后去掉 fixme。
+ * 2. 课程详情页出现试玩入口并链到 Studio——试玩注册已在本 PR
+ *    的 lesson-maturity.ts 里落地（G2-U3-L06 →
+ *    /studio/scratch/g2-u3-l06），catalog 用例正常跑。
  * 3. 每关 starter 载入后恰好 1 个舞台且角色名与 compileProject 一致：
  *    内容部分在 Node 侧直接生成并解析 starter .sb3 验证（与
  *    build-starter.test.ts 同口径，不冒充读到了 GUI 内部工程）；

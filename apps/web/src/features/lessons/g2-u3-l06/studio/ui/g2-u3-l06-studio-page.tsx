@@ -22,7 +22,8 @@
  * 名集合；对不上视为恢复失败——不设已保存、不放行检查/切关，
  * 不退回初始作品（fail-closed，等刷新）。sameTargetNames 是
  * OPS-071 同逻辑的本地版；#628 合并后改为 import 共享模块。
- * 切关时同样先校验再切换：校验失败留在当前关，不丢作品。
+ * 切关时同样先校验再切换：校验失败留在当前关、锁住检查与
+ * 切关（restoreFailed）、不置已保存，不丢作品。
  *
  * 保存状态的诚实边界与 L02 相同：页面感知不到 GUI 内部的每次
  * 编辑，顶栏只报告“最后保存 HH:MM”（绑定实际保存的作品哈希）；
@@ -132,6 +133,7 @@ export default function G2U3L06StudioPage() {
   const [checking, setChecking] = useState(false)
   const [projectReady, setProjectReady] = useState(false)
   const [restoring, setRestoring] = useState(false)
+  const [restoreFailed, setRestoreFailed] = useState(false)
   const [notice, setNotice] = useState('')
   const [revealedHints, setRevealedHints] = useState(0)
   const [predictionCount, setPredictionCount] = useState('')
@@ -247,6 +249,8 @@ export default function G2U3L06StudioPage() {
           if (!restored) {
             // 恢复失败：fail-closed，不设已保存、不放行检查/切关，
             // 不载入初始作品，等刷新。
+            setRestoreFailed(true)
+            setSavePhase('failed')
             setNotice(RESTORE_FAILED_NOTICE)
             return
           }
@@ -288,7 +292,7 @@ export default function G2U3L06StudioPage() {
 
   const handleBridgeCheck = useCallback(async () => {
     const client = clientRef.current
-    if (!client || !projectReady || checking) return
+    if (!client || !projectReady || restoreFailed || checking) return
     const level = levelIdRef.current
     setChecking(true)
     setNotice('')
@@ -324,14 +328,14 @@ export default function G2U3L06StudioPage() {
     } finally {
       setChecking(false)
     }
-  }, [checking, persistProject, projectReady])
+  }, [checking, persistProject, projectReady, restoreFailed])
 
   /* ---------- 切关：先保存当前关，校验目标关后再切换 ---------- */
 
   const switchLevel = useCallback(
     async (target: LevelId) => {
       const client = clientRef.current
-      if (!client || !projectReady || checking) return
+      if (!client || !projectReady || restoreFailed || checking) return
       if (target === levelIdRef.current) return
       setNotice('')
       try {
@@ -355,6 +359,11 @@ export default function G2U3L06StudioPage() {
         if (stored) {
           restored = await loadStoredAndCheck(stored.bytes)
           if (!restored) {
+            // 校验失败留在当前关：锁住检查/切关，不置已保存，
+            // 编辑器里已载入的错作品不得再被检查写回本机库。
+            setRestoreFailed(true)
+            setSavePhase('failed')
+            setSavedInfo(null)
             setNotice(RESTORE_FAILED_NOTICE)
             return
           }
@@ -386,7 +395,7 @@ export default function G2U3L06StudioPage() {
         )
       }
     },
-    [checking, loadStoredAndCheck, persistProject, projectReady],
+    [checking, loadStoredAndCheck, persistProject, projectReady, restoreFailed],
   )
 
   /* ---------- 文件：导入 / 恢复本关初始作品 ---------- */
@@ -394,7 +403,7 @@ export default function G2U3L06StudioPage() {
   const handleImportFile = useCallback(
     async (file: File) => {
       const client = clientRef.current
-      if (!client || !projectReady) return
+      if (!client || !projectReady || restoreFailed) return
       const level = levelIdRef.current
       setNotice('')
       try {
@@ -415,12 +424,12 @@ export default function G2U3L06StudioPage() {
         )
       }
     },
-    [persistProject, projectReady],
+    [persistProject, projectReady, restoreFailed],
   )
 
   const handleRestoreStarter = useCallback(async () => {
     const client = clientRef.current
-    if (!client || !projectReady) return
+    if (!client || !projectReady || restoreFailed) return
     const level = levelIdRef.current
     setNotice('')
     try {
@@ -440,7 +449,7 @@ export default function G2U3L06StudioPage() {
         `恢复初始作品失败：${error instanceof Error ? error.message : '未知错误'}。`,
       )
     }
-  }, [projectReady])
+  }, [projectReady, restoreFailed])
 
   /* ---------- 外壳接线 ---------- */
 
@@ -454,7 +463,9 @@ export default function G2U3L06StudioPage() {
         : 'unsaved'
   const saveMessage = restoring
     ? '正在恢复上次保存的作品…'
-    : savePhase === 'saving'
+    : restoreFailed
+      ? '恢复失败，请刷新页面重试'
+      : savePhase === 'saving'
       ? '正在保存到本机…'
       : savePhase === 'saved' && savedInfo
         ? `最后保存 ${new Date(savedInfo.at).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}`
@@ -500,7 +511,8 @@ export default function G2U3L06StudioPage() {
             label: checking ? '检查中…' : '检查我的作品',
             testId: 'l06-check-button',
             primary: true,
-            disabled: !GUI_CONFIGURED || !projectReady || checking,
+            disabled:
+              !GUI_CONFIGURED || !projectReady || restoreFailed || checking,
             onClick: () => {
               void handleBridgeCheck()
             },
@@ -515,6 +527,7 @@ export default function G2U3L06StudioPage() {
       handleRestoreStarter,
       panelOpen,
       projectReady,
+      restoreFailed,
     ],
   )
 
@@ -637,7 +650,7 @@ export default function G2U3L06StudioPage() {
                     <button
                       type="button"
                       data-testid={`l06-level-switch-${id}`}
-                      disabled={!projectReady || checking}
+                      disabled={!projectReady || restoreFailed || checking}
                       onClick={() => void switchLevel(id)}
                     >
                       {L06_LEVEL_TITLES[id]}
