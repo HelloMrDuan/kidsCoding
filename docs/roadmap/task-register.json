@@ -4677,6 +4677,27 @@
         "verification": "2026-12-04：本地 npx vitest run src/features/practice/practice-storage.test.ts 7 passed（3 旧 + 4 新）；npx vitest run src/features/practice 14 文件 89 passed；npx tsc --noEmit 改动文件 0 错误；npx eslint 改动 4 文件 0 错误。"
       },
       "notes": "2026-12-04 从 main 39453147 新建分支 ops-067-portfolio-unit-project-route；验收依据为 2026-12-04 16 批真实验收（B-G2-U1/U2/U3 三批均报同一断链）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。"
+    },
+    {
+      "id": "OPS-081",
+      "title": "G2-U3-L02 切关 catch 缺 restoreFailed 锁修复（P0-6 同类）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "按 2026-12-05 P0 合并线第二阶段 switchLevel 评估，修复 G2-U3-L02 studio 页 switchLevel catch 分支缺失 restoreFailed 锁的 P0-6 同类缺陷。根因：切关第二个 try 的 catch 只写 setNotice，savePhase/savedInfo/projectReady 全不动，检查按钮保持可用；检查先 persistProject 再判定，随后一次检查即可把编辑器里未知/残缺内容写进目标关库覆盖好作品；页头残留旧关保存时间。修复按 L03 校验失败分支与 L06 loadStoredAndCheck 的既定模式：新增 restoreFailed state 全套，catch 内补 setRestoreFailed(true) + setSavePhase('failed') + setSavedInfo(null) + setNotice(RESTORE_FAILED_NOTICE)，并接进检查/切关/导入/恢复初始作品四处守卫、检查按钮 disabled、页头 saveMessage 分支；切关改为先校验后切关（载入 → waitUntilProjectValid → sameTargetNames，对不上返回失败、不设已保存、不放行、不切关，失败走同一把锁）；初始恢复的 targets.length>0 空校验换成 waitUntilProjectValid + 名集合比对。sameTargetNames 用页内本地版（约 10 行，与 L03/L04/L05/L06 本地版逻辑一致），#628 合并后改为 import 共享模块。不改课堂、判定、存储键、路由与试玩注册；不自行合并、部署或关账。",
+      "acceptance": [
+        "切关载入抛错时置 restoreFailed 锁：页头不再显示旧关保存时间，检查按钮禁用，检查/切关/导入/恢复初始作品全部禁用",
+        "切关目标关存档与编辑器名集合对不上时留在当前关、不设已保存、不放行检查、不记目标关为上次关卡",
+        "初始恢复名集合对不上时不设已保存、不放行检查、不载入初始作品",
+        "页测试新增 3 个针对性用例（初始恢复失败、切关恢复失败、切关载入抛错），既有 6 个用例仍通过；tsc/eslint 改动文件 0 错误",
+        "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/637",
+        "verification": ""
+      },
+      "notes": "2026-12-05 从 main 9789099c 新建分支 ops-081-g2-u3-l02-switchlevel-restore-lock；L02 不在 #629–#632 任一分支内，变基带不走，故另立本修复。OPS 号核实：台账 main 上最大 OPS-067；OPS-076/079 已有分支（ops-076-drag-adsorption、ops-079-teaching-flow），OPS-077/078/080 已有 open PR（#636/#635/#634），OPS-081 为下一个真正空闲号。注意：本 PR 的初始恢复加固与 #628（OPS-071）对同一段的改动文本重叠，#628 先合并时变基需人工消解（两者等价：#628 用 restore-guard.ts 共享 import，本 PR 用页内本地版 + restoreFailed state）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。"
     }
     ]
 }
