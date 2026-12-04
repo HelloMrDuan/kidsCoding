@@ -4694,7 +4694,7 @@
         "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
-        "pr": "",
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/637",
         "verification": ""
       },
       "notes": "2026-12-05 从 main 9789099c 新建分支 ops-081-g2-u3-l02-switchlevel-restore-lock；L02 不在 #629–#632 任一分支内，变基带不走，故另立本修复。OPS 号核实：台账 main 上最大 OPS-067；OPS-076/079 已有分支（ops-076-drag-adsorption、ops-079-teaching-flow），OPS-077/078/080 已有 open PR（#636/#635/#634），OPS-081 为下一个真正空闲号。注意：本 PR 的初始恢复加固与 #628（OPS-071）对同一段的改动文本重叠，#628 先合并时变基需人工消解（两者等价：#628 用 restore-guard.ts 共享 import，本 PR 用页内本地版 + restoreFailed state）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。"
