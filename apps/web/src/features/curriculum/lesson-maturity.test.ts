@@ -42,7 +42,7 @@ describe('SYS-102 single L0–L5 maturity source', () => {
   it('L3 trial lessons point at a real route and an existing e2e spec, and are not published', () => {
     const trials = [...allCatalogIds, ...launchLessons.map((l) => l.id)].filter((id) => getLessonMaturity(id)!.trialAvailable)
     expect(trials.sort()).toEqual(Object.keys(trialIntegrations).sort())
-    expect(trials).toHaveLength(62 + g2LabLessons) // Includes all six G0-U3 lessons (L06 since OPS-055) and one G1 Golden story.
+    expect(trials).toHaveLength(63 + g2LabLessons) // Includes all six G0-U3 lessons (L06 since OPS-055) and one G1 Golden story; G2-U3-L06 Studio since OPS-075.
 
     for (const id of trials) {
       const m = getLessonMaturity(id)!
