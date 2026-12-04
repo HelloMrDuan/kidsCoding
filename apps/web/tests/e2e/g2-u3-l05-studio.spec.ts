@@ -76,7 +76,11 @@ test('check button is disabled before restore completes', async ({ page }) => {
   // 不要等 load 事件后再单次读取——极快 GUI 下恢复可能在 load
   // 事件前就已完成，单次读取会读到已启用，造成偶发失败。
   await page.goto(STUDIO_ROUTE, { waitUntil: 'commit' })
-  await expect(page.getByTestId('l05-check-button')).toBeDisabled()
+  // 超时只给按钮出现留余地，不放宽断言：恢复一旦完成按钮即启用，
+  // 此断言照样失败；它只防冷启动渲染慢造成的误判。
+  await expect(page.getByTestId('l05-check-button')).toBeDisabled({
+    timeout: 30000,
+  })
   // 恢复最终完成，检查才放行（与上面是同一按钮的两个时刻）。
   await expect(page.getByTestId('l05-check-button')).toBeEnabled({
     timeout: 30000,
