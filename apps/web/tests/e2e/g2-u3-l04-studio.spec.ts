@@ -10,11 +10,12 @@
  *
  * 需要真实 Scratch GUI 的用例（1、4、5）在没有配置
  * NEXT_PUBLIC_SCRATCH_GUI_URL 时跳过（与 G3 golden 系列同款门禁）；
- * GUI 地址由部署时注入，构建期 baked 进页面。用例 2 只写断言、
- * 本地不跑：它依赖协调员后续在 lesson-maturity.ts 的
- * trialIntegrations 里为 G2-U3-L04 登记
- * { engine: 'scratch-vm', route: '/studio/scratch/g2-u3-l04',
- *   e2eSpec: 'tests/e2e/g2-u3-l04-studio.spec.ts' }，登记前会失败。
+ * GUI 地址由部署时注入，构建期 baked 进页面。用例 2 不需要 GUI：
+ * 登记已在本 PR 内（lesson-maturity.ts 的 trialIntegrations 有
+ * G2-U3-L04 条目：{ engine: 'scratch-vm',
+ * route: '/studio/scratch/g2-u3-l04',
+ * e2eSpec: 'tests/e2e/g2-u3-l04-studio.spec.ts' }），断言详情页
+ * 试玩入口链到 Studio。
  * 用例 3 不需要 GUI：直接断言页面将要载入的初始作品本身。
  *
  * 每次等待都是条件期望（可见 testid、存储状态），不用固定时长睡眠。
@@ -176,8 +177,8 @@ test.describe('OPS-073 G2-U3-L04 Studio（不需要 GUI）', () => {
   })
 
   test('课程详情页出现试玩入口并链到 Studio', async ({ page }) => {
-    // 依赖协调员在 lesson-maturity.ts 的 trialIntegrations 里登记
-    // G2-U3-L04（route /studio/scratch/g2-u3-l04）；登记前此用例失败。
+    // 登记已在本 PR 内：lesson-maturity.ts 的 trialIntegrations 有
+    // G2-U3-L04 条目（route /studio/scratch/g2-u3-l04）。
     await page.setViewportSize({ width: 1440, height: 900 })
     const response = await page.goto(CATALOG_ROUTE)
     expect(response?.status()).toBe(200)
