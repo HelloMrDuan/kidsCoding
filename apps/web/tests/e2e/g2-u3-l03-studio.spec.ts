@@ -10,10 +10,9 @@
  *    资源——读的是桥接从 GUI 里直读回来的作品，不是生成器自证。
  * 4. 切关先保存：切到下一关后，上一关的作品已存进本机库。
  * 5. 保存失败不切换：IndexedDB 不可用时切关被拦住，停在当前关。
- * 6. 课程详情页出现试玩入口并链到 Studio（fixme：依赖协调员
- *    后续在 lesson-maturity.ts 里加 G2-U3-L03 的试玩注册，
- *    route=/studio/scratch/g2-u3-l03、e2eSpec=本文件；注册前
- *    不跑，注册后去掉 fixme）。
+ * 6. 课程详情页出现试玩入口并链到 Studio（试玩注册已在本 PR
+ *    的 lesson-maturity.ts 里落地，route=/studio/scratch/g2-u3-l03、
+ *    e2eSpec=本文件；该用例正常跑）。
  *
  * 前置条件（fail-closed，不跳过）：NEXT_PUBLIC_SCRATCH_GUI_URL
  * 必须指向已部署的 bridge-host（CI 经仓库变量注入构建）；未配

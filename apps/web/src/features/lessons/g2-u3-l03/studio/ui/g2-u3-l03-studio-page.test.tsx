@@ -12,7 +12,9 @@
  * 4. 检查全流程：桥接直读 → 保存 → 真实运行轨迹（此处替身）→
  *    judge.ts 三层判定在面板呈现；第一关含预测对照。
  * 5. 保存真实性：保存失败时顶栏显示“未能保存”，判定结果仍在。
- * 6. 切关：先保存当前关，再载入目标关的初始作品。
+ * 6. 切关：先保存当前关，再载入目标关的初始作品；切关恢复
+ *    失败时先校验后切关——目标关存档与编辑器名集合对不上
+ *    就留在当前关、不置已保存、不放行检查/切关。
  *
  * 真实 VM 运行本身由 studio-core.test.ts 与 judge.vm.test.ts 在
  * 真实 scratch-vm 上验证，这里替身 runProjectTrace 只为驱动页面
@@ -303,5 +305,50 @@ describe('G2U3L03StudioPage (OPS-072)', () => {
     // 载入目标关作品在切关状态更新之后异步完成，等它真正发生再断言。
     await waitFor(() => expect(mockLoadProject).toHaveBeenCalledTimes(2))
     expect(mockSaveLastLevel).toHaveBeenCalledWith('solve')
+  })
+
+  it('切关恢复失败：目标关存档与编辑器名集合对不上时留在当前关、不置已保存、检查保持禁用', async () => {
+    const bytes = new ArrayBuffer(2048)
+    mockLoadLevelProject.mockImplementation(async (level: string) =>
+      level === 'solve'
+        ? { bytes, savedAt: new Date('2026-12-04T09:00:00').getTime() }
+        : null,
+    )
+    // 切关校验时编辑器里是另一份作品（角色名对不上已保存的 Stage/礼物）。
+    mockWaitUntilProjectValid.mockResolvedValueOnce(
+      bridgeProject(['Stage', '小猫']),
+    )
+    render(<G2U3L03StudioPage />)
+    await waitFor(() =>
+      expect(screen.getByTestId('l03-check-button')).not.toBeDisabled(),
+    )
+    fireEvent.click(screen.getByTestId('l03-levels-toggle'))
+    fireEvent.click(screen.getByTestId('l03-level-switch-solve'))
+    await waitFor(() =>
+      expect(screen.getByTestId('l03-notice')).toHaveTextContent('恢复失败'),
+    )
+    // 先校验后切关：面板仍显示当前关，目标关未切入。
+    expect(
+      screen.getByTestId('l03-level-current-explore'),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByTestId('l03-level-current-solve'),
+    ).not.toBeInTheDocument()
+    expect(screen.getByTestId('l03-notice')).toHaveTextContent(
+      '编辑器里的作品与你保存的不一致',
+    )
+    expect(screen.getByTestId('l03-check-button')).toBeDisabled()
+    expect(screen.getByTestId('studio-save-chip')).not.toHaveTextContent(
+      '已保存到本机',
+    )
+    // 当前关已存好才走到校验；失败后不记目标关为上次关卡。
+    expect(mockSaveLevelProject).toHaveBeenCalledWith(
+      'explore',
+      expect.any(ArrayBuffer),
+    )
+    expect(mockSaveLastLevel).not.toHaveBeenCalledWith('solve')
+    // 只载入过两次（初始作品 + 目标关存档），没有退回初始作品。
+    expect(mockLoadProject).toHaveBeenCalledTimes(2)
+    expect(mockLoadProject.mock.calls[1][0].data).toBe(bytes)
   })
 })

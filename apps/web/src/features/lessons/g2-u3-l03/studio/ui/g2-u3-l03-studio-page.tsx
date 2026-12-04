@@ -14,8 +14,9 @@
  * - 初始作品按关在页内生成（build-starter.ts：compile.ts 同源
  *   结构 + 真实素材 .sb3），经桥接 loadProject 载入，不依赖外部
  *   starter 托管地址；
- * - 切关先保存当前关再载入目标关（存不下就不切，不丢作品）；
- *   恢复回到上次的关卡与其在本机的作品，没有才载入初始作品。
+ * - 切关先保存当前关、再校验目标关存档，通过才切状态（失败
+ *   留在当前关，不丢作品、不置已保存）；恢复回到上次的关卡
+ *   与其在本机的作品，没有才载入初始作品。
  *
  * 恢复校验（P0-6 强校验，OPS-071 同逻辑的本地版；#628 合并后
  * 改为 import 共享模块）：载入存档后调
@@ -353,16 +354,15 @@ export default function G2U3L03StudioPage() {
         setNotice('还没能读到当前作品，先不切换关卡。请稍等再试。')
         return
       }
-      setLevelId(target)
-      setRevealedHints(0)
-      setPredictionCount('')
-      setPredictionBeyond(null)
-      void saveLastLevel(target).catch(() => undefined)
+      // 先把目标关的作品载入并校验，通过了再切换关卡状态
+      // （先校验后切关，与 L06 一致）；校验失败留在当前关，
+      // 面板显示的关卡与编辑器内容一致，当前关作品已经存好。
       try {
         const stored = await loadLevelProject(target).catch(() => null)
+        let restored: ScratchProject | null = null
         if (stored) {
           await client.loadProject({ format: 'sb3', data: stored.bytes })
-          const restored = await verifyRestoredProject(client, stored.bytes)
+          restored = await verifyRestoredProject(client, stored.bytes)
           if (!restored) {
             setRestoreFailed(true)
             setSavePhase('failed')
@@ -370,6 +370,13 @@ export default function G2U3L03StudioPage() {
             setNotice(RESTORE_FAILED_NOTICE)
             return
           }
+        }
+        setLevelId(target)
+        setRevealedHints(0)
+        setPredictionCount('')
+        setPredictionBeyond(null)
+        void saveLastLevel(target).catch(() => undefined)
+        if (stored && restored) {
           setSavedInfo({
             at: stored.savedAt,
             hash: projectHash(await parseSb3(stored.bytes)),
