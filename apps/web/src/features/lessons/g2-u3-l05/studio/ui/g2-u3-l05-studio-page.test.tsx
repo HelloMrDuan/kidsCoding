@@ -13,6 +13,9 @@
  *    数字 + 广播后得分还会不会变）。
  * 4. 保存真实性：保存失败时顶栏显示“未能保存”，判定结果仍在。
  * 5. 切关：先保存当前关，再载入目标关的初始作品。
+ * 6. 切关恢复失败：目标关存档与编辑器名集合对不上时锁死
+ *    （restoreFailed，等刷新），不切关、不设已保存，检查/切关
+ *    保持禁用，提示写明恢复失败与刷新重试（P0-6 强校验）。
  *
  * 真实 VM 运行本身由 studio-core.test.ts 在真实 scratch-vm 上
  * 验证（七案），这里替身 runProjectTrace 只为驱动页面状态机，
@@ -303,5 +306,60 @@ describe('G2U3L05StudioPage (OPS-074)', () => {
     // 载入目标关作品在切关状态更新之后异步完成，等它真正发生再断言。
     await waitFor(() => expect(mockLoadProject).toHaveBeenCalledTimes(2))
     expect(mockSaveLastLevel).toHaveBeenCalledWith('solve')
+  })
+
+  it('切关恢复失败：目标关存档与编辑器名集合对不上，锁死等刷新、不切关、不设已保存', async () => {
+    // 目标关（solve）有保存作品，当前关（explore）没有：初始恢复
+    // 载入第一关初始作品，检查放行。
+    const bytes = new ArrayBuffer(2048)
+    mockLoadLevelProject.mockImplementation(async (level: string) =>
+      level === 'solve'
+        ? { bytes, savedAt: new Date('2026-11-17T09:00:00').getTime() }
+        : null,
+    )
+    render(<G2U3L05StudioPage />)
+    await waitFor(() =>
+      expect(screen.getByTestId('l05-check-button')).not.toBeDisabled(),
+    )
+    // 切关时编辑器里只有舞台和学生，缺了水果：与目标关存档
+    // （舞台/学生/水果）对不上。
+    mockWaitUntilValid.mockResolvedValue({
+      project: {
+        targets: [
+          { isStage: true, name: 'Stage', costumes: [], sounds: [], blocks: {} },
+          { isStage: false, name: '学生', costumes: [], sounds: [], blocks: {} },
+        ],
+      },
+      projectJson: '{}',
+      sb3: new ArrayBuffer(16),
+      byteLength: 16,
+    })
+    fireEvent.click(screen.getByTestId('l05-levels-toggle'))
+    fireEvent.click(screen.getByTestId('l05-level-switch-solve'))
+    // 仍在当前关（explore），没有切到 solve；提示写明恢复失败与刷新重试。
+    await waitFor(() =>
+      expect(screen.getByTestId('l05-notice')).toHaveTextContent('切关恢复失败'),
+    )
+    expect(screen.getByTestId('l05-level-current-explore')).toBeInTheDocument()
+    expect(
+      screen.queryByTestId('l05-level-current-solve'),
+    ).not.toBeInTheDocument()
+    expect(screen.getByTestId('l05-notice')).toHaveTextContent(
+      '没有切换关卡',
+    )
+    expect(screen.getByTestId('l05-notice')).toHaveTextContent(
+      '请刷新页面重试',
+    )
+    expect(screen.getByTestId('l05-notice')).toHaveTextContent(
+      '已保存的作品还在库里',
+    )
+    // 锁死：检查与切关均保持禁用，编辑器里的不明内容绝不能再存回库里。
+    expect(screen.getByTestId('l05-check-button')).toBeDisabled()
+    expect(screen.getByTestId('l05-level-switch-solve')).toBeDisabled()
+    // 没有记录切关（saveLastLevel 没记 solve），也没有退回初始作品
+    // 或第三次载入：只载入过初始作品与目标关存档各一次。
+    expect(mockSaveLastLevel).not.toHaveBeenCalledWith('solve')
+    expect(mockLoadProject).toHaveBeenCalledTimes(2)
+    expect(mockLoadProject.mock.calls[1][0].data).toBe(bytes)
   })
 })

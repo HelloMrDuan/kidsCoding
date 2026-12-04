@@ -11,9 +11,9 @@
  *
  * 覆盖：
  * 1. Studio 路由 200 且 GUI iframe 挂载；
- * 2. 课程详情页出现试玩入口并链到 Studio（依赖协调员后续加的
- *    lesson-maturity 注册：trialRoute 登记为 Studio 路由；未注册
- *    时本用例失败是正确的）；
+ * 2. 课程详情页出现试玩入口并链到 Studio（lesson-maturity.ts
+ *    的 trialIntegrations 注册已在本 PR 内：trialRoute 登记为
+ *    Studio 路由）；
  * 3. 每关 starter 载入后恰好 1 个舞台且角色名与 compileProject 一致；
  * 4. 恢复完成前检查按钮禁用；
  * 5. 切关先保存、保存失败不切换。
@@ -71,18 +71,12 @@ test('every level starter has exactly 1 stage and the compileProject sprite name
 
 test('check button is disabled before restore completes', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto(STUDIO_ROUTE)
-  // 导航刚返回（load 事件）时恢复尚未完成：单次即时读取，不轮询
-  // 等待——轮询到“已启用”再断言就什么也证明不了。
-  const disabled = await page.evaluate(
-    () =>
-      (
-        document.querySelector(
-          '[data-testid="l05-check-button"]',
-        ) as HTMLButtonElement | null
-      )?.disabled,
-  )
-  expect(disabled).toBe(true)
+  // 在提交响应后立即用等待断言：此时页面刚开始渲染、GUI iframe
+  // 尚未载入，恢复不可能已经完成，检查按钮必须处于禁用态。
+  // 不要等 load 事件后再单次读取——极快 GUI 下恢复可能在 load
+  // 事件前就已完成，单次读取会读到已启用，造成偶发失败。
+  await page.goto(STUDIO_ROUTE, { waitUntil: 'commit' })
+  await expect(page.getByTestId('l05-check-button')).toBeDisabled()
   // 恢复最终完成，检查才放行（与上面是同一按钮的两个时刻）。
   await expect(page.getByTestId('l05-check-button')).toBeEnabled({
     timeout: 30000,

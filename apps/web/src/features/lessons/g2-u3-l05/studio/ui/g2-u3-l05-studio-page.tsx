@@ -18,10 +18,12 @@
  *   恢复回到上次的关卡与其在本机的作品，没有才载入初始作品。
  *
  * 恢复校验（P0-6 强校验，不用 L02 旧的弱校验
- * `targets.length > 0`）：载入存档后调 waitUntilProjectValid()
- * 等编辑器里的工程结构就绪，再比对角色/舞台名集合；对不上
- * 视为恢复失败——不设已保存、不放行检查/切关、不退回初始
- * 作品（fail-closed，等刷新），提示写明已保存的作品还在库里。
+ * `targets.length > 0`）：载入存档统一走 loadStoredAndCheck——
+ * 先调 waitUntilProjectValid() 等编辑器里的工程结构就绪，再比对
+ * 角色/舞台名集合；对不上视为恢复失败——置 restoreFailed 锁死
+ * 等刷新，不设已保存、不放行检查/切关、不退回初始作品
+ * （fail-closed），提示写明已保存的作品还在库里。初始恢复与
+ * 切关两处共用同一校验；切关先校验、通过再切关。
  *
  * 保存状态的诚实边界与 L02 相同：页面感知不到 GUI 内部的每次
  * 编辑，顶栏只报告“最后保存 HH:MM”（绑定实际保存的作品哈希）；
@@ -117,6 +119,9 @@ export default function G2U3L05StudioPage() {
   >({})
   const [checking, setChecking] = useState(false)
   const [projectReady, setProjectReady] = useState(false)
+  // 恢复校验失败后锁死等刷新（#628 L02 同款）：检查/切关/导入/
+  // 恢复初始作品全部禁用，编辑器里的不明内容绝不能再存回库里。
+  const [restoreFailed, setRestoreFailed] = useState(false)
   const [restoring, setRestoring] = useState(false)
   const [notice, setNotice] = useState('')
   const [revealedHints, setRevealedHints] = useState(0)
@@ -173,6 +178,25 @@ export default function G2U3L05StudioPage() {
     [],
   )
 
+  /**
+   * 载入一份存档并强校验：等编辑器里的工程结构有效，再比对
+   * 角色/舞台名集合。返回载入的工程，名集合对不上返回 null
+   * （调用方按恢复失败处理：置 restoreFailed 锁死，不设已保存、
+   * 不放行）。初始恢复与切关共用（L06 loadStoredAndCheck 同款）。
+   */
+  const loadStoredAndCheck = useCallback(
+    async (bytes: ArrayBuffer): Promise<ScratchProject | null> => {
+      const client = clientRef.current
+      if (!client) return null
+      await client.loadProject({ format: 'sb3', data: bytes })
+      const check = await client.waitUntilProjectValid()
+      const expected = await parseSb3(bytes)
+      if (!sameTargetNames(check.project, expected)) return null
+      return check.project
+    },
+    [],
+  )
+
   /* ---------- 桥接接线与恢复（与 L02 同一竞态纪律） ---------- */
 
   useEffect(() => {
@@ -210,14 +234,12 @@ export default function G2U3L05StudioPage() {
         const stored = await loadLevelProject(target).catch(() => null)
         if (cancelled) return
         if (stored) {
-          await client.loadProject({ format: 'sb3', data: stored.bytes })
-          const expected = await parseSb3(stored.bytes)
-          // 强恢复校验：等编辑器里的工程结构就绪，再比对角色/舞台
-          // 名集合。对不上视为恢复失败——不设已保存、不放行检查/
-          // 切关、不退回初始作品（fail-closed，等刷新）。
-          const check = await client.waitUntilProjectValid()
+          const restored = await loadStoredAndCheck(stored.bytes)
           if (cancelled) return
-          if (!sameTargetNames(check.project, expected)) {
+          if (!restored) {
+            // 恢复失败：fail-closed，锁死等刷新——不设已保存、不放行
+            // 检查/切关、不退回初始作品；已保存的作品还在库里。
+            setRestoreFailed(true)
             setNotice(
               '恢复失败：编辑器里的作品与你保存的不一致（角色/舞台对不上），没有载入初始作品。请刷新页面重试；已保存的作品还在库里。',
             )
@@ -225,7 +247,7 @@ export default function G2U3L05StudioPage() {
           }
           setSavedInfo({
             at: stored.savedAt,
-            hash: projectHash(check.project),
+            hash: projectHash(restored),
           })
           setSavePhase('saved')
           setNotice(
@@ -259,13 +281,13 @@ export default function G2U3L05StudioPage() {
       client.dispose()
       clientRef.current = null
     }
-  }, [])
+  }, [loadStoredAndCheck])
 
   /* ---------- 检查：直读 → 保存 → 真实运行 → 三层判定 ---------- */
 
   const handleBridgeCheck = useCallback(async () => {
     const client = clientRef.current
-    if (!client || !projectReady || checking) return
+    if (!client || !projectReady || restoreFailed || checking) return
     const level = levelIdRef.current
     setChecking(true)
     setNotice('')
@@ -312,14 +334,14 @@ export default function G2U3L05StudioPage() {
     } finally {
       setChecking(false)
     }
-  }, [checking, persistProject, projectReady])
+  }, [checking, persistProject, projectReady, restoreFailed])
 
-  /* ---------- 切关：先保存当前关，再载入目标关 ---------- */
+  /* ---------- 切关：先保存当前关，校验目标关后再切换 ---------- */
 
   const switchLevel = useCallback(
     async (target: LevelId) => {
       const client = clientRef.current
-      if (!client || !projectReady || checking) return
+      if (!client || !projectReady || restoreFailed || checking) return
       if (target === levelIdRef.current) return
       setNotice('')
       try {
@@ -335,18 +357,31 @@ export default function G2U3L05StudioPage() {
         setNotice('还没能读到当前作品，先不切换关卡。请稍等再试。')
         return
       }
-      setLevelId(target)
-      setRevealedHints(0)
-      setPredictionTime('')
-      setPredictionAfter(null)
-      void saveLastLevel(target).catch(() => undefined)
+      // 先把目标关的作品载入并校验，通过了再切换关卡状态；
+      // 校验失败锁死等刷新：编辑器里是不明内容，不设已保存、
+      // 不放行检查/切关，绝不能让一次检查把它作为当前关存回库里。
       try {
         const stored = await loadLevelProject(target).catch(() => null)
+        let restored: ScratchProject | null = null
         if (stored) {
-          await client.loadProject({ format: 'sb3', data: stored.bytes })
+          restored = await loadStoredAndCheck(stored.bytes)
+          if (!restored) {
+            setRestoreFailed(true)
+            setNotice(
+              '切关恢复失败：目标关保存的作品与编辑器里载入的不一致（角色/舞台对不上），没有切换关卡。请刷新页面重试；已保存的作品还在库里。',
+            )
+            return
+          }
+        }
+        setLevelId(target)
+        setRevealedHints(0)
+        setPredictionTime('')
+        setPredictionAfter(null)
+        void saveLastLevel(target).catch(() => undefined)
+        if (stored && restored) {
           setSavedInfo({
             at: stored.savedAt,
-            hash: projectHash(await parseSb3(stored.bytes)),
+            hash: projectHash(restored),
           })
           setSavePhase('saved')
           setNotice(
@@ -369,7 +404,7 @@ export default function G2U3L05StudioPage() {
         )
       }
     },
-    [checking, persistProject, projectReady],
+    [checking, loadStoredAndCheck, persistProject, projectReady, restoreFailed],
   )
 
   /* ---------- 文件：导入 / 恢复本关初始作品 ---------- */
@@ -377,7 +412,7 @@ export default function G2U3L05StudioPage() {
   const handleImportFile = useCallback(
     async (file: File) => {
       const client = clientRef.current
-      if (!client || !projectReady) return
+      if (!client || !projectReady || restoreFailed) return
       const level = levelIdRef.current
       setNotice('')
       try {
@@ -398,12 +433,12 @@ export default function G2U3L05StudioPage() {
         )
       }
     },
-    [persistProject, projectReady],
+    [persistProject, projectReady, restoreFailed],
   )
 
   const handleRestoreStarter = useCallback(async () => {
     const client = clientRef.current
-    if (!client || !projectReady) return
+    if (!client || !projectReady || restoreFailed) return
     const level = levelIdRef.current
     setNotice('')
     try {
@@ -420,7 +455,7 @@ export default function G2U3L05StudioPage() {
         `恢复初始作品失败：${error instanceof Error ? error.message : '未知错误'}。`,
       )
     }
-  }, [projectReady])
+  }, [projectReady, restoreFailed])
 
   /* ---------- 外壳接线 ---------- */
 
@@ -480,7 +515,8 @@ export default function G2U3L05StudioPage() {
             label: checking ? '检查中…' : '检查我的作品',
             testId: 'l05-check-button',
             primary: true,
-            disabled: !GUI_CONFIGURED || !projectReady || checking,
+            disabled:
+              !GUI_CONFIGURED || !projectReady || restoreFailed || checking,
             onClick: () => {
               void handleBridgeCheck()
             },
@@ -495,6 +531,7 @@ export default function G2U3L05StudioPage() {
       handleRestoreStarter,
       panelOpen,
       projectReady,
+      restoreFailed,
     ],
   )
 
@@ -617,7 +654,7 @@ export default function G2U3L05StudioPage() {
                     <button
                       type="button"
                       data-testid={`l05-level-switch-${id}`}
-                      disabled={!projectReady || checking}
+                      disabled={!projectReady || restoreFailed || checking}
                       onClick={() => void switchLevel(id)}
                     >
                       {L05_CONTENT[id].title}
