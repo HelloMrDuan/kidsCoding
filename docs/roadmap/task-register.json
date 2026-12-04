@@ -4656,6 +4656,28 @@
         "verification": "2026-12-03：npx vitest run src/features/practice 4 文件 24 tests 全通过（G3 新增 7 + G0 回归 17）；真实 Chrome（Playwright，channel=chrome，dev 3503 + Scratch GUI host 8610）G3 练习规格 12 tests 全通过（基础/进阶/创作真实判定、新增 G3-U1-L02 与 G3-U4-L01 真实通过、保存刷新恢复、作品中心重开、G3-U1/U4 单元项目、课程登记冒烟、三断点）；tsc 与 eslint 改动文件 0 错误；证据见 docs/roadmap/OPS-066-evidence/。"
       },
       "notes": "2026-12-03 基于 codex/post-practice-g0 的 db23c984 新建 worktree kids-post-practice-g3 与分支 codex/post-practice-g3；复用真实课堂 judge 与真实 GUI，仅新增练习场景/目标/提示/归档键；24 个课程文件仅拆出 *.course.ts 纯数据以避开 RSC 客户端引用，judge 与组件行为不变。本批补入 G3-U1-L02 与 G3-U4 全量，达到 24 节 / 72 题 / 4 项目。独立审核未进行，未合并、未部署。"
+    },
+    {
+      "id": "OPS-071",
+      "title": "G2-U4 刷新后作品丢失：恢复校验与保存守卫",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "按项目负责人 2026-12-04 最终整改指令第一批 P0 第 6 项，修复 G2-U4 刷新后作品丢失。根因 R1：恢复校验只看 targets 长度，GUI 默认作品与合并后双舞台都能通过，恢复失败又静默退回初始作品且页头仍显示旧保存时间，随后检查/切关把默认/初始作品写进库里覆盖好作品，revision 乐观锁拦不住（版本号对、内容错）。修复：新增共享守卫模块 restore-guard.ts（sameTargetNames / isStarterOverwrite / hashOfSb3），U4 恢复改 waitUntilProjectValid() + 名集合比对，对不上视为恢复失败（不设已保存、不放行检查/切关），只有校验通过的恢复才记 saved 与 savedAt，载入失败退回初始作品时明确提示；persistLevel 加初始作品覆盖守卫（初始作品哈希取载入时桥接侧往返哈希），显式重置/导入放行一次；G2-U3-L02 Studio 页同款弱校验顺带加固（恢复校验，不加保存守卫，其载入失败本来就不退回初始作品）。R2 无自动保存、无离开保护，只修时间的误导性，不加自动保存；R3 IndexedDB 打不开时吞错后 revision 冲突拒绝保存是正确 fail-closed，不改；R4 未登录共用 guest owner 须 duan 定，不在本 PR。不改 judge、引擎、坐标系、存储键、revision 锁与 V2 视觉。",
+      "acceptance": [
+        "默认工程（舞台 + Sprite1）与合并后双舞台恢复时被名集合比对拦住，不设已保存、不放行检查/切关",
+        "恢复失败退回初始作品时明确提示旧草稿仍在库里，页头不显示旧保存时间",
+        "恢复失败后检查/切关不把初始作品写进库里覆盖已保存作品；显式重置/导入后保存仍可用",
+        "L02 Studio 页同款弱校验同样拦住名集合不一致的恢复",
+        "回归测试通过；tsc/eslint 改动文件 0 错误（全仓 106 个 tsc 错误与 main 一致，全部在未改动文件）",
+        "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/628",
+        "verification": "2026-12-04：本地 npx vitest run restore-guard + storage + studio-core 3 文件 22 passed；g2-u4/shared + dance-show 9 文件 107 passed；npx eslint 改动 6 文件 0 错误 0 警告；npx tsc --noEmit 改动文件 0 错误（全仓 106 错误与 main 39453147 对照完全一致，既存）；npx playwright test g2-u4-course.spec.ts --list 新 E2E 用例已注册，真实 GUI 回归由 CI 跑。"
+      },
+      "notes": "2026-12-04 从 main 39453147 新建分支 ops-071-g2-u4-restore-validation；验收依据为 2026-12-04 16 批真实验收（G2-U4 刷新后作品丢失，已提至 P0）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。台账串行注意：#624–#627 先合并后，本 PR 的台账部分须以新 main 为基重建。"
     }
     ]
 }
