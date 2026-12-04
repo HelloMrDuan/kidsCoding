@@ -96,7 +96,7 @@ const L01: GridLesson = {
   ],
   diagnoses: {
     bridge_closed: '木桥还立着，前面就是小河。先走到开关那一格，拉下木桥开关，再往前走。',
-    no_lever_here: '这里没有木桥开关。开关在河边的第一格，先走到那里再拉。',
+    no_lever_here: '这里没有木桥开关。开关在河边的第二格，先走到那里再拉。',
     not_at_goal: '桥放下了，但小狐狸还没走到对岸的树屋。数一数还差几格。',
     fell_in_water: '桥还没放下就往前走，掉进小河了。先拉开关，再检查桥是否放下。',
     out_of_bounds: '走过头了，树屋就在桥后的那一格。数一数桥后还要走几格。',
@@ -132,12 +132,12 @@ const L01: GridLesson = {
       id: 'pull-and-cross',
       kind: 'guided',
       title: '先拉开关，再过桥',
-      instruction: '开关就在第一格。先走到开关，拉下它；听见“咔哒”一声，木桥就放下了。然后一步一步走过桥。',
+      instruction: '开关就在第二格。先走到开关，拉下它；听见“咔哒”一声，木桥就放下了。然后一步一步走过桥。',
       predict: '先猜一猜：拉下开关以后，河面会变成什么样？',
       level: bridgeLevel(3),
       allowedBlocks: ['when_start', f, 'pull_lever'],
       hints: [
-        '走到第一格以后，先别急着过河。',
+        '走到第二格以后，先别急着过河。',
         '“拉下木桥开关”只有在开关那一格才有用。',
         '接：向前走一格 → 拉下木桥开关 → 向前走一格 → 向前走一格。',
       ],
@@ -546,7 +546,7 @@ const L04: GridLesson = {
       allowedBlocks: ['when_start', f, 'jump_forward', 'if_else'],
       starterBlocks: P(f, f),
       hints: [
-        '小狐狸在第一格就掉进了水坑。',
+        '小狐狸在第二格就掉进了水坑。',
         '“如果前面没有石头和水，就走；否则就跳过去”。',
         '接：如果前面干净就走，否则向前跳一下；跳过水坑后再向前走一格。',
       ],
@@ -618,7 +618,7 @@ const L04: GridLesson = {
       creative: {
         prompt: '把目标放到哪里？',
         goalChoices: [{ x: 3, y: 0 }, { x: 4, y: 0 }, { x: 5, y: 0 }],
-        labels: ['水坑后第 1 格', '水坑后第 2 格', '水坑后第 3 格'],
+        labels: ['第 4 格', '第 5 格', '第 6 格'],
         waters: [
           [{ x: 1, y: 0 }],
           [{ x: 1, y: 0 }, { x: 3, y: 0 }],
@@ -630,7 +630,7 @@ const L04: GridLesson = {
       hints: [
         '先数一数中间有几个水坑，再数目标后面还要走几格。',
         '每遇到一格都先判断：前面干就走，前面是水就跳。',
-        '例如两个水坑、目标在第 5 格：跳、跳、走。',
+        '例如两个水坑、目标在第 6 格：跳、跳、走。',
       ],
       solutions: [P(ifb('front_clear', [f], ['jump_forward']), f)],
       counterExamples: [{ program: P(f, f), failure: 'fell_in_water' }],
@@ -691,7 +691,7 @@ const L05: GridLesson = {
       allowedBlocks: ['when_start', f, 'pick_key', 'open_door', 'if_else'],
       starterBlocks: P(f, f, f),
       hints: [
-        '小狐狸在门前停住了，钥匙还在第一格。',
+        '小狐狸在门前停住了，钥匙还在第二格。',
         '钥匙必须先捡起来；捡到以后才能开门。',
         '接：向前走一格捡钥匙 → 向前走一格 → 打开树洞门 → 向前走两格。',
       ],
@@ -702,12 +702,12 @@ const L05: GridLesson = {
       id: 'key-then-door',
       kind: 'guided',
       title: '先拿钥匙，再开门',
-      instruction: '金钥匙在第一格，树洞门在后面。先走到钥匙格捡起它，再走到门旁边开门，最后走进树洞。',
+      instruction: '金钥匙在第二格，树洞门在后面。先走到钥匙格捡起它，再走到门旁边开门，最后走进树洞。',
       predict: '先猜一猜：捡到钥匙以后，小狐狸身上会多出什么？',
       level: keyLevel(4),
       allowedBlocks: ['when_start', f, 'pick_key', 'open_door'],
       hints: [
-        '钥匙在第一格，门在第四格。',
+        '钥匙在第二格，门在第四格。',
         '开门要站在门旁边的格子。',
         '接：向前走一格 → 捡起钥匙 → 向前走一格 → 打开树洞门 → 向前走两格。',
       ],
