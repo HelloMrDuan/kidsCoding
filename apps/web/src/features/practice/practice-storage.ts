@@ -247,7 +247,13 @@ export function collectPracticeWorks(storage: Pick<Storage, 'getItem' | 'length'
       const hasProgram = draft.blocks.length > 0 || Object.values(draft.scripts ?? {}).some((blocks) => blocks.length > 0)
       const isSavedProject = (draft.engine === 'scratch' || draft.engine === 'workspace') && !!draft.archiveKey
       if (!hasProgram && !isSavedProject) continue
-      const kindLabel = draft.kind === 'project'
+      // OPS-067：单元项目草稿在旧版本里曾以 kind 'creative' 保存（scratch /
+      // workspace 两个 runner 的 persist 未按 mode 区分），作品中心据此拼出
+      // /learn/practice/<unit>?exercise=<unit>%2Fproject 而 404。课节练习的
+      // exerciseId 从不以 /project 结尾，故以后缀识别已保存的旧草稿，与新
+      // kind 'project' 草稿走同一条单元项目路由。
+      const isUnitProject = draft.kind === 'project' || draft.exerciseId.endsWith('/project')
+      const kindLabel = draft.kind === 'project' || draft.exerciseId.endsWith('/project')
         ? '单元项目'
         : { basic: '基础', advanced: '进阶', creative: '创作' }[draft.kind]
       works.push({
@@ -257,10 +263,10 @@ export function collectPracticeWorks(storage: Pick<Storage, 'getItem' | 'length'
         title: draft.workTitle || draft.title,
         meta: isSavedProject
           ? `Scratch 课后练习 · ${kindLabel}`
-          : draft.kind === 'project' ? `单元项目 · ${draft.title}` : `课后练习 · ${kindLabel}`,
+          : isUnitProject ? `单元项目 · ${draft.title}` : `课后练习 · ${kindLabel}`,
         updatedAt: draft.savedAt,
         source: 'local',
-        href: draft.kind === 'project' ? `/learn/practice/unit/${draft.unitId}` : `/learn/practice/${draft.lessonId}?exercise=${encodeURIComponent(draft.exerciseId)}`,
+        href: isUnitProject ? `/learn/practice/unit/${draft.unitId}` : `/learn/practice/${draft.lessonId}?exercise=${encodeURIComponent(draft.exerciseId)}`,
         cover: { type: 'scene', scene: 'forest', characters: ['fox'] },
         localPassed: draft.passed,
       })
