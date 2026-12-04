@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { g0u4ConditionLessonList } from '@/content/curriculum/g0-u4-condition-lessons'
 import { runGridProgram, type GridFailure, type GridLevel } from '@/features/lessons/grid/grid-engine'
+import { stepLevel } from '@/features/lessons/grid/grid-lab'
 import type { ProgramBlock } from '@/features/lessons/blockly/program-tree'
 import { branchDepth, sanitizeProgram } from '@/features/lessons/blockly/program-tree'
 
@@ -154,5 +155,34 @@ describe('G0-U4 condition curriculum', () => {
     expect(branch.else?.[0]).toEqual({ type: 'repeat_times', times: 2, body: [{ type: 'move_forward' }] })
     expect(branch.else?.[1].condition).toBe('front_clear')
     expect(branchDepth(sanitized)).toBeLessThanOrEqual(2)
+  })
+})
+
+describe('G0-U4 creative goal choices stay inside the map (OPS-070)', () => {
+  it('every creative goal choice lands inside the level the child actually runs on', () => {
+    for (const lesson of g0u4ConditionLessonList) {
+      for (const step of lesson.steps) {
+        if (!step.creative?.goalChoices) continue
+        for (const goal of step.creative.goalChoices) {
+          const level = stepLevel(step, { creative: { [step.id]: { goal } } })
+          expect(goal.x, `${lesson.id}/${step.id} goal x=${goal.x} outside ${level.cols} cols`).toBeLessThan(level.cols)
+          expect(goal.y, `${lesson.id}/${step.id} goal y=${goal.y} outside ${level.rows} rows`).toBeLessThan(level.rows)
+        }
+      }
+    }
+  })
+
+  it('L02 my-pinecone-trail: the far hole is reachable and its label is 1-based', () => {
+    const l02 = g0u4ConditionLessonList.find((lesson) => lesson.id === 'G0-U4-L02')!
+    const trail = l02.steps.find((step) => step.id === 'my-pinecone-trail')!
+    const creative = trail.creative!
+    expect(creative.labels).toEqual(['第 7 格', '第 8 格'])
+    for (const [index, goal] of creative.goalChoices.entries()) {
+      expect(creative.labels![index]).toBe(`第 ${goal.x + 1} 格`)
+    }
+    const far = stepLevel(trail, { creative: { [trail.id]: { goal: { x: 7, y: 0 } } } })
+    const sevenSteps = [...blocks(trail.solutions[0]), { type: 'move_forward' }]
+    expect(runGridProgram(far, sevenSteps).passed).toBe(true)
+    expect(runGridProgram(far, blocks(trail.solutions[0])).failure).toBe('not_at_goal')
   })
 })
