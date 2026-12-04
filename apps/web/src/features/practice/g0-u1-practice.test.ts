@@ -114,3 +114,52 @@ function findRoute(exercise: GridPracticeExercise, goal: { x: number; y: number 
   }
   return null
 }
+
+describe('OPS-077: hint routes the child is told to follow must really pass', () => {
+  const block = (type: string): ProgramBlock => ({ type })
+  const program = (...types: string[]): ProgramBlock[] => [{ type: 'when_start' }, ...types.map(block)]
+  const exerciseById = (id: string) =>
+    G0_U1_PRACTICE_LIST.flatMap((level) => level.exercises).find((exercise) => exercise.id === id)!
+
+  it('L01/creative: the hint route to the farthest friend ends on that friend (was 1 short)', () => {
+    const exercise = exerciseById('G0-U1-L01/creative')
+    expect(exercise.hints[2]).toContain('再向右 3 格')
+    // R2, D1, R3, U1: (0,0) -> (2,0) -> (2,1) -> (5,1) -> (5,0) 小鹿家，绕开 (3,0) 的水洼。
+    const run = runGridProgram(levelFor(exercise, { x: 5, y: 0 }), program('move_right_cell', 'move_right_cell', 'move_down', 'move_right_cell', 'move_right_cell', 'move_right_cell', 'move_up'))
+    expect(run.passed, run.message).toBe(true)
+  })
+
+  it('L05/advanced + creative: the hint route opens the door from beside it, not on it', () => {
+    for (const id of ['G0-U1-L05/advanced', 'G0-U1-L05/creative']) {
+      const exercise = exerciseById(id)
+      expect(exercise.hints[2]).toContain('右 1 格，开门')
+      // R1 捡钥匙，U1，R1 到门旁再开门，R2，U1 到 (4,0)。
+      const run = runGridProgram(
+        exercise.level,
+        program('move_right_cell', 'pick_key', 'move_up', 'move_right_cell', 'open_door', 'move_right_cell', 'move_right_cell', 'move_up'),
+      )
+      expect(run.passed, `${id}: ${run.message}`).toBe(true)
+      // The old hint walked one more cell onto the locked door itself and never got to open it.
+      const old = runGridProgram(
+        exercise.level,
+        program('move_right_cell', 'pick_key', 'move_up', 'move_right_cell', 'move_right_cell', 'open_door', 'move_right_cell', 'move_up'),
+      )
+      expect(old.passed).toBe(false)
+      expect(old.failure).toBe('door_locked')
+    }
+  })
+
+  it('L06/creative: the hint route to the farthest treehouse stays off the puddle', () => {
+    const exercise = exerciseById('G0-U1-L06/creative')
+    expect(exercise.hints[2]).toContain('向右 2 格，再向上 1 格、向右 3 格、向上 1 格')
+    // D2, R2, U1, R3, U1: (0,0) -> (0,2) -> (2,2) -> (2,1) -> (5,1) -> (5,0)，不踩 (3,2) 的水洼。
+    const run = runGridProgram(levelFor(exercise, { x: 5, y: 0 }), program('move_down', 'move_down', 'move_right_cell', 'move_right_cell', 'move_up', 'move_right_cell', 'move_right_cell', 'move_right_cell', 'move_up'))
+    expect(run.passed, run.message).toBe(true)
+  })
+
+  it('L06/basic: the scenario names the real start corner (top-left, y = 0 is the top row)', () => {
+    const exercise = exerciseById('G0-U1-L06/basic')
+    expect(exercise.level.start).toEqual({ x: 0, y: 0, facing: 'right' })
+    expect(exercise.scenario).toContain('从左上角走到右下角的树洞')
+  })
+})
