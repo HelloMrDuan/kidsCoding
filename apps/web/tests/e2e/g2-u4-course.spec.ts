@@ -198,6 +198,28 @@ test.describe('G2-U4 六节课真实 Scratch 课堂', () => {
     await expect(page.getByTestId('u4-check-cat-crossed')).toHaveAttribute('data-pass', 'true')
   })
 
+  test('L02 刷新后作品不丢：保存后重开仍是已解作品，再检查不覆盖（OPS-071）', async ({ page }) => {
+    test.setTimeout(300_000)
+    await openLesson(page, 'l02')
+    await importSolved(page, l02Solution())
+    await check(page)
+    await expect(page.getByTestId('u4-conclusion')).toContainText('三种障碍')
+    await expect(page.getByTestId('u4-check-three-broadcasts')).toHaveAttribute('data-pass', 'true')
+
+    await page.reload()
+    await expect(checkButton(page)).toBeEnabled({ timeout: 90_000 })
+    await page.getByTestId('u4-levels-toggle').click()
+    await expect(page.getByTestId('u4-panel')).toBeVisible()
+    await expect(page.getByTestId('u4-notice')).toContainText('已恢复', { timeout: 30_000 })
+    // 恢复后立即再检查：若恢复的是初始作品，这一关判定会失败；
+    // 若检查把初始作品写回库里，已保存的解法就丢了。
+    await check(page)
+    await expect(page.getByTestId('u4-conclusion')).toContainText('三种障碍')
+    await expect(page.getByTestId('u4-check-three-broadcasts')).toHaveAttribute('data-pass', 'true')
+    await expect(page.getByTestId('u4-check-distinct-feedback')).toHaveAttribute('data-pass', 'true')
+    await expect(page.getByTestId('u4-check-cat-crossed')).toHaveAttribute('data-pass', 'true')
+  })
+
   test('L05 记录表门禁、复现缺陷、切关修复、保存后重开恢复', async ({ page }) => {
     test.setTimeout(300_000)
     await openLesson(page, 'l05')

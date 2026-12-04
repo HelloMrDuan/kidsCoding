@@ -16,7 +16,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { ScratchBridgeClient, createGuiKeyboardForwarder } from '@/features/lessons/dance-show/gui-bridge'
-import { parseSb3File } from '@/features/lessons/dance-show/evaluate-project'
+import { parseSb3, parseSb3File, projectHash } from '@/features/lessons/dance-show/evaluate-project'
+import { hashOfSb3, isStarterOverwrite, sameTargetNames } from '@/features/lessons/dance-show/restore-guard'
 import { StudioShell } from '@/features/lessons/studio/studio-shell'
 import type { StudioLesson } from '@/features/lessons/studio/studio-lesson'
 import { StepCoachCard } from '@/features/lessons/workspace/step-coach-card'
@@ -35,6 +36,19 @@ const BORDER = '#e7edf5'
 const TEXT = '#18243a'
 
 type SavePhase = 'unsaved' | 'saving' | 'saved' | 'failed'
+
+/**
+ * OPS-071：载入一关的恢复结果。
+ * restored：库里的存档经校验后真正载入；fellBack：存档载入失败，已退回
+ * 初始作品（旧草稿仍在库里）；failed：编辑器里的内容与存档对不上，
+ * 未载入初始作品，须刷新重试（此时不放行检查/切关）。
+ */
+type RestoreOutcome = {
+  restored: boolean
+  fellBack: boolean
+  failed: boolean
+  notice: string
+}
 
 /**
  * 官方 standalone 编辑器的默认作品可能为空（没有舞台），因此不能先等
@@ -144,6 +158,12 @@ function CoursePage({
   const formRef = useRef(form)
   formRef.current = form
   const draftRef = useRef<U4CourseDraft | undefined>(undefined)
+  // OPS-071：本关初始作品的桥接侧往返哈希（载入初始作品时记下，与检查时
+  // getProject 同一条序列化路径），供保存守卫识别“未经改动的初始作品”。
+  const starterHashRef = useRef<Record<string, string>>({})
+  // 显式“恢复初始作品”/“导入 .sb3”后，下一次保存允许写初始作品内容；
+  // 恢复失败退回的初始作品不设此旗，保存守卫仍会拦。
+  const allowStarterOverwriteRef = useRef(false)
   draftRef.current = draft
   const iframeRef = useRef<HTMLIFrameElement | null>(null)
   const clientRef = useRef<ScratchBridgeClient | null>(null)
@@ -164,7 +184,26 @@ function CoursePage({
     async (archive: ArrayBuffer, targetLevel: string, passed: boolean): Promise<boolean> => {
       setSavePhase('saving')
       setSaveError('')
+      const allowStarter = allowStarterOverwriteRef.current
+      allowStarterOverwriteRef.current = false
       const prev = draftRef.current
+      if (!allowStarter) {
+        // OPS-071 保存守卫：待写的是初始作品、而库里已有非初始存档时拒绝
+        // 写入——恢复失败退回初始作品后的一次检查/切关不能覆盖好作品。
+        const storedArchive = prev?.levels[targetLevel]?.archive
+        const starterHash = starterHashRef.current[targetLevel]
+        if (storedArchive && starterHash) {
+          const [incomingHash, storedHash] = await Promise.all([
+            hashOfSb3(archive),
+            hashOfSb3(storedArchive),
+          ])
+          if (incomingHash && storedHash && isStarterOverwrite(incomingHash, storedHash, starterHash)) {
+            setSavePhase('failed')
+            setSaveError('当前还是初始作品，未覆盖已保存的作品')
+            return false
+          }
+        }
+      }
       const merged = mergeLevel(prev, targetLevel, {
         archive,
         updatedAt: Date.now(),
@@ -209,18 +248,50 @@ function CoursePage({
   )
 
   const applyLoadedLevel = useCallback(
-    async (client: ScratchBridgeClient, target: U4LevelSpec, storedArchive?: ArrayBuffer) => {
+    async (
+      client: ScratchBridgeClient,
+      target: U4LevelSpec,
+      storedArchive?: ArrayBuffer,
+    ): Promise<RestoreOutcome> => {
       if (storedArchive) {
         try {
           await loadWithBridge(client, storedArchive)
-          const check = await client.getProject()
-          if (check.project.targets.length > 0) return
+          // OPS-071：只看 targets 长度不够——GUI 默认作品（舞台 + Sprite1）
+          // 与合并后双舞台都能通过；须等结构有效，再比对角色/舞台名集合。
+          const check = await client.waitUntilProjectValid()
+          const expected = await parseSb3(storedArchive)
+          if (!sameTargetNames(check.project, expected)) {
+            return {
+              restored: false,
+              fellBack: false,
+              failed: true,
+              notice:
+                '恢复失败：编辑器里的作品与你保存的不一致（角色/舞台对不上），没有载入初始作品。请刷新页面重试；已保存的作品还在库里。',
+            }
+          }
+          return {
+            restored: true,
+            fellBack: false,
+            failed: false,
+            notice: `已恢复你在「${target.title}」保存的作品。可以接着改，或在关卡面板里换一关。`,
+          }
         } catch {
-          // 本地草稿损坏：退回这一关的初始作品，不把错误作品送进编辑器。
+          // 本地草稿损坏或载入超时：退回这一关的初始作品，并明确告诉孩子；
+          // 记下初始作品的桥接侧哈希，供保存守卫识别。
         }
       }
       const starter = await buildSb3(target.starter)
       await loadWithBridge(client, starter)
+      const loaded = await client.waitUntilProjectValid()
+      starterHashRef.current[target.id] = projectHash(loaded.project)
+      return {
+        restored: false,
+        fellBack: Boolean(storedArchive),
+        failed: false,
+        notice: storedArchive
+          ? '本地草稿载入失败，已载入初始作品。旧草稿仍在库里，未被覆盖。'
+          : `已载入「${target.title}」的初始作品。先读右侧任务卡，再动手搭积木。`,
+      }
     },
     [],
   )
@@ -270,18 +341,19 @@ function CoursePage({
         setLevelId(targetLevel.id)
         setForm(stored?.levels[targetLevel.id]?.form ?? {})
         const archive = stored?.levels[targetLevel.id]?.archive
-        if (archive) {
+        // OPS-071：只有校验通过的恢复才记“已保存”与保存时间；恢复失败或
+        // 退回初始作品时不显示旧时间，避免孩子以为作品还在。
+        const outcome = await applyLoadedLevel(client, targetLevel, archive)
+        if (cancelled) return
+        if (outcome.restored) {
           setSavePhase('saved')
           setSavedAt(stored?.levels[targetLevel.id]?.updatedAt ?? null)
+        } else {
+          setSavePhase('unsaved')
+          setSavedAt(null)
         }
-        await applyLoadedLevel(client, targetLevel, archive)
-        if (cancelled) return
-        setNotice(
-          archive
-            ? `已恢复你在「${targetLevel.title}」保存的作品。可以接着改，或在关卡面板里换一关。`
-            : `已载入「${targetLevel.title}」的初始作品。先读右侧任务卡，再动手搭积木。`,
-        )
-        setProjectReady(true)
+        setNotice(outcome.notice)
+        if (!outcome.failed) setProjectReady(true)
       } catch (error) {
         if (!cancelled) {
           setNotice(
@@ -372,13 +444,25 @@ function CoursePage({
       setNotice('')
       await persistLastLevel(target.id)
       try {
-        await applyLoadedLevel(client, target, draftRef.current?.levels[target.id]?.archive)
-        setSavePhase(draftRef.current?.levels[target.id]?.archive ? 'saved' : 'unsaved')
+        const outcome = await applyLoadedLevel(client, target, draftRef.current?.levels[target.id]?.archive)
+        if (outcome.restored) {
+          setSavePhase('saved')
+          setSavedAt(draftRef.current?.levels[target.id]?.updatedAt ?? null)
+        } else {
+          setSavePhase('unsaved')
+          setSavedAt(null)
+        }
         setNotice(
-          draftRef.current?.levels[target.id]?.archive
-            ? `已切到「${target.title}」，载入的是你上次保存的这一关作品。`
-            : `已切到「${target.title}」：这是这一关的初始作品。`,
+          outcome.failed
+            ? outcome.notice
+            : outcome.restored
+              ? `已切到「${target.title}」，载入的是你上次保存的这一关作品。`
+              : outcome.fellBack
+                ? `已切到「${target.title}」：本地草稿载入失败，已载入初始作品。旧草稿仍在库里，未被覆盖。`
+                : `已切到「${target.title}」：这是这一关的初始作品。`,
         )
+        // OPS-071：恢复失败时不放行检查/切关，等刷新重试。
+        if (outcome.failed) setProjectReady(false)
       } catch (error) {
         setNotice(`切关时载入作品失败：${error instanceof Error ? error.message : '未知错误'}。`)
       }
@@ -394,6 +478,8 @@ function CoursePage({
     try {
       const starter = await buildSb3(spec.starter)
       await client.loadProject({ format: 'sb3', data: starter })
+      // OPS-071：孩子主动点的重置，下一次保存允许写初始作品内容。
+      allowStarterOverwriteRef.current = true
       setJudgments((prev) => {
         const next = { ...prev }
         delete next[spec.id]
@@ -413,6 +499,8 @@ function CoursePage({
       try {
         await parseSb3File(file)
         const bytes = await file.arrayBuffer()
+        // OPS-071：孩子主动导入的文件，下一次保存允许写（即使恰好是初始作品）。
+        allowStarterOverwriteRef.current = true
         await persistLevel(bytes, levelIdRef.current, false)
         await client.loadProject({ format: 'sb3', data: bytes })
         setNotice(`已导入 ${file.name}。点“检查我的作品”判定这一版。`)

@@ -34,6 +34,7 @@ import {
   BRIDGE_MAX_PAYLOAD_BYTES,
   ScratchBridgeClient,
 } from '@/features/lessons/dance-show/gui-bridge'
+import { sameTargetNames } from '@/features/lessons/dance-show/restore-guard'
 import { StudioShell } from '@/features/lessons/studio/studio-shell'
 import type {
   SaveState,
@@ -188,11 +189,16 @@ export default function G2U3L02StudioPage() {
         setLevelId(target)
         const stored = await loadLevelProject(target).catch(() => null)
         if (cancelled) return
+        // OPS-071：只看 targets 长度不够——GUI 默认作品与合并后双舞台都
+        // 能通过；须等结构有效，再比对角色/舞台名集合。对不上视为恢复
+        // 失败，不设已保存、不放行检查/切关，等刷新重试。
+        let restoreFailed = false
         if (stored) {
           await client.loadProject({ format: 'sb3', data: stored.bytes })
-          const check = await client.getProject()
+          const check = await client.waitUntilProjectValid()
           if (cancelled) return
-          if (check.project.targets.length > 0) {
+          const expected = await parseSb3(stored.bytes)
+          if (sameTargetNames(check.project, expected)) {
             setSavedInfo({
               at: stored.savedAt,
               hash: projectHash(check.project),
@@ -200,6 +206,11 @@ export default function G2U3L02StudioPage() {
             setSavePhase('saved')
             setNotice(
               `已恢复你上次在「${L02_LEVEL_TITLES[target]}」保存的作品。可以接着改，或在关卡面板里换一关。`,
+            )
+          } else {
+            restoreFailed = true
+            setNotice(
+              '恢复失败：编辑器里的作品与你保存的不一致（角色/舞台对不上），没有载入初始作品。请刷新页面重试；已保存的作品还在库里。',
             )
           }
         } else {
@@ -213,7 +224,8 @@ export default function G2U3L02StudioPage() {
           )
         }
         if (cancelled) return
-        setProjectReady(true)
+        // OPS-071：恢复失败时不放行检查/切关，等刷新重试。
+        if (!restoreFailed) setProjectReady(true)
       } catch (error) {
         if (!cancelled) {
           setNotice(
