@@ -1,0 +1,246 @@
+# Scratch GUI host CI/CD (SYS-125).
+#
+# Contract:
+# - push / pull_request touching apps/scratch-host/** (or this file) ->
+#   node:test (settle + prod serve + flatten), then build the host image.
+# - pull_request -> build only (load locally, run the smoke assertions
+#   below); never push an image from a PR.
+# - push -> build & push ghcr.io/hellomrduan/kidscoding-scratch-host:<sha>
+#   and channel-<branch slug>; compat job then pulls that exact image
+#   and re-asserts it.
+# - Per-ref concurrency group, never cancel an in-progress run.
+# - DEPLOYMENT BOUNDARY: this workflow publishes an image; it does NOT
+#   deploy. Deployment is performed on back-instabox by the hook scripts
+#   in scripts/scratch-host-deploy/ (deploy.sh), and is proven only by
+#   its deploy record JSON + the live host /version.json repoSha.
+#   A green run here means "image published", NEVER "deployed".
+# - The host image is built only when host code changes (paths filter):
+#   no rebuild/redeploy when the host is unchanged.
+# - dance-show-starter.sb3 is NEVER baked into the image (it is a
+#   derivative of duan's child's work and lives only on the machine);
+#   the compat/smoke jobs assert the image serves 404 for it and
+#   reports starterPresent: false.
+name: scratch-host
+
+"on":
+  push:
+    paths:
+      - 'apps/scratch-host/**'
+      - '.github/workflows/scratch-host.yml'
+      - 'apps/scratch-host/Dockerfile'
+  pull_request:
+    paths:
+      - 'apps/scratch-host/**'
+      - '.github/workflows/scratch-host.yml'
+      - 'apps/scratch-host/Dockerfile'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scratch-host-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  HOST_IMAGE: ghcr.io/hellomrduan/kidscoding-scratch-host
+  HOST_PARENT_ORIGIN: https://3000-agqv2gsjiybrpuen46a2rpxohe.instabox.tech
+
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/scratch-host
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run host tests (node:test)
+        run: node --test host.settle.test.mjs serve-prod.test.mjs flatten.test.mjs
+
+  build:
+    name: build
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Slugify branch name for docker tag
+        id: slug
+        run: |
+          slug="$(printf '%s' '${{ github.ref_name }}' | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9._-]+/-/g; s/^[.-]+//; s/[.-]+$//')"
+          echo "ref_slug=${slug}" >> "${GITHUB_OUTPUT}"
+          echo "Branch '${{ github.ref_name }}' -> tag slug '${slug}'"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        if: github.event_name == 'push'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build image (push on branch push, load locally on PR)
+        uses: docker/build-push-action@v6
+        with:
+          context: apps/scratch-host
+          file: apps/scratch-host/Dockerfile
+          push: ${{ github.event_name == 'push' }}
+          load: ${{ github.event_name != 'push' }}
+          tags: |
+            ${{ env.HOST_IMAGE }}:${{ github.sha }}
+            ${{ env.HOST_IMAGE }}:channel-${{ steps.slug.outputs.ref_slug }}
+          build-args: |
+            GIT_SHA=${{ github.sha }}
+
+      # PR smoke: same assertions as the compat job, against the locally
+      # loaded image (kept in sync with compat below by hand — if one
+      # changes, change the other).
+      - name: Smoke-test locally loaded image (PR only)
+        if: github.event_name != 'push'
+        run: |
+          set -euo pipefail
+          IMAGE="${{ env.HOST_IMAGE }}:${{ github.sha }}"
+          docker run -d --rm --name scratch-host-smoke -p 8611:8602 \
+            -e SCRATCH_PARENT_ORIGIN="${{ env.HOST_PARENT_ORIGIN }}" "$IMAGE"
+          trap 'docker stop scratch-host-smoke >/dev/null 2>&1 || true' EXIT
+          code=""
+          for _ in $(seq 1 30); do
+            code="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8611/health || true)"
+            [ "$code" = "200" ] && break
+            sleep 2
+          done
+          [ "$code" = "200" ] || { echo "::error::/health 未 200"; docker logs scratch-host-smoke; exit 1; }
+          [ "$(curl -s http://127.0.0.1:8611/version.json | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>console.log(JSON.parse(d).repoSha))")" = "${{ github.sha }}" ] \
+            || { echo "::error::/version.json repoSha != ${{ github.sha }}"; exit 1; }
+          [ "$(curl -s http://127.0.0.1:8611/version.json | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>console.log(JSON.parse(d).starterPresent))")" = "false" ] \
+            || { echo "::error::CI 镜像内 starterPresent 应为 false（starter 绝不进镜像）"; exit 1; }
+          [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8611/dance-show-starter.sb3)" = "404" ] \
+            || { echo "::error::CI 镜像内 /dance-show-starter.sb3 应 404"; exit 1; }
+          HOSTJS="$(curl -s http://127.0.0.1:8611/host.js)"
+          echo "$HOSTJS" | grep -q 'setProjectId(GUI.defaultProjectId)' || { echo "::error::host.js 缺 setProjectId(GUI.defaultProjectId)"; exit 1; }
+          echo "$HOSTJS" | grep -q 'waitForProjectSettled' || { echo "::error::host.js 缺 waitForProjectSettled"; exit 1; }
+          echo "$HOSTJS" | grep -q "type === 'key'" || { echo "::error::host.js 缺 type === 'key'"; exit 1; }
+          BRIDGE="$(curl -s http://127.0.0.1:8611/bridge-host.html)"
+          echo "$BRIDGE" | grep -q './scratch-gui-standalone.js' || { echo "::error::bridge-host.html 未引用 ./scratch-gui-standalone.js"; exit 1; }
+          echo "$BRIDGE" | grep -q './dist/' && { echo "::error::bridge-host.html 仍有 ./dist/ 残留"; exit 1; } || true
+          curl -s http://127.0.0.1:8611/config.js | grep -q "${{ env.HOST_PARENT_ORIGIN }}" \
+            || { echo "::error::/config.js 父 origin 不对"; exit 1; }
+          STATIC_FILE="$(docker exec scratch-host-smoke sh -c 'find site/static -type f | head -1' | sed 's|^site/||')"
+          CHUNK_FILE="$(docker exec scratch-host-smoke sh -c 'find site/chunks -type f | head -1' | sed 's|^site/||')"
+          [ -n "$STATIC_FILE" ] && [ -n "$CHUNK_FILE" ] || { echo "::error::镜像内无 /static 或 /chunks 真实文件"; exit 1; }
+          for f in "$STATIC_FILE" "$CHUNK_FILE"; do
+            [ "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8611/$f")" = "200" ] \
+              || { echo "::error::/$f 未 200"; exit 1; }
+            curl -s -D - -o /dev/null "http://127.0.0.1:8611/$f" | grep -qi '^access-control-allow-origin: \*$' \
+              || { echo "::error::/$f 缺 CORS *"; exit 1; }
+          done
+          echo "PR smoke passed for $IMAGE"
+
+      # Honest status: this is where the workflow's responsibility
+      # ends. Deployment (on back-instabox only) is performed by
+      # scripts/scratch-host-deploy/deploy.sh and verified against its
+      # deploy record + live /version.json, not by this run.
+      - name: Publish summary (NOT a deployment)
+        run: |
+          echo "IMAGE PUBLISHED — deployment has NOT happened yet."
+          echo "branch: ${{ github.ref_name }}"
+          echo "sha: ${{ github.sha }}"
+          echo "images:"
+          echo "  ${{ env.HOST_IMAGE }}:${{ github.sha }}"
+          echo "  ${{ env.HOST_IMAGE }}:channel-${{ steps.slug.outputs.ref_slug }}"
+          echo "Deploy only via scripts/scratch-host-deploy/deploy.sh on"
+          echo "back-instabox. Verify deployment ONLY via its deploy record"
+          echo "and the live host /version.json repoSha."
+
+  compat:
+    name: compat (pushed image)
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pull pushed image and assert contract
+        run: |
+          set -euo pipefail
+          IMAGE="${{ env.HOST_IMAGE }}:${{ github.sha }}"
+          docker pull "$IMAGE"
+          docker run -d --rm --name scratch-host-compat -p 8611:8602 \
+            -e SCRATCH_PARENT_ORIGIN="${{ env.HOST_PARENT_ORIGIN }}" "$IMAGE"
+          trap 'docker stop scratch-host-compat >/dev/null 2>&1 || true' EXIT
+          code=""
+          for _ in $(seq 1 30); do
+            code="$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8611/health || true)"
+            [ "$code" = "200" ] && break
+            sleep 2
+          done
+          [ "$code" = "200" ] || { echo "::error::/health 未 200"; docker logs scratch-host-compat; exit 1; }
+          [ "$(curl -s http://127.0.0.1:8611/version.json | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>console.log(JSON.parse(d).repoSha))")" = "${{ github.sha }}" ] \
+            || { echo "::error::/version.json repoSha != ${{ github.sha }}"; exit 1; }
+          [ "$(curl -s http://127.0.0.1:8611/version.json | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>console.log(JSON.parse(d).starterPresent))")" = "false" ] \
+            || { echo "::error::CI 镜像内 starterPresent 应为 false（starter 绝不进镜像）"; exit 1; }
+          [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8611/dance-show-starter.sb3)" = "404" ] \
+            || { echo "::error::CI 镜像内 /dance-show-starter.sb3 应 404"; exit 1; }
+          HOSTJS="$(curl -s http://127.0.0.1:8611/host.js)"
+          echo "$HOSTJS" | grep -q 'setProjectId(GUI.defaultProjectId)' || { echo "::error::host.js 缺 setProjectId(GUI.defaultProjectId)"; exit 1; }
+          echo "$HOSTJS" | grep -q 'waitForProjectSettled' || { echo "::error::host.js 缺 waitForProjectSettled"; exit 1; }
+          echo "$HOSTJS" | grep -q "type === 'key'" || { echo "::error::host.js 缺 type === 'key'"; exit 1; }
+          BRIDGE="$(curl -s http://127.0.0.1:8611/bridge-host.html)"
+          echo "$BRIDGE" | grep -q './scratch-gui-standalone.js' || { echo "::error::bridge-host.html 未引用 ./scratch-gui-standalone.js"; exit 1; }
+          echo "$BRIDGE" | grep -q './dist/' && { echo "::error::bridge-host.html 仍有 ./dist/ 残留"; exit 1; } || true
+          curl -s http://127.0.0.1:8611/config.js | grep -q "${{ env.HOST_PARENT_ORIGIN }}" \
+            || { echo "::error::/config.js 父 origin 不对"; exit 1; }
+          STATIC_FILE="$(docker exec scratch-host-compat sh -c 'find site/static -type f | head -1' | sed 's|^site/||')"
+          CHUNK_FILE="$(docker exec scratch-host-compat sh -c 'find site/chunks -type f | head -1' | sed 's|^site/||')"
+          [ -n "$STATIC_FILE" ] && [ -n "$CHUNK_FILE" ] || { echo "::error::镜像内无 /static 或 /chunks 真实文件"; exit 1; }
+          for f in "$STATIC_FILE" "$CHUNK_FILE"; do
+            [ "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8611/$f")" = "200" ] \
+              || { echo "::error::/$f 未 200"; exit 1; }
+            curl -s -D - -o /dev/null "http://127.0.0.1:8611/$f" | grep -qi '^access-control-allow-origin: \*$' \
+              || { echo "::error::/$f 缺 CORS *"; exit 1; }
+          done
+          echo "compat passed for $IMAGE"
+
+  # Drift observation only: manual trigger, never a merge gate, never
+  # scheduled. Compares live host /version.json against live web
+  # /api/health and reports whether the host contract lags the web.
+  drift-check:
+    name: drift-check
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check live host/web drift
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/check-host-compat.mjs
