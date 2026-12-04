@@ -10,7 +10,10 @@
  * 3. 检查全流程：桥接直读 → 保存 → 真实运行轨迹（此处替身）→
  *    judge.ts 三层判定在面板呈现；第一关含预测对照。
  * 4. 保存真实性：保存失败时顶栏显示“未能保存”，判定结果仍在。
- * 5. 切关：先保存当前关，再载入目标关的初始作品。
+ * 5. 切关：先保存当前关，再载入目标关的初始作品；目标关有存档
+ *    时先校验再切换，名集合对得上才切关并回到“已保存”。
+ * 6. 切关恢复失败：目标关存档与编辑器名集合对不上时留在当前
+ *    关、不置已保存、检查与切关保持禁用（P0-6 切关强校验）。
  *
  * 真实 VM 运行本身由 studio-core.test.ts 与 judge.vm.test.ts 在
  * 真实 scratch-vm 上验证，这里替身 runProjectTrace 只为驱动页面
@@ -291,5 +294,80 @@ describe('G2U3L04StudioPage (OPS-073)', () => {
     // 载入目标关作品在切关状态更新之后异步完成，等它真正发生再断言。
     await waitFor(() => expect(mockLoadProject).toHaveBeenCalledTimes(2))
     expect(mockSaveLastLevel).toHaveBeenCalledWith('solve')
+  })
+
+  it('切关恢复失败：目标关存档与编辑器名集合对不上时留在当前关、不置已保存、检查保持禁用', async () => {
+    const bytes = new ArrayBuffer(2048)
+    mockLoadLevelProject.mockImplementation(async (level: string) =>
+      level === 'solve'
+        ? { bytes, savedAt: new Date('2026-11-17T09:00:00').getTime() }
+        : null,
+    )
+    render(<G2U3L04StudioPage />)
+    await waitFor(() =>
+      expect(screen.getByTestId('l04-check-button')).not.toBeDisabled(),
+    )
+    // 切关校验时编辑器里是另一份作品（红球被改名）。
+    mockWaitUntilProjectValid.mockResolvedValueOnce(
+      bridgeProject(mismatchedProject()),
+    )
+    fireEvent.click(screen.getByTestId('l04-levels-toggle'))
+    fireEvent.click(screen.getByTestId('l04-level-switch-solve'))
+    await waitFor(() =>
+      expect(screen.getByTestId('l04-notice')).toHaveTextContent('恢复失败'),
+    )
+    // 先校验后切关：面板仍显示当前关，目标关未切入。
+    expect(
+      screen.getByTestId('l04-level-current-explore'),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByTestId('l04-level-current-solve'),
+    ).not.toBeInTheDocument()
+    expect(screen.getByTestId('l04-notice')).toHaveTextContent(
+      '没有载入初始作品',
+    )
+    expect(screen.getByTestId('l04-check-button')).toBeDisabled()
+    expect(screen.getByTestId('studio-save-chip')).not.toHaveTextContent(
+      '已保存到本机',
+    )
+    // 当前关已存好才走到校验；失败后不记目标关为上次关卡。
+    expect(mockSaveLevelProject).toHaveBeenCalledWith(
+      'explore',
+      expect.any(ArrayBuffer),
+    )
+    expect(mockSaveLastLevel).not.toHaveBeenCalledWith('solve')
+    // 只载入过两次（初始作品 + 目标关存档），没有退回初始作品。
+    expect(mockLoadProject).toHaveBeenCalledTimes(2)
+    expect(mockLoadProject.mock.calls[1][0].data).toBe(bytes)
+  })
+
+  it('切关恢复成功：目标关存档名集合对得上时切关并回到已保存', async () => {
+    const bytes = new ArrayBuffer(2048)
+    mockLoadLevelProject.mockImplementation(async (level: string) =>
+      level === 'solve'
+        ? { bytes, savedAt: new Date('2026-11-17T09:00:00').getTime() }
+        : null,
+    )
+    render(<G2U3L04StudioPage />)
+    await waitFor(() =>
+      expect(screen.getByTestId('l04-check-button')).not.toBeDisabled(),
+    )
+    fireEvent.click(screen.getByTestId('l04-levels-toggle'))
+    fireEvent.click(screen.getByTestId('l04-level-switch-solve'))
+    await waitFor(() =>
+      expect(
+        screen.getByTestId('l04-level-current-solve'),
+      ).toBeInTheDocument(),
+    )
+    // 校验通过才切关：目标关存档被载入，保存状态回到已保存。
+    await waitFor(() => expect(mockLoadProject).toHaveBeenCalledTimes(2))
+    expect(mockLoadProject.mock.calls[1][0].data).toBe(bytes)
+    expect(mockSaveLastLevel).toHaveBeenCalledWith('solve')
+    expect(screen.getByTestId('studio-save-chip')).toHaveTextContent(
+      '已保存到本机',
+    )
+    expect(screen.getByTestId('studio-save-message')).toHaveTextContent(
+      '最后保存',
+    )
   })
 })
