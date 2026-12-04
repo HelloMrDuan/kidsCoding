@@ -28,7 +28,15 @@ const SCENES = options([
 const SIDES = options([['从左边', 'left'], ['从右边', 'right']])
 
 const DEGREES = options([['东（右）', '0'], ['北（上）', '90'], ['西（左）', '180'], ['南（下）', '270']])
-const TURNS = options([['向右 90°', '90'], ['向左 90°', '-90']])
+/**
+ * OPS-078: rotation is counter-clockwise positive (0 = 东，90 = 北 — the
+ * runtime adds the value and move_forward uses cos/sin with y up), so +90
+ * turns toward the north, i.e. to the LEFT. The old labels said the opposite
+ * (“向右 90°” → 90) and a child turning “right” watched the actor turn
+ * north. Values are untouched; only the labels move, so stored programs,
+ * solutions and judging keep their exact meaning.
+ */
+const TURNS = options([['向左 90°', '90'], ['向右 90°', '-90']])
 const SPEEDS = options([['慢（1 格）', '1'], ['中（2 格）', '2'], ['快（4 格）', '4']])
 const STEPS = options([['20 步', '20'], ['40 步', '40'], ['60 步', '60'], ['80 步', '80']])
 const WAITS = options([['0.5 秒', '500'], ['1 秒', '1000'], ['2 秒', '2000']])
@@ -68,7 +76,12 @@ const first = (spec: StoryFieldSpec) => spec.options[0].value
 export const STORY_FIELD_SPECS: Record<string, StoryFieldSpec[]> = {
   story_switch_scene: [{ name: 'SCENE', label: '背景', options: SCENES }],
   story_enter: [{ name: 'SIDE', label: '从哪边', options: SIDES }],
-  story_exit: [{ name: 'SIDE', label: '去哪边', options: SIDES }],
+  /**
+   * OPS-078: same wording as the canvas block (“向 %2 走下舞台”, options
+   * 左边/右边). The tuner used to say “去哪边 从右边” for the same field.
+   * Values are untouched; only the label/option text moves.
+   */
+  story_exit: [{ name: 'SIDE', label: '向哪边', options: options([['左边', 'left'], ['右边', 'right']]) }],
   story_set_x: [{ name: 'X', label: 'x 坐标', options: X_VALUES }],
   story_change_x: [{ name: 'DX', label: 'x 变化', options: DELTAS }],
   story_set_y: [{ name: 'Y', label: 'y 坐标', options: Y_VALUES }],

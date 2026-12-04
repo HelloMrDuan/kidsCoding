@@ -148,7 +148,13 @@ export function TurnTakingEditorSlot({ initial, onChange, editable, shell, onJud
   const handleSnapshot = useCallback(
     (next: ProgramBlock[]) => {
       const current = draftRef.current
-      const key = lesson.steps[Math.min(current.stepIndex, lesson.steps.length - 1)].id
+      const stepNow = lesson.steps[Math.min(current.stepIndex, lesson.steps.length - 1)]
+      const key = stepNow.id
+      // OPS-078: entering a step must not flip the save state to “未保存”.
+      // When the step has no saved program yet and the snapshot is exactly
+      // its starter, the workspace only rebuilt the starter — the child
+      // changed nothing, so there is nothing to persist.
+      if (current.programs[key] === undefined && JSON.stringify(next) === JSON.stringify(stepNow.starterBlocks ?? [])) return
       if (JSON.stringify(current.programs[key] ?? null) === JSON.stringify(next)) return
       persist({ ...current, programs: { ...current.programs, [key]: next } })
     },
@@ -232,6 +238,9 @@ export function TurnTakingEditorSlot({ initial, onChange, editable, shell, onJud
     const current = draftRef.current
     setGuess(null)
     setNotice(null)
+    // OPS-078: clear the previous step's leftover bubbles and run state
+    // before the new step renders.
+    shell?.resetStage?.()
     persist({ ...current, stepIndex: index, finished: false })
   }
 
@@ -246,7 +255,20 @@ export function TurnTakingEditorSlot({ initial, onChange, editable, shell, onJud
 
   function handleComplete() {
     const current = draftRef.current
+    // OPS-078: a step that asks the child to predict must not complete
+    // un-guessed — the old code advanced from step 1 on an empty program
+    // with no prediction picked at all.
+    if (step.predictChoices && guess === null) {
+      setNotice('先选一个预测，再完成这一关。')
+      return
+    }
     if (step.kind === 'guided' || step.kind === 'design' || step.kind === 'review') {
+      // OPS-078: the review step must not auto-advance either — the child
+      // has to pick the explanation that is actually right first.
+      if (step.kind === 'review' && (current.reflection === undefined || !lesson.reflection.options[current.reflection]?.correct)) {
+        setNotice('请选择能解释这次轮流说话为什么成功的答案。')
+        return
+      }
       if (current.stepIndex < lesson.steps.length - 1) goToStep(current.stepIndex + 1)
       else {
         persist({ ...current, finished: true })
@@ -316,6 +338,18 @@ export function TurnTakingEditorSlot({ initial, onChange, editable, shell, onJud
   }
 
   const guessPicked = guess === null ? null : step.predictChoices?.[guess]
+  /**
+   * OPS-078: did the child's prediction match the last run? `when` is
+   * 'pass' or the exact failure code the judge returns, so the guess is
+   * right exactly when the run matches it. Null until the child has both
+   * picked a prediction and run the program.
+   */
+  const predictCorrect =
+    guessPicked && lastRun
+      ? guessPicked.when === 'pass'
+        ? lastRun.passed
+        : lastRun.failure === guessPicked.when
+      : null
 
   // 画布 Gate 1（平板 ≥300px、手机 ≥220px，有效可视高度 = 视口 ∩ 画布）：
   // 画布上方只留一行紧凑步骤行（进度 + 标题 + 完成按钮）；指导、预测、
@@ -372,6 +406,18 @@ export function TurnTakingEditorSlot({ initial, onChange, editable, shell, onJud
             </div>
           ) : null}
           {guessPicked ? <p>你猜“{guessPicked.text}”。运行后对照一下，猜错也没关系。</p> : null}
+          {/* OPS-078: the old text promised a comparison after running but
+              nothing ever compared the guess with the run outcome. `when`
+              is 'pass' or the exact failure code the judge returns, so the
+              guess is right exactly when the run matches it. */}
+          {guessPicked && lastRun && predictCorrect !== null ? (
+            <p
+              data-testid="g1-u1-l02-predict-result"
+              data-correct={String(predictCorrect)}
+            >
+              {predictCorrect ? '✅ 猜对了！运行结果和你猜的一样。' : '❌ 猜错了，再看看运行结果，想一想为什么。'}
+            </p>
+          ) : null}
         </div>
 
         {step.creative ? (
@@ -485,6 +531,9 @@ export function TurnTakingEditorSlot({ initial, onChange, editable, shell, onJud
           </div>
           {draft.reflection !== undefined ? (
             <p data-testid="g1-u1-l02-reflection-result" data-correct={lesson.reflection.options[draft.reflection].correct ? 'true' : 'false'}>
+              {/* OPS-078: the answer used to render with no right/wrong signal
+                  at all — only the data-correct attribute said so. */}
+              {lesson.reflection.options[draft.reflection].correct ? '✅ 答对了！' : '❌ 还不对，再想想：'}
               {lesson.reflection.why}
             </p>
           ) : null}

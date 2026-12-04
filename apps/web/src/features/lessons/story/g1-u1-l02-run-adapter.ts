@@ -103,6 +103,23 @@ export class TurnTakingRunAdapter implements SlotRunAdapter {
     }
   }
 
+  /**
+   * OPS-078: reset the stage to its initial state — stop the live run and
+   * drop the last bubble/speaker/judgment, so a step switch never carries
+   * the previous step's leftover bubble into the new step. Mirrors the
+   * generic StoryLessonRunAdapter.reset().
+   */
+  reset(): void {
+    this.stop()
+    this.lastSpeaker = ''
+    this.lastBubble = ''
+    this.lastStageState = { foxX: 0, rabbitX: 0, speaker: '', bubble: '', frameIndex: 0 }
+    this.state = { x: 0, score: 0, running: false, frames: 0 }
+    this.lastJudgment = null
+    this.frames = []
+    this.result = null
+  }
+
   getState(): EngineState {
     return { ...this.state }
   }

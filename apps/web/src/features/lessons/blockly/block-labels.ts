@@ -57,17 +57,11 @@ export const kidsBlockLabels: Record<string, string> = {
   pull_lever: '拉下木桥开关',
   pick_pinecone: '捡起松果',
   press_signal: '按一下信号灯',
-}
-
-/** OPS-060: child-facing condition names on the if block. */
-export const ifConditionLabels: Record<string, string> = {
-  front_clear: '前面没有石头和水',
-  bridge_open: '木桥已经放下',
-  signal_green: '信号灯是绿色的',
-  pinecone_here: '脚下有松果',
-  pinecones_done: '松果已经捡够',
-  has_key: '手里有钥匙',
-  // RELEASE-105 G1 story classroom (new block ids; old courses unchanged)
+  // RELEASE-105 G1 story classroom (new block ids; old courses unchanged).
+  // OPS-078: these used to live in ifConditionLabels, so register-kids-blocks
+  // read kidsBlockLabels.story_* as `undefined` and the canvas showed
+  // “undefined” while the palette/tuner fell back to the raw English id.
+  // One source only: every child-facing label lives here.
   story_switch_scene: '切换故事背景',
   story_enter: '走上舞台',
   story_exit: '走下舞台',
@@ -92,6 +86,16 @@ export const ifConditionLabels: Record<string, string> = {
   story_apply_scene_mode: '按场景变量换背景',
   story_open_chest: '打开宝箱',
   story_parallel: '同时开始',
+}
+
+/** OPS-060: child-facing condition names on the if block. */
+export const ifConditionLabels: Record<string, string> = {
+  front_clear: '前面没有石头和水',
+  bridge_open: '木桥已经放下',
+  signal_green: '信号灯是绿色的',
+  pinecone_here: '脚下有松果',
+  pinecones_done: '松果已经捡够',
+  has_key: '手里有钥匙',
 }
 
 /** Labels that change when the character flies instead of walks. */

@@ -638,7 +638,11 @@ const L06: StoryLesson = {
       title: '错误实验：首映没有结尾',
       instruction: '原样运行：故事停在树屋，河边结尾还没有出现。',
       taskCard: '运行程序，找出缺少的第三幕和结束播报。',
-      goalText: '三幕完整，两位演员都开口，最后停在河边。',
+      // OPS-078: the old text stopped at “最后停在河边”, but the checks
+      // (fourPartStory) also require the ending announcement after the
+      // treehouse scene — the lesson objective, task card and hints all
+      // say so. The goal text was the wrong side, not the check.
+      goalText: '三幕完整，两位演员都开口，最后停在河边并播报结束。',
       hints: ['第三幕在河边。', '第二幕之后要切到河边。', '最后补“首映完成”播报。'],
       allowedBlocks: PREMIERE_BLOCKS,
       sayChoices: [

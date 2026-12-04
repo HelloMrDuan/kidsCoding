@@ -9,6 +9,7 @@ import type { StoryLesson, StoryStep } from './story-model'
 import {
   announcement,
   atLeast,
+  captionLinesInOrder,
   check,
   dialogueOrder,
   enterBeforeSayBeforeExit,
@@ -17,6 +18,7 @@ import {
   sceneAtStart,
   scenesInOrder,
   subtitleBeforeFirstSay,
+  subtitleLine,
   subtitleThenNarration,
 } from './story-goals'
 
@@ -297,7 +299,14 @@ const L05: StoryLesson = {
       ],
       starterBlocks: [],
       goal: {
-        checks: [subtitleThenNarration(), atLeast('say', 1)],
+        // OPS-078: the old checks only counted event types in order — any
+        // subtitle, any narration, any line of dialogue passed. The lesson
+        // teaches these exact three lines, so the check names them.
+        checks: [captionLinesInOrder([
+          { type: 'subtitle', line: 'title-forest' },
+          { type: 'narrate', line: 'narr-morning' },
+          { type: 'say', line: 'fox-welcome' },
+        ])],
       },
     },
     {
@@ -317,7 +326,9 @@ const L05: StoryLesson = {
       ],
       starterBlocks: [],
       goal: {
-        checks: [subtitleThenNarration()],
+        // OPS-078: the old check only required subtitle-then-narration —
+        // the accessibility caption itself was never checked.
+        checks: [subtitleThenNarration(), subtitleLine('sub-access', '狐狸从左边走上舞台，向观众挥手。')],
         extension: atLeast('subtitle', 2, '说明字幕'),
       },
     },
