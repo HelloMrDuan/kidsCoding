@@ -1566,7 +1566,9 @@ jobs:
           print(f'G2-U4 browser: total={tests} passed={passed} skipped={skipped} failed={failures} errors={errors}')
           assert failures == 0 and errors == 0, 'failures present'
           assert skipped == 0, f'unexpected skipped count: {skipped}'
-          assert passed == 23, f'unexpected passed count: {passed}'
+          # 24 = 桌面课程 6（含 OPS-071 新增 L02 刷新回归 1）+ 三视口 6×3。
+          # 数量变化必须有意识地改这里，防止 spec 被悄悄跳过或缩水。
+          assert passed == 24, f'unexpected passed count: {passed}'
           PY
       - uses: actions/upload-artifact@v4
         if: always()
