@@ -158,3 +158,96 @@ describe('G1 story unit projects', () => {
     }
   })
 })
+
+/**
+ * OPS-069（P0-3）：解法与判定所用的台词 id 必须在界面下拉里可选。
+ * 此前单测只断言“手写解法能过判定”，从不检查解法用的值在界面上可选，
+ * G1-U1 单元项目才出现“选项存在但孩子无法识别”的缺口。
+ */
+describe('story practice line coverage', () => {
+  const LINE_BLOCK_TYPES = new Set(['say_line', 'story_subtitle', 'story_narrate', 'story_announce'])
+  const allExercises = [...exercises, ...Object.values(G1_STORY_PROJECTS).map((project) => project.storyExercise!)]
+
+  function sayChoicesOf(exercise: StoryPracticeExercise) {
+    return exercise.sayChoices ?? sourceStepFor(exercise)?.step.sayChoices ?? []
+  }
+
+  function collectLineIds(blocks: ProgramBlock[], into = new Set<string>()): Set<string> {
+    for (const block of blocks) {
+      if (LINE_BLOCK_TYPES.has(block.type) && typeof block.line === 'string') into.add(block.line)
+      for (const nested of [block.body, block.elseBody, block.bodyB, block.then, block.else]) {
+        if (nested) collectLineIds(nested, into)
+      }
+    }
+    return into
+  }
+
+  /** Line ids a check requires, read off the check's own id/label. */
+  function requiredLineIds(check: { id: string; label: string }): string[] {
+    if (check.id === 'announcement' || check.id === 'announce_before_move' || check.id === 'announce_after_move') {
+      const quoted = /"([^"]+)"/.exec(check.label)
+      return quoted ? [quoted[1]] : []
+    }
+    const said = /^said_(fox|rabbit)_(.+)$/.exec(check.id)
+    if (said) return [said[2]]
+    if (check.id.startsWith('lines_')) {
+      return check.label.replace('台词顺序：', '').split(' → ').filter(Boolean)
+    }
+    return []
+  }
+
+  it('every line id a check or a solution uses is offered in that exercise’s dropdown', () => {
+    for (const exercise of allExercises) {
+      const choices = sayChoicesOf(exercise)
+      const ids = new Set(choices.map((choice) => choice.id))
+      const texts = new Set(choices.map((choice) => choice.text))
+      for (const expected of exercise.dialogueExpected ?? []) {
+        expect(texts.has(expected.text), `${exercise.id} dialogue line “${expected.text}” not in sayChoices`).toBe(true)
+      }
+      const checks = [...(exercise.practiceGoal?.checks ?? [])]
+      if (exercise.practiceGoal?.extension) checks.push(exercise.practiceGoal.extension)
+      for (const check of checks) {
+        for (const lineId of requiredLineIds(check)) {
+          expect(ids.has(lineId), `${exercise.id} check ${check.id} requires line “${lineId}” not in sayChoices`).toBe(true)
+        }
+      }
+      const programs = [
+        ...(exercise.solutions ?? []),
+        ...(exercise.counterExamples ?? []).map((counter) => counter.program),
+        exercise.starterBlocks,
+      ]
+      for (const program of programs) {
+        for (const lineId of collectLineIds(program)) {
+          expect(ids.has(lineId), `${exercise.id} program uses line “${lineId}” not in sayChoices`).toBe(true)
+        }
+      }
+    }
+  })
+
+  it('the G1-U1 project names the ending line in its goals, suggestions and hints', () => {
+    const project = G1_STORY_PROJECTS['G1-U1']
+    const exercise = project.storyExercise!
+    const ending = '他们一起迎来了森林的夜晚。'
+    expect(project.goals[2]).toContain(ending)
+    expect(project.suggestions[2]).toContain(ending)
+    expect(project.objectiveAcceptance[2]).toContain(ending)
+    expect(exercise.hints[2]).toContain(ending)
+  })
+
+  it('collapsing every line to one id does not change the U1 project verdict (locks current judge behaviour)', () => {
+    const exercise = G1_STORY_PROJECTS['G1-U1'].storyExercise!
+    const solution = exercise.solutions![0]
+    expect(evaluateG1StoryPractice(exercise, solution, clicksFor(exercise, solution)).passed).toBe(true)
+    const collapsed = JSON.parse(JSON.stringify(solution)) as ProgramBlock[]
+    const collapse = (blocks: ProgramBlock[]): void => {
+      for (const block of blocks) {
+        if (LINE_BLOCK_TYPES.has(block.type)) block.line = 'end-happy'
+        for (const nested of [block.body, block.elseBody, block.bodyB, block.then, block.else]) {
+          if (nested) collapse(nested)
+        }
+      }
+    }
+    collapse(collapsed)
+    expect(evaluateG1StoryPractice(exercise, collapsed, clicksFor(exercise, collapsed)).passed).toBe(true)
+  })
+})
