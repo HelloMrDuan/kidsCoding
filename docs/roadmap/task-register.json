@@ -4677,6 +4677,34 @@
         "verification": "2026-12-04：本地 npx vitest run src/features/practice/practice-storage.test.ts 7 passed（3 旧 + 4 新）；npx vitest run src/features/practice 14 文件 89 passed；npx tsc --noEmit 改动文件 0 错误；npx eslint 改动 4 文件 0 错误。"
       },
       "notes": "2026-12-04 从 main 39453147 新建分支 ops-067-portfolio-unit-project-route；验收依据为 2026-12-04 16 批真实验收（B-G2-U1/U2/U3 三批均报同一断链）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。"
-    }
+    },
+{
+    "id": "SYS-125",
+    "title": "Scratch GUI 宿主 CI/CD 自动化：容器化构建、版本管理、测试及部署流程",
+    "priority": "P0",
+    "category": "SYS",
+    "status": "in_review",
+    "dependencies": [],
+    "scope": "把 apps/scratch-host 纳入自动构建、版本管理、测试及部署流程，优先容器化（独立 Docker 镜像），不再依赖人工复制静态文件部署宿主。serve.mjs 加 opt-in 生产模式（SCRATCH_HOST_MODE=prod：CORS *、扁平布局、/ 返回 bridge-host.html、/health 与 /version.json、绑定与端口可配；开发默认行为不变）；flatten.mjs 铺平 site/ 并写 version.json；Dockerfile 多阶段构建（node:20，非 root，HEALTHCHECK 调 /health）；contract.json 版本兼容契约 v1；serve-prod.test.mjs 与 flatten.test.mjs（node:test）；scratch-host.yml（test/build/compat/drift-check，宿主代码未变不触发；只发布镜像、永不宣称已部署；CI 镜像内绝无 dance-show-starter.sb3）；scripts/scratch-host-deploy/（backup/deploy/rollback/status + README，只写仓库、不执行）；check-host-compat.mjs 漂移检查；Web 侧 /api/health 返回 GIT_SHA（Dockerfile.web 与 deploy.yml 传 GIT_SHA）。host.js 桥接协议本身不动；dance-show-starter.sb3 绝不进仓库/镜像，部署时只读 bind-mount。机器侧激活（Docker、deploy-agent、GHCR 凭证、starter 目录、8602 映射、备份目录）待部署方按 apps/scratch-host/README.md 核实，不在本任务执行。",
+    "acceptance": [
+          "serve.mjs 生产模式：CORS *、/health、/version.json（含实时 starterPresent）、/config.js 父 origin、/bridge-host.html 200、顶层 /static 与 /chunks 200、/dist/* 兼容、目录穿越 404、非 GET/HEAD 405；开发默认行为回归无变化",
+          "flatten.mjs：dist/* 全部移到 site 根、host.html 引用改写恰好一处、bridge-host.html 为复制品、version.json 内容正确（repoSha/scratchGui/contractVersion/builtAt/image）",
+          "Dockerfile：多阶段构建成功，run 段非 root、HEALTHCHECK 调 /health、EXPOSE 8602；镜像内无 dance-show-starter.sb3",
+          "scratch-host.yml：test（3 个 node:test 文件）通过；PR 只构建不推送 + 本地冒烟；push 推送 GHCR :<sha> 与 channel-<分支>，compat 拉已推送镜像重断言全部通过；drift-check 仅 workflow_dispatch",
+          "scripts/scratch-host-deploy/：backup 按 §3.1 校验、deploy 失败自动回滚并写记录、rollback 按备份恢复并重启旧容器、status 打印两端 SHA；均为仓库内脚本、未在机器上执行",
+          "check-host-compat.mjs：host/web SHA 先后判定正确，漂移非零退出，机器不可达明确报 unreachable",
+          "Web 侧：/api/health 返回 {status:'ok', sha}，GIT_SHA 未设时为 'unknown'；路由测试通过；GIT_SHA 不进 env 检查",
+          "PR 为 draft，不自行合并、不转 ready；台账与 changelog 已登记"
+    ],
+    "evidence": {
+          "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/633",
+          "head": "74dbb46f88833c645d4693117ea09f45adef0898",
+          "verification": "2026-12-04：本地 node --test serve-prod.test.mjs flatten.test.mjs 6 passed；host.settle.test.mjs 2 passed（未改 host.js）；prepare.mjs + flatten.mjs 端到端实测通过（npm pack 15.3.0 sha512 校验通过，site/ 铺平，version.json 正确）；生产模式 serve.mjs 实测：/health 200 + CORS、/version.json repoSha 正确且 starterPresent false、/ 200 扁平引用、真实 /static 与 /chunks 文件 200 + CORS、starter 404、POST 405；vitest src/app/api/health/route.test.ts 2 passed；eslint 改动 web 文件 0 错误；node --check 全部新 mjs、bash -n 全部 hook 脚本、workflow YAML 解析通过；本地无 docker，镜像构建与冒烟以 CI 为准；check-host-compat.mjs 对线上旧宿主实测报 UNREACHABLE（exit 2，旧宿主无 /version.json，如实）。",
+          "tests": [
+                "PR #633 门禁：待 CI 回读后补"
+          ]
+    },
+    "notes": "2026-12-04 从 main 9789099c 新建分支 sys-125-scratch-host-cicd；duan 定机器侧激活不再拿授权清单给他确认、活直接往前干，被安全检查拦住的步骤不绕路、如实记为拦停。机器侧激活清单（back-instabox 的 Docker 与 deploy-agent 配置、GHCR 拉取凭证复用、starter 资产目录、8602 端口映射、备份目录）见 apps/scratch-host/README.md，待部署方核实；自动化部署后的实际验证方案（键盘转发、舞蹈秀首访/回访、自由创作中心、正式课程、课后练习）同见该 README。未自行合并，待非作者复核与 CI 全绿后由 chief 处理。"
+}
     ]
 }
