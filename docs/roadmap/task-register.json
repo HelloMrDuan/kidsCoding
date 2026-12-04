@@ -4656,6 +4656,27 @@
         "verification": "2026-12-03：npx vitest run src/features/practice 4 文件 24 tests 全通过（G3 新增 7 + G0 回归 17）；真实 Chrome（Playwright，channel=chrome，dev 3503 + Scratch GUI host 8610）G3 练习规格 12 tests 全通过（基础/进阶/创作真实判定、新增 G3-U1-L02 与 G3-U4-L01 真实通过、保存刷新恢复、作品中心重开、G3-U1/U4 单元项目、课程登记冒烟、三断点）；tsc 与 eslint 改动文件 0 错误；证据见 docs/roadmap/OPS-066-evidence/。"
       },
       "notes": "2026-12-03 基于 codex/post-practice-g0 的 db23c984 新建 worktree kids-post-practice-g3 与分支 codex/post-practice-g3；复用真实课堂 judge 与真实 GUI，仅新增练习场景/目标/提示/归档键；24 个课程文件仅拆出 *.course.ts 纯数据以避开 RSC 客户端引用，judge 与组件行为不变。本批补入 G3-U1-L02 与 G3-U4 全量，达到 24 节 / 72 题 / 4 项目。独立审核未进行，未合并、未部署。"
+    },
+    {
+      "id": "OPS-070",
+      "title": "无解关卡修复（G0-U2-L03 进阶缺吓一跳积木；G0-U4-L02 第 7 格越界）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "按项目负责人 2026-12-04 最终整改指令第一批 P0 第 5 项，修复两处无解关卡。P0-5a：G0-U2-L03 进阶目标、提示、解法全要求兔子 show_surprise，但工具箱 BELL_BLOCKS 无此积木；新增 BELL_SURPRISE_BLOCKS 仅供该题，基础/创作不动。P0-5b：课堂 G0-U4-L02 第 5 步 my-pinecone-trail，选项 x=7 落在 cols:7 的地图之外（stepLevel 只换 goal 不换 cols），底图扩一列 pineLevel(6, 8)（默认目标仍 x=6），labels 改 1 基，提示同步；练习 L02/L06 两道创作题按钮标签与场景/提示格数同步改 1 基，只改文案不动 level。两项共同盲点：旧单测只断言解法能过判定，从不检查解法用的值在界面上可选/可达；本 PR 补通用守门断言。不改判定引擎、不改 stepLevel、不改坐标系；系统性 0/1 基统一归 P1。",
+      "acceptance": [
+        "G0-U2-L03 进阶工具箱含 show_surprise，解法可真实拼出",
+        "G0-U4-L02 第 5 关选第 8 格（x=7）补一块前进可通过；6 步程序报 not_at_goal；标签等于第 x+1 格",
+        "通用守门：全部课堂创意步的每个 goalChoice 在 stepLevel 后仍在界内；全部练习解法/反例/初始脚本 token ∈ allowedBlocks，目标效果 ∈ allowedBlocks 且 ∈ 角色 can",
+        "回归测试通过；tsc/eslint 改动文件 0 错误",
+        "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/627",
+        "verification": "2026-12-04：本地 npx vitest run g0-u2-practice + g0-u4-practice + g0-u4-condition-lessons + g0-u1-grid-lessons + g0-u3-loop-lessons 5 文件 195 passed；npx tsc --noEmit 改动文件 0 错误；npx eslint 改动 7 文件 0 错误 0 警告。"
+      },
+      "notes": "2026-12-04 从 main 39453147 新建分支 ops-070-p0-5-unsolvable-levels；验收依据为 2026-12-04 16 批真实验收（B-G0-U2、G0-U4 练习与课堂）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。"
     }
     ]
 }
