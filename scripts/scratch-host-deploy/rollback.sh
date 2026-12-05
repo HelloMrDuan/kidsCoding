@@ -9,10 +9,13 @@
 #      起/改名失败时不 abort，继续试下一路；
 #   2. 有部署记录：用记录里的上一成功镜像 digest（prevImageDigest，
 #      没有时退回 prevSha tag）重新 docker run（同 env、同只读 starter
-#      挂载），验 /health 200 且 repoSha 为 prevSha；
-#   3. 有旧静态服务快照（backup.sh 写的 host-service-snapshot.sh）：
-#      先停掉当前还占着 8602 的旧监听者，再按快照 argv 把旧 cors-server.py
-#      静态服务重新拉起来，验 /bridge-host.html 200。快照缺失、监听者是
+#      挂载），验 /health 200 且 repoSha 为 prevSha；digest 先归一化：含 @
+#      的完整引用原样用，裸 sha256:<64 位 hex> 拼 $IMAGE@值，怪值走 tag 回退；
+#   3. 有旧静态服务快照（backup.sh 写的 host-service-snapshot.sh，按新到
+#      旧在全部备份里找最近一份可用静态快照，最新备份的空快照不直接判该路
+#      不可用）：端口被占时只杀与快照 cmdline 核对一致的监听者，识别不出
+#      或对不上就停下、什么都不杀，再按快照 argv 把旧 cors-server.py 静态
+#      服务重新拉起来，验 /bridge-host.html 200。快照缺失、监听者是
 #      docker-proxy、或 argv 不可用时明确报错，不得谎称已恢复。
 #   三路都不可用时 ROLLBACK-FAILED，不编造一个旧版。
 # 与 deploy.sh 共用同一互斥锁（拿不到锁快速失败，不得盲目破锁）。
@@ -85,7 +88,10 @@ probe_port() {
   else
     echo "注意：ss/fuser 均不可用，降级用 curl 探 /（只能判断有无响应，拿不到 pid）" >&2
   fi
-  code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "http://127.0.0.1:${HOST_PORT}/" 2>/dev/null || echo 000)"
+  # 注意：curl -w 在连接失败时本身就打印 000（退出码非零），不能再
+  # || echo 000——否则会拼成 000000，误判端口被占。只用 || true 兜底。
+  code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "http://127.0.0.1:${HOST_PORT}/" 2>/dev/null || true)"
+  [ -z "$code" ] && code="000"
   if [ "$code" != "000" ]; then
     echo "listening curl unknown"
   else
@@ -133,6 +139,32 @@ verify_static_health() {
     sleep 2
   done
   echo "健康校验：/bridge-host.html 未 200（HTTP $code）" >&2
+  return 1
+}
+
+# 快照是否可用：kind==static 且 argv 非空。只读解析（子 shell 里 source，
+# 不污染调用方变量）；快照损坏、kind 不是 static、argv 为空都算不可用。
+snapshot_usable() { # $1=快照文件
+  local f="$1"
+  [ -f "$f" ] || return 1
+  ( SNAPSHOT_KIND="unknown"; SNAPSHOT_ARGV=()
+    source "$f" 2>/dev/null || exit 1
+    [ "$SNAPSHOT_KIND" = "static" ] && [ "${#SNAPSHOT_ARGV[@]}" -gt 0 ] && [ -n "${SNAPSHOT_ARGV[0]:-}" ] ) 2>/dev/null
+}
+
+# 按新到旧扫 $BACKUP_ROOT/gui-dist-backup-*，输出第一份可用静态快照路径；
+# $1 给出时优先看该备份目录（仍不可用才往更早的找）；没有返回 1。
+find_usable_snapshot() { # [$1=优先的备份目录]
+  local first="${1:-}" dir snap
+  if [ -n "$first" ]; then
+    snap="$first/host-service-snapshot.sh"
+    if snapshot_usable "$snap"; then printf '%s\n' "$snap"; return 0; fi
+  fi
+  for dir in $(ls -d "$BACKUP_ROOT"/gui-dist-backup-* 2>/dev/null | sort -r); do
+    [ -n "$first" ] && [ "$dir" = "$first" ] && continue
+    snap="$dir/host-service-snapshot.sh"
+    if snapshot_usable "$snap"; then printf '%s\n' "$snap"; return 0; fi
+  done
   return 1
 }
 
@@ -195,11 +227,24 @@ if [ -n "$LAST_DEPLOY" ]; then
   echo "== 回滚第 2 路：按部署记录重起上版镜像（$LAST_DEPLOY）=="
   PREV_DIGEST_REC="$(grep -o '"prevImageDigest":"[^"]*"' "$LAST_DEPLOY" 2>/dev/null | head -1 | sed 's/.*"prevImageDigest":"//;s/"$//' || true)"
   PREV_SHA_REC="$(grep -o '"prevSha":"[^"]*"' "$LAST_DEPLOY" 2>/dev/null | head -1 | sed 's/.*"prevSha":"//;s/"$//' || true)"
+  # digest 归一化（部署记录写侧存的是 docker 原样返回的完整 RepoDigest）：
+  # 含 @ 的是完整引用（ghcr.io/...@sha256:<hex>），原样用；裸 sha256:<64 位
+  # hex 拼 $IMAGE@值；其他怪值不可用，走 prevSha tag 回退（带漂移警告）。
   RUN_REF=""
   if [ -n "$PREV_DIGEST_REC" ] && [ "$PREV_DIGEST_REC" != "unknown" ]; then
-    RUN_REF="$IMAGE@$PREV_DIGEST_REC"
-  elif [ -n "$PREV_SHA_REC" ] && [[ "$PREV_SHA_REC" =~ ^[0-9a-f]{40}$ ]]; then
-    echo "注意：记录里无上一成功镜像 digest，退回 prevSha tag（tag 漂移时可能不是原镜像）"
+    case "$PREV_DIGEST_REC" in
+      *@*) RUN_REF="$PREV_DIGEST_REC" ;;
+      *) if [[ "$PREV_DIGEST_REC" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+           RUN_REF="$IMAGE@$PREV_DIGEST_REC"
+         else
+           echo "注意：记录里的 prevImageDigest 为怪值（$PREV_DIGEST_REC），不可作镜像引用，退回 prevSha tag" >&2
+         fi ;;
+    esac
+  fi
+  if [ -z "$RUN_REF" ] && [[ "${PREV_SHA_REC:-}" =~ ^[0-9a-f]{40}$ ]]; then
+    if [ -z "${PREV_DIGEST_REC:-}" ] || [ "$PREV_DIGEST_REC" = "unknown" ]; then
+      echo "注意：记录里无上一成功镜像 digest，退回 prevSha tag（tag 漂移时可能不是原镜像）"
+    fi
     RUN_REF="$IMAGE:$PREV_SHA_REC"
   fi
   if [ -n "$RUN_REF" ]; then
@@ -240,8 +285,11 @@ if [ -n "$LAST_DEPLOY" ]; then
 fi
 
 # ---- 第 3 路：用备份里的旧静态服务快照重新拉起 cors-server.py ----
-SNAPSHOT_FILE="$BACKUP_DIR/host-service-snapshot.sh"
-if [ -f "$SNAPSHOT_FILE" ]; then
+# 快照按新到旧找：先看本次备份目录，不可用就往更早备份里找最近一份可用
+# 静态快照（最新备份的空快照不得直接判该路不可用）；没有任何备份里有可用
+# 快照时才判该路不可用。
+SNAPSHOT_FILE="$(find_usable_snapshot "$BACKUP_DIR" || true)"
+if [ -n "$SNAPSHOT_FILE" ]; then
   echo "== 回滚第 3 路：按快照恢复旧静态服务（$SNAPSHOT_FILE）=="
   # 快照是 backup.sh 写的本机文件；只取其中约定的字段。先给默认值，防快照
   # 缺字段时 set -u 报未绑定变量；损坏时不 abort 整个回滚（set -e 下
@@ -265,8 +313,8 @@ if [ -f "$SNAPSHOT_FILE" ]; then
       STATIC_CWD="$GUI_DIST_DIR"
     fi
     stop_current_container
-    # 先停掉当前还占着 8602 的旧监听者：快照 pid 对得上就 kill 它；
-    # 否则（pid 已变或拿不到）用 fuser -k 清掉该专用端口的监听者。
+    # 先停掉快照记录的旧静态服务进程：pid 对得上且命令行与快照一致才 kill；
+    # 对不上就不杀，往下走端口核对。
     if [ "$SNAPSHOT_PID" != "unknown" ] && [[ "$SNAPSHOT_PID" =~ ^[0-9]+$ ]] && kill -0 "$SNAPSHOT_PID" 2>/dev/null; then
       CUR_CMD="$(ps -o args= -p "$SNAPSHOT_PID" 2>/dev/null || true)"
       if [ "$CUR_CMD" = "$SNAPSHOT_CMDLINE" ]; then
@@ -275,21 +323,40 @@ if [ -f "$SNAPSHOT_FILE" ]; then
         sleep 1
       fi
     fi
+    # 端口仍被占时只杀核对得上的监听者：取 pid + cmdline，与快照比对一致
+    # 且 kind 为 static 才 kill 该确切 pid；识别不出或对不上就停下，什么
+    # 都不杀、不清端口。绝不用无差别清端口。
     PORT_PROBE="$(probe_port)"
     if [ "${PORT_PROBE%% *}" = "listening" ]; then
-      if command -v fuser >/dev/null 2>&1; then
-        echo "端口 $HOST_PORT 仍被占（$PORT_PROBE），fuser -k 清掉该专用端口的监听者"
-        fuser -k "$HOST_PORT/tcp" >/dev/null 2>&1 || true
-        sleep 1
-      else
-        echo "第 3 路失败：端口 $HOST_PORT 仍被占（$PORT_PROBE），且本机无 fuser 可清" >&2
-        write_record failed "static-snapshot" '{"error":"port still occupied, no fuser"}'
+      LISTENER_PID="$(printf '%s' "$PORT_PROBE" | awk '{print $3}')"
+      LISTENER_CLEARED=0
+      if [ -n "$LISTENER_PID" ] && [ "$LISTENER_PID" != "unknown" ] && [[ "$LISTENER_PID" =~ ^[0-9]+$ ]]; then
+        LISTENER_CMD="$(ps -o args= -p "$LISTENER_PID" 2>/dev/null || true)"
+        if [ -n "$LISTENER_CMD" ] && [ "$LISTENER_CMD" = "$SNAPSHOT_CMDLINE" ] && [ "$SNAPSHOT_KIND" = "static" ]; then
+          echo "停掉与快照一致的旧监听者（pid $LISTENER_PID）"
+          kill "$LISTENER_PID" 2>/dev/null || true
+          sleep 1
+          LISTENER_CLEARED=1
+        fi
+      fi
+      if [ "$LISTENER_CLEARED" = 0 ]; then
+        echo "第 3 路失败：端口 $HOST_PORT 仍被占（$PORT_PROBE），监听者与快照对不上（或识别不出），按纪律不杀任何进程" >&2
+        write_record failed "static-snapshot" '{"error":"port occupied by unidentified listener; refused to kill"}'
+        exit 1
+      fi
+      PORT_PROBE="$(probe_port)"
+      if [ "${PORT_PROBE%% *}" = "listening" ]; then
+        echo "第 3 路失败：端口 $HOST_PORT 在停掉核对过的监听者后仍被占（$PORT_PROBE）" >&2
+        write_record failed "static-snapshot" '{"error":"port still occupied after stopping matched listener"}'
         exit 1
       fi
     fi
     echo "按快照拉起旧静态服务：cd $STATIC_CWD && ${SNAPSHOT_ARGV[*]}"
     rm -f /tmp/kc-host-static.pid
-    (cd "$STATIC_CWD" && nohup "${SNAPSHOT_ARGV[@]}" >/tmp/kc-host-static.log 2>&1 < /dev/null 9>&- & echo $! > /tmp/kc-host-static.pid) || true
+    # 注意：nohup 必须单独后台化（分号分隔），$! 才是 python 本身的 pid；
+    # 写成 (cd ... && nohup ... & echo $!) 时 & 会把整个 && 链后台化，$!
+    # 拿到的是立刻退出的子 shell pid，失败清理与测试清理都杀不到真进程。
+    (cd "$STATIC_CWD" || exit 1; nohup "${SNAPSHOT_ARGV[@]}" >/tmp/kc-host-static.log 2>&1 < /dev/null 9>&- & echo $! > /tmp/kc-host-static.pid) || true
     STATIC_PID="$(cat /tmp/kc-host-static.pid 2>/dev/null || echo unknown)"
     echo "旧静态服务已拉起（pid $STATIC_PID），日志 /tmp/kc-host-static.log"
     if verify_static_health; then
@@ -305,7 +372,7 @@ if [ -f "$SNAPSHOT_FILE" ]; then
     fi
   fi
 else
-  echo "第 3 路跳过：备份里无旧静态服务快照（$SNAPSHOT_FILE 不存在；可能是备份时 8602 上没跑静态服务）" >&2
+  echo "第 3 路跳过：没有任何备份里有可用静态快照（本次备份与更早备份的快照均为空、非 static 或无 argv；可能是备份时 8602 上没跑静态服务）" >&2
 fi
 
 echo "ROLLBACK-FAILED: 三路恢复均不可用——无旧容器、无可用部署记录、无可用静态服务快照；gui-dist 文件已恢复，容器/服务须人工处理" >&2

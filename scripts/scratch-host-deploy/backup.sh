@@ -64,7 +64,23 @@ if [ -n "${RESTORE_DRILL_PORT:-}" ]; then
   (cd "$DRILL_DIR" && python3 -m http.server "$RESTORE_DRILL_PORT" >/tmp/kc-gui-drill.log 2>&1 9>&- & echo $! > /tmp/kc-gui-drill.pid)
   sleep 2
   code="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$RESTORE_DRILL_PORT/bridge-host.html" || true)"
-  kill "$(cat /tmp/kc-gui-drill.pid)" 2>/dev/null || true
+  # 停演练服务：只杀核对得上的进程——pid 文件里的 pid，其命令行须是本次
+  # 演练起的 http.server（带演练端口）；对不上就不杀（须人工处理），绝不
+  # 按 pid 盲杀。
+  DRILL_PID="$(cat /tmp/kc-gui-drill.pid 2>/dev/null || echo "")"
+  if [ -n "$DRILL_PID" ] && [[ "$DRILL_PID" =~ ^[0-9]+$ ]] && kill -0 "$DRILL_PID" 2>/dev/null; then
+    if ! command -v ps >/dev/null 2>&1; then
+      # ps 不可用时无法核对命令行：该 pid 是本脚本数秒前刚起的演练进程，
+      # 无复用窗口，照停；能核对时走下面的命令行比对。
+      kill "$DRILL_PID" 2>/dev/null || true
+    else
+      DRILL_CMD="$(ps -o args= -p "$DRILL_PID" 2>/dev/null || true)"
+      case "$DRILL_CMD" in
+        *http.server*"$RESTORE_DRILL_PORT"*) kill "$DRILL_PID" 2>/dev/null || true ;;
+        *) echo "警告：演练进程 pid $DRILL_PID 命令行与预期不符（$DRILL_CMD），未杀，须人工处理" >&2 ;;
+      esac
+    fi
+  fi
   [ "$code" = "200" ] || fail "恢复演练：临时服务上 /bridge-host.html 未 200（HTTP $code）"
   echo "恢复演练通过：临时服务 /bridge-host.html 200"
 fi
@@ -92,7 +108,10 @@ SNAPSHOT_FILE="$BACKUP_DIR/host-service-snapshot.sh"
     [ -n "$SNAPSHOT_PID" ] || SNAPSHOT_PID="unknown"
   fi
   if [ "$SNAPSHOT_PID" = "unknown" ] && [ -z "$SNAP_LINE" ]; then
-    SNAP_CODE="$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "http://127.0.0.1:${HOST_PORT}/" 2>/dev/null || echo 000)"
+    # 注意：curl -w 在连接失败时本身就打印 000（退出码非零），不能再
+    # || echo 000——否则会拼成 000000，误判有监听。只用 || true 兜底。
+    SNAP_CODE="$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "http://127.0.0.1:${HOST_PORT}/" 2>/dev/null || true)"
+    [ -z "$SNAP_CODE" ] && SNAP_CODE="000"
     if [ "$SNAP_CODE" != "000" ]; then SNAPSHOT_PROBE="curl"; fi
   fi
   if [ "$SNAPSHOT_PID" != "unknown" ]; then

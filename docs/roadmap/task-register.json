@@ -4725,7 +4725,7 @@
                 "PR #633 门禁：待 CI 回读后补"
           ]
     },
-    "notes": "2026-12-04 从 main 9789099c 新建分支 sys-125-scratch-host-cicd；duan 定机器侧激活不再拿授权清单给他确认、活直接往前干，被安全检查拦住的步骤不绕路、如实记为拦停。机器侧激活清单（back-instabox 的 Docker 与 deploy-agent 配置、GHCR 拉取凭证复用、starter 资产目录、8602 端口映射、备份目录）见 apps/scratch-host/README.md，待部署方核实；自动化部署后的实际验证方案（键盘转发、舞蹈秀首访/回访、自由创作中心、正式课程、课后练习）同见该 README。未自行合并，待非作者复核与 CI 全绿后由 chief 处理。"
+    "notes": "2026-12-04 从 main 9789099c 新建分支 sys-125-scratch-host-cicd；duan 定机器侧激活不再拿授权清单给他确认、活直接往前干，被安全检查拦住的步骤不绕路、如实记为拦停。机器侧激活清单（back-instabox 的 Docker 与 deploy-agent 配置、GHCR 拉取凭证复用、starter 资产目录、8602 端口映射、备份目录）见 apps/scratch-host/README.md，待部署方核实；自动化部署后的实际验证方案（键盘转发、舞蹈秀首访/回访、自由创作中心、正式课程、课后练习）同见该 README。未自行合并，待非作者复核与 CI 全绿后由 chief 处理。SYS-125 / PR #633 只交付容器化与镜像 CI；CD（自动部署、deploy-agent 接线、机器侧激活）未实现；合入 PR 不部署任何东西；激活事项继续 BLOCKED。"
 }
     ]
 }

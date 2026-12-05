@@ -65,6 +65,9 @@ scratch-host，且只是 test job 跑 `host.settle.test.mjs`；除本 README 的
 定时、无任何机器调用。宿主今天唯一正式允许的部署路径，是部署方在
 back-instabox 上手动 `bash deploy.sh <TARGET_SHA>`。
 
+**SYS-125 / PR #633 只交付容器化与镜像 CI；CD（自动部署、deploy-agent 接线、
+机器侧激活）未实现；合入 PR 不部署任何东西；激活事项继续 BLOCKED。**
+
 | 状态 | 内容 | 证据 |
 | --- | --- | --- |
 | 已实现 | 镜像构建与发布：scratch-host.yml test/build/compat（PR 只构建不推送 + 本地冒烟；push 推 GHCR `<sha>` 与 `channel-<分支 slug>`） | `.github/workflows/scratch-host.yml` |
@@ -130,15 +133,17 @@ back-instabox 上手动 `bash deploy.sh <TARGET_SHA>`。
    路径（须存在且非空），设为 `STARTER_FILE`。它是 duan 孩子作品的衍生
    文件，只读挂载，部署全程绝不覆盖、绝不删除。所需：部署方确认机器侧
    文件路径与完整性。
-5. **8602 端口映射** [BLOCKED 待办]：确认当前 8602 上跑的是旧静态服务（`gui-dist/` +
-   cors-server 或同类），先按人工部署材料停掉它。`deploy.sh` 的占用检查
+5. **备份目录** [BLOCKED 待办]：设 `GUI_DIST_DIR`（live gui-dist）与 `BACKUP_ROOT`；
+   在旧静态服务**还在跑**时先跑一次 `bash backup.sh`，须看到 `BACKUP-OK` 与
+   `BACKUP-MATCHES-LIVE`，否则不得进入部署。备份必须在停服务之前做——
+   backup.sh 的运行快照要在服务还在监听时取，停了再备快照就是空的，
+   回滚时找不到旧静态服务。所需：部署方确认机器侧目录路径并实测一次备份。
+6. **8602 端口映射** [BLOCKED 待办]：确认当前 8602 上跑的是旧静态服务（`gui-dist/` +
+   cors-server 或同类），备份完成后再按人工部署材料停掉它。`deploy.sh` 的占用检查
    直接探 8602 监听本身（`ss`/`fuser`/`curl /`，不依赖 `/health`）：无运行
    容器时只要端口被占就干净 abort、什么都不动，绝不强行顶掉旧服务；有
    `/health` 与否都拦得住。新容器映射 `-p 8602:8602`，`--restart unless-stopped`。
    所需：机器上停旧静态服务的权限。
-6. **备份目录** [BLOCKED 待办]：设 `GUI_DIST_DIR`（live gui-dist）与 `BACKUP_ROOT`；
-   先跑一次 `bash backup.sh`，须看到 `BACKUP-OK` 与 `BACKUP-MATCHES-LIVE`，
-   否则不得进入部署。所需：部署方确认机器侧目录路径并实测一次备份。
 7. **部署记录目录** [BLOCKED 待办]：默认 `$BACKUP_ROOT/deploy-records`，`deploy.sh`
    每次部署/回滚都写一份 JSON（时间、hostSha、上版、webSha、镜像 digest、
    健康结果；另含 `imageId`、`prevImageDigest`（上一成功镜像的 RepoDigest，
@@ -151,7 +156,9 @@ back-instabox 上手动 `bash deploy.sh <TARGET_SHA>`。
 ```bash
 export GUI_DIST_DIR=<live gui-dist> BACKUP_ROOT=<备份根>
 export STARTER_FILE=<机器侧 dance-show-starter.sb3 完整路径>
+# 顺序：先备份（服务还在跑，快照有效）→ 再停旧静态服务 → 再 deploy
 bash scripts/scratch-host-deploy/backup.sh
+# 按人工部署材料停掉 8602 上的旧静态服务（第 6 项），再执行 deploy
 bash scripts/scratch-host-deploy/deploy.sh <TARGET_SHA>
 bash scripts/scratch-host-deploy/status.sh
 ```
@@ -163,9 +170,12 @@ bash scripts/scratch-host-deploy/status.sh
 ## 回滚与监控
 
 - `deploy.sh` 切换点之后任一失败都走回滚（停新容器、重启旧容器、健康校验、
-  写回滚记录），绝不因 `set -e` 直接退出丢掉旧容器；NO-OP 按镜像 digest
-  判定（标签相同、digest 不同时必须部署；digest 取不到时退回 tag SHA 比对
-  并明说不可靠）。退出码：0 成功/no-op、1 部署失败（已回滚或无容器可恢复）、
+  写回滚记录；无旧容器时按可用静态快照恢复旧静态服务），绝不因 `set -e`
+  直接退出丢掉旧容器；冒烟通过后先写部署记录、再删旧容器（记录写失败仍
+  可回滚；删旧容器失败只警告不回滚）。NO-OP 须四项同时满足（镜像 digest/id
+  一致、容器运行中、/health 200、/version.json repoSha 等于目标），任一项
+  不满足就继续部署；digest/imageId 取不到时绝不凭 tag SHA 宣告 NO-OP。
+  退出码：0 成功/no-op、1 部署失败（已回滚或无容器可恢复）、
   2 用法/前置检查失败、3 部署失败且回滚未通过校验。
 - 人工回滚：`bash scripts/scratch-host-deploy/rollback.sh [备份目录]`
   （默认最新备份）；先把 live gui-dist 移到带时间戳的残留目录（不直接删），

@@ -31,6 +31,7 @@ name: scratch-host
       - 'apps/scratch-host/Dockerfile'
       - 'scripts/check-host-compat.mjs'
       - 'scripts/check-host-compat.test.mjs'
+      - 'scripts/scratch-host-deploy/**'
   pull_request:
     paths:
       - 'apps/scratch-host/**'
@@ -38,6 +39,7 @@ name: scratch-host
       - 'apps/scratch-host/Dockerfile'
       - 'scripts/check-host-compat.mjs'
       - 'scripts/check-host-compat.test.mjs'
+      - 'scripts/scratch-host-deploy/**'
   workflow_dispatch:
 
 permissions:
@@ -76,6 +78,12 @@ jobs:
       # workflow 也必须触发，否则回归测试跑不到）。
       - name: Run compat-script tests (node:test)
         run: node --test "$GITHUB_WORKSPACE/scripts/check-host-compat.test.mjs"
+
+      # SYS-125 第三轮第 5 项：部署脚本回归测试（桩测试，无 docker 可跑；
+      # 用例 8/17 用真实 python http.server 占 1806x/1808x 端口）。
+      # 同样用绝对路径跑（working-directory 是 apps/scratch-host）。
+      - name: Run deploy-script regression tests (stubbed docker)
+        run: bash "$GITHUB_WORKSPACE/scripts/scratch-host-deploy/deploy-scripts.test.sh"
 
   build:
     name: build

@@ -30,8 +30,8 @@
 | 脚本 | 用途 |
 | --- | --- |
 | `backup.sh [备份目录]` | 部署前备份 live gui-dist，按人工部署材料 §3.1 做清单核对、sha256 对照、可用性校验；不通过即停 |
-| `deploy.sh <TARGET_SHA>` | 无运行容器时先直接探 8602 监听本身（`ss`/`fuser`/`curl /`，不依赖 `/health`），被占就干净 abort；拉目标镜像 → digest 比对（已是目标镜像即 no-op；标签相同、digest 不同时必须部署）→ 备份（含 8602 运行快照）→ 停旧容器（保留为 `scratch-host-prev`）→ 起新容器（只读 bind-mount starter）→ 验 /health、/version.json repoSha、契约冒烟 → 通过删旧容器并写部署记录；切换点之后任一失败都走回滚（停新容器、重启旧容器、健康校验、写回滚记录），绝不因 `set -e` 直接退出。退出码：0 成功/no-op、1 部署失败、2 用法/前置检查失败、3 部署失败且回滚未通过校验 |
-| `rollback.sh [备份目录]` | 按备份恢复 gui-dist，再按序试三路恢复（任一路成功都先过健康校验）：① 重启 `scratch-host-prev` 旧容器；② 用部署记录里的上一成功镜像 digest（无 digest 时退回 prevSha tag）重新 `docker run`；③ 按备份里的旧静态服务快照重新拉起 cors-server.py。校验三态：通过 ROLLBACK-OK（exit 0）、部分通过 ROLLBACK-PARTIAL（`/health` 200 但 repoSha 未核对，exit 2）、三路均不可用 ROLLBACK-FAILED（exit 1）；人工回滚也写 `rollback-manual-<时间>-<pid>.json` 记录 |
+| `deploy.sh <TARGET_SHA>` | 无运行容器时先直接探 8602 监听本身（`ss`/`fuser`/`curl /`，不依赖 `/health`），被占就干净 abort；拉目标镜像 → NO-OP 四项检查（镜像 digest/id 一致、容器运行中、/health 200、/version.json repoSha 等于目标，缺一就部署；digest/imageId 取不到时绝不凭 tag SHA 宣告 NO-OP）→ 备份（含 8602 运行快照；新快照为空时沿用更早备份的可用静态快照，不让空快照遮住好快照）→ 停旧容器（保留为 `scratch-host-prev`）→ 起新容器（只读 bind-mount starter）→ 验 /health、/version.json repoSha、契约冒烟 → 通过先写部署记录、再删旧容器（记录写失败仍可回滚；删旧容器失败只警告不回滚）；切换点之后任一失败都走回滚（停新容器、重启旧容器、健康校验、写回滚记录；无旧容器时按可用静态快照恢复旧静态服务），绝不因 `set -e` 直接退出。退出码：0 成功/no-op、1 部署失败、2 用法/前置检查失败、3 部署失败且回滚未通过校验 |
+| `rollback.sh [备份目录]` | 按备份恢复 gui-dist，再按序试三路恢复（任一路成功都先过健康校验）：① 重启 `scratch-host-prev` 旧容器；② 用部署记录里的上一成功镜像 digest（digest 先归一化：含 `@` 的完整引用原样用，裸 `sha256:<64 位 hex>` 拼 `$IMAGE@` 值，怪值走 prevSha tag 回退并明说漂移风险）重新 `docker run`；③ 按备份里的旧静态服务快照重新拉起 cors-server.py（按新到旧在全部备份里找最近一份可用静态快照；端口被占时只杀与快照 cmdline 核对一致的监听者，对不上就停下、什么都不杀）。校验三态：通过 ROLLBACK-OK（exit 0）、部分通过 ROLLBACK-PARTIAL（`/health` 200 但 repoSha 未核对，exit 2）、三路均不可用 ROLLBACK-FAILED（exit 1）；人工回滚也写 `rollback-manual-<时间>-<pid>.json` 记录 |
 | `status.sh` | 打印当前容器镜像 ID + RepoDigest、live `/version.json` 的 repoSha、公网 web `/api/health` 的 sha 与文本比对结论（digest 口径，不再解析镜像标签后缀） |
 
 ## 环境变量（激活时确认，见 apps/scratch-host/README.md）
@@ -69,15 +69,20 @@ bash status.sh
 
 - `deploy.sh` 切换点（旧容器停下改名）之后任一失败都走回滚（停新容器、
   重启旧容器、健康校验、写回滚记录 `rollback-<时间>-<SHA>.json` 到
-  `DEPLOY_RECORDS_DIR`），绝不因 `set -e` 直接退出；回滚未通过校验时
-  exit 3。部署与回滚共用同一互斥锁文件 `scratch-host-deploy.lock`
+  `DEPLOY_RECORDS_DIR`；无旧容器时按可用静态快照恢复旧静态服务），绝不因
+  `set -e` 直接退出；回滚未通过校验时 exit 3。冒烟通过后先写部署记录、
+  再删旧容器（记录写失败仍可回滚；删旧容器失败只警告不回滚）。部署与回滚
+  共用同一互斥锁文件 `scratch-host-deploy.lock`
   （`flock` 非阻塞；拿不到锁快速失败、不得盲目破锁）。
 - 人工回滚用 `bash rollback.sh [备份目录]`（默认最新备份）；脚本先把 live
   gui-dist 移到带时间戳的残留目录（不直接删），再拷回备份；然后按序试三路
   恢复：① 重启 `scratch-host-prev` 旧容器；② 用部署记录里的上一成功镜像
-  digest（无 digest 时退回 prevSha tag 并明说漂移风险）重新 `docker run`；
-  ③ 按备份里的旧静态服务快照（`host-service-snapshot.sh`）重新拉起
-  cors-server.py，验 `/bridge-host.html` 200。任一路成功都先过健康校验才
+  digest（digest 先归一化：完整引用原样用，裸 digest 拼 `$IMAGE@` 值，
+  怪值走 prevSha tag 回退并明说漂移风险）重新 `docker run`；
+  ③ 按备份里的旧静态服务快照（`host-service-snapshot.sh`，按新到旧在全部
+  备份里找最近一份可用静态快照）重新拉起 cors-server.py，验
+  `/bridge-host.html` 200；端口被占时只杀与快照核对一致的监听者，对不上
+  就停下、什么都不杀。任一路成功都先过健康校验才
   可宣称 ROLLBACK-OK；`/health` 200 但 repoSha 未核对时报 ROLLBACK-PARTIAL
   （exit 2），三路均不可用时 ROLLBACK-FAILED（exit 1），不编造旧版。
   人工回滚也写 `rollback-manual-<时间>-<pid>.json` 记录。
