@@ -54,6 +54,14 @@ function spriteOf(spec: ProjectSpec, name: string): SpriteSpec {
   return sprite
 }
 
+/**
+ * 草稿库主键 [owner, 课程 id]。课程 id 取 L02.id（'G2-U4-L02'），不是路由
+ * slug 'g2-u4-l02'——写错 slug 会读到 undefined，曾致 corruptDraftArchive
+ * 裸 TypeError。owner 在 CI（无 Supabase 环境）下为 'guest'，与
+ * currentCreateOwner 的回退值一致。
+ */
+const DRAFT_KEY: [string, string] = ['guest', L02.id]
+
 /** 读库里已保存草稿的字节摘要（长度 + FNV 风格累加）：断言“原存档字节不变”用。 */
 async function readDraftArchive(page: Page): Promise<{ hash: string; byteLength: number } | null> {
   return page.evaluate(async () => {
@@ -68,7 +76,7 @@ async function readDraftArchive(page: Page): Promise<{ hash: string; byteLength:
           const request = db
             .transaction('courses')
             .objectStore('courses')
-            .get(['guest', 'g2-u4-l02'])
+            .get(DRAFT_KEY)
           request.onsuccess = () => resolve(request.result as { levels?: Record<string, { archive?: ArrayBuffer }> } | undefined)
           request.onerror = () => reject(request.error)
         },
@@ -97,16 +105,18 @@ async function corruptDraftArchive(page: Page): Promise<void> {
       open.onerror = () => reject(open.error)
     })
     try {
-      const draft = await new Promise<{ levels: Record<string, { archive?: ArrayBuffer }> }>(
+      const draft = await new Promise<{ levels: Record<string, { archive?: ArrayBuffer }> } | undefined>(
         (resolve, reject) => {
           const request = db
             .transaction('courses')
             .objectStore('courses')
-            .get(['guest', 'g2-u4-l02'])
-          request.onsuccess = () => resolve(request.result as { levels: Record<string, { archive?: ArrayBuffer }> })
+            .get(DRAFT_KEY)
+          request.onsuccess = () =>
+            resolve(request.result as { levels: Record<string, { archive?: ArrayBuffer }> } | undefined)
           request.onerror = () => reject(request.error)
         },
       )
+      if (!draft) throw new Error('没有已保存的草稿可损坏')
       const levels = draft.levels
       const levelId = Object.keys(levels).find((id) => levels[id]?.archive)
       if (!levelId) throw new Error('没有已保存的草稿可损坏')
@@ -115,7 +125,7 @@ async function corruptDraftArchive(page: Page): Promise<void> {
       entry.archive = new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7]).buffer
       await new Promise<void>((resolve, reject) => {
         const tx = db.transaction('courses', 'readwrite')
-        tx.objectStore('courses').put(draft, ['guest', 'g2-u4-l02'])
+        tx.objectStore('courses').put(draft, DRAFT_KEY)
         tx.oncomplete = () => resolve()
         tx.onerror = () => reject(tx.error)
       })
