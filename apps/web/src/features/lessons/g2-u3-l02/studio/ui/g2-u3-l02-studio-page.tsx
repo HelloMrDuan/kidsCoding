@@ -34,7 +34,7 @@ import {
   BRIDGE_MAX_PAYLOAD_BYTES,
   ScratchBridgeClient,
 } from '@/features/lessons/dance-show/gui-bridge'
-import { sameTargetNames } from '@/features/lessons/dance-show/restore-guard'
+import { validateRestoredProject } from '@/features/lessons/dance-show/restore-guard'
 import { StudioShell } from '@/features/lessons/studio/studio-shell'
 import type {
   SaveState,
@@ -189,16 +189,19 @@ export default function G2U3L02StudioPage() {
         setLevelId(target)
         const stored = await loadLevelProject(target).catch(() => null)
         if (cancelled) return
-        // OPS-071：只看 targets 长度不够——GUI 默认作品与合并后双舞台都
-        // 能通过；须等结构有效，再比对角色/舞台名集合。对不上视为恢复
-        // 失败，不设已保存、不放行检查/切关，等刷新重试。
+        // OPS-071 HOLD 整改：只看名集合不够——同名角色换了脚本/变量/
+        // 素材也能通过；须等结构有效，再用共享 validateRestoredProject
+        // 比对有效内容。对不上视为恢复失败，不设已保存、不放行检查/
+        // 切关，等刷新重试。切关本身的校验与状态机保护是 #637 的范围，
+        // 本 PR 不动 switchLevel。
         let restoreFailed = false
         if (stored) {
           await client.loadProject({ format: 'sb3', data: stored.bytes })
           const check = await client.waitUntilProjectValid()
           if (cancelled) return
           const expected = await parseSb3(stored.bytes)
-          if (sameTargetNames(check.project, expected)) {
+          const validation = validateRestoredProject(check.project, expected)
+          if (validation.ok) {
             setSavedInfo({
               at: stored.savedAt,
               hash: projectHash(check.project),
@@ -210,7 +213,7 @@ export default function G2U3L02StudioPage() {
           } else {
             restoreFailed = true
             setNotice(
-              '恢复失败：编辑器里的作品与你保存的不一致（角色/舞台对不上），没有载入初始作品。请刷新页面重试；已保存的作品还在库里。',
+              `恢复失败：${validation.reason}，没有载入初始作品。请刷新页面重试；已保存的作品还在库里。`,
             )
           }
         } else {

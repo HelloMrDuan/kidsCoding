@@ -17,7 +17,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { ScratchBridgeClient, createGuiKeyboardForwarder } from '@/features/lessons/dance-show/gui-bridge'
 import { parseSb3, parseSb3File, projectHash } from '@/features/lessons/dance-show/evaluate-project'
-import { hashOfSb3, isStarterOverwrite, sameTargetNames } from '@/features/lessons/dance-show/restore-guard'
+import { decidePersistSave, hashOfSb3, validateRestoredProject } from '@/features/lessons/dance-show/restore-guard'
 import { StudioShell } from '@/features/lessons/studio/studio-shell'
 import type { StudioLesson } from '@/features/lessons/studio/studio-lesson'
 import { StepCoachCard } from '@/features/lessons/workspace/step-coach-card'
@@ -145,6 +145,8 @@ function CoursePage({
   const [projectReady, setProjectReady] = useState(false)
   const [restoring, setRestoring] = useState(false)
   const [checking, setChecking] = useState(false)
+  // OPS-071 HOLD 整改项 2：切关进行中锁定入口，连续点切关只执行一次。
+  const [switching, setSwitching] = useState(false)
   const [notice, setNotice] = useState('')
   const [judgments, setJudgments] = useState<Record<string, U4Judgment>>({})
   const [form, setForm] = useState<Record<string, string>>({})
@@ -164,6 +166,12 @@ function CoursePage({
   // 显式“恢复初始作品”/“导入 .sb3”后，下一次保存允许写初始作品内容；
   // 恢复失败退回的初始作品不设此旗，保存守卫仍会拦。
   const allowStarterOverwriteRef = useRef(false)
+  // OPS-071 HOLD 整改项 3：正处在“存档恢复失败、已退回初始作品”状态的
+  // 关卡。集合里的关无论待写内容改没改过，都不许经普通检查/切关保存
+  // 覆盖原存档；只有显式重置/导入（另一条用户明确点的路径）才清掉。
+  const fellBackLevelsRef = useRef<Set<string>>(new Set())
+  // 切关锁的 ref 版：useCallback 守卫用，不等 state 刷新。
+  const switchingRef = useRef(false)
   draftRef.current = draft
   const iframeRef = useRef<HTMLIFrameElement | null>(null)
   const clientRef = useRef<ScratchBridgeClient | null>(null)
@@ -188,20 +196,32 @@ function CoursePage({
       allowStarterOverwriteRef.current = false
       const prev = draftRef.current
       if (!allowStarter) {
-        // OPS-071 保存守卫：待写的是初始作品、而库里已有非初始存档时拒绝
-        // 写入——恢复失败退回初始作品后的一次检查/切关不能覆盖好作品。
+        // OPS-071 HOLD 整改项 3：保存守卫统一走 decidePersistSave。
+        // 回退态（存档恢复失败、已退回初始作品）下无论待写内容改没改过
+        // 都不许写——只靠“待写 == 初始作品哈希”拦截不够，改过的回退
+        // 作品哈希已变，会从旧守卫里漏网。显式重置/导入（allowStarter）
+        // 是另一条用户明确点的路径，不走守卫。
         const storedArchive = prev?.levels[targetLevel]?.archive
         const starterHash = starterHashRef.current[targetLevel]
-        if (storedArchive && starterHash) {
-          const [incomingHash, storedHash] = await Promise.all([
-            hashOfSb3(archive),
-            hashOfSb3(storedArchive),
-          ])
-          if (incomingHash && storedHash && isStarterOverwrite(incomingHash, storedHash, starterHash)) {
-            setSavePhase('failed')
-            setSaveError('当前还是初始作品，未覆盖已保存的作品')
-            return false
-          }
+        const [incomingHash, storedHash] = await Promise.all([
+          hashOfSb3(archive),
+          storedArchive ? hashOfSb3(storedArchive) : Promise.resolve(null),
+        ])
+        const decision = decidePersistSave({
+          fellBack: fellBackLevelsRef.current.has(targetLevel),
+          explicitReset: false,
+          incomingHash,
+          storedHash,
+          starterHash: starterHash ?? null,
+        })
+        if (decision.blocked) {
+          setSavePhase('failed')
+          setSaveError(
+            decision.reason === 'fallback'
+              ? '这一关的存档还没恢复成功，当前是初始作品，未覆盖已保存的作品。请刷新页面重试恢复，或点“恢复初始作品”重新开始。'
+              : '当前还是初始作品，未覆盖已保存的作品',
+          )
+          return false
         }
       }
       const merged = mergeLevel(prev, targetLevel, {
@@ -256,19 +276,24 @@ function CoursePage({
       if (storedArchive) {
         try {
           await loadWithBridge(client, storedArchive)
-          // OPS-071：只看 targets 长度不够——GUI 默认作品（舞台 + Sprite1）
-          // 与合并后双舞台都能通过；须等结构有效，再比对角色/舞台名集合。
+          // OPS-071 HOLD 整改项 1：只看名集合不够——同名角色换了脚本/
+          // 变量/素材也能通过。须等结构有效，再用 validateRestoredProject
+          // 比对载入工程与库里存档的有效内容；对不上视为恢复失败，不设
+          // 已保存、不放行检查/切关，等刷新重试。
           const check = await client.waitUntilProjectValid()
           const expected = await parseSb3(storedArchive)
-          if (!sameTargetNames(check.project, expected)) {
+          const validation = validateRestoredProject(check.project, expected)
+          if (!validation.ok) {
+            fellBackLevelsRef.current.add(target.id)
             return {
               restored: false,
               fellBack: false,
               failed: true,
               notice:
-                '恢复失败：编辑器里的作品与你保存的不一致（角色/舞台对不上），没有载入初始作品。请刷新页面重试；已保存的作品还在库里。',
+                `恢复失败：${validation.reason}，没有载入初始作品。请刷新页面重试；已保存的作品还在库里。`,
             }
           }
+          fellBackLevelsRef.current.delete(target.id)
           return {
             restored: true,
             fellBack: false,
@@ -277,8 +302,12 @@ function CoursePage({
           }
         } catch {
           // 本地草稿损坏或载入超时：退回这一关的初始作品，并明确告诉孩子；
-          // 记下初始作品的桥接侧哈希，供保存守卫识别。
+          // 记下初始作品的桥接侧哈希，供保存守卫识别；同时把这一关记为
+          // 回退态——随后检查/切关都不许把回退作品写回库里覆盖原存档。
+          fellBackLevelsRef.current.add(target.id)
         }
+      } else {
+        fellBackLevelsRef.current.delete(target.id)
       }
       const starter = await buildSb3(target.starter)
       await loadWithBridge(client, starter)
@@ -375,7 +404,7 @@ function CoursePage({
 
   const handleCheck = useCallback(async () => {
     const client = clientRef.current
-    if (!client || !projectReady || checking || judgingRef.current) return
+    if (!client || !projectReady || checking || judgingRef.current || switchingRef.current) return
     const currentLevel = levelIdRef.current
     const spec = lesson.levels.find((item) => item.id === currentLevel)
     if (!spec) return
@@ -421,30 +450,60 @@ function CoursePage({
     }
   }, [checking, judgments, lesson.levels, persistLevel, practice, projectReady])
 
+  /**
+   * OPS-071 HOLD 整改项 2：切关先锁定入口，再载入及校验目标关作品，
+   * 成功后才提交关卡状态。顺序是——
+   * ① 锁住入口（切关中检查/切关/重置/导入都不放行）；
+   * ② 读当前作品并保存当前关（保存失败就停，留在当前关）；
+   * ③ 载入并校验目标关（载入失败、校验失败、抛错都留在当前关，
+   *    不提交 levelId、不记 lastLevel，目标关的错内容进不了库）；
+   * ④ 全部成功后才 setLevelId + 记 lastLevel。
+   * 旧实现先 setLevelId 再载入：目标关载入一抛错，页面就停在新关
+   * 卡上、编辑器里还是旧关的作品，随后一次检查就是错关保存。
+   */
   const switchLevel = useCallback(
     async (targetId: string) => {
       const client = clientRef.current
-      if (!client || !projectReady || checking) return
+      if (!client || !projectReady || checking || switchingRef.current) return
       if (targetId === levelIdRef.current) return
       const target = lesson.levels.find((item) => item.id === targetId)
       if (!target) return
+      const fromId = levelIdRef.current
+      switchingRef.current = true
+      setSwitching(true)
       try {
-        const res = await client.getProject()
-        const ok = await persistLevel(res.sb3, levelIdRef.current, judgments[levelIdRef.current]?.passed === true)
-        if (!ok) {
-          setNotice('当前关卡的作品没能保存到本机，先不切换关卡。处理好保存问题再试。')
+        try {
+          const res = await client.getProject()
+          const ok = await persistLevel(res.sb3, fromId, judgments[fromId]?.passed === true)
+          if (!ok) {
+            setNotice('当前关卡的作品没能保存到本机，先不切换关卡。处理好保存问题再试。')
+            return
+          }
+        } catch {
+          setNotice('还没能读到当前作品，先不切换关卡。请稍等再试。')
           return
         }
-      } catch {
-        setNotice('还没能读到当前作品，先不切换关卡。请稍等再试。')
-        return
-      }
-      setLevelId(target.id)
-      setForm(draftRef.current?.levels[target.id]?.form ?? {})
-      setNotice('')
-      await persistLastLevel(target.id)
-      try {
-        const outcome = await applyLoadedLevel(client, target, draftRef.current?.levels[target.id]?.archive)
+        let outcome: RestoreOutcome
+        try {
+          outcome = await applyLoadedLevel(client, target, draftRef.current?.levels[target.id]?.archive)
+        } catch (error) {
+          // 目标关初始作品本身载入失败（桥接多次重试后仍无响应）：
+          // 留在当前关，并锁住编辑器，等刷新重试——此时编辑器里的
+          // 内容状态不明，不放行检查/切关。
+          setNotice(
+            `切关时载入作品失败：${error instanceof Error ? error.message : '未知错误'}。还留在上一关，请刷新页面重试；已保存的作品还在库里。`,
+          )
+          setProjectReady(false)
+          return
+        }
+        if (outcome.failed) {
+          // 目标关存档校验失败：留在当前关，锁住编辑器，等刷新重试。
+          setNotice(outcome.notice)
+          setProjectReady(false)
+          return
+        }
+        setLevelId(target.id)
+        setForm(draftRef.current?.levels[target.id]?.form ?? {})
         if (outcome.restored) {
           setSavePhase('saved')
           setSavedAt(draftRef.current?.levels[target.id]?.updatedAt ?? null)
@@ -453,18 +512,16 @@ function CoursePage({
           setSavedAt(null)
         }
         setNotice(
-          outcome.failed
-            ? outcome.notice
-            : outcome.restored
-              ? `已切到「${target.title}」，载入的是你上次保存的这一关作品。`
-              : outcome.fellBack
-                ? `已切到「${target.title}」：本地草稿载入失败，已载入初始作品。旧草稿仍在库里，未被覆盖。`
-                : `已切到「${target.title}」：这是这一关的初始作品。`,
+          outcome.restored
+            ? `已切到「${target.title}」，载入的是你上次保存的这一关作品。`
+            : outcome.fellBack
+              ? `已切到「${target.title}」：本地草稿载入失败，已载入初始作品。旧草稿仍在库里，未被覆盖。`
+              : `已切到「${target.title}」：这是这一关的初始作品。`,
         )
-        // OPS-071：恢复失败时不放行检查/切关，等刷新重试。
-        if (outcome.failed) setProjectReady(false)
-      } catch (error) {
-        setNotice(`切关时载入作品失败：${error instanceof Error ? error.message : '未知错误'}。`)
+        await persistLastLevel(target.id)
+      } finally {
+        switchingRef.current = false
+        setSwitching(false)
       }
     },
     [applyLoadedLevel, checking, judgments, lesson.levels, persistLastLevel, persistLevel, projectReady],
@@ -472,13 +529,16 @@ function CoursePage({
 
   const restoreStarter = useCallback(async () => {
     const client = clientRef.current
-    if (!client || !projectReady) return
+    if (!client || !projectReady || switchingRef.current) return
     const spec = lesson.levels.find((item) => item.id === levelIdRef.current)
     if (!spec) return
     try {
       const starter = await buildSb3(spec.starter)
       await client.loadProject({ format: 'sb3', data: starter })
       // OPS-071：孩子主动点的重置，下一次保存允许写初始作品内容。
+      // 这是显式重置路径（与普通检查保存区分）：清掉本关的回退态，
+      // 用户明确点了重置，就是要丢掉旧存档、从初始作品重新开始。
+      fellBackLevelsRef.current.delete(spec.id)
       allowStarterOverwriteRef.current = true
       setJudgments((prev) => {
         const next = { ...prev }
@@ -495,11 +555,13 @@ function CoursePage({
   const importFile = useCallback(
     async (file: File) => {
       const client = clientRef.current
-      if (!client || !projectReady) return
+      if (!client || !projectReady || switchingRef.current) return
       try {
         await parseSb3File(file)
         const bytes = await file.arrayBuffer()
         // OPS-071：孩子主动导入的文件，下一次保存允许写（即使恰好是初始作品）。
+        // 这是显式替换路径（与普通检查保存区分）：清掉本关的回退态。
+        fellBackLevelsRef.current.delete(levelIdRef.current)
         allowStarterOverwriteRef.current = true
         await persistLevel(bytes, levelIdRef.current, false)
         await client.loadProject({ format: 'sb3', data: bytes })
@@ -584,7 +646,7 @@ function CoursePage({
             label: checking ? '检查中…' : '检查我的作品',
             testId: 'u4-check-button',
             primary: true,
-            disabled: !address || !projectReady || checking,
+            disabled: !address || !projectReady || checking || switching,
             onClick: () => {
               void handleCheck()
             },
@@ -592,7 +654,7 @@ function CoursePage({
         ],
       },
     }),
-    [address, checking, handleCheck, panelOpen, projectReady, restoreStarter, saveState],
+    [address, checking, handleCheck, panelOpen, projectReady, restoreStarter, saveState, switching],
   )
 
   const passedCount = lesson.levels.filter((item) => passedLevel(item.id)).length
@@ -695,7 +757,7 @@ function CoursePage({
                     type="button"
                     className={isCurrent ? 'studio-btn' : 'studio-btn-outline'}
                     data-testid={`u4-level-switch-${item.id}`}
-                    disabled={!projectReady || checking}
+                    disabled={!projectReady || checking || switching}
                     aria-pressed={isCurrent}
                     onClick={() => {
                       if (!isCurrent) void switchLevel(item.id)
