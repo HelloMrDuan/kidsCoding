@@ -31,7 +31,7 @@ export function ScratchCreateEditor({ id, guiAddress, owner }: { id: string; gui
   const original = useRef<ArrayBuffer | null>(null)
   const changes = useRef(0)
   const locked = useRef(false)
-  const sessionLocked = useWorkspaceSession(owner, dirty)
+  const { locked: sessionLocked } = useWorkspaceSession(owner, dirty)
 
   useEffect(() => {
     let alive = true
