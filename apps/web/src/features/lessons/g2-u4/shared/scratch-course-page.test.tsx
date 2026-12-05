@@ -240,6 +240,8 @@ describe('ScratchCoursePage 状态机（OPS-071 HOLD 整改）', () => {
   it('初始无存档：载入初始作品并启用检查', async () => {
     renderPage()
     await waitReady()
+    // 提示条 u4-notice 渲染在关卡面板内（面板默认收起），须先打开面板。
+    await openPanel()
     expect(mockLoadProject).toHaveBeenCalledTimes(1)
     const arg = mockLoadProject.mock.calls[0][0]
     expect(arg.format).toBe('sb3')
@@ -251,6 +253,7 @@ describe('ScratchCoursePage 状态机（OPS-071 HOLD 整改）', () => {
     mockDraft = draftWith({ l1: savedBytes })
     mockWaitUntilValid.mockResolvedValue(bridgeResult(differentScriptProject, differentBytes))
     renderPage()
+    await openPanel()
     await waitFor(() =>
       expect(screen.getByTestId('u4-notice')).toHaveTextContent('积木不一样'),
     )
@@ -268,6 +271,7 @@ describe('ScratchCoursePage 状态机（OPS-071 HOLD 整改）', () => {
       return []
     })
     renderPage()
+    await openPanel()
     await waitFor(
       () => expect(screen.getByTestId('u4-notice')).toHaveTextContent('本地草稿载入失败'),
       { timeout: 30_000 },
@@ -344,7 +348,10 @@ describe('ScratchCoursePage 状态机（OPS-071 HOLD 整改）', () => {
     )
     expect(mockGetProject).toHaveBeenCalledTimes(1)
     expect(mockLoadProject).toHaveBeenCalledTimes(2)
-    expect(mockSaveCourseDraft).toHaveBeenCalledTimes(1)
+    // 切关成功保存两次：当前关内容（persistLevel）+ 记 lastLevel
+    // （persistLastLevel）。两处都是切关成功路径的既有行为，
+    // 旧 switchLevel（8eb175e7）同样在成功后调 persistLastLevel。
+    expect(mockSaveCourseDraft).toHaveBeenCalledTimes(2)
   })
 
   it('连续切关 l1→l2→l1：落在正确关卡，内容仍是已保存的作品', async () => {
