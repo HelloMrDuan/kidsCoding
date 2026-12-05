@@ -4774,7 +4774,7 @@
       "title": "G0-U1 标题统一：课堂显示正式课名",
       "priority": "P1",
       "category": "OPS",
-      "status": "in_progress",
+      "status": "in_review",
       "dependencies": [],
       "scope": "apps/web/src/content/curriculum/g0-u1-grid-lessons.ts、apps/web/src/content/curriculum/g0-u1-grid-lessons.test.ts；只改 5 课课堂显示标题并新增 1 条回归断言，不加 sceneTitle 字段、不接副标题，不改目录、详细稿、台账，不改 lessonId/前置/关卡文案/学习数据键/作品键，不改 V2，不改、不删现有测试断言。",
       "acceptance": [
@@ -4783,7 +4783,7 @@
         "保留全部教学环节与已有测试；正式 CI 绿（本地临时检查不代替正式 CI）"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/638",
         "mergeCommit": null,
         "mainCI": null,
         "tests": [],
