@@ -59,12 +59,13 @@ function spriteOf(spec: ProjectSpec, name: string): SpriteSpec {
  * slug 'g2-u4-l02'——写错 slug 会读到 undefined，曾致 corruptDraftArchive
  * 裸 TypeError。owner 在 CI（无 Supabase 环境）下为 'guest'，与
  * currentCreateOwner 的回退值一致。
+ * 注意：page.evaluate 回调在浏览器上下文执行，Node 侧变量不可见，须把 key 当参数传进去（曾漏传致 ReferenceError）。
  */
 const DRAFT_KEY: [string, string] = ['guest', L02.id]
 
 /** 读库里已保存草稿的字节摘要（长度 + FNV 风格累加）：断言“原存档字节不变”用。 */
 async function readDraftArchive(page: Page): Promise<{ hash: string; byteLength: number } | null> {
-  return page.evaluate(async () => {
+  return page.evaluate(async (key) => {
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
       const open = indexedDB.open('kidscoding-g2-u4-course', 1)
       open.onsuccess = () => resolve(open.result)
@@ -76,7 +77,7 @@ async function readDraftArchive(page: Page): Promise<{ hash: string; byteLength:
           const request = db
             .transaction('courses')
             .objectStore('courses')
-            .get(DRAFT_KEY)
+            .get(key)
           request.onsuccess = () => resolve(request.result as { levels?: Record<string, { archive?: ArrayBuffer }> } | undefined)
           request.onerror = () => reject(request.error)
         },
@@ -93,12 +94,12 @@ async function readDraftArchive(page: Page): Promise<{ hash: string; byteLength:
     } finally {
       db.close()
     }
-  })
+  }, DRAFT_KEY)
 }
 
 /** 把库里已保存草稿的 archive 换成损坏字节（模拟磁盘损坏/写坏的存档）。 */
 async function corruptDraftArchive(page: Page): Promise<void> {
-  await page.evaluate(async () => {
+  await page.evaluate(async (key) => {
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
       const open = indexedDB.open('kidscoding-g2-u4-course', 1)
       open.onsuccess = () => resolve(open.result)
@@ -110,7 +111,7 @@ async function corruptDraftArchive(page: Page): Promise<void> {
           const request = db
             .transaction('courses')
             .objectStore('courses')
-            .get(DRAFT_KEY)
+            .get(key)
           request.onsuccess = () =>
             resolve(request.result as { levels: Record<string, { archive?: ArrayBuffer }> } | undefined)
           request.onerror = () => reject(request.error)
@@ -125,14 +126,14 @@ async function corruptDraftArchive(page: Page): Promise<void> {
       entry.archive = new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7]).buffer
       await new Promise<void>((resolve, reject) => {
         const tx = db.transaction('courses', 'readwrite')
-        tx.objectStore('courses').put(draft, DRAFT_KEY)
+        tx.objectStore('courses').put(draft, key)
         tx.oncomplete = () => resolve()
         tx.onerror = () => reject(tx.error)
       })
     } finally {
       db.close()
     }
-  })
+  }, DRAFT_KEY)
 }
 
 function withSprite(spec: ProjectSpec, name: string, sprite: SpriteSpec): ProjectSpec {
