@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 import { isDesignedMistakeRun, type MistakeStepDesign } from '@/content/curriculum/mistake-steps'
 import { isPracticeAnswered, type PracticeStepDesign } from '@/content/curriculum/practice-steps'
@@ -9,7 +9,12 @@ import { motionVerbForTemplate, motionWord } from '../blockly/block-labels'
 import { explainRunFailure } from '../blockly/run-feedback'
 
 import { CharacterArt, SceneBackdrop, type SceneId } from './character-art'
+import { CHARACTER_LABELS, getMainCharacterLabel } from './character-labels'
 import { useBlockExecutor, type ProgramJudge } from './use-block-executor'
+
+// OPS-057: the label lookup now lives in a hook-free module (server pages import the work
+// judging chain); keep this re-export so existing imports of playable-stage keep working.
+export { getMainCharacterLabel } from './character-labels'
 
 /**
  * TQ-009: steps are story distance, not pixels. 200 steps (the longest walk in lessons 01–09)
@@ -21,15 +26,6 @@ export const STAGE_ARRIVAL_STEPS = 200
 export function stageWalkProgress(steps: number) {
   if (!Number.isFinite(steps) || steps <= 0) return 0
   return Math.min(steps, STAGE_ARRIVAL_STEPS) / STAGE_ARRIVAL_STEPS
-}
-
-const CHARACTER_LABELS: Record<string, string> = {
-  fox: '小狐狸',
-  rabbit: '小兔子',
-  bird: '草地小鸟',
-  butterfly: '小蝴蝶',
-  frog: '小青蛙',
-  bear: '小熊',
 }
 
 const SCENE_LABELS: Record<string, { badge: string; note: string }> = {
@@ -52,12 +48,6 @@ const SCENE_LABELS: Record<string, { badge: string; note: string }> = {
   },
 }
 
-/** TQ-008: name used in kid-facing failure reasons (“小狐狸还没开口呢！”). */
-export function getMainCharacterLabel(template?: ProjectTemplateDefinition) {
-  const first = template?.starterCharacters[0]
-  return first ? CHARACTER_LABELS[first] ?? '小狐狸' : '小狐狸'
-}
-
 function getTemplateCharacterLabels(template?: ProjectTemplateDefinition) {
   const first = template?.starterCharacters[0]
   const second = template?.starterCharacters[1]
@@ -75,6 +65,36 @@ function getTemplateCharacterLabels(template?: ProjectTemplateDefinition) {
           note: '先把这一关做出来，再看舞台会发生什么变化。',
         },
   }
+}
+
+/** OPS-041: 外部运行模式的执行快照（studio 路由专用）。 */
+export type PlayableStageExternalState = {
+  /** OPS-056: 'armed' = 点击程序已启动、等待孩子点角色（与 useBlockExecutor 同语义）。 */
+  executionState: 'idle' | 'armed' | 'running' | 'success' | 'error'
+  /** 主角实际走的步数（与 adapter 的执行快照一致）。 */
+  characterPosition: number
+  /** 主角气泡文案（本课无对白积木时为空）。 */
+  message: string
+  /** 逐块动作日志（与 adapter 的执行快照一致）。 */
+  actionLog: string[]
+  frameIndex: number
+  /** 本次运行是否为设计错误实验（adapter 判定，见 mistake-steps.ts）。 */
+  designedMistake: boolean
+  /** OPS-056（可选，缺省即 OPS-041 行为）：当前实际场景（switch_scene 之后为草地）。 */
+  scene?: 'forest' | 'meadow'
+  /** OPS-056（可选）：第二位角色实际走的步数与气泡。 */
+  partnerPosition?: number
+  partnerMessage?: string
+  /** OPS-056（可选）：当前操作的角色。 */
+  activeActor?: 'main' | 'partner'
+  /** OPS-056（可选）：本帧两位角色的动作（与 useBlockExecutor 的 actorActions 同语义）。 */
+  mainAction?: 'idle' | 'moving' | 'speaking'
+  partnerAction?: 'idle' | 'moving' | 'speaking'
+  /**
+   * OPS-056（可选）：适配器判定给出的失败原因。舞台自带的 evaluateObservable 不认识双角色课
+   * （对 L10～L12 恒为 goal-misconfigured），external 时失败原因必须以适配器为准。
+   */
+  failureReason?: string | null
 }
 
 export function PlayableStage({
@@ -95,9 +115,16 @@ export function PlayableStage({
   practiceAnswer = null,
   onPracticeAnswer,
   askClickPrediction,
+  clickPrediction,
+  onClickPrediction,
   judge,
   successMessage,
+  runControls = 'internal',
+  externalState,
+  onExternalCharacterClick,
+  sceneActions,
 }: {
+  sceneActions?: ReactNode
   blocks: ProgramBlock[]
   template?: ProjectTemplateDefinition
   requiredBlocks: string[]
@@ -130,20 +157,39 @@ export function PlayableStage({
    * step; the classroom asks it only where it teaches something (lesson-07 main + mistake).
    */
   askClickPrediction?: boolean
+  /**
+   * OPS-056：花园“先猜一猜”的受控值（可选）。传入时由调用方保存（V3 会话 store），
+   * 供完成门控读取；不传时保持组件内部状态，旧路由行为不变。
+   */
+  clickPrediction?: 'automatic' | 'needs-click' | null
+  onClickPrediction?: (value: 'automatic' | 'needs-click') => void
   /** TQ-012: custom judge (unit projects accept several programs); replaces evaluateObservable. */
   judge?: ProgramJudge
   /** TQ-012: success copy outside the classroom (no “完成这一关” button there). */
   successMessage?: string
+  /**
+   * OPS-041: 运行控制归属。默认 'internal'：舞台自带运行/重置按钮与
+   * useBlockExecutor，旧路由与 02–09 课不受影响。'external' 时舞台不跑
+   * 自己的执行器、不渲染运行/重置按钮，只渲染调用方（课程
+   * SlotRunAdapter）给出的执行快照；运行与判定以适配器为准，不调用
+   * onRunSuccess / onRunFailure（适配器经外壳上报判定），不得创建
+   * 两个互相独立的运行状态或判定来源。
+   */
+  runControls?: 'internal' | 'external'
+  /** OPS-041: 'external' 时的执行快照（internal 时忽略）。 */
+  externalState?: PlayableStageExternalState
+  /** OPS-056: 'external' 时点角色交给课程运行适配器（点击课 armed → 执行）；internal 时忽略。 */
+  onExternalCharacterClick?: () => void
 }) {
   const {
-    executionState,
-    characterPosition,
-    characterMessage,
-    partnerPosition,
-    partnerMessage,
-    activeActor,
-    actorActions,
-    actionLog,
+    executionState: internalExecutionState,
+    characterPosition: internalCharacterPosition,
+    characterMessage: internalCharacterMessage,
+    partnerPosition: internalPartnerPosition,
+    partnerMessage: internalPartnerMessage,
+    activeActor: internalActiveActor,
+    actorActions: internalActorActions,
+    actionLog: internalActionLog,
     stageScene,
     errorMessage,
     run,
@@ -151,47 +197,83 @@ export function PlayableStage({
     clickCharacter,
   } = useBlockExecutor(blocks, requiredBlocks, stepIndex, false, judgeOptions, judge)
 
+  // OPS-041: external 模式只渲染适配器的执行快照，不跑自己的执行器。
+  // useBlockExecutor 仍无条件调用（hooks 规则），其返回值在 external
+  // 时被下面这组 effective 值覆盖，不参与渲染与回调。
+  const isExternal = runControls === 'external'
+  const executionState = isExternal ? (externalState?.executionState ?? 'idle') : internalExecutionState
+  const characterPosition = isExternal ? (externalState?.characterPosition ?? 0) : internalCharacterPosition
+  const characterMessage = isExternal ? (externalState?.message ?? '') : internalCharacterMessage
+  // OPS-041 缺省：伙伴不动（恒为 0）；OPS-056 起 external 快照可选带伙伴位置、气泡与当前角色。
+  const partnerPosition = isExternal ? (externalState?.partnerPosition ?? 0) : internalPartnerPosition
+  const partnerMessage = isExternal ? (externalState?.partnerMessage ?? '') : internalPartnerMessage
+  const activeActor = isExternal ? (externalState?.activeActor ?? 'main') : internalActiveActor
+  const actorActions = isExternal
+    ? {
+        main: externalState?.mainAction ?? (executionState === 'running' ? ('moving' as const) : ('idle' as const)),
+        partner: externalState?.partnerAction ?? ('idle' as const),
+      }
+    : internalActorActions
+  const actionLog = isExternal ? (externalState?.actionLog ?? []) : internalActionLog
+  // OPS-056: external 时场景取适配器快照（缺省森林，即 OPS-041 行为）。
+  const effectiveStageScene = isExternal ? (externalState?.scene ?? 'forest') : stageScene
+  // TQ-010: internal 时由 handleRun 在按下运行时判定；external 时由适配器给出。
+  const externalDesignedRun = isExternal ? Boolean(externalState?.designedMistake) : false
+
   const { mainLabel, secondLabel, sceneCopy } = getTemplateCharacterLabels(template)
   // TQ-008: the same judge the executor used, explained for a 5–7 year old.
   const verdict = useMemo(() => (judge ? judge(blocks) : evaluateObservable(requiredBlocks, blocks, judgeOptions)), [requiredBlocks, blocks, judgeOptions, judge])
   const failureCode = verdict.passed ? null : verdict.code
   // TQ-009: the butterfly flies (“飞”), the fox walks (“走”) — feedback and the distance chip follow the stage.
   const motionVerb = motionVerbForTemplate(template?.id)
-  const kidReason = (verdict.passed ? '' : explainRunFailure(verdict, getMainCharacterLabel(template), motionVerb)) || errorMessage || '再看看积木的顺序吧！'
+  // OPS-056: external 且适配器给了失败原因时以它为准（双角色课的判定只在适配器里）。
+  const externalReason = isExternal ? (externalState?.failureReason ?? null) : null
+  const kidReason = externalReason || (verdict.passed ? '' : explainRunFailure(verdict, getMainCharacterLabel(template), motionVerb)) || errorMessage || '再看看积木的顺序吧！'
   // Each press of “运行” is one attempt; a failed attempt is reported exactly once,
   // even when two failures in a row leave executionState at 'error'.
   const [attemptId, setAttemptId] = useState(0)
   const reportedAttemptRef = useRef(-1)
   const clickLesson=requiredBlocks[0]==='when_clicked'
   const askPrediction = askClickPrediction ?? clickLesson
-  const [prediction,setPrediction]=useState<'automatic'|'needs-click'|null>(null)
+  const [internalPrediction,setInternalPrediction]=useState<'automatic'|'needs-click'|null>(null)
+  // OPS-056：传了 clickPrediction 即为受控（null 表示尚未预测），否则沿用内部状态。
+  const prediction = clickPrediction !== undefined ? clickPrediction : internalPrediction
+  const setPrediction = (value: 'automatic' | 'needs-click') => {
+    onClickPrediction?.(value)
+    if (clickPrediction === undefined) setInternalPrediction(value)
+  }
   // TQ-011: second practice. predict = guess before running; compare = answer after a successful run.
   const practicePick = practice?.choices.find((choice) => choice.id === practiceAnswer)
   const practiceGuessNeeded = practice?.mode === 'predict' && !practicePick
   const practiceQuestionVisible = practice ? practice.mode === 'predict' || executionState === 'success' || Boolean(practicePick) : false
   const practiceDone = Boolean(practice && executionState === 'success' && isPracticeAnswered(practice, practiceAnswer))
   const practiceLocked = practice?.mode === 'predict' && executionState !== 'idle' && executionState !== 'error'
-  const visualScene=stageScene==='meadow'?'草地':template?.starterScene==='garden'?'花园':'森林'
-  const sceneId: SceneId = stageScene==='meadow'?'meadow':template?.starterScene==='garden'?'garden':'forest'
+  const visualScene=effectiveStageScene==='meadow'?'草地':template?.starterScene==='garden'?'花园':'森林'
+  const sceneId: SceneId = effectiveStageScene==='meadow'?'meadow':template?.starterScene==='garden'?'garden':'forest'
   const mainId = template?.starterCharacters[0] ?? 'fox'
   const pickedChoice = mistake?.choices.find((choice) => choice.id === mistakeAnswer)
   const mistakeAnswered = Boolean(pickedChoice?.correct)
   // TQ-010: decided when “运行” is pressed (the verdict depends only on the blocks), so the
   // designed wrong run never shows the failure-style “哎呀” box — the mistake panel explains it.
   const [designedRun, setDesignedRun] = useState(false)
+  const effectiveDesignedRun = isExternal ? externalDesignedRun : designedRun
   const secondId = template?.starterCharacters[1]
 
   useEffect(() => {
+    // OPS-041: external 时不回调——适配器经外壳上报判定，舞台不得再报一次。
+    if (isExternal) return
     if (executionState === 'success') {
       onRunSuccess()
     }
-  }, [executionState, onRunSuccess])
+  }, [executionState, onRunSuccess, isExternal])
 
   useEffect(() => {
+    // OPS-041: external 时不回调（同上）。
+    if (isExternal) return
     if (executionState !== 'error' || reportedAttemptRef.current === attemptId) return
     reportedAttemptRef.current = attemptId
     onRunFailure?.(mistake ? { code: failureCode, message: kidReason, designedMistake: designedRun } : { code: failureCode, message: kidReason })
-  }, [executionState, attemptId, onRunFailure, failureCode, kidReason, mistake, designedRun])
+  }, [executionState, attemptId, onRunFailure, failureCode, kidReason, mistake, designedRun, isExternal])
 
   function handleRun() {
     setAttemptId((id) => id + 1)
@@ -217,7 +299,7 @@ export function PlayableStage({
         <div className="kc-stage-topline">
           <span className="kc-stage-badge">{sceneCopy.badge}</span>
           <span className="flex flex-wrap justify-end gap-1.5">
-            <span data-testid="stage-current-scene" className="kc-stage-scene-chip">当前实际场景：{visualScene}</span>
+            <span data-testid="stage-current-scene" className="kc-stage-scene-chip"><span className="kc-stage-scene-prefix">当前实际</span>场景：{visualScene}</span>
             {/* TQ-009: copy says “走/飞 100 步”, so the stage shows the distance actually moved. */}
             <span data-testid="stage-walked-distance" className="kc-stage-scene-chip">{mainLabel}已{motionWord(motionVerb)} {characterPosition} 步</span>
             {/* UX-204: the friend's position is observable too, even when it stays put. */}
@@ -229,7 +311,7 @@ export function PlayableStage({
 
         <div className="kc-stage-actors">
           <button type="button" aria-label={clickLesson?'点击蝴蝶触发积木程序':mainLabel}
-            disabled={executionState!=='armed'} onClick={()=>void clickCharacter()}
+            disabled={executionState!=='armed'} onClick={()=>{ if (isExternal) { onExternalCharacterClick?.(); return } void clickCharacter() }}
             className="kc-stage-actor kc-stage-actor-main"
             style={{ '--kc-walk': stageWalkProgress(characterPosition) } as CSSProperties}
             data-steps={characterPosition}
@@ -271,6 +353,7 @@ export function PlayableStage({
         </div>
       </div>
 
+      {sceneActions}
       <div className="kc-stage-panel space-y-3">
       {askPrediction ? (
         <div data-testid="garden-prediction" className="rounded-[8px] border border-amber-200 bg-amber-50 p-4">
@@ -318,7 +401,7 @@ export function PlayableStage({
             </div>
           ) : null}
           {practiceGuessNeeded ? (
-            <p data-testid="practice-need-guess" className="mt-2 text-sm font-semibold">👆 先选一个你的猜测，运行按钮就会亮起来。</p>
+            <p data-testid="practice-need-guess" className="mt-2 text-sm font-semibold">{isExternal ? '👆 先选一个你的猜测，再按运行，看看猜得对不对。' : '👆 先选一个你的猜测，运行按钮就会亮起来。'}</p>
           ) : null}
           {practiceDone ? <p data-testid="practice-done" className="mt-2 font-bold text-emerald-800">✅ {practice.done}</p> : null}
         </div>
@@ -358,7 +441,7 @@ export function PlayableStage({
                 程序已准备，但蝴蝶还没动。现在请亲自点击舞台上的蝴蝶！
               </div>
             ):null}
-            {executionState === 'error' && mistake && designedRun ? (
+            {executionState === 'error' && mistake && effectiveDesignedRun ? (
               <div className="kc-feedback" data-failure-code={failureCode ?? undefined} data-testid="mistake-run-result">
                 {mistakeAnswered ? '👍 你看懂啦！照上面 🛠 的办法修好程序，再运行一次。' : '🔍 这就是错误程序运行的样子。看看舞台，回答上面的问题吧！'}
               </div>
@@ -385,7 +468,7 @@ export function PlayableStage({
           {/* UX-204: running is not idle — the ready copy must not show mid-run. */}
           {executionState === 'running' ? (
             <div className="kc-feedback">运行中，看看角色怎么做。</div>
-          ) : executionState !== 'error' && executionState !== 'success' && executionState !== 'armed' ? (
+          ) : !sceneActions && executionState !== 'error' && executionState !== 'success' && executionState !== 'armed' ? (
             <div className="kc-feedback">{clickLesson ? '准备就绪。先按「启动点击程序」，再点一下蝴蝶。' : '准备就绪。点击「运行」观察角色动作与对白。'}</div>
           ) : null}
         </div>
@@ -396,6 +479,8 @@ export function PlayableStage({
             {actionLog.map((line, i) => <li key={i}>{line}</li>)}
           </ol>
         ) : null}
+        {/* OPS-041: external 时不渲染运行/重置按钮——外壳的运行按钮是唯一运行入口。 */}
+        {!isExternal ? (
         <div className="kc-run-actions">
           <button
             type="button"
@@ -417,6 +502,7 @@ export function PlayableStage({
             重置
           </button>
         </div>
+        ) : null}
       </div>
     </section>
   )

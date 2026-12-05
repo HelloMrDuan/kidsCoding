@@ -1,0 +1,98 @@
+/**
+ * G2-U4 草稿库：按 owner + 课程 + 关卡隔离，存在本机 IndexedDB。
+ * 同一账号的不同孩子、不同课程、不同关卡互不覆盖；换设备不会同步。
+ */
+
+export type U4LevelDraft = {
+  archive: ArrayBuffer
+  updatedAt: number
+  passedAt: number | null
+  form: Record<string, string>
+}
+
+export type U4CourseDraft = {
+  lastLevel: string
+  levels: Record<string, U4LevelDraft>
+  revision: number
+}
+
+const DATABASE = 'kidscoding-g2-u4-course'
+const STORE = 'courses'
+
+function database(): Promise<IDBDatabase> {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open(DATABASE, 1)
+    open.onupgradeneeded = () => {
+      if (!open.result.objectStoreNames.contains(STORE)) open.result.createObjectStore(STORE)
+    }
+    open.onsuccess = () => resolve(open.result)
+    open.onerror = () => reject(open.error)
+    open.onblocked = () => reject(new Error('本机课程草稿库正在被其他窗口占用。'))
+  })
+}
+
+export async function loadCourseDraft(owner: string, lessonId: string): Promise<U4CourseDraft | undefined> {
+  const db = await database()
+  try {
+    return await new Promise<U4CourseDraft | undefined>((resolve, reject) => {
+      const request = db.transaction(STORE).objectStore(STORE).get([owner, lessonId])
+      request.onsuccess = () => resolve(request.result as U4CourseDraft | undefined)
+      request.onerror = () => reject(request.error)
+    })
+  } finally {
+    db.close()
+  }
+}
+
+/**
+ * 保存整份课程草稿。`baseRevision` 是页面读到的版本号；有人在别处
+ * 先保存时抛错，绝不静默覆盖。
+ */
+export async function saveCourseDraft(
+  owner: string,
+  lessonId: string,
+  draft: U4CourseDraft,
+  baseRevision: number,
+): Promise<number> {
+  const db = await database()
+  try {
+    return await new Promise<number>((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readwrite')
+      const store = tx.objectStore(STORE)
+      const key = [owner, lessonId]
+      const request = store.get(key)
+      let conflict = false
+      const revision = baseRevision + 1
+      request.onsuccess = () => {
+        const current = request.result as U4CourseDraft | undefined
+        if ((current?.revision ?? 0) !== baseRevision) {
+          conflict = true
+          tx.abort()
+          return
+        }
+        store.put({ ...draft, revision }, key)
+      }
+      tx.oncomplete = () => resolve(revision)
+      tx.onabort = () =>
+        reject(
+          conflict
+            ? new Error('另一个页面已经保存了更新的草稿。请先导出这一份，再打开最新草稿。')
+            : tx.error,
+        )
+    })
+  } finally {
+    db.close()
+  }
+}
+
+export function mergeLevel(
+  draft: U4CourseDraft | undefined,
+  levelId: string,
+  level: U4LevelDraft,
+): U4CourseDraft {
+  return {
+    revision: draft?.revision ?? 0,
+    lastLevel: levelId,
+    levels: { ...(draft?.levels ?? {}), [levelId]: level },
+  }
+}

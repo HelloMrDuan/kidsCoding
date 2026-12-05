@@ -1,0 +1,137 @@
+
+> kids-coding-web@0.1.0 prebuild
+> node ./scripts/copy-blockly-media.mjs && node ./scripts/copy-scratch-vm.mjs && node ./scripts/copy-python-create-runtime.mjs
+
+[copy-blockly-media] copied 16 files to public/blockly-media/
+[copy-scratch-vm] copied 3 files to public/scratch-vm/
+
+> kids-coding-web@0.1.0 build
+> next build --webpack
+
+▲ Next.js 16.2.1 (webpack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 32.3s
+  Running TypeScript ...
+  Finished TypeScript in 34.2s ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/49) ...
+  Generating static pages using 15 workers (12/49) 
+  Generating static pages using 15 workers (24/49) 
+  Generating static pages using 15 workers (36/49) 
+✓ Generating static pages using 15 workers (49/49) in 1789ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /admin
+├ ○ /admin/catalog
+├ ƒ /admin/catalog/[lessonId]
+├ ƒ /admin/lessons/[lessonId]
+├ ƒ /api/admin/ai/curriculum-skeleton
+├ ƒ /api/admin/ai/lessons/[lessonId]/generate-draft
+├ ƒ /api/admin/ai/settings
+├ ƒ /api/admin/lessons/[lessonId]
+├ ƒ /api/admin/lessons/[lessonId]/draft
+├ ƒ /api/admin/lessons/[lessonId]/publish
+├ ƒ /api/admin/lessons/[lessonId]/rollback
+├ ƒ /api/admin/payments/orders/[orderId]/reconcile
+├ ƒ /api/bind-account
+├ ƒ /api/checkout
+├ ƒ /api/course-access
+├ ƒ /api/curriculum/catalog
+├ ƒ /api/curriculum/launch
+├ ƒ /api/guardian-consent
+├ ƒ /api/guest
+├ ƒ /api/health
+├ ƒ /api/lesson-draft-owner
+├ ƒ /api/payments/orders/[orderId]
+├ ƒ /api/payments/providers/[provider]/webhook
+├ ƒ /api/payments/stripe/webhook
+├ ƒ /api/practice/drafts
+├ ƒ /api/practice/scratch
+├ ƒ /api/setup/admin/bootstrap
+├ ○ /auth/bind
+├ ○ /cards
+├ ƒ /create
+├ ƒ /create/python/[id]
+├ ƒ /create/scratch/[id]
+├ ƒ /create/session
+├ ○ /lab/scratch-gui-spike
+├ ƒ /learn/ai-python-lab-u1-l06/[lessonId]
+├ ƒ /learn/ai-python-lab-u3-l02/[lessonId]
+├ ƒ /learn/ai-python-lab-u3-l03/[lessonId]
+├ ƒ /learn/ai-python-lab-u3-l04/[lessonId]
+├ ƒ /learn/ai-python-lab-u3-l05/[lessonId]
+├ ƒ /learn/ai-python-lab-u3-l06/[lessonId]
+├ ƒ /learn/ai-python-lab-u3/[lessonId]
+├ ƒ /learn/ai-python-lab-u4-l01/[lessonId]
+├ ƒ /learn/ai-python-lab-u4-l02/[lessonId]
+├ ƒ /learn/ai-python-lab/[lessonId]
+├ ƒ /learn/catalog
+├ ƒ /learn/catalog/[lessonId]
+├ ƒ /learn/classify-lab/[lessonId]
+├ ○ /learn/dance-show
+├ ƒ /learn/event-lab/[lessonId]
+├ ○ /learn/g2-u3-l02
+├ ○ /learn/g2-u3-l03
+├ ○ /learn/g2-u3-l04
+├ ○ /learn/g2-u3-l05
+├ ○ /learn/g2-u3-l06
+├ ƒ /learn/g2-u4-l01
+├ ƒ /learn/g2-u4-l02
+├ ƒ /learn/g2-u4-l03
+├ ƒ /learn/g2-u4-l04
+├ ƒ /learn/g2-u4-l05
+├ ƒ /learn/g2-u4-l06
+├ ƒ /learn/grid-lab/[lessonId]
+├ ƒ /learn/lesson/[lessonId]
+├ ○ /learn/lesson/lesson-01-forest-hello
+├ ○ /learn/map
+├ ƒ /learn/portfolio
+├ ƒ /learn/python-lab/[lessonId]
+├ ƒ /learn/remedial/[remedialId]
+├ ƒ /learn/scratch-lab/[lessonId]
+├ ƒ /learn/scratch-lab/G2-U1-L03/golden
+├ ƒ /learn/scratch-lab/G3-U1-L02/golden
+├ ƒ /learn/scratch-lab/G3-U4-L01/golden
+├ ƒ /learn/scratch-lab/G3-U4-L02/golden
+├ ƒ /learn/scratch-lab/G3-U4-L03/golden
+├ ƒ /learn/scratch-lab/G3-U4-L04/golden
+├ ƒ /learn/scratch-lab/G3-U4-L05/golden
+├ ƒ /learn/scratch-lab/G3-U4-L06/golden
+├ ƒ /learn/story-lab/[lessonId]
+├ ƒ /learn/story-lab/G1-U1-L01
+├ ƒ /learn/story-lab/G1-U1-L01/golden
+├ ƒ /learn/workspace/[lessonId]
+├ ○ /onboarding/age
+├ ○ /onboarding/check
+├ ○ /parent/overview
+├ ƒ /parent/projects/[projectId]
+├ ƒ /parent/purchase
+├ ƒ /parent/purchase/success
+├ ƒ /project/[projectId]/complete
+├ ƒ /setup/admin
+├ ○ /setup/local-admin/login
+├ ○ /studio
+├ ƒ /studio/blockly/event/[lessonId]
+├ ƒ /studio/blockly/grid/[lessonId]
+├ ƒ /studio/blockly/launch/[lessonId]
+├ ƒ /studio/blockly/lesson-01-forest-hello
+├ ƒ /studio/blockly/project/[projectId]
+├ ƒ /studio/blockly/project/grid/[lessonId]
+├ ƒ /studio/demo/[lessonId]
+├ ○ /studio/scratch/dance-show
+├ ○ /studio/scratch/free
+├ ƒ /studio/scratch/free/[projectId]
+├ ○ /studio/scratch/g2-u3-l02
+└ ƒ /test-fixtures/ux-003
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

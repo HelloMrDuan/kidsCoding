@@ -1,14 +1,10 @@
 import {expect, test} from '@playwright/test'
 import {readFile} from 'node:fs/promises'
-import {mutateSb3, openG2Lab, unzip, routeLocalScratchVm, selectTarget, spriteState, stageSprite} from './scratch-g2-helpers'
+import {mutateSb3, openG2Lab, unzip, selectTarget, spriteState, stageSprite} from './scratch-g2-helpers'
 
 // G2-U1 lessons on the real Scratch VM (scratch-vm@5.0.300 in a sandboxed
 // iframe). No VM mocks: every task state below comes from VM SAY events,
 // VM target coordinates and the VM's own .sb3 serializer.
-test.beforeEach(async ({page}) => {
-  await routeLocalScratchVm(page)
-})
-
 const L01 = 'G2-U1-L01'
 const L01_SAMPLE = 'public/scratch-samples/g2-u1-l01-park-friends.sb3.b64'
 
@@ -443,11 +439,12 @@ const L03_SAMPLE = 'public/scratch-samples/g2-u1-l03-forest-concert.sb3.b64'
 const soundLog = (page: import('@playwright/test').Page) => page.getByTestId('g2-sound-log')
 
 test.describe('G2-U1-L03 设置背景和声音', () => {
-  test('catalog entry opens the concert lab; the VM counts 3 bell plays for the prediction; the stage backdrop switches to 绿色草地 (practice A)', async ({page}) => {
+  test('legacy concert lab: the VM counts 3 bell plays for the prediction; the stage backdrop switches to 绿色草地 (practice A)', async ({page}) => {
     test.setTimeout(150_000)
     await page.goto(`/learn/catalog/${L03}`)
     await expect(page.getByTestId('catalog-lesson-maturity')).toHaveAttribute('data-level', '3')
-    await page.getByTestId('scratch-trial-entry').click()
+    await expect(page.getByTestId('scratch-trial-entry')).toHaveAttribute('href', `/learn/scratch-lab/${L03}/golden`)
+    await page.goto(`/learn/scratch-lab/${L03}`)
     await expect(page.getByTestId('g2-vm-status')).toContainText('已加载项目', {timeout: 60_000})
     await expect(page.getByRole('heading', {name: '设置背景和声音'})).toBeVisible()
     await expect(page.getByTestId('g2-backdrop')).toHaveText('夜晚森林')

@@ -45,7 +45,7 @@ export type GridLessonStep = {
   /** error-lab: the starter program must be run and produce this failure before a fix counts. */
   errorLab?: { expect: GridFailure; expected: string; actual: string }
   /** creative: the child places the goal on one of these cells, then programs a route to it. */
-  creative?: { prompt: string; goalChoices: Cell[]; /** Story names for the choices, same order (e.g. who the letter goes to). */ labels?: string[]; /** G0-U3: the footprint pattern each choice asks for (same order as goalChoices). */ patterns?: Footprint[][]; /** G0-U3-L02: the puddles each choice puts on the path (same order as goalChoices). */ waters?: Cell[][]; /** G0-U3-L03: the flower pots each choice puts on the path (same order as goalChoices). */ pots?: Cell[][] }
+  creative?: { prompt: string; goalChoices: Cell[]; /** Story names for the choices, same order (e.g. who the letter goes to). */ labels?: string[]; /** G0-U3: the footprint pattern each choice asks for (same order as goalChoices). */ patterns?: Footprint[][]; /** G0-U3-L02: the puddles each choice puts on the path (same order as goalChoices). */ waters?: Cell[][]; /** G0-U3-L03: the flower pots each choice puts on the path (same order as goalChoices). */ pots?: Cell[][]; /** Full grid layout for each choice. */ layouts?: GridLevel[] }
 }
 
 export type GridLesson = {
@@ -54,6 +54,8 @@ export type GridLesson = {
   story: string
   concept: string
   objectives: string[]
+  layoutMode?: 'golden'
+  trialIntroduction?: { title: string; description: string; action: string }
   /** Lesson-specific diagnosis per engine failure, shown instead of the generic copy. */
   diagnoses: Partial<Record<GridFailure, string>>
   steps: GridLessonStep[]
@@ -64,7 +66,9 @@ export type GridLesson = {
   /** 复盘: a what-if question with its answer, shown with the mistakes the child really met. */
   review?: { whatIf: string; answer: string }
   /** Unit project: the child's own program from this step becomes a saved, replayable card. */
-  project?: { stepId: string; title: string }
+  project?: { stepId: string; title: string; passedText?: string; showInPortfolio?: boolean }
+  /** An earned lesson badge. Official rewards are handled by the published-course system. */
+  completionBadge?: string
 }
 
 const P = (...types: string[]) => ['when_start', ...types]
@@ -164,7 +168,7 @@ const L01: GridLesson = {
       id: 'fix-loose-block',
       kind: 'practice-b',
       title: '练习 B：找回掉队的积木',
-      instruction: '小兔子拼的程序有一块箭头掉队了。先运行，看小狐狸停在哪；再把掉队的箭头接回“开始时”下面。',
+      instruction: '这段程序有一块箭头掉队了。先运行，看小狐狸停在哪；再把掉队的箭头接回“开始时”下面。',
       predict: '先猜一猜：掉队的箭头会不会跟着运行？',
       level: { cols: 4, rows: 1, start: { x: 0, y: 0, facing: 'right' }, goal: { x: 3, y: 0 }, scenery: 'treehouse' },
       allowedBlocks: ['when_start', r, f],
@@ -234,7 +238,7 @@ const L02: GridLesson = {
       id: 'wrong-way',
       kind: 'error-lab',
       title: '错误实验：箭头指反了',
-      instruction: '蘑菇屋在小狐狸正上方 2 格，可小兔子拼的是两块“向下走一格”。这是一个故意的错误：先按原样运行，看看小狐狸往哪走，再把方向改对。',
+      instruction: '蘑菇屋在小狐狸正上方 2 格，可下面这段程序拼的是两块“向下走一格”。这是一个故意的错误：先按原样运行，看看小狐狸往哪走，再把方向改对。',
       predict: '先猜一猜：用“向下”的箭头，小狐狸会走到哪里？',
       predictChoices: [
         { text: '往上走到蘑菇屋', when: 'pass' },
@@ -301,7 +305,7 @@ const L02: GridLesson = {
       id: 'fix-route',
       kind: 'practice-b',
       title: '练习 B：修好邮差的路线',
-      instruction: '小兔子画的路线会掉进小河。先运行，看在哪一步掉下去，再改好。可以清空后重拼。',
+      instruction: '这段程序走的路线会掉进小河。先运行，看在哪一步掉下去，再改好。可以清空后重拼。',
       predict: '先猜一猜：小狐狸会在第几块积木掉进河里？',
       level: {
         cols: 4, rows: 3,
@@ -379,7 +383,7 @@ const L03: GridLesson = {
       id: 'one-short',
       kind: 'error-lab',
       title: '错误实验：少数了一步',
-      instruction: '蘑菇屋在第 4 格，小兔子只接了 2 块“向右走一格”。这是一个故意的错误：先按原样运行，看看小狐狸停在哪，再补上缺的那一步。',
+      instruction: '蘑菇屋在第 4 格，下面这段程序只接了 2 块“向右走一格”。这是一个故意的错误：先按原样运行，看看小狐狸停在哪，再补上缺的那一步。',
       predict: '先猜一猜：只接 2 块，小狐狸会停在哪？',
       predictChoices: [
         { text: '刚好停在蘑菇屋', when: 'pass' },
@@ -443,7 +447,7 @@ const L03: GridLesson = {
       id: 'one-step-too-far',
       kind: 'practice-b',
       title: '练习 B：多走了一步',
-      instruction: '小兔子的程序走过了蘑菇屋。先运行看看差几格，再用“撤回最后一块”改好。',
+      instruction: '这段程序走过了蘑菇屋。先运行看看差几格，再用“撤回最后一块”改好。',
       predict: '先猜一猜：这个程序会停在蘑菇屋的哪一边？',
       level: { cols: 5, rows: 1, start: { x: 0, y: 0, facing: 'right' }, goal: { x: 3, y: 0 }, scenery: 'counting' },
       allowedBlocks: ['when_start', r, f],
@@ -515,7 +519,7 @@ const L04: GridLesson = {
       id: 'turn-not-walk',
       kind: 'error-lab',
       title: '错误实验：转了身却没走',
-      instruction: '蘑菇屋就在小狐狸上面 1 格。小兔子的程序只有一块“向左转”。这是一个故意的错误：先按原样运行，看看小狐狸会不会走到蘑菇屋，再修好它。',
+      instruction: '蘑菇屋就在小狐狸上面 1 格。下面这段程序只有一块“向左转”。这是一个故意的错误：先按原样运行，看看小狐狸会不会走到蘑菇屋，再修好它。',
       predict: '先猜一猜：只有一块“向左转”，小狐狸会怎样？',
       predictChoices: [
         { text: '往上走到蘑菇屋', when: 'pass' },
@@ -580,8 +584,8 @@ const L04: GridLesson = {
       id: 'wrong-turn',
       kind: 'practice-b',
       title: '练习 B：转错了方向',
-      instruction: '小兔子的程序把两次转弯弄反了，小狐狸撞上了石头。先运行看它怎么走，再改好（可以清空后重拼）。',
-      predict: '先猜一猜：小兔子的第一次转弯，让小狐狸往上还是往下？',
+      instruction: '这段程序把两次转弯弄反了，小狐狸撞上了石头。先运行看它怎么走，再改好（可以清空后重拼）。',
+      predict: '先猜一猜：这段程序的第一次转弯，让小狐狸往上还是往下？',
       level: { cols: 5, rows: 4, start: { x: 0, y: 2, facing: 'right' }, goal: { x: 4, y: 1 }, rocks: [{ x: 2, y: 2 }, { x: 2, y: 3 }], scenery: 'turnsign' },
       allowedBlocks: ['when_start', f, tl, tr],
       starterBlocks: [{ type: 'when_start' }, { type: f }, { type: tr }, { type: f }, { type: tl }, { type: f }, { type: f }, { type: f }],
@@ -658,7 +662,7 @@ const L05: GridLesson = {
       id: 'locked-door',
       kind: 'error-lab',
       title: '错误实验：直接冲向锁着的门',
-      instruction: '小兔子的程序是一直向右走 4 格，没有捡钥匙，也没有开门。这是一个故意的错误：先按原样运行，看看门会不会自己开，再按“捡钥匙 → 开门 → 走过去”修好。',
+      instruction: '这段程序是一直向右走 4 格，没有捡钥匙，也没有开门。这是一个故意的错误：先按原样运行，看看门会不会自己开，再按“捡钥匙 → 开门 → 走过去”修好。',
       predict: '先猜一猜：不捡钥匙一直往前走，会怎样？',
       predictChoices: [
         { text: '穿过门走到蘑菇屋', when: 'pass' },
@@ -722,7 +726,7 @@ const L05: GridLesson = {
       id: 'forgot-key',
       kind: 'practice-b',
       title: '练习 B：忘了捡钥匙',
-      instruction: '小兔子的程序路过钥匙却没有捡，门打不开。先运行看看，再把“捡起钥匙”放到对的位置（可以清空后重拼）。',
+      instruction: '这段程序让小狐狸路过钥匙却没有捡，门打不开。先运行看看，再把“捡起钥匙”放到对的位置（可以清空后重拼）。',
       predict: '先猜一猜：程序会在哪一块积木停下来？',
       level: { cols: 6, rows: 3, start: { x: 0, y: 1, facing: 'right' }, goal: { x: 5, y: 1 }, key: { x: 2, y: 1 }, door: { x: 4, y: 1 }, rocks: [{ x: 4, y: 0 }, { x: 4, y: 2 }], scenery: 'keyhook' },
       allowedBlocks: ['when_start', r, f, k, o],
@@ -810,7 +814,7 @@ const L06: GridLesson = {
       id: 'mixed-up-card',
       kind: 'error-lab',
       title: '错误实验：寻路卡排错了一块',
-      instruction: '这张寻路卡的积木都对，可是有一块排错了位置：小狐狸还没走到钥匙那一格，就先“向上走”了。这是一个故意的错误：先按原样运行，看看在哪一步出问题，再把顺序排对。',
+      instruction: '这张寻路卡的积木都对，可是有一块排错了位置：小狐狸走到了钥匙那一格，还没捡钥匙就先“向上走”了。这是一个故意的错误：先按原样运行，看看在哪一步出问题，再把顺序排对。',
       predict: '先猜一猜：小狐狸会在哪一步出问题？',
       predictChoices: [
         { text: '一路顺利走到蘑菇屋', when: 'pass' },

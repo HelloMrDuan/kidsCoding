@@ -4,6 +4,7 @@
   "assets": [
     { "path": "assets/map-terrain.svg", "license": "original", "source": "本项目手绘 SVG，UX-101（commit 1d82165）" },
     { "path": "scratch-samples/meteor-clones.sb3", "license": "original", "source": "本项目原创 Scratch 示例作品（commit bf72b97）" },
+    { "path": "scratch-samples/g3-u1-l02-golden-starter.sb3", "license": "original", "source": "由 examples/scratch/g3/build_golden_project.py 使用本项目原创流星工程、meteor.svg 和 stage-stars.svg 生成" },
     { "path": "scratch-samples/g2-u1-l01-park-friends.sb3.b64", "license": "original", "source": "本项目原创 G2-U1-L01 Scratch 示例作品（.sb3 的 base64 文本），原创 SVG（春日公园/小橘猫/小鸟），由 examples/scratch/g2/build_g2_projects.py 生成" },
     { "path": "scratch-samples/g2-u1-l02-cat-costumes.sb3.b64", "license": "original", "source": "本项目原创 G2-U1-L02 Scratch 示例作品（.sb3 的 base64 文本），原创 SVG（演出舞台/小橘猫站立与挥手/小鸟收翅与展翅），由 examples/scratch/g2/build_g2_projects.py 生成" },
     { "path": "scratch-samples/g2-u1-l03-forest-concert.sb3.b64", "license": "original", "source": "本项目原创 G2-U1-L03 Scratch 示例作品（.sb3 的 base64 文本），原创 SVG（夜晚森林/绿色草地/小橘猫/小鸟）与程序合成的原创 WAV 音效（开幕铃/叽叽/啾啾），由 examples/scratch/g2/build_g2_projects.py 生成" },
@@ -17,6 +18,7 @@
     { "path": "scratch-samples/g2-u2-l05-sync-show.sb3.b64", "license": "original", "source": "本项目原创 G2-U2-L05 Scratch 示例作品（.sb3 的 base64 文本），原创 SVG（森林剧场背景、小狐狸，小白兔复用 G2-U1-L05 原创图）与程序合成的原创 WAV 音效（开演铃，纯正弦合成，无采样），由 examples/scratch/g2/build_g2_projects.py 生成" },
     { "path": "scratch-samples/g2-u2-l06-music-short.sb3.b64", "license": "original", "source": "本项目原创 G2-U2-L06 Scratch 示例作品（.sb3 的 base64 文本），原创 SVG（开场/音乐舞台/谢幕背景、小橘猫两帧、小鼓均复用 G2-U1/G2-U2 原创图）与程序合成的原创 WAV 音效（咚，纯正弦合成，无采样），由 examples/scratch/g2/build_g2_projects.py 生成" },
     { "path": "scratch-samples/g2-u3-l01-boat-keys.sb3.b64", "license": "original", "source": "本项目原创 G2-U3-L01 Scratch 示例作品（.sb3 的 base64 文本），原创 SVG（海洋巡逻/巡逻小船），由 examples/scratch/g2/build_g2_projects.py 生成" },
+    { "path": "scratch-g2-u4-runner.html", "license": "original", "source": "本项目原创 G2-U4 真实运行判定页（RELEASE-105），只加载仓库自带 scratch-vm/scratch-render 与内联脚本，不含第三方素材" },
     { "path": "v2/hero-studio.webp", "license": "original", "source": "本项目为 V2 设计生成的原创插画（UX-601，commit fbc8b68）" },
     { "path": "v2/track-blockly.webp", "license": "original", "source": "本项目为 V2 设计生成的原创插画（UX-601）" },
     { "path": "v2/track-python.webp", "license": "original", "source": "本项目为 V2 设计生成的原创插画（UX-601）" },
@@ -48,6 +50,30 @@
     { "path": "kc-scenes/mushroom-path.svg", "license": "original", "source": "本项目新绘 SVG，G0-U3-L01 故事场景（小熊的蘑菇路牌，红蓝红蓝四个脚印），与 grid-stage.tsx 内联 MushroomPath 几何一致" },
     { "path": "kc-scenes/puddle-sign.svg", "license": "original", "source": "本项目新绘 SVG，G0-U3-L02 故事场景（小兔子的水坑路牌，两下跳跃越过两个水坑），与 grid-stage.tsx 内联 PuddleSign 几何一致" },
     { "path": "kc-scenes/watering-plan.svg", "license": "original", "source": "本项目新绘 SVG，G0-U3-L03 故事场景（浇水机器人的巡回计划，四盆花各一份水），与 grid-stage.tsx 内联 WateringPlan 几何一致" },
-    { "path": "kc-scenes/firefly-night.svg", "license": "original", "source": "本项目新绘 SVG，G0-U3-L04 故事场景（池塘边的萤火虫夜晚），与 event-stage.tsx 内联 FireflyNight 几何一致" }
+    { "path": "kc-scenes/firefly-night.svg", "license": "original", "source": "本项目新绘 SVG，G0-U3-L04 故事场景（池塘边的萤火虫夜晚），与 event-stage.tsx 内联 FireflyNight 几何一致" },
+    { "path": "scratch-samples/g3-u1-l01-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U1-L01 Scratch 初始作品（硬编码移动步长的画笔示例，供学生接上尺寸参数），素材源自同项目 PR #260 的课程样例" },
+    { "path": "scratch-samples/g3-u1-l03-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U1-L03 Scratch 初始作品（列表背包），由 apps/web/scripts/g3/build.mjs 与原创 SVG 素材生成" },
+    { "path": "scratch-samples/g3-u1-l04-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U1-L04 Scratch 初始作品（状态与造型），由 apps/web/scripts/g3/build.mjs 与原创 SVG 素材生成" },
+    { "path": "scratch-samples/g3-u1-l05-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U1-L05 Scratch 初始作品（克隆敌机编队），由 apps/web/scripts/g3/build.mjs 与原创 SVG 素材生成" },
+    { "path": "scratch-samples/g3-u1-l06-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U1-L06 Scratch 初始作品（星际防御游戏），由 apps/web/scripts/g3/build.mjs 与原创 SVG 素材生成" },
+    { "path": "scratch-samples/g3-u2-l01-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U2-L01 奇幻城堡示例作品，全部 SVG（城堡大厅/塔楼/胜利庭院、勇者、路牌）由 apps/web/scripts/g3u2/assets-u2.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u2-l02-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U2-L02 多背景示例作品，全部 SVG（城堡大厅/塔楼/地牢/胜利庭院、勇者、路牌）由 apps/web/scripts/g3u2/assets-u2.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u2-l03-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U2-L03 收集与解锁示例作品，全部 SVG（城堡大厅/胜利庭院、勇者、钥匙、门）由 apps/web/scripts/g3u2/assets-u2.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u2-l04-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U2-L04 移动平台示例作品，全部 SVG（城堡大厅/塔楼、勇者、石台）由 apps/web/scripts/g3u2/assets-u2.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u2-l05-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U2-L05 失败重来示例作品，全部 SVG（城堡大厅/地牢、勇者、尖刺、金币）由 apps/web/scripts/g3u2/assets-u2.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u2-l06-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U2-L06 奇幻城堡冒险示例作品，全部 SVG（城堡大厅/地牢/胜利庭院、勇者、钥匙、门、尖刺）由 apps/web/scripts/g3u2/assets-u2.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u3-l01-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U3-L01 模拟昼夜示例作品，全部 SVG（实验室/天空/草地/骰子/小球/兔子/狐狸/展板）由 apps/web/scripts/g3u3/assets-u3.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u3-l02-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U3-L02 雨滴落下示例作品，全部 SVG（实验室/天空/草地/骰子/小球/兔子/狐狸/展板）由 apps/web/scripts/g3u3/assets-u3.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u3-l03-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U3-L03 掷骰子概率示例作品，全部 SVG（实验室/天空/草地/骰子/小球/兔子/狐狸/展板）由 apps/web/scripts/g3u3/assets-u3.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u3-l04-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U3-L04 小球反弹示例作品，全部 SVG（实验室/天空/草地/骰子/小球/兔子/狐狸/展板）由 apps/web/scripts/g3u3/assets-u3.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u3-l05-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U3-L05 生态食物链示例作品，全部 SVG（实验室/天空/草地/骰子/小球/兔子/狐狸/展板）由 apps/web/scripts/g3u3/assets-u3.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u3-l06-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U3-L06 科学互动展板示例作品，全部 SVG（实验室/天空/草地/骰子/小球/兔子/狐狸/展板）由 apps/web/scripts/g3u3/assets-u3.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u4-l01-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U4-L01 提出自己的游戏点子示例作品，全部 SVG（工作室/森林/太空背景与点子灯、小猫、机器人、星星、陨石、测试员、主持人、彩带）由 apps/web/scripts/g3u4/assets-u4.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u4-l02-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U4-L02 制作角色与世界观示例作品，全部 SVG（工作室/森林/太空背景与点子灯、小猫、机器人、星星、陨石、测试员、主持人、彩带）由 apps/web/scripts/g3u4/assets-u4.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u4-l03-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U4-L03 完成试玩版本示例作品，全部 SVG（工作室/森林/太空背景与点子灯、小猫、机器人、星星、陨石、测试员、主持人、彩带）由 apps/web/scripts/g3u4/assets-u4.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u4-l04-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U4-L04 三轮用户反馈示例作品，全部 SVG（工作室/森林/太空背景与点子灯、小猫、机器人、星星、陨石、测试员、主持人、彩带）由 apps/web/scripts/g3u4/assets-u4.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u4-l05-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U4-L05 优化玩法与表现示例作品，全部 SVG（工作室/森林/太空背景与点子灯、小猫、机器人、星星、陨石、测试员、主持人、彩带）由 apps/web/scripts/g3u4/assets-u4.mjs 内联生成，由同目录 build.mjs 打包" },
+    { "path": "scratch-samples/g3-u4-l06-golden-starter.sb3", "license": "original", "source": "本项目原创 G3-U4-L06 个人创作发布会示例作品，全部 SVG（工作室/森林/太空背景与点子灯、小猫、机器人、星星、陨石、测试员、主持人、彩带）由 apps/web/scripts/g3u4/assets-u4.mjs 内联生成，由同目录 build.mjs 打包" }
+
   ]
 }
