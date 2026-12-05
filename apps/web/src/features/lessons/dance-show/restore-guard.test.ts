@@ -170,6 +170,29 @@ function richProject(targets: ScratchTarget[]): ScratchProject {
   return { targets } as unknown as ScratchProject
 }
 
+/** 自定义积木（procedures_prototype）fixture：mutation 含 proccode 与参数。 */
+const customMutation: Record<string, unknown> = {
+  tagName: 'mutation',
+  children: [],
+  proccode: '跳 %n 步',
+  argumentids: '["a1"]',
+  argumentnames: '["步数"]',
+  argumentdefaults: '["10"]',
+  warp: 'false',
+}
+
+function customPrototype(mutation: Record<string, unknown>): ScratchBlock {
+  return {
+    opcode: 'procedures_prototype',
+    next: null,
+    parent: null,
+    topLevel: true,
+    inputs: {},
+    fields: {},
+    mutation,
+  } as unknown as ScratchBlock
+}
+
 describe('validateRestoredProject', () => {
   it('内容相同、积木/变量 id 重排、key 顺序不同、画布坐标不同 → 通过', () => {
     const saved = richProject([stageTarget(), catTarget()])
@@ -314,6 +337,122 @@ describe('validateRestoredProject', () => {
     const result = validateRestoredProject(richProject([stageTarget(), changed]), saved)
     expect(result.ok).toBe(false)
     if (!result.ok) expect(result.reason).toContain('当前造型不一样')
+  })
+
+  /**
+   * 收口整改项 1（ChatGPT 复审 HOLD）：恢复校验须补齐实际影响作品
+   * 运行的有效内容——角色位置、朝向、大小、显示状态、自定义积木
+   * mutation、造型顺序；序列化规范化（缺失字段按默认值、内部 id
+   * 不认）继续保留。
+   */
+  it('同名角色位置变了 → 不通过，原因指明位置', () => {
+    const saved = richProject([stageTarget(), catTarget()])
+    const changed = catTarget({ x: 100, y: -50 })
+    const result = validateRestoredProject(richProject([stageTarget(), changed]), saved)
+    expect(result.ok).toBe(false)
+    if (!result.ok) expect(result.reason).toContain('位置不一样')
+  })
+
+  it('同名角色朝向变了 → 不通过', () => {
+    const saved = richProject([stageTarget(), catTarget()])
+    const changed = catTarget({ direction: 180 })
+    const result = validateRestoredProject(richProject([stageTarget(), changed]), saved)
+    expect(result.ok).toBe(false)
+    if (!result.ok) expect(result.reason).toContain('朝向不一样')
+  })
+
+  it('同名角色大小变了 → 不通过', () => {
+    const saved = richProject([stageTarget(), catTarget()])
+    const changed = catTarget({ size: 50 })
+    const result = validateRestoredProject(richProject([stageTarget(), changed]), saved)
+    expect(result.ok).toBe(false)
+    if (!result.ok) expect(result.reason).toContain('大小不一样')
+  })
+
+  it('同名角色隐藏了 → 不通过，原因指明显示状态', () => {
+    const saved = richProject([stageTarget(), catTarget()])
+    const changed = catTarget({ visible: false })
+    const result = validateRestoredProject(richProject([stageTarget(), changed]), saved)
+    expect(result.ok).toBe(false)
+    if (!result.ok) expect(result.reason).toContain('显示状态不一样')
+  })
+
+  it('位置等字段缺失 → 按 Scratch 默认值补齐，通过', () => {
+    const saved = richProject([stageTarget(), catTarget()])
+    const loaded = richProject([
+      stageTarget(),
+      catTarget({ x: 0, y: 0, direction: 90, size: 100, visible: true }),
+    ])
+    expect(validateRestoredProject(loaded, saved)).toEqual({ ok: true })
+  })
+
+  it('自定义积木 proccode 变了 → 不通过，原因指明积木', () => {
+    const saved = richProject([
+      stageTarget(),
+      catTarget({ blocks: { p1: customPrototype(customMutation) } }),
+    ])
+    const changed = richProject([
+      stageTarget(),
+      catTarget({
+        blocks: { p1: customPrototype({ ...customMutation, proccode: '转 %n 度' }) },
+      }),
+    ])
+    const result = validateRestoredProject(changed, saved)
+    expect(result.ok).toBe(false)
+    if (!result.ok) expect(result.reason).toContain('积木不一样')
+  })
+
+  it('自定义积木 warp 变了 → 不通过（是否刷新屏幕运行也是有效内容）', () => {
+    const saved = richProject([
+      stageTarget(),
+      catTarget({ blocks: { p1: customPrototype(customMutation) } }),
+    ])
+    const changed = richProject([
+      stageTarget(),
+      catTarget({ blocks: { p1: customPrototype({ ...customMutation, warp: 'true' }) } }),
+    ])
+    const result = validateRestoredProject(changed, saved)
+    expect(result.ok).toBe(false)
+    if (!result.ok) expect(result.reason).toContain('积木不一样')
+  })
+
+  it('自定义积木只有 mutation 内部 id 不同 → 通过（id 只是内部引用）', () => {
+    const saved = richProject([
+      stageTarget(),
+      catTarget({ blocks: { p1: customPrototype(customMutation) } }),
+    ])
+    const loaded = richProject([
+      stageTarget(),
+      catTarget({
+        blocks: { p1: customPrototype({ ...customMutation, argumentids: '["a9"]' }) },
+      }),
+    ])
+    expect(validateRestoredProject(loaded, saved)).toEqual({ ok: true })
+  })
+
+  it('造型顺序调换 → 不通过，原因指明造型（顺序决定“下一个造型”）', () => {
+    const twoCostumes = [
+      { name: '造型1', assetId: 'a1', md5ext: 'a1.svg', dataFormat: 'svg' },
+      { name: '造型2', assetId: 'a2', md5ext: 'a2.svg', dataFormat: 'svg' },
+    ]
+    const saved = richProject([stageTarget(), catTarget({ costumes: twoCostumes })])
+    const changed = catTarget({ costumes: [twoCostumes[1], twoCostumes[0]] })
+    const result = validateRestoredProject(richProject([stageTarget(), changed]), saved)
+    expect(result.ok).toBe(false)
+    if (!result.ok) expect(result.reason).toContain('造型不一样')
+  })
+
+  it('声音顺序调换 → 通过（声音顺序不影响运行）', () => {
+    const twoSounds = [
+      { name: '喵', assetId: 's1', md5ext: 's1.wav', dataFormat: 'wav' },
+      { name: '汪', assetId: 's2', md5ext: 's2.wav', dataFormat: 'wav' },
+    ]
+    const saved = richProject([stageTarget(), catTarget({ sounds: twoSounds })])
+    const loaded = richProject([
+      stageTarget(),
+      catTarget({ sounds: [twoSounds[1], twoSounds[0]] }),
+    ])
+    expect(validateRestoredProject(loaded, saved)).toEqual({ ok: true })
   })
 
   it('目标顺序调换 → 通过（按名字配对，不认顺序）', () => {

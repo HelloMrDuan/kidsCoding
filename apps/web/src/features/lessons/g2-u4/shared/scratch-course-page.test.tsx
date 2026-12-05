@@ -383,4 +383,128 @@ describe('ScratchCoursePage 状态机（OPS-071 HOLD 整改）', () => {
     )
     expect(mockDraft?.levels.l1.archive).toBe(savedBytes)
   })
+
+  /**
+   * 收口整改项 2（ChatGPT 复审 HOLD）：导入、重置、检查、切关共用
+   * 同步互斥锁；异步操作绑定发起时的关卡 ID；导入须看 persistLevel
+   * 返回值，保存失败时不载入、不报成功、原存档与保护态都保留。
+   */
+  it('导入与切关并发：切关进行中导入不执行', async () => {
+    mockDraft = draftWith({ l1: savedBytes })
+    mockWaitUntilValid.mockResolvedValue(bridgeResult(savedProject, savedBytes))
+    let resolveGetProject: ((value: unknown) => void) | undefined
+    const deferred = new Promise((resolve) => {
+      resolveGetProject = resolve
+    })
+    mockGetProject.mockImplementation(() => deferred)
+    renderPage()
+    await waitReady()
+    await openPanel()
+    fireEvent.click(screen.getByTestId('u4-level-switch-l2'))
+    await waitFor(() => expect(mockGetProject).toHaveBeenCalledTimes(1))
+    // 切关进行中导入：互斥锁拦住，不保存、不载入导入的文件。
+    const importFile = new File([differentBytes], 'import.sb3', { type: 'application/octet-stream' })
+    fireEvent.change(screen.getByTestId('u4-file-input'), { target: { files: [importFile] } })
+    await new Promise((resolve) => setTimeout(resolve, 300))
+    expect(mockSaveCourseDraft).not.toHaveBeenCalled()
+    expect(mockLoadProject).toHaveBeenCalledTimes(1)
+    expect(mockLoadProject.mock.calls[0][0].data).toBe(savedBytes)
+    expect(screen.getByTestId('u4-notice')).not.toHaveTextContent('已导入')
+    resolveGetProject?.(bridgeResult(savedProject, savedBytes))
+    await waitFor(() =>
+      expect(screen.getByTestId('u4-level-title')).toHaveTextContent('第二关'),
+    )
+    // 切关成功保存两次（当前关 + 记 lastLevel），导入全程没写过库。
+    expect(mockSaveCourseDraft).toHaveBeenCalledTimes(2)
+    expect(mockLoadProject).toHaveBeenCalledTimes(2)
+    expect(mockLoadProject.mock.calls.flatMap((call) => call[0].data)).not.toContain(differentBytes)
+    expect(mockDraft?.levels.l1.archive).toBe(savedBytes)
+  })
+
+  it('导入与切关并发：导入进行中切关不执行，锁释放后切关恢复', async () => {
+    mockDraft = draftWith({ l1: savedBytes })
+    mockWaitUntilValid.mockResolvedValue(bridgeResult(savedProject, savedBytes))
+    let resolveSave: ((value: number) => void) | undefined
+    const deferredSave = new Promise<number>((resolve) => {
+      resolveSave = resolve
+    })
+    mockSaveCourseDraft.mockImplementationOnce(() => deferredSave)
+    renderPage()
+    await waitReady()
+    await openPanel()
+    const importFile = new File([differentBytes], 'import.sb3', { type: 'application/octet-stream' })
+    fireEvent.change(screen.getByTestId('u4-file-input'), { target: { files: [importFile] } })
+    // 导入已走到保存（写库挂起），此时点切关：互斥锁拦住，不读作品。
+    await waitFor(() => expect(mockSaveCourseDraft).toHaveBeenCalledTimes(1))
+    fireEvent.click(screen.getByTestId('u4-level-switch-l2'))
+    await new Promise((resolve) => setTimeout(resolve, 300))
+    expect(mockGetProject).not.toHaveBeenCalled()
+    expect(screen.getByTestId('u4-level-title')).toHaveTextContent('第一关')
+    resolveSave?.(2)
+    await waitFor(() =>
+      expect(screen.getByTestId('u4-notice')).toHaveTextContent('已导入 import.sb3'),
+    )
+    expect(mockLoadProject.mock.calls.flatMap((call) => call[0].data)).toContain(differentBytes)
+    // 锁已释放：再点切关能正常执行。
+    fireEvent.click(screen.getByTestId('u4-level-switch-l2'))
+    await waitFor(() =>
+      expect(screen.getByTestId('u4-level-title')).toHaveTextContent('第二关'),
+    )
+  })
+
+  it('导入保存失败：不载入、不报成功、原存档字节不变', async () => {
+    mockDraft = draftWith({ l1: savedBytes })
+    const archiveBefore = bytesHash(savedBytes)
+    mockWaitUntilValid.mockResolvedValue(bridgeResult(savedProject, savedBytes))
+    mockSaveCourseDraft.mockRejectedValue(new Error('写库失败'))
+    renderPage()
+    await waitReady()
+    await openPanel()
+    const importFile = new File([differentBytes], 'import.sb3', { type: 'application/octet-stream' })
+    fireEvent.change(screen.getByTestId('u4-file-input'), { target: { files: [importFile] } })
+    await waitFor(() =>
+      expect(screen.getByTestId('u4-notice')).toHaveTextContent('导入失败'),
+    )
+    expect(screen.getByTestId('u4-notice')).not.toHaveTextContent('已导入')
+    expect(screen.getByTestId('studio-save-chip')).toHaveTextContent('未能保存')
+    expect(mockLoadProject).toHaveBeenCalledTimes(1)
+    expect(mockLoadProject.mock.calls.flatMap((call) => call[0].data)).not.toContain(differentBytes)
+    expect(mockDraft?.levels.l1.archive).toBe(savedBytes)
+    expect(bytesHash(mockDraft?.levels.l1.archive as ArrayBuffer)).toBe(archiveBefore)
+  })
+
+  it('导入保存失败且本关处在回退态：回退保护态保留，随后检查仍被拦截', async () => {
+    // loadWithBridge 对损坏存档重试 30 次（每次约 400 毫秒），本用例约 12 秒。
+    mockDraft = draftWith({ l1: savedBytes })
+    const archiveBefore = bytesHash(savedBytes)
+    mockLoadProject.mockImplementation(async ({ data }: { data: ArrayBuffer }) => {
+      if (data === savedBytes) throw new Error('损坏的存档')
+      return []
+    })
+    renderPage()
+    await openPanel()
+    await waitFor(
+      () => expect(screen.getByTestId('u4-notice')).toHaveTextContent('本地草稿载入失败'),
+      { timeout: 30_000 },
+    )
+    await waitReady()
+    mockSaveCourseDraft.mockRejectedValue(new Error('写库失败'))
+    const importFile = new File([differentBytes], 'import.sb3', { type: 'application/octet-stream' })
+    fireEvent.change(screen.getByTestId('u4-file-input'), { target: { files: [importFile] } })
+    await waitFor(() =>
+      expect(screen.getByTestId('u4-notice')).toHaveTextContent('导入失败'),
+    )
+    expect(mockLoadProject.mock.calls.flatMap((call) => call[0].data)).not.toContain(differentBytes)
+    expect(mockDraft?.levels.l1.archive).toBe(savedBytes)
+    expect(bytesHash(mockDraft?.levels.l1.archive as ArrayBuffer)).toBe(archiveBefore)
+    // 回退保护态还在：随后检查仍被守卫拦截，不会再调写库。
+    mockGetProject.mockResolvedValue(bridgeResult(editedFallbackProject, editedFallbackBytes))
+    fireEvent.click(screen.getByTestId('u4-check-button'))
+    await waitFor(() =>
+      expect(screen.getByTestId('u4-notice')).toHaveTextContent(
+        '检查完成了，但这一版作品没能保存到本机',
+      ),
+    )
+    expect(mockSaveCourseDraft).toHaveBeenCalledTimes(1)
+  }, 60_000)
 })

@@ -10,8 +10,9 @@
  * 三层防线（U4 与 G2-U3-L02 Studio 页共用）：
  * 1. 恢复校验：载入后用 `waitUntilProjectValid()` 等结构有效，再用
  *    `validateRestoredProject()` 比对载入工程与库里存档的有效内容
- *    （脚本、变量、列表、广播、造型、声音、当前造型）；对不上视为恢复
- *    失败，不设已保存、不放行检查/切关，等刷新重试。
+ *    （脚本、变量、列表、广播、造型、声音、当前造型、角色位置/
+ *    朝向/大小/显示状态、自定义积木 mutation、造型顺序）；对不上视
+ *    为恢复失败，不设已保存、不放行检查/切关，等刷新重试。
  * 2. 保存守卫：`decidePersistSave()` 决定一次保存放不放行。回退态
  *    （存档恢复失败、已退回初始作品）下无论待写内容改没改过都不许写
  *    ——只靠“待写 == 初始作品哈希”拦截不够，改过的回退作品哈希已变，
@@ -25,13 +26,18 @@
  *   积木在画布上的 x/y、parent 链、topLevel 标记不认，字段 [值, id]
  *   只认值；这几处是 Scratch 序列化往返时最常见的规范化差异。
  * - 每个目标（舞台/角色）单独比：脚本、变量、列表、广播、造型
- *   （名字 + 素材身份 assetId/md5ext/dataFormat）、声音、当前造型；
- *   目标按（舞台/角色 + 名字）配对，同名多个时按内容摘要配对。
+ *   （名字 + 素材身份 assetId/md5ext/dataFormat + 顺序）、声音、
+ *   当前造型、角色位置（x/y）、朝向、大小、显示状态；自定义积木
+ *   的 mutation 只认 proccode、参数名、参数默认值与 warp（见
+ *   `normalizeMutation`）；目标按（舞台/角色 + 名字）配对，同名多个
+ *   时按内容摘要配对。
  * - 故意不比的：meta（semver/vm/agent 随环境变）、monitors（变量监视
  *   器的显示状态）、comments（画布批注的位置与文本）、音量/节奏/
  *   视频状态、图层顺序（layerOrder）、造型内部的 bitmapResolution 与
  *   旋转中心（由素材派生）。这些不是孩子作品的有效内容，GUI 往返
- *   可能改写它们；比了只会让正常恢复误判失败。
+ *   可能改写它们；比了只会让正常恢复误判失败。造型“顺序”与图层
+ *   顺序是两回事：造型顺序决定“下一个造型”切到哪一个，是作品
+ *   运行的有效内容，所以比；图层顺序是角色之间的上下层，不比。
  * - 浮动积木（没连上的）也算内容：保存时有、载入后没了，就是丢了。
  */
 import { parseSb3, projectHash, type ScratchBlock, type ScratchProject } from './evaluate-project'
@@ -133,6 +139,7 @@ function blockShape(
     shadow: raw.shadow === true,
     fields,
     inputs,
+    mutation: normalizeMutation(raw.mutation),
     next:
       typeof block.next === 'string' && block.next
         ? blockShape(block.next, blocks, nextPath, depth + 1)
@@ -168,6 +175,35 @@ function normalizeInputValue(
   return canonicalValue(value)
 }
 
+/**
+ * 自定义积木 mutation 的内容摘要（收口整改项 1）：只认实际影响
+ * 作品运行的有效内容——proccode（自定义积木的牌子）、参数名
+ * （argumentnames）、参数默认值（argumentdefaults）、warp（是否
+ * 不刷新屏幕运行）。不认：tagName/children（序列化包装）、
+ * argumentids（内部引用 id，与“字段只认值不认 id”同一口径——
+ * 孩子改了参数名或默认值一定会变 proccode/argumentnames/
+ * argumentdefaults，光换 id 不影响运行）。JSON 字符串字段解析
+ * 后规范化，空白差异不认；解析失败时按原字符串比。
+ */
+function normalizeMutation(value: unknown): unknown {
+  if (!isRecord(value)) return value === undefined ? null : canonicalValue(value)
+  const out: UnknownRecord = {}
+  for (const key of Object.keys(value).sort()) {
+    if (key === 'tagName' || key === 'children' || key === 'argumentids') continue
+    const entry = value[key]
+    if (typeof entry === 'string') {
+      try {
+        out[key] = canonicalValue(JSON.parse(entry))
+      } catch {
+        out[key] = entry
+      }
+    } else {
+      out[key] = canonicalValue(entry)
+    }
+  }
+  return out
+}
+
 /** 一个目标全部积木的内容摘要：每块积木的形状取多重集，与 id 无关（改名/重排 id 不影响）。 */
 function blocksDigest(blocks: Record<string, ScratchBlock>): string {
   const shapes = Object.keys(blocks).map((id) =>
@@ -188,8 +224,13 @@ function namedMapDigest(
   return JSON.stringify(entries)
 }
 
-/** 素材摘要：只认名字与素材身份（assetId/md5ext/dataFormat），不认派生字段。 */
-function assetsDigest(items: readonly unknown[] | undefined): string {
+/**
+ * 素材摘要：只认名字与素材身份（assetId/md5ext/dataFormat），不认派生字段。
+ * 默认不认顺序；传 ordered=true 时认顺序——造型顺序决定“下一个造型”
+ * 切到哪一个，是作品运行的有效内容（收口整改项 1）。声音顺序不影响
+ * 运行，保持不认顺序。
+ */
+function assetsDigest(items: readonly unknown[] | undefined, ordered = false): string {
   const entries = (items ?? []).map((item) => {
     const raw = (item ?? {}) as UnknownRecord
     return JSON.stringify([
@@ -199,7 +240,7 @@ function assetsDigest(items: readonly unknown[] | undefined): string {
       raw.dataFormat ?? null,
     ])
   })
-  entries.sort()
+  if (!ordered) entries.sort()
   return JSON.stringify(entries)
 }
 
@@ -208,6 +249,11 @@ type TargetParts = {
   isStage: boolean
   name: string
   currentCostume: number
+  x: number
+  y: number
+  direction: number
+  size: number
+  visible: boolean
   variables: string
   lists: string
   broadcasts: string
@@ -220,11 +266,23 @@ function targetParts(
   target: ScratchProject['targets'][number],
 ): TargetParts {
   const isStage = target.isStage === true
+  // 角色位置/朝向/大小/显示状态是 project.json 的目标字段（ScratchTarget
+  // 类型未声明，用 UnknownRecord 透传，与 blockShape 取 shadow 同款做法）；
+  // 缺失时按 Scratch 默认值补齐（x 0、y 0、朝向 90、大小 100、显示），
+  // 避免“旧工具没写字段”被误判为与 GUI 默认值不同。
+  const raw = target as unknown as UnknownRecord
+  const numOr = (value: unknown, fallback: number): number =>
+    typeof value === 'number' ? value : fallback
   return {
     key: `${isStage ? 'stage' : 'sprite'}:${target.name}`,
     isStage,
     name: target.name,
     currentCostume: target.currentCostume ?? 0,
+    x: numOr(raw.x, 0),
+    y: numOr(raw.y, 0),
+    direction: numOr(raw.direction, 90),
+    size: numOr(raw.size, 100),
+    visible: typeof raw.visible === 'boolean' ? raw.visible : true,
     variables: namedMapDigest(target.variables, (value) =>
       Array.isArray(value) ? [value[0], canonicalValue(value[1])] : canonicalValue(value),
     ),
@@ -234,7 +292,7 @@ function targetParts(
     broadcasts: namedMapDigest(target.broadcasts, (value) =>
       typeof value === 'string' ? value : canonicalValue(value),
     ),
-    costumes: assetsDigest(target.costumes),
+    costumes: assetsDigest(target.costumes, true),
     sounds: assetsDigest(target.sounds),
     blocks: blocksDigest(target.blocks ?? {}),
   }
@@ -255,8 +313,10 @@ export type RestoreValidationResult = { ok: true } | { ok: false; reason: string
 /**
  * 恢复校验（#628 整改项 1，共享接口，#637 复用）：
  * 比对桥接侧载入的工程与库里存档的有效内容。ok 不代表字节相同，
- * 只代表脚本、变量、列表、广播、造型、声音、当前造型与扩展都对得上；
- * 任何一项对不上都返回中文原因，供页面直接展示（不丢数据，只报失败）。
+ * 只代表脚本、变量、列表、广播、造型（名字、素材与顺序）、声音、
+ * 当前造型、角色位置/朝向/大小/显示状态、自定义积木 mutation 与
+ * 扩展都对得上；任何一项对不上都返回中文原因，供页面直接展示
+ * （不丢数据，只报失败）。
  *
  * #637 复用方式：把 `loadStoredAndCheck()` 里的本地 `sameTargetNames`
  * 换成 `validateRestoredProject(check.project, expected)`，失败分支
@@ -318,13 +378,25 @@ export function validateRestoredProject(
       return { ok: false, reason: `${label}的广播消息不一样（广播名有变化）` }
     }
     if (loadedPart.costumes !== expectedPart.costumes) {
-      return { ok: false, reason: `${label}的造型不一样（造型名字或素材有变化）` }
+      return { ok: false, reason: `${label}的造型不一样（造型名字、素材或顺序有变化）` }
     }
     if (loadedPart.sounds !== expectedPart.sounds) {
       return { ok: false, reason: `${label}的声音不一样（声音名字或素材有变化）` }
     }
     if (loadedPart.currentCostume !== expectedPart.currentCostume) {
       return { ok: false, reason: `${label}的当前造型不一样` }
+    }
+    if (loadedPart.x !== expectedPart.x || loadedPart.y !== expectedPart.y) {
+      return { ok: false, reason: `${label}的位置不一样（角色位置有变化）` }
+    }
+    if (loadedPart.direction !== expectedPart.direction) {
+      return { ok: false, reason: `${label}的朝向不一样（角色朝向有变化）` }
+    }
+    if (loadedPart.size !== expectedPart.size) {
+      return { ok: false, reason: `${label}的大小不一样（角色大小有变化）` }
+    }
+    if (loadedPart.visible !== expectedPart.visible) {
+      return { ok: false, reason: `${label}的显示状态不一样（隐藏/显示有变化）` }
     }
   }
   const loadedExtensions = sortedExtensions(loaded)

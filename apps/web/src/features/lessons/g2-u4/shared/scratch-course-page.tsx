@@ -38,6 +38,12 @@ const TEXT = '#18243a'
 type SavePhase = 'unsaved' | 'saving' | 'saved' | 'failed'
 
 /**
+ * OPS-071 收口：页面异步操作的种类。导入、重置、检查、切关共用一把
+ * 同步互斥锁（operationRef），同一时间只允许一个操作在跑。
+ */
+type PageOperation = 'check' | 'switch' | 'import' | 'reset'
+
+/**
  * OPS-071：载入一关的恢复结果。
  * restored：库里的存档经校验后真正载入；fellBack：存档载入失败，已退回
  * 初始作品（旧草稿仍在库里）；failed：编辑器里的内容与存档对不上，
@@ -145,7 +151,8 @@ function CoursePage({
   const [projectReady, setProjectReady] = useState(false)
   const [restoring, setRestoring] = useState(false)
   const [checking, setChecking] = useState(false)
-  // OPS-071 HOLD 整改项 2：切关进行中锁定入口，连续点切关只执行一次。
+  // OPS-071 HOLD 整改项 2（收口：四操作共用 operationRef 同步锁）：
+  // 切关进行中，检查/切关/重置/导入都不放行。
   const [switching, setSwitching] = useState(false)
   const [notice, setNotice] = useState('')
   const [judgments, setJudgments] = useState<Record<string, U4Judgment>>({})
@@ -170,13 +177,24 @@ function CoursePage({
   // 关卡。集合里的关无论待写内容改没改过，都不许经普通检查/切关保存
   // 覆盖原存档；只有显式重置/导入（另一条用户明确点的路径）才清掉。
   const fellBackLevelsRef = useRef<Set<string>>(new Set())
-  // 切关锁的 ref 版：useCallback 守卫用，不等 state 刷新。
-  const switchingRef = useRef(false)
+  // OPS-071 收口：导入/重置/检查/切关共用一把同步互斥锁。四个操作
+  // 都在入口同步抢锁（第一个 await 之前），进行中其他操作一律不放行，
+  // finally 释放。只用 ref 判锁，不等 state 刷新——state 版的 checking/
+  // switching 只负责按钮禁用，不管互斥。锁的持有者只能由自己释放，
+  // 避免一个操作的 finally 误放另一个操作的锁。
+  const operationRef = useRef<PageOperation | null>(null)
+  const tryStartOperation = useCallback((kind: PageOperation): boolean => {
+    if (operationRef.current !== null) return false
+    operationRef.current = kind
+    return true
+  }, [])
+  const endOperation = useCallback((kind: PageOperation): void => {
+    if (operationRef.current === kind) operationRef.current = null
+  }, [])
   draftRef.current = draft
   const iframeRef = useRef<HTMLIFrameElement | null>(null)
   const clientRef = useRef<ScratchBridgeClient | null>(null)
   const fileRef = useRef<HTMLInputElement | null>(null)
-  const judgingRef = useRef(false)
 
   const level = lesson.levels.find((item) => item.id === levelId) ?? lesson.levels[0]
   const judgment = judgments[level.id]
@@ -190,6 +208,15 @@ function CoursePage({
 
   const persistLevel = useCallback(
     async (archive: ArrayBuffer, targetLevel: string, passed: boolean): Promise<boolean> => {
+      // OPS-071 收口：跨关写入拦截。保存只允许写发起时那一关；若页面
+      // 已切到别的关（陈旧的异步续体），拒绝写入、不动库。调用方
+      // （检查/切关/导入）都在入口绑定了关卡 ID，正常流程不会触发，
+      // 这里是最后一道防线。
+      if (targetLevel !== levelIdRef.current) {
+        setSavePhase('failed')
+        setSaveError('关卡已切换，这次保存没有写入，避免写到别的关。')
+        return false
+      }
       setSavePhase('saving')
       setSaveError('')
       const allowStarter = allowStarterOverwriteRef.current
@@ -404,19 +431,21 @@ function CoursePage({
 
   const handleCheck = useCallback(async () => {
     const client = clientRef.current
-    if (!client || !projectReady || checking || judgingRef.current || switchingRef.current) return
+    if (!client || !projectReady || !tryStartOperation('check')) return
+    // 检查绑定发起时的关卡 ID：后续的保存与判定都只针对这一关，
+    // 进行中切关/导入/重置都被互斥锁拦住，不会跨关写入。
     const currentLevel = levelIdRef.current
     const spec = lesson.levels.find((item) => item.id === currentLevel)
-    if (!spec) return
-    judgingRef.current = true
+    if (!spec) {
+      endOperation('check')
+      return
+    }
     setChecking(true)
     setNotice('')
     try {
       const missingForm = spec.form ? formComplete(spec.form, formRef.current) : []
       if (missingForm.length > 0) {
         setNotice(`先补全记录表：${missingForm.join('、')}。写完整再检查。`)
-        setChecking(false)
-        judgingRef.current = false
         return
       }
       const res = await client.getProject()
@@ -446,13 +475,13 @@ function CoursePage({
       )
     } finally {
       setChecking(false)
-      judgingRef.current = false
+      endOperation('check')
     }
-  }, [checking, judgments, lesson.levels, persistLevel, practice, projectReady])
+  }, [endOperation, judgments, lesson.levels, persistLevel, practice, projectReady, tryStartOperation])
 
   /**
-   * OPS-071 HOLD 整改项 2：切关先锁定入口，再载入及校验目标关作品，
-   * 成功后才提交关卡状态。顺序是——
+   * OPS-071 HOLD 整改项 2（收口：入口锁改为四操作共用的 operationRef）：
+   * 切关先锁定入口，再载入及校验目标关作品，成功后才提交关卡状态。顺序是——
    * ① 锁住入口（切关中检查/切关/重置/导入都不放行）；
    * ② 读当前作品并保存当前关（保存失败就停，留在当前关）；
    * ③ 载入并校验目标关（载入失败、校验失败、抛错都留在当前关，
@@ -464,12 +493,19 @@ function CoursePage({
   const switchLevel = useCallback(
     async (targetId: string) => {
       const client = clientRef.current
-      if (!client || !projectReady || checking || switchingRef.current) return
-      if (targetId === levelIdRef.current) return
+      if (!client || !projectReady || !tryStartOperation('switch')) return
+      if (targetId === levelIdRef.current) {
+        endOperation('switch')
+        return
+      }
       const target = lesson.levels.find((item) => item.id === targetId)
-      if (!target) return
+      if (!target) {
+        endOperation('switch')
+        return
+      }
+      // 切关绑定发起时的关卡：先保存的只能是 fromId 这一关，载入的
+      // 只能是 target 这一关；进行中检查/导入/重置都被互斥锁拦住。
       const fromId = levelIdRef.current
-      switchingRef.current = true
       setSwitching(true)
       try {
         try {
@@ -520,18 +556,21 @@ function CoursePage({
         )
         await persistLastLevel(target.id)
       } finally {
-        switchingRef.current = false
         setSwitching(false)
+        endOperation('switch')
       }
     },
-    [applyLoadedLevel, checking, judgments, lesson.levels, persistLastLevel, persistLevel, projectReady],
+    [applyLoadedLevel, endOperation, judgments, lesson.levels, persistLastLevel, persistLevel, projectReady, tryStartOperation],
   )
 
   const restoreStarter = useCallback(async () => {
     const client = clientRef.current
-    if (!client || !projectReady || switchingRef.current) return
+    if (!client || !projectReady || !tryStartOperation('reset')) return
     const spec = lesson.levels.find((item) => item.id === levelIdRef.current)
-    if (!spec) return
+    if (!spec) {
+      endOperation('reset')
+      return
+    }
     try {
       const starter = await buildSb3(spec.starter)
       await client.loadProject({ format: 'sb3', data: starter })
@@ -549,28 +588,53 @@ function CoursePage({
       setNotice(`已恢复「${spec.title}」的初始作品。`)
     } catch (error) {
       setNotice(`恢复初始作品失败：${error instanceof Error ? error.message : '未知错误'}。`)
+    } finally {
+      endOperation('reset')
     }
-  }, [lesson.levels, projectReady])
+  }, [endOperation, lesson.levels, projectReady, tryStartOperation])
 
   const importFile = useCallback(
     async (file: File) => {
       const client = clientRef.current
-      if (!client || !projectReady || switchingRef.current) return
+      if (!client || !projectReady || !tryStartOperation('import')) return
+      // 导入绑定发起时的关卡 ID：后续的保存与载入都只针对这一关，
+      // 进行中检查/切关/重置都被互斥锁拦住，不会跨关写入。
+      const targetLevel = levelIdRef.current
+      const wasFellBack = fellBackLevelsRef.current.has(targetLevel)
+      let savedToLibrary = false
       try {
         await parseSb3File(file)
         const bytes = await file.arrayBuffer()
         // OPS-071：孩子主动导入的文件，下一次保存允许写（即使恰好是初始作品）。
         // 这是显式替换路径（与普通检查保存区分）：清掉本关的回退态。
-        fellBackLevelsRef.current.delete(levelIdRef.current)
+        fellBackLevelsRef.current.delete(targetLevel)
         allowStarterOverwriteRef.current = true
-        await persistLevel(bytes, levelIdRef.current, false)
+        // OPS-071 收口：导入必须看 persistLevel 的返回值。保存失败时
+        // 不载入导入的文件（编辑器里仍是原作品），不显示“已导入”；
+        // 原存档未动（persistLevel 未写库），并把本关的回退保护态
+        // 恢复原样（之前清掉的那一位），下一次保存仍按回退态拦截。
+        // 注意：allowStarterOverwrite 旗已被 persistLevel 消耗（置 false），
+        // 失败后不恢复它——下一次普通保存仍走守卫判定。
+        const saved = await persistLevel(bytes, targetLevel, false)
+        if (!saved) {
+          if (wasFellBack) fellBackLevelsRef.current.add(targetLevel)
+          setNotice('导入失败：这一版没能保存到本机，原作品未动，顶栏有保存失败的原因。')
+          return
+        }
+        savedToLibrary = true
         await client.loadProject({ format: 'sb3', data: bytes })
         setNotice(`已导入 ${file.name}。点“检查我的作品”判定这一版。`)
       } catch (error) {
-        setNotice(`导入失败：${error instanceof Error ? error.message : '这不是有效的 .sb3 作品'}。`)
+        setNotice(
+          savedToLibrary
+            ? '导入的文件已保存到本机，但载入编辑器失败。请刷新页面重试，刷新后会载入已导入的这一版。'
+            : `导入失败：${error instanceof Error ? error.message : '这不是有效的 .sb3 作品'}。`,
+        )
+      } finally {
+        endOperation('import')
       }
     },
-    [persistLevel, projectReady],
+    [endOperation, persistLevel, projectReady, tryStartOperation],
   )
 
   const studioLesson: StudioLesson = useMemo(
