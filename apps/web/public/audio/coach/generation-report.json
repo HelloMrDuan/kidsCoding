@@ -1,19 +1,33 @@
 {
-  "generatedAt": "2026-12-02T08:43:26.028Z",
+  "generatedAt": "2026-12-05T12:58:29.784Z",
   "provider": {
     "id": "edge",
     "engine": "Microsoft Edge Read Aloud (edge-tts 7.3.1)"
   },
   "options": {
-    "force": false,
+    "force": true,
     "only": null,
+    "keysFile": "../../docs/roadmap/OPS-019-evidence/audio-keys.txt",
+    "keys": [
+      "G0-U1-L01/completion",
+      "G0-U1-L01/opening",
+      "G0-U1-L03/completion",
+      "G0-U1-L03/opening",
+      "G0-U1-L04/completion",
+      "G0-U1-L04/opening",
+      "G0-U1-L05/completion",
+      "G0-U1-L05/opening",
+      "G0-U1-L06/completion",
+      "G0-U1-L06/opening"
+    ],
     "limit": null,
-    "concurrency": 4,
+    "concurrency": 2,
     "retries": 2
   },
   "requestedOccurrences": 1734,
+  "selectedOccurrences": 10,
   "uniqueClips": 1408,
-  "generated": 0,
+  "generated": 10,
   "skipped": 0,
   "failed": [],
   "missing": [],
@@ -24,7 +38,7 @@
     "uniqueClips": 1408,
     "availableClips": 1408,
     "missingClips": 0,
-    "totalBytes": 63551952,
-    "totalDurationSeconds": 10592.17
+    "totalBytes": 51367392,
+    "totalDurationSeconds": 8561.27
   }
 }
