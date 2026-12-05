@@ -1,5 +1,5 @@
 /**
- * Shared workspace slot interfaces (OPS-020, three-engine extension).
+ * Shared workspace slot interfaces (OPS-020, engine extension).
  *
  * This module holds TYPE-ONLY shared contracts plus tiny pure helpers. It
  * contains no course business logic, no thresholds, no lesson copy, and no
@@ -21,7 +21,7 @@
  *   `shouldAutosavePreservePrompt`).
  */
 
-import type { ComponentType } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 
 /** One structured hint level. Cumulative reveal: revealing level N shows 1..N. */
 export interface StructuredHint {
@@ -108,6 +108,25 @@ export interface FileCapabilities {
   canReset?: boolean
 }
 
+/** Save state shown in the topbar chip (OPS-039: also rendered by StudioShell). */
+export type SaveState = 'unsaved' | 'saved' | 'failed'
+
+/**
+ * One workspace-owned action rendered in the StudioShell topbar
+ * (OPS-040 产品整改): the workspace's single primary entry (e.g. 检查）
+ * lives in the shell's slim topbar instead of floating over the editor.
+ * Absent = no topbar actions (old behavior). `primary` uses the shell's
+ * filled button style; the shell renders `disabled` as a real disabled
+ * button, never a clickable dead control.
+ */
+export interface ShellTopbarAction {
+  label: string
+  onClick: () => void
+  disabled?: boolean
+  testId?: string
+  primary?: boolean
+}
+
 /**
  * Shell control surface (OPS-022, contract §3): the channel through which
  * a slot's own toolbar drives the shell's run/stop/save and observes
@@ -126,9 +145,46 @@ export interface ShellControl {
   /** Shell's current running state, updated on every shell re-render. */
   running: boolean
   /** Shell's current save state. */
-  saveState: 'unsaved' | 'saved' | 'failed'
+  saveState: SaveState
   /** Adapter-returned current judgment, or null; the shell never invents one. */
   judgment: JudgmentResult | null
+  /**
+   * OPS-039: file operations, the same entries as the shell's own file
+   * menu. Absent = the shell has no file menu to drive (old behavior).
+   * `save` stays top-level (not duplicated here); `capabilities` are the
+   * shell's already-resolved fileCaps, so the caller hides unsupported
+   * actions instead of rendering dead buttons.
+   */
+  file?: {
+    newLesson: () => void
+    export: () => void
+    import: () => void
+    reset: () => void
+    capabilities: FileCapabilities
+  }
+  /**
+   * OPS-039: stage visibility, the same control as the shell's own stage
+   * toggle. Absent = no stage to toggle (hasStage === false).
+   */
+  stage?: {
+    visible: boolean
+    toggle: () => void
+    canToggle: boolean
+  }
+  /**
+   * OPS-040 产品整改： topbar composition reported by the workspace.
+   * Absent = OPS-039 default chrome (goal text shown, help button shown,
+   * no workspace actions). `showGoal` / `showHelp` default to true; a
+   * workspace whose topbar must stay minimal （只留返回/课程名/当前步骤/
+   * 保存状态/主操作/指引） opts out explicitly. The guide drawer keeps
+   * the full goal list and help content either way — nothing is deleted,
+   * only the always-on topbar text/buttons are trimmed.
+   */
+  topbar?: {
+    actions?: ShellTopbarAction[]
+    showGoal?: boolean
+    showHelp?: boolean
+  }
 }
 
 /** Props the shell passes to a React editor slot component. */
@@ -161,6 +217,8 @@ export type EditorSlotComponent = ComponentType<EditorSlotProps>
 /** Props the shell passes to a course-provided stage component. */
 export interface StageSlotProps {
   lessonId: string
+  /** Place the shared V3 run controls immediately after the live scene. */
+  sceneActions?: ReactNode
   /** Current engine state snapshot (x/score/running/frames), if any. */
   state: { x: number; score: number; running: boolean; frames?: number }
   running: boolean

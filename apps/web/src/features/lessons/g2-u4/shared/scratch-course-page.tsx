@@ -1,0 +1,714 @@
+'use client'
+
+/**
+ * G2-U4 六节课共用的真实 Scratch GUI 课堂页。
+ *
+ * 复用仓库已有的能力，不另建编辑器：
+ * - 官方 Scratch GUI（apps/scratch-host）通过 ScratchBridgeClient 桥接；
+ * - StudioShell 唯一外壳、StepCoachCard 当前步骤引导与三级提示；
+ * - 每关 .sb3 初始作品由课程配置生成（shared/project.ts）；
+ * - 检查 = 桥接直读当前作品 → 保存到本机（owner+课程+关卡隔离）
+ *   → 在隐藏 iframe 的真实 Scratch VM/渲染器里运行 → 本课 judge。
+ *
+ * 页面只读课程配置，不硬编码任何一课的判定规则。
+ */
+
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+
+import { ScratchBridgeClient, createGuiKeyboardForwarder } from '@/features/lessons/dance-show/gui-bridge'
+import { parseSb3File } from '@/features/lessons/dance-show/evaluate-project'
+import { StudioShell } from '@/features/lessons/studio/studio-shell'
+import type { StudioLesson } from '@/features/lessons/studio/studio-lesson'
+import { StepCoachCard } from '@/features/lessons/workspace/step-coach-card'
+import type { SaveState, ShellControl } from '@/features/lessons/workspace/workspace-slots'
+import { scratchGuiUrl } from '@/features/scratch-create/gui-origin'
+
+import { U4_LESSONS } from '../lessons'
+import { FORMS, formComplete } from './forms'
+import { buildSb3 } from './project'
+import { runProjectInRealVm } from './runner'
+import { loadCourseDraft, mergeLevel, saveCourseDraft, type U4CourseDraft } from './storage'
+import type { U4LessonSpec, U4LevelSpec, U4Judgment } from './types'
+
+const CARD = '#ffffff'
+const BORDER = '#e7edf5'
+const TEXT = '#18243a'
+
+type SavePhase = 'unsaved' | 'saving' | 'saved' | 'failed'
+
+/**
+ * 官方 standalone 编辑器的默认作品可能为空（没有舞台），因此不能先等
+ * “作品非空”再载入课程工程。这里直接重试 load-project：宿主页面的
+ * 监听脚本比 iframe 文档晚就绪时，前几次请求会超时，重试即可。
+ */
+async function loadWithBridge(client: ScratchBridgeClient, data: ArrayBuffer): Promise<void> {
+  let lastError: unknown = null
+  for (let attempt = 0; attempt < 30; attempt += 1) {
+    try {
+      // OPS-062：本函数自己已循环 30 次，loadProject 内层不再重试，
+      // 避免内外两层相乘（30×3 次、每次 6 秒超时）拖长失败耗时。
+      await client.loadProject({ format: 'sb3', data }, { retries: 0 })
+      return
+    } catch (error) {
+      lastError = error
+      await new Promise((resolve) => setTimeout(resolve, 400))
+    }
+  }
+  throw new Error(
+    `创作环境没有响应载入请求：${lastError instanceof Error ? lastError.message : String(lastError)}`,
+  )
+}
+
+/**
+ * After-class practice wrapper: the caller supplies a one-level lesson built
+ * from an existing classroom level (same starter, events, seed and real
+ * judge), an independent storage key, and the envelope callbacks.
+ */
+export type U4PracticePageConfig = {
+  lesson: U4LessonSpec
+  /** Independent IndexedDB key; never the classroom lesson id. */
+  draftKey: string
+  label: string
+  testId: string
+  onSaved?: (passed: boolean) => void
+  onPassed?: () => void
+}
+
+/**
+ * 服务端页面只传课程编号：判定函数不能跨 RSC 边界序列化，
+ * 课程配置（含 judge）统一在这个客户端组件里按编号取。
+ */
+export function ScratchCoursePage({
+  lessonId,
+  owner,
+  host,
+  practice,
+}: {
+  lessonId?: string
+  owner: string
+  host?: string
+  practice?: U4PracticePageConfig
+}) {
+  if (practice) {
+    return <CoursePage lesson={practice.lesson} owner={owner} host={host} practice={practice} />
+  }
+  const lesson = U4_LESSONS.find((item) => item.id === lessonId)
+  if (!lesson) {
+    return (
+      <main className="kc-page-main">
+        <p role="alert">找不到课程 {lessonId}，请从课程目录重新进入。</p>
+      </main>
+    )
+  }
+  return <CoursePage lesson={lesson} owner={owner} host={host} />
+}
+
+function CoursePage({
+  lesson,
+  owner,
+  host,
+  practice,
+}: {
+  lesson: U4LessonSpec
+  owner: string
+  host?: string
+  practice?: U4PracticePageConfig
+}) {
+  /** Practice gets its own course draft row; the classroom draft stays untouched. */
+  const storageKey = practice?.draftKey ?? lesson.id
+  const address = useMemo(() => scratchGuiUrl(host)?.href ?? '', [host])
+  const origin = useMemo(() => {
+    if (!address) return ''
+    try {
+      return new URL(address).origin
+    } catch {
+      return ''
+    }
+  }, [address])
+
+  const [levelId, setLevelId] = useState(lesson.levels[0].id)
+  const [panelOpen, setPanelOpen] = useState(practice != null)
+  const [projectReady, setProjectReady] = useState(false)
+  const [restoring, setRestoring] = useState(false)
+  const [checking, setChecking] = useState(false)
+  const [notice, setNotice] = useState('')
+  const [judgments, setJudgments] = useState<Record<string, U4Judgment>>({})
+  const [form, setForm] = useState<Record<string, string>>({})
+  const [savePhase, setSavePhase] = useState<SavePhase>('unsaved')
+  const [savedAt, setSavedAt] = useState<number | null>(null)
+  const [saveError, setSaveError] = useState('')
+  const [draft, setDraft] = useState<U4CourseDraft | undefined>(undefined)
+
+  const levelIdRef = useRef(levelId)
+  levelIdRef.current = levelId
+  const formRef = useRef(form)
+  formRef.current = form
+  const draftRef = useRef<U4CourseDraft | undefined>(undefined)
+  draftRef.current = draft
+  const iframeRef = useRef<HTMLIFrameElement | null>(null)
+  const clientRef = useRef<ScratchBridgeClient | null>(null)
+  const fileRef = useRef<HTMLInputElement | null>(null)
+  const judgingRef = useRef(false)
+
+  const level = lesson.levels.find((item) => item.id === levelId) ?? lesson.levels[0]
+  const judgment = judgments[level.id]
+  const currentIndex = lesson.levels.findIndex((item) => item.id === level.id)
+
+  const passedLevel = useCallback(
+    (id: string) =>
+      draftRef.current?.levels[id]?.passedAt != null || judgments[id]?.passed === true,
+    [judgments],
+  )
+
+  const persistLevel = useCallback(
+    async (archive: ArrayBuffer, targetLevel: string, passed: boolean): Promise<boolean> => {
+      setSavePhase('saving')
+      setSaveError('')
+      const prev = draftRef.current
+      const merged = mergeLevel(prev, targetLevel, {
+        archive,
+        updatedAt: Date.now(),
+        passedAt: passed ? Date.now() : (prev?.levels[targetLevel]?.passedAt ?? null),
+        form: formRef.current,
+      })
+      try {
+        const revision = await saveCourseDraft(owner, storageKey, merged, prev?.revision ?? 0)
+        const next = { ...merged, revision }
+        draftRef.current = next
+        setDraft(next)
+        setSavedAt(Date.now())
+        setSavePhase('saved')
+        return true
+      } catch (error) {
+        setSavePhase('failed')
+        setSaveError(error instanceof Error ? error.message : '保存到本机失败')
+        return false
+      }
+    },
+    [owner, storageKey],
+  )
+
+  const persistLastLevel = useCallback(
+    async (target: string) => {
+      const prev = draftRef.current
+      const merged: U4CourseDraft = {
+        revision: prev?.revision ?? 0,
+        levels: prev?.levels ?? {},
+        lastLevel: target,
+      }
+      try {
+        const revision = await saveCourseDraft(owner, storageKey, merged, prev?.revision ?? 0)
+        const next = { ...merged, revision }
+        draftRef.current = next
+        setDraft(next)
+      } catch {
+        // 只记住“上次关卡”这一步失败，不影响当前作品；下次打开回到第一关。
+      }
+    },
+    [owner, storageKey],
+  )
+
+  const applyLoadedLevel = useCallback(
+    async (client: ScratchBridgeClient, target: U4LevelSpec, storedArchive?: ArrayBuffer) => {
+      if (storedArchive) {
+        try {
+          await loadWithBridge(client, storedArchive)
+          const check = await client.getProject()
+          if (check.project.targets.length > 0) return
+        } catch {
+          // 本地草稿损坏：退回这一关的初始作品，不把错误作品送进编辑器。
+        }
+      }
+      const starter = await buildSb3(target.starter)
+      await loadWithBridge(client, starter)
+    },
+    [],
+  )
+
+  useEffect(() => {
+    if (!address || !origin) return
+    const iframe = iframeRef.current
+    if (!iframe) return
+    let cancelled = false
+    let client: ScratchBridgeClient
+    try {
+      client = new ScratchBridgeClient({
+        iframe,
+        targetOrigin: origin,
+        allowlist: [origin],
+        requestTimeoutMs: 6000,
+      })
+    } catch (error) {
+      setNotice(`创作环境配置有误：${error instanceof Error ? error.message : String(error)}`)
+      return
+    }
+    clientRef.current = client
+    client.start()
+    // OPS-060：焦点在宿主文档时，空格/数字/方向键经桥接转发进 GUI 驱动舞台；
+    // 焦点已在 GUI 里时宿主收不到按键，不会重复。随本 effect 清理而停止。
+    const stopKeyForward = createGuiKeyboardForwarder({
+      iframe,
+      targetOrigin: origin,
+      allowlist: [origin],
+    })
+
+    const setup = async () => {
+      try {
+        if (cancelled) return
+        setRestoring(true)
+        const stored = await loadCourseDraft(owner, storageKey).catch(() => undefined)
+        if (cancelled) return
+        if (stored) {
+          draftRef.current = stored
+          setDraft(stored)
+        }
+        const target =
+          stored && lesson.levels.some((item) => item.id === stored.lastLevel)
+            ? stored.lastLevel
+            : lesson.levels[0].id
+        const targetLevel = lesson.levels.find((item) => item.id === target) ?? lesson.levels[0]
+        setLevelId(targetLevel.id)
+        setForm(stored?.levels[targetLevel.id]?.form ?? {})
+        const archive = stored?.levels[targetLevel.id]?.archive
+        if (archive) {
+          setSavePhase('saved')
+          setSavedAt(stored?.levels[targetLevel.id]?.updatedAt ?? null)
+        }
+        await applyLoadedLevel(client, targetLevel, archive)
+        if (cancelled) return
+        setNotice(
+          archive
+            ? `已恢复你在「${targetLevel.title}」保存的作品。可以接着改，或在关卡面板里换一关。`
+            : `已载入「${targetLevel.title}」的初始作品。先读右侧任务卡，再动手搭积木。`,
+        )
+        setProjectReady(true)
+      } catch (error) {
+        if (!cancelled) {
+          setNotice(
+            `创作环境还没准备好：${error instanceof Error ? error.message : String(error)}。可以刷新页面重试。`,
+          )
+        }
+      } finally {
+        if (!cancelled) setRestoring(false)
+      }
+    }
+    void setup()
+    return () => {
+      cancelled = true
+      stopKeyForward()
+      client.dispose()
+      clientRef.current = null
+    }
+  }, [address, applyLoadedLevel, lesson.levels, origin, owner, storageKey])
+
+  const handleCheck = useCallback(async () => {
+    const client = clientRef.current
+    if (!client || !projectReady || checking || judgingRef.current) return
+    const currentLevel = levelIdRef.current
+    const spec = lesson.levels.find((item) => item.id === currentLevel)
+    if (!spec) return
+    judgingRef.current = true
+    setChecking(true)
+    setNotice('')
+    try {
+      const missingForm = spec.form ? formComplete(spec.form, formRef.current) : []
+      if (missingForm.length > 0) {
+        setNotice(`先补全记录表：${missingForm.join('、')}。写完整再检查。`)
+        setChecking(false)
+        judgingRef.current = false
+        return
+      }
+      const res = await client.getProject()
+      const saved = await persistLevel(res.sb3, currentLevel, judgments[currentLevel]?.passed === true)
+      const trace = await runProjectInRealVm({
+        sb3: res.sb3.slice(0),
+        levelId: currentLevel,
+        events: spec.events ?? [],
+        maxFrames: spec.maxFrames,
+        seed: spec.seed,
+      })
+      const judged = spec.judge(trace, { form: formRef.current })
+      setJudgments((prev) => ({ ...prev, [currentLevel]: judged }))
+      let recorded = saved
+      if (judged.passed) {
+        recorded = (await persistLevel(res.sb3, currentLevel, true)) || saved
+        // Practice envelope and hub state are updated only after the real judge passes.
+        practice?.onPassed?.()
+      }
+      if (recorded) practice?.onSaved?.(judged.passed)
+      if (!saved) {
+        setNotice('检查完成了，但这一版作品没能保存到本机（见顶栏保存状态）。判定只对这一版作品有效。')
+      }
+    } catch (error) {
+      setNotice(
+        `检查失败：${error instanceof Error ? error.message : '未知错误'}。你的作品还在编辑器里，没有丢。`,
+      )
+    } finally {
+      setChecking(false)
+      judgingRef.current = false
+    }
+  }, [checking, judgments, lesson.levels, persistLevel, practice, projectReady])
+
+  const switchLevel = useCallback(
+    async (targetId: string) => {
+      const client = clientRef.current
+      if (!client || !projectReady || checking) return
+      if (targetId === levelIdRef.current) return
+      const target = lesson.levels.find((item) => item.id === targetId)
+      if (!target) return
+      try {
+        const res = await client.getProject()
+        const ok = await persistLevel(res.sb3, levelIdRef.current, judgments[levelIdRef.current]?.passed === true)
+        if (!ok) {
+          setNotice('当前关卡的作品没能保存到本机，先不切换关卡。处理好保存问题再试。')
+          return
+        }
+      } catch {
+        setNotice('还没能读到当前作品，先不切换关卡。请稍等再试。')
+        return
+      }
+      setLevelId(target.id)
+      setForm(draftRef.current?.levels[target.id]?.form ?? {})
+      setNotice('')
+      await persistLastLevel(target.id)
+      try {
+        await applyLoadedLevel(client, target, draftRef.current?.levels[target.id]?.archive)
+        setSavePhase(draftRef.current?.levels[target.id]?.archive ? 'saved' : 'unsaved')
+        setNotice(
+          draftRef.current?.levels[target.id]?.archive
+            ? `已切到「${target.title}」，载入的是你上次保存的这一关作品。`
+            : `已切到「${target.title}」：这是这一关的初始作品。`,
+        )
+      } catch (error) {
+        setNotice(`切关时载入作品失败：${error instanceof Error ? error.message : '未知错误'}。`)
+      }
+    },
+    [applyLoadedLevel, checking, judgments, lesson.levels, persistLastLevel, persistLevel, projectReady],
+  )
+
+  const restoreStarter = useCallback(async () => {
+    const client = clientRef.current
+    if (!client || !projectReady) return
+    const spec = lesson.levels.find((item) => item.id === levelIdRef.current)
+    if (!spec) return
+    try {
+      const starter = await buildSb3(spec.starter)
+      await client.loadProject({ format: 'sb3', data: starter })
+      setJudgments((prev) => {
+        const next = { ...prev }
+        delete next[spec.id]
+        return next
+      })
+      setSavePhase('unsaved')
+      setNotice(`已恢复「${spec.title}」的初始作品。`)
+    } catch (error) {
+      setNotice(`恢复初始作品失败：${error instanceof Error ? error.message : '未知错误'}。`)
+    }
+  }, [lesson.levels, projectReady])
+
+  const importFile = useCallback(
+    async (file: File) => {
+      const client = clientRef.current
+      if (!client || !projectReady) return
+      try {
+        await parseSb3File(file)
+        const bytes = await file.arrayBuffer()
+        await persistLevel(bytes, levelIdRef.current, false)
+        await client.loadProject({ format: 'sb3', data: bytes })
+        setNotice(`已导入 ${file.name}。点“检查我的作品”判定这一版。`)
+      } catch (error) {
+        setNotice(`导入失败：${error instanceof Error ? error.message : '这不是有效的 .sb3 作品'}。`)
+      }
+    },
+    [persistLevel, projectReady],
+  )
+
+  const studioLesson: StudioLesson = useMemo(
+    () => ({
+      lessonId: lesson.id,
+      title: lesson.title,
+      goal5: [
+        lesson.goals[0] ?? '理解变量',
+        lesson.goals[1] ?? '完成当前关卡',
+        lesson.goals[2] ?? '用真实运行验证',
+        lesson.goals[3] ?? '能解释自己的做法',
+        `当前关卡：${level.title}`,
+      ],
+      brief: lesson.brief,
+      step: level.task,
+      hints: level.hints,
+      engine: 'scratch-vm',
+      judging: {
+        stageRule: '真实 Scratch VM 与渲染器运行',
+        taskRule: level.task,
+        knowledgeRule: '变量、条件与广播来自学生自己搭的积木',
+        scopeLabel: '教学定向',
+      },
+      draftKey: `kidscoding-draft:${storageKey}`,
+      backHref: lesson.backHref,
+      help: lesson.guide,
+      demo: false,
+    }),
+    [lesson, level, storageKey],
+  )
+
+  const saveState: SaveState =
+    savePhase === 'saved' ? 'saved' : savePhase === 'failed' ? 'failed' : 'unsaved'
+  const saveMessage = restoring
+    ? '正在恢复上次保存的作品…'
+    : savePhase === 'saving'
+      ? '正在保存到本机…'
+      : savePhase === 'saved' && savedAt
+        ? `最后保存 ${new Date(savedAt).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}`
+        : savePhase === 'failed'
+          ? `未能保存${saveError ? `：${saveError}` : ''}`
+          : null
+
+  const shellControl: ShellControl = useMemo(
+    () => ({
+      run: () => {},
+      stop: () => {},
+      save: () => {
+        void handleCheck()
+      },
+      running: checking,
+      saveState,
+      judgment: null,
+      file: {
+        newLesson: () => {},
+        export: () => {},
+        import: () => fileRef.current?.click(),
+        reset: () => {
+          void restoreStarter()
+        },
+        capabilities: { canNew: false, canSave: true, canExport: false, canImport: true, canReset: true },
+      },
+      topbar: {
+        showGoal: false,
+        showHelp: false,
+        actions: [
+          {
+            label: panelOpen ? '收起任务' : '关卡与提示',
+            testId: 'u4-levels-toggle',
+            onClick: () => setPanelOpen((value) => !value),
+          },
+          {
+            label: checking ? '检查中…' : '检查我的作品',
+            testId: 'u4-check-button',
+            primary: true,
+            disabled: !address || !projectReady || checking,
+            onClick: () => {
+              void handleCheck()
+            },
+          },
+        ],
+      },
+    }),
+    [address, checking, handleCheck, panelOpen, projectReady, restoreStarter, saveState],
+  )
+
+  const passedCount = lesson.levels.filter((item) => passedLevel(item.id)).length
+
+  return (
+    <StudioShell lesson={studioLesson} saveState={saveState} saveMessage={saveMessage} shellControl={shellControl}>
+      <div
+        data-testid="u4-studio-main"
+        data-practice-testid={practice?.testId}
+        data-engine={practice ? 'u4' : undefined}
+        style={{ position: 'relative', flex: 1, minHeight: 0, display: 'flex', background: '#fff' }}
+      >
+        <style>{`
+          .u4-narrow-note { display: none; }
+          .u4-panel { position: absolute; left: 0; top: 0; bottom: 0; width: min(390px, 94vw); z-index: 20;
+            background: ${CARD}; color: ${TEXT}; border-right: 1px solid ${BORDER}; padding: 16px;
+            overflow-y: auto; box-sizing: border-box; }
+          .u4-check-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
+          .u4-check { border: 1px solid ${BORDER}; border-radius: 8px; padding: 8px; font-size: 13px; line-height: 1.6; }
+          .u4-check[data-pass="false"] { background: #fff5f5; border-color: #ffc9c9; }
+          .u4-check[data-pass="true"] { background: #f3fbf5; border-color: #b2f2bb; }
+          .u4-check-layer { font-size: 11px; color: #6f7d92; margin-right: 6px; }
+          .u4-form { display: grid; gap: 8px; margin: 10px 0; }
+          .u4-form label { display: grid; gap: 4px; font-size: 13px; }
+          .u4-form textarea { min-height: 52px; border: 1px solid ${BORDER}; border-radius: 8px; padding: 8px;
+            font: inherit; font-size: 13px; resize: vertical; }
+          .u4-levels { display: grid; gap: 6px; margin: 8px 0 12px; }
+          .u4-levels button { text-align: left; }
+          @media (max-width: 1023px) {
+            .u4-narrow-note { display: block; position: absolute; left: 12px; bottom: 12px; z-index: 15;
+              max-width: min(430px, calc(100vw - 24px)); background: #fff5e9; border: 1px solid #ffba47;
+              border-radius: 10px; padding: 8px 10px; font-size: 12px; line-height: 1.6; color: #7a4d12; }
+          }
+          @media (max-width: 767px) {
+            .u4-panel { width: 100%; border-right: none; }
+          }
+        `}</style>
+
+        {address ? (
+          <iframe
+            ref={iframeRef}
+            title={`Scratch 创作环境 — ${lesson.title}`}
+            src={address}
+            data-testid="u4-gui-iframe"
+            style={{ width: '100%', height: '100%', border: 'none', display: 'block' }}
+          />
+        ) : (
+          <div
+            data-testid="u4-gui-not-configured"
+            style={{
+              width: '100%',
+              height: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: 32,
+              boxSizing: 'border-box',
+            }}
+          >
+            <div
+              style={{
+                maxWidth: 560,
+                border: `1px solid ${BORDER}`,
+                borderRadius: 12,
+                padding: 24,
+                background: CARD,
+                lineHeight: 1.8,
+                fontSize: 15,
+                color: TEXT,
+              }}
+            >
+              <div style={{ fontWeight: 700, fontSize: 17, marginBottom: 8 }}>创作环境地址未配置</div>
+              <div>Scratch 创作环境（GUI）需要部署时配置地址（SCRATCH_CREATE_GUI_URL），当前没有配置，因此不显示编辑器。</div>
+            </div>
+          </div>
+        )}
+
+        <p data-testid="u4-narrow-note" className="u4-narrow-note">
+          小屏幕提示：Scratch 编辑器自己的文件菜单在这个宽度下点不到（Scratch 本身的限制）。
+          保存、检查和切换关卡请用上方顶栏；导出 .sb3 请在大屏幕上用编辑器自己的文件菜单。
+        </p>
+
+        {panelOpen && (
+          <aside data-testid="u4-panel" className="u4-panel" aria-label={practice ? '练习目标与提示' : '关卡与提示'}>
+            {practice && (
+              <p data-testid="practice-mode-label" style={{ fontSize: 12, fontWeight: 700, color: '#0f766e' }}>
+                {practice.label} · 不计入正式课程完成
+              </p>
+            )}
+            <p data-testid="u4-passed-count">
+              已通过 {passedCount} / {lesson.levels.length} 关
+            </p>
+
+            <div className="u4-levels">
+              {lesson.levels.map((item) => {
+                const isCurrent = item.id === level.id
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={isCurrent ? 'studio-btn' : 'studio-btn-outline'}
+                    data-testid={`u4-level-switch-${item.id}`}
+                    disabled={!projectReady || checking}
+                    aria-pressed={isCurrent}
+                    onClick={() => {
+                      if (!isCurrent) void switchLevel(item.id)
+                    }}
+                  >
+                    {item.title}
+                    {passedLevel(item.id) ? '（已通过）' : ''}
+                  </button>
+                )
+              })}
+            </div>
+
+            <h3 data-testid="u4-level-title">{level.title}</h3>
+            <p>
+              <strong>任务：</strong>
+              {level.task}
+            </p>
+            <p>
+              <strong>这样做：</strong>
+              {level.step}
+            </p>
+
+            <StepCoachCard
+              key={`${lesson.id}-${level.id}`}
+              coach={{ kind: level.kind, task: level.task, question: level.question, hints: level.hints }}
+              testId="u4-coach"
+              audioKeyPrefix={`${lesson.slug}/${level.id}`}
+            />
+
+            {level.form && (
+              <div className="u4-form" data-testid={`u4-form-${level.form}`}>
+                {FORMS[level.form].map((field) => (
+                  <label key={field.id}>
+                    <span>{field.label}</span>
+                    <textarea
+                      data-testid={`u4-form-${field.id}`}
+                      value={form[field.id] ?? ''}
+                      placeholder={field.placeholder}
+                      onChange={(event) => {
+                        const next = { ...formRef.current, [field.id]: event.target.value }
+                        formRef.current = next
+                        setForm(next)
+                        setSavePhase((phase) => (phase === 'saved' ? 'unsaved' : phase))
+                      }}
+                    />
+                  </label>
+                ))}
+                <p style={{ fontSize: 12, color: '#6f7d92' }}>记录只保存在本机，随这一关的草稿一起保存。</p>
+              </div>
+            )}
+
+            {judgment && (
+              <div data-testid="u4-result">
+                <p data-testid="u4-conclusion">
+                  <strong>{judgment.conclusion}</strong>
+                </p>
+                <ul className="u4-check-list">
+                  {judgment.checks.map((item) => (
+                    <li
+                      key={item.id}
+                      className="u4-check"
+                      data-testid={`u4-check-${item.id}`}
+                      data-pass={item.pass ? 'true' : 'false'}
+                    >
+                      <span className="u4-check-layer">
+                        {item.layer === 'stage' ? '舞台' : item.layer === 'task' ? '任务' : '知识'}
+                      </span>
+                      {item.pass ? '✓ ' : '✗ '}
+                      {item.label}：{item.detail}
+                    </li>
+                  ))}
+                </ul>
+                <p data-testid="u4-observation" style={{ fontSize: 12, color: '#6f7d92' }}>
+                  {judgment.observation}
+                </p>
+                <p style={{ fontSize: 12, color: '#6f7d92' }}>
+                  这份结果只对刚才检查的那一版作品有效；在编辑器里改动后，要再点一次“检查我的作品”。
+                </p>
+                {judgment.passed && currentIndex >= 0 && currentIndex < lesson.levels.length - 1 && (
+                  <p>这一关过了！点上面的下一关名字继续。</p>
+                )}
+              </div>
+            )}
+
+            {notice && <p data-testid="u4-notice">{notice}</p>}
+
+            <input
+              ref={fileRef}
+              data-testid="u4-file-input"
+              type="file"
+              accept=".sb3"
+              hidden
+              onChange={(event) => {
+                const file = event.target.files?.[0]
+                event.target.value = ''
+                if (file) void importFile(file)
+              }}
+            />
+          </aside>
+        )}
+      </div>
+    </StudioShell>
+  )
+}

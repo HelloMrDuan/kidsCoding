@@ -283,6 +283,33 @@ export function createEnvCheckReport({ env, mode }) {
         }),
       ],
     },
+    {
+      id: 'scratch-gui',
+      label: 'SCRATCH GUI',
+      items: [
+        buildFieldResult({
+          field: 'NEXT_PUBLIC_SCRATCH_GUI_URL',
+          value: env.NEXT_PUBLIC_SCRATCH_GUI_URL,
+          mode,
+          hint: 'Dance-show iframe falls back to localhost:8601 without a real GUI URL',
+          validator: isValidUrl,
+        }),
+        buildFieldResult({
+          field: 'SCRATCH_CREATE_GUI_URL',
+          value: env.SCRATCH_CREATE_GUI_URL,
+          mode,
+          hint: 'G2-U4 lesson pages and the creation center show "not configured" without a GUI URL',
+          validator: isValidUrl,
+        }),
+        buildFieldResult({
+          field: 'NEXT_PUBLIC_DANCE_SHOW_STARTER_URL',
+          value: env.NEXT_PUBLIC_DANCE_SHOW_STARTER_URL,
+          mode,
+          hint: 'Dance-show "加载初始作品" shows "not configured" without a starter .sb3 URL',
+          validator: isValidUrl,
+        }),
+      ],
+    },
   ].map((group) => ({
     ...group,
     status: group.status ?? summarizeGroup(group.items),

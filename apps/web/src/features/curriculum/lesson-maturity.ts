@@ -4,6 +4,8 @@ import { g0u3EventLessons } from '@/content/curriculum/g0-u3-event-loop-lessons'
 import { g0u3LoopLessons } from '@/content/curriculum/g0-u3-loop-lessons'
 import { g2ScratchLessons } from '@/content/curriculum/g2-u1-scratch-lessons'
 import { launchLessons } from '@/content/curriculum/launch-lessons'
+import { eventV3Route, isEventV3LessonId } from '@/features/lessons/event-v3/event-v3-lessons'
+import { gridV3Route, isGridV3LessonId } from '@/features/lessons/grid-v3/grid-v3-lessons'
 import { getCatalogLesson, getLessonContentStage } from './full-catalog-access'
 import { validTrialsFor } from './child-trial'
 import { EXAMPLE_DEBT_BASELINE } from './lesson-schema'
@@ -46,7 +48,32 @@ export type TrialIntegration = {
 
 /** Auditable engine evidence: only lessons with a real runner + routed trial + e2e spec. */
 export const trialIntegrations: Record<string, TrialIntegration> = {
-  'G3-U1-L02': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U1-L02', e2eSpec: 'tests/e2e/scratch-vm.spec.ts' },
+  'G1-U1-L01': { engine: 'blockly', route: '/learn/story-lab/G1-U1-L01/golden', e2eSpec: 'tests/e2e/g1-golden-story.spec.ts' },
+  'G3-U1-L02': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U1-L02/golden', e2eSpec: 'tests/e2e/g3-golden-meteor.spec.ts' },
+  'G3-U1-L01': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U1-L01/golden', e2eSpec: 'tests/e2e/g3-golden-star-flags.spec.ts' },
+  'G3-U1-L03': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U1-L03/golden', e2eSpec: 'tests/e2e/g3-golden-backpack.spec.ts' },
+  'G3-U1-L04': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U1-L04/golden', e2eSpec: 'tests/e2e/g3-golden-states.spec.ts' },
+  'G3-U1-L05': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U1-L05/golden', e2eSpec: 'tests/e2e/g3-golden-enemies.spec.ts' },
+  'G3-U1-L06': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U1-L06/golden', e2eSpec: 'tests/e2e/g3-golden-defense.spec.ts' },
+  'G3-U2-L01': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U2-L01/golden', e2eSpec: 'tests/e2e/g3u2-golden-l01.spec.ts' },
+  'G3-U2-L02': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U2-L02/golden', e2eSpec: 'tests/e2e/g3u2-golden-l02.spec.ts' },
+  'G3-U2-L03': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U2-L03/golden', e2eSpec: 'tests/e2e/g3u2-golden-l03.spec.ts' },
+  'G3-U2-L04': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U2-L04/golden', e2eSpec: 'tests/e2e/g3u2-golden-l04.spec.ts' },
+  'G3-U2-L05': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U2-L05/golden', e2eSpec: 'tests/e2e/g3u2-golden-l05.spec.ts' },
+  'G3-U2-L06': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U2-L06/golden', e2eSpec: 'tests/e2e/g3u2-golden-l06.spec.ts' },
+  'G3-U3-L01': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U3-L01/golden', e2eSpec: 'tests/e2e/g3u3-golden-l01.spec.ts' },
+  'G3-U3-L02': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U3-L02/golden', e2eSpec: 'tests/e2e/g3u3-golden-l02.spec.ts' },
+  'G3-U3-L03': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U3-L03/golden', e2eSpec: 'tests/e2e/g3u3-golden-l03.spec.ts' },
+  'G3-U3-L04': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U3-L04/golden', e2eSpec: 'tests/e2e/g3u3-golden-l04.spec.ts' },
+  'G3-U3-L05': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U3-L05/golden', e2eSpec: 'tests/e2e/g3u3-golden-l05.spec.ts' },
+  'G3-U3-L06': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U3-L06/golden', e2eSpec: 'tests/e2e/g3u3-golden-l06.spec.ts' },
+  'G3-U4-L01': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U4-L01/golden', e2eSpec: 'tests/e2e/g3u4-golden-l01.spec.ts' },
+  'G3-U4-L02': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U4-L02/golden', e2eSpec: 'tests/e2e/g3u4-golden-l02.spec.ts' },
+  'G3-U4-L03': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U4-L03/golden', e2eSpec: 'tests/e2e/g3u4-golden-l03.spec.ts' },
+  'G3-U4-L04': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U4-L04/golden', e2eSpec: 'tests/e2e/g3u4-golden-l04.spec.ts' },
+  'G3-U4-L05': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U4-L05/golden', e2eSpec: 'tests/e2e/g3u4-golden-l05.spec.ts' },
+  'G3-U4-L06': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U4-L06/golden', e2eSpec: 'tests/e2e/g3u4-golden-l06.spec.ts' },
+
   // G2 lessons (U1 + U2; one shared spec file) on the restricted G2 Scratch VM lab (scratch-g2-sandbox.html).
   ...Object.fromEntries(
     Object.keys(g2ScratchLessons).map((id) => [
@@ -54,6 +81,7 @@ export const trialIntegrations: Record<string, TrialIntegration> = {
       { engine: 'scratch-vm', route: `/learn/scratch-lab/${id}`, e2eSpec: 'tests/e2e/scratch-g2-u1.spec.ts' } satisfies TrialIntegration,
     ]),
   ),
+  'G2-U1-L03': { engine: 'scratch-vm', route: '/learn/scratch-lab/G2-U1-L03/golden', e2eSpec: 'tests/e2e/g2-golden-concert.spec.ts' },
   'P0-U1-L01': { engine: 'pyodide', route: '/learn/python-lab/P0-U1-L01', e2eSpec: 'tests/e2e/python-lab.spec.ts' },
   'P0-U1-L02': { engine: 'pyodide', route: '/learn/python-lab/P0-U1-L02', e2eSpec: 'tests/e2e/python-multi.spec.ts' },
   'P0-U1-L03': { engine: 'pyodide', route: '/learn/python-lab/P0-U1-L03', e2eSpec: 'tests/e2e/python-multi.spec.ts' },
@@ -66,24 +94,39 @@ export const trialIntegrations: Record<string, TrialIntegration> = {
   // and never claims to grade reason quality.
   'A0-U1-L01': { engine: 'classify', route: '/learn/classify-lab/A0-U1-L01', e2eSpec: 'tests/e2e/classify-a0-u1.spec.ts' },
   // EDU-104: G0-U1 rewritten lessons on the SYS-106 grid engine.
+  // OPS-052: the six G0-U1 lessons now open the V3 studio workspace; the old
+  // /learn/grid-lab/<id> entry 308-redirects to the same lesson. E2E still
+  // lives in grid-lab.spec.ts (it covers both the new entry and the redirect).
   ...Object.fromEntries(
     Object.keys(g0u1GridLessons).map((id) => [
       id,
-      { engine: 'blockly', route: `/learn/grid-lab/${id}`, e2eSpec: 'tests/e2e/grid-lab.spec.ts' } satisfies TrialIntegration,
+      { engine: 'blockly', route: gridV3Route(id), e2eSpec: 'tests/e2e/grid-lab.spec.ts' } satisfies TrialIntegration,
     ]),
   ),
   // G0-U3 (Hark A): loop lessons on the grid engine with the SYS-107 repeat block; E2E in grid-lab.spec.ts.
+  // OPS-054: G0-U3 grid lessons registered in grid-v3 open the V3 studio; the old
+  // /learn/grid-lab/<id> entry 308-redirects. Unregistered ids keep the old page.
   ...Object.fromEntries(
     Object.keys(g0u3LoopLessons).map((id) => [
       id,
-      { engine: 'blockly', route: `/learn/grid-lab/${id}`, e2eSpec: 'tests/e2e/grid-lab.spec.ts' } satisfies TrialIntegration,
+      { engine: 'blockly', route: isGridV3LessonId(id) ? gridV3Route(id) : `/learn/grid-lab/${id}`, e2eSpec: 'tests/e2e/grid-lab.spec.ts' } satisfies TrialIntegration,
     ]),
   ),
   // G0-U2 (Hark A): event lessons on the event-stage engine; their E2E lives in grid-lab.spec.ts (already in CI).
+  // OPS-053: the six G0-U2 lessons now open the V3 studio workspace; the old
+  // /learn/event-lab/<id> entry 308-redirects to the same lesson. OPS-054: the
+  // G0-U3-L04 event+loop lesson joins the same V3 event studio. OPS-055: the
+  // G0-U3-L06 rhythm show (real Web Audio drum) joins it too.
   ...Object.fromEntries(
-    [...Object.keys(g0u2EventLessons), ...Object.keys(g0u3EventLessons)].map((id) => [
+    Object.keys(g0u2EventLessons).map((id) => [
       id,
-      { engine: 'blockly', route: `/learn/event-lab/${id}`, e2eSpec: 'tests/e2e/grid-lab.spec.ts' } satisfies TrialIntegration,
+      { engine: 'blockly', route: eventV3Route(id), e2eSpec: 'tests/e2e/grid-lab.spec.ts' } satisfies TrialIntegration,
+    ]),
+  ),
+  ...Object.fromEntries(
+    Object.keys(g0u3EventLessons).map((id) => [
+      id,
+      { engine: 'blockly', route: isEventV3LessonId(id) ? eventV3Route(id) : `/learn/event-lab/${id}`, e2eSpec: 'tests/e2e/grid-lab.spec.ts' } satisfies TrialIntegration,
     ]),
   ),
   // 12 standalone launch lessons: Blockly stage at /learn/lesson/<id>, covered by tests/e2e/blockly-*.spec.ts.

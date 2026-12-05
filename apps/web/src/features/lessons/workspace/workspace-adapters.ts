@@ -6,7 +6,7 @@
  * change listeners, Scratch project export), but the shell only relies on this
  * interface plus duck-typed optional extensions it probes for explicitly.
  *
- * Three-engine extensions (OPS-020, all optional, probed never required):
+ * Engine extensions (OPS-020, all optional, probed never required):
  * - `getSelectedBlockId` / `selectBlockById`: shell-owned selection tracking
  *   (see block-selection.ts). The shell never trusts Blockly's focus-fragile
  *   getSelected() directly.
@@ -89,8 +89,20 @@ export type SlotRunAdapter = {
   runProgram: (program: unknown, onEvent: (e: RunEvent) => void) => void
   /** Synchronously cancel pending playback and pending events. */
   stop: () => void
+  /** Return the stage to its start without replacing or saving the script. */
+  reset?: () => void
   /** Same shape as EngineState. Must not throw (the shell keeps the last state on error). */
   getState: () => EngineState
+  /**
+   * OPS-028 (3d): optional draft validation, owned by the run adapter.
+   * A SlotRunAdapter that owns independent program data may validate the
+   * slot's stored/imported data; the shell consults it BEFORE the mounted
+   * adapter (validation authority follows the real data owner), so a
+   * mounted adapter that does not own the slot data can never veto a
+   * draft the owner accepts. Absent = no validation (accept), same as
+   * EngineAdapter.validateDraft. A throwing validator counts as invalid.
+   */
+  validateDraft?: (data: unknown) => boolean
   /** Adapter-owned judgment; absent = run state alone, never an invented conclusion. */
   getJudgmentResult?: () => JudgmentResult | null
   /** Course multi-object stage state, passed through untouched to the stageSlot. */

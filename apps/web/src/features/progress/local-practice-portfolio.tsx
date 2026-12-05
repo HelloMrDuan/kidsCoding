@@ -10,8 +10,18 @@ import { collectLocalPractices, PRACTICE_STORAGE_PREFIX, type LocalPractice } fr
 import { buildScratchWork } from './scratch-portfolio'
 import { readScratchDraftMeta, removeScratchDraft } from '@/features/scratch-vm/scratch-local-draft'
 import { findUploadConflicts } from './cloud-upload-conflict'
+import { collectGridWorks, removeGridWork } from './grid-portfolio'
+import { collectPracticeWorks, readPracticeDraft, removePracticeDraft } from '@/features/practice/practice-storage'
+import { removeCourseProject } from '@/features/lessons/golden-scratch/course-project-store'
+import { removeG2Draft } from '@/features/scratch-g2/scratch-g2-draft'
+import { removeLaunchProjectDraft } from '@/features/lessons/launch-v3/launch-v3-project'
+import { useDraftOwnerLock } from '@/features/lessons/use-draft-owner-lock'
 
-export function LocalPracticePortfolio() {
+export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | null } = {}) {
+  const gridLocked = useDraftOwnerLock(gridOwner)
+  // `gridOwner` is the server-resolved draft/progress owner; use it for the
+  // progress envelope too so the works list and deletes never cross accounts.
+  const progressOwner = gridOwner
   const [items, setItems] = useState<LocalPractice[]>([])
   const [loaded, setLoaded] = useState(false)
   const [cloudBusy, setCloudBusy] = useState(false)
@@ -21,14 +31,24 @@ export function LocalPracticePortfolio() {
   const [filter, setFilter] = useState<'all' | WorkKind>('all')
   const [page, setPage] = useState(1)
   const [scratchWorks, setScratchWorks] = useState<PortfolioWork[]>([])
+  const [gridWorks, setGridWorks] = useState<PortfolioWork[]>([])
+  const [practiceWorks, setPracticeWorks] = useState<PortfolioWork[]>([])
   const [deleteMessage, setDeleteMessage] = useState('')
-  const progress = useSyncExternalStore(subscribeGuestProgress, readGuestProgress, () => defaultGuestProgress)
+  const progress = useSyncExternalStore(
+    subscribeGuestProgress,
+    () => readGuestProgress(progressOwner),
+    () => defaultGuestProgress,
+  )
 
   function refresh() {
     try {
       setItems(collectLocalPractices(window.localStorage))
+      setGridWorks(collectGridWorks(window.localStorage, gridOwner))
+      setPracticeWorks(collectPracticeWorks(window.localStorage, gridOwner))
     } catch {
       setItems([])
+      setGridWorks([])
+      setPracticeWorks([])
     }
     setLoaded(true)
   }
@@ -169,15 +189,35 @@ export function LocalPracticePortfolio() {
       : false
     if (!window.confirm(`确定删除《${work.title}》吗？本机保存的内容会被删除${cloudCopy ? '，但账号云端仍有副本，卡片会继续显示为云端作品' : '，且无法恢复'}。`)) return
     try {
-      if (work.kind === 'scratch') {
+      if (work.id.startsWith('practice:')) {
+        const exerciseId = work.id.slice('practice:'.length)
+        const draft = readPracticeDraft(window.localStorage, gridOwner, exerciseId)
+        removePracticeDraft(window.localStorage, gridOwner, exerciseId)
+        if (draft?.engine === 'scratch' && draft.archiveKey) await removeG2Draft(draft.archiveKey)
+        refresh()
+      } else if (work.kind === 'scratch') {
         await removeScratchDraft()
         setScratchWorks([])
       } else if (work.kind === 'python') {
         window.localStorage.removeItem(PRACTICE_STORAGE_PREFIX + work.lessonId)
         refresh()
+      } else if (work.id.startsWith('practice:')) {
+        const exerciseId = work.id.slice('practice:'.length)
+        const draft = readPracticeDraft(window.localStorage, progressOwner, exerciseId)
+        removePracticeDraft(window.localStorage, progressOwner, exerciseId)
+        if (draft?.engine === 'scratch' && draft.archiveKey?.startsWith('G3-')) {
+          await removeCourseProject(progressOwner ?? 'guest', draft.archiveKey)
+        }
+        refresh()
+      } else if (work.id.startsWith('grid:')) {
+        if (gridLocked) return
+        removeGridWork(window.localStorage, work.lessonId, gridOwner)
+        refresh()
       } else {
-        const current = readGuestProgress()
-        writeGuestProgress({ ...current, projectSnapshots: current.projectSnapshots.filter((snapshot) => snapshot.lessonId !== work.lessonId) })
+        // OPS-057：独立作品信封与旧快照一起删，避免已删除作品重新出现。
+        removeLaunchProjectDraft(work.lessonId, progressOwner)
+        const current = readGuestProgress(progressOwner)
+        writeGuestProgress({ ...current, projectSnapshots: current.projectSnapshots.filter((snapshot) => snapshot.lessonId !== work.lessonId) }, progressOwner)
       }
       setDeleteMessage(cloudCopy ? `已删除《${work.title}》的本机副本；账号云端仍有副本。` : `已删除《${work.title}》。`)
     } catch {
@@ -186,9 +226,9 @@ export function LocalPracticePortfolio() {
   }
 
   const works = useMemo(() => {
-    const merged = [...buildPortfolioWorks({ progress, practices: items, cloudDrafts }), ...scratchWorks]
+    const merged = [...buildPortfolioWorks({ progress, practices: items, cloudDrafts }), ...scratchWorks, ...(gridLocked ? [] : gridWorks), ...practiceWorks]
     return merged.sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
-  }, [progress, items, cloudDrafts, scratchWorks])
+  }, [progress, items, cloudDrafts, scratchWorks, gridWorks, gridLocked, practiceWorks])
   const shown = filter === 'all' ? works : works.filter((work) => work.kind === filter)
   const pages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE))
   const current = Math.min(page, pages)

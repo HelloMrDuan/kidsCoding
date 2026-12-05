@@ -37,6 +37,7 @@ name: deploy-pipeline
     paths-ignore:
       - 'docs/**'
       - '**/*.md'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -49,6 +50,11 @@ env:
   NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
   NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
+  NEXT_PUBLIC_SCRATCH_GUI_URL: ${{ vars.NEXT_PUBLIC_SCRATCH_GUI_URL }}
+  NEXT_PUBLIC_DANCE_SHOW_STARTER_URL: ${{ vars.NEXT_PUBLIC_DANCE_SHOW_STARTER_URL }}
+  # Server-side GUI address for force-dynamic lesson pages (G2-U4, creation
+  # center). Same address as NEXT_PUBLIC_SCRATCH_GUI_URL; no separate host.
+  SCRATCH_CREATE_GUI_URL: ${{ vars.NEXT_PUBLIC_SCRATCH_GUI_URL }}
 
 jobs:
   config-check:
@@ -78,7 +84,7 @@ jobs:
       - name: Verify build configuration is real and complete
         run: |
           fail=0
-          for name in NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_APP_URL NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY; do
+          for name in NEXT_PUBLIC_SUPABASE_URL NEXT_PUBLIC_APP_URL NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY NEXT_PUBLIC_SCRATCH_GUI_URL NEXT_PUBLIC_DANCE_SHOW_STARTER_URL SCRATCH_CREATE_GUI_URL; do
             value="${!name:-}"
             if [ -z "$value" ]; then echo "::error::$name is missing or empty"; fail=1; fi
           done
@@ -89,6 +95,18 @@ jobs:
           case "${NEXT_PUBLIC_APP_URL:-}" in
             https://*) ;;
             *) echo "::error::NEXT_PUBLIC_APP_URL must be an https URL"; fail=1 ;;
+          esac
+          case "${NEXT_PUBLIC_SCRATCH_GUI_URL:-}" in
+            https://*) ;;
+            *) echo "::error::NEXT_PUBLIC_SCRATCH_GUI_URL must be an https URL"; fail=1 ;;
+          esac
+          case "${SCRATCH_CREATE_GUI_URL:-}" in
+            https://*) ;;
+            *) echo "::error::SCRATCH_CREATE_GUI_URL must be an https URL"; fail=1 ;;
+          esac
+          case "${NEXT_PUBLIC_DANCE_SHOW_STARTER_URL:-}" in
+            https://*) ;;
+            *) echo "::error::NEXT_PUBLIC_DANCE_SHOW_STARTER_URL must be an https URL"; fail=1 ;;
           esac
           key="${NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:-}"
           if [ "${#key}" -lt 100 ]; then echo "::error::NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY looks truncated"; fail=1; fi
@@ -122,12 +140,14 @@ jobs:
 
       - name: Run unit tests (vitest)
         run: npm run test:run
+      - name: Scratch host settle test (node:test)
+        run: node --test ../scratch-host/host.settle.test.mjs
 
   e2e-blockly:
     name: e2e-blockly (mobile gate)
     needs: config-check
     timeout-minutes: 12
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: apps/web
@@ -201,6 +221,10 @@ jobs:
             NEXT_PUBLIC_SUPABASE_URL=${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
             NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
             NEXT_PUBLIC_APP_URL=${{ vars.NEXT_PUBLIC_APP_URL }}
+            NEXT_PUBLIC_SCRATCH_GUI_URL=${{ vars.NEXT_PUBLIC_SCRATCH_GUI_URL }}
+            NEXT_PUBLIC_DANCE_SHOW_STARTER_URL=${{ vars.NEXT_PUBLIC_DANCE_SHOW_STARTER_URL }}
+            SCRATCH_CREATE_GUI_URL=${{ vars.NEXT_PUBLIC_SCRATCH_GUI_URL }}
+            GIT_SHA=${{ github.sha }}
 
       # Honest status: this is where the workflow's responsibility
       # ends. Deployment (for the designated active branch only) is

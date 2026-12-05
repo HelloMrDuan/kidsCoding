@@ -1,0 +1,623 @@
+
+ RUN  v4.1.2 C:/Users/段治军/Documents/ChatGPT/kids/kids-g3-u4/apps/web
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  点子灯
+
+ ✓ src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 初始工程达不到第一关 2008ms
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  点子灯
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  点子灯
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  点子灯
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  点子灯
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  点子灯
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  点子灯
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+ ✓ src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 每步示范工程只通过当前步，再往后会暴露下一步 83ms
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  点子灯
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太空基地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  森林营地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险小猫
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险机器人
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太空基地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  森林营地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险小猫
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险机器人
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太空基地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  森林营地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险小猫
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险机器人
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太空基地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  森林营地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险小猫
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险机器人
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太空基地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  森林营地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险小猫
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险机器人
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太空基地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  森林营地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险小猫
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险机器人
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太空基地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  森林营地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险小猫
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险机器人
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  太空基地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  森林营地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险小猫
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险机器人
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  森林营地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  星星
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险小猫
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  森林营地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  星星
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险小猫
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+ ✓ src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L01' '提出自己的游戏点子' > 完整作品从第一关起全部通过 29ms
+ ✓ src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 初始工程达不到第一关 7ms
+ ✓ src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 每步示范工程只通过当前步，再往后会暴露下一步 16ms
+ ✓ src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L02' '制作角色与世界观' > 完整作品从第一关起全部通过 28ms
+ ✓ src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 初始工程达不到第一关 34ms
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  森林营地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  星星
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险小猫
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  森林营地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  星星
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险小猫
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  森林营地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  星星
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险小猫
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  森林营地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  星星
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险小猫
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  森林营地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  星星
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险小猫
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  森林营地
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  星星
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  探险小猫
+
+ ✓ src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 每步示范工程只通过当前步，再往后会暴露下一步 87ms
+ ✓ src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L03' '完成试玩版本' > 完整作品从第一关起全部通过 50ms
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  测试员
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  测试员
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  测试员
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  测试员
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  测试员
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  测试员
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  测试员
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  测试员
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  陨石
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  炽热陨石
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  陨石
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  炽热陨石
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  陨石
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  炽热陨石
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  陨石
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  炽热陨石
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  陨石
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  炽热陨石
+
+ ✓ src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 初始工程达不到第一关 7ms
+ ✓ src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 每步示范工程只通过当前步，再往后会暴露下一步 14ms
+ ✓ src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L04' '三轮用户反馈' > 完整作品从第一关起全部通过 12ms
+ ✓ src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 初始工程达不到第一关 62ms
+ ✓ src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 每步示范工程只通过当前步，再往后会暴露下一步 211ms
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  陨石
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  炽热陨石
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  陨石
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  炽热陨石
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  陨石
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  炽热陨石
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  主持人
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 初始工程达不到第一关
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  彩带
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  主持人
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  彩带
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  主持人
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  彩带
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  主持人
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  彩带
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  主持人
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 每步示范工程只通过当前步，再往后会暴露下一步
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  彩带
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  主持人
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  彩带
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  主持人
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  彩带
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for runtime
+[90mvm [39m[33mwarn[39m Central dispatch replacing existing service provider for extensions
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  创作工作室
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  主持人
+
+stdout | src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 完整作品从第一关起全部通过
+[90mvm [39m[33mwarn[39m No rendering module present; cannot load costume:  彩带
+
+ ✓ src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L05' '优化玩法与表现' > 完整作品从第一关起全部通过 189ms
+ ✓ src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 初始工程达不到第一关 6ms
+ ✓ src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 每步示范工程只通过当前步，再往后会暴露下一步 14ms
+ ✓ src/features/lessons/g3-u4/courses/courses.test.ts > 'G3-U4-L06' '个人创作发布会' > 完整作品从第一关起全部通过 67ms
+
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  14:30:13
+   Duration  13.01s (transform 1.62s, setup 1.26s, import 1.77s, tests 2.93s, environment 6.43s)
+

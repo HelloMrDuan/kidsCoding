@@ -1,0 +1,11 @@
+
+Running 6 tests using 1 worker
+
+  ok 1 tests\e2e\g3u3-golden-l01.spec.ts:12:7 › G3-U3-L01 模拟昼夜温度 › 把日落门槛改成 17.9，判定、保存与刷新 (11.2s)
+  ok 2 tests\e2e\g3u3-golden-l02.spec.ts:12:7 › G3-U3-L02 雨滴落下规律 › 把雨滴下落改成 −8，判定、保存与刷新 (16.8s)
+  ok 3 tests\e2e\g3u3-golden-l03.spec.ts:12:7 › G3-U3-L03 掷骰子概率实验 › 把随机范围改成 1 到 6，判定、保存与刷新 (20.3s)
+  ok 4 tests\e2e\g3u3-golden-l04.spec.ts:12:7 › G3-U3-L04 小球反弹物理 › 把下边界速度改成正数，判定、保存与刷新 (9.5s)
+  ok 5 tests\e2e\g3u3-golden-l05.spec.ts:12:7 › G3-U3-L05 生态食物链模拟 › 把狐狸繁殖门槛 30 改成 3，判定、保存与刷新 (10.0s)
+  ok 6 tests\e2e\g3u3-golden-l06.spec.ts:12:7 › G3-U3-L06 科学互动展板 › 把骰子展板的雨滴改成骰子，判定、保存与刷新 (10.2s)
+
+  6 passed (1.4m)

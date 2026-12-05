@@ -20,7 +20,9 @@
  * reverted).
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { LessonDraftOwnerContext } from '../lesson-draft-boundary'
+import { BlocklyStudioLayout, type StudioPane } from './blockly-studio-layout'
 
 import {
   DEMO_HAT,
@@ -32,12 +34,20 @@ import {
 import type { LessonContract } from './lesson-contract'
 import { validateLessonContract } from './lesson-contract'
 import type { EngineAdapter, EngineState, RunEvent, SlotRunAdapter } from './workspace-adapters'
-import { loadDraftFromLocal, saveDraftToLocal } from './workspace-draft'
+import {
+  loadDraftFromLocal,
+  saveDraftToLocal,
+  type LoadResult,
+  type SaveResult,
+} from './workspace-draft'
 import {
   shouldAutosavePreservePrompt,
   type EditorSlotComponent,
   type JudgmentResult,
   type RolesSlotComponent,
+  type SaveState,
+  type ShellControl,
+  type ShellTopbarAction,
   type StageSlotComponent,
 } from './workspace-slots'
 
@@ -45,6 +55,12 @@ export type LessonWorkspaceProps = {
   contract: LessonContract
   adapter: EngineAdapter
   initialScript?: unknown
+  /**
+   * OPS-057: course-owned draft storage. Project mode (作品编辑) passes its own
+   * store so a work edit can never read or write the lesson draft key; absent
+   * keeps the spec local draft keys exactly as before.
+   */
+  draftStore?: WorkspaceDraftStore
   onLessonSwitch?: (lessonId: string) => void
   /**
    * TEST HOOK, demo route only: when true, 保存 reports failure without
@@ -53,11 +69,11 @@ export type LessonWorkspaceProps = {
    */
   testFailSave?: boolean
   /**
-   * Three-engine slots (OPS-020, OPS-022 D1). When `editorSlot` is present,
+   * Engine slots (OPS-020, OPS-022 D1). When `editorSlot` is present,
    * the shell renders that React component as the editor; the slot owns
    * the editing surface and its data, while the shell still mounts the
    * imperative adapter for a real engine (scratch-vm/blockly) as the run
-   * target — only summary courses mount no adapter. Adapters must never
+   * target — only summary and slot courses mount no adapter. Adapters must never
    * call createRoot themselves. When `stageSlot` is present, it renders
    * the stage scene content inside the shell's stage box (the shell keeps
    * the card chrome: header, state line, run bar, zoom); a scratch-vm
@@ -79,10 +95,60 @@ export type LessonWorkspaceProps = {
    * (never a dead one).
    */
   runAdapter?: SlotRunAdapter
+  /**
+   * OPS-039 studio chrome. `'full'` (default) keeps the current behavior:
+   * the shell renders its own topbar (title / save chip / file menu /
+   * task button / stage toggle), goal strip and task drawer. `'studio'`
+   * hides all of that chrome — StudioShell owns the topbar, the save
+   * chip, the file menu and the guidance drawer — and the shell renders
+   * only the stage / roles / rail / script panels, the feedback card
+   * and the honest no-editor fallback. Run buttons stay inside the
+   * workspace in both modes; StudioShell adds no second run button.
+   */
+  chrome?: 'full' | 'studio'
+  /** Opt in from a studio route with an editor slot that supplies a docked Blockly palette. */
+  studioLayout?: 'blockly-v3'
+  /**
+   * OPS-039: report the save state upward so StudioShell can render the
+   * save chip in its own topbar. Called from an effect on every change;
+   * the message is the shell's save message (null when none).
+   */
+  onSaveStateChange?: (state: SaveState, message: string | null) => void
+  /**
+   * OPS-039: report the shell control surface upward so StudioShell can
+   * drive the shell's own run / save / file / stage actions through the
+   * same ShellControl the EditorSlot receives — no second state machine,
+   * no global command bus. Called from an effect on every change.
+   */
+  onShellControl?: (control: ShellControl) => void
+  /**
+   * V3 classroom plumbing: the classroom may own the pane switch (G1's
+   * `golden-story-pane-*` tabs and `data-pane`) and the desktop task
+   * collapse, and may need extra topbar buttons (保存 / 全屏) that drive
+   * this same surface. All optional; absent = the layout keeps its own
+   * state and the topbar stays exactly as StudioShell renders it.
+   */
+  studioPane?: StudioPane
+  onStudioPaneChange?: (pane: StudioPane) => void
+  paneTestIdPrefix?: string
+  missionCollapsed?: boolean
+  onMissionToggle?: () => void
+  topbarActions?: ShellTopbarAction[]
 }
 
 /** Autosave debounce (R4/C8 proposal value; #470's 350ms is reference only). */
 export const AUTOSAVE_DEBOUNCE_MS = 1000
+
+/** Load/save surface the shell uses for its draft envelope (OPS-057). */
+export type WorkspaceDraftStore = {
+  load: (lessonId: string, owner?: string | null) => LoadResult
+  save: (lessonId: string, script: unknown, owner?: string | null) => SaveResult
+}
+
+const LOCAL_DRAFT_STORE: WorkspaceDraftStore = {
+  load: (lessonId, owner) => loadDraftFromLocal(lessonId, owner ?? undefined),
+  save: (lessonId, script, owner) => saveDraftToLocal(lessonId, script, owner ?? undefined),
+}
 
 /**
  * Self-drawn icon-rail glyphs (simple geometric shapes, not copied from
@@ -130,7 +196,7 @@ function RailIcon({ label, color }: { label: string; color: string }) {
   )
 }
 
-type SaveState = 'unsaved' | 'saved' | 'failed'
+/** OPS-039: SaveState lives in workspace-slots.ts next to ShellControl. */
 
 const REPEAT_OPTIONS = [2, 3, 4, 5, 6, 8]
 
@@ -171,9 +237,24 @@ export function LessonWorkspace({
   stageSlot,
   rolesSlot,
   runAdapter,
+  draftStore,
+  chrome = 'full',
+  studioLayout,
+  onSaveStateChange,
+  onShellControl,
+  studioPane,
+  onStudioPaneChange,
+  paneTestIdPrefix,
+  missionCollapsed,
+  onMissionToggle,
+  topbarActions,
 }: LessonWorkspaceProps) {
   const contractErrors = useMemo(() => validateLessonContract(contract), [contract])
   const hasStage = contract.hasStage !== false
+  // OPS-039: in studio chrome StudioShell owns the topbar / goal strip /
+  // task drawer; this shell renders only the editing surface.
+  const isStudio = chrome === 'studio'
+  const blocklyV3 = isStudio && studioLayout === 'blockly-v3'
   // JSX needs capitalised aliases to render the slot component types.
   const StageSlotView = stageSlot ?? null
   const EditorSlotView = editorSlot ?? null
@@ -217,6 +298,15 @@ export function LessonWorkspace({
   const [judgmentStale, setJudgmentStale] = useState(false)
   const [runError, setRunError] = useState<string | null>(null)
   const [saveState, setSaveState] = useState<SaveState>('unsaved')
+  const draftOwner = useContext(LessonDraftOwnerContext)
+  const draftOwnerRef = useRef(draftOwner)
+  // OPS-057: every restore/save below goes through this store, so project mode
+  // can keep its work data in its own key and never touch the lesson draft.
+  const draftStoreRef = useRef<WorkspaceDraftStore>(draftStore ?? LOCAL_DRAFT_STORE)
+  // Render must not touch refs; these stores are stable, but keep the latest prop after commit.
+  useEffect(() => {
+    draftStoreRef.current = draftStore ?? LOCAL_DRAFT_STORE
+  }, [draftStore])
   const [saveMessage, setSaveMessage] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [fileMenuOpen, setFileMenuOpen] = useState(false)
@@ -277,16 +367,21 @@ export function LessonWorkspace({
   // below 1280px — on tablet and phone it opens on demand, so the script
   // area reaches the first screen; the roles strip collapses below 768px
   // only (tablet shows it unconditionally). Desktop keeps both open.
+  // OPS-039 rebuild: studio chrome collapses the palette on every
+  // viewport — the fullscreen shell has a fixed height, so the open
+  // drawer (128px) would starve the Blockly canvas; the rail stays the
+  // primary category surface and the toggle reopens the drawer.
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      if (window.innerWidth < 1280) setPaletteOpen(false)
+      if (window.innerWidth < 1280 || isStudio) setPaletteOpen(false)
       if (window.innerWidth < 768) setRolesOpen(false)
     }
-  }, [])
+  }, [isStudio])
 
   const isBlockly = contract.engine === 'blockly'
   const isScratch = contract.engine === 'scratch-vm'
   const isSummary = contract.engine === 'summary'
+  const isSlot = contract.engine === 'slot'
 
   const refreshScriptList = useCallback(() => {
     if (!isBlockly) return
@@ -327,7 +422,7 @@ export function LessonWorkspace({
         setSaveMessageAndRef('演示保存失败（测试钩子）：未能保存')
         return
       }
-      const result = saveDraftToLocal(contractRef.current.lessonId, script)
+      const result = draftStoreRef.current.save(contractRef.current.lessonId, script, draftOwnerRef.current)
       if (result.ok) {
         lastSavedJsonRef.current = json
         setSaveState('saved')
@@ -358,7 +453,7 @@ export function LessonWorkspace({
   /** Editor-slot counterpart of loadIntoAdapter (draft or initial, no adapter). */
   const loadEditorSlotData = useCallback(
     (targetContract: LessonContract, targetInitial: unknown) => {
-      const draft = loadDraftFromLocal(targetContract.lessonId)
+      const draft = draftStoreRef.current.load(targetContract.lessonId, draftOwnerRef.current)
       let loaded: unknown = null
       let fromDraft = false
       if (draft.data !== null && draft.reason === null) {
@@ -369,10 +464,17 @@ export function LessonWorkspace({
         // throwing validator counts as invalid (fail-closed). An invalid
         // draft falls back to the initial script below, is never reported
         // as restored/saved, and is never overwritten or deleted here.
+        // OPS-028 (3d): validation authority follows the real data owner.
+        // A runAdapter that owns independent program data decides first;
+        // the mounted adapter is consulted only when the run adapter
+        // provides no validator (G2/A1 style: the mounted adapter owns
+        // the slot data). The mounted adapter is therefore never asked
+        // about data the run adapter already accepted or rejected.
         let valid = true
         if (!isSummary) {
           try {
-            valid = adapter.validateDraft?.(draft.data) ?? true
+            const validator = runAdapter?.validateDraft ?? adapter.validateDraft
+            valid = validator?.(draft.data) ?? true
           } catch {
             valid = false
           }
@@ -399,14 +501,14 @@ export function LessonWorkspace({
         setSaveMessageAndRef(null)
       }
     },
-    [adapter, isSummary, setSaveMessageAndRef],
+    [adapter, isSummary, runAdapter, setSaveMessageAndRef],
   )
 
   const loadIntoAdapter = useCallback(
     (targetContract: LessonContract, targetInitial: unknown) => {
       const entry = mountedAdapterRef.current
       if (!entry) return
-      const draft = loadDraftFromLocal(targetContract.lessonId)
+      const draft = draftStoreRef.current.load(targetContract.lessonId, draftOwnerRef.current)
       let loaded = false
       let fromDraft = false
       if (draft.data !== null && draft.reason === null) {
@@ -458,8 +560,9 @@ export function LessonWorkspace({
     // course with a real engine (scratch-vm/blockly) mounts its adapter
     // exactly like an imperative course: the slot owns the editing
     // surface and its data (loadEditorSlotData, never loadIntoAdapter),
-    // while the mounted adapter is the run target. Only summary courses
-    // still mount nothing (no run concept).
+    // while the mounted adapter is the run target. Only summary and slot
+    // courses still mount nothing (no run concept of their own; a slot
+    // course with a real run target passes runAdapter instead).
     const useSlotData = Boolean(editorSlot)
     if (useSlotData) {
       loadEditorSlotData(contractRef.current, initialScriptRef.current)
@@ -469,15 +572,15 @@ export function LessonWorkspace({
     // outgoing lesson — never the incoming one (contractRef already
     // points at the new lesson by the time a cleanup runs).
     mountedLessonRef.current = contract.lessonId
-    if (isSummary) {
-      // Summary without a slot never edited anything: keep the old
+    if (isSummary || isSlot) {
+      // Summary/slot without a slot never edited anything: keep the old
       // no-cleanup behavior exactly (no null draft written on unmount).
       if (!useSlotData) return
       return () => {
         if (autosaveTimerRef.current !== null) clearTimeout(autosaveTimerRef.current)
         runGenRef.current += 1
         // F3: best-effort stop of the live run target before the slot data
-        // is saved; a summary course with a runAdapter may still hold one.
+        // is saved; a summary/slot course with a runAdapter may still hold one.
         const liveTarget = runTargetRef.current
         runTargetRef.current = null
         if (liveTarget && engineStateRef.current.running) {
@@ -493,9 +596,10 @@ export function LessonWorkspace({
         // target and stop a target that never ran.
         setEngineState((prev) => (prev.running ? { ...prev, running: false } : prev))
         try {
-          saveDraftToLocal(
+          draftStoreRef.current.save(
             mountedLessonRef.current ?? contractRef.current.lessonId,
             editorDataRef.current ?? null,
+            draftOwnerRef.current,
           )
         } catch {
           // Unmount save is best effort; explicit 保存 is the reliable path.
@@ -505,7 +609,7 @@ export function LessonWorkspace({
     const prev = mountedAdapterRef.current
     if (prev && prev.engine !== engine) {
       try {
-        saveDraftToLocal(contractRef.current.lessonId, prev.adapter.getScript())
+        draftStoreRef.current.save(contractRef.current.lessonId, prev.adapter.getScript(), draftOwnerRef.current)
       } catch {
         // Best effort on engine switch; the contract-change effect also saves.
       }
@@ -579,9 +683,10 @@ export function LessonWorkspace({
         // OPS-023: save under the lesson the outgoing adapter/data
         // belonged to (mountedLessonRef), never contractRef (which
         // already points at the incoming lesson when this cleanup runs).
-        saveDraftToLocal(
+        draftStoreRef.current.save(
           mountedLessonRef.current ?? contractRef.current.lessonId,
           useSlotData ? (editorDataRef.current ?? null) : (active?.getScript() ?? null),
+          draftOwnerRef.current,
         )
       } catch {
         // Unmount save is best effort; explicit 保存 is the reliable path.
@@ -629,13 +734,13 @@ export function LessonWorkspace({
     if (mountedLessonRef.current === prevId) {
       if (editorSlot) {
         try {
-          saveDraftToLocal(prevId, editorDataRef.current ?? null)
+          draftStoreRef.current.save(prevId, editorDataRef.current ?? null, draftOwnerRef.current)
         } catch {
           // Best effort; explicit 保存 remains available.
         }
       } else if (entry) {
         try {
-          saveDraftToLocal(prevId, entry.adapter.getScript())
+          draftStoreRef.current.save(prevId, entry.adapter.getScript(), draftOwnerRef.current)
         } catch {
           // Best effort; explicit 保存 remains available.
         }
@@ -868,7 +973,7 @@ export function LessonWorkspace({
       }
       script = entry.adapter.getScript()
     }
-    const result = saveDraftToLocal(contract.lessonId, script)
+    const result = draftStoreRef.current.save(contract.lessonId, script, draftOwnerRef.current)
     if (result.ok) {
       lastSavedJsonRef.current = scriptToJson(script)
       setSaveState('saved')
@@ -1132,6 +1237,36 @@ export function LessonWorkspace({
         if (editorSlot) {
           const text = await file.text()
           const parsed: unknown = JSON.parse(text)
+          // OPS-028: validate the imported payload with the same
+          // data-owner validator as draft restore (runAdapter first,
+          // mounted adapter as fallback; Summary never validates; no
+          // validator = accept; a throwing validator = invalid). An
+          // invalid payload is rejected BEFORE any state change, so the
+          // program, judgment and stored draft stay untouched, no
+          // autosave is scheduled, and the notice reports the real
+          // reason instead of a fake success.
+          // Exception (G2 contract, #493 CI): a payload that claims
+          // ANOTHER lesson (a string lessonId different from this
+          // lesson) is not judged by this lesson's validator — the
+          // shell cannot judge another lesson's data. It is handed to
+          // the slot, which rejects it with its own lesson-specific
+          // error and echoes the current work back so the autosave
+          // never stores it (see L02EditorSlot import handling).
+          const foreignLesson =
+            typeof parsed === 'object' &&
+            parsed !== null &&
+            typeof (parsed as { lessonId?: unknown }).lessonId === 'string' &&
+            (parsed as { lessonId: string }).lessonId !== contract.lessonId
+          if (!isSummary && !foreignLesson) {
+            const validator = runAdapter?.validateDraft ?? adapter.validateDraft
+            let valid = true
+            try {
+              valid = validator?.(parsed) ?? true
+            } catch {
+              valid = false
+            }
+            if (!valid) throw new Error('导入文件数据无效，原作品未变')
+          }
           editorDataRef.current = parsed
           setEditorInitial(parsed)
           setSlotResetKey((k) => k + 1)
@@ -1175,7 +1310,7 @@ export function LessonWorkspace({
         setNotice(error instanceof Error ? error.message : '导入失败，原作品未变')
       }
     },
-    [editorSlot, isBlockly, isScratch, refreshScriptList, scheduleAutosave],
+    [adapter, editorSlot, isBlockly, isScratch, isSummary, refreshScriptList, runAdapter, scheduleAutosave],
   )
 
   const stageWidth = stageZoom === 'small' ? 220 : stageZoom === 'large' ? 380 : 280
@@ -1195,17 +1330,18 @@ export function LessonWorkspace({
       : blockInventory.filter((item) => item.label.includes(searchText.trim()))
   const hasEditorZoom = Boolean(adapter.zoomIn && adapter.zoomOut && adapter.zoomReset)
 
-  const taskContent = (
-    <div data-testid="ws-task-content">
-      <p>
-        <strong>任务简报：</strong>
-        {contract.brief}
-      </p>
-      <p>
-        <strong>当前步骤：</strong>
-        {contract.step}
-      </p>
-      {/* Course-info extension: drawer-only, never in the editing area. */}
+  // Course-info extension fields. `foldTaskExtras` (G1 V3) keeps the task
+  // panel focused on this gate's goal + step + hints and folds the long
+  // extension copy into one disclosure; nothing is removed, and shared
+  // lessons without the flag render exactly as before.
+  const hasTaskExtras = Boolean(
+    (contract.methodSteps && contract.methodSteps.length > 0) ||
+      contract.scopeGap ||
+      contract.progress ||
+      (contract.activities && contract.activities.length > 0),
+  )
+  const taskExtras = (
+    <>
       {contract.methodSteps && contract.methodSteps.length > 0 && (
         <div data-testid="ws-method-steps">
           <strong>方法步骤：</strong>
@@ -1239,6 +1375,29 @@ export function LessonWorkspace({
             ))}
           </ol>
         </div>
+      )}
+    </>
+  )
+
+  const taskContent = (
+    <div data-testid="ws-task-content">
+      <p>
+        <strong>任务简报：</strong>
+        {contract.brief}
+      </p>
+      <p className="ws-task-step">
+        <strong>当前步骤：</strong>
+        {contract.step}
+      </p>
+      {contract.foldTaskExtras ? (
+        hasTaskExtras ? (
+          <details className="ws-task-extras" data-testid="ws-task-extras">
+            <summary>课程拓展：方法步骤、适用边界与三层活动</summary>
+            {taskExtras}
+          </details>
+        ) : null
+      ) : (
+        taskExtras
       )}
       <div>
         <strong>三级提示（按顺序揭示，不提前展示答案）：</strong>
@@ -1345,7 +1504,8 @@ export function LessonWorkspace({
    * state. Targets are runAdapter (a prop, hence reactive) or the adapter
    * mounted by the mount effect — slot courses with a real engine mount
    * their adapter too (D1), so a mounted adapter is a target for them as
-   * well; summary courses never mount and never run. The mounted-adapter
+   * well; summary and slot courses never mount an imperative adapter and
+   * never run without a runAdapter. The mounted-adapter
    * clause reads a ref, so the mount effect's adapterMountTick bump is
    * what re-renders this line after mounting. This keeps a slot course
    * without a run target from ever showing a dead button (fail-closed,
@@ -1353,10 +1513,10 @@ export function LessonWorkspace({
    */
   void adapterMountTick
   const hasRunTarget =
-    Boolean(runAdapter) || mountedAdapterRef.current !== null || (!editorSlot && !isSummary)
+    Boolean(runAdapter) || mountedAdapterRef.current !== null || (!editorSlot && !isSummary && !isSlot)
 
   /** OPS-022 shell control surface for the slot's own toolbar (contract §3). */
-  const shellControl = useMemo(
+  const shellControl: ShellControl = useMemo(
     () => ({
       run: handleRunToggle,
       stop: handleRunStop,
@@ -1364,9 +1524,54 @@ export function LessonWorkspace({
       running: engineState.running,
       saveState,
       judgment,
+      // OPS-039: the same surface, extended so StudioShell can drive the
+      // file menu and the stage toggle that used to live in this shell's
+      // topbar. `file.save` is intentionally NOT repeated here: save is
+      // the top-level entry above. Capabilities are the shell's already
+      // resolved fileCaps, so the caller hides unsupported actions.
+      file: {
+        newLesson: handleNew,
+        export: handleExport,
+        import: () => fileInputRef.current?.click(),
+        reset: handleResetInitial,
+        capabilities: fileCaps,
+      },
+      stage: {
+        visible: stageVisible,
+        toggle: () => setStageVisible((v) => !v),
+        canToggle: hasStage,
+      },
+      // V3 classroom-owned topbar actions (e.g. G1's 保存 / 全屏). Absent
+      // keeps StudioShell's OPS-039 composition byte-for-byte.
+      ...(topbarActions !== undefined ? { topbar: { actions: topbarActions } } : {}),
     }),
-    [handleRunToggle, handleRunStop, handleSave, engineState.running, saveState, judgment],
+    [
+      handleRunToggle,
+      handleRunStop,
+      handleSave,
+      handleNew,
+      handleExport,
+      handleResetInitial,
+      engineState.running,
+      saveState,
+      judgment,
+      fileCaps,
+      stageVisible,
+      hasStage,
+      topbarActions,
+    ],
   )
+
+  // OPS-039: report shell state upward for StudioShell's topbar. Effects,
+  // never render-time calls, so a parent's setState never runs during
+  // render. Placed here — before the no-editor early return below — so the
+  // honest fallback path reports too.
+  useEffect(() => {
+    onSaveStateChange?.(saveState, saveMessage)
+  }, [onSaveStateChange, saveState, saveMessage])
+  useEffect(() => {
+    onShellControl?.(shellControl)
+  }, [onShellControl, shellControl])
 
   const scriptListPanel = isBlockly ? (
     <div className="ws-script-list-panel" data-testid="ws-script-list">
@@ -1473,6 +1678,75 @@ export function LessonWorkspace({
     </div>
   ) : null
 
+  const stageRunBar = (
+      <div className="ws-runbar">
+        {/* OPS-022: no run target, no run button — never a dead one. The
+            zoom group stays: stage zoom is independent of running. */}
+        {hasRunTarget && (
+          <button
+            type="button"
+            className={`kc-action-surface kc-btn-dark ${engineState.running ? 'ws-stop-btn' : 'ws-run-btn'}`}
+            onClick={handleRunToggle}
+            data-testid="ws-run-toggle"
+          >
+            {engineState.running ? '停止' : blocklyV3 ? '运行' : '运行作品'}
+          </button>
+        )}
+        {blocklyV3 && runAdapter?.reset && (
+          <button type="button" className="kc-v3-stage-reset" data-testid="v3-reset-stage"
+            onClick={() => {
+              handleRunStop()
+              runAdapter.reset?.()
+              setEngineState(runAdapter.getState())
+              setJudgment(null)
+              setJudgmentStale(false)
+              setRunError(null)
+            }}>
+            ↺ 重来
+          </button>
+        )}
+        {!blocklyV3 && <span className="ws-zoom-group">
+          舞台缩放：
+          <button type="button" className="kc-action-surface kc-btn-outline kc-btn-sm" onClick={() => setStageZoom('small')} data-testid="ws-zoom-small">
+            缩小
+          </button>{' '}
+          <button type="button" className="kc-action-surface kc-btn-outline kc-btn-sm" onClick={() => setStageZoom('medium')} data-testid="ws-zoom-medium">
+            正常
+          </button>{' '}
+          <button type="button" className="kc-action-surface kc-btn-outline kc-btn-sm" onClick={() => setStageZoom('large')} data-testid="ws-zoom-large">
+            放大
+          </button>
+        </span>}
+      </div>
+  )
+
+  const integratedRoles = blocklyV3 && RolesSlotView ? (
+    <section className="kc-v3-roles" data-testid="ws-roles-panel" aria-label="角色与背景">
+      <RolesSlotView lessonId={contract.lessonId} />
+    </section>
+  ) : null
+
+  /* V3 classroom feedback lives in the stage column, under run/reset and
+     the roles strip — the same order as the approved prototype. */
+  const feedbackPanel = (
+    <section className="kc-v3-feedback" data-testid="ws-feedback" aria-label="学习反馈">
+      <div className="kc-v3-feedback-result" role="status">
+        {runError && <p data-testid="ws-run-error">{runError}</p>}
+        {notice && <p data-testid="ws-notice">{notice}</p>}
+        {judgmentStale && <p data-testid="ws-judgment-stale">积木改好了，重新运行看看。</p>}
+        {judgment
+          ? <p data-testid="ws-feedback-conclusion">{judgment.conclusion}</p>
+          : !runError && !notice && !judgmentStale && <p>{engineState.running ? '运行中，看看舞台。' : '运行作品后，在这里看结果。'}</p>}
+      </div>
+      {judgment && <details>
+        <summary>查看学习反馈</summary>
+        <div className="kc-v3-feedback-details">
+          {judgment.layers.map((layer) => <p key={layer.id} data-testid={`ws-feedback-${layer.id}`}>{layer.detail}</p>)}
+        </div>
+      </details>}
+    </section>
+  )
+
   const stagePanel = (
     <section className="ws-stage" data-panel="stage" data-testid="ws-stage-panel">
       <div className="ws-stage-head">
@@ -1486,7 +1760,7 @@ export function LessonWorkspace({
         {/* Phone roles entry: the roles strip starts collapsed on phones
             (see the mount effect) and opens here. Tablet/desktop show the
             strip unconditionally, so this button hides there via CSS. */}
-        {RolesSlotView && (
+        {RolesSlotView && !blocklyV3 && (
           <button
             type="button"
             className="kc-action-surface kc-btn-outline kc-btn-sm ws-roles-toggle"
@@ -1505,6 +1779,7 @@ export function LessonWorkspace({
             state={engineState}
             running={engineState.running}
             stageState={runAdapter?.getStageState?.() ?? adapter.getStageState?.()}
+            sceneActions={blocklyV3 ? <>{stageRunBar}{integratedRoles}</> : undefined}
           />
         ) : isScratch ? (
           <div ref={scratchMountRef} data-testid="ws-scratch-mount" style={{ width: '100%', height: '100%' }} />
@@ -1522,32 +1797,9 @@ export function LessonWorkspace({
       {StageSlotView && isScratch && adapter && (
         <div ref={scratchMountRef} aria-hidden="true" data-testid="ws-adapter-mount" />
       )}
-      <div className="ws-runbar">
-        {/* OPS-022: no run target, no run button — never a dead one. The
-            zoom group stays: stage zoom is independent of running. */}
-        {hasRunTarget && (
-          <button
-            type="button"
-            className={`kc-action-surface kc-btn-dark ${engineState.running ? 'ws-stop-btn' : 'ws-run-btn'}`}
-            onClick={handleRunToggle}
-            data-testid="ws-run-toggle"
-          >
-            {engineState.running ? '停止' : '运行作品'}
-          </button>
-        )}
-        <span className="ws-zoom-group">
-          舞台缩放：
-          <button type="button" className="kc-action-surface kc-btn-outline kc-btn-sm" onClick={() => setStageZoom('small')} data-testid="ws-zoom-small">
-            缩小
-          </button>{' '}
-          <button type="button" className="kc-action-surface kc-btn-outline kc-btn-sm" onClick={() => setStageZoom('medium')} data-testid="ws-zoom-medium">
-            正常
-          </button>{' '}
-          <button type="button" className="kc-action-surface kc-btn-outline kc-btn-sm" onClick={() => setStageZoom('large')} data-testid="ws-zoom-large">
-            放大
-          </button>
-        </span>
-      </div>
+      {(!blocklyV3 || !StageSlotView) && stageRunBar}
+      {!StageSlotView && integratedRoles}
+      {blocklyV3 && feedbackPanel}
     </section>
   )
 
@@ -1621,8 +1873,11 @@ export function LessonWorkspace({
           so run/stop/save stay reachable without scrolling the editor.
           OPS-022 (contract §3b): slot courses WITH a run target get the
           row too, so run sits in the same zone as the slot; slot courses
-          without a target (e.g. summary) still get no row. */}
-      {(!EditorSlotView || hasRunTarget) && (
+          without a target (e.g. summary, slot) still get no row. The row
+          is gated on hasRunTarget alone: a targetless course must never
+          render a dead run button here, even when it has no editor slot
+          (OPS-026). */}
+      {hasRunTarget && (!blocklyV3 || !stageVisible) && (
         <div className="ws-sticky-actions">
           <button
             type="button"
@@ -1731,7 +1986,7 @@ export function LessonWorkspace({
               </button>
             </div>
           )}
-          <p>分类由左侧图标列选择（点图标打开素材面板，素材面板即 Blockly 弹出面板），拖放、改参、垃圾桶删除均真实可用；下方脚本列表与画布同一程序。</p>
+          <p className="ws-script-note">分类由左侧图标列选择（点图标打开素材面板，素材面板即 Blockly 弹出面板），拖放、改参、垃圾桶删除均真实可用；下方脚本列表与画布同一程序。</p>
           {scriptListPanel}
           <div className="ws-runbar">
             <button
@@ -1785,7 +2040,31 @@ export function LessonWorkspace({
     )
   }
 
-  if (isSummary && !EditorSlotView) {
+  // OPS-026: a slot course without its EditorSlot is as degenerate as a
+  // summary course without one — render the same honest fallback page
+  // (goals + task, no editor, no run button, no "尚未运行" implication)
+  // instead of an empty script panel that promises a run that can never
+  // happen. The copy stays engine-specific; nothing here is invented.
+  // OPS-039: in studio chrome the title / goals / task live in StudioShell;
+  // this fallback renders only the honest no-editor notice, never a second
+  // title or a second copy of the teaching content.
+  if ((isSummary || isSlot) && !EditorSlotView && isStudio) {
+    return (
+      <div className="ws-root ws-studio" data-testid="ws-root">
+        <section>
+          <h2>{isSlot ? '插槽编辑区' : '摘要编辑区'}</h2>
+          {isSlot ? (
+            <p>插槽编辑尚未接入：本课程未提供编辑器组件。</p>
+          ) : (
+            <p>摘要编辑尚未接入（4 号接入中）。</p>
+          )}
+          <p>本演示不提供虚假编辑器。</p>
+        </section>
+      </div>
+    )
+  }
+
+  if ((isSummary || isSlot) && !EditorSlotView) {
     return (
       <div className="ws-root" data-testid="ws-root">
         <style>{`
@@ -1807,8 +2086,12 @@ export function LessonWorkspace({
           </ol>
         </section>
         <section>
-          <h2>摘要编辑区</h2>
-          <p>摘要编辑尚未接入（4 号接入中）。</p>
+          <h2>{isSlot ? '插槽编辑区' : '摘要编辑区'}</h2>
+          {isSlot ? (
+            <p>插槽编辑尚未接入：本课程未提供编辑器组件。</p>
+          ) : (
+            <p>摘要编辑尚未接入（4 号接入中）。</p>
+          )}
           <p>本演示不提供虚假编辑器。</p>
         </section>
         <section>{taskContent}</section>
@@ -1818,7 +2101,7 @@ export function LessonWorkspace({
 
   return (
     <div
-      className={`ws-root ws-zoom-${stageZoom}${railOn ? ' ws-rail-on' : ''}${!hasStage && EditorSlotView ? ' ws-summary-wide' : ''}${hasStage && !stageVisible ? ' ws-stage-hidden' : ''}`}
+      className={`ws-root ws-zoom-${stageZoom}${railOn ? ' ws-rail-on' : ''}${!hasStage && EditorSlotView ? ' ws-summary-wide' : ''}${hasStage && !stageVisible ? ' ws-stage-hidden' : ''}${isStudio ? ' ws-studio' : ''}${isStudio && isScratch ? ' ws-scratch' : ''}${blocklyV3 ? ' kc-v3-workspace' : ''}`}
       data-testid="ws-root"
       style={{ '--ws-stage-w': `${stageWidth}px` } as CSSProperties}
     >
@@ -2054,9 +2337,41 @@ export function LessonWorkspace({
           .ws-search-row { margin-bottom: 2px; }
           .ws-search-row input { min-height: 36px; }
           .ws-palette { padding: 4px 8px; margin-bottom: 2px; }
-          .ws-panel { margin-bottom: 4px; }
-          .ws-panel > section { padding: 4px 6px; }
-          .ws-runbar { margin-top: 2px; }
+          /* OPS-033 (E7 750px 安全边界，2026-11-12)：手机 375×812 下三块
+             程序栈（约 189px）底边须在 y=750 底部导航线之上。实测缺口
+             约 60px：课层压缩约 49px（路由 eyebrow 隐藏 + 标题一行）后，
+             壳层再以纯纵向间距压缩补足——顶栏/目标条/面板/粘性运行行
+             的 padding 与 margin 各省 2–4px。未删任何内容、控件或提示，
+             未改按钮尺寸（运行/停止保持 41.7px）、未改舞台高度
+             （medium 档仍为 140px）、未改 V2 token、未改三层判定语义。
+             顶栏保存后换行（+30.6px）是另一处布局跳动：它是标题长度
+             决定的换行，单行化须按课裁标题/缩字号，对所有课不通用，
+             本轮不碰，只压间距。 */
+          .ws-topbar { margin-bottom: 4px; padding: 2px 8px; }
+          .ws-goalstrip { padding: 2px 8px; margin-bottom: 4px; }
+          .ws-panel { margin-bottom: 2px; }
+          .ws-panel > section { padding: 2px 6px; }
+          .ws-runbar { margin-top: 0; }
+          .ws-sticky-actions { padding: 0; }
+          /* OPS-033 fix for #518 CI failure (G2-U3-L03 reselect, phone leg,
+             2026-11-12): the fixed bottom nav (.kc-mobile-bottom, 62px,
+             y=750–812) covers whatever scrollIntoViewIfNeeded bottom-aligns.
+             After the spacing compression above, the G2 blank-tap point
+             (85% of l3-blockly, 298px tall) landed at y=767.5 — under the
+             nav, on the 家长 link — so the tap navigated to /auth/bind and
+             Blockly never saw a workspace click (no deselect; CI failed at
+             l3-delete toBeDisabled). Main (115980d8) measured blank y=586.5
+             (canvas hit, pass); shell measured blank y=767.5 twice.
+             scroll-padding-bottom makes every scroll-into-view stop the
+             content 62px above the viewport bottom, i.e. the canvas bottom
+             lands at y=750 and the 85% point at y≈705, on real canvas
+             (probe-verified: scrollY 95→157, blank 767.5→705.5, tap
+             deselects, no navigation). Layout is untouched — this only
+             changes scroll positioning, never sizes or positions — so the
+             E7 stack bottom (733 ≤ 750) is unaffected. Value follows
+             --kc-mobile-nav-height (62px); at 601–767px there is no fixed
+             nav, the clearance there only affects scroll positioning. */
+          html { scroll-padding-bottom: var(--kc-mobile-nav-height, 62px); }
           /* Gate 1 phone budget (<= 767px): the stage-head toggle is
              the tallest head item; its padding cut keeps every control
              (run/stop stay full size). Palette trims are vertical only. */
@@ -2102,8 +2417,118 @@ export function LessonWorkspace({
           .ws-stage-hidden .ws-grid.ws-has-rail { grid-template-columns: 56px minmax(0, 1fr); }
           .ws-stage-hidden .ws-grid.ws-has-roles.ws-has-rail { grid-template-columns: 120px 56px minmax(0, 1fr); }
         }
+        /* OPS-039 rebuild (chief ruling 2026-11-15): flex-height studio
+           model. The shell main area never scrolls, so the studio root
+           fills it exactly (height 100%, flex column) and inner regions
+           scroll on their own. chrome='full' is untouched: every rule
+           below is scoped .ws-studio, appended last so it wins ties.
+           - The editor column flexes: the Blockly mount / slot editor
+             (or, for a Scratch course, the stage box, which IS the
+             editor) takes the free height instead of a fixed px height.
+           - A Blockly course's stage preview keeps its zoom height
+             (stage wrap align-self:start) and its zoom control stays
+             functional; a Scratch course's stage box flexes, so its
+             zoom group (meaningless once the box fills) hides in studio.
+           - Summary-wide courses have no task column in studio (the
+             task copy is hidden), so the editor takes the full width.
+           - Phones: the grid is a flex column; Blockly's script wrap
+             flexes and scrolls internally (mount keeps its 360px floor),
+             Scratch's stage wrap flexes and the script wrap is content
+             height. */
+        .ws-studio { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+        .ws-studio .ws-grid { flex: 1 1 auto; min-height: 0; align-items: stretch; }
+        .ws-studio .ws-feedback-card { flex: 0 0 auto; }
+        .ws-studio .ws-stage-wrap, .ws-studio .ws-script-wrap { display: flex; flex-direction: column; min-height: 0; }
+        .ws-studio .ws-roles-wrap.ws-roles-open { display: flex; flex-direction: column; min-height: 0; }
+        .ws-studio .ws-stage, .ws-studio .ws-script { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+        /* The mount is the primary editor and takes all of the script
+           column's free space; the script list is a fixed 64px scrolling
+           window. (A 5:1 grow split did not distribute as written —
+           measured 294:80 at 1366, 6px short of the 300px bar — so the
+           list's height is pinned and the mount takes the rest.) */
+        .ws-studio .ws-blockly-mount { flex: 1 1 0; height: auto; min-height: 0; }
+        .ws-studio .ws-script-list-panel { flex: 0 0 64px; min-height: 0; overflow-y: auto; }
+        /* Studio hides UI guidance that the shell already provides: the
+           script panel's explanatory paragraph (the drawer guide covers
+           it) and its heading (the panel is self-evident in the shell;
+           the heading is already hidden below 1024px). */
+        .ws-studio .ws-script-note { display: none; }
+        .ws-studio [data-testid="ws-script-panel"] > h2 { display: none; }
+        .ws-studio .ws-editor-slot { flex: 1 1 auto; height: auto; min-height: 0; }
+        .ws-studio.ws-summary-wide .ws-grid { grid-template-columns: minmax(0, 1fr); }
+        .ws-studio.ws-scratch .ws-stage-box { flex: 1 1 auto; min-height: 0; height: auto; }
+        .ws-studio.ws-scratch .ws-zoom-group { display: none; }
+        @media (min-width: 1280px) {
+          .ws-studio .ws-grid { grid-template-rows: minmax(0, 1fr); }
+          .ws-studio:not(.ws-scratch) .ws-stage-wrap { align-self: start; }
+          .ws-studio:not(.ws-scratch) .ws-roles-wrap { align-self: start; }
+          /* Scratch on desktop: the stage IS the editor, so it takes the
+             full width (a 280px stage column would squeeze the GUI) and
+             fills; the short script panel sits below it. */
+          .ws-studio.ws-scratch .ws-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+          .ws-studio.ws-scratch .ws-stage-wrap { grid-column: 1 / -1; grid-row: 1; }
+          .ws-studio.ws-scratch .ws-script-wrap { grid-column: 1 / -1; grid-row: 2; }
+        }
+        @media (min-width: 768px) {
+          /* Studio spacing compaction: the script column's fixed chrome
+             (search, palette, zoom, runbar) must leave room for a usable
+             canvas, so their gaps shrink in the shell only. Phones keep
+             their own tighter values (below). */
+          .ws-studio .ws-search-row { margin-bottom: 6px; }
+          .ws-studio .ws-palette { margin-bottom: 6px; }
+          .ws-studio .ws-script-list-panel { margin-top: 6px; }
+          .ws-studio .ws-runbar { margin-top: 6px; }
+          .ws-studio .ws-editor-zoom { margin: 6px 0; }
+        }
+        @media (min-width: 768px) and (max-width: 1279px) {
+          /* Tablet studio: roles strip on top, stage | rail | script
+             side by side below — the stacked tablet grid starves the
+             Blockly mount (measured 130px). The script column fills
+             row 2. Scratch keeps the stacked layout: its stage is the
+             editor and takes the full width. */
+          .ws-studio .ws-grid { grid-template-columns: var(--ws-stage-w, 280px) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+          .ws-studio .ws-grid.ws-has-rail { grid-template-columns: var(--ws-stage-w, 280px) 56px minmax(0, 1fr); }
+          .ws-studio .ws-roles-wrap { grid-row: 1; grid-column: 1 / -1; }
+          .ws-studio .ws-stage-wrap { grid-row: 2; grid-column: 1; }
+          .ws-studio .ws-grid.ws-has-rail .ws-stage-wrap { grid-column: 1; }
+          .ws-studio .ws-rail-wrap { grid-row: 2; grid-column: 2; }
+          .ws-studio .ws-script-wrap { grid-row: 2; grid-column: 2; }
+          .ws-studio .ws-grid.ws-has-rail .ws-script-wrap { grid-column: 3; }
+          .ws-studio:not(.ws-scratch) .ws-stage-wrap { align-self: start; }
+          .ws-studio:not(.ws-scratch) .ws-roles-wrap { align-self: start; }
+          .ws-studio.ws-scratch .ws-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; }
+          .ws-studio.ws-scratch .ws-stage-wrap { grid-row: 1; grid-column: 1 / -1; }
+          .ws-studio.ws-scratch .ws-roles-wrap { grid-row: 2; grid-column: 1 / -1; }
+          .ws-studio.ws-scratch .ws-rail-wrap, .ws-studio.ws-scratch .ws-script-wrap { grid-row: 3; }
+          /* Stage hidden: drop the stage column so the script takes the width. */
+          .ws-studio.ws-stage-hidden .ws-grid { grid-template-columns: minmax(0, 1fr); }
+          .ws-studio.ws-stage-hidden .ws-grid.ws-has-rail { grid-template-columns: 56px minmax(0, 1fr); }
+          .ws-studio.ws-stage-hidden .ws-script-wrap { grid-column: 1; }
+          .ws-studio.ws-stage-hidden .ws-grid.ws-has-rail .ws-script-wrap { grid-column: 2; }
+          .ws-studio.ws-stage-hidden .ws-grid.ws-has-rail .ws-rail-wrap { grid-column: 1; }
+        }
+        @media (max-width: 767px) {
+          .ws-studio .ws-grid { display: flex; flex-direction: column; }
+          .ws-studio .ws-stage-wrap { flex: 0 0 auto; }
+          .ws-studio .ws-roles-wrap.ws-roles-open { flex: 0 0 auto; }
+          .ws-studio .ws-script-wrap { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+          .ws-studio .ws-blockly-mount { min-height: 360px; }
+          .ws-studio .ws-editor-slot { min-height: 360px; }
+          /* Phones: panels size to content and the script wrap scrolls;
+             only a Scratch stage section flexes (it IS the editor). */
+          .ws-studio .ws-script { flex: 0 0 auto; }
+          .ws-studio:not(.ws-scratch) .ws-stage { flex: 0 0 auto; }
+          .ws-studio .ws-script-list-panel { flex: 0 0 auto; overflow-y: visible; }
+          .ws-studio.ws-scratch .ws-stage-wrap { flex: 1 1 auto; min-height: 0; }
+          .ws-studio.ws-scratch .ws-script-wrap { flex: 0 0 auto; overflow-y: visible; }
+        }
       `}</style>
 
+      {/* OPS-039: studio chrome hides this whole topbar — StudioShell owns
+          the title / save chip / file menu / task entry / stage toggle.
+          The hidden file input is hoisted below the header so the import
+          action keeps working when the topbar is gone. */}
+      {chrome !== 'studio' && (
       <header className="ws-topbar" data-testid="ws-topbar">
         <h1 style={{ margin: 0, fontSize: 18 }}>{contract.title}</h1>
         {contract.demo && <span data-testid="ws-demo-badge">演示</span>}
@@ -2182,20 +2607,28 @@ export function LessonWorkspace({
             )}
           </div>
         )}
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept={editorSlot || isBlockly ? '.json,application/json' : '.sb3'}
-          style={{ display: 'none' }}
-          data-testid="ws-file-input"
-          onChange={(event) => {
-            const file = event.target.files?.[0]
-            event.target.value = ''
-            if (file) void handleImportFile(file)
-          }}
-        />
       </header>
+      )}
+      {/* OPS-039: the import input is invisible chrome — it stays mounted
+          outside the gated header so ShellControl.file.import keeps working
+          when the workspace topbar is hidden. */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept={editorSlot || isBlockly ? '.json,application/json' : '.sb3'}
+        style={{ display: 'none' }}
+        data-testid="ws-file-input"
+        onChange={(event) => {
+          const file = event.target.files?.[0]
+          event.target.value = ''
+          if (file) void handleImportFile(file)
+        }}
+      />
 
+      {/* OPS-039: studio chrome hides the goal strip too — its current goal
+          lives in StudioShell's topbar (desktop) and its full goal5 in the
+          guidance drawer; the save state here would duplicate the topbar chip. */}
+      {chrome !== 'studio' && (
       <section className="ws-goalstrip">
         <p className="ws-goalstrip-current" data-testid="ws-goal-current">
           <strong>当前目标：</strong>
@@ -2221,8 +2654,9 @@ export function LessonWorkspace({
           ))}
         </ol>
       </section>
+      )}
 
-      {drawerOpen && (
+      {drawerOpen && chrome !== 'studio' && (
         <section data-testid="ws-task-drawer">
           <h2>任务抽屉</h2>
           {taskContent}
@@ -2235,6 +2669,20 @@ export function LessonWorkspace({
           via the task drawer); on tablet/desktop the grid lays panels
           out. The mount divs stay in the DOM either way — visibility
           switches never remount the adapter. */}
+      {blocklyV3 ? (
+        <BlocklyStudioLayout
+          mission={contract.taskPanelMode === 'slot' ? null : taskContent}
+          editor={scriptPanel}
+          stageVisible={hasStage && stageVisible}
+          stage={hasStage && <div className="kc-v3-stage-region" data-testid="v3-stage-region" hidden={!stageVisible}>{stagePanel}</div>}
+          pane={studioPane}
+          onPaneChange={onStudioPaneChange}
+          paneTestIdPrefix={paneTestIdPrefix}
+          missionCollapsed={missionCollapsed}
+          onMissionToggle={onMissionToggle}
+          missionMeta="分步任务"
+        />
+      ) : <>
       <div
         className={`ws-grid${hasStage && RolesSlotView ? ' ws-has-roles' : ''}${railOn ? ' ws-has-rail' : ''}`}
         data-testid="ws-grid"
@@ -2272,12 +2720,17 @@ export function LessonWorkspace({
           <div className="ws-panel ws-rail-wrap">{iconRail}</div>
         )}
         <div className="ws-panel ws-script-wrap">{scriptPanel}</div>
+        {/* OPS-039: in studio chrome the teaching content lives in
+            StudioShell's guidance drawer; this second copy (visible for
+            summary-wide courses) stays hidden. */}
+        {chrome !== 'studio' && (
         <div className="ws-panel ws-task-wrap">
           <section data-testid="ws-task-panel">
             <h2>任务</h2>
             {taskContent}
           </section>
         </div>
+        )}
       </div>
 
       <section className="ws-feedback-card" data-testid="ws-feedback">
@@ -2313,6 +2766,7 @@ export function LessonWorkspace({
           ))
         )}
       </section>
+      </>}
     </div>
   )
 }
