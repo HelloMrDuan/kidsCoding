@@ -34,8 +34,17 @@ const ICONS: Record<string, string> = {
   glowOff: 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%226%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.4%22%2F%3E%3Cpath%20d%3D%22M7%2017%2017%207%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E',
   water: 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%209%20h11%20v9%20a2%202%200%200%201-2%202%20H6%20a2%202%200%200%201-2-2%20z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M15%2011%20l5-4%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M6%209%20a4%204%200%200%201%207%200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M21%2012%20q1.5%202.5%200%203.5%20q-1.5-1%200-3.5%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E',
   jump: 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%2018%20Q12%201%2021%2018%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M17%2015%20l4%203%201-5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%223%22%20cy%3D%2219%22%20r%3D%221.8%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E',
+  // G0-U3-L06: original drum icon (drum head, body and two sticks), drawn for this block.
+  drum: 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%229%22%20rx%3D%228%22%20ry%3D%223%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M4%209v7c0%201.7%203.6%203%208%203s8-1.3%208-3V9%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22%2F%3E%3Cpath%20d%3D%22M14%206l5-4M10%206L5%202%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E',
   pawRed: 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%2215.5%22%20rx%3D%225%22%20ry%3D%224.2%22%20fill%3D%22%23e5484d%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%229%22%20r%3D%222.2%22%20fill%3D%22%23e5484d%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%225.6%22%20r%3D%222.2%22%20fill%3D%22%23e5484d%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%225.6%22%20r%3D%222.2%22%20fill%3D%22%23e5484d%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%229%22%20r%3D%222.2%22%20fill%3D%22%23e5484d%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%2F%3E%3C%2Fsvg%3E',
   pawBlue: 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%2215.5%22%20rx%3D%225%22%20ry%3D%224.2%22%20fill%3D%22%233e7bfa%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%229%22%20r%3D%222.2%22%20fill%3D%22%233e7bfa%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%225.6%22%20r%3D%222.2%22%20fill%3D%22%233e7bfa%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%225.6%22%20r%3D%222.2%22%20fill%3D%22%233e7bfa%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%229%22%20r%3D%222.2%22%20fill%3D%22%233e7bfa%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%2F%3E%3C%2Fsvg%3E',
+}
+
+/** OPS-060 G0-U4: original icons for the condition/state blocks. */
+const OPS060_ICONS = {
+  lever: 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%224%22%20y%3D%2218%22%20width%3D%2216%22%20height%3D%223%22%20rx%3D%221.5%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M12%2018V7%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%226%22%20r%3D%224%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E',
+  pinecone: 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2021c-5-2-7-7-7-11%200-4%203-7%207-7s7%203%207%207c0%204-2%209-7%2011z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M12%204v15M7%209l10%205M17%209L7%2014M9%205l3%203%203-3%22%20stroke%3D%22%23a0522d%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E',
+  signal: 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%2210%22%20height%3D%2220%22%20rx%3D%224%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%227%22%20r%3D%222.2%22%20fill%3D%22%23e5484d%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.2%22%20fill%3D%22%23ffc94a%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2217%22%20r%3D%222.2%22%20fill%3D%22%234cd964%22%2F%3E%3C%2Fsvg%3E',
 }
 
 /**
@@ -70,6 +79,40 @@ export function getKidsBlockTheme() {
   fontStyle: { family: '"PingFang SC","Microsoft YaHei",sans-serif', weight: '700', size: 13 },
   })
   return cartoonTheme
+}
+
+/**
+ * V3 Scratch 3 风格主题变体（视觉契约 §6）：在默认卡通主题基础上把
+ * 事件改 #FFBF00、外观改紫 #9966FF、控制改橙 #FFAB19（与 Scratch 3 的
+ * 分类色一致）；运动蓝、场景、朋友、物品与默认主题相同。仅供明确选择
+ * 变体的课节样板使用，默认主题（getKidsBlockTheme）一字不变。
+ */
+let scratchTheme: Blockly.Theme | null = null
+
+export function getScratchBlockTheme() {
+  scratchTheme ??= Blockly.Theme.defineTheme('kidscoding-scratch-v3', {
+    name: 'kidscoding-scratch-v3',
+    base: Blockly.Themes.Classic,
+    blockStyles: {
+      kc_event: { colourPrimary: '#ffbf00', colourSecondary: '#ffd34d', colourTertiary: '#d9a400', hat: 'cap' },
+      kc_event_click: { colourPrimary: '#ff8c1a', colourSecondary: '#ffb366', colourTertiary: '#d9700f', hat: 'cap' },
+      kc_motion: { colourPrimary: '#4c97ff', colourSecondary: '#7db5ff', colourTertiary: '#3373cc' },
+      kc_looks: { colourPrimary: '#9966ff', colourSecondary: '#b994ff', colourTertiary: '#774dcb' },
+      kc_scene: { colourPrimary: '#9966ff', colourSecondary: '#b994ff', colourTertiary: '#774dcb' },
+      kc_friend: { colourPrimary: '#ff6680', colourSecondary: '#ff94a6', colourTertiary: '#d94a63' },
+      kc_item: { colourPrimary: '#cf63cf', colourSecondary: '#e08fe0', colourTertiary: '#a63fa6' },
+      kc_control: { colourPrimary: '#ffab19', colourSecondary: '#ffc861', colourTertiary: '#cf8b17' },
+    },
+    componentStyles: {
+      workspaceBackgroundColour: '#ffffff',
+      flyoutBackgroundColour: '#f4f8ff',
+      flyoutOpacity: 1,
+      scrollbarColour: '#c9d6ea',
+      scrollbarOpacity: 0.8,
+    },
+    fontStyle: { family: '"PingFang SC","Microsoft YaHei",sans-serif', weight: '700', size: 13 },
+  })
+  return scratchTheme
 }
 
 let isRegistered = false
@@ -339,6 +382,338 @@ const KIDS_BLOCK_DEFINITIONS = [
       nextStatement: null,
       style: 'kc_control',
     },
+    {
+      // G0-U3-L06: a drum beat (real Web Audio sound on the V3 stage) and a jump, placed in the
+      // existing looks / motion categories (no new category colour without visual approval).
+      type: 'drum_beat',
+      message0: '%1 ' + kidsBlockLabels.drum_beat,
+      args0: [{ type: 'field_image', src: ICONS.drum, width: 22, height: 22, alt: '' }],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_looks',
+    },
+    {
+      type: 'jump',
+      message0: '%1 ' + kidsBlockLabels.jump,
+      args0: [{ type: 'field_image', src: ICONS.jump, width: 22, height: 22, alt: '' }],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_motion',
+    },
+    // OPS-060 G0-U4: a real condition with two statement branches. The dropdown
+    // chooses which fact about the live level to test (front cell, bridge, light,
+    // pinecones, key); both branches are ordinary block sequences.
+    {
+      type: 'if_else',
+      message0: '%1 %2',
+      args0: [
+        { type: 'field_image', src: ICONS.repeat, width: 22, height: 22, alt: '' },
+        {
+          type: 'field_dropdown',
+          name: 'CONDITION',
+          options: [
+            ['前面没有石头和水', 'front_clear'],
+            ['木桥已经放下', 'bridge_open'],
+            ['信号灯是绿色的', 'signal_green'],
+            ['脚下有松果', 'pinecone_here'],
+            ['松果已经捡够', 'pinecones_done'],
+            ['手里有钥匙', 'has_key'],
+          ],
+        },
+      ],
+      message1: '就 %1',
+      args1: [{ type: 'input_statement', name: 'THEN' }],
+      message2: '否则 %1',
+      args2: [{ type: 'input_statement', name: 'ELSE' }],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_control',
+    },
+    {
+      type: 'pull_lever',
+      message0: '%1 ' + kidsBlockLabels.pull_lever,
+      args0: [{ type: 'field_image', src: OPS060_ICONS.lever, width: 22, height: 22, alt: '' }],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_item',
+    },
+    {
+      type: 'pick_pinecone',
+      message0: '%1 ' + kidsBlockLabels.pick_pinecone,
+      args0: [{ type: 'field_image', src: OPS060_ICONS.pinecone, width: 22, height: 22, alt: '' }],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_item',
+    },
+    {
+      type: 'press_signal',
+      message0: '%1 ' + kidsBlockLabels.press_signal,
+      args0: [{ type: 'field_image', src: OPS060_ICONS.signal, width: 22, height: 22, alt: '' }],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_control',
+    },
+    /* ------------------------------------------------------------------ */
+    /* RELEASE-105 G1 story classroom blocks.                             */
+    /* New type ids only: old courses keep their exact block visuals and  */
+    /* untouched serialisation. The story runtime owns their semantics.   */
+    /* ------------------------------------------------------------------ */
+    {
+      type: 'story_switch_scene',
+      message0: '%1 ' + kidsBlockLabels.story_switch_scene + ' %2',
+      args0: [
+        { type: 'field_image', src: ICONS.picture, width: 22, height: 22, alt: '' },
+        { type: 'field_dropdown', name: 'SCENE', options: [
+          ['白天森林', 'forest'], ['夜晚森林', 'night_forest'], ['树屋', 'treehouse'],
+          ['雪山', 'snow_mountain'], ['河边', 'riverbank'], ['山洞', 'cave'],
+        ] },
+      ],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_scene',
+    },
+    {
+      type: 'story_enter',
+      message0: '%1 ' + kidsBlockLabels.story_enter + ' %2',
+      args0: [
+        { type: 'field_image', src: ICONS.swap, width: 22, height: 22, alt: '' },
+        { type: 'field_dropdown', name: 'SIDE', options: [['从左边', 'left'], ['从右边', 'right']] },
+      ],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_friend',
+    },
+    {
+      type: 'story_exit',
+      message0: '%1 向 %2 ' + kidsBlockLabels.story_exit,
+      args0: [
+        { type: 'field_image', src: ICONS.arrow, width: 22, height: 22, alt: '' },
+        { type: 'field_dropdown', name: 'SIDE', options: [['左边', 'left'], ['右边', 'right']] },
+      ],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_friend',
+    },
+    {
+      type: 'story_subtitle',
+      message0: '%1 ' + kidsBlockLabels.story_subtitle,
+      args0: [{ type: 'field_image', src: ICONS.bubble, width: 22, height: 22, alt: '' }],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_looks',
+    },
+    {
+      type: 'story_narrate',
+      message0: '%1 ' + kidsBlockLabels.story_narrate,
+      args0: [{ type: 'field_image', src: ICONS.bubble, width: 22, height: 22, alt: '' }],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_looks',
+    },
+    {
+      type: 'story_set_x',
+      message0: '%1 ' + kidsBlockLabels.story_set_x + ' %2',
+      args0: [
+        { type: 'field_image', src: ICONS.arrow, width: 22, height: 22, alt: '' },
+        { type: 'field_dropdown', name: 'X', options: [-80, -60, -40, -20, 0, 20, 40, 60, 80].map((n) => [String(n), String(n)]) },
+      ],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_motion',
+    },
+    {
+      type: 'story_change_x',
+      message0: '%1 ' + kidsBlockLabels.story_change_x + ' %2',
+      args0: [
+        { type: 'field_image', src: ICONS.arrow, width: 22, height: 22, alt: '' },
+        { type: 'field_dropdown', name: 'DX', options: ['-40', '-20', '20', '40', '80'].map((n) => [n, n]) },
+      ],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_motion',
+    },
+    {
+      type: 'story_set_y',
+      message0: '%1 ' + kidsBlockLabels.story_set_y + ' %2',
+      args0: [
+        { type: 'field_image', src: ICONS.arrowUp, width: 22, height: 22, alt: '' },
+        { type: 'field_dropdown', name: 'Y', options: [0, 20, 40, 60, 80].map((n) => [String(n), String(n)]) },
+      ],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_motion',
+    },
+    {
+      type: 'story_change_y',
+      message0: '%1 ' + kidsBlockLabels.story_change_y + ' %2',
+      args0: [
+        { type: 'field_image', src: ICONS.arrowUp, width: 22, height: 22, alt: '' },
+        { type: 'field_dropdown', name: 'DY', options: ['-40', '-20', '20', '40', '80'].map((n) => [n, n]) },
+      ],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_motion',
+    },
+    {
+      type: 'story_set_rotation',
+      message0: '%1 ' + kidsBlockLabels.story_set_rotation + ' %2',
+      args0: [
+        { type: 'field_image', src: ICONS.turnRight, width: 22, height: 22, alt: '' },
+        { type: 'field_dropdown', name: 'DEG', options: [['东（右）', '0'], ['北（上）', '90'], ['西（左）', '180'], ['南（下）', '270']] },
+      ],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_motion',
+    },
+    {
+      type: 'story_turn',
+      message0: '%1 ' + kidsBlockLabels.story_turn + ' %2',
+      args0: [
+        { type: 'field_image', src: ICONS.turnRight, width: 22, height: 22, alt: '' },
+        { type: 'field_dropdown', name: 'DEG', options: [['向右 90°', '90'], ['向左 90°', '-90']] },
+      ],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_motion',
+    },
+    {
+      type: 'story_set_speed',
+      message0: '%1 ' + kidsBlockLabels.story_set_speed + ' %2',
+      args0: [
+        { type: 'field_image', src: ICONS.forward, width: 22, height: 22, alt: '' },
+        { type: 'field_dropdown', name: 'SPEED', options: [['慢（1 格）', '1'], ['中（2 格）', '2'], ['快（4 格）', '4']] },
+      ],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_motion',
+    },
+    {
+      type: 'story_move_forward',
+      message0: '%1 ' + kidsBlockLabels.story_move_forward + ' %2',
+      args0: [
+        { type: 'field_image', src: ICONS.forward, width: 22, height: 22, alt: '' },
+        { type: 'field_dropdown', name: 'STEPS', options: ['20', '40', '60', '80'].map((n) => [`${n} 步`, n]) },
+      ],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_motion',
+    },
+    {
+      type: 'story_wait',
+      message0: '%1 ' + kidsBlockLabels.story_wait + ' %2',
+      args0: [
+        { type: 'field_image', src: ICONS.repeat, width: 22, height: 22, alt: '' },
+        { type: 'field_dropdown', name: 'MS', options: [['0.5 秒', '500'], ['1 秒', '1000'], ['2 秒', '2000']] },
+      ],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_control',
+    },
+    {
+      type: 'story_parallel',
+      message0: '%1 ' + kidsBlockLabels.story_parallel,
+      args0: [{ type: 'field_image', src: ICONS.repeat, width: 22, height: 22, alt: '' }],
+      message1: '狐狸：%1',
+      args1: [{ type: 'input_statement', name: 'DO_A' }],
+      message2: '兔子：%1',
+      args2: [{ type: 'input_statement', name: 'DO_B' }],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_control',
+    },
+    {
+      type: 'story_if',
+      message0: '%1 ' + kidsBlockLabels.story_if + ' %2',
+      args0: [
+        { type: 'field_image', src: ICONS.flag, width: 22, height: 22, alt: '' },
+        { type: 'field_dropdown', name: 'CONDITION', options: [
+          ['拿到了钥匙', 'has_key'], ['分数至少 3', 'score_3'], ['刚刚撞到障碍', 'collided'],
+          ['选择了河边', 'choice_river'], ['现在是夜晚', 'scene_night'], ['宝箱被点击过', 'clicked'],
+        ] },
+      ],
+      message1: '就 %1',
+      args1: [{ type: 'input_statement', name: 'DO' }],
+      message2: '否则 %1',
+      args2: [{ type: 'input_statement', name: 'ELSE' }],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_control',
+    },
+    {
+      type: 'story_set_var',
+      message0: '%1 ' + kidsBlockLabels.story_set_var + ' %2 为 %3',
+      args0: [
+        { type: 'field_image', src: ICONS.star, width: 22, height: 22, alt: '' },
+        { type: 'field_dropdown', name: 'VAR', options: [['钥匙', 'hasKey'], ['分数', 'score'], ['场景模式', 'sceneMode'], ['选择', 'choice']] },
+        { type: 'field_dropdown', name: 'VALUE', options: [
+          ['是', 'true'], ['否', 'false'], ['0', '0'], ['1', '1'], ['3', '3'], ['5', '5'],
+          ['白天', 'day'], ['夜晚', 'night'], ['河边', 'river'], ['山坡', 'hill'],
+        ] },
+      ],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_item',
+    },
+    {
+      type: 'story_change_var',
+      message0: '%1 ' + kidsBlockLabels.story_change_var + ' %2 %3',
+      args0: [
+        { type: 'field_image', src: ICONS.star, width: 22, height: 22, alt: '' },
+        { type: 'field_dropdown', name: 'VAR', options: [['分数', 'score']] },
+        { type: 'field_dropdown', name: 'DELTA', options: [['+1', '1'], ['-1', '-1']] },
+      ],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_item',
+    },
+    {
+      type: 'story_pick_star',
+      message0: '%1 ' + kidsBlockLabels.story_pick_star,
+      args0: [{ type: 'field_image', src: ICONS.star, width: 22, height: 22, alt: '' }],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_item',
+    },
+    {
+      type: 'story_pick_key',
+      message0: '%1 ' + kidsBlockLabels.story_pick_key,
+      args0: [{ type: 'field_image', src: ICONS.key, width: 22, height: 22, alt: '' }],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_item',
+    },
+    {
+      type: 'story_open_door',
+      message0: '%1 ' + kidsBlockLabels.story_open_door,
+      args0: [{ type: 'field_image', src: ICONS.door, width: 22, height: 22, alt: '' }],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_item',
+    },
+    {
+      type: 'story_announce',
+      message0: '%1 ' + kidsBlockLabels.story_announce,
+      args0: [{ type: 'field_image', src: ICONS.bell, width: 22, height: 22, alt: '' }],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_looks',
+    },
+    {
+      type: 'story_apply_scene_mode',
+      message0: '%1 ' + kidsBlockLabels.story_apply_scene_mode,
+      args0: [{ type: 'field_image', src: ICONS.sun, width: 22, height: 22, alt: '' }],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_scene',
+    },
+    {
+      type: 'story_open_chest',
+      message0: '%1 ' + kidsBlockLabels.story_open_chest,
+      args0: [{ type: 'field_image', src: ICONS.door, width: 22, height: 22, alt: '' }],
+      previousStatement: null,
+      nextStatement: null,
+      style: 'kc_item',
+    },
 ]
 
 export function registerKidsBlocks() {
@@ -373,10 +748,25 @@ const KIDS_TOOLBOX_CATEGORIES: Array<{ name: string; colour: string; styles: str
   { name: '控制', colour: '#0fbdbd', styles: ['kc_control'] },
 ]
 
-export function buildKidsToolboxCategories(allowedBlocks: string[]): KidsToolboxCategory[] {
+/**
+ * V3（视觉契约 §6）Scratch 3 风格分类色覆盖：事件 #FFBF00、外观（说话）
+ * #9966FF、控制 #FFAB19（运动 #4C97FF 与现行一致，不在覆盖内）。仅在
+ * 采用 Scratch 主题变体的课节样板中使用，默认主题与分类色不变，避免
+ * 全站积木配色在未经视觉验收时被一并改动。
+ */
+export const SCRATCH_CATEGORY_COLOURS: Record<string, string> = {
+  开始: '#ffbf00',
+  说话: '#9966ff',
+  控制: '#ffab19',
+}
+
+export function buildKidsToolboxCategories(
+  allowedBlocks: string[],
+  colourOverrides?: Record<string, string>,
+): KidsToolboxCategory[] {
   const grouped = KIDS_TOOLBOX_CATEGORIES.map((category) => ({
     name: category.name,
-    colour: category.colour,
+    colour: colourOverrides?.[category.name] ?? category.colour,
     types: allowedBlocks.filter((type) => category.styles.includes(KIDS_BLOCK_STYLE_BY_TYPE[type] ?? '')),
   })).filter((category) => category.types.length > 0)
   // A lesson allowing a block this file does not define yet keeps it usable

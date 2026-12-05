@@ -5,11 +5,8 @@ import { useSyncExternalStore } from 'react'
 
 import { buildLaunchMap } from '@/features/curriculum/build-launch-map'
 import { useLaunchCurriculum } from '@/features/curriculum/use-launch-curriculum'
-import {
-  defaultGuestProgress,
-  readGuestProgress,
-  subscribeGuestProgress,
-} from '@/features/progress/local-progress'
+import { launchLessonHref } from '@/features/lessons/launch-lesson-routes'
+import { useOwnerProgress } from '@/features/progress/use-owner-progress'
 
 /**
  * UX-601 home = frozen V2 学习中心 (docs/design/kidscoding-v2/prototype.html
@@ -22,7 +19,10 @@ import {
 
 const TRACKS = [
   { id: 'blockly', cls: 'kc-v2h-t-block', title: '图形化编程启蒙', lines: ['事件、顺序、角色动作', '从第一段积木程序开始'], cta: '进入课程', href: '/learn/map' },
-  { id: 'scratch', cls: 'kc-v2h-t-scratch', title: 'Scratch 创意编程', lines: ['动画、交互与小游戏', '把奇思妙想变成作品'], cta: '查看工作台', href: '/learn/scratch-lab/G3-U1-L02' },
+  // "查看工作台" opens the single creation centre (OPS-050 #564). The old
+  // target was one G3 trial lesson; a second standalone workshop is not
+  // allowed on top of the unified centre.
+  { id: 'scratch', cls: 'kc-v2h-t-scratch', title: 'Scratch 创意编程', lines: ['动画、交互与小游戏', '把奇思妙想变成作品'], cta: '查看工作台', href: '/create' },
   { id: 'python', cls: 'kc-v2h-t-python', title: 'Python 项目编程', lines: ['变量、逻辑与真实项目', '逐步迈向文字代码'], cta: '查看实验室', href: '/learn/python-lab/P0-U1-L01' },
 ] as const
 
@@ -52,7 +52,9 @@ function todayIndex() {
 export function HomeLearningCenter() {
   const curriculum = useLaunchCurriculum()
   const { allLessons } = buildLaunchMap(curriculum.lessons)
-  const progress = useSyncExternalStore(subscribeGuestProgress, readGuestProgress, () => defaultGuestProgress)
+  // Progress is read for the resolved owner only: an unresolved identity
+  // shows the not-started state instead of the browser-wide legacy record.
+  const { progress } = useOwnerProgress()
   const hello = useSyncExternalStore(() => () => {}, greeting, () => '你好')
   const today = useSyncExternalStore(() => () => {}, todayIndex, () => -1)
 
@@ -104,7 +106,7 @@ export function HomeLearningCenter() {
             </div>
             <div className="kc-v2h-hero-buttons">
               {started && nextLesson ? (
-                <Link className="kc-v2h-btn" data-testid="home-continue" href={`/learn/lesson/${nextLesson.id}`}>继续学习 ↗</Link>
+                <Link className="kc-v2h-btn" data-testid="home-continue" href={launchLessonHref(nextLesson.id)}>继续学习 ↗</Link>
               ) : (
                 <Link className="kc-v2h-btn" data-testid="home-start" href="/onboarding/age">开始学第一节</Link>
               )}

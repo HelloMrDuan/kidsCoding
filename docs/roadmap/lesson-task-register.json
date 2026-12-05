@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "apps/web/src/content/curriculum/full-catalog-v1.json",
-  "updatedAt": "2026-10-11",
+  "updatedAt": "2026-12-01",
   "courseCount": 432,
   "lessons": [
     {
@@ -457,7 +457,7 @@
       "unitId": "G0-U3",
       "focusConcept": "模式",
       "plannedLearningOutcome": "能使用模式解释并完成「用循环画围栏」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -470,13 +470,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/566",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/grid-lab.spec.ts，生产构建上真实 Chrome 六项围栏测试、四视口和九项旧课回归。截图和恢复证据见 docs/product/g0-grid-template/evidence/README.md。",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "Codex 独立 G0 样板。继承现有 GridLab、Blockly 和持久化契约；新增真实闭合路径及朝向判定、五关引导和本机作品回放。未经过独立审核与产品验收。"
     },
     {
       "id": "G0-U3-L06",
@@ -513,7 +513,7 @@
       "unitId": "G0-U4",
       "focusConcept": "判断",
       "plannedLearningOutcome": "能使用判断解释并完成「遇到河流怎么办」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -526,13 +526,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/604",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本地真实 Chrome：apps/web/tests/e2e/ops-060-g0-u4-real-edit.spec.ts 16 passed（六课真实错误→清空重拼→运行→保存→刷新恢复；逐课验证缩放/垃圾桶/本站素材；L01 拖拽删除；L02 停止/再运行；L01 平板/手机含缩放条）；ops-060-g0-u4.spec.ts 3 passed；定向单元 66 passed；引擎/课程回归 576 passed；截图 docs/product/g0-u4-blockly/evidence/",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G0 批次 1：G0-U4-L01《遇到河流怎么办》五关已接入 V3 真实网格执行器并通过本地单元/回归/真实 Chrome 验收。PR #604 提交独立审核；尚未合并、未复核 main CI、未儿童试学、未发布，全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G0-U4-L02",
@@ -541,7 +541,7 @@
       "unitId": "G0-U4",
       "focusConcept": "判断",
       "plannedLearningOutcome": "能使用判断解释并完成「收集三颗松果」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -554,13 +554,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/604",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本地真实 Chrome：apps/web/tests/e2e/ops-060-g0-u4-real-edit.spec.ts 16 passed（六课真实错误→清空重拼→运行→保存→刷新恢复；逐课验证缩放/垃圾桶/本站素材；L01 拖拽删除；L02 停止/再运行；L01 平板/手机含缩放条）；ops-060-g0-u4.spec.ts 3 passed；定向单元 66 passed；引擎/课程回归 576 passed；截图 docs/product/g0-u4-blockly/evidence/",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G0 批次 1：G0-U4-L02《收集三颗松果》五关已接入 V3 真实网格执行器并通过本地单元/回归/真实 Chrome 验收。PR #604 提交独立审核；尚未合并、未复核 main CI、未儿童试学、未发布，全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G0-U4-L03",
@@ -569,7 +569,7 @@
       "unitId": "G0-U4",
       "focusConcept": "调试",
       "plannedLearningOutcome": "能使用调试解释并完成「红绿灯过马路」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -582,13 +582,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/604",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本地真实 Chrome：apps/web/tests/e2e/ops-060-g0-u4-real-edit.spec.ts 16 passed（六课真实错误→清空重拼→运行→保存→刷新恢复；逐课验证缩放/垃圾桶/本站素材；L01 拖拽删除；L02 停止/再运行；L01 平板/手机含缩放条）；ops-060-g0-u4.spec.ts 3 passed；定向单元 66 passed；引擎/课程回归 576 passed；截图 docs/product/g0-u4-blockly/evidence/",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G0 批次 1：G0-U4-L03《红绿灯过马路》五关已接入 V3 真实网格执行器并通过本地单元/回归/真实 Chrome 验收。PR #604 提交独立审核；尚未合并、未复核 main CI、未儿童试学、未发布，全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G0-U4-L04",
@@ -597,7 +597,7 @@
       "unitId": "G0-U4",
       "focusConcept": "调试",
       "plannedLearningOutcome": "能使用调试解释并完成「迷宫找错路线」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -610,13 +610,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/604",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本地真实 Chrome：apps/web/tests/e2e/ops-060-g0-u4-real-edit.spec.ts 16 passed（六课真实错误→清空重拼→运行→保存→刷新恢复；逐课验证缩放/垃圾桶/本站素材；L01 拖拽删除；L02 停止/再运行；L01 平板/手机含缩放条）；ops-060-g0-u4.spec.ts 3 passed；定向单元 66 passed；引擎/课程回归 576 passed；截图 docs/product/g0-u4-blockly/evidence/",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G0 批次 1：G0-U4-L04《迷宫找错路线》五关已接入 V3 真实网格执行器并通过本地单元/回归/真实 Chrome 验收。PR #604 提交独立审核；尚未合并、未复核 main CI、未儿童试学、未发布，全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G0-U4-L05",
@@ -625,7 +625,7 @@
       "unitId": "G0-U4",
       "focusConcept": "创作",
       "plannedLearningOutcome": "能使用创作解释并完成「救援落单小鸟」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -638,13 +638,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/604",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本地真实 Chrome：apps/web/tests/e2e/ops-060-g0-u4-real-edit.spec.ts 16 passed（六课真实错误→清空重拼→运行→保存→刷新恢复；逐课验证缩放/垃圾桶/本站素材；L01 拖拽删除；L02 停止/再运行；L01 平板/手机含缩放条）；ops-060-g0-u4.spec.ts 3 passed；定向单元 66 passed；引擎/课程回归 576 passed；截图 docs/product/g0-u4-blockly/evidence/",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G0 批次 1：G0-U4-L05《救援落单小鸟》五关已接入 V3 真实网格执行器并通过本地单元/回归/真实 Chrome 验收。PR #604 提交独立审核；尚未合并、未复核 main CI、未儿童试学、未发布，全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G0-U4-L06",
@@ -653,7 +653,7 @@
       "unitId": "G0-U4",
       "focusConcept": "创作",
       "plannedLearningOutcome": "能使用创作解释并完成「制作森林毕业冒险」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -666,13 +666,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/604",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本地真实 Chrome：apps/web/tests/e2e/ops-060-g0-u4-real-edit.spec.ts 16 passed（六课真实错误→清空重拼→运行→保存→刷新恢复；逐课验证缩放/垃圾桶/本站素材；L01 拖拽删除；L02 停止/再运行；L01 平板/手机含缩放条）；ops-060-g0-u4.spec.ts 3 passed；定向单元 66 passed；引擎/课程回归 576 passed；截图 docs/product/g0-u4-blockly/evidence/",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G0 批次 1：G0-U4-L06《制作森林毕业冒险》五关已接入 V3 真实网格执行器并通过本地单元/回归/真实 Chrome 验收。PR #604 提交独立审核；尚未合并、未复核 main CI、未儿童试学、未发布，全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U1-L01",
@@ -692,13 +692,22 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/272",
-        "mergeCommit": "b2d7157fa8ac39643e97a79083ebede61a2e8791",
-        "mainCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/43409378544",
-        "realE2E": "apps/web/tests/e2e/g1-u1-l01-workspace.spec.ts（E1–E10，E7 平板/手机拆分）；OPS-032 PR #522 的 curriculum-content 运行 https://github.com/HelloMrDuan/kidsCoding/actions/runs/43400362608 上 g1-u1-l01-check-desktop/tablet/mobile 三个并行分片在真实 Chrome 上实际运行并用 JUnit 核对数量：desktop 7 passed / 0 skipped / 0 failed，tablet 2 passed / 0 skipped / 0 failed，mobile 2 passed / 0 skipped / 0 failed，合计 11 passed / 0 skipped / 0 failed；三片 artifact 已上传（g1-u1-l01-desktop-evidence、g1-u1-l01-tablet-evidence、g1-u1-l01-mobile-evidence）；E7 手机端三块积木底边 [733, 733, 733] ≤750（CI Job 日志实测），平板 [876, 876, 876] ≤1024",
-        "lessonReview": null
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/567",
+        "mergeCommit": null,
+        "mainCI": null,
+        "realE2E": "apps/web/tests/e2e/g1-u1-l01-workspace.spec.ts（E1–E10，E7 平板/手机拆分）；OPS-032 PR #522 的 curriculum-content 运行 https://github.com/HelloMrDuan/kidsCoding/actions/runs/43400362608 上 g1-u1-l01-check-desktop/tablet/mobile 三个并行分片在真实 Chrome 上实际运行并用 JUnit 核对数量：desktop 7 passed / 0 skipped / 0 failed，tablet 2 passed / 0 skipped / 0 failed，mobile 2 passed / 0 skipped / 0 failed，合计 11 passed / 0 skipped / 0 failed；三片 artifact 已上传（g1-u1-l01-desktop-evidence、g1-u1-l01-tablet-evidence、g1-u1-l01-mobile-evidence）；E7 手机端三块积木底边 [733, 733, 733] ≤750（CI Job 日志实测），平板 [876, 876, 876] ≤1024。Golden 样板另由 apps/web/tests/e2e/g1-golden-story.spec.ts 覆盖 1440×900 / 1366×768 / 768×1024 / 375×812 四视口（唯一编辑器、收起任务后扩宽、移动端舞台切换），并含错误程序、独立编辑加演与恢复用例；curriculum-content 的 desktop shard 现同时执行 E1/E3/E5/E6/E8/E9/E10 与 5 条 G1-U1-L01 Golden，WANT_TOTAL 由 7 调整为 12（7 classic + 5 Golden）；四视口截图见 docs/product/g1-story-template/evidence/。",
+        "lessonReview": null,
+        "deliveryHistory": [
+          {
+            "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/272",
+            "mergeCommit": "b2d7157fa8ac39643e97a79083ebede61a2e8791",
+            "mainCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/43409378544",
+            "mainTaskCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/43409378526",
+            "note": "原互动课堂交付，已合并并完成 main CI。该历史事实独立保存，不得被后续 Golden 样板或新 PR 覆盖。"
+          }
+        ]
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-10-30 课程开发账号A第一阶段：对白执行器与8个本地测试通过（先打招呼再移动、只有移动失败、对白给错人失败等），证据 docs/roadmap/evidence/G1-U1-L01/；不是网页课堂可玩课程，未独立教研，未儿童试学，不得标 completed。"
+      "notes": "原互动课堂的历史合并事实完整保存在 evidence.deliveryHistory：#272、mergeCommit b2d7157fa8ac39643e97a79083ebede61a2e8791、main CI https://github.com/HelloMrDuan/kidsCoding/actions/runs/43409378544（追踪 main CI https://github.com/HelloMrDuan/kidsCoding/actions/runs/43409378526）。当前待独立审核的验收对象是 Golden 样板 #567：新增编辑器优先布局、多角色演出、加演与复盘判定，新增 g1-golden-story.spec.ts 与 docs/product/g1-story-template 四视口证据。仍为 L3 试玩，等待独立复核、试学与正式产品验收。"
     },
     {
       "id": "G1-U1-L02",
@@ -707,7 +716,7 @@
       "unitId": "G1-U1",
       "focusConcept": "对白",
       "plannedLearningOutcome": "能使用对白解释并完成「与兔子轮流说话」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -720,7 +729,7 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/530",
         "mergeCommit": null,
         "mainCI": null,
         "realE2E": null,
@@ -735,7 +744,7 @@
       "unitId": "G1-U1",
       "focusConcept": "顺序",
       "plannedLearningOutcome": "能使用顺序解释并完成「设置故事背景」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -748,13 +757,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/605",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u1-story.spec.ts › L03 desktop/tablet/phone；2026-12-02 本机真实 Chrome：原样初始程序失败诊断、补块/改场景后通过、运行中停止、重跑通过、保存刷新恢复，三视口通过（桌面 1440×900、平板 768×1024、手机 375×812），截图 docs/product/g1-u1-story/evidence/",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U1 批次 U1；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable；L02 依赖未合并 PR #530。"
     },
     {
       "id": "G1-U1-L04",
@@ -763,7 +772,7 @@
       "unitId": "G1-U1",
       "focusConcept": "顺序",
       "plannedLearningOutcome": "能使用顺序解释并完成「角色出场退场」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -776,13 +785,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/605",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u1-story.spec.ts › L04 desktop；2026-12-02 本机真实 Chrome：原样初始程序失败诊断、真实调整上场/说话顺序后通过，舞台最终角色按程序退场隐藏",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U1 批次 U1；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U1-L05",
@@ -791,7 +800,7 @@
       "unitId": "G1-U1",
       "focusConcept": "场景",
       "plannedLearningOutcome": "能使用场景解释并完成「字幕与旁白」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -804,13 +813,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/605",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u1-story.spec.ts › L05 desktop；2026-12-02 本机真实 Chrome：原样初始程序字幕晚于对白失败，真实把字幕调整到对白之前后通过",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U1 批次 U1；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U1-L06",
@@ -819,7 +828,7 @@
       "unitId": "G1-U1",
       "focusConcept": "场景",
       "plannedLearningOutcome": "能使用场景解释并完成「完整森林童话」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -832,13 +841,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/605",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u1-story.spec.ts › L06 desktop；2026-12-02 本机真实 Chrome：原样初始程序缺结尾失败，真实补兔子相遇、夜晚冲突与结局播报后通过",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U1 批次 U1；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U2-L01",
@@ -847,7 +856,7 @@
       "unitId": "G1-U2",
       "focusConcept": "坐标",
       "plannedLearningOutcome": "能使用坐标解释并完成「认识舞台坐标」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -860,13 +869,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/606",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u2-story.spec.ts › L01 desktop/tablet/phone；2026-12-02 本机真实 Chrome：原样初始程序失败诊断（先 y 后 x 错过 (60,0)）、程序列表真实调整顺序后通过、坐标网格显示狐狸 (60,40)、进入引导关补块通过、保存刷新恢复，三视口通过（桌面 1440×900、平板 768×1024、手机 375×812），截图 docs/product/g1-u2-story/evidence/",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U2 批次 U2；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U2-L02",
@@ -875,7 +884,7 @@
       "unitId": "G1-U2",
       "focusConcept": "坐标",
       "plannedLearningOutcome": "能使用坐标解释并完成「移动到目标点」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -888,13 +897,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/606",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u2-story.spec.ts › L02 desktop；2026-12-02 本机真实 Chrome：原样初始程序停在 (80,20) 的失败诊断、程序列表真实把 x 改为 -80 后通过，舞台兔子 data-x=-80",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U2 批次 U2；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U2-L03",
@@ -903,7 +912,7 @@
       "unitId": "G1-U2",
       "focusConcept": "移动",
       "plannedLearningOutcome": "能使用移动解释并完成「让角色沿路走」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -916,13 +925,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/606",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u2-story.spec.ts › L03 desktop；2026-12-02 本机真实 Chrome：三段相对位移顺序错误诊断、程序列表真实上移“y 增加”积木后通过，终点 (100,40)",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U2 批次 U2；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U2-L04",
@@ -931,7 +940,7 @@
       "unitId": "G1-U2",
       "focusConcept": "移动",
       "plannedLearningOutcome": "能使用移动解释并完成「快慢不同的追逐」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -944,13 +953,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/606",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u2-story.spec.ts › L04 desktop；2026-12-02 本机真实 Chrome：两位角色同速的失败诊断、程序列表深入并行通道真实把狐狸速度改为 4 后通过，计时器可见",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U2 批次 U2；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U2-L05",
@@ -959,7 +968,7 @@
       "unitId": "G1-U2",
       "focusConcept": "速度",
       "plannedLearningOutcome": "能使用速度解释并完成「角色朝向与旋转」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -972,13 +981,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/606",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u2-story.spec.ts › L05 desktop；2026-12-02 本机真实 Chrome：三次转向停在 270° 的失败诊断、真实补第四次 90° 转向后通过，舞台最终朝向 0°",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U2 批次 U2；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U2-L06",
@@ -987,7 +996,7 @@
       "unitId": "G1-U2",
       "focusConcept": "速度",
       "plannedLearningOutcome": "能使用速度解释并完成「小兔子运动会」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1000,13 +1009,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/606",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u2-story.spec.ts › L06 desktop；2026-12-02 本机真实 Chrome：结果早于终点的失败诊断、程序列表真实把结果播报移到终点后通过，计时器可见",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U2 批次 U2；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U3-L01",
@@ -1015,7 +1024,7 @@
       "unitId": "G1-U3",
       "focusConcept": "事件",
       "plannedLearningOutcome": "能使用事件解释并完成「点击打开宝箱」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1028,13 +1037,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/607",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u3-story.spec.ts › L01 desktop/mobile；2026-12-02 本机真实 Chrome：原样初始程序运行后真实点击宝箱，重复打开失败诊断、撤回重复积木后单击通过、进入引导关补块并再次点击通过、保存刷新恢复；桌面 1440×900 截图 docs/product/g1-u3-story/evidence/L01-desktop.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U3 批次 U3；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U3-L02",
@@ -1043,7 +1052,7 @@
       "unitId": "G1-U3",
       "focusConcept": "事件",
       "plannedLearningOutcome": "能使用事件解释并完成「判断是否拿钥匙」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1056,13 +1065,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/607",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u3-story.spec.ts › L02 desktop/mobile；2026-12-02 本机真实 Chrome：先开门失败诊断，程序列表真实把“拿起钥匙”移到开门前通过，截图 docs/product/g1-u3-story/evidence/L02-desktop.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U3 批次 U3；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U3-L03",
@@ -1071,7 +1080,7 @@
       "unitId": "G1-U3",
       "focusConcept": "条件",
       "plannedLearningOutcome": "能使用条件解释并完成「记录得到的星星」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1084,13 +1093,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/607",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u3-story.spec.ts › L03 desktop/mobile；2026-12-02 本机真实 Chrome：两颗星停在 2 分的失败诊断，真实补“x 增加 40 + 收集星星”后 score=3、狐狸到 x=80 通过，截图 docs/product/g1-u3-story/evidence/L03-desktop.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U3 批次 U3；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U3-L04",
@@ -1099,7 +1108,7 @@
       "unitId": "G1-U3",
       "focusConcept": "条件",
       "plannedLearningOutcome": "能使用条件解释并完成「碰到障碍停下来」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1112,13 +1121,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/607",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u3-story.spec.ts › L04 desktop/mobile；2026-12-02 本机真实 Chrome：朝北走偏未碰撞的失败诊断，程序列表把朝向改为东后真实碰撞、速度变 0、data-collided=true 通过，截图 docs/product/g1-u3-story/evidence/L04-desktop.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U3 批次 U3；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U3-L05",
@@ -1127,7 +1136,7 @@
       "unitId": "G1-U3",
       "focusConcept": "变量",
       "plannedLearningOutcome": "能使用变量解释并完成「按钮切换白天黑夜」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1140,13 +1149,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/607",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u3-story.spec.ts › L05 desktop/mobile 与 tablet/phone；2026-12-02 本机真实 Chrome：连续两次真实点击按钮，错误分支从未进入夜晚的失败诊断；把“否则”改为夜晚后两次点击回到白天通过；平板 768×1024、手机 375×812 同流程，截图 docs/product/g1-u3-story/evidence/L05-*.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U3 批次 U3；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U3-L06",
@@ -1155,7 +1164,7 @@
       "unitId": "G1-U3",
       "focusConcept": "变量",
       "plannedLearningOutcome": "能使用变量解释并完成「互动故事分支」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1168,13 +1177,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/607",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u3-story.spec.ts › L06 desktop/mobile；2026-12-02 本机真实 Chrome：choice=hill 走“否则”的失败诊断，程序列表改为 river 后走“就”分支、最终背景 riverbank 通过，截图 docs/product/g1-u3-story/evidence/L06-desktop.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U3 批次 U3；真实浏览器验收已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U4-L01",
@@ -1183,7 +1192,7 @@
       "unitId": "G1-U4",
       "focusConcept": "剧情",
       "plannedLearningOutcome": "能使用剧情解释并完成「规划三幕故事」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1196,13 +1205,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/608",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u4-story.spec.ts › L01 desktop；2026-12-02 本机真实 Chrome：初始程序缺少第三幕的失败诊断，真实补“切换森林 + 结尾台词”后通过；进入引导关补块再次通过，保存刷新恢复；任务卡静态音频按钮可见；截图 docs/product/g1-u4-story/evidence/L01-desktop.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U4 批次 U4；真实浏览器验收与教学音频已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U4-L02",
@@ -1211,7 +1220,7 @@
       "unitId": "G1-U4",
       "focusConcept": "剧情",
       "plannedLearningOutcome": "能使用剧情解释并完成「绘制场景草图」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1224,13 +1233,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/608",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u4-story.spec.ts › L02 desktop；2026-12-02 本机真实 Chrome：第二场背景为山洞的失败诊断，程序列表改为树屋后字幕先于换景、最终河边通过；截图 docs/product/g1-u4-story/evidence/L02-desktop.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U4 批次 U4；真实浏览器验收与教学音频已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U4-L03",
@@ -1239,7 +1248,7 @@
       "unitId": "G1-U4",
       "focusConcept": "调试",
       "plannedLearningOutcome": "能使用调试解释并完成「给人物分配任务」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1252,13 +1261,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/608",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u4-story.spec.ts › L03 desktop；2026-12-02 本机真实 Chrome：三句台词都由狐狸说出的失败诊断，真实补两块“换角色”并上移后兔子、小鸟分别说话通过；截图 docs/product/g1-u4-story/evidence/L03-desktop.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U4 批次 U4；真实浏览器验收与教学音频已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U4-L04",
@@ -1267,7 +1276,7 @@
       "unitId": "G1-U4",
       "focusConcept": "调试",
       "plannedLearningOutcome": "能使用调试解释并完成「修复对白顺序」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1280,13 +1289,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/608",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u4-story.spec.ts › L04 desktop/tablet/phone；2026-12-02 本机真实 Chrome：先说话后上场的失败诊断，程序列表上移“上场”后通过；768×1024、375×812 同流程，截图 docs/product/g1-u4-story/evidence/L04-*.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U4 批次 U4；真实浏览器验收与教学音频已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U4-L05",
@@ -1295,7 +1304,7 @@
       "unitId": "G1-U4",
       "focusConcept": "发布",
       "plannedLearningOutcome": "能使用发布解释并完成「邀请朋友试玩」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1308,13 +1317,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/608",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u4-story.spec.ts › L05 desktop；2026-12-02 本机真实 Chrome：结果早于移动/等待的失败诊断，程序列表下移结果播报后兔子 x=40 且播报在移动后通过；截图 docs/product/g1-u4-story/evidence/L05-desktop.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U4 批次 U4；真实浏览器验收与教学音频已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G1-U4-L06",
@@ -1323,7 +1332,7 @@
       "unitId": "G1-U4",
       "focusConcept": "发布",
       "plannedLearningOutcome": "能使用发布解释并完成「森林剧场首映」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1336,13 +1345,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/608",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/release-105-g1-u4-story.spec.ts › L06 desktop；2026-12-02 本机真实 Chrome：缺少河边第三幕的失败诊断，真实补“切换河边 + 首映完成播报”后三幕/两位演员/结尾通过；截图 docs/product/g1-u4-story/evidence/L06-desktop.png",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "RELEASE-105 G1-U4 批次 U4；真实浏览器验收与教学音频已通过，PR CI 与 main CI 未完成，等待独立审核。全量目录仍为 outline_not_playable。"
     },
     {
       "id": "G2-U1-L01",
@@ -1405,7 +1414,7 @@
       "unitId": "G2-U1",
       "focusConcept": "造型",
       "plannedLearningOutcome": "能使用造型解释并完成「设置背景和声音」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "merged_waiting_ci",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1418,13 +1427,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/168",
-        "mergeCommit": "1954c9a6476fd39c662ed845d8bdc563719947d6",
-        "mainCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/40488035034",
-        "realE2E": "apps/web/tests/e2e/scratch-g2-u1.spec.ts — G2-U1-L03 用例在 PR #168 与 main 真 Chrome CI（scratch-real-vm-browser 分片）通过",
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/568",
+        "mergeCommit": null,
+        "mainCI": null,
+        "realE2E": "apps/web/tests/e2e/g2-golden-concert.spec.ts；legacy 见 apps/web/tests/e2e/scratch-g2-u1.spec.ts",
         "lessonReview": null
       },
-      "notes": "Hark B：真实 Scratch VM 原创森林音乐会项目；练习A舞台换绿色草地背景、练习B小鸟换自己的声音、开幕铃在重复 3 次里 VM 计数 3 次的找错+三层提示、创意完整开场；.sb3（含合成 WAV）自动保存/导出回读/导入、沙箱拒非法工程。教学评审仅 AI 参考（docs/roadmap/teaching-reviews/G2-U1-L03.json，非独立），需独立人工教研复核；无儿童试学；未接音频引擎。已合并（#168，1954c9a）；main CI 1954c9a：curriculum 40488035034、deploy 40488035046、task-ledger 40488035002 全 success；PR #168 CI 全绿（curriculum 40484791028、deploy 40484791109、task-ledger 40484790901）。仍缺独立人工教研复核与儿童试学，保持 merged_waiting_ci，不得标 completed。"
+      "notes": "历史受限 Scratch VM 实验通过 #168 合入（1954c9a6476fd39c662ed845d8bdc563719947d6，main CI https://github.com/HelloMrDuan/kidsCoding/actions/runs/40488035034）。Golden 接入原生 Scratch GUI、真实背景与声音判定、预测与修复、独立 .sb3 保存与重开。保留旧入口和旧草稿。仍为 L3，独立教研、许可确认、儿童试学及正式发布验收待完成。"
     },
     {
       "id": "G2-U1-L04",
@@ -1853,7 +1862,7 @@
       "unitId": "G2-U4",
       "focusConcept": "变量",
       "plannedLearningOutcome": "能使用变量解释并完成「游戏规则说明书」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1866,13 +1875,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/596",
         "mergeCommit": null,
         "mainCI": null,
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "已提交 PR #596 待独立审核；目录仍为 outline_not_playable，非已经可玩或发布。"
     },
     {
       "id": "G2-U4-L02",
@@ -1881,7 +1890,7 @@
       "unitId": "G2-U4",
       "focusConcept": "变量",
       "plannedLearningOutcome": "能使用变量解释并完成「设计三种障碍」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1894,13 +1903,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/596",
         "mergeCommit": null,
         "mainCI": null,
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "已提交 PR #596 待独立审核；目录仍为 outline_not_playable，非已经可玩或发布。"
     },
     {
       "id": "G2-U4-L03",
@@ -1909,7 +1918,7 @@
       "unitId": "G2-U4",
       "focusConcept": "关卡",
       "plannedLearningOutcome": "能使用关卡解释并完成「制作胜负提示」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1922,13 +1931,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/596",
         "mergeCommit": null,
         "mainCI": null,
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "已提交 PR #596 待独立审核；目录仍为 outline_not_playable，非已经可玩或发布。"
     },
     {
       "id": "G2-U4-L04",
@@ -1937,7 +1946,7 @@
       "unitId": "G2-U4",
       "focusConcept": "关卡",
       "plannedLearningOutcome": "能使用关卡解释并完成「给游戏加难度」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1950,13 +1959,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/596",
         "mergeCommit": null,
         "mainCI": null,
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "已提交 PR #596 待独立审核；目录仍为 outline_not_playable，非已经可玩或发布。"
     },
     {
       "id": "G2-U4-L05",
@@ -1965,7 +1974,7 @@
       "unitId": "G2-U4",
       "focusConcept": "测试",
       "plannedLearningOutcome": "能使用测试解释并完成「试玩记录与修复」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -1978,13 +1987,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/596",
         "mergeCommit": null,
         "mainCI": null,
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "已提交 PR #596 待独立审核；目录仍为 outline_not_playable，非已经可玩或发布。"
     },
     {
       "id": "G2-U4-L06",
@@ -1993,7 +2002,7 @@
       "unitId": "G2-U4",
       "focusConcept": "测试",
       "plannedLearningOutcome": "能使用测试解释并完成「发布个人第一款游戏」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2006,13 +2015,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/596",
         "mergeCommit": null,
         "mainCI": null,
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "已提交 PR #596 待独立审核；目录仍为 outline_not_playable，非已经可玩或发布。"
     },
     {
       "id": "G3-U1-L01",
@@ -2021,7 +2030,7 @@
       "unitId": "G3-U1",
       "focusConcept": "自制积木",
       "plannedLearningOutcome": "能使用自制积木解释并完成「用自制积木画图」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [],
@@ -2032,13 +2041,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/598",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3-golden-star-flags.spec.ts；三端 apps/web/tests/e2e/g3-golden-viewports.spec.ts；截图 docs/product/g3-u1-scratch-golden/evidence",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：参数接入、尺寸重设计、颜色参数三关；真实 Chrome 编辑/判定/保存刷新/改错恢复通过。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收。"
     },
     {
       "id": "G3-U1-L02",
@@ -2047,7 +2056,7 @@
       "unitId": "G3-U1",
       "focusConcept": "自制积木",
       "plannedLearningOutcome": "能使用自制积木解释并完成「克隆流星雨」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2060,13 +2069,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/569",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3-golden-meteor.spec.ts；旧实验回归 apps/web/tests/e2e/scratch-vm.spec.ts",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "Golden 接入原生 Scratch GUI 和分身行为判定，保留旧实验入口；新增预测、错误观察、退场修复、自制积木与可重开的 .sb3 作品。暂为 L3 试玩，等待代码复核、许可确认、儿童试学与正式发布验收。"
     },
     {
       "id": "G3-U1-L03",
@@ -2075,7 +2084,7 @@
       "unitId": "G3-U1",
       "focusConcept": "克隆",
       "plannedLearningOutcome": "能使用克隆解释并完成「列表管理背包」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2088,13 +2097,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/598",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3-golden-backpack.spec.ts；三端 apps/web/tests/e2e/g3-golden-viewports.spec.ts；截图 docs/product/g3-u1-scratch-golden/evidence",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "Golden 列表背包三关：按顺序加入、按位置删除、每次开始清空；真实 Chrome 拖拽/判定/重复运行/保存刷新/导入已完成作品三关复验通过。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收。"
     },
     {
       "id": "G3-U1-L04",
@@ -2103,7 +2112,7 @@
       "unitId": "G3-U1",
       "focusConcept": "克隆",
       "plannedLearningOutcome": "能使用克隆解释并完成「角色状态切换」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2116,13 +2125,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/598",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3-golden-states.spec.ts；三端 apps/web/tests/e2e/g3-golden-viewports.spec.ts；截图 docs/product/g3-u1-scratch-golden/evidence",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "Golden 状态切换三关：修好造型映射、受伤时不再向右移动、状态在 1/2 间切换；真实 Chrome 拖入造型积木、下拉框改造型、判断题、失败改回、保存刷新通过。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收。"
     },
     {
       "id": "G3-U1-L05",
@@ -2131,7 +2140,7 @@
       "unitId": "G3-U1",
       "focusConcept": "列表",
       "plannedLearningOutcome": "能使用列表解释并完成「批量生成敌人」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2144,13 +2153,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/598",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3-golden-enemies.spec.ts；三端 apps/web/tests/e2e/g3-golden-viewports.spec.ts；截图 docs/product/g3-u1-scratch-golden/evidence",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "Golden 批量敌机三关：3+关卡生成数、名单只记敌人1–5 且每架恰好退场一次、绿旗开头清空名单；真实 Chrome 组装、右键删除单块、接克隆体删除、两次运行、保存刷新通过。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收。"
     },
     {
       "id": "G3-U1-L06",
@@ -2159,7 +2168,7 @@
       "unitId": "G3-U1",
       "focusConcept": "列表",
       "plannedLearningOutcome": "能使用列表解释并完成「星际防御小游戏」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2172,13 +2181,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/598",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3-golden-defense.spec.ts；三端 apps/web/tests/e2e/g3-golden-viewports.spec.ts；截图 docs/product/g3-u1-scratch-golden/evidence",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "Golden 星际防御四关：开火生成光弹、胜利条件、失败条件、R 键完整重开；真实 Chrome 拖入克隆积木、修正克隆对象、真实驾驶判定、保存刷新通过。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收。"
     },
     {
       "id": "G3-U2-L01",
@@ -2187,7 +2196,7 @@
       "unitId": "G3-U2",
       "focusConcept": "状态机",
       "plannedLearningOutcome": "能使用状态机解释并完成「设计关卡入口」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2200,13 +2209,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/601",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u2-golden-l01.spec.ts（真实 Chrome：拖入“换成塔楼背景”+“广播 出发”并下拉选择 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u2-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u2-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：空格切塔楼背景并广播出发 / 重复按空格不重开 / 走到庭院置状态 2 并切胜利庭院；判定分舞台·任务·知识三层，覆盖错误、边界、重复运行与刷新重开；真实 Chrome 完成拖入“换成塔楼背景”+“广播 出发”并下拉选择，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u2-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U2-L02",
@@ -2215,7 +2224,7 @@
       "unitId": "G3-U2",
       "focusConcept": "状态机",
       "plannedLearningOutcome": "能使用状态机解释并完成「多背景切换」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2228,13 +2237,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/601",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u2-golden-l02.spec.ts（真实 Chrome：把舞台三个接收广播的下拉改为 出发→塔楼、失败→地牢、胜利→胜利庭院 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u2-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u2-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：三个广播与背景对上 / 记录当前背景名 / 同一次出发只切一次；判定分舞台·任务·知识三层，覆盖错误、边界、重复运行与刷新重开；真实 Chrome 完成把舞台三个接收广播的下拉改为 出发→塔楼、失败→地牢、胜利→胜利庭院，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u2-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U2-L03",
@@ -2243,7 +2252,7 @@
       "unitId": "G3-U2",
       "focusConcept": "关卡",
       "plannedLearningOutcome": "能使用关卡解释并完成「收集与解锁道具」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2256,13 +2265,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/601",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u2-golden-l03.spec.ts（真实 Chrome：给钥匙 3 加上“将钥匙3加入背包”与“隐藏” → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u2-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u2-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：第三把钥匙进背包 / 每次重来先清空背包 / 集齐三把开门通关；判定分舞台·任务·知识三层，覆盖错误、边界、重复运行与刷新重开；真实 Chrome 完成给钥匙 3 加上“将钥匙3加入背包”与“隐藏”，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u2-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U2-L04",
@@ -2271,7 +2280,7 @@
       "unitId": "G3-U2",
       "focusConcept": "关卡",
       "plannedLearningOutcome": "能使用关卡解释并完成「制作移动平台」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2284,13 +2293,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/601",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u2-golden-l04.spec.ts（真实 Chrome：把右边界“将平台速度设为 2”改为 -2 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u2-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u2-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：石台左右巡逻 / 勇者跟随平台不坠落 / 起跳后落回平台；判定分舞台·任务·知识三层，覆盖错误、边界、重复运行与刷新重开；真实 Chrome 完成把右边界“将平台速度设为 2”改为 -2，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u2-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U2-L05",
@@ -2299,7 +2308,7 @@
       "unitId": "G3-U2",
       "focusConcept": "碰撞",
       "plannedLearningOutcome": "能使用碰撞解释并完成「失败后重新挑战」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2312,13 +2321,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/601",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u2-golden-l05.spec.ts（真实 Chrome：把受伤分支“将受伤冷却设为 0”改为 8 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u2-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u2-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：一次碰撞只扣一条命 / 生命归零切地牢说失败 / 按 R 重置生命背景与重试次数；判定分舞台·任务·知识三层，覆盖错误、边界、重复运行与刷新重开；真实 Chrome 完成把受伤分支“将受伤冷却设为 0”改为 8，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u2-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U2-L06",
@@ -2327,7 +2336,7 @@
       "unitId": "G3-U2",
       "focusConcept": "碰撞",
       "plannedLearningOutcome": "能使用碰撞解释并完成「奇幻城堡冒险」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2340,13 +2349,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/601",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u2-golden-l06.spec.ts（真实 Chrome：把开门条件从 2 把钥匙改为 3 把 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u2-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u2-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：三把钥匙才开门 / 受伤冷却 / 失败后完整重置状态、背景、生命与背包；判定分舞台·任务·知识三层，覆盖错误、边界、重复运行与刷新重开；真实 Chrome 完成把开门条件从 2 把钥匙改为 3 把，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u2-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U3-L01",
@@ -2355,7 +2364,7 @@
       "unitId": "G3-U3",
       "focusConcept": "模型",
       "plannedLearningOutcome": "能使用模型解释并完成「模拟昼夜温度」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2368,13 +2377,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/602",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u3-golden-l01.spec.ts（真实 Chrome：把太阳脚本「时间 大于 24」改为 17.9 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u3-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u3-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：让太阳按时落山 / 让太阳在天空移动 / 记录最高温和最低温；判定分舞台·任务·知识三层，覆盖「大于 24 永远不成立」错误、时间归零与温度 5..35 钳制边界、重复运行与刷新重开；真实 Chrome 完成把太阳脚本「时间 大于 24」改为 17.9，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u3-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U3-L02",
@@ -2383,7 +2392,7 @@
       "unitId": "G3-U3",
       "focusConcept": "模型",
       "plannedLearningOutcome": "能使用模型解释并完成「雨滴落下规律」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2396,13 +2405,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/602",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u3-golden-l02.spec.ts（真实 Chrome：把雨滴下落「将 y 坐标增加 8」改为 −8 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u3-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u3-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：让雨滴往下落 / 让雨滴从不同位置出生 / 每 5 滴报一次雨势；判定分舞台·任务·知识三层，覆盖下落方向反了、落地 y<−140 边界、克隆雨滴计数与重复运行、刷新重开；真实 Chrome 完成把雨滴下落「将 y 坐标增加 8」改为 −8，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u3-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U3-L03",
@@ -2411,7 +2420,7 @@
       "unitId": "G3-U3",
       "focusConcept": "变量",
       "plannedLearningOutcome": "能使用变量解释并完成「掷骰子概率实验」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2424,13 +2433,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/602",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u3-golden-l03.spec.ts（真实 Chrome：把骰子随机数「1 到 5」改为 1 到 6 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u3-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u3-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：让骰子掷出 1 到 6 / 记录每次结果 / 统计并播报 6 的次数；判定分舞台·任务·知识三层，覆盖随机范围少一面、列表长度与计数一致性、空格驱动边界、重复运行与刷新重开；真实 Chrome 完成把骰子随机数「1 到 5」改为 1 到 6，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u3-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U3-L04",
@@ -2439,7 +2448,7 @@
       "unitId": "G3-U3",
       "focusConcept": "变量",
       "plannedLearningOutcome": "能使用变量解释并完成「小球反弹物理」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2452,13 +2461,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/602",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u3-golden-l04.spec.ts（真实 Chrome：把小球下边界分支「将速度y 设为 −2」改为 2 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u3-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u3-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：让小球从下边界弹回 / 每次反弹快一点 / 播报反弹次数；判定分舞台·任务·知识三层，覆盖下边界速度符号错、左右上下四条边界、反弹次数与速度递增、重复运行与刷新重开；真实 Chrome 完成把小球下边界分支「将速度y 设为 −2」改为 2，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u3-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U3-L05",
@@ -2467,7 +2476,7 @@
       "unitId": "G3-U3",
       "focusConcept": "数据",
       "plannedLearningOutcome": "能使用数据解释并完成「生态食物链模拟」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2480,13 +2489,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/602",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u3-golden-l05.spec.ts（真实 Chrome：把兔子脚本「兔 大于 30」改为 3 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u3-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u3-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：狐狸只吃兔子 / 兔子按草量繁殖 / 每 10 年记录兔子数量；判定分舞台·任务·知识三层，覆盖狐狸繁殖门槛过高、草与兔数量不为负、按草量繁殖与每 10 年记录、重复运行与刷新重开；真实 Chrome 完成把兔子脚本「兔 大于 30」改为 3，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u3-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U3-L06",
@@ -2495,7 +2504,7 @@
       "unitId": "G3-U3",
       "focusConcept": "数据",
       "plannedLearningOutcome": "能使用数据解释并完成「科学互动展板」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2508,13 +2517,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/602",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u3-golden-l06.spec.ts（真实 Chrome：把骰子展板脚本里「设置当前展区」与「加入参观记录」两处「雨滴」都改为「骰子」 → 判定失败 → 修复 → 通过 → 保存刷新重开；日志 docs/product/g3-u3-scratch-golden/evidence/e2e-desktop-edits.log）；三端 apps/web/tests/e2e/g3u3-golden-viewports.spec.ts（1440x900/768x1024/375x812，evidence/e2e-viewports.log）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "2026-12-01 Golden 接入原生 Scratch GUI 与真实 scratch-vm 判定：三关：修好骰子展板 / 每块展板说出知识 / 集齐三块展板；判定分舞台·任务·知识三层，覆盖按键 1/2/3 三展区、复制后忘改名、集章列表长度边界、两次运行与刷新重开；真实 Chrome 完成把骰子展板脚本里「设置当前展区」与「加入参观记录」两处「雨滴」都改为「骰子」，判定失败→修复通过→保存刷新恢复；真实 VM 18 条单测与三端截图见 docs/product/g3-u3-scratch-golden/evidence。暂为试玩，等待独立代码复核、教研评分、儿童试学与正式发布验收；目录仍保持 outline_not_playable。"
     },
     {
       "id": "G3-U4-L01",
@@ -2523,7 +2532,7 @@
       "unitId": "G3-U4",
       "focusConcept": "设计思维",
       "plannedLearningOutcome": "能使用设计思维解释并完成「提出自己的游戏点子」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2536,13 +2545,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/603",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u4-golden-l01.spec.ts；真实 VM 单测 apps/web/src/features/lessons/g3-u4/courses/courses.test.ts",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "三关：随机抽点子（上界 3→4）、列表取项与理由、记录已抽点子。starter 的随机上界少一个，真实 GUI 编辑修复后由 scratch-vm 分层判定通过；已提交 PR #603 待独立审核，目录仍为 outline_not_playable。"
     },
     {
       "id": "G3-U4-L02",
@@ -2551,7 +2560,7 @@
       "unitId": "G3-U4",
       "focusConcept": "设计思维",
       "plannedLearningOutcome": "能使用设计思维解释并完成「制作角色与世界观」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2564,13 +2573,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/603",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u4-golden-l02.spec.ts；真实 VM 单测 apps/web/src/features/lessons/g3-u4/courses/courses.test.ts",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "三关：背景与角色服装配成森林世界、出生位置落到 y=−80、右方向键走到舞台中央并限位。starter 背景与机器人服装不配对且悬空，真实 GUI 编辑修复后由 scratch-vm 判定通过；已提交 PR #603 待独立审核，目录仍为 outline_not_playable。"
     },
     {
       "id": "G3-U4-L03",
@@ -2579,7 +2588,7 @@
       "unitId": "G3-U4",
       "focusConcept": "协作",
       "plannedLearningOutcome": "能使用协作解释并完成「完成试玩版本」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2592,13 +2601,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/603",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u4-golden-l03.spec.ts；真实 VM 单测 apps/web/src/features/lessons/g3-u4/courses/courses.test.ts",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "三关：把通关判断从“分数 = 0”改成 5、按顺序记录收集、通关播报星星徽章。starter 开局即误判成功，真实 GUI 编辑修复后由 scratch-vm 双轮追逐判定通过；已提交 PR #603 待独立审核，目录仍为 outline_not_playable。"
     },
     {
       "id": "G3-U4-L04",
@@ -2607,7 +2616,7 @@
       "unitId": "G3-U4",
       "focusConcept": "协作",
       "plannedLearningOutcome": "能使用协作解释并完成「三轮用户反馈」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2620,13 +2629,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/603",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u4-golden-l04.spec.ts；真实 VM 单测 apps/web/src/features/lessons/g3-u4/courses/courses.test.ts",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "三关：修正第三位测试员编号（第2位→第3位）、按键 1/2/3 去重累计、三条反馈后汇总播报。starter 第三位复制了第二位的话，真实 GUI 编辑修复后由 scratch-vm 判定通过；已提交 PR #603 待独立审核，目录仍为 outline_not_playable。"
     },
     {
       "id": "G3-U4-L05",
@@ -2635,7 +2644,7 @@
       "unitId": "G3-U4",
       "focusConcept": "迭代",
       "plannedLearningOutcome": "能使用迭代解释并完成「优化玩法与表现」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2648,13 +2657,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/603",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u4-golden-l05.spec.ts；真实 VM 单测 apps/web/src/features/lessons/g3-u4/courses/courses.test.ts",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "三关：速度乘数 0→1 让陨石随分数加速、速度越高换炽热服装、速度上限 12。starter 速度恒为 1，真实 GUI 编辑修复后由 scratch-vm 逐帧速度判定通过；已提交 PR #603 待独立审核，目录仍为 outline_not_playable。"
     },
     {
       "id": "G3-U4-L06",
@@ -2663,7 +2672,7 @@
       "unitId": "G3-U4",
       "focusConcept": "迭代",
       "plannedLearningOutcome": "能使用迭代解释并完成「个人创作发布会」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_review",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2676,13 +2685,13 @@
         "课程与页面分开验收，提交PR/CI/人工教研及发布证据"
       ],
       "evidence": {
-        "pr": null,
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/603",
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "apps/web/tests/e2e/g3u4-golden-l06.spec.ts；真实 VM 单测 apps/web/src/features/lessons/g3-u4/courses/courses.test.ts",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "三关：游戏名 未命名→星星大冒险、补类型与目标介绍、广播谢幕并放三条彩带。starter 开场白仍说占位名，真实 GUI 编辑修复后由 scratch-vm 广播与克隆判定通过；已提交 PR #603 待独立审核，目录仍为 outline_not_playable。"
     },
     {
       "id": "P0-U1-L01",

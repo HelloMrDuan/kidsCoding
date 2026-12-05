@@ -25,6 +25,14 @@ export function isG2LessonKey(lessonId: string): boolean {
   return /^G2-U\d-L\d{2}$/.test(lessonId)
 }
 
+/**
+ * Practice drafts use `<lessonId>-<kind>` so a post-lesson exercise never
+ * overwrites the classroom draft. The VM still loads the real lesson sample.
+ */
+export function isG2DraftKey(key: string): boolean {
+  return /^G2-U\d-L\d{2}(?:-(?:basic|advanced|creative|project))?$/.test(key)
+}
+
 function database(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     if (typeof indexedDB === 'undefined') { reject(new Error('浏览器不支持 IndexedDB')); return }
@@ -39,7 +47,7 @@ function database(): Promise<IDBDatabase> {
 }
 
 export async function readG2Draft(lessonId: string): Promise<ArrayBuffer | null> {
-  if (!isG2LessonKey(lessonId)) return null
+  if (!isG2DraftKey(lessonId)) return null
   const db = await database()
   try {
     return await new Promise((resolve, reject) => {
@@ -54,7 +62,7 @@ export async function readG2Draft(lessonId: string): Promise<ArrayBuffer | null>
 }
 
 export async function saveG2Draft(lessonId: string, archive: ArrayBuffer): Promise<void> {
-  if (!isG2LessonKey(lessonId)) throw new Error('课程编号无效')
+  if (!isG2DraftKey(lessonId)) throw new Error('课程或练习编号无效')
   if (!isG2Archive(archive)) throw new Error('不是有效的 Scratch 项目文件')
   const db = await database()
   try {
@@ -69,7 +77,7 @@ export async function saveG2Draft(lessonId: string, archive: ArrayBuffer): Promi
 }
 
 export async function removeG2Draft(lessonId: string): Promise<void> {
-  if (!isG2LessonKey(lessonId)) return
+  if (!isG2DraftKey(lessonId)) return
   const db = await database()
   try {
     await new Promise<void>((resolve, reject) => {

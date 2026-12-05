@@ -1,0 +1,11 @@
+
+Running 6 tests using 1 worker
+
+  ok 1 tests\e2e\g3u4-golden-l01.spec.ts:12:7 › G3-U4-L01 提出自己的游戏点子 › 把随机上界从 3 改成 4，判定、保存与刷新 (12.2s)
+  ok 2 tests\e2e\g3u4-golden-l02.spec.ts:12:7 › G3-U4-L02 制作角色与世界观 › 把太空基地和机器人换成森林营地和探险小猫，判定、保存与刷新 (12.5s)
+  ok 3 tests\e2e\g3u4-golden-l03.spec.ts:12:7 › G3-U4-L03 完成试玩版本 › 把通关判断的 0 改成 5，判定、保存与刷新 (9.8s)
+  ok 4 tests\e2e\g3u4-golden-l04.spec.ts:12:7 › G3-U4-L04 三轮用户反馈 › 把第三位测试员的编号从 2 改成 3，判定、保存与刷新 (9.4s)
+  ok 5 tests\e2e\g3u4-golden-l05.spec.ts:12:7 › G3-U4-L05 优化玩法与表现 › 把速度乘数从 0 改成 1，判定、保存与刷新 (9.3s)
+  ok 6 tests\e2e\g3u4-golden-l06.spec.ts:12:7 › G3-U4-L06 个人创作发布会 › 把游戏名从“未命名”改成“星星大冒险”，判定、保存与刷新 (13.0s)
+
+  6 passed (1.4m)

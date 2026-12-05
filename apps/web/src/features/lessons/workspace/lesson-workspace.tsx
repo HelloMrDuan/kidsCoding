@@ -20,7 +20,9 @@
  * reverted).
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { LessonDraftOwnerContext } from '../lesson-draft-boundary'
+import { BlocklyStudioLayout, type StudioPane } from './blockly-studio-layout'
 
 import {
   DEMO_HAT,
@@ -32,7 +34,12 @@ import {
 import type { LessonContract } from './lesson-contract'
 import { validateLessonContract } from './lesson-contract'
 import type { EngineAdapter, EngineState, RunEvent, SlotRunAdapter } from './workspace-adapters'
-import { loadDraftFromLocal, saveDraftToLocal } from './workspace-draft'
+import {
+  loadDraftFromLocal,
+  saveDraftToLocal,
+  type LoadResult,
+  type SaveResult,
+} from './workspace-draft'
 import {
   shouldAutosavePreservePrompt,
   type EditorSlotComponent,
@@ -40,6 +47,7 @@ import {
   type RolesSlotComponent,
   type SaveState,
   type ShellControl,
+  type ShellTopbarAction,
   type StageSlotComponent,
 } from './workspace-slots'
 
@@ -47,6 +55,12 @@ export type LessonWorkspaceProps = {
   contract: LessonContract
   adapter: EngineAdapter
   initialScript?: unknown
+  /**
+   * OPS-057: course-owned draft storage. Project mode (作品编辑) passes its own
+   * store so a work edit can never read or write the lesson draft key; absent
+   * keeps the spec local draft keys exactly as before.
+   */
+  draftStore?: WorkspaceDraftStore
   onLessonSwitch?: (lessonId: string) => void
   /**
    * TEST HOOK, demo route only: when true, 保存 reports failure without
@@ -92,6 +106,8 @@ export type LessonWorkspaceProps = {
    * workspace in both modes; StudioShell adds no second run button.
    */
   chrome?: 'full' | 'studio'
+  /** Opt in from a studio route with an editor slot that supplies a docked Blockly palette. */
+  studioLayout?: 'blockly-v3'
   /**
    * OPS-039: report the save state upward so StudioShell can render the
    * save chip in its own topbar. Called from an effect on every change;
@@ -105,10 +121,34 @@ export type LessonWorkspaceProps = {
    * no global command bus. Called from an effect on every change.
    */
   onShellControl?: (control: ShellControl) => void
+  /**
+   * V3 classroom plumbing: the classroom may own the pane switch (G1's
+   * `golden-story-pane-*` tabs and `data-pane`) and the desktop task
+   * collapse, and may need extra topbar buttons (保存 / 全屏) that drive
+   * this same surface. All optional; absent = the layout keeps its own
+   * state and the topbar stays exactly as StudioShell renders it.
+   */
+  studioPane?: StudioPane
+  onStudioPaneChange?: (pane: StudioPane) => void
+  paneTestIdPrefix?: string
+  missionCollapsed?: boolean
+  onMissionToggle?: () => void
+  topbarActions?: ShellTopbarAction[]
 }
 
 /** Autosave debounce (R4/C8 proposal value; #470's 350ms is reference only). */
 export const AUTOSAVE_DEBOUNCE_MS = 1000
+
+/** Load/save surface the shell uses for its draft envelope (OPS-057). */
+export type WorkspaceDraftStore = {
+  load: (lessonId: string, owner?: string | null) => LoadResult
+  save: (lessonId: string, script: unknown, owner?: string | null) => SaveResult
+}
+
+const LOCAL_DRAFT_STORE: WorkspaceDraftStore = {
+  load: (lessonId, owner) => loadDraftFromLocal(lessonId, owner ?? undefined),
+  save: (lessonId, script, owner) => saveDraftToLocal(lessonId, script, owner ?? undefined),
+}
 
 /**
  * Self-drawn icon-rail glyphs (simple geometric shapes, not copied from
@@ -197,15 +237,24 @@ export function LessonWorkspace({
   stageSlot,
   rolesSlot,
   runAdapter,
+  draftStore,
   chrome = 'full',
+  studioLayout,
   onSaveStateChange,
   onShellControl,
+  studioPane,
+  onStudioPaneChange,
+  paneTestIdPrefix,
+  missionCollapsed,
+  onMissionToggle,
+  topbarActions,
 }: LessonWorkspaceProps) {
   const contractErrors = useMemo(() => validateLessonContract(contract), [contract])
   const hasStage = contract.hasStage !== false
   // OPS-039: in studio chrome StudioShell owns the topbar / goal strip /
   // task drawer; this shell renders only the editing surface.
   const isStudio = chrome === 'studio'
+  const blocklyV3 = isStudio && studioLayout === 'blockly-v3'
   // JSX needs capitalised aliases to render the slot component types.
   const StageSlotView = stageSlot ?? null
   const EditorSlotView = editorSlot ?? null
@@ -249,6 +298,15 @@ export function LessonWorkspace({
   const [judgmentStale, setJudgmentStale] = useState(false)
   const [runError, setRunError] = useState<string | null>(null)
   const [saveState, setSaveState] = useState<SaveState>('unsaved')
+  const draftOwner = useContext(LessonDraftOwnerContext)
+  const draftOwnerRef = useRef(draftOwner)
+  // OPS-057: every restore/save below goes through this store, so project mode
+  // can keep its work data in its own key and never touch the lesson draft.
+  const draftStoreRef = useRef<WorkspaceDraftStore>(draftStore ?? LOCAL_DRAFT_STORE)
+  // Render must not touch refs; these stores are stable, but keep the latest prop after commit.
+  useEffect(() => {
+    draftStoreRef.current = draftStore ?? LOCAL_DRAFT_STORE
+  }, [draftStore])
   const [saveMessage, setSaveMessage] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [fileMenuOpen, setFileMenuOpen] = useState(false)
@@ -364,7 +422,7 @@ export function LessonWorkspace({
         setSaveMessageAndRef('演示保存失败（测试钩子）：未能保存')
         return
       }
-      const result = saveDraftToLocal(contractRef.current.lessonId, script)
+      const result = draftStoreRef.current.save(contractRef.current.lessonId, script, draftOwnerRef.current)
       if (result.ok) {
         lastSavedJsonRef.current = json
         setSaveState('saved')
@@ -395,7 +453,7 @@ export function LessonWorkspace({
   /** Editor-slot counterpart of loadIntoAdapter (draft or initial, no adapter). */
   const loadEditorSlotData = useCallback(
     (targetContract: LessonContract, targetInitial: unknown) => {
-      const draft = loadDraftFromLocal(targetContract.lessonId)
+      const draft = draftStoreRef.current.load(targetContract.lessonId, draftOwnerRef.current)
       let loaded: unknown = null
       let fromDraft = false
       if (draft.data !== null && draft.reason === null) {
@@ -450,7 +508,7 @@ export function LessonWorkspace({
     (targetContract: LessonContract, targetInitial: unknown) => {
       const entry = mountedAdapterRef.current
       if (!entry) return
-      const draft = loadDraftFromLocal(targetContract.lessonId)
+      const draft = draftStoreRef.current.load(targetContract.lessonId, draftOwnerRef.current)
       let loaded = false
       let fromDraft = false
       if (draft.data !== null && draft.reason === null) {
@@ -538,9 +596,10 @@ export function LessonWorkspace({
         // target and stop a target that never ran.
         setEngineState((prev) => (prev.running ? { ...prev, running: false } : prev))
         try {
-          saveDraftToLocal(
+          draftStoreRef.current.save(
             mountedLessonRef.current ?? contractRef.current.lessonId,
             editorDataRef.current ?? null,
+            draftOwnerRef.current,
           )
         } catch {
           // Unmount save is best effort; explicit 保存 is the reliable path.
@@ -550,7 +609,7 @@ export function LessonWorkspace({
     const prev = mountedAdapterRef.current
     if (prev && prev.engine !== engine) {
       try {
-        saveDraftToLocal(contractRef.current.lessonId, prev.adapter.getScript())
+        draftStoreRef.current.save(contractRef.current.lessonId, prev.adapter.getScript(), draftOwnerRef.current)
       } catch {
         // Best effort on engine switch; the contract-change effect also saves.
       }
@@ -624,9 +683,10 @@ export function LessonWorkspace({
         // OPS-023: save under the lesson the outgoing adapter/data
         // belonged to (mountedLessonRef), never contractRef (which
         // already points at the incoming lesson when this cleanup runs).
-        saveDraftToLocal(
+        draftStoreRef.current.save(
           mountedLessonRef.current ?? contractRef.current.lessonId,
           useSlotData ? (editorDataRef.current ?? null) : (active?.getScript() ?? null),
+          draftOwnerRef.current,
         )
       } catch {
         // Unmount save is best effort; explicit 保存 is the reliable path.
@@ -674,13 +734,13 @@ export function LessonWorkspace({
     if (mountedLessonRef.current === prevId) {
       if (editorSlot) {
         try {
-          saveDraftToLocal(prevId, editorDataRef.current ?? null)
+          draftStoreRef.current.save(prevId, editorDataRef.current ?? null, draftOwnerRef.current)
         } catch {
           // Best effort; explicit 保存 remains available.
         }
       } else if (entry) {
         try {
-          saveDraftToLocal(prevId, entry.adapter.getScript())
+          draftStoreRef.current.save(prevId, entry.adapter.getScript(), draftOwnerRef.current)
         } catch {
           // Best effort; explicit 保存 remains available.
         }
@@ -913,7 +973,7 @@ export function LessonWorkspace({
       }
       script = entry.adapter.getScript()
     }
-    const result = saveDraftToLocal(contract.lessonId, script)
+    const result = draftStoreRef.current.save(contract.lessonId, script, draftOwnerRef.current)
     if (result.ok) {
       lastSavedJsonRef.current = scriptToJson(script)
       setSaveState('saved')
@@ -1270,17 +1330,18 @@ export function LessonWorkspace({
       : blockInventory.filter((item) => item.label.includes(searchText.trim()))
   const hasEditorZoom = Boolean(adapter.zoomIn && adapter.zoomOut && adapter.zoomReset)
 
-  const taskContent = (
-    <div data-testid="ws-task-content">
-      <p>
-        <strong>任务简报：</strong>
-        {contract.brief}
-      </p>
-      <p>
-        <strong>当前步骤：</strong>
-        {contract.step}
-      </p>
-      {/* Course-info extension: drawer-only, never in the editing area. */}
+  // Course-info extension fields. `foldTaskExtras` (G1 V3) keeps the task
+  // panel focused on this gate's goal + step + hints and folds the long
+  // extension copy into one disclosure; nothing is removed, and shared
+  // lessons without the flag render exactly as before.
+  const hasTaskExtras = Boolean(
+    (contract.methodSteps && contract.methodSteps.length > 0) ||
+      contract.scopeGap ||
+      contract.progress ||
+      (contract.activities && contract.activities.length > 0),
+  )
+  const taskExtras = (
+    <>
       {contract.methodSteps && contract.methodSteps.length > 0 && (
         <div data-testid="ws-method-steps">
           <strong>方法步骤：</strong>
@@ -1314,6 +1375,29 @@ export function LessonWorkspace({
             ))}
           </ol>
         </div>
+      )}
+    </>
+  )
+
+  const taskContent = (
+    <div data-testid="ws-task-content">
+      <p>
+        <strong>任务简报：</strong>
+        {contract.brief}
+      </p>
+      <p className="ws-task-step">
+        <strong>当前步骤：</strong>
+        {contract.step}
+      </p>
+      {contract.foldTaskExtras ? (
+        hasTaskExtras ? (
+          <details className="ws-task-extras" data-testid="ws-task-extras">
+            <summary>课程拓展：方法步骤、适用边界与三层活动</summary>
+            {taskExtras}
+          </details>
+        ) : null
+      ) : (
+        taskExtras
       )}
       <div>
         <strong>三级提示（按顺序揭示，不提前展示答案）：</strong>
@@ -1457,6 +1541,9 @@ export function LessonWorkspace({
         toggle: () => setStageVisible((v) => !v),
         canToggle: hasStage,
       },
+      // V3 classroom-owned topbar actions (e.g. G1's 保存 / 全屏). Absent
+      // keeps StudioShell's OPS-039 composition byte-for-byte.
+      ...(topbarActions !== undefined ? { topbar: { actions: topbarActions } } : {}),
     }),
     [
       handleRunToggle,
@@ -1471,6 +1558,7 @@ export function LessonWorkspace({
       fileCaps,
       stageVisible,
       hasStage,
+      topbarActions,
     ],
   )
 
@@ -1590,6 +1678,75 @@ export function LessonWorkspace({
     </div>
   ) : null
 
+  const stageRunBar = (
+      <div className="ws-runbar">
+        {/* OPS-022: no run target, no run button — never a dead one. The
+            zoom group stays: stage zoom is independent of running. */}
+        {hasRunTarget && (
+          <button
+            type="button"
+            className={`kc-action-surface kc-btn-dark ${engineState.running ? 'ws-stop-btn' : 'ws-run-btn'}`}
+            onClick={handleRunToggle}
+            data-testid="ws-run-toggle"
+          >
+            {engineState.running ? '停止' : blocklyV3 ? '运行' : '运行作品'}
+          </button>
+        )}
+        {blocklyV3 && runAdapter?.reset && (
+          <button type="button" className="kc-v3-stage-reset" data-testid="v3-reset-stage"
+            onClick={() => {
+              handleRunStop()
+              runAdapter.reset?.()
+              setEngineState(runAdapter.getState())
+              setJudgment(null)
+              setJudgmentStale(false)
+              setRunError(null)
+            }}>
+            ↺ 重来
+          </button>
+        )}
+        {!blocklyV3 && <span className="ws-zoom-group">
+          舞台缩放：
+          <button type="button" className="kc-action-surface kc-btn-outline kc-btn-sm" onClick={() => setStageZoom('small')} data-testid="ws-zoom-small">
+            缩小
+          </button>{' '}
+          <button type="button" className="kc-action-surface kc-btn-outline kc-btn-sm" onClick={() => setStageZoom('medium')} data-testid="ws-zoom-medium">
+            正常
+          </button>{' '}
+          <button type="button" className="kc-action-surface kc-btn-outline kc-btn-sm" onClick={() => setStageZoom('large')} data-testid="ws-zoom-large">
+            放大
+          </button>
+        </span>}
+      </div>
+  )
+
+  const integratedRoles = blocklyV3 && RolesSlotView ? (
+    <section className="kc-v3-roles" data-testid="ws-roles-panel" aria-label="角色与背景">
+      <RolesSlotView lessonId={contract.lessonId} />
+    </section>
+  ) : null
+
+  /* V3 classroom feedback lives in the stage column, under run/reset and
+     the roles strip — the same order as the approved prototype. */
+  const feedbackPanel = (
+    <section className="kc-v3-feedback" data-testid="ws-feedback" aria-label="学习反馈">
+      <div className="kc-v3-feedback-result" role="status">
+        {runError && <p data-testid="ws-run-error">{runError}</p>}
+        {notice && <p data-testid="ws-notice">{notice}</p>}
+        {judgmentStale && <p data-testid="ws-judgment-stale">积木改好了，重新运行看看。</p>}
+        {judgment
+          ? <p data-testid="ws-feedback-conclusion">{judgment.conclusion}</p>
+          : !runError && !notice && !judgmentStale && <p>{engineState.running ? '运行中，看看舞台。' : '运行作品后，在这里看结果。'}</p>}
+      </div>
+      {judgment && <details>
+        <summary>查看学习反馈</summary>
+        <div className="kc-v3-feedback-details">
+          {judgment.layers.map((layer) => <p key={layer.id} data-testid={`ws-feedback-${layer.id}`}>{layer.detail}</p>)}
+        </div>
+      </details>}
+    </section>
+  )
+
   const stagePanel = (
     <section className="ws-stage" data-panel="stage" data-testid="ws-stage-panel">
       <div className="ws-stage-head">
@@ -1603,7 +1760,7 @@ export function LessonWorkspace({
         {/* Phone roles entry: the roles strip starts collapsed on phones
             (see the mount effect) and opens here. Tablet/desktop show the
             strip unconditionally, so this button hides there via CSS. */}
-        {RolesSlotView && (
+        {RolesSlotView && !blocklyV3 && (
           <button
             type="button"
             className="kc-action-surface kc-btn-outline kc-btn-sm ws-roles-toggle"
@@ -1622,6 +1779,7 @@ export function LessonWorkspace({
             state={engineState}
             running={engineState.running}
             stageState={runAdapter?.getStageState?.() ?? adapter.getStageState?.()}
+            sceneActions={blocklyV3 ? <>{stageRunBar}{integratedRoles}</> : undefined}
           />
         ) : isScratch ? (
           <div ref={scratchMountRef} data-testid="ws-scratch-mount" style={{ width: '100%', height: '100%' }} />
@@ -1639,32 +1797,9 @@ export function LessonWorkspace({
       {StageSlotView && isScratch && adapter && (
         <div ref={scratchMountRef} aria-hidden="true" data-testid="ws-adapter-mount" />
       )}
-      <div className="ws-runbar">
-        {/* OPS-022: no run target, no run button — never a dead one. The
-            zoom group stays: stage zoom is independent of running. */}
-        {hasRunTarget && (
-          <button
-            type="button"
-            className={`kc-action-surface kc-btn-dark ${engineState.running ? 'ws-stop-btn' : 'ws-run-btn'}`}
-            onClick={handleRunToggle}
-            data-testid="ws-run-toggle"
-          >
-            {engineState.running ? '停止' : '运行作品'}
-          </button>
-        )}
-        <span className="ws-zoom-group">
-          舞台缩放：
-          <button type="button" className="kc-action-surface kc-btn-outline kc-btn-sm" onClick={() => setStageZoom('small')} data-testid="ws-zoom-small">
-            缩小
-          </button>{' '}
-          <button type="button" className="kc-action-surface kc-btn-outline kc-btn-sm" onClick={() => setStageZoom('medium')} data-testid="ws-zoom-medium">
-            正常
-          </button>{' '}
-          <button type="button" className="kc-action-surface kc-btn-outline kc-btn-sm" onClick={() => setStageZoom('large')} data-testid="ws-zoom-large">
-            放大
-          </button>
-        </span>
-      </div>
+      {(!blocklyV3 || !StageSlotView) && stageRunBar}
+      {!StageSlotView && integratedRoles}
+      {blocklyV3 && feedbackPanel}
     </section>
   )
 
@@ -1742,7 +1877,7 @@ export function LessonWorkspace({
           is gated on hasRunTarget alone: a targetless course must never
           render a dead run button here, even when it has no editor slot
           (OPS-026). */}
-      {hasRunTarget && (
+      {hasRunTarget && (!blocklyV3 || !stageVisible) && (
         <div className="ws-sticky-actions">
           <button
             type="button"
@@ -1966,7 +2101,7 @@ export function LessonWorkspace({
 
   return (
     <div
-      className={`ws-root ws-zoom-${stageZoom}${railOn ? ' ws-rail-on' : ''}${!hasStage && EditorSlotView ? ' ws-summary-wide' : ''}${hasStage && !stageVisible ? ' ws-stage-hidden' : ''}${isStudio ? ' ws-studio' : ''}${isStudio && isScratch ? ' ws-scratch' : ''}`}
+      className={`ws-root ws-zoom-${stageZoom}${railOn ? ' ws-rail-on' : ''}${!hasStage && EditorSlotView ? ' ws-summary-wide' : ''}${hasStage && !stageVisible ? ' ws-stage-hidden' : ''}${isStudio ? ' ws-studio' : ''}${isStudio && isScratch ? ' ws-scratch' : ''}${blocklyV3 ? ' kc-v3-workspace' : ''}`}
       data-testid="ws-root"
       style={{ '--ws-stage-w': `${stageWidth}px` } as CSSProperties}
     >
@@ -2534,6 +2669,20 @@ export function LessonWorkspace({
           via the task drawer); on tablet/desktop the grid lays panels
           out. The mount divs stay in the DOM either way — visibility
           switches never remount the adapter. */}
+      {blocklyV3 ? (
+        <BlocklyStudioLayout
+          mission={contract.taskPanelMode === 'slot' ? null : taskContent}
+          editor={scriptPanel}
+          stageVisible={hasStage && stageVisible}
+          stage={hasStage && <div className="kc-v3-stage-region" data-testid="v3-stage-region" hidden={!stageVisible}>{stagePanel}</div>}
+          pane={studioPane}
+          onPaneChange={onStudioPaneChange}
+          paneTestIdPrefix={paneTestIdPrefix}
+          missionCollapsed={missionCollapsed}
+          onMissionToggle={onMissionToggle}
+          missionMeta="分步任务"
+        />
+      ) : <>
       <div
         className={`ws-grid${hasStage && RolesSlotView ? ' ws-has-roles' : ''}${railOn ? ' ws-has-rail' : ''}`}
         data-testid="ws-grid"
@@ -2617,6 +2766,7 @@ export function LessonWorkspace({
           ))
         )}
       </section>
+      </>}
     </div>
   )
 }

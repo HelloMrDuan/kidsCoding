@@ -1,14 +1,14 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import * as Blockly from 'blockly'
 import { KeyboardNavigation } from '@blockly/keyboard-navigation'
 
 import { BLOCKLY_MEDIA_PATH } from './blockly-media'
 import { VERB_LABELLED_BLOCKS, type MotionVerb } from './block-labels'
-import { buildSnapshot, LINE_FIELD, REPEAT_BODY_INPUT, REPEAT_TIMES_FIELD } from './blockly-snapshot'
-import { BLOCK_LABEL_FIELD, buildKidsToolboxCategories, getKidsBlockLabel, getKidsBlockTheme, registerKidsBlocks } from './register-kids-blocks'
-import { DEFAULT_REPEAT_TIMES, REPEAT_BLOCK, REPEAT_TIMES_OPTIONS, type ProgramBlock } from './program-tree'
+import { buildSnapshot, LINE_FIELD, REPEAT_BODY_INPUT, REPEAT_TIMES_FIELD, STORY_LINE_BLOCKS } from './blockly-snapshot'
+import { BLOCK_LABEL_FIELD, buildKidsToolboxCategories, getKidsBlockLabel, getKidsBlockTheme, getScratchBlockTheme, registerKidsBlocks, SCRATCH_CATEGORY_COLOURS } from './register-kids-blocks'
+import { DEFAULT_IF_CONDITION, DEFAULT_REPEAT_TIMES, IF_BLOCK, IF_CONDITION_FIELD, IF_ELSE_INPUT, IF_THEN_INPUT, REPEAT_BLOCK, REPEAT_TIMES_OPTIONS, STORY_IF_BLOCK, STORY_PARALLEL_BLOCK, type ProgramBlock } from './program-tree'
 import { restoreBlockSequence } from './restore-block-sequence'
 import type { SayLinePreset } from './say-line-presets'
 
@@ -45,6 +45,7 @@ class NavigationDeferringToolbox extends Blockly.Toolbox {
 function ensureKeyboardNavigationRegistered() {
   if (keyboardNavigationRegistered) return
   KeyboardNavigation.registerKeyboardNavigationStyles()
+  KeyboardNavigation.registerFlyoutCursor()
   Blockly.registry.register(
     Blockly.registry.Type.TOOLBOX,
     Blockly.registry.DEFAULT,
@@ -68,13 +69,185 @@ function buildKidsToolbox(allowedBlocks: string[], motionVerb: MotionVerb) {
       kind: 'category' as const,
       name: category.name,
       colour: category.colour,
-      contents: category.types.map((type) =>
-        VERB_LABELLED_BLOCKS.includes(type)
-          ? { kind: 'block' as const, type, fields: { [BLOCK_LABEL_FIELD]: getKidsBlockLabel(type, motionVerb) } }
-          : { kind: 'block' as const, type },
-      ),
+      contents: flyoutBlocks(category.types, motionVerb),
     })),
   }
+}
+
+function flyoutBlocks(types: string[], verb: MotionVerb): Blockly.utils.toolbox.FlyoutItemInfoArray {
+  return types.map((type) => VERB_LABELLED_BLOCKS.includes(type)
+    ? { kind: 'block', type, fields: { [BLOCK_LABEL_FIELD]: getKidsBlockLabel(type, verb) } }
+    : { kind: 'block', type })
+}
+
+const DOCKED_FLYOUT = 'kidscoding-docked-flyout'
+
+/** A simple toolbox reserves flyout space in Blockly's own viewport metrics. */
+class DockedFlyout extends Blockly.VerticalFlyout {
+  reservedWidth = 0
+
+  override getWidth() {
+    return Math.max(this.reservedWidth, super.getWidth())
+  }
+
+  override getFlyoutScale() {
+    // Keep material readable and in the same column while zooming the script.
+    return 0.9
+  }
+}
+
+/**
+ * BLK-竖条 root cause: Blockly 12 constructs every flyout's own scrollbar
+ * pair with `containerVisible = isHandleVisible = true`, then `Flyout.init()`
+ * calls `hide()` — which no-ops because the flyout is not visible yet. Until
+ * the flyout is first opened nothing calls `updateDisplay()`, so a flyout
+ * that never opens (the auto-closed toolbox flyout, the trashcan flyout)
+ * keeps its 25px vertical scrollbar rendered at the injection origin. That
+ * orphan bar is the "竖条" beside the first script block.
+ *
+ * `Flyout.updateDisplay()` recomputes the flyout group AND its scrollbar's
+ * container visibility from Blockly's own state (public at runtime, typed
+ * `private` in the declarations). Calling it for every flyout of the
+ * workspace after inject and after each resize hides the orphan bars by
+ * state, not by CSS masking; a flyout that is actually opened still shows
+ * its bar through `setVisible()` / `positionAt_()`, and the bar hides again
+ * when its contents fit.
+ */
+function syncFlyoutScrollbars(workspace: Blockly.WorkspaceSvg) {
+  const flyouts: { updateDisplay?: () => void }[] = []
+  const main = workspace.getFlyout()
+  if (main) flyouts.push(main as unknown as { updateDisplay?: () => void })
+  const trash = workspace.trashcan?.flyout
+  if (trash) flyouts.push(trash as unknown as { updateDisplay?: () => void })
+  for (const flyout of flyouts) flyout.updateDisplay?.()
+}
+
+/** Parts of the canvas that own their own pointer/wheel handling. */
+const DOCKED_NATIVE_TARGETS = [
+  '.blocklyFlyout',
+  '.blocklyToolboxDiv',
+  '.blocklyScrollbar',
+  '.blocklyZoom',
+  '.blocklyTrash',
+  '.blocklyWidgetDiv',
+  '.blocklyDropDownDiv',
+  '.blocklyBubbleCanvas',
+].join(', ')
+
+/**
+ * V3 docked canvas without overlay scrollbars.
+ *
+ * Blockly only enables `move.wheel` / `move.drag` when
+ * `options.move.scrollbars` is truthy (Options.parseMoveOptions), so
+ * `scrollbars: false` reaches the intended no-bar look but silently disables
+ * BOTH ways of moving a long script. Fit shrinks to 0.6 at best, so a 20-block
+ * stack cannot be reached at all. Restore exactly the two missing gestures on
+ * the workspace SVG, without re-enabling Blockly's scrollbar:
+ * - wheel over the script pans it (deltaMode-aware);
+ * - dragging the grey background pans it.
+ * The flyout / toolbox / zoom / trash keep their own handlers, so material
+ * scrolling never moves the script and vice versa.
+ */
+function enableDockedCanvasPan(workspace: Blockly.WorkspaceSvg) {
+  const svg = workspace.getParentSvg()
+  const isFreeTarget = (target: EventTarget | null, includeBlocks: boolean) => {
+    if (!(target instanceof Element)) return false
+    const selector = includeBlocks ? DOCKED_NATIVE_TARGETS : `${DOCKED_NATIVE_TARGETS}, .blocklyBlockCanvas`
+    return !target.closest(selector)
+  }
+
+  const onWheel = (event: WheelEvent) => {
+    // Ctrl/Cmd + wheel stays the browser's page zoom.
+    if (event.ctrlKey || event.metaKey) return
+    if (!isFreeTarget(event.target, true)) return
+    event.preventDefault()
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 400 : 1
+    workspace.scroll(
+      workspace.scrollX - event.deltaX * unit,
+      workspace.scrollY - event.deltaY * unit,
+    )
+  }
+
+  let pointerId: number | null = null
+  let lastX = 0
+  let lastY = 0
+  const onPointerDown = (event: PointerEvent) => {
+    if (event.button !== 0 || pointerId !== null) return
+    if (!isFreeTarget(event.target, false)) return
+    pointerId = event.pointerId
+    lastX = event.clientX
+    lastY = event.clientY
+    svg.setPointerCapture?.(event.pointerId)
+  }
+  const onPointerMove = (event: PointerEvent) => {
+    if (event.pointerId !== pointerId) return
+    const dx = event.clientX - lastX
+    const dy = event.clientY - lastY
+    if (!dx && !dy) return
+    lastX = event.clientX
+    lastY = event.clientY
+    event.preventDefault()
+    workspace.scroll(workspace.scrollX - dx, workspace.scrollY - dy)
+  }
+  const endPan = (event: PointerEvent) => {
+    if (event.pointerId !== pointerId) return
+    pointerId = null
+    if (svg.hasPointerCapture?.(event.pointerId)) svg.releasePointerCapture(event.pointerId)
+  }
+
+  svg.addEventListener('wheel', onWheel, { passive: false })
+  // Blockly stops pointerdown propagation before it reaches the SVG's bubble
+  // phase, so the background drag must listen in the capture phase.
+  svg.addEventListener('pointerdown', onPointerDown, true)
+  svg.addEventListener('pointermove', onPointerMove, { passive: false, capture: true })
+  svg.addEventListener('pointerup', endPan, true)
+  svg.addEventListener('pointercancel', endPan, true)
+  return () => {
+    svg.removeEventListener('wheel', onWheel)
+    svg.removeEventListener('pointerdown', onPointerDown, true)
+    svg.removeEventListener('pointermove', onPointerMove, true)
+    svg.removeEventListener('pointerup', endPan, true)
+    svg.removeEventListener('pointercancel', endPan, true)
+  }
+}
+
+export type DockedBlocklyOptions = {
+  /** A changed key selects a fresh default category without remounting the engine. */
+  stepKey: string
+  preferredBlock?: string
+}
+
+/**
+ * The "point to add / delete / keyboard" tools panel. Docked V3 lessons keep it
+ * collapsed under a plain summary; Golden lessons can expand it from a labelled
+ * summary; legacy lessons keep the always-visible header row.
+ */
+function BlocklyToolsPanel({ mode, children }: { mode: 'docked' | 'golden' | 'legacy'; children: ReactNode }) {
+  if (mode === 'docked') {
+    return (
+      <details className="kc-v3-assist">
+        <summary data-testid="golden-block-tools">点按添加 · 删除 · 键盘</summary>
+        <div className="kc-v3-assist-content">{children}</div>
+      </details>
+    )
+  }
+  if (mode === 'golden') {
+    return (
+      <details className="rounded-[8px] border border-[#e8eef8] bg-[#f3f6fc] p-3">
+        <summary className="cursor-pointer text-sm font-bold" data-testid="golden-block-tools">辅助工具 · 点按添加或编辑积木</summary>
+        {children}
+      </details>
+    )
+  }
+  return (
+    <div className="rounded-[8px] border border-[#e8eef8] bg-[#f3f6fc] p-3">
+      <div className="flex items-center justify-between gap-3">
+        <b className="text-[12px]">本节可用积木</b>
+        <span className="kc-text-muted text-[11px]">不会拖也可以点按钮</span>
+      </div>
+      {children}
+    </div>
+  )
 }
 
 /**
@@ -90,7 +263,7 @@ function buildKidsToolbox(allowedBlocks: string[], motionVerb: MotionVerb) {
  * (“开始时”/“被点击时”) is never cut off at the top edge. Dragging keeps the child's view.
  */
 /** Returns false only when the fit must wait (mid-drag or hidden pane). */
-function fitBlocksToView(workspace: Blockly.WorkspaceSvg, fromTop = false): boolean {
+function fitBlocksToView(workspace: Blockly.WorkspaceSvg, fromTop = false, docked = false): boolean {
   if (workspace.isDragging()) return false
   if (workspace.getTopBlocks(false).length === 0) return true
   const box = workspace.getBlocksBoundingBox()
@@ -113,8 +286,10 @@ function fitBlocksToView(workspace: Blockly.WorkspaceSvg, fromTop = false): bool
   const flyoutWidth = workspace.getFlyout()?.getWidth() ?? 0
   const fitScale = Math.min(
     BASE_SCALE,
-    (pixelView.width + flyoutWidth - FIT_MARGIN * 2 - SCROLLBAR_ALLOWANCE) /
-      (contentWidth + flyoutWidth / workspace.scale),
+    docked
+      ? (pixelView.width - FIT_MARGIN * 2 - SCROLLBAR_ALLOWANCE) / contentWidth
+      : (pixelView.width + flyoutWidth - FIT_MARGIN * 2 - SCROLLBAR_ALLOWANCE) /
+        (contentWidth + flyoutWidth / workspace.scale),
     (pixelView.height - FIT_MARGIN * 2 - SCROLLBAR_ALLOWANCE) / contentHeight,
   )
   const targetScale = Math.max(MIN_FIT_SCALE, fitScale)
@@ -142,7 +317,7 @@ function applyMotionLabel(block: Blockly.Block, verb: MotionVerb) {
   if (field && field.getValue() !== label) field.setValue(label)
 }
 
-/** SYS-107: build a restored block (and, for a repeat, everything inside it). */
+/** SYS-107: build a restored block (and, for repeat/branches, everything inside it). */
 function createRestoredBlock(
   workspace: Blockly.WorkspaceSvg,
   snapshot: BlockSnapshot,
@@ -152,17 +327,44 @@ function createRestoredBlock(
   if (snapshot.type === REPEAT_BLOCK) {
     block.setFieldValue(String(snapshot.times ?? DEFAULT_REPEAT_TIMES), REPEAT_TIMES_FIELD)
   }
+  // RELEASE-105 G1: restore dropdown/number choices (scene, coordinate, speed...).
+  if (snapshot.fields) {
+    for (const [name, value] of Object.entries(snapshot.fields)) {
+      try {
+        block.setFieldValue(String(value), name)
+      } catch {
+        // A field removed by a later block revision is ignored; the block stays.
+      }
+    }
+  }
+  if (snapshot.type === IF_BLOCK) {
+    block.setFieldValue(String(snapshot.condition ?? DEFAULT_IF_CONDITION), IF_CONDITION_FIELD)
+  }
   decorate(block, snapshot)
   block.initSvg()
   block.render()
-  if (snapshot.type === REPEAT_BLOCK && snapshot.body?.length) {
+  const connectSequence = (children: BlockSnapshot[] | undefined, inputName: string) => {
+    if (!children?.length) return
     let previous: Blockly.BlockSvg | null = null
-    for (const child of snapshot.body) {
+    for (const child of children) {
       const childBlock = createRestoredBlock(workspace, child, decorate)
-      const target = previous ? previous.nextConnection : block.getInput(REPEAT_BODY_INPUT)?.connection
+      const target = previous ? previous.nextConnection : block.getInput(inputName)?.connection
       if (target && childBlock.previousConnection) target.connect(childBlock.previousConnection)
       previous = childBlock
     }
+  }
+  if (snapshot.type === REPEAT_BLOCK) connectSequence(snapshot.body, REPEAT_BODY_INPUT)
+  if (snapshot.type === IF_BLOCK) {
+    connectSequence(snapshot.then, IF_THEN_INPUT)
+    connectSequence(snapshot.else, IF_ELSE_INPUT)
+  }
+  if (snapshot.type === STORY_IF_BLOCK) {
+    connectSequence(snapshot.body, 'DO')
+    connectSequence(snapshot.elseBody, 'ELSE')
+  }
+  if (snapshot.type === STORY_PARALLEL_BLOCK) {
+    connectSequence(snapshot.body, 'DO_A')
+    connectSequence(snapshot.bodyB, 'DO_B')
   }
   return block
 }
@@ -172,7 +374,7 @@ function createRestoredBlock(
  * dropdown of the preset lines (no free text). Appending a field fires no Blockly event.
  */
 function ensureLineField(block: Blockly.Block, choices: readonly SayLinePreset[], lineId: string) {
-  if (block.type !== 'say_line' || block.getField(LINE_FIELD)) return
+  if (!STORY_LINE_BLOCKS.has(block.type) || block.getField(LINE_FIELD)) return
   const dropdown = new Blockly.FieldDropdown(choices.map((choice) => [choice.text, choice.id] as [string, string]))
   dropdown.setValue(choices.some((choice) => choice.id === lineId) ? lineId : choices[0].id)
   // Own row under “说一句话”, so the block stays narrow enough for the phone workspace.
@@ -241,6 +443,10 @@ export function BlocklyWorkspace({
   snapStartOnTop = false,
   sayLineChoices,
   motionVerb = 'walk',
+  docked,
+  layoutMode = 'legacy',
+  highlightIndex,
+  reportMountNormalization = true,
 }: {
   allowedBlocks: string[]
   blocks: BlockSnapshot[]
@@ -252,12 +458,27 @@ export function BlocklyWorkspace({
   sayLineChoices?: readonly SayLinePreset[]
   /** TQ-009: the butterfly flies, so its move/repeat blocks say “飞”. */
   motionVerb?: MotionVerb
+  docked?: DockedBlocklyOptions
+  layoutMode?: 'legacy' | 'golden'
+  /** Position in the connected program, with the event hat at index zero. */
+  highlightIndex?: number
+  /**
+   * Report the canvas once on mount even when nobody edited it (default, all
+   * existing callers). OPS-053's event studio turns this off: its starter
+   * programs keep a start hat below other blocks on purpose, Blockly rebuilds
+   * that as a separate stack, and reporting it would count as an edit.
+   */
+  reportMountNormalization?: boolean
 }) {
   const mountRef = useRef<HTMLDivElement | null>(null)
+  const flyoutColumnRef = useRef<HTMLDivElement | null>(null)
   const workspaceRef = useRef<Blockly.WorkspaceSvg | null>(null)
   const showFromTopRef = useRef<(() => void) | null>(null)
   const lastSelectedBlockIdRef = useRef<string | null>(null)
   const latestBlocksRef = useRef(blocks)
+  // Fixed for the component's lifetime (callers re-key to remount) and read
+  // only inside the injection effect, so it never triggers a re-injection.
+  const reportMountNormalizationRef = useRef(reportMountNormalization)
   const choicesKey = sayLineChoices?.map((choice) => `${choice.id}:${choice.text}`).join('|') ?? ''
   const choicesRef = useRef(sayLineChoices)
   const lastChosenLineRef = useRef<string | undefined>(sayLineChoices?.[0]?.id)
@@ -273,6 +494,23 @@ export function BlocklyWorkspace({
     () => (allowedBlockKey ? allowedBlockKey.split('|') : []),
     [allowedBlockKey],
   )
+  const isDocked = docked !== undefined
+  const categories = useMemo(() => buildKidsToolboxCategories(stableAllowedBlocks, SCRATCH_CATEGORY_COLOURS), [stableAllowedBlocks])
+  const defaultCategory = categories.find((category) => category.types.includes(docked?.preferredBlock ?? '')) ?? categories[0]
+  const [selection, setSelection] = useState<{ step: string; name: string }>()
+  const selectedCategory = (selection && selection.step === docked?.stepKey
+    ? categories.find((category) => category.name === selection.name)
+    : undefined) ?? defaultCategory
+  // A docked workspace updates its own flyout below, rather than re-injecting
+  // when a new teaching step unlocks a block.
+  const injectionBlocks = isDocked ? null : stableAllowedBlocks
+  // Legacy lessons advance by replacing the callback and restoring the next
+  // step's initial program, even when the block allowlist hasn't changed.
+  const injectionSnapshotHandler = isDocked ? null : onSnapshotChange
+  const setupRef = useRef({ stableAllowedBlocks, onSnapshotChange })
+  useEffect(() => {
+    setupRef.current = { stableAllowedBlocks, onSnapshotChange }
+  }, [stableAllowedBlocks, onSnapshotChange])
 
   useEffect(() => {
     latestBlocksRef.current = blocks
@@ -291,6 +529,9 @@ export function BlocklyWorkspace({
   useEffect(() => {
     registerKidsBlocks()
     ensureKeyboardNavigationRegistered()
+    if (isDocked && !Blockly.registry.hasItem(Blockly.registry.Type.FLYOUTS_VERTICAL_TOOLBOX, DOCKED_FLYOUT)) {
+      Blockly.registry.register(Blockly.registry.Type.FLYOUTS_VERTICAL_TOOLBOX, DOCKED_FLYOUT, DockedFlyout)
+    }
 
     if (!mountRef.current) {
       return
@@ -299,18 +540,31 @@ export function BlocklyWorkspace({
     const workspace = Blockly.inject(mountRef.current, {
       media: BLOCKLY_MEDIA_PATH,
       renderer: 'zelos',
-      theme: getKidsBlockTheme(),
+      theme: isDocked ? getScratchBlockTheme() : getKidsBlockTheme(),
       grid: { spacing: 18, length: 2, colour: '#dbe4f1', snap: false },
-      toolbox: buildKidsToolbox(stableAllowedBlocks, motionVerb),
+      toolbox: injectionBlocks
+        ? buildKidsToolbox(injectionBlocks, motionVerb)
+        : { kind: 'flyoutToolbox', contents: [] },
+      plugins: isDocked ? { flyoutsVerticalToolbox: DOCKED_FLYOUT } : undefined,
       trashcan: true,
       move: {
-        scrollbars: true,
+        // V3 docked canvas: Blockly's main-workspace scrollbars paint a ~20px
+        // vertical handle over the right edge of the script area. At 375px it
+        // covered the say-line block (measured 18.8×88.8 overlap), so the
+        // classroom uses the prototype's canvas instead: pan by dragging the
+        // background / wheel, no overlay bar on top of the blocks. Flyout
+        // scrollbars are separate and stay enabled.
+        scrollbars: !isDocked,
         drag: true,
         wheel: true,
       },
       zoom: {
         controls: true,
-        wheel: true,
+        // Wheel over the docked canvas pans the long script (move.wheel). If
+        // Blockly also owns wheel-zoom, it pans nothing and zooms instead, so a
+        // 20-block script can only be reached by dragging the background.
+        // Docked zoom stays on the explicit ± controls and 适合画面.
+        wheel: !isDocked,
         startScale: BASE_SCALE,
         minScale: MIN_FIT_SCALE,
         maxScale: 1.2,
@@ -318,10 +572,11 @@ export function BlocklyWorkspace({
     })
 
     workspaceRef.current = workspace
+    const disposeDockedPan = isDocked ? enableDockedCanvasPan(workspace) : null
     const keyboardNav = new KeyboardNavigation(workspace)
     const restoredBlocks = restoreBlockSequence(
       latestBlocksRef.current,
-      stableAllowedBlocks,
+      setupRef.current.stableAllowedBlocks,
     )
 
     restoredBlocks.forEach((snapshot) => {
@@ -335,6 +590,9 @@ export function BlocklyWorkspace({
       else positionOrConnectBlock(workspace, block)
     })
 
+    // Hide orphan flyout scrollbars before the first paint (see helper).
+    syncFlyoutScrollbars(workspace)
+
     let fitFrame = 0
     // The program loaded with the step is shown from the top until the child moves it.
     let pendingFromTop = true
@@ -342,14 +600,26 @@ export function BlocklyWorkspace({
       if (fromTop) pendingFromTop = true
       cancelAnimationFrame(fitFrame)
       fitFrame = requestAnimationFrame(() => {
-        if (fitBlocksToView(workspace, pendingFromTop)) pendingFromTop = false
+        if (fitBlocksToView(workspace, pendingFromTop, isDocked)) pendingFromTop = false
       })
     }
     showFromTopRef.current = () => scheduleFit(true)
 
+    // Legacy lessons restore the next step's program on every change, so they
+    // re-fit. The V3 docked canvas is one long, user-panned program: re-fitting
+    // on an edit jumped a kid who was editing the bottom of a long script back
+    // to the top of the first block.
+    const autoFit = !isDocked && layoutMode === 'legacy'
+
     const handleResize = () => {
+      if (layoutMode === 'golden' && (!mountRef.current?.offsetWidth || workspace.isDragging())) return
+      const flyout = workspace.getFlyout()
+      if (flyout instanceof DockedFlyout && flyoutColumnRef.current) {
+        flyout.reservedWidth = flyoutColumnRef.current.offsetWidth
+      }
       Blockly.svgResize(workspace)
-      scheduleFit()
+      syncFlyoutScrollbars(workspace)
+      if (autoFit || pendingFromTop) scheduleFit()
     }
 
     let previousSnapshot = JSON.stringify(latestBlocksRef.current)
@@ -364,10 +634,12 @@ export function BlocklyWorkspace({
       // Focus, selection and viewport changes do not edit the program.
       if (key !== previousSnapshot) {
         previousSnapshot = key
-        onSnapshotChange(next)
-        scheduleFit()
+        const notifySnapshot = injectionSnapshotHandler ?? setupRef.current.onSnapshotChange
+        notifySnapshot(next)
+        if (autoFit) scheduleFit()
       } else if (event?.type === Blockly.Events.BLOCK_DRAG && !(event as Blockly.Events.BlockDrag).isStart) {
-        scheduleFit()
+        if (autoFit) scheduleFit()
+        else handleResize()
       }
     }
 
@@ -381,7 +653,15 @@ export function BlocklyWorkspace({
       handleResize()
     })
     window.addEventListener('resize', handleResize)
-    handleChange()
+    if (reportMountNormalizationRef.current) {
+      handleChange()
+    } else {
+      // OPS-053: loading a stored program is not an edit. When Blockly cannot
+      // rebuild it verbatim (e.g. a start hat stored below other blocks comes
+      // back as a separate stack), remember the canvas form without reporting
+      // it; the next real edit reports the whole canvas as usual.
+      previousSnapshot = JSON.stringify(snapshotOf(workspace))
+    }
 
     return () => {
       cancelAnimationFrame(fitFrame)
@@ -390,12 +670,34 @@ export function BlocklyWorkspace({
       window.removeEventListener('resize', handleResize)
       workspace.removeChangeListener(handleChange)
       keyboardNav.dispose()
+      disposeDockedPan?.()
       workspace.dispose()
       workspaceRef.current = null
       lastSelectedBlockIdRef.current = null
     }
     // choicesKey re-injects when the lesson's preset lines change (snapshotOf only reads refs).
-  }, [allowedBlockKey, onSnapshotChange, stableAllowedBlocks, choicesKey, motionVerb])
+  }, [injectionBlocks, injectionSnapshotHandler, choicesKey, motionVerb, isDocked, layoutMode])
+
+  useEffect(() => {
+    if (!isDocked) return
+    const workspace = workspaceRef.current
+    const flyout = workspace?.getFlyout()
+    if (!workspace || !(flyout instanceof DockedFlyout)) return
+    flyout.reservedWidth = flyoutColumnRef.current?.offsetWidth ?? 0
+    flyout.show(flyoutBlocks(selectedCategory?.types ?? [], motionVerb))
+    flyout.scrollToStart()
+    Blockly.svgResize(workspace)
+    showFromTopRef.current?.()
+  }, [isDocked, selectedCategory, motionVerb, choicesKey])
+
+  useEffect(() => {
+    if (layoutMode !== 'golden') return
+    const workspace = workspaceRef.current
+    if (!workspace) return
+    let block: Blockly.Block | null = highlightIndex === undefined ? null : workspace.getTopBlocks(true)[0] ?? null
+    for (let index = 0; block && index < (highlightIndex ?? 0); index += 1) block = block.getNextBlock()
+    workspace.highlightBlock(block?.id ?? null)
+  }, [highlightIndex, layoutMode])
 
   function addBlock(type: string) {
     const workspace = workspaceRef.current
@@ -501,23 +803,58 @@ export function BlocklyWorkspace({
     showFromTopRef.current?.()
   }
 
+  function resetScriptZoom() {
+    const workspace = workspaceRef.current
+    if (!workspace) return
+    workspace.setScale(workspace.options.zoomOptions.startScale)
+    workspace.scrollCenter()
+  }
+
   return (
-    <section className="flex flex-col gap-3" data-testid="lesson-blockly-workspace">
+    <section className={isDocked ? 'kc-v3-blockly' : 'flex flex-col gap-3'} data-testid="lesson-blockly-workspace">
+      {isDocked && <>
+        <header className="kc-v3-editor-head" data-testid="v3-editor-head">
+          <span className="kc-v3-paneltitle">
+            <span className="kc-v3-headerglyph" aria-hidden="true">▦</span>
+            积木编程
+            <span className="kc-v3-secondary">Blockly</span>
+          </span>
+          <div className="kc-v3-editor-tools">
+            <button type="button" data-testid="v3-undo" onClick={() => workspaceRef.current?.undo(false)}>↶ 撤销</button>
+            <button type="button" data-testid="v3-redo" onClick={() => workspaceRef.current?.undo(true)}>↷ 重做</button>
+            <button type="button" data-testid="v3-fit" onClick={() => showFromTopRef.current?.()}>⤢ 适合画面</button>
+            <span className="kc-v3-zoom-label">素材缩放 90%</span>
+          </div>
+        </header>
+        <nav className="kc-v3-categories" data-testid="v3-categories" aria-label="积木分类">
+          {categories.map((category) => (
+            <button type="button" key={category.name} aria-pressed={selectedCategory?.name === category.name}
+              onClick={() => setSelection({ step: docked.stepKey, name: category.name })}>
+              <span style={{ background: category.colour }} aria-hidden="true" />
+              {category.name}
+            </button>
+          ))}
+        </nav>
+        <div className="kc-v3-touch-zoom" role="group" aria-label="脚本缩放">
+          <button type="button" aria-label="缩小脚本" onClick={() => workspaceRef.current?.zoomCenter(-1)}>−</button>
+          <button type="button" aria-label="重置脚本缩放" onClick={resetScriptZoom}>↺</button>
+          <button type="button" aria-label="放大脚本" onClick={() => workspaceRef.current?.zoomCenter(1)}>+</button>
+        </div>
+        <div className="kc-v3-flyout-size" data-testid="v3-flyout" aria-hidden="true" ref={flyoutColumnRef} />
+      </>}
       {/* isolate: Blockly's flyout (z-index 20) must not paint over the sticky top bar when scrolled. */}
-      <div className="isolate overflow-hidden rounded-[10px] border border-[var(--kc-line)] bg-white">
+      <div className={isDocked ? 'kc-v3-engine' : 'isolate overflow-hidden rounded-[10px] border border-[var(--kc-line)] bg-white'}>
         <div
           ref={mountRef}
-          className="relative h-[420px] overflow-hidden bg-white"
+          className={isDocked
+            ? 'kc-v3-engine-mount'
+            : `relative overflow-hidden bg-white ${layoutMode === 'golden' ? 'kc-golden-blockly-mount' : 'h-[420px]'}`}
         />
       </div>
       {/* UX-203: host for the keyboard-navigation "/" help popup (empty until opened). */}
-      <div id="shortcuts" />
+      <div id="shortcuts" className={isDocked ? 'kc-v3-shortcuts' : undefined} />
 
-      <div className="rounded-[8px] border border-[#e8eef8] bg-[#f3f6fc] p-3">
-        <div className="flex items-center justify-between gap-3">
-          <b className="text-[12px]">本节可用积木</b>
-          <span className="kc-text-muted text-[11px]">不会拖也可以点按钮</span>
-        </div>
+      <BlocklyToolsPanel mode={isDocked ? 'docked' : layoutMode === 'golden' ? 'golden' : 'legacy'}>
         <div className="mt-2 flex flex-wrap gap-2" data-testid="lesson-block-palette">
           {/* UX-203: delete is core workspace UX like the trashcan, so it is
               not gated with the practice-only 撤回 / 清空 tools. */}
@@ -599,7 +936,7 @@ export function BlocklyWorkspace({
             </div>
           </div>
         ) : null}
-      </div>
+      </BlocklyToolsPanel>
     </section>
   )
 }

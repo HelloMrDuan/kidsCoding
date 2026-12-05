@@ -8,6 +8,35 @@ import { toGridBlocks } from './g0-u1-grid-lessons'
 import { g0u3LoopLessons } from './g0-u3-loop-lessons'
 
 const lessons = Object.values(g0u3LoopLessons)
+
+describe('G0-U3-L05 fence route', () => {
+  const lesson = g0u3LoopLessons['G0-U3-L05']
+  const creative = lesson.steps.find(step => step.kind === 'creative')!
+  const loop = (times: number, ...types: string[]): ProgramBlock => ({
+    type: 'repeat_times', times, body: types.map(type => ({ type })),
+  })
+  const program = (side: number): ProgramBlock[] => [
+    { type: 'when_start' },
+    loop(4, ...Array<string>(side).fill('move_forward'), 'turn_right'),
+  ]
+
+  it('uses the selected map and rejects a different edge length, even if the fox still returns home', () => {
+    for (const [i, goal] of creative.creative!.goalChoices.entries()) {
+      const level = stepLevel(creative, { creative: { [creative.id]: { goal } } })
+      expect(runGridProgram(level, program(i + 2)).passed).toBe(true)
+      expect(runGridProgram(level, program(i === 0 ? 3 : 2)).failure).toBe('wrong_route')
+    }
+  })
+
+  it('checks the full trail and final direction, including a reverse route and a motionless run', () => {
+    const practice = lesson.steps.find(step => step.kind === 'practice-a')!
+    const results = practice.solutions.map(solution => runGridProgram(practice.level, toGridBlocks(solution)))
+    expect(results.map(result => [result.final.x, result.final.y, result.final.facing, result.steps])).toEqual([
+      [0, 0, 'right', 8], [0, 0, 'right', 8],
+    ])
+    expect(runGridProgram(practice.level, [{ type: 'when_start' }]).failure).toBe('repeat_required')
+  })
+})
 const usesRepeat = (program: Array<string | ProgramBlock>) => program.some(b => typeof b !== 'string' && b.type === 'repeat_times')
 const typesIn = (program: Array<string | ProgramBlock>) => {
   const out: string[] = []
@@ -222,5 +251,20 @@ describe('G0-U3 loop lessons (Hark A, SYS-107 repeat on the grid engine)', () =>
       expect(runGridProgram(lesson.steps[2].level, after).failure).toBe('pots_missed')
       expect(lesson.project?.stepId).toBe(creative.id)
     })
+  })
+})
+
+describe('creative goal choices stay inside the map (OPS-070)', () => {
+  it('every creative goal choice lands inside the level the child actually runs on', () => {
+    for (const lesson of lessons) {
+      for (const step of lesson.steps) {
+        if (!step.creative?.goalChoices) continue
+        for (const goal of step.creative.goalChoices) {
+          const level = stepLevel(step, { creative: { [step.id]: { goal } } })
+          expect(goal.x, `${lesson.id}/${step.id} goal x=${goal.x} outside ${level.cols} cols`).toBeLessThan(level.cols)
+          expect(goal.y, `${lesson.id}/${step.id} goal y=${goal.y} outside ${level.rows} rows`).toBeLessThan(level.rows)
+        }
+      }
+    }
   })
 })

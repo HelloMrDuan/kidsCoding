@@ -1,8 +1,12 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { WorkspaceLink } from '@/features/create/workspace'
 
 import { getCatalogLesson, getUnitProject } from '@/features/curriculum/full-catalog-access'
 import { getLessonMaturity } from '@/features/curriculum/lesson-maturity'
+import { g0u3LoopLessons } from '@/content/curriculum/g0-u3-loop-lessons'
+import { EVENT_V3_ROUTE_PREFIX } from '@/features/lessons/event-v3/event-v3-lessons'
+import { getPracticeLevel, practiceRoute } from '@/features/practice/practice-registry'
 
 export default async function CatalogLessonPage({ params }: { params: Promise<{ lessonId: string }> }) {
   const { lessonId } = await params
@@ -12,6 +16,12 @@ export default async function CatalogLessonPage({ params }: { params: Promise<{ 
   const capstone = getUnitProject(unit.id)
   const maturity = getLessonMaturity(lesson.id)!
   const trial = maturity.trialAvailable ? maturity.trialRoute : null
+  const gridIntroduction = g0u3LoopLessons[lesson.id]?.trialIntroduction
+  const practice = getPracticeLevel(lesson.id)
+  // OPS-053/OPS-054/OPS-055: G0-U2 event lessons, G0-U3-L04 and G0-U3-L06 open the V3 studio
+  // (/studio/blockly/event/<id>); any unmigrated event lesson keeps /learn/event-lab/<id>.
+  // Both keep the same event card.
+  const eventTrial = !!trial && (trial.startsWith('/learn/event-lab/') || trial.startsWith(EVENT_V3_ROUTE_PREFIX))
   return (
     <main className="min-h-screen bg-[linear-gradient(150deg,#eaf7f0_0%,#f7faff_65%,#fff9ea_100%)] p-5 md:p-10">
       <div className="mx-auto max-w-4xl space-y-6">
@@ -38,7 +48,14 @@ export default async function CatalogLessonPage({ params }: { params: Promise<{ 
           <h3 className="mt-6 text-lg font-black">本单元最终挑战</h3>
           <p className="mt-2 leading-8 text-slate-700">{capstone?.title ?? unit.title}</p>
         </section>
-        {trial && maturity.engine === 'scratch-vm' && lesson.id.startsWith('G2-') ? (
+        {trial && maturity.engine === 'scratch-vm' && trial.endsWith('/golden') ? (
+          <section className="rounded-[2rem] border-2 border-indigo-200 bg-white p-6 shadow-sm">
+            <h2 className="text-xl font-black">用 Scratch 完成《{lesson.title}》</h2>
+            <p className="mt-2 text-sm leading-7 text-slate-600">在原生编辑器里编写脚本，用绿旗观察舞台。完整作品可保存和导出。</p>
+            <WorkspaceLink data-testid="scratch-trial-entry" href={trial} className="mt-4 inline-flex rounded-full bg-indigo-700 px-6 py-3 font-bold text-white">进入 Scratch 课堂 →</WorkspaceLink>
+          </section>
+        ) : null}
+        {trial && maturity.engine === 'scratch-vm' && lesson.id.startsWith('G2-') && !trial.endsWith('/golden') ? (
           <section className="rounded-[2rem] border-2 border-indigo-200 bg-white p-6 shadow-sm">
             <p className="text-xs font-bold text-indigo-700">Scratch VM 真实执行 · 受限积木编辑</p>
             <h2 className="mt-2 text-xl font-black">打开本课的原创 Scratch 项目</h2>
@@ -46,7 +63,7 @@ export default async function CatalogLessonPage({ params }: { params: Promise<{ 
             <Link data-testid="scratch-trial-entry" href={trial} className="mt-4 inline-flex rounded-full bg-indigo-700 px-6 py-3 font-bold text-white">体验 Scratch VM →</Link>
           </section>
         ) : null}
-        {trial && maturity.engine === 'scratch-vm' && !lesson.id.startsWith('G2-') ? (
+        {trial && maturity.engine === 'scratch-vm' && !lesson.id.startsWith('G2-') && !trial.endsWith('/golden') ? (
           <section className="rounded-[2rem] border-2 border-indigo-200 bg-white p-6 shadow-sm">
             <p className="text-xs font-bold text-indigo-700">Scratch VM 真实执行 · 受限积木编辑</p>
             <h2 className="mt-2 text-xl font-black">运行原创流星分身 Scratch 项目</h2>
@@ -54,7 +71,7 @@ export default async function CatalogLessonPage({ params }: { params: Promise<{ 
             <Link data-testid="scratch-trial-entry" href={trial} className="mt-4 inline-flex rounded-full bg-indigo-700 px-6 py-3 font-bold text-white">体验 Scratch VM →</Link>
           </section>
         ) : null}
-        {trial && maturity.engine === 'blockly' && trial.startsWith('/learn/event-lab/') ? (
+        {trial && maturity.engine === 'blockly' && eventTrial ? (
           <section className="rounded-[2rem] border-2 border-amber-200 bg-white p-6 shadow-sm">
             <p className="text-xs font-bold text-amber-700">Blockly 真运行 · 事件舞台 · 浏览器草稿</p>
             <h2 className="mt-2 text-xl font-black">给每个角色拼事件积木</h2>
@@ -62,12 +79,19 @@ export default async function CatalogLessonPage({ params }: { params: Promise<{ 
             <Link href={trial} data-testid="event-trial-entry" className="mt-4 inline-flex rounded-full bg-amber-500 px-6 py-3 font-bold text-white">开始事件舞台 →</Link>
           </section>
         ) : null}
-        {trial && maturity.engine === 'blockly' && !trial.startsWith('/learn/event-lab/') ? (
+        {trial && maturity.engine === 'blockly' && trial.startsWith('/learn/story-lab/') ? (
+          <section className="rounded-[2rem] border-2 border-sky-200 bg-white p-6 shadow-sm">
+            <h2 className="text-xl font-black">给森林剧场编排开场</h2>
+            <p className="mt-2 text-sm leading-7 text-slate-600">用积木控制狐狸和兔子的动作与对白。先预测，再运行，最后为演出加一句问候。程序保存在本机。</p>
+            <Link href={trial} data-testid="story-trial-entry" className="mt-4 inline-flex rounded-full bg-blue-600 px-6 py-3 font-bold text-white">开始编排故事 →</Link>
+          </section>
+        ) : null}
+        {trial && maturity.engine === 'blockly' && !eventTrial && !trial.startsWith('/learn/story-lab/') ? (
           <section className="rounded-[2rem] border-2 border-amber-200 bg-white p-6 shadow-sm">
             <p className="text-xs font-bold text-amber-700">Blockly 真运行 · 森林网格 · 浏览器草稿</p>
-            <h2 className="mt-2 text-xl font-black">用积木带小狐狸走格子</h2>
-            <p className="mt-2 text-sm leading-7 text-slate-600">四关都要真的运行到目标才算过；走错会告诉你撞到了什么、差几格。程序自动保存在本机，正式课程仍未发布。</p>
-            <Link href={trial} data-testid="grid-trial-entry" className="mt-4 inline-flex rounded-full bg-amber-500 px-6 py-3 font-bold text-white">开始森林寻路 →</Link>
+            <h2 className="mt-2 text-xl font-black">{gridIntroduction?.title ?? '用积木带小狐狸走格子'}</h2>
+            <p className="mt-2 text-sm leading-7 text-slate-600">{gridIntroduction?.description ?? '四关都要真的运行到目标才算过；走错会告诉你撞到了什么、差几格。程序自动保存在本机，正式课程仍未发布。'}</p>
+            <Link href={trial} data-testid="grid-trial-entry" className="mt-4 inline-flex rounded-full bg-amber-500 px-6 py-3 font-bold text-white">{gridIntroduction?.action ?? '开始森林寻路'} →</Link>
           </section>
         ) : null}
         {trial && maturity.engine === 'pyodide' && lesson.id !== 'P0-U1-L01' ? (
@@ -84,6 +108,20 @@ export default async function CatalogLessonPage({ params }: { params: Promise<{ 
             <h2 className="mt-2 text-xl font-black">试试亲手运行第一段 Python 程序</h2>
             <p className="mt-2 text-sm leading-7 text-slate-600">提供可修改的代码、实际 Python 标准输出和本地自动反馈。该入口不是正式课程发布，也不会提交成绩。</p>
             <Link data-testid="python-trial-entry" href={trial} className="mt-4 inline-flex rounded-full bg-emerald-700 px-6 py-3 font-bold text-white">进入 Python 实验室 →</Link>
+          </section>
+        ) : null}
+        {practice ? (
+          <section className="rounded-[2rem] border-2 border-sky-200 bg-white p-6 shadow-sm" data-testid="practice-entry">
+            <p className="text-xs font-bold text-sky-700">课后练习 · 独立记录，不影响正式课程进度</p>
+            <h2 className="mt-2 text-xl font-black">学完再来三题：基础、进阶、创作</h2>
+            <p className="mt-2 text-sm leading-7 text-slate-600">换一个场景独立完成、改条件修错误，再自己决定目标和做法。每题都有三层收起提示，只有真实运行通过才算完成；作品会保存到“我的作品”。</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {practice.exercises.map((exercise) => (
+                <Link key={exercise.id} href={practiceRoute(lesson.id, exercise.kind)} data-testid={`practice-entry-${exercise.kind}`} className="rounded-full border border-sky-300 bg-sky-50 px-4 py-2 text-sm font-bold text-sky-900">
+                  {{ basic: '基础练习', advanced: '进阶练习', creative: '创作练习' }[exercise.kind]} →
+                </Link>
+              ))}
+            </div>
           </section>
         ) : null}
         <div className="flex flex-wrap gap-3">

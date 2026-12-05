@@ -13,6 +13,8 @@ on:
       - 'apps/web/tests/e2e/ux-002.spec.ts'
       - 'apps/web/tests/e2e/ux-003.spec.ts'
       - 'apps/web/src/features/lessons/**'
+      - 'apps/web/src/features/practice/**'
+      - 'apps/web/playwright.practice-*.config.ts'
       - 'apps/web/tests/e2e/g2-u3-l04-renderer-spike.spec.ts'
       - 'apps/web/tests/e2e/g2-u3-l04-vm.spec.ts'
       - 'apps/web/tests/e2e/g2-u3-l04-classroom.spec.ts'
@@ -71,13 +73,28 @@ on:
       - 'apps/web/tests/e2e/g2-u3-l03-classroom.spec.ts'
       - 'apps/web/tests/e2e/g2-u3-l03-shell-gap-a.spec.ts'
       - 'apps/web/src/app/learn/g2-u3-l03/**'
+      - 'apps/web/tests/e2e/g2-u4-course.spec.ts'
+      - 'apps/web/tests/e2e/g2-u4-viewport.spec.ts'
+      - 'apps/web/playwright.g2-u4.config.ts'
+      - 'apps/web/tests/e2e/g3*-golden-*.spec.ts'
+      - 'apps/web/playwright.scratch-create.config.ts'
+      - 'apps/web/src/app/learn/g2-u4-l01/**'
+      - 'apps/web/src/app/learn/g2-u4-l02/**'
+      - 'apps/web/src/app/learn/g2-u4-l03/**'
+      - 'apps/web/src/app/learn/g2-u4-l04/**'
+      - 'apps/web/src/app/learn/g2-u4-l05/**'
+      - 'apps/web/src/app/learn/g2-u4-l06/**'
+      - 'apps/scratch-host/**'
+      - 'docs/curriculum/g2-u4-l01/**'
       - 'apps/web/tests/e2e/scratch-g2-helpers.ts'
+      - 'apps/web/tests/e2e/_fixtures/scratch-golden-edit.ts'
       - 'apps/web/src/features/lessons/playable-stage/**'
       - 'apps/web/src/app/learn/lesson/**'
       - 'apps/web/src/app/learn/remedial/**'
       - 'apps/web/src/app/learn/story-lab/**'
       - 'apps/web/tests/e2e/guest-story.spec.ts'
       - 'apps/web/tests/e2e/g1-u1-l01-workspace.spec.ts'
+      - 'apps/web/tests/e2e/g1-golden-story.spec.ts'
       - 'apps/web/tests/e2e/blockly-first-run.spec.ts'
       - 'apps/web/tests/e2e/blockly-forest-sequence.spec.ts'
       - 'apps/web/tests/e2e/blockly-meadow-journey.spec.ts'
@@ -87,6 +104,14 @@ on:
       - 'apps/web/tests/e2e/blockly-duo-dialogue.spec.ts'
       - 'apps/web/tests/e2e/blockly-duo-graduation.spec.ts'
       - 'apps/web/tests/e2e/grid-lab.spec.ts'
+      - 'apps/web/tests/e2e/launch-v3-forest-greeting.spec.ts'
+      - 'apps/web/tests/e2e/launch-v3-legacy-owner.spec.ts'
+      - 'apps/web/tests/e2e/ops-057-project-edit.spec.ts'
+      - 'apps/web/tests/e2e/ops-058-step-coach.spec.ts'
+      - 'apps/web/tests/e2e/ops-059-coach-audio.spec.ts'
+      - 'apps/web/tests/e2e/ops-060-g0-u4.spec.ts'
+      - 'apps/web/tests/e2e/ops-060-g0-u4-real-edit.spec.ts'
+      - 'apps/web/scripts/ops-059-*'
       - 'apps/web/tests/e2e/unit-project.spec.ts'
       - 'apps/web/src/app/project/**'
       - 'apps/web/src/features/projects/**'
@@ -169,7 +194,7 @@ jobs:
       - name: ESLint
         run: npm run lint
       - name: Curriculum contract tests
-        run: npx vitest run src/content/curriculum/full-catalog-v1.test.ts src/features/curriculum/full-catalog-access.test.ts src/app/api/curriculum/catalog/route.test.ts src/features/python-lab/python-lab-grade.test.ts src/features/python-lab/python-multi-grade.test.ts src/features/curriculum/release-readiness.test.ts src/features/progress/local-practice.test.ts src/features/progress/cloud-python-drafts.test.ts src/app/api/practice/drafts/route.test.ts src/features/scratch-vm/scratch-local-draft.test.ts src/features/scratch-vm/scratch-cloud-draft.test.ts src/app/api/practice/scratch/route.test.ts src/features/lessons/playable-stage/use-block-executor.test.ts src/features/lessons/playable-stage/duo-executor.test.ts src/features/lessons/playable-stage/duo-dialogue-executor.test.ts src/features/lessons/playable-stage/duo-graduation-executor.test.ts src/features/lessons/complete-launch-lesson.test.ts src/features/progress/local-progress-storage.test.ts src/features/projects/build-project-completion-copy.test.ts src/features/projects/project-complete-card.test.tsx src/content/curriculum/foundation-units.test.ts src/features/curriculum/teaching-review.test.ts src/content/curriculum/duo-lesson-hints.test.ts src/features/lessons/grid/grid-engine.test.ts src/features/lessons/grid/grid-stage.test.tsx src/features/curriculum/engine-capabilities.test.ts src/content/curriculum/g0-u1-grid-lessons.test.ts src/features/lessons/grid/grid-draft.test.ts src/features/lessons/grid/grid-lab-pointer.test.ts src/features/lessons/voice/read-aloud.test.tsx src/features/curriculum/lesson-maturity.test.ts src/features/curriculum/lesson-schema.test.ts src/features/curriculum/child-trial.test.ts src/features/lessons/build-hint-state.test.ts src/features/lessons/remedial-routing.test.ts src/features/lessons/blockly/run-feedback.test.ts src/features/lessons/blockly/tq008-lesson-judging.test.ts src/features/lessons/blockly/observable-run.test.ts src/features/lessons/playable-stage/playable-stage-feedback.test.tsx src/content/curriculum/tq009-copy-alignment.test.ts src/content/curriculum/tq010-mistake-steps.test.ts src/features/lessons/playable-stage/playable-stage-mistake.test.tsx src/content/curriculum/tq011-practice-steps.test.ts src/features/lessons/playable-stage/playable-stage-practice.test.tsx src/content/curriculum/tq012-unit-projects.test.ts src/features/lessons/playable-stage/unit-project.test.tsx src/features/progress/project-snapshot.test.ts src/features/lessons/playable-stage/stage-walk.test.ts src/features/lessons/use-back-scroll-restore.test.ts src/app/api/guest/route.test.ts src/features/progress/guest-snapshot-payload.test.ts src/features/privacy/child-privacy-migration.test.ts src/features/progress/sync-guest-snapshot.test.ts src/features/lessons/guided-lesson-shell.test.tsx src/features/scratch-g2/scratch-g2-program.test.ts src/features/scratch-g2/scratch-g2-draft.test.ts src/content/curriculum/g2-u1-scratch-lessons.test.ts src/app/api/guardian-consent/route.test.ts src/features/privacy/guardian-consent-migration.test.ts src/features/parent/guardian-consent-button.test.tsx src/features/parent/lesson-knowledge.test.ts src/features/parent/build-parent-growth-report.test.ts src/features/parent/growth-knowledge-section.test.tsx src/app/parent/overview/page.test.tsx src/app/admin/catalog/page.test.tsx src/app/learn/catalog/status-sync-sys104.test.tsx src/features/ai-python/fruit-classifier.test.ts src/features/ai-python/u3-local-engines.test.ts
+        run: npx vitest run src/content/curriculum/full-catalog-v1.test.ts src/features/curriculum/full-catalog-access.test.ts src/app/api/curriculum/catalog/route.test.ts src/features/python-lab/python-lab-grade.test.ts src/features/python-lab/python-multi-grade.test.ts src/features/curriculum/release-readiness.test.ts src/features/progress/local-practice.test.ts src/features/progress/cloud-python-drafts.test.ts src/app/api/practice/drafts/route.test.ts src/features/scratch-vm/scratch-local-draft.test.ts src/features/scratch-vm/scratch-cloud-draft.test.ts src/app/api/practice/scratch/route.test.ts src/features/lessons/playable-stage/use-block-executor.test.ts src/features/lessons/playable-stage/duo-executor.test.ts src/features/lessons/playable-stage/duo-dialogue-executor.test.ts src/features/lessons/playable-stage/duo-graduation-executor.test.ts src/features/lessons/complete-launch-lesson.test.ts src/features/progress/local-progress-storage.test.ts src/features/projects/build-project-completion-copy.test.ts src/features/projects/project-complete-card.test.tsx src/content/curriculum/foundation-units.test.ts src/features/curriculum/teaching-review.test.ts src/content/curriculum/duo-lesson-hints.test.ts src/features/lessons/grid/grid-engine.test.ts src/features/lessons/grid/grid-stage.test.tsx src/features/curriculum/engine-capabilities.test.ts src/content/curriculum/g0-u1-grid-lessons.test.ts src/features/lessons/grid/grid-draft.test.ts src/features/lessons/grid/grid-lab-pointer.test.ts src/features/lessons/voice/read-aloud.test.tsx src/features/curriculum/lesson-maturity.test.ts src/features/curriculum/lesson-schema.test.ts src/features/curriculum/child-trial.test.ts src/features/lessons/build-hint-state.test.ts src/features/lessons/remedial-routing.test.ts src/features/lessons/blockly/run-feedback.test.ts src/features/lessons/blockly/tq008-lesson-judging.test.ts src/features/lessons/blockly/observable-run.test.ts src/features/lessons/playable-stage/playable-stage-feedback.test.tsx src/content/curriculum/tq009-copy-alignment.test.ts src/content/curriculum/tq010-mistake-steps.test.ts src/features/lessons/playable-stage/playable-stage-mistake.test.tsx src/content/curriculum/tq011-practice-steps.test.ts src/features/lessons/playable-stage/playable-stage-practice.test.tsx src/content/curriculum/tq012-unit-projects.test.ts src/features/lessons/playable-stage/unit-project.test.tsx src/features/progress/project-snapshot.test.ts src/features/lessons/playable-stage/stage-walk.test.ts src/features/lessons/use-back-scroll-restore.test.ts src/app/api/guest/route.test.ts src/features/progress/guest-snapshot-payload.test.ts src/features/privacy/child-privacy-migration.test.ts src/features/progress/sync-guest-snapshot.test.ts src/features/lessons/guided-lesson-shell.test.tsx src/features/scratch-g2/scratch-g2-program.test.ts src/features/scratch-g2/scratch-g2-draft.test.ts src/features/lessons/golden-scratch/concert-runtime.test.ts src/features/lessons/golden-scratch/meteor-runtime.test.ts src/content/curriculum/g2-u1-scratch-lessons.test.ts src/app/api/guardian-consent/route.test.ts src/features/privacy/guardian-consent-migration.test.ts src/features/parent/guardian-consent-button.test.tsx src/features/parent/lesson-knowledge.test.ts src/features/parent/build-parent-growth-report.test.ts src/features/parent/growth-knowledge-section.test.tsx src/app/parent/overview/page.test.tsx src/app/admin/catalog/page.test.tsx src/app/learn/catalog/status-sync-sys104.test.tsx src/features/ai-python/fruit-classifier.test.ts src/features/ai-python/u3-local-engines.test.ts
       - name: Production build
         run: npm run build
       - name: Frozen V2 tokens and recorded contrast limitations
@@ -190,6 +215,21 @@ jobs:
       # 只放宽超时到 30 秒，测试本身与断言不变（本地共享 CPU 环境实测 7 次里 2 次因 5000ms 超时失败，放宽后全过）。
       - name: G2-U3-L05 unit tests (program validation, judging on real VM traces, session, lesson adapter, reference alternatives, draft, sandbox/TS parity)
         run: npx vitest run src/features/lessons/g2-u3-l05 --testTimeout=30000
+
+      - name: OPS-057 unit tests (launch-v3 modules, event-v3 audio, playable-stage external v3, workspace draft store)
+        run: npx vitest run src/features/lessons/launch-v3 src/features/lessons/event-v3/event-v3-audio.test.ts src/features/lessons/event-v3/event-v3-run-adapter-drum.test.ts src/features/lessons/playable-stage/playable-stage-external-v3.test.tsx src/features/lessons/workspace/workspace-draft-store.test.tsx
+
+      - name: OPS-058 unit tests (step-coach matrix generator, 137-lesson coach, coach card, layout, engine contracts)
+        run: npx vitest run scripts/ops-058-matrix-gen.test.ts src/features/lessons/workspace/v3-step-coach.test.ts src/features/lessons/workspace/step-coach-card.test.tsx src/features/lessons/workspace/blockly-studio-layout.test.tsx src/features/lessons/workspace/lesson-contract.test.ts src/features/lessons/studio/studio-lesson.test.ts src/features/lessons/event-v3/event-v3-contract.test.ts src/features/lessons/grid-v3/grid-v3-contract.test.ts
+
+      - name: OPS-059 unit tests (coach audio manifest/index/disk audit, no orphans, production-approval guard)
+        run: npx vitest run src/features/lessons/voice/coach-audio.test.ts
+
+      - name: 'OPS-060 unit tests (G0-U4 condition curriculum, 66 tests: solutions, counterexamples, repeat re-evaluation, classic G0-U1 path unchanged)'
+        run: npx vitest run src/features/lessons/grid/g0-u4-condition-lessons.test.ts
+
+      - name: 'OPS-066 practice coverage gate (registry covers the course catalog: lessons, exercises, unit projects)'
+        run: npx vitest run src/features/practice/practice-coverage.test.ts
 
   scratch-rls-postgres:
     runs-on: ubuntu-latest
@@ -661,15 +701,15 @@ jobs:
         run: npx vitest run src/features/lessons/story/g1-u1-l01-contract.test.ts src/features/lessons/story/g1-u1-l01-draft.test.ts src/features/lessons/story/g1-u1-l01-judging.test.ts src/features/lessons/story/g1-u1-l01-blockly-ops.test.ts src/features/lessons/story/g1-u1-l01-run-adapter.test.ts src/features/lessons/story/g1-u1-l01-slot.test.tsx src/content/curriculum/g1-u1-story-lessons.test.ts
       - name: Install real Chrome for browser E2E
         run: npx playwright install chrome --with-deps
-      - name: Run G1-U1-L01 desktop shard with real Chrome (1440x900)
+      - name: Run G1-U1-L01 desktop shard and Golden four-viewport suite with real Chrome
         timeout-minutes: 7
         env:
           PLAYWRIGHT_JUNIT_OUTPUT_NAME: test-results/g1-u1-l01-desktop/junit.xml
-        run: npx playwright test tests/e2e/g1-u1-l01-workspace.spec.ts --project=desktop --grep "E1 |E3 |E5 |E6 |E8 |E9 |E10 " --reporter=list,junit --output=test-results/g1-u1-l01-desktop
+        run: npx playwright test tests/e2e/g1-u1-l01-workspace.spec.ts tests/e2e/g1-golden-story.spec.ts --project=desktop --grep "E1 |E3 |E5 |E6 |E8 |E9 |E10 |G1-U1-L01 Golden" --reporter=list,junit --output=test-results/g1-u1-l01-desktop
       - name: Verify desktop shard counts (no silent skipping or shrinking)
         timeout-minutes: 1
         env:
-          WANT_TOTAL: '7'
+          WANT_TOTAL: '12'
           WANT_SKIPPED: '0'
         run: |
           python3 - <<'PY'
@@ -927,8 +967,14 @@ jobs:
           name: duo-chrome-evidence-s2
           path: apps/web/test-results/
 
-  scratch-real-vm-shard-s3:
-    timeout-minutes: 15 # documented exception (SYS-113): slowest shard, mean ~9.9 min over 10 runs
+  # SYS-124: S3 split (was one 15-min job, SYS-113 exception). Grid-lab grew
+  # 24 -> 48 tests on main (54 on the #579/#580 baseline) and hit the 15-min
+  # cap (main re-run 14m20s; #580 S3 cancelled after 15m17s). Split by unit
+  # with --grep/--grep-invert pairs; --list proves the five shards sum to the
+  # S3 total with no overlap (main 6+6+10+18+8=48; #580 6+6+12+22+8=54).
+  # Each shard keeps timeout-minutes 12 (SYS-108 target, all overhead incl.).
+  scratch-real-vm-shard-s3-g0u1:
+    timeout-minutes: 12
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -945,12 +991,116 @@ jobs:
         run: |
           command -v google-chrome
           google-chrome --version
-      - name: Run Scratch/Blockly desktop shard S3 (grid-lab + garden-click)
-        run: npx playwright test tests/e2e/grid-lab.spec.ts tests/e2e/blockly-garden-click.spec.ts --project=desktop --workers=2
+      - name: Run Scratch/Blockly desktop shard S3-G0U1 (grid-lab G0-U1 formal course)
+        run: npx playwright test tests/e2e/grid-lab.spec.ts --project=desktop --workers=2 --grep "G0-U1" --grep-invert "OPS-052"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: duo-chrome-evidence-s3
+          name: duo-chrome-evidence-s3-g0u1
+          path: apps/web/test-results/
+
+  scratch-real-vm-shard-s3-g0u2:
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify preinstalled real Chrome (avoid 9-minute apt install)
+        run: |
+          command -v google-chrome
+          google-chrome --version
+      - name: Run Scratch/Blockly desktop shard S3-G0U2 (grid-lab G0-U2 formal course)
+        run: npx playwright test tests/e2e/grid-lab.spec.ts --project=desktop --workers=2 --grep "G0-U2" --grep-invert "OPS-053"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: duo-chrome-evidence-s3-g0u2
+          path: apps/web/test-results/
+
+  scratch-real-vm-shard-s3-g0u3:
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify preinstalled real Chrome (avoid 9-minute apt install)
+        run: |
+          command -v google-chrome
+          google-chrome --version
+      - name: Run Scratch/Blockly desktop shard S3-G0U3 (grid-lab G0-U3 formal + L05)
+        run: npx playwright test tests/e2e/grid-lab.spec.ts --project=desktop --workers=2 --grep "G0-U3" --grep-invert "OPS-053|OPS-054"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: duo-chrome-evidence-s3-g0u3
+          path: apps/web/test-results/
+
+  scratch-real-vm-shard-s3-shared:
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify preinstalled real Chrome (avoid 9-minute apt install)
+        run: |
+          command -v google-chrome
+          google-chrome --version
+      - name: Run Scratch/Blockly desktop shard S3-shared (grid-lab OPS-052/053/054 + EDU-105 regression)
+        run: npx playwright test tests/e2e/grid-lab.spec.ts --project=desktop --workers=2 --grep "OPS-052|OPS-053|OPS-054|EDU-105"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: duo-chrome-evidence-s3-shared
+          path: apps/web/test-results/
+
+  scratch-real-vm-shard-s3-garden:
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify preinstalled real Chrome (avoid 9-minute apt install)
+        run: |
+          command -v google-chrome
+          google-chrome --version
+      - name: Run Scratch/Blockly desktop shard S3-garden (blockly-garden-click)
+        run: npx playwright test tests/e2e/blockly-garden-click.spec.ts --project=desktop --workers=2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: duo-chrome-evidence-s3-garden
           path: apps/web/test-results/
 
   scratch-real-vm-shard-s4:
@@ -1030,6 +1180,793 @@ jobs:
         with:
           name: duo-chrome-evidence-s6
           path: apps/web/test-results/
+
+  launch-v3-equivalence:
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify preinstalled real Chrome (avoid 9-minute apt install)
+        run: |
+          command -v google-chrome
+          google-chrome --version
+      - name: Run launch-v3 equivalence specs (forest-greeting G1-G8 + legacy owner safety)
+        run: npx playwright test tests/e2e/launch-v3-forest-greeting.spec.ts tests/e2e/launch-v3-legacy-owner.spec.ts --project=desktop --workers=2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: launch-v3-chrome-evidence
+          path: apps/web/test-results/
+
+  ops-057-project-edit:
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify preinstalled real Chrome (avoid 9-minute apt install)
+        run: |
+          command -v google-chrome
+          google-chrome --version
+      - name: Run OPS-057 project-edit spec (work edit mode, isolation and delete safety)
+        run: npx playwright test tests/e2e/ops-057-project-edit.spec.ts --project=desktop --workers=2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ops-057-project-edit-evidence
+          path: apps/web/test-results/
+
+  practice-e2e:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify preinstalled real Chrome (avoid 9-minute apt install)
+        run: |
+          command -v google-chrome
+          google-chrome --version
+      - name: Run post-practice specs (OPS-063 G0 + OPS-064 G1, real Chrome)
+        env:
+          PRACTICE_E2E_BASE: http://127.0.0.1:3100
+        run: npx playwright test tests/e2e/ops-063-post-practice-g0.spec.ts tests/e2e/ops-063-post-practice-g0-expanded.spec.ts tests/e2e/ops-063-post-practice-g0-u4.spec.ts tests/e2e/ops-064-post-practice-g1.spec.ts tests/e2e/ops-064-g1-story-shared.spec.ts --project=desktop --workers=2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: practice-e2e-evidence
+          path: apps/web/test-results/
+
+  # OPS-065: G2 practice needs the real Scratch GUI host (the U4 spec drives
+  # the standalone GUI) and localhost (the workspace spec requires the dynamic
+  # workspace to hydrate on localhost), so it runs in its own job instead of
+  # the app-server-only practice-e2e job. Server startup mirrors the g3
+  # browser-trial jobs (serve.mjs + production build + next start).
+  practice-e2e-g2:
+    name: practice-e2e-g2
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify preinstalled real Chrome (avoid 9-minute apt install)
+        run: |
+          command -v google-chrome
+          google-chrome --version
+      - name: Prepare the pinned Scratch GUI host (npm pack + SHA-512 verified unpack)
+        working-directory: apps/scratch-host
+        run: |
+          npm pack @scratch/scratch-gui@15.3.0
+          node prepare.mjs scratch-scratch-gui-15.3.0.tgz
+      - name: Production build (GUI host URL for the lesson pages)
+        timeout-minutes: 6
+        env:
+          SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
+        run: npm run build
+      - name: Start the Scratch GUI host and the web app
+        timeout-minutes: 3
+        env:
+          SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
+        run: |
+          SCRATCH_PARENT_ORIGIN=http://localhost:3100 nohup node ../scratch-host/serve.mjs > /tmp/scratch-host.log 2>&1 &
+          nohup npm run start -- --hostname 127.0.0.1 --port 3100 > /tmp/next-start.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8610/host.html >/dev/null 2>&1 && curl -fsS http://127.0.0.1:3100/ >/dev/null 2>&1; then
+              echo "servers ready"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "servers did not become ready"
+          echo "--- scratch-host log ---"; cat /tmp/scratch-host.log || true
+          echo "--- next start log ---"; tail -100 /tmp/next-start.log || true
+          exit 1
+      - name: Run G2 practice specs (OPS-065, real Chrome, localhost base)
+        timeout-minutes: 8
+        env:
+          PRACTICE_E2E_BASE: http://localhost:3100
+        run: npx playwright test -c playwright.practice-g2.config.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: practice-e2e-g2-evidence
+          path: apps/web/test-results/
+
+  # OPS-066: G3 practice needs the real Scratch GUI host (the spec drives the
+  # standalone GUI) and localhost, so it runs in its own job instead of the
+  # app-server-only practice-e2e job. Server startup mirrors the g3
+  # browser-trial jobs (serve.mjs + production build + next start).
+  practice-e2e-g3:
+    name: practice-e2e-g3
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify preinstalled real Chrome (avoid 9-minute apt install)
+        run: |
+          command -v google-chrome
+          google-chrome --version
+      - name: Prepare the pinned Scratch GUI host (npm pack + SHA-512 verified unpack)
+        working-directory: apps/scratch-host
+        run: |
+          npm pack @scratch/scratch-gui@15.3.0
+          node prepare.mjs scratch-scratch-gui-15.3.0.tgz
+      - name: Production build (GUI host URL for the lesson pages)
+        timeout-minutes: 6
+        env:
+          SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
+        run: npm run build
+      - name: Start the Scratch GUI host and the web app
+        timeout-minutes: 3
+        env:
+          SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
+        run: |
+          SCRATCH_PARENT_ORIGIN=http://localhost:3100 nohup node ../scratch-host/serve.mjs > /tmp/scratch-host.log 2>&1 &
+          nohup npm run start -- --hostname 127.0.0.1 --port 3100 > /tmp/next-start.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8610/host.html >/dev/null 2>&1 && curl -fsS http://127.0.0.1:3100/ >/dev/null 2>&1; then
+              echo "servers ready"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "servers did not become ready"
+          echo "--- scratch-host log ---"; cat /tmp/scratch-host.log || true
+          echo "--- next start log ---"; tail -100 /tmp/next-start.log || true
+          exit 1
+      - name: Run G3 practice spec (OPS-066, real Chrome, localhost base)
+        timeout-minutes: 8
+        env:
+          G3_PRACTICE_E2E_BASE: http://localhost:3100
+        run: npx playwright test -c playwright.practice-g3.config.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: practice-e2e-g3-evidence
+          path: apps/web/test-results/
+
+  ops-058-step-coach:
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify preinstalled real Chrome (avoid 9-minute apt install)
+        run: |
+          command -v google-chrome
+          google-chrome --version
+      - name: Run OPS-058 step-coach spec (current-step card, three engines, three viewports, desktop semantics)
+        run: npx playwright test tests/e2e/ops-058-step-coach.spec.ts --project=desktop --workers=2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ops-058-step-coach-evidence
+          path: apps/web/test-results/
+
+  ops-059-coach-audio:
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify preinstalled real Chrome (avoid 9-minute apt install)
+        run: |
+          command -v google-chrome
+          google-chrome --version
+      - name: Install ffmpeg for the audio audit (ffprobe is not preinstalled on the runner)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          command -v ffprobe
+          ffprobe -version | head -1
+      - name: Audit OPS-059 coach audio (742 static MP3 integrity, manifest coverage, no generation)
+        run: node scripts/ops-059-generate-audio.mjs --check
+      - name: Run OPS-059 coach audio spec (static playback, three engines, three viewports, fallback, step switch, lesson-03 notice)
+        run: npx playwright test tests/e2e/ops-059-coach-audio.spec.ts --project=desktop --workers=2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ops-059-coach-audio-evidence
+          path: apps/web/test-results/
+
+  # OPS-060 / RELEASE-105 G0-U4《条件与小游戏》六节专项 E2E：真实 V3 网格
+  # 工作台上跑通每课正确程序、真实失败与恢复、三端与工作台 chrome
+  # （缩放、垃圾桶、自托管媒体）。与 ops-058-step-coach 同一模式。
+  ops-060-g0-u4:
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify preinstalled real Chrome (avoid 9-minute apt install)
+        run: |
+          command -v google-chrome
+          google-chrome --version
+      - name: Run OPS-060 G0-U4 specs (seeded solutions, real failure and rebuild, workspace chrome, three viewports)
+        run: npx playwright test tests/e2e/ops-060-g0-u4.spec.ts tests/e2e/ops-060-g0-u4-real-edit.spec.ts --project=desktop --workers=2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ops-060-g0-u4-evidence
+          path: apps/web/test-results/
+
+  # G2-U4《游戏创作》六节课专项单测：课程配置、真实 VM 台（vm-harness）、
+  # 判定（judge-kit）、.sb3 构建与 IndexedDB 草稿。Node 真实 VM 加载较慢，
+  # 超时放宽到 30 秒（与 G2-U3-L05 同一原因），测试本身与断言不变。
+  g2-u4-unit:
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: G2-U4 unit tests (lesson specs, real VM harness, judging, sb3 build, draft storage)
+        run: npx vitest run src/features/lessons/g2-u4 --testTimeout=30000
+
+  # G2-U4《游戏创作》六节课真实浏览器：真实 Scratch GUI 宿主 + 真实 Chrome +
+  # 真实 VM 判定（功能 E2E 5 项 + 三视口 E2E 18 项，共 23 项，本地实测 4.2 分钟）。
+  # 专用配置 playwright.g2-u4.config.ts 没有 webServer，CI 须现场准备两台服务器：
+  # apps/scratch-host/serve.mjs（GUI，8610）与 next start（3120）。
+  # 宿主发行包不进仓库：npm pack 官方 scratch-gui 15.3.0，prepare.mjs 验 SHA-512 后解包。
+  # SYS-108：Job 目标 ≤12 分钟、硬限 15 分钟；测试步骤上限 8 分钟，超时即失败不静默。
+  g2-u4-browser-trial:
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify runner Google Chrome with Playwright
+        run: timeout --kill-after=5s 60s node scripts/verify-runner-chrome.mjs
+      - name: Prepare the pinned Scratch GUI host (npm pack + SHA-512 verified unpack)
+        working-directory: apps/scratch-host
+        run: |
+          npm pack @scratch/scratch-gui@15.3.0
+          node prepare.mjs scratch-scratch-gui-15.3.0.tgz
+      - name: Production build (GUI host URL for the lesson pages)
+        timeout-minutes: 6
+        env:
+          SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
+        run: npm run build
+      - name: Start the Scratch GUI host and the web app
+        timeout-minutes: 3
+        env:
+          SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
+        run: |
+          SCRATCH_PARENT_ORIGIN=http://127.0.0.1:3120 nohup node ../scratch-host/serve.mjs > /tmp/scratch-host.log 2>&1 &
+          nohup npm run start -- --hostname 127.0.0.1 --port 3120 > /tmp/next-start.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8610/host.html >/dev/null 2>&1 && curl -fsS http://127.0.0.1:3120/learn/g2-u4-l01 >/dev/null 2>&1; then
+              echo "servers ready"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "servers did not become ready"
+          echo "--- scratch-host log ---"; cat /tmp/scratch-host.log || true
+          echo "--- next start log ---"; tail -100 /tmp/next-start.log || true
+          exit 1
+      - name: Run G2-U4 course and three-viewport specs with real Chrome
+        timeout-minutes: 8
+        env:
+          PLAYWRIGHT_JUNIT_OUTPUT_NAME: test-results/g2-u4/junit.xml
+          KC_G2_U4_ORIGIN: http://127.0.0.1:3120
+        run: npx playwright test -c playwright.g2-u4.config.ts --reporter=list,junit --trace=retain-on-failure --output=test-results/g2-u4
+      - name: Verify the executed counts (no silent skipping or shrinking)
+        timeout-minutes: 1
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse('test-results/g2-u4/junit.xml').getroot()
+          suites = [root] if root.tag == 'testsuite' else list(root.iter('testsuite'))
+          tests = sum(int(s.get('tests', 0)) for s in suites)
+          failures = sum(int(s.get('failures', 0)) for s in suites)
+          errors = sum(int(s.get('errors', 0)) for s in suites)
+          skipped = sum(int(s.get('skipped', 0)) for s in suites)
+          passed = tests - failures - errors - skipped
+          print(f'G2-U4 browser: total={tests} passed={passed} skipped={skipped} failed={failures} errors={errors}')
+          assert failures == 0 and errors == 0, 'failures present'
+          assert skipped == 0, f'unexpected skipped count: {skipped}'
+          assert passed == 23, f'unexpected passed count: {passed}'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g2-u4-chrome-evidence
+          path: apps/web/test-results/
+
+  g3-u1-unit:
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: G3-U1 unit tests (real VM judging, 5 lessons)
+        run: npx vitest run src/features/lessons/g3/courses --testTimeout=30000
+
+  # G3-U1真实浏览器：真实 Scratch GUI 宿主 + 真实 Chrome +
+  # 真实 VM 判定（功能 E2E 5 项 + 三视口 E2E 5 项，共 10 项）。
+  # 沿用 playwright.scratch-create.config.ts（显式文件列表，不用 testMatch）；
+  # CI 现场准备两台服务器：apps/scratch-host/serve.mjs（GUI，8610）与 next start（3120）。
+  # 宿主发行包不进仓库：npm pack 官方 scratch-gui 15.3.0，prepare.mjs 验 SHA-512 后解包。
+  # SYS-108：Job 目标 ≤12 分钟、硬限 15 分钟；测试步骤上限 8 分钟，超时即失败不静默。
+  g3-u1-browser-trial:
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify runner Google Chrome with Playwright
+        run: timeout --kill-after=5s 60s node scripts/verify-runner-chrome.mjs
+      - name: Prepare the pinned Scratch GUI host (npm pack + SHA-512 verified unpack)
+        working-directory: apps/scratch-host
+        run: |
+          npm pack @scratch/scratch-gui@15.3.0
+          node prepare.mjs scratch-scratch-gui-15.3.0.tgz
+      - name: Production build (GUI host URL for the lesson pages)
+        timeout-minutes: 6
+        env:
+          SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
+        run: npm run build
+      - name: Start the Scratch GUI host and the web app
+        timeout-minutes: 3
+        env:
+          SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
+        run: |
+          SCRATCH_PARENT_ORIGIN=http://127.0.0.1:3120 nohup node ../scratch-host/serve.mjs > /tmp/scratch-host.log 2>&1 &
+          nohup npm run start -- --hostname 127.0.0.1 --port 3120 > /tmp/next-start.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8610/host.html >/dev/null 2>&1 && curl -fsS http://127.0.0.1:3120/learn/scratch-lab/G3-U1-L01/golden >/dev/null 2>&1; then
+              echo "servers ready"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "servers did not become ready"
+          echo "--- scratch-host log ---"; cat /tmp/scratch-host.log || true
+          echo "--- next start log ---"; tail -100 /tmp/next-start.log || true
+          exit 1
+      - name: Run G3-U1 course and three-viewport specs with real Chrome
+        timeout-minutes: 8
+        env:
+          G3_GOLDEN_E2E: '1'
+          KC_SCRATCH_E2E_ORIGIN: http://127.0.0.1:3120
+          PLAYWRIGHT_JUNIT_OUTPUT_NAME: test-results/g3-u1/junit.xml
+        run: npx playwright test -c playwright.scratch-create.config.ts tests/e2e/g3-golden-star-flags.spec.ts tests/e2e/g3-golden-backpack.spec.ts tests/e2e/g3-golden-states.spec.ts tests/e2e/g3-golden-enemies.spec.ts tests/e2e/g3-golden-defense.spec.ts tests/e2e/g3-golden-viewports.spec.ts --workers=1 --reporter=list,junit --trace=retain-on-failure --output=test-results/g3-u1
+      - name: Verify the executed counts (no silent skipping or shrinking)
+        timeout-minutes: 1
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse('test-results/g3-u1/junit.xml').getroot()
+          suites = [root] if root.tag == 'testsuite' else list(root.iter('testsuite'))
+          tests = sum(int(s.get('tests', 0)) for s in suites)
+          failures = sum(int(s.get('failures', 0)) for s in suites)
+          errors = sum(int(s.get('errors', 0)) for s in suites)
+          skipped = sum(int(s.get('skipped', 0)) for s in suites)
+          passed = tests - failures - errors - skipped
+          print(f'G3-U1 browser: total={tests} passed={passed} skipped={skipped} failed={failures} errors={errors}')
+          assert failures == 0 and errors == 0, 'failures present'
+          assert skipped == 0, f'unexpected skipped count: {skipped}'
+          assert passed == 10, f'unexpected passed count: {passed}'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g3-u1-chrome-evidence
+          path: apps/web/test-results/
+
+  g3-u2-unit:
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: G3-U2 unit tests (real VM judging, 6 lessons)
+        run: npx vitest run src/features/lessons/g3-u2/courses --testTimeout=30000
+
+  # G3-U2真实浏览器：真实 Scratch GUI 宿主 + 真实 Chrome +
+  # 真实 VM 判定（功能 E2E 6 项 + 三视口 E2E 6 项，共 12 项）。
+  # 沿用 playwright.scratch-create.config.ts（显式文件列表，不用 testMatch）；
+  # CI 现场准备两台服务器：apps/scratch-host/serve.mjs（GUI，8610）与 next start（3120）。
+  # 宿主发行包不进仓库：npm pack 官方 scratch-gui 15.3.0，prepare.mjs 验 SHA-512 后解包。
+  # SYS-108：Job 目标 ≤12 分钟、硬限 15 分钟；测试步骤上限 8 分钟，超时即失败不静默。
+
+  g3-u2-browser-trial:
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify runner Google Chrome with Playwright
+        run: timeout --kill-after=5s 60s node scripts/verify-runner-chrome.mjs
+      - name: Prepare the pinned Scratch GUI host (npm pack + SHA-512 verified unpack)
+        working-directory: apps/scratch-host
+        run: |
+          npm pack @scratch/scratch-gui@15.3.0
+          node prepare.mjs scratch-scratch-gui-15.3.0.tgz
+      - name: Production build (GUI host URL for the lesson pages)
+        timeout-minutes: 6
+        env:
+          SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
+        run: npm run build
+      - name: Start the Scratch GUI host and the web app
+        timeout-minutes: 3
+        env:
+          SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
+        run: |
+          SCRATCH_PARENT_ORIGIN=http://127.0.0.1:3120 nohup node ../scratch-host/serve.mjs > /tmp/scratch-host.log 2>&1 &
+          nohup npm run start -- --hostname 127.0.0.1 --port 3120 > /tmp/next-start.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8610/host.html >/dev/null 2>&1 && curl -fsS http://127.0.0.1:3120/learn/scratch-lab/G3-U2-L01/golden >/dev/null 2>&1; then
+              echo "servers ready"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "servers did not become ready"
+          echo "--- scratch-host log ---"; cat /tmp/scratch-host.log || true
+          echo "--- next start log ---"; tail -100 /tmp/next-start.log || true
+          exit 1
+      - name: Run G3-U2 course and three-viewport specs with real Chrome
+        timeout-minutes: 8
+        env:
+          G3_GOLDEN_E2E: '1'
+          KC_SCRATCH_E2E_ORIGIN: http://127.0.0.1:3120
+          PLAYWRIGHT_JUNIT_OUTPUT_NAME: test-results/g3-u2/junit.xml
+        run: npx playwright test -c playwright.scratch-create.config.ts tests/e2e/g3u2-golden-l01.spec.ts tests/e2e/g3u2-golden-l02.spec.ts tests/e2e/g3u2-golden-l03.spec.ts tests/e2e/g3u2-golden-l04.spec.ts tests/e2e/g3u2-golden-l05.spec.ts tests/e2e/g3u2-golden-l06.spec.ts tests/e2e/g3u2-golden-viewports.spec.ts --workers=1 --reporter=list,junit --trace=retain-on-failure --output=test-results/g3-u2
+      - name: Verify the executed counts (no silent skipping or shrinking)
+        timeout-minutes: 1
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse('test-results/g3-u2/junit.xml').getroot()
+          suites = [root] if root.tag == 'testsuite' else list(root.iter('testsuite'))
+          tests = sum(int(s.get('tests', 0)) for s in suites)
+          failures = sum(int(s.get('failures', 0)) for s in suites)
+          errors = sum(int(s.get('errors', 0)) for s in suites)
+          skipped = sum(int(s.get('skipped', 0)) for s in suites)
+          passed = tests - failures - errors - skipped
+          print(f'G3-U2 browser: total={tests} passed={passed} skipped={skipped} failed={failures} errors={errors}')
+          assert failures == 0 and errors == 0, 'failures present'
+          assert skipped == 0, f'unexpected skipped count: {skipped}'
+          assert passed == 12, f'unexpected passed count: {passed}'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g3-u2-chrome-evidence
+          path: apps/web/test-results/
+
+
+  g3-u3-unit:
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: G3-U3 unit tests (real VM judging, 6 lessons)
+        run: npx vitest run src/features/lessons/g3-u3/courses --testTimeout=30000
+
+  # G3-U3真实浏览器：真实 Scratch GUI 宿主 + 真实 Chrome +
+  # 真实 VM 判定（功能 E2E 6 项 + 三视口 E2E 6 项，共 12 项）。
+  # 沿用 playwright.scratch-create.config.ts（显式文件列表，不用 testMatch）；
+  # CI 现场准备两台服务器：apps/scratch-host/serve.mjs（GUI，8610）与 next start（3120）。
+  # 宿主发行包不进仓库：npm pack 官方 scratch-gui 15.3.0，prepare.mjs 验 SHA-512 后解包。
+  # SYS-108：Job 目标 ≤12 分钟、硬限 15 分钟；测试步骤上限 8 分钟，超时即失败不静默。
+
+  g3-u3-browser-trial:
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify runner Google Chrome with Playwright
+        run: timeout --kill-after=5s 60s node scripts/verify-runner-chrome.mjs
+      - name: Prepare the pinned Scratch GUI host (npm pack + SHA-512 verified unpack)
+        working-directory: apps/scratch-host
+        run: |
+          npm pack @scratch/scratch-gui@15.3.0
+          node prepare.mjs scratch-scratch-gui-15.3.0.tgz
+      - name: Production build (GUI host URL for the lesson pages)
+        timeout-minutes: 6
+        env:
+          SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
+        run: npm run build
+      - name: Start the Scratch GUI host and the web app
+        timeout-minutes: 3
+        env:
+          SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
+        run: |
+          SCRATCH_PARENT_ORIGIN=http://127.0.0.1:3120 nohup node ../scratch-host/serve.mjs > /tmp/scratch-host.log 2>&1 &
+          nohup npm run start -- --hostname 127.0.0.1 --port 3120 > /tmp/next-start.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8610/host.html >/dev/null 2>&1 && curl -fsS http://127.0.0.1:3120/learn/scratch-lab/G3-U3-L01/golden >/dev/null 2>&1; then
+              echo "servers ready"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "servers did not become ready"
+          echo "--- scratch-host log ---"; cat /tmp/scratch-host.log || true
+          echo "--- next start log ---"; tail -100 /tmp/next-start.log || true
+          exit 1
+      - name: Run G3-U3 course and three-viewport specs with real Chrome
+        timeout-minutes: 8
+        env:
+          G3_GOLDEN_E2E: '1'
+          KC_SCRATCH_E2E_ORIGIN: http://127.0.0.1:3120
+          PLAYWRIGHT_JUNIT_OUTPUT_NAME: test-results/g3-u3/junit.xml
+        run: npx playwright test -c playwright.scratch-create.config.ts tests/e2e/g3u3-golden-l01.spec.ts tests/e2e/g3u3-golden-l02.spec.ts tests/e2e/g3u3-golden-l03.spec.ts tests/e2e/g3u3-golden-l04.spec.ts tests/e2e/g3u3-golden-l05.spec.ts tests/e2e/g3u3-golden-l06.spec.ts tests/e2e/g3u3-golden-viewports.spec.ts --workers=1 --reporter=list,junit --trace=retain-on-failure --output=test-results/g3-u3
+      - name: Verify the executed counts (no silent skipping or shrinking)
+        timeout-minutes: 1
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse('test-results/g3-u3/junit.xml').getroot()
+          suites = [root] if root.tag == 'testsuite' else list(root.iter('testsuite'))
+          tests = sum(int(s.get('tests', 0)) for s in suites)
+          failures = sum(int(s.get('failures', 0)) for s in suites)
+          errors = sum(int(s.get('errors', 0)) for s in suites)
+          skipped = sum(int(s.get('skipped', 0)) for s in suites)
+          passed = tests - failures - errors - skipped
+          print(f'G3-U3 browser: total={tests} passed={passed} skipped={skipped} failed={failures} errors={errors}')
+          assert failures == 0 and errors == 0, 'failures present'
+          assert skipped == 0, f'unexpected skipped count: {skipped}'
+          assert passed == 12, f'unexpected passed count: {passed}'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g3-u3-chrome-evidence
+          path: apps/web/test-results/
+
+
+  g3-u4-unit:
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: G3-U4 unit tests (real VM judging, 6 lessons)
+        run: npx vitest run src/features/lessons/g3-u4/courses --testTimeout=30000
+
+  # G3-U4真实浏览器：真实 Scratch GUI 宿主 + 真实 Chrome +
+  # 真实 VM 判定（功能 E2E 6 项 + 三视口 E2E 6 项，共 12 项）。
+  # 沿用 playwright.scratch-create.config.ts（显式文件列表，不用 testMatch）；
+  # CI 现场准备两台服务器：apps/scratch-host/serve.mjs（GUI，8610）与 next start（3120）。
+  # 宿主发行包不进仓库：npm pack 官方 scratch-gui 15.3.0，prepare.mjs 验 SHA-512 后解包。
+  # SYS-108：Job 目标 ≤12 分钟、硬限 15 分钟；测试步骤上限 8 分钟，超时即失败不静默。
+
+  g3-u4-browser-trial:
+    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify runner Google Chrome with Playwright
+        run: timeout --kill-after=5s 60s node scripts/verify-runner-chrome.mjs
+      - name: Prepare the pinned Scratch GUI host (npm pack + SHA-512 verified unpack)
+        working-directory: apps/scratch-host
+        run: |
+          npm pack @scratch/scratch-gui@15.3.0
+          node prepare.mjs scratch-scratch-gui-15.3.0.tgz
+      - name: Production build (GUI host URL for the lesson pages)
+        timeout-minutes: 6
+        env:
+          SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
+        run: npm run build
+      - name: Start the Scratch GUI host and the web app
+        timeout-minutes: 3
+        env:
+          SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
+        run: |
+          SCRATCH_PARENT_ORIGIN=http://127.0.0.1:3120 nohup node ../scratch-host/serve.mjs > /tmp/scratch-host.log 2>&1 &
+          nohup npm run start -- --hostname 127.0.0.1 --port 3120 > /tmp/next-start.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8610/host.html >/dev/null 2>&1 && curl -fsS http://127.0.0.1:3120/learn/scratch-lab/G3-U4-L01/golden >/dev/null 2>&1; then
+              echo "servers ready"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "servers did not become ready"
+          echo "--- scratch-host log ---"; cat /tmp/scratch-host.log || true
+          echo "--- next start log ---"; tail -100 /tmp/next-start.log || true
+          exit 1
+      - name: Run G3-U4 course and three-viewport specs with real Chrome
+        timeout-minutes: 8
+        env:
+          G3_GOLDEN_E2E: '1'
+          KC_SCRATCH_E2E_ORIGIN: http://127.0.0.1:3120
+          PLAYWRIGHT_JUNIT_OUTPUT_NAME: test-results/g3-u4/junit.xml
+        run: npx playwright test -c playwright.scratch-create.config.ts tests/e2e/g3u4-golden-l01.spec.ts tests/e2e/g3u4-golden-l02.spec.ts tests/e2e/g3u4-golden-l03.spec.ts tests/e2e/g3u4-golden-l04.spec.ts tests/e2e/g3u4-golden-l05.spec.ts tests/e2e/g3u4-golden-l06.spec.ts tests/e2e/g3u4-golden-viewports.spec.ts --workers=1 --reporter=list,junit --trace=retain-on-failure --output=test-results/g3-u4
+      - name: Verify the executed counts (no silent skipping or shrinking)
+        timeout-minutes: 1
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse('test-results/g3-u4/junit.xml').getroot()
+          suites = [root] if root.tag == 'testsuite' else list(root.iter('testsuite'))
+          tests = sum(int(s.get('tests', 0)) for s in suites)
+          failures = sum(int(s.get('failures', 0)) for s in suites)
+          errors = sum(int(s.get('errors', 0)) for s in suites)
+          skipped = sum(int(s.get('skipped', 0)) for s in suites)
+          passed = tests - failures - errors - skipped
+          print(f'G3-U4 browser: total={tests} passed={passed} skipped={skipped} failed={failures} errors={errors}')
+          assert failures == 0 and errors == 0, 'failures present'
+          assert skipped == 0, f'unexpected skipped count: {skipped}'
+          assert passed == 12, f'unexpected passed count: {passed}'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g3-u4-chrome-evidence
+          path: apps/web/test-results/
+
 
   scratch-vm-local:
     # OPS-024: the G2 lab must load from the self-hosted VM with the old CDN

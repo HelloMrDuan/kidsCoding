@@ -72,6 +72,11 @@ describe('toLessonContract', () => {
     expect('help' in contract).toBe(false)
   })
 
+  it('carries taskPanelMode=slot through to the embedded workspace', () => {
+    expect(toLessonContract(validLesson({ taskPanelMode: 'slot' })).taskPanelMode).toBe('slot')
+    expect(toLessonContract(validLesson()).taskPanelMode).toBeUndefined()
+  })
+
   it('throws for python instead of silently degrading to slot', () => {
     const lesson: StudioLesson = { ...DEMO_SLOT.contract, engine: 'python', backHref: '/learn/map' }
     expect(() => toLessonContract(lesson)).toThrow(/python/)
