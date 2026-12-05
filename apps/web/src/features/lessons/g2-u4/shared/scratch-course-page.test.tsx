@@ -444,7 +444,9 @@ describe('ScratchCoursePage 状态机（OPS-071 HOLD 整改）', () => {
     await waitFor(() =>
       expect(screen.getByTestId('u4-notice')).toHaveTextContent('已导入 import.sb3'),
     )
-    expect(mockLoadProject.mock.calls.flatMap((call) => call[0].data)).toContain(differentBytes)
+    // toContain 对 ArrayBuffer 按引用比较；importFile 经 file.arrayBuffer() 拿到的是新副本，
+    // 与 differentBytes 不是同一对象、字节相同也不会命中。按字节摘要比对，确认导入的作品确实被载入。
+    expect(mockLoadProject.mock.calls.map((call) => bytesHash(call[0].data))).toContain(bytesHash(differentBytes))
     // 锁已释放：再点切关能正常执行。
     fireEvent.click(screen.getByTestId('u4-level-switch-l2'))
     await waitFor(() =>
