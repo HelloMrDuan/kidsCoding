@@ -137,6 +137,46 @@ test.describe('G3 Scratch 课后练习', () => {
     await expect(gui(page).locator('svg.blocklySvg').first()).toBeVisible({ timeout: 45_000 })
   })
 
+  test('OPS-068：访客带 kc_guest_id 时改作品、保存、检查、切标签页均不锁编辑器', async ({ page, context }) => {
+    test.setTimeout(300_000)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    // 真实验收用的长期浏览器 profile 里早有 kc_guest_id；全新 E2E 上下文里没有，
+    // 所以练习 owner 是 guest:<id>、默认校验端点却只返回 guest，焦点一切换就误锁。
+    // 先把 cookie 种上，复现验收条件。
+    await context.addCookies([{
+      name: 'kc_guest_id',
+      value: 'e2e-ops-068-guest',
+      domain: new URL(BASE).hostname,
+      path: '/',
+      httpOnly: true,
+    }])
+    await openPractice(page, `/learn/practice/${RAIN}`)
+
+    const frame = gui(page)
+    await selectSprite(frame, '雨滴')
+    const fall = workspace(frame).locator('.motion_changeyby').last()
+    await expect(fall).toBeVisible()
+    await editNumber(page, fall, '8', '-8')
+
+    // 改完作品后点保存与检查：修前 focus 校验翻锁，按钮变灰、状态区报
+    // “当前账号无法确认，课堂作品已锁定”，且标不了已完成。
+    await page.getByRole('button', { name: '保存', exact: true }).click()
+    await expect(status(page)).toContainText('作品已保存到本机')
+    await check(page).click()
+    await expect(status(page)).toContainText('✓ 任务·雨滴落向地面', { timeout: 30_000 })
+    await expect(page.getByTestId('practice-runner-basic')).toContainText('当前作品已通过检查', { timeout: 30_000 })
+    await expect(page.getByText('当前账号无法确认')).toHaveCount(0)
+
+    // 切到另一标签页再回来，强制触发一次 focus 校验，仍不锁。
+    const other = await context.newPage()
+    await other.goto('about:blank')
+    await page.bringToFront()
+    await page.waitForTimeout(1_500)
+    await expect(page.getByText('当前账号无法确认')).toHaveCount(0)
+    await expect(check(page)).toBeEnabled()
+    await other.close()
+  })
+
   test('进阶：叠加下边界修复与反弹加速，真实判定通过', async ({ page }, testInfo) => {
     test.setTimeout(300_000)
     await page.setViewportSize({ width: 1440, height: 900 })

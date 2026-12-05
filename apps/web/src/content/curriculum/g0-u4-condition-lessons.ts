@@ -39,8 +39,8 @@ const bridgeLevel = (goalX = 4) => ({
   lever: { x: 1, y: 0 },
 })
 
-const pineLevel = (goalX = 6) => ({
-  cols: 7,
+const pineLevel = (goalX = 6, cols = goalX + 1) => ({
+  cols,
   rows: 1,
   start: { x: 0, y: 0, facing: 'right' as const },
   goal: { x: goalX, y: 0 },
@@ -337,14 +337,14 @@ const L02: GridLesson = {
       creative: {
         prompt: '把树洞搬到哪一格？',
         goalChoices: [{ x: 6, y: 0 }, { x: 7, y: 0 }],
-        labels: ['第 6 格', '第 7 格'],
+        labels: ['第 7 格', '第 8 格'],
       },
-      level: pineLevel(6),
+      level: pineLevel(6, 8),
       allowedBlocks: ['when_start', f, 'pick_pinecone', 'if_else'],
       hints: [
         '先看树洞在第几格，再看三颗松果有没有都捡到。',
         '三颗松果的位置不变，变的只是最后还要走几格。',
-        '例如树洞在第 7 格：捡完第三颗松果后，再多走一格。',
+        '例如树洞在第 8 格：捡完第三颗松果后，再多走一格。',
       ],
       solutions: [P(f, 'pick_pinecone', f, f, 'pick_pinecone', f, f, 'pick_pinecone', f)],
       counterExamples: [

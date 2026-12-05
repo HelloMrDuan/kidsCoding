@@ -43,6 +43,14 @@ const KIND_LABEL = { basic: '基础', advanced: '进阶', creative: '创作' } a
 
 const LINE_BLOCKS = new Set(['say_line', 'story_subtitle', 'story_narrate', 'story_announce'])
 
+/** Tuner label per line block, so a child can tell a “播报结果” line from a “说一句话” line. */
+const LINE_BLOCK_LABEL: Record<string, string> = {
+  say_line: '说一句话',
+  story_subtitle: '显示字幕',
+  story_narrate: '说旁白',
+  story_announce: '播报结果',
+}
+
 export function SharedStoryPracticeRunner({
   exercise,
   owner,
@@ -279,7 +287,7 @@ export function SharedStoryPracticeRunner({
             <p className="text-sm font-bold text-slate-700">逐句检查台词 / 字幕（也可以直接点画面里的下拉框）：</p>
             {lineBlocks.map(({ block, index }) => (
               <label key={`${index}-${block.line ?? ''}`} className="flex items-center gap-2 text-sm">
-                <span className="w-16 shrink-0 font-bold text-slate-600">第 {index + 1} 块</span>
+                <span className="w-28 shrink-0 font-bold text-slate-600">第 {index + 1} 块 · {LINE_BLOCK_LABEL[block.type] ?? '台词'}</span>
                 <select
                   value={block.line ?? exercise.sayChoices?.[0]?.id ?? ''}
                   onChange={(event) => setBlockLine(index, event.target.value)}
