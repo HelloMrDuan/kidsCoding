@@ -4699,6 +4699,27 @@
       },
       "notes": "2026-12-04 从 main 39453147 新建分支 ops-068-g3-practice-session-lock；验收依据为 2026-12-04 16 批真实验收（G3 四批全部出现，其余 12 批未复现）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。注意：与 #624（OPS-067）同改台账尾部，若 #624 先合，本 PR 须以新 main 为基重建台账部分。"
     },
+    {
+      "id": "OPS-069",
+      "title": "G1-U1 单元项目结局播报可发现性修复（点名结局句＋逐块类型标注）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "按项目负责人 2026-12-04 最终整改指令第一批 P0 第 3 项，修复 G1-U1 单元项目结局播报“无解”。核实结论：验收字面描述在 HEAD 上不成立，end-happy 选项确实存在（U1 项目 sayChoices 第 3 项），判定正确且解法可达；真实缺陷是可发现性缺失——下拉只显示 4 句文本无标注、finale-caption 字幕文本含“结尾”最误导、三条提示与目标验收均未点名结局句、失败文案直接露出内部枚举值 end-happy。修复：U1 项目 goals/suggestions/验收/hints 点名结局句“他们一起迎来了森林的夜晚。”；共享故事练习运行器逐块下拉加积木类型标注（播报结果/说一句话/显示字幕/说旁白）。只改文案与标注，不动引擎、判定、sayChoices，不放宽标准。全面排查 G1 故事练习 72 题＋4 项目、课堂 16 处 announcement、场景/条件/变量下拉、G0/G2/G3 项目，零其他同类缺失。",
+      "acceptance": [
+        "U1 项目的 goals/suggestions/验收标准/hints 均点名结局句文本",
+        "逐块台词下拉显示积木类型，播报块与台词块可区分",
+        "新增 line coverage 测试：全部 69 道练习＋4 个项目，判定与解法所用台词 id 均在下拉选项内；U1 项目文案点名结局句；全局改线不改变判定结果",
+        "回归测试通过；tsc/eslint 改动文件 0 错误",
+        "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/626",
+        "verification": "2026-12-04：本地 npx vitest run src/features/practice/g1-story-practice.test.ts 13 passed（原 10 条＋新增 3 条）；npx tsc --noEmit 改动文件 0 错误；npx eslint 改动 3 文件 0 错误 0 警告。"
+      },
+      "notes": "2026-12-04 从 main 39453147 新建分支 ops-069-g1-u1-project-end-happy；验收依据为 2026-12-04 16 批真实验收（B-G1-U1）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。修复后须在与 main 一致的部署上真机复核再关闭本项。"
+    },
 {
     "id": "SYS-125",
     "title": "Scratch GUI 宿主 CI/CD 自动化：容器化构建、版本管理、测试及部署流程",
