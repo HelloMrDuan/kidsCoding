@@ -4677,6 +4677,27 @@
         "verification": "2026-12-04：本地 npx vitest run src/features/practice/practice-storage.test.ts 7 passed（3 旧 + 4 新）；npx vitest run src/features/practice 14 文件 89 passed；npx tsc --noEmit 改动文件 0 错误；npx eslint 改动 4 文件 0 错误。"
       },
       "notes": "2026-12-04 从 main 39453147 新建分支 ops-067-portfolio-unit-project-route；验收依据为 2026-12-04 16 批真实验收（B-G2-U1/U2/U3 三批均报同一断链）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。"
+    },
+    {
+      "id": "OPS-068",
+      "title": "G3 练习检查/保存后编辑器误锁修复（访客身份与校验端点一致）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "按项目负责人 2026-12-04 最终整改指令第一批 P0 第 2 项，修复 G3 练习检查/保存后编辑器锁死。根因三重叠加：练习页 owner 来自 draft-identity（访客 guest:<kc_guest_id>），编辑器锁校验 useWorkspaceSession 硬编码调 /create/session（create-owner，访客恒 guest），两者永远不等；校验只在 focus/pageshow 触发，挂载与保存/检查时不校验；锁置位后检查/保存流程无任何路径清除，只能刷新。只 G3 练习是把 draft-identity owner 喂给 ScratchCourseEditor 的消费者，四批全中；G3 课堂用 currentCreateOwner() 与校验端同源，G0/G1/G2 练习不挂此 hook，故不复现。修复：useWorkspaceSession 加可选 sessionUrl 参数（默认 /create/session），返回 { locked, revalidate }；编辑器加可选 sessionEndpoint prop 与锁横幅“重新核对”按钮；G3 练习 runner 传 /api/lesson-draft-owner；其余三处调用仅改返回值解构，仍用默认端点。不改挂载即校验、不改 catch 的 fail-closed 策略、不改 GUI 宿主与桥接、不改判定与存储键。100% 代码可修，不依赖 GUI 宿主重部署。",
+      "acceptance": [
+        "访客带 kc_guest_id cookie 时，G3 练习改作品、保存、检查、切标签页回来均不出现“当前账号无法确认”，检查通过且可标“已完成”",
+        "已登录账号一致不锁、不一致锁；校验接口失败仍按原有 fail-closed 策略锁死；锁后“重新核对”可解锁",
+        "课堂与创作中心仍走默认端点，行为不变",
+        "单测 6 条通过；create+practice 107 passed；golden-scratch 11 passed；tsc/eslint 改动文件 0 错误；E2E 新增 cookie 复现用例由 CI 跑",
+        "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/625",
+        "verification": "2026-12-04：本地 npx vitest run src/features/create/use-workspace-session.test.tsx 6 passed；npx vitest run src/features/create src/features/practice 20 文件 107 passed；npx vitest run src/features/lessons/golden-scratch 3 文件 11 passed；npx tsc --noEmit 改动文件 0 错误；npx eslint 改动 8 文件 0 错误 0 警告。"
+      },
+      "notes": "2026-12-04 从 main 39453147 新建分支 ops-068-g3-practice-session-lock；验收依据为 2026-12-04 16 批真实验收（G3 四批全部出现，其余 12 批未复现）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。注意：与 #624（OPS-067）同改台账尾部，若 #624 先合，本 PR 须以新 main 为基重建台账部分。"
     }
     ]
 }

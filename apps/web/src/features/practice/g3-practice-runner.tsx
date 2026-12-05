@@ -104,6 +104,7 @@ export function G3PracticeRunner({
       owner={owner ?? 'guest'}
       host={host}
       judge={judge}
+      sessionEndpoint="/api/lesson-draft-owner"
       practice={{
         label: KIND_LABEL[exercise.kind],
         backHref: `/learn/scratch-lab/${exercise.sourceLessonId}/golden`,
