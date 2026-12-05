@@ -417,7 +417,8 @@ describe('ScratchCoursePage 状态机（OPS-071 HOLD 整改）', () => {
     // 切关成功保存两次（当前关 + 记 lastLevel），导入全程没写过库。
     expect(mockSaveCourseDraft).toHaveBeenCalledTimes(2)
     expect(mockLoadProject).toHaveBeenCalledTimes(2)
-    expect(mockLoadProject.mock.calls.flatMap((call) => call[0].data)).not.toContain(differentBytes)
+    // toContain 对 ArrayBuffer 按引用比较：字节相同的新副本也不会命中，改按字节摘要比对。
+    expect(mockLoadProject.mock.calls.map((call) => bytesHash(call[0].data))).not.toContain(bytesHash(differentBytes))
     expect(mockDraft?.levels.l1.archive).toBe(savedBytes)
   })
 
@@ -470,7 +471,8 @@ describe('ScratchCoursePage 状态机（OPS-071 HOLD 整改）', () => {
     expect(screen.getByTestId('u4-notice')).not.toHaveTextContent('已导入')
     expect(screen.getByTestId('studio-save-chip')).toHaveTextContent('未能保存')
     expect(mockLoadProject).toHaveBeenCalledTimes(1)
-    expect(mockLoadProject.mock.calls.flatMap((call) => call[0].data)).not.toContain(differentBytes)
+    // toContain 对 ArrayBuffer 按引用比较：字节相同的新副本也不会命中，改按字节摘要比对。
+    expect(mockLoadProject.mock.calls.map((call) => bytesHash(call[0].data))).not.toContain(bytesHash(differentBytes))
     expect(mockDraft?.levels.l1.archive).toBe(savedBytes)
     expect(bytesHash(mockDraft?.levels.l1.archive as ArrayBuffer)).toBe(archiveBefore)
   })
@@ -496,7 +498,8 @@ describe('ScratchCoursePage 状态机（OPS-071 HOLD 整改）', () => {
     await waitFor(() =>
       expect(screen.getByTestId('u4-notice')).toHaveTextContent('导入失败'),
     )
-    expect(mockLoadProject.mock.calls.flatMap((call) => call[0].data)).not.toContain(differentBytes)
+    // toContain 对 ArrayBuffer 按引用比较：字节相同的新副本也不会命中，改按字节摘要比对。
+    expect(mockLoadProject.mock.calls.map((call) => bytesHash(call[0].data))).not.toContain(bytesHash(differentBytes))
     expect(mockDraft?.levels.l1.archive).toBe(savedBytes)
     expect(bytesHash(mockDraft?.levels.l1.archive as ArrayBuffer)).toBe(archiveBefore)
     // 回退保护态还在：随后检查仍被守卫拦截，不会再调写库。
