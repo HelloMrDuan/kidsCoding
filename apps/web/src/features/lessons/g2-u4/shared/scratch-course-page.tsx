@@ -625,6 +625,14 @@ function CoursePage({
         await client.loadProject({ format: 'sb3', data: bytes })
         setNotice(`已导入 ${file.name}。点“检查我的作品”判定这一版。`)
       } catch (error) {
+        if (savedToLibrary) {
+          // OPS-071 增量复审收口：保存成功但载入编辑器失败时进入
+          // fail-closed（与切关载入失败同款：提示 + setProjectReady(false)）。
+          // 检查/切关/重置/再导入的入口都查 projectReady，保存只经
+          // 检查/切关/导入三条路径，全部被拦——编辑器里的旧内容写不回
+          // 库里覆盖刚保存的新存档。刷新后恢复路径会载入已导入的这一版。
+          setProjectReady(false)
+        }
         setNotice(
           savedToLibrary
             ? '导入的文件已保存到本机，但载入编辑器失败。请刷新页面重试，刷新后会载入已导入的这一版。'

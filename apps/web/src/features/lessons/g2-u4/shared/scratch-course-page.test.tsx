@@ -512,4 +512,42 @@ describe('ScratchCoursePage 状态机（OPS-071 HOLD 整改）', () => {
     )
     expect(mockSaveCourseDraft).toHaveBeenCalledTimes(1)
   }, 60_000)
+
+  it('导入保存成功但载入失败：进 fail-closed，检查/切关被拦截，已导入存档字节不变', async () => {
+    mockDraft = draftWith({ l1: savedBytes })
+    mockWaitUntilValid.mockResolvedValue(bridgeResult(savedProject, savedBytes))
+    // 载入导入文件时抛错：按字节内容识别导入调用（importFile 经
+    // file.arrayBuffer() 拿到的是新副本，不能按引用比 differentBytes）；
+    // 初始载入 savedBytes 正常通过。
+    mockLoadProject.mockImplementation(async ({ data }: { data: ArrayBuffer }) => {
+      if (bytesHash(data) === bytesHash(differentBytes)) throw new Error('载入失败')
+      return []
+    })
+    renderPage()
+    await waitReady()
+    await openPanel()
+    const importFile = new File([differentBytes], 'import.sb3', { type: 'application/octet-stream' })
+    fireEvent.change(screen.getByTestId('u4-file-input'), { target: { files: [importFile] } })
+    await waitFor(() =>
+      expect(screen.getByTestId('u4-notice')).toHaveTextContent('载入编辑器失败'),
+    )
+    expect(screen.getByTestId('u4-notice')).toHaveTextContent('刷新页面重试')
+    // 保存已成功（只 1 次写库），载入只尝试了 1 次（importFile 直接调
+    // client.loadProject，不走 loadWithBridge 的 30 次重试）。
+    expect(mockSaveCourseDraft).toHaveBeenCalledTimes(1)
+    expect(mockLoadProject).toHaveBeenCalledTimes(2)
+    expect(screen.getByTestId('studio-save-chip')).toHaveTextContent('已保存到本机')
+    // 已导入的存档在库里，字节与导入文件内容一致、未被旧内容覆盖。
+    expect(mockDraft?.levels.l1.archive).not.toBe(savedBytes)
+    expect(bytesHash(mockDraft?.levels.l1.archive as ArrayBuffer)).toBe(bytesHash(differentBytes))
+    // fail-closed：检查与切关按钮都禁用；即使点检查，入口守卫也拦住，
+    // 不读作品、不再写库，存档字节仍不变。
+    expect(screen.getByTestId('u4-check-button')).toBeDisabled()
+    expect(screen.getByTestId('u4-level-switch-l2')).toBeDisabled()
+    fireEvent.click(screen.getByTestId('u4-check-button'))
+    await new Promise((resolve) => setTimeout(resolve, 300))
+    expect(mockGetProject).not.toHaveBeenCalled()
+    expect(mockSaveCourseDraft).toHaveBeenCalledTimes(1)
+    expect(bytesHash(mockDraft?.levels.l1.archive as ArrayBuffer)).toBe(bytesHash(differentBytes))
+  })
 })
