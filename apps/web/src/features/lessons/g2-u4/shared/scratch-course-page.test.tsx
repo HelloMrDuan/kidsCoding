@@ -381,6 +381,13 @@ describe('ScratchCoursePage 状态机（OPS-071 HOLD 整改）', () => {
     await waitFor(() =>
       expect(screen.getByTestId('u4-conclusion')).toHaveTextContent('三种障碍都触发了'),
     )
+    // 判定通过后 handleCheck 还会再调一次 persistLevel（记通过态）：
+    // 结论先出现、保存后落库，本用例必须等这第 6 次写库完成再结束，
+    // 否则该保存会泄漏到下一个用例，污染它的 mockSaveCourseDraft 计数
+    // 与 mockDraft（2026-12-05 CI 失败 #5：下一用例断言保存未调用时
+    // 收到了这笔 baseRevision 6 的调用）。两次切关各保存 2 次
+    // （当前关 + 记 lastLevel）+ 检查 2 次（检查保存 + 通过后记通过）= 6 次。
+    await waitFor(() => expect(mockSaveCourseDraft).toHaveBeenCalledTimes(6))
     expect(mockDraft?.levels.l1.archive).toBe(savedBytes)
   })
 
