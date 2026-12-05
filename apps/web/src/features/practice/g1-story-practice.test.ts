@@ -183,10 +183,13 @@ describe('story practice line coverage', () => {
   }
 
   /** Line ids a check requires, read off the check's own id/label. */
-  function requiredLineIds(check: { id: string; label: string }): string[] {
+  function requiredLineIds(check: { id: string; label: string }, choices: { id: string; text: string }[]): string[] {
     if (check.id === 'announcement' || check.id === 'announce_before_move' || check.id === 'announce_after_move') {
       const quoted = /"([^"]+)"/.exec(check.label)
-      return quoted ? [quoted[1]] : []
+      if (!quoted) return []
+      // OPS-069：标签可能显示中文台词而非内部 id，先按台词文本反查 id。
+      const byText = choices.find((choice) => choice.text === quoted[1])
+      return [byText?.id ?? quoted[1]]
     }
     const said = /^said_(fox|rabbit)_(.+)$/.exec(check.id)
     if (said) return [said[2]]
@@ -207,7 +210,7 @@ describe('story practice line coverage', () => {
       const checks = [...(exercise.practiceGoal?.checks ?? [])]
       if (exercise.practiceGoal?.extension) checks.push(exercise.practiceGoal.extension)
       for (const check of checks) {
-        for (const lineId of requiredLineIds(check)) {
+        for (const lineId of requiredLineIds(check, choices)) {
           expect(ids.has(lineId), `${exercise.id} check ${check.id} requires line “${lineId}” not in sayChoices`).toBe(true)
         }
       }
@@ -234,20 +237,24 @@ describe('story practice line coverage', () => {
     expect(exercise.hints[2]).toContain(ending)
   })
 
-  it('collapsing every line to one id does not change the U1 project verdict (locks current judge behaviour)', () => {
+  it('choosing each line block by block from the dropdown passes the U1 project', () => {
     const exercise = G1_STORY_PROJECTS['G1-U1'].storyExercise!
     const solution = exercise.solutions![0]
     expect(evaluateG1StoryPractice(exercise, solution, clicksFor(exercise, solution)).passed).toBe(true)
-    const collapsed = JSON.parse(JSON.stringify(solution)) as ProgramBlock[]
-    const collapse = (blocks: ProgramBlock[]): void => {
-      for (const block of blocks) {
-        if (LINE_BLOCK_TYPES.has(block.type)) block.line = 'end-happy'
-        for (const nested of [block.body, block.elseBody, block.bodyB, block.then, block.else]) {
-          if (nested) collapse(nested)
-        }
-      }
-    }
-    collapse(collapsed)
-    expect(evaluateG1StoryPractice(exercise, collapsed, clicksFor(exercise, collapsed)).passed).toBe(true)
+  })
+
+  it('missing the ending announcement fails the U1 project with the Chinese line, not the enum id', () => {
+    const exercise = G1_STORY_PROJECTS['G1-U1'].storyExercise!
+    const solution = exercise.solutions![0]
+    const withoutEnding = JSON.parse(JSON.stringify(solution)) as ProgramBlock[]
+    const announce = withoutEnding.find((block) => block.type === 'story_announce')
+    expect(announce).toBeDefined()
+    // 选了下拉里另一句台词作结局播报：结构完整，但缺正确的结局播报。
+    announce!.line = 'finale-caption'
+    const result = evaluateG1StoryPractice(exercise, withoutEnding, clicksFor(exercise, withoutEnding))
+    expect(result.passed).toBe(false)
+    expect(result.failure).toBe('no_announcement')
+    expect(result.message).toContain('他们一起迎来了森林的夜晚。')
+    expect(result.message).not.toContain('end-happy')
   })
 })

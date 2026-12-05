@@ -2205,7 +2205,12 @@ const U1_PROJECT = storyProject('G1-U1', {
   sourceStepId: 'story-creative',
   successText: '四部分结构、河边结尾、字幕和结局播报都真实出现。',
   practiceGoal: {
-    checks: [fourPartStory('forest', 'riverbank'), finalScene('riverbank'), atLeast('say', 3, '台词'), atLeast('subtitle', 1, '演出字幕'), announcement('end-happy')],
+    checks: [fourPartStory('forest', 'riverbank'), finalScene('riverbank'), atLeast('say', 3, '台词'), atLeast('subtitle', 1, '演出字幕'), {
+      // OPS-069：失败提示只给孩子看中文台词，不露内部枚举 id；判定（id / failure / test）原样不动。
+      ...announcement('end-happy'),
+      label: '播报“他们一起迎来了森林的夜晚。”',
+      detail: '结尾要真的播报“他们一起迎来了森林的夜晚。”。',
+    }],
   },
   solutions: [
     P(start, sub('finale-caption'), say('fox-open'), sw, say('rabbit-meet'), scene('riverbank'), say('end-happy'), ann('end-happy')),
