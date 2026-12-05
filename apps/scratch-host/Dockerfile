@@ -8,7 +8,7 @@
 
 FROM node:20-bookworm AS build
 WORKDIR /app
-COPY prepare.mjs flatten.mjs host.html host.js host.css serve.mjs ./
+COPY prepare.mjs flatten.mjs contract.json host.html host.js host.css serve.mjs ./
 ARG GIT_SHA
 RUN npm pack @scratch/scratch-gui@15.3.0 \
  && node prepare.mjs \
