@@ -53,12 +53,28 @@ describe('G2-U4 草稿库', () => {
     expect(a2?.levels.l1.form.name).toBe('作品3')
   })
 
-  it('旧版本号保存时拒绝覆盖，并保留已保存内容', async () => {
+  it('旧版本号保存时拒绝覆盖，并保留已保存内容（含 archive 字节）', async () => {
     await saveCourseDraft('kid-a', 'G2-U4-L01', courseDraft(1), 0)
     await expect(saveCourseDraft('kid-a', 'G2-U4-L01', courseDraft(9), 0)).rejects.toThrow(/另一个页面/)
     const saved = await loadCourseDraft('kid-a', 'G2-U4-L01')
     expect(saved?.revision).toBe(1)
     expect(saved?.levels.l1.form.name).toBe('作品1')
+    // OPS-071（R3）：revision 冲突时库里字节原样不动——锁防的是并发覆盖，
+    // 页面拿对版本号但内容写错时，拦不住，需恢复校验 + 保存守卫补位。
+    expect(Array.from(new Uint8Array(saved?.levels.l1.archive ?? new ArrayBuffer(0)))).toEqual([
+      80, 75, 3, 4, 1, 0, 0, 0,
+    ])
+  })
+
+  it('存储层不解析 archive：损坏字节照常存取，sb3 有效性由恢复校验层负责', async () => {
+    // OPS-071 分层说明：saveCourseDraft 只做按 key 的存取与 revision 锁，
+    // 不解析 .sb3（persistLastLevel 只改 lastLevel 时也不应重验旧 archive）；
+    // 损坏/非 sb3 由 features/lessons/dance-show/restore-guard.ts 的
+    // hashOfSb3（解析失败返回 null）与恢复时的名集合比对拦截。
+    const corrupt = { ...courseDraft(1), levels: { l1: { ...levelDraft(1), archive: new Uint8Array([1, 2, 3]).buffer } } }
+    await saveCourseDraft('kid-a', 'G2-U4-L01', corrupt, 0)
+    const saved = await loadCourseDraft('kid-a', 'G2-U4-L01')
+    expect(Array.from(new Uint8Array(saved?.levels.l1.archive ?? new ArrayBuffer(0)))).toEqual([1, 2, 3])
   })
 
   it('mergeLevel 只替换当前关卡并保留其他关卡', async () => {
