@@ -9,12 +9,14 @@
 # 环境变量（须在激活时确认，见 apps/scratch-host/README.md）：
 #   GUI_DIST_DIR   live 的 gui-dist 目录（必需）
 #   BACKUP_ROOT    备份根目录（必需，未给备份目录参数时用）
+#   HOST_PORT      宿主端口，默认 8602（快照用）
 #   RESTORE_DRILL_PORT  设为端口号时，另做一次恢复演练：把备份拷到临时目录
 #                       并起一次性静态服务验旧入口可访问，演练完立即停掉。
 set -euo pipefail
 
 GUI_DIST_DIR="${GUI_DIST_DIR:?须设置 GUI_DIST_DIR（live gui-dist 目录）}"
 BACKUP_ROOT="${BACKUP_ROOT:?须设置 BACKUP_ROOT（备份根目录）}"
+HOST_PORT="${HOST_PORT:-8602}"
 BACKUP_DIR="${1:-$BACKUP_ROOT/gui-dist-backup-$(date +%Y%m%d-%H%M%S)}"
 
 [ -d "$GUI_DIST_DIR" ] || { echo "BACKUP-FAILED: GUI_DIST_DIR 不存在：$GUI_DIST_DIR" >&2; exit 1; }
@@ -59,7 +61,7 @@ cp -a "$BACKUP_DIR" "$DRILL_DIR"
 diff /tmp/kc-gui-backup-files.txt /tmp/kc-gui-drill-files.txt >/dev/null \
   || fail "恢复演练：临时目录结构与备份不一致"
 if [ -n "${RESTORE_DRILL_PORT:-}" ]; then
-  (cd "$DRILL_DIR" && python3 -m http.server "$RESTORE_DRILL_PORT" >/tmp/kc-gui-drill.log 2>&1 & echo $! > /tmp/kc-gui-drill.pid)
+  (cd "$DRILL_DIR" && python3 -m http.server "$RESTORE_DRILL_PORT" >/tmp/kc-gui-drill.log 2>&1 9>&- & echo $! > /tmp/kc-gui-drill.pid)
   sleep 2
   code="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$RESTORE_DRILL_PORT/bridge-host.html" || true)"
   kill "$(cat /tmp/kc-gui-drill.pid)" 2>/dev/null || true
@@ -67,5 +69,59 @@ if [ -n "${RESTORE_DRILL_PORT:-}" ]; then
   echo "恢复演练通过：临时服务 /bridge-host.html 200"
 fi
 rm -rf "$DRILL_DIR"
+
+# 6. 运行快照：当前 HOST_PORT 服务的监听进程（首次迁移回滚用）。
+#    写进备份目录 host-service-snapshot.sh，供 rollback.sh 恢复旧静态服务。
+#    本节是 best-effort：任何一步取不到都如实记 unknown，绝不编造；快照
+#    写失败也不让备份失败（只警告）。
+SNAPSHOT_FILE="$BACKUP_DIR/host-service-snapshot.sh"
+{
+  SNAPSHOT_PID="unknown" SNAPSHOT_PROBE="none" SNAPSHOT_KIND="unknown"
+  SNAPSHOT_CMDLINE="unknown" SNAPSHOT_CWD="unknown"
+  SNAPSHOT_ARGV=()
+  SNAP_LINE=""
+  if command -v ss >/dev/null 2>&1; then
+    SNAPSHOT_PROBE="ss"
+    SNAP_LINE="$(ss -ltnp 2>/dev/null | grep ":${HOST_PORT} " | head -1 || true)"
+    SNAPSHOT_PID="$(printf '%s' "$SNAP_LINE" | grep -o 'pid=[0-9]*' | head -1 | cut -d= -f2 || true)"
+    [ -n "$SNAPSHOT_PID" ] || SNAPSHOT_PID="unknown"
+  fi
+  if [ "$SNAPSHOT_PID" = "unknown" ] && [ -z "$SNAP_LINE" ] && command -v fuser >/dev/null 2>&1; then
+    SNAPSHOT_PROBE="fuser"
+    SNAPSHOT_PID="$(fuser "$HOST_PORT/tcp" 2>/dev/null | tr -s ' ' '\n' | grep -E '^[0-9]+$' | head -1 || true)"
+    [ -n "$SNAPSHOT_PID" ] || SNAPSHOT_PID="unknown"
+  fi
+  if [ "$SNAPSHOT_PID" = "unknown" ] && [ -z "$SNAP_LINE" ]; then
+    SNAP_CODE="$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "http://127.0.0.1:${HOST_PORT}/" 2>/dev/null || echo 000)"
+    if [ "$SNAP_CODE" != "000" ]; then SNAPSHOT_PROBE="curl"; fi
+  fi
+  if [ "$SNAPSHOT_PID" != "unknown" ]; then
+    SNAPSHOT_CMDLINE="$(ps -o args= -p "$SNAPSHOT_PID" 2>/dev/null || true)"
+    [ -n "$SNAPSHOT_CMDLINE" ] || SNAPSHOT_CMDLINE="unknown"
+    SNAPSHOT_CWD="$(readlink "/proc/$SNAPSHOT_PID/cwd" 2>/dev/null || echo unknown)"
+    [ -n "$SNAPSHOT_CWD" ] || SNAPSHOT_CWD="unknown"
+    case "$SNAPSHOT_CMDLINE" in
+      *docker-proxy*) SNAPSHOT_KIND="docker" ;;
+      *cors-server*|*http.server*|*http_server*) SNAPSHOT_KIND="static" ;;
+      *) SNAPSHOT_KIND="unknown" ;;
+    esac
+    if [ -r "/proc/$SNAPSHOT_PID/cmdline" ]; then
+      while IFS= read -r -d '' SNAP_ARG; do SNAPSHOT_ARGV+=("$SNAP_ARG"); done < "/proc/$SNAPSHOT_PID/cmdline" || true
+    fi
+  fi
+  {
+    echo "# host-service-snapshot — backup.sh 写入；rollback.sh 用它恢复旧静态服务。"
+    echo "# 字段取不到时记 unknown，绝不编造。"
+    printf 'SNAPSHOT_TIME=%q\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    printf 'SNAPSHOT_PORT=%q\n' "$HOST_PORT"
+    printf 'SNAPSHOT_PROBE=%q\n' "$SNAPSHOT_PROBE"
+    printf 'SNAPSHOT_PID=%q\n' "$SNAPSHOT_PID"
+    printf 'SNAPSHOT_KIND=%q\n' "$SNAPSHOT_KIND"
+    printf 'SNAPSHOT_CMDLINE=%q\n' "$SNAPSHOT_CMDLINE"
+    printf 'SNAPSHOT_CWD=%q\n' "$SNAPSHOT_CWD"
+    declare -p SNAPSHOT_ARGV
+  } > "$SNAPSHOT_FILE" || echo "警告：运行快照写失败（$SNAPSHOT_FILE），回滚时无静态服务快照可用" >&2
+  echo "运行快照已写：$SNAPSHOT_FILE（port=$HOST_PORT probe=$SNAPSHOT_PROBE pid=$SNAPSHOT_PID kind=$SNAPSHOT_KIND）"
+} || echo "警告：运行快照探查异常，回滚时无静态服务快照可用" >&2
 
 echo "BACKUP-OK: $BACKUP_DIR"

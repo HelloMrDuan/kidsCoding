@@ -4,14 +4,35 @@
 以 `bash <脚本>` 执行（经 gh_kc.py 提交的文件在 git 里是 100644，
 不可直接 `./deploy.sh`，一律用 `bash` 调用）。
 
+## 定位与诚实边界（SYS-125 第 7 项审计结论，2026-12-05）
+
+- **这四个脚本只是“已编写”，不是“自动部署已实现”。**今天没有任何一条
+  正式允许的、把宿主镜像自动部署到机器上的接入机制：主应用的机制
+  （`deploy.yml` 构建推 GHCR → 仅 main 的 wake → 机器侧 deploy-agent 按周期
+  拉取应用 → `deploys.log` DEPLOYED 记录为准）只覆盖 `kidscoding-web`
+  镜像；仓库内没有任何文件把 `kidscoding-scratch-host` 接入该机制
+  （`deploy.yml` 全文只在第 144 行提到 scratch-host，且只是 test job 跑
+  `host.settle.test.mjs`；除激活清单外，全仓库无任何 `deploy-agent` 引用；
+  `scratch-host.yml` 无 wake、无定时、无任何机器调用）。
+- 宿主今天唯一正式允许的部署路径，是部署方在 back-instabox 上手动
+  `bash deploy.sh <TARGET_SHA>`。合入 main 不会触发任何机器侧部署；
+  scratch-host.yml 结尾原话：`IMAGE PUBLISHED — NOT DEPLOYED`。
+- 机器侧激活 7 项（Docker、deploy-agent 配置、GHCR 凭证、starter 目录、
+  8602 映射、备份目录、部署记录目录）全部 BLOCKED 待办，见
+  `apps/scratch-host/README.md` 机器侧激活一节；按 2026-12-04 duan 的指令，
+  不再拿清单去烦 duan 确认，被安全检查拦住的步骤不绕路、如实记为拦停。
+- 漂移检查只观测：`check-host-compat.mjs` 只在 drift-check job 手动触发
+  或部署方本地手动跑时执行，无定时、无合并门禁；`status.sh` 只做文本比对，
+  不判定先后。
+
 ## 脚本
 
 | 脚本 | 用途 |
 | --- | --- |
 | `backup.sh [备份目录]` | 部署前备份 live gui-dist，按人工部署材料 §3.1 做清单核对、sha256 对照、可用性校验；不通过即停 |
-| `deploy.sh <TARGET_SHA>` | 拉目标镜像 → 停旧容器（保留为 `scratch-host-prev`）→ 起新容器（只读 bind-mount starter）→ 验 /health、/version.json repoSha、契约冒烟 → 通过删旧容器并写部署记录；任一失败停新容器、重启旧容器、写回滚记录；已是目标 SHA 时 no-op |
-| `rollback.sh [备份目录]` | 按备份恢复 gui-dist，并重启旧版容器（优先 `scratch-host-prev`；没有时只恢复文件并明确报人工重起命令，不编造旧版） |
-| `status.sh` | 打印当前容器镜像 SHA、/version.json、公网 web /api/health 的 sha 与文本比对结论 |
+| `deploy.sh <TARGET_SHA>` | 无运行容器时先直接探 8602 监听本身（`ss`/`fuser`/`curl /`，不依赖 `/health`），被占就干净 abort；拉目标镜像 → digest 比对（已是目标镜像即 no-op；标签相同、digest 不同时必须部署）→ 备份（含 8602 运行快照）→ 停旧容器（保留为 `scratch-host-prev`）→ 起新容器（只读 bind-mount starter）→ 验 /health、/version.json repoSha、契约冒烟 → 通过删旧容器并写部署记录；切换点之后任一失败都走回滚（停新容器、重启旧容器、健康校验、写回滚记录），绝不因 `set -e` 直接退出。退出码：0 成功/no-op、1 部署失败、2 用法/前置检查失败、3 部署失败且回滚未通过校验 |
+| `rollback.sh [备份目录]` | 按备份恢复 gui-dist，再按序试三路恢复（任一路成功都先过健康校验）：① 重启 `scratch-host-prev` 旧容器；② 用部署记录里的上一成功镜像 digest（无 digest 时退回 prevSha tag）重新 `docker run`；③ 按备份里的旧静态服务快照重新拉起 cors-server.py。校验三态：通过 ROLLBACK-OK（exit 0）、部分通过 ROLLBACK-PARTIAL（`/health` 200 但 repoSha 未核对，exit 2）、三路均不可用 ROLLBACK-FAILED（exit 1）；人工回滚也写 `rollback-manual-<时间>-<pid>.json` 记录 |
+| `status.sh` | 打印当前容器镜像 ID + RepoDigest、live `/version.json` 的 repoSha、公网 web `/api/health` 的 sha 与文本比对结论（digest 口径，不再解析镜像标签后缀） |
 
 ## 环境变量（激活时确认，见 apps/scratch-host/README.md）
 
@@ -46,18 +67,33 @@ bash status.sh
 
 ## 回滚
 
-- `deploy.sh` 任一冒烟失败时自动回滚（停新容器、重启旧容器、写回滚记录
-  `rollback-<时间>-<SHA>.json` 到 `DEPLOY_RECORDS_DIR`）。
+- `deploy.sh` 切换点（旧容器停下改名）之后任一失败都走回滚（停新容器、
+  重启旧容器、健康校验、写回滚记录 `rollback-<时间>-<SHA>.json` 到
+  `DEPLOY_RECORDS_DIR`），绝不因 `set -e` 直接退出；回滚未通过校验时
+  exit 3。部署与回滚共用同一互斥锁文件 `scratch-host-deploy.lock`
+  （`flock` 非阻塞；拿不到锁快速失败、不得盲目破锁）。
 - 人工回滚用 `bash rollback.sh [备份目录]`（默认最新备份）；脚本先把 live
-  gui-dist 移到带时间戳的残留目录（不直接删），再拷回备份。
+  gui-dist 移到带时间戳的残留目录（不直接删），再拷回备份；然后按序试三路
+  恢复：① 重启 `scratch-host-prev` 旧容器；② 用部署记录里的上一成功镜像
+  digest（无 digest 时退回 prevSha tag 并明说漂移风险）重新 `docker run`；
+  ③ 按备份里的旧静态服务快照（`host-service-snapshot.sh`）重新拉起
+  cors-server.py，验 `/bridge-host.html` 200。任一路成功都先过健康校验才
+  可宣称 ROLLBACK-OK；`/health` 200 但 repoSha 未核对时报 ROLLBACK-PARTIAL
+  （exit 2），三路均不可用时 ROLLBACK-FAILED（exit 1），不编造旧版。
+  人工回滚也写 `rollback-manual-<时间>-<pid>.json` 记录。
 - 部署记录 JSON 是部署唯一凭证（时间、hostSha、上版、webSha、镜像 digest、
-  健康结果），与 `deploys.log` 的 DEPLOYED 记录互相印证。
+  健康结果；另含 `imageId`、`prevImageDigest`、`prevImageId`），与线上
+  `/version.json` 的 repoSha 互相印证。宿主部署不写
+  `deploys.log`——那是主应用 deploy-agent 的部署凭证，与宿主无关，不要
+  拿它当宿主部署的证据。
 
 ## 监控
 
 - 容器自带 HEALTHCHECK（30 秒一轮调 `/health`）；`docker ps` 看
   `(healthy)`。
-- `bash status.sh` 看 host/web 两端 SHA；先后顺序与契约漂移走
+- `bash status.sh` 看 host/web 两端 SHA：只做文本比对（IN SYNC /
+  DIVERGED），不判定先后；先后顺序与契约漂移走
   `node scripts/check-host-compat.mjs` 或 scratch-host workflow 的
-  `drift-check`（workflow_dispatch 触发，观测用途、非合并门禁）。
+  `drift-check`（workflow_dispatch 触发，观测用途、非合并门禁、无定时——
+  它只在有人手动触发时跑，从不在 PR/push CI 里跑）。
 - 机器不可达时，`check-host-compat.mjs` 明确报 unreachable（不伪装成通过）。

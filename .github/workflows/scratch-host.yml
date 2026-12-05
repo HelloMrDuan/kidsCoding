@@ -1,8 +1,9 @@
 # Scratch GUI host CI/CD (SYS-125).
 #
 # Contract:
-# - push / pull_request touching apps/scratch-host/** (or this file) ->
-#   node:test (settle + prod serve + flatten), then build the host image.
+# - push / pull_request touching apps/scratch-host/**, scripts/check-host-compat.*
+#   (or this file) -> node:test (settle + prod serve + flatten + compat
+#   script), then build the host image.
 # - pull_request -> build only (load locally, run the smoke assertions
 #   below); never push an image from a PR.
 # - push -> build & push ghcr.io/hellomrduan/kidscoding-scratch-host:<sha>
@@ -28,11 +29,15 @@ name: scratch-host
       - 'apps/scratch-host/**'
       - '.github/workflows/scratch-host.yml'
       - 'apps/scratch-host/Dockerfile'
+      - 'scripts/check-host-compat.mjs'
+      - 'scripts/check-host-compat.test.mjs'
   pull_request:
     paths:
       - 'apps/scratch-host/**'
       - '.github/workflows/scratch-host.yml'
       - 'apps/scratch-host/Dockerfile'
+      - 'scripts/check-host-compat.mjs'
+      - 'scripts/check-host-compat.test.mjs'
   workflow_dispatch:
 
 permissions:
@@ -64,6 +69,13 @@ jobs:
 
       - name: Run host tests (node:test)
         run: node --test host.settle.test.mjs serve-prod.test.mjs flatten.test.mjs
+
+      # SYS-125 第 2、5 项回归测试：凭据头拆分、compare 方向判定。
+      # 测试文件在仓库根 scripts/ 下，test job 的 working-directory 是
+      # apps/scratch-host，所以用绝对路径跑（见 paths：只改这两个文件时
+      # workflow 也必须触发，否则回归测试跑不到）。
+      - name: Run compat-script tests (node:test)
+        run: node --test "$GITHUB_WORKSPACE/scripts/check-host-compat.test.mjs"
 
   build:
     name: build
@@ -146,7 +158,9 @@ jobs:
           for f in "$STATIC_FILE" "$CHUNK_FILE"; do
             [ "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8611/$f")" = "200" ] \
               || { echo "::error::/$f 未 200"; exit 1; }
-            curl -s -D - -o /dev/null "http://127.0.0.1:8611/$f" | grep -qi '^access-control-allow-origin: \*$' \
+            # curl -D 输出保留 HTTP 的 CRLF 行尾，行尾 \r 会让 grep 的 $ 匹配不上，
+            # 须先 tr -d '\r' 再 grep（SYS-125：run 47301942481 build job 误报“缺 CORS *”）。
+            curl -s -D - -o /dev/null "http://127.0.0.1:8611/$f" | tr -d '\r' | grep -qi '^access-control-allow-origin: \*$' \
               || { echo "::error::/$f 缺 CORS *"; exit 1; }
           done
           echo "PR smoke passed for $IMAGE"
@@ -219,7 +233,9 @@ jobs:
           for f in "$STATIC_FILE" "$CHUNK_FILE"; do
             [ "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8611/$f")" = "200" ] \
               || { echo "::error::/$f 未 200"; exit 1; }
-            curl -s -D - -o /dev/null "http://127.0.0.1:8611/$f" | grep -qi '^access-control-allow-origin: \*$' \
+            # curl -D 输出保留 HTTP 的 CRLF 行尾，行尾 \r 会让 grep 的 $ 匹配不上，
+            # 须先 tr -d '\r' 再 grep（SYS-125：run 47301942481 build job 误报“缺 CORS *”）。
+            curl -s -D - -o /dev/null "http://127.0.0.1:8611/$f" | tr -d '\r' | grep -qi '^access-control-allow-origin: \*$' \
               || { echo "::error::/$f 缺 CORS *"; exit 1; }
           done
           echo "compat passed for $IMAGE"

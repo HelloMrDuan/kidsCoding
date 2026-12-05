@@ -14,10 +14,12 @@ import { fileURLToPath } from 'node:url'
 //   2. site/host.html 里 './dist/scratch-gui-standalone.js' 改为
 //      './scratch-gui-standalone.js'（须恰好改一处，否则报错停下）；
 //      改完的 host.html 另拷一份为 site/bridge-host.html（生产入口名）。
-//   3. 写 site/version.json：{repoSha, scratchGui:'15.3.0', contractVersion:1,
+//   3. 写 site/version.json：{repoSha, scratchGui:'15.3.0', contractVersion,
 //      builtAt, image:'ghcr.io/hellomrduan/kidscoding-scratch-host:<sha>'}。
 //      repoSha 取环境变量 GITHUB_SHA（CI/Docker 构建时由 build-args 传入），
 //      未设时回退到 git rev-parse HEAD（本地构建）；两者都拿不到就报错。
+//      contractVersion 取自唯一契约版本来源：与本脚本同目录的
+//      contract.json 的 version 字段（不硬编码，改 contract.json 即透传）。
 //      starterPresent 不写进文件：serve.mjs 在 /version.json 请求时实时算。
 //
 // 用法：node flatten.mjs [site-dir]   （默认 ./site/）
@@ -27,6 +29,20 @@ const site = resolve(process.argv[2] ?? fileURLToPath(new URL('./site/', import.
 const dist = resolve(site, 'dist')
 if (!existsSync(dist)) throw new Error(`flatten: ${dist} 不存在，先跑 node prepare.mjs 生成 site/`)
 const SCRATCH_GUI_VERSION = '15.3.0'
+
+// 契约版本唯一来源：与本脚本同目录的 contract.json 的 version 字段。
+// 构建开始前就读（失败即停，不动 site/）；version.json 写出的
+// contractVersion 必须等于该值。
+const contractPath = fileURLToPath(new URL('./contract.json', import.meta.url))
+let contractVersion
+try {
+  contractVersion = JSON.parse(readFileSync(contractPath, 'utf-8')).version
+} catch (error) {
+  throw new Error(`flatten: 读 contract.json 失败（${contractPath}）：${error.message}`)
+}
+if (!Number.isInteger(contractVersion)) {
+  throw new Error(`flatten: contract.json 的 version 不是整数：${JSON.stringify(contractVersion)}`)
+}
 
 // 1. dist/* 全部移到 site 根。
 for (const name of readdirSync(dist)) {
@@ -60,7 +76,7 @@ if (!/^[0-9a-f]{40}$/.test(repoSha)) throw new Error(`flatten: repo SHA 格式�
 const version = {
   repoSha,
   scratchGui: SCRATCH_GUI_VERSION,
-  contractVersion: 1,
+  contractVersion,
   builtAt: new Date().toISOString(),
   image: `ghcr.io/hellomrduan/kidscoding-scratch-host:${repoSha}`,
 }
