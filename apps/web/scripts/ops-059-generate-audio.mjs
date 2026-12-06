@@ -6,6 +6,7 @@
  *   node scripts/ops-059-generate-audio.mjs --dry-run
  *   node scripts/ops-059-generate-audio.mjs
  *   node scripts/ops-059-generate-audio.mjs --only=error --limit=10
+ *   node scripts/ops-059-generate-audio.mjs --keys=audio-keys.txt --force
  *   node scripts/ops-059-generate-audio.mjs --force --concurrency=6
  *   node scripts/ops-059-generate-audio.mjs --check
  *
@@ -19,7 +20,7 @@
  */
 import { spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { access, mkdir, readdir, rename, unlink, writeFile } from 'node:fs/promises'
+import { access, mkdir, readFile, readdir, rename, unlink, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -67,6 +68,7 @@ function parseArgs(argv) {
     retries: 2,
     limit: 0,
     only: '',
+    keys: '',
     provider: 'edge',
   }
   for (const arg of argv) {
@@ -78,6 +80,7 @@ function parseArgs(argv) {
     else if (arg.startsWith('--retries=')) options.retries = Math.max(0, Number(arg.split('=')[1]) || 0)
     else if (arg.startsWith('--limit=')) options.limit = Math.max(0, Number(arg.split('=')[1]) || 0)
     else if (arg.startsWith('--only=')) options.only = arg.slice('--only='.length)
+    else if (arg.startsWith('--keys=')) options.keys = arg.slice('--keys='.length)
     else if (arg.startsWith('--provider=')) options.provider = arg.slice('--provider='.length)
     else throw new Error(`Unknown argument: ${arg}`)
   }
@@ -228,7 +231,18 @@ async function main() {
       durationSeconds: 0,
     }
   })
+  let keyFilter = null
+  if (options.keys) {
+    const rawKeys = await readFile(path.resolve(options.keys), 'utf8')
+    const keys = rawKeys.split(/\r?\n/).map((line) => line.trim()).filter((line) => line && !line.startsWith('#'))
+    const knownKeys = new Set(allRecords.map((record) => record.audioKey))
+    const unknownKeys = keys.filter((key) => !knownKeys.has(key))
+    if (unknownKeys.length) throw new Error(`Unknown audio keys in ${options.keys}: ${unknownKeys.join(', ')}`)
+    keyFilter = new Set(keys)
+    console.log(`[OPS-059] exact key list: ${keyFilter.size} audio keys from ${options.keys}`)
+  }
   const records = allRecords.filter((record) => {
+    if (keyFilter) return keyFilter.has(record.audioKey)
     if (!options.only) return true
     return record.category === options.only || record.lessonId === options.only || record.lessonId.startsWith(`${options.only}-`)
   })
@@ -347,11 +361,14 @@ async function main() {
     options: {
       force: options.force,
       only: options.only || null,
+      keysFile: options.keys || null,
+      keys: keyFilter ? [...keyFilter].sort() : null,
       limit: options.limit || null,
       concurrency: options.concurrency,
       retries: options.retries,
     },
     requestedOccurrences: allRecords.length,
+    selectedOccurrences: records.length,
     uniqueClips: new Set(allRecords.map((record) => record.hash)).size,
     generated,
     skipped,

@@ -224,6 +224,7 @@ jobs:
             NEXT_PUBLIC_SCRATCH_GUI_URL=${{ vars.NEXT_PUBLIC_SCRATCH_GUI_URL }}
             NEXT_PUBLIC_DANCE_SHOW_STARTER_URL=${{ vars.NEXT_PUBLIC_DANCE_SHOW_STARTER_URL }}
             SCRATCH_CREATE_GUI_URL=${{ vars.NEXT_PUBLIC_SCRATCH_GUI_URL }}
+            GIT_SHA=${{ github.sha }}
 
       # Honest status: this is where the workflow's responsibility
       # ends. Deployment (for the designated active branch only) is

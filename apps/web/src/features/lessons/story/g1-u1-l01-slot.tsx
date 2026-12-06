@@ -37,6 +37,7 @@ import {
 } from '@/content/curriculum/g1-u1-story-lessons'
 import { getKidsBlockLabel } from '@/features/lessons/blockly/block-labels'
 import type { ProgramBlock } from '@/features/lessons/blockly/program-tree'
+import { ReadAloudButton } from '@/features/lessons/voice/read-aloud'
 import type { EditorSlotProps, JudgmentResult } from '@/features/lessons/workspace/workspace-slots'
 import { BlocklyStudioMission, BlocklyStudioSteps } from '@/features/lessons/workspace/blockly-studio-layout'
 
@@ -625,6 +626,16 @@ export function StoryEditorSlot({ initial, onChange, editable, shell, onJudgment
               第 {draft.stepIndex + 1} 关：{step.title}
             </h3>
             <p data-testid="g1-u1-l01-instruction">{step.instruction}</p>
+            {/* OPS-080: this lesson had no read-aloud wiring at all. The task
+                reads through the shared voice chain; there is no static clip
+                for L01/L02 in the manifest (option A: no new audio), so it
+                uses the browser-voice fallback and reports its failures. */}
+            <ReadAloudButton
+              text={step.instruction}
+              testId="g1-u1-l01-read-task"
+              audioKey={`${lesson.id}/${step.id}/task`}
+              label="听任务"
+            />
           </div>
         ) : (
           <h3 data-testid="g1-u1-l01-step-title">
@@ -674,6 +685,13 @@ export function StoryEditorSlot({ initial, onChange, editable, shell, onJudgment
         <>
           <div data-testid="g1-u1-l01-step-guide">
             <p data-testid="g1-u1-l01-instruction">{step.instruction}</p>
+            {/* OPS-080: same read-aloud wiring as the v3 branch above. */}
+            <ReadAloudButton
+              text={step.instruction}
+              testId="g1-u1-l01-read-task"
+              audioKey={`${lesson.id}/${step.id}/task`}
+              label="听任务"
+            />
             {predictAndCreative}
             <BlocklyStudioSteps>{stepNav}</BlocklyStudioSteps>
           </div>

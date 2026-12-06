@@ -3,7 +3,7 @@
   "generatorVersion": "ops-059-v1",
   "usage": "internal-acceptance-only",
   "productionApproved": false,
-  "generatedAt": "2026-12-02T08:43:26.028Z",
+  "generatedAt": "2026-12-05T12:58:29.784Z",
   "provider": {
     "id": "edge",
     "engine": "Microsoft Edge Read Aloud (edge-tts 7.3.1)"
@@ -49,13 +49,13 @@
     "uniqueClips": 1408,
     "availableClips": 1408,
     "missingClips": 0,
-    "totalBytes": 63551952,
-    "totalDurationSeconds": 10592.17
+    "totalBytes": 51367392,
+    "totalDurationSeconds": 8561.27
   },
   "lessons": [
     {
       "lessonId": "G0-U1-L01",
-      "title": "按下开始，小狐狸出发",
+      "title": "小狐狸认识按钮",
       "steps": 5,
       "counts": {
         "opening": 1,
@@ -83,7 +83,7 @@
     },
     {
       "lessonId": "G0-U1-L03",
-      "title": "数一数，刚好走三步",
+      "title": "向右走三步",
       "steps": 5,
       "counts": {
         "opening": 1,
@@ -97,7 +97,7 @@
     },
     {
       "lessonId": "G0-U1-L04",
-      "title": "转个弯，绕开大石头",
+      "title": "转弯避开石头",
       "steps": 5,
       "counts": {
         "opening": 1,
@@ -111,7 +111,7 @@
     },
     {
       "lessonId": "G0-U1-L05",
-      "title": "先拿钥匙再开门",
+      "title": "先开门再前进",
       "steps": 5,
       "counts": {
         "opening": 1,
@@ -125,7 +125,7 @@
     },
     {
       "lessonId": "G0-U1-L06",
-      "title": "做一张森林寻路卡",
+      "title": "制作森林寻路卡",
       "steps": 5,
       "counts": {
         "opening": 1,
@@ -848,23 +848,23 @@
     {
       "audioKey": "G0-U1-L01/completion",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "category": "completion",
       "speaker": "xiaoyi",
-      "text": "按下开始，小狐狸出发：5 关全部真的跑通了！",
+      "text": "小狐狸认识按钮：5 关全部真的跑通了！",
       "voice": "zh-CN-XiaoyiNeural",
       "rate": "+6%",
       "pitch": "+5Hz",
-      "hash": "5560fd7deea7e92f4741c8eb6a99115f81acf95bd97b47cc7b00970fe117be08",
-      "file": "/audio/coach/v1/5560fd7deea7e92f4741c8eb.mp3",
+      "hash": "db3870598c859473b436a5a99c508728392dc8fd7491ee919788cf2d77f761c4",
+      "file": "/audio/coach/v1/db3870598c859473b436a5a9.mp3",
       "available": true,
-      "bytes": 29232,
-      "durationSeconds": 4.87
+      "bytes": 25200,
+      "durationSeconds": 4.2
     },
     {
       "audioKey": "G0-U1-L01/diagnosis/disconnected",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "有一块箭头掉队了，没接在“开始时”下面，它不会运行。把它拖回去接好，或者清空后重新拼。",
@@ -880,7 +880,7 @@
     {
       "audioKey": "G0-U1-L01/diagnosis/fell_in_water",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "扑通！多走了一格掉进小河。蘑菇屋就在河前面，去掉一块箭头。",
@@ -896,7 +896,7 @@
     {
       "audioKey": "G0-U1-L01/diagnosis/no_start",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "小狐狸没有出发：程序缺了“开始时”，就像没吹出发哨。把箭头接在“开始时”下面再运行。",
@@ -912,7 +912,7 @@
     {
       "audioKey": "G0-U1-L01/diagnosis/not_at_goal",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "小狐狸停下了，可还没到蘑菇屋。数一数还差几格，再补上同样多的箭头。",
@@ -928,7 +928,7 @@
     {
       "audioKey": "G0-U1-L01/diagnosis/out_of_bounds",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "走过头了，再走就出了森林地图。数一数蘑菇屋在第几格。",
@@ -944,7 +944,7 @@
     {
       "audioKey": "G0-U1-L01/fix-loose-block/hint-1",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "fix-loose-block",
       "stepIndex": 3,
       "category": "hint",
@@ -962,7 +962,7 @@
     {
       "audioKey": "G0-U1-L01/fix-loose-block/hint-2",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "fix-loose-block",
       "stepIndex": 3,
       "category": "hint",
@@ -980,7 +980,7 @@
     {
       "audioKey": "G0-U1-L01/fix-loose-block/hint-3",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "fix-loose-block",
       "stepIndex": 3,
       "category": "hint",
@@ -998,7 +998,7 @@
     {
       "audioKey": "G0-U1-L01/fix-loose-block/question",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "fix-loose-block",
       "stepIndex": 3,
       "category": "question",
@@ -1016,7 +1016,7 @@
     {
       "audioKey": "G0-U1-L01/fix-loose-block/task",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "fix-loose-block",
       "stepIndex": 3,
       "category": "task",
@@ -1034,7 +1034,7 @@
     {
       "audioKey": "G0-U1-L01/leave-treehouse/error-lab",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "leave-treehouse",
       "stepIndex": 0,
       "category": "error",
@@ -1052,7 +1052,7 @@
     {
       "audioKey": "G0-U1-L01/leave-treehouse/hint-1",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "leave-treehouse",
       "stepIndex": 0,
       "category": "hint",
@@ -1070,7 +1070,7 @@
     {
       "audioKey": "G0-U1-L01/leave-treehouse/hint-2",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "leave-treehouse",
       "stepIndex": 0,
       "category": "hint",
@@ -1088,7 +1088,7 @@
     {
       "audioKey": "G0-U1-L01/leave-treehouse/hint-3",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "leave-treehouse",
       "stepIndex": 0,
       "category": "hint",
@@ -1106,7 +1106,7 @@
     {
       "audioKey": "G0-U1-L01/leave-treehouse/question",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "leave-treehouse",
       "stepIndex": 0,
       "category": "question",
@@ -1124,7 +1124,7 @@
     {
       "audioKey": "G0-U1-L01/leave-treehouse/task",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "leave-treehouse",
       "stepIndex": 0,
       "category": "task",
@@ -1142,7 +1142,7 @@
     {
       "audioKey": "G0-U1-L01/mushroom-house/hint-1",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "mushroom-house",
       "stepIndex": 1,
       "category": "hint",
@@ -1160,7 +1160,7 @@
     {
       "audioKey": "G0-U1-L01/mushroom-house/hint-2",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "mushroom-house",
       "stepIndex": 1,
       "category": "hint",
@@ -1178,7 +1178,7 @@
     {
       "audioKey": "G0-U1-L01/mushroom-house/hint-3",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "mushroom-house",
       "stepIndex": 1,
       "category": "hint",
@@ -1196,7 +1196,7 @@
     {
       "audioKey": "G0-U1-L01/mushroom-house/question",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "mushroom-house",
       "stepIndex": 1,
       "category": "question",
@@ -1214,7 +1214,7 @@
     {
       "audioKey": "G0-U1-L01/mushroom-house/task",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "mushroom-house",
       "stepIndex": 1,
       "category": "task",
@@ -1232,7 +1232,7 @@
     {
       "audioKey": "G0-U1-L01/my-start-card/creative-prompt",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "my-start-card",
       "stepIndex": 4,
       "category": "creative",
@@ -1250,7 +1250,7 @@
     {
       "audioKey": "G0-U1-L01/my-start-card/creative-question",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "my-start-card",
       "stepIndex": 4,
       "category": "creative",
@@ -1268,7 +1268,7 @@
     {
       "audioKey": "G0-U1-L01/my-start-card/hint-1",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "my-start-card",
       "stepIndex": 4,
       "category": "hint",
@@ -1286,7 +1286,7 @@
     {
       "audioKey": "G0-U1-L01/my-start-card/hint-2",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "my-start-card",
       "stepIndex": 4,
       "category": "hint",
@@ -1304,7 +1304,7 @@
     {
       "audioKey": "G0-U1-L01/my-start-card/hint-3",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "my-start-card",
       "stepIndex": 4,
       "category": "hint",
@@ -1322,7 +1322,7 @@
     {
       "audioKey": "G0-U1-L01/my-start-card/task",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "my-start-card",
       "stepIndex": 4,
       "category": "task",
@@ -1340,23 +1340,23 @@
     {
       "audioKey": "G0-U1-L01/opening",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "category": "opening",
       "speaker": "xiaoxiao",
-      "text": "欢迎来到《按下开始，小狐狸出发》。小狐狸住在树屋里，门口挂着两块指令牌：一块是黄色的“开始时”，一块画着向右的箭头。只有先有“开始时”，箭头才会动起来。",
+      "text": "欢迎来到《小狐狸认识按钮》。小狐狸住在树屋里，门口挂着两块指令牌：一块是黄色的“开始时”，一块画着向右的箭头。只有先有“开始时”，箭头才会动起来。",
       "voice": "zh-CN-XiaoxiaoNeural",
       "rate": "+2%",
       "pitch": "+2Hz",
-      "hash": "31760db692d43ce0b60ab9ae4390aa20ed157f74cd03ae67cd5dc3547c2670f4",
-      "file": "/audio/coach/v1/31760db692d43ce0b60ab9ae.mp3",
+      "hash": "b17f05695bcc958ef56c610e7877835766ac1dd8c533b1af8796e460fc8b7825",
+      "file": "/audio/coach/v1/b17f05695bcc958ef56c610e.mp3",
       "available": true,
-      "bytes": 90720,
-      "durationSeconds": 15.12
+      "bytes": 86400,
+      "durationSeconds": 14.4
     },
     {
       "audioKey": "G0-U1-L01/stop-before-river/hint-1",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "stop-before-river",
       "stepIndex": 2,
       "category": "hint",
@@ -1374,7 +1374,7 @@
     {
       "audioKey": "G0-U1-L01/stop-before-river/hint-2",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "stop-before-river",
       "stepIndex": 2,
       "category": "hint",
@@ -1392,7 +1392,7 @@
     {
       "audioKey": "G0-U1-L01/stop-before-river/hint-3",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "stop-before-river",
       "stepIndex": 2,
       "category": "hint",
@@ -1410,7 +1410,7 @@
     {
       "audioKey": "G0-U1-L01/stop-before-river/question",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "stop-before-river",
       "stepIndex": 2,
       "category": "question",
@@ -1428,7 +1428,7 @@
     {
       "audioKey": "G0-U1-L01/stop-before-river/task",
       "lessonId": "G0-U1-L01",
-      "lessonTitle": "按下开始，小狐狸出发",
+      "lessonTitle": "小狐狸认识按钮",
       "stepId": "stop-before-river",
       "stepIndex": 2,
       "category": "task",
@@ -2044,23 +2044,23 @@
     {
       "audioKey": "G0-U1-L03/completion",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "category": "completion",
       "speaker": "xiaoyi",
-      "text": "数一数，刚好走三步：5 关全部真的跑通了！",
+      "text": "向右走三步：5 关全部真的跑通了！",
       "voice": "zh-CN-XiaoyiNeural",
       "rate": "+6%",
       "pitch": "+5Hz",
-      "hash": "02bff808f74e77840bc9a4086b58fbc724bbe24e1145de46e9a01ea4531c95e8",
-      "file": "/audio/coach/v1/02bff808f74e77840bc9a408.mp3",
+      "hash": "9d94672751361780e6c5282cc09a9a1bfc47c313e2a9ae29af6105eeec0bf84f",
+      "file": "/audio/coach/v1/9d94672751361780e6c5282c.mp3",
       "available": true,
-      "bytes": 27936,
-      "durationSeconds": 4.66
+      "bytes": 22320,
+      "durationSeconds": 3.72
     },
     {
       "audioKey": "G0-U1-L03/diagnosis/disconnected",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "有积木没接上，接好再数一次。",
@@ -2076,7 +2076,7 @@
     {
       "audioKey": "G0-U1-L03/diagnosis/no_start",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "程序最上面缺“开始时”，小狐狸没出发。",
@@ -2092,7 +2092,7 @@
     {
       "audioKey": "G0-U1-L03/diagnosis/not_at_goal",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "小狐狸停的位置不对：看提示差几格、往哪边差，再加一块或撤回一块。",
@@ -2108,7 +2108,7 @@
     {
       "audioKey": "G0-U1-L03/diagnosis/out_of_bounds",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "走过头，出了地图。少接一块试试。",
@@ -2124,7 +2124,7 @@
     {
       "audioKey": "G0-U1-L03/longer-road/hint-1",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "longer-road",
       "stepIndex": 1,
       "category": "hint",
@@ -2142,7 +2142,7 @@
     {
       "audioKey": "G0-U1-L03/longer-road/hint-2",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "longer-road",
       "stepIndex": 1,
       "category": "hint",
@@ -2160,7 +2160,7 @@
     {
       "audioKey": "G0-U1-L03/longer-road/hint-3",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "longer-road",
       "stepIndex": 1,
       "category": "hint",
@@ -2178,7 +2178,7 @@
     {
       "audioKey": "G0-U1-L03/longer-road/question",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "longer-road",
       "stepIndex": 1,
       "category": "question",
@@ -2196,7 +2196,7 @@
     {
       "audioKey": "G0-U1-L03/longer-road/task",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "longer-road",
       "stepIndex": 1,
       "category": "task",
@@ -2214,7 +2214,7 @@
     {
       "audioKey": "G0-U1-L03/my-count-card/creative-prompt",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "my-count-card",
       "stepIndex": 4,
       "category": "creative",
@@ -2232,7 +2232,7 @@
     {
       "audioKey": "G0-U1-L03/my-count-card/creative-question",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "my-count-card",
       "stepIndex": 4,
       "category": "creative",
@@ -2250,7 +2250,7 @@
     {
       "audioKey": "G0-U1-L03/my-count-card/hint-1",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "my-count-card",
       "stepIndex": 4,
       "category": "hint",
@@ -2268,7 +2268,7 @@
     {
       "audioKey": "G0-U1-L03/my-count-card/hint-2",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "my-count-card",
       "stepIndex": 4,
       "category": "hint",
@@ -2286,7 +2286,7 @@
     {
       "audioKey": "G0-U1-L03/my-count-card/hint-3",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "my-count-card",
       "stepIndex": 4,
       "category": "hint",
@@ -2304,7 +2304,7 @@
     {
       "audioKey": "G0-U1-L03/my-count-card/task",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "my-count-card",
       "stepIndex": 4,
       "category": "task",
@@ -2322,7 +2322,7 @@
     {
       "audioKey": "G0-U1-L03/one-short/error-lab",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "one-short",
       "stepIndex": 0,
       "category": "error",
@@ -2340,7 +2340,7 @@
     {
       "audioKey": "G0-U1-L03/one-short/hint-1",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "one-short",
       "stepIndex": 0,
       "category": "hint",
@@ -2358,7 +2358,7 @@
     {
       "audioKey": "G0-U1-L03/one-short/hint-2",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "one-short",
       "stepIndex": 0,
       "category": "hint",
@@ -2376,7 +2376,7 @@
     {
       "audioKey": "G0-U1-L03/one-short/hint-3",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "one-short",
       "stepIndex": 0,
       "category": "hint",
@@ -2394,7 +2394,7 @@
     {
       "audioKey": "G0-U1-L03/one-short/question",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "one-short",
       "stepIndex": 0,
       "category": "question",
@@ -2412,7 +2412,7 @@
     {
       "audioKey": "G0-U1-L03/one-short/task",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "one-short",
       "stepIndex": 0,
       "category": "task",
@@ -2430,7 +2430,7 @@
     {
       "audioKey": "G0-U1-L03/one-step-too-far/hint-1",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "one-step-too-far",
       "stepIndex": 3,
       "category": "hint",
@@ -2448,7 +2448,7 @@
     {
       "audioKey": "G0-U1-L03/one-step-too-far/hint-2",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "one-step-too-far",
       "stepIndex": 3,
       "category": "hint",
@@ -2466,7 +2466,7 @@
     {
       "audioKey": "G0-U1-L03/one-step-too-far/hint-3",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "one-step-too-far",
       "stepIndex": 3,
       "category": "hint",
@@ -2484,7 +2484,7 @@
     {
       "audioKey": "G0-U1-L03/one-step-too-far/question",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "one-step-too-far",
       "stepIndex": 3,
       "category": "question",
@@ -2502,7 +2502,7 @@
     {
       "audioKey": "G0-U1-L03/one-step-too-far/task",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "one-step-too-far",
       "stepIndex": 3,
       "category": "task",
@@ -2520,23 +2520,23 @@
     {
       "audioKey": "G0-U1-L03/opening",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "category": "opening",
       "speaker": "xiaoxiao",
-      "text": "欢迎来到《数一数，刚好走三步》。松鼠在蘑菇屋门口立了一块数数牌，牌上挂着三颗橡果：走一格，数一颗。小狐狸要刚好走到门口：少走够不着，多走就走过了。",
+      "text": "欢迎来到《向右走三步》。松鼠在蘑菇屋门口立了一块数数牌，牌上挂着三颗橡果：走一格，数一颗。小狐狸要刚好走到门口：少走够不着，多走就走过了。",
       "voice": "zh-CN-XiaoxiaoNeural",
       "rate": "+2%",
       "pitch": "+2Hz",
-      "hash": "79b3a49c3aee0f3fab6eba73cd7f19bbfd64ce888c9ea107672c95c56d033c09",
-      "file": "/audio/coach/v1/79b3a49c3aee0f3fab6eba73.mp3",
+      "hash": "2956138dccce05123be434a6368868253031d16825fe681f5ed77c16d917fdaf",
+      "file": "/audio/coach/v1/2956138dccce05123be434a6.mp3",
       "available": true,
-      "bytes": 94032,
-      "durationSeconds": 15.67
+      "bytes": 88992,
+      "durationSeconds": 14.83
     },
     {
       "audioKey": "G0-U1-L03/walk-left/hint-1",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "walk-left",
       "stepIndex": 2,
       "category": "hint",
@@ -2554,7 +2554,7 @@
     {
       "audioKey": "G0-U1-L03/walk-left/hint-2",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "walk-left",
       "stepIndex": 2,
       "category": "hint",
@@ -2572,7 +2572,7 @@
     {
       "audioKey": "G0-U1-L03/walk-left/hint-3",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "walk-left",
       "stepIndex": 2,
       "category": "hint",
@@ -2590,7 +2590,7 @@
     {
       "audioKey": "G0-U1-L03/walk-left/question",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "walk-left",
       "stepIndex": 2,
       "category": "question",
@@ -2608,7 +2608,7 @@
     {
       "audioKey": "G0-U1-L03/walk-left/task",
       "lessonId": "G0-U1-L03",
-      "lessonTitle": "数一数，刚好走三步",
+      "lessonTitle": "向右走三步",
       "stepId": "walk-left",
       "stepIndex": 2,
       "category": "task",
@@ -2626,7 +2626,7 @@
     {
       "audioKey": "G0-U1-L04/around-rock/hint-1",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "around-rock",
       "stepIndex": 1,
       "category": "hint",
@@ -2644,7 +2644,7 @@
     {
       "audioKey": "G0-U1-L04/around-rock/hint-2",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "around-rock",
       "stepIndex": 1,
       "category": "hint",
@@ -2662,7 +2662,7 @@
     {
       "audioKey": "G0-U1-L04/around-rock/hint-3",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "around-rock",
       "stepIndex": 1,
       "category": "hint",
@@ -2680,7 +2680,7 @@
     {
       "audioKey": "G0-U1-L04/around-rock/question",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "around-rock",
       "stepIndex": 1,
       "category": "question",
@@ -2698,7 +2698,7 @@
     {
       "audioKey": "G0-U1-L04/around-rock/task",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "around-rock",
       "stepIndex": 1,
       "category": "task",
@@ -2716,23 +2716,23 @@
     {
       "audioKey": "G0-U1-L04/completion",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "category": "completion",
       "speaker": "xiaoyi",
-      "text": "转个弯，绕开大石头：5 关全部真的跑通了！",
+      "text": "转弯避开石头：5 关全部真的跑通了！",
       "voice": "zh-CN-XiaoyiNeural",
       "rate": "+6%",
       "pitch": "+5Hz",
-      "hash": "e208c2ef2f5b8acc149a181397cab1d55e6f54f0c8f3130e68409caa0d8f687a",
-      "file": "/audio/coach/v1/e208c2ef2f5b8acc149a1813.mp3",
+      "hash": "eec82076387a09fa44d4d8b5fb73f5b33c2caa20713989f23a01e6f8b12e6bda",
+      "file": "/audio/coach/v1/eec82076387a09fa44d4d8b5.mp3",
       "available": true,
-      "bytes": 27792,
-      "durationSeconds": 4.63
+      "bytes": 24480,
+      "durationSeconds": 4.08
     },
     {
       "audioKey": "G0-U1-L04/cross-bridge/hint-1",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "cross-bridge",
       "stepIndex": 2,
       "category": "hint",
@@ -2750,7 +2750,7 @@
     {
       "audioKey": "G0-U1-L04/cross-bridge/hint-2",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "cross-bridge",
       "stepIndex": 2,
       "category": "hint",
@@ -2768,7 +2768,7 @@
     {
       "audioKey": "G0-U1-L04/cross-bridge/hint-3",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "cross-bridge",
       "stepIndex": 2,
       "category": "hint",
@@ -2786,7 +2786,7 @@
     {
       "audioKey": "G0-U1-L04/cross-bridge/question",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "cross-bridge",
       "stepIndex": 2,
       "category": "question",
@@ -2804,7 +2804,7 @@
     {
       "audioKey": "G0-U1-L04/cross-bridge/task",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "cross-bridge",
       "stepIndex": 2,
       "category": "task",
@@ -2822,7 +2822,7 @@
     {
       "audioKey": "G0-U1-L04/diagnosis/disconnected",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "有积木没接上，接好再运行。",
@@ -2838,7 +2838,7 @@
     {
       "audioKey": "G0-U1-L04/diagnosis/fell_in_water",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "扑通！掉进小河了。小桥在中间那一排，要先转到那一排再过河。",
@@ -2854,7 +2854,7 @@
     {
       "audioKey": "G0-U1-L04/diagnosis/hit_rock",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "咚！撞到石头了：石头前要先转弯。转完身还要“向前走”才会离开。",
@@ -2870,7 +2870,7 @@
     {
       "audioKey": "G0-U1-L04/diagnosis/no_start",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "程序最上面缺“开始时”，小狐狸没出发。",
@@ -2886,7 +2886,7 @@
     {
       "audioKey": "G0-U1-L04/diagnosis/not_at_goal",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "小狐狸停下了，还没到终点。看它脸朝哪边，再决定转弯还是向前走。",
@@ -2902,7 +2902,7 @@
     {
       "audioKey": "G0-U1-L04/diagnosis/out_of_bounds",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "转错了方向，走出了地图。站在小狐狸的位置想：它脸朝右时，左手在上面。",
@@ -2918,7 +2918,7 @@
     {
       "audioKey": "G0-U1-L04/my-turn-card/creative-prompt",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "my-turn-card",
       "stepIndex": 4,
       "category": "creative",
@@ -2936,7 +2936,7 @@
     {
       "audioKey": "G0-U1-L04/my-turn-card/creative-question",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "my-turn-card",
       "stepIndex": 4,
       "category": "creative",
@@ -2954,7 +2954,7 @@
     {
       "audioKey": "G0-U1-L04/my-turn-card/hint-1",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "my-turn-card",
       "stepIndex": 4,
       "category": "hint",
@@ -2972,7 +2972,7 @@
     {
       "audioKey": "G0-U1-L04/my-turn-card/hint-2",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "my-turn-card",
       "stepIndex": 4,
       "category": "hint",
@@ -2990,7 +2990,7 @@
     {
       "audioKey": "G0-U1-L04/my-turn-card/hint-3",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "my-turn-card",
       "stepIndex": 4,
       "category": "hint",
@@ -3008,7 +3008,7 @@
     {
       "audioKey": "G0-U1-L04/my-turn-card/task",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "my-turn-card",
       "stepIndex": 4,
       "category": "task",
@@ -3026,23 +3026,23 @@
     {
       "audioKey": "G0-U1-L04/opening",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "category": "opening",
       "speaker": "xiaoxiao",
-      "text": "欢迎来到《转个弯，绕开大石头》。一块大石头挡住了直路。路口有块转弯牌，画着向左转、向右转两只弯箭头。小狐狸不能穿过石头，要先转个弯，绕过去再走。",
+      "text": "欢迎来到《转弯避开石头》。一块大石头挡住了直路。路口有块转弯牌，画着向左转、向右转两只弯箭头。小狐狸不能穿过石头，要先转个弯，绕过去再走。",
       "voice": "zh-CN-XiaoxiaoNeural",
       "rate": "+2%",
       "pitch": "+2Hz",
-      "hash": "62806a3f83d2044d8957d09c2b89836b1b24d45ac55dc2bc545f4d875e9d12ba",
-      "file": "/audio/coach/v1/62806a3f83d2044d8957d09c.mp3",
+      "hash": "0d65ecb6f1beedb69fa8373e07213d9fac6a0da1db9c67950cfed0337e6e1eb7",
+      "file": "/audio/coach/v1/0d65ecb6f1beedb69fa8373e.mp3",
       "available": true,
-      "bytes": 95328,
-      "durationSeconds": 15.89
+      "bytes": 91728,
+      "durationSeconds": 15.29
     },
     {
       "audioKey": "G0-U1-L04/turn-not-walk/error-lab",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "turn-not-walk",
       "stepIndex": 0,
       "category": "error",
@@ -3060,7 +3060,7 @@
     {
       "audioKey": "G0-U1-L04/turn-not-walk/hint-1",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "turn-not-walk",
       "stepIndex": 0,
       "category": "hint",
@@ -3078,7 +3078,7 @@
     {
       "audioKey": "G0-U1-L04/turn-not-walk/hint-2",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "turn-not-walk",
       "stepIndex": 0,
       "category": "hint",
@@ -3096,7 +3096,7 @@
     {
       "audioKey": "G0-U1-L04/turn-not-walk/hint-3",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "turn-not-walk",
       "stepIndex": 0,
       "category": "hint",
@@ -3114,7 +3114,7 @@
     {
       "audioKey": "G0-U1-L04/turn-not-walk/question",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "turn-not-walk",
       "stepIndex": 0,
       "category": "question",
@@ -3132,7 +3132,7 @@
     {
       "audioKey": "G0-U1-L04/turn-not-walk/task",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "turn-not-walk",
       "stepIndex": 0,
       "category": "task",
@@ -3150,7 +3150,7 @@
     {
       "audioKey": "G0-U1-L04/wrong-turn/hint-1",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "wrong-turn",
       "stepIndex": 3,
       "category": "hint",
@@ -3168,7 +3168,7 @@
     {
       "audioKey": "G0-U1-L04/wrong-turn/hint-2",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "wrong-turn",
       "stepIndex": 3,
       "category": "hint",
@@ -3186,7 +3186,7 @@
     {
       "audioKey": "G0-U1-L04/wrong-turn/hint-3",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "wrong-turn",
       "stepIndex": 3,
       "category": "hint",
@@ -3204,7 +3204,7 @@
     {
       "audioKey": "G0-U1-L04/wrong-turn/question",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "wrong-turn",
       "stepIndex": 3,
       "category": "question",
@@ -3222,7 +3222,7 @@
     {
       "audioKey": "G0-U1-L04/wrong-turn/task",
       "lessonId": "G0-U1-L04",
-      "lessonTitle": "转个弯，绕开大石头",
+      "lessonTitle": "转弯避开石头",
       "stepId": "wrong-turn",
       "stepIndex": 3,
       "category": "task",
@@ -3240,23 +3240,23 @@
     {
       "audioKey": "G0-U1-L05/completion",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "category": "completion",
       "speaker": "xiaoyi",
-      "text": "先拿钥匙再开门：5 关全部真的跑通了！",
+      "text": "先开门再前进：5 关全部真的跑通了！",
       "voice": "zh-CN-XiaoyiNeural",
       "rate": "+6%",
       "pitch": "+5Hz",
-      "hash": "97ad8feab73acd19d9f2ea0b26937af7795613a0cd8d9bea84cc28f3339730e8",
-      "file": "/audio/coach/v1/97ad8feab73acd19d9f2ea0b.mp3",
+      "hash": "064e2c4df15a1376caa94b2ed3608b9bbc97733553db598fe073bec8f5c2c4c7",
+      "file": "/audio/coach/v1/064e2c4df15a1376caa94b2e.mp3",
       "available": true,
-      "bytes": 25488,
-      "durationSeconds": 4.25
+      "bytes": 25920,
+      "durationSeconds": 4.32
     },
     {
       "audioKey": "G0-U1-L05/diagnosis/disconnected",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "有积木没接上，接好再运行。",
@@ -3272,7 +3272,7 @@
     {
       "audioKey": "G0-U1-L05/diagnosis/door_locked",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "咚！门还锁着就往前走了。要先捡钥匙、在门边开门，再走过去。",
@@ -3288,7 +3288,7 @@
     {
       "audioKey": "G0-U1-L05/diagnosis/hit_rock",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "撞到石头了，门两边是石头，只能从门走。",
@@ -3304,7 +3304,7 @@
     {
       "audioKey": "G0-U1-L05/diagnosis/need_key",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "门打不开：小狐狸手里没有钥匙。路过金钥匙时要用“捡起钥匙”。",
@@ -3320,7 +3320,7 @@
     {
       "audioKey": "G0-U1-L05/diagnosis/no_key_here",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "这里没有钥匙。先走到金钥匙那一格，再“捡起钥匙”。",
@@ -3336,7 +3336,7 @@
     {
       "audioKey": "G0-U1-L05/diagnosis/no_start",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "程序最上面缺“开始时”，小狐狸没出发。",
@@ -3352,7 +3352,7 @@
     {
       "audioKey": "G0-U1-L05/diagnosis/not_at_door",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "离门还远呢。走到紧挨着门的那一格，再“打开树洞门”。",
@@ -3368,7 +3368,7 @@
     {
       "audioKey": "G0-U1-L05/diagnosis/not_at_goal",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "门开了，但还没走到蘑菇屋。看还差几格。",
@@ -3384,7 +3384,7 @@
     {
       "audioKey": "G0-U1-L05/diagnosis/out_of_bounds",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "走出地图了，方向或格数不对。",
@@ -3400,7 +3400,7 @@
     {
       "audioKey": "G0-U1-L05/forgot-key/hint-1",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "forgot-key",
       "stepIndex": 3,
       "category": "hint",
@@ -3418,7 +3418,7 @@
     {
       "audioKey": "G0-U1-L05/forgot-key/hint-2",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "forgot-key",
       "stepIndex": 3,
       "category": "hint",
@@ -3436,7 +3436,7 @@
     {
       "audioKey": "G0-U1-L05/forgot-key/hint-3",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "forgot-key",
       "stepIndex": 3,
       "category": "hint",
@@ -3454,7 +3454,7 @@
     {
       "audioKey": "G0-U1-L05/forgot-key/question",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "forgot-key",
       "stepIndex": 3,
       "category": "question",
@@ -3472,7 +3472,7 @@
     {
       "audioKey": "G0-U1-L05/forgot-key/task",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "forgot-key",
       "stepIndex": 3,
       "category": "task",
@@ -3490,7 +3490,7 @@
     {
       "audioKey": "G0-U1-L05/key-far-away/hint-1",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "key-far-away",
       "stepIndex": 2,
       "category": "hint",
@@ -3508,7 +3508,7 @@
     {
       "audioKey": "G0-U1-L05/key-far-away/hint-2",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "key-far-away",
       "stepIndex": 2,
       "category": "hint",
@@ -3526,7 +3526,7 @@
     {
       "audioKey": "G0-U1-L05/key-far-away/hint-3",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "key-far-away",
       "stepIndex": 2,
       "category": "hint",
@@ -3544,7 +3544,7 @@
     {
       "audioKey": "G0-U1-L05/key-far-away/question",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "key-far-away",
       "stepIndex": 2,
       "category": "question",
@@ -3562,7 +3562,7 @@
     {
       "audioKey": "G0-U1-L05/key-far-away/task",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "key-far-away",
       "stepIndex": 2,
       "category": "task",
@@ -3580,7 +3580,7 @@
     {
       "audioKey": "G0-U1-L05/key-off-path/hint-1",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "key-off-path",
       "stepIndex": 1,
       "category": "hint",
@@ -3598,7 +3598,7 @@
     {
       "audioKey": "G0-U1-L05/key-off-path/hint-2",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "key-off-path",
       "stepIndex": 1,
       "category": "hint",
@@ -3616,7 +3616,7 @@
     {
       "audioKey": "G0-U1-L05/key-off-path/hint-3",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "key-off-path",
       "stepIndex": 1,
       "category": "hint",
@@ -3634,7 +3634,7 @@
     {
       "audioKey": "G0-U1-L05/key-off-path/question",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "key-off-path",
       "stepIndex": 1,
       "category": "question",
@@ -3652,7 +3652,7 @@
     {
       "audioKey": "G0-U1-L05/key-off-path/task",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "key-off-path",
       "stepIndex": 1,
       "category": "task",
@@ -3670,7 +3670,7 @@
     {
       "audioKey": "G0-U1-L05/locked-door/error-lab",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "locked-door",
       "stepIndex": 0,
       "category": "error",
@@ -3688,7 +3688,7 @@
     {
       "audioKey": "G0-U1-L05/locked-door/hint-1",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "locked-door",
       "stepIndex": 0,
       "category": "hint",
@@ -3706,7 +3706,7 @@
     {
       "audioKey": "G0-U1-L05/locked-door/hint-2",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "locked-door",
       "stepIndex": 0,
       "category": "hint",
@@ -3724,7 +3724,7 @@
     {
       "audioKey": "G0-U1-L05/locked-door/hint-3",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "locked-door",
       "stepIndex": 0,
       "category": "hint",
@@ -3742,7 +3742,7 @@
     {
       "audioKey": "G0-U1-L05/locked-door/question",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "locked-door",
       "stepIndex": 0,
       "category": "question",
@@ -3760,7 +3760,7 @@
     {
       "audioKey": "G0-U1-L05/locked-door/task",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "locked-door",
       "stepIndex": 0,
       "category": "task",
@@ -3778,7 +3778,7 @@
     {
       "audioKey": "G0-U1-L05/my-key-card/creative-prompt",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "my-key-card",
       "stepIndex": 4,
       "category": "creative",
@@ -3796,7 +3796,7 @@
     {
       "audioKey": "G0-U1-L05/my-key-card/creative-question",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "my-key-card",
       "stepIndex": 4,
       "category": "creative",
@@ -3814,7 +3814,7 @@
     {
       "audioKey": "G0-U1-L05/my-key-card/hint-1",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "my-key-card",
       "stepIndex": 4,
       "category": "hint",
@@ -3832,7 +3832,7 @@
     {
       "audioKey": "G0-U1-L05/my-key-card/hint-2",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "my-key-card",
       "stepIndex": 4,
       "category": "hint",
@@ -3850,7 +3850,7 @@
     {
       "audioKey": "G0-U1-L05/my-key-card/hint-3",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "my-key-card",
       "stepIndex": 4,
       "category": "hint",
@@ -3868,7 +3868,7 @@
     {
       "audioKey": "G0-U1-L05/my-key-card/task",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "stepId": "my-key-card",
       "stepIndex": 4,
       "category": "task",
@@ -3886,39 +3886,39 @@
     {
       "audioKey": "G0-U1-L05/opening",
       "lessonId": "G0-U1-L05",
-      "lessonTitle": "先拿钥匙再开门",
+      "lessonTitle": "先开门再前进",
       "category": "opening",
       "speaker": "xiaoxiao",
-      "text": "欢迎来到《先拿钥匙再开门》。树洞门锁着，门口的挂钩牌上画着钥匙和小锁：先拿钥匙，才能开锁。金钥匙放在路上，小狐狸要先捡钥匙、再开门，最后才能走过去。顺序反了，门不会开。",
+      "text": "欢迎来到《先开门再前进》。树洞门锁着，门口的挂钩牌上画着钥匙和小锁：先拿钥匙，才能开锁。金钥匙放在路上，小狐狸要先捡钥匙、再开门，最后才能走过去。顺序反了，门不会开。",
       "voice": "zh-CN-XiaoxiaoNeural",
       "rate": "+2%",
       "pitch": "+2Hz",
-      "hash": "f22ae3b53a30a02c301bd7f9b31f176ac685b79e87f55fa63b27e1907ae145cd",
-      "file": "/audio/coach/v1/f22ae3b53a30a02c301bd7f9.mp3",
+      "hash": "1297be367e344ca12381ab63bdcbf397b6bc3cc32db9f1ecbd11d6ae4ca8123e",
+      "file": "/audio/coach/v1/1297be367e344ca12381ab63.mp3",
       "available": true,
-      "bytes": 111168,
-      "durationSeconds": 18.53
+      "bytes": 110448,
+      "durationSeconds": 18.41
     },
     {
       "audioKey": "G0-U1-L06/completion",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "category": "completion",
       "speaker": "xiaoyi",
-      "text": "做一张森林寻路卡：5 关全部真的跑通了！",
+      "text": "制作森林寻路卡：5 关全部真的跑通了！",
       "voice": "zh-CN-XiaoyiNeural",
       "rate": "+6%",
       "pitch": "+5Hz",
-      "hash": "38aded28383aa2271ce3168df868854a2fbec72940bdbf6477d53f558180b327",
-      "file": "/audio/coach/v1/38aded28383aa2271ce3168d.mp3",
+      "hash": "ad19983c65ce162cdb75d1e8e798b3c36f98671f734742f87fff3964252c2336",
+      "file": "/audio/coach/v1/ad19983c65ce162cdb75d1e8.mp3",
       "available": true,
-      "bytes": 26640,
-      "durationSeconds": 4.44
+      "bytes": 25344,
+      "durationSeconds": 4.22
     },
     {
       "audioKey": "G0-U1-L06/diagnosis/disconnected",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "有积木没接上，接好再运行。",
@@ -3934,7 +3934,7 @@
     {
       "audioKey": "G0-U1-L06/diagnosis/door_locked",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "门还锁着就往前走了：先捡钥匙，在门边开门。",
@@ -3950,7 +3950,7 @@
     {
       "audioKey": "G0-U1-L06/diagnosis/fell_in_water",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "掉进小河了，小河旁边要绕开走。",
@@ -3966,7 +3966,7 @@
     {
       "audioKey": "G0-U1-L06/diagnosis/hit_rock",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "撞到石头了，换一条绕开石头的路。",
@@ -3982,7 +3982,7 @@
     {
       "audioKey": "G0-U1-L06/diagnosis/need_key",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "门打不开：路过金钥匙时要“捡起钥匙”。",
@@ -3998,7 +3998,7 @@
     {
       "audioKey": "G0-U1-L06/diagnosis/no_key_here",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "这里没有钥匙，先走到金钥匙那一格。",
@@ -4014,7 +4014,7 @@
     {
       "audioKey": "G0-U1-L06/diagnosis/no_start",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "寻路卡最上面缺“开始时”。",
@@ -4030,7 +4030,7 @@
     {
       "audioKey": "G0-U1-L06/diagnosis/not_at_door",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "离门还远，走到紧挨着门的格子再开门。",
@@ -4046,7 +4046,7 @@
     {
       "audioKey": "G0-U1-L06/diagnosis/not_at_goal",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "还没到蘑菇屋，看看还差几格。",
@@ -4062,7 +4062,7 @@
     {
       "audioKey": "G0-U1-L06/diagnosis/out_of_bounds",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "category": "error",
       "speaker": "xiaoxiao",
       "text": "走出地图了，看看方向和格数。",
@@ -4078,7 +4078,7 @@
     {
       "audioKey": "G0-U1-L06/fix-route-card/hint-1",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "fix-route-card",
       "stepIndex": 3,
       "category": "hint",
@@ -4096,7 +4096,7 @@
     {
       "audioKey": "G0-U1-L06/fix-route-card/hint-2",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "fix-route-card",
       "stepIndex": 3,
       "category": "hint",
@@ -4114,7 +4114,7 @@
     {
       "audioKey": "G0-U1-L06/fix-route-card/hint-3",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "fix-route-card",
       "stepIndex": 3,
       "category": "hint",
@@ -4132,7 +4132,7 @@
     {
       "audioKey": "G0-U1-L06/fix-route-card/question",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "fix-route-card",
       "stepIndex": 3,
       "category": "question",
@@ -4150,7 +4150,7 @@
     {
       "audioKey": "G0-U1-L06/fix-route-card/task",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "fix-route-card",
       "stepIndex": 3,
       "category": "task",
@@ -4168,7 +4168,7 @@
     {
       "audioKey": "G0-U1-L06/mixed-up-card/error-lab",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "mixed-up-card",
       "stepIndex": 0,
       "category": "error",
@@ -4186,7 +4186,7 @@
     {
       "audioKey": "G0-U1-L06/mixed-up-card/hint-1",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "mixed-up-card",
       "stepIndex": 0,
       "category": "hint",
@@ -4204,7 +4204,7 @@
     {
       "audioKey": "G0-U1-L06/mixed-up-card/hint-2",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "mixed-up-card",
       "stepIndex": 0,
       "category": "hint",
@@ -4222,7 +4222,7 @@
     {
       "audioKey": "G0-U1-L06/mixed-up-card/hint-3",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "mixed-up-card",
       "stepIndex": 0,
       "category": "hint",
@@ -4240,7 +4240,7 @@
     {
       "audioKey": "G0-U1-L06/mixed-up-card/question",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "mixed-up-card",
       "stepIndex": 0,
       "category": "question",
@@ -4258,7 +4258,7 @@
     {
       "audioKey": "G0-U1-L06/mixed-up-card/task",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "mixed-up-card",
       "stepIndex": 0,
       "category": "task",
@@ -4276,7 +4276,7 @@
     {
       "audioKey": "G0-U1-L06/my-forest-card/creative-prompt",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "my-forest-card",
       "stepIndex": 4,
       "category": "creative",
@@ -4294,7 +4294,7 @@
     {
       "audioKey": "G0-U1-L06/my-forest-card/creative-question",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "my-forest-card",
       "stepIndex": 4,
       "category": "creative",
@@ -4312,7 +4312,7 @@
     {
       "audioKey": "G0-U1-L06/my-forest-card/hint-1",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "my-forest-card",
       "stepIndex": 4,
       "category": "hint",
@@ -4330,7 +4330,7 @@
     {
       "audioKey": "G0-U1-L06/my-forest-card/hint-2",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "my-forest-card",
       "stepIndex": 4,
       "category": "hint",
@@ -4348,7 +4348,7 @@
     {
       "audioKey": "G0-U1-L06/my-forest-card/hint-3",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "my-forest-card",
       "stepIndex": 4,
       "category": "hint",
@@ -4366,7 +4366,7 @@
     {
       "audioKey": "G0-U1-L06/my-forest-card/task",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "my-forest-card",
       "stepIndex": 4,
       "category": "task",
@@ -4384,7 +4384,7 @@
     {
       "audioKey": "G0-U1-L06/my-route-card/hint-1",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "my-route-card",
       "stepIndex": 2,
       "category": "hint",
@@ -4402,7 +4402,7 @@
     {
       "audioKey": "G0-U1-L06/my-route-card/hint-2",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "my-route-card",
       "stepIndex": 2,
       "category": "hint",
@@ -4420,7 +4420,7 @@
     {
       "audioKey": "G0-U1-L06/my-route-card/hint-3",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "my-route-card",
       "stepIndex": 2,
       "category": "hint",
@@ -4438,7 +4438,7 @@
     {
       "audioKey": "G0-U1-L06/my-route-card/question",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "my-route-card",
       "stepIndex": 2,
       "category": "question",
@@ -4456,7 +4456,7 @@
     {
       "audioKey": "G0-U1-L06/my-route-card/task",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "my-route-card",
       "stepIndex": 2,
       "category": "task",
@@ -4474,23 +4474,23 @@
     {
       "audioKey": "G0-U1-L06/opening",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "category": "opening",
       "speaker": "xiaoxiao",
-      "text": "欢迎来到《做一张森林寻路卡》。森林向导摊开一张手绘地图，请你给新来的小伙伴做一张寻路卡：路上有石头、小河，还有一扇锁着的树洞门。你的程序就是寻路卡。",
+      "text": "欢迎来到《制作森林寻路卡》。森林向导摊开一张手绘地图，请你给新来的小伙伴做一张寻路卡：路上有石头、小河，还有一扇锁着的树洞门。你的程序就是寻路卡。",
       "voice": "zh-CN-XiaoxiaoNeural",
       "rate": "+2%",
       "pitch": "+2Hz",
-      "hash": "b194cb3c1d12c00530f594739cf398aa3e7d27612e97677b2fe1e4724f913a30",
-      "file": "/audio/coach/v1/b194cb3c1d12c00530f59473.mp3",
+      "hash": "356d9997ea51109418002a974ad5689b7e27321546715435e4229481ce132c1f",
+      "file": "/audio/coach/v1/356d9997ea51109418002a97.mp3",
       "available": true,
-      "bytes": 94608,
-      "durationSeconds": 15.77
+      "bytes": 94032,
+      "durationSeconds": 15.67
     },
     {
       "audioKey": "G0-U1-L06/warmup-obstacles/hint-1",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "warmup-obstacles",
       "stepIndex": 1,
       "category": "hint",
@@ -4508,7 +4508,7 @@
     {
       "audioKey": "G0-U1-L06/warmup-obstacles/hint-2",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "warmup-obstacles",
       "stepIndex": 1,
       "category": "hint",
@@ -4526,7 +4526,7 @@
     {
       "audioKey": "G0-U1-L06/warmup-obstacles/hint-3",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "warmup-obstacles",
       "stepIndex": 1,
       "category": "hint",
@@ -4544,7 +4544,7 @@
     {
       "audioKey": "G0-U1-L06/warmup-obstacles/question",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "warmup-obstacles",
       "stepIndex": 1,
       "category": "question",
@@ -4562,7 +4562,7 @@
     {
       "audioKey": "G0-U1-L06/warmup-obstacles/task",
       "lessonId": "G0-U1-L06",
-      "lessonTitle": "做一张森林寻路卡",
+      "lessonTitle": "制作森林寻路卡",
       "stepId": "warmup-obstacles",
       "stepIndex": 1,
       "category": "task",
