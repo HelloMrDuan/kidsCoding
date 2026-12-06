@@ -28,6 +28,11 @@ export default function StudioHomePage() {
             接住掉落水果（Scratch GUI 全屏课堂）
           </Link>
         </li>
+        <li>
+          <Link href="/studio/scratch/g2-u3-l03">
+            随机出现的礼物（Scratch GUI 全屏课堂）
+          </Link>
+        </li>
       </ul>
       <p>其他课程还在逐课接入中，这里先不列出。</p>
       <p>

@@ -4156,7 +4156,7 @@
         "title": "修复共享 Chrome 安装问题：预装 Chrome 候选补丁（GitHub Ubuntu 24.04 Runner）",
         "priority": "P0",
         "category": "SYS",
-        "status": "merged_waiting_ci",
+        "status": "completed",
         "dependencies": [
             "SYS-108"
         ],
@@ -4171,14 +4171,20 @@
         ],
         "evidence": {
           "mainCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/44477711899",
+          "mainTaskCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/44477711892",
           "mergeCommit": "9c2d639dfad04eeb9f82f40492198442a91beb94",
           "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/561",
+          "prCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/44452608723",
+          "prTaskCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/44452608949",
+          "reviewer": "4 号非作者 PASS，2026-11-19，https://github.com/HelloMrDuan/kidsCoding/pull/561#pullrequestreview-5970194191（审核提交 007886b8145afcc8c182a03643f3798f5f39266d）",
           "tests": [
             "候选补丁仅将六个作业定义的有界安装步骤替换为实际 Playwright Chrome 启动探测。保留课程断言、项目矩阵、超时及失败退出。",
             "Windows 本地使用相同 Chrome channel 启动并验证 DOM。GitHub Ubuntu 24.04 Runner 与完整课程 E2E 结果以本 PR 的 Actions 为准。",
             "基线 run 44443329275 中 scratch-touch-browser 的 Chrome 安装步骤已成功，取消发生在课程 E2E 步骤。本 PR 保持该作业流程，并单独核对这次实际结果。",
             "主线 CI run 44477711899（main 9c2d639d）：47 作业 46 success、0 failure；Chrome 矩阵 12 作业全部 success（g2-u3-l03、g2-u3-l04 phone/tablet/desktop/vm、g2-u3-l05 desktop/phone/tablet、p3-u1-l01 phone/tablet/desktop、scratch-touch-browser），步骤级核实为真实执行（Verify Chrome + 真实课堂 spec + 执行计数校验）。",
-            "主线 CI 未全绿：唯一取消 a1-u3-l05-check，12 分钟作业超时，旧 Install real Chrome 步骤耗时 11 分 51 秒未装完，真实 Chrome 课堂 spec 未跑到；属超时分类，非测试失败、非 Chrome 安装报错。workflow 仍有 21 处旧 Install real Chrome 步骤，仅 6 处已替换为 verify-runner-chrome 探测。"
+            "主线 CI 第一次运行的 a1-u3-l05-check 在旧 Install real Chrome 步骤等待 11 分 51 秒后因 12 分钟作业预算被取消，未进入课程断言。其他旧 Chrome 安装步骤仍有超时风险。",
+            "2026-11-20 在原主线合并 SHA 上仅定向重跑被取消的 a1-u3-l05-check。该 Job 的 39 条单测和 13 条真实 Chrome 测试通过，本次主线课程 CI 47/47 作业成功，任务问责与生产验证也已通过。",
+            "OPS-049 #558 集成 SHA f2394614d487c2c58e33224f57d62d1969112bc6 的课程 CI 44648617820（47/47）确认 12 个 Chrome 探测矩阵和此前失败或取消的课程浏览器作业均通过。"
           ]
         },
         "notes": "2026-11-19 10:43 duan 下达立即处理指令：OPS-049 最新 HEAD 1066258f 产品正在最后收口、暂不合并；共享 Chrome 安装问题须立即处理。Task-ID 核对：SYS-123 在建任务时确认未被占用（台账 139 条、最高 SYS-122、OPS-049；SYS-108 已完成且为历史 CI 治理规范、不得复用；开放 PR 无 SYS-123）。实证：#558（OPS-049，Codex，分支 codex/ops-049-v3-blockly，HEAD 1066258f）61 项检查 = 50 成功 + 7 失败 + 3 跳过 + 1 取消，失败的 7 项全部倒在 Install real Chrome 步骤（run 44443329275 作业明细已核），属环境故障、非代码失败；#558 暂不合并，4 号先做非作者代码及功能预审，Codex 手机整改提交新 HEAD 后再做最终增量审核；只有 CI 通过、4 号 PASS 后才进入合并，合并后主号部署预发布。主线 CI：run 44477711899（main 9c2d639d）结论 cancelled——47 作业 46 success、0 failure，唯一取消 a1-u3-l05-check（12 分钟作业超时，旧 Chrome 安装步骤耗时 11 分 51 秒未装完）；Chrome 矩阵 12 作业在主线全部 success；workflow 仍有 21 处旧 Install real Chrome 步骤（仅 6 处已替换），待后续处理；主线未恢复前不通知 Codex 更新 #558。"
@@ -4679,25 +4685,184 @@
       "notes": "2026-12-04 从 main 39453147 新建分支 ops-067-portfolio-unit-project-route；验收依据为 2026-12-04 16 批真实验收（B-G2-U1/U2/U3 三批均报同一断链）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。"
     },
     {
+      "id": "OPS-068",
+      "title": "G3 练习检查/保存后编辑器误锁修复（访客身份与校验端点一致）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "按项目负责人 2026-12-04 最终整改指令第一批 P0 第 2 项，修复 G3 练习检查/保存后编辑器锁死。根因三重叠加：练习页 owner 来自 draft-identity（访客 guest:<kc_guest_id>），编辑器锁校验 useWorkspaceSession 硬编码调 /create/session（create-owner，访客恒 guest），两者永远不等；校验只在 focus/pageshow 触发，挂载与保存/检查时不校验；锁置位后检查/保存流程无任何路径清除，只能刷新。只 G3 练习是把 draft-identity owner 喂给 ScratchCourseEditor 的消费者，四批全中；G3 课堂用 currentCreateOwner() 与校验端同源，G0/G1/G2 练习不挂此 hook，故不复现。修复：useWorkspaceSession 加可选 sessionUrl 参数（默认 /create/session），返回 { locked, revalidate }；编辑器加可选 sessionEndpoint prop 与锁横幅“重新核对”按钮；G3 练习 runner 传 /api/lesson-draft-owner；其余三处调用仅改返回值解构，仍用默认端点。不改挂载即校验、不改 catch 的 fail-closed 策略、不改 GUI 宿主与桥接、不改判定与存储键。100% 代码可修，不依赖 GUI 宿主重部署。",
+      "acceptance": [
+        "访客带 kc_guest_id cookie 时，G3 练习改作品、保存、检查、切标签页回来均不出现“当前账号无法确认”，检查通过且可标“已完成”",
+        "已登录账号一致不锁、不一致锁；校验接口失败仍按原有 fail-closed 策略锁死；锁后“重新核对”可解锁",
+        "课堂与创作中心仍走默认端点，行为不变",
+        "单测 6 条通过；create+practice 107 passed；golden-scratch 11 passed；tsc/eslint 改动文件 0 错误；E2E 新增 cookie 复现用例由 CI 跑",
+        "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/625",
+        "verification": "2026-12-04：本地 npx vitest run src/features/create/use-workspace-session.test.tsx 6 passed；npx vitest run src/features/create src/features/practice 20 文件 107 passed；npx vitest run src/features/lessons/golden-scratch 3 文件 11 passed；npx tsc --noEmit 改动文件 0 错误；npx eslint 改动 8 文件 0 错误 0 警告。"
+      },
+      "notes": "2026-12-04 从 main 39453147 新建分支 ops-068-g3-practice-session-lock；验收依据为 2026-12-04 16 批真实验收（G3 四批全部出现，其余 12 批未复现）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。注意：与 #624（OPS-067）同改台账尾部，若 #624 先合，本 PR 须以新 main 为基重建台账部分。"
+    },
+    {
+      "id": "OPS-069",
+      "title": "G1-U1 单元项目结局播报可发现性修复（点名结局句＋逐块类型标注）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "按项目负责人 2026-12-04 最终整改指令第一批 P0 第 3 项，修复 G1-U1 单元项目结局播报“无解”。核实结论：验收字面描述在 HEAD 上不成立，end-happy 选项确实存在（U1 项目 sayChoices 第 3 项），判定正确且解法可达；真实缺陷是可发现性缺失——下拉只显示 4 句文本无标注、finale-caption 字幕文本含“结尾”最误导、三条提示与目标验收均未点名结局句、失败文案直接露出内部枚举值 end-happy。修复：U1 项目 goals/suggestions/验收/hints 点名结局句“他们一起迎来了森林的夜晚。”；共享故事练习运行器逐块下拉加积木类型标注（播报结果/说一句话/显示字幕/说旁白）。只改文案与标注，不动引擎、判定、sayChoices，不放宽标准。全面排查 G1 故事练习 72 题＋4 项目、课堂 16 处 announcement、场景/条件/变量下拉、G0/G2/G3 项目，零其他同类缺失。",
+      "acceptance": [
+        "U1 项目的 goals/suggestions/验收标准/hints 均点名结局句文本",
+        "逐块台词下拉显示积木类型，播报块与台词块可区分",
+        "新增 line coverage 测试：全部 69 道练习＋4 个项目，判定与解法所用台词 id 均在下拉选项内；U1 项目文案点名结局句；全局改线不改变判定结果",
+        "回归测试通过；tsc/eslint 改动文件 0 错误",
+        "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/626",
+        "verification": "2026-12-04：本地 npx vitest run src/features/practice/g1-story-practice.test.ts 13 passed（原 10 条＋新增 3 条）；npx tsc --noEmit 改动文件 0 错误；npx eslint 改动 3 文件 0 错误 0 警告。"
+      },
+      "notes": "2026-12-04 从 main 39453147 新建分支 ops-069-g1-u1-project-end-happy；验收依据为 2026-12-04 16 批真实验收（B-G1-U1）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。修复后须在与 main 一致的部署上真机复核再关闭本项。"
+    },
+{
+    "id": "SYS-125",
+    "title": "Scratch GUI 宿主 CI/CD 自动化：容器化构建、版本管理、测试及部署流程",
+    "priority": "P0",
+    "category": "SYS",
+    "status": "in_review",
+    "dependencies": [],
+    "scope": "把 apps/scratch-host 纳入自动构建、版本管理、测试及部署流程，优先容器化（独立 Docker 镜像），不再依赖人工复制静态文件部署宿主。serve.mjs 加 opt-in 生产模式（SCRATCH_HOST_MODE=prod：CORS *、扁平布局、/ 返回 bridge-host.html、/health 与 /version.json、绑定与端口可配；开发默认行为不变）；flatten.mjs 铺平 site/ 并写 version.json；Dockerfile 多阶段构建（node:20，非 root，HEALTHCHECK 调 /health）；contract.json 版本兼容契约 v1；serve-prod.test.mjs 与 flatten.test.mjs（node:test）；scratch-host.yml（test/build/compat/drift-check，宿主代码未变不触发；只发布镜像、永不宣称已部署；CI 镜像内绝无 dance-show-starter.sb3）；scripts/scratch-host-deploy/（backup/deploy/rollback/status + README，只写仓库、不执行）；check-host-compat.mjs 漂移检查；Web 侧 /api/health 返回 GIT_SHA（Dockerfile.web 与 deploy.yml 传 GIT_SHA）。host.js 桥接协议本身不动；dance-show-starter.sb3 绝不进仓库/镜像，部署时只读 bind-mount。机器侧激活（Docker、deploy-agent、GHCR 凭证、starter 目录、8602 映射、备份目录）待部署方按 apps/scratch-host/README.md 核实，不在本任务执行。",
+    "acceptance": [
+          "serve.mjs 生产模式：CORS *、/health、/version.json（含实时 starterPresent）、/config.js 父 origin、/bridge-host.html 200、顶层 /static 与 /chunks 200、/dist/* 兼容、目录穿越 404、非 GET/HEAD 405；开发默认行为回归无变化",
+          "flatten.mjs：dist/* 全部移到 site 根、host.html 引用改写恰好一处、bridge-host.html 为复制品、version.json 内容正确（repoSha/scratchGui/contractVersion/builtAt/image）",
+          "Dockerfile：多阶段构建成功，run 段非 root、HEALTHCHECK 调 /health、EXPOSE 8602；镜像内无 dance-show-starter.sb3",
+          "scratch-host.yml：test（3 个 node:test 文件）通过；PR 只构建不推送 + 本地冒烟；push 推送 GHCR :<sha> 与 channel-<分支>，compat 拉已推送镜像重断言全部通过；drift-check 仅 workflow_dispatch",
+          "scripts/scratch-host-deploy/：backup 按 §3.1 校验、deploy 失败自动回滚并写记录、rollback 按备份恢复并重启旧容器、status 打印两端 SHA；均为仓库内脚本、未在机器上执行",
+          "check-host-compat.mjs：host/web SHA 先后判定正确，漂移非零退出，机器不可达明确报 unreachable",
+          "Web 侧：/api/health 返回 {status:'ok', sha}，GIT_SHA 未设时为 'unknown'；路由测试通过；GIT_SHA 不进 env 检查",
+          "PR 为 draft，不自行合并、不转 ready；台账与 changelog 已登记"
+    ],
+    "evidence": {
+          "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/633",
+          "head": "74dbb46f88833c645d4693117ea09f45adef0898",
+          "verification": "2026-12-04：本地 node --test serve-prod.test.mjs flatten.test.mjs 6 passed；host.settle.test.mjs 2 passed（未改 host.js）；prepare.mjs + flatten.mjs 端到端实测通过（npm pack 15.3.0 sha512 校验通过，site/ 铺平，version.json 正确）；生产模式 serve.mjs 实测：/health 200 + CORS、/version.json repoSha 正确且 starterPresent false、/ 200 扁平引用、真实 /static 与 /chunks 文件 200 + CORS、starter 404、POST 405；vitest src/app/api/health/route.test.ts 2 passed；eslint 改动 web 文件 0 错误；node --check 全部新 mjs、bash -n 全部 hook 脚本、workflow YAML 解析通过；本地无 docker，镜像构建与冒烟以 CI 为准；check-host-compat.mjs 对线上旧宿主实测报 UNREACHABLE（exit 2，旧宿主无 /version.json，如实）。",
+          "tests": [
+                "PR #633 门禁：待 CI 回读后补"
+          ]
+    },
+    "notes": "2026-12-04 从 main 9789099c 新建分支 sys-125-scratch-host-cicd；duan 定机器侧激活不再拿授权清单给他确认、活直接往前干，被安全检查拦住的步骤不绕路、如实记为拦停。机器侧激活清单（back-instabox 的 Docker 与 deploy-agent 配置、GHCR 拉取凭证复用、starter 资产目录、8602 端口映射、备份目录）见 apps/scratch-host/README.md，待部署方核实；自动化部署后的实际验证方案（键盘转发、舞蹈秀首访/回访、自由创作中心、正式课程、课后练习）同见该 README。未自行合并，待非作者复核与 CI 全绿后由 chief 处理。SYS-125 / PR #633 只交付容器化与镜像 CI；CD（自动部署、deploy-agent 接线、机器侧激活）未实现；合入 PR 不部署任何东西；激活事项继续 BLOCKED。"
+},
+    {
+      "id": "OPS-070",
+      "title": "无解关卡修复（G0-U2-L03 进阶缺吓一跳积木；G0-U4-L02 第 7 格越界）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "按项目负责人 2026-12-04 最终整改指令第一批 P0 第 5 项，修复两处无解关卡。P0-5a：G0-U2-L03 进阶目标、提示、解法全要求兔子 show_surprise，但工具箱 BELL_BLOCKS 无此积木；新增 BELL_SURPRISE_BLOCKS 仅供该题，基础/创作不动。P0-5b：课堂 G0-U4-L02 第 5 步 my-pinecone-trail，选项 x=7 落在 cols:7 的地图之外（stepLevel 只换 goal 不换 cols），底图扩一列 pineLevel(6, 8)（默认目标仍 x=6），labels 改 1 基，提示同步；练习 L02/L06 两道创作题按钮标签与场景/提示格数同步改 1 基，只改文案不动 level。两项共同盲点：旧单测只断言解法能过判定，从不检查解法用的值在界面上可选/可达；本 PR 补通用守门断言。不改判定引擎、不改 stepLevel、不改坐标系；系统性 0/1 基统一归 P1。",
+      "acceptance": [
+        "G0-U2-L03 进阶工具箱含 show_surprise，解法可真实拼出",
+        "G0-U4-L02 第 5 关选第 8 格（x=7）补一块前进可通过；6 步程序报 not_at_goal；标签等于第 x+1 格",
+        "通用守门：全部课堂创意步的每个 goalChoice 在 stepLevel 后仍在界内；全部练习解法/反例/初始脚本 token ∈ allowedBlocks，目标效果 ∈ allowedBlocks 且 ∈ 角色 can",
+        "回归测试通过；tsc/eslint 改动文件 0 错误",
+        "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/627",
+        "verification": "2026-12-04：本地 npx vitest run g0-u2-practice + g0-u4-practice + g0-u4-condition-lessons + g0-u1-grid-lessons + g0-u3-loop-lessons 5 文件 195 passed；npx tsc --noEmit 改动文件 0 错误；npx eslint 改动 7 文件 0 错误 0 警告。"
+      },
+      "notes": "2026-12-04 从 main 39453147 新建分支 ops-070-p0-5-unsolvable-levels；验收依据为 2026-12-04 16 批真实验收（B-G0-U2、G0-U4 练习与课堂）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。"
+    },
+    {
+      "id": "OPS-071",
+      "title": "G2-U4 刷新后作品丢失：恢复校验与保存守卫",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "按项目负责人 2026-12-04 最终整改指令第一批 P0 第 6 项，修复 G2-U4 刷新后作品丢失。根因 R1：恢复校验只看 targets 长度，GUI 默认作品与合并后双舞台都能通过，恢复失败又静默退回初始作品且页头仍显示旧保存时间，随后检查/切关把默认/初始作品写进库里覆盖好作品，revision 乐观锁拦不住（版本号对、内容错）。修复：新增共享守卫模块 restore-guard.ts（sameTargetNames / isStarterOverwrite / hashOfSb3），U4 恢复改 waitUntilProjectValid() + 名集合比对，对不上视为恢复失败（不设已保存、不放行检查/切关），只有校验通过的恢复才记 saved 与 savedAt，载入失败退回初始作品时明确提示；persistLevel 加初始作品覆盖守卫（初始作品哈希取载入时桥接侧往返哈希），显式重置/导入放行一次；G2-U3-L02 Studio 页同款弱校验顺带加固（恢复校验，不加保存守卫，其载入失败本来就不退回初始作品）。R2 无自动保存、无离开保护，只修时间的误导性，不加自动保存；R3 IndexedDB 打不开时吞错后 revision 冲突拒绝保存是正确 fail-closed，不改；R4 未登录共用 guest owner 须 duan 定，不在本 PR。不改 judge、引擎、坐标系、存储键、revision 锁与 V2 视觉。",
+      "acceptance": [
+        "默认工程（舞台 + Sprite1）与合并后双舞台恢复时被名集合比对拦住，不设已保存、不放行检查/切关",
+        "恢复失败退回初始作品时明确提示旧草稿仍在库里，页头不显示旧保存时间",
+        "恢复失败后检查/切关不把初始作品写进库里覆盖已保存作品；显式重置/导入后保存仍可用",
+        "L02 Studio 页同款弱校验同样拦住名集合不一致的恢复",
+        "回归测试通过；tsc/eslint 改动文件 0 错误（全仓 106 个 tsc 错误与 main 一致，全部在未改动文件）",
+        "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/628",
+        "verification": "2026-12-04：本地 npx vitest run restore-guard + storage + studio-core 3 文件 22 passed；g2-u4/shared + dance-show 9 文件 107 passed；npx eslint 改动 6 文件 0 错误 0 警告；npx tsc --noEmit 改动文件 0 错误（全仓 106 错误与 main 39453147 对照完全一致，既存）；npx playwright test g2-u4-course.spec.ts --list 新 E2E 用例已注册，真实 GUI 回归由 CI 跑。"
+      },
+      "notes": "2026-12-04 从 main 39453147 新建分支 ops-071-g2-u4-restore-validation；验收依据为 2026-12-04 16 批真实验收（G2-U4 刷新后作品丢失，已提至 P0）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。台账串行注意：#624–#627 先合并后，本 PR 的台账部分须以新 main 为基重建。"
+    },
+    {
+      "id": "OPS-019",
+      "title": "G0-U1 标题统一：课堂显示正式课名",
+      "priority": "P1",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "apps/web/src/content/curriculum/g0-u1-grid-lessons.ts、apps/web/src/content/curriculum/g0-u1-grid-lessons.test.ts；只改 5 课课堂显示标题并新增 1 条回归断言，不加 sceneTitle 字段、不接副标题，不改目录、详细稿、台账，不改 lessonId/前置/关卡文案/学习数据键/作品键，不改 V2，不改、不删现有测试断言。",
+      "acceptance": [
+        "5 课课堂 title 为目录正式名；L02 本就是正式名，无改动",
+        "新增标题回归断言通过",
+        "保留全部教学环节与已有测试；正式 CI 绿（本地临时检查不代替正式 CI）"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/638",
+        "mergeCommit": null,
+        "mainCI": null,
+        "tests": [],
+        "reviewer": null
+      },
+      "notes": "标题统一经首席 2026-11-02 裁定；duan 2026-12-05 16:38 裁定 #459 选 A：范围收窄为仅 5 课 title 改正式名＋回归测试，不含副标题（sceneTitle 字段及两处接线已失效，V3 栈无消费者）；旧 #459（head d8e0d7ac）不关闭，待本 PR 合并后 chief 再关；L05 副行防误读 open 项未裁定，本轮不动；基底 8eb175e7（#461 已合入后的 main）。"
+    },
+    {
+      "id": "OPS-072",
+      "title": "G2-U3-L03 真实 Scratch GUI Studio 接入（P0-4 第一课）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "按项目负责人 2026-12-04 最终整改指令第一批 P0 第 4 项，G2-U3-L03《随机出现的礼物》真实 Scratch GUI Studio 接入。旧受限 VM 课堂已开发完成，不重复开发课程，只照 L02（OPS-042）补 Studio 入口：studio/build-starter.ts（每关真实 .sb3，compileProject 同源，真实 SVG md5）、l03-studio-lesson.ts、project-store.ts（新库 kidscoding-g2-u3-l03）、run-trace.ts（真实 VM 逐帧，judgeRun 不改）、studio 页全文改写（文案取 L03_CONTENT）、路由、build-starter/studio-core/页测试、judge.vm.test.ts（L03 原来没有）、E2E spec；lesson-maturity.ts 只登记 Studio 路由（不登记旧 /learn 路由），试玩计数 62→63；studio 首页加入口。恢复校验按 P0-6 强校验从一开始写（waitUntilProjectValid + 共享 validateRestoredProject 全内容比对，失败不放行；#628 合并后已改 import 共享模块，不再留本地版）。不改 judge、contract、params、compile 教学参数，不改旧课堂与 L02，lesson-task-register.json 里 L03 仍 in_review / outline_not_playable。",
+      "acceptance": [
+        "Studio 路由 /studio/scratch/g2-u3-l03 返回 200 且 GUI iframe 挂载",
+        "课程详情页出现试玩入口并链到 Studio；每关 starter 载入后恰好 1 个舞台且角色名与 compileProject 一致",
+        "恢复完成前检查按钮禁用；切关先保存、保存失败不切换",
+        "恢复校验：存档与编辑器有效内容不一致时不设已保存、不放行检查/切关、不载入初始作品",
+        "回归测试通过；tsc/eslint 改动文件 0 错误",
+        "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/629",
+        "verification": "2026-12-04：本地 npx vitest run g2-u3-l03/studio + judge.vm.test.ts + lesson-maturity.test.ts 5 文件 40 passed；npx eslint 改动文件 0 错误 0 警告；npx tsc --noEmit 改动文件 0 错误（全仓 106 错误与 main 一致，既存）；npx playwright test g2-u3-l03-studio.spec.ts --list 12 用例可加载，真实 GUI 回归由 CI 跑。"
+      },
+      "notes": "2026-12-04 从 main 39453147 新建分支 ops-072-g2-u3-l03-studio；验收依据为 2026-12-04 16 批真实验收（G2-U3-L03～L06 课堂不可达）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。台账串行注意：#624–#628 先合并后，本 PR 的台账部分须以新 main 为基重建；lesson-maturity.ts 与 studio 首页的改动与 OPS-073–075 同位置追加，同样按合并顺序重建。2026-12-06 HOLD 收口（duan 10:08 裁定）：project-store 按 owner 隔离（复用 currentLessonDraftOwner / isKnownOwner，键 [owner, 关卡 id] 与 [owner, 'meta:lastLevel']），身份未确认时不读不写；初始化与切关读存档区分“不存在”（null，走初始作品）与“读取异常”（抛错，fail-closed，不载入初始作品、不放行保存）；补 A/B 账号隔离、读取异常、恢复后原存档字节不变测试。"
+    },
+    {
       "id": "OPS-081",
       "title": "G2-U3-L02 切关 catch 缺 restoreFailed 锁修复（P0-6 同类）",
       "priority": "P0",
       "category": "OPS",
       "status": "in_review",
       "dependencies": [],
-      "scope": "按 2026-12-05 P0 合并线第二阶段 switchLevel 评估，修复 G2-U3-L02 studio 页 switchLevel catch 分支缺失 restoreFailed 锁的 P0-6 同类缺陷。根因：切关第二个 try 的 catch 只写 setNotice，savePhase/savedInfo/projectReady 全不动，检查按钮保持可用；检查先 persistProject 再判定，随后一次检查即可把编辑器里未知/残缺内容写进目标关库覆盖好作品；页头残留旧关保存时间。修复按 L03 校验失败分支与 L06 loadStoredAndCheck 的既定模式：新增 restoreFailed state 全套，catch 内补 setRestoreFailed(true) + setSavePhase('failed') + setSavedInfo(null) + setNotice(RESTORE_FAILED_NOTICE)，并接进检查/切关/导入/恢复初始作品四处守卫、检查按钮 disabled、页头 saveMessage 分支；切关改为先校验后切关（载入 → waitUntilProjectValid → sameTargetNames，对不上返回失败、不设已保存、不放行、不切关，失败走同一把锁）；初始恢复的 targets.length>0 空校验换成 waitUntilProjectValid + 名集合比对。sameTargetNames 用页内本地版（约 10 行，与 L03/L04/L05/L06 本地版逻辑一致），#628 合并后改为 import 共享模块。不改课堂、判定、存储键、路由与试玩注册；不自行合并、部署或关账。",
+      "scope": "按 2026-12-05 P0 合并线第二阶段 switchLevel 评估，修复 G2-U3-L02 studio 页 switchLevel catch 分支缺失 restoreFailed 锁的 P0-6 同类缺陷，并落地 #629 已验收的 owner 隔离与读取区分两项保护。根因：切关第二个 try 的 catch 只写 setNotice，savePhase/savedInfo/projectReady 全不动，检查按钮保持可用；检查先 persistProject 再判定，随后一次检查即可把编辑器里未知/残缺内容写进目标关库覆盖好作品；页头残留旧关保存时间。修复：初始恢复与切关共用 restore-guard.ts 的 validateRestoredProject 全内容比对（#628 已合并，共享校验已在 main 中；本 PR 删掉分支原有的本地名集合 sameTargetNames，不再留本地版）；新增 restoreFailed state 全套，接进检查/切关/导入/恢复初始作品四处守卫、检查按钮 disabled、页头 saveMessage 分支；切关改为先校验后切关（载入目标关存档 → waitUntilProjectValid → 共享校验，对不上返回失败、不设已保存、不放行、不切关，失败走同一把锁）；四操作（导入/重置/检查/切关）共用同步互斥锁 + 关卡 ID 绑定；importFile fail-closed（保存失败不载入、不显示已导入；保存成功但载入失败进 fail-closed，提示刷新恢复已导入作品）；project-store 按 L03 模式按 owner 隔离（复用 currentLessonDraftOwner / isKnownOwner，键 [owner, 关卡 id] 与 [owner, meta:lastLevel]，库 kidscoding-g2-u3-l02），身份未确认时不读不写；初始化与切关读存档区分不存在（null，走初始作品）与读取异常（抛错，fail-closed，不载入初始作品、不放行保存）。页测试 19 个用例（含同名角色脚本不同、导入两个异常分支、互斥锁、身份未确认、初始化/切关读取异常、切关时身份未确认、账号锁住、账号中途切换），store 测试 5 个用例（A/B 隔离、身份未确认抛错、不存在返回 null、损坏抛错、失败后字节不变）。不改课堂、判定、路由与试玩注册；不自行合并、部署或关账。",
       "acceptance": [
         "切关载入抛错时置 restoreFailed 锁：页头不再显示旧关保存时间，检查按钮禁用，检查/切关/导入/恢复初始作品全部禁用",
-        "切关目标关存档与编辑器名集合对不上时留在当前关、不设已保存、不放行检查、不记目标关为上次关卡",
-        "初始恢复名集合对不上时不设已保存、不放行检查、不载入初始作品",
-        "页测试新增 3 个针对性用例（初始恢复失败、切关恢复失败、切关载入抛错），既有 6 个用例仍通过；tsc/eslint 改动文件 0 错误",
+        "切关目标关存档与编辑器有效内容对不上时留在当前关、不设已保存、不放行检查、不记目标关为上次关卡；同名角色脚本不同也被共享校验拦住",
+        "初始恢复内容对不上时不设已保存、不放行检查、不载入初始作品",
+        "导入保存失败时不载入文件、不显示已导入，原作品未动；导入保存成功但载入失败时进 fail-closed，提示刷新恢复已导入的作品",
+        "导入进行中切关不执行，锁释放后切关恢复；身份未确认时不读任何存档；读存档异常进 fail-closed，不载入初始作品、不放行保存；账号锁住/中途切换不重读新账号存档",
+        "页测试 19 个用例、store 测试 5 个用例通过；tsc/eslint 改动文件 0 错误",
         "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
         "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/637",
         "verification": ""
       },
-      "notes": "2026-12-05 从 main 9789099c 新建分支 ops-081-g2-u3-l02-switchlevel-restore-lock；L02 不在 #629–#632 任一分支内，变基带不走，故另立本修复。OPS 号核实：台账 main 上最大 OPS-067；OPS-076/079 已有分支（ops-076-drag-adsorption、ops-079-teaching-flow），OPS-077/078/080 已有 open PR（#636/#635/#634），OPS-081 为下一个真正空闲号。注意：本 PR 的初始恢复加固与 #628（OPS-071）对同一段的改动文本重叠，#628 先合并时变基需人工消解（两者等价：#628 用 restore-guard.ts 共享 import，本 PR 用页内本地版 + restoreFailed state）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。"
+      "notes": "2026-12-05 从 main 9789099c 新建分支 ops-081-g2-u3-l02-switchlevel-restore-lock；L02 不在 #629–#632 任一分支内，变基带不走，故另立本修复。2026-12-06 变基至 main 4fe829db（merge commit，父 5fb0fd92 + 4fe829db）：与 #628（OPS-071）重叠已消解——main 的 L02 页已含共享 validateRestoredProject import 与初始恢复本地 restoreFailed 门禁，本 PR 删掉分支本地 sameTargetNames 改用共享校验，并补齐 restoreFailed state、四操作互斥锁、owner 隔离、读取异常 fail-closed、import fail-closed；空提交 4b612cc7 留作记录，未抹除。OPS 号核实：台账 main 上最大 OPS-067；OPS-076/079 已有分支（ops-076-drag-adsorption、ops-079-teaching-flow），OPS-077/078/080 已有 open PR（#636/#635/#634），OPS-081 为下一个真正空闲号。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。"
     }
     ]
 }

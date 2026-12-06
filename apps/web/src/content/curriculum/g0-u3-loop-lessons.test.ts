@@ -253,3 +253,18 @@ describe('G0-U3 loop lessons (Hark A, SYS-107 repeat on the grid engine)', () =>
     })
   })
 })
+
+describe('creative goal choices stay inside the map (OPS-070)', () => {
+  it('every creative goal choice lands inside the level the child actually runs on', () => {
+    for (const lesson of lessons) {
+      for (const step of lesson.steps) {
+        if (!step.creative?.goalChoices) continue
+        for (const goal of step.creative.goalChoices) {
+          const level = stepLevel(step, { creative: { [step.id]: { goal } } })
+          expect(goal.x, `${lesson.id}/${step.id} goal x=${goal.x} outside ${level.cols} cols`).toBeLessThan(level.cols)
+          expect(goal.y, `${lesson.id}/${step.id} goal y=${goal.y} outside ${level.rows} rows`).toBeLessThan(level.rows)
+        }
+      }
+    }
+  })
+})
