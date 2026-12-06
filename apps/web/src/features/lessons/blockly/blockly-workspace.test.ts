@@ -1,7 +1,7 @@
 import * as Blockly from 'blockly'
 import { describe, expect, it } from 'vitest'
 
-import { clearWorkspaceKeepHat, replaceEmptyHats } from './blockly-workspace'
+import { clearWorkspaceKeepHat, deleteBlockKeepChain, replaceEmptyHats } from './blockly-workspace'
 import { registerKidsBlocks } from './register-kids-blocks'
 
 registerKidsBlocks()
@@ -118,6 +118,24 @@ describe('replaceEmptyHats (OPS-078)', () => {
     expect(programs(workspace)).toEqual([])
     chain(workspace, ['when_start', 'move_right', 'say_line'])
     expect(programs(workspace)).toEqual([['when_start', 'move_right', 'say_line']])
+    workspace.dispose()
+  })
+})
+
+describe('deleteBlockKeepChain (OPS-078)', () => {
+  it('deleting the start hat keeps the rest of the stack (E3 missing-start)', () => {
+    const workspace = makeWorkspace()
+    const blocks = chain(workspace, ['when_start', 'say_line', 'move_right'])
+    deleteBlockKeepChain(blocks[0])
+    expect(programs(workspace)).toEqual([['say_line', 'move_right']])
+    workspace.dispose()
+  })
+
+  it('deleting a middle block heals the stack', () => {
+    const workspace = makeWorkspace()
+    const blocks = chain(workspace, ['when_start', 'say_line', 'move_right'])
+    deleteBlockKeepChain(blocks[1])
+    expect(programs(workspace)).toEqual([['when_start', 'move_right']])
     workspace.dispose()
   })
 })

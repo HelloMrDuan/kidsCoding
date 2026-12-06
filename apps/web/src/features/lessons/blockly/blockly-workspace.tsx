@@ -72,6 +72,24 @@ export function replaceEmptyHats(workspace: Blockly.Workspace, type: string): vo
     }
   }
 }
+/**
+ * OPS-078: delete one block and keep the rest of its stack. `dispose(true)`
+ * is documented to heal the gap, but on a top block (no previous
+ * connection) Blockly 12.5.1 drops the following chain with the block —
+ * E3 missing-start ended with an empty draft after deleting the start hat,
+ * although the hat was correctly selected and the delete button was hit.
+ * Detach the next block first when the target has no connected previous,
+ * so only the selected block is removed and the rest stays as its own stack.
+ * Exported so the rule is unit-testable with a headless workspace.
+ */
+export function deleteBlockKeepChain(block: Blockly.Block): void {
+  const next = block.nextConnection
+  if (!block.previousConnection?.isConnected() && next?.isConnected()) {
+    next.disconnect()
+  }
+  block.dispose(true)
+}
+
 
 /**
  * UX-203: the keyboard-navigation plugin's styles and its deferring toolbox
@@ -867,7 +885,7 @@ export function BlocklyWorkspace({
     }
     lastSelectedBlockIdRef.current = null
     if (!target) return
-    target.dispose(true)
+    deleteBlockKeepChain(target)
     onSnapshotChange(snapshotOf(workspace))
     showFromTopRef.current?.()
   }
