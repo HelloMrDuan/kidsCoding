@@ -139,3 +139,22 @@ function G0_U3_PROJECT_EXERCISE(): GridPracticeExercise {
     counterExamples: G0_U3_PROJECT.counterExamples ?? [],
   }
 }
+
+describe('OPS-077: corrected 1-based display strings', () => {
+  it('L02/advanced names puddles and home in 1-based columns', () => {
+    const advanced = G0_U3_GRID_PRACTICE['G0-U3-L02'].exercises[1]
+    expect(advanced.scenario).toBe('这条路一个单元是“跳过水坑、在干地上走一格”。水坑在 2 和 5 格，家在第 7 格。')
+  })
+
+  it('L03/advanced and the unit project name pots in 1-based columns', () => {
+    const advanced = G0_U3_GRID_PRACTICE['G0-U3-L03'].exercises[1]
+    expect(advanced.goal).toBe('用重复积木，给 3、5、7、9 格的四盆花各浇一次水。')
+    expect(G0_U3_PROJECT.goals[1]).toBe('给 3、5、7、9 格的四盆花各浇一次水')
+    expect(G0_U3_PROJECT.level!.pots).toEqual([
+      { x: 2, y: 1 },
+      { x: 4, y: 1 },
+      { x: 6, y: 1 },
+      { x: 8, y: 1 },
+    ])
+  })
+})
