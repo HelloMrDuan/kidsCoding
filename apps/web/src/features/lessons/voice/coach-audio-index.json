@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T08:43:26.028Z",
+  "generatedAt": "2026-12-05T12:58:29.784Z",
   "entries": [
     {
       "audioKey": "G0-U1-L01/completion",
       "speaker": "xiaoyi",
       "category": "completion",
-      "text": "按下开始，小狐狸出发：5 关全部真的跑通了！",
-      "file": "/audio/coach/v1/5560fd7deea7e92f4741c8eb.mp3"
+      "text": "小狐狸认识按钮：5 关全部真的跑通了！",
+      "file": "/audio/coach/v1/db3870598c859473b436a5a9.mp3"
     },
     {
       "audioKey": "G0-U1-L01/diagnosis/disconnected",
@@ -202,8 +202,8 @@
       "audioKey": "G0-U1-L01/opening",
       "speaker": "xiaoxiao",
       "category": "opening",
-      "text": "欢迎来到《按下开始，小狐狸出发》。小狐狸住在树屋里，门口挂着两块指令牌：一块是黄色的“开始时”，一块画着向右的箭头。只有先有“开始时”，箭头才会动起来。",
-      "file": "/audio/coach/v1/31760db692d43ce0b60ab9ae.mp3"
+      "text": "欢迎来到《小狐狸认识按钮》。小狐狸住在树屋里，门口挂着两块指令牌：一块是黄色的“开始时”，一块画着向右的箭头。只有先有“开始时”，箭头才会动起来。",
+      "file": "/audio/coach/v1/b17f05695bcc958ef56c610e.mp3"
     },
     {
       "audioKey": "G0-U1-L01/stop-before-river/hint-1",
@@ -482,8 +482,8 @@
       "audioKey": "G0-U1-L03/completion",
       "speaker": "xiaoyi",
       "category": "completion",
-      "text": "数一数，刚好走三步：5 关全部真的跑通了！",
-      "file": "/audio/coach/v1/02bff808f74e77840bc9a408.mp3"
+      "text": "向右走三步：5 关全部真的跑通了！",
+      "file": "/audio/coach/v1/9d94672751361780e6c5282c.mp3"
     },
     {
       "audioKey": "G0-U1-L03/diagnosis/disconnected",
@@ -671,8 +671,8 @@
       "audioKey": "G0-U1-L03/opening",
       "speaker": "xiaoxiao",
       "category": "opening",
-      "text": "欢迎来到《数一数，刚好走三步》。松鼠在蘑菇屋门口立了一块数数牌，牌上挂着三颗橡果：走一格，数一颗。小狐狸要刚好走到门口：少走够不着，多走就走过了。",
-      "file": "/audio/coach/v1/79b3a49c3aee0f3fab6eba73.mp3"
+      "text": "欢迎来到《向右走三步》。松鼠在蘑菇屋门口立了一块数数牌，牌上挂着三颗橡果：走一格，数一颗。小狐狸要刚好走到门口：少走够不着，多走就走过了。",
+      "file": "/audio/coach/v1/2956138dccce05123be434a6.mp3"
     },
     {
       "audioKey": "G0-U1-L03/walk-left/hint-1",
@@ -748,8 +748,8 @@
       "audioKey": "G0-U1-L04/completion",
       "speaker": "xiaoyi",
       "category": "completion",
-      "text": "转个弯，绕开大石头：5 关全部真的跑通了！",
-      "file": "/audio/coach/v1/e208c2ef2f5b8acc149a1813.mp3"
+      "text": "转弯避开石头：5 关全部真的跑通了！",
+      "file": "/audio/coach/v1/eec82076387a09fa44d4d8b5.mp3"
     },
     {
       "audioKey": "G0-U1-L04/cross-bridge/hint-1",
@@ -874,8 +874,8 @@
       "audioKey": "G0-U1-L04/opening",
       "speaker": "xiaoxiao",
       "category": "opening",
-      "text": "欢迎来到《转个弯，绕开大石头》。一块大石头挡住了直路。路口有块转弯牌，画着向左转、向右转两只弯箭头。小狐狸不能穿过石头，要先转个弯，绕过去再走。",
-      "file": "/audio/coach/v1/62806a3f83d2044d8957d09c.mp3"
+      "text": "欢迎来到《转弯避开石头》。一块大石头挡住了直路。路口有块转弯牌，画着向左转、向右转两只弯箭头。小狐狸不能穿过石头，要先转个弯，绕过去再走。",
+      "file": "/audio/coach/v1/0d65ecb6f1beedb69fa8373e.mp3"
     },
     {
       "audioKey": "G0-U1-L04/turn-not-walk/error-lab",
@@ -958,8 +958,8 @@
       "audioKey": "G0-U1-L05/completion",
       "speaker": "xiaoyi",
       "category": "completion",
-      "text": "先拿钥匙再开门：5 关全部真的跑通了！",
-      "file": "/audio/coach/v1/97ad8feab73acd19d9f2ea0b.mp3"
+      "text": "先开门再前进：5 关全部真的跑通了！",
+      "file": "/audio/coach/v1/064e2c4df15a1376caa94b2e.mp3"
     },
     {
       "audioKey": "G0-U1-L05/diagnosis/disconnected",
@@ -1217,15 +1217,15 @@
       "audioKey": "G0-U1-L05/opening",
       "speaker": "xiaoxiao",
       "category": "opening",
-      "text": "欢迎来到《先拿钥匙再开门》。树洞门锁着，门口的挂钩牌上画着钥匙和小锁：先拿钥匙，才能开锁。金钥匙放在路上，小狐狸要先捡钥匙、再开门，最后才能走过去。顺序反了，门不会开。",
-      "file": "/audio/coach/v1/f22ae3b53a30a02c301bd7f9.mp3"
+      "text": "欢迎来到《先开门再前进》。树洞门锁着，门口的挂钩牌上画着钥匙和小锁：先拿钥匙，才能开锁。金钥匙放在路上，小狐狸要先捡钥匙、再开门，最后才能走过去。顺序反了，门不会开。",
+      "file": "/audio/coach/v1/1297be367e344ca12381ab63.mp3"
     },
     {
       "audioKey": "G0-U1-L06/completion",
       "speaker": "xiaoyi",
       "category": "completion",
-      "text": "做一张森林寻路卡：5 关全部真的跑通了！",
-      "file": "/audio/coach/v1/38aded28383aa2271ce3168d.mp3"
+      "text": "制作森林寻路卡：5 关全部真的跑通了！",
+      "file": "/audio/coach/v1/ad19983c65ce162cdb75d1e8.mp3"
     },
     {
       "audioKey": "G0-U1-L06/diagnosis/disconnected",
@@ -1455,8 +1455,8 @@
       "audioKey": "G0-U1-L06/opening",
       "speaker": "xiaoxiao",
       "category": "opening",
-      "text": "欢迎来到《做一张森林寻路卡》。森林向导摊开一张手绘地图，请你给新来的小伙伴做一张寻路卡：路上有石头、小河，还有一扇锁着的树洞门。你的程序就是寻路卡。",
-      "file": "/audio/coach/v1/b194cb3c1d12c00530f59473.mp3"
+      "text": "欢迎来到《制作森林寻路卡》。森林向导摊开一张手绘地图，请你给新来的小伙伴做一张寻路卡：路上有石头、小河，还有一扇锁着的树洞门。你的程序就是寻路卡。",
+      "file": "/audio/coach/v1/356d9997ea51109418002a97.mp3"
     },
     {
       "audioKey": "G0-U1-L06/warmup-obstacles/hint-1",

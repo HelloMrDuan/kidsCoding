@@ -6,15 +6,22 @@
  *    关卡面板默认收起、文件菜单只露真实能力。
  * 2. 恢复：无保存作品时载入第一关初始作品；有保存作品时载入它
  *    并回到“已保存”（绑定恢复作品）。
- * 3. 恢复校验（P0-6 强校验）：载入存档后编辑器里的作品与已保存
- *    的名集合对不上时，恢复失败——不设已保存、不放行检查/切关、
- *    不载入初始作品，提示恢复失败。
+ * 3. 恢复校验（P0-6 强校验，共享 validateRestoredProject）：载入存档
+ *    后编辑器里的作品与已保存的有效内容对不上时，恢复失败——
+ *    不设已保存、不放行检查/切关、不载入初始作品，提示恢复失败
+ *    并给出具体原因；同名角色脚本不同也会被拦住（名集合校验会漏过）。
  * 4. 检查全流程：桥接直读 → 保存 → 真实运行轨迹（此处替身）→
  *    judge.ts 三层判定在面板呈现；第一关含预测对照。
  * 5. 保存真实性：保存失败时顶栏显示“未能保存”，判定结果仍在。
  * 6. 切关：先保存当前关，再载入目标关的初始作品；切关恢复
- *    失败时先校验后切关——目标关存档与编辑器名集合对不上
- *    就留在当前关、不置已保存、不放行检查/切关。
+ *    失败时先校验后切关——目标关存档与编辑器有效内容对不上
+ *    就留在当前关、不置已保存、不放行检查/切关；目标关作品
+ *    载入抛错时进 fail-closed，锁住编辑器等刷新重试。
+ * 7. 导入异常分支：保存失败时不载入文件、不显示“已导入”，原作
+ *    品未动；保存成功但载入失败时进 fail-closed，提示刷新恢复
+ *    已导入的作品。
+ * 8. 四操作互斥锁：导入、重置、检查、切关共用一把同步锁，导入
+ *    进行中切关不执行，锁释放后切关恢复。
  *
  * 真实 VM 运行本身由 studio-core.test.ts 与 judge.vm.test.ts 在
  * 真实 scratch-vm 上验证，这里替身 runProjectTrace 只为驱动页面
@@ -96,6 +103,35 @@ function bridgeProject(names?: string[]) {
     sb3: new ArrayBuffer(16),
     byteLength: 16,
   }
+}
+
+function bridgeProjectWith(project: unknown) {
+  return {
+    project,
+    projectJson: '{}',
+    sb3: new ArrayBuffer(16),
+    byteLength: 16,
+  }
+}
+
+/** 同名角色但脚本不同：礼物角色多一块“移动 10 步”积木（共享校验须拦住，名集合校验会漏过）。 */
+function projectWithExtraBlock() {
+  const project = minimalProject()
+  const gift = project.targets[1]
+  gift.blocks = {
+    b1: {
+      opcode: 'motion_movesteps',
+      next: null,
+      parent: null,
+      inputs: { STEPS: [1, [4, '10']] },
+      fields: {},
+      shadow: false,
+      topLevel: true,
+      x: 0,
+      y: 0,
+    },
+  }
+  return project
 }
 
 /** 第一关演示程序的真实轨迹形状：固定种子 10 个位置，3 次跑出范围。 */
@@ -197,7 +233,7 @@ describe('G2U3L03StudioPage (OPS-072)', () => {
     )
   })
 
-  it('恢复校验失败：名集合对不上时不设已保存、不放行检查、不载入初始作品', async () => {
+  it('恢复校验失败：内容对不上时不设已保存、不放行检查、不载入初始作品', async () => {
     const bytes = new ArrayBuffer(2048)
     mockLoadLastLevel.mockResolvedValue('solve')
     mockLoadLevelProject.mockResolvedValue({
@@ -307,7 +343,7 @@ describe('G2U3L03StudioPage (OPS-072)', () => {
     expect(mockSaveLastLevel).toHaveBeenCalledWith('solve')
   })
 
-  it('切关恢复失败：目标关存档与编辑器名集合对不上时留在当前关、不置已保存、检查保持禁用', async () => {
+  it('切关恢复失败：目标关存档与编辑器内容对不上时留在当前关、不置已保存、检查保持禁用', async () => {
     const bytes = new ArrayBuffer(2048)
     mockLoadLevelProject.mockImplementation(async (level: string) =>
       level === 'solve'
@@ -350,5 +386,179 @@ describe('G2U3L03StudioPage (OPS-072)', () => {
     // 只载入过两次（初始作品 + 目标关存档），没有退回初始作品。
     expect(mockLoadProject).toHaveBeenCalledTimes(2)
     expect(mockLoadProject.mock.calls[1][0].data).toBe(bytes)
+  })
+
+  it('恢复校验失败：同名角色脚本不同时共享校验拦住（名集合校验会漏过）', async () => {
+    const bytes = new ArrayBuffer(2048)
+    mockLoadLastLevel.mockResolvedValue('solve')
+    mockLoadLevelProject.mockResolvedValue({
+      bytes,
+      savedAt: new Date('2026-12-04T09:00:00').getTime(),
+    })
+    // 编辑器里的作品与已保存的同名（Stage/礼物），但礼物角色多了一块积木。
+    mockWaitUntilProjectValid.mockResolvedValue(
+      bridgeProjectWith(projectWithExtraBlock()),
+    )
+    render(<G2U3L03StudioPage />)
+    fireEvent.click(screen.getByTestId('l03-levels-toggle'))
+    await waitFor(() =>
+      expect(screen.getByTestId('l03-notice')).toHaveTextContent('恢复失败'),
+    )
+    expect(screen.getByTestId('l03-notice')).toHaveTextContent('积木不一样')
+    expect(screen.getByTestId('l03-notice')).toHaveTextContent(
+      '已保存的作品还在库里',
+    )
+    // 只载入过一次（存档那次），没有退回初始作品。
+    expect(mockLoadProject).toHaveBeenCalledTimes(1)
+    expect(screen.getByTestId('l03-check-button')).toBeDisabled()
+    expect(screen.getByTestId('studio-save-chip')).not.toHaveTextContent(
+      '已保存到本机',
+    )
+  })
+
+  it('导入：保存失败时不载入文件、不显示“已导入”，原作品未动', async () => {
+    mockSaveLevelProject.mockRejectedValue(new Error('配额不足'))
+    render(<G2U3L03StudioPage />)
+    await waitFor(() =>
+      expect(screen.getByTestId('l03-check-button')).not.toBeDisabled(),
+    )
+    fireEvent.click(screen.getByTestId('l03-levels-toggle'))
+    const file = new File([new ArrayBuffer(16)], 'import.sb3', {
+      type: 'application/octet-stream',
+    })
+    fireEvent.change(screen.getByTestId('l03-file-input'), {
+      target: { files: [file] },
+    })
+    await waitFor(() =>
+      expect(screen.getByTestId('l03-notice')).toHaveTextContent('导入失败'),
+    )
+    expect(screen.getByTestId('l03-notice')).toHaveTextContent(
+      '这一版没能保存到本机，原作品未动',
+    )
+    expect(screen.getByTestId('l03-notice')).not.toHaveTextContent('已导入')
+    // 只载入过一次（初始作品），导入的文件没有被载入。
+    expect(mockLoadProject).toHaveBeenCalledTimes(1)
+    expect(screen.getByTestId('l03-check-button')).not.toBeDisabled()
+  })
+
+  it('导入：保存成功但载入失败时进入 fail-closed，提示刷新恢复已导入的作品', async () => {
+    let loads = 0
+    mockLoadProject.mockImplementation(async () => {
+      loads += 1
+      if (loads > 1) throw new Error('桥接超时')
+      return []
+    })
+    render(<G2U3L03StudioPage />)
+    await waitFor(() =>
+      expect(screen.getByTestId('l03-check-button')).not.toBeDisabled(),
+    )
+    fireEvent.click(screen.getByTestId('l03-levels-toggle'))
+    const file = new File([new ArrayBuffer(64)], 'import.sb3', {
+      type: 'application/octet-stream',
+    })
+    fireEvent.change(screen.getByTestId('l03-file-input'), {
+      target: { files: [file] },
+    })
+    await waitFor(() =>
+      expect(screen.getByTestId('l03-notice')).toHaveTextContent(
+        '导入的文件已保存到本机，但载入编辑器失败',
+      ),
+    )
+    expect(screen.getByTestId('l03-notice')).toHaveTextContent(
+      '请刷新页面重试，刷新后会载入已导入的这一版',
+    )
+    // 已导入存档只写过一次（导入那次），之后检查/切关都被拦住，不会再写。
+    expect(mockSaveLevelProject).toHaveBeenCalledTimes(1)
+    expect(mockSaveLevelProject).toHaveBeenCalledWith(
+      'explore',
+      expect.any(ArrayBuffer),
+    )
+    expect(screen.getByTestId('l03-check-button')).toBeDisabled()
+    expect(screen.getByTestId('studio-save-message')).toHaveTextContent(
+      '恢复失败，请刷新页面重试',
+    )
+  })
+
+  it('切关载入失败：目标关作品载入抛错时留在当前关、锁住编辑器，等刷新重试', async () => {
+    const bytes = new ArrayBuffer(2048)
+    mockLoadLevelProject.mockImplementation(async (level: string) =>
+      level === 'solve'
+        ? { bytes, savedAt: new Date('2026-12-04T09:00:00').getTime() }
+        : null,
+    )
+    // 目标关存档载入时桥接抛错（初始作品载入正常）。
+    mockLoadProject.mockImplementation(async (arg: { data: ArrayBuffer }) => {
+      if (arg.data === bytes) throw new Error('桥接超时')
+      return []
+    })
+    render(<G2U3L03StudioPage />)
+    await waitFor(() =>
+      expect(screen.getByTestId('l03-check-button')).not.toBeDisabled(),
+    )
+    fireEvent.click(screen.getByTestId('l03-levels-toggle'))
+    fireEvent.click(screen.getByTestId('l03-level-switch-solve'))
+    await waitFor(() =>
+      expect(screen.getByTestId('l03-notice')).toHaveTextContent(
+        '切关时载入作品失败',
+      ),
+    )
+    expect(screen.getByTestId('l03-notice')).toHaveTextContent(
+      '还留在上一关，请刷新页面重试',
+    )
+    expect(
+      screen.getByTestId('l03-level-current-explore'),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByTestId('l03-level-current-solve'),
+    ).not.toBeInTheDocument()
+    expect(screen.getByTestId('l03-check-button')).toBeDisabled()
+    expect(mockSaveLastLevel).not.toHaveBeenCalledWith('solve')
+    // 只载入过两次（初始作品 + 目标关存档那次尝试）。
+    expect(mockLoadProject).toHaveBeenCalledTimes(2)
+  })
+
+  it('导入与切关并发：导入进行中切关不执行，锁释放后切关恢复', async () => {
+    let releaseImport: (() => void) | null = null
+    mockLoadProject.mockImplementation(async (arg: { data: ArrayBuffer }) => {
+      if (arg.data.byteLength === 64) {
+        await new Promise<void>((resolve) => {
+          releaseImport = resolve
+        })
+      }
+      return []
+    })
+    render(<G2U3L03StudioPage />)
+    await waitFor(() =>
+      expect(screen.getByTestId('l03-check-button')).not.toBeDisabled(),
+    )
+    fireEvent.click(screen.getByTestId('l03-levels-toggle'))
+    const file = new File([new ArrayBuffer(64)], 'import.sb3', {
+      type: 'application/octet-stream',
+    })
+    fireEvent.change(screen.getByTestId('l03-file-input'), {
+      target: { files: [file] },
+    })
+    // 等导入进入载入等待（保存已发生，载入被挂起）。
+    await waitFor(() => expect(mockSaveLevelProject).toHaveBeenCalledTimes(1))
+    fireEvent.click(screen.getByTestId('l03-level-switch-solve'))
+    // 切关被互斥锁拦住：没有为切关保存当前关，也没有切过去。
+    expect(mockSaveLevelProject).toHaveBeenCalledTimes(1)
+    expect(
+      screen.getByTestId('l03-level-current-explore'),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByTestId('l03-level-current-solve'),
+    ).not.toBeInTheDocument()
+    // 放行导入，导入完成后再切关，恢复正常。
+    releaseImport?.()
+    await waitFor(() =>
+      expect(screen.getByTestId('l03-notice')).toHaveTextContent('已导入'),
+    )
+    fireEvent.click(screen.getByTestId('l03-level-switch-solve'))
+    await waitFor(() =>
+      expect(
+        screen.getByTestId('l03-level-current-solve'),
+      ).toBeInTheDocument(),
+    )
   })
 })
