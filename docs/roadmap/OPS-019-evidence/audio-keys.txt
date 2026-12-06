@@ -1,0 +1,13 @@
+# OPS-019 × OPS-059: G0-U1 title-rename audio regeneration scope.
+# Exactly the ten opening/completion clips whose spoken text contains a renamed
+# lesson title. L02 keeps its formal title, so it is intentionally not listed.
+G0-U1-L01/opening
+G0-U1-L01/completion
+G0-U1-L03/opening
+G0-U1-L03/completion
+G0-U1-L04/opening
+G0-U1-L04/completion
+G0-U1-L05/opening
+G0-U1-L05/completion
+G0-U1-L06/opening
+G0-U1-L06/completion

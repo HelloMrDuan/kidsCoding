@@ -214,10 +214,10 @@ const L02: GridPracticeLevel = {
     ),
     gx(
       'G0-U4-L02', 'creative', '我选树洞位置',
-      '三颗松果在 1、3、5 格。树洞可以搬到第 6、7 或 8 格。',
+      '三颗松果在 2、4、6 格。树洞可以搬到第 7、8 或 9 格。',
       '选一个树洞位置，把三颗松果都捡起来，再走到你选的那一格。',
       [15, 30],
-      ['松果位置不变，变的只是最后多走几格。', '先保证三颗松果都捡到，再数到树洞的步数。', '例如树洞在第 8 格：捡完第三颗后，再向前走三格。'],
+      ['松果位置不变，变的只是最后多走几格。', '先保证三颗松果都捡到，再数到树洞的步数。', '例如树洞在第 9 格：捡完第三颗后，再向前走三格。'],
       ['when_start', F, PICK, IF],
       pineLevel(6, [1, 3, 5], 3),
       [
@@ -230,9 +230,9 @@ const L02: GridPracticeLevel = {
         kind: 'creative',
         starterBlocks: P(f, pick),
         goalChoices: [
-          { cell: { x: 6, y: 0 }, label: '第 6 格', level: pineLevel(6, [1, 3, 5], 3) },
-          { cell: { x: 7, y: 0 }, label: '第 7 格', level: pineLevel(7, [1, 3, 5], 3) },
-          { cell: { x: 8, y: 0 }, label: '第 8 格', level: pineLevel(8, [1, 3, 5], 3) },
+          { cell: { x: 6, y: 0 }, label: '第 7 格', level: pineLevel(6, [1, 3, 5], 3) },
+          { cell: { x: 7, y: 0 }, label: '第 8 格', level: pineLevel(7, [1, 3, 5], 3) },
+          { cell: { x: 8, y: 0 }, label: '第 9 格', level: pineLevel(8, [1, 3, 5], 3) },
         ],
       },
     ),
@@ -434,7 +434,7 @@ const L06: GridPracticeLevel = {
     ),
     gx(
       'G0-U4-L06', 'creative', '我选毕业树屋',
-      '三颗松果在 1、4、7 格。毕业树屋可以放在第 9、10 或 11 格。',
+      '三颗松果在 2、5、8 格。毕业树屋可以放在第 10、11 或 12 格。',
       '选一个树屋位置，捡够三颗松果后再走到那里；重复次数和最后的步数都要自己算。',
       [15, 30],
       ['松果位置不变，最后补走的格数随树屋变化。', '先保证重复三次把三颗松果都捡到。', '例如树屋在第 12 格：重复三次后，再向前走两格。'],
@@ -450,9 +450,9 @@ const L06: GridPracticeLevel = {
         kind: 'creative',
         starterBlocks: P(rep(2, f, pick, f, f)),
         goalChoices: [
-          { cell: { x: 9, y: 0 }, label: '第 9 格', level: pineLevel(9, [1, 4, 7], 3) },
-          { cell: { x: 10, y: 0 }, label: '第 10 格', level: pineLevel(10, [1, 4, 7], 3) },
-          { cell: { x: 11, y: 0 }, label: '第 11 格', level: pineLevel(11, [1, 4, 7], 3) },
+          { cell: { x: 9, y: 0 }, label: '第 10 格', level: pineLevel(9, [1, 4, 7], 3) },
+          { cell: { x: 10, y: 0 }, label: '第 11 格', level: pineLevel(10, [1, 4, 7], 3) },
+          { cell: { x: 11, y: 0 }, label: '第 12 格', level: pineLevel(11, [1, 4, 7], 3) },
         ],
       },
     ),

@@ -29,25 +29,6 @@ const ABS_LABEL = /^第 (\d+) 格$/
 /** 相对标签：“桥后/对面/门后/水坑后第 N 格”必须等于目标列减锚点列。 */
 const REL_LABEL = /^(桥后|对面|门后|水坑后)第 (\d+) 格$/
 
-/**
- * OPS-070（#627）拥有的标签，合并线落地前本文件不重复断言它们：
- * 课文 G0-U4-L02 my-pinecone-trail 的两枚标签与练习 G0-U4-L02/creative、
- * G0-U4-L06/creative 的标签及场景文案。#627 合入 main 后删掉本排除，
- * 守门即自动覆盖这两处（标签断言本身不放宽）。
- */
-const OPS_070_LABEL_OWNERS = new Set([
-  'lesson:G0-U4-L02/my-pinecone-trail',
-  'practice:G0-U4-L02/creative',
-  'practice:G0-U4-L06/creative',
-])
-
-/**
- * 同上，但连“目标在地图内”也由 #627 拥有：课文 my-pinecone-trail 的远端
- * 选项 x=7 落在 pineLevel(6) 的 7 列地图外，#627 把该关卡扩为 8 列才有解。
- * 练习侧的选项自带逐选项关卡，本就在界内，不在此列。
- */
-const OPS_070_BOUNDS_OWNERS = new Set(['lesson:G0-U4-L02/my-pinecone-trail'])
-
 function anchorX(level: GridLevel, kind: string): number {
   switch (kind) {
     case '桥后':
@@ -71,10 +52,8 @@ function checkLabels(
 ) {
   for (const [index, cell] of choices.entries()) {
     const level = levelOf(cell)
-    if (OPS_070_BOUNDS_OWNERS.has(owner)) continue
     expect(cell.x, `${owner} goal x=${cell.x} outside ${level.cols} cols`).toBeLessThan(level.cols)
     expect(cell.y, `${owner} goal y=${cell.y} outside ${level.rows} rows`).toBeLessThan(level.rows)
-    if (OPS_070_LABEL_OWNERS.has(owner)) continue
     const label = labels?.[index]
     if (!label) continue
     const abs = ABS_LABEL.exec(label)
