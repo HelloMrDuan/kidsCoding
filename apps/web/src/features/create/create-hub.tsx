@@ -23,7 +23,7 @@ export function CreateHub({ owner, guiAddress }: { owner: string; guiAddress?: s
   const [name, setName] = useState('')
   const guard = useRef(false)
   const input = useRef<HTMLInputElement>(null)
-  const blocked = useWorkspaceSession(owner, false)
+  const { locked: blocked } = useWorkspaceSession(owner, false)
   const enabled = Boolean(scratchGuiUrl(guiAddress))
 
   useEffect(() => {

@@ -29,6 +29,11 @@ export default function StudioHomePage() {
           </Link>
         </li>
         <li>
+          <Link href="/studio/scratch/g2-u3-l03">
+            随机出现的礼物（Scratch GUI 全屏课堂）
+          </Link>
+        </li>
+        <li>
           <Link href="/studio/scratch/g2-u3-l05">
             倒计时游戏结束（Scratch GUI 全屏课堂）
           </Link>

@@ -32,7 +32,7 @@ export function PythonCreateEditor({ id, owner }: { id: string; owner: string })
   const log = useRef<HTMLDivElement>(null)
   const pending = useRef(false)
   const dirty = source !== saved
-  const blocked = useWorkspaceSession(owner, dirty)
+  const { locked: blocked } = useWorkspaceSession(owner, dirty)
   const runtime = usePythonRuntime()
   const { state, output, reset } = runtime
   const active = state.kind === 'loading' || state.kind === 'running' || state.kind === 'prompt'

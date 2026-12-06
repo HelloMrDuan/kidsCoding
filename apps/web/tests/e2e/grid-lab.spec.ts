@@ -2585,7 +2585,7 @@ test('OPS-052 three breakpoints: the six entries and a real L05 run work at 1440
       await expect.poll(overflow, { timeout: 10_000 }).toBe(false)
     }
 
-    // 《先拿钥匙再开门》 runs for real at this breakpoint (error lab judged).
+    // 《先开门再前进》 runs for real at this breakpoint (error lab judged).
     await page.goto('/learn/grid-lab/G0-U1-L05')
     await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
     await expect(page.getByTestId('grid-step-progress')).toContainText('第 1 /')

@@ -102,31 +102,25 @@ test('level switch saves first: switching loads the target level', async ({
   await expect(page.getByTestId('l05-notice')).toContainText('已切到')
 })
 
-test('level switch is fail-closed when saving fails: stays on the current level', async ({
+test('initial read failure is fail-closed: no starter, check stays disabled', async ({
   page,
 }) => {
-  // 让本页的 IndexedDB 打不开：恢复时读不到存档会走初始作品（恢复
-  // 流程本身不依赖写库），但切关时的“先保存”一定失败。
+  // HOLD 收口 2：初始化读存档时，确实不存在走“无存档”载入初始作品；
+  // 读取异常（库报错）进 fail-closed——不载入初始作品、不放行保存。
+  // 破坏 IndexedDB 后课堂仍能打开（桥接/初始作品与库无关），但恢复
+  // 读库抛错，页面应提示读不到已保存的作品，检查保持禁用。
   await page.addInitScript(() => {
-    const open = window.indexedDB.open.bind(window.indexedDB)
     window.indexedDB.open = () => {
       throw new Error('E2E fixture: IndexedDB unavailable')
     }
-    void open
   })
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto(STUDIO_ROUTE)
-  await expect(page.getByTestId('l05-check-button')).toBeEnabled({
-    timeout: 30000,
-  })
   await page.getByTestId('l05-levels-toggle').click()
-  await expect(page.getByTestId('l05-level-current-explore')).toBeVisible()
-  await page.getByTestId('l05-level-switch-solve').click()
-  await expect(page.getByTestId('l05-notice')).toContainText(
-    '没能保存到本机，先不切换关卡',
+  await expect(page.getByTestId('l05-notice')).toContainText('读不到已保存的作品')
+  await expect(page.getByTestId('l05-notice')).toContainText('没有载入初始作品')
+  await expect(page.getByTestId('l05-check-button')).toBeDisabled()
+  await expect(page.getByTestId('studio-save-message')).toHaveTextContent(
+    '恢复失败，请刷新页面重试',
   )
-  await expect(page.getByTestId('l05-level-current-explore')).toBeVisible()
-  await expect(
-    page.getByTestId('l05-level-current-solve'),
-  ).toHaveCount(0)
 })

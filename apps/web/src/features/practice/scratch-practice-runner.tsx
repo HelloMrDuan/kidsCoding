@@ -98,7 +98,7 @@ export function ScratchPracticeRunner({
         exerciseId: exercise.id,
         lessonId: exercise.lessonId,
         unitId: exercise.unitId,
-        kind: exercise.kind,
+        kind: mode === 'project' ? 'project' : exercise.kind,
         title: exercise.title,
         blocks: [],
         engine: 'scratch',
@@ -114,7 +114,7 @@ export function ScratchPracticeRunner({
     } catch {
       setSaveState('failed')
     }
-  }, [archiveKey, exercise, onSaved, owner, workTitle])
+  }, [archiveKey, exercise, mode, onSaved, owner, workTitle])
 
   const handlePassed = useCallback(() => {
     setPassed(true)

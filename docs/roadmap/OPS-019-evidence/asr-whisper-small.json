@@ -1,0 +1,122 @@
+[
+  {
+    "label": "L01 opening NEW",
+    "file": "b17f05695bcc958ef56c610e.wav",
+    "duration": 14.4,
+    "text": "欢迎来到小狐狸认识按钮小狐狸住在树屋里,门口挂着两块指令牌一块是黄色的开始时,一块挂着向右的箭头只有先有开始时,箭头才会动起来"
+  },
+  {
+    "label": "L01 opening OLD",
+    "file": "G0-U1-L01_opening.wav",
+    "duration": 15.12,
+    "text": "欢迎来到按下开始,小狐狸出发。小狐狸住在树屋里,门口挂着两块指令牌,一块是黄色的开始时,一块画着向右的箭头。只有先有开始时,箭头才会动起来。"
+  },
+  {
+    "label": "L01 completion NEW",
+    "file": "db3870598c859473b436a5a9.wav",
+    "duration": 4.2,
+    "text": "小狐狸認識按鈕,武官全部真的跑通了"
+  },
+  {
+    "label": "L01 completion OLD",
+    "file": "G0-U1-L01_completion.wav",
+    "duration": 4.87,
+    "text": "按下开始,小狐狸出发,武官全部真的跑通了。"
+  },
+  {
+    "label": "L03 opening NEW",
+    "file": "2956138dccce05123be434a6.wav",
+    "duration": 14.83,
+    "text": "欢迎来到向右走三步松鼠在蘑菇屋门口立了一块数数牌牌上挂着三颗橡果走一格 数一颗小狐狸要刚好走到门口少走够不着 多走就走过了"
+  },
+  {
+    "label": "L03 opening OLD",
+    "file": "G0-U1-L03_opening.wav",
+    "duration": 15.67,
+    "text": "歡迎來到屬一屬,剛好走三步松鼠在蘑菇屋門口,立了一塊屬樹牌,牌上掛著三顆橡果,走一格,屬一顆小狐狸要剛好走到門口,少走夠不著,多走就走過了"
+  },
+  {
+    "label": "L03 completion NEW",
+    "file": "9d94672751361780e6c5282c.wav",
+    "duration": 3.72,
+    "text": "向右走三步,武官全部真的跑通了"
+  },
+  {
+    "label": "L03 completion OLD",
+    "file": "G0-U1-L03_completion.wav",
+    "duration": 4.66,
+    "text": "數一數,剛好走三步,五關,全部真的跑通了。"
+  },
+  {
+    "label": "L04 opening NEW",
+    "file": "0d65ecb6f1beedb69fa8373e.wav",
+    "duration": 15.29,
+    "text": "欢迎来到 转弯避开石头一块大石头 挡住了直路路口有块转弯牌 画着向左转 向右转两只弯箭头小狐狸不能穿过石头 要先转个弯 绕过去再走"
+  },
+  {
+    "label": "L04 opening OLD",
+    "file": "G0-U1-L04_opening.wav",
+    "duration": 15.89,
+    "text": "欢迎来到 转个弯 绕开大石头一块大石头 挡住了直路路口有块转弯牌 画着向左转 向右转两只弯箭头小狐狸不能穿过石头 要先转个弯 绕过去再走"
+  },
+  {
+    "label": "L04 completion NEW",
+    "file": "eec82076387a09fa44d4d8b5.wav",
+    "duration": 4.08,
+    "text": "轉彎避開石頭,武官全部真的跑通了。"
+  },
+  {
+    "label": "L04 completion OLD",
+    "file": "G0-U1-L04_completion.wav",
+    "duration": 4.63,
+    "text": "转个弯,绕开大石头,武关全部真的跑通了。"
+  },
+  {
+    "label": "L05 opening NEW",
+    "file": "1297be367e344ca12381ab63.wav",
+    "duration": 18.41,
+    "text": "欢迎来到先开门在前进。树洞门锁着,门口的挂钩牌上画着钥匙和小锁,先拿钥匙,才能开锁。金钥匙放在路上,小狐狸要先捡钥匙,再开门,最后才能走过去。顺序反了,门不会开。"
+  },
+  {
+    "label": "L05 opening OLD",
+    "file": "G0-U1-L05_opening.wav",
+    "duration": 18.53,
+    "text": "欢迎来到先拿钥匙在开门树洞门锁着,门口的挂钩牌上画着钥匙和小锁,先拿钥匙,才能开锁今钥匙放在路上,小狐狸要先捡钥匙,再开门,最后才能走过去顺序反了,门不会开"
+  },
+  {
+    "label": "L05 completion NEW",
+    "file": "064e2c4df15a1376caa94b2e.wav",
+    "duration": 4.32,
+    "text": "先开门再前进,武官全部真的跑通了。"
+  },
+  {
+    "label": "L05 completion OLD",
+    "file": "G0-U1-L05_completion.wav",
+    "duration": 4.25,
+    "text": "先拿钥匙再开门,武官全部真的跑通了。"
+  },
+  {
+    "label": "L06 opening NEW",
+    "file": "356d9997ea51109418002a97.wav",
+    "duration": 15.67,
+    "text": "欢迎来到制作森林巡路卡森林向岛滩开一张手绘地图请你给新来的小伙伴做一张巡路卡路上有石头小河还有一扇锁着的树洞门你的程序就是巡路卡"
+  },
+  {
+    "label": "L06 opening OLD",
+    "file": "G0-U1-L06_opening.wav",
+    "duration": 15.77,
+    "text": "歡迎來到做一張森林巡路卡森林向導攤開一張手繪地圖請你給新來的小夥伴做一張巡路卡路上有石頭小河還有一扇鎖著的樹洞門你的程序就是巡路卡"
+  },
+  {
+    "label": "L06 completion NEW",
+    "file": "ad19983c65ce162cdb75d1e8.wav",
+    "duration": 4.22,
+    "text": "製作森林循璐恰,武官全部真的跑通了。"
+  },
+  {
+    "label": "L06 completion OLD",
+    "file": "G0-U1-L06_completion.wav",
+    "duration": 4.44,
+    "text": "做一張森林循璐卡,武官全部真的跑通了"
+  }
+]
