@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T12:58:29.784Z",
+  "generatedAt": "2026-12-06T08:44:45.858Z",
   "provider": {
     "id": "edge",
     "engine": "Microsoft Edge Read Aloud (edge-tts 7.3.1)"
@@ -7,27 +7,24 @@
   "options": {
     "force": true,
     "only": null,
-    "keysFile": "../../docs/roadmap/OPS-019-evidence/audio-keys.txt",
+    "keysFile": "../../docs/roadmap/OPS-077-evidence/audio-keys.txt",
     "keys": [
-      "G0-U1-L01/completion",
-      "G0-U1-L01/opening",
-      "G0-U1-L03/completion",
-      "G0-U1-L03/opening",
-      "G0-U1-L04/completion",
-      "G0-U1-L04/opening",
-      "G0-U1-L05/completion",
-      "G0-U1-L05/opening",
-      "G0-U1-L06/completion",
-      "G0-U1-L06/opening"
+      "G0-U4-L01/diagnosis/no_lever_here",
+      "G0-U4-L01/pull-and-cross/hint-1",
+      "G0-U4-L01/pull-and-cross/task",
+      "G0-U4-L04/walk-into-water/hint-1",
+      "G0-U4-L05/door-without-key/hint-1",
+      "G0-U4-L05/key-then-door/hint-1",
+      "G0-U4-L05/key-then-door/task"
     ],
     "limit": null,
     "concurrency": 2,
     "retries": 2
   },
   "requestedOccurrences": 1734,
-  "selectedOccurrences": 10,
+  "selectedOccurrences": 7,
   "uniqueClips": 1408,
-  "generated": 10,
+  "generated": 7,
   "skipped": 0,
   "failed": [],
   "missing": [],
@@ -38,7 +35,7 @@
     "uniqueClips": 1408,
     "availableClips": 1408,
     "missingClips": 0,
-    "totalBytes": 51367392,
-    "totalDurationSeconds": 8561.27
+    "totalBytes": 51368400,
+    "totalDurationSeconds": 8561.43
   }
 }

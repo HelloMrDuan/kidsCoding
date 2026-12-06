@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T12:58:29.784Z",
+  "generatedAt": "2026-12-06T08:44:45.858Z",
   "entries": [
     {
       "audioKey": "G0-U1-L01/completion",
@@ -6901,8 +6901,8 @@
       "audioKey": "G0-U4-L01/diagnosis/no_lever_here",
       "speaker": "xiaoxiao",
       "category": "error",
-      "text": "这里没有木桥开关。开关在河边的第一格，先走到那里再拉。",
-      "file": "/audio/coach/v1/371a0ef1c72a30ae58e766c2.mp3"
+      "text": "这里没有木桥开关。开关在河边的第二格，先走到那里再拉。",
+      "file": "/audio/coach/v1/ba509b6b411793151b3e9f2a.mp3"
     },
     {
       "audioKey": "G0-U4-L01/diagnosis/not_at_goal",
@@ -7083,8 +7083,8 @@
       "audioKey": "G0-U4-L01/pull-and-cross/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
-      "text": "走到第一格以后，先别急着过河。",
-      "file": "/audio/coach/v1/35e61d6350e747a558309742.mp3"
+      "text": "走到第二格以后，先别急着过河。",
+      "file": "/audio/coach/v1/fde5b2fcf7cbb8a78aff4412.mp3"
     },
     {
       "audioKey": "G0-U4-L01/pull-and-cross/hint-2",
@@ -7111,8 +7111,8 @@
       "audioKey": "G0-U4-L01/pull-and-cross/task",
       "speaker": "xiaoxiao",
       "category": "task",
-      "text": "开关就在第一格。先走到开关，拉下它；听见“咔哒”一声，木桥就放下了。",
-      "file": "/audio/coach/v1/2a0f7c41bc86b2510c5a0203.mp3"
+      "text": "开关就在第二格。先走到开关，拉下它；听见“咔哒”一声，木桥就放下了。",
+      "file": "/audio/coach/v1/d0fbe6fb2120ce33fb0d9030.mp3"
     },
     {
       "audioKey": "G0-U4-L02/collect-three/hint-1",
@@ -7748,8 +7748,8 @@
       "audioKey": "G0-U4-L04/walk-into-water/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
-      "text": "小狐狸在第一格就掉进了水坑。",
-      "file": "/audio/coach/v1/05fa61c0ed708bc52c85d9c8.mp3"
+      "text": "小狐狸在第二格就掉进了水坑。",
+      "file": "/audio/coach/v1/32ada871ec2f680065d359e2.mp3"
     },
     {
       "audioKey": "G0-U4-L04/walk-into-water/hint-2",
@@ -7902,8 +7902,8 @@
       "audioKey": "G0-U4-L05/door-without-key/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
-      "text": "小狐狸在门前停住了，钥匙还在第一格。",
-      "file": "/audio/coach/v1/1d67b7ba2aec602004487e8a.mp3"
+      "text": "小狐狸在门前停住了，钥匙还在第二格。",
+      "file": "/audio/coach/v1/41b006074adefd1986821e58.mp3"
     },
     {
       "audioKey": "G0-U4-L05/door-without-key/hint-2",
@@ -7972,8 +7972,8 @@
       "audioKey": "G0-U4-L05/key-then-door/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
-      "text": "钥匙在第一格，门在第四格。",
-      "file": "/audio/coach/v1/a66d582cef22d6e72ee89989.mp3"
+      "text": "钥匙在第二格，门在第四格。",
+      "file": "/audio/coach/v1/6b5d702cb2764c5065e13bb6.mp3"
     },
     {
       "audioKey": "G0-U4-L05/key-then-door/hint-2",
@@ -8000,8 +8000,8 @@
       "audioKey": "G0-U4-L05/key-then-door/task",
       "speaker": "xiaoxiao",
       "category": "task",
-      "text": "金钥匙在第一格，树洞门在后面。先走到钥匙格捡起它，再走到门旁边开门，最后走进树洞。",
-      "file": "/audio/coach/v1/e1a225b032fa0f427f3683c1.mp3"
+      "text": "金钥匙在第二格，树洞门在后面。先走到钥匙格捡起它，再走到门旁边开门，最后走进树洞。",
+      "file": "/audio/coach/v1/02d029d89ec45603e43553af.mp3"
     },
     {
       "audioKey": "G0-U4-L05/my-rescue-plan/creative-prompt",
