@@ -4842,6 +4842,27 @@
       "notes": "2026-12-04 从 main 39453147 新建分支 ops-072-g2-u3-l03-studio；验收依据为 2026-12-04 16 批真实验收（G2-U3-L03～L06 课堂不可达）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。台账串行注意：#624–#628 先合并后，本 PR 的台账部分须以新 main 为基重建；lesson-maturity.ts 与 studio 首页的改动与 OPS-073–075 同位置追加，同样按合并顺序重建。2026-12-06 HOLD 收口（duan 10:08 裁定）：project-store 按 owner 隔离（复用 currentLessonDraftOwner / isKnownOwner，键 [owner, 关卡 id] 与 [owner, 'meta:lastLevel']），身份未确认时不读不写；初始化与切关读存档区分“不存在”（null，走初始作品）与“读取异常”（抛错，fail-closed，不载入初始作品、不放行保存）；补 A/B 账号隔离、读取异常、恢复后原存档字节不变测试。"
     },
     {
+      "id": "OPS-080",
+      "title": "朗读回退接线：G1-U1-L01/L02 接入共享语音链路，G1-U3-L06 失败可区分、可反馈（P1）",
+      "priority": "P1",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "按项目负责人 2026-12-04 最终整改指令第二批 P1 朗读项，核查 G1-U1-L01/L02 及 G1-U3-L06，补齐合法、可用的浏览器朗读回退接线。根因：① L01/L02 自有插槽（g1-u1-l01-slot.tsx、g1-u1-l02-slot.tsx）完全没有朗读接线，且配音清单中无 L01/L02 条目；② 共享链路 read-aloud.tsx 把 SpeechSynthesis 报错当作正常结束（onerror 与 onend 同走 finish），speak() 无回音也当作成功，且无可用来源时按钮直接消失，孩子连点三次听不到声音也得不到任何解释——L06 第 1 关（G1-U3-L06/branch-error/task 静态配音文件在仓库与验收部署 39453147 中均存在，35,280 字节）失败正在此列；另 G1-U4 同日复测证实同类失败有明显时段性，故不把 L06 定性为该节独有缺陷，须 chief 真机复核。修复：L01/L02 两插槽接入 ReadAloudButton（audioKey <课>/<关>/task，无静态配音时走浏览器朗读回退）；共享链路新增 onError 失败原因（static-failed 资源缺失 / no-source 浏览器 TTS 不可用 / speech-error、speech-timeout 播放失败）与 30 秒起的看门狗兜底；按钮无可用来源时保留为禁用态并附原因，播放失败后显示一行孩子可读的提示。继续选项 A：暂缓 30 个新增静态音频，不生成任何新音频，不改 manifest 授权标记（internal-acceptance-only、productionApproved=false 不变），不重启音频专项。L06 已接共享插槽 story-lesson-slot.tsx，本次不另加接线，只修共享链路。",
+      "acceptance": [
+        "G1-U1-L01/L02 每关任务区出现“听任务”按钮；无静态配音时走浏览器朗读回退，有浏览器朗读时可播放",
+        "三种失败状态可区分且有孩子可读的反馈：配音文件打不开（static-failed）、设备不能朗读（no-source）、播放失败（speech-error/speech-timeout），无可用来源时按钮保留为禁用态而非消失",
+        "G1-U3-L06 第 1 关仍走共享插槽接线；其时段性失败须 chief 真机复核，本 PR 不虚报真机结果",
+        "回归测试覆盖四种失败原因与按钮三态；受影响插槽与语音测试全过；tsc/eslint 改动文件 0 错误",
+        "不生成新音频、不改 manifest 授权标记、不放宽判定、不伪造播放；不自行合并、部署或关账"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/634",
+        "verification": "2026-12-04：本地 npx vitest run src/features/lessons/voice/read-aloud.test.tsx src/features/lessons/story/g1-u1-l01-slot.test.tsx src/features/lessons/story/g1-u1-l02-slot.test.tsx 28 passed（10 新：5 个失败原因 + 3 个按钮态 + 2 个插槽接线）；npx vitest run step-coach-card/launch-v3-slot/story-runtime/g1-u3-runtime/voice 共 6 文件 107 passed；npx eslint 改动 6 文件 0 错误（1 个旧警告与本次无关）；npx tsc --noEmit 改动文件 0 错误（仅旧文件报错，与本次无关）。PR https://github.com/HelloMrDuan/kidsCoding/pull/634 已建（draft，head 21579ff2）；本地生产构建 npm run build 通过。"
+      },
+      "notes": "2026-12-04 从 main 9789099c 新建分支 ops-080-readaloud-fallback；验收依据为 2026-12-04 16 批真实验收（G1-U1-L01/L02“听任务”不可用、G1-U3-L06 第 1 关三次点击无音频、G1-U4 首轮 TTS 间歇性失效后复测正常）。依赖：OPS-068–071（#624–#628）与 OPS-019（#638）已合入 main；OPS-072–075（#629–#632）尚未合入 main。本条目 2026-12-06 随 #638 合并重建，追加在 OPS-019 之后，不得覆盖他人条目。未自行合并，待 ChatGPT 独立复核 COMMENTED 明确 PASS 后由 chief 合并；U3-L06 是否时段性问题待 chief 真机复核。2026-12-06 播放会话生命周期收口（duan 10:35 裁定）：超时失败实际取消旧朗读，同步播放失败不留错误 speaking 状态，补对应测试；仅核这一处增量，不扩大审核。"
+    },
+    {
       "id": "OPS-074",
       "title": "G2-U3-L05 真实 Scratch GUI Studio 接入（P0-4 第三课）",
       "priority": "P0",
