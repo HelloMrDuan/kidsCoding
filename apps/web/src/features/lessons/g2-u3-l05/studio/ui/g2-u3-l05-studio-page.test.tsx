@@ -369,7 +369,10 @@ describe('G2U3L05StudioPage (OPS-074)', () => {
     expect(screen.getByTestId('studio-save-chip')).toHaveTextContent(
       '未能保存',
     )
-    expect(screen.getByTestId('studio-save-chip')).toHaveTextContent(
+    // 失败原因按设计渲染在顶栏保存消息（studio-save-message）里，
+    // 芯片（studio-save-chip）只显示短状态“未能保存”；同一文件其余
+    // 用例（身份确认中、恢复失败等）均在 studio-save-message 断言细节。
+    expect(screen.getByTestId('studio-save-message')).toHaveTextContent(
       '本机作品库读取失败',
     )
     expect(screen.getByTestId('l05-notice')).toHaveTextContent(
