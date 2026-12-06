@@ -4881,6 +4881,7 @@
         "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/640",
         "verification": "2026-12-06 duan 指令一次性登记（OPS-082～088）；负责人见 notes；实施 PR 待建。"
       },
       "notes": "2026-12-06 08:14 duan 裁定登记，状态暂缓执行（deferred），在现有 P0/P1 整改收口后执行，不插队、不阻塞现有 PR 合并。2026-12-06 20:00 duan 指令一次性完成 OPS-082～088 任务登记（取代 2026-12-06 08:14 任务书中“条目随实施 PR 一并接队尾”的做法）；编号 OPS-082 已核实为空号。SYS-125 原限制不变，不自动部署生产。"
@@ -4900,6 +4901,7 @@
         "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/640",
         "verification": "2026-12-06 duan 指令一次性登记（OPS-082～088）；负责人见 notes；实施 PR 待建。"
       },
       "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。"
@@ -4919,6 +4921,7 @@
         "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/640",
         "verification": "2026-12-06 duan 指令一次性登记（OPS-082～088）；负责人见 notes；实施 PR 待建。"
       },
       "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。"
@@ -4940,6 +4943,7 @@
         "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/640",
         "verification": "2026-12-06 duan 指令一次性登记（OPS-082～088）；负责人见 notes；实施 PR 待建。"
       },
       "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。依赖 OPS-078（#635）：G1 共享文件修改限制待 #635 合并后由 chief 通知解除。"
@@ -4959,6 +4963,7 @@
         "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/640",
         "verification": "2026-12-06 duan 指令一次性登记（OPS-082～088）；负责人见 notes；实施 PR 待建。"
       },
       "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。"
@@ -4978,6 +4983,7 @@
         "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/640",
         "verification": "2026-12-06 duan 指令一次性登记（OPS-082～088）；负责人见 notes；实施 PR 待建。"
       },
       "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。"
@@ -4997,6 +5003,7 @@
         "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/640",
         "verification": "2026-12-06 duan 指令一次性登记（OPS-082～088）；负责人见 notes；实施 PR 待建。"
       },
       "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。"
