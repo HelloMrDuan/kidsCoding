@@ -71,10 +71,16 @@ describe('replaceEmptyHats (OPS-078)', () => {
     chain(workspace, ['when_start', 'move_right'])
     chain(workspace, ['when_clicked', 'say_line'])
     replaceEmptyHats(workspace, 'when_bell')
-    expect(programs(workspace)).toEqual([
-      ['when_start', 'move_right'],
-      ['when_clicked', 'say_line'],
-    ])
+    // Top-block order is not part of the contract: the two programs are a
+    // set, so compare as a set (length + members, order-insensitive).
+    const got = programs(workspace)
+    expect(got).toHaveLength(2)
+    expect(got).toEqual(
+      expect.arrayContaining([
+        ['when_start', 'move_right'],
+        ['when_clicked', 'say_line'],
+      ]),
+    )
     workspace.dispose()
   })
 
