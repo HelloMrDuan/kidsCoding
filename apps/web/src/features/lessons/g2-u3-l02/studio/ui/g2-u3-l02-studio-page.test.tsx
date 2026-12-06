@@ -41,6 +41,9 @@ const mockLoadLastLevel = vi.fn()
 const mockLoadLevelProject = vi.fn()
 const mockSaveLevelProject = vi.fn()
 const mockSaveLastLevel = vi.fn()
+const mockListLegacyLevelArchives = vi.fn()
+const mockLoadLegacyLevelProject = vi.fn()
+const mockClaimLegacyLevelProject = vi.fn()
 const mockRunTrace = vi.fn()
 const mockOwner = vi.fn()
 const mockOwnerLocked = vi.fn()
@@ -73,6 +76,9 @@ vi.mock('../project-store', () => ({
   loadLevelProject: mockLoadLevelProject,
   saveLevelProject: mockSaveLevelProject,
   saveLastLevel: mockSaveLastLevel,
+  listLegacyLevelArchives: mockListLegacyLevelArchives,
+  loadLegacyLevelProject: mockLoadLegacyLevelProject,
+  claimLegacyLevelProject: mockClaimLegacyLevelProject,
 }))
 
 vi.mock('../run-trace', () => ({
@@ -162,6 +168,7 @@ function exploreTrace() {
 
 beforeEach(() => {
   vi.clearAllMocks()
+  vi.unstubAllGlobals()
   mockWaitUntilNonEmpty.mockResolvedValue(undefined)
   mockWaitUntilValid.mockResolvedValue(bridgeProject())
   mockLoadProject.mockResolvedValue([])
@@ -178,6 +185,12 @@ beforeEach(() => {
   )
   mockSaveLastLevel.mockResolvedValue(undefined)
   mockRunTrace.mockResolvedValue(exploreTrace())
+  mockListLegacyLevelArchives.mockResolvedValue([])
+  mockLoadLegacyLevelProject.mockResolvedValue(null)
+  mockClaimLegacyLevelProject.mockImplementation(async () => ({
+    bytes: new ArrayBuffer(32),
+    savedAt: new Date('2026-11-10T09:00:00').getTime(),
+  }))
 })
 
 describe('G2U3L02StudioPage (OPS-042)', () => {
@@ -759,5 +772,180 @@ describe('G2U3L02StudioPage (OPS-042)', () => {
     expect(mockLoadLastLevel).not.toHaveBeenCalled()
     expect(mockLoadLevelProject).not.toHaveBeenCalled()
     expect(screen.getByTestId('l02-check-button')).toBeDisabled()
+  })
+})
+
+describe('G2U3L02StudioPage 旧单键存档安全恢复（#637 HOLD）', () => {
+  async function openPanelReady() {
+    render(<G2U3L02StudioPage />)
+    await waitFor(() =>
+      expect(screen.getByTestId('l02-check-button')).not.toBeDisabled(),
+    )
+    fireEvent.click(screen.getByTestId('l02-levels-toggle'))
+  }
+
+  it('无旧存档：提示没有找到，不列出任何关', async () => {
+    await openPanelReady()
+    fireEvent.click(screen.getByTestId('l02-legacy-recover'))
+    await waitFor(() =>
+      expect(screen.getByTestId('l02-notice')).toHaveTextContent(
+        '没有找到旧版存档',
+      ),
+    )
+    expect(mockListLegacyLevelArchives).toHaveBeenCalledWith('guest:test-a')
+    expect(screen.getByTestId('l02-legacy-empty')).toBeInTheDocument()
+    expect(screen.queryByTestId('l02-legacy-list')).not.toBeInTheDocument()
+  })
+
+  it('列出旧存档：导出只下载不认领', async () => {
+    mockListLegacyLevelArchives.mockResolvedValue([
+      { levelId: 'solve', savedAt: new Date('2026-11-10T09:00:00').getTime() },
+    ])
+    const legacyBytes = new ArrayBuffer(32)
+    mockLoadLegacyLevelProject.mockResolvedValue({
+      bytes: legacyBytes,
+      savedAt: new Date('2026-11-10T09:00:00').getTime(),
+    })
+
+    await openPanelReady()
+    fireEvent.click(screen.getByTestId('l02-legacy-recover'))
+    await waitFor(() =>
+      expect(screen.getByTestId('l02-legacy-list')).toBeInTheDocument(),
+    )
+    expect(screen.getByTestId('l02-legacy-list')).toHaveTextContent(
+      '自己搭程序',
+    )
+    // 导出才需要 Blob URL：此时再替身 URL，避免影响渲染路径。
+    const createObjectURL = vi.fn(() => 'blob:fake')
+    const revokeObjectURL = vi.fn()
+    vi.stubGlobal('URL', { createObjectURL, revokeObjectURL })
+    const clickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(() => {})
+    fireEvent.click(screen.getByTestId('l02-legacy-export-solve'))
+    await waitFor(() =>
+      expect(screen.getByTestId('l02-notice')).toHaveTextContent('已下载'),
+    )
+    expect(mockLoadLegacyLevelProject).toHaveBeenCalledWith('solve')
+    // 只导出：没有认领、不写库。
+    expect(mockClaimLegacyLevelProject).not.toHaveBeenCalled()
+    expect(mockSaveLevelProject).not.toHaveBeenCalled()
+    expect(createObjectURL).toHaveBeenCalledTimes(1)
+    expect(clickSpy).toHaveBeenCalledTimes(1)
+    expect(revokeObjectURL).toHaveBeenCalledTimes(1)
+    expect(screen.getByTestId('l02-notice')).toHaveTextContent(
+      '没有改动本机存档，也没有认领到当前账号',
+    )
+    clickSpy.mockRestore()
+    vi.unstubAllGlobals()
+  })
+
+  it('恢复需点两次确认：第一次只预备，第二次才认领', async () => {
+    mockListLegacyLevelArchives.mockResolvedValue([
+      { levelId: 'solve', savedAt: new Date('2026-11-10T09:00:00').getTime() },
+    ])
+    await openPanelReady()
+    fireEvent.click(screen.getByTestId('l02-legacy-recover'))
+    await waitFor(() =>
+      expect(screen.getByTestId('l02-legacy-list')).toBeInTheDocument(),
+    )
+    // 第一次点：只预备，不认领。
+    fireEvent.click(screen.getByTestId('l02-legacy-claim-solve'))
+    expect(mockClaimLegacyLevelProject).not.toHaveBeenCalled()
+    expect(screen.getByTestId('l02-legacy-claim-solve')).toHaveTextContent(
+      '确认恢复到我的账号',
+    )
+    expect(screen.getByTestId('l02-notice')).toHaveTextContent(
+      '再点一次同一按钮确认',
+    )
+    // 第二次点：真正认领，非当前关只写库、不载入编辑器。
+    fireEvent.click(screen.getByTestId('l02-legacy-claim-solve'))
+    await waitFor(() =>
+      expect(screen.getByTestId('l02-notice')).toHaveTextContent(
+        '已把「自己搭程序」的旧作品恢复到你的账号',
+      ),
+    )
+    expect(mockClaimLegacyLevelProject).toHaveBeenCalledWith(
+      'guest:test-a',
+      'solve',
+    )
+    expect(mockClaimLegacyLevelProject).toHaveBeenCalledTimes(1)
+    expect(screen.getByTestId('l02-notice')).toHaveTextContent(
+      '切到那一关就能看到它',
+    )
+    // 认领过的关从清单里消失（旧记录本身还在库里，store 层已验）。
+    expect(
+      screen.queryByTestId('l02-legacy-claim-solve'),
+    ).not.toBeInTheDocument()
+  })
+
+  it('认领被拒：目标关已有保存作品时不覆盖、不载入编辑器', async () => {
+    mockListLegacyLevelArchives.mockResolvedValue([
+      { levelId: 'solve', savedAt: new Date('2026-11-10T09:00:00').getTime() },
+    ])
+    mockClaimLegacyLevelProject.mockRejectedValue(
+      new Error('这一关已有保存的作品，旧存档没有覆盖它'),
+    )
+    await openPanelReady()
+    fireEvent.click(screen.getByTestId('l02-legacy-recover'))
+    await waitFor(() =>
+      expect(screen.getByTestId('l02-legacy-list')).toBeInTheDocument(),
+    )
+    fireEvent.click(screen.getByTestId('l02-legacy-claim-solve'))
+    fireEvent.click(screen.getByTestId('l02-legacy-claim-solve'))
+    await waitFor(() =>
+      expect(screen.getByTestId('l02-notice')).toHaveTextContent(
+        '恢复旧作品失败',
+      ),
+    )
+    expect(screen.getByTestId('l02-notice')).toHaveTextContent(
+      '这一关已有保存的作品，旧存档没有覆盖它',
+    )
+    // 拒绝后没有写库、没有载入编辑器（只载入过一次初始作品）。
+    expect(mockSaveLevelProject).not.toHaveBeenCalled()
+    expect(mockLoadProject).toHaveBeenCalledTimes(1)
+  })
+
+  it('认领当前关：载入编辑器并校验，恢复完成才置已保存', async () => {
+    const legacyBytes = new ArrayBuffer(32)
+    mockListLegacyLevelArchives.mockResolvedValue([
+      { levelId: 'explore', savedAt: new Date('2026-11-10T09:00:00').getTime() },
+    ])
+    mockClaimLegacyLevelProject.mockResolvedValue({
+      bytes: legacyBytes,
+      savedAt: new Date('2026-11-10T09:00:00').getTime(),
+    })
+    await openPanelReady()
+    fireEvent.click(screen.getByTestId('l02-legacy-recover'))
+    await waitFor(() =>
+      expect(screen.getByTestId('l02-legacy-list')).toBeInTheDocument(),
+    )
+    fireEvent.click(screen.getByTestId('l02-legacy-claim-explore'))
+    fireEvent.click(screen.getByTestId('l02-legacy-claim-explore'))
+    // 第二次载入是认领的旧作品（第一次是初始作品）。
+    await waitFor(() => expect(mockLoadProject).toHaveBeenCalledTimes(2))
+    expect(mockLoadProject.mock.calls[1][0].data).toBe(legacyBytes)
+    expect(screen.getByTestId('l02-notice')).toHaveTextContent(
+      '编辑器里现在就是它',
+    )
+    expect(screen.getByTestId('studio-save-chip')).toHaveTextContent(
+      '已保存到本机',
+    )
+  })
+
+  it('身份未确认时找回按钮禁用，不查旧存档', async () => {
+    mockOwner.mockReturnValue(null)
+    render(<G2U3L02StudioPage />)
+    // 等身份提示出现（把桥接就绪的异步更新冲掉，避免 act 警告）。
+    await waitFor(() =>
+      expect(screen.getByTestId('studio-save-message')).toHaveTextContent(
+        '正在确认身份',
+      ),
+    )
+    fireEvent.click(screen.getByTestId('l02-levels-toggle'))
+    const button = screen.getByTestId('l02-legacy-recover')
+    expect(button).toBeDisabled()
+    fireEvent.click(button)
+    expect(mockListLegacyLevelArchives).not.toHaveBeenCalled()
   })
 })

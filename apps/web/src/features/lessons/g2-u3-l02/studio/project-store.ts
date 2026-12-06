@@ -27,12 +27,28 @@
  * 保存。存储失败（配额、私密模式、数据库损坏）一律向上抛错，
  * 由页面的保存状态机如实显示“未能保存”，不静默吞掉。
  *
+ * 历史作品（#637 HOLD，ChatGPT 增量复审）：改复合键之前写入的
+ * 旧存档用裸关卡 id 作键（与新键 [owner, 关卡 id] 共存于同一库，
+ * 键类型不同永不冲突），新读路径读不到它们。本文件只补三件事，
+ * 不做破坏性迁移：
+ * - `listLegacyLevelArchives`：只列出旧单键存档（关卡 id + 保存
+ *   时间），只读不写；须确认身份才能查（未确认抛错），损坏的
+ *   旧记录不列入（认领/导出时读到它会抛错，不冒充可用）；
+ * - `loadLegacyLevelProject`：按裸键读一份旧存档；不存在返回
+ *   null，记录损坏抛错。读本身不认领、不写新键；
+ * - `claimLegacyLevelProject`：把一份旧存档复制到当前账号的新
+ *   键（经 saveLevelProject 的写后读回校验），旧记录原样保留、
+ *   不删除；目标关已有保存作品时拒绝认领（不覆盖）；无旧存档
+ *   时抛错。认领须由用户在页面上明确点两次确认，绝不自动划归。
+ * 旧 `meta:lastLevel` 裸键（上次关卡）不动：它只是一个指针，不
+ * 影响旧作品本身的找回，认领后由页面正常流程重记新键。
+ *
  * 注意：这里存的是孩子当前作品的 .sb3 字节，不做任何教学判定。
  */
 
 import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 
-import type { LevelId } from '../params'
+import { L02_LEVEL_ORDER, type LevelId } from '../params'
 
 const DB_NAME = 'kidscoding-g2-u3-l02'
 const STORE_NAME = 'projects'
@@ -40,6 +56,12 @@ const META_KEY = 'meta:lastLevel'
 
 export type StoredProject = {
   bytes: ArrayBuffer
+  savedAt: number
+}
+
+/** 一份旧单键存档的清单项（只含关卡与保存时间，不含作品字节）。 */
+export type LegacyLevelArchive = {
+  levelId: LevelId
   savedAt: number
 }
 
@@ -145,4 +167,91 @@ export async function loadLastLevel(owner: string): Promise<LevelId | null> {
     throw new Error('本机上次关卡记录损坏，无法读取')
   }
   return value as LevelId
+}
+
+/* ---------- 历史作品：旧单键存档的安全恢复 / 导出（#637 HOLD） ---------- */
+
+function isLegacyLevelKey(key: unknown): key is LevelId {
+  return (
+    typeof key === 'string' &&
+    (L02_LEVEL_ORDER as readonly string[]).includes(key)
+  )
+}
+
+function isStoredProject(record: unknown): record is StoredProject {
+  return (
+    !!record &&
+    typeof record === 'object' &&
+    (record as StoredProject).bytes instanceof ArrayBuffer &&
+    typeof (record as StoredProject).savedAt === 'number'
+  )
+}
+
+/**
+ * 列出旧单键存档（改复合键之前写入的、键为裸关卡 id 的记录）。
+ * 只读不写，不认领、不删除。须确认身份才能查（未确认抛错）。
+ * 损坏的旧记录不列入清单（用户点认领/导出时读到它会抛错，
+ * 不冒充可用）；旧 `meta:lastLevel` 裸键与新复合键记录也不列入。
+ * 按关卡顺序返回。
+ */
+export async function listLegacyLevelArchives(
+  owner: string,
+): Promise<LegacyLevelArchive[]> {
+  assertKnownOwner(owner)
+  const keys = await run('readonly', (store) => store.getAllKeys())
+  const found: LegacyLevelArchive[] = []
+  for (const key of keys) {
+    if (!isLegacyLevelKey(key)) continue
+    try {
+      const record = await loadLegacyLevelProject(key)
+      if (record) found.push({ levelId: key, savedAt: record.savedAt })
+    } catch {
+      // 损坏的旧记录：清单里跳过，不因此拦住其他关的找回；
+      // 认领/导出点到它时 loadLegacyLevelProject 会如实抛错。
+    }
+  }
+  found.sort(
+    (a, b) =>
+      L02_LEVEL_ORDER.indexOf(a.levelId) - L02_LEVEL_ORDER.indexOf(b.levelId),
+  )
+  return found
+}
+
+/**
+ * 按裸键读一份旧单键存档。确实不存在 → null；记录损坏 → 抛错
+ * （调用方进 fail-closed，不冒充可用）。
+ * 读本身不认领、不写新键；无归属旧存档归谁，只由调用方在用户
+ * 明确确认后经 claimLegacyLevelProject 决定。
+ */
+export async function loadLegacyLevelProject(
+  levelId: LevelId,
+): Promise<StoredProject | null> {
+  const record = await run('readonly', (store) => store.get(levelId))
+  if (record === undefined) return null
+  if (!isStoredProject(record)) {
+    throw new Error('本机旧存档损坏，无法读取')
+  }
+  return record
+}
+
+/**
+ * 把一份旧单键存档认领到当前账号：复制到新键 [owner, 关卡 id]
+ *（经 saveLevelProject 的写后读回校验）。旧记录原样保留、不删除；
+ * 目标关已有保存作品时拒绝认领（不覆盖）；无旧存档时抛错。
+ * 只能由用户明确确认后调用，绝不自动划归。
+ */
+export async function claimLegacyLevelProject(
+  owner: string,
+  levelId: LevelId,
+): Promise<StoredProject> {
+  assertKnownOwner(owner)
+  const legacy = await loadLegacyLevelProject(levelId)
+  if (!legacy) {
+    throw new Error('这一关没有旧存档，无法恢复')
+  }
+  const existing = await loadLevelProject(owner, levelId)
+  if (existing) {
+    throw new Error('这一关已有保存的作品，旧存档没有覆盖它')
+  }
+  return saveLevelProject(owner, levelId, legacy.bytes)
 }

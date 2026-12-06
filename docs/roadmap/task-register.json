@@ -4863,21 +4863,44 @@
       "notes": "2026-12-04 从 main 9789099c 新建分支 ops-080-readaloud-fallback；验收依据为 2026-12-04 16 批真实验收（G1-U1-L01/L02“听任务”不可用、G1-U3-L06 第 1 关三次点击无音频、G1-U4 首轮 TTS 间歇性失效后复测正常）。依赖：OPS-068–071（#624–#628）与 OPS-019（#638）已合入 main；OPS-072–075（#629–#632）尚未合入 main。本条目 2026-12-06 随 #638 合并重建，追加在 OPS-019 之后，不得覆盖他人条目。未自行合并，待 ChatGPT 独立复核 COMMENTED 明确 PASS 后由 chief 合并；U3-L06 是否时段性问题待 chief 真机复核。2026-12-06 播放会话生命周期收口（duan 10:35 裁定）：超时失败实际取消旧朗读，同步播放失败不留错误 speaking 状态，补对应测试；仅核这一处增量，不扩大审核。"
     },
     {
+      "id": "OPS-077",
+      "title": "G0 坐标口径统一为 1 基（显示及配置层修正）",
+      "priority": "P1",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "按项目负责人 2026-12-04 最终整改指令第二批 P1 之 0 基/1 基错位，统一 G0 课程、练习、舞台、图示及执行器的坐标口径。内部执行器保留 0 基坐标，只在显示及配置层修正映射：练习与课文面向孩子的“第 N 格”一律按 x+1 改为 1 基；三条写错的提示路线按真引擎改对；相对标签“水坑后第 N 格”无一致几何定义，改为绝对 1 基标签；新增共享守门测试一次扫完 G0 三份课文与三份课后练习。不改底层 0 基执行器、关卡几何、解法、判定、V2 视觉、路由、存储与 workflow。不重做 #627（OPS-070）拥有的标签与场景行。",
+      "acceptance": [
+        "G0 全部创作目标格在地图内，绝对标签等于 x+1，相对标签与锚点一致（共享守门测试覆盖）",
+        "G0-U4 单元项目目标为“最后走到第 13 格毕业树屋”，与 VM 目标 x=12 一致",
+        "三条提示路线（G0-U1-L01 创作、L05 进阶/创作、L06 创作）经真引擎跑通，旧错误路线被测住",
+        "不重做 #627（OPS-070）：其拥有的标签与场景行不动；唯一同行重叠行以本 PR 为准",
+        "相关本地单测全过；ESLint 改动文件 0 错误；CI 全绿；不自行合并，待 ChatGPT 独立复核后由 chief 合并"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/636",
+        "mergeCommit": "",
+        "verification": "2026-12-04：本地 10 文件单测 232 passed、0 failed（新增守门 5 项、提示路线 4 项、文案断言均在内）；ESLint 8 个改动文件 0 错误；tsc --noEmit 在 8 个改动文件 0 错误（全仓另有 106 处既有错误，均在未动文件）。全量本地首跑 3236 passed、4 failed、2 expected fail，可见失败（coach-audio、g2-u4 vm 超时）均在未动文件；重跑日志随 /tmp 清理丢失、未能取证，以 CI 为准。PR #636 draft，head 18ccca74。"
+      },
+      "notes": "2026-12-04 从 main 9789099c 新建分支 ops-077-coordinates；验收依据为 2026-12-04 16 批真实验收（B-G0-U1 与 G0-U4 两批）。台账依赖：OPS-068–075（#625–#632）尚未合入 main，本条目现追加在 OPS-067 之后，待其落地后须重建为追加在 OPS-075 之后，不得覆盖他人条目。守门测试对 #627 拥有的三处（课文 my-pinecone-trail、练习 G0-U4-L02/creative、G0-U4-L06/creative）显式排除，#627 合入后删掉排除即自动覆盖。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。真机验证待 chief 浏览器复验。"
+    },
+    {
       "id": "OPS-081",
       "title": "G2-U3-L02 切关 catch 缺 restoreFailed 锁修复（P0-6 同类）",
       "priority": "P0",
       "category": "OPS",
       "status": "in_review",
       "dependencies": [],
-      "scope": "按 2026-12-05 P0 合并线第二阶段 switchLevel 评估，修复 G2-U3-L02 studio 页 switchLevel catch 分支缺失 restoreFailed 锁的 P0-6 同类缺陷，并落地 #629 已验收的 owner 隔离与读取区分两项保护。根因：切关第二个 try 的 catch 只写 setNotice，savePhase/savedInfo/projectReady 全不动，检查按钮保持可用；检查先 persistProject 再判定，随后一次检查即可把编辑器里未知/残缺内容写进目标关库覆盖好作品；页头残留旧关保存时间。修复：初始恢复与切关共用 restore-guard.ts 的 validateRestoredProject 全内容比对（#628 已合并，共享校验已在 main 中；本 PR 删掉分支原有的本地名集合 sameTargetNames，不再留本地版）；新增 restoreFailed state 全套，接进检查/切关/导入/恢复初始作品四处守卫、检查按钮 disabled、页头 saveMessage 分支；切关改为先校验后切关（载入目标关存档 → waitUntilProjectValid → 共享校验，对不上返回失败、不设已保存、不放行、不切关，失败走同一把锁）；四操作（导入/重置/检查/切关）共用同步互斥锁 + 关卡 ID 绑定；importFile fail-closed（保存失败不载入、不显示已导入；保存成功但载入失败进 fail-closed，提示刷新恢复已导入作品）；project-store 按 L03 模式按 owner 隔离（复用 currentLessonDraftOwner / isKnownOwner，键 [owner, 关卡 id] 与 [owner, meta:lastLevel]，库 kidscoding-g2-u3-l02），身份未确认时不读不写；初始化与切关读存档区分不存在（null，走初始作品）与读取异常（抛错，fail-closed，不载入初始作品、不放行保存）。页测试 19 个用例（含同名角色脚本不同、导入两个异常分支、互斥锁、身份未确认、初始化/切关读取异常、切关时身份未确认、账号锁住、账号中途切换），store 测试 5 个用例（A/B 隔离、身份未确认抛错、不存在返回 null、损坏抛错、失败后字节不变）。不改课堂、判定、路由与试玩注册；不自行合并、部署或关账。",
+      "scope": "按 2026-12-05 P0 合并线第二阶段 switchLevel 评估，修复 G2-U3-L02 studio 页 switchLevel catch 分支缺失 restoreFailed 锁的 P0-6 同类缺陷，并落地 #629 已验收的 owner 隔离与读取区分两项保护。根因：切关第二个 try 的 catch 只写 setNotice，savePhase/savedInfo/projectReady 全不动，检查按钮保持可用；检查先 persistProject 再判定，随后一次检查即可把编辑器里未知/残缺内容写进目标关库覆盖好作品；页头残留旧关保存时间。修复：初始恢复与切关共用 restore-guard.ts 的 validateRestoredProject 全内容比对（#628 已合并，共享校验已在 main 中；本 PR 删掉分支原有的本地名集合 sameTargetNames，不再留本地版）；新增 restoreFailed state 全套，接进检查/切关/导入/恢复初始作品四处守卫、检查按钮 disabled、页头 saveMessage 分支；切关改为先校验后切关（载入目标关存档 → waitUntilProjectValid → 共享校验，对不上返回失败、不设已保存、不放行、不切关，失败走同一把锁）；四操作（导入/重置/检查/切关）共用同步互斥锁 + 关卡 ID 绑定；importFile fail-closed（保存失败不载入、不显示已导入；保存成功但载入失败进 fail-closed，提示刷新恢复已导入作品）；project-store 按 L03 模式按 owner 隔离（复用 currentLessonDraftOwner / isKnownOwner，键 [owner, 关卡 id] 与 [owner, meta:lastLevel]，库 kidscoding-g2-u3-l02），身份未确认时不读不写；初始化与切关读存档区分不存在（null，走初始作品）与读取异常（抛错，fail-closed，不载入初始作品、不放行保存）。页测试 25 个用例（原 19 个：同名角色脚本不同、导入两个异常分支、互斥锁、身份未确认、初始化/切关读取异常、切关时身份未确认、账号锁住、账号中途切换；新增旧存档找回 6 个：无旧存档提示、导出只下载不认领、恢复两次确认、认领被拒、认领当前关载入编辑器、身份未确认时禁用），store 测试 13 个用例（原 6 个：A/B 隔离、身份未确认抛错、不存在返回 null、损坏抛错、失败后字节不变、保存后读回校验；新增旧单键存档安全恢复 7 个：只列旧存档、未确认身份抛错、读旧存档、认领复制且旧记录保留、目标已有存档时拒绝、无旧存档/未确认身份抛错、新键读写不受旧存档影响）。历史作品安全恢复（#637 HOLD，ChatGPT 增量复审）：改复合键前写入的旧 levelId 单键存档新读路径读不到，补 listLegacyLevelArchives（只列清单，不认领）、loadLegacyLevelProject（按裸键读，不存在 null、损坏抛错）、claimLegacyLevelProject（复制到当前账号新键，旧记录保留；目标关已有保存作品时拒绝覆盖；无旧存档抛错）；页面“找回旧作品”只列清单，认领要点两次确认，导出只下载 .sb3、不写库、不认领；旧 meta:lastLevel 裸键不动。不改课堂、判定、路由与试玩注册；不自行合并、部署或关账。",
       "acceptance": [
         "切关载入抛错时置 restoreFailed 锁：页头不再显示旧关保存时间，检查按钮禁用，检查/切关/导入/恢复初始作品全部禁用",
         "切关目标关存档与编辑器有效内容对不上时留在当前关、不设已保存、不放行检查、不记目标关为上次关卡；同名角色脚本不同也被共享校验拦住",
         "初始恢复内容对不上时不设已保存、不放行检查、不载入初始作品",
         "导入保存失败时不载入文件、不显示已导入，原作品未动；导入保存成功但载入失败时进 fail-closed，提示刷新恢复已导入的作品",
         "导入进行中切关不执行，锁释放后切关恢复；身份未确认时不读任何存档；读存档异常进 fail-closed，不载入初始作品、不放行保存；账号锁住/中途切换不重读新账号存档",
-        "页测试 19 个用例、store 测试 5 个用例通过；tsc/eslint 改动文件 0 错误",
-        "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
+        "页测试 25 个用例、store 测试 13 个用例通过；tsc/eslint 改动文件 0 错误",
+        "旧 levelId 单键存档可被用户在关卡面板里找回：只列清单不自动认领，认领要点两次确认且为复制（旧记录保留）、目标关已有保存作品时拒绝覆盖，导出只下载 .sb3 不写库不认领",
+      "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
         "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/637",

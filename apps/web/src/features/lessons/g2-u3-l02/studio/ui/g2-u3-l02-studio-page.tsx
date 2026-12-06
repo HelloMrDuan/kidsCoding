@@ -24,6 +24,11 @@
  * - 存档按 owner 隔离（HOLD 收口 1，复用 currentLessonDraftOwner
  *   身份机制）：身份未确认时不读不写；读存档区分“确实不存在”
  *   与“读取异常”，读取异常进 fail-closed（HOLD 收口 2）。
+ * - 历史作品（#637 HOLD，ChatGPT 增量复审）：改复合键之前写入
+ *   的旧单键存档可被用户在关卡面板里主动找回——“找回旧作品”
+ *   只列清单（不自动认领）；“恢复到我的账号”要点两次确认，
+ *   认领是复制（旧记录保留）、目标关已有保存作品时拒绝覆盖；
+ *   “下载 .sb3”只导出文件，不写库、不认领。
  *
  * 保存状态的诚实边界与舞蹈秀相同：页面感知不到 GUI 内部的每次
  * 编辑，顶栏只报告“最后保存 HH:MM”（绑定实际保存的作品哈希）；
@@ -66,10 +71,14 @@ import {
   L02_LEVEL_TITLES,
 } from '../l02-studio-lesson'
 import {
+  claimLegacyLevelProject,
+  listLegacyLevelArchives,
   loadLastLevel,
+  loadLegacyLevelProject,
   loadLevelProject,
   saveLastLevel,
   saveLevelProject,
+  type LegacyLevelArchive,
   type StoredProject,
 } from '../project-store'
 
@@ -102,7 +111,7 @@ function restoreFailedNotice(reason: string | null): string {
  * 同步互斥锁（operationRef），同一时间只允许一个操作在跑；
  * 进行中其他操作一律不放行。
  */
-type PageOperation = 'check' | 'switch' | 'import' | 'reset'
+type PageOperation = 'check' | 'switch' | 'import' | 'reset' | 'legacy'
 
 type SavePhase = 'unsaved' | 'saving' | 'saved' | 'failed'
 
@@ -137,6 +146,17 @@ export default function G2U3L02StudioPage() {
     hash: string
   } | null>(null)
   const [saveError, setSaveError] = useState('')
+
+  // 历史作品（#637 HOLD）：旧单键存档清单（null = 还没找过）、
+  // 找回进行中、认领待二次确认的关卡、认领/导出进行中。
+  const [legacyArchives, setLegacyArchives] = useState<
+    LegacyLevelArchive[] | null
+  >(null)
+  const [legacyLoading, setLegacyLoading] = useState(false)
+  const [legacyConfirmLevel, setLegacyConfirmLevel] = useState<LevelId | null>(
+    null,
+  )
+  const [legacyBusy, setLegacyBusy] = useState(false)
 
   const iframeRef = useRef<HTMLIFrameElement | null>(null)
   const clientRef = useRef<ScratchBridgeClient | null>(null)
@@ -628,6 +648,167 @@ export default function G2U3L02StudioPage() {
     }
   }, [endOperation, ownerLocked, projectReady, restoreFailed, tryStartOperation])
 
+  /* ---------- 历史作品：旧单键存档的安全恢复 / 导出（#637 HOLD） ---------- */
+
+  /**
+   * 找回旧作品：只列出旧单键存档清单，不认领、不写库、不删除。
+   * 身份未确认、恢复失败、账号锁住时不查（入口守卫）。
+   */
+  const handleListLegacy = useCallback(async () => {
+    if (
+      !projectReady ||
+      restoreFailed ||
+      ownerLocked ||
+      owner === null ||
+      !tryStartOperation('legacy')
+    )
+      return
+    setNotice('')
+    setLegacyLoading(true)
+    try {
+      const found = await listLegacyLevelArchives(owner)
+      setLegacyArchives(found)
+      setLegacyConfirmLevel(null)
+      setNotice(
+        found.length === 0
+          ? '没有找到旧版存档（改版之前保存的作品）。现在的作品不受影响。'
+          : `找到 ${found.length} 关旧版存档：只列出来，没有自动认领。想恢复哪一关就点它旁边的“恢复到我的账号”，想只拿文件就点“下载 .sb3”。`,
+      )
+    } catch (error) {
+      setNotice(
+        `找旧作品失败：${error instanceof Error ? error.message : '未知错误'}。现在的作品没有动。`,
+      )
+    } finally {
+      setLegacyLoading(false)
+      endOperation('legacy')
+    }
+  }, [endOperation, owner, ownerLocked, projectReady, restoreFailed, tryStartOperation])
+
+  /**
+   * 认领一份旧存档到当前账号：两步确认——第一次点只“预备”，
+   * 第二次点同一按钮才真正认领。旧存档无归属，绝不能一点就划给
+   * 当前账号。认领是复制（旧记录保留）；目标关已有保存作品时
+   * store 层拒绝覆盖。认领当前关时把旧作品载入编辑器并校验，
+   * 通过了才算恢复完成；认领其他关只写库，切过去就能看到。
+   */
+  const handleClaimLegacy = useCallback(
+    async (level: LevelId) => {
+      const client = clientRef.current
+      if (
+        !client ||
+        !projectReady ||
+        restoreFailed ||
+        ownerLocked ||
+        owner === null
+      )
+        return
+      if (legacyConfirmLevel !== level) {
+        setLegacyConfirmLevel(level)
+        setNotice(
+          `确认要把「${L02_LEVEL_TITLES[level]}」的旧作品恢复到当前账号吗？${level === levelIdRef.current ? '恢复后编辑器里的当前内容会被旧作品替换。' : ''}再点一次同一按钮确认；旧存档本身会保留，不会被删掉。`,
+        )
+        return
+      }
+      if (!tryStartOperation('legacy')) return
+      setLegacyConfirmLevel(null)
+      setLegacyBusy(true)
+      setNotice('')
+      try {
+        const claimed = await claimLegacyLevelProject(owner, level)
+        setLegacyArchives((prev) =>
+          (prev ?? []).filter((a) => a.levelId !== level),
+        )
+        if (level === levelIdRef.current) {
+          await client.loadProject({ format: 'sb3', data: claimed.bytes })
+          const checked = await verifyRestoredProject(client, claimed.bytes)
+          if (!checked.project) {
+            setRestoreFailed(true)
+            setSavePhase('failed')
+            setSavedInfo(null)
+            setNotice(restoreFailedNotice(checked.reason))
+            return
+          }
+          setSavedInfo({
+            at: claimed.savedAt,
+            hash: projectHash(checked.project),
+          })
+          setSavePhase('saved')
+          setResults((prev) => ({ ...prev, [level]: undefined }))
+          setNotice(
+            `已把「${L02_LEVEL_TITLES[level]}」的旧作品恢复到你的账号，编辑器里现在就是它。旧存档还留在库里，没有被删掉。`,
+          )
+        } else {
+          setNotice(
+            `已把「${L02_LEVEL_TITLES[level]}」的旧作品恢复到你的账号。切到那一关就能看到它；旧存档还留在库里，没有被删掉。`,
+          )
+        }
+      } catch (error) {
+        setNotice(
+          `恢复旧作品失败：${error instanceof Error ? error.message : '未知错误'}。现在的作品没有动。`,
+        )
+      } finally {
+        setLegacyBusy(false)
+        endOperation('legacy')
+      }
+    },
+    [
+      endOperation,
+      legacyConfirmLevel,
+      owner,
+      ownerLocked,
+      projectReady,
+      restoreFailed,
+      tryStartOperation,
+      verifyRestoredProject,
+    ],
+  )
+
+  /**
+   * 导出一份旧存档为 .sb3 文件：只下载，不写库、不认领、
+   * 不改动本机存档。身份未确认、恢复失败、账号锁住时不导出。
+   */
+  const handleExportLegacy = useCallback(
+    async (level: LevelId) => {
+      if (
+        !projectReady ||
+        restoreFailed ||
+        ownerLocked ||
+        owner === null ||
+        !tryStartOperation('legacy')
+      )
+        return
+      setNotice('')
+      try {
+        const legacy = await loadLegacyLevelProject(level)
+        if (!legacy) {
+          setNotice(`「${L02_LEVEL_TITLES[level]}」没有旧存档，无法导出。`)
+          return
+        }
+        const blob = new Blob([legacy.bytes], {
+          type: 'application/octet-stream',
+        })
+        const url = URL.createObjectURL(blob)
+        const anchor = document.createElement('a')
+        anchor.href = url
+        anchor.download = `l02-${level}-旧作品.sb3`
+        document.body.appendChild(anchor)
+        anchor.click()
+        anchor.remove()
+        URL.revokeObjectURL(url)
+        setNotice(
+          `已下载「${L02_LEVEL_TITLES[level]}」的旧作品 .sb3 文件。只导出，没有改动本机存档，也没有认领到当前账号。`,
+        )
+      } catch (error) {
+        setNotice(
+          `导出旧作品失败：${error instanceof Error ? error.message : '未知错误'}。现在的作品没有动。`,
+        )
+      } finally {
+        endOperation('legacy')
+      }
+    },
+    [endOperation, owner, ownerLocked, projectReady, restoreFailed, tryStartOperation],
+  )
+
   /* ---------- 外壳接线 ---------- */
 
   const lesson = useMemo(() => buildL02StudioLesson(levelId), [levelId])
@@ -1000,6 +1181,77 @@ export default function G2U3L02StudioPage() {
                 </section>
               )
             })}
+
+            <div>
+              <button
+                type="button"
+                data-testid="l02-legacy-recover"
+                disabled={
+                  !projectReady ||
+                  restoreFailed ||
+                  ownerLocked ||
+                  checking ||
+                  switching ||
+                  legacyLoading ||
+                  legacyBusy
+                }
+                onClick={() => void handleListLegacy()}
+              >
+                {legacyLoading ? '正在找旧作品…' : '找回旧作品'}
+              </button>
+              {legacyArchives && legacyArchives.length === 0 && (
+                <p data-testid="l02-legacy-empty">没有找到旧版存档。</p>
+              )}
+              {legacyArchives && legacyArchives.length > 0 && (
+                <ul data-testid="l02-legacy-list">
+                  {legacyArchives.map((archive) => (
+                    <li key={archive.levelId}>
+                      「{L02_LEVEL_TITLES[archive.levelId]}」·
+                      {new Date(archive.savedAt).toLocaleDateString(
+                        'zh-CN',
+                      )}
+                      保存的旧作品
+                      <button
+                        type="button"
+                        data-testid={`l02-legacy-claim-${archive.levelId}`}
+                        disabled={
+                          !projectReady ||
+                          restoreFailed ||
+                          ownerLocked ||
+                          checking ||
+                          switching ||
+                          legacyLoading ||
+                          legacyBusy
+                        }
+                        onClick={() => void handleClaimLegacy(archive.levelId)}
+                      >
+                        {legacyConfirmLevel === archive.levelId
+                          ? '确认恢复到我的账号'
+                          : '恢复到我的账号'}
+                      </button>
+                      <button
+                        type="button"
+                        data-testid={`l02-legacy-export-${archive.levelId}`}
+                        disabled={
+                          !projectReady ||
+                          restoreFailed ||
+                          ownerLocked ||
+                          checking ||
+                          switching ||
+                          legacyLoading ||
+                          legacyBusy
+                        }
+                        onClick={() =>
+                          void handleExportLegacy(archive.levelId)
+                        }
+                      >
+                        下载 .sb3
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
 
             {notice && <p data-testid="l02-notice">{notice}</p>}
 

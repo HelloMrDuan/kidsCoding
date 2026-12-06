@@ -14,7 +14,10 @@ import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import {
+  claimLegacyLevelProject,
+  listLegacyLevelArchives,
   loadLastLevel,
+  loadLegacyLevelProject,
   loadLevelProject,
   saveLastLevel,
   saveLevelProject,
@@ -47,7 +50,7 @@ function openRawDb(): Promise<IDBDatabase> {
   })
 }
 
-async function rawGet(key: unknown[]): Promise<unknown> {
+async function rawGet(key: IDBValidKey): Promise<unknown> {
   const db = await openRawDb()
   try {
     return await new Promise((resolve, reject) => {
@@ -63,7 +66,7 @@ async function rawGet(key: unknown[]): Promise<unknown> {
   }
 }
 
-async function rawPut(key: unknown[], value: unknown): Promise<void> {
+async function rawPut(key: IDBValidKey, value: unknown): Promise<void> {
   const db = await openRawDb()
   try {
     await new Promise<void>((resolve, reject) => {
@@ -180,5 +183,125 @@ describe('project-store 读取区分（HOLD 收口 2）', () => {
     const saved = await saveLevelProject(OWNER_A, 'explore', bytesOf(5, 6, 7))
     expect(saved.savedAt).toBeGreaterThan(0)
     expect(bytesEqual(saved.bytes, bytesOf(5, 6, 7))).toBe(true)
+  })
+})
+
+describe('project-store 旧单键存档安全恢复（#637 HOLD）', () => {
+  it('listLegacy 只列旧单键存档：不含 meta、不含新复合键、不含损坏记录，按关卡顺序', async () => {
+    // 先正常存一份（建库），再从底层放旧单键记录。
+    await saveLevelProject(OWNER_A, 'explore', bytesOf(1))
+    await rawPut('explore', { bytes: bytesOf(10, 20), savedAt: 1000 })
+    await rawPut('solve', { bytes: bytesOf(30), savedAt: 2000 })
+    await rawPut('meta:lastLevel', 'solve')
+    await rawPut('transferFast', { bytes: 'broken', savedAt: 1 })
+    await rawPut([OWNER_A, 'transferLeft'], { bytes: bytesOf(9), savedAt: 3000 })
+
+    const found = await listLegacyLevelArchives(OWNER_A)
+    expect(found).toEqual([
+      { levelId: 'explore', savedAt: 1000 },
+      { levelId: 'solve', savedAt: 2000 },
+    ])
+    // 无旧存档时返回空数组，不是 null、不是抛错。
+    expect(await listLegacyLevelArchives(OWNER_B)).toEqual([
+      { levelId: 'explore', savedAt: 1000 },
+      { levelId: 'solve', savedAt: 2000 },
+    ])
+  })
+
+  it('listLegacy 未确认身份时抛错，不列任何存档', async () => {
+    await saveLevelProject(OWNER_A, 'explore', bytesOf(1))
+    await rawPut('explore', { bytes: bytesOf(10, 20), savedAt: 1000 })
+    await expect(listLegacyLevelArchives('')).rejects.toThrow(
+      '当前账号无法确认',
+    )
+    await expect(listLegacyLevelArchives('weird-owner')).rejects.toThrow(
+      '当前账号无法确认',
+    )
+  })
+
+  it('loadLegacy 读旧存档：不存在返回 null，损坏抛错，读后旧数据原样', async () => {
+    await saveLevelProject(OWNER_A, 'explore', bytesOf(1))
+    const legacy = { bytes: bytesOf(7, 8, 9), savedAt: 5000 }
+    await rawPut('solve', legacy)
+    await rawPut('transferFast', { bytes: 'broken', savedAt: 1 })
+
+    const back = await loadLegacyLevelProject('solve')
+    expect(back).not.toBeNull()
+    expect(bytesEqual(back!.bytes, bytesOf(7, 8, 9))).toBe(true)
+    expect(back!.savedAt).toBe(5000)
+    expect(await loadLegacyLevelProject('explore')).toBeNull()
+    await expect(loadLegacyLevelProject('transferFast')).rejects.toThrow(
+      '本机旧存档损坏，无法读取',
+    )
+    // 读没有改库：旧记录一字不差。
+    const raw = (await rawGet('solve')) as { bytes: ArrayBuffer; savedAt: number }
+    expect(bytesEqual(raw.bytes, bytesOf(7, 8, 9))).toBe(true)
+    expect(raw.savedAt).toBe(5000)
+  })
+
+  it('claim 把旧存档复制到当前账号新键，旧记录原样保留', async () => {
+    await saveLevelProject(OWNER_A, 'explore', bytesOf(1))
+    await rawPut('solve', { bytes: bytesOf(7, 8, 9), savedAt: 5000 })
+
+    const claimed = await claimLegacyLevelProject(OWNER_A, 'solve')
+    expect(bytesEqual(claimed.bytes, bytesOf(7, 8, 9))).toBe(true)
+    // 新键读回一致（写后读回校验已过）。
+    const back = await loadLevelProject(OWNER_A, 'solve')
+    expect(back).not.toBeNull()
+    expect(bytesEqual(back!.bytes, bytesOf(7, 8, 9))).toBe(true)
+    // 旧记录还在，没有被删、没有被改。
+    const raw = (await rawGet('solve')) as { bytes: ArrayBuffer; savedAt: number }
+    expect(bytesEqual(raw.bytes, bytesOf(7, 8, 9))).toBe(true)
+    expect(raw.savedAt).toBe(5000)
+  })
+
+  it('claim 目标关已有保存作品时拒绝，不覆盖原作品', async () => {
+    await saveLevelProject(OWNER_A, 'explore', bytesOf(1, 2))
+    await rawPut('explore', { bytes: bytesOf(9, 9), savedAt: 100 })
+
+    await expect(
+      claimLegacyLevelProject(OWNER_A, 'explore'),
+    ).rejects.toThrow('这一关已有保存的作品，旧存档没有覆盖它')
+    // 原作品与旧记录双双原样。
+    const back = await loadLevelProject(OWNER_A, 'explore')
+    expect(bytesEqual(back!.bytes, bytesOf(1, 2))).toBe(true)
+    const raw = (await rawGet('explore')) as { bytes: ArrayBuffer; savedAt: number }
+    expect(bytesEqual(raw.bytes, bytesOf(9, 9))).toBe(true)
+    expect(raw.savedAt).toBe(100)
+  })
+
+  it('claim 无旧存档时抛错，未确认身份时抛错', async () => {
+    await saveLevelProject(OWNER_A, 'explore', bytesOf(1))
+    await expect(
+      claimLegacyLevelProject(OWNER_A, 'solve'),
+    ).rejects.toThrow('这一关没有旧存档，无法恢复')
+    await rawPut('solve', { bytes: bytesOf(7), savedAt: 5000 })
+    await expect(
+      claimLegacyLevelProject('weird-owner', 'solve'),
+    ).rejects.toThrow('当前账号无法确认')
+    // 未确认身份的认领失败后，旧记录还在。
+    const raw = (await rawGet('solve')) as { bytes: ArrayBuffer; savedAt: number }
+    expect(bytesEqual(raw.bytes, bytesOf(7))).toBe(true)
+  })
+
+  it('新复合键读写不受旧存档影响，旧记录在操作后仍在', async () => {
+    await saveLevelProject(OWNER_A, 'explore', bytesOf(1))
+    await rawPut('explore', { bytes: bytesOf(10, 20), savedAt: 1000 })
+    await rawPut('solve', { bytes: bytesOf(30), savedAt: 2000 })
+
+    await saveLevelProject(OWNER_B, 'explore', bytesOf(5, 5, 5))
+    const backB = await loadLevelProject(OWNER_B, 'explore')
+    expect(bytesEqual(backB!.bytes, bytesOf(5, 5, 5))).toBe(true)
+    // A 的新键作品不受旧记录影响。
+    expect(
+      bytesEqual((await loadLevelProject(OWNER_A, 'explore'))!.bytes, bytesOf(1)),
+    ).toBe(true)
+    // 旧记录仍在、可列出。
+    expect(await listLegacyLevelArchives(OWNER_B)).toEqual([
+      { levelId: 'explore', savedAt: 1000 },
+      { levelId: 'solve', savedAt: 2000 },
+    ])
+    const raw = (await rawGet('solve')) as { bytes: ArrayBuffer; savedAt: number }
+    expect(bytesEqual(raw.bytes, bytesOf(30))).toBe(true)
   })
 })
