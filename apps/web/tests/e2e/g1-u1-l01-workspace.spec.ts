@@ -312,11 +312,22 @@ test('E3 desktop: error states — wrong actor, wrong text, missing start, say a
   // ungated 删除选中积木; dispose heals the chain to say + move).
   await rebuild(['when_start', 'say_line', 'move_right'])
   // The hat's <g> nests the whole stack, so clicking its box centre lands
-  // on the middle block (say) and deletes that instead: click the hat's
-  // own outline path (same pattern as g1-golden-story.spec.ts).
+  // on the middle block (say) and deletes that instead. The centre of the
+  // hat's own outline path is no good either: it lands on the hat's own
+  // "开始时" label, which intercepts the click (and the sticky topbar
+  // covers the point too when the block sits at the viewport top).
+  // Same pattern as g1-golden-story.spec.ts: scroll the editor to the
+  // viewport centre, then mouse down/up at the hat path's top-left corner
+  // (+22,+22) — inside the hat's own fill, clear of the label and of the
+  // nested stack below — which selects the hat block.
+  const editor = page.locator('svg.blocklySvg').first()
+  await editor.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
   const hatPath = page.locator('svg.blocklySvg .blocklyBlockCanvas .blocklyDraggable.when_start > .blocklyPath').first()
-  await hatPath.scrollIntoViewIfNeeded()
-  await hatPath.click()
+  const hatBox = await hatPath.boundingBox()
+  expect(hatBox).not.toBeNull()
+  await page.mouse.move(hatBox!.x + 22, hatBox!.y + 22)
+  await page.mouse.down()
+  await page.mouse.up()
   await page.getByTestId('lesson-delete-selected').click()
   // Length alone cannot prove the hat went (2 blocks remain either way):
   // assert the remaining block types, so a future mis-selection fails
