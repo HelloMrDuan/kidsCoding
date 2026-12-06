@@ -511,7 +511,7 @@ test('E7 mobile 375x812: canvas Gate 1 visible height ≥220, three blocks above
   await gate1Canvas(page, 375, 812, 220)
 })
 
-test('E8 desktop: two say lines, one each — per-block dropdowns, global rewrite is repairable per block', async ({ page }, testInfo) => {
+test('E8 desktop: two say lines, one each — per-block dropdowns, a wrong line fails and is repairable per block', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'desktop viewport runs once, on desktop')
   test.setTimeout(240_000)
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -538,8 +538,11 @@ test('E8 desktop: two say lines, one each — per-block dropdowns, global rewrit
   await expect(page.getByTestId('ws-feedback-conclusion')).toContainText('拓展也做到了')
   await expect(page.getByTestId('g1-u1-l01-run-log')).toContainText('狐狸说：你们准备好了吗？')
 
-  // Global button rewrites ALL say lines: both become the question now.
-  await page.getByTestId('lesson-say-line-ready').click()
+  // OPS-078: the tuner bar no longer rewrites the say blocks already on the
+  // canvas — it only sets the default for blocks added next. Break the opening
+  // line with the first say block's own dropdown instead, so the run still
+  // fails for the right reason.
+  await page.getByTestId('g1-u1-l01-block-line-1').selectOption('ready')
   await runAndExpect(page, false, '开场对白不是欢迎来到森林剧场')
   // Repair per block with the slot list selects: first say back to opening,
   // second say stays the question.
