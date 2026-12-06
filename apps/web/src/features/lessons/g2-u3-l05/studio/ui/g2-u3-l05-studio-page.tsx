@@ -241,13 +241,13 @@ export default function G2U3L05StudioPage() {
           const [incomingHash, storedHash, starterHash] = await Promise.all([
             hashOfSb3(sb3),
             (async () => {
-              try {
-                const prev = await loadLevelProject(owner, level)
-                return prev ? await hashOfSb3(prev.bytes) : null
-              } catch {
-                // 读不到旧存档不拦这次保存：写库本身会如实报错。
-                return null
-              }
+              // 读旧存档是保存守卫的前提：读不到就不知道库里有
+              // 什么，必须终止本次保存。异常不捕获，直接上抛到
+              // 外层 catch 置失败态，saveLevelProject 不执行，
+              // 绝不在“旧存档未知”的情况下写库覆盖原存档
+              // （ChatGPT 首次复核收口）。
+              const prev = await loadLevelProject(owner, level)
+              return prev ? await hashOfSb3(prev.bytes) : null
             })(),
             (async () => {
               const cached = starterHashRef.current[level]

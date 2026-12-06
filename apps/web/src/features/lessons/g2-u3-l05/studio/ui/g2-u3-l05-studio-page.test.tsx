@@ -29,6 +29,9 @@
  *    切换不重读新账号存档。
  * 10. 读取区分（HOLD 收口 2）：初始化与切关读取异常进
  *     fail-closed，不载入初始作品、不放行保存、不记上次关卡。
+ * 11. 保存守卫读旧存档（ChatGPT 首次复核收口）：读旧存档异常
+ *     时终止本次保存，不执行写库、原存档字节不变，顶栏显示
+ *     未能保存。
  *
  * 真实 VM 运行本身由 studio-core.test.ts 在真实 scratch-vm 上
  * 验证（七案），这里替身 runProjectTrace 只为驱动页面状态机，
@@ -339,6 +342,38 @@ describe('G2U3L05StudioPage (OPS-074)', () => {
     )
     expect(screen.getByTestId('l05-notice')).toHaveTextContent(
       '没能保存到本机',
+    )
+  })
+
+  it('保存守卫读旧存档失败时终止本次保存：写库不执行，原存档字节不变（ChatGPT 首次复核收口）', async () => {
+    // 初始化读库成功（无存档，走初始作品）；保存守卫再读旧存档
+    // 时库报错。写库本身是好的（默认替身会成功写入），用来证明
+    // 即使写库可用，读旧存档异常也必须终止保存、不执行覆盖。
+    let loadCalls = 0
+    mockLoadLevelProject.mockImplementation(async () => {
+      loadCalls += 1
+      if (loadCalls === 1) return null
+      throw new Error('本机作品库读取失败')
+    })
+    render(<G2U3L05StudioPage />)
+    await waitFor(() =>
+      expect(screen.getByTestId('l05-check-button')).not.toBeDisabled(),
+    )
+    fireEvent.click(screen.getByTestId('l05-levels-toggle'))
+    fireEvent.click(screen.getByTestId('l05-check-button'))
+    await waitFor(() =>
+      expect(screen.getByTestId('l05-result')).toBeInTheDocument(),
+    )
+    // 写库一次都没调：原存档字节不可能被覆盖。
+    expect(mockSaveLevelProject).not.toHaveBeenCalled()
+    expect(screen.getByTestId('studio-save-chip')).toHaveTextContent(
+      '未能保存',
+    )
+    expect(screen.getByTestId('studio-save-chip')).toHaveTextContent(
+      '本机作品库读取失败',
+    )
+    expect(screen.getByTestId('l05-notice')).toHaveTextContent(
+      '检查完成了，但作品没能保存到本机',
     )
   })
 
