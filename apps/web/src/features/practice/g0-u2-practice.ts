@@ -18,6 +18,8 @@ const HATS = ['when_start', 'when_clicked', 'when_bell']
 const BASIC_BLOCKS = ['when_start', 'when_clicked', 'wake_up', 'say_hello']
 const FLAG_BLOCKS = ['when_start', 'when_clicked', 'say_hello', 'raise_flag']
 const BELL_BLOCKS = [...HATS, 'say_hello', 'send_bell']
+/** OPS-070（P0-5a）：L03 进阶独用——兔子要先“吓一跳”再摇铃，基础/创作两题不需要。 */
+const BELL_SURPRISE_BLOCKS = [...HATS, 'say_hello', 'show_surprise', 'send_bell']
 const THEATRE_BLOCKS = [...HATS, 'enter_stage', 'say_hello', 'show_surprise', 'send_bell']
 const APPLE_BLOCKS = [...HATS, 'fall_down', 'send_bell', 'show_surprise']
 const MEETING_BLOCKS = [...HATS, 'enter_stage', 'say_hello', 'show_surprise', 'send_bell']
@@ -249,7 +251,7 @@ const L03: EventPracticeLevel = {
       '点小兔子：它先吓一跳、再摇铃；小狐狸和小鸟听到铃声后都说早上好。',
       [8, 12],
       ['点了小兔子，小狐狸和小鸟没反应：它们的脚本要挂“听到铃声时”。', '一次铃声会让所有听铃的角色都运行。', '小兔子：“被点击时 → 吓一跳 → 摇响铃铛”；小狐狸和小鸟：“听到铃声时 → 说早上好”。'],
-      BELL_BLOCKS, BELL, ['fox', 'rabbit', 'bird'],
+      BELL_SURPRISE_BLOCKS, BELL, ['fox', 'rabbit', 'bird'],
       {
         expectations: [{
           interaction: { kind: 'click', actor: 'rabbit' },

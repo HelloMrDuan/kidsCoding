@@ -104,7 +104,7 @@ export function WorkspacePracticeRunner({
         exerciseId: exercise.id,
         lessonId: exercise.lessonId,
         unitId: exercise.unitId,
-        kind: exercise.kind,
+        kind: mode === 'project' ? 'project' : exercise.kind,
         title: exercise.title,
         blocks: [],
         engine: 'workspace',
@@ -120,7 +120,7 @@ export function WorkspacePracticeRunner({
     } catch {
       setSaveState('failed')
     }
-  }, [archiveKey, exercise, onSaved, owner, workTitle])
+  }, [archiveKey, exercise, mode, onSaved, owner, workTitle])
 
   const handlePassed = useCallback(() => {
     persist(true)

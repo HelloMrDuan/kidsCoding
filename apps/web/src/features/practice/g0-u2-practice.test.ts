@@ -90,4 +90,42 @@ describe('G0-U2 post-lesson practice', () => {
       expect(G0_U2_PRACTICE[lessonId].exercises.length).toBe(3)
     }
   })
+
+  it('every block a solution, counterexample or starter uses is offered in that exercise’s toolbox (OPS-070)', () => {
+    const collectTokens = (tokens: unknown, into = new Set<string>()): Set<string> => {
+      for (const token of (tokens as unknown[]) ?? []) {
+        if (typeof token === 'string') into.add(token)
+        else if (token && typeof token === 'object' && 'body' in token) collectTokens((token as { body: unknown }).body, into)
+      }
+      return into
+    }
+    for (const level of G0_U2_PRACTICE_LIST) {
+      for (const exercise of level.exercises) {
+        const allowed = new Set(exercise.allowedBlocks)
+        const scriptsList = [
+          ...(exercise.solutions ?? []),
+          ...(exercise.counterExamples ?? []).map((counter) => counter.scripts),
+          ...(exercise.starterScripts ? [exercise.starterScripts] : []),
+        ]
+        for (const scripts of scriptsList) {
+          for (const tokens of Object.values(scripts)) {
+            for (const token of collectTokens(tokens)) {
+              expect(allowed.has(token), `${exercise.id} uses “${token}” not in allowedBlocks`).toBe(true)
+            }
+          }
+        }
+        // The goal itself must be expressible with the offered blocks, and each
+        // effect must be something the actor can actually do on this level.
+        const goal = resolveEventPracticeGoal(exercise)
+        for (const expectation of goal.expectations) {
+          for (const [actor, action] of expectation.effects) {
+            expect(allowed.has(action), `${exercise.id} goal needs effect “${action}” not in allowedBlocks`).toBe(true)
+            const actorSpec = exercise.level.actors.find((item) => item.id === actor)
+            expect(actorSpec, `${exercise.id} actor “${actor}” missing from level`).toBeDefined()
+            expect(actorSpec!.can.includes(action), `${exercise.id} actor “${actor}” cannot “${action}”`).toBe(true)
+          }
+        }
+      }
+    }
+  })
 })

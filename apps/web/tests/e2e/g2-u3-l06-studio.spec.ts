@@ -15,6 +15,9 @@
  * 4. 恢复完成前检查按钮禁用（setup 未完成不放行）。
  * 5. 切关先保存、保存失败不切换：正向用 IndexedDB 核对上一关已
  *    保存；反向用 IDB put 注入失败，断言关卡不切换。
+ * 6. 初始化读库失败进 fail-closed：IndexedDB 不可用时不载入初始
+ *    作品、检查保持禁用（#629 HOLD 收口 2 同款；旧行为“读不到当
+ *    无存档、载入初始作品”已被裁定推翻）。
  *
  * GUI 依赖：浏览器侧用例需要 E2E 服务器配置 NEXT_PUBLIC_SCRATCH_GUI_URL
  * 且 GUI host 可达（与生产/开发环境同一前提）。未配置时这些用例
@@ -54,6 +57,8 @@ async function openLevels(page: Page) {
 
 /** 读 IndexedDB 里一关的保存记录（null 表示没存过）。 */
 async function readStoredLevel(page: Page, levelId: string) {
+  // 存档键是 [owner, 关卡 id]（#629 HOLD 收口 1 同款：按 owner 隔离）；E2E 不写死
+  // owner，扫全部键、按关卡 id 匹配本浏览器唯一的那条记录。
   return page.evaluate(
     ({ dbName, levelId: id }) =>
       new Promise<{ savedAt: number; byteLength: number } | null>(
@@ -68,10 +73,24 @@ async function readStoredLevel(page: Page, levelId: string) {
               return
             }
             const tx = db.transaction('projects', 'readonly')
-            const get = tx.objectStore('projects').get(id)
-            get.onsuccess = () => {
+            const store = tx.objectStore('projects')
+            const keysRequest = store.getAllKeys()
+            const valuesRequest = store.getAll()
+            keysRequest.onerror = () => reject(keysRequest.error)
+            valuesRequest.onerror = () => reject(valuesRequest.error)
+            let keys: unknown[] | null = null
+            let values: unknown[] | null = null
+            const done = () => {
+              if (keys === null || values === null) return
               db.close()
-              const rec = get.result as
+              const index = keys.findIndex(
+                (key) => key === id || (Array.isArray(key) && key[1] === id),
+              )
+              if (index < 0) {
+                resolve(null)
+                return
+              }
+              const rec = values[index] as
                 | { bytes: ArrayBuffer; savedAt: number }
                 | undefined
               resolve(
@@ -80,7 +99,15 @@ async function readStoredLevel(page: Page, levelId: string) {
                   : null,
               )
             }
-            get.onerror = () => reject(get.error)
+            keysRequest.onsuccess = () => {
+              keys = keysRequest.result as unknown[]
+              done()
+            }
+            valuesRequest.onsuccess = () => {
+              values = valuesRequest.result as unknown[]
+              done()
+            }
+            tx.oncomplete = () => db.close()
           }
         },
       ),
@@ -217,5 +244,27 @@ test.describe('G2-U3-L06 Studio（OPS-075）', () => {
     await expect(
       page.getByTestId('l06-level-current-solve'),
     ).toHaveCount(0)
+  })
+
+  test('初始化读库失败进 fail-closed：IndexedDB 不可用时不载入初始作品、检查保持禁用', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      window.indexedDB.open = () => {
+        throw new Error('E2E fault injection: IndexedDB unavailable')
+      }
+    })
+    await page.goto(STUDIO_URL)
+    // HOLD 收口 2（#629 同款）：读库异常不再当成“无存档”——不载入初始作品、
+    // 检查保持禁用，等刷新重试；切关保存失败不切换仍由页面单测覆盖。
+    await expect(page.getByTestId('l06-check-button')).toBeDisabled()
+    await openLevels(page)
+    await expect(page.getByTestId('l06-notice')).toContainText(
+      '读不到已保存的作品',
+      { timeout: 60000 },
+    )
+    await expect(page.getByTestId('l06-notice')).toContainText(
+      '没有载入初始作品',
+    )
   })
 })
