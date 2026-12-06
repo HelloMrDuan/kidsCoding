@@ -65,7 +65,23 @@ async function clickRun(page: Page) {
 }
 
 async function next(page: Page) {
+  await pickPredictionIfShown(page)
   await page.getByTestId('g1-u1-l01-complete-step').click()
+}
+
+// OPS-078: completing a step that asks the child to predict is gated on a
+// picked prediction. Pick the first choice when the step shows one — steps
+// without a prediction keep their old flow. (On this classic route the
+// choices sit in the visible step guide, not inside the V3 <details>, so
+// the open-if-present guard below is a no-op here; it only matters if a
+// V3 details is ever rendered.)
+async function pickPredictionIfShown(page: Page) {
+  const details = page.locator('details.kc-v3-editor-details')
+  if ((await details.count()) > 0 && !await details.evaluate(el => (el as HTMLDetailsElement).open)) {
+    await details.locator('summary').click()
+  }
+  const choice = page.getByTestId('g1-u1-l01-predict-choice-0')
+  if (await choice.isVisible()) await choice.click()
 }
 
 async function goToStep(page: Page, stepId: string) {
@@ -219,7 +235,13 @@ test('E2 mobile 375x812: single-screen touch workspace, build, run, save and reo
   expect(editorSlot!.y).toBeLessThan(812)
   await noOverflow(page)
 
+  // OPS-078: the first tap is on the guided step, which gates completion on
+  // a picked prediction — tap the first choice when the step shows one.
+  // (Classic route: the choices sit in the visible step guide.)
+  const pick = page.getByTestId('g1-u1-l01-predict-choice-0')
+  if (await pick.isVisible()) await pick.tap()
   await page.getByTestId('g1-u1-l01-complete-step').tap()
+  if (await pick.isVisible()) await pick.tap()
   await page.getByTestId('g1-u1-l01-complete-step').tap()
   await expect(page.getByTestId('g1-u1-l01-step-title')).toContainText('第 3 关')
   await page.getByTestId('lesson-add-say_line').tap()

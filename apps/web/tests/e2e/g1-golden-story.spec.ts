@@ -54,6 +54,16 @@ async function openEditorGuide(page: Page) {
   }
 }
 
+// OPS-078: completing a step that asks the child to predict is gated on a
+// picked prediction — open the V3 editor guide first (the choices live
+// inside its closed <details>), then pick the first choice when the step
+// shows one. The program assertions themselves are unchanged.
+async function pickPredictionIfShown(page: Page) {
+  await openEditorGuide(page)
+  const choice = page.getByTestId('g1-u1-l01-predict-choice-0')
+  if (await choice.isVisible()) await choice.click()
+}
+
 for (const [width, height] of [[1440, 900], [1366, 768], [768, 1024], [375, 812]]) {
   test(`G1-U1-L01 Golden keeps one editor at ${width}×${height}`, async ({ browser }) => {
     test.setTimeout(70_000)
@@ -83,7 +93,9 @@ for (const [width, height] of [[1440, 900], [1366, 768], [768, 1024], [375, 812]
       // V3 pane mode: the step card (and its 完成这一关 button) lives in the
       // 任务 pane below 1040px, so open it first and come back to 编程.
       if (width <= 768) await page.getByTestId('golden-story-pane-task').tap()
+      await pickPredictionIfShown(page)
       await page.getByTestId('g1-u1-l01-complete-step').click()
+      await pickPredictionIfShown(page)
       await page.getByTestId('g1-u1-l01-complete-step').click()
       if (width <= 768) await page.getByTestId('golden-story-pane-code').tap()
       await addStoryBlock(page, 'say_line')
