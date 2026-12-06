@@ -350,9 +350,9 @@ describe('G2U3L05StudioPage (OPS-074)', () => {
     fireEvent.click(screen.getByTestId('l05-levels-toggle'))
     fireEvent.click(screen.getByTestId('l05-level-switch-solve'))
     await waitFor(() =>
-      expect(screen.getByTestId('studio-title')).toHaveTextContent(
-        '倒计时游戏结束 · 第二关',
-      ),
+      expect(
+        screen.getByTestId('l05-level-current-solve'),
+      ).toBeInTheDocument(),
     )
     expect(mockSaveLevelProject).toHaveBeenCalledWith(
       'guest:test-a',
@@ -404,11 +404,11 @@ describe('G2U3L05StudioPage (OPS-074)', () => {
     expect(screen.getByTestId('l05-notice')).toHaveTextContent(
       '请刷新页面重试',
     )
-    // 标题仍是第一关；当前关已经存好（切关前保存过一次）；
+    // 仍在第一关；当前关已经存好（切关前保存过一次）；
     // 恢复失败锁住，检查保持禁用。
-    expect(screen.getByTestId('studio-title')).toHaveTextContent(
-      '倒计时游戏结束 · 第一关',
-    )
+    expect(
+      screen.getByTestId('l05-level-current-explore'),
+    ).toBeInTheDocument()
     expect(mockSaveLevelProject).toHaveBeenCalledWith(
       'guest:test-a',
       'explore',
@@ -451,6 +451,8 @@ describe('G2U3L05StudioPage (OPS-074)', () => {
     await waitFor(() =>
       expect(screen.getByTestId('l05-check-button')).not.toBeDisabled(),
     )
+    // 文件输入框只在关卡面板（panelOpen）里渲染：先打开面板。
+    fireEvent.click(screen.getByTestId('l05-levels-toggle'))
     const file = new File([new ArrayBuffer(64)], 'my-game.sb3')
     fireEvent.change(screen.getByTestId('l05-file-input'), {
       target: { files: [file] },
@@ -475,6 +477,8 @@ describe('G2U3L05StudioPage (OPS-074)', () => {
     await waitFor(() =>
       expect(screen.getByTestId('l05-check-button')).not.toBeDisabled(),
     )
+    // 文件输入框只在关卡面板（panelOpen）里渲染：先打开面板。
+    fireEvent.click(screen.getByTestId('l05-levels-toggle'))
     const file = new File([new ArrayBuffer(64)], 'my-game.sb3')
     fireEvent.change(screen.getByTestId('l05-file-input'), {
       target: { files: [file] },
@@ -522,9 +526,9 @@ describe('G2U3L05StudioPage (OPS-074)', () => {
     )
     expect(screen.getByTestId('l05-notice')).toHaveTextContent('还留在上一关')
     expect(screen.getByTestId('l05-notice')).toHaveTextContent('请刷新页面重试')
-    expect(screen.getByTestId('studio-title')).toHaveTextContent(
-      '倒计时游戏结束 · 第一关',
-    )
+    expect(
+      screen.getByTestId('l05-level-current-explore'),
+    ).toBeInTheDocument()
     // fail-closed：检查被锁住；没有记上次关卡（刷新后仍回到当前关）。
     expect(screen.getByTestId('l05-check-button')).toBeDisabled()
     expect(mockSaveLastLevel).not.toHaveBeenCalled()
@@ -542,9 +546,9 @@ describe('G2U3L05StudioPage (OPS-074)', () => {
       expect(screen.getByTestId('l05-notice')).toHaveTextContent('没能保存到本机'),
     )
     expect(screen.getByTestId('l05-notice')).toHaveTextContent('先不切换关卡')
-    expect(screen.getByTestId('studio-title')).toHaveTextContent(
-      '倒计时游戏结束 · 第一关',
-    )
+    expect(
+      screen.getByTestId('l05-level-current-explore'),
+    ).toBeInTheDocument()
     expect(mockSaveLastLevel).not.toHaveBeenCalled()
   })
 
@@ -561,6 +565,8 @@ describe('G2U3L05StudioPage (OPS-074)', () => {
     await waitFor(() =>
       expect(screen.getByTestId('l05-check-button')).not.toBeDisabled(),
     )
+    // 文件输入框只在关卡面板（panelOpen）里渲染：先打开面板。
+    fireEvent.click(screen.getByTestId('l05-levels-toggle'))
     const file = new File([new ArrayBuffer(64)], 'my-game.sb3')
     fireEvent.change(screen.getByTestId('l05-file-input'), {
       target: { files: [file] },
@@ -570,20 +576,20 @@ describe('G2U3L05StudioPage (OPS-074)', () => {
     await waitFor(() =>
       expect(mockSaveLevelProject).toHaveBeenCalledTimes(1),
     )
-    fireEvent.click(screen.getByTestId('l05-levels-toggle'))
+    // 面板已在导入前打开（见上），这里不再点 toggle，否则会关掉面板。
     fireEvent.click(screen.getByTestId('l05-level-switch-solve'))
-    expect(screen.getByTestId('studio-title')).toHaveTextContent(
-      '倒计时游戏结束 · 第一关',
-    )
+    expect(
+      screen.getByTestId('l05-level-current-explore'),
+    ).toBeInTheDocument()
     releaseImport?.()
     await waitFor(() =>
       expect(screen.getByTestId('l05-notice')).toHaveTextContent('已导入'),
     )
     fireEvent.click(screen.getByTestId('l05-level-switch-solve'))
     await waitFor(() =>
-      expect(screen.getByTestId('studio-title')).toHaveTextContent(
-        '倒计时游戏结束 · 第二关',
-      ),
+      expect(
+        screen.getByTestId('l05-level-current-solve'),
+      ).toBeInTheDocument(),
     )
   })
 
@@ -646,9 +652,9 @@ describe('G2U3L05StudioPage (OPS-074)', () => {
     expect(screen.getByTestId('l05-notice')).toHaveTextContent(
       '还留在上一关，请刷新页面重试',
     )
-    expect(screen.getByTestId('studio-title')).toHaveTextContent(
-      '倒计时游戏结束 · 第一关',
-    )
+    expect(
+      screen.getByTestId('l05-level-current-explore'),
+    ).toBeInTheDocument()
     expect(mockSaveLastLevel).not.toHaveBeenCalled()
     expect(mockLoadProject).toHaveBeenCalledTimes(1)
     expect(screen.getByTestId('l05-check-button')).toBeDisabled()
@@ -673,9 +679,9 @@ describe('G2U3L05StudioPage (OPS-074)', () => {
     expect(mockLoadLevelProject).not.toHaveBeenCalled()
     expect(mockSaveLevelProject).not.toHaveBeenCalled()
     expect(mockSaveLastLevel).not.toHaveBeenCalled()
-    expect(screen.getByTestId('studio-title')).toHaveTextContent(
-      '倒计时游戏结束 · 第一关',
-    )
+    expect(
+      screen.getByTestId('l05-level-current-explore'),
+    ).toBeInTheDocument()
     expect(screen.queryByTestId('l05-notice')).not.toHaveTextContent(
       '没能保存到本机',
     )
