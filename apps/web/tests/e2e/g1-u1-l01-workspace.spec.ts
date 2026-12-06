@@ -100,6 +100,18 @@ async function draftProgramLength(page: Page, stepId: string) {
   )
 }
 
+async function draftProgramTypes(page: Page, stepId: string) {
+  return page.evaluate(
+    ({ key, stepId: id }) => {
+      const raw = window.localStorage.getItem(key)
+      if (!raw) return []
+      const parsed = JSON.parse(raw) as { script?: { programs?: Record<string, { type?: string }[]> } }
+      return (parsed.script?.programs?.[id] ?? []).map((block) => block.type ?? '')
+    },
+    { key: KEY, stepId },
+  )
+}
+
 async function openFileMenu(page: Page) {
   await page.getByTestId('ws-file-menu-button').click()
 }
@@ -299,11 +311,17 @@ test('E3 desktop: error states — wrong actor, wrong text, missing start, say a
   // produce a hatless program — delete the hat itself (select it, then the
   // ungated 删除选中积木; dispose heals the chain to say + move).
   await rebuild(['when_start', 'say_line', 'move_right'])
-  const hatBlock = page.locator('svg.blocklySvg .blocklyBlockCanvas .blocklyDraggable.when_start')
-  await hatBlock.scrollIntoViewIfNeeded()
-  await hatBlock.click()
+  // The hat's <g> nests the whole stack, so clicking its box centre lands
+  // on the middle block (say) and deletes that instead: click the hat's
+  // own outline path (same pattern as g1-golden-story.spec.ts).
+  const hatPath = page.locator('svg.blocklySvg .blocklyBlockCanvas .blocklyDraggable.when_start > .blocklyPath').first()
+  await hatPath.scrollIntoViewIfNeeded()
+  await hatPath.click()
   await page.getByTestId('lesson-delete-selected').click()
-  await expect.poll(() => draftProgramLength(page, 'build-opening')).toBe(2)
+  // Length alone cannot prove the hat went (2 blocks remain either way):
+  // assert the remaining block types, so a future mis-selection fails
+  // here instead of as a misleading judge message.
+  await expect.poll(() => draftProgramTypes(page, 'build-opening')).toEqual(['say_line', 'move_right'])
   await runAndExpect(page, false, '缺少开始事件')
 
   // Say after move: the fox moves before saying the opening line.
