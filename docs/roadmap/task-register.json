@@ -4796,6 +4796,28 @@
         "verification": "2026-12-04：本地 npx vitest run restore-guard + storage + studio-core 3 文件 22 passed；g2-u4/shared + dance-show 9 文件 107 passed；npx eslint 改动 6 文件 0 错误 0 警告；npx tsc --noEmit 改动文件 0 错误（全仓 106 错误与 main 39453147 对照完全一致，既存）；npx playwright test g2-u4-course.spec.ts --list 新 E2E 用例已注册，真实 GUI 回归由 CI 跑。"
       },
       "notes": "2026-12-04 从 main 39453147 新建分支 ops-071-g2-u4-restore-validation；验收依据为 2026-12-04 16 批真实验收（G2-U4 刷新后作品丢失，已提至 P0）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。台账串行注意：#624–#627 先合并后，本 PR 的台账部分须以新 main 为基重建。"
+    },
+    {
+      "id": "OPS-019",
+      "title": "G0-U1 标题统一：课堂显示正式课名",
+      "priority": "P1",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "apps/web/src/content/curriculum/g0-u1-grid-lessons.ts、apps/web/src/content/curriculum/g0-u1-grid-lessons.test.ts；只改 5 课课堂显示标题并新增 1 条回归断言，不加 sceneTitle 字段、不接副标题，不改目录、详细稿、台账，不改 lessonId/前置/关卡文案/学习数据键/作品键，不改 V2，不改、不删现有测试断言。",
+      "acceptance": [
+        "5 课课堂 title 为目录正式名；L02 本就是正式名，无改动",
+        "新增标题回归断言通过",
+        "保留全部教学环节与已有测试；正式 CI 绿（本地临时检查不代替正式 CI）"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/638",
+        "mergeCommit": null,
+        "mainCI": null,
+        "tests": [],
+        "reviewer": null
+      },
+      "notes": "标题统一经首席 2026-11-02 裁定；duan 2026-12-05 16:38 裁定 #459 选 A：范围收窄为仅 5 课 title 改正式名＋回归测试，不含副标题（sceneTitle 字段及两处接线已失效，V3 栈无消费者）；旧 #459（head d8e0d7ac）不关闭，待本 PR 合并后 chief 再关；L05 副行防误读 open 项未裁定，本轮不动；基底 8eb175e7（#461 已合入后的 main）。"
     }
     ]
 }
