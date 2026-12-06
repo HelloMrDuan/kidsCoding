@@ -54,6 +54,88 @@ function spriteOf(spec: ProjectSpec, name: string): SpriteSpec {
   return sprite
 }
 
+/**
+ * 草稿库主键 [owner, 课程 id]。课程 id 取 L02.id（'G2-U4-L02'），不是路由
+ * slug 'g2-u4-l02'——写错 slug 会读到 undefined，曾致 corruptDraftArchive
+ * 裸 TypeError。owner 在 CI（无 Supabase 环境）下为 'guest'，与
+ * currentCreateOwner 的回退值一致。
+ * 注意：page.evaluate 回调在浏览器上下文执行，Node 侧变量不可见，须把 key 当参数传进去（曾漏传致 ReferenceError）。
+ */
+const DRAFT_KEY: [string, string] = ['guest', L02.id]
+
+/** 读库里已保存草稿的字节摘要（长度 + FNV 风格累加）：断言“原存档字节不变”用。 */
+async function readDraftArchive(page: Page): Promise<{ hash: string; byteLength: number } | null> {
+  return page.evaluate(async (key) => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const open = indexedDB.open('kidscoding-g2-u4-course', 1)
+      open.onsuccess = () => resolve(open.result)
+      open.onerror = () => reject(open.error)
+    })
+    try {
+      const draft = await new Promise<{ levels?: Record<string, { archive?: ArrayBuffer }> } | undefined>(
+        (resolve, reject) => {
+          const request = db
+            .transaction('courses')
+            .objectStore('courses')
+            .get(key)
+          request.onsuccess = () => resolve(request.result as { levels?: Record<string, { archive?: ArrayBuffer }> } | undefined)
+          request.onerror = () => reject(request.error)
+        },
+      )
+      const levels = draft?.levels ?? {}
+      const levelId = Object.keys(levels).find((id) => levels[id]?.archive)
+      if (!levelId) return null
+      const entry = levels[levelId]
+      if (!entry?.archive) return null
+      const bytes = new Uint8Array(entry.archive as ArrayBuffer)
+      let hash = 0
+      for (const byte of bytes) hash = (Math.imul(hash, 31) + byte) | 0
+      return { hash: String(hash), byteLength: bytes.byteLength }
+    } finally {
+      db.close()
+    }
+  }, DRAFT_KEY)
+}
+
+/** 把库里已保存草稿的 archive 换成损坏字节（模拟磁盘损坏/写坏的存档）。 */
+async function corruptDraftArchive(page: Page): Promise<void> {
+  await page.evaluate(async (key) => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const open = indexedDB.open('kidscoding-g2-u4-course', 1)
+      open.onsuccess = () => resolve(open.result)
+      open.onerror = () => reject(open.error)
+    })
+    try {
+      const draft = await new Promise<{ levels: Record<string, { archive?: ArrayBuffer }> } | undefined>(
+        (resolve, reject) => {
+          const request = db
+            .transaction('courses')
+            .objectStore('courses')
+            .get(key)
+          request.onsuccess = () =>
+            resolve(request.result as { levels: Record<string, { archive?: ArrayBuffer }> } | undefined)
+          request.onerror = () => reject(request.error)
+        },
+      )
+      if (!draft) throw new Error('没有已保存的草稿可损坏')
+      const levels = draft.levels
+      const levelId = Object.keys(levels).find((id) => levels[id]?.archive)
+      if (!levelId) throw new Error('没有已保存的草稿可损坏')
+      const entry = levels[levelId]
+      if (!entry) throw new Error('没有已保存的草稿可损坏')
+      entry.archive = new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7]).buffer
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction('courses', 'readwrite')
+        tx.objectStore('courses').put(draft, key)
+        tx.oncomplete = () => resolve()
+        tx.onerror = () => reject(tx.error)
+      })
+    } finally {
+      db.close()
+    }
+  }, DRAFT_KEY)
+}
+
 function withSprite(spec: ProjectSpec, name: string, sprite: SpriteSpec): ProjectSpec {
   return { ...spec, sprites: spec.sprites.map((item) => (item.name === name ? sprite : item)) }
 }
@@ -196,6 +278,71 @@ test.describe('G2-U4 六节课真实 Scratch 课堂', () => {
     await expect(page.getByTestId('u4-check-three-broadcasts')).toHaveAttribute('data-pass', 'true')
     await expect(page.getByTestId('u4-check-distinct-feedback')).toHaveAttribute('data-pass', 'true')
     await expect(page.getByTestId('u4-check-cat-crossed')).toHaveAttribute('data-pass', 'true')
+  })
+
+  test('L02 刷新后作品不丢：保存后重开仍是已解作品，再检查不覆盖（OPS-071）', async ({ page }) => {
+    test.setTimeout(300_000)
+    await openLesson(page, 'l02')
+    await importSolved(page, l02Solution())
+    await check(page)
+    await expect(page.getByTestId('u4-conclusion')).toContainText('三种障碍')
+    await expect(page.getByTestId('u4-check-three-broadcasts')).toHaveAttribute('data-pass', 'true')
+
+    await page.reload()
+    await expect(checkButton(page)).toBeEnabled({ timeout: 90_000 })
+    await page.getByTestId('u4-levels-toggle').click()
+    await expect(page.getByTestId('u4-panel')).toBeVisible()
+    await expect(page.getByTestId('u4-notice')).toContainText('已恢复', { timeout: 30_000 })
+    // 恢复后立即再检查：若恢复的是初始作品，这一关判定会失败；
+    // 若检查把初始作品写回库里，已保存的解法就丢了。
+    await check(page)
+    await expect(page.getByTestId('u4-conclusion')).toContainText('三种障碍')
+    await expect(page.getByTestId('u4-check-three-broadcasts')).toHaveAttribute('data-pass', 'true')
+    await expect(page.getByTestId('u4-check-distinct-feedback')).toHaveAttribute('data-pass', 'true')
+    await expect(page.getByTestId('u4-check-cat-crossed')).toHaveAttribute('data-pass', 'true')
+  })
+
+  test('L02 回退作品不覆盖原存档：损坏草稿退回初始作品后检查不写库（OPS-071 HOLD 整改）', async ({ page }) => {
+    test.setTimeout(300_000)
+    await openLesson(page, 'l02')
+    await importSolved(page, l02Solution())
+    await check(page)
+    await expect(page.getByTestId('u4-conclusion')).toContainText('三种障碍')
+    await expect(page.getByTestId('u4-check-three-broadcasts')).toHaveAttribute('data-pass', 'true')
+
+    // 损坏库里已保存的草稿：随后刷新应退回初始作品，而不是静默丢弃。
+    await corruptDraftArchive(page)
+    const corrupted = await readDraftArchive(page)
+    expect(corrupted).not.toBeNull()
+
+    await page.reload()
+    await expect(checkButton(page)).toBeEnabled({ timeout: 90_000 })
+    await page.getByTestId('u4-levels-toggle').click()
+    await expect(page.getByTestId('u4-panel')).toBeVisible()
+    await expect(page.getByTestId('u4-notice')).toContainText('本地草稿载入失败', { timeout: 60_000 })
+
+    // 回退作品检查：判定跑完，但保存必须失败，库里字节原样不动。
+    await check(page)
+    await expect(page.getByTestId('u4-notice')).toContainText('没能保存到本机', { timeout: 120_000 })
+    const after = await readDraftArchive(page)
+    expect(after).toEqual(corrupted)
+  })
+
+  test('L02 连续切关：切到第二关再切回，仍是已保存的解法（OPS-071 HOLD 整改）', async ({ page }) => {
+    test.setTimeout(300_000)
+    await openLesson(page, 'l02')
+    await importSolved(page, l02Solution())
+    await check(page)
+    await expect(page.getByTestId('u4-conclusion')).toContainText('三种障碍')
+
+    await page.getByTestId('u4-level-switch-l2').click()
+    await expect(page.getByTestId('u4-notice')).toContainText('已切到「第二关', { timeout: 60_000 })
+    await page.getByTestId('u4-level-switch-l1').click()
+    await expect(page.getByTestId('u4-notice')).toContainText('已切到「第一关', { timeout: 60_000 })
+    await expect(page.getByTestId('u4-level-title')).toContainText('第一关')
+    await check(page)
+    await expect(page.getByTestId('u4-conclusion')).toContainText('三种障碍')
+    await expect(page.getByTestId('u4-check-three-broadcasts')).toHaveAttribute('data-pass', 'true')
   })
 
   test('L05 记录表门禁、复现缺陷、切关修复、保存后重开恢复', async ({ page }) => {

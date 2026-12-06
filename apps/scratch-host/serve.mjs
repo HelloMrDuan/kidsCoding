@@ -1,14 +1,35 @@
-import { createReadStream, statSync } from 'node:fs'
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { extname, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const root = fileURLToPath(new URL('./site/', import.meta.url))
+// Scratch GUI 宿主静态服务（开发默认 + 生产 opt-in，SYS-125）。
+//
+// 开发默认（SCRATCH_HOST_MODE 未设或非 prod）：
+//   监听 127.0.0.1:8610（SCRATCH_PORT/SCRATCH_BIND 可覆盖），/static|/chunks
+//   映射到 site/dist/，/ 返回 host.html。curriculum-content.yml 的
+//   browser-trial job 与本地开发都走这一路，默认行为一个字节都不许变。
+//
+// 生产模式（SCRATCH_HOST_MODE=prod）：
+//   - 所有响应加 Access-Control-Allow-Origin: *（公网父页面跨域取 GUI 资源）；
+//   - 扁平布局：顶层 /static、/chunks、/scratch-gui-standalone.js 直接命中
+//     site 根（flatten.mjs 铺平后的产物），同时保留 /dist/* 映射做兼容；
+//   - / 返回 bridge-host.html（生产入口名，NEXT_PUBLIC_SCRATCH_GUI_URL 指向它）；
+//   - 新增 /health（{status:'ok'}，容器 HEALTHCHECK 用）与 /version.json
+//     （读构建时生成的 version.json，另附请求时实时算出的 starterPresent）；
+//   - 绑定 SCRATCH_BIND（生产默认 0.0.0.0），端口 SCRATCH_PORT（生产默认 8602）。
+// host.js 桥接协议本身不动；SCRATCH_PARENT_ORIGIN 仍须是精确的 web origin。
+const siteDir = process.env.SCRATCH_SITE_DIR
+  ? resolve(process.env.SCRATCH_SITE_DIR)
+  : fileURLToPath(new URL('./site/', import.meta.url))
+const root = siteDir
+const isProd = process.env.SCRATCH_HOST_MODE === 'prod'
 const allowed = new URL(process.env.SCRATCH_PARENT_ORIGIN ?? 'http://127.0.0.1:3110')
 if (allowed.href !== allowed.origin + '/' || !['http:', 'https:'].includes(allowed.protocol)) {
   throw new Error('SCRATCH_PARENT_ORIGIN must be an exact web origin')
 }
-const port = Number(process.env.SCRATCH_PORT ?? '8610')
+const port = Number(process.env.SCRATCH_PORT ?? (isProd ? '8602' : '8610'))
+const bind = process.env.SCRATCH_BIND ?? (isProd ? '0.0.0.0' : '127.0.0.1')
 const types = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml',
   '.json': 'application/json', '.png': 'image/png', '.gif': 'image/gif', '.jpg': 'image/jpeg',
@@ -19,6 +40,7 @@ const types = {
 createServer((request, response) => {
   response.setHeader('Content-Security-Policy', 'frame-ancestors ' + allowed.origin)
   response.setHeader('X-Content-Type-Options', 'nosniff')
+  if (isProd) response.setHeader('Access-Control-Allow-Origin', '*')
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     response.writeHead(405).end()
     return
@@ -31,8 +53,26 @@ createServer((request, response) => {
         .end(request.method === 'HEAD' ? undefined : 'window.KC_SCRATCH_PARENT = ' + JSON.stringify(allowed.origin))
       return
     }
-    const bundledPath = /^\/(static|chunks)\//.test(pathname) ? '/dist' + pathname : pathname
-    const file = resolve(root, '.' + (bundledPath === '/' ? '/host.html' : bundledPath))
+    if (isProd && pathname === '/health') {
+      response.setHeader('Cache-Control', 'no-store')
+      response.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' })
+        .end(request.method === 'HEAD' ? undefined : JSON.stringify({ status: 'ok' }))
+      return
+    }
+    if (isProd && pathname === '/version.json') {
+      const version = JSON.parse(readFileSync(resolve(root, 'version.json'), 'utf-8'))
+      // starterPresent 是请求时实时算的：机器侧以只读 bind-mount 提供
+      // dance-show-starter.sb3，镜像内绝不内置该文件。
+      version.starterPresent = existsSync(resolve(root, 'dance-show-starter.sb3'))
+      response.setHeader('Cache-Control', 'no-store')
+      response.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' })
+        .end(request.method === 'HEAD' ? undefined : JSON.stringify(version))
+      return
+    }
+    // 生产扁平布局：/static|/chunks 直接命中 site 根；开发默认仍映射到 /dist。
+    // /dist/* 在两种模式下都按原样服务（兼容旧引用）。
+    const bundledPath = !isProd && /^\/(static|chunks)\//.test(pathname) ? '/dist' + pathname : pathname
+    const file = resolve(root, '.' + (bundledPath === '/' ? (isProd ? '/bridge-host.html' : '/host.html') : bundledPath))
     if (!file.startsWith(resolve(root) + sep)) throw new Error('not found')
     const stats = statSync(file)
     if (!stats.isFile()) throw new Error('not found')
@@ -43,4 +83,4 @@ createServer((request, response) => {
   } catch {
     if (!response.headersSent) response.writeHead(404).end()
   }
-}).listen(port, process.env.SCRATCH_BIND ?? '127.0.0.1', () => console.log('Scratch host listening on ' + port))
+}).listen(port, bind, () => console.log('Scratch host listening on ' + bind + ':' + port + (isProd ? ' (prod)' : '')))
