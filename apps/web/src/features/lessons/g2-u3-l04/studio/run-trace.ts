@@ -262,6 +262,9 @@ export async function runProjectTrace(
     const hides: HideEvent[] = []
     let frame = 0
     prims = vm.runtime._primitives
+    if (!prims) {
+      throw new Error('VM 原语表不可用，无法判定碰撞')
+    }
     origTouching = prims.sensing_touchingobject
     origChange = prims.data_changevariableby
     origHide = prims.looks_hide
