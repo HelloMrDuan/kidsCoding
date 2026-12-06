@@ -6,7 +6,12 @@
  * 2. 课程详情页出现试玩入口并链到 Studio；
  * 3. 每关 starter 载入后恰好 1 个舞台且角色名与 compileProject 一致；
  * 4. 恢复完成前检查按钮禁用；
- * 5. 切关先保存、保存失败不切换。
+ * 5. 切关先保存：切到下一关后上一关的作品已存进本机库；
+ * 6. 初始化读库失败进 fail-closed：IndexedDB 不可用时不载入初始
+ *    作品、检查保持禁用（HOLD 收口 2）。
+ * “保存失败不切换”不再用 IndexedDB 整体不可用的方式在 E2E 覆盖：
+ * 初始化读失败已进 fail-closed、到不了切关那一步，切关保存失败
+ * 不切换仍由页面单测覆盖（与 L03 同款裁定）。
  *
  * 需要真实 Scratch GUI 的用例（1、4、5）在没有配置
  * NEXT_PUBLIC_SCRATCH_GUI_URL 时跳过（与 G3 golden 系列同款门禁）；
@@ -38,30 +43,66 @@ const CATALOG_ROUTE = '/learn/catalog/G2-U3-L04'
 const GUI_URL = process.env.NEXT_PUBLIC_SCRATCH_GUI_URL ?? ''
 const HAS_GUI = GUI_URL !== ''
 
-async function readIdbRecord(
+async function readSavedRecord(
   page: Page,
-  key: string,
+  levelId: string,
 ): Promise<{ bytes: number; savedAt: number } | null> {
-  return page.evaluate(async (k) => {
-    const db = await new Promise<IDBDatabase>((resolve, reject) => {
-      const req = indexedDB.open('kidscoding-g2-u3-l04', 1)
-      req.onsuccess = () => resolve(req.result)
-      req.onerror = () => reject(req.error)
-    })
-    try {
-      const value = await new Promise<unknown>((resolve, reject) => {
-        const tx = db.transaction('projects', 'readonly')
-        const req = tx.objectStore('projects').get(k)
-        req.onsuccess = () => resolve(req.result)
-        req.onerror = () => reject(req.error)
-      })
-      const record = value as { bytes?: ArrayBuffer; savedAt?: number } | null
-      if (!record || !(record.bytes instanceof ArrayBuffer)) return null
-      return { bytes: record.bytes.byteLength, savedAt: record.savedAt ?? 0 }
-    } finally {
-      db.close()
-    }
-  }, key)
+  // 存档键是 [owner, 关卡 id]（HOLD 收口 1：按 owner 隔离）；E2E 不写死
+  // owner，扫全部键、按关卡 id 匹配本浏览器唯一的那条记录。
+  return page.evaluate(
+    ({ dbName, level }) =>
+      new Promise<{ bytes: number; savedAt: number } | null>(
+        (resolve, reject) => {
+          const request = indexedDB.open(dbName, 1)
+          request.onerror = () => reject(request.error)
+          request.onsuccess = () => {
+            const db = request.result
+            const tx = db.transaction('projects', 'readonly')
+            const store = tx.objectStore('projects')
+            const keysRequest = store.getAllKeys()
+            const valuesRequest = store.getAll()
+            keysRequest.onerror = () => reject(keysRequest.error)
+            valuesRequest.onerror = () => reject(valuesRequest.error)
+            let keys: unknown[] | null = null
+            let values: unknown[] | null = null
+            const done = () => {
+              if (keys === null || values === null) return
+              db.close()
+              const index = keys.findIndex(
+                (key) =>
+                  key === level ||
+                  (Array.isArray(key) && key[1] === level),
+              )
+              if (index < 0) {
+                resolve(null)
+                return
+              }
+              const record = values[index] as
+                | { bytes: ArrayBuffer; savedAt: number }
+                | undefined
+              if (!record || !(record.bytes instanceof ArrayBuffer)) {
+                resolve(null)
+                return
+              }
+              resolve({
+                bytes: record.bytes.byteLength,
+                savedAt: record.savedAt ?? 0,
+              })
+            }
+            keysRequest.onsuccess = () => {
+              keys = keysRequest.result as unknown[]
+              done()
+            }
+            valuesRequest.onsuccess = () => {
+              values = valuesRequest.result as unknown[]
+              done()
+            }
+            tx.oncomplete = () => db.close()
+          }
+        },
+      ),
+    { dbName: 'kidscoding-g2-u3-l04', level: levelId },
+  )
 }
 
 test.describe('OPS-073 G2-U3-L04 Studio（需要真实 GUI）', () => {
@@ -110,7 +151,7 @@ test.describe('OPS-073 G2-U3-L04 Studio（需要真实 GUI）', () => {
     await page.getByTestId('l04-level-switch-solve').click()
     await expect(page.getByTestId('l04-level-current-solve')).toBeVisible()
     // 切关先保存：explore 的作品已经写进本机库（不是空）。
-    const saved = await readIdbRecord(page, 'explore')
+    const saved = await readSavedRecord(page, 'explore')
     expect(saved, '切关前当前关的作品已保存').not.toBeNull()
     expect(saved!.bytes).toBeGreaterThan(1000)
     // 再切回来：载入的仍是刚才保存的那一份（保存时间不变）。
@@ -118,38 +159,30 @@ test.describe('OPS-073 G2-U3-L04 Studio（需要真实 GUI）', () => {
     await expect(
       page.getByTestId('l04-level-current-explore'),
     ).toBeVisible()
-    const again = await readIdbRecord(page, 'explore')
+    const again = await readSavedRecord(page, 'explore')
     expect(again?.savedAt).toBe(saved!.savedAt)
   })
 
-  test('保存失败不切换：IndexedDB 不可用时切关被拦住、仍在当前关', async ({
+  test('初始化读库失败进 fail-closed：IndexedDB 不可用时不载入初始作品、检查保持禁用', async ({
     page,
   }) => {
     await page.addInitScript(() => {
-      // 让本机作品库不可用：saveLevelProject 抛错 → 切关中止。
-      try {
-        Object.defineProperty(window, 'indexedDB', {
-          value: undefined,
-          configurable: true,
-        })
-      } catch {
-        /* 覆盖失败时用例会如实失败，不静默通过 */
+      window.indexedDB.open = () => {
+        throw new Error('E2E fault injection: IndexedDB unavailable')
       }
     })
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(STUDIO_ROUTE)
-    await expect(page.getByTestId('l04-check-button')).toBeEnabled({
-      timeout: 60000,
-    })
+    // HOLD 收口 2：读库异常不再当成“无存档”——不载入初始作品、
+    // 检查保持禁用，等刷新重试；切关保存失败不切换仍由页面单测覆盖。
+    await expect(page.getByTestId('l04-check-button')).toBeDisabled()
     await page.getByTestId('l04-levels-toggle').click()
-    await expect(page.getByTestId('l04-level-current-explore')).toBeVisible()
-    await page.getByTestId('l04-level-switch-solve').click()
-    // 没切过去：仍在 explore，且明确提示先不切换。
-    await expect(
-      page.getByTestId('l04-level-current-explore'),
-    ).toBeVisible()
     await expect(page.getByTestId('l04-notice')).toContainText(
-      '先不切换关卡',
+      '读不到已保存的作品',
+      { timeout: 60000 },
+    )
+    await expect(page.getByTestId('l04-notice')).toContainText(
+      '没有载入初始作品',
     )
   })
 })

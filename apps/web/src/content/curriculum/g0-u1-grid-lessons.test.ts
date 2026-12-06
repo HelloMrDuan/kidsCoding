@@ -433,3 +433,34 @@ describe('EDU-104 G0-U1 grid lessons (TQ-001 rewrite)', () => {
     })
   })
 })
+
+describe('creative goal choices stay inside the map (OPS-070)', () => {
+  it('every creative goal choice lands inside the level the child actually runs on', () => {
+    for (const lesson of lessons) {
+      for (const step of lesson.steps) {
+        if (!step.creative?.goalChoices) continue
+        for (const goal of step.creative.goalChoices) {
+          const level = stepLevel(step, { creative: { [step.id]: { goal } } })
+          expect(goal.x, `${lesson.id}/${step.id} goal x=${goal.x} outside ${level.cols} cols`).toBeLessThan(level.cols)
+          expect(goal.y, `${lesson.id}/${step.id} goal y=${goal.y} outside ${level.rows} rows`).toBeLessThan(level.rows)
+        }
+      }
+    }
+  })
+})
+
+describe('G0-U1 classroom titles match the catalog formal names', () => {
+  const FORMAL_TITLES: Record<string, string> = {
+    'G0-U1-L01': '小狐狸认识按钮',
+    'G0-U1-L02': '给森林邮差指路',
+    'G0-U1-L03': '向右走三步',
+    'G0-U1-L04': '转弯避开石头',
+    'G0-U1-L05': '先开门再前进',
+    'G0-U1-L06': '制作森林寻路卡',
+  }
+  it('every lesson title is the formal name', () => {
+    for (const lesson of lessons) {
+      expect(lesson.title, lesson.id).toBe(FORMAL_TITLES[lesson.id])
+    }
+  })
+})

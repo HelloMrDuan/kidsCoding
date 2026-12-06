@@ -45,12 +45,14 @@ export type CoursePracticeChrome = {
   links?: ReadonlyArray<{ href: string; label: string }>
 }
 
-export function ScratchCourseEditor({ course, owner, host, judge, practice, onSaved, onPassed }: {
+export function ScratchCourseEditor({ course, owner, host, judge, practice, sessionEndpoint, onSaved, onPassed }: {
   course: ScratchGoldenCourse
   owner: string
   host?: string
   judge: (bytes: ArrayBuffer, stepIndex: number, observed: boolean) => Promise<CourseJudgment>
   practice?: CoursePracticeChrome
+  /** Identity endpoint matching the owner source; defaults to /create/session. Practice passes /api/lesson-draft-owner. */
+  sessionEndpoint?: string
   onSaved?: (info: { verified: boolean }) => void
   onPassed?: () => void
 }) {
@@ -79,7 +81,7 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, onSa
   const [guide, setGuide] = useState(false)
   const [hint, setHint] = useState(0)
   const [prediction, setPrediction] = useState('')
-  const sessionLocked = useWorkspaceSession(owner, dirty)
+  const { locked: sessionLocked, revalidate: revalidateSession } = useWorkspaceSession(owner, dirty, sessionEndpoint)
   const canEdit = ready && !busy && !sessionLocked
   const step = course.activities[stepIndex]
 
@@ -270,6 +272,7 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, onSa
       <p role={error || sessionLocked ? 'alert' : 'status'} className="kc-scratch-course-status">
         {sessionLocked ? '当前账号无法确认，课堂作品已锁定。请恢复原账号或返回课程。' :
           error || (!address ? 'Scratch 编辑服务尚未配置。' : !ready ? '正在加载 Scratch 编辑器…' : result || '在 Scratch 中用绿旗运行、用红色按钮停止，再检查任务。空格、数字与方向键不用先点进编辑器。')}
+        {sessionLocked && <button type="button" onClick={() => void revalidateSession()}>重新核对</button>}
         {error && !ready && <button type="button" onClick={() => { setError(''); setInitialized(false); setLoaded(undefined); setAttempt(n => n + 1) }}>重试</button>}
       </p>
       <div className="kc-scratch-course-editor" hidden={sessionLocked} inert={sessionLocked}>
