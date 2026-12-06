@@ -3,7 +3,7 @@
   "generatorVersion": "ops-059-v1",
   "usage": "internal-acceptance-only",
   "productionApproved": false,
-  "generatedAt": "2026-12-05T12:58:29.784Z",
+  "generatedAt": "2026-12-06T08:44:45.858Z",
   "provider": {
     "id": "edge",
     "engine": "Microsoft Edge Read Aloud (edge-tts 7.3.1)"
@@ -49,8 +49,8 @@
     "uniqueClips": 1408,
     "availableClips": 1408,
     "missingClips": 0,
-    "totalBytes": 51367392,
-    "totalDurationSeconds": 8561.27
+    "totalBytes": 51368400,
+    "totalDurationSeconds": 8561.43
   },
   "lessons": [
     {
@@ -18149,12 +18149,12 @@
       "lessonTitle": "遇到河流怎么办",
       "category": "error",
       "speaker": "xiaoxiao",
-      "text": "这里没有木桥开关。开关在河边的第一格，先走到那里再拉。",
+      "text": "这里没有木桥开关。开关在河边的第二格，先走到那里再拉。",
       "voice": "zh-CN-XiaoxiaoNeural",
       "rate": "-6%",
       "pitch": "-3Hz",
-      "hash": "371a0ef1c72a30ae58e766c2f6347c364600feace53d724d935b765538cbc9af",
-      "file": "/audio/coach/v1/371a0ef1c72a30ae58e766c2.mp3",
+      "hash": "ba509b6b411793151b3e9f2ab006e103206791d5ec3d5c4534eb54124bf68626",
+      "file": "/audio/coach/v1/ba509b6b411793151b3e9f2a.mp3",
       "available": true,
       "bytes": 38016,
       "durationSeconds": 6.34
@@ -18611,15 +18611,15 @@
       "stepIndex": 1,
       "category": "hint",
       "speaker": "xiaoxiao",
-      "text": "走到第一格以后，先别急着过河。",
+      "text": "走到第二格以后，先别急着过河。",
       "voice": "zh-CN-XiaoxiaoNeural",
       "rate": "-4%",
       "pitch": "-2Hz",
-      "hash": "35e61d6350e747a558309742410d6087692f733c9356de2e671b86c878d6b83d",
-      "file": "/audio/coach/v1/35e61d6350e747a558309742.mp3",
+      "hash": "fde5b2fcf7cbb8a78aff4412e137a1b7365bfe52155ec376f2c744ffddc12e2e",
+      "file": "/audio/coach/v1/fde5b2fcf7cbb8a78aff4412.mp3",
       "available": true,
-      "bytes": 21168,
-      "durationSeconds": 3.53
+      "bytes": 21456,
+      "durationSeconds": 3.58
     },
     {
       "audioKey": "G0-U4-L01/pull-and-cross/hint-2",
@@ -18683,15 +18683,15 @@
       "stepIndex": 1,
       "category": "task",
       "speaker": "xiaoxiao",
-      "text": "开关就在第一格。先走到开关，拉下它；听见“咔哒”一声，木桥就放下了。",
+      "text": "开关就在第二格。先走到开关，拉下它；听见“咔哒”一声，木桥就放下了。",
       "voice": "zh-CN-XiaoxiaoNeural",
       "rate": "-4%",
       "pitch": "-2Hz",
-      "hash": "2a0f7c41bc86b2510c5a02032ce2d110ebdd39437bb5406cdeb00cf30e5bed68",
-      "file": "/audio/coach/v1/2a0f7c41bc86b2510c5a0203.mp3",
+      "hash": "d0fbe6fb2120ce33fb0d90309646e7a91b5e5419c76d4c769d5807879debc3d4",
+      "file": "/audio/coach/v1/d0fbe6fb2120ce33fb0d9030.mp3",
       "available": true,
-      "bytes": 46368,
-      "durationSeconds": 7.73
+      "bytes": 46512,
+      "durationSeconds": 7.75
     },
     {
       "audioKey": "G0-U4-L02/collect-three/hint-1",
@@ -20283,15 +20283,15 @@
       "stepIndex": 0,
       "category": "hint",
       "speaker": "xiaoxiao",
-      "text": "小狐狸在第一格就掉进了水坑。",
+      "text": "小狐狸在第二格就掉进了水坑。",
       "voice": "zh-CN-XiaoxiaoNeural",
       "rate": "-4%",
       "pitch": "-2Hz",
-      "hash": "05fa61c0ed708bc52c85d9c89d4dc1b7f281e0428949a78bf930ee723ee97a3a",
-      "file": "/audio/coach/v1/05fa61c0ed708bc52c85d9c8.mp3",
+      "hash": "32ada871ec2f680065d359e28cacc8a662739117a56b9395a8993faa65b0f788",
+      "file": "/audio/coach/v1/32ada871ec2f680065d359e2.mp3",
       "available": true,
-      "bytes": 20736,
-      "durationSeconds": 3.46
+      "bytes": 20880,
+      "durationSeconds": 3.48
     },
     {
       "audioKey": "G0-U4-L04/walk-into-water/hint-2",
@@ -20667,15 +20667,15 @@
       "stepIndex": 0,
       "category": "hint",
       "speaker": "xiaoxiao",
-      "text": "小狐狸在门前停住了，钥匙还在第一格。",
+      "text": "小狐狸在门前停住了，钥匙还在第二格。",
       "voice": "zh-CN-XiaoxiaoNeural",
       "rate": "-4%",
       "pitch": "-2Hz",
-      "hash": "1d67b7ba2aec602004487e8a428fe8cd1fa3eff2dacb3628d9b30459bfc4d59a",
-      "file": "/audio/coach/v1/1d67b7ba2aec602004487e8a.mp3",
+      "hash": "41b006074adefd1986821e58e9bcf4c9ebbea44e058294a92a071ba4476f7d61",
+      "file": "/audio/coach/v1/41b006074adefd1986821e58.mp3",
       "available": true,
-      "bytes": 25056,
-      "durationSeconds": 4.18
+      "bytes": 25344,
+      "durationSeconds": 4.22
     },
     {
       "audioKey": "G0-U4-L05/door-without-key/hint-2",
@@ -20847,12 +20847,12 @@
       "stepIndex": 1,
       "category": "hint",
       "speaker": "xiaoxiao",
-      "text": "钥匙在第一格，门在第四格。",
+      "text": "钥匙在第二格，门在第四格。",
       "voice": "zh-CN-XiaoxiaoNeural",
       "rate": "-4%",
       "pitch": "-2Hz",
-      "hash": "a66d582cef22d6e72ee899890c5978785dc8e234aedf1c1a2e7586b34160950b",
-      "file": "/audio/coach/v1/a66d582cef22d6e72ee89989.mp3",
+      "hash": "6b5d702cb2764c5065e13bb67363cc03a4d2fa92c651eb28ec73c9cf7e827abb",
+      "file": "/audio/coach/v1/6b5d702cb2764c5065e13bb6.mp3",
       "available": true,
       "bytes": 19440,
       "durationSeconds": 3.24
@@ -20919,15 +20919,15 @@
       "stepIndex": 1,
       "category": "task",
       "speaker": "xiaoxiao",
-      "text": "金钥匙在第一格，树洞门在后面。先走到钥匙格捡起它，再走到门旁边开门，最后走进树洞。",
+      "text": "金钥匙在第二格，树洞门在后面。先走到钥匙格捡起它，再走到门旁边开门，最后走进树洞。",
       "voice": "zh-CN-XiaoxiaoNeural",
       "rate": "-4%",
       "pitch": "-2Hz",
-      "hash": "e1a225b032fa0f427f3683c10e6bbdb6180b3a9baaea45f5185aa1092f39a73a",
-      "file": "/audio/coach/v1/e1a225b032fa0f427f3683c1.mp3",
+      "hash": "02d029d89ec45603e43553afa18ea340a3763e68cf649fe27b3d97af11ef027b",
+      "file": "/audio/coach/v1/02d029d89ec45603e43553af.mp3",
       "available": true,
-      "bytes": 56592,
-      "durationSeconds": 9.43
+      "bytes": 56736,
+      "durationSeconds": 9.46
     },
     {
       "audioKey": "G0-U4-L05/my-rescue-plan/creative-prompt",
