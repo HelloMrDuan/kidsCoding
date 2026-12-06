@@ -284,14 +284,26 @@ test('E3 desktop: error states — wrong actor, wrong text, missing start, say a
 
   // Wrong text: the say line is the extension question, not the opening line;
   // switching the preset back to the opening line fixes it for real.
+  // OPS-078: the tuner bar only sets the default for blocks added next — it
+  // no longer rewrites the say block already on the canvas — so break the
+  // line with that block's own select instead (same path E8 uses), and
+  // repair it the same way.
   await rebuild(['when_start', 'say_line', 'move_right'])
-  await page.getByTestId('lesson-say-line-ready').click()
+  await page.getByTestId('g1-u1-l01-block-line-1').selectOption('ready')
   await runAndExpect(page, false, '开场对白不是欢迎来到森林剧场')
-  await page.getByTestId('lesson-say-line-opening').click()
+  await page.getByTestId('g1-u1-l01-block-line-1').selectOption('opening')
   await runAndExpect(page, true)
 
   // Missing start: say + move with no start event at all.
-  await rebuild(['say_line', 'move_right'])
+  // OPS-078: “清空积木重拼” keeps the event hat, so a rebuild can no longer
+  // produce a hatless program — delete the hat itself (select it, then the
+  // ungated 删除选中积木; dispose heals the chain to say + move).
+  await rebuild(['when_start', 'say_line', 'move_right'])
+  const hatBlock = page.locator('svg.blocklySvg .blocklyBlockCanvas .blocklyDraggable.when_start')
+  await hatBlock.scrollIntoViewIfNeeded()
+  await hatBlock.click()
+  await page.getByTestId('lesson-delete-selected').click()
+  await expect.poll(() => draftProgramLength(page, 'build-opening')).toBe(2)
   await runAndExpect(page, false, '缺少开始事件')
 
   // Say after move: the fox moves before saying the opening line.

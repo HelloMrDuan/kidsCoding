@@ -108,7 +108,13 @@ test('TQ-008: lesson 2 第 2 关 accepts every preset line (no free text) and th
     await expect(page.getByTestId(`lesson-say-line-${id}`)).toHaveAttribute('aria-pressed','true')
     // OPS-078: choosing a line no longer rewrites the say block already on the
     // canvas — swap it for a fresh one so the new block takes the chosen line.
-    await clickLessonControl(page,'lesson-remove-last')
+    // “撤回最后一块” is practice-only (the button is not rendered on a build
+    // step), so delete the say block itself: click it to select, then the
+    // ungated 删除选中积木.
+    const sayBlock=page.locator('svg.blocklySvg .blocklyBlockCanvas .blocklyDraggable.say_line')
+    await sayBlock.scrollIntoViewIfNeeded()
+    await sayBlock.click()
+    await clickLessonControl(page,'lesson-delete-selected')
     await add(page,'say_line')
     await showLessonPane(page,'stage')
     await runToSuccess(page)
