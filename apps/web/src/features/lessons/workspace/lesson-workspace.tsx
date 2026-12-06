@@ -1542,8 +1542,14 @@ export function LessonWorkspace({
       judgment,
       // OPS-078: stage reset (same steps as the shell's own “重来” button).
       // Only present when the shell actually has an adapter reset to call,
-      // mirroring the button's render condition — slots never get a dead one.
-      ...(blocklyV3 && runAdapter?.reset ? { resetStage: handleResetStage } : {}),
+      // so slots never get a dead one. Deliberately NOT gated on blocklyV3:
+      // the old full chrome story classroom (story-lab) renders without a
+      // studio layout, but its slots call resetStage on every step switch
+      // and its run adapters all implement reset() — gating on blocklyV3
+      // left those calls as no-ops and the previous step's bubbles and run
+      // state carried over. The manual “重来” button below stays V3-only
+      // (visual); this is wiring only, no new UI.
+      ...(runAdapter?.reset ? { resetStage: handleResetStage } : {}),
       // OPS-039: the same surface, extended so StudioShell can drive the
       // file menu and the stage toggle that used to live in this shell's
       // topbar. `file.save` is intentionally NOT repeated here: save is
@@ -1570,7 +1576,6 @@ export function LessonWorkspace({
       handleRunStop,
       handleSave,
       handleResetStage,
-      blocklyV3,
       runAdapter,
       handleNew,
       handleExport,

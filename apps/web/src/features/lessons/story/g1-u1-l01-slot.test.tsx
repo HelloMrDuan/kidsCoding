@@ -209,6 +209,43 @@ describe('StoryEditorSlot (mocked Blockly surface)', () => {
     expect(screen.getByTestId('g1-u1-l01-step-title')).toHaveTextContent('搭建：编码与搭建')
   })
 
+  it('OPS-078 HOLD: switching steps resets the stage but keeps the child’s work and progress', async () => {
+    const resetStage = vi.fn()
+    const onChange = vi.fn()
+    render(
+      <StoryEditorSlot
+        lessonId="G1-U1-L01"
+        initial={{
+          ...emptyStoryDraft(),
+          stepIndex: 2,
+          programs: {
+            'build-opening': [
+              { type: 'when_start' },
+              { type: 'say_line', line: 'opening' },
+              { type: 'move_right' },
+            ],
+          },
+          passed: ['look-predict', 'design-order'],
+        }}
+        onChange={onChange}
+        editable
+        shell={fakeShell({ resetStage })}
+      />,
+    )
+    await screen.findByTestId('mock-blockly')
+    fireEvent.click(screen.getByTestId('g1-u1-l01-goto-error-lab'))
+    expect(resetStage).toHaveBeenCalledTimes(1)
+    expect(screen.getByTestId('g1-u1-l01-step-title')).toHaveTextContent('错误实验：边界与修复')
+    const last = onChange.mock.calls.at(-1)?.[0] as {
+      stepIndex: number
+      programs: Record<string, unknown[]>
+      passed: string[]
+    }
+    expect(last.stepIndex).toBe(4)
+    expect(last.programs['build-opening']).toHaveLength(3)
+    expect(last.passed).toEqual(['look-predict', 'design-order'])
+  })
+
   it('OPS-078: the prediction is judged against the run, not just noted', async () => {
     const { onChange, rerender } = renderSlot()
     await screen.findByTestId('mock-blockly')
