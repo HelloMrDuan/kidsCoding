@@ -9,7 +9,9 @@
  *    名与 compileProject 一致（Stage + 礼物），造型是真实 md5
  *    资源——读的是桥接从 GUI 里直读回来的作品，不是生成器自证。
  * 4. 切关先保存：切到下一关后，上一关的作品已存进本机库。
- * 5. 保存失败不切换：IndexedDB 不可用时切关被拦住，停在当前关。
+ * 5. 初始化读库失败进 fail-closed：IndexedDB 不可用时不载入初始
+ *    作品、检查保持禁用（HOLD 收口 2；旧行为“读不到当无存档、载
+ *    入初始作品”已被裁定推翻；保存失败不切换仍由页面单测覆盖）。
  * 6. 课程详情页出现试玩入口并链到 Studio（试玩注册已在本 PR
  *    的 lesson-maturity.ts 里落地，route=/studio/scratch/g2-u3-l03、
  *    e2eSpec=本文件；该用例正常跑）。
@@ -72,31 +74,54 @@ async function readSavedBytes(
   page: Page,
   levelId: string,
 ): Promise<number[] | null> {
+  // 存档键是 [owner, 关卡 id]（HOLD 收口 1：按 owner 隔离）；E2E 不写死
+  // owner，扫全部键、按关卡 id 匹配本浏览器唯一的那条记录。
   return page.evaluate(
-    ({ dbName, key }) =>
+    ({ dbName, level }) =>
       new Promise<number[] | null>((resolve, reject) => {
         const request = indexedDB.open(dbName, 1)
         request.onerror = () => reject(request.error)
         request.onsuccess = () => {
           const db = request.result
           const tx = db.transaction('projects', 'readonly')
-          const get = tx.objectStore('projects').get(key)
-          get.onsuccess = () => {
-            const record = get.result as
+          const store = tx.objectStore('projects')
+          const keysRequest = store.getAllKeys()
+          const valuesRequest = store.getAll()
+          keysRequest.onerror = () => reject(keysRequest.error)
+          valuesRequest.onerror = () => reject(valuesRequest.error)
+          let keys: unknown[] | null = null
+          let values: unknown[] | null = null
+          const done = () => {
+            if (keys === null || values === null) return
+            db.close()
+            const index = keys.findIndex(
+              (key) => key === level || (Array.isArray(key) && key[1] === level),
+            )
+            if (index < 0) {
+              resolve(null)
+              return
+            }
+            const record = values[index] as
               | { bytes: ArrayBuffer; savedAt: number }
               | undefined
             if (!record) {
-              db.close()
               resolve(null)
               return
             }
             resolve(Array.from(new Uint8Array(record.bytes)))
           }
-          get.onerror = () => reject(get.error)
+          keysRequest.onsuccess = () => {
+            keys = keysRequest.result as unknown[]
+            done()
+          }
+          valuesRequest.onsuccess = () => {
+            values = valuesRequest.result as unknown[]
+            done()
+          }
           tx.oncomplete = () => db.close()
         }
       }),
-    { dbName: DB_NAME, key: levelId },
+    { dbName: DB_NAME, level: levelId },
   )
 }
 
@@ -225,7 +250,7 @@ test('切关先保存：切到下一关后，上一关的作品已存进本机�
   await assertSavedProject(page, 'explore')
 })
 
-test('保存失败不切换：IndexedDB 不可用时切关被拦住，停在当前关', async ({
+test('初始化读库失败进 fail-closed：IndexedDB 不可用时不载入初始作品、检查保持禁用', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -235,16 +260,17 @@ test('保存失败不切换：IndexedDB 不可用时切关被拦住，停在当�
     }
   })
   await openStudio(page)
-  // 恢复读库失败也不静默成功：无存档时载入初始作品，检查仍可启用。
-  await waitRestored(page)
+  // HOLD 收口 2：读库异常不再当成“无存档”——不载入初始作品、
+  // 检查保持禁用，等刷新重试；切关保存失败不切换仍由页面单测覆盖。
+  await expect(page.getByTestId('l03-check-button')).toBeDisabled()
   await openPanel(page)
-  await page.getByTestId('l03-level-switch-solve').click()
   await expect(page.getByTestId('l03-notice')).toContainText(
-    '没能保存到本机，先不切换关卡',
+    '读不到已保存的作品',
+    { timeout: 60000 },
   )
-  await expect(
-    page.getByTestId('l03-level-current-explore'),
-  ).toBeVisible()
+  await expect(page.getByTestId('l03-notice')).toContainText(
+    '没有载入初始作品',
+  )
 })
 
 test('课程详情页出现试玩入口并链到 Studio', async ({ page }) => {

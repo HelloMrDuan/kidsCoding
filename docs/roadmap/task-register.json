@@ -4839,7 +4839,7 @@
         "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/629",
         "verification": "2026-12-04：本地 npx vitest run g2-u3-l03/studio + judge.vm.test.ts + lesson-maturity.test.ts 5 文件 40 passed；npx eslint 改动文件 0 错误 0 警告；npx tsc --noEmit 改动文件 0 错误（全仓 106 错误与 main 一致，既存）；npx playwright test g2-u3-l03-studio.spec.ts --list 12 用例可加载，真实 GUI 回归由 CI 跑。"
       },
-      "notes": "2026-12-04 从 main 39453147 新建分支 ops-072-g2-u3-l03-studio；验收依据为 2026-12-04 16 批真实验收（G2-U3-L03～L06 课堂不可达）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。台账串行注意：#624–#628 先合并后，本 PR 的台账部分须以新 main 为基重建；lesson-maturity.ts 与 studio 首页的改动与 OPS-073–075 同位置追加，同样按合并顺序重建。"
+      "notes": "2026-12-04 从 main 39453147 新建分支 ops-072-g2-u3-l03-studio；验收依据为 2026-12-04 16 批真实验收（G2-U3-L03～L06 课堂不可达）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。台账串行注意：#624–#628 先合并后，本 PR 的台账部分须以新 main 为基重建；lesson-maturity.ts 与 studio 首页的改动与 OPS-073–075 同位置追加，同样按合并顺序重建。2026-12-06 HOLD 收口（duan 10:08 裁定）：project-store 按 owner 隔离（复用 currentLessonDraftOwner / isKnownOwner，键 [owner, 关卡 id] 与 [owner, 'meta:lastLevel']），身份未确认时不读不写；初始化与切关读存档区分“不存在”（null，走初始作品）与“读取异常”（抛错，fail-closed，不载入初始作品、不放行保存）；补 A/B 账号隔离、读取异常、恢复后原存档字节不变测试。"
     }
     ]
 }

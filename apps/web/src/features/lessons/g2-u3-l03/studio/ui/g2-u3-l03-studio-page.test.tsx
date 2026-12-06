@@ -41,6 +41,8 @@ const mockLoadLevelProject = vi.fn()
 const mockSaveLevelProject = vi.fn()
 const mockSaveLastLevel = vi.fn()
 const mockRunTrace = vi.fn()
+const mockOwner = vi.fn()
+const mockOwnerLocked = vi.fn()
 
 vi.mock('@/features/lessons/dance-show/gui-bridge', () => ({
   BRIDGE_MAX_PAYLOAD_BYTES: 5 * 1024 * 1024,
@@ -74,6 +76,14 @@ vi.mock('../project-store', () => ({
 
 vi.mock('../run-trace', () => ({
   runProjectTrace: mockRunTrace,
+}))
+
+vi.mock('@/features/lessons/use-resolved-draft-owner', () => ({
+  useResolvedDraftOwner: () => mockOwner(),
+}))
+
+vi.mock('@/features/lessons/use-draft-owner-lock', () => ({
+  useDraftOwnerLock: () => mockOwnerLocked(),
 }))
 
 process.env.NEXT_PUBLIC_SCRATCH_GUI_URL =
@@ -163,8 +173,10 @@ beforeEach(() => {
   mockGetProject.mockResolvedValue(bridgeProject())
   mockLoadLastLevel.mockResolvedValue(null)
   mockLoadLevelProject.mockResolvedValue(null)
+  mockOwner.mockReturnValue('guest:test-a')
+  mockOwnerLocked.mockReturnValue(false)
   mockSaveLevelProject.mockImplementation(
-    async (_level: string, bytes: ArrayBuffer) => ({
+    async (_owner: string, _level: string, bytes: ArrayBuffer) => ({
       bytes,
       savedAt: new Date('2026-12-04T10:30:00').getTime(),
     }),
@@ -285,6 +297,7 @@ describe('G2U3L03StudioPage (OPS-072)', () => {
     )
     expect(mockGetProject).toHaveBeenCalled()
     expect(mockSaveLevelProject).toHaveBeenCalledWith(
+      'guest:test-a',
       'explore',
       expect.any(ArrayBuffer),
     )
@@ -335,20 +348,22 @@ describe('G2U3L03StudioPage (OPS-072)', () => {
       ).toBeInTheDocument(),
     )
     expect(mockSaveLevelProject).toHaveBeenCalledWith(
+      'guest:test-a',
       'explore',
       expect.any(ArrayBuffer),
     )
     // 载入目标关作品在切关状态更新之后异步完成，等它真正发生再断言。
     await waitFor(() => expect(mockLoadProject).toHaveBeenCalledTimes(2))
-    expect(mockSaveLastLevel).toHaveBeenCalledWith('solve')
+    expect(mockSaveLastLevel).toHaveBeenCalledWith('guest:test-a', 'solve')
   })
 
   it('切关恢复失败：目标关存档与编辑器内容对不上时留在当前关、不置已保存、检查保持禁用', async () => {
     const bytes = new ArrayBuffer(2048)
-    mockLoadLevelProject.mockImplementation(async (level: string) =>
-      level === 'solve'
-        ? { bytes, savedAt: new Date('2026-12-04T09:00:00').getTime() }
-        : null,
+    mockLoadLevelProject.mockImplementation(
+      async (_owner: string, level: string) =>
+        level === 'solve'
+          ? { bytes, savedAt: new Date('2026-12-04T09:00:00').getTime() }
+          : null,
     )
     // 切关校验时编辑器里是另一份作品（角色名对不上已保存的 Stage/礼物）。
     mockWaitUntilProjectValid.mockResolvedValueOnce(
@@ -379,10 +394,11 @@ describe('G2U3L03StudioPage (OPS-072)', () => {
     )
     // 当前关已存好才走到校验；失败后不记目标关为上次关卡。
     expect(mockSaveLevelProject).toHaveBeenCalledWith(
+      'guest:test-a',
       'explore',
       expect.any(ArrayBuffer),
     )
-    expect(mockSaveLastLevel).not.toHaveBeenCalledWith('solve')
+    expect(mockSaveLastLevel).not.toHaveBeenCalledWith('guest:test-a', 'solve')
     // 只载入过两次（初始作品 + 目标关存档），没有退回初始作品。
     expect(mockLoadProject).toHaveBeenCalledTimes(2)
     expect(mockLoadProject.mock.calls[1][0].data).toBe(bytes)
@@ -470,6 +486,7 @@ describe('G2U3L03StudioPage (OPS-072)', () => {
     // 已导入存档只写过一次（导入那次），之后检查/切关都被拦住，不会再写。
     expect(mockSaveLevelProject).toHaveBeenCalledTimes(1)
     expect(mockSaveLevelProject).toHaveBeenCalledWith(
+      'guest:test-a',
       'explore',
       expect.any(ArrayBuffer),
     )
@@ -481,10 +498,11 @@ describe('G2U3L03StudioPage (OPS-072)', () => {
 
   it('切关载入失败：目标关作品载入抛错时留在当前关、锁住编辑器，等刷新重试', async () => {
     const bytes = new ArrayBuffer(2048)
-    mockLoadLevelProject.mockImplementation(async (level: string) =>
-      level === 'solve'
-        ? { bytes, savedAt: new Date('2026-12-04T09:00:00').getTime() }
-        : null,
+    mockLoadLevelProject.mockImplementation(
+      async (_owner: string, level: string) =>
+        level === 'solve'
+          ? { bytes, savedAt: new Date('2026-12-04T09:00:00').getTime() }
+          : null,
     )
     // 目标关存档载入时桥接抛错（初始作品载入正常）。
     mockLoadProject.mockImplementation(async (arg: { data: ArrayBuffer }) => {
@@ -512,7 +530,7 @@ describe('G2U3L03StudioPage (OPS-072)', () => {
       screen.queryByTestId('l03-level-current-solve'),
     ).not.toBeInTheDocument()
     expect(screen.getByTestId('l03-check-button')).toBeDisabled()
-    expect(mockSaveLastLevel).not.toHaveBeenCalledWith('solve')
+    expect(mockSaveLastLevel).not.toHaveBeenCalledWith('guest:test-a', 'solve')
     // 只载入过两次（初始作品 + 目标关存档那次尝试）。
     expect(mockLoadProject).toHaveBeenCalledTimes(2)
   })
@@ -560,5 +578,117 @@ describe('G2U3L03StudioPage (OPS-072)', () => {
         screen.getByTestId('l03-level-current-solve'),
       ).toBeInTheDocument(),
     )
+  })
+
+  it('身份未确认时不读任何存档，检查保持禁用（HOLD 收口 1）', async () => {
+    mockOwner.mockReturnValue(null)
+    render(<G2U3L03StudioPage />)
+    await waitFor(() =>
+      expect(screen.getByTestId('studio-save-message')).toHaveTextContent(
+        '正在确认身份',
+      ),
+    )
+    expect(mockLoadLastLevel).not.toHaveBeenCalled()
+    expect(mockLoadLevelProject).not.toHaveBeenCalled()
+    expect(screen.getByTestId('l03-check-button')).toBeDisabled()
+  })
+
+  it('初始化读取异常进 fail-closed：不载入初始作品、不放行保存（HOLD 收口 2）', async () => {
+    mockLoadLevelProject.mockRejectedValue(
+      new Error('本机存档损坏，无法读取'),
+    )
+    render(<G2U3L03StudioPage />)
+    fireEvent.click(screen.getByTestId('l03-levels-toggle'))
+    await waitFor(() =>
+      expect(screen.getByTestId('l03-notice')).toHaveTextContent(
+        '读不到已保存的作品',
+      ),
+    )
+    expect(screen.getByTestId('l03-notice')).toHaveTextContent(
+      '没有载入初始作品',
+    )
+    expect(screen.getByTestId('l03-notice')).toHaveTextContent(
+      '已保存的作品还在库里',
+    )
+    expect(screen.getByTestId('studio-save-message')).toHaveTextContent(
+      '恢复失败，请刷新页面重试',
+    )
+    // 没有载入初始作品：loadProject 一次都没调。
+    expect(mockLoadProject).not.toHaveBeenCalled()
+    expect(screen.getByTestId('l03-check-button')).toBeDisabled()
+  })
+
+  it('切关读取异常进 fail-closed：留在当前关、不记上次关卡（HOLD 收口 2）', async () => {
+    mockLoadLevelProject.mockImplementation(
+      async (_owner: string, level: string) => {
+        if (level === 'solve') {
+          throw new Error('本机存档损坏，无法读取')
+        }
+        return null
+      },
+    )
+    render(<G2U3L03StudioPage />)
+    await waitFor(() =>
+      expect(screen.getByTestId('l03-check-button')).not.toBeDisabled(),
+    )
+    fireEvent.click(screen.getByTestId('l03-levels-toggle'))
+    fireEvent.click(screen.getByTestId('l03-level-switch-solve'))
+    await waitFor(() =>
+      expect(screen.getByTestId('l03-notice')).toHaveTextContent(
+        '切关时载入作品失败',
+      ),
+    )
+    expect(screen.getByTestId('l03-notice')).toHaveTextContent(
+      '还留在上一关，请刷新页面重试',
+    )
+    expect(
+      screen.getByTestId('l03-level-current-explore'),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByTestId('l03-level-current-solve'),
+    ).not.toBeInTheDocument()
+    expect(screen.getByTestId('l03-check-button')).toBeDisabled()
+    expect(mockSaveLastLevel).not.toHaveBeenCalledWith(
+      'guest:test-a',
+      'solve',
+    )
+    // 只载入过一次（初始作品），目标关存档读失败后没有退回初始作品。
+    expect(mockLoadProject).toHaveBeenCalledTimes(1)
+  })
+
+  it('账号锁住时检查禁用、保存入口被拦住（HOLD 收口 1）', async () => {
+    mockOwnerLocked.mockReturnValue(true)
+    render(<G2U3L03StudioPage />)
+    await waitFor(() =>
+      expect(screen.getByTestId('studio-save-message')).toHaveTextContent(
+        '课堂草稿已锁定',
+      ),
+    )
+    expect(screen.getByTestId('l03-check-button')).toBeDisabled()
+    // 即使点下去，四操作入口也拦住：不读 GUI、不写库。
+    fireEvent.click(screen.getByTestId('l03-check-button'))
+    expect(mockGetProject).not.toHaveBeenCalled()
+    expect(mockSaveLevelProject).not.toHaveBeenCalled()
+  })
+
+  it('账号中途切换不重读新账号存档（HOLD 收口 1）', async () => {
+    const { rerender } = render(<G2U3L03StudioPage />)
+    await waitFor(() =>
+      expect(screen.getByTestId('l03-check-button')).not.toBeDisabled(),
+    )
+    mockLoadLastLevel.mockClear()
+    mockLoadLevelProject.mockClear()
+    mockOwner.mockReturnValue('guest:family-b')
+    mockOwnerLocked.mockReturnValue(true)
+    rerender(<G2U3L03StudioPage />)
+    await waitFor(() =>
+      expect(screen.getByTestId('studio-save-message')).toHaveTextContent(
+        '课堂草稿已锁定',
+      ),
+    )
+    // 恢复已做过一次，不重读 B 的存档。
+    expect(mockLoadLastLevel).not.toHaveBeenCalled()
+    expect(mockLoadLevelProject).not.toHaveBeenCalled()
+    expect(screen.getByTestId('l03-check-button')).toBeDisabled()
   })
 })

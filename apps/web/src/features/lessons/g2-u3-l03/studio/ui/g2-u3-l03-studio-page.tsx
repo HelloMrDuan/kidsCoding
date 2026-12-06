@@ -28,6 +28,15 @@
  * （fail-closed，等刷新）。不用 L02 旧的弱校验
  * `targets.length > 0`（空作品以外的任何错作品都会漏过）。
  *
+ * 身份与隔离（HOLD 收口 1）：作品与 lastLevel 按 owner 隔离
+ * （owner 来自 `useResolvedDraftOwner()`，即仓库唯一的身份来源
+ * `currentLessonDraftOwner()`；未确认时不读不写；账号中途切换
+ * 锁住课堂，不重读他人存档）。
+ *
+ * 读取区分（HOLD 收口 2）：初始化与切关读存档时，确实不存在走
+ * “无存档”载入初始作品；读取异常（库报错、记录损坏）进
+ * fail-closed，不载入初始作品、不放行保存。
+ *
  * 保存状态的诚实边界与 L02 相同：页面感知不到 GUI 内部的每次
  * 编辑，顶栏只报告“最后保存 HH:MM”（绑定实际保存的作品哈希）；
  * 检查成功但保存失败时明确显示“未能保存”，判定结果照常呈现
@@ -49,6 +58,8 @@ import {
 } from '@/features/lessons/dance-show/gui-bridge'
 import { validateRestoredProject } from '@/features/lessons/dance-show/restore-guard'
 import { StudioShell } from '@/features/lessons/studio/studio-shell'
+import { useDraftOwnerLock } from '@/features/lessons/use-draft-owner-lock'
+import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
 import type {
   SaveState,
   ShellControl,
@@ -80,6 +91,7 @@ import {
   loadLevelProject,
   saveLastLevel,
   saveLevelProject,
+  type StoredProject,
 } from '../project-store'
 
 // 恢复失败提示：保留“编辑器里的作品与你保存的不一致”这一孩子可读的
@@ -150,6 +162,13 @@ export default function G2U3L03StudioPage() {
   } | null>(null)
   const [saveError, setSaveError] = useState('')
 
+  // HOLD 收口 1：身份确认前不读不写。owner 来自仓库唯一的身份来源
+  // `currentLessonDraftOwner()`（`useResolvedDraftOwner` 在客户端解析，
+  // 未确认时为 null）；ownerLocked 在身份未确认或账号中途切换时为真。
+  const owner = useResolvedDraftOwner()
+  const ownerLocked = useDraftOwnerLock(owner)
+  const identityPending = owner === null
+
   const iframeRef = useRef<HTMLIFrameElement | null>(null)
   const clientRef = useRef<ScratchBridgeClient | null>(null)
   const fileRef = useRef<HTMLInputElement | null>(null)
@@ -187,10 +206,12 @@ export default function G2U3L03StudioPage() {
 
   const persistProject = useCallback(
     async (sb3: ArrayBuffer, level: LevelId): Promise<string | null> => {
+      // 身份未确认时不写库（四操作入口已拦，这里是纵深防线）。
+      if (!owner) return null
       setSavePhase('saving')
       setSaveError('')
       try {
-        const stored = await saveLevelProject(level, sb3)
+        const stored = await saveLevelProject(owner, level, sb3)
         const project = await parseSb3(sb3)
         const hash = projectHash(project)
         setSavedInfo({ at: stored.savedAt, hash })
@@ -204,7 +225,7 @@ export default function G2U3L03StudioPage() {
         return null
       }
     },
-    [],
+    [owner],
   )
 
   /* ---------- 恢复校验：载入存档后等作品有效再比对名集合 ---------- */
@@ -231,6 +252,14 @@ export default function G2U3L03StudioPage() {
 
   /* ---------- 桥接接线与恢复（与 L02 同一竞态纪律） ---------- */
 
+  // 桥接只建一次（与身份无关）：建好、等 GUI 作品非空后置 clientReady；
+  // 存档恢复在下一条 effect 里，等身份确认后再读库。
+  const [clientReady, setClientReady] = useState(false)
+  // 恢复只做一次：第一次确认的 owner 被采用，之后账号切换不重读
+  // （四操作入口与按钮都查 ownerLocked，存档不再重读）。
+  const adoptedOwnerRef = useRef<string | null>(null)
+  const restoreDoneRef = useRef(false)
+
   useEffect(() => {
     if (!GUI_CONFIGURED || !GUI_ORIGIN) return
     const iframe = iframeRef.current
@@ -251,19 +280,75 @@ export default function G2U3L03StudioPage() {
     }
     clientRef.current = client
     client.start()
-    const setup = async () => {
+    const waitReady = async () => {
       try {
         await client.waitUntilProjectNonEmpty()
         if (cancelled) return
+        setClientReady(true)
+      } catch (error) {
+        if (!cancelled) {
+          setNotice(
+            `创作环境还没准备好：${error instanceof Error ? error.message : String(error)}。可以刷新页面重试。`,
+          )
+        }
+      }
+    }
+    void waitReady()
+    return () => {
+      cancelled = true
+      client.dispose()
+      clientRef.current = null
+    }
+  }, [])
+
+  /* ---------- 恢复：身份确认后读本机存档 ---------- */
+
+  useEffect(() => {
+    if (!clientReady || owner === null) return
+    if (restoreDoneRef.current) return
+    if (
+      adoptedOwnerRef.current !== null &&
+      adoptedOwnerRef.current !== owner
+    ) {
+      // 账号中途切换：不读新账号的存档，锁住等刷新（四操作入口与
+      // 按钮都查 ownerLocked；顶栏与面板提示见 saveMessage/notice）。
+      setNotice(
+        '当前账号无法确认，课堂草稿已锁定。请恢复原账号后重新打开课堂。',
+      )
+      return
+    }
+    adoptedOwnerRef.current = owner
+    const client = clientRef.current
+    if (!client) return
+    let cancelled = false
+    const setup = async () => {
+      try {
         // 恢复完成前 projectReady 保持 false：检查/切关保持禁用，
         // 避免把 GUI 默认作品写进本机库覆盖已保存作品（#542 纪律）。
         setRestoring(true)
-        const last = await loadLastLevel().catch(() => null)
-        const target =
-          last && L03_LEVEL_ORDER.includes(last) ? last : 'explore'
-        if (cancelled) return
-        setLevelId(target)
-        const stored = await loadLevelProject(target).catch(() => null)
+        // HOLD 收口 2：存档读不到分两种——确实不存在（null）走“无存档”
+        // 载入初始作品；读取异常（库报错、记录损坏）抛错，进 fail-closed，
+        // 不载入初始作品、不放行保存（projectReady 保持 false）。
+        let last: LevelId | null
+        let stored: StoredProject | null
+        let target: LevelId = 'explore'
+        try {
+          last = await loadLastLevel(owner)
+          target =
+            last && L03_LEVEL_ORDER.includes(last) ? last : 'explore'
+          if (cancelled) return
+          setLevelId(target)
+          stored = await loadLevelProject(owner, target)
+        } catch (error) {
+          if (cancelled) return
+          restoreDoneRef.current = true
+          setRestoreFailed(true)
+          setSavePhase('failed')
+          setNotice(
+            `读不到已保存的作品：${error instanceof Error ? error.message : '本机作品库读取失败'}。没有载入初始作品，请刷新页面重试；已保存的作品还在库里。`,
+          )
+          return
+        }
         if (cancelled) return
         if (stored) {
           await client.loadProject({ format: 'sb3', data: stored.bytes })
@@ -284,6 +369,7 @@ export default function G2U3L03StudioPage() {
             setRestoreFailed(true)
             setSavePhase('failed')
             setNotice(restoreFailedNotice(reason))
+            restoreDoneRef.current = true
             return
           }
         } else {
@@ -297,6 +383,7 @@ export default function G2U3L03StudioPage() {
           )
         }
         if (cancelled) return
+        restoreDoneRef.current = true
         setProjectReady(true)
       } catch (error) {
         if (!cancelled) {
@@ -311,16 +398,20 @@ export default function G2U3L03StudioPage() {
     void setup()
     return () => {
       cancelled = true
-      client.dispose()
-      clientRef.current = null
     }
-  }, [verifyRestoredProject])
+  }, [clientReady, owner, verifyRestoredProject])
 
   /* ---------- 检查：直读 → 保存 → 真实运行 → 三层判定 ---------- */
 
   const handleBridgeCheck = useCallback(async () => {
     const client = clientRef.current
-    if (!client || !projectReady || restoreFailed || !tryStartOperation('check'))
+    if (
+      !client ||
+      !projectReady ||
+      restoreFailed ||
+      ownerLocked ||
+      !tryStartOperation('check')
+    )
       return
     const level = levelIdRef.current
     setChecking(true)
@@ -358,14 +449,20 @@ export default function G2U3L03StudioPage() {
       setChecking(false)
       endOperation('check')
     }
-  }, [endOperation, persistProject, projectReady, restoreFailed, tryStartOperation])
+  }, [endOperation, ownerLocked, persistProject, projectReady, restoreFailed, tryStartOperation])
 
   /* ---------- 切关：先保存当前关，再载入目标关 ---------- */
 
   const switchLevel = useCallback(
     async (target: LevelId) => {
       const client = clientRef.current
-      if (!client || !projectReady || restoreFailed || !tryStartOperation('switch'))
+      if (
+        !client ||
+        !projectReady ||
+        restoreFailed ||
+        ownerLocked ||
+        !tryStartOperation('switch')
+      )
         return
       if (target === levelIdRef.current) {
         endOperation('switch')
@@ -399,7 +496,9 @@ export default function G2U3L03StudioPage() {
         let hasStored = false
         let storedAt = 0
         try {
-          const stored = await loadLevelProject(target).catch(() => null)
+          // HOLD 收口 2：读存档不再吞错——确实不存在返回 null 走初始
+          // 作品；读取异常抛错，进外层 catch 的 fail-closed（留在当前关）。
+          const stored = await loadLevelProject(owner, target)
           if (stored) {
             hasStored = true
             storedAt = stored.savedAt
@@ -433,7 +532,7 @@ export default function G2U3L03StudioPage() {
         setRevealedHints(0)
         setPredictionCount('')
         setPredictionBeyond(null)
-        void saveLastLevel(target).catch(() => undefined)
+        void saveLastLevel(owner, target).catch(() => undefined)
         if (hasStored && restored) {
           setSavedInfo({
             at: storedAt,
@@ -457,7 +556,7 @@ export default function G2U3L03StudioPage() {
         endOperation('switch')
       }
     },
-    [endOperation, persistProject, projectReady, restoreFailed, tryStartOperation, verifyRestoredProject],
+    [endOperation, owner, ownerLocked, persistProject, projectReady, restoreFailed, tryStartOperation, verifyRestoredProject],
   )
 
   /* ---------- 文件：导入 / 恢复本关初始作品 ---------- */
@@ -465,7 +564,13 @@ export default function G2U3L03StudioPage() {
   const handleImportFile = useCallback(
     async (file: File) => {
       const client = clientRef.current
-      if (!client || !projectReady || restoreFailed || !tryStartOperation('import'))
+      if (
+        !client ||
+        !projectReady ||
+        restoreFailed ||
+        ownerLocked ||
+        !tryStartOperation('import')
+      )
         return
       // 导入绑定发起时的关卡 ID：后续的保存与载入都只针对这一关，
       // 进行中检查/切关/重置都被互斥锁拦住，不会跨关写入。
@@ -512,12 +617,18 @@ export default function G2U3L03StudioPage() {
         endOperation('import')
       }
     },
-    [endOperation, persistProject, projectReady, restoreFailed, tryStartOperation],
+    [endOperation, ownerLocked, persistProject, projectReady, restoreFailed, tryStartOperation],
   )
 
   const handleRestoreStarter = useCallback(async () => {
     const client = clientRef.current
-    if (!client || !projectReady || restoreFailed || !tryStartOperation('reset'))
+    if (
+      !client ||
+      !projectReady ||
+      restoreFailed ||
+      ownerLocked ||
+      !tryStartOperation('reset')
+    )
       return
     const level = levelIdRef.current
     setNotice('')
@@ -540,7 +651,7 @@ export default function G2U3L03StudioPage() {
     } finally {
       endOperation('reset')
     }
-  }, [endOperation, projectReady, restoreFailed, tryStartOperation])
+  }, [endOperation, ownerLocked, projectReady, restoreFailed, tryStartOperation])
 
   /* ---------- 外壳接线 ---------- */
 
@@ -552,9 +663,13 @@ export default function G2U3L03StudioPage() {
       : savePhase === 'failed'
         ? 'failed'
         : 'unsaved'
-  const saveMessage = restoring
-    ? '正在恢复上次保存的作品…'
-    : restoreFailed
+  const saveMessage = identityPending
+    ? '正在确认身份…'
+    : restoring
+      ? '正在恢复上次保存的作品…'
+      : ownerLocked
+        ? '当前账号无法确认，课堂草稿已锁定'
+        : restoreFailed
       ? '恢复失败，请刷新页面重试'
       : savePhase === 'saving'
       ? '正在保存到本机…'
@@ -603,7 +718,12 @@ export default function G2U3L03StudioPage() {
             testId: 'l03-check-button',
             primary: true,
             disabled:
-              !GUI_CONFIGURED || !projectReady || restoreFailed || checking || switching,
+              !GUI_CONFIGURED ||
+              !projectReady ||
+              restoreFailed ||
+              ownerLocked ||
+              checking ||
+              switching,
             onClick: () => {
               void handleBridgeCheck()
             },
@@ -742,7 +862,13 @@ export default function G2U3L03StudioPage() {
                     <button
                       type="button"
                       data-testid={`l03-level-switch-${id}`}
-                      disabled={!projectReady || restoreFailed || checking || switching}
+                      disabled={
+                        !projectReady ||
+                        restoreFailed ||
+                        ownerLocked ||
+                        checking ||
+                        switching
+                      }
                       onClick={() => void switchLevel(id)}
                     >
                       {L03_CONTENT[id].title}
