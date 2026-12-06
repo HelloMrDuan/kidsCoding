@@ -27,8 +27,14 @@ import { expect, test, type Page } from '@playwright/test'
 import JSZip from 'jszip'
 
 import { BASKET_NAME, FRUIT_NAME } from '../../src/features/lessons/g2-u3-l06/compile'
-import { L06_LEVEL_ORDER } from '../../src/features/lessons/g2-u3-l06/params'
-import { buildLevelStarterSb3 } from '../../src/features/lessons/g2-u3-l06/studio/build-starter'
+import { L06_LEVEL_ORDER, L06_LEVELS } from '../../src/features/lessons/g2-u3-l06/params'
+import {
+  buildLevelStarterSb3,
+  buildStarterSb3,
+  L06_BUGGY_PROGRAM,
+  L06_REFERENCE_PROGRAM,
+  L06_STUDIO_ASSETS,
+} from '../../src/features/lessons/g2-u3-l06/studio/build-starter'
 
 const STUDIO_URL = '/studio/scratch/g2-u3-l06'
 const DETAIL_URL = '/learn/catalog/G2-U3-L06'
@@ -266,5 +272,177 @@ test.describe('G2-U3-L06 Studio（OPS-075）', () => {
     await expect(page.getByTestId('l06-notice')).toContainText(
       '没有载入初始作品',
     )
+  })
+})
+
+const GUI_URL = process.env.NEXT_PUBLIC_SCRATCH_GUI_URL ?? ''
+const HAS_GUI = GUI_URL !== ''
+
+test.describe('G2-U3-L06 Studio 真实碰撞判定（OPS-075 HOLD）', () => {
+  test.skip(
+    !HAS_GUI,
+    '需要真实 Scratch GUI：设置 NEXT_PUBLIC_SCRATCH_GUI_URL（Studio 碰撞判定用例）',
+  )
+
+  async function importSb3(
+    page: Page,
+    sb3: ArrayBuffer,
+    name = 'l06-reference.sb3',
+  ) {
+    // 文件输入只在关卡面板打开时才在 DOM 里（panelOpen && <aside>），
+    // 调用前须先点开面板；hidden 的 file input 可直接 setInputFiles。
+    await page.getByTestId('l06-file-input').setInputFiles({
+      name,
+      mimeType: 'application/x-scratch-project',
+      buffer: Buffer.from(sb3),
+    })
+    // 导入完成才点检查：等“已导入”提示出现（导入与检查互斥，
+    // 检查没等导入完成会静默跳过）。
+    await expect(page.getByTestId('l06-notice')).toContainText('已导入', {
+      timeout: 60000,
+    })
+  }
+
+  async function withOversizedBasket(sb3: ArrayBuffer): Promise<ArrayBuffer> {
+    // 篮子造型换成 100×50（本课要求 80×40）：渲染器永远等不到
+    // “造型就绪”，2000ms 后超时抛错——走造型加载异常路径。
+    // 只换 SVG 内容，文件名（真实 md5）与 project.json 都不动，
+    // GUI 照常导入，异常只在 run-trace 的等造型守卫里触发。
+    const zip = await JSZip.loadAsync(sb3)
+    zip.file(
+      `${L06_STUDIO_ASSETS.basket.md5}.svg`,
+      '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="50" viewBox="0 0 100 50"><rect width="100" height="50" fill="#b87a3d"/></svg>',
+    )
+    return zip.generateAsync({ type: 'arraybuffer' })
+  }
+
+  async function canvasCount(page: Page): Promise<number> {
+    return page.evaluate(() => document.querySelectorAll('canvas').length)
+  }
+
+  test('HOLD 正例：标准作品走 Studio 检查链路，碰篮子得分、三层判定全过（真实 runProjectTrace）', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000)
+    // 标准作品：参考做法（一直重复“一颗水果的一生”），第二关。
+    // 篮子跟随指针，检查时指针不动、篮子停在 x=0；带种子随机出生点
+    // 里恰好有 5 颗落在篮子跨度内（-47、-35、-15、33、46），第 5 颗
+    // 在倒计时结束前接住，获胜结束。必须实际走 Studio 页的检查链路
+    // （页内动态 import ../run-trace 调 runProjectTrace，再 judgeRun），
+    // 不借用沙箱的运行结果当证据。
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(STUDIO_URL)
+    await expect(page.getByTestId('l06-check-button')).toBeEnabled({
+      timeout: 60000,
+    })
+    await page.getByTestId('l06-levels-toggle').click()
+    await page.getByTestId('l06-level-switch-solve').click()
+    await expect(page.getByTestId('l06-level-current-solve')).toBeVisible()
+    // 检查按钮启用 = 切关恢复已完成（switching 结束、projectReady），
+    // 此时再导入才不会被关卡 starter 覆盖。
+    await expect(page.getByTestId('l06-check-button')).toBeEnabled()
+    const sb3 = await buildStarterSb3(
+      L06_REFERENCE_PROGRAM,
+      L06_LEVELS.solve,
+    )
+    await importSb3(page, sb3)
+    await page.getByTestId('l06-check-button').click()
+    await expect(page.getByTestId('l06-conclusion')).toContainText(
+      '任务达标',
+      { timeout: 60000 },
+    )
+    await expect(page.getByTestId('l06-layer-stage')).toContainText(
+      '舞台结果：接满 5 颗，游戏获胜结束，舞台上的得分是 5 分',
+    )
+    await expect(page.getByTestId('l06-layer-task')).toContainText(
+      '任务结果：规则都对——5 次得分都发生在碰到篮子的那一刻，每颗水果只算一次，时间到之后没有再加分',
+    )
+    // 知识层：出生次数与不同位置数由帧时序决定，只断言 verdict 句式
+    // 逐字成立，不把两个计数写死（计数见 fix-632-hold-report.md）。
+    await expect(page.getByTestId('l06-layer-knowledge')).toContainText(
+      /知识证据：本次程序用上了随机——\d+ 次出生都用了随机积木，一共出现了 \d+ 个不同的位置，每次都不一样/,
+    )
+    // 检查跑完后，run-trace 建的隐藏画布已经从页面上移除（不泄漏）。
+    await expect.poll(() => canvasCount(page)).toBe(0)
+  })
+
+  test('HOLD 反例：毛病程序（记分在“如果”外面），三层判定拒绝未连碰篮子的得分', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000)
+    // 毛病程序：每下落一步就记分，不检查碰篮子。5 步内得分到 5 触发
+    // 获胜（舞台层仍通过：得分与接住次数一致），但任务层拒绝未连
+    // 碰撞的得分、知识层只出生 1 颗。证明判定不是“有分就过”。
+    // 计数推导：胜出那帧得分 5，收尾 5 帧又各加 1 分，共 9 次得分、
+    // 8 次重复记分、最终 9 分（见 fix-632-hold-report.md）。
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(STUDIO_URL)
+    await expect(page.getByTestId('l06-check-button')).toBeEnabled({
+      timeout: 60000,
+    })
+    await page.getByTestId('l06-levels-toggle').click()
+    await page.getByTestId('l06-level-switch-transferFix').click()
+    await expect(
+      page.getByTestId('l06-level-current-transferFix'),
+    ).toBeVisible()
+    await expect(page.getByTestId('l06-check-button')).toBeEnabled()
+    const sb3 = await buildStarterSb3(
+      L06_BUGGY_PROGRAM,
+      L06_LEVELS.transferFix,
+    )
+    await importSb3(page, sb3, 'l06-buggy.sb3')
+    await page.getByTestId('l06-check-button').click()
+    await expect(page.getByTestId('l06-conclusion')).toContainText(
+      '本次运行：还没达到要求——任务结果、知识证据未通过。',
+      { timeout: 60000 },
+    )
+    await expect(page.getByTestId('l06-layer-stage')).toContainText(
+      '舞台结果：接满 5 颗，游戏获胜结束，舞台上的得分是 9 分',
+    )
+    await expect(page.getByTestId('l06-layer-task')).toContainText(
+      '任务结果：本次任务未达标——9 次得分之前没有确认“碰到篮子？”是真的（没碰到篮子不能得分）；同一颗水果被重复记了 8 次分（一颗只能算一次）',
+    )
+    await expect(page.getByTestId('l06-layer-knowledge')).toContainText(
+      '知识证据：只出生了 1 颗水果、出现了 1 个不同的位置——接力次数太少，还看不出“随机”是每次都不一样',
+    )
+    await expect.poll(() => canvasCount(page)).toBe(0)
+  })
+
+  test('HOLD 资源释放：造型加载异常时检查失败、已占资源已释放，下一次检查照常通过', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(STUDIO_URL)
+    await expect(page.getByTestId('l06-check-button')).toBeEnabled({
+      timeout: 60000,
+    })
+    await page.getByTestId('l06-levels-toggle').click()
+    await page.getByTestId('l06-level-switch-solve').click()
+    await expect(page.getByTestId('l06-level-current-solve')).toBeVisible()
+    await expect(page.getByTestId('l06-check-button')).toBeEnabled()
+    const bad = await withOversizedBasket(
+      await buildStarterSb3(L06_REFERENCE_PROGRAM, L06_LEVELS.solve),
+    )
+    await importSb3(page, bad, 'l06-oversized-basket.sb3')
+    await page.getByTestId('l06-check-button').click()
+    await expect(page.getByTestId('l06-notice')).toContainText(
+      '造型在 2000ms 内没有就绪',
+      { timeout: 60000 },
+    )
+    // 失败的检查没有在页面上留下隐藏画布（渲染器与 VM 已释放）。
+    await expect.poll(() => canvasCount(page)).toBe(0)
+    // 失败不污染下一次：导入标准作品再检查，三层全过。
+    const good = await buildStarterSb3(
+      L06_REFERENCE_PROGRAM,
+      L06_LEVELS.solve,
+    )
+    await importSb3(page, good)
+    await page.getByTestId('l06-check-button').click()
+    await expect(page.getByTestId('l06-conclusion')).toContainText(
+      '任务达标',
+      { timeout: 60000 },
+    )
+    await expect.poll(() => canvasCount(page)).toBe(0)
   })
 })

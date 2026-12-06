@@ -23,6 +23,7 @@ on:
       - 'apps/web/tests/e2e/g2-u3-l05-vm.spec.ts'
       - 'apps/web/tests/e2e/g2-u3-l05-classroom.spec.ts'
       - 'apps/web/src/app/learn/g2-u3-l05/**'
+      - 'apps/web/tests/e2e/g2-u3-l06-studio.spec.ts'
       - 'apps/web/scripts/copy-scratch-vm.mjs'
       - 'apps/web/public/**'
       - 'apps/web/tests/e2e/ux-101.spec.ts'
@@ -2249,6 +2250,83 @@ jobs:
         if: always()
         with:
           name: g2-u3-l05-vm-trial-chrome-evidence
+          path: apps/web/test-results/
+
+  # G2-U3-L06《水果接力挑战》Studio：真实 Scratch VM + 真实 scratch-render（OPS-075 HOLD 收口）+ 真实 Chrome。
+  #   g2-u3-l06-studio-trial   Studio 页检查链路（11 个实例：8 个既有 + 3 个 HOLD 新增，标准作品三层全过 + 毛病作品三层拒绝 + 造型异常释放资源；NEXT_PUBLIC_SCRATCH_GUI_URL 指向本 Job 现场起的本地宿主，构建期 baked 进页面）
+  #     不要改回已部署 GUI 地址：已部署宿主的 bridge.js 把 PARENT_ORIGIN 写死为 prerelease origin，CI 课程层 origin 是 http://127.0.0.1:3100，桥接消息会被宿主静默丢弃，恢复不跑、检查按钮永不启用（L04 首轮 5/8 失败的同款教训）。本地宿主的 SCRATCH_PARENT_ORIGIN 必须与 webServer origin 逐字一致。
+  # 页面测试由 playwright 的 webServer 先 `npm run build`（prebuild 里 copy-scratch-vm.mjs 复制 vm / storage / render 三个固定版本文件），
+  # 所以「构建之后 /scratch-vm/scratch-render.js 仍在」由课堂用例真实验证。
+  # runs-on 固定为 ubuntu-24.04（与 OPS-029 / #505 对其他浏览器 Job 的处理一致）：`ubuntu-latest` 已迁移到 ubuntu-26.04，
+  # Playwright 不支持（`playwright install chrome --with-deps` 报 "does not support ffmpeg on ubuntu26.04-x64"）。
+  # 超时预算（SYS-108）：每个 Job 15 分钟（硬限制，不是目标），预算包含所有开销：checkout + npm ci 约 20 秒 + 预装 Chrome 探测最多 65 秒 + 测试步骤（含构建）最多 7 分钟 + 核对 1 分钟。
+  g2-u3-l06-studio-trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify runner Google Chrome with Playwright
+        run: timeout --kill-after=5s 60s node scripts/verify-runner-chrome.mjs
+      - name: Prepare the pinned Scratch GUI host (npm pack + SHA-512 verified unpack)
+        working-directory: apps/scratch-host
+        run: |
+          npm pack @scratch/scratch-gui@15.3.0
+          node prepare.mjs scratch-scratch-gui-15.3.0.tgz
+      - name: Start the Scratch GUI host (parent origin must match the E2E server origin)
+        timeout-minutes: 3
+        run: |
+          SCRATCH_PARENT_ORIGIN=http://127.0.0.1:3100 nohup node ../scratch-host/serve.mjs > /tmp/scratch-host.log 2>&1 &
+          for i in $(seq 1 12); do
+            if curl -fsS http://127.0.0.1:8610/host.html >/dev/null 2>&1 && curl -fsS http://127.0.0.1:8610/config.js | grep -F 'http://127.0.0.1:3100' >/dev/null 2>&1; then
+              echo "scratch host ready"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "scratch host did not become ready"
+          echo "--- scratch-host log ---"; cat /tmp/scratch-host.log || true
+          exit 1
+      - name: Run G2-U3-L06 Studio spec with real Chrome (real runProjectTrace + resource release)
+        timeout-minutes: 7
+        env:
+          PLAYWRIGHT_JUNIT_OUTPUT_NAME: test-results/g2-u3-l06-studio/junit.xml
+          NEXT_PUBLIC_SCRATCH_GUI_URL: http://127.0.0.1:8610/host.html
+        run: npx playwright test tests/e2e/g2-u3-l06-studio.spec.ts --project=desktop --workers=2 --reporter=list,junit --trace=retain-on-failure --output=test-results/g2-u3-l06-studio
+      - name: Verify the executed counts (no silent skipping or shrinking)
+        timeout-minutes: 1
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse('test-results/g2-u3-l06-studio/junit.xml').getroot()
+          suites = [root] if root.tag == 'testsuite' else list(root.iter('testsuite'))
+          tests = sum(int(s.get('tests', 0)) for s in suites)
+          failures = sum(int(s.get('failures', 0)) for s in suites)
+          errors = sum(int(s.get('errors', 0)) for s in suites)
+          skipped = sum(int(s.get('skipped', 0)) for s in suites)
+          passed = tests - failures - errors - skipped
+          print(f'g2-u3-l06-studio-trial: total={tests} passed={passed} skipped={skipped} failed={failures} errors={errors}')
+          # Studio spec：8 个既有 + 3 个 HOLD 新增（标准作品三层
+          # 全过、毛病作品三层拒绝、造型异常释放资源），GUI 地址已配，全部必须执行。
+          want_total = 11
+          want_skipped = 0
+          assert failures == 0 and errors == 0, 'failures present'
+          assert tests == want_total, f'unexpected total count: {tests}'
+          assert skipped == want_skipped, f'unexpected skipped count: {skipped}'
+          assert passed == want_total - want_skipped, f'unexpected passed count: {passed}'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g2-u3-l06-studio-trial-chrome-evidence
           path: apps/web/test-results/
 
   scratch-touch-browser:
