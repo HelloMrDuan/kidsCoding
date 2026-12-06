@@ -221,10 +221,9 @@ test.describe('G2-U3-L06 Studio（OPS-075）', () => {
   })
 
   test('切关保存失败不切换：IDB 写入失败时留在当前关', async ({ page }) => {
-    if (!(await guiAvailable(page))) {
-      test.skip(true, 'GUI 未配置：切关保存需要 GUI host')
-    }
-    // 注入失败：setup 完成后再打开开关，此后 IDB put 一律抛错。
+    // 注入失败：init script 必须在第一次 goto 之前安装——Playwright 只在
+    // 导航时执行它，装晚了当前已加载的页面里补丁根本不生效（此前失败根因）。
+    // 开关本身仍在 setup 完成后再打开，setup 期间的写库不受影响。
     await page.addInitScript(() => {
       const origPut = IDBObjectStore.prototype.put
       IDBObjectStore.prototype.put = function (...args: unknown[]) {
@@ -234,6 +233,9 @@ test.describe('G2-U3-L06 Studio（OPS-075）', () => {
         return (origPut as (...a: unknown[]) => IDBRequest).apply(this, args)
       }
     })
+    if (!(await guiAvailable(page))) {
+      test.skip(true, 'GUI 未配置：切关保存需要 GUI host')
+    }
     await waitReady(page)
     await page.evaluate(() => {
       ;(window as unknown as { __failIdbSave?: boolean }).__failIdbSave = true
@@ -371,10 +373,12 @@ test.describe('G2-U3-L06 Studio 真实碰撞判定（OPS-075 HOLD）', () => {
   }) => {
     test.setTimeout(120_000)
     // 毛病程序：每下落一步就记分，不检查碰篮子。5 步内得分到 5 触发
-    // 获胜（舞台层仍通过：得分与接住次数一致），但任务层拒绝未连
-    // 碰撞的得分、知识层只出生 1 颗。证明判定不是“有分就过”。
-    // 计数推导：胜出那帧得分 5，收尾 5 帧又各加 1 分，共 9 次得分、
-    // 8 次重复记分、最终 9 分（见 fix-632-hold-report.md）。
+    // 获胜，但三层全不过：任务层拒绝未连碰撞的得分、知识层只出生
+    // 1 颗，舞台层也不过——最终得分 9 与实际 10 次得分事件对不上
+    // （judge 舞台通过条件要求 finalScore===scoreSum）。证明判定
+    // 不是“有分就过”。
+    // 实测计数（trial job run 47650663428，error-context 快照）：
+    // 10 次得分、9 次重复记分、最终得分 9、只出生 1 颗、1 个不同位置。
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(STUDIO_URL)
     await expect(page.getByTestId('l06-check-button')).toBeEnabled({
@@ -393,14 +397,14 @@ test.describe('G2-U3-L06 Studio 真实碰撞判定（OPS-075 HOLD）', () => {
     await importSb3(page, sb3, 'l06-buggy.sb3')
     await page.getByTestId('l06-check-button').click()
     await expect(page.getByTestId('l06-conclusion')).toContainText(
-      '本次运行：还没达到要求——任务结果、知识证据未通过。',
+      '本次运行：还没达到要求——舞台结果、任务结果、知识证据未通过。',
       { timeout: 60000 },
     )
     await expect(page.getByTestId('l06-layer-stage')).toContainText(
-      '舞台结果：接满 5 颗，游戏获胜结束，舞台上的得分是 9 分',
+      '舞台结果：舞台上的得分（9）和实际接住的次数对不上',
     )
     await expect(page.getByTestId('l06-layer-task')).toContainText(
-      '任务结果：本次任务未达标——9 次得分之前没有确认“碰到篮子？”是真的（没碰到篮子不能得分）；同一颗水果被重复记了 8 次分（一颗只能算一次）',
+      '任务结果：本次任务未达标——10 次得分之前没有确认“碰到篮子？”是真的（没碰到篮子不能得分）；同一颗水果被重复记了 9 次分（一颗只能算一次）',
     )
     await expect(page.getByTestId('l06-layer-knowledge')).toContainText(
       '知识证据：只出生了 1 颗水果、出现了 1 个不同的位置——接力次数太少，还看不出“随机”是每次都不一样',
