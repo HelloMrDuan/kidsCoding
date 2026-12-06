@@ -71,16 +71,16 @@ describe('replaceEmptyHats (OPS-078)', () => {
     chain(workspace, ['when_start', 'move_right'])
     chain(workspace, ['when_clicked', 'say_line'])
     replaceEmptyHats(workspace, 'when_bell')
-    // Top-block order is not part of the contract: the two programs are a
-    // set, so compare as a set (length + members, order-insensitive).
-    const got = programs(workspace)
-    expect(got).toHaveLength(2)
-    expect(got).toEqual(
-      expect.arrayContaining([
-        ['when_start', 'move_right'],
-        ['when_clicked', 'say_line'],
-      ]),
-    )
+    // duan 2026-12-06 ruling: only the top-level script order is
+    // order-insensitive. Normalise the script list by hat type, then compare
+    // each script strictly (deepEqual) — internal block order and content
+    // are never sorted away or compared as an unordered set.
+    const byHat = (scripts: string[][]) =>
+      [...scripts].sort((a, b) => a[0].localeCompare(b[0]))
+    expect(byHat(programs(workspace))).toEqual([
+      ['when_clicked', 'say_line'],
+      ['when_start', 'move_right'],
+    ])
     workspace.dispose()
   })
 
