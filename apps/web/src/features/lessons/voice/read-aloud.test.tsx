@@ -1,7 +1,15 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { coachAudioIndex } from './coach-audio'
-import { playCoachAudio, readAloud, speakableText, stopCoachAudio } from './read-aloud'
+import {
+  playCoachAudio,
+  readAloud,
+  ReadAloudButton,
+  speakableText,
+  stopCoachAudio,
+  type ReadAloudFailureReason,
+} from './read-aloud'
 
 type FakeAudioInstance = {
   src: string
@@ -14,23 +22,26 @@ type FakeAudioInstance = {
   load: ReturnType<typeof vi.fn>
 }
 
-function stubSpeech() {
+class FakeUtterance {
+  lang = ''
+  rate = 1
+  pitch = 1
+  voice: unknown = null
+  onend: (() => void) | null = null
+  onerror: (() => void) | null = null
+  constructor(public text: string) {}
+}
+
+function stubSpeech(speak?: (utterance: FakeUtterance) => void) {
   const spoken: Array<{ text: string; lang: string }> = []
   const cancel = vi.fn()
-  class Utterance {
-    lang = ''
-    rate = 1
-    pitch = 1
-    voice: unknown = null
-    onend: (() => void) | null = null
-    onerror: (() => void) | null = null
-    constructor(public text: string) {}
-  }
-  vi.stubGlobal('SpeechSynthesisUtterance', Utterance)
+  vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance)
   vi.stubGlobal('speechSynthesis', {
     cancel,
     getVoices: () => [],
-    speak: (utterance: Utterance) => spoken.push({ text: utterance.text, lang: utterance.lang }),
+    speak:
+      speak ??
+      ((utterance: FakeUtterance) => spoken.push({ text: utterance.text, lang: utterance.lang })),
   })
   return { spoken, cancel }
 }
@@ -124,3 +135,180 @@ describe('read aloud', () => {
     expect(readAloud('这段文字没有静态配音，也没有浏览器朗读')).toBe(false)
   })
 })
+
+describe('OPS-080 read-aloud failure states', () => {
+  afterEach(() => {
+    stopCoachAudio(false)
+    vi.unstubAllGlobals()
+    vi.useRealTimers()
+    cleanup()
+  })
+
+  it('reports no-source exactly once when there is no clip and no speech engine', () => {
+    vi.stubGlobal('speechSynthesis', undefined)
+    const errors: ReadAloudFailureReason[] = []
+    expect(
+      readAloud('这段文字没有静态配音，也没有浏览器朗读', undefined, {
+        onError: (reason) => errors.push(reason),
+      }),
+    ).toBe(false)
+    expect(errors).toEqual(['no-source'])
+  })
+
+  it('reports speech-error when the utterance errors instead of ending', () => {
+    stubSpeech((utterance) => utterance.onerror?.())
+    const errors: ReadAloudFailureReason[] = []
+    const ended: boolean[] = []
+    expect(
+      playCoachAudio({
+        text: '先猜一猜',
+        onError: (reason) => errors.push(reason),
+        onEnd: () => ended.push(true),
+      }),
+    ).toBe(true)
+    expect(errors).toEqual(['speech-error'])
+    expect(ended).toEqual([true])
+  })
+
+  it('reports speech-error when speak() itself throws', () => {
+    stubSpeech(() => {
+      throw new Error('speak failed')
+    })
+    const errors: ReadAloudFailureReason[] = []
+    expect(readAloud('先猜一猜', undefined, { onError: (reason) => errors.push(reason) })).toBe(false)
+    expect(errors).toEqual(['speech-error'])
+  })
+
+  it('reports static-failed exactly once when the MP3 fails and there is no speech engine', async () => {
+    if (!STATIC_ENTRY) throw new Error('run scripts/ops-059-generate-audio.mjs before this test')
+    stubAudio(async () => {
+      throw new Error('decode failed')
+    })
+    vi.stubGlobal('speechSynthesis', undefined)
+    const errors: ReadAloudFailureReason[] = []
+    const ended: boolean[] = []
+    expect(
+      playCoachAudio({
+        text: STATIC_ENTRY.text,
+        speaker: STATIC_ENTRY.speaker,
+        audioKey: STATIC_ENTRY.audioKey,
+        onError: (reason) => errors.push(reason),
+        onEnd: () => ended.push(true),
+      }),
+    ).toBe(true)
+    await vi.waitFor(() => expect(errors).toEqual(['static-failed']))
+    expect(ended).toEqual([true])
+  })
+
+  it('reports speech-timeout when the utterance never ends nor errors', () => {
+    vi.useFakeTimers()
+    stubSpeech(() => {})
+    const errors: ReadAloudFailureReason[] = []
+    const ended: boolean[] = []
+    expect(
+      readAloud('先猜一猜', () => ended.push(true), { onError: (reason) => errors.push(reason) }),
+    ).toBe(true)
+    expect(errors).toEqual([])
+    vi.advanceTimersByTime(29_000)
+    expect(errors).toEqual([])
+    vi.advanceTimersByTime(2_000)
+    expect(errors).toEqual(['speech-timeout'])
+    expect(ended).toEqual([true])
+  })
+
+  it('cancels the timed-out utterance and ignores its late events', () => {
+    vi.useFakeTimers()
+    let utterance: FakeUtterance | null = null
+    const { cancel } = stubSpeech((u) => {
+      utterance = u
+    })
+    const errors: ReadAloudFailureReason[] = []
+    const ended: boolean[] = []
+    expect(
+      readAloud('先猜一猜', () => ended.push(true), { onError: (reason) => errors.push(reason) }),
+    ).toBe(true)
+    // playSpeech cancels any previous utterance before speaking.
+    expect(cancel).toHaveBeenCalledTimes(1)
+    cancel.mockClear()
+    vi.advanceTimersByTime(29_000)
+    expect(errors).toEqual([])
+    expect(cancel).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(2_000)
+    expect(errors).toEqual(['speech-timeout'])
+    expect(ended).toEqual([true])
+    // The timed-out utterance is actually cancelled: no late playback.
+    expect(cancel).toHaveBeenCalledTimes(1)
+    // A late end/error from the cancelled utterance must not report again.
+    utterance?.onend?.()
+    utterance?.onerror?.()
+    expect(errors).toEqual(['speech-timeout'])
+    expect(ended).toEqual([true])
+  })
+})
+
+describe('OPS-080 ReadAloudButton', () => {
+  afterEach(() => {
+    stopCoachAudio(false)
+    vi.unstubAllGlobals()
+    vi.useRealTimers()
+    cleanup()
+  })
+
+  it('stays visible but disabled with a reason when no source exists', () => {
+    vi.stubGlobal('speechSynthesis', undefined)
+    render(<ReadAloudButton text="这段文字没有静态配音，也没有浏览器朗读" testId="t-read" label="听任务" />)
+    const button = screen.getByTestId('t-read')
+    expect(button).toBeDisabled()
+    expect(button).toHaveAttribute('data-readaloud-state', 'unavailable')
+    expect(screen.getByTestId('t-read-unavailable')).toHaveTextContent('这台设备暂时不能朗读')
+  })
+
+  it('shows a playback-failed note when the utterance errors', () => {
+    stubSpeech((utterance) => utterance.onerror?.())
+    render(<ReadAloudButton text="先猜一猜" testId="t-read" label="听任务" />)
+    fireEvent.click(screen.getByTestId('t-read'))
+    expect(screen.getByTestId('t-read-failure')).toHaveTextContent('刚才没读出来，再点一次试试')
+    expect(screen.getByTestId('t-read')).toHaveAttribute('data-readaloud-state', 'failed')
+  })
+
+  it('plays the static clip for a known entry and shows no failure note', () => {
+    if (!STATIC_ENTRY) throw new Error('run scripts/ops-059-generate-audio.mjs before this test')
+    stubAudio()
+    stubSpeech()
+    render(
+      <ReadAloudButton
+        text={STATIC_ENTRY.text}
+        speaker={STATIC_ENTRY.speaker}
+        audioKey={STATIC_ENTRY.audioKey}
+        testId="t-read"
+        label="听任务"
+      />,
+    )
+    fireEvent.click(screen.getByTestId('t-read'))
+    expect(screen.getByTestId('t-read')).toHaveAttribute('data-audio-source', 'static')
+    expect(screen.getByTestId('t-read')).toHaveAttribute('data-speaking', 'true')
+    expect(screen.queryByTestId('t-read-failure')).toBeNull()
+  })
+
+  it('does not stay in speaking state when the static clip fails synchronously and speech cannot start', () => {
+    if (!STATIC_ENTRY) throw new Error('run scripts/ops-059-generate-audio.mjs before this test')
+    stubAudio(() => {
+      throw new Error('play failed')
+    })
+    vi.stubGlobal('speechSynthesis', undefined)
+    render(
+      <ReadAloudButton
+        text={STATIC_ENTRY.text}
+        speaker={STATIC_ENTRY.speaker}
+        audioKey={STATIC_ENTRY.audioKey}
+        testId="t-read"
+        label="听任务"
+      />,
+    )
+    fireEvent.click(screen.getByTestId('t-read'))
+    expect(screen.getByTestId('t-read')).toHaveAttribute('data-speaking', 'false')
+    expect(screen.getByTestId('t-read')).toHaveAttribute('data-readaloud-state', 'failed')
+    expect(screen.getByTestId('t-read-failure')).toHaveTextContent('配音文件打不开')
+  })
+})
+
