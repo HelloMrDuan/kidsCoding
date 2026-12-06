@@ -28,11 +28,15 @@
  * playwright.config.ts 的 webServer 提供）。
  */
 import { expect, test, type Page } from '@playwright/test'
+import JSZip from 'jszip'
 
 import { compileProject } from '../../src/features/lessons/g2-u3-l04/compile'
 import { L04_LEVEL_ORDER } from '../../src/features/lessons/g2-u3-l04/params'
 import {
   buildLevelStarterSb3,
+  buildStarterSb3,
+  L04_REFERENCE_PROGRAM,
+  L04_STUDIO_ASSETS,
   starterProgramFor,
 } from '../../src/features/lessons/g2-u3-l04/studio/build-starter'
 import { parseSb3 } from '../../src/features/lessons/dance-show/evaluate-project'
@@ -111,6 +115,38 @@ test.describe('OPS-073 G2-U3-L04 Studio（需要真实 GUI）', () => {
     '需要真实 Scratch GUI：设置 NEXT_PUBLIC_SCRATCH_GUI_URL（Studio 路由用例）',
   )
 
+  async function importSb3(
+    page: Page,
+    sb3: ArrayBuffer,
+    name = 'l04-reference.sb3',
+  ) {
+    // 文件输入只在关卡面板打开时才在 DOM 里（panelOpen && <aside>），
+    // 调用前须先点开面板；hidden 的 file input 可直接 setInputFiles。
+    await page.getByTestId('l04-file-input').setInputFiles({
+      name,
+      mimeType: 'application/x-scratch-project',
+      buffer: Buffer.from(sb3),
+    })
+    // 导入完成才点检查：等“已导入”提示出现（导入与检查互斥，
+    // 检查没等导入完成会静默跳过）。
+    await expect(page.getByTestId('l04-notice')).toContainText('已导入', {
+      timeout: 60000,
+    })
+  }
+
+  async function withOversizedBasket(sb3: ArrayBuffer): Promise<ArrayBuffer> {
+    // 篮子造型换成 100×50（本课要求 80×40）：渲染器永远等不到
+    // “造型就绪”，2000ms 后超时抛错——走造型加载异常路径。
+    // 只换 SVG 内容，文件名（真实 md5）与 project.json 都不动，
+    // GUI 照常导入，异常只在 run-trace 的等造型守卫里触发。
+    const zip = await JSZip.loadAsync(sb3)
+    zip.file(
+      `${L04_STUDIO_ASSETS.basket.md5}.svg`,
+      '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="50" viewBox="0 0 100 50"><rect width="100" height="50" fill="#b87a3d"/></svg>',
+    )
+    return zip.generateAsync({ type: 'arraybuffer' })
+  }
+
   test('Studio 路由 200 且 GUI iframe 挂载，StudioShell 为唯一外壳', async ({
     page,
   }) => {
@@ -184,6 +220,94 @@ test.describe('OPS-073 G2-U3-L04 Studio（需要真实 GUI）', () => {
     await expect(page.getByTestId('l04-notice')).toContainText(
       '没有载入初始作品',
     )
+  })
+
+  test('OPS-073 收口 1：标准作品走 Studio 检查链路，三层判定全过（真实 runProjectTrace）', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000)
+    // 标准作品：重复 40 次 { 如果碰到篮子 { 得分+1；隐藏 } }——第二关
+    // 的参考做法。必须实际走 Studio 页的检查链路（页内动态 import
+    // ../run-trace 调 runProjectTrace，再 judgeRun），不借用旧沙箱
+    // （g2-u3-l04-vm.spec.ts）的运行结果当证据。
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(STUDIO_ROUTE)
+    await expect(page.getByTestId('l04-check-button')).toBeEnabled({
+      timeout: 60000,
+    })
+    await page.getByTestId('l04-levels-toggle').click()
+    await page.getByTestId('l04-level-switch-solve').click()
+    await expect(page.getByTestId('l04-level-current-solve')).toBeVisible()
+    const sb3 = await buildStarterSb3(
+      L04_REFERENCE_PROGRAM,
+      L04_LEVELS.solve,
+    )
+    await importSb3(page, sb3)
+    await page.getByTestId('l04-check-button').click()
+    await expect(page.getByTestId('l04-conclusion')).toContainText(
+      '任务达标',
+      { timeout: 60000 },
+    )
+    await expect(page.getByTestId('l04-layer-stage')).toContainText(
+      '最终得分是 1 分，正好是本关要求的 1 分',
+    )
+    await expect(page.getByTestId('l04-layer-task')).toContainText(
+      '红球碰到篮子时加了 1 次、共 1 分，蓝球落在地上没有加分',
+    )
+    await expect(page.getByTestId('l04-layer-knowledge')).toContainText(
+      '每一次加分之前，“碰到 篮子？”都是真的',
+    )
+    // 检查跑完后，run-trace 建的隐藏画布已经从页面上移除（不泄漏）。
+    await expect
+      .poll(() =>
+        page.evaluate(() => document.querySelectorAll('canvas').length),
+      )
+      .toBe(0)
+  })
+
+  test('OPS-073 收口 2：造型加载异常时检查失败、已占资源已释放，下一次检查照常通过', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(STUDIO_ROUTE)
+    await expect(page.getByTestId('l04-check-button')).toBeEnabled({
+      timeout: 60000,
+    })
+    await page.getByTestId('l04-levels-toggle').click()
+    await page.getByTestId('l04-level-switch-solve').click()
+    await expect(page.getByTestId('l04-level-current-solve')).toBeVisible()
+    const bad = await withOversizedBasket(
+      await buildStarterSb3(L04_REFERENCE_PROGRAM, L04_LEVELS.solve),
+    )
+    await importSb3(page, bad, 'l04-oversized-basket.sb3')
+    await page.getByTestId('l04-check-button').click()
+    await expect(page.getByTestId('l04-notice')).toContainText(
+      '造型在 2000ms 内没有就绪',
+      { timeout: 60000 },
+    )
+    // 失败的检查没有在页面上留下隐藏画布（渲染器与 VM 已释放）。
+    await expect
+      .poll(() =>
+        page.evaluate(() => document.querySelectorAll('canvas').length),
+      )
+      .toBe(0)
+    // 失败不污染下一次：导入标准作品再检查，三层全过。
+    const good = await buildStarterSb3(
+      L04_REFERENCE_PROGRAM,
+      L04_LEVELS.solve,
+    )
+    await importSb3(page, good)
+    await page.getByTestId('l04-check-button').click()
+    await expect(page.getByTestId('l04-conclusion')).toContainText(
+      '任务达标',
+      { timeout: 60000 },
+    )
+    await expect
+      .poll(() =>
+        page.evaluate(() => document.querySelectorAll('canvas').length),
+      )
+      .toBe(0)
   })
 })
 

@@ -192,118 +192,127 @@ export async function runProjectTrace(
     typeof document !== 'undefined'
   let renderer: any = null
   let canvasEl: HTMLCanvasElement | null = null
-  if (useRenderer) {
-    const w = window as unknown as Record<string, unknown>
-    if (!w.ScratchRender) {
-      await loadScript('/scratch-vm/scratch-render.js')
-    }
-    const Render = w.ScratchRender as RenderCtor
-    if (typeof Render !== 'function') {
-      throw new Error('渲染器脚本没有加载，无法判定碰撞')
-    }
-    canvasEl = document.createElement('canvas')
-    canvasEl.width = 480
-    canvasEl.height = 360
-    canvasEl.style.display = 'none'
-    document.body.appendChild(canvasEl)
-    renderer = new Render(canvasEl)
-    renderer.setLayerGroupOrdering(['group1'])
-    vm.attachRenderer(renderer)
-  }
-
-  await vm.loadProject(project)
-
-  const targets: any[] = vm.runtime.targets
-  const basket = targets.find((t) => t.sprite.name === BASKET_NAME)
-  const hitBall = targets.find((t) => t.sprite.name === HIT_BALL_NAME)
-  const groundBall = targets.find((t) => t.sprite.name === GROUND_BALL_NAME)
-  if (!basket || !hitBall || !groundBall) {
-    throw new Error(
-      `作品里找不到“${BASKET_NAME}”、“${HIT_BALL_NAME}”或“${GROUND_BALL_NAME}”角色（是不是改了名字或删掉了？）`,
-    )
-  }
-
-  // 浏览器：等所有造型就绪再点绿旗（与沙箱同款守卫）。
-  if (useRenderer) {
-    const t0 = performance.now()
-    for (;;) {
-      const ready = [basket, hitBall, groundBall].every((t) => {
-        const b = t.getBounds()
-        const want = SKIN_SIZES[t.sprite.name]
-        return (
-          b &&
-          want &&
-          Math.round(b.right - b.left) === want[0] &&
-          Math.round(b.top - b.bottom) === want[1]
-        )
-      })
-      if (ready) break
-      if (performance.now() - t0 > L04_PARAMS.skinWaitMs) {
-        throw new Error(
-          `造型在 ${L04_PARAMS.skinWaitMs}ms 内没有就绪，无法判定碰撞`,
-        )
-      }
-      await new Promise((r) => setTimeout(r, 10))
-    }
-  }
-
-  const checks: Check[] = []
-  const scores: ScoreEvent[] = []
-  const hides: HideEvent[] = []
-  let frame = 0
-  const prims: Record<string, any> = vm.runtime._primitives
-  const origTouching = prims.sensing_touchingobject
-  const origChange = prims.data_changevariableby
-  const origHide = prims.looks_hide
-  const origRepeat = prims.control_repeat
-  prims.sensing_touchingobject = function (args: any, util: any) {
-    const out = origTouching.call(this, args, util)
-    const ball = ballNameOf(util)
-    if (ball) checks.push({ frame, ball, result: out === true })
-    return out
-  }
-  prims.data_changevariableby = function (args: any, util: any) {
-    const out = origChange.call(this, args, util)
-    const ball = ballNameOf(util)
-    if (ball) {
-      scores.push({ frame, ball, by: toNumber(args.VALUE) })
-    }
-    return out
-  }
-  prims.looks_hide = function (args: any, util: any) {
-    const out = origHide.call(this, args, util)
-    const ball = ballNameOf(util)
-    if (ball) hides.push({ frame, ball })
-    return out
-  }
-  prims.control_repeat = function (args: any, util: any) {
-    const out = origRepeat.call(this, args, util)
-    vm.runtime.requestRedraw()
-    return out
-  }
-
-  const trace: RunTrace = {
-    levelId: input.levelId,
-    runId: input.runId,
-    fingerprint: input.fingerprint,
-    endedBy: 'frameCap',
-    framesRun: 0,
-    checks,
-    scores,
-    hides,
-    finalScore: 0,
-    visible: { 红球: true, 蓝球: true },
-  }
-
-  const readFinalScore = (): number => {
-    const stage = vm.runtime.getTargetForStage()
-    const variable = Object.values(
-      stage.variables as Record<string, { name: string; value: unknown }>,
-    ).find((v) => v.name === SCORE_VARIABLE_NAME)
-    return variable ? toNumber(variable.value) : 0
-  }
-
+  // 原语包裹记录：只在已经包过原语时才恢复。try 从 VM 建好后就开始，
+  // 渲染器创建、工程加载、找角色、等造型这几步抛错时，prims 还是
+  // null——finally 只释放已占资源，不碰没包过的原语。
+  // （OPS-073 收口 2：异常路径也不能泄漏 VM、渲染器与画布。）
+  let prims: Record<string, any> | null = null
+  let origTouching: any = null
+  let origChange: any = null
+  let origHide: any = null
+  let origRepeat: any = null
   try {
+    if (useRenderer) {
+      const w = window as unknown as Record<string, unknown>
+      if (!w.ScratchRender) {
+        await loadScript('/scratch-vm/scratch-render.js')
+      }
+      const Render = w.ScratchRender as RenderCtor
+      if (typeof Render !== 'function') {
+        throw new Error('渲染器脚本没有加载，无法判定碰撞')
+      }
+      canvasEl = document.createElement('canvas')
+      canvasEl.width = 480
+      canvasEl.height = 360
+      canvasEl.style.display = 'none'
+      document.body.appendChild(canvasEl)
+      renderer = new Render(canvasEl)
+      renderer.setLayerGroupOrdering(['group1'])
+      vm.attachRenderer(renderer)
+    }
+
+    await vm.loadProject(project)
+
+    const targets: any[] = vm.runtime.targets
+    const basket = targets.find((t) => t.sprite.name === BASKET_NAME)
+    const hitBall = targets.find((t) => t.sprite.name === HIT_BALL_NAME)
+    const groundBall = targets.find((t) => t.sprite.name === GROUND_BALL_NAME)
+    if (!basket || !hitBall || !groundBall) {
+      throw new Error(
+        `作品里找不到“${BASKET_NAME}”、“${HIT_BALL_NAME}”或“${GROUND_BALL_NAME}”角色（是不是改了名字或删掉了？）`,
+      )
+    }
+
+    // 浏览器：等所有造型就绪再点绿旗（与沙箱同款守卫）。
+    if (useRenderer) {
+      const t0 = performance.now()
+      for (;;) {
+        const ready = [basket, hitBall, groundBall].every((t) => {
+          const b = t.getBounds()
+          const want = SKIN_SIZES[t.sprite.name]
+          return (
+            b &&
+            want &&
+            Math.round(b.right - b.left) === want[0] &&
+            Math.round(b.top - b.bottom) === want[1]
+          )
+        })
+        if (ready) break
+        if (performance.now() - t0 > L04_PARAMS.skinWaitMs) {
+          throw new Error(
+            `造型在 ${L04_PARAMS.skinWaitMs}ms 内没有就绪，无法判定碰撞`,
+          )
+        }
+        await new Promise((r) => setTimeout(r, 10))
+      }
+    }
+
+    const checks: Check[] = []
+    const scores: ScoreEvent[] = []
+    const hides: HideEvent[] = []
+    let frame = 0
+    prims = vm.runtime._primitives
+    origTouching = prims.sensing_touchingobject
+    origChange = prims.data_changevariableby
+    origHide = prims.looks_hide
+    origRepeat = prims.control_repeat
+    prims.sensing_touchingobject = function (args: any, util: any) {
+      const out = origTouching.call(this, args, util)
+      const ball = ballNameOf(util)
+      if (ball) checks.push({ frame, ball, result: out === true })
+      return out
+    }
+    prims.data_changevariableby = function (args: any, util: any) {
+      const out = origChange.call(this, args, util)
+      const ball = ballNameOf(util)
+      if (ball) {
+        scores.push({ frame, ball, by: toNumber(args.VALUE) })
+      }
+      return out
+    }
+    prims.looks_hide = function (args: any, util: any) {
+      const out = origHide.call(this, args, util)
+      const ball = ballNameOf(util)
+      if (ball) hides.push({ frame, ball })
+      return out
+    }
+    prims.control_repeat = function (args: any, util: any) {
+      const out = origRepeat.call(this, args, util)
+      vm.runtime.requestRedraw()
+      return out
+    }
+
+    const trace: RunTrace = {
+      levelId: input.levelId,
+      runId: input.runId,
+      fingerprint: input.fingerprint,
+      endedBy: 'frameCap',
+      framesRun: 0,
+      checks,
+      scores,
+      hides,
+      finalScore: 0,
+      visible: { 红球: true, 蓝球: true },
+    }
+
+    const readFinalScore = (): number => {
+      const stage = vm.runtime.getTargetForStage()
+      const variable = Object.values(
+        stage.variables as Record<string, { name: string; value: unknown }>,
+      ).find((v) => v.name === SCORE_VARIABLE_NAME)
+      return variable ? toNumber(variable.value) : 0
+    }
+
     vm.runtime.currentStepTime = 1000 / 30
     vm.greenFlag()
     while (frame < L04_PARAMS.frameCap) {
@@ -322,10 +331,12 @@ export async function runProjectTrace(
     }
     return trace
   } finally {
-    prims.sensing_touchingobject = origTouching
-    prims.data_changevariableby = origChange
-    prims.looks_hide = origHide
-    prims.control_repeat = origRepeat
+    if (prims) {
+      prims.sensing_touchingobject = origTouching
+      prims.data_changevariableby = origChange
+      prims.looks_hide = origHide
+      prims.control_repeat = origRepeat
+    }
     if (renderer || vm) {
       try {
         vm.stopAll()

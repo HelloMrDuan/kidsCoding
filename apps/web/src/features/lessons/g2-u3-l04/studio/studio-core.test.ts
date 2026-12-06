@@ -203,4 +203,44 @@ describe('OPS-073 run-trace + judge（真实 VM，Node 无渲染器）', () => {
       }),
     ).rejects.toThrow('找不到')
   })
+
+  it('OPS-073 收口 2：角色改名抛错后，下一次正常判定照常跑——失败的运行已释放 VM、不污染下一次', async () => {
+    const sb3 = await buildStarterSb3(L04_REFERENCE_PROGRAM, solve)
+    const zip = await JSZip.loadAsync(sb3)
+    const project = JSON.parse(await zip.file('project.json')!.async('string'))
+    project.targets[2].name = '红球2'
+    zip.file('project.json', JSON.stringify(project))
+    const renamed = await zip.generateAsync({ type: 'arraybuffer' })
+    // 找角色这一步在 VM 建好、工程载入之后抛错：finally 必须已经
+    // 释放了这次的 VM，否则共享引擎会被污染。
+    await expect(
+      runProjectTrace(renamed, {
+        levelId: 'solve',
+        runId: 1,
+        fingerprint: 'test',
+      }),
+    ).rejects.toThrow('找不到')
+    const { trace } = await judgeProgram(L04_REFERENCE_PROGRAM)
+    expect(trace.framesRun).toBe(41)
+    expect(trace.checks).toHaveLength(80)
+    expect(trace.finalScore).toBe(0)
+  })
+
+  it('OPS-073 收口 2：工程 JSON 损坏时 run-trace 抛错，且不影响下一次正常判定', async () => {
+    const sb3 = await buildStarterSb3(L04_REFERENCE_PROGRAM, solve)
+    const zip = await JSZip.loadAsync(sb3)
+    zip.file('project.json', '{ 不是合法的 JSON')
+    const broken = await zip.generateAsync({ type: 'arraybuffer' })
+    await expect(
+      runProjectTrace(broken, {
+        levelId: 'solve',
+        runId: 1,
+        fingerprint: 'test',
+      }),
+    ).rejects.toThrow()
+    const { trace } = await judgeProgram(L04_REFERENCE_PROGRAM)
+    expect(trace.framesRun).toBe(41)
+    expect(trace.checks).toHaveLength(80)
+    expect(trace.finalScore).toBe(0)
+  })
 })
