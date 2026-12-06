@@ -4818,6 +4818,28 @@
         "reviewer": null
       },
       "notes": "标题统一经首席 2026-11-02 裁定；duan 2026-12-05 16:38 裁定 #459 选 A：范围收窄为仅 5 课 title 改正式名＋回归测试，不含副标题（sceneTitle 字段及两处接线已失效，V3 栈无消费者）；旧 #459（head d8e0d7ac）不关闭，待本 PR 合并后 chief 再关；L05 副行防误读 open 项未裁定，本轮不动；基底 8eb175e7（#461 已合入后的 main）。"
+    },
+    {
+      "id": "OPS-072",
+      "title": "G2-U3-L03 真实 Scratch GUI Studio 接入（P0-4 第一课）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "按项目负责人 2026-12-04 最终整改指令第一批 P0 第 4 项，G2-U3-L03《随机出现的礼物》真实 Scratch GUI Studio 接入。旧受限 VM 课堂已开发完成，不重复开发课程，只照 L02（OPS-042）补 Studio 入口：studio/build-starter.ts（每关真实 .sb3，compileProject 同源，真实 SVG md5）、l03-studio-lesson.ts、project-store.ts（新库 kidscoding-g2-u3-l03）、run-trace.ts（真实 VM 逐帧，judgeRun 不改）、studio 页全文改写（文案取 L03_CONTENT）、路由、build-starter/studio-core/页测试、judge.vm.test.ts（L03 原来没有）、E2E spec；lesson-maturity.ts 只登记 Studio 路由（不登记旧 /learn 路由），试玩计数 62→63；studio 首页加入口。恢复校验按 P0-6 强校验从一开始写（waitUntilProjectValid + 共享 validateRestoredProject 全内容比对，失败不放行；#628 合并后已改 import 共享模块，不再留本地版）。不改 judge、contract、params、compile 教学参数，不改旧课堂与 L02，lesson-task-register.json 里 L03 仍 in_review / outline_not_playable。",
+      "acceptance": [
+        "Studio 路由 /studio/scratch/g2-u3-l03 返回 200 且 GUI iframe 挂载",
+        "课程详情页出现试玩入口并链到 Studio；每关 starter 载入后恰好 1 个舞台且角色名与 compileProject 一致",
+        "恢复完成前检查按钮禁用；切关先保存、保存失败不切换",
+        "恢复校验：存档与编辑器有效内容不一致时不设已保存、不放行检查/切关、不载入初始作品",
+        "回归测试通过；tsc/eslint 改动文件 0 错误",
+        "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/629",
+        "verification": "2026-12-04：本地 npx vitest run g2-u3-l03/studio + judge.vm.test.ts + lesson-maturity.test.ts 5 文件 40 passed；npx eslint 改动文件 0 错误 0 警告；npx tsc --noEmit 改动文件 0 错误（全仓 106 错误与 main 一致，既存）；npx playwright test g2-u3-l03-studio.spec.ts --list 12 用例可加载，真实 GUI 回归由 CI 跑。"
+      },
+      "notes": "2026-12-04 从 main 39453147 新建分支 ops-072-g2-u3-l03-studio；验收依据为 2026-12-04 16 批真实验收（G2-U3-L03～L06 课堂不可达）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。台账串行注意：#624–#628 先合并后，本 PR 的台账部分须以新 main 为基重建；lesson-maturity.ts 与 studio 首页的改动与 OPS-073–075 同位置追加，同样按合并顺序重建。2026-12-06 HOLD 收口（duan 10:08 裁定）：project-store 按 owner 隔离（复用 currentLessonDraftOwner / isKnownOwner，键 [owner, 关卡 id] 与 [owner, 'meta:lastLevel']），身份未确认时不读不写；初始化与切关读存档区分“不存在”（null，走初始作品）与“读取异常”（抛错，fail-closed，不载入初始作品、不放行保存）；补 A/B 账号隔离、读取异常、恢复后原存档字节不变测试。"
     }
     ]
 }
