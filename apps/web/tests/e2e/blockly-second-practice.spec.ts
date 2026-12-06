@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test'
-import {clearProgramFully,expectProgramFromTop,expectStageWalk,showLessonPane,clickLessonControl,openForestTools,seedForestV3Draft,seedLaunchV3Draft} from './lesson-pane-helpers'
+import {expectProgramFromTop,expectStageWalk,showLessonPane,clickLessonControl,openForestTools,seedForestV3Draft,seedLaunchV3Draft} from './lesson-pane-helpers'
 
 /**
  * TQ-011 (= TQ-002e): each Blockly lesson 01–09 has one second practice whose goal differs
@@ -108,8 +108,9 @@ test('TQ-011: lesson 8 第 3 关 — compare “开始时” with “被点击�
   await clickLessonControl(page,'stage-character-main')
   await expect(page.getByTestId('stage-run-reason')).toContainText('这次一按“运行”就要开始，换成“开始时”开头吧！',{timeout:20_000})
   // Swap the start event.
-  // OPS-078: the kept “被点击时” hat would capture the rebuild — drop it too.
-  await clearProgramFully(page)
+  // OPS-078: adding “开始时” replaces the empty “被点击时” hat left by
+  // “清空积木重拼”, so the rebuild lands under the new hat.
+  await clickLessonControl(page,'lesson-clear-program')
   for(const type of ['when_start','move_right','say_line'])await clickLessonControl(page,'lesson-add-'+type)
   await clickLessonControl(page,'run-code-button')
   await expect(page.getByTestId('garden-await-click')).toHaveCount(0)

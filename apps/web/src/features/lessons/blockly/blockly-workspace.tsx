@@ -52,6 +52,28 @@ export function clearWorkspaceKeepHat(workspace: Blockly.Workspace) {
 }
 
 /**
+ * OPS-078: adding a different event hat replaces leftover empty hats.
+ * After “清空积木重拼” the workspace keeps one empty hat per used type;
+ * tapping a different hat must not leave the new blocks anchored under the
+ * stale empty hat (positionOrConnectBlock anchors to the first top block),
+ * or the child rebuilds under the wrong event. A hat is empty when it has
+ * no next block — a hat carries no inputs, so its next-chain is its whole
+ * program. Only empty hats of a different type are replaced; any hat with
+ * actual blocks attached is kept, so legitimate multi-event programs are
+ * never touched. A hat of the same type is never replaced (addBlock no-ops
+ * on it before this runs).
+ * Exported so the rule is unit-testable with a headless workspace.
+ */
+export function replaceEmptyHats(workspace: Blockly.Workspace, type: string): void {
+  if (!HAT_BLOCK_TYPES.has(type)) return
+  for (const top of workspace.getTopBlocks(false)) {
+    if (top.type !== type && HAT_BLOCK_TYPES.has(top.type) && !top.getNextBlock()) {
+      top.dispose(false)
+    }
+  }
+}
+
+/**
  * UX-203: the keyboard-navigation plugin's styles and its deferring toolbox
  * must be registered once per page load, before Blockly.inject.
  * NOTE: @blockly/keyboard-navigation@3.0.5's own
@@ -747,6 +769,10 @@ export function BlocklyWorkspace({
       onSnapshotChange(currentBlocks)
       return
     }
+
+    // OPS-078: tapping a different hat replaces leftover empty hats
+    // (e.g. after “清空积木重拼”); non-empty event scripts are kept.
+    replaceEmptyHats(workspace, type)
 
     const block = workspace.newBlock(type)
     applyMotionLabel(block, motionVerb)
