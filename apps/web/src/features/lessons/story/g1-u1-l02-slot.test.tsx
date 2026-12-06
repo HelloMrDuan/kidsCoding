@@ -107,6 +107,17 @@ describe('TurnTakingEditorSlot (mocked Blockly surface)', () => {
     expect(screen.getByTestId('g1-u1-l02-step-title')).toHaveTextContent('设计：拆解与设计')
   })
 
+  it('OPS-080 offers read-aloud for the current step task', async () => {
+    renderSlot()
+    await screen.findByTestId('mock-blockly')
+    // jsdom has no speech engine and L02 has no static clip: the button must
+    // still be present (disabled, with the reason) instead of vanishing.
+    const button = screen.getByTestId('g1-u1-l02-read-task')
+    expect(button).toBeDisabled()
+    expect(button).toHaveAttribute('data-readaloud-state', 'unavailable')
+    expect(screen.getByTestId('g1-u1-l02-read-task-unavailable')).toHaveTextContent('这台设备暂时不能朗读')
+  })
+
   it('records a pass from the shell judgment and shows the run log', async () => {
     const onJudgment = vi.fn()
     const { onChange, rerender } = renderSlot()
