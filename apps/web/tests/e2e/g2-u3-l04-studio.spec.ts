@@ -164,6 +164,9 @@ test.describe('OPS-073 G2-U3-L04 Studio（需要真实 GUI）', () => {
   })
 
   test('恢复完成前检查按钮禁用，恢复完成后才启用', async ({ page }) => {
+    // 本用例等检查按钮 60 秒才启用，默认 30 秒测试超时会在 expect 跑满前
+    // 先杀掉测试（与收口 1/2 的 120 秒同款）；expect 本身的 60 秒不变。
+    test.setTimeout(120_000)
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(STUDIO_ROUTE)
     // 恢复完成前：检查按钮禁用（恢复期间 GUI 默认作品不得写进本机库）。
@@ -177,6 +180,9 @@ test.describe('OPS-073 G2-U3-L04 Studio（需要真实 GUI）', () => {
   test('切关先保存当前关：切到 solve 后本机关卡已存，再切回 explore 仍是同一份', async ({
     page,
   }) => {
+    // 本用例等检查按钮 60 秒才启用，默认 30 秒测试超时会在 expect 跑满前
+    // 先杀掉测试（与收口 1/2 的 120 秒同款）；expect 本身的 60 秒不变。
+    test.setTimeout(120_000)
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(STUDIO_ROUTE)
     await expect(page.getByTestId('l04-check-button')).toBeEnabled({
