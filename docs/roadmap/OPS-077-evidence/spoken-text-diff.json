@@ -1,0 +1,63 @@
+{
+  "baseCount": 1734,
+  "newCount": 1734,
+  "changed": [
+    {
+      "key": "G0-U4-L01/pull-and-cross/task",
+      "kind": "text",
+      "category": "task",
+      "speaker": "xiaoxiao",
+      "old": "开关就在第一格。先走到开关，拉下它；听见“咔哒”一声，木桥就放下了。",
+      "new": "开关就在第二格。先走到开关，拉下它；听见“咔哒”一声，木桥就放下了。"
+    },
+    {
+      "key": "G0-U4-L01/pull-and-cross/hint-1",
+      "kind": "text",
+      "category": "hint",
+      "speaker": "xiaoxiao",
+      "old": "走到第一格以后，先别急着过河。",
+      "new": "走到第二格以后，先别急着过河。"
+    },
+    {
+      "key": "G0-U4-L01/diagnosis/no_lever_here",
+      "kind": "text",
+      "category": "error",
+      "speaker": "xiaoxiao",
+      "old": "这里没有木桥开关。开关在河边的第一格，先走到那里再拉。",
+      "new": "这里没有木桥开关。开关在河边的第二格，先走到那里再拉。"
+    },
+    {
+      "key": "G0-U4-L04/walk-into-water/hint-1",
+      "kind": "text",
+      "category": "hint",
+      "speaker": "xiaoxiao",
+      "old": "小狐狸在第一格就掉进了水坑。",
+      "new": "小狐狸在第二格就掉进了水坑。"
+    },
+    {
+      "key": "G0-U4-L05/door-without-key/hint-1",
+      "kind": "text",
+      "category": "hint",
+      "speaker": "xiaoxiao",
+      "old": "小狐狸在门前停住了，钥匙还在第一格。",
+      "new": "小狐狸在门前停住了，钥匙还在第二格。"
+    },
+    {
+      "key": "G0-U4-L05/key-then-door/task",
+      "kind": "text",
+      "category": "task",
+      "speaker": "xiaoxiao",
+      "old": "金钥匙在第一格，树洞门在后面。先走到钥匙格捡起它，再走到门旁边开门，最后走进树洞。",
+      "new": "金钥匙在第二格，树洞门在后面。先走到钥匙格捡起它，再走到门旁边开门，最后走进树洞。"
+    },
+    {
+      "key": "G0-U4-L05/key-then-door/hint-1",
+      "kind": "text",
+      "category": "hint",
+      "speaker": "xiaoxiao",
+      "old": "钥匙在第一格，门在第四格。",
+      "new": "钥匙在第二格，门在第四格。"
+    }
+  ],
+  "removed": []
+}

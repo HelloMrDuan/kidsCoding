@@ -1,0 +1,13 @@
+# OPS-077 × OPS-059: coordinate-copy audio regeneration scope.
+# Derived by diffing buildAudioSourcePlan() between merge-base 726ca855 and
+# PR #636 head 97725540: all 1734 audio occurrences were compared by audioKey,
+# and exactly these seven spoken texts changed when G0 coordinates moved to 1-based.
+# The other coordinate strings in #636 (practice hints/scenarios) are UI copy and
+# are not part of the OPS-059 spoken-audio plan.
+G0-U4-L01/pull-and-cross/task
+G0-U4-L01/pull-and-cross/hint-1
+G0-U4-L01/diagnosis/no_lever_here
+G0-U4-L04/walk-into-water/hint-1
+G0-U4-L05/door-without-key/hint-1
+G0-U4-L05/key-then-door/task
+G0-U4-L05/key-then-door/hint-1
