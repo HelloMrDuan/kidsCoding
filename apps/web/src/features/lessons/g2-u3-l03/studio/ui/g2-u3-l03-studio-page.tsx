@@ -456,11 +456,15 @@ export default function G2U3L03StudioPage() {
   const switchLevel = useCallback(
     async (target: LevelId) => {
       const client = clientRef.current
+      // 显式判空收窄 owner：ownerLocked 已在身份未确认时拦住切关，但
+      // 类型检查无法从布尔值反推 owner 非空；显式收窄后，本回调内
+      // 传给 project-store 的 owner 均为 string（501/535 两处）。
       if (
         !client ||
         !projectReady ||
         restoreFailed ||
         ownerLocked ||
+        owner === null ||
         !tryStartOperation('switch')
       )
         return

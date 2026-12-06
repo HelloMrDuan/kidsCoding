@@ -656,6 +656,43 @@ describe('G2U3L03StudioPage (OPS-072)', () => {
     expect(mockLoadProject).toHaveBeenCalledTimes(1)
   })
 
+  it('切关时身份未确认进 fail-closed：留在当前关、不读存档（HOLD 收口 1）', async () => {
+    const { rerender } = render(<G2U3L03StudioPage />)
+    await waitFor(() =>
+      expect(screen.getByTestId('l03-check-button')).not.toBeDisabled(),
+    )
+    // 恢复已完成，清掉恢复期的调用，只看切关这次。
+    mockGetProject.mockClear()
+    mockLoadLastLevel.mockClear()
+    mockLoadLevelProject.mockClear()
+    mockSaveLevelProject.mockClear()
+    mockSaveLastLevel.mockClear()
+    mockOwner.mockReturnValue(null)
+    rerender(<G2U3L03StudioPage />)
+    // 身份未确认，顶栏如实显示正在确认身份。
+    expect(screen.getByTestId('studio-save-message')).toHaveTextContent(
+      '正在确认身份',
+    )
+    fireEvent.click(screen.getByTestId('l03-levels-toggle'))
+    fireEvent.click(screen.getByTestId('l03-level-switch-solve'))
+    // 入口守卫直接拦住：还没读当前作品就返回，不会走到“保存失败”。
+    expect(mockGetProject).not.toHaveBeenCalled()
+    // 留在当前关：不读目标关存档、不记上次关卡、不写库。
+    expect(
+      screen.getByTestId('l03-level-current-explore'),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByTestId('l03-level-current-solve'),
+    ).not.toBeInTheDocument()
+    expect(mockLoadLevelProject).not.toHaveBeenCalled()
+    expect(mockLoadLastLevel).not.toHaveBeenCalled()
+    expect(mockSaveLastLevel).not.toHaveBeenCalled()
+    expect(mockSaveLevelProject).not.toHaveBeenCalled()
+    expect(screen.getByTestId('l03-notice')).not.toHaveTextContent(
+      '没能保存到本机',
+    )
+  })
+
   it('账号锁住时检查禁用、保存入口被拦住（HOLD 收口 1）', async () => {
     mockOwnerLocked.mockReturnValue(true)
     render(<G2U3L03StudioPage />)
