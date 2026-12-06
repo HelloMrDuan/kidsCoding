@@ -19,6 +19,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mockWaitUntilNonEmpty = vi.fn()
+const mockWaitUntilValid = vi.fn()
 const mockLoadProject = vi.fn()
 const mockGetProject = vi.fn()
 const mockStart = vi.fn()
@@ -35,6 +36,11 @@ vi.mock('@/features/lessons/dance-show/gui-bridge', () => ({
     start = mockStart
     dispose = mockDispose
     waitUntilProjectNonEmpty = mockWaitUntilNonEmpty
+    // OPS-071：页面恢复分支调 waitUntilProjectValid（真实桥接
+    // gui-bridge.ts 即有此方法，返回与 getProject 同形的
+    // BridgeProjectResult）；替身须同样提供，否则恢复分支抛错、
+    // 检查按钮永远不放行。
+    waitUntilProjectValid = mockWaitUntilValid
     loadProject = mockLoadProject
     getProject = mockGetProject
   },
@@ -109,6 +115,7 @@ function exploreTrace() {
 beforeEach(() => {
   vi.clearAllMocks()
   mockWaitUntilNonEmpty.mockResolvedValue(undefined)
+  mockWaitUntilValid.mockResolvedValue(bridgeProject())
   mockLoadProject.mockResolvedValue([])
   mockGetProject.mockResolvedValue(bridgeProject())
   mockLoadLastLevel.mockResolvedValue(null)
