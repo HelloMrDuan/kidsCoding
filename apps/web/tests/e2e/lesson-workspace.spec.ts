@@ -64,13 +64,25 @@ test('OPS-049: the live V3 palette is visible and runs the first gate', async ({
 // <details>, so open it first when present, then pick the first choice when
 // the step shows one — steps without a prediction keep their old flow. The
 // 21-block assertion itself is unchanged.
+// Below 1040px the <details> lives in the code pane, which is display:none
+// while the task pane is active: a child switches to the code pane to pick,
+// then back to the task pane to complete — do the same here instead of
+// clicking a hidden <summary> (30s timeout on tablet/mobile).
 async function pickPredictionIfShown(page: Page) {
   const details = page.locator('details.kc-v3-editor-details')
-  if ((await details.count()) > 0 && !await details.evaluate(el => (el as HTMLDetailsElement).open)) {
-    await details.locator('summary').click()
-  }
+  if ((await details.count()) === 0) return
   const choice = page.getByTestId('g1-u1-l01-predict-choice-0')
+  if ((await choice.count()) === 0) return
+  const summary = details.locator('summary')
+  const codeTab = page.getByTestId('golden-story-pane-code')
+  const taskTab = page.getByTestId('golden-story-pane-task')
+  const switched = !(await summary.isVisible()) && (await codeTab.isVisible())
+  if (switched) await codeTab.click()
+  if (!await details.evaluate(el => (el as HTMLDetailsElement).open)) {
+    await summary.click()
+  }
   if (await choice.isVisible()) await choice.click()
+  if (switched) await taskTab.click()
 }
 
 test('OPS-049: a 21-block script stays reachable and editable without overlay scrollbars', async ({ page }) => {
