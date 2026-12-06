@@ -19,8 +19,9 @@
  * /scratch-vm/scratch-render.js（与 scratch-vm@5.0.300 同款
  * prebuild，scratch-render@2.2.84，与旧沙箱同一版本，不升级）、
  * 建 480×360 画布、attachRenderer、点绿旗前等所有造型就绪
- * （包围盒等于真实尺寸，超时按 L04_PARAMS.skinWaitMs 明确报错，
- * 绝不在造型没就绪时开始运行）。
+ * （造型尺寸等于预期 **且** 每幅 SVG 图片真正载入——只看包围盒
+ * 会在剪影为空时误放行，见守卫处的注释；超时按
+ * L04_PARAMS.skinWaitMs 明确报错，绝不在造型没就绪时开始运行）。
  *
  * Node（单元测试）分支的边界与 L06 的 judge.vm.test.ts 相同：
  * Node 没有 WebGL 渲染器，sensing_touchingobject 恒为 false，
@@ -233,19 +234,39 @@ export async function runProjectTrace(
       )
     }
 
-    // 浏览器：等所有造型就绪再点绿旗（与沙箱同款守卫）。
+    // 浏览器：等所有造型就绪再点绿旗。守卫比沙箱更严：沙箱是 33ms
+    // 异步步进，图片能在步进间隙载入；这里是同步紧凑循环，整轮运行
+    // 不给事件循环留时间，所以必须在点绿旗前就等图片真正载入。
+    //
+    // 不能只看包围盒——实测：图片载入后，包围盒是按剪影算的紧框，
+    // 篮子 79×35、球 39×39，永远不等于造型尺寸 80×40 / 40×40；
+    // 包围盒恰好等于造型尺寸只发生在剪影还为空时（getBounds 会退回
+    // 整幅 AABB），而那正是 sensing_touchingobject 永远返回 false
+    // 的状态（标准程序 80 次检查全为 false，得分 0，三层判定全不过）。
+    // 所以“包围盒等于尺寸”和“图片已载入”在时间上互斥，旧守卫只在
+    // 剪影为空的窗口里放行，放行的正是错误的状态。
+    //
+    // 新守卫看两个直接条件：① 造型本身的尺寸等于预期（能发现尺寸
+    // 被改大的作品，如 100×50 的篮子，仍按 2000ms 超时报错）；
+    // ② 每幅 SVG 图片真正载入（SVGSkin._svgImageLoaded），剪影才能
+    // 在首次使用时生成。非 SVG 造型没有这个字段，视为已就绪。
     if (useRenderer) {
       const t0 = performance.now()
       for (;;) {
         const ready = [basket, hitBall, groundBall].every((t) => {
-          const b = t.getBounds()
           const want = SKIN_SIZES[t.sprite.name]
-          return (
-            b &&
-            want &&
-            Math.round(b.right - b.left) === want[0] &&
-            Math.round(b.top - b.bottom) === want[1]
-          )
+          if (!want) return false
+          const skin = renderer._allDrawables?.[t.drawableID]?.skin
+          if (!skin) return false
+          const size = skin.size
+          if (
+            !size ||
+            Math.round(size[0]) !== want[0] ||
+            Math.round(size[1]) !== want[1]
+          ) {
+            return false
+          }
+          return skin._svgImageLoaded !== false
         })
         if (ready) break
         if (performance.now() - t0 > L04_PARAMS.skinWaitMs) {
