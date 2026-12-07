@@ -569,8 +569,11 @@ const KIDS_BLOCK_DEFINITIONS = [
       type: 'story_turn',
       message0: '%1 ' + kidsBlockLabels.story_turn + ' %2',
       args0: [
-        { type: 'field_image', src: ICONS.turnRight, width: 22, height: 22, alt: '' },
-        { type: 'field_dropdown', name: 'DEG', options: [['向右 90°', '90'], ['向左 90°', '-90']] },
+        { type: 'field_image', src: ICONS.turnLeft, width: 22, height: 22, alt: '' },
+        // OPS-078: +90 turns toward north (counter-clockwise positive, see
+        // story-field-specs TURNS) — it is a LEFT turn. Keep the values;
+        // only the labels move, mirroring STORY_FIELD_SPECS.
+        { type: 'field_dropdown', name: 'DEG', options: [['向左 90°', '90'], ['向右 90°', '-90']] },
       ],
       previousStatement: null,
       nextStatement: null,

@@ -24,6 +24,73 @@ const SCROLLBAR_ALLOWANCE = 16
 
 let keyboardNavigationRegistered = false
 
+/** OPS-078: event hat blocks kept by “清空积木重拼”. */
+const HAT_BLOCK_TYPES = new Set(['when_start', 'when_clicked', 'when_bell'])
+
+/**
+ * OPS-078: “清空积木重拼” keeps the event hat blocks and drops everything
+ * else, so the child rebuilds under the same hat instead of starting from
+ * an empty canvas. Each hat chain is cleared from the tail backwards
+ * (dispose(false) also drops a block's nested children, e.g. a repeat
+ * body), so no leftover block depends on dispose cascading down the stack.
+ * Exported so the keep-hat rule is unit-testable with a headless workspace.
+ */
+export function clearWorkspaceKeepHat(workspace: Blockly.Workspace) {
+  for (const top of workspace.getTopBlocks(false)) {
+    if (HAT_BLOCK_TYPES.has(top.type)) {
+      const chain: Blockly.Block[] = []
+      let next = top.getNextBlock()
+      while (next) {
+        chain.push(next)
+        next = next.getNextBlock()
+      }
+      for (let i = chain.length - 1; i >= 0; i--) chain[i].dispose(false)
+    } else {
+      top.dispose(false)
+    }
+  }
+}
+
+/**
+ * OPS-078: adding a different event hat replaces leftover empty hats.
+ * After “清空积木重拼” the workspace keeps one empty hat per used type;
+ * tapping a different hat must not leave the new blocks anchored under the
+ * stale empty hat (positionOrConnectBlock anchors to the first top block),
+ * or the child rebuilds under the wrong event. A hat is empty when it has
+ * no next block — a hat carries no inputs, so its next-chain is its whole
+ * program. Only empty hats of a different type are replaced; any hat with
+ * actual blocks attached is kept, so legitimate multi-event programs are
+ * never touched. A hat of the same type is never replaced (addBlock no-ops
+ * on it before this runs).
+ * Exported so the rule is unit-testable with a headless workspace.
+ */
+export function replaceEmptyHats(workspace: Blockly.Workspace, type: string): void {
+  if (!HAT_BLOCK_TYPES.has(type)) return
+  for (const top of workspace.getTopBlocks(false)) {
+    if (top.type !== type && HAT_BLOCK_TYPES.has(top.type) && !top.getNextBlock()) {
+      top.dispose(false)
+    }
+  }
+}
+/**
+ * OPS-078: delete one block and keep the rest of its stack. `dispose(true)`
+ * is documented to heal the gap, but on a top block (no previous
+ * connection) Blockly 12.5.1 drops the following chain with the block —
+ * E3 missing-start ended with an empty draft after deleting the start hat,
+ * although the hat was correctly selected and the delete button was hit.
+ * Detach the next block first when the target has no connected previous,
+ * so only the selected block is removed and the rest stays as its own stack.
+ * Exported so the rule is unit-testable with a headless workspace.
+ */
+export function deleteBlockKeepChain(block: Blockly.Block): void {
+  const next = block.nextConnection
+  if (!block.previousConnection?.isConnected() && next?.isConnected()) {
+    next.disconnect()
+  }
+  block.dispose(true)
+}
+
+
 /**
  * UX-203: the keyboard-navigation plugin's styles and its deferring toolbox
  * must be registered once per page load, before Blockly.inject.
@@ -487,8 +554,14 @@ export function BlocklyWorkspace({
   const [repeatTarget, setRepeatTarget] = useState<'inside' | 'after'>('inside')
   const connectedTop = blocks.filter((block) => !block.disconnected)
   const tailRepeat = connectedTop[connectedTop.length - 1]?.type === REPEAT_BLOCK ? connectedTop[connectedTop.length - 1] : null
-  const sayBlockLine = blocks.find((block) => block.type === 'say_line' && block.line)?.line
-  const chosenLine = sayBlockLine ?? pickedLine ?? sayLineChoices?.[0]?.id
+  /**
+   * OPS-078: the bar shows the default for blocks added next, not the line
+   * of the first say block on the canvas. Deriving it from the first block
+   * (the old `sayBlockLine ?? pickedLine`) meant the bar could never express
+   * a default different from what was already placed — and the effect below
+   * then overwrote the child's pick with that block's line.
+   */
+  const chosenLine = pickedLine ?? sayLineChoices?.[0]?.id
   const allowedBlockKey = useMemo(() => allowedBlocks.join('|'), [allowedBlocks])
   const stableAllowedBlocks = useMemo(
     () => (allowedBlockKey ? allowedBlockKey.split('|') : []),
@@ -715,6 +788,10 @@ export function BlocklyWorkspace({
       return
     }
 
+    // OPS-078: tapping a different hat replaces leftover empty hats
+    // (e.g. after “清空积木重拼”); non-empty event scripts are kept.
+    replaceEmptyHats(workspace, type)
+
     const block = workspace.newBlock(type)
     applyMotionLabel(block, motionVerb)
     block.initSvg()
@@ -754,12 +831,22 @@ export function BlocklyWorkspace({
     onSnapshotChange(snapshotOf(workspace))
   }
 
+  /**
+   * OPS-078: the bar picks the default line for blocks added AFTER the tap.
+   * It used to rewrite the LINE field of every say block on the canvas, so
+   * one tap silently changed lines the child had already placed (U1/U3/U4
+   * acceptance). Existing blocks keep their own line; only blocks without a
+   * LINE field pick this up, via ensureLineField in snapshotOf / tap-in.
+   */
   function chooseLine(lineId: string) {
     lastChosenLineRef.current = lineId
     setPickedLine(lineId)
+  }
+
+  function clearProgramKeepHat() {
     const workspace = workspaceRef.current
     if (!workspace) return
-    workspace.getAllBlocks(false).forEach((block) => block.getField(LINE_FIELD)?.setValue(lineId))
+    clearWorkspaceKeepHat(workspace)
     onSnapshotChange(snapshotOf(workspace))
   }
 
@@ -798,7 +885,7 @@ export function BlocklyWorkspace({
     }
     lastSelectedBlockIdRef.current = null
     if (!target) return
-    target.dispose(true)
+    deleteBlockKeepChain(target)
     onSnapshotChange(snapshotOf(workspace))
     showFromTopRef.current?.()
   }
@@ -862,7 +949,7 @@ export function BlocklyWorkspace({
           {enableProgramTools && <>
             <button type="button" data-testid="lesson-remove-last" className="kc-action-surface kc-btn-outline kc-btn-sm" onClick={removeLastBlock}>撤回最后一块</button>
             <button type="button" data-testid="lesson-clear-program" className="kc-action-surface kc-btn-outline kc-btn-sm"
-              onClick={() => { workspaceRef.current?.clear(); onSnapshotChange([]) }}>清空积木重拼</button>
+              onClick={clearProgramKeepHat}>清空积木重拼</button>
           </>}
           {stableAllowedBlocks.map((type) => (
             <button
@@ -919,7 +1006,7 @@ export function BlocklyWorkspace({
         ) : null}
         {sayLineChoices && sayLineChoices.length > 0 && stableAllowedBlocks.includes('say_line') ? (
           <div className="mt-3" data-testid="lesson-say-line-choices">
-            <b className="text-[12px]" id="lesson-say-line-choices-label">💬 选一句对白（“说一句话”会说这句）</b>
+            <b className="text-[12px]" id="lesson-say-line-choices-label">💬 新“说一句话”的默认对白（只影响新加的积木）</b>
             <div aria-labelledby="lesson-say-line-choices-label" className="mt-2 flex flex-wrap gap-2" role="group">
               {sayLineChoices.map((choice) => (
                 <button

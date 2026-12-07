@@ -322,6 +322,32 @@ export function ReadAloudButton({
   // of silence. Cleared on the next click.
   const [failure, setFailure] = useState<ReadAloudFailureReason | null>(null)
   const ownsPlayback = useRef(false)
+  /**
+   * OPS-078: the same button instance is reused across steps with a new
+   * audioKey. When the clip identity changes, the previous step's audio
+   * must stop and the button must go back to “听一听” — otherwise the old
+   * step's TTS keeps playing over the new step and the “停一停” state
+   * sticks. The first render is skipped: there is nothing to stop yet.
+   */
+  const clipKey = `${audioKey ?? ''}::${text}`
+  const firstClipRef = useRef(true)
+  useEffect(() => {
+    if (firstClipRef.current) {
+      firstClipRef.current = false
+      return
+    }
+    if (ownsPlayback.current) {
+      ownsPlayback.current = false
+      stopCoachAudio(false)
+    }
+    // The reset below is the effect's job: the clip (an external audio
+    // session) changed, so the button state must follow it. It only runs
+    // when the clip identity changes, and both values are idempotent.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSpeaking(false)
+    setSource(null)
+    // clipKey is the identity of the clip; text/audioKey only change with it.
+  }, [clipKey])
 
   useEffect(() => {
     return () => {
