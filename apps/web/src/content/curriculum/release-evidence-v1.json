@@ -2288,6 +2288,351 @@
       "humanApproved": {
         "status": "unchecked"
       }
+    },
+    "G1-U1-L02": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U1-L03": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U1-L04": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U1-L05": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U1-L06": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U2-L01": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U2-L02": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U2-L03": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U2-L04": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U2-L05": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U2-L06": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U3-L01": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U3-L02": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U3-L03": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U3-L04": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U3-L05": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U3-L06": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U4-L01": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U4-L02": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U4-L03": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U4-L04": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U4-L05": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
+    },
+    "G1-U4-L06": {
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "OPS-085 将本课迁移到 StoryGoldenClassroom（V3 Blockly 工作台），复用原故事引擎、判定与开关复位；本机证据见 PR #646，独立审核、真实设备与目标浏览器验收仍未完成。"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "apps/web/tests/e2e/g1-story-golden-family.spec.ts"
+          }
+        ]
+      }
     }
   }
 }
