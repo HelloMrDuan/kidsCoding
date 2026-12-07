@@ -165,12 +165,20 @@ test('OPS-085 G1 story family: guided run, blocked completion, starter recovery 
   await expect(page.getByTestId('story-lesson-slot')).toHaveAttribute('data-step', 'scene-creative')
   await expect(stage).toHaveAttribute('data-scene', 'forest')
 
-  // Back on the snow practice level, both the manual 重来 and a full refresh
-  // restore must show the same scene as the step-switch reset.
+  // Back on the snow practice level, the step switch must show the same scene
+  // the run seeds. Then 文件 → 恢复初始 remounts the slot: that remount has no
+  // saved step, so it must land on level 1's own forest stage (not keep the
+  // practice level's mountain), and a full refresh back on level 3 must
+  // restore the mountain again.
   await page.getByTestId('story-step-scene-practice').click()
   await expect(slot).toHaveAttribute('data-step', 'scene-practice')
   await expect(stage).toHaveAttribute('data-scene', 'snow_mountain')
-  await page.getByTestId('v3-reset-stage').click()
+  await page.getByTestId('studio-file-menu-button').click()
+  await page.getByTestId('studio-file-reset').click()
+  await expect(slot).toHaveAttribute('data-step', 'scene-error')
+  await expect(stage).toHaveAttribute('data-scene', 'forest')
+  await page.getByTestId('story-step-scene-practice').click()
+  await expect(slot).toHaveAttribute('data-step', 'scene-practice')
   await expect(stage).toHaveAttribute('data-scene', 'snow_mountain')
   await expect.poll(() => page.evaluate(key => {
     const raw = localStorage.getItem(key)
