@@ -23,6 +23,11 @@
  * 8. 用户隔离与读取区分（#629 HOLD 两项，L03 同款）：身份未确
  *    认时不读任何存档；读存档异常进 fail-closed，不载入初始
  *    作品、不放行保存；账号锁住/中途切换不重读新账号存档。
+ * 9. 历史作品安全恢复（#637 HOLD）：只列清单不自动认领，认领
+ *    要点两次确认，目标已有作品时拒绝，认领当前关载入编辑器
+ *    并校验；增量复审定向整改：写库成功后载入/校验抛错进
+ *    fail-closed 锁（不覆盖已恢复作品），登录账号看不到旧作
+ *    品入口（legacy-draft-claim.ts 共享原则）。
  *
  * 真实 VM 运行本身由 studio-core.test.ts 在真实 scratch-vm 上
  * 验证（五案），这里替身 runProjectTrace 只为驱动页面状态机，
@@ -30,6 +35,8 @@
  */
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { LESSON_DRAFT_OWNER_STORAGE_KEY } from '@/features/lessons/scoped-draft-key'
 
 const mockWaitUntilNonEmpty = vi.fn()
 const mockWaitUntilValid = vi.fn()
@@ -776,6 +783,12 @@ describe('G2U3L02StudioPage (OPS-042)', () => {
 })
 
 describe('G2U3L02StudioPage 旧单键存档安全恢复（#637 HOLD）', () => {
+  beforeEach(() => {
+    // 归属戳只活在 localStorage 里：上一个用例盖的戳不能挡住下一个
+    // 用例的另一个访客（jsdom 下 window/localStorage 真实存在）。
+    window.localStorage.removeItem(LESSON_DRAFT_OWNER_STORAGE_KEY)
+  })
+
   async function openPanelReady() {
     render(<G2U3L02StudioPage />)
     await waitFor(() =>
@@ -826,7 +839,10 @@ describe('G2U3L02StudioPage 旧单键存档安全恢复（#637 HOLD）', () => {
     await waitFor(() =>
       expect(screen.getByTestId('l02-notice')).toHaveTextContent('已下载'),
     )
-    expect(mockLoadLegacyLevelProject).toHaveBeenCalledWith('solve')
+    expect(mockLoadLegacyLevelProject).toHaveBeenCalledWith(
+      'guest:test-a',
+      'solve',
+    )
     // 只导出：没有认领、不写库。
     expect(mockClaimLegacyLevelProject).not.toHaveBeenCalled()
     expect(mockSaveLevelProject).not.toHaveBeenCalled()
@@ -931,6 +947,88 @@ describe('G2U3L02StudioPage 旧单键存档安全恢复（#637 HOLD）', () => {
     expect(screen.getByTestId('studio-save-chip')).toHaveTextContent(
       '已保存到本机',
     )
+  })
+
+  it('认领当前关：写库成功后载入编辑器抛错，进 fail-closed 锁、不覆盖已恢复作品', async () => {
+    const legacyBytes = new ArrayBuffer(32)
+    mockListLegacyLevelArchives.mockResolvedValue([
+      { levelId: 'explore', savedAt: new Date('2026-11-10T09:00:00').getTime() },
+    ])
+    mockClaimLegacyLevelProject.mockResolvedValue({
+      bytes: legacyBytes,
+      savedAt: new Date('2026-11-10T09:00:00').getTime(),
+    })
+    // 初始作品载入成功，认领的旧作品载入抛错（第一次是初始作品）。
+    let loads = 0
+    mockLoadProject.mockImplementation(async () => {
+      loads += 1
+      if (loads > 1) throw new Error('桥接超时')
+      return []
+    })
+    await openPanelReady()
+    fireEvent.click(screen.getByTestId('l02-legacy-recover'))
+    await waitFor(() =>
+      expect(screen.getByTestId('l02-legacy-list')).toBeInTheDocument(),
+    )
+    fireEvent.click(screen.getByTestId('l02-legacy-claim-explore'))
+    fireEvent.click(screen.getByTestId('l02-legacy-claim-explore'))
+    await waitFor(() =>
+      expect(screen.getByTestId('l02-notice')).toHaveTextContent('恢复失败'),
+    )
+    expect(screen.getByTestId('l02-notice')).toHaveTextContent(
+      '请刷新页面重试',
+    )
+    // 写库已成功、锁已进：检查禁用，页头不再显示已保存。
+    expect(screen.getByTestId('l02-check-button')).toBeDisabled()
+    expect(screen.getByTestId('studio-save-message')).toHaveTextContent(
+      '恢复失败，请刷新页面重试',
+    )
+    // 锁住之后检查/切关都被拦住，不会再写库覆盖刚恢复的作品。
+    expect(mockSaveLevelProject).not.toHaveBeenCalled()
+  })
+
+  it('认领当前关：写库成功后校验抛错，进 fail-closed 锁、不置已保存', async () => {
+    const legacyBytes = new ArrayBuffer(32)
+    mockListLegacyLevelArchives.mockResolvedValue([
+      { levelId: 'explore', savedAt: new Date('2026-11-10T09:00:00').getTime() },
+    ])
+    mockClaimLegacyLevelProject.mockResolvedValue({
+      bytes: legacyBytes,
+      savedAt: new Date('2026-11-10T09:00:00').getTime(),
+    })
+    await openPanelReady()
+    // 初始恢复不调 waitUntilValid（无存档只载初始作品）；从现在起校验抛错。
+    mockWaitUntilValid.mockRejectedValue(new Error('工程迟迟没有变有效'))
+    fireEvent.click(screen.getByTestId('l02-legacy-recover'))
+    await waitFor(() =>
+      expect(screen.getByTestId('l02-legacy-list')).toBeInTheDocument(),
+    )
+    fireEvent.click(screen.getByTestId('l02-legacy-claim-explore'))
+    fireEvent.click(screen.getByTestId('l02-legacy-claim-explore'))
+    // 第二次载入是认领的旧作品（第一次是初始作品），但校验抛错。
+    await waitFor(() => expect(mockLoadProject).toHaveBeenCalledTimes(2))
+    expect(mockLoadProject.mock.calls[1][0].data).toBe(legacyBytes)
+    await waitFor(() =>
+      expect(screen.getByTestId('l02-notice')).toHaveTextContent('恢复失败'),
+    )
+    expect(screen.getByTestId('l02-notice')).toHaveTextContent(
+      '工程迟迟没有变有效',
+    )
+    expect(screen.getByTestId('l02-check-button')).toBeDisabled()
+    expect(screen.getByTestId('studio-save-message')).toHaveTextContent(
+      '恢复失败，请刷新页面重试',
+    )
+    expect(mockSaveLevelProject).not.toHaveBeenCalled()
+  })
+
+  it('登录账号看不到旧作品入口：找回按钮禁用，不查旧存档', async () => {
+    mockOwner.mockReturnValue('user:alice')
+    // openPanelReady 已打开关卡面板（再点一次反而会收起）。
+    await openPanelReady()
+    const button = screen.getByTestId('l02-legacy-recover')
+    expect(button).toBeDisabled()
+    fireEvent.click(button)
+    expect(mockListLegacyLevelArchives).not.toHaveBeenCalled()
   })
 
   it('身份未确认时找回按钮禁用，不查旧存档', async () => {

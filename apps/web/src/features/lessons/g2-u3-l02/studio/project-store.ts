@@ -32,21 +32,32 @@
  * 键类型不同永不冲突），新读路径读不到它们。本文件只补三件事，
  * 不做破坏性迁移：
  * - `listLegacyLevelArchives`：只列出旧单键存档（关卡 id + 保存
- *   时间），只读不写；须确认身份才能查（未确认抛错），损坏的
- *   旧记录不列入（认领/导出时读到它会抛错，不冒充可用）；
- * - `loadLegacyLevelProject`：按裸键读一份旧存档；不存在返回
- *   null，记录损坏抛错。读本身不认领、不写新键；
+ *   时间），只读不写；须确认身份且可认领旧访客存档才能查（登录
+ *   账号、已被另一访客认领时拒绝，见 legacy-draft-claim.ts 共享
+ *   原则），损坏的旧记录不列入（认领/导出时读到它会抛错，不冒充
+ *   可用）；列出 ≥1 份时盖认领戳（classroom-entry 同款
+ *   stamp-on-read），旧记录本身不动；
+ * - `loadLegacyLevelProject`：按裸键读一份旧存档；须传 owner，
+ *   归属门与 list 相同；不存在返回 null，记录损坏抛错。读本身
+ *   不认领、不写新键；
  * - `claimLegacyLevelProject`：把一份旧存档复制到当前账号的新
- *   键（经 saveLevelProject 的写后读回校验），旧记录原样保留、
- *   不删除；目标关已有保存作品时拒绝认领（不覆盖）；无旧存档
- *   时抛错。认领须由用户在页面上明确点两次确认，绝不自动划归。
+ *   键（一次 readwrite 事务里 store.add 原子写入，键已存在时
+ *   ConstraintError 原子拒绝、不覆盖；再读回校验字节数），旧记
+ *   录原样保留、不删除；目标关已有保存作品时拒绝认领（不覆
+ *   盖）；无旧存档时抛错。认领须由用户在页面上明确点两次确认，
+ *   绝不自动划归。
  * 旧 `meta:lastLevel` 裸键（上次关卡）不动：它只是一个指针，不
  * 影响旧作品本身的找回，认领后由页面正常流程重记新键。
  *
  * 注意：这里存的是孩子当前作品的 .sb3 字节，不做任何教学判定。
  */
 
-import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
+import {
+  claimLegacyDrafts,
+  isKnownOwner,
+  legacyDraftClaimable,
+  readLegacyDraftClaim,
+} from '@/features/lessons/legacy-draft-claim'
 
 import { L02_LEVEL_ORDER, type LevelId } from '../params'
 
@@ -69,6 +80,29 @@ function assertKnownOwner(owner: string): void {
   if (!isKnownOwner(owner)) {
     throw new Error('当前账号无法确认，无法读写本机作品。')
   }
+}
+
+/**
+ * 旧存档归属门（#637 增量复审 fix 3，继承 legacy-draft-claim.ts 的
+ * 共享原则）：旧单键存档无归属，不代表所有账号共有——只有未登录
+ * 访客（且未被另一访客认领）能读/认领；登录账号 user:<id> 绝不
+ * 能下载或认领旧访客作品；身份未确认读不到任何东西。
+ * node 环境没有 window 时 readLegacyDraftClaim() 返回 null，未盖
+ * 戳的访客仍可认领、登录账号仍被拒，不依赖 window 存在。
+ */
+function assertLegacyClaimable(owner: string): void {
+  if (!legacyDraftClaimable(owner, readLegacyDraftClaim())) {
+    throw new Error('当前账号不能读取旧版访客存档。')
+  }
+}
+
+/** IndexedDB add 键已存在时报的 ConstraintError（原子拒绝的信号）。 */
+function isConstraintError(error: unknown): boolean {
+  return (
+    !!error &&
+    typeof error === 'object' &&
+    (error as { name?: unknown }).name === 'ConstraintError'
+  )
 }
 
 function openDb(): Promise<IDBDatabase> {
@@ -96,6 +130,10 @@ function run<T>(
         request.onerror = () =>
           reject(request.error ?? new Error('本机作品库操作失败'))
         tx.oncomplete = () => db.close()
+        // 事务中止（例如 add 键已存在）时 oncomplete 不触发：连接也
+        // 要关掉，否则之后删库/开库会被挂起的连接一直拦住（fake-indexeddb
+        // 与真实浏览器同款语义）。close() 是幂等的。
+        tx.onabort = () => db.close()
         tx.onerror = () =>
           reject(tx.error ?? new Error('本机作品库操作失败'))
       }),
@@ -189,21 +227,25 @@ function isStoredProject(record: unknown): record is StoredProject {
 
 /**
  * 列出旧单键存档（改复合键之前写入的、键为裸关卡 id 的记录）。
- * 只读不写，不认领、不删除。须确认身份才能查（未确认抛错）。
- * 损坏的旧记录不列入清单（用户点认领/导出时读到它会抛错，
- * 不冒充可用）；旧 `meta:lastLevel` 裸键与新复合键记录也不列入。
- * 按关卡顺序返回。
+ * 只读不写，不认领、不删除。须确认身份且可认领旧访客存档才能
+ * 查（登录账号、已被另一访客认领时拒绝；未确认抛错）。损坏的
+ * 旧记录不列入清单（用户点认领/导出时读到它会抛错，不冒充可
+ * 用）；旧 `meta:lastLevel` 裸键与新复合键记录也不列入。按关卡
+ * 顺序返回。列出 ≥1 份时盖认领戳（classroom-entry 同款
+ * stamp-on-read）：这份旧作品从此只属于当前访客，同一浏览器的
+ * 另一访客不再能列出/认领它；只写认领戳，不删、不改旧记录。
  */
 export async function listLegacyLevelArchives(
   owner: string,
 ): Promise<LegacyLevelArchive[]> {
   assertKnownOwner(owner)
+  assertLegacyClaimable(owner)
   const keys = await run('readonly', (store) => store.getAllKeys())
   const found: LegacyLevelArchive[] = []
   for (const key of keys) {
     if (!isLegacyLevelKey(key)) continue
     try {
-      const record = await loadLegacyLevelProject(key)
+      const record = await loadLegacyLevelProject(owner, key)
       if (record) found.push({ levelId: key, savedAt: record.savedAt })
     } catch {
       // 损坏的旧记录：清单里跳过，不因此拦住其他关的找回；
@@ -214,18 +256,23 @@ export async function listLegacyLevelArchives(
     (a, b) =>
       L02_LEVEL_ORDER.indexOf(a.levelId) - L02_LEVEL_ORDER.indexOf(b.levelId),
   )
+  if (found.length > 0) claimLegacyDrafts(owner)
   return found
 }
 
 /**
- * 按裸键读一份旧单键存档。确实不存在 → null；记录损坏 → 抛错
- * （调用方进 fail-closed，不冒充可用）。
- * 读本身不认领、不写新键；无归属旧存档归谁，只由调用方在用户
- * 明确确认后经 claimLegacyLevelProject 决定。
+ * 按裸键读一份旧单键存档。须传 owner：归属门与 list 相同，登录
+ * 账号、已被另一访客认领时拒绝。确实不存在 → null；记录损坏 →
+ * 抛错（调用方进 fail-closed，不冒充可用）。读本身不认领、不写
+ * 新键；无归属旧存档归谁，只由调用方在用户明确确认后经
+ * claimLegacyLevelProject 决定。
  */
 export async function loadLegacyLevelProject(
+  owner: string,
   levelId: LevelId,
 ): Promise<StoredProject | null> {
+  assertKnownOwner(owner)
+  assertLegacyClaimable(owner)
   const record = await run('readonly', (store) => store.get(levelId))
   if (record === undefined) return null
   if (!isStoredProject(record)) {
@@ -235,23 +282,39 @@ export async function loadLegacyLevelProject(
 }
 
 /**
- * 把一份旧单键存档认领到当前账号：复制到新键 [owner, 关卡 id]
- *（经 saveLevelProject 的写后读回校验）。旧记录原样保留、不删除；
- * 目标关已有保存作品时拒绝认领（不覆盖）；无旧存档时抛错。
- * 只能由用户明确确认后调用，绝不自动划归。
+ * 把一份旧单键存档认领到当前账号：复制到新键 [owner, 关卡 id]。
+ * 原子写入（#637 增量复审 fix 1）：不再“先查目标是否存在、再
+ * put”，查与写之间另一标签页写入目标键会被 put 覆盖；一次
+ * readwrite 事务里 store.add 在键已存在时以 ConstraintError 原
+ * 子失败，任何交错下都不会覆盖已有作品。成功后读回校验字节数
+ * （与 saveLevelProject 同款），旧记录原样保留、不删除；目标关
+ * 已有保存作品时拒绝认领（不覆盖）；无旧存档时抛错。只能由用
+ * 户明确确认后调用，绝不自动划归。
  */
 export async function claimLegacyLevelProject(
   owner: string,
   levelId: LevelId,
 ): Promise<StoredProject> {
   assertKnownOwner(owner)
-  const legacy = await loadLegacyLevelProject(levelId)
+  assertLegacyClaimable(owner)
+  const legacy = await loadLegacyLevelProject(owner, levelId)
   if (!legacy) {
     throw new Error('这一关没有旧存档，无法恢复')
   }
-  const existing = await loadLevelProject(owner, levelId)
-  if (existing) {
-    throw new Error('这一关已有保存的作品，旧存档没有覆盖它')
+  const savedAt = Date.now()
+  try {
+    await run('readwrite', (store) =>
+      store.add({ bytes: legacy.bytes, savedAt }, [owner, levelId]),
+    )
+  } catch (error) {
+    if (isConstraintError(error)) {
+      throw new Error('这一关已有保存的作品，旧存档没有覆盖它')
+    }
+    throw error
   }
-  return saveLevelProject(owner, levelId, legacy.bytes)
+  const readBack = await loadLevelProject(owner, levelId)
+  if (!readBack || readBack.bytes.byteLength !== legacy.bytes.byteLength) {
+    throw new Error('保存后读回校验失败，作品可能没有存好')
+  }
+  return readBack
 }

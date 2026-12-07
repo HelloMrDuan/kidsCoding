@@ -28,7 +28,11 @@
  *   的旧单键存档可被用户在关卡面板里主动找回——“找回旧作品”
  *   只列清单（不自动认领）；“恢复到我的账号”要点两次确认，
  *   认领是复制（旧记录保留）、目标关已有保存作品时拒绝覆盖；
- *   “下载 .sb3”只导出文件，不写库、不认领。
+ *   “下载 .sb3”只导出文件，不写库、不认领。旧存档无归属不代表
+ *   所有账号共有：只有可认领旧访客存档的访客能找回/认领/下载
+ *   （legacy-draft-claim.ts 共享原则），登录账号看不到入口；
+ *   认领原子写入（store.add，键已存在时拒绝、不覆盖）；写库成
+ *   功后载入/校验抛错进 restoreFailed 锁。
  *
  * 保存状态的诚实边界与舞蹈秀相同：页面感知不到 GUI 内部的每次
  * 编辑，顶栏只报告“最后保存 HH:MM”（绑定实际保存的作品哈希）；
@@ -50,6 +54,7 @@ import {
   ScratchBridgeClient,
 } from '@/features/lessons/dance-show/gui-bridge'
 import { validateRestoredProject } from '@/features/lessons/dance-show/restore-guard'
+import { canReadLegacyDrafts } from '@/features/lessons/legacy-draft-claim'
 import { useDraftOwnerLock } from '@/features/lessons/use-draft-owner-lock'
 import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
 import { StudioShell } from '@/features/lessons/studio/studio-shell'
@@ -171,6 +176,11 @@ export default function G2U3L02StudioPage() {
   const owner = useResolvedDraftOwner()
   const ownerLocked = useDraftOwnerLock(owner)
   const identityPending = owner === null
+
+  // #637 增量复审 fix 3：旧存档无归属不代表所有账号共有——只有可认领
+  // 旧访客存档的访客能找回/认领/下载（legacy-draft-claim.ts 共享原则）；
+  // 登录账号 user:<id>、已被另一访客认领时按钮禁用、入口不查。
+  const canReadLegacy = canReadLegacyDrafts(owner)
 
   const content = L02_CONTENT[levelId]
   const result = results[levelId]
@@ -660,6 +670,7 @@ export default function G2U3L02StudioPage() {
       restoreFailed ||
       ownerLocked ||
       owner === null ||
+      !canReadLegacy ||
       !tryStartOperation('legacy')
     )
       return
@@ -682,7 +693,7 @@ export default function G2U3L02StudioPage() {
       setLegacyLoading(false)
       endOperation('legacy')
     }
-  }, [endOperation, owner, ownerLocked, projectReady, restoreFailed, tryStartOperation])
+  }, [canReadLegacy, endOperation, owner, ownerLocked, projectReady, restoreFailed, tryStartOperation])
 
   /**
    * 认领一份旧存档到当前账号：两步确认——第一次点只“预备”，
@@ -690,6 +701,11 @@ export default function G2U3L02StudioPage() {
    * 当前账号。认领是复制（旧记录保留）；目标关已有保存作品时
    * store 层拒绝覆盖。认领当前关时把旧作品载入编辑器并校验，
    * 通过了才算恢复完成；认领其他关只写库，切过去就能看到。
+   * 写库与恢复分两个阶段（#637 增量复审 fix 2）：写库失败（认领
+   * 被拒、无旧存档）只提示，库里什么都没变；写库成功后载入编辑
+   * 器或校验抛错时，已恢复的作品已经在库里，必须进 restoreFailed
+   * 锁，否则用户还能继续检查/保存，把未知内容写回覆盖刚恢复的
+   * 作品。
    */
   const handleClaimLegacy = useCallback(
     async (level: LevelId) => {
@@ -699,7 +715,8 @@ export default function G2U3L02StudioPage() {
         !projectReady ||
         restoreFailed ||
         ownerLocked ||
-        owner === null
+        owner === null ||
+        !canReadLegacy
       )
         return
       if (legacyConfirmLevel !== level) {
@@ -714,11 +731,19 @@ export default function G2U3L02StudioPage() {
       setLegacyBusy(true)
       setNotice('')
       try {
+        // 写库阶段：认领失败只提示，库里什么都没变，不进锁。
         const claimed = await claimLegacyLevelProject(owner, level)
         setLegacyArchives((prev) =>
           (prev ?? []).filter((a) => a.levelId !== level),
         )
-        if (level === levelIdRef.current) {
+        if (level !== levelIdRef.current) {
+          setNotice(
+            `已把「${L02_LEVEL_TITLES[level]}」的旧作品恢复到你的账号。切到那一关就能看到它；旧存档还留在库里，没有被删掉。`,
+          )
+          return
+        }
+        // 写库已成功：之后载入/校验抛错也进 fail-closed 锁。
+        try {
           await client.loadProject({ format: 'sb3', data: claimed.bytes })
           const checked = await verifyRestoredProject(client, claimed.bytes)
           if (!checked.project) {
@@ -737,9 +762,14 @@ export default function G2U3L02StudioPage() {
           setNotice(
             `已把「${L02_LEVEL_TITLES[level]}」的旧作品恢复到你的账号，编辑器里现在就是它。旧存档还留在库里，没有被删掉。`,
           )
-        } else {
+        } catch (error) {
+          setRestoreFailed(true)
+          setSavePhase('failed')
+          setSavedInfo(null)
           setNotice(
-            `已把「${L02_LEVEL_TITLES[level]}」的旧作品恢复到你的账号。切到那一关就能看到它；旧存档还留在库里，没有被删掉。`,
+            restoreFailedNotice(
+              error instanceof Error ? error.message : null,
+            ),
           )
         }
       } catch (error) {
@@ -752,6 +782,7 @@ export default function G2U3L02StudioPage() {
       }
     },
     [
+      canReadLegacy,
       endOperation,
       legacyConfirmLevel,
       owner,
@@ -774,12 +805,13 @@ export default function G2U3L02StudioPage() {
         restoreFailed ||
         ownerLocked ||
         owner === null ||
+        !canReadLegacy ||
         !tryStartOperation('legacy')
       )
         return
       setNotice('')
       try {
-        const legacy = await loadLegacyLevelProject(level)
+        const legacy = await loadLegacyLevelProject(owner, level)
         if (!legacy) {
           setNotice(`「${L02_LEVEL_TITLES[level]}」没有旧存档，无法导出。`)
           return
@@ -806,7 +838,7 @@ export default function G2U3L02StudioPage() {
         endOperation('legacy')
       }
     },
-    [endOperation, owner, ownerLocked, projectReady, restoreFailed, tryStartOperation],
+    [canReadLegacy, endOperation, owner, ownerLocked, projectReady, restoreFailed, tryStartOperation],
   )
 
   /* ---------- 外壳接线 ---------- */
@@ -1190,6 +1222,7 @@ export default function G2U3L02StudioPage() {
                   !projectReady ||
                   restoreFailed ||
                   ownerLocked ||
+                  !canReadLegacy ||
                   checking ||
                   switching ||
                   legacyLoading ||
@@ -1218,6 +1251,7 @@ export default function G2U3L02StudioPage() {
                           !projectReady ||
                           restoreFailed ||
                           ownerLocked ||
+                          !canReadLegacy ||
                           checking ||
                           switching ||
                           legacyLoading ||
@@ -1236,6 +1270,7 @@ export default function G2U3L02StudioPage() {
                           !projectReady ||
                           restoreFailed ||
                           ownerLocked ||
+                          !canReadLegacy ||
                           checking ||
                           switching ||
                           legacyLoading ||

@@ -8,10 +8,15 @@
  * - 未确认身份时读写都抛错，不读默认存档、不回退到别人名下；
  * - 确实不存在返回 null；记录损坏 / 库报错抛错（不是当成不存在）；
  * - 读取异常后原存档字节不变（失败的读不改库）。
+ * #637 增量复审定向整改（2026-12-07）：认领改原子 add（查与写之间
+ * 另一标签页写入也不覆盖）；旧存档归属继承 legacy-draft-claim.ts
+ * 共享原则（登录账号不能读旧访客存档，访客列出即盖戳）。
  */
 import 'fake-indexeddb/auto'
 
 import { beforeEach, describe, expect, it } from 'vitest'
+
+import { LESSON_DRAFT_OWNER_STORAGE_KEY } from '@/features/lessons/scoped-draft-key'
 
 import {
   claimLegacyLevelProject,
@@ -78,6 +83,40 @@ async function rawPut(key: IDBValidKey, value: unknown): Promise<void> {
   } finally {
     db.close()
   }
+}
+
+/**
+ * 在 node 环境里模拟浏览器的 window.localStorage，供归属戳测试用。
+ * 本文件是 node 环境（无 window），store 本身不依赖 window 存在；
+ * 只有盖戳测试需要一个可写的 localStorage 来验证 stamp-on-read。
+ * 每个用例在 finally 里拆掉，不污染其他用例。
+ */
+function installWindowLocalStorage(): Map<string, string> {
+  const backing = new Map<string, string>()
+  const localStorage = {
+    getItem: (key: string): string | null => backing.get(key) ?? null,
+    setItem: (key: string, value: string): void => {
+      backing.set(key, value)
+    },
+    removeItem: (key: string): void => {
+      backing.delete(key)
+    },
+    clear: (): void => {
+      backing.clear()
+    },
+    get length(): number {
+      return backing.size
+    },
+    key: (index: number): string | null => [...backing.keys()][index] ?? null,
+  }
+  ;(
+    globalThis as unknown as { window: { localStorage: unknown } }
+  ).window = { localStorage }
+  return backing
+}
+
+function uninstallWindow(): void {
+  delete (globalThis as unknown as { window?: unknown }).window
 }
 
 beforeEach(async () => {
@@ -225,12 +264,12 @@ describe('project-store 旧单键存档安全恢复（#637 HOLD）', () => {
     await rawPut('solve', legacy)
     await rawPut('transferFast', { bytes: 'broken', savedAt: 1 })
 
-    const back = await loadLegacyLevelProject('solve')
+    const back = await loadLegacyLevelProject(OWNER_A, 'solve')
     expect(back).not.toBeNull()
     expect(bytesEqual(back!.bytes, bytesOf(7, 8, 9))).toBe(true)
     expect(back!.savedAt).toBe(5000)
-    expect(await loadLegacyLevelProject('explore')).toBeNull()
-    await expect(loadLegacyLevelProject('transferFast')).rejects.toThrow(
+    expect(await loadLegacyLevelProject(OWNER_A, 'explore')).toBeNull()
+    await expect(loadLegacyLevelProject(OWNER_A, 'transferFast')).rejects.toThrow(
       '本机旧存档损坏，无法读取',
     )
     // 读没有改库：旧记录一字不差。
@@ -270,6 +309,49 @@ describe('project-store 旧单键存档安全恢复（#637 HOLD）', () => {
     expect(raw.savedAt).toBe(100)
   })
 
+  it('认领原子写入：目标关已从底层被占时拒绝，目标字节一字不差', async () => {
+    await saveLevelProject(OWNER_A, 'explore', bytesOf(1))
+    await rawPut('solve', { bytes: bytesOf(7, 8, 9), savedAt: 5000 })
+    // 目标关已有作品（底层直接放，绕开 saveLevelProject 的写后校验）。
+    await rawPut([OWNER_A, 'solve'], { bytes: bytesOf(1, 1, 1, 1), savedAt: 6000 })
+
+    await expect(
+      claimLegacyLevelProject(OWNER_A, 'solve'),
+    ).rejects.toThrow('这一关已有保存的作品，旧存档没有覆盖它')
+    // 目标作品字节一字不差，旧记录也原样。
+    const back = await loadLevelProject(OWNER_A, 'solve')
+    expect(bytesEqual(back!.bytes, bytesOf(1, 1, 1, 1))).toBe(true)
+    const raw = (await rawGet('solve')) as { bytes: ArrayBuffer; savedAt: number }
+    expect(bytesEqual(raw.bytes, bytesOf(7, 8, 9))).toBe(true)
+    expect(raw.savedAt).toBe(5000)
+  })
+
+  it('并发认领：两个同时认领同一空目标，只有一个成功、另一个被拒，存入的字节就是旧存档', async () => {
+    await saveLevelProject(OWNER_A, 'explore', bytesOf(1))
+    await rawPut('solve', { bytes: bytesOf(7, 8, 9), savedAt: 5000 })
+
+    const results = await Promise.allSettled([
+      claimLegacyLevelProject(OWNER_A, 'solve'),
+      claimLegacyLevelProject(OWNER_A, 'solve'),
+    ])
+    const succeeded = results.filter((r) => r.status === 'fulfilled')
+    const rejected = results.filter(
+      (r): r is PromiseRejectedResult => r.status === 'rejected',
+    )
+    expect(succeeded).toHaveLength(1)
+    expect(rejected).toHaveLength(1)
+    expect((rejected[0].reason as Error).message).toBe(
+      '这一关已有保存的作品，旧存档没有覆盖它',
+    )
+    // 赢的那一方写入的正是旧存档字节；旧记录原样保留。
+    const back = await loadLevelProject(OWNER_A, 'solve')
+    expect(back).not.toBeNull()
+    expect(bytesEqual(back!.bytes, bytesOf(7, 8, 9))).toBe(true)
+    const raw = (await rawGet('solve')) as { bytes: ArrayBuffer; savedAt: number }
+    expect(bytesEqual(raw.bytes, bytesOf(7, 8, 9))).toBe(true)
+    expect(raw.savedAt).toBe(5000)
+  })
+
   it('claim 无旧存档时抛错，未确认身份时抛错', async () => {
     await saveLevelProject(OWNER_A, 'explore', bytesOf(1))
     await expect(
@@ -303,5 +385,81 @@ describe('project-store 旧单键存档安全恢复（#637 HOLD）', () => {
     ])
     const raw = (await rawGet('solve')) as { bytes: ArrayBuffer; savedAt: number }
     expect(bytesEqual(raw.bytes, bytesOf(30))).toBe(true)
+  })
+
+  it('登录账号不能读旧访客存档：列/读/认领一律拒绝，旧记录原样', async () => {
+    await saveLevelProject(OWNER_A, 'explore', bytesOf(1))
+    await rawPut('explore', { bytes: bytesOf(10, 20), savedAt: 1000 })
+
+    await expect(listLegacyLevelArchives(USER_A)).rejects.toThrow(
+      '当前账号不能读取旧版访客存档',
+    )
+    await expect(loadLegacyLevelProject(USER_A, 'explore')).rejects.toThrow(
+      '当前账号不能读取旧版访客存档',
+    )
+    await expect(claimLegacyLevelProject(USER_A, 'explore')).rejects.toThrow(
+      '当前账号不能读取旧版访客存档',
+    )
+    // 拒绝没有动库：旧记录还在。
+    const raw = (await rawGet('explore')) as { bytes: ArrayBuffer; savedAt: number }
+    expect(bytesEqual(raw.bytes, bytesOf(10, 20))).toBe(true)
+    expect(raw.savedAt).toBe(1000)
+  })
+
+  it('归属戳：访客 A 列出旧存档后，访客 B 不能再列/读/认领', async () => {
+    const backing = installWindowLocalStorage()
+    try {
+      await saveLevelProject(OWNER_A, 'explore', bytesOf(1))
+      await rawPut('explore', { bytes: bytesOf(10, 20), savedAt: 1000 })
+      await rawPut('solve', { bytes: bytesOf(30), savedAt: 2000 })
+
+      const foundA = await listLegacyLevelArchives(OWNER_A)
+      expect(foundA).toEqual([
+        { levelId: 'explore', savedAt: 1000 },
+        { levelId: 'solve', savedAt: 2000 },
+      ])
+      // 列出即盖戳：这份旧作品从此只属于 A。
+      expect(backing.get(LESSON_DRAFT_OWNER_STORAGE_KEY)).toBe(OWNER_A)
+
+      await expect(listLegacyLevelArchives(OWNER_B)).rejects.toThrow(
+        '当前账号不能读取旧版访客存档',
+      )
+      await expect(loadLegacyLevelProject(OWNER_B, 'explore')).rejects.toThrow(
+        '当前账号不能读取旧版访客存档',
+      )
+      await expect(claimLegacyLevelProject(OWNER_B, 'explore')).rejects.toThrow(
+        '当前账号不能读取旧版访客存档',
+      )
+      // B 的拒绝没有动库：旧记录与 A 的戳都在。
+      const raw = (await rawGet('explore')) as { bytes: ArrayBuffer; savedAt: number }
+      expect(bytesEqual(raw.bytes, bytesOf(10, 20))).toBe(true)
+      expect(backing.get(LESSON_DRAFT_OWNER_STORAGE_KEY)).toBe(OWNER_A)
+    } finally {
+      uninstallWindow()
+    }
+  })
+
+  it('认领人全流程：盖戳的访客列出、认领、读回都正常，旧记录保留', async () => {
+    const backing = installWindowLocalStorage()
+    try {
+      await saveLevelProject(OWNER_A, 'explore', bytesOf(1))
+      await rawPut('solve', { bytes: bytesOf(7, 8, 9), savedAt: 5000 })
+
+      const found = await listLegacyLevelArchives(OWNER_A)
+      expect(found).toEqual([{ levelId: 'solve', savedAt: 5000 }])
+      expect(backing.get(LESSON_DRAFT_OWNER_STORAGE_KEY)).toBe(OWNER_A)
+
+      // 盖戳后同一访客仍可认领、读回。
+      const claimed = await claimLegacyLevelProject(OWNER_A, 'solve')
+      expect(bytesEqual(claimed.bytes, bytesOf(7, 8, 9))).toBe(true)
+      const back = await loadLevelProject(OWNER_A, 'solve')
+      expect(bytesEqual(back!.bytes, bytesOf(7, 8, 9))).toBe(true)
+      // 旧记录原样保留、没有被删。
+      const raw = (await rawGet('solve')) as { bytes: ArrayBuffer; savedAt: number }
+      expect(bytesEqual(raw.bytes, bytesOf(7, 8, 9))).toBe(true)
+      expect(raw.savedAt).toBe(5000)
+    } finally {
+      uninstallWindow()
+    }
   })
 })
