@@ -1,0 +1,270 @@
+import { mkdir } from 'node:fs/promises'
+import { expect, test, type FrameLocator, type Locator, type Page } from '@playwright/test'
+
+/**
+ * OPS-088：G2-U1-L03 课后练习迁移到已认可的 golden 工作台。
+ *
+ * 与正式课堂同一个 ScratchCourseEditor / 真实 Scratch GUI / 真实 VM 判定，
+ * 只换成一节练习目标并使用独立作品键。这里用真实 Chrome 验证：
+ * 真实运行的正反例与恢复、两阶段进阶判定、创作台词、旧实验台草稿迁移、
+ * 刷新恢复以及四个断点无横向溢出。
+ */
+const LESSON = 'G2-U1-L03'
+const GOLDEN = `/learn/scratch-lab/${LESSON}/golden`
+const OLD_DB = 'kidscoding-scratch-g2-v1'
+const NEW_DB = 'kidscoding-scratch-course-projects'
+
+const url = (kind: string) => `/learn/practice/${LESSON}?exercise=${encodeURIComponent(`${LESSON}/${kind}`)}`
+const gui = (page: Page) => page.frameLocator('iframe[title="Scratch 完整课程编辑器"]')
+const script = (frame: FrameLocator) => frame.locator('svg.blocklySvg .blocklyBlockCanvas').first()
+const check = (page: Page) => page.getByRole('button', { name: '检查任务' })
+const status = (page: Page) => page.getByRole('status')
+
+async function openPractice(page: Page, kind: string) {
+  await page.goto(url(kind))
+  await expect(page.locator(`[data-testid="practice-runner-${kind}"][data-practice="true"]`)).toBeVisible({ timeout: 45_000 })
+  await expect(check(page)).toBeEnabled({ timeout: 60_000 })
+  await expect(gui(page).getByRole('button', { name: 'Start project' })).toBeVisible()
+}
+
+async function revealWorkspace(page: Page) {
+  const collapse = page.getByRole('button', { name: '收起指引' })
+  if (await collapse.isVisible().catch(() => false)) await collapse.click()
+}
+
+async function editText(page: Page, workspace: Locator, original: string, updated: string) {
+  await workspace.getByText(original, { exact: true }).click()
+  const input = gui(page).locator('input.blocklyHtmlInput')
+  await input.fill(updated)
+  await input.press('Enter')
+  await expect(workspace.getByText(updated, { exact: true })).toBeVisible()
+}
+
+async function selectMenu(page: Page, workspace: Locator, original: string, updated: string) {
+  await workspace.getByText(original, { exact: true }).click()
+  await gui(page).getByRole('option', { name: updated, exact: true }).click()
+  await expect(workspace.getByText(updated, { exact: true })).toBeVisible()
+}
+
+async function selectStage(page: Page) {
+  await gui(page).getByLabel('Target pane').getByText('舞台', { exact: true }).click()
+}
+
+async function addChirp(page: Page) {
+  await gui(page).getByRole('button', { name: '小鸟', exact: true }).click()
+  await selectMenu(page, script(gui(page)), '叽叽', '啾啾')
+}
+
+async function ringOnce(page: Page) {
+  await selectStage(page)
+  await selectMenu(page, script(gui(page)), '夜晚森林', '绿色草地')
+  await editText(page, script(gui(page)), '3', '1')
+}
+
+async function expectBackToGolden(page: Page) {
+  const links = page.getByRole('link', { name: '回课堂' })
+  await expect(links.first()).toBeVisible()
+  const hrefs = await links.evaluateAll(nodes => nodes.map(node => node.getAttribute('href')))
+  expect(hrefs.length).toBeGreaterThan(0)
+  for (const href of hrefs) expect(href).toBe(GOLDEN)
+}
+
+type StoredProject = { archiveByteLength: number | null; revision: number; stepIndex: number }
+
+/** Read one archive store as plain JSON so no ArrayBuffer crosses the CDP boundary. */
+async function dumpStore(page: Page, database: string) {
+  return page.evaluate(async (dbName) => {
+    return new Promise<{ keys: string[]; values: StoredProject[] }>((resolve, reject) => {
+      const open = indexedDB.open(dbName, 1)
+      open.onupgradeneeded = () => { if (!open.result.objectStoreNames.contains('projects')) open.result.createObjectStore('projects') }
+      open.onsuccess = () => {
+        const db = open.result
+        const tx = db.transaction('projects', 'readonly')
+        const store = tx.objectStore('projects')
+        const keys = store.getAllKeys()
+        const values = store.getAll()
+        tx.oncomplete = () => {
+          db.close()
+          resolve({
+            keys: keys.result.map(key => JSON.stringify(key)),
+            values: values.result.map(value => ({
+              archiveByteLength: value.archive instanceof ArrayBuffer ? value.archive.byteLength : null,
+              revision: typeof value.revision === 'number' ? value.revision : -1,
+              stepIndex: typeof value.stepIndex === 'number' ? value.stepIndex : -1,
+            })),
+          })
+        }
+        tx.onerror = () => { db.close(); reject(tx.error) }
+      }
+      open.onerror = () => reject(open.error)
+    })
+  }, database)
+}
+
+for (const [width, height] of [[1440, 900], [1366, 768], [768, 1024], [375, 812]]) {
+  test(`OPS-088 G2 golden practice keeps the accepted workbench at ${width}×${height}`, async ({ browser }, testInfo) => {
+    const context = await browser.newContext({
+      viewport: { width, height }, hasTouch: width <= 768, deviceScaleFactor: 1,
+      ...(width === 375 ? { isMobile: true } : {}),
+    })
+    try {
+      const page = await context.newPage()
+      await openPractice(page, 'basic')
+      await expect(page.getByTestId('practice-goal')).toContainText('绿色草地')
+      await expect(page.getByTestId('practice-goal')).toContainText('啾啾')
+      await expect(page.locator('[data-testid="practice-runner-basic"][data-practice="true"]')).toBeVisible()
+      await expect(page.getByText('AFTER CLASS · 基础练习').first()).toBeVisible()
+      await expectBackToGolden(page)
+      const host = await gui(page).locator('html').evaluate(node => node.scrollWidth - node.clientWidth)
+      expect(host).toBeLessThanOrEqual(1)
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+      expect(overflow).toBeLessThanOrEqual(1)
+      if (process.env.PRACTICE_EVIDENCE_DIR) {
+        await mkdir(process.env.PRACTICE_EVIDENCE_DIR, { recursive: true })
+        await page.screenshot({ path: `${process.env.PRACTICE_EVIDENCE_DIR}/ops-088-g2-practice-${width}x${height}.png`, fullPage: true })
+      }
+      await testInfo.attach(`G2-U1-L03-practice-${width}x${height}`, {
+        body: await page.screenshot({ fullPage: true }),
+        contentType: 'image/png',
+      })
+    } finally {
+      await context.close()
+    }
+  })
+}
+
+test('OPS-088 G2 basic practice fails without grass, recovers with the real chirp, and returns to the golden classroom', async ({ page }) => {
+  test.setTimeout(240_000)
+  await openPractice(page, 'basic')
+  await expect(page.getByTestId('practice-tab-basic')).toContainText('未完成')
+
+  // Negative: the starter still uses the night backdrop.
+  await check(page).click()
+  await expect(status(page)).toContainText('夜晚森林', { timeout: 30_000 })
+
+  // Recovery: switch the real backdrop in the Scratch VM, still without the chirp.
+  await revealWorkspace(page)
+  await selectStage(page)
+  await selectMenu(page, script(gui(page)), '夜晚森林', '绿色草地')
+  await check(page).click()
+  await expect(status(page)).toContainText('还没有听到小鸟的啾啾', { timeout: 30_000 })
+
+  // Positive: the bird now really chirps; both practice goals are met.
+  await revealWorkspace(page)
+  await addChirp(page)
+  await check(page).click()
+  await expect(status(page)).toContainText('绿色草地出现，小鸟也唱出了啾啾。', { timeout: 30_000 })
+  await expect(page.getByText(/当前作品已通过检查/)).toBeVisible()
+  await expect(page.getByTestId('practice-tab-basic')).toContainText('已完成')
+
+  // Reload keeps the verified work and the separate practice envelope.
+  await page.reload()
+  await expect(check(page)).toBeEnabled({ timeout: 60_000 })
+  await expect(page.getByText(/当前作品已通过检查/)).toBeVisible()
+  await expect(page.getByTestId('practice-tab-basic')).toContainText('已完成')
+  await expect(page.getByTestId('practice-goal')).toContainText('绿色草地')
+
+  // The practice chrome routes back to the migrated golden classroom, not the old lab.
+  await page.getByRole('link', { name: '回课堂' }).first().click()
+  await expect(page).toHaveURL(new RegExp(`${GOLDEN}$`))
+  await expect(check(page)).toBeEnabled({ timeout: 60_000 })
+  await expect(page.getByText(/第 1 \/ 5 关/)).toBeVisible()
+})
+
+test('OPS-088 G2 advanced practice records the repeated bell first and passes after the real fix', async ({ page }) => {
+  test.setTimeout(240_000)
+  await openPractice(page, 'advanced')
+
+  // Phase one: observe the real starter, no editing yet.
+  await check(page).click()
+  await expect(status(page)).toContainText('记录到开幕铃响了 3 次', { timeout: 30_000 })
+
+  // The observation is persisted: after reload the same starter is judged as phase two.
+  await page.reload()
+  await expect(check(page)).toBeEnabled({ timeout: 60_000 })
+  await check(page).click()
+  await expect(status(page)).toContainText('让绿旗换上绿色草地，并只响一声开幕铃', { timeout: 30_000 })
+
+  // Positive: real backdrop switch plus repeat 3 -> 1.
+  await revealWorkspace(page)
+  await ringOnce(page)
+  await check(page).click()
+  await expect(status(page)).toContainText('绿色草地出现，开幕铃只响了一声。', { timeout: 30_000 })
+  await expect(page.getByTestId('practice-tab-advanced')).toContainText('已完成')
+
+  await page.reload()
+  await expect(check(page)).toBeEnabled({ timeout: 60_000 })
+  await expect(page.getByText(/当前作品已通过检查/)).toBeVisible()
+})
+
+test('OPS-088 G2 creative practice really runs a self-written host line with the other goals', async ({ page }) => {
+  test.setTimeout(240_000)
+  await openPractice(page, 'creative')
+  await expect(page.getByTestId('practice-goal')).toContainText('主持词')
+
+  // Negative: the starter line is still the lesson's line.
+  await check(page).click()
+  await expect(status(page)).toContainText('你自己写的主持词', { timeout: 30_000 })
+
+  await revealWorkspace(page)
+  await ringOnce(page)
+  await gui(page).getByRole('button', { name: '小鸟', exact: true }).click()
+  await selectMenu(page, script(gui(page)), '叽叽', '啾啾')
+  await gui(page).getByRole('button', { name: '小橘猫', exact: true }).click()
+  await editText(page, script(gui(page)), '欢迎来到森林音乐会！', '森林里的朋友们，音乐会开始啦！')
+
+  await check(page).click()
+  await expect(status(page)).toContainText('绿色草地、只响一次的开幕铃、小鸟的啾啾和你写的开场词都出现了。', { timeout: 30_000 })
+  await expect(page.getByText(/当前作品已通过检查/)).toBeVisible()
+  await expect(page.getByTestId('practice-tab-creative')).toContainText('已完成')
+
+  await page.reload()
+  await expect(check(page)).toBeEnabled({ timeout: 60_000 })
+  await expect(page.getByText(/当前作品已通过检查/)).toBeVisible()
+  await expect(page.getByTestId('practice-tab-creative')).toContainText('已完成')
+})
+
+test('OPS-088 G2 practice migrates an existing old-lab draft into the unified workbench', async ({ page }) => {
+  test.setTimeout(240_000)
+  await page.goto('/learn/map')
+  const seededBytes = await page.evaluate(async () => {
+    const response = await fetch('/scratch-samples/g2-u1-l03-forest-concert.sb3.b64')
+    const text = await response.text()
+    const binary = atob(text.replace(/\s+/g, ''))
+    const bytes = new Uint8Array(binary.length)
+    for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index)
+    const archive = bytes.buffer
+    await new Promise<void>((resolve, reject) => {
+      const open = indexedDB.open('kidscoding-scratch-g2-v1', 1)
+      open.onupgradeneeded = () => { if (!open.result.objectStoreNames.contains('projects')) open.result.createObjectStore('projects') }
+      open.onsuccess = () => {
+        const db = open.result
+        const tx = db.transaction('projects', 'readwrite')
+        tx.objectStore('projects').put({ archive, savedAt: new Date().toISOString() }, 'G2-U1-L03-basic')
+        tx.oncomplete = () => { db.close(); resolve() }
+        tx.onerror = () => { db.close(); reject(tx.error) }
+      }
+      open.onerror = () => reject(open.error)
+    })
+    return archive.byteLength
+  })
+  expect(seededBytes).toBeGreaterThan(300)
+
+  await openPractice(page, 'basic')
+
+  const oldStore = await dumpStore(page, OLD_DB)
+  expect(oldStore.keys).not.toContain(JSON.stringify('G2-U1-L03-basic'))
+  const newStore = await dumpStore(page, NEW_DB)
+  const keyIndex = newStore.keys.indexOf(JSON.stringify(['guest', 'G2-U1-L03-basic']))
+  expect(keyIndex).toBeGreaterThanOrEqual(0)
+  const migrated = newStore.values[keyIndex]
+  expect(migrated.archiveByteLength).toBe(seededBytes)
+  expect(migrated.stepIndex).toBe(0)
+  expect(migrated.revision).toBe(1)
+
+  // The migrated archive is a working project: the real VM still runs the lesson starter.
+  await test.step('migrated archive still passes the real starter check', async () => {
+    await check(page).click()
+    await expect(status(page)).toContainText('夜晚森林', { timeout: 30_000 })
+  })
+})

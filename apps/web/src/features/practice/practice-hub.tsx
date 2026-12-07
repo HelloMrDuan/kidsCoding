@@ -7,6 +7,7 @@ import type { PracticeKind, PracticeLevel } from './practice-model'
 import { getPracticeLevel, getUnitPracticeProject, unitPracticeRoute } from './practice-registry'
 import { PRACTICE_CHANGED_EVENT, readPracticeDraft } from './practice-storage'
 import { EventPracticeRunner } from './event-practice-runner'
+import { G2GoldenPracticeRunner } from './g2-golden-practice-runner'
 import { G3PracticeRunner } from './g3-practice-runner'
 import { GridPracticeRunner } from './grid-practice-runner'
 import { SharedStoryPracticeRunner } from './g1-story-practice-runner'
@@ -104,7 +105,7 @@ function PracticeHubBody({
               <p className="mt-2 text-sm leading-7 text-slate-600">这里不是课堂的重播：基础换场景、进阶改条件、创作由你决定。只有真实运行通过才算练习完成，并且单独记录，不影响正式课程进度。</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Link href={exercise.engine === 'scratch' && exercise.platform === 'g3-golden' ? `/learn/scratch-lab/${exercise.sourceLessonId}/golden` : exercise.engine === 'story' ? `/learn/story-lab/${level.lessonId}` : exercise.engine === 'event' ? `/studio/blockly/event/${level.lessonId}` : exercise.engine === 'scratch' ? `/learn/scratch-lab/${level.lessonId}` : exercise.engine === 'workspace' || exercise.engine === 'u4' ? `/learn/${level.lessonId.toLowerCase()}` : `/studio/blockly/grid/${level.lessonId}`} className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">回课堂</Link>
+              <Link href={exercise.engine === 'scratch' && (exercise.platform === 'g3-golden' || exercise.platform === 'g2-golden') ? `/learn/scratch-lab/${exercise.sourceLessonId}/golden` : exercise.engine === 'story' ? `/learn/story-lab/${level.lessonId}` : exercise.engine === 'event' ? `/studio/blockly/event/${level.lessonId}` : exercise.engine === 'scratch' ? `/learn/scratch-lab/${level.lessonId}` : exercise.engine === 'workspace' || exercise.engine === 'u4' ? `/learn/${level.lessonId.toLowerCase()}` : `/studio/blockly/grid/${level.lessonId}`} className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">回课堂</Link>
               <Link href="/learn/map" className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">返回学习地图</Link>
               <Link href="/learn/portfolio" className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">查看我的作品</Link>
             </div>
@@ -143,6 +144,8 @@ function PracticeHubBody({
           <GridPracticeRunner key={exercise.id} exercise={exercise} owner={owner} onSaved={() => {}} />
         ) : exercise.engine === 'scratch' && exercise.platform === 'g3-golden' ? (
           <G3PracticeRunner key={exercise.id} exercise={exercise} owner={owner} host={host} onSaved={() => {}} />
+        ) : exercise.engine === 'scratch' && exercise.platform === 'g2-golden' ? (
+          <G2GoldenPracticeRunner key={exercise.id} exercise={exercise} owner={owner} host={host} onSaved={() => {}} />
         ) : exercise.engine === 'scratch' ? (
           <ScratchPracticeRunner key={exercise.id} exercise={exercise} owner={owner} onSaved={() => {}} />
         ) : exercise.engine === 'workspace' ? (
