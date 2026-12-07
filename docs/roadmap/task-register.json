@@ -4913,9 +4913,9 @@
       "title": "V2课程详情页统一",
       "priority": "P1",
       "category": "OPS",
-      "status": "blocked",
+      "status": "in_review",
       "dependencies": [],
-      "scope": "按项目负责人 2026-12-06 指令，Claude 负责 V2 课程详情页统一。依据：Claude 已完成 96 节课程分类整改矩阵，整体方案获 duan 认可。实施 PR 展开具体范围与验收标准，并附真实运行证据。不重建公共平台；V2 冻结，除本任务明确批准的接线外不改视觉与布局。",
+      "scope": "按项目负责人 2026-12-06 指令，Claude 负责 V2 课程详情页统一。依据：Claude 已完成 96 节课程分类整改矩阵，整体方案获 duan 认可。实施 PR 展开具体范围与验收标准，并附真实运行证据。不重建公共平台；V2 冻结，除本任务明确批准的接线外不改视觉与布局。实施样板：G0/G1/G2/G3 各 U1-L01 四节课共用新课程详情模板，其余课程保留 Legacy 详情页。",
       "acceptance": [
         "按 Claude 96 节课程分类整改矩阵实施 V2 课程详情页统一",
         "实施 PR 展开具体验收标准并附真实运行证据",
@@ -4923,8 +4923,8 @@
         "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
-        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/640",
-        "verification": "2026-12-06 duan 指令一次性登记（OPS-082～088）；负责人见 notes；实施 PR 待建。"
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/642",
+        "verification": "2026-12-07 实施 PR #642（draft）：新增共享课程详情模板（course-detail-data/page/scene/thumb/cta/css + mushroom-house.svg），四个样板课 G0/G1/G2/G3-U1-L01 接入，其余课程保持 Legacy；入口 testid 接线同步更新 classroom-entry / g1-golden-story / grid-lab / scratch-g2-u1 四处。真实运行证据（生产构建 next build --webpack + next start 127.0.0.1:3100，Chrome channel）：course-detail.spec.ts desktop+mobile 14 passed (21.1s)，覆盖四样板结构/场景/缩略图/CTA 三态/锚点/Legacy 回退/404；capture-ops-083.mjs 四断点截图与度量：无横向溢出，hero 350px（桌面）/589–671px（平板-手机），标题 28/25/23px@800，圆角 14px，状态说明 rgb(95,111,134)≈5.1:1 AA，练习与单元项目卡片均有真实缩略图，课堂入口与返回正常；改动文件 eslint 0 错误。受影响的既有 e2e 回归（classroom-entry / g1-golden-story / grid-lab / scratch-g2-u1，desktop）执行结果见 PR 与后续 CI；未运行前不声明通过。"
       },
       "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。登记阶段临时状态 blocked：本条目为 2026-12-06 一次性登记新增，尚未开工；blocked 仅为满足台账门禁的登记阶段临时状态，不代表技术实现失败；#640 合并后由 Claude 启动，实施 PR 开工时同步调整为 in_progress。"
     },
