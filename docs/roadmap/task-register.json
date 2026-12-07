@@ -4995,7 +4995,7 @@
       "title": "G3高阶课堂体验核查及定向修复",
       "priority": "P1",
       "category": "OPS",
-      "status": "blocked",
+      "status": "in_review",
       "dependencies": [],
       "scope": "按项目负责人 2026-12-06 指令，Claude 负责 G3 高阶课堂体验核查及定向修复。依据：Claude 已完成 96 节课程分类整改矩阵，整体方案获 duan 认可。实施 PR 展开具体范围与验收标准，并附真实运行证据。不重建公共平台；V2 冻结，除本任务明确批准的接线外不改视觉与布局。",
       "acceptance": [
@@ -5005,10 +5005,10 @@
         "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
-        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/640",
-        "verification": "2026-12-06 duan 指令一次性登记（OPS-082～088）；负责人见 notes；实施 PR 待建。"
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/649",
+        "verification": "2026-12-07 实施并提交独立审核：#649（分支 codex/ops-087-g3-audit，基线 main 674bd525）。核查 G3 全部 24 节 golden 课堂：lesson-maturity 登记完整，课程详情/练习/单元项目入口一致；四个 G3 viewport spec 在真实生产构建（Node 20 next build + next start 3100、真实 Chrome、真实 Scratch GUI 8610、真实 scratch-vm 判定）下 23 passed（7.3m），共 92 次真实加载与 92 次真实判定，覆盖 1440×900/1366×768/768×1024/375×812 四断点，无横向溢出；G3-U1-L02 四断点由 g3-golden-meteor.spec.ts 覆盖。未发现实现或视觉缺陷；唯一缺口为 1366×768 证据覆盖，已在四个 spec 补齐且测试数量不变（23），未改 workflow。工作台一致性交叉复核 ops-066-post-practice-g3.spec.ts 14 passed（2.0m，基础/进阶/创作真实判定、保存/刷新/作品中心重开、G3-U1/U4 单元项目、回课堂 golden 路由）。tsc/eslint 改动文件 0 错误。CI 结果以 PR #649 真实 run 为准，回填前不视为通过。"
       },
-      "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。登记阶段临时状态 blocked：本条目为 2026-12-06 一次性登记新增，尚未开工；blocked 仅为满足台账门禁的登记阶段临时状态，不代表技术实现失败；#640 合并后由 Claude 启动，实施 PR 开工时同步调整为 in_progress。"
+      "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。2026-12-07 实施：核查结论为无实现缺陷，仅补 1366×768 四断点证据覆盖与核查记录，测试数量与 workflow 不变；PR #649 提交独立审核，不自行合并、不部署生产。"
     },
     {
       "id": "OPS-088",
