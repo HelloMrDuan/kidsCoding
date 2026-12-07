@@ -4953,7 +4953,7 @@
       "title": "G1故事课堂V3迁移",
       "priority": "P1",
       "category": "OPS",
-      "status": "in_progress",
+      "status": "in_review",
       "dependencies": [
         "OPS-078"
       ],
@@ -4965,10 +4965,10 @@
         "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
-        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/640",
-        "verification": "2026-12-06 duan 指令一次性登记（OPS-082～088）；负责人见 notes；实施 PR 待建。"
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/646",
+        "verification": "2026-12-07 实施 PR #646，基线 rebase 至 main c9be8126。本地生产构建（next build --webpack，Node 20）+ next start 3100；CI 同款 desktop 选择 15/15 通过（真实 Chrome，1.4m，其中 OPS-085 3/3）；story + lesson-maturity 单测 185/185；四断点截图 8 张（apps/web/test-results/ops085-evidence/）。迁移中定向修复 L03 练习关首帧不可满足缺陷（StoryStep.startScene）。CI 结果待运行后回填；独立审核未完成，不标 completed。"
       },
-      "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。依赖 OPS-078（#635）：G1 共享文件修改限制待 #635 合并后由 chief 通知解除。2026-12-07 开工：#635（OPS-078）已正式合并，最新 main 2183eb18 已同步为基线；本条已由 blocked 调整为 in_progress，正式依赖 OPS-078 已补回 dependencies。迁移范围：G1-U1-L02 + G1_U1_REST/G1_U2/G1_U3/G1_U4 共 23 节；G1-U1-L01 已验收，不重做。验收要求：#635 全部整改继承、真实 Chrome 三断点对比、功能正反与恢复测试、PR/main CI 与日志证据；不自行合并、不部署生产。"
+      "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。依赖 OPS-078（#635）：G1 共享文件修改限制待 #635 合并后由 chief 通知解除。2026-12-07 开工：#635（OPS-078）已正式合并，最新 main 2183eb18 已同步为基线；本条已由 blocked 调整为 in_progress，正式依赖 OPS-078 已补回 dependencies。迁移范围：G1-U1-L02 + G1_U1_REST/G1_U2/G1_U3/G1_U4 共 23 节；G1-U1-L01 已验收，不重做。验收要求：#635 全部整改继承、真实 Chrome 三断点对比、功能正反与恢复测试、PR/main CI 与日志证据；不自行合并、不部署生产。2026-12-07 提交 PR #646 并 rebase 至最新 main c9be8126（#632 已合并），台账状态转 in_review；等待独立审核与 CI。"
     },
     {
       "id": "OPS-086",
