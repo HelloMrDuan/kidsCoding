@@ -81,6 +81,7 @@ export const trialIntegrations: Record<string, TrialIntegration> = {
       { engine: 'scratch-vm', route: `/learn/scratch-lab/${id}`, e2eSpec: 'tests/e2e/scratch-g2-u1.spec.ts' } satisfies TrialIntegration,
     ]),
   ),
+  'G2-U1-L01': { engine: 'scratch-vm', route: '/learn/scratch-lab/G2-U1-L01/golden', e2eSpec: 'tests/e2e/g2-golden-park-friends.spec.ts' },
   'G2-U1-L03': { engine: 'scratch-vm', route: '/learn/scratch-lab/G2-U1-L03/golden', e2eSpec: 'tests/e2e/g2-golden-concert.spec.ts' },
   // G2-U3 Studio（真实 Scratch GUI 全屏课堂，OPS-072 起逐课接入）：只登记 Studio 路由，不登记旧 /learn 受限课堂。
   'G2-U3-L03': { engine: 'scratch-vm', route: '/studio/scratch/g2-u3-l03', e2eSpec: 'tests/e2e/g2-u3-l03-studio.spec.ts' },
