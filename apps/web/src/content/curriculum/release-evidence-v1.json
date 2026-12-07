@@ -2272,8 +2272,14 @@
         "note": "真实 Scratch GUI Studio 课堂（OPS-075 接入）：真实 VM + 桥接直读当前作品；目标浏览器与真实设备验收未做"
       },
       "assessmentE2EPassed": {
-        "status": "unchecked",
-        "note": "tests/e2e/g2-u3-l06-studio.spec.ts（G2-U3-L06 用例）需在 PR 与 main CI 真 Chrome 通过后再登记"
+        "status": "pass",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "tests/e2e/g2-u3-l06-studio.spec.ts"
+          }
+        ],
+        "note": "tests/e2e/g2-u3-l06-studio.spec.ts 真 Chrome 11/11/0：PR #632（merge c9be8126）与 main c9be8126 push CI 均通过；审阅：ChatGPT 增量复核 PASS（2026-12-07）；登记：2026-12-07"
       },
       "licensedAssetsReady": {
         "status": "unchecked",
