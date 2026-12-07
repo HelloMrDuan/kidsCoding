@@ -224,8 +224,11 @@ test('OPS-088 G2 creative practice really runs a self-written host line with the
   await expect(page.getByTestId('practice-tab-creative')).toContainText('已完成')
 })
 
-test('OPS-088 G2 practice migrates an existing old-lab draft into the unified workbench', async ({ page }) => {
+test('OPS-088 G2 practice copies an existing old-lab draft without deleting it', async ({ page }) => {
   test.setTimeout(240_000)
+  // A confirmed guest, so the adoption is scoped to this guest only.
+  const guestId = `e2e-${Date.now()}`
+  await page.context().addCookies([{ name: 'kc_guest_id', value: guestId, url: 'http://localhost:3100' }])
   await page.goto('/learn/map')
   const seededBytes = await page.evaluate(async () => {
     const response = await fetch('/scratch-samples/g2-u1-l03-forest-concert.sb3.b64')
@@ -252,15 +255,22 @@ test('OPS-088 G2 practice migrates an existing old-lab draft into the unified wo
 
   await openPractice(page, 'basic')
 
+  // The old lab archive is copied, never moved or deleted.
   const oldStore = await dumpStore(page, OLD_DB)
-  expect(oldStore.keys).not.toContain(JSON.stringify('G2-U1-L03-basic'))
+  const oldKeyIndex = oldStore.keys.indexOf(JSON.stringify('G2-U1-L03-basic'))
+  expect(oldKeyIndex).toBeGreaterThanOrEqual(0)
+  expect(oldStore.values[oldKeyIndex].archiveByteLength).toBe(seededBytes)
+
+  // The copy belongs to the confirmed guest and claims the browser by stamp.
   const newStore = await dumpStore(page, NEW_DB)
-  const keyIndex = newStore.keys.indexOf(JSON.stringify(['guest', 'G2-U1-L03-basic']))
+  const keyIndex = newStore.keys.indexOf(JSON.stringify([`guest:${guestId}`, 'G2-U1-L03-basic']))
   expect(keyIndex).toBeGreaterThanOrEqual(0)
   const migrated = newStore.values[keyIndex]
   expect(migrated.archiveByteLength).toBe(seededBytes)
   expect(migrated.stepIndex).toBe(0)
   expect(migrated.revision).toBe(1)
+  const stamp = await page.evaluate(() => window.localStorage.getItem('kc-practice-draft-owner-v1'))
+  expect(stamp).toBe(`guest:${guestId}`)
 
   // The migrated archive is a working project: the real VM still runs the lesson starter.
   await test.step('migrated archive still passes the real starter check', async () => {
