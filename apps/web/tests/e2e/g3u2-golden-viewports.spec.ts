@@ -11,15 +11,16 @@ const lessons = [
 ]
 const viewports = [
   { name: '1440x900', width: 1440, height: 900 },
+  { name: '1366x768', width: 1366, height: 768 },
   { name: '768x1024', width: 768, height: 1024 },
   { name: '375x812', width: 375, height: 812 },
 ]
 
-test.describe('G3-U2 三端布局与真实判定', () => {
+test.describe('G3-U2 四断点布局与真实判定', () => {
   test.skip(!process.env.G3_GOLDEN_E2E, '需要真实 Scratch GUI：设置 G3_GOLDEN_E2E=1 与 SCRATCH_CREATE_GUI_URL')
 
   for (const lesson of lessons) {
-    test(`${lesson.id} 在三种屏幕宽度下加载编辑器并真实判定`, async ({ page }) => {
+    test(`${lesson.id} 在四种屏幕宽度下加载编辑器并真实判定`, async ({ page }) => {
       test.setTimeout(300_000)
       for (const viewport of viewports) {
         await page.setViewportSize({ width: viewport.width, height: viewport.height })
