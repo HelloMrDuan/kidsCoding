@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest'
 import {
   allKidsBlockLabels,
   getKidsBlockLabel,
+  ifConditionLabels,
+  kidsBlockLabels,
   motionVerbForLesson,
   motionVerbForTemplate,
   type MotionVerb,
@@ -106,6 +108,21 @@ describe('TQ-009 block labels say what the block does', () => {
   it('grid blocks keep the parallel “向…走一格” wording', () => {
     expect(['move_up', 'move_down', 'move_left', 'move_right_cell', 'move_forward'].map((type) => getKidsBlockLabel(type)))
       .toEqual(['向上走一格', '向下走一格', '向左走一格', '向右走一格', '向前走一格'])
+  })
+
+  it('OPS-078: every story block has a real Chinese label, never “undefined” or the raw id', () => {
+    // The story labels used to live in ifConditionLabels, so the canvas
+    // read kidsBlockLabels.story_* as `undefined` and the palette fell
+    // back to the raw English id. One source only now.
+    expect(Object.keys(ifConditionLabels).filter((type) => type.startsWith('story_'))).toEqual([])
+    const storyTypes = Object.keys(kidsBlockLabels).filter((type) => type.startsWith('story_'))
+    expect(storyTypes.length).toBeGreaterThan(20)
+    for (const type of storyTypes) {
+      const label = getKidsBlockLabel(type)
+      expect(label, type).not.toBe(type)
+      expect(label, type).not.toContain('undefined')
+      expect(label, type).toMatch(/[\u4e00-\u9fff]/)
+    }
   })
 })
 

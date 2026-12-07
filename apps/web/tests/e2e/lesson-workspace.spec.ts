@@ -12,7 +12,7 @@
  * is never modified.
  * OPS-028: JSON import legitimacy (blockly valid/invalid, summary valid).
  */
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 const DEMO_A = '/learn/workspace/demo-a'
 const DEMO_S = '/learn/workspace/demo-s'
@@ -59,6 +59,32 @@ test('OPS-049: the live V3 palette is visible and runs the first gate', async ({
  * must never reintroduce a page scrollbar or occlude the block it shows.
  * This is the CI version of the real-Chrome long-script probe.
  */
+// OPS-078: completing a step that asks the child to predict is gated on a
+// picked prediction. On this V3 golden route the choices live inside a closed
+// <details>, so open it first when present, then pick the first choice when
+// the step shows one — steps without a prediction keep their old flow. The
+// 21-block assertion itself is unchanged.
+// Below 1040px the <details> lives in the code pane, which is display:none
+// while the task pane is active: a child switches to the code pane to pick,
+// then back to the task pane to complete — do the same here instead of
+// clicking a hidden <summary> (30s timeout on tablet/mobile).
+async function pickPredictionIfShown(page: Page) {
+  const details = page.locator('details.kc-v3-editor-details')
+  if ((await details.count()) === 0) return
+  const choice = page.getByTestId('g1-u1-l01-predict-choice-0')
+  if ((await choice.count()) === 0) return
+  const summary = details.locator('summary')
+  const codeTab = page.getByTestId('golden-story-pane-code')
+  const taskTab = page.getByTestId('golden-story-pane-task')
+  const switched = !(await summary.isVisible()) && (await codeTab.isVisible())
+  if (switched) await codeTab.click()
+  if (!await details.evaluate(el => (el as HTMLDetailsElement).open)) {
+    await summary.click()
+  }
+  if (await choice.isVisible()) await choice.click()
+  if (switched) await taskTab.click()
+}
+
 test('OPS-049: a 21-block script stays reachable and editable without overlay scrollbars', async ({ page }) => {
   await page.goto('/learn/story-lab/G1-U1-L01/golden')
   const canvas = page.locator('.kc-v3-blockly svg.blocklySvg').first()
@@ -72,11 +98,15 @@ test('OPS-049: a 21-block script stays reachable and editable without overlay sc
   const width = page.viewportSize()?.width ?? 1440
   if (width <= 1040) {
     await page.getByTestId('golden-story-pane-task').click()
+    await pickPredictionIfShown(page)
     await page.getByTestId('g1-u1-l01-complete-step').click()
+    await pickPredictionIfShown(page)
     await page.getByTestId('g1-u1-l01-complete-step').click()
     await page.getByTestId('golden-story-pane-code').click()
   } else {
+    await pickPredictionIfShown(page)
     await page.getByTestId('g1-u1-l01-complete-step').click()
+    await pickPredictionIfShown(page)
     await page.getByTestId('g1-u1-l01-complete-step').click()
   }
 

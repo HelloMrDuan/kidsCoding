@@ -416,6 +416,30 @@ export async function expectStageWalk(page: Page, steps: number) {
 }
 
 /**
+ * OPS-078: “清空积木重拼” now keeps the event hats (clearWorkspaceKeepHat), so
+ * a rebuild that switches hats would anchor its blocks under the kept hat.
+ * Drop the kept hats too: clear, then remove the leftover hats (at most three
+ * hat types exist, so four clicks cover every kept hat with one spare;
+ * removing from an empty canvas is a no-op), and poll until the canvas is
+ * empty — the empty canvas the lesson was written for.
+ */
+export async function clearProgramFully(page: Page) {
+  await clickLessonControl(page, 'lesson-clear-program')
+  for (let i = 0; i < 4; i += 1) await clickLessonControl(page, 'lesson-remove-last')
+  await expect
+    .poll(
+      () =>
+        page
+          .getByTestId('lesson-blockly-workspace')
+          .first()
+          .locator('svg.blocklySvg .blocklyBlockCanvas .blocklyDraggable')
+          .count(),
+      { timeout: 10_000 },
+    )
+    .toBe(0)
+}
+
+/**
  * TQ-010: lessons 01–09 each have one designed mistake → observe → fix step. The step opens
  * with a pre-built wrong program: run it (and click the butterfly when it waits for a click),
  * see the designed failure, answer “what did you see?”, rebuild the fix and run it again.
@@ -436,6 +460,11 @@ export async function solveMistakeStep(
     predict?: boolean
     /** The wrong program starts with “被点击时”, so it waits for a click. */
     wrongWaitsForClick?: boolean
+    /**
+     * OPS-078: the fix switches hats — drop the kept hat too, not just the chain.
+     * Only for callers whose fix starts with a different hat than the kept one.
+     */
+    clearFully?: boolean
   },
 ) {
   await showLessonPane(page, 'stage')
@@ -474,7 +503,8 @@ export async function solveMistakeStep(
   // Answered right: still no “哎呀” box under the panel.
   await expect(page.getByTestId('mistake-run-result')).toContainText('你看懂啦')
   await expect(page.getByTestId('lesson-playable-stage')).not.toContainText('哎呀')
-  await clickLessonControl(page, 'lesson-clear-program')
+  if (options.clearFully) await clearProgramFully(page)
+  else await clickLessonControl(page, 'lesson-clear-program')
   for (const type of options.fix) await clickLessonControl(page, `lesson-add-${type}`)
   await clickLessonControl(page, 'run-code-button')
   if (options.garden) {

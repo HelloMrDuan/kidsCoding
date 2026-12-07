@@ -47,11 +47,34 @@ async function addStoryBlock(page: Page, type: string) {
 
 /** V3 G1 folds the guide, block list and reflection into the G0-style
  *  auxiliary collapse; open it before touching those controls. */
-async function openEditorGuide(page: Page) {
+// Below 1040px the <details> lives in the code pane, which is display:none
+// while the task pane is active: switch to the code pane to open it, and the
+// caller switches back after touching the controls inside — instead of
+// clicking a hidden <summary> (70s timeout on tablet/mobile). Returns
+// whether the pane was switched, so the caller knows to switch back. At
+// desktop widths the summary is visible and this is a no-op.
+async function openEditorGuide(page: Page): Promise<boolean> {
   const details = page.locator('details.kc-v3-editor-details')
+  if ((await details.count()) === 0) return false
+  const summary = details.locator('summary')
+  const codeTab = page.getByTestId('golden-story-pane-code')
+  const switched = !(await summary.isVisible()) && (await codeTab.isVisible())
+  if (switched) await codeTab.click()
   if (!await details.evaluate(el => (el as HTMLDetailsElement).open)) {
-    await details.locator('summary').click()
+    await summary.click()
   }
+  return switched
+}
+
+// OPS-078: completing a step that asks the child to predict is gated on a
+// picked prediction — open the V3 editor guide first (the choices live
+// inside its closed <details>), then pick the first choice when the step
+// shows one. The program assertions themselves are unchanged.
+async function pickPredictionIfShown(page: Page) {
+  const switched = await openEditorGuide(page)
+  const choice = page.getByTestId('g1-u1-l01-predict-choice-0')
+  if (await choice.isVisible()) await choice.click()
+  if (switched) await page.getByTestId('golden-story-pane-task').click()
 }
 
 for (const [width, height] of [[1440, 900], [1366, 768], [768, 1024], [375, 812]]) {
@@ -83,7 +106,9 @@ for (const [width, height] of [[1440, 900], [1366, 768], [768, 1024], [375, 812]
       // V3 pane mode: the step card (and its 完成这一关 button) lives in the
       // 任务 pane below 1040px, so open it first and come back to 编程.
       if (width <= 768) await page.getByTestId('golden-story-pane-task').tap()
+      await pickPredictionIfShown(page)
       await page.getByTestId('g1-u1-l01-complete-step').click()
+      await pickPredictionIfShown(page)
       await page.getByTestId('g1-u1-l01-complete-step').click()
       if (width <= 768) await page.getByTestId('golden-story-pane-code').tap()
       await addStoryBlock(page, 'say_line')

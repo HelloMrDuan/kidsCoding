@@ -142,6 +142,14 @@ export interface ShellControl {
   stop: () => void
   /** Shell explicit save (same entry as the shell's own save button). */
   save: () => void
+  /**
+   * OPS-078: stage reset — the same steps as the shell's own “重来” button
+   * (stop the live run, adapter reset to the initial stage, clear the
+   * judgment/error). Absent = the shell has no adapter reset to call.
+   * Slots call this when the child switches steps, so the previous step's
+   * leftover bubbles and run state never carry over.
+   */
+  resetStage?: () => void
   /** Shell's current running state, updated on every shell re-render. */
   running: boolean
   /** Shell's current save state. */

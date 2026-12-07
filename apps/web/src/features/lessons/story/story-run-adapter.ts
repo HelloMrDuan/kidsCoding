@@ -154,12 +154,21 @@ export class StoryLessonRunAdapter implements SlotRunAdapter {
       return
     }
     const delay = Math.max(150, Math.min(900, next.duration))
+    // OPS-078: a scene change must be visible, not a flicker. The U3-L05
+    // night scene toggles back to day, and each of its frames only lasted
+    // the 150ms floor, so the backdrop never read as night in real use.
+    // Hold any frame that introduced a new scene for at least 600ms; the
+    // scene, the frames and the judgment are untouched — only the pacing.
+    const current = this.frames[this.index]
+    const previous = this.frames[this.index - 1]
+    const sceneChanged = Boolean(current && previous && current.state.scene !== previous.state.scene)
+    const hold = sceneChanged ? Math.max(delay, 600) : delay
     this.timer = setTimeout(() => {
       this.index += 1
       this.applyFrame(this.index)
       if (this.index >= this.frames.length - 1) this.finish()
       else this.schedule()
-    }, delay)
+    }, hold)
   }
 
   private applyFrame(index: number) {

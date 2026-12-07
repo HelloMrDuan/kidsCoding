@@ -84,6 +84,9 @@ export const trialIntegrations: Record<string, TrialIntegration> = {
   'G2-U1-L03': { engine: 'scratch-vm', route: '/learn/scratch-lab/G2-U1-L03/golden', e2eSpec: 'tests/e2e/g2-golden-concert.spec.ts' },
   // G2-U3 Studio（真实 Scratch GUI 全屏课堂，OPS-072 起逐课接入）：只登记 Studio 路由，不登记旧 /learn 受限课堂。
   'G2-U3-L03': { engine: 'scratch-vm', route: '/studio/scratch/g2-u3-l03', e2eSpec: 'tests/e2e/g2-u3-l03-studio.spec.ts' },
+  'G2-U3-L04': { engine: 'scratch-vm', route: '/studio/scratch/g2-u3-l04', e2eSpec: 'tests/e2e/g2-u3-l04-studio.spec.ts' },
+  'G2-U3-L05': { engine: 'scratch-vm', route: '/studio/scratch/g2-u3-l05', e2eSpec: 'tests/e2e/g2-u3-l05-studio.spec.ts' },
+  'G2-U3-L06': { engine: 'scratch-vm', route: '/studio/scratch/g2-u3-l06', e2eSpec: 'tests/e2e/g2-u3-l06-studio.spec.ts' },
   'P0-U1-L01': { engine: 'pyodide', route: '/learn/python-lab/P0-U1-L01', e2eSpec: 'tests/e2e/python-lab.spec.ts' },
   'P0-U1-L02': { engine: 'pyodide', route: '/learn/python-lab/P0-U1-L02', e2eSpec: 'tests/e2e/python-multi.spec.ts' },
   'P0-U1-L03': { engine: 'pyodide', route: '/learn/python-lab/P0-U1-L03', e2eSpec: 'tests/e2e/python-multi.spec.ts' },
