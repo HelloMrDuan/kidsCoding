@@ -65,7 +65,23 @@ async function clickRun(page: Page) {
 }
 
 async function next(page: Page) {
+  await pickPredictionIfShown(page)
   await page.getByTestId('g1-u1-l01-complete-step').click()
+}
+
+// OPS-078: completing a step that asks the child to predict is gated on a
+// picked prediction. Pick the first choice when the step shows one — steps
+// without a prediction keep their old flow. (On this classic route the
+// choices sit in the visible step guide, not inside the V3 <details>, so
+// the open-if-present guard below is a no-op here; it only matters if a
+// V3 details is ever rendered.)
+async function pickPredictionIfShown(page: Page) {
+  const details = page.locator('details.kc-v3-editor-details')
+  if ((await details.count()) > 0 && !await details.evaluate(el => (el as HTMLDetailsElement).open)) {
+    await details.locator('summary').click()
+  }
+  const choice = page.getByTestId('g1-u1-l01-predict-choice-0')
+  if (await choice.isVisible()) await choice.click()
 }
 
 async function goToStep(page: Page, stepId: string) {
@@ -79,6 +95,18 @@ async function draftProgramLength(page: Page, stepId: string) {
       if (!raw) return -1
       const parsed = JSON.parse(raw) as { script?: { programs?: Record<string, unknown[]> } }
       return parsed.script?.programs?.[id]?.length ?? -1
+    },
+    { key: KEY, stepId },
+  )
+}
+
+async function draftProgramTypes(page: Page, stepId: string) {
+  return page.evaluate(
+    ({ key, stepId: id }) => {
+      const raw = window.localStorage.getItem(key)
+      if (!raw) return []
+      const parsed = JSON.parse(raw) as { script?: { programs?: Record<string, { type?: string }[]> } }
+      return (parsed.script?.programs?.[id] ?? []).map((block) => block.type ?? '')
     },
     { key: KEY, stepId },
   )
@@ -219,7 +247,13 @@ test('E2 mobile 375x812: single-screen touch workspace, build, run, save and reo
   expect(editorSlot!.y).toBeLessThan(812)
   await noOverflow(page)
 
+  // OPS-078: the first tap is on the guided step, which gates completion on
+  // a picked prediction — tap the first choice when the step shows one.
+  // (Classic route: the choices sit in the visible step guide.)
+  const pick = page.getByTestId('g1-u1-l01-predict-choice-0')
+  if (await pick.isVisible()) await pick.tap()
   await page.getByTestId('g1-u1-l01-complete-step').tap()
+  if (await pick.isVisible()) await pick.tap()
   await page.getByTestId('g1-u1-l01-complete-step').tap()
   await expect(page.getByTestId('g1-u1-l01-step-title')).toContainText('第 3 关')
   await page.getByTestId('lesson-add-say_line').tap()
@@ -262,14 +296,43 @@ test('E3 desktop: error states — wrong actor, wrong text, missing start, say a
 
   // Wrong text: the say line is the extension question, not the opening line;
   // switching the preset back to the opening line fixes it for real.
+  // OPS-078: the tuner bar only sets the default for blocks added next — it
+  // no longer rewrites the say block already on the canvas — so break the
+  // line with that block's own select instead (same path E8 uses), and
+  // repair it the same way.
   await rebuild(['when_start', 'say_line', 'move_right'])
-  await page.getByTestId('lesson-say-line-ready').click()
+  await page.getByTestId('g1-u1-l01-block-line-1').selectOption('ready')
   await runAndExpect(page, false, '开场对白不是欢迎来到森林剧场')
-  await page.getByTestId('lesson-say-line-opening').click()
+  await page.getByTestId('g1-u1-l01-block-line-1').selectOption('opening')
   await runAndExpect(page, true)
 
   // Missing start: say + move with no start event at all.
-  await rebuild(['say_line', 'move_right'])
+  // OPS-078: “清空积木重拼” keeps the event hat, so a rebuild can no longer
+  // produce a hatless program — delete the hat itself (select it, then the
+  // ungated 删除选中积木; dispose heals the chain to say + move).
+  await rebuild(['when_start', 'say_line', 'move_right'])
+  // The hat's <g> nests the whole stack, so clicking its box centre lands
+  // on the middle block (say) and deletes that instead. The centre of the
+  // hat's own outline path is no good either: it lands on the hat's own
+  // "开始时" label, which intercepts the click (and the sticky topbar
+  // covers the point too when the block sits at the viewport top).
+  // Same pattern as g1-golden-story.spec.ts: scroll the editor to the
+  // viewport centre, then mouse down/up at the hat path's top-left corner
+  // (+22,+22) — inside the hat's own fill, clear of the label and of the
+  // nested stack below — which selects the hat block.
+  const editor = page.locator('svg.blocklySvg').first()
+  await editor.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  const hatPath = page.locator('svg.blocklySvg .blocklyBlockCanvas .blocklyDraggable.when_start > .blocklyPath').first()
+  const hatBox = await hatPath.boundingBox()
+  expect(hatBox).not.toBeNull()
+  await page.mouse.move(hatBox!.x + 22, hatBox!.y + 22)
+  await page.mouse.down()
+  await page.mouse.up()
+  await page.getByTestId('lesson-delete-selected').click()
+  // Length alone cannot prove the hat went (2 blocks remain either way):
+  // assert the remaining block types, so a future mis-selection fails
+  // here instead of as a misleading judge message.
+  await expect.poll(() => draftProgramTypes(page, 'build-opening')).toEqual(['say_line', 'move_right'])
   await runAndExpect(page, false, '缺少开始事件')
 
   // Say after move: the fox moves before saying the opening line.
@@ -489,7 +552,7 @@ test('E7 mobile 375x812: canvas Gate 1 visible height ≥220, three blocks above
   await gate1Canvas(page, 375, 812, 220)
 })
 
-test('E8 desktop: two say lines, one each — per-block dropdowns, global rewrite is repairable per block', async ({ page }, testInfo) => {
+test('E8 desktop: two say lines, one each — per-block dropdowns, a wrong line fails and is repairable per block', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'desktop viewport runs once, on desktop')
   test.setTimeout(240_000)
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -516,8 +579,11 @@ test('E8 desktop: two say lines, one each — per-block dropdowns, global rewrit
   await expect(page.getByTestId('ws-feedback-conclusion')).toContainText('拓展也做到了')
   await expect(page.getByTestId('g1-u1-l01-run-log')).toContainText('狐狸说：你们准备好了吗？')
 
-  // Global button rewrites ALL say lines: both become the question now.
-  await page.getByTestId('lesson-say-line-ready').click()
+  // OPS-078: the tuner bar no longer rewrites the say blocks already on the
+  // canvas — it only sets the default for blocks added next. Break the opening
+  // line with the first say block's own dropdown instead, so the run still
+  // fails for the right reason.
+  await page.getByTestId('g1-u1-l01-block-line-1').selectOption('ready')
   await runAndExpect(page, false, '开场对白不是欢迎来到森林剧场')
   // Repair per block with the slot list selects: first say back to opening,
   // second say stays the question.

@@ -34,9 +34,12 @@ test('forest greeting lesson really moves then speaks before completion',async({
     await expectStep(page,step+1)
     if(step===1){
       // 第 2 关 opens on its own canvas: lay the 第 1 关 program again, then the new block.
-      await add(page,'when_start','move_right','say_line')
       // TQ-008/TQ-011: “选一句对白” is part of the main build now; the choice is real and the fox says it.
+      // OPS-078: the choice only sets the default for blocks added next — pick it
+      // before adding the say block.
+      await add(page,'when_start','move_right')
       await clickLessonControl(page,'lesson-say-line-lets-play')
+      await add(page,'say_line')
     }
     // TQ-011: 第 3 关 is the second practice — no move block, the fox greets where it stands.
     if(step===2){
@@ -103,6 +106,16 @@ test('TQ-008: lesson 2 第 2 关 accepts every preset line (no free text) and th
   for(const [id,text] of [['hello','你好！'],['hi-all','大家好呀！'],['nice-to-meet','很高兴见到你！'],['lets-play','一起来玩吧！']]){
     await clickLessonControl(page,`lesson-say-line-${id}`)
     await expect(page.getByTestId(`lesson-say-line-${id}`)).toHaveAttribute('aria-pressed','true')
+    // OPS-078: choosing a line no longer rewrites the say block already on the
+    // canvas — swap it for a fresh one so the new block takes the chosen line.
+    // “撤回最后一块” is practice-only (the button is not rendered on a build
+    // step), so delete the say block itself: click it to select, then the
+    // ungated 删除选中积木.
+    const sayBlock=page.locator('svg.blocklySvg .blocklyBlockCanvas .blocklyDraggable.say_line')
+    await sayBlock.scrollIntoViewIfNeeded()
+    await sayBlock.click()
+    await clickLessonControl(page,'lesson-delete-selected')
+    await add(page,'say_line')
     await showLessonPane(page,'stage')
     await runToSuccess(page)
     await expect(page.getByTestId('stage-character-main')).toContainText(text)

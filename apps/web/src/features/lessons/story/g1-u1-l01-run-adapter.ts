@@ -9,6 +9,8 @@
  *   通过 1 / 失败 0，不累积）；空帧直接 finished，不伪造播放。
  * - stop()：同步清定时器，running=false，保留脚本与当前舞台状态，
  *   不发 finished；不得遗留定时器 / 待回调。
+ * - reset()（OPS-078）：停旧 run 并把舞台、气泡、判定复位到初始状态，
+ *   切关时由外壳经 ShellControl.resetStage 调用，上一关的气泡不带到新关。
  * - getState() 永不抛错。validateDraft = isValidStoryDraft（数据所有者
  *   优先，OPS-028 3d）。getJudgmentResult() 返回 lastJudgment（只在播放
  *   结束——或空帧直接 finished——时赋值；播放中返回旧值/null，Q8）。
@@ -103,6 +105,23 @@ export class StoryRunAdapter implements SlotRunAdapter {
     if (this.state.running) {
       this.state = { ...this.state, running: false }
     }
+  }
+
+  /**
+   * OPS-078: reset the stage to its initial state — stop the live run and
+   * drop the last bubble/speaker/judgment, so a step switch never carries
+   * the previous step's leftover bubble into the new step. Mirrors the
+   * generic StoryLessonRunAdapter.reset().
+   */
+  reset(): void {
+    this.stop()
+    this.lastSpeaker = ''
+    this.lastBubble = ''
+    this.lastStageState = { foxX: 0, audienceX: 0, speaker: '', bubble: '', frameIndex: 0 }
+    this.state = { x: 0, score: 0, running: false, frames: 0 }
+    this.lastJudgment = null
+    this.frames = []
+    this.result = null
   }
 
   getState(): EngineState {

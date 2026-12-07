@@ -1,0 +1,86 @@
+[
+  {
+    "label": "new-L01-diagnosis",
+    "file": "new-L01-diagnosis.wav",
+    "duration": 6.34,
+    "text": "这里没有木桥开关。开关在河边的第二格,先走到那里再拉。"
+  },
+  {
+    "label": "new-L01-hint1",
+    "file": "new-L01-hint1.wav",
+    "duration": 3.58,
+    "text": "走到第2格以后,先别急着过河。"
+  },
+  {
+    "label": "new-L01-task",
+    "file": "new-L01-task.wav",
+    "duration": 7.75,
+    "text": "开关就在第二格先走到开关,拉下它,听见卡达一声,木桥就放下了"
+  },
+  {
+    "label": "new-L04-hint1",
+    "file": "new-L04-hint1.wav",
+    "duration": 3.48,
+    "text": "小狐狸在第二格,就掉进了水坑。"
+  },
+  {
+    "label": "new-L05-doorhint1",
+    "file": "new-L05-doorhint1.wav",
+    "duration": 4.22,
+    "text": "小狐狸在門前停住了,要是還在第二格。"
+  },
+  {
+    "label": "new-L05-keyhint1",
+    "file": "new-L05-keyhint1.wav",
+    "duration": 3.24,
+    "text": "鑰匙在第2格,门在第4格。"
+  },
+  {
+    "label": "new-L05-keytask",
+    "file": "new-L05-keytask.wav",
+    "duration": 9.46,
+    "text": "今天要是在第二格,树洞门在后面,先走到钥匙格捡起它,再走到门旁边开门,最后走进树洞。"
+  },
+  {
+    "label": "old-L01-diagnosis",
+    "file": "old-L01-diagnosis.wav",
+    "duration": 6.34,
+    "text": "这里没有木桥开关。开关在河边的第一格,先走到那里再拉。"
+  },
+  {
+    "label": "old-L01-hint1",
+    "file": "old-L01-hint1.wav",
+    "duration": 3.53,
+    "text": "走到第1格以后,先别急着过河。"
+  },
+  {
+    "label": "old-L01-task",
+    "file": "old-L01-task.wav",
+    "duration": 7.73,
+    "text": "開關就在第1格先走到開關,拉下它,聽見喀達一聲,木橋就放下了"
+  },
+  {
+    "label": "old-L04-hint1",
+    "file": "old-L04-hint1.wav",
+    "duration": 3.46,
+    "text": "小狐狸在第1格,就掉进了水坑。"
+  },
+  {
+    "label": "old-L05-doorhint1",
+    "file": "old-L05-doorhint1.wav",
+    "duration": 4.18,
+    "text": "小狐狸在門前停住了,要是還在第1格。"
+  },
+  {
+    "label": "old-L05-keyhint1",
+    "file": "old-L05-keyhint1.wav",
+    "duration": 3.24,
+    "text": "钥匙在第1格,门在第4格。"
+  },
+  {
+    "label": "old-L05-keytask",
+    "file": "old-L05-keytask.wav",
+    "duration": 9.43,
+    "text": "今要是在第一格,樹洞門在後面,先走到鑰匙格撿起它,再走到門旁邊開門,最後走進樹洞。"
+  }
+]

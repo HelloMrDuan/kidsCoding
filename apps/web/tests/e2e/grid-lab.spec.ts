@@ -45,6 +45,30 @@ async function add(page: Page, type: string, times = 1) {
   for (let i = 0; i < times; i += 1) await page.getByTestId(`lesson-add-${type}`).click()
 }
 
+/**
+ * OPS-078: "清空积木重拼" now keeps the event hats (clearWorkspaceKeepHat), so
+ * a rebuild that switches hats would anchor its blocks under the kept hat.
+ * These G0-U2 lessons were written for "clear = empty canvas": drop the kept
+ * hats too, so the rebuild below starts from the empty canvas the lesson
+ * expects. (At most three hat types exist, so four remove-last clicks cover
+ * every kept hat with one spare; removing from an empty canvas is a no-op.)
+ */
+async function clearAll(page: Page) {
+  await codeClick(page, 'lesson-clear-program')
+  for (let i = 0; i < 4; i += 1) await codeClick(page, 'lesson-remove-last')
+  await expect
+    .poll(
+      () =>
+        page
+          .getByTestId('lesson-blockly-workspace')
+          .first()
+          .locator('svg.blocklySvg .blocklyBlockCanvas .blocklyDraggable')
+          .count(),
+      { timeout: 10_000 },
+    )
+    .toBe(0)
+}
+
 async function openFenceTools(page: Page) {
   // The V3 studio mounts Blockly after the shell; waiting for the workspace
   // first avoids deciding “panel is not visible yet” against a half-mounted
@@ -1136,7 +1160,7 @@ test('G0-U2-L01 formal course on the event stage: hat-below error lab, order, cl
   await expect(page.getByTestId('grid-feedback')).toContainText('猜错也没关系')
   await expect(page.getByTestId('grid-feedback')).toContainText('还在睡')
   await expect(fox).toHaveAttribute('data-awake', 'false')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await q('when_start', 'wake_up', 'say_hello')
   await runAndExpect(page, 'success')
   await expect(fox).toHaveAttribute('data-awake', 'true')
@@ -1146,7 +1170,7 @@ test('G0-U2-L01 formal course on the event stage: hat-below error lab, order, cl
   // Guided: speaking before waking is the wrong order.
   await q('when_start', 'say_hello', 'wake_up')
   await runAndExpect(page, 'error', '顺序反了')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await q('when_start', 'wake_up', 'say_hello')
   await runAndExpect(page, 'success')
   await next(page)
@@ -1154,7 +1178,7 @@ test('G0-U2-L01 formal course on the event stage: hat-below error lab, order, cl
   // Practice A: only a click wakes the fox; with “开始时” it wakes too early.
   await q('when_start', 'wake_up', 'say_hello')
   await runAndExpect(page, 'error', '还没点')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await q('when_clicked', 'wake_up', 'say_hello')
   // Free play before checking: the start flag does nothing, tapping the fox wakes it.
   await stageClick(page, 'event-flag')
@@ -1169,7 +1193,7 @@ test('G0-U2-L01 formal course on the event stage: hat-below error lab, order, cl
   await runAndExpect(page, 'error', '多了不该有的动作')
   await expect(page.getByTestId('grid-feedback')).toContainText('小兔子')
   await codeClick(page, 'event-edit-rabbit')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await runAndExpect(page, 'success')
   await next(page)
 
@@ -1180,7 +1204,7 @@ test('G0-U2-L01 formal course on the event stage: hat-below error lab, order, cl
   await codeClick(page, 'event-edit-fox')
   await q('when_clicked', 'wake_up', 'say_hello')
   await runAndExpect(page, 'error', '什么都没发生')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await codeClick(page, 'event-edit-bird')
   await q('when_clicked', 'wake_up', 'say_hello')
   await runAndExpect(page, 'success')
@@ -1213,7 +1237,7 @@ test('G0-U2-L01 formal course on the event stage: hat-below error lab, order, cl
   await stageClick(page, 'grid-goal-choice-1') // 小兔子
   await runAndExpect(page, 'error')
   await codeClick(page, 'event-edit-bird')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await codeClick(page, 'event-edit-rabbit')
   await q('when_clicked', 'wake_up', 'say_hello')
   await runAndExpect(page, 'success')
@@ -1240,7 +1264,7 @@ test('G0-U2-L02 formal course on the opening stage: flag-first error lab, start-
   await stageClick(page, 'grid-predict-choice-0')
   await runAndExpect(page, 'error', '预想')
   await expect(page.getByTestId('grid-feedback')).toContainText('彩旗先升起')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await q('when_start', 'say_hello', 'raise_flag')
   await runAndExpect(page, 'success')
   await expect(flag()).toHaveAttribute('data-flag-up', 'true')
@@ -1251,7 +1275,7 @@ test('G0-U2-L02 formal course on the opening stage: flag-first error lab, start-
   await expect(flag()).toHaveAttribute('data-flag-up', 'false')
   await q('when_clicked', 'say_hello', 'raise_flag')
   await runAndExpect(page, 'error', '什么都没发生')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await q('when_start', 'say_hello', 'raise_flag')
   // Free play: tapping the host changes nothing; the start flag runs the opening.
   await lessonPane(page, 'stage')
@@ -1267,7 +1291,7 @@ test('G0-U2-L02 formal course on the opening stage: flag-first error lab, start-
   await codeClick(page, 'event-edit-bird')
   await q('when_start', 'enter_stage', 'say_hello')
   await runAndExpect(page, 'error', '还没到时候')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await q('when_clicked', 'enter_stage', 'say_hello')
   await runAndExpect(page, 'success')
   await expect(page.getByTestId('event-actor-bird')).toHaveAttribute('data-said', 'true')
@@ -1277,7 +1301,7 @@ test('G0-U2-L02 formal course on the opening stage: flag-first error lab, start-
   await runAndExpect(page, 'error', '互相抢')
   await expect(page.getByTestId('grid-feedback')).toContainText('小兔子')
   await codeClick(page, 'event-edit-rabbit')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await runAndExpect(page, 'success')
   await next(page)
 
@@ -1286,7 +1310,7 @@ test('G0-U2-L02 formal course on the opening stage: flag-first error lab, start-
   await codeClick(page, 'event-edit-fox')
   await q('when_start', 'say_hello', 'raise_flag')
   await runAndExpect(page, 'error')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await codeClick(page, 'event-edit-rabbit')
   await q('when_start', 'say_hello', 'raise_flag')
   await runAndExpect(page, 'success')
@@ -1337,10 +1361,10 @@ test('G0-U2-L03 formal course at the bell tree: swapped sender/receiver error la
   await runAndExpect(page, 'error', '预想')
   await expect(page.getByTestId('grid-feedback')).toContainText('没有人先摇铃')
   await expect(bell()).toHaveAttribute('data-bell-rung', 'false')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await q('when_clicked', 'send_bell')
   await codeClick(page, 'event-edit-rabbit')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await q('when_bell', 'show_surprise')
   await runAndExpect(page, 'success')
   await expect(bell()).toHaveAttribute('data-bell-rung', 'true')
@@ -1352,7 +1376,7 @@ test('G0-U2-L03 formal course at the bell tree: swapped sender/receiver error la
   await codeClick(page, 'event-edit-rabbit')
   await q('when_start', 'show_surprise')
   await runAndExpect(page, 'error', '还没摇铃')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await q('when_bell', 'show_surprise')
   // Free play: tapping the rabbit does nothing; tapping the squirrel rings and the rabbit answers.
   await lessonPane(page, 'stage')
@@ -1372,7 +1396,7 @@ test('G0-U2-L03 formal course at the bell tree: swapped sender/receiver error la
   await codeClick(page, 'event-edit-fox')
   await q('when_clicked', 'wake_up', 'say_hello')
   await runAndExpect(page, 'error', '还有朋友没回应')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await q('when_bell', 'wake_up', 'say_hello')
   await runAndExpect(page, 'success')
   await expect(page.getByTestId('event-actor-fox')).toHaveAttribute('data-awake', 'true')
@@ -1381,7 +1405,7 @@ test('G0-U2-L03 formal course at the bell tree: swapped sender/receiver error la
   // Practice B: the rabbit is surprised at the start flag; give it the bell hat.
   await runAndExpect(page, 'error', '还没摇铃')
   await codeClick(page, 'event-edit-rabbit')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await q('when_bell', 'show_surprise')
   await runAndExpect(page, 'success')
   await next(page)
@@ -1395,7 +1419,7 @@ test('G0-U2-L03 formal course at the bell tree: swapped sender/receiver error la
   await codeClick(page, 'event-edit-rabbit')
   await q('when_bell', 'show_surprise')
   await runAndExpect(page, 'error', '多了不该有的动作')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await runAndExpect(page, 'success')
   await next(page)
   await lessonPane(page, 'stage')
@@ -1446,7 +1470,7 @@ test('G0-U2-L04 formal course in the forest theatre: script on the wrong friend,
   await expect(fox).toHaveAttribute('data-onstage', 'false')
   await q('when_start', 'enter_stage', 'say_hello') // on the fox (selected first)
   await codeClick(page, 'event-edit-bird')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await q('when_clicked', 'enter_stage', 'say_hello')
   await runAndExpect(page, 'success')
   await next(page)
@@ -1455,7 +1479,7 @@ test('G0-U2-L04 formal course in the forest theatre: script on the wrong friend,
   await codeClick(page, 'event-edit-bird')
   await q('when_start', 'enter_stage', 'say_hello')
   await runAndExpect(page, 'error', '上台的不是该上台的那位')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await codeClick(page, 'event-edit-fox')
   await q('when_start', 'enter_stage', 'say_hello')
   await runAndExpect(page, 'success')
@@ -1468,7 +1492,7 @@ test('G0-U2-L04 formal course in the forest theatre: script on the wrong friend,
   await codeClick(page, 'event-edit-bird')
   await q('when_start', 'enter_stage', 'say_hello')
   await runAndExpect(page, 'error', '小鸟抢在小狐狸前面')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await q('when_clicked', 'enter_stage', 'say_hello')
   // Free play: the start flag brings only the fox; tapping the bird brings it on next.
   await stageClick(page, 'event-flag')
@@ -1482,11 +1506,11 @@ test('G0-U2-L04 formal course in the forest theatre: script on the wrong friend,
 
   // Practice B: the fox has no hat and the bird waits for a bell nobody rings — both need fixing.
   await runAndExpect(page, 'error', '没有事件')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await q('when_start', 'enter_stage', 'say_hello')
   await runAndExpect(page, 'error', '没人上台')
   await codeClick(page, 'event-edit-bird')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await q('when_clicked', 'enter_stage', 'say_hello')
   await runAndExpect(page, 'success')
   await next(page)
@@ -1499,7 +1523,7 @@ test('G0-U2-L04 formal course in the forest theatre: script on the wrong friend,
   await codeClick(page, 'event-edit-rabbit')
   await q('when_clicked', 'enter_stage', 'say_hello')
   await runAndExpect(page, 'error')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await codeClick(page, 'event-edit-frog')
   await q('when_clicked', 'enter_stage', 'say_hello')
   await runAndExpect(page, 'success')
@@ -1551,7 +1575,7 @@ test('G0-U2-L05 formal course in the apple orchard: event on the tree, only the 
   await runAndExpect(page, 'error', '预想')
   await expect(page.getByTestId('grid-feedback')).toContainText('苹果一动不动')
   await expect(apple).toHaveAttribute('data-fallen', 'false')
-  await codeClick(page, 'lesson-clear-program') // the tree's blocks
+  await clearAll(page) // the tree's blocks
   await codeClick(page, 'event-edit-apple')
   await q('when_clicked', 'fall_down')
   await runAndExpect(page, 'success')
@@ -1562,7 +1586,7 @@ test('G0-U2-L05 formal course in the apple orchard: event on the tree, only the 
   await codeClick(page, 'event-edit-apple')
   await q('when_start', 'fall_down')
   await runAndExpect(page, 'error', '苹果就自己掉下来了')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await q('when_clicked', 'fall_down')
   // Free play: tapping the tree or the fox leaves the apple hanging; tapping the apple drops it.
   await lessonPane(page, 'stage')
@@ -1581,7 +1605,7 @@ test('G0-U2-L05 formal course in the apple orchard: event on the tree, only the 
   await codeClick(page, 'event-edit-rabbit')
   await q('when_clicked', 'show_surprise')
   await runAndExpect(page, 'error', '还少一步')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await q('when_bell', 'show_surprise')
   await runAndExpect(page, 'success')
   await expect(page.getByTestId('event-actor-rabbit')).toHaveAttribute('data-surprised', 'true')
@@ -1590,11 +1614,11 @@ test('G0-U2-L05 formal course in the apple orchard: event on the tree, only the 
   // Practice B: the apple waits for a bell the fox rings — fix the apple, then the fox.
   await runAndExpect(page, 'error', '没有落下')
   await codeClick(page, 'event-edit-apple')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await q('when_clicked', 'fall_down')
   await runAndExpect(page, 'error', '点了别的地方也有反应')
   await codeClick(page, 'event-edit-fox')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await runAndExpect(page, 'success')
   await next(page)
 
@@ -1607,7 +1631,7 @@ test('G0-U2-L05 formal course in the apple orchard: event on the tree, only the 
   await codeClick(page, 'event-edit-fox')
   await q('when_bell', 'show_surprise')
   await runAndExpect(page, 'error', '多了不该有的动作')
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await runAndExpect(page, 'success')
   await next(page)
   await lessonPane(page, 'stage')
@@ -1637,7 +1661,7 @@ test('G0-U2-L06 unit project at the meet-and-greet: everyone on start, open and 
   test.setTimeout(240_000)
   const q = async (...types: string[]) => { for (const t of types) await add(page, t) }
   const edit = async (id: string) => { await lessonPane(page, 'code'); await page.getByTestId(`event-edit-${id}`).click() }
-  const clear = async () => { await codeClick(page, 'lesson-clear-program') }
+  const clear = async () => { await clearAll(page) }
   await page.goto('/learn/catalog/G0-U2-L06')
   await expect(page.getByTestId('catalog-lesson-maturity')).toHaveAttribute('data-level', '3')
   await page.getByTestId('event-trial-entry').click()
@@ -2931,7 +2955,7 @@ test('OPS-053 real Blockly editing on the V3 event studio: build, drag, disconne
   await observeEventErrorLab(page)
 
   // Rebuild from an empty canvas with the real palette: a real connected stack.
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await expect(canvasBlocks).toHaveCount(0)
   await add(page, 'when_start')
   await add(page, 'wake_up')
@@ -2985,7 +3009,7 @@ test('OPS-053 save, refresh and restore are owner-scoped: guest A’s event draf
   expect(await readKey(page, KEY_A)).toBeNull()
 
   await observeEventErrorLab(page)
-  await codeClick(page, 'lesson-clear-program')
+  await clearAll(page)
   await add(page, 'when_start')
   await add(page, 'wake_up')
   await waitForSaved(page)

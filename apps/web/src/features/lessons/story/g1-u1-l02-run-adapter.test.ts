@@ -64,6 +64,27 @@ describe('TurnTakingRunAdapter', () => {
     expect(adapter.getLastRunError()).toBeNull()
   })
 
+  it('OPS-078: reset() clears the last bubble, judgment and run state', () => {
+    const adapter = new TurnTakingRunAdapter()
+    const events: RunEvent[] = []
+    const draft = draftWith(CORRECT)
+    adapter.runProgram(draft, (event) => events.push(event))
+    expect(adapter.getStageState().bubble).toBe('你好')
+    vi.advanceTimersByTime(2000)
+    expect(events.at(-1)?.kind).toBe('finished')
+    expect(adapter.getJudgmentResult()?.passed).toBe(true)
+    adapter.reset()
+    expect(adapter.getState()).toEqual({ x: 0, score: 0, running: false, frames: 0 })
+    expect(adapter.getStageState()).toEqual({ foxX: 0, rabbitX: 0, speaker: '', bubble: '', frameIndex: 0 })
+    expect(adapter.getJudgmentResult()).toBeNull()
+    // A reset mid-run must also stop the timer: no more events arrive.
+    const seen = events.length
+    adapter.runProgram(draft, (event) => events.push(event))
+    adapter.reset()
+    vi.advanceTimersByTime(2000)
+    expect(events.length).toBe(seen + 1)
+  })
+
   it('finishes immediately on an empty program without faking playback', () => {
     const adapter = new TurnTakingRunAdapter()
     const events: RunEvent[] = []
