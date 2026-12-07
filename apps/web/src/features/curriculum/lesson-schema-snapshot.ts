@@ -16,6 +16,8 @@ import { g3U3GoldenLessons } from '@/content/curriculum/g3-u3-golden-lessons'
 import { g3U4GoldenLessons } from '@/content/curriculum/g3-u4-golden-lessons'
 import { launchLessons } from '@/content/curriculum/launch-lessons'
 import { g2u3L03SnapshotSteps } from '@/features/lessons/g2-u3-l03/snapshot-steps'
+import { g2u3L04SnapshotSteps } from '@/features/lessons/g2-u3-l04/snapshot-steps'
+import { g2u3L05SnapshotSteps } from '@/features/lessons/g2-u3-l05/snapshot-steps'
 import { g2u3L06SnapshotSteps } from '@/features/lessons/g2-u3-l06/snapshot-steps'
 import { blocklyEngineCapabilities } from './engine-capabilities'
 import { EXAMPLE_DEBT_BASELINE, type CurriculumSnapshot } from './lesson-schema'
@@ -96,6 +98,10 @@ export function readCurriculumSnapshot(): CurriculumSnapshot {
       lessonId: lesson.id, stepId: step.id, positiveExamples: step.solutions.length, negativeExamples: step.counterExamples.length,
     })))).concat(g2u3L03SnapshotSteps.map(step => ({
       lessonId: 'G2-U3-L03', stepId: step.id, positiveExamples: step.positiveExamples.length, negativeExamples: step.negativeExamples.length,
+    }))).concat(g2u3L04SnapshotSteps.map(step => ({
+      lessonId: 'G2-U3-L04', stepId: step.id, positiveExamples: step.positiveExamples.length, negativeExamples: step.negativeExamples.length,
+    }))).concat(g2u3L05SnapshotSteps.map(step => ({
+      lessonId: 'G2-U3-L05', stepId: step.id, positiveExamples: step.positiveExamples.length, negativeExamples: step.negativeExamples.length,
     }))).concat(g2u3L06SnapshotSteps.map(step => ({
       lessonId: 'G2-U3-L06', stepId: step.id, positiveExamples: step.positiveExamples.length, negativeExamples: step.negativeExamples.length,
     }))),

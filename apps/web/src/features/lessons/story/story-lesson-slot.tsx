@@ -41,7 +41,8 @@ type TuneEntry = { block: ProgramBlock; path: TunePath }
  * RELEASE-105 G1-U2: the program list must reach inside “同时开始” lanes and
  * if/else mouths, otherwise a child cannot retune the speed of one racer.
  */
-function flattenProgram(blocks: ProgramBlock[]): TuneEntry[] {
+/** OPS-078: exported so the tuner count (nested blocks included) is unit-testable. */
+export function flattenProgram(blocks: ProgramBlock[]): TuneEntry[] {
   const entries: TuneEntry[] = []
   const visit = (list: ProgramBlock[], prefix: TunePath, key: TuneStep['key']) => {
     list.forEach((block, index) => {
@@ -175,6 +176,10 @@ export function StoryLessonEditorSlot({
     const nextIndex = Math.max(0, Math.min(lesson.steps.length - 1, index))
     setNotice(null)
     appliedRef.current = null
+    // OPS-078: clear the previous step's leftover bubbles and run state
+    // before the new step renders; the shell's own reset does the same
+    // steps as its manual “重来” button.
+    shell?.resetStage?.()
     persist({ ...current, stepIndex: nextIndex, finished: false })
   }
 
@@ -183,6 +188,16 @@ export function StoryLessonEditorSlot({
     if (!current || !lesson) return
     const stepNow = lesson.steps[current.stepIndex]
     if (!stepNow) return
+    // OPS-078: entering a step must not flip the save state to “未保存”.
+    // When the step has no saved program yet and the snapshot is exactly
+    // its starter, there is nothing to persist — the workspace just
+    // rebuilt the starter, the child changed nothing.
+    if (
+      current.programs[stepNow.id] === undefined &&
+      JSON.stringify(next) === JSON.stringify(stepNow.starterBlocks)
+    ) {
+      return
+    }
     if (JSON.stringify(current.programs[stepNow.id] ?? null) === JSON.stringify(next)) return
     persist({
       ...current,
@@ -354,7 +369,9 @@ export function StoryLessonEditorSlot({
 
       <details data-testid="story-block-tuner" style={{ marginTop: 12 }}>
         <summary data-testid="story-tuner-toggle" style={{ cursor: 'pointer', fontWeight: 700 }}>
-          调整积木顺序和选项（{blocks.length} 块）
+          {/* OPS-078: count the tuner rows (flattened, nested blocks included),
+              not the top-level blocks — “（3 块）” for a 7-block program lied. */}
+          调整积木顺序和选项（{tuneEntries.length} 块）
         </summary>
         {blocks.length === 0 ? (
           <p style={{ color: '#5b6b82' }}>画布还是空的，先用上面的积木按钮添加。</p>
@@ -430,6 +447,18 @@ export function StoryLessonEditorSlot({
               {option.text}
             </label>
           ))}
+          {/* OPS-078: choosing an answer must say right/wrong at once — the
+              old UI only gated “完成这一关” on the right answer and never
+              told the child which pick was wrong. */}
+          {draft.reflection ? (
+            <p
+              data-testid="story-reflection-result"
+              data-correct={String(step.reflection?.options[draft.reflection]?.correct ?? false)}
+              style={{ fontWeight: 700 }}
+            >
+              {step.reflection?.options[draft.reflection]?.correct ? '✅ 答对了！' : '❌ 还不对，再想想。'}
+            </p>
+          ) : null}
         </fieldset>
       ) : null}
 

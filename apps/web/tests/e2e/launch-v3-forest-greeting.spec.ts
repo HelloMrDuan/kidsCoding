@@ -208,8 +208,11 @@ test.describe('OPS-056 G1～G8: lesson-02 森林打招呼 on the launch V3 studi
     test.setTimeout(150_000)
     await openAt(page, 1)
     await expectStep(page, 2)
-    await add(page, ...FIXED)
+    // OPS-078: choosing a line only sets the default for blocks added next — pick
+    // it before adding the say block, so the new block carries the chosen line.
+    await add(page, 'when_start', 'move_right')
     await clickLessonControl(page, 'lesson-say-line-lets-play')
+    await add(page, 'say_line')
     const want = [{ type: 'when_start' }, { type: 'move_right' }, { type: 'say_line', line: 'lets-play' }]
     await expect.poll(() => program(page, 'step-2'), { timeout: 10_000 }).toEqual(want)
     await runToSuccess(page)
@@ -226,8 +229,10 @@ test.describe('OPS-056 G1～G8: lesson-02 森林打招呼 on the launch V3 studi
     test.setTimeout(180_000)
     await openAt(page, 1)
     await expectStep(page, 2)
-    await add(page, ...FIXED)
+    // OPS-078: choose before adding the say block (see G4).
+    await add(page, 'when_start', 'move_right')
     await clickLessonControl(page, 'lesson-say-line-hi-all')
+    await add(page, 'say_line')
     await runToSuccess(page)
     await expect(page.getByTestId('stage-character-main')).toContainText('大家好呀！')
     await clickLessonControl(page, 'lesson-complete-step')

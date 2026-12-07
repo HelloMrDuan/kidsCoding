@@ -70,6 +70,7 @@ const STATIC_ENTRY = coachAudioIndex.entries[0]
 
 describe('read aloud', () => {
   afterEach(() => {
+    cleanup()
     stopCoachAudio(false)
     vi.unstubAllGlobals()
   })
@@ -133,6 +134,23 @@ describe('read aloud', () => {
   it('reports false when the browser has neither a clip nor speech synthesis', () => {
     vi.stubGlobal('speechSynthesis', undefined)
     expect(readAloud('这段文字没有静态配音，也没有浏览器朗读')).toBe(false)
+  })
+
+  it('OPS-078: changing the clip stops the old step audio and resets the button', () => {
+    const { spoken, cancel } = stubSpeech()
+    const { rerender } = render(<ReadAloudButton text="第一关的台词" testId="read-aloud" audioKey="step-1" />)
+    const button = screen.getByTestId('read-aloud')
+    fireEvent.click(button)
+    expect(spoken).toHaveLength(1)
+    expect(button).toHaveAttribute('data-speaking', 'true')
+    expect(button).toHaveTextContent('停一停')
+    expect(cancel).toHaveBeenCalledTimes(1)
+    rerender(<ReadAloudButton text="第二关的台词" testId="read-aloud" audioKey="step-2" />)
+    const next = screen.getByTestId('read-aloud')
+    expect(next).toHaveAttribute('data-speaking', 'false')
+    expect(next).toHaveTextContent('听一听')
+    expect(cancel).toHaveBeenCalledTimes(2)
+    expect(spoken).toHaveLength(1)
   })
 })
 

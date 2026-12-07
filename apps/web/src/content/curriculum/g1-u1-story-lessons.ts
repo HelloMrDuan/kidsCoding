@@ -144,17 +144,22 @@ export const G1_U1_L01_STORY_LESSON: StoryLesson = {
       id: 'run-verify',
       kind: 'run',
       title: '运行验收：运行与验收',
-      instruction: '先预测结果，再运行观察；只看文本或截图还不算程序验证。重新拼一遍完整程序，按运行，确认：点击开始后狐狸先打招呼再移动。',
+      // OPS-078: the starter used to be empty, so the step opened on a
+      // blank canvas; the child now verifies with the complete program
+      // they already built (OPENING), not by rebuilding it from scratch.
+      instruction: '先预测结果，再运行观察；只看文本或截图还不算程序验证。用搭好的完整程序运行验证，确认：点击开始后狐狸先打招呼再移动。',
       predict: '运行前先说：你预测狐狸会先打招呼，还是先移动？',
       hints: TIERED_HINTS,
       allowedBlocks: ALL_BLOCKS,
-      starterBlocks: [],
+      starterBlocks: OPENING,
     },
     {
       id: 'error-lab',
       kind: 'error-lab',
       title: '错误实验：边界与修复',
-      instruction: '这是一个故意的错误程序：只有移动，没有对白。先按原样运行，亲眼看看它为什么不能算完成，再修好它：检查对白积木是否接在事件之后，且属于狐狸。',
+      // OPS-078: the old wording gave the verdict away (“为什么不能算完成”)
+      // before the child had run the program and judged it themselves.
+      instruction: '这是一个故意的错误程序：只有移动，没有对白。先按原样运行，看看它算不算完成，再修好它：检查对白积木是否接在事件之后，且属于狐狸。',
       predict: '先猜一猜：只有移动没有对白，算完成吗？',
       predictChoices: [
         { text: '不算完成，缺了对白', when: 'move_only' },
@@ -188,7 +193,9 @@ export const G1_U1_L01_STORY_LESSON: StoryLesson = {
       predict: '想一想：如果对白给了别人，或者先移动后说话，会怎样？',
       hints: TIERED_HINTS,
       allowedBlocks: ALL_BLOCKS,
-      starterBlocks: [],
+      // OPS-078: the review used to open on a blank canvas; seed the
+      // complete program so the child reviews what they actually built.
+      starterBlocks: OPENING,
     },
   ],
   reflection: {
@@ -324,17 +331,22 @@ export const G1_U1_L02_STORY_LESSON: StoryLesson = {
       id: 'run-verify',
       kind: 'run',
       title: '运行验收：运行与验收',
-      instruction: '先预测结果，再运行观察；只看文本或截图还不算程序验证。重新拼一遍完整程序，按运行，确认：两句对白按狐狸→兔子的顺序出现。',
+      // OPS-078: the starter used to be empty, so the step opened on a
+      // blank canvas; the child now verifies with the complete program
+      // they already built (CORRECT_TURN_TAKING), not by rebuilding it.
+      instruction: '先预测结果，再运行观察；只看文本或截图还不算程序验证。用搭好的完整程序运行验证，确认：两句对白按狐狸→兔子的顺序出现。',
       predict: '运行前先说：你预测狐狸先说，还是兔子先说？',
       hints: L02_TIERED_HINTS,
       allowedBlocks: L02_ALL_BLOCKS,
-      starterBlocks: [],
+      starterBlocks: CORRECT_TURN_TAKING,
     },
     {
       id: 'error-lab',
       kind: 'error-lab',
       title: '错误实验：边界与修复',
-      instruction: '这是一个故意的错误程序：兔子先说，狐狸后说。先按原样运行，亲眼看看它为什么不能算完成，再修好它：拆开两个角色的说话时机，逐句运行对照。',
+      // OPS-078: the old wording gave the verdict away (“为什么不能算完成”)
+      // before the child had run the program and judged it themselves.
+      instruction: '这是一个故意的错误程序：兔子先说，狐狸后说。先按原样运行，看看它算不算完成，再修好它：拆开两个角色的说话时机，逐句运行对照。',
       predict: '先猜一猜：兔子先说、狐狸后说，算完成吗？',
       predictChoices: [
         { text: '不算完成，顺序反了', when: 'reversed_order' },
@@ -368,7 +380,9 @@ export const G1_U1_L02_STORY_LESSON: StoryLesson = {
       predict: '想一想：如果兔子先说，或者两个人同时说话，会怎样？',
       hints: L02_TIERED_HINTS,
       allowedBlocks: L02_ALL_BLOCKS,
-      starterBlocks: [],
+      // OPS-078: the review used to open on a blank canvas; seed the
+      // complete program so the child reviews what they actually built.
+      starterBlocks: CORRECT_TURN_TAKING,
     },
   ],
   reflection: {

@@ -954,6 +954,22 @@ export function LessonWorkspace({
     else handleRunStart()
   }, [handleRunStart, handleRunStop])
 
+  /**
+   * OPS-078: stage reset — the same steps the manual “重来” button runs
+   * (stop the live run, adapter reset to the initial stage, clear the
+   * judgment/error). Exposed as ShellControl.resetStage so a slot can clear
+   * the previous step's leftover bubbles and run state when the child
+   * switches steps, instead of each slot re-implementing the sequence.
+   */
+  const handleResetStage = useCallback(() => {
+    handleRunStop()
+    runAdapter?.reset?.()
+    if (runAdapter) setEngineState(runAdapter.getState())
+    setJudgment(null)
+    setJudgmentStale(false)
+    setRunError(null)
+  }, [handleRunStop, runAdapter])
+
   const handleSave = useCallback(() => {
     if (testFailSave) {
       // TEST HOOK (demo route only): report failure without writing.
@@ -1524,6 +1540,16 @@ export function LessonWorkspace({
       running: engineState.running,
       saveState,
       judgment,
+      // OPS-078: stage reset (same steps as the shell's own “重来” button).
+      // Only present when the shell actually has an adapter reset to call,
+      // so slots never get a dead one. Deliberately NOT gated on blocklyV3:
+      // the old full chrome story classroom (story-lab) renders without a
+      // studio layout, but its slots call resetStage on every step switch
+      // and its run adapters all implement reset() — gating on blocklyV3
+      // left those calls as no-ops and the previous step's bubbles and run
+      // state carried over. The manual “重来” button below stays V3-only
+      // (visual); this is wiring only, no new UI.
+      ...(runAdapter?.reset ? { resetStage: handleResetStage } : {}),
       // OPS-039: the same surface, extended so StudioShell can drive the
       // file menu and the stage toggle that used to live in this shell's
       // topbar. `file.save` is intentionally NOT repeated here: save is
@@ -1549,6 +1575,8 @@ export function LessonWorkspace({
       handleRunToggle,
       handleRunStop,
       handleSave,
+      handleResetStage,
+      runAdapter,
       handleNew,
       handleExport,
       handleResetInitial,
@@ -1694,14 +1722,7 @@ export function LessonWorkspace({
         )}
         {blocklyV3 && runAdapter?.reset && (
           <button type="button" className="kc-v3-stage-reset" data-testid="v3-reset-stage"
-            onClick={() => {
-              handleRunStop()
-              runAdapter.reset?.()
-              setEngineState(runAdapter.getState())
-              setJudgment(null)
-              setJudgmentStale(false)
-              setRunError(null)
-            }}>
+            onClick={handleResetStage}>
             ↺ 重来
           </button>
         )}

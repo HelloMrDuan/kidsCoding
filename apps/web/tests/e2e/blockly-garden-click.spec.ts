@@ -1,5 +1,5 @@
 import {expect,test,type Page} from '@playwright/test'
-import {clickLessonControl,expectStageWalk,openForestTools,seedLaunchV3Draft,showLessonPane,solveMistakeStep,solvePracticeStep} from './lesson-pane-helpers'
+import {clearProgramFully,clickLessonControl,expectStageWalk,openForestTools,seedLaunchV3Draft,showLessonPane,solveMistakeStep,solvePracticeStep} from './lesson-pane-helpers'
 
 /**
  * OPS-056: lesson-07 / lesson-08 / lesson-09 now run in the V3 launch studio
@@ -89,7 +89,7 @@ test('lesson 7 teaches real click event: start alone never moves the butterfly',
   await clickLessonControl(page,'lesson-complete-step')
   // TQ-010: 第 4 关 is the designed mistake step — “开始时” flies without a click.
   await expectStep(page,4)
-  await solveMistakeStep(page,{expectCode:'needs-click-trigger',answer:'flew-alone',fix:['when_clicked','move_right'],garden:true})
+  await solveMistakeStep(page,{expectCode:'needs-click-trigger',answer:'flew-alone',fix:['when_clicked','move_right'],garden:true,clearFully:true})
   await expectStageWalk(page,100)
   await clickLessonControl(page,'lesson-complete-step')
   await page.waitForURL('**/project/lesson-07-garden-click/complete')
@@ -285,7 +285,7 @@ test('TQ-010: lesson 7 第 4 关 — “开始时” makes the butterfly fly wit
   await clickLessonControl(page,'mistake-answer-flew-alone')
   await expect(page.getByTestId('mistake-fix')).toContainText('把“开始时”换成“被点击时”')
   await expect(page.getByTestId('lesson-playable-stage')).not.toContainText('哎呀')
-  await clickLessonControl(page,'lesson-clear-program')
+  await clearProgramFully(page)
   await add(page,'when_clicked','move_right')
   await clickLessonControl(page,'run-code-button')
   await expect(page.getByTestId('garden-await-click')).toBeVisible()

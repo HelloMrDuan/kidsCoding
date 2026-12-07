@@ -108,6 +108,8 @@ test('TQ-011: lesson 8 第 3 关 — compare “开始时” with “被点击�
   await clickLessonControl(page,'stage-character-main')
   await expect(page.getByTestId('stage-run-reason')).toContainText('这次一按“运行”就要开始，换成“开始时”开头吧！',{timeout:20_000})
   // Swap the start event.
+  // OPS-078: adding “开始时” replaces the empty “被点击时” hat left by
+  // “清空积木重拼”, so the rebuild lands under the new hat.
   await clickLessonControl(page,'lesson-clear-program')
   for(const type of ['when_start','move_right','say_line'])await clickLessonControl(page,'lesson-add-'+type)
   await clickLessonControl(page,'run-code-button')
