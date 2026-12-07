@@ -26,8 +26,9 @@ describe('SYS-105 curriculum schema gate', () => {
     // OPS-055: G0-U3-L06 joins the trials (+1) with five judged steps (+5).
     // OPS-072: G2-U3-L03 joins the trials (+1) with four judged steps (+4).
     // OPS-073: G2-U3-L04 joins the trials (+1) with four judged steps (+4).
-    expect(real.trials.length).toBe(64 + g2LabLessons)
-    expect(real.steps.length).toBe(127 + g2LabSteps)
+    // OPS-074: G2-U3-L05 joins the trials (+1) with three judged steps (+3).
+    expect(real.trials.length).toBe(65 + g2LabLessons)
+    expect(real.steps.length).toBe(130 + g2LabSteps)
 
     expect(g2LabSteps).toBe(3 * g2LabLessons) // every G2 Scratch lab lesson has exactly 3 judged steps (Hark B)
     expect(real.publicAssets).toContain('v2/hero-studio.webp')

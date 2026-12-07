@@ -5074,6 +5074,28 @@
         "verification": "2026-12-04：本地 npx vitest run src/features/lessons/story src/features/lessons/blockly src/features/lessons/workspace src/features/lessons/voice 53 文件 477 passed；npx vitest run src/features/practice src/content/curriculum 33 文件 440 passed；新 ops-078-story-workbench.test.ts 12 passed（含 ⑦ 停留测试反向验证：撤掉 hold 后失败）；改动文件 npx tsc --noEmit 0 错误（全仓 106 个既有错误均在未动文件）；npx eslint 改动文件 0 错误（4 个既有警告在未动行）。"
       },
       "notes": "2026-12-04 从 main 9789099c 新建分支 ops-078-story-workbench；验收依据为 2026-12-04 16 批真实验收 G1 故事工作台 17 项发现。OPS-068–075（P0 #625–#632）尚未合入 main，待其落地后本条目须重建为追加在 OPS-075 之后。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。无真实浏览器：⑥⑦⑰ 及其他需真机验证的项记为待 chief 浏览器复验。"
+    },
+    {
+      "id": "OPS-074",
+      "title": "G2-U3-L05 真实 Scratch GUI Studio 接入（P0-4 第三课）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "按项目负责人 2026-12-04 最终整改指令第一批 P0 第 4 项，G2-U3-L05《倒计时游戏结束》真实 Scratch GUI Studio 接入。旧受限 VM 课堂已开发完成，不重复开发课程，只照 L02（OPS-042）补 Studio 入口：studio/build-starter.ts（每关真实 .sb3，compileProject 同源，三幅沙箱 SVG 原文逐字嵌入、真实 md5）、l05-studio-lesson.ts（3 关）、project-store.ts（新库 kidscoding-g2-u3-l05）、run-trace.ts（真实 VM 逐帧，judgeRun 不改；照本课 node-vm-runner 与沙箱同款做法，虚拟时钟 finally 恢复）、studio 页全文改写（文案取 L05_CONTENT，预测为 timeLeft 数字 + 广播后得分是否变化）、路由、build-starter/studio-core/页测试、E2E spec；lesson-maturity.ts 只登记 Studio 路由（不登记旧 /learn 路由），试玩计数 64→65；studio 首页加入口。恢复校验按 P0-6 强校验从一开始写（复用 OPS-071 共享 validateRestoredProject 全内容比对，失败不放行；不留本地名集合校验）。project-store 按 owner 隔离（复用 currentLessonDraftOwner / isKnownOwner，键 [owner, 关卡 id] 与 [owner, 'meta:lastLevel']），身份未确认时不读不写；初始化与切关读存档区分“不存在”（null，走初始作品）与“读取异常”（抛错，fail-closed，不载入初始作品、不放行保存）；补 A/B 账号隔离、读取异常、恢复后原存档字节不变测试。不改 judge、contract、params、compile 教学参数，不改旧课堂与 L02，不改既存 judge.vm.test.ts，lesson-task-register.json 里 L05 仍 in_review / outline_not_playable。",
+      "acceptance": [
+        "Studio 路由 /studio/scratch/g2-u3-l05 返回 200 且 GUI iframe 挂载",
+        "课程详情页出现试玩入口并链到 Studio；每关 starter 载入后恰好 1 个舞台且角色名与 compileProject 一致",
+        "恢复完成前检查按钮禁用；切关先保存、保存失败不切换",
+        "恢复校验：存档与编辑器内容名集合不一致时不设已保存、不放行检查/切关、不载入初始作品",
+        "回归测试通过；tsc/eslint 改动文件 0 错误",
+        "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/631",
+        "verification": "2026-12-04：本地 npx vitest run g2-u3-l05/studio + judge.vm.test.ts + lesson-maturity.test.ts 5 文件 47 passed（studio 新测试 21 + 既存 judge.vm 19 + maturity 7）；npx eslint 改动文件 0 错误 0 警告；npx tsc --noEmit 改动文件 0 错误（全仓 106 错误与 main 一致，既存）；npx playwright test g2-u3-l05-studio.spec.ts --list 12 用例可加载，真实 GUI 回归由 CI 跑。"
+      },
+      "notes": "2026-12-04 从 main 39453147 新建分支 ops-074-g2-u3-l05-studio；验收依据为 2026-12-04 16 批真实验收（G2-U3-L03～L06 课堂不可达）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。2026-12-06 并行整改变基至新 main 4fe829db（#629 已合并）：业务代码复用已验收的恢复校验、owner 隔离、操作互斥及读取异常保护（OPS-072 HOLD 两项从一开始落地）；lesson-maturity.ts 试玩计数按本分支为 63→64，串行合并时 #630 先合并，chief 已重算为 65（steps 按实测 123+4+3=130）。既存 judge.vm.test.ts 的“10 秒倒计时”一案在本机合跑时曾因 5 秒超时而间歇失败（并行争 CPU 的既存抖动），未改该测试。"
     }
     ]
 }

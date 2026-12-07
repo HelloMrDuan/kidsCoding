@@ -38,6 +38,11 @@ export default function StudioHomePage() {
             判断碰撞得分（Scratch GUI 全屏课堂）
           </Link>
         </li>
+<li>
+          <Link href="/studio/scratch/g2-u3-l05">
+            倒计时游戏结束（Scratch GUI 全屏课堂）
+          </Link>
+        </li>
       </ul>
       <p>其他课程还在逐课接入中，这里先不列出。</p>
       <p>
