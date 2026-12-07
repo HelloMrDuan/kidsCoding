@@ -304,7 +304,7 @@ export function StoryPracticeRunner({
         <p className="mt-2 text-xs text-slate-500" data-testid="practice-save-state" data-state={saveState}>
           {saveState === 'saved' ? '已保存到这台设备，可重新打开继续改。' : saveState === 'failed' ? '本机保存失败：浏览器可能禁用了存储。' : '程序有改动，尚未保存。'}
         </p>
-        <p className="mt-1 break-all font-mono text-[10px] text-slate-400">练习草稿键：{practiceDraftKey(owner, exercise.id)}</p>
+        <p className="mt-1 break-all font-mono text-[10px] text-slate-400">练习草稿键：{practiceDraftKey(owner, exercise.id) ?? '身份未确认，暂不能保存到本机'}</p>
       </section>
     </div>
   )

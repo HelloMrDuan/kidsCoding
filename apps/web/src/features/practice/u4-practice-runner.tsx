@@ -9,6 +9,7 @@
  */
 import { useCallback, useMemo } from 'react'
 
+import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 import type { U4PracticePageConfig } from '@/features/lessons/g2-u4/shared/scratch-course-page'
 import { ScratchCoursePage } from '@/features/lessons/g2-u4/shared/scratch-course-page'
 
@@ -74,5 +75,13 @@ export function U4PracticeRunner({
     [exercise, label, mode, persist],
   )
 
-  return <ScratchCoursePage practice={practice} owner={owner ?? 'guest'} host={host} />
+  if (!isKnownOwner(owner)) {
+    return (
+      <p className="rounded-2xl bg-white p-5 text-sm text-slate-600" data-testid={`practice-runner-${exercise.kind}`}>
+        还没有确认学习身份，这台设备上的作品暂时无法安全保存。请刷新页面，或从课堂重新进入练习。
+      </p>
+    )
+  }
+
+  return <ScratchCoursePage practice={practice} owner={owner} host={host} />
 }

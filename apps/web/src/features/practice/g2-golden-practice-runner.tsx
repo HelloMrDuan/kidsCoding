@@ -5,17 +5,19 @@
  *
  * 与正式课堂使用同一个 ScratchCourseEditor / 真实 Scratch GUI / 真实 VM
  * 判定；这里只把课堂活动改成一次练习目标，使用独立 .sb3 草稿键，并把真实
- * 通过记录写入练习信封。旧 scratch-g2 实验台的同键草稿会在首次打开时迁移
- * 到统一作品库，避免孩子换练习后丢失已保存的作品。
+ * 通过记录写入练习信封。旧 scratch-g2 实验台的同键草稿在首次打开时只会
+ * 复制到统一作品库：仅限已确认的访客、只增不覆盖，旧档案保留不删除。
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
+import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 import { loadCourseProject, saveCourseProject } from '@/features/lessons/golden-scratch/course-project-store'
 import type { CourseJudgment, ScratchGoldenCourse } from '@/features/lessons/golden-scratch/scratch-course-editor'
 import { ScratchCourseEditor } from '@/features/lessons/golden-scratch/scratch-course-editor'
-import { readG2Draft, removeG2Draft } from '@/features/scratch-g2/scratch-g2-draft'
+import { readG2Draft } from '@/features/scratch-g2/scratch-g2-draft'
 
 import { G2_GOLDEN_COURSES, G2_GOLDEN_PRACTICE_JUDGES, g2GoldenArchiveKeyFor } from './g2-golden-practice'
+import { adoptLegacyPracticeArchive } from './g2-legacy-practice-migration'
 import type { PracticeKind, ScratchPracticeExercise } from './practice-model'
 import {
   PRACTICE_CHANGED_EVENT,
@@ -44,7 +46,6 @@ export function G2GoldenPracticeRunner({
 }) {
   const entry = G2_GOLDEN_COURSES[exercise.sourceLessonId]
   const archiveKey = g2GoldenArchiveKeyFor(exercise.id, exercise.sourceLessonId)
-  const ownerId = owner ?? 'guest'
 
   const course = useMemo<ScratchGoldenCourse | null>(() => {
     if (!entry) return null
@@ -65,36 +66,24 @@ export function G2GoldenPracticeRunner({
     }
   }, [archiveKey, entry, exercise, mode])
 
-  // One-time migration from the old scratch-g2 lab draft: the golden editor
-  // reads the unified course-project store, so an already-saved practice work
-  // must move there before the editor mounts. Best effort; never block.
+  // One-time adoption of the old scratch-g2 lab draft: the golden editor reads
+  // the unified course-project store, so an already-saved practice work must be
+  // copied there before the editor mounts. Guest-only, claim-gated, additive;
+  // the old archive is left in place. Best effort; never block.
   const [migrated, setMigrated] = useState(false)
   useEffect(() => {
     let active = true
     void (async () => {
-      try {
-        const existing = await loadCourseProject(ownerId, archiveKey)
-        if (!existing) {
-          const legacy = await readG2Draft(archiveKey)
-          if (legacy) {
-            await saveCourseProject(ownerId, archiveKey, {
-              archive: legacy,
-              stepIndex: 0,
-              observed: false,
-              achievementEarned: false,
-              verified: false,
-              revision: 0,
-            })
-            await removeG2Draft(archiveKey).catch(() => {})
-          }
-        }
-      } catch {
-        // Keep the editor usable with the lesson sample when storage is blocked.
-      }
+      await adoptLegacyPracticeArchive(owner, archiveKey, {
+        storage: window.localStorage,
+        loadProject: loadCourseProject,
+        saveProject: saveCourseProject,
+        readLegacyArchive: readG2Draft,
+      })
       if (active) setMigrated(true)
     })()
     return () => { active = false }
-  }, [archiveKey, ownerId])
+  }, [archiveKey, owner])
 
   const persist = useCallback((passed: boolean) => {
     const prior = readPracticeDraft(window.localStorage, owner, exercise.id)
@@ -129,6 +118,14 @@ export function G2GoldenPracticeRunner({
     return <p className="rounded-2xl bg-white p-5 text-sm text-slate-600" data-testid={`practice-runner-${exercise.kind}`}>这节练习依赖的 Scratch 课堂还没有集成。</p>
   }
 
+  if (!isKnownOwner(owner)) {
+    return (
+      <p className="rounded-2xl bg-white p-5 text-sm text-slate-600" data-testid={`practice-runner-${exercise.kind}`}>
+        还没有确认学习身份，这台设备上的作品暂时无法安全保存。请刷新页面，或从课堂重新进入练习。
+      </p>
+    )
+  }
+
   if (!migrated) {
     return <p className="rounded-2xl bg-white p-5 text-sm text-slate-600" data-testid={`practice-runner-${exercise.kind}`}>正在准备练习作品…</p>
   }
@@ -136,7 +133,7 @@ export function G2GoldenPracticeRunner({
   return (
     <ScratchCourseEditor
       course={course}
-      owner={ownerId}
+      owner={owner}
       host={host}
       judge={judge}
       sessionEndpoint="/api/lesson-draft-owner"

@@ -12,6 +12,7 @@ import { readScratchDraftMeta, removeScratchDraft } from '@/features/scratch-vm/
 import { findUploadConflicts } from './cloud-upload-conflict'
 import { collectGridWorks, removeGridWork } from './grid-portfolio'
 import { collectPracticeWorks, readPracticeDraft, removePracticeDraft } from '@/features/practice/practice-storage'
+import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 import { removeCourseProject } from '@/features/lessons/golden-scratch/course-project-store'
 import { removeG2Draft } from '@/features/scratch-g2/scratch-g2-draft'
 import { removeLaunchProjectDraft } from '@/features/lessons/launch-v3/launch-v3-project'
@@ -205,8 +206,8 @@ export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | nul
         const exerciseId = work.id.slice('practice:'.length)
         const draft = readPracticeDraft(window.localStorage, progressOwner, exerciseId)
         removePracticeDraft(window.localStorage, progressOwner, exerciseId)
-        if (draft?.engine === 'scratch' && draft.archiveKey?.startsWith('G3-')) {
-          await removeCourseProject(progressOwner ?? 'guest', draft.archiveKey)
+        if (draft?.engine === 'scratch' && draft.archiveKey?.startsWith('G3-') && isKnownOwner(progressOwner)) {
+          await removeCourseProject(progressOwner, draft.archiveKey)
         }
         refresh()
       } else if (work.id.startsWith('grid:')) {
