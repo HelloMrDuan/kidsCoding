@@ -5115,7 +5115,7 @@
       ],
       "evidence": {
         "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/632",
-        "verification": "2026-12-04：本地 npx vitest run g2-u3-l06/studio + judge.vm.test.ts + lesson-maturity.test.ts 5 文件 36 passed（studio 新测试 22 + 既存 judge.vm 7 + maturity 7）；npx eslint 改动文件 0 错误 0 警告；npx tsc --noEmit 改动文件 0 错误（全仓 106 错误与 main 一致，既存）；npx playwright test g2-u3-l06-studio.spec.ts --list 14 用例可加载，真实 GUI 回归由 CI 跑。"
+        "verification": "2026-12-04：本地 npx vitest run g2-u3-l06/studio + judge.vm.test.ts + lesson-maturity.test.ts 5 文件 36 passed（studio 新测试 22 + 既存 judge.vm 7 + maturity 7）；npx eslint 改动文件 0 错误 0 警告；npx tsc --noEmit 改动文件 0 错误（全仓 106 错误与 main 一致，既存）；npx playwright test g2-u3-l06-studio.spec.ts --list 14 用例可加载，真实 GUI 回归由 CI 跑。2026-12-07：L06 studio spec E2E pass 已登记入 release-evidence-v1.json（PR #645）：apps/web/tests/e2e/g2-u3-l06-studio.spec.ts 真 Chrome 11/11/0，PR #632 与 main c9be8126 push CI（run 47742265231）均通过；ChatGPT 增量复核 PASS。"
       },
       "notes": "2026-12-04 从 main 39453147 新建分支 ops-075-g2-u3-l06-studio；验收依据为 2026-12-04 16 批真实验收（G2-U3-L03～L06 课堂不可达）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。台账串行注意：#624–#628 与 #629/#630/#631 先合并后，本 PR 的台账部分须以新 main 为基重建；lesson-maturity.ts 试玩计数须随 OPS-072–074 的合并重算。缺口：切关恢复校验失败分支暂无页测试覆盖（setup 有），建议复核时补一案或在 E2E 里覆盖。2026-12-06 并行整改：变基至 main 4fe829db（merge commit）；落地 #628/#629 已验收的恢复校验、owner 隔离、操作互斥与异常保护；补齐切关恢复校验失败分支的页测试；试玩计数在本树为 63→64，合并时 #630/#631 已先行，chief 已统一重算为 66（steps 按实测 123+4+3+4=134）；页测试 8→19，新增 project-store 测试 6 项。"
     }
