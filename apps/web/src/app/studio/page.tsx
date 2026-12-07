@@ -38,9 +38,14 @@ export default function StudioHomePage() {
             判断碰撞得分（Scratch GUI 全屏课堂）
           </Link>
         </li>
-<li>
+        <li>
           <Link href="/studio/scratch/g2-u3-l05">
             倒计时游戏结束（Scratch GUI 全屏课堂）
+          </Link>
+        </li>
+        <li>
+          <Link href="/studio/scratch/g2-u3-l06">
+            水果接力挑战（Scratch GUI 全屏课堂）
           </Link>
         </li>
       </ul>

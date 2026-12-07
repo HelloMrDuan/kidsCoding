@@ -2261,5 +2261,33 @@
       "humanApproved": {
         "status": "unchecked"
       }
-    }  }
+    },
+    "G2-U3-L06": {
+      "contentReviewed": {
+        "status": "unchecked",
+        "note": "暂无独立人工教研复核"
+      },
+      "engineProductionReady": {
+        "status": "unchecked",
+        "note": "真实 Scratch GUI Studio 课堂（OPS-075 接入）：真实 VM + 桥接直读当前作品；目标浏览器与真实设备验收未做"
+      },
+      "assessmentE2EPassed": {
+        "status": "unchecked",
+        "note": "tests/e2e/g2-u3-l06-studio.spec.ts（G2-U3-L06 用例）需在 PR 与 main CI 真 Chrome 通过后再登记"
+      },
+      "licensedAssetsReady": {
+        "status": "unchecked",
+        "note": "本课未新增公开素材；Scratch VM 运行库 AGPL/第三方许可审查待完成"
+      },
+      "progressVerified": {
+        "status": "unchecked"
+      },
+      "minorPrivacyApproved": {
+        "status": "unchecked"
+      },
+      "humanApproved": {
+        "status": "unchecked"
+      }
+    }
+  }
 }
