@@ -9,11 +9,17 @@ const L01 = 'G2-U1-L01'
 const L01_SAMPLE = 'public/scratch-samples/g2-u1-l01-park-friends.sb3.b64'
 
 test.describe('G2-U1-L01 认识舞台与精灵', () => {
-  test('catalog entry opens the lab; clicking each sprite runs its own click script in the VM (practice A + prediction)', async ({page}) => {
-    test.setTimeout(150_000)
+  test('catalog trial opens the accepted golden workbench; the legacy lab still runs each sprite click script in the VM (practice A + prediction)', async ({page}) => {
+    test.setTimeout(180_000)
     await page.goto(`/learn/catalog/${L01}`)
     await expect(page.getByTestId('catalog-lesson-maturity')).toHaveAttribute('data-level', '3')
     await page.getByTestId('scratch-trial-entry').click()
+    // OPS-086: the catalog trial entry now opens the accepted Scratch teaching
+    // workbench. The legacy lab below stays directly reachable and remains the
+    // page under test for real VM sprite behaviour.
+    await expect(page).toHaveURL(new RegExp(`/learn/scratch-lab/${L01}/golden$`))
+    await expect(page.getByRole('button', {name: '任务指引'})).toBeVisible({timeout: 90_000})
+    await page.goto(`/learn/scratch-lab/${L01}`)
     await expect(page.getByTestId('g2-vm-status')).toContainText('已加载项目', {timeout: 60_000})
     await expect(page.getByRole('heading', {name: '认识舞台与精灵'})).toBeVisible()
     await expect(page.getByText('不保存正式成绩').first()).toBeVisible()
