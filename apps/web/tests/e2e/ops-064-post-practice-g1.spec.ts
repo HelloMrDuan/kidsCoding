@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
+import { expectClassroomLinkMatchesRegistry } from './_fixtures/practice-classroom'
+
 /**
  * OPS-064 G1-U1-L01 课后练习验收。
  * 真实 Chrome 下用 L01 故事判定、Blockly V3 工作区与 L01 舞台；
@@ -117,6 +119,19 @@ test('OPS-064 创作：选观众互动版、保存作品、作品中心重开', 
   await waitWorkspace(page)
   await expect(page.getByTestId('practice-run-status')).toContainText('已恢复', { timeout: 10_000 })
   await expect(page.getByTestId('practice-goal-audience-duet')).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('OPS-084 G1 练习回课堂跟随成熟度登记表，不再进入旧版 full chrome 故事课堂', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'desktop functional pass')
+  await page.goto('/learn/practice/G1-U1-L01')
+  await expect(page.getByTestId('practice-runner-basic')).toBeVisible({ timeout: 30_000 })
+
+  const { trialRoute, href } = await expectClassroomLinkMatchesRegistry(page, 'G1-U1-L01')
+  expect(trialRoute).toBe('/learn/story-lab/G1-U1-L01/golden')
+  expect(href).toBe(trialRoute)
+
+  await page.getByTestId('practice-classroom-link').click()
+  await expect(page).toHaveURL(/\/learn\/story-lab\/G1-U1-L01\/golden$/)
 })
 
 for (const viewport of [

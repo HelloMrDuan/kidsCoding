@@ -64,11 +64,14 @@ export function ScratchPracticeRunner({
   owner,
   onSaved,
   mode = 'practice',
+  classroomHref,
 }: {
   exercise: ScratchPracticeExercise
   owner: string | null
   onSaved: () => void
   mode?: 'practice' | 'project'
+  /** OPS-084：内层“回课堂”与练习 chrome 共用服务端解析的同一入口。 */
+  classroomHref?: string
 }) {
   const base = useMemo(() => lessonFor(exercise), [exercise])
   const taskId = (exercise.taskId ?? (exercise.kind === 'basic' ? 'practiceB' : exercise.kind === 'advanced' ? 'debug' : 'create')) as G2Task['id']
@@ -141,7 +144,7 @@ export function ScratchPracticeRunner({
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Link href={`/learn/scratch-lab/${exercise.sourceLessonId}`} className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">{copy.back}</Link>
+            <Link href={classroomHref ?? `/learn/scratch-lab/${exercise.sourceLessonId}`} data-testid="practice-classroom-link-inner" className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">{copy.back}</Link>
             <Link href="/learn/map" className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">返回学习地图</Link>
             <Link href="/learn/portfolio" className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">查看我的作品</Link>
           </div>
