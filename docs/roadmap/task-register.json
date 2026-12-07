@@ -4984,9 +4984,9 @@
       ],
       "evidence": {
         "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/644",
-        "verification": "2026-12-07 本地真实 Chrome（1440×900 / 1366×768 / 768×1024 / 375×812）与生产构建：g2-golden-park-friends.spec.ts 7 项全通过；park-friends-runtime 单测 2/2；改动文件 tsc/eslint 0 错误；golden 路由已进入构建产物。等待独立审核与 CI 实际结果。"
+        "verification": "2026-12-07 本地真实 Chrome（1440×900 / 1366×768 / 768×1024 / 375×812）与生产构建：g2-golden-park-friends.spec.ts 7 项全通过；park-friends-runtime 单测 2/2；改动文件 tsc/eslint 0 错误；golden 路由已进入构建产物。CI（HEAD 54537844）：curriculum content checks（run 47749486695）、Creation workspaces real Chrome（run 47749486672）、mandatory task accountability 全部 success。等待独立审核。"
       },
-      "notes": "2026-12-07 实施完成，PR #644（draft，待独立审核与 CI）：G2-U1-L01 迁入已验收 ScratchCourseEditor，仅本课接线、判定与测试；未改宿主、未改 V2、未合并、未部署。旧路由保留。"
+      "notes": "2026-12-07 实施完成，PR #644（待独立审核，HEAD 54537844 CI 全绿）：G2-U1-L01 迁入已验收 ScratchCourseEditor，仅本课接线、判定与测试；未改宿主、未改 V2、未合并、未部署。旧路由保留。"
     },
     {
       "id": "OPS-087",
