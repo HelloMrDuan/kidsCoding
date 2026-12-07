@@ -2275,11 +2275,18 @@
         "status": "pass",
         "evidence": [
           {
+            "kind": "ci",
+            "ref": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/47742265231"
+          },
+          {
             "kind": "file",
-            "ref": "tests/e2e/g2-u3-l06-studio.spec.ts"
+            "ref": "apps/web/tests/e2e/g2-u3-l06-studio.spec.ts"
           }
         ],
-        "note": "tests/e2e/g2-u3-l06-studio.spec.ts 真 Chrome 11/11/0：PR #632（merge c9be8126）与 main c9be8126 push CI 均通过；审阅：ChatGPT 增量复核 PASS（2026-12-07）；登记：2026-12-07"
+        "reviewer": "ChatGPT",
+        "reviewerRole": "independent",
+        "date": "2026-12-07",
+        "note": "apps/web/tests/e2e/g2-u3-l06-studio.spec.ts 真 Chrome 11/11/0：PR #632（merge c9be8126）与 main c9be8126 push CI（run 47742265231）均通过；审阅：ChatGPT 增量复核 PASS（2026-12-07）；登记：2026-12-07"
       },
       "licensedAssetsReady": {
         "status": "unchecked",
