@@ -130,6 +130,11 @@ test('OPS-085 G1 story family: guided run, blocked completion, starter recovery 
   await expect(verdict).toContainText('通过：', { timeout: 30_000 })
   await page.getByTestId('story-complete-step').click()
   await expect(slot).toHaveAttribute('data-step', 'scene-practice')
+  // OPS-085: the practice level opens on the snow mountain although the
+  // lesson default is the forest; the step-switch reset must show the level's
+  // own start scene, the same one the run seeds on its first frame.
+  const stage = page.getByTestId('story-generic-stage')
+  await expect(stage).toHaveAttribute('data-scene', 'snow_mountain')
 
   // Practice: completion is blocked again, starter recovery removes the extra
   // block, then 雪山 → 移动 → 森林 passes for real.
@@ -158,6 +163,25 @@ test('OPS-085 G1 story family: guided run, blocked completion, starter recovery 
   await page.reload()
   await expectV3Shell(page, 'G1-U1-L03')
   await expect(page.getByTestId('story-lesson-slot')).toHaveAttribute('data-step', 'scene-creative')
+  await expect(stage).toHaveAttribute('data-scene', 'forest')
+
+  // Back on the snow practice level, both the manual 重来 and a full refresh
+  // restore must show the same scene as the step-switch reset.
+  await page.getByTestId('story-step-scene-practice').click()
+  await expect(slot).toHaveAttribute('data-step', 'scene-practice')
+  await expect(stage).toHaveAttribute('data-scene', 'snow_mountain')
+  await page.getByTestId('v3-reset-stage').click()
+  await expect(stage).toHaveAttribute('data-scene', 'snow_mountain')
+  await expect.poll(() => page.evaluate(key => {
+    const raw = localStorage.getItem(key)
+    if (!raw) return null
+    const draft = JSON.parse(raw)
+    return draft.script?.stepIndex ?? draft.stepIndex ?? null
+  }, 'kids-lesson-owner-v1:guest:kidscoding-draft:G1-U1-L03')).toBe(2)
+  await page.reload()
+  await expectV3Shell(page, 'G1-U1-L03')
+  await expect(page.getByTestId('story-lesson-slot')).toHaveAttribute('data-step', 'scene-practice')
+  await expect(stage).toHaveAttribute('data-scene', 'snow_mountain')
 
   // The course detail page's trial CTA resolves to this same golden route for
   // a data-driven lesson (registration is what makes it reachable).

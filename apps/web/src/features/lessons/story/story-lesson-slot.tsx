@@ -149,6 +149,17 @@ export function StoryLessonEditorSlot({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  // OPS-085: the run adapter's pre-run stage must use the restored level's
+  // own start scene (a refresh can restore a later level, e.g. the snow
+  // practice). Sync once per mounted slot after the shell is available.
+  const syncedStepLessonRef = useRef<string | null>(null)
+  useEffect(() => {
+    if (!shell || !lesson) return
+    if (syncedStepLessonRef.current === lesson.id) return
+    syncedStepLessonRef.current = lesson.id
+    shell.syncStep?.(draftRef.current?.stepIndex ?? 0)
+  }, [shell, lesson])
+
   /** A real run judgment arrived: record what happened on this step. */
   useEffect(() => {
     if (!judgment || !lesson) return
@@ -192,7 +203,9 @@ export function StoryLessonEditorSlot({
     appliedRef.current = null
     // OPS-078: clear the previous step's leftover bubbles and run state
     // before the new step renders; the shell's own reset does the same
-    // steps as its manual “重来” button.
+    // steps as its manual “重来” button. OPS-085: report the new level
+    // first so a level with its own start scene resets to that scene.
+    shell?.syncStep?.(nextIndex)
     shell?.resetStage?.()
     persist({ ...current, stepIndex: nextIndex, finished: false })
   }
