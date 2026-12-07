@@ -4954,8 +4954,10 @@
       "priority": "P1",
       "category": "OPS",
       "status": "blocked",
-      "dependencies": [],
-      "scope": "按项目负责人 2026-12-06 指令，Claude 负责 G1 故事课堂 V3 迁移。依据：Claude 已完成 96 节课程分类整改矩阵，整体方案获 duan 认可。实施 PR 展开具体范围与验收标准，并附真实运行证据。不重建公共平台；V2 冻结。G1 共享文件修改限制待 #635（OPS-078）合并后由 chief 通知解除，方可动共享文件；无冲突任务可先行。",
+      "dependencies": [
+        "OPS-078"
+      ],
+      "scope": "按项目负责人 2026-12-06 指令，Claude 负责 G1 故事课堂 V3 迁移。依据：Claude 已完成 96 节课程分类整改矩阵，整体方案获 duan 认可。实施 PR 展开具体范围与验收标准，并附真实运行证据。不重建公共平台；V2 冻结。G1 共享文件修改限制已随 #635（OPS-078）合并解除（2026-12-07，merge 447a92c5），可动共享文件。",
       "acceptance": [
         "按 Claude 96 节课程分类整改矩阵实施 G1 故事课堂 V3 迁移",
         "实施 PR 展开具体验收标准并附真实运行证据",
@@ -4966,7 +4968,7 @@
         "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/640",
         "verification": "2026-12-06 duan 指令一次性登记（OPS-082～088）；负责人见 notes；实施 PR 待建。"
       },
-      "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。依赖 OPS-078（#635）：G1 共享文件修改限制待 #635 合并后由 chief 通知解除。登记阶段临时状态 blocked：本条目为 2026-12-06 一次性登记新增，尚未开工；blocked 仅为满足台账门禁的登记阶段临时状态，不代表技术实现失败；等待 #635 合并后方可开工，实施 PR 开工时同步调整为 in_progress。正式依赖（临时写入 notes，待 #635 合并后补回 dependencies 字段）：本任务依赖 OPS-078（#635，G1 故事工作台）；#635 合并前禁止修改 G1 共享文件；#635 合并后由 chief 通知解除限制，并补回正式依赖字段。"
+      "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。依赖 OPS-078（#635）：G1 共享文件修改限制待 #635 合并后由 chief 通知解除。登记阶段临时状态 blocked：本条目为 2026-12-06 一次性登记新增，尚未开工；blocked 仅为满足台账门禁的登记阶段临时状态，不代表技术实现失败；等待 #635 合并后方可开工，实施 PR 开工时同步调整为 in_progress。正式依赖已补回：dependencies 字段已设为 [\"OPS-078\"]（2026-12-07，#635 已合并 merge 447a92c5，G1 共享文件限制已解除）。"
     },
     {
       "id": "OPS-086",
@@ -5096,6 +5098,26 @@
         "verification": "2026-12-04：本地 npx vitest run g2-u3-l05/studio + judge.vm.test.ts + lesson-maturity.test.ts 5 文件 47 passed（studio 新测试 21 + 既存 judge.vm 19 + maturity 7）；npx eslint 改动文件 0 错误 0 警告；npx tsc --noEmit 改动文件 0 错误（全仓 106 错误与 main 一致，既存）；npx playwright test g2-u3-l05-studio.spec.ts --list 12 用例可加载，真实 GUI 回归由 CI 跑。"
       },
       "notes": "2026-12-04 从 main 39453147 新建分支 ops-074-g2-u3-l05-studio；验收依据为 2026-12-04 16 批真实验收（G2-U3-L03～L06 课堂不可达）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。2026-12-06 并行整改变基至新 main 4fe829db（#629 已合并）：业务代码复用已验收的恢复校验、owner 隔离、操作互斥及读取异常保护（OPS-072 HOLD 两项从一开始落地）；lesson-maturity.ts 试玩计数按本分支为 63→64，串行合并时 #630 先合并，chief 已重算为 65（steps 按实测 123+4+3=130）。既存 judge.vm.test.ts 的“10 秒倒计时”一案在本机合跑时曾因 5 秒超时而间歇失败（并行争 CPU 的既存抖动），未改该测试。"
+    },
+    {
+      "id": "OPS-089",
+      "title": "G2-U3 Studio 真实浏览器回归 CI 补齐",
+      "priority": "P1",
+      "category": "OPS",
+      "status": "blocked",
+      "dependencies": [],
+      "scope": "按项目负责人 2026-12-07 正式裁定，L03、L05 的真实 Studio E2E CI 接线缺口统一纳入本编号，不另立编号。核查结论（main 2183eb18，2026-12-07）：L02 的 classroom/shell-gap-a/vm 三项均已接线，无 studio spec 文件；L03 的 studio spec（g2-u3-l03-studio.spec.ts，6 用例）存在但未被任何 CI job 执行；L04 四项均已接线（含 g2-u3-l04-studio-trial，8 用例）；L05 的 studio spec（g2-u3-l05-studio.spec.ts，6 用例）存在但未被任何 CI job 执行；L06 的 studio spec 由在途 #632 接线（11 用例）。本项为 L03、L05 各补一个专属 trial job，复用 #630（L04）、#632（L06）已验证的做法：本地 Scratch GUI 宿主（npm pack + SHA-512 校验解包，prepare.mjs）、SCRATCH_PARENT_ORIGIN=http://127.0.0.1:3100 与 E2E 服务器 origin 逐字一致、paths 入口、计数门禁（want_total=6、want_skipped=0）。断言不放宽，关键用例不跳过。不阻塞当前 P0/P1 剩余 PR 收口。",
+      "acceptance": [
+        "g2-u3-l03-studio.spec.ts 由专属 trial job 在真实 Chrome 下执行，计数门禁 total 6、skipped 0、failures 0",
+        "g2-u3-l05-studio.spec.ts 由专属 trial job 在真实 Chrome 下执行，计数门禁 total 6、skipped 0、failures 0",
+        "复用 #630/#632 已验证的本地宿主与 origin 配置；断言不放宽，关键用例不跳过",
+        "回归测试通过；tsc/eslint 改动文件 0 错误",
+        "不修改未合并课程实现、其他 Agent 分支、正式发布状态；不自行合并、部署或关账"
+      ],
+      "evidence": {
+        "verification": "2026-12-07 duan 正式裁定：L03、L05 接线缺口统一纳入 OPS-089，不另立编号；命名「G2-U3 Studio 真实浏览器回归 CI 补齐」；L02～L06 核查见 scope。"
+      },
+      "notes": "2026-12-07 duan 正式裁定登记；L03、L05 统一纳入本编号，不另立。登记阶段临时状态 blocked：本条目为登记新增，尚未开工；blocked 仅为满足台账门禁的登记阶段临时状态，不代表技术实现失败；实施 PR 开工时同步调整为 in_progress。不阻塞当前 P0/P1 剩余 PR 收口（#632、#637）。附带发现：L06 的 classroom/vm spec（g2-u3-l06-classroom.spec.ts、g2-u3-l06-vm.spec.ts）在 main 2183eb18 中无任何 workflow 引用（9 个 workflow 文件均未引用 g2-u3-l06）；#632 只接线 L06 studio spec；classroom/vm 接线缺口另议，不在本项验收内。"
     }
     ]
 }
