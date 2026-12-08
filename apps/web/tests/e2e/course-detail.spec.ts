@@ -5,10 +5,11 @@ import { expect, test, type Page } from '@playwright/test'
  *
  * The four approved samples (G0/G1/G2/G3 U1 L01) must all render the same
  * structure — back entry, hero with a stage-appropriate classroom scene,
- * learning goals, challenge route, practice/unit-project cards — while every
- * other lesson keeps the legacy detail page. The main CTA must stay truthful:
- * first visit → 开始学习, saved draft → 继续学习, completed → 再学一次, and it
- * always links into the real classroom.
+ * learning goals, challenge route, practice/unit-project cards. OPS-083 then
+ * rolls that template out to all 96 G0–G3 core lessons; the other catalog
+ * tracks keep the legacy detail page until their stage is reviewed. The main
+ * CTA must stay truthful: first visit → 开始学习, saved draft → 继续学习,
+ * completed → 再学一次, and it always links into the real classroom.
  */
 
 const SAMPLES = [
@@ -172,12 +173,90 @@ test('OPS-083: practice anchor lands below the sticky topbar', async ({ page }) 
   expect(geometry.panelTop!).toBeGreaterThanOrEqual(geometry.topbarBottom! - 1)
 })
 
-test('OPS-083: non-sample lessons keep the legacy detail page; unknown lessons 404', async ({
+test('OPS-083: every core stage renders the shared template beyond the approved sample', async ({
   page,
 }) => {
-  await page.goto('/learn/catalog/G0-U1-L02')
+  // One lesson from a later unit per stage, so the rollout is proven beyond the
+  // four U1-L01 samples that were reviewed individually.
+  for (const lessonId of ['G0-U2-L01', 'G1-U3-L06', 'G2-U2-L03', 'G3-U4-L06']) {
+    await page.goto(`/learn/catalog/${lessonId}`)
+    await expect(page.getByTestId('course-detail')).toBeVisible()
+    await expect(page.getByTestId('course-detail')).toHaveAttribute('data-lesson-id', lessonId)
+    await expect(page.getByRole('heading', { level: 1 })).not.toBeEmpty()
+    await expect(page.getByTestId('course-detail-goals')).toBeVisible()
+  }
+})
+
+const CORE_LESSON_IDS = ['G0', 'G1', 'G2', 'G3'].flatMap((track) =>
+  [1, 2, 3, 4].flatMap((unit) =>
+    [1, 2, 3, 4, 5, 6].map((lesson) => `${track}-U${unit}-L0${lesson}`),
+  ),
+)
+
+const BREAKPOINTS = [
+  { name: '1440x900', width: 1440, height: 900 },
+  { name: '1366x768', width: 1366, height: 768 },
+  { name: '768x1024', width: 768, height: 1024 },
+  { name: '375x812', width: 375, height: 812 },
+] as const
+
+test('OPS-083: all 96 core lessons render the unified detail page in real Chrome', async ({
+  page,
+}) => {
+  test.setTimeout(300_000)
+  expect(CORE_LESSON_IDS).toHaveLength(96)
+  await page.setViewportSize({ width: 1366, height: 768 })
+
+  for (const lessonId of CORE_LESSON_IDS) {
+    await page.goto(`/learn/catalog/${lessonId}`)
+    await expect(page.getByTestId('course-detail')).toHaveAttribute('data-lesson-id', lessonId)
+    await expect(page.getByRole('heading', { level: 1 })).not.toBeEmpty()
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    )
+    expect(overflow, lessonId).toBeLessThanOrEqual(1)
+  }
+})
+
+for (const breakpoint of BREAKPOINTS) {
+  test(`OPS-083: unified detail layout holds at ${breakpoint.name}`, async ({ page }, testInfo) => {
+    // The breakpoint matrix is set explicitly, so run it once on the real
+    // Chrome desktop profile instead of repeating it under the phone project.
+    test.skip(testInfo.project.name !== 'desktop', 'breakpoint matrix runs at explicit sizes')
+    test.setTimeout(180_000)
+
+    for (const lessonId of ['G0-U2-L01', 'G1-U3-L06', 'G2-U2-L03', 'G3-U4-L06']) {
+      await page.setViewportSize({ width: breakpoint.width, height: breakpoint.height })
+      await page.goto(`/learn/catalog/${lessonId}`)
+
+      await expect(page.getByTestId('course-detail')).toBeVisible()
+      await expect(page.getByTestId('course-detail-hero')).toBeVisible()
+      await expect(page.getByTestId('course-detail-goals')).toBeVisible()
+      // Every lesson shows exactly one truthful entry state: a real classroom
+      // CTA when the lesson is playable, or the disabled “课堂准备中” note.
+      await expect(
+        page.getByTestId('course-detail-start').or(page.getByText('课堂准备中', { exact: true })),
+      ).toBeVisible()
+
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      )
+      expect(overflow, `${lessonId}@${breakpoint.name}`).toBeLessThanOrEqual(1)
+
+      await page.screenshot({
+        path: testInfo.outputPath(`${lessonId}-${breakpoint.name}.png`),
+        fullPage: true,
+      })
+    }
+  })
+}
+
+test('OPS-083: non-core tracks keep the legacy detail page; unknown lessons 404', async ({
+  page,
+}) => {
+  await page.goto('/learn/catalog/P0-U1-L01')
   await expect(page.getByTestId('course-detail')).toHaveCount(0)
-  await expect(page.getByTestId('grid-trial-entry')).toBeVisible()
+  await expect(page.getByRole('heading', { name: '这一课将学会什么？' })).toBeVisible()
 
   const missing = await page.goto('/learn/catalog/G0-NOT-A-LESSON')
   expect(missing?.status()).toBe(404)

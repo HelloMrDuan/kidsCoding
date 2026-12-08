@@ -6,7 +6,7 @@ import { g0u3LoopLessons } from '@/content/curriculum/g0-u3-loop-lessons'
 import { getG2ScratchLesson } from '@/content/curriculum/g2-u1-scratch-lessons'
 import { getStoryLesson } from '@/content/curriculum/g1-u1-story-lessons'
 import g3 from '@/content/curriculum/track-g3-detailed-lessons-v2.json'
-import { getCatalogLesson } from '@/features/curriculum/full-catalog-access'
+import { getCatalogLesson, curriculumTracks } from '@/features/curriculum/full-catalog-access'
 import { getLessonMaturity } from '@/features/curriculum/lesson-maturity'
 import type { PracticeEngine, PracticeKind } from '@/features/practice/practice-model'
 import {
@@ -189,6 +189,15 @@ const SCENES: Record<string, { src: string; alt: string; label: string }> = {
   'meeting-stage': { src: '/kc-scenes/meeting-stage.svg', alt: '彩旗、聚光灯、圆形木舞台和观众树桩', label: '森林见面会舞台' },
   'firefly-night': { src: '/kc-scenes/firefly-night.svg', alt: '池塘边的萤火虫夜晚', label: '池塘边的萤火虫夜' },
 }
+
+/** The four core stages whose 96 lessons share the unified V2 detail template. */
+export const UNIFIED_DETAIL_TRACK_IDS = ['G0', 'G1', 'G2', 'G3'] as const
+
+export const UNIFIED_DETAIL_LESSON_IDS: ReadonlySet<string> = new Set(
+  curriculumTracks
+    .filter((track) => (UNIFIED_DETAIL_TRACK_IDS as readonly string[]).includes(track.id))
+    .flatMap((track) => track.units.flatMap((unit) => unit.lessons.map((lesson) => lesson.id))),
+)
 
 function detailedLesson(id: string): DetailedLesson | null {
   return (
