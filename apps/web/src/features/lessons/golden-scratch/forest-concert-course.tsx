@@ -13,6 +13,7 @@ const concert: ScratchGoldenCourse = {
   completionTitle: '音乐会已完成',
   badge: '森林音乐会导演',
   nextLessonId: 'G2-U1-L04',
+  legacyLabHref: '/learn/scratch-lab/G2-U1-L03',
   activities: [
     {
       title: '给舞台换上绿色草地',

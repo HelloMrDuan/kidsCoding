@@ -20,6 +20,7 @@ const parkFriends: ScratchGoldenCourse = {
   completionTitle: '公园新朋友完成',
   badge: '舞台与精灵观察员',
   nextLessonId: 'G2-U1-L02',
+  legacyLabHref: '/learn/scratch-lab/G2-U1-L01',
   activities: [
     {
       title: taskA.title,
