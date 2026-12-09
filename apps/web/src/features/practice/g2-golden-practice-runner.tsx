@@ -21,7 +21,7 @@ import { adoptLegacyPracticeArchive } from './g2-legacy-practice-migration'
 import type { PracticeKind, ScratchPracticeExercise } from './practice-model'
 import {
   PRACTICE_CHANGED_EVENT,
-  readPracticeDraft,
+  readPracticeDraftState,
   savePracticeDraft,
 } from './practice-storage'
 
@@ -69,25 +69,30 @@ export function G2GoldenPracticeRunner({
   // One-time adoption of the old scratch-g2 lab draft: the golden editor reads
   // the unified course-project store, so an already-saved practice work must be
   // copied there before the editor mounts. Guest-only, claim-gated, additive;
-  // the old archive is left in place. Best effort; never block.
-  const [migrated, setMigrated] = useState(false)
+  // the old archive is left in place. A failed read is never treated as "no
+  // old work": the editor would open the classroom sample as if nothing had
+  // been saved, so a failure stops here with an explicit message instead.
+  const [migration, setMigration] = useState<'pending' | 'ready' | 'failed'>('pending')
   useEffect(() => {
     let active = true
     void (async () => {
-      await adoptLegacyPracticeArchive(owner, archiveKey, {
+      const result = await adoptLegacyPracticeArchive(owner, archiveKey, {
         storage: window.localStorage,
         loadProject: loadCourseProject,
         saveProject: saveCourseProject,
         readLegacyArchive: readG2Draft,
       })
-      if (active) setMigrated(true)
+      if (active) setMigration(result === 'failed' ? 'failed' : 'ready')
     })()
     return () => { active = false }
   }, [archiveKey, owner])
 
   const persist = useCallback((passed: boolean) => {
-    const prior = readPracticeDraft(window.localStorage, owner, exercise.id)
-    const nextPassed = passed || prior?.passed === true
+    // The envelope carries the real pass record; an unreadable one is left
+    // as it is rather than overwritten with a possibly lower `passed`.
+    const prior = readPracticeDraftState(window.localStorage, owner, exercise.id)
+    if (prior.status === 'unreadable') return
+    const nextPassed = passed || (prior.status === 'found' && prior.draft.passed)
     try {
       savePracticeDraft(window.localStorage, owner, {
         exerciseId: exercise.id,
@@ -126,8 +131,16 @@ export function G2GoldenPracticeRunner({
     )
   }
 
-  if (!migrated) {
+  if (migration === 'pending') {
     return <p className="rounded-2xl bg-white p-5 text-sm text-slate-600" data-testid={`practice-runner-${exercise.kind}`}>正在准备练习作品…</p>
+  }
+
+  if (migration === 'failed') {
+    return (
+      <p className="rounded-2xl bg-white p-5 text-sm text-slate-600" data-testid={`practice-runner-${exercise.kind}`} data-practice-storage="unreadable">
+        这台设备上保存的练习作品暂时读不出来。为了不让它被课堂示例替换，这次先不打开练习；请刷新页面重试，或请家长、老师帮忙查看。
+      </p>
+    )
   }
 
   return (

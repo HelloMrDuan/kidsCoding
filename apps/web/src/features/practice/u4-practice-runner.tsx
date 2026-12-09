@@ -15,7 +15,7 @@ import { ScratchCoursePage } from '@/features/lessons/g2-u4/shared/scratch-cours
 
 import { u4PracticeLesson } from './g2-u4-practice'
 import type { U4PracticeExercise } from './practice-model'
-import { readPracticeDraft, savePracticeDraft } from './practice-storage'
+import { readPracticeDraftState, savePracticeDraft } from './practice-storage'
 
 const KIND_LABEL = {
   basic: 'AFTER CLASS · 基础练习',
@@ -40,8 +40,11 @@ export function U4PracticeRunner({
 
   const persist = useCallback(
     (passed: boolean) => {
-      const prior = readPracticeDraft(window.localStorage, owner, exercise.id)
-      const nextPassed = passed || prior?.passed === true
+      // An unreadable envelope keeps its real pass record; it is never
+      // overwritten with a possibly lower `passed`.
+      const prior = readPracticeDraftState(window.localStorage, owner, exercise.id)
+      if (prior.status === 'unreadable') return
+      const nextPassed = passed || (prior.status === 'found' && prior.draft.passed)
       try {
         savePracticeDraft(window.localStorage, owner, {
           exerciseId: exercise.id,

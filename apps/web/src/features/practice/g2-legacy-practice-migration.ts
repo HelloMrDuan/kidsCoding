@@ -14,7 +14,7 @@
  */
 import { isGuestOwner, isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 
-import { claimPracticeLegacy, practiceLegacyClaimable } from './practice-storage'
+import { claimPracticeLegacy, practiceLegacyClaimState } from './practice-storage'
 
 type MigrationStorage = {
   getItem: Storage['getItem']
@@ -53,7 +53,11 @@ export async function adoptLegacyPracticeArchive(
 ): Promise<LegacyPracticeMigrationResult> {
   if (!isKnownOwner(owner)) return 'skipped-unknown-owner'
   if (!isGuestOwner(owner)) return 'skipped-account-owner'
-  if (!practiceLegacyClaimable(deps.storage, owner)) return 'skipped-claimed-by-other'
+  // A stamp that cannot be read is a failure, never "unstamped": copying on
+  // an unreadable claim could hand another child's archive to this guest.
+  const claim = practiceLegacyClaimState(deps.storage, owner)
+  if (claim === 'unreadable') return 'failed'
+  if (claim === 'not-claimable') return 'skipped-claimed-by-other'
   try {
     if (await deps.loadProject(owner, archiveKey)) return 'skipped-existing'
     const legacy = await deps.readLegacyArchive(archiveKey)

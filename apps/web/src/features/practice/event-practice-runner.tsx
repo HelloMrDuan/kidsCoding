@@ -15,7 +15,8 @@ import { EventStage, useEventPlayback } from '@/features/lessons/event/event-sta
 import { resolveEventPracticeGoal, type EventPracticeExercise } from './practice-model'
 import {
   practiceDraftKey,
-  readPracticeDraft,
+  PRACTICE_UNREADABLE_MESSAGE,
+  readPracticeDraftState,
   savePracticeDraft,
   type PracticeDraft,
 } from './practice-storage'
@@ -56,7 +57,7 @@ export function EventPracticeRunner({
   const [check, setCheck] = useState<ReturnType<typeof checkEventGoal> | null>(null)
   const [hintCount, setHintCount] = useState(0)
   const [status, setStatus] = useState('还没有运行。给角色拼好事件和动作，再点“运行检查”。')
-  const [saveState, setSaveState] = useState<'unsaved' | 'saved' | 'failed'>('unsaved')
+  const [saveState, setSaveState] = useState<'unsaved' | 'saved' | 'failed' | 'unreadable'>('unsaved')
   const [workTitle, setWorkTitle] = useState('')
   const [editorRevision, setEditorRevision] = useState(0)
 
@@ -66,7 +67,12 @@ export function EventPracticeRunner({
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      const draft = readPracticeDraft(window.localStorage, owner, exercise.id)
+      const read = readPracticeDraftState(window.localStorage, owner, exercise.id)
+      if (read.status === 'unreadable') {
+        setStatus(PRACTICE_UNREADABLE_MESSAGE)
+        setSaveState('unreadable')
+      }
+      const draft = read.status === 'found' ? read.draft : null
       if (draft) {
         setSaved(draft)
         if (draft.scripts && Object.keys(draft.scripts).length > 0) setScripts(draft.scripts)
@@ -82,6 +88,10 @@ export function EventPracticeRunner({
 
   const persist = useCallback(
     (passed: boolean, nextScripts = scripts) => {
+      if (readPracticeDraftState(window.localStorage, owner, exercise.id).status === 'unreadable') {
+        setSaveState('unreadable')
+        return
+      }
       try {
         const draft = savePracticeDraft(window.localStorage, owner, {
           exerciseId: exercise.id,
@@ -275,7 +285,7 @@ export function EventPracticeRunner({
           </label>
         ) : null}
         <p className="mt-2 text-xs text-slate-500" data-testid="practice-save-state" data-state={saveState}>
-          {saveState === 'saved' ? '已保存到这台设备，可重新打开继续改。' : saveState === 'failed' ? '本机保存失败：浏览器可能禁用了存储。' : '程序有改动，尚未保存。'}
+          {saveState === 'saved' ? '已保存到这台设备，可重新打开继续改。' : saveState === 'unreadable' ? PRACTICE_UNREADABLE_MESSAGE : saveState === 'failed' ? '本机保存失败：浏览器可能禁用了存储。' : '程序有改动，尚未保存。'}
         </p>
         <p className="mt-1 break-all font-mono text-[10px] text-slate-400">练习草稿键：{practiceDraftKey(owner, exercise.id) ?? '身份未确认，暂不能保存到本机'}</p>
       </section>

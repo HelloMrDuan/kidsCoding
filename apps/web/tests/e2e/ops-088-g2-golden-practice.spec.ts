@@ -278,3 +278,70 @@ test('OPS-088 G2 practice copies an existing old-lab draft without deleting it',
     await expect(status(page)).toContainText('夜晚森林', { timeout: 30_000 })
   })
 })
+
+/** A confirmed guest on the configured origin (the server resolves `guest:<id>` from this cookie). */
+async function confirmGuest(page: Page) {
+  const guestId = `e2e-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
+  const base = test.info().project.use.baseURL ?? 'http://127.0.0.1:3502'
+  await page.context().addCookies([{ name: 'kc_guest_id', value: guestId, url: base }])
+  await page.goto('/learn/map')
+  return `guest:${guestId}`
+}
+
+test('OPS-088 G2 practice refuses to open the classroom sample when the old-lab archive cannot be read', async ({ page }) => {
+  test.setTimeout(180_000)
+  await confirmGuest(page)
+  // A real browser failure, not a mock: the old lab database already exists at
+  // version 2, so readG2Draft's open(…, 1) rejects with a VersionError.
+  await page.evaluate(async (name) => {
+    await new Promise<void>((resolve, reject) => {
+      const open = indexedDB.open(name, 2)
+      open.onupgradeneeded = () => { if (!open.result.objectStoreNames.contains('projects')) open.result.createObjectStore('projects') }
+      open.onsuccess = () => { open.result.close(); resolve() }
+      open.onerror = () => reject(open.error)
+    })
+  }, OLD_DB)
+
+  await page.goto(url('basic'))
+  const blocked = page.locator('[data-testid="practice-runner-basic"][data-practice-storage="unreadable"]')
+  await expect(blocked).toBeVisible({ timeout: 45_000 })
+  await expect(blocked).toContainText('暂时读不出来')
+  // The editor never mounts, so the classroom sample cannot pass for "no saved work".
+  await expect(page.locator('iframe[title="Scratch 完整课程编辑器"]')).toHaveCount(0)
+  await expect(check(page)).toHaveCount(0)
+
+  // Nothing was written: the old database is untouched and no claim stamp was set.
+  const after = await page.evaluate(async (name) => {
+    const list = await indexedDB.databases()
+    return {
+      version: list.find(entry => entry.name === name)?.version ?? null,
+      stamp: window.localStorage.getItem('kc-practice-draft-owner-v1'),
+    }
+  }, OLD_DB)
+  expect(after).toEqual({ version: 2, stamp: null })
+})
+
+test('OPS-088 Blockly practice never restores a corrupt envelope as the starter or overwrites it', async ({ page }) => {
+  test.setTimeout(180_000)
+  const owner = await confirmGuest(page)
+  const key = `kids-post-practice-v1:${owner}:G0-U1-L01_basic`
+  const corrupt = '{"version":1,"exerciseId":"G0-U1-L01/basic","blocks":'
+  await page.evaluate(([k, v]) => window.localStorage.setItem(k, v), [key, corrupt] as const)
+
+  await page.goto('/learn/practice/G0-U1-L01')
+  await expect(page.getByTestId('practice-runner-basic')).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByTestId('lesson-blockly-workspace').locator('svg.blocklySvg')).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByTestId('practice-save-state')).toContainText('暂时读不出来')
+
+  // A real run and an explicit save still leave the stored envelope exactly as it was.
+  await page.getByTestId('practice-run').click()
+  await expect(page.getByTestId('practice-run-status')).not.toHaveText('', { timeout: 30_000 })
+  await page.getByTestId('practice-save').click()
+  await expect(page.getByTestId('practice-save-state')).toContainText('暂时读不出来')
+  expect(await page.evaluate((k) => window.localStorage.getItem(k), key)).toBe(corrupt)
+
+  // Reload: still reported as unreadable, never as an empty practice.
+  await page.reload()
+  await expect(page.getByTestId('practice-save-state')).toContainText('暂时读不出来', { timeout: 30_000 })
+  expect(await page.evaluate((k) => window.localStorage.getItem(k), key)).toBe(corrupt)
+})

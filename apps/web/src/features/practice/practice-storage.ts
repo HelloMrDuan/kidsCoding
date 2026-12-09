@@ -268,35 +268,93 @@ export function parsePracticeDraft(raw: string | null): PracticeDraft | null {
   }
 }
 
+/**
+ * The result of reading one practice envelope. A read failure is never
+ * reported as "no saved work": `unreadable` means something is stored (or the
+ * storage itself failed) and callers must not show the starter as if nothing
+ * had been saved, nor overwrite the stored envelope automatically.
+ * - `storage`: the browser storage threw (denied, unavailable);
+ * - `invalid`: an envelope exists but does not parse as a practice draft
+ *   (corrupt, or written by a version this page does not understand).
+ * `missing` also covers identities that may not own anything here (unknown
+ * owner, bare `guest` displaced by a concrete claim): callers gate those first.
+ */
+export type PracticeDraftRead =
+  | { status: 'found'; draft: PracticeDraft }
+  | { status: 'missing' }
+  | { status: 'unreadable'; reason: 'storage' | 'invalid' }
+
+function readEnvelope(storage: ReadableStorage, key: string): PracticeDraftRead {
+  let raw: string | null
+  try {
+    raw = storage.getItem(key)
+  } catch {
+    return { status: 'unreadable', reason: 'storage' }
+  }
+  if (raw === null) return { status: 'missing' }
+  const draft = parsePracticeDraft(raw)
+  return draft ? { status: 'found', draft } : { status: 'unreadable', reason: 'invalid' }
+}
+
+/**
+ * Strict form of `practiceLegacyClaimable` for paths that copy or adopt data:
+ * a stamp that cannot be read is `unreadable`, never "unstamped". The policy
+ * itself (PR #573, `legacyDraftClaimable`) is unchanged.
+ */
+export function practiceLegacyClaimState(
+  storage: ReadableStorage,
+  owner: string | null | undefined,
+): 'claimable' | 'not-claimable' | 'unreadable' {
+  if (!isKnownOwner(owner) || !isGuestOwner(owner)) return 'not-claimable'
+  let stamped: string | null
+  try {
+    stamped = storage.getItem(PRACTICE_OWNER_STORAGE_KEY)
+  } catch {
+    return 'unreadable'
+  }
+  return legacyDraftClaimable(owner, stamped) ? 'claimable' : 'not-claimable'
+}
+
+export function readPracticeDraftState(
+  storage: ReadableStorage & { setItem?: Storage['setItem'] },
+  owner: string | null | undefined,
+  exerciseId: string,
+): PracticeDraftRead {
+  const key = practiceDraftKey(owner, exerciseId)
+  if (!key) return { status: 'missing' }
+  if (bareGuestDisplaced(storage, owner)) return { status: 'missing' }
+  const own = readEnvelope(storage, key)
+  if (own.status !== 'missing') return own
+
+  // A confirmed guest who has not been displaced may still read the envelope
+  // written before owner scoping. Reading claims it by stamp only.
+  const legacyKey = legacyPracticeDraftKey(exerciseId)
+  if (legacyKey === key) return own
+  const claim = practiceLegacyClaimState(storage, owner)
+  if (claim === 'unreadable') return { status: 'unreadable', reason: 'storage' }
+  if (claim === 'not-claimable') return own
+  const legacy = readEnvelope(storage, legacyKey)
+  if (legacy.status === 'found') tryClaim(storage, owner as string)
+  return legacy
+}
+
+/**
+ * Convenience form for display-only callers: the saved draft, or `null` when
+ * there is none *or it could not be read*. Anything that restores a program or
+ * writes an envelope must use `readPracticeDraftState` instead.
+ */
 export function readPracticeDraft(
   storage: ReadableStorage & { setItem?: Storage['setItem'] },
   owner: string | null | undefined,
   exerciseId: string,
 ): PracticeDraft | null {
-  const key = practiceDraftKey(owner, exerciseId)
-  if (!key) return null
-  if (bareGuestDisplaced(storage, owner)) return null
-  try {
-    const own = parsePracticeDraft(storage.getItem(key))
-    if (own) return own
-  } catch {
-    return null
-  }
-
-  // A confirmed guest who has not been displaced may still read the envelope
-  // written before owner scoping. Reading claims it by stamp only.
-  if (!practiceLegacyClaimable(storage, owner)) return null
-  const legacyKey = legacyPracticeDraftKey(exerciseId)
-  if (legacyKey === key) return null
-  try {
-    const legacy = parsePracticeDraft(storage.getItem(legacyKey))
-    if (!legacy) return null
-    tryClaim(storage, owner)
-    return legacy
-  } catch {
-    return null
-  }
+  const read = readPracticeDraftState(storage, owner, exerciseId)
+  return read.status === 'found' ? read.draft : null
 }
+
+/** Child-facing wording for an unreadable envelope; the stored data is left untouched. */
+export const PRACTICE_UNREADABLE_MESSAGE =
+  '这台设备上保存的练习记录暂时读不出来。为了不覆盖它，本次不会自动保存；请刷新页面重试，或请家长、老师帮忙查看。'
 
 export function savePracticeDraft(
   storage: Storage,
@@ -381,22 +439,36 @@ function practiceWorkOf(draft: PracticeDraft): PortfolioWork | null {
   }
 }
 
-/** All practice works for one owner, as ordinary portfolio cards. */
-export function collectPracticeWorks(
+/**
+ * Practice works for one owner plus whether the scan is trustworthy.
+ * `complete: false` means storage failed part-way; `unreadable` counts stored
+ * envelopes that do not parse. Either way some saved work may be missing from
+ * `works`, so callers must say so instead of presenting the list as complete.
+ */
+export type PracticeWorksScan = {
+  works: PortfolioWork[]
+  complete: boolean
+  unreadable: number
+}
+
+export function collectPracticeWorksState(
   storage: Pick<Storage, 'getItem' | 'length' | 'key'> & { setItem?: Storage['setItem'] },
   owner: string | null | undefined,
-): PortfolioWork[] {
+): PracticeWorksScan {
   // Unresolved identity sees nothing — not another child's bare-`guest` work.
-  if (!isKnownOwner(owner)) return []
-  if (bareGuestDisplaced(storage, owner)) return []
+  if (!isKnownOwner(owner)) return { works: [], complete: true, unreadable: 0 }
+  if (bareGuestDisplaced(storage, owner)) return { works: [], complete: true, unreadable: 0 }
   const prefix = `${PRACTICE_DRAFT_PREFIX}:${owner}:`
   const works = new Map<string, PortfolioWork>()
+  let unreadable = 0
+  let complete = true
   const add = (draft: PracticeDraft) => {
     const work = practiceWorkOf(draft)
     if (!work || works.has(work.id)) return false
     works.set(work.id, work)
     return true
   }
+  const sorted = () => [...works.values()].sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
   try {
     for (let index = 0; index < storage.length; index += 1) {
       const key = storage.key(index)
@@ -405,11 +477,17 @@ export function collectPracticeWorks(
       // (`...:guest:<id>:<exercise>`); sanitized exercise ids never contain
       // `:`, so a colon in the remainder means another guest's envelope.
       if (key.slice(prefix.length).includes(':')) continue
-      const scoped = parsePracticeDraft(storage.getItem(key))
-      if (scoped) add(scoped)
+      const read = readEnvelope(storage, key)
+      if (read.status === 'found') add(read.draft)
+      else if (read.status === 'unreadable') {
+        if (read.reason === 'storage') complete = false
+        else unreadable += 1
+      }
     }
 
-    if (practiceLegacyClaimable(storage, owner)) {
+    const claim = practiceLegacyClaimState(storage, owner)
+    if (claim === 'unreadable') complete = false
+    if (claim === 'claimable') {
       const legacyPrefix = `${PRACTICE_DRAFT_PREFIX}:${LEGACY_PRACTICE_OWNER}:`
       let adopted = false
       for (let index = 0; index < storage.length; index += 1) {
@@ -419,16 +497,30 @@ export function collectPracticeWorks(
         // legacy prefix; sanitized exercise ids never contain `:`, so this
         // remainder test keeps other guests' envelopes out of the scan.
         if (key.slice(legacyPrefix.length).includes(':')) continue
-        const draft = parsePracticeDraft(storage.getItem(key))
-        if (!draft) continue
-        if (add(draft)) adopted = true
+        const read = readEnvelope(storage, key)
+        if (read.status === 'found') {
+          if (add(read.draft)) adopted = true
+        } else if (read.status === 'unreadable') {
+          if (read.reason === 'storage') complete = false
+          else unreadable += 1
+        }
       }
       // Claim only when this guest actually adopted something, and only by
       // stamp — the legacy envelopes themselves stay untouched.
       if (adopted) tryClaim(storage, owner)
     }
   } catch {
-    return [...works.values()].sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
+    // `length` / `key()` failed part-way: what was read is kept, and the scan
+    // is reported incomplete rather than as the whole collection.
+    return { works: sorted(), complete: false, unreadable }
   }
-  return [...works.values()].sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
+  return { works: sorted(), complete, unreadable }
+}
+
+/** All readable practice works for one owner, as ordinary portfolio cards. */
+export function collectPracticeWorks(
+  storage: Pick<Storage, 'getItem' | 'length' | 'key'> & { setItem?: Storage['setItem'] },
+  owner: string | null | undefined,
+): PortfolioWork[] {
+  return collectPracticeWorksState(storage, owner).works
 }

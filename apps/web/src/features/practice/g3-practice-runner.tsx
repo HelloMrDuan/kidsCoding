@@ -18,7 +18,7 @@ import { G3_GOLDEN_JUDGES } from './g3-practice-judges'
 import type { PracticeKind, ScratchPracticeExercise } from './practice-model'
 import {
   PRACTICE_CHANGED_EVENT,
-  readPracticeDraft,
+  readPracticeDraftState,
   savePracticeDraft,
 } from './practice-storage'
 
@@ -64,8 +64,11 @@ export function G3PracticeRunner({
   }, [archiveKey, entry, exercise, mode])
 
   const persist = useCallback((passed: boolean) => {
-    const prior = readPracticeDraft(window.localStorage, owner, exercise.id)
-    const nextPassed = passed || prior?.passed === true
+    // An unreadable envelope keeps its real pass record; it is never
+    // overwritten with a possibly lower `passed`.
+    const prior = readPracticeDraftState(window.localStorage, owner, exercise.id)
+    if (prior.status === 'unreadable') return
+    const nextPassed = passed || (prior.status === 'found' && prior.draft.passed)
     try {
       savePracticeDraft(window.localStorage, owner, {
         exerciseId: exercise.id,
