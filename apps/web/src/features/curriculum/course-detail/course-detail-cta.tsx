@@ -3,6 +3,8 @@
 import Link from 'next/link'
 import { useSyncExternalStore } from 'react'
 
+import { WorkspaceLink } from '@/features/create/workspace'
+
 import { gridDraftKey } from '@/features/lessons/grid/grid-draft'
 import { scopedLessonDraftKey } from '@/features/lessons/scoped-draft-key'
 import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
@@ -67,7 +69,19 @@ const LABELS: Record<EntryState, string> = {
   replay: '再学一次',
 }
 
-export function CourseDetailCta({ lessonId, trialRoute }: { lessonId: string; trialRoute: string }) {
+export function CourseDetailCta({
+  lessonId,
+  trialRoute,
+  testId,
+  startLabel = null,
+  documentNavigation = false,
+}: {
+  lessonId: string
+  trialRoute: string
+  testId: string
+  startLabel?: string | null
+  documentNavigation?: boolean
+}) {
   const owner = useResolvedDraftOwner()
   const state = useSyncExternalStore<EntryState>(
     subscribeStorage,
@@ -75,14 +89,21 @@ export function CourseDetailCta({ lessonId, trialRoute }: { lessonId: string; tr
     () => 'start',
   )
 
-  return (
-    <Link
-      className={`kc-v2h-btn ${styles.cta}`}
-      href={trialRoute}
-      data-testid="course-detail-start"
-      data-entry-state={state}
-    >
-      {LABELS[state]} <span aria-hidden="true">→</span>
-    </Link>
+  const props = {
+    className: `kc-v2h-btn ${styles.cta}`,
+    href: trialRoute,
+    // The per-engine entry id from the previous page; [data-course-detail-cta]
+    // marks the template CTA itself.
+    'data-testid': testId,
+    'data-course-detail-cta': '',
+    'data-entry-state': state,
+  }
+  const label = (
+    <>
+      {state === 'start' && startLabel ? startLabel : LABELS[state]} <span aria-hidden="true">→</span>
+    </>
   )
+  // Scratch golden workbenches need a document navigation so the editor's
+  // native beforeunload keeps guarding unsaved edits (as the previous page did).
+  return documentNavigation ? <WorkspaceLink {...props}>{label}</WorkspaceLink> : <Link {...props}>{label}</Link>
 }

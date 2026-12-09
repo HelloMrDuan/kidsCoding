@@ -545,8 +545,7 @@ test('G0-U1-L01 formal course: error lab, two practices, creative remake, review
   test.setTimeout(150_000)
   await page.goto('/learn/catalog/G0-U1-L01')
   await expect(page.getByTestId('catalog-lesson-maturity')).toHaveAttribute('data-level', '3')
-  // OPS-083: the approved course-detail template is the entry for this sample lesson.
-  await page.getByTestId('course-detail-start').click()
+  await page.getByTestId('grid-trial-entry').click()
   await lessonPane(page, 'code')
   await expect(page.getByTestId('lesson-blockly-workspace')).toBeVisible()
   // Original story scenery: the fox leaves a real illustrated treehouse, not a placeholder.

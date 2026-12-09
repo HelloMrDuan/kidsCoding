@@ -110,7 +110,7 @@ for (const sample of SAMPLES) {
     ).toBeVisible()
 
     // The CTA links into the real classroom and starts honest.
-    const cta = page.getByTestId('course-detail-start')
+    const cta = page.locator('[data-course-detail-cta]')
     await expect(cta).toHaveAttribute('href', sample.cta)
     await expect(cta).toHaveAttribute('data-entry-state', 'start')
     await expect(cta).toContainText('开始学习')
@@ -140,21 +140,21 @@ test('OPS-083: CTA reflects a saved draft and a completed lesson without inventi
     await clearLessonStorage(page)
     await seedDraft(page, item.draftKey)
     await page.reload()
-    await expect(page.getByTestId('course-detail-start')).toHaveAttribute(
+    await expect(page.locator('[data-course-detail-cta]')).toHaveAttribute(
       'data-entry-state',
       'continue',
     )
-    await expect(page.getByTestId('course-detail-start')).toContainText('继续学习')
+    await expect(page.locator('[data-course-detail-cta]')).toContainText('继续学习')
 
     // A completed lesson with no draft is a replay, not a first visit.
     await clearLessonStorage(page)
     await seedProgress(page, owner, item.lessonId)
     await page.reload()
-    await expect(page.getByTestId('course-detail-start')).toHaveAttribute(
+    await expect(page.locator('[data-course-detail-cta]')).toHaveAttribute(
       'data-entry-state',
       'replay',
     )
-    await expect(page.getByTestId('course-detail-start')).toContainText('再学一次')
+    await expect(page.locator('[data-course-detail-cta]')).toContainText('再学一次')
   }
 })
 
@@ -235,7 +235,7 @@ for (const breakpoint of BREAKPOINTS) {
       // Every lesson shows exactly one truthful entry state: a real classroom
       // CTA when the lesson is playable, or the disabled “课堂准备中” note.
       await expect(
-        page.getByTestId('course-detail-start').or(page.getByText('课堂准备中', { exact: true })),
+        page.locator('[data-course-detail-cta]').or(page.getByText('课堂准备中', { exact: true })),
       ).toBeVisible()
 
       const overflow = await page.evaluate(

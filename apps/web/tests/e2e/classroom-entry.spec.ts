@@ -78,7 +78,7 @@ test('OPS-052: 课程体系 course card → 试玩 entry still opens the catalog
   await expect(card).toHaveAttribute('href', '/learn/catalog/G1-U1-L01')
   await card.click()
   await expect(page).toHaveURL(/\/learn\/catalog\/G1-U1-L01$/)
-  const trial = page.getByTestId('course-detail-start')
+  const trial = page.getByTestId('story-trial-entry')
   await expect(trial).toHaveAttribute('href', '/learn/story-lab/G1-U1-L01/golden')
   await trial.click()
   await expect(page).toHaveURL(/\/learn\/story-lab\/G1-U1-L01\/golden$/)

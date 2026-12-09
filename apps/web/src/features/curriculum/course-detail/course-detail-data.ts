@@ -8,6 +8,7 @@ import { getStoryLesson } from '@/content/curriculum/g1-u1-story-lessons'
 import g3 from '@/content/curriculum/track-g3-detailed-lessons-v2.json'
 import { getCatalogLesson, curriculumTracks } from '@/features/curriculum/full-catalog-access'
 import { getLessonMaturity } from '@/features/curriculum/lesson-maturity'
+import { EVENT_V3_ROUTE_PREFIX } from '@/features/lessons/event-v3/event-v3-lessons'
 import type { PracticeEngine, PracticeKind } from '@/features/practice/practice-model'
 import {
   getPracticeLevel,
@@ -131,6 +132,23 @@ export type CourseDetailView = {
   maturityLevel: number
   maturityLabel: string
   trialRoute: string | null
+  /**
+   * The catalog's per-engine entry test id (scratch / event / story / grid /
+   * python-…-trial-entry), kept from the previous detail page so the classroom
+   * e2e suites keep one stable entry contract across the template change.
+   */
+  entryTestId: string
+  /**
+   * The lesson's own first-visit CTA wording from the previous page (e.g. G0-U3-L05
+   * 「开始画围栏」), or null for the template default 「开始学习」.
+   */
+  startLabel: string | null
+  /**
+   * True where the previous page used a document navigation (WorkspaceLink) into
+   * the classroom: Scratch golden workbenches, whose native beforeunload guards
+   * unsaved edits on Back. Every other entry keeps client-side navigation.
+   */
+  documentNavigation: boolean
   practice: CourseDetailPractice[]
   unitProject: { title: string; theme: string; href: string; thumb: CourseThumb } | null
 }
@@ -410,6 +428,21 @@ function courseStatus(id: string): CourseDetailView['status'] & { trialRoute: st
   }
 }
 
+type LessonEngine = NonNullable<ReturnType<typeof getLessonMaturity>>['engine']
+
+/** Same branches as the legacy catalog page (legacy-catalog-lesson.tsx). */
+export function entryTestIdFor(lessonId: string, engine: LessonEngine | undefined, trial: string | null): string {
+  if (!trial) return 'course-detail-start'
+  if (engine === 'scratch-vm') return 'scratch-trial-entry'
+  if (engine === 'pyodide') return lessonId === 'P0-U1-L01' ? 'python-trial-entry' : 'python-multi-trial-entry'
+  if (engine === 'blockly') {
+    if (trial.startsWith('/learn/event-lab/') || trial.startsWith(EVENT_V3_ROUTE_PREFIX)) return 'event-trial-entry'
+    if (trial.startsWith('/learn/story-lab/')) return 'story-trial-entry'
+    return 'grid-trial-entry'
+  }
+  return 'course-detail-start'
+}
+
 export function getCourseDetailView(lessonId: string): CourseDetailView | null {
   const found = getCatalogLesson(lessonId)
   if (!found) return null
@@ -458,6 +491,9 @@ export function getCourseDetailView(lessonId: string): CourseDetailView | null {
     maturityLevel: maturity?.level ?? 0,
     maturityLabel: maturity?.label ?? '',
     trialRoute: status.trialRoute,
+    entryTestId: entryTestIdFor(lesson.id, maturity?.engine, status.trialRoute),
+    startLabel: g0u3LoopLessons[lesson.id]?.trialIntroduction?.action ?? null,
+    documentNavigation: maturity?.engine === 'scratch-vm' && !!status.trialRoute && status.trialRoute.endsWith('/golden'),
     practice: (practiceLevel?.exercises ?? []).map((exercise) => ({
       kind: exercise.kind,
       kindLabel: PRACTICE_KIND_LABELS[exercise.kind],

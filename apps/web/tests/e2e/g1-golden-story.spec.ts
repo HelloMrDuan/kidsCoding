@@ -152,7 +152,7 @@ test('G1-U1-L01 Golden verifies wrong program, an independently edited encore an
   test.setTimeout(120_000)
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/learn/catalog/G1-U1-L01')
-  await page.getByTestId('course-detail-start').click()
+  await page.getByTestId('story-trial-entry').click()
   await expect(page).toHaveURL(new RegExp(route + '$'))
   const run = () => page.getByTestId('ws-run-toggle').click()
   const verdict = page.getByTestId('ws-feedback-conclusion')

@@ -65,7 +65,7 @@ export function CourseDetailPage({ detail }: { detail: CourseDetailView }) {
 
           <div className={styles.actions}>
             {detail.trialRoute ? (
-              <CourseDetailCta lessonId={detail.id} trialRoute={detail.trialRoute} />
+              <CourseDetailCta lessonId={detail.id} trialRoute={detail.trialRoute} testId={detail.entryTestId} startLabel={detail.startLabel} documentNavigation={detail.documentNavigation} />
             ) : (
               <span className={`kc-v2h-btn ${styles.cta} ${styles.ctaDisabled}`} aria-disabled="true">
                 课堂准备中

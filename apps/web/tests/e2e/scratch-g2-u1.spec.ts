@@ -13,7 +13,7 @@ test.describe('G2-U1-L01 认识舞台与精灵', () => {
     test.setTimeout(150_000)
     await page.goto(`/learn/catalog/${L01}`)
     await expect(page.getByTestId('catalog-lesson-maturity')).toHaveAttribute('data-level', '3')
-    await page.getByTestId('course-detail-start').click()
+    await page.getByTestId('scratch-trial-entry').click()
     await expect(page.getByTestId('g2-vm-status')).toContainText('已加载项目', {timeout: 60_000})
     await expect(page.getByRole('heading', {name: '认识舞台与精灵'})).toBeVisible()
     await expect(page.getByText('不保存正式成绩').first()).toBeVisible()

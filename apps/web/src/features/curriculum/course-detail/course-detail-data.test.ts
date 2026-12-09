@@ -46,6 +46,50 @@ describe('OPS-083 unified course-detail rollout covers all 96 core lessons', () 
     }
   })
 
+  it('keeps the previous per-engine entry test id on every playable core lesson', () => {
+    // Classroom e2e suites (and other teams' specs) enter a lesson through these
+    // ids; the template must not replace them with a template-only id.
+    const engineIds = new Set(['scratch-trial-entry', 'event-trial-entry', 'story-trial-entry', 'grid-trial-entry'])
+    for (const { lesson } of coreLessons) {
+      const detail = getCourseDetailView(lesson.id)!
+      if (detail.trialRoute) expect(engineIds.has(detail.entryTestId), `${lesson.id} → ${detail.entryTestId}`).toBe(true)
+      else expect(detail.entryTestId).toBe('course-detail-start')
+    }
+    const pinned: Array<[string, string, string]> = [
+      ['G0-U1-L01', 'grid-trial-entry', '/studio/blockly/grid/G0-U1-L01'],
+      ['G1-U1-L01', 'story-trial-entry', ''],
+      ['G3-U1-L02', 'scratch-trial-entry', '/learn/scratch-lab/G3-U1-L02/golden'],
+      ['G2-U3-L04', 'scratch-trial-entry', '/studio/scratch/g2-u3-l04'],
+    ]
+    for (const [id, testId, route] of pinned) {
+      const detail = getCourseDetailView(id)!
+      expect(detail.entryTestId, id).toBe(testId)
+      if (route) expect(detail.trialRoute, id).toBe(route)
+    }
+  })
+
+  it('keeps a lesson-specific first-visit CTA wording only where the previous page had one', () => {
+    // The previous page used the grid lesson's trialIntroduction.action; only
+    // G0-U3-L05 defines one today (grid-lab e2e asserts 「开始画围栏」).
+    expect(getCourseDetailView('G0-U3-L05')!.startLabel).toBe('开始画围栏')
+    for (const { lesson } of coreLessons) {
+      if (lesson.id === 'G0-U3-L05') continue
+      expect(getCourseDetailView(lesson.id)!.startLabel, lesson.id).toBeNull()
+    }
+  })
+
+  it('uses a document navigation exactly where the previous page did (Scratch golden workbenches)', () => {
+    // WorkspaceLink lets the workbench's native beforeunload guard unsaved edits on Back.
+    for (const { lesson } of coreLessons) {
+      const detail = getCourseDetailView(lesson.id)!
+      const golden = detail.entryTestId === 'scratch-trial-entry' && !!detail.trialRoute?.endsWith('/golden')
+      expect(detail.documentNavigation, lesson.id).toBe(golden)
+    }
+    expect(getCourseDetailView('G2-U1-L03')!.documentNavigation).toBe(true)
+    expect(getCourseDetailView('G2-U3-L04')!.documentNavigation).toBe(false)
+    expect(getCourseDetailView('G0-U1-L01')!.documentNavigation).toBe(false)
+  })
+
   it('leaves the other catalog tracks on legacy and returns null for unknown lessons', () => {
     expect(UNIFIED_DETAIL_LESSON_IDS.has('P0-U1-L01')).toBe(false)
     expect(UNIFIED_DETAIL_LESSON_IDS.has('G0-NOT-A-LESSON')).toBe(false)
