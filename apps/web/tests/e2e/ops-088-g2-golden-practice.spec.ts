@@ -331,17 +331,24 @@ test('OPS-088 Blockly practice never restores a corrupt envelope as the starter 
   await page.goto('/learn/practice/G0-U1-L01')
   await expect(page.getByTestId('practice-runner-basic')).toBeVisible({ timeout: 30_000 })
   await expect(page.getByTestId('lesson-blockly-workspace').locator('svg.blocklySvg')).toBeVisible({ timeout: 60_000 })
-  await expect(page.getByTestId('practice-save-state')).toContainText('暂时读不出来')
+  // OPS-088 G0 runs on the V3 workbench: the unreadable notice lives in the practice frame.
+  const status = page.getByTestId('practice-status')
+  await expect(status).toHaveAttribute('data-envelope', 'unreadable')
+  await expect(page.getByTestId('practice-save-note')).toContainText('暂时读不出来')
 
   // A real run and an explicit save still leave the stored envelope exactly as it was.
-  await page.getByTestId('practice-run').click()
-  await expect(page.getByTestId('practice-run-status')).not.toHaveText('', { timeout: 30_000 })
-  await page.getByTestId('practice-save').click()
-  await expect(page.getByTestId('practice-save-state')).toContainText('暂时读不出来')
+  await page.getByTestId('ws-run-toggle').click()
+  await expect(status).toHaveAttribute('data-run', /^(passed|failed)$/, { timeout: 30_000 })
+  const saveDetails = page.locator('details:has([data-testid="grid-save"])')
+  if (!(await saveDetails.evaluate((el) => (el as HTMLDetailsElement).open))) await saveDetails.locator('summary').first().click()
+  await page.getByTestId('grid-save').click()
+  await expect(page.getByTestId('studio-save-chip')).not.toHaveAttribute('data-state', 'saved')
+  await expect(page.getByTestId('practice-save-note')).toContainText('暂时读不出来')
   expect(await page.evaluate((k) => window.localStorage.getItem(k), key)).toBe(corrupt)
 
   // Reload: still reported as unreadable, never as an empty practice.
   await page.reload()
-  await expect(page.getByTestId('practice-save-state')).toContainText('暂时读不出来', { timeout: 30_000 })
+  await expect(page.getByTestId('practice-save-note')).toContainText('暂时读不出来', { timeout: 30_000 })
+  await expect(page.getByTestId('practice-status')).toHaveAttribute('data-envelope', 'unreadable')
   expect(await page.evaluate((k) => window.localStorage.getItem(k), key)).toBe(corrupt)
 })

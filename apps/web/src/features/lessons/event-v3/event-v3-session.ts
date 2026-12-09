@@ -79,6 +79,12 @@ export type EventSessionContextValue = {
   lesson: EventLesson
   store: EventSessionStore
   runAdapter: EventRunAdapter
+  /**
+   * OPS-088：课后练习 / 单元项目模式（与 work 互斥，work 优先）。练习是由练习
+   * 数据派生的单关课：判定与课堂同一套（真实运行通过才记 passed），但不渲染
+   * 课堂关卡流程——没有“完成本课”、预测栏、整课完成页，也不提示导入旧课堂草稿。
+   */
+  practice?: { label: string }
 }
 
 export const EventSessionContext = createContext<EventSessionContextValue | null>(null)
