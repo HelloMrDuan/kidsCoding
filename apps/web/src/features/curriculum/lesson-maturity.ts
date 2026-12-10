@@ -10,6 +10,7 @@ import { getCatalogLesson, getLessonContentStage } from './full-catalog-access'
 import { validTrialsFor } from './child-trial'
 import { EXAMPLE_DEBT_BASELINE } from './lesson-schema'
 import { evaluateLessonRelease, getLessonReleaseRecord, releaseRequirements, type ReleaseContext } from './release-readiness'
+import { isLegacyG2GoldenId } from '@/features/lessons/golden-scratch/legacy-g2-routes'
 
 /**
  * SYS-101/SYS-102 — the ONE course maturity source (L0–L5).
@@ -74,13 +75,19 @@ export const trialIntegrations: Record<string, TrialIntegration> = {
   'G3-U4-L05': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U4-L05/golden', e2eSpec: 'tests/e2e/g3u4-golden-l05.spec.ts' },
   'G3-U4-L06': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U4-L06/golden', e2eSpec: 'tests/e2e/g3u4-golden-l06.spec.ts' },
 
-  // G2 lessons (U1 + U2; one shared spec file) on the restricted G2 Scratch VM lab (scratch-g2-sandbox.html).
+  // The original lab routes remain available for restoring and exporting saved work.
   ...Object.fromEntries(
     Object.keys(g2ScratchLessons).map((id) => [
       id,
-      { engine: 'scratch-vm', route: `/learn/scratch-lab/${id}`, e2eSpec: 'tests/e2e/scratch-g2-u1.spec.ts' } satisfies TrialIntegration,
+      {
+        engine: 'scratch-vm',
+        route: `/learn/scratch-lab/${id}${isLegacyG2GoldenId(id) ? '/golden' : ''}`,
+        e2eSpec: isLegacyG2GoldenId(id) ? 'tests/e2e/g2-golden-legacy-courses.spec.ts' : 'tests/e2e/scratch-g2-u1.spec.ts',
+      } satisfies TrialIntegration,
     ]),
   ),
+  'G2-U1-L02': { engine: 'scratch-vm', route: '/learn/scratch-lab/G2-U1-L02/golden', e2eSpec: 'tests/e2e/g2-golden-cat-costumes.spec.ts' },
+  'G2-U1-L01': { engine: 'scratch-vm', route: '/learn/scratch-lab/G2-U1-L01/golden', e2eSpec: 'tests/e2e/g2-golden-park-friends.spec.ts' },
   'G2-U1-L03': { engine: 'scratch-vm', route: '/learn/scratch-lab/G2-U1-L03/golden', e2eSpec: 'tests/e2e/g2-golden-concert.spec.ts' },
   // G2-U3 Studio（真实 Scratch GUI 全屏课堂，OPS-072 起逐课接入）：只登记 Studio 路由，不登记旧 /learn 受限课堂。
   'G2-U3-L03': { engine: 'scratch-vm', route: '/studio/scratch/g2-u3-l03', e2eSpec: 'tests/e2e/g2-u3-l03-studio.spec.ts' },
