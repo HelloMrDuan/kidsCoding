@@ -21,7 +21,8 @@ import type { PracticeDraft } from '../../src/features/practice/practice-storage
  * studio-save-message；保存状态读 studio-save-chip；舞台 story-generic-stage；
  * 台词下拉在“本关指引”折叠区的积木调整里（story-tuner-<序号>-LINE）。
  */
-const EVIDENCE = '../../docs/roadmap/OPS-064-evidence'
+// OPS-088 起截图写入独立目录，重复运行不再覆盖 OPS-064 历史证据。
+const EVIDENCE = '../../docs/roadmap/OPS-088-evidence'
 
 async function waitWorkspace(page: Page) {
   await expect(page.getByTestId('lesson-blockly-workspace').locator('svg.blocklySvg')).toBeVisible({ timeout: 60_000 })
