@@ -384,6 +384,10 @@ export const legacyG2Courses = {
               return { passed: false, detail: '按停止后又点了绿旗，之前的按停止已经作废。请在这次运行里看够 2 次切换后再按停止。' }
             case 'stale-work':
               return { passed: false, detail: '按停止后作品又改了。请用现在的作品重新运行、看够 2 次切换后再按停止。' }
+            case 'run-invalidated':
+              // OPS-090 HOLD 整改 1：运行中改了作品或重新载入/导入了作品，
+              // 这轮的按停止证据已失效——必须重新点绿旗跑一遍。
+              return { passed: false, detail: '运行中改了作品或重新载入了作品，这轮的按停止证据已失效。请重新点绿旗跑一遍、看够 2 次切换后再按停止。' }
             case 'stale-session':
               return { passed: false, detail: '编辑器重新加载了，之前的按停止已经作废。请重新运行、看够 2 次切换后再按停止。' }
             case 'too-early': {

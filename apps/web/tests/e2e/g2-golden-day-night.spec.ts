@@ -312,3 +312,71 @@ test('n11 OPS-090 运行中连续点绿旗后，第二轮跑够切换再按停�
   await expect(status(page)).toContainText('已按红色停止按钮')
   await checkStep(page, 3)
 })
+
+test('n12 OPS-090 HOLD 整改 1：运行中改积木后按停止，证据失效不通过', async ({ page }) => {
+  test.setTimeout(240_000)
+  await openDayNight(page)
+  await passPrediction(page)
+  await editWait(page, '1', '3')
+  await startProject(page)
+  await page.waitForTimeout(8000)
+  // 第 1 轮已换够 2 次背景，但运行尚未停止时改积木（等待 3 改回 1）：
+  // 本轮现场证据失效，按停止的快照不得通过——旧切换记录不得重新
+  // 绑定到新作品版本。
+  await editWait(page, '3', '1')
+  await stopProject(page)
+  await checkStepStays(page, 2, /已失效/)
+})
+
+test('n13 OPS-090 HOLD 整改 1：运行中改积木失效后，重新点绿旗跑够再按停止：通过', async ({ page }) => {
+  test.setTimeout(240_000)
+  await openDayNight(page)
+  await passPrediction(page)
+  await editWait(page, '1', '3')
+  await startProject(page)
+  await page.waitForTimeout(8000)
+  // 运行中改积木：本轮证据失效，先确认失效的快照不通过。
+  await editWait(page, '3', '1')
+  await stopProject(page)
+  await checkStepStays(page, 2, /已失效/)
+  // 把等待改回 3 秒，重新点绿旗跑够 2 次切换再按停止：新一轮证据有效。
+  await editWait(page, '1', '3')
+  await startProject(page)
+  await page.waitForTimeout(8000)
+  await stopProject(page)
+  await expect(status(page)).toContainText('已按红色停止按钮')
+  await checkStep(page, 3)
+})
+
+test('n14 OPS-090 HOLD 整改 2：检查进行中重启绿旗，旧判定不得提交', async ({ page }) => {
+  test.setTimeout(240_000)
+  await openDayNight(page)
+  await passPrediction(page)
+  await editWait(page, '1', '3')
+  await startProject(page)
+  await page.waitForTimeout(8000)
+  await stopProject(page)
+  await expect(status(page)).toContainText('已按红色停止按钮')
+  // 点检查后立刻重启绿旗（不等待）：检查的 getProject 已在 click 处理里
+  // 同步发出，重启必然落在检查进行中——导出中（宿主回 stale）或判定中
+  // （编辑器身份校验拦截）。注意：不要等 100ms 再重启——本次检查约
+  // 150~400ms 完成，等 100ms 再点绿旗可能落在保存之后、检查已通过
+  // （n14 首轮即因此误报通过）；也不要用 toBeDisabled 断言“检查已开始”，
+  // 按钮变灰的窗口太短，Playwright 轮询可能一次也抓不到。
+  await closeGuide(page)
+  await checkButton(page).click()
+  await startProject(page)
+  await expect(checkButton(page)).toBeEnabled({ timeout: 45_000 })
+  // 旧判定干净中止：不推进（仍在第 2 关）、不写通过记录。
+  // 中止是抛错（不是判定失败），提示以 role="alert" 呈现，不在
+  // role="status" 里；用 .kc-scratch-course-status 定位（两种角色共用此类）。
+  await expect(page.locator('.kc-scratch-course-status')).toContainText(/请重新检查/, { timeout: 15_000 })
+  await expect(stepLabel(page, 2)).toBeVisible()
+  // 中止后状态干净：新一轮跑够 2 次切换再按停止，仍可通过。
+  // 注意：中止的报错仍留在状态栏里（role 仍是 alert），按停止后
+  // “已按红色停止按钮”追加在同一栏内；用 .kc-scratch-course-status 定位。
+  await page.waitForTimeout(8000)
+  await stopProject(page)
+  await expect(page.locator('.kc-scratch-course-status')).toContainText('已按红色停止按钮')
+  await checkStep(page, 3)
+})

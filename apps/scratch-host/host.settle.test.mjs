@@ -326,6 +326,7 @@ test('按红色停止按钮：快照本次运行的切换，带 sessionId 与计
     sessionId,
     switches: [1000, 4000],
     pressedAt: 4500,
+    invalidated: false, // 本轮未被编辑/载入打断，证据有效
   })
   assert.equal(h.vmFake.runtime.threads.length, 0, '按停止后线程应停下')
 })
@@ -506,5 +507,154 @@ test('OPS-090 运行中连续点绿旗：前一轮的切换记录不进入下一
     sessionId,
     switches: [5000], // 只有第 2 轮的 1 次切换；第 1 轮的 [1000, 4000] 不得进入
     pressedAt: 5500,
+    invalidated: false, // 第 2 轮未被编辑/载入打断，证据有效
   })
+})
+
+// OPS-090 HOLD 整改 1：运行中编辑使本轮证据失效。
+// 机制：绿旗启动时 host.js 把当时的 editSeq 固定为 runEditSeq；运行期间
+// PROJECT_CHANGED（编辑）把 runValid 置 false 并清空 runSwitches。
+// 按停止的快照绑定的是启动时固定的版本（不是按压时的最新 editSeq），
+// 并带 invalidated: true——父页面谓词必须拒绝它（run-invalidated）。
+// 只递增 editSeq 不够：不失效的话，旧切换记录会被重新绑定到新作品版本。
+test('OPS-090 HOLD 整改 1：运行中编辑使本轮证据失效，快照被标 invalidated', async () => {
+  const h = createHarness()
+  await h.sleep(1200)
+  h.sendLoadProject()
+  const loaded = await h.waitForLoaded()
+  assert.ok(loaded, '宿主应回复 loaded')
+  const sessionId = loaded.msg.payload.sessionId
+
+  h.vmFake.greenFlag() // 点绿旗：runSeq 1，runEditSeq 固定为 1，runValid true
+  h.advancePerf(1000)
+  h.switchBackdrop()
+  h.advancePerf(3000)
+  h.switchBackdrop() // 本轮已换 2 次背景（1000、4000），本可通过
+  // 运行中改积木：PROJECT_CHANGED（GUI 自身发起的编辑/载入都走这里）。
+  h.emit('PROJECT_CHANGED')
+  h.advancePerf(500)
+  h.vmFake.stopAll()
+  const pressed = await h.waitForMessage('gui-stop-pressed')
+  assert.ok(pressed, '编辑后按停止仍应发快照（由谓词拒绝，而不是宿主吞掉）')
+  assert.deepEqual(JSON.parse(JSON.stringify(pressed.msg.payload)), {
+    runId: 1,
+    editSeq: 1, // 启动时固定的版本，不是编辑后的 2——旧切换不得重新绑定
+    sessionId,
+    switches: [], // 失效时清空：旧切换记录不得带进新版本
+    pressedAt: 4500,
+    invalidated: true,
+  })
+  // 失效后重新点绿旗：新一轮重新固定版本、恢复有效，切换重新累计。
+  h.vmFake.greenFlag()
+  const restarted = await h.waitForMessage('run-started', 5000, (m) => m.payload.runId === 2)
+  assert.ok(restarted, '失效后重新点绿旗应发 runId 2 的 run-started')
+  h.advancePerf(1000)
+  h.switchBackdrop()
+  h.advancePerf(3000)
+  h.switchBackdrop()
+  h.advancePerf(500)
+  h.vmFake.stopAll()
+  const pressed2 = await h.waitForMessage('gui-stop-pressed', 5000, (m) => m.payload.runId === 2)
+  assert.ok(pressed2, '新一轮按停止应发快照')
+  assert.deepEqual(JSON.parse(JSON.stringify(pressed2.msg.payload)), {
+    runId: 2,
+    editSeq: 2, // 新一轮固定的是编辑后的版本 2
+    sessionId,
+    switches: [5500, 8500],
+    pressedAt: 9000,
+    invalidated: false,
+  })
+})
+
+// OPS-090 HOLD 整改 1：载入（host load-project）使本轮证据失效。
+// 审计结论：loadProject 本身会触发 stopAll 清理，但清理只停线程不清证据；
+// 失效必须在载入成功后显式做（载入期间 PROJECT_CHANGED 被 loading 守卫
+// 拦住，不会替我们失效）。正常流程里载入会停掉线程，所以载入后按停止
+// 发不出快照（无活动线程）；这里注入一条活动线程，只为验证载入处理本身
+// 已把本轮标为失效——万一将来 VM 改动让线程在载入后存活，快照仍被拒绝。
+test('OPS-090 HOLD 整改 1：载入成功使本轮证据失效', async () => {
+  const h = createHarness()
+  await h.sleep(1200)
+  h.sendLoadProject()
+  const loaded = await h.waitForLoaded()
+  assert.ok(loaded, '宿主应回复 loaded')
+  const sessionId = loaded.msg.payload.sessionId
+
+  h.vmFake.greenFlag()
+  h.advancePerf(1000)
+  h.switchBackdrop() // 本轮已换 1 次背景
+  h.sendLoadProject('test-2') // 换一个作品（载入）
+  // waitForLoaded 只找第一条 loaded；等第二条到达。
+  const deadline = Date.now() + 15000
+  while (Date.now() < deadline) {
+    if (h.messages.filter((m) => m.msg.type === 'loaded').length >= 2) break
+    await h.sleep(50)
+  }
+  assert.equal(
+    h.messages.filter((m) => m.msg.type === 'loaded').length,
+    2,
+    '第二次载入应回复 loaded',
+  )
+  // 注入一条活动线程（模拟载入后仍存活的运行），再按停止。
+  h.vmFake.runtime.threads = [{ updateMonitor: false }]
+  h.advancePerf(500)
+  h.vmFake.stopAll()
+  const pressed = await h.waitForMessage('gui-stop-pressed')
+  assert.ok(pressed, '载入后按停止应发快照（由谓词拒绝）')
+  const payload = JSON.parse(JSON.stringify(pressed.msg.payload))
+  assert.equal(payload.invalidated, true, '载入后的快照必须标 invalidated')
+  assert.deepEqual(payload.switches, [], '载入后的快照不得带旧切换记录')
+  assert.equal(payload.sessionId, sessionId)
+})
+
+// OPS-090 HOLD 整改 2：get-project 导出期间绿旗重启，丢弃拼接导出。
+// 机制：导出先记下开始时的 editSeq/runId，await 之后再验；变了就回
+// stale 错误（调用方重新检查），不变才回 project。旧作品内容不得与
+// 新计数器拼接。
+test('OPS-090 HOLD 整改 2：get-project 导出期间绿旗重启，回 stale 不拼接', async () => {
+  const h = createHarness()
+  await h.sleep(1200)
+  h.sendLoadProject()
+  await h.waitForLoaded()
+
+  // 让 saveProjectSb3 挂起：导出进行到一半时重启绿旗。
+  let resolveSave
+  const saveDeferred = new Promise((resolve) => { resolveSave = resolve })
+  h.vmFake.saveProjectSb3 = () => saveDeferred
+  h.sendGetProject('race-restart')
+  await h.sleep(50) // 让 get-project 处理跑到 await saveProjectSb3
+  h.vmFake.greenFlag() // 检查期间重启：runSeq 0 → 1
+  resolveSave({ size: 0, arrayBuffer: async () => new ArrayBuffer(0) })
+  const stale = await h.waitForMessage('error', 5000, (m) => m.requestId === 'race-restart')
+  assert.ok(stale, '导出期间重启应回 stale 错误')
+  assert.equal(stale.msg.payload.code, 'stale')
+  assert.equal(
+    h.messages.filter((m) => m.msg.type === 'project' && m.requestId === 'race-restart').length,
+    0,
+    '失配的导出不得回 project',
+  )
+})
+
+// OPS-090 HOLD 整改 2：get-project 导出期间编辑，同样丢弃并回 stale。
+test('OPS-090 HOLD 整改 2：get-project 导出期间编辑，回 stale 不拼接', async () => {
+  const h = createHarness()
+  await h.sleep(1200)
+  h.sendLoadProject()
+  await h.waitForLoaded()
+
+  let resolveSave
+  const saveDeferred = new Promise((resolve) => { resolveSave = resolve })
+  h.vmFake.saveProjectSb3 = () => saveDeferred
+  h.sendGetProject('race-edit')
+  await h.sleep(50)
+  h.emit('PROJECT_CHANGED') // 检查期间编辑：editSeq 1 → 2
+  resolveSave({ size: 0, arrayBuffer: async () => new ArrayBuffer(0) })
+  const stale = await h.waitForMessage('error', 5000, (m) => m.requestId === 'race-edit')
+  assert.ok(stale, '导出期间编辑应回 stale 错误')
+  assert.equal(stale.msg.payload.code, 'stale')
+  assert.equal(
+    h.messages.filter((m) => m.msg.type === 'project' && m.requestId === 'race-edit').length,
+    0,
+    '失配的导出不得回 project',
+  )
 })

@@ -14,6 +14,7 @@ function validEvidence(overrides: Partial<LiveStopEvidence> = {}): LiveStopEvide
     editSeq: 2,
     switches: [1000, 4000],
     pressedAt: 4500,
+    invalidated: false,
     ...overrides,
   }
 }
@@ -108,6 +109,34 @@ describe('evaluateLiveStop（按停止证据的绑定判定）', () => {
     expect(
       evaluateLiveStop(validEvidence(), freshCounters({ editSeq: 3 })),
     ).toMatchObject({ passed: false, reason: 'stale-work' })
+  })
+
+  it('OPS-090 HOLD 整改 1：运行中编辑/载入使本轮失效：run-invalidated', () => {
+    // 快照的 switches 已满足判据（2 次切换、平均 3 秒），但本轮运行期间
+    // 改了作品，宿主已把快照标为失效——必须拒绝，不得通过。
+    const invalidated = validEvidence({ invalidated: true })
+    expect(evaluateLiveStop(invalidated, freshCounters())).toMatchObject({
+      passed: false,
+      reason: 'run-invalidated',
+    })
+  })
+
+  it('OPS-090 HOLD 整改 1：失效优先于 stale-work 与 too-early', () => {
+    // 失效是直接原因：即使 editSeq 表面也对不上、switches 也不够，
+    // 也报 run-invalidated（而不是 stale-work / too-early）。
+    const invalidatedStaleWork = validEvidence({ invalidated: true })
+    expect(
+      evaluateLiveStop(invalidatedStaleWork, freshCounters({ editSeq: 3 })),
+    ).toMatchObject({ passed: false, reason: 'run-invalidated' })
+    const invalidatedTooEarly = validEvidence({
+      invalidated: true,
+      switches: [],
+      pressedAt: 1000,
+    })
+    expect(evaluateLiveStop(invalidatedTooEarly, freshCounters())).toMatchObject({
+      passed: false,
+      reason: 'run-invalidated',
+    })
   })
 
   it('立即按停止（只换 0 次背景）：too-early', () => {

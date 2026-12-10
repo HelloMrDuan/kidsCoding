@@ -90,6 +90,11 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
   const lastPressRef = useRef<LiveStopEvidence | null>(null)
   // 最近一次载入的宿主会话（loaded 回复的 sessionId）；变了即宿主重挂载。
   const hostSessionRef = useRef<string | undefined>(undefined)
+  // OPS-090 HOLD 整改 2：检查期间的身份追踪——run-started / project-changed
+  // 推送事件到达时同步更新；check() 在每个 await 之后拿它们与检查开始时
+  // 捕获的身份比对，任一不一致即干净中止（不推进、不写通过记录）。
+  const runIdRef = useRef<number | undefined>(undefined)
+  const editSeqRef = useRef<number | undefined>(undefined)
   const [hostCaps, setHostCaps] = useState<string[] | undefined>(undefined)
   function setLiveStop(evidence: LiveStopEvidence | null) {
     liveStopRef.current = evidence
@@ -172,6 +177,9 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
             sessionId: event.data.payload.sessionId,
             switches: [...event.data.payload.switches],
             pressedAt: event.data.payload.pressedAt,
+            // OPS-090 HOLD 整改 1：本轮运行已失效时宿主置 true；缺失按 false
+            // （旧宿主不发本字段，失效另有固定版本与新鲜计数器检查做后备）。
+            invalidated: event.data.payload.invalidated === true,
           }
           setLiveStop(evidence)
           lastPressRef.current = evidence
@@ -180,11 +188,17 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
       }
       if (event.data.type === 'run-started') {
         // 绿旗重启：旧的按停止证据作废。
+        // OPS-090 HOLD 整改 2：同步记录新运行编号，供 check() 的身份校验用。
+        const startedRunId = event.data.payload?.runId
+        if (typeof startedRunId === 'number') runIdRef.current = startedRunId
         setLiveStop(null)
         return
       }
       if (event.data.type !== 'project-changed' || !acceptsEdits) return
       edited.current += 1
+      // OPS-090 HOLD 整改 2：同步记录新作品版本，供 check() 的身份校验用。
+      const changedEditSeq = event.data.payload?.editSeq
+      if (typeof changedEditSeq === 'number') editSeqRef.current = changedEditSeq
       setVerified(false)
       setDirty(true)
       setResult('')
@@ -257,13 +271,44 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
     void act(async client => {
       const captured = edited.current
       const { sb3, editSeq, runId, sessionId } = await client.getProject()
+      // OPS-090 HOLD 整改 2：检查开始时捕获身份——导出内容、现场证据与最终
+      // 判定提交必须属于一致的 sessionId/runId/editSeq。此后每个 await 之后
+      // 都重新校验，任一不一致即干净中止（不推进、不写通过记录、不崩溃）。
+      const checkIdentity = { sessionId, runId, editSeq }
+      // 同步追踪引用到新鲜值：此后到达的 run-started / project-changed
+      // 推送会改动它们，校验即能发现检查期间的重启与编辑。
+      runIdRef.current = runId
+      editSeqRef.current = editSeq
+      const identityChanged = () =>
+        runIdRef.current !== checkIdentity.runId ||
+        editSeqRef.current !== checkIdentity.editSeq ||
+        hostSessionRef.current !== checkIdentity.sessionId ||
+        edited.current !== captured
+      const assertIdentity = () => {
+        if (identityChanged()) throw new Error('检查期间运行或作品又变了，请重新检查。')
+      }
       // G2-U2-L02 v2.1：用检查时刻新鲜取回的计数器判定按停止证据——
       // 证据必须属于“现在这个宿主会话、这次运行、当前作品”，否则不通过。
       // liveStop 为空时用最近一次按停止（绿旗重启 / 编辑后仍保留），
       // 使旧证据报出 stale-run / stale-work 而不是 not-pressed。
       const liveVerdict = evaluateLiveStop(liveStopRef.current ?? lastPressRef.current, { sessionId, runId, editSeq })
       const bytes = await readScratchImport(new File([sb3], `${course.id}.sb3`))
+      assertIdentity()
       const outcome = await judge(bytes, stepIndex, observed, liveVerdict)
+      assertIdentity()
+      // 保存/提交前最后确认：再取一次新鲜计数器（只比对身份，字节丢弃）。
+      // 推送追踪覆盖重启与编辑；这次新鲜取回覆盖载入与宿主重挂载——
+      // 载入不经过 project-changed 推送（loading 守卫拦住），重挂载不产生
+      // 任何推送，只有新鲜取回能发现。任一不一致即中止，不保存。
+      const confirm = await client.getProject()
+      if (
+        confirm.sessionId !== checkIdentity.sessionId ||
+        confirm.runId !== checkIdentity.runId ||
+        confirm.editSeq !== checkIdentity.editSeq
+      ) {
+        throw new Error('检查期间运行或作品又变了，请重新检查。')
+      }
+      assertIdentity()
       if (captured !== edited.current) throw new Error('检查期间发现积木又改了。请用新的作品再检查。')
       const nextObserved = observed || !!outcome.observed
       const nextStep = outcome.passed && stepIndex < course.activities.length - 1 ? stepIndex + 1 : stepIndex

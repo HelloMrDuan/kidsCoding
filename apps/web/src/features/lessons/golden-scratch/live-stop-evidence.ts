@@ -16,12 +16,18 @@ export type LiveStopEvidence = {
   sessionId: string
   /** 按压时宿主的运行计数（PROJECT_RUN_START 时 +1）。 */
   runId: number
-  /** 按压时宿主的作品版本计数（编辑 / 载入时 +1）。 */
+  /** 按压时本轮运行启动时固定的作品版本计数（绿旗瞬间记录）。 */
   editSeq: number
   /** 本次运行里舞台换背景的时间戳（单调时钟毫秒），按压瞬间同步快照。 */
   switches: number[]
   /** 按压瞬间的时间戳（与 switches 同一时钟）。 */
   pressedAt: number
+  /**
+   * OPS-090 HOLD 整改 1：本轮运行是否已失效——运行期间发生编辑、载入
+   * 或导入时宿主置 true。失效的快照不得通过（失败态 run-invalidated），
+   * 即使 switches 已满足判据；必须重新点绿旗才能取得有效证据。
+   */
+  invalidated: boolean
 }
 
 /** 检查时从宿主新鲜取回的计数器（get-project 回复）。 */
@@ -37,6 +43,7 @@ export type LiveStopFailureReason =
   | 'stale-session'
   | 'stale-run'
   | 'stale-work'
+  | 'run-invalidated'
   | 'too-early'
 
 export type LiveStopVerdict =
@@ -89,6 +96,13 @@ export function evaluateLiveStop(
   }
   if (evidence.runId !== fresh.runId) {
     return { passed: false, reason: 'stale-run', switches, avgMs: null }
+  }
+  // OPS-090 HOLD 整改 1：本轮运行期间发生编辑、载入或导入，宿主已把
+  // 快照标为失效——即使 switches 已满足判据、editSeq 表面仍对得上，
+  // 也必须拒绝（须重新点绿旗）。放在 stale-work 之前：失效是直接原因，
+  // stale-work 只是它的后果之一。
+  if (evidence.invalidated) {
+    return { passed: false, reason: 'run-invalidated', switches, avgMs: null }
   }
   if (evidence.editSeq !== fresh.editSeq) {
     return { passed: false, reason: 'stale-work', switches, avgMs: null }

@@ -46,8 +46,13 @@
   const nowMs = () => (typeof performance !== 'undefined' && typeof performance.now === 'function' ? performance.now() : Date.now())
   // runId：运行计数，PROJECT_RUN_START 时 +1；editSeq：作品版本计数，
   // 编辑（PROJECT_CHANGED，非载入期间）与载入成功完成时 +1。
+  // runEditSeq：本轮运行启动时固定的作品版本（绿旗瞬间记录）；runValid：
+  // 本轮现场证据是否仍有效——运行期间发生编辑、载入或导入即失效，
+  // 必须重新点绿旗才能取得有效证据（OPS-090 HOLD 整改 1）。
   let runSeq = 0
   let editSeq = 0
+  let runEditSeq = 0
+  let runValid = true
   // 本次运行里舞台换背景的时间戳（单调时钟毫秒），按压瞬间同步快照。
   let runSwitches = []
   // 新宿主能力（随 SYS-125 激活后才实际可用；旧宿主不发本字段，父页面据此显提示）。
@@ -91,6 +96,12 @@
   vm.on('PROJECT_CHANGED', () => {
     if (!loading) {
       editSeq += 1
+      // OPS-090 HOLD 整改 1：运行期间的任何编辑都使本轮现场证据失效——
+      // 只递增 editSeq 不够，按停止时若仍用最新 editSeq 绑定此前累计的
+      // 切换，会把旧切换记录重新绑定到新作品版本。失效标志 + 清空切换，
+      // 必须重新点绿旗才能取得有效证据。
+      runValid = false
+      runSwitches = []
       reply('project-changed', 'editor', { editSeq })
     }
   })
@@ -109,6 +120,9 @@
   vm.greenFlag = (...args) => {
     runSeq += 1
     runSwitches = []
+    // OPS-090 HOLD 整改 1：固定本轮的作品版本，并恢复本轮证据有效。
+    runEditSeq = editSeq
+    runValid = true
     reply('run-started', 'editor', { runId: runSeq, sessionId })
     return hostGreenFlag(...args)
   }
@@ -140,12 +154,16 @@
   const hostStopAll = vm.stopAll.bind(vm)
   vm.stopAll = (...args) => {
     if (!loading && (vm.runtime.threads ?? []).some((t) => !t.updateMonitor)) {
+      // OPS-090 HOLD 整改 1：快照绑定本轮启动时固定的作品版本（runEditSeq），
+      // 不是按压时的最新 editSeq；本轮若已失效（运行期间编辑/载入/导入），
+      // 快照带 invalidated 标志，父页面谓词必须拒绝它（失败态 run-invalidated）。
       reply('gui-stop-pressed', 'editor', {
         runId: runSeq,
-        editSeq,
+        editSeq: runEditSeq,
         sessionId,
         switches: [...runSwitches],
         pressedAt: nowMs(),
+        invalidated: !runValid,
       })
     }
     return hostStopAll(...args)
@@ -204,11 +222,22 @@
 
     try {
       if (type === 'get-project') {
+        // OPS-090 HOLD 整改 2：导出必须是一致性快照——作品字节与运行身份
+        // 取自同一时刻。toJSON() 与 saveProjectSb3() 之间隔着 await，
+        // 期间若编辑（editSeq 变）或绿旗重启（runSeq 变），旧作品内容
+        // 不得与新计数器拼接。先记下导出开始时的计数器，await 之后再验：
+        // 变了就丢弃本次导出（回 stale，调用方重新检查），不变才回包。
+        const snapEditSeq = editSeq
+        const snapRunId = runSeq
         const projectJson = vm.toJSON()
         const binary = await vm.saveProjectSb3()
         if (binary.size > max || projectJson.length > max) throw new Error('作品超过桥接大小限制。')
         const data = await binary.arrayBuffer()
-        reply('project', requestId, { format: 'sb3', projectJson, byteLength: data.byteLength, data, editSeq, runId: runSeq, sessionId }, [data])
+        if (editSeq !== snapEditSeq || runSeq !== snapRunId) {
+          reply('error', requestId, { code: 'stale', detail: '检查期间作品或运行状态变了，请重新检查。' })
+          return
+        }
+        reply('project', requestId, { format: 'sb3', projectJson, byteLength: data.byteLength, data, editSeq: snapEditSeq, runId: snapRunId, sessionId }, [data])
         return
       }
       if (payload?.format !== 'sb3' || typeof payload.data !== 'string' || payload.data.length > max) {
@@ -230,6 +259,13 @@
         // 的旧证据可能与新作品的计数器重合（载入期间 PROJECT_CHANGED 被
         // loading 守卫拦住，不递增 editSeq）。
         editSeq += 1
+        // OPS-090 HOLD 整改 1：载入换了一个作品，本轮现场证据同时失效——
+        // 即使旧切换记录还在，也不得再用于新作品（须重新点绿旗）。
+        // 审计结论：loadProject 本身会触发 stopAll 清理，但清理只停线程，
+        // 不清证据；失效必须在这里显式做（PROJECT_CHANGED 在载入期间被
+        // loading 守卫拦住，不会替我们失效）。
+        runValid = false
+        runSwitches = []
         reply('loaded', requestId, { targets: vm.runtime.targets.map((target) => target.getName()), sessionId, capabilities })
       } finally {
         loading = false

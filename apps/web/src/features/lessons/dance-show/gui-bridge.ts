@@ -404,6 +404,12 @@ export interface GuiStopPressedPayload {
   sessionId: string
   switches: number[]
   pressedAt: number
+  /**
+   * OPS-090 HOLD 整改 1：本轮运行是否已失效（运行期间编辑/载入/导入）。
+   * 可选——旧宿主不发本字段时按 false 处理（未失效）；失效的判定另有
+   * 固定作品版本（editSeq）与新鲜计数器的 stale-work 检查做后备。
+   */
+  invalidated?: boolean
 }
 
 /** G2-U2-L02 v2.1：绿旗重启的宣告（新运行开始，旧按停止证据作废）。 */
@@ -421,6 +427,9 @@ export function isValidGuiStopPressedPayload(payload: unknown): payload is GuiSt
   if (typeof p.sessionId !== 'string' || p.sessionId.length === 0) return false
   if (!Array.isArray(p.switches) || !p.switches.every((t) => typeof t === 'number' && Number.isFinite(t))) return false
   if (typeof p.pressedAt !== 'number' || !Number.isFinite(p.pressedAt)) return false
+  // OPS-090 HOLD 整改 1：invalidated 缺失时按 false（旧宿主不发本字段）；
+  //  present 时必须是布尔值，否则丢弃。
+  if (p.invalidated !== undefined && typeof p.invalidated !== 'boolean') return false
   return true
 }
 

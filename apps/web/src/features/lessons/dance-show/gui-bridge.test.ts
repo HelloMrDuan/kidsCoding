@@ -205,6 +205,13 @@ describe('isValidGuiStopPressedPayload（G2-U2-L02 v2.1 按停止载荷校验）
     expect(isValidGuiStopPressedPayload({ ...good, switches: [] })).toBe(true)
   })
 
+  it('OPS-090 HOLD 整改 1：invalidated 字段可选——旧宿主不发时通过，新宿主发 true/false 时通过', () => {
+    // 旧宿主的载荷没有 invalidated 字段（wire 兼容，按未失效处理）。
+    expect(isValidGuiStopPressedPayload(good)).toBe(true)
+    expect(isValidGuiStopPressedPayload({ ...good, invalidated: false })).toBe(true)
+    expect(isValidGuiStopPressedPayload({ ...good, invalidated: true })).toBe(true)
+  })
+
   it('畸形载荷拒绝', () => {
     expect(isValidGuiStopPressedPayload(null)).toBe(false)
     expect(isValidGuiStopPressedPayload({ ...good, runId: '1' })).toBe(false)
@@ -214,6 +221,9 @@ describe('isValidGuiStopPressedPayload（G2-U2-L02 v2.1 按停止载荷校验）
     expect(isValidGuiStopPressedPayload({ ...good, switches: 'x' })).toBe(false)
     expect(isValidGuiStopPressedPayload({ ...good, switches: [1000, 'x'] })).toBe(false)
     expect(isValidGuiStopPressedPayload({ ...good, pressedAt: Number.NaN })).toBe(false)
+    // OPS-090 HOLD 整改 1：invalidated present 时必须是布尔值。
+    expect(isValidGuiStopPressedPayload({ ...good, invalidated: 'yes' })).toBe(false)
+    expect(isValidGuiStopPressedPayload({ ...good, invalidated: 1 })).toBe(false)
     const missing = { ...good }
     delete (missing as Partial<typeof good>).sessionId
     expect(isValidGuiStopPressedPayload(missing)).toBe(false)
