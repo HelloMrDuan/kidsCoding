@@ -1,9 +1,11 @@
 import { readFileSync } from 'node:fs'
 import JSZip from 'jszip'
 import { describe, expect, it } from 'vitest'
-import { g2ScratchLessons } from '@/content/curriculum/g2-u1-scratch-lessons'
+import { g2ScratchLessons, type G2Observations } from '@/content/curriculum/g2-u1-scratch-lessons'
+import { g2u2ScratchLessons } from '@/content/curriculum/g2-u2-scratch-lessons'
 import { decodeSampleArchive } from '@/features/scratch-g2/scratch-g2-draft'
 import { legacyG2Courses } from './legacy-g2-courses'
+import type { LiveStopVerdict } from './live-stop-evidence'
 import { observeLegacyG2 } from './legacy-g2-runtime'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -11,7 +13,7 @@ type LessonId = keyof typeof legacyG2Courses
 type Blocks = Record<string, Record<string, any>>
 
 function starter(id: LessonId) {
-  const lesson = (g2ScratchLessons as Record<string, { sample: string }>)[id]
+  const lesson = ({ ...g2ScratchLessons, ...g2u2ScratchLessons } as Record<string, { sample: string }>)[id]
   return decodeSampleArchive(readFileSync(`public${lesson.sample}`, 'utf8'))
 }
 
@@ -29,8 +31,8 @@ const setField = (block: Record<string, any>, name: string, value: string, id?: 
   block.fields[name] = id === undefined ? [value, block.fields[name][1] ?? null] : [value, id]
 }
 
-function judge(id: LessonId, bytes: ArrayBuffer, step: number, observed = false) {
-  return legacyG2Courses[id].judge(bytes, step, observed)
+function judge(id: LessonId, bytes: ArrayBuffer, step: number, observed = false, live?: LiveStopVerdict) {
+  return legacyG2Courses[id].judge(bytes, step, observed, live)
 }
 
 describe('legacy G2 courses judged from real Scratch VM runs', () => {
@@ -298,31 +300,61 @@ describe('legacy G2 courses judged from real Scratch VM runs', () => {
     expect((await judge('G2-U2-L06', fixed, 3, true)).passed).toBe(true)
   }, 240_000)
 
-  it('G2-U3-L01 presses the real arrow-key hats and follows the live boat x', async () => {
-    const start = await observeLegacyG2(starter('G2-U3-L01'), 'G2-U3-L01', 0)
-    expect(start.boatPresses).toEqual([
-      { key: 'right arrow', from: 0, to: 10 },
-      { key: 'left arrow', from: 0, to: 10 },
-    ])
-    expect(start.observations.keyPresses).toEqual([{ key: 'right arrow', x: 0 }, { key: 'left arrow', x: 0 }])
-    expect(await judge('G2-U3-L01', starter('G2-U3-L01'), 0)).toMatchObject({ passed: true, observed: true })
-    expect((await judge('G2-U3-L01', starter('G2-U3-L01'), 1)).passed).toBe(true)
-    expect((await judge('G2-U3-L01', starter('G2-U3-L01'), 2)).passed).toBe(false)
-    expect((await judge('G2-U3-L01', starter('G2-U3-L01'), 4)).passed).toBe(false)
+  it('G2-U2-L02 stops the replay after 3 switches and judges the live stop snapshot', async () => {
+    const stopWhen = (obs: G2Observations) =>
+      (obs.cycleRuns.at(-1)?.switches ?? 0) >= 3
+    // 没有 stopWhen 时永远循环跑满 600 帧上限；有 stopWhen 时 3 次切换就停。
+    const uncapped = await observeLegacyG2(starter('G2-U2-L02'), 'G2-U2-L02', 0)
+    expect(uncapped.reachedFrameCap).toBe(true)
+    const run = await observeLegacyG2(starter('G2-U2-L02'), 'G2-U2-L02', 0, stopWhen)
+    expect(run.reachedFrameCap).toBe(false)
+    expect(run.observations.cycleRuns[0].switches).toBe(3)
+    expect(run.observations.cycleRuns[0].avgMs).toBe(1000)
+    // 最慢情形（等待 5 秒）也在 600 帧内恰好 3 次切换。
+    const slow = await edited('G2-U2-L02', (s) => setInput(s.Stage.stage_wait, 'DURATION', '5'))
+    const slowRun = await observeLegacyG2(slow, 'G2-U2-L02', 0, stopWhen)
+    expect(slowRun.reachedFrameCap).toBe(false)
+    expect(slowRun.observations.cycleRuns[0].switches).toBe(3)
+    expect(slowRun.observations.cycleRuns[0].avgMs).toBe(5000)
 
-    const fixed = await edited('G2-U3-L01', s => setInput(s['巡逻小船'].boat_left_move, 'DX', '-10'))
-    expect((await judge('G2-U3-L01', fixed, 2)).passed).toBe(true)
-    expect((await judge('G2-U3-L01', fixed, 3, true)).passed).toBe(true)
-    // Both keys still move 10 steps, so the patrol has not changed any step.
-    expect((await judge('G2-U3-L01', fixed, 4)).passed).toBe(false)
+    // 预测：初始作品（猫头鹰白天叫）通过，且记录了白天叫的缺陷。
+    expect(await judge('G2-U2-L02', starter('G2-U2-L02'), 0)).toMatchObject({ passed: true, observed: true })
 
-    const patrol = await edited('G2-U3-L01', s => {
-      setInput(s['巡逻小船'].boat_right_move, 'DX', '20')
-      setInput(s['巡逻小船'].boat_left_move, 'DX', '-5')
+    // 练习 A 只认 live 快照：没按停止、按得太早、旧运行的证据都不通过。
+    const fixed = await edited('G2-U2-L02', (s) => {
+      setInput(s.Stage.stage_wait, 'DURATION', '3')
+      setField(s['猫头鹰'].owl_hat, 'BACKDROP', '夜晚')
+      setField(s['小橘猫'].cat_hat, 'BACKDROP', '白天')
+      setInput(s['猫头鹰'].owl_say, 'MESSAGE', '月亮出来啦！')
     })
-    const route = await observeLegacyG2(patrol, 'G2-U3-L01', 4)
-    expect(route.boatPresses.map(press => press.to)).toEqual([20, 15, 10, 5, 0])
-    expect(route.boatX).toBe(0)
-    expect((await judge('G2-U3-L01', patrol, 4)).passed).toBe(true)
+    expect((await judge('G2-U2-L02', fixed, 1)).passed).toBe(false)
+    const valid: LiveStopVerdict = { passed: true, switches: 2, avgMs: 3000 }
+    expect(await judge('G2-U2-L02', fixed, 1, false, valid)).toMatchObject({ passed: true })
+    const early: LiveStopVerdict = { passed: false, reason: 'too-early', switches: 0, avgMs: null }
+    const earlyJudgment = await judge('G2-U2-L02', fixed, 1, false, early)
+    expect(earlyJudgment.passed).toBe(false)
+    expect(earlyJudgment.detail).toContain('按停止太早了')
+    const stale: LiveStopVerdict = { passed: false, reason: 'stale-run', switches: 2, avgMs: 3000 }
+    const staleJudgment = await judge('G2-U2-L02', fixed, 1, false, stale)
+    expect(staleJudgment.passed).toBe(false)
+    expect(staleJudgment.detail).toContain('又点了绿旗')
+    // 等待 1 秒的作品即使按了停止（live 快照平均 1 秒）也不通过。
+    const short: LiveStopVerdict = { passed: false, reason: 'too-early', switches: 2, avgMs: 1000 }
+    const shortJudgment = await judge('G2-U2-L02', starter('G2-U2-L02'), 1, false, short)
+    expect(shortJudgment.passed).toBe(false)
+    expect(shortJudgment.detail).toContain('不到约 3 秒')
+
+    // 练习 B 与调试、创意仍由无头重跑判定。
+    expect((await judge('G2-U2-L02', starter('G2-U2-L02'), 2)).passed).toBe(false)
+    expect((await judge('G2-U2-L02', fixed, 2)).passed).toBe(true)
+    expect((await judge('G2-U2-L02', starter('G2-U2-L02'), 3, true)).passed).toBe(false)
+    expect((await judge('G2-U2-L02', fixed, 3, true)).passed).toBe(true)
+    expect((await judge('G2-U2-L02', fixed, 4)).passed).toBe(true)
+    const sameLine = await edited('G2-U2-L02', (s) => {
+      setInput(s.Stage.stage_wait, 'DURATION', '3')
+      setField(s['猫头鹰'].owl_hat, 'BACKDROP', '夜晚')
+      setField(s['小橘猫'].cat_hat, 'BACKDROP', '白天')
+    })
+    expect((await judge('G2-U2-L02', sameLine, 4)).passed).toBe(false)
   }, 120_000)
 })

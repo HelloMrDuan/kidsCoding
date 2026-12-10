@@ -30,6 +30,28 @@
   const protocol = 'kidscoding-scratch-bridge'
   const max = 5 * 1024 * 1024
   let loading = false
+  // G2-U2-L02 v2.1：按停止证据的绑定。
+  // sessionId：宿主每次页面加载生成一次的随机标识（重挂载即换新）。
+  // 计数器从 0 重启可能与旧 liveStop 偶然重合，sessionId 让旧证据在
+  // 构造上无法复用（见 l02-v2.1-revision.md §2 第 4 项）。
+  const sessionId = (() => {
+    try {
+      if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+        return crypto.randomUUID()
+      }
+    } catch { /* 回退到下面的随机标识 */ }
+    return `host-${Date.now().toString(36)}-${Math.floor(Math.random() * 0xffffffffffff).toString(16)}`
+  })()
+  // 单调时钟（performance.now 不受系统时钟跳变影响）；无 performance 时回退 Date.now。
+  const nowMs = () => (typeof performance !== 'undefined' && typeof performance.now === 'function' ? performance.now() : Date.now())
+  // runId：运行计数，PROJECT_RUN_START 时 +1；editSeq：作品版本计数，
+  // 编辑（PROJECT_CHANGED，非载入期间）与载入成功完成时 +1。
+  let runSeq = 0
+  let editSeq = 0
+  // 本次运行里舞台换背景的时间戳（单调时钟毫秒），按压瞬间同步快照。
+  let runSwitches = []
+  // 新宿主能力（随 SYS-125 激活后才实际可用；旧宿主不发本字段，父页面据此显提示）。
+  const capabilities = ['gui-stop-pressed', 'run-started']
   // 首次载入的串行化（RELEASE-105 main 回归：#620 默认作品 × #622 结构门禁）。
   // GUI 启动时 dispatch setProjectId(defaultProjectId) 异步载入默认作品，
   // 与课程层随即发来的 load-project 在同一 VM 上并发调 vm.loadProject；
@@ -67,8 +89,67 @@
     window.parent.postMessage({ protocol, version: 1, type, requestId, payload }, parentOrigin, transfer)
   }
   vm.on('PROJECT_CHANGED', () => {
-    if (!loading) reply('project-changed', 'editor', {})
+    if (!loading) {
+      editSeq += 1
+      reply('project-changed', 'editor', { editSeq })
+    }
   })
+  // G2-U2-L02 v2.1：绿旗重启即新运行——旧的按停止证据与切换记录同时作废。
+  // OPS-090 修正（v2.1 原实现误信 PROJECT_RUN_START，n10 E2E 抓到泄漏）：
+  // 真实 scratch-vm（5.0.300）里，PROJECT_RUN_START 只在 _step 采样到线程数
+  // 0→>0 时才发；greenFlag() 先 stopAll（线程清零）再起新线程，全程同步、
+  // 中间没有 _step，于是采样到的计数从未归零、0→>0 的跃迁不存在——运行中
+  // 再点绿旗根本不发 PROJECT_RUN_START（实测：l02-vm-probe，第二次绿旗
+  // 后 runStarts 恒为 1）。因此 run-started 不再依赖该事件，改为直接包
+  // vm.greenFlag（与 vm.stopAll 包装同款做法）：点绿旗的瞬间同步递增 runSeq、
+  // 清空 runSwitches、发 run-started。GUI 里一切运行都从绿旗按钮出发，
+  // 点精灵/点积木启动的线程不跑舞台 forever 循环、加不了切换，也造不出
+  // 未挣到的通过；旧事件监听已删，避免重启后停再启动时双计 runId。
+  const hostGreenFlag = vm.greenFlag.bind(vm)
+  vm.greenFlag = (...args) => {
+    runSeq += 1
+    runSwitches = []
+    reply('run-started', 'editor', { runId: runSeq, sessionId })
+    return hostGreenFlag(...args)
+  }
+
+  // G2-U2-L02 v2.1：现场观测——包舞台的 looks_nextbackdrop 原语
+  // （与无头运行时 runtime._primitives 同款包装技术），记录本次运行里
+  // 每次换背景的时间戳。注意：这里不按 util.target.isStage 过滤——
+  // 实测（probe/diag-nextbackdrop.mjs）在 live GUI 里，舞台脚本的
+  // nextbackdrop 调用到达时 util.target 是精灵（小橘猫）而非舞台，
+  // isStage 门会把全部切换都漏掉；与无头 cycle.switches 同款做法是
+  // 无条件记录。安全依据：looks_nextbackdrop 是舞台专属积木
+  // （精灵面板里没有它，学生无法把它放进精灵脚本），所以每次调用
+  // 本身就是一次舞台换背景；无头运行时同样无条件记录，两边口径一致。
+  const primitives = vm.runtime._primitives
+  const origNextBackdrop = primitives?.looks_nextbackdrop
+  if (typeof origNextBackdrop === 'function') {
+    primitives.looks_nextbackdrop = (args, util) => {
+      const value = origNextBackdrop(args, util)
+      runSwitches.push(nowMs())
+      return value
+    }
+  }
+
+  // G2-U2-L02 v2.1：只认宿主侧的 vm.stopAll 包装调用。
+  // 探针已证（probe/probe-report.md）：真实调用栈集合恰好是
+  // {controls.jsx handleStopAllClick, host.js load-project 清理}；
+  // 绿旗、停止积木（runtime.stopAll）、vm.loadProject 都不经过这里。
+  // 按压瞬间同步快照（先记后执行 stopAll），再发给父页面。
+  const hostStopAll = vm.stopAll.bind(vm)
+  vm.stopAll = (...args) => {
+    if (!loading && (vm.runtime.threads ?? []).some((t) => !t.updateMonitor)) {
+      reply('gui-stop-pressed', 'editor', {
+        runId: runSeq,
+        editSeq,
+        sessionId,
+        switches: [...runSwitches],
+        pressedAt: nowMs(),
+      })
+    }
+    return hostStopAll(...args)
+  }
 
   window.addEventListener('message', async (event) => {
     if (event.source !== window.parent || event.origin !== parentOrigin) return
@@ -127,7 +208,7 @@
         const binary = await vm.saveProjectSb3()
         if (binary.size > max || projectJson.length > max) throw new Error('作品超过桥接大小限制。')
         const data = await binary.arrayBuffer()
-        reply('project', requestId, { format: 'sb3', projectJson, byteLength: data.byteLength, data }, [data])
+        reply('project', requestId, { format: 'sb3', projectJson, byteLength: data.byteLength, data, editSeq, runId: runSeq, sessionId }, [data])
         return
       }
       if (payload?.format !== 'sb3' || typeof payload.data !== 'string' || payload.data.length > max) {
@@ -145,7 +226,11 @@
         await vm.loadProject(buffer)
         const stage = vm.runtime.getTargetForStage()
         if (!stage) throw new Error('文件中没有 Scratch 舞台。')
-        reply('loaded', requestId, { targets: vm.runtime.targets.map((target) => target.getName()) })
+        // G2-U2-L02 v2.1：载入换了一个作品，版本计数必须变——否则按停止前
+        // 的旧证据可能与新作品的计数器重合（载入期间 PROJECT_CHANGED 被
+        // loading 守卫拦住，不递增 editSeq）。
+        editSeq += 1
+        reply('loaded', requestId, { targets: vm.runtime.targets.map((target) => target.getName()), sessionId, capabilities })
       } finally {
         loading = false
       }

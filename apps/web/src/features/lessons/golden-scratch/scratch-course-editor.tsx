@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
-import { BRIDGE_PROTOCOL, BRIDGE_VERSION, ScratchBridgeClient, createGuiKeyboardForwarder } from '@/features/lessons/dance-show/gui-bridge'
+import { BRIDGE_PROTOCOL, BRIDGE_VERSION, ScratchBridgeClient, createGuiKeyboardForwarder, isValidGuiStopPressedPayload } from '@/features/lessons/dance-show/gui-bridge'
 import { decodeSampleArchive } from '@/features/scratch-g2/scratch-g2-draft'
 import { scratchGuiUrl } from '@/features/scratch-create/gui-origin'
 import { readScratchImport } from '@/features/scratch-create/read-project'
@@ -9,6 +9,7 @@ import { downloadWork, WorkspaceLink } from '@/features/create/workspace'
 import { useWorkspaceSession } from '@/features/create/use-workspace-session'
 import { loadCourseProject, saveCourseProject } from './course-project-store'
 import { sameScratchContents } from './same-scratch-contents'
+import { evaluateLiveStop, type LiveStopEvidence, type LiveStopVerdict } from './live-stop-evidence'
 import './scratch-course-editor.css'
 
 export type ScratchGoldenActivity = {
@@ -58,7 +59,11 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
   course: ScratchGoldenCourse
   owner: string
   host?: string
-  judge: (bytes: ArrayBuffer, stepIndex: number, observed: boolean) => Promise<CourseJudgment>
+  /**
+   * 第 4 参数是 G2-U2-L02 v2.1 的 live 按停止判定（父页面在 check() 里
+   * 用新鲜 get-project 计数器算出）；其他课的 judge 忽略它。
+   */
+  judge: (bytes: ArrayBuffer, stepIndex: number, observed: boolean, liveStopVerdict?: LiveStopVerdict) => Promise<CourseJudgment>
   practice?: CoursePracticeChrome
   /** Identity endpoint matching the owner source; defaults to /create/session. Practice passes /api/lesson-draft-owner. */
   sessionEndpoint?: string
@@ -75,6 +80,27 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
   const edited = useRef(0)
   const revision = useRef(0)
   const busyRef = useRef(false)
+  // G2-U2-L02 v2.1：按红色停止按钮的 live 证据（宿主按压瞬间快照）。
+  // ref 是判定用的真值（check() 在异步闭包里读），state 只驱动状态行显示。
+  const liveStopRef = useRef<LiveStopEvidence | null>(null)
+  const [liveStop, setLiveStopState] = useState<LiveStopEvidence | null>(null)
+  // 最近一次按停止的证据（绿旗重启 / 编辑后仍保留，只在载入、导入、
+  // 宿主会话变化时清掉）：check() 在 liveStop 为空时用它判定，
+  // 使“按停止后又点了绿旗”能报 stale-run 而不是 not-pressed。
+  const lastPressRef = useRef<LiveStopEvidence | null>(null)
+  // 最近一次载入的宿主会话（loaded 回复的 sessionId）；变了即宿主重挂载。
+  const hostSessionRef = useRef<string | undefined>(undefined)
+  const [hostCaps, setHostCaps] = useState<string[] | undefined>(undefined)
+  function setLiveStop(evidence: LiveStopEvidence | null) {
+    liveStopRef.current = evidence
+    setLiveStopState(evidence)
+  }
+  /** 载入 / 导入 / 宿主会话变化时清掉全部按停止证据（新作品、新会话）。 */
+  function clearLiveStop() {
+    liveStopRef.current = null
+    lastPressRef.current = null
+    setLiveStopState(null)
+  }
   const [attempt, setAttempt] = useState(0)
   const [loaded, setLoaded] = useState<number>()
   const [initialized, setInitialized] = useState(false)
@@ -131,16 +157,41 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
     bridge.current = client
     let active = true
     let acceptsEdits = false
-    const projectChanged = (event: MessageEvent) => {
-      if (!acceptsEdits || event.origin !== origin || event.source !== iframe.contentWindow ||
+    const bridgeMessage = (event: MessageEvent) => {
+      if (event.origin !== origin || event.source !== iframe.contentWindow ||
           event.data?.protocol !== BRIDGE_PROTOCOL || event.data.version !== BRIDGE_VERSION ||
-          event.data.type !== 'project-changed' || event.data.requestId !== 'editor') return
+          event.data.requestId !== 'editor') return
+      // G2-U2-L02 v2.1：按停止观测不走 acceptsEdits 门——观测事件在作品
+      // 载入前也可能到达（绿旗/停止不依赖编辑就绪），且 run-started 必须
+      // 在任何时刻都能清掉旧证据；只有 project-changed（编辑）才等载入完成。
+      if (event.data.type === 'gui-stop-pressed') {
+        if (isValidGuiStopPressedPayload(event.data.payload)) {
+          const evidence: LiveStopEvidence = {
+            runId: event.data.payload.runId,
+            editSeq: event.data.payload.editSeq,
+            sessionId: event.data.payload.sessionId,
+            switches: [...event.data.payload.switches],
+            pressedAt: event.data.payload.pressedAt,
+          }
+          setLiveStop(evidence)
+          lastPressRef.current = evidence
+        }
+        return
+      }
+      if (event.data.type === 'run-started') {
+        // 绿旗重启：旧的按停止证据作废。
+        setLiveStop(null)
+        return
+      }
+      if (event.data.type !== 'project-changed' || !acceptsEdits) return
       edited.current += 1
       setVerified(false)
       setDirty(true)
       setResult('')
+      // 作品改了：旧的按停止证据对新版本无效（检查时还会用 editSeq 再验一次）。
+      setLiveStop(null)
     }
-    window.addEventListener('message', projectChanged)
+    window.addEventListener('message', bridgeMessage)
     client.start()
     // OPS-060：焦点在宿主文档时，空格/数字/方向键经桥接转发进 GUI 驱动舞台；
     // 焦点已在 GUI 里时宿主收不到按键，不会重复。随本 effect 清理而停止。
@@ -155,12 +206,20 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
       await client.waitUntilProjectValid()
       if (!active) return
       acceptsEdits = true
+      // G2-U2-L02 v2.1：记下这次载入的宿主会话与能力；sessionId 变了
+      // （宿主重挂载）即清掉旧的按停止证据（检查时还会用新鲜值再验一次）。
+      const info = client.loadedInfo
+      if (hostSessionRef.current !== undefined && info.sessionId !== undefined && info.sessionId !== hostSessionRef.current) {
+        clearLiveStop()
+      }
+      hostSessionRef.current = info.sessionId
+      setHostCaps(info.capabilities)
       setReady(true)
     }).catch(cause => { if (active) setError(cause instanceof Error ? cause.message : 'Scratch 加载失败。') })
     return () => {
       active = false
       acceptsEdits = false
-      window.removeEventListener('message', projectChanged)
+      window.removeEventListener('message', bridgeMessage)
       stopKeyForward()
       client.dispose()
       bridge.current = null
@@ -197,9 +256,14 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
     }
     void act(async client => {
       const captured = edited.current
-      const { sb3 } = await client.getProject()
+      const { sb3, editSeq, runId, sessionId } = await client.getProject()
+      // G2-U2-L02 v2.1：用检查时刻新鲜取回的计数器判定按停止证据——
+      // 证据必须属于“现在这个宿主会话、这次运行、当前作品”，否则不通过。
+      // liveStop 为空时用最近一次按停止（绿旗重启 / 编辑后仍保留），
+      // 使旧证据报出 stale-run / stale-work 而不是 not-pressed。
+      const liveVerdict = evaluateLiveStop(liveStopRef.current ?? lastPressRef.current, { sessionId, runId, editSeq })
       const bytes = await readScratchImport(new File([sb3], `${course.id}.sb3`))
-      const outcome = await judge(bytes, stepIndex, observed)
+      const outcome = await judge(bytes, stepIndex, observed, liveVerdict)
       if (captured !== edited.current) throw new Error('检查期间发现积木又改了。请用新的作品再检查。')
       const nextObserved = observed || !!outcome.observed
       const nextStep = outcome.passed && stepIndex < course.activities.length - 1 ? stepIndex + 1 : stepIndex
@@ -232,6 +296,11 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
     void act(async client => {
       const bytes = await readScratchImport(picked)
       if (!(await client.loadProject({ format: 'sb3', data: bytes })).length) throw new Error('导入的作品缺少有效舞台。')
+      // 导入换了一个作品：旧的按停止证据作废（宿主载入时 editSeq + 1，
+      // 检查时还会用新鲜值再验一次）。
+      clearLiveStop()
+      hostSessionRef.current = client.loadedInfo.sessionId
+      setHostCaps(client.loadedInfo.capabilities)
       setVerified(false)
       setDirty(true)
       setStepIndex(0)
@@ -284,6 +353,8 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
       <p role={error || sessionLocked ? 'alert' : 'status'} className="kc-scratch-course-status">
         {sessionLocked ? '当前账号无法确认，课堂作品已锁定。请恢复原账号或返回课程。' :
           error || (!address ? 'Scratch 编辑服务尚未配置。' : !ready ? '正在加载 Scratch 编辑器…' : result || '在 Scratch 中用绿旗运行、用红色按钮停止，再检查任务。空格、数字与方向键不用先点进编辑器。')}
+        {ready && liveStop && '已按红色停止按钮。'}
+        {ready && hostCaps !== undefined && !hostCaps.includes('gui-stop-pressed') && '当前编辑器版本不会记录按停止。'}
         {sessionLocked && <button type="button" onClick={() => void revalidateSession()}>重新核对</button>}
         {error && !ready && <button type="button" onClick={() => { setError(''); setInitialized(false); setLoaded(undefined); setAttempt(n => n + 1) }}>重试</button>}
       </p>

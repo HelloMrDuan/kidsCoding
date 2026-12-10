@@ -19,6 +19,7 @@ import {
   isValidBridgeEnvelope,
   isValidBridgeKeyPayload,
   isValidGuiMessage,
+  isValidGuiStopPressedPayload,
   postToGui,
 } from './gui-bridge'
 
@@ -153,7 +154,7 @@ describe('isValidBridgeEnvelope（桥接信封校验）', () => {
         payload: {},
       }),
     ).toBe(true)
-    for (const type of ['load-project', 'ready', 'loaded', 'error']) {
+    for (const type of ['load-project', 'ready', 'loaded', 'error', 'gui-stop-pressed', 'run-started']) {
       expect(
         isValidBridgeEnvelope({ ...good, type, requestId: 'r' }),
       ).toBe(true)
@@ -187,6 +188,35 @@ describe('isValidBridgeEnvelope（桥接信封校验）', () => {
     expect(
       isValidBridgeEnvelope({ ...good, requestId: 'x'.repeat(128) }),
     ).toBe(true)
+  })
+})
+
+describe('isValidGuiStopPressedPayload（G2-U2-L02 v2.1 按停止载荷校验）', () => {
+  const good = {
+    runId: 1,
+    editSeq: 2,
+    sessionId: 'session-a',
+    switches: [1000, 4000],
+    pressedAt: 4500,
+  }
+
+  it('合规载荷通过', () => {
+    expect(isValidGuiStopPressedPayload(good)).toBe(true)
+    expect(isValidGuiStopPressedPayload({ ...good, switches: [] })).toBe(true)
+  })
+
+  it('畸形载荷拒绝', () => {
+    expect(isValidGuiStopPressedPayload(null)).toBe(false)
+    expect(isValidGuiStopPressedPayload({ ...good, runId: '1' })).toBe(false)
+    expect(isValidGuiStopPressedPayload({ ...good, runId: -1 })).toBe(false)
+    expect(isValidGuiStopPressedPayload({ ...good, editSeq: 1.5 })).toBe(false)
+    expect(isValidGuiStopPressedPayload({ ...good, sessionId: '' })).toBe(false)
+    expect(isValidGuiStopPressedPayload({ ...good, switches: 'x' })).toBe(false)
+    expect(isValidGuiStopPressedPayload({ ...good, switches: [1000, 'x'] })).toBe(false)
+    expect(isValidGuiStopPressedPayload({ ...good, pressedAt: Number.NaN })).toBe(false)
+    const missing = { ...good }
+    delete (missing as Partial<typeof good>).sessionId
+    expect(isValidGuiStopPressedPayload(missing)).toBe(false)
   })
 })
 
@@ -531,6 +561,96 @@ describe('ScratchBridgeClient（桥接发送端）', () => {
         client.loadProject({ format: 'sb3', data: big.buffer as ArrayBuffer }),
       ).rejects.toThrow(/5MB/)
       expect(posted).toHaveLength(0)
+    } finally {
+      cleanup()
+    }
+  })
+
+  it('G2-U2-L02 v2.1：get-project 解析计数器；load-project 记录 loadedInfo', async () => {
+    const { posted, client, reply, cleanup } = setupClient()
+    try {
+      expect(client.loadedInfo).toEqual({})
+      // load-project：新宿主回 sessionId 与 capabilities，客户端记下来。
+      const bytes = new Uint8Array([80, 75, 3, 4, 9, 9, 9])
+      const lp = client.loadProject({ format: 'sb3', data: bytes.buffer as ArrayBuffer })
+      const loadRequestId = (posted[0].msg as Record<string, unknown>).requestId as string
+      reply({
+        protocol: 'kidscoding-scratch-bridge',
+        version: 1,
+        type: 'loaded',
+        requestId: loadRequestId,
+        payload: {
+          targets: ['Stage', 'Abby'],
+          sessionId: 'session-a',
+          capabilities: ['gui-stop-pressed', 'run-started'],
+        },
+      })
+      await expect(lp).resolves.toEqual(['Stage', 'Abby'])
+      expect(client.loadedInfo).toEqual({
+        sessionId: 'session-a',
+        capabilities: ['gui-stop-pressed', 'run-started'],
+      })
+
+      // get-project：新宿主回计数器，客户端解析出来；旧宿主不发时为 undefined。
+      const projectJson = JSON.stringify({
+        targets: [{ isStage: true, name: 'Stage', costumes: [], sounds: [], blocks: {} }],
+      })
+      const sb3 = new Uint8Array([80, 75, 3, 4]).buffer as ArrayBuffer
+      const gp = client.getProject()
+      const getRequestId = (posted[1].msg as Record<string, unknown>).requestId as string
+      reply({
+        protocol: 'kidscoding-scratch-bridge',
+        version: 1,
+        type: 'project',
+        requestId: getRequestId,
+        payload: {
+          format: 'sb3',
+          byteLength: sb3.byteLength,
+          projectJson,
+          data: sb3,
+          editSeq: 2,
+          runId: 1,
+          sessionId: 'session-a',
+        },
+      })
+      const res = await gp
+      expect(res.editSeq).toBe(2)
+      expect(res.runId).toBe(1)
+      expect(res.sessionId).toBe('session-a')
+
+      const gpOld = client.getProject()
+      const oldRequestId = (posted[2].msg as Record<string, unknown>).requestId as string
+      reply({
+        protocol: 'kidscoding-scratch-bridge',
+        version: 1,
+        type: 'project',
+        requestId: oldRequestId,
+        payload: { format: 'sb3', byteLength: sb3.byteLength, projectJson, data: sb3 },
+      })
+      const old = await gpOld
+      expect(old.editSeq).toBeUndefined()
+      expect(old.runId).toBeUndefined()
+      expect(old.sessionId).toBeUndefined()
+
+      // 非合规类型不信任：字符串计数器当作旧宿主处理。
+      const gpBad = client.getProject()
+      const badRequestId = (posted[3].msg as Record<string, unknown>).requestId as string
+      reply({
+        protocol: 'kidscoding-scratch-bridge',
+        version: 1,
+        type: 'project',
+        requestId: badRequestId,
+        payload: {
+          format: 'sb3',
+          byteLength: sb3.byteLength,
+          projectJson,
+          data: sb3,
+          editSeq: '2',
+          runId: 1,
+          sessionId: 'session-a',
+        },
+      })
+      expect((await gpBad).editSeq).toBeUndefined()
     } finally {
       cleanup()
     }
