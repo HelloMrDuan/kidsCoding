@@ -13,6 +13,13 @@ import type { PracticeDraft } from '../../src/features/practice/practice-storage
  * - U2 坐标练习：初始程序走错路线 → 恢复本机草稿（含下拉字段）→ 通过；
  * - U1 单元项目：项目页真实运行通过、保存后出现在作品中心；
  * - 桌面/平板/手机三断点无横向溢出与截图。
+ *
+ * OPS-088：除 L02 对白（仍走共享故事运行器）外，故事练习与项目迁入 V3 故事工作台
+ * （StudioShell + LessonWorkspace + 课堂 StoryLessonEditorSlot / StoryLessonStage /
+ * StoryLessonRunAdapter）。断言语义不变，只换 V3 节点：运行 / 停止 story-run-current；
+ * 通过与失败码读外框 practice-status 的 data-run / data-failure；刷新恢复读
+ * studio-save-message；保存状态读 studio-save-chip；舞台 story-generic-stage；
+ * 台词下拉在“本关指引”折叠区的积木调整里（story-tuner-<序号>-LINE）。
  */
 const EVIDENCE = '../../docs/roadmap/OPS-064-evidence'
 
@@ -20,23 +27,59 @@ async function waitWorkspace(page: Page) {
   await expect(page.getByTestId('lesson-blockly-workspace').locator('svg.blocklySvg')).toBeVisible({ timeout: 60_000 })
 }
 
+/** 旧共享运行器（L02 对白）：清空后逐个点按添加。 */
 async function build(page: Page, types: string[]) {
   await page.getByTestId('lesson-clear-program').click()
   for (const type of types) await page.getByTestId(`lesson-add-${type}`).click()
 }
 
-async function add(page: Page, type: string) {
+/** V3 把点按添加 / 清空收在积木工具折叠区里，孩子先展开再用（同 g1-story-golden-family）。 */
+async function openBlockTools(page: Page) {
+  const tools = page.getByTestId('golden-block-tools')
+  if (!(await tools.evaluate((el) => el.parentElement?.hasAttribute('open')))) await tools.click()
+}
+
+async function v3Build(page: Page, types: string[]) {
+  await openBlockTools(page)
+  await page.getByTestId('lesson-clear-program').click()
+  for (const type of types) await page.getByTestId(`lesson-add-${type}`).click()
+}
+
+async function v3Add(page: Page, type: string) {
+  await openBlockTools(page)
   await page.getByTestId(`lesson-add-${type}`).click()
 }
 
+/** 台词下拉：展开“本关指引、积木顺序与调整”与积木调整区（同 g1-story-golden-family）。 */
+async function openTuner(page: Page) {
+  const details = page.getByTestId('story-editor-details')
+  if (!(await details.evaluate((el) => (el as HTMLDetailsElement).open))) await details.locator('summary').first().click()
+  const tuner = page.getByTestId('story-block-tuner')
+  if (!(await tuner.evaluate((el) => (el as HTMLDetailsElement).open))) await page.getByTestId('story-tuner-toggle').click()
+}
+
+function status(page: Page) {
+  return page.getByTestId('practice-status')
+}
+
+async function v3Run(page: Page) {
+  await page.getByTestId('story-run-current').click()
+}
+
+/** 手机断点下 V3 分栏只显示一栏：/learn/practice/* 用页内分栏切换按钮（同 G0 spec）。 */
+async function showPane(page: Page, pane: 'task' | 'code' | 'stage') {
+  const tabs = page.getByTestId('v3-mobiletabs')
+  if (await tabs.isVisible()) await page.getByTestId(`v3-pane-${pane}`).click()
+}
+
 async function draftKey(page: Page): Promise<string> {
-  const text = await page.getByTestId('practice-draft-key').textContent()
+  const text = await page.getByText(/^练习草稿键：/).first().textContent()
   const key = (text ?? '').replace('练习草稿键：', '').trim()
   expect(key).toMatch(/^kids-post-practice-v1:/)
   return key
 }
 
-/** Seeds a draft the same way the editor saves one, then reloads to restore it. */
+/** Seeds a draft the same way the editor saves one, then reloads to restore it (V3). */
 async function seedDraft(page: Page, draft: Omit<PracticeDraft, 'version' | 'savedAt'>) {
   const key = await draftKey(page)
   const value: PracticeDraft = { ...draft, version: 1, savedAt: new Date().toISOString() }
@@ -45,8 +88,8 @@ async function seedDraft(page: Page, draft: Omit<PracticeDraft, 'version' | 'sav
     { key, raw: JSON.stringify(value) },
   )
   await page.reload()
-  await expect(page.getByTestId('practice-run-status')).toContainText('已恢复', { timeout: 20_000 })
   await waitWorkspace(page)
+  await expect(page.getByTestId('studio-save-message')).toContainText('已恢复', { timeout: 20_000 })
 }
 
 function exercise(lessonId: string, kind: 'basic' | 'advanced' | 'creative') {
@@ -102,28 +145,44 @@ test('OPS-064 U3 点击：真实点击宝箱后才判定，补字幕与开箱后
   await page.goto('/learn/practice/G1-U3-L01')
   await expect(page.getByTestId('practice-runner-basic')).toBeVisible({ timeout: 30_000 })
   await waitWorkspace(page)
+  const run = page.getByTestId('story-run-current')
+  const chest = page.getByTestId('story-prop-chest-main')
 
   // Starter reacts to a click but its handler has no visible result yet.
-  await page.getByTestId('practice-run').click()
-  await expect(page.getByTestId('practice-click-hint')).toBeVisible({ timeout: 10_000 })
-  await expect(page.getByTestId('practice-story-stage')).toHaveAttribute('data-awaiting-click', 'true')
-  await page.getByTestId('story-prop-chest-main').click()
-  await expect(page.getByTestId('practice-run-status')).toHaveAttribute('data-failure', 'no_run', { timeout: 10_000 })
+  // The run waits for a real stage click: no judgment until the chest is clicked.
+  await v3Run(page)
+  await expect(run).toHaveAttribute('data-running', 'true', { timeout: 10_000 })
+  await expect(status(page)).toHaveAttribute('data-run', 'none')
+  await chest.click()
+  await expect(status(page)).toHaveAttribute('data-failure', 'no_run', { timeout: 10_000 })
+  await expect(status(page)).toHaveAttribute('data-run', 'failed')
 
   // Opening before the caption is a real ordering failure.
-  await add(page, 'story_open_chest')
-  await page.getByTestId('practice-run').click()
-  await expect(page.getByTestId('practice-click-hint')).toBeVisible()
-  await page.getByTestId('story-prop-chest-main').click()
-  await expect(page.getByTestId('practice-run-status')).toHaveAttribute('data-failure', 'wrong_click_order', { timeout: 10_000 })
+  await v3Add(page, 'story_open_chest')
+  await v3Run(page)
+  await expect(run).toHaveAttribute('data-running', 'true', { timeout: 10_000 })
+  await expect(status(page)).toHaveAttribute('data-run', 'none')
+  await chest.click()
+  await expect(status(page)).toHaveAttribute('data-failure', 'wrong_click_order', { timeout: 10_000 })
 
   // Repair through the real palette: caption first, then open the chest once.
-  await build(page, ['when_clicked', 'story_subtitle', 'story_open_chest'])
-  await page.getByTestId('practice-say-line-1').selectOption('sub-reward')
-  await page.getByTestId('practice-run').click()
-  await expect(page.getByTestId('practice-click-hint')).toBeVisible()
-  await page.getByTestId('story-prop-chest-main').click()
-  await expect(page.getByTestId('practice-pass')).toBeVisible({ timeout: 20_000 })
+  await v3Build(page, ['when_clicked', 'story_subtitle', 'story_open_chest'])
+  await openTuner(page)
+  await page.getByTestId('story-tuner-1-LINE').selectOption('sub-reward')
+
+  // Stop while the run waits for the click: no judgment, the program is untouched.
+  await v3Run(page)
+  await expect(run).toHaveAttribute('data-running', 'true', { timeout: 10_000 })
+  await run.click()
+  await expect(run).toHaveAttribute('data-running', 'false', { timeout: 10_000 })
+  await expect(status(page)).toHaveAttribute('data-run', 'none')
+
+  // Rerun and really click: passes.
+  await v3Run(page)
+  await expect(run).toHaveAttribute('data-running', 'true', { timeout: 10_000 })
+  await chest.click()
+  await expect(status(page)).toHaveAttribute('data-run', 'passed', { timeout: 20_000 })
+  await expect(status(page)).toHaveAttribute('data-failure', '')
   await page.screenshot({ path: `${EVIDENCE}/G1-U3-L01-basic-desktop-passed.png`, fullPage: true })
 })
 
@@ -136,8 +195,9 @@ test('OPS-064 坐标练习：初始路线走错，恢复含下拉字段的草稿
   await waitWorkspace(page)
 
   // Starter is 40 right + 20 right; the judge needs the middle 40 up.
-  await page.getByTestId('practice-run').click()
-  await expect(page.getByTestId('practice-run-status')).toHaveAttribute('data-failure', 'wrong_path', { timeout: 10_000 })
+  await v3Run(page)
+  await expect(status(page)).toHaveAttribute('data-failure', 'wrong_path', { timeout: 20_000 })
+  await expect(status(page)).toHaveAttribute('data-run', 'failed')
 
   // Blocks carry dropdown fields (DX/DY); storage must round-trip them.
   await seedDraft(page, {
@@ -149,15 +209,22 @@ test('OPS-064 坐标练习：初始路线走错，恢复含下拉字段的草稿
     blocks: structuredClone(solution!),
     passed: false,
   })
-  await page.getByTestId('practice-run').click()
-  await expect(page.getByTestId('practice-pass')).toBeVisible({ timeout: 20_000 })
+  await v3Run(page)
+  await expect(status(page)).toHaveAttribute('data-run', 'passed', { timeout: 20_000 })
+  await expect(status(page)).toHaveAttribute('data-envelope', 'passed', { timeout: 10_000 })
   await page.screenshot({ path: `${EVIDENCE}/G1-U2-L03-basic-desktop-passed.png`, fullPage: true })
 
   // Restoring again keeps the repair (fields survived the save path).
   await page.reload()
   await waitWorkspace(page)
-  await page.getByTestId('practice-run').click()
-  await expect(page.getByTestId('practice-pass')).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByTestId('studio-save-message')).toContainText('已恢复', { timeout: 20_000 })
+  await v3Run(page)
+  await expect(status(page)).toHaveAttribute('data-run', 'passed', { timeout: 20_000 })
+
+  // Practice writes only its own envelope, never a classroom draft key.
+  const keys = await page.evaluate(() => Object.keys(window.localStorage))
+  expect(keys.some((key) => key.startsWith('kids-post-practice-v1:'))).toBe(true)
+  expect(keys.some((key) => key.includes('kidscoding-draft:'))).toBe(false)
 })
 
 test('OPS-064 单元项目：U1 项目真实运行通过并出现在作品中心', async ({ page }) => {
@@ -181,9 +248,10 @@ test('OPS-064 单元项目：U1 项目真实运行通过并出现在作品中心
     passed: false,
     workTitle: '森林邮差第二版',
   })
-  await page.getByTestId('practice-run').click()
-  await expect(page.getByTestId('practice-pass')).toBeVisible({ timeout: 20_000 })
-  await expect(page.getByTestId('practice-save-state')).toHaveAttribute('data-state', 'saved')
+  await v3Run(page)
+  await expect(status(page)).toHaveAttribute('data-run', 'passed', { timeout: 20_000 })
+  await expect(page.getByTestId('studio-save-chip')).toHaveAttribute('data-state', 'saved', { timeout: 10_000 })
+  await expect(status(page)).toHaveAttribute('data-envelope', 'passed')
   await page.screenshot({ path: `${EVIDENCE}/G1-U1-project-desktop-passed.png`, fullPage: true })
 
   await page.goto('/learn/portfolio')
@@ -200,14 +268,20 @@ for (const viewport of [
 
     await page.goto('/learn/practice/G1-U4-L01')
     await expect(page.getByTestId('practice-runner-basic')).toBeVisible({ timeout: 30_000 })
-    await expect(page.getByTestId('practice-story-stage')).toBeVisible()
+    await expect(page.getByTestId('practice-runner-basic')).toHaveAttribute('data-workbench', 'blockly-v3')
+    await waitWorkspace(page)
+    await showPane(page, 'stage')
+    await expect(page.getByTestId('story-generic-stage')).toBeVisible()
     let overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
     expect(overflow).toBeLessThanOrEqual(1)
     await page.screenshot({ path: `${EVIDENCE}/G1-U4-L01-${viewport.name}.png`, fullPage: true })
 
     await page.goto('/learn/practice/unit/G1-U1')
     await expect(page.getByTestId('practice-runner-creative')).toBeVisible({ timeout: 30_000 })
-    await expect(page.getByTestId('practice-story-stage')).toBeVisible()
+    await expect(page.getByTestId('practice-runner-creative')).toHaveAttribute('data-workbench', 'blockly-v3')
+    await waitWorkspace(page)
+    await showPane(page, 'stage')
+    await expect(page.getByTestId('story-generic-stage')).toBeVisible()
     overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
     expect(overflow).toBeLessThanOrEqual(1)
     await page.screenshot({ path: `${EVIDENCE}/G1-U1-project-${viewport.name}.png`, fullPage: true })
