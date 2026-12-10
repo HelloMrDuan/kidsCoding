@@ -27,6 +27,15 @@ export type ScratchGoldenCourse = {
   completionTitle: string
   badge: string
   nextLessonId?: string
+  /**
+   * OPS-086 / PR #644 review: the retired old-lab route for this lesson.
+   * The old G2 lab still restores and exports the legacy `kidscoding-scratch-g2-v1`
+   * archives; showing a discoverable link here keeps historical works reachable
+   * after the workbench migration instead of silently orphaning them. The link
+   * only points to the real old route — it never copies, claims or deletes the
+   * legacy archive.
+   */
+  legacyLabHref?: string
   activities: readonly ScratchGoldenActivity[]
 }
 
@@ -252,6 +261,9 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
             <WorkspaceLink key={link.href} href={link.href} className="kc-action-surface kc-btn-outline kc-btn-sm">{link.label}</WorkspaceLink>
           ))}
           <button className="kc-action-surface kc-btn-outline kc-btn-sm" type="button" onClick={() => setGuide(v => !v)} aria-expanded={guide}>任务指引</button>
+          {course.legacyLabHref && (
+            <WorkspaceLink href={course.legacyLabHref} className="kc-action-surface kc-btn-outline kc-btn-sm">旧课堂作品</WorkspaceLink>
+          )}
           <button className="kc-action-surface kc-btn-outline kc-btn-sm" type="button" disabled={!canEdit} onClick={() => void act(async client => {
             const captured = edited.current
             const { sb3 } = await client.getProject()
@@ -281,6 +293,7 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
         {guide && <aside className="kc-scratch-course-guide" aria-label="任务指引">
           <button type="button" className="kc-action-surface kc-btn-outline kc-btn-sm" onClick={() => setGuide(false)}>收起指引</button>
           <p>{course.story}</p>
+          {course.legacyLabHref && <p data-testid="legacy-lab-note">以前在旧课堂保存的作品不会丢：点“旧课堂作品”打开旧课堂，用“导出 .sb3”下载，再回到这里用“导入 .sb3”继续。</p>}
           <h2>{verified ? course.completionTitle : step.title}</h2>
           {achievementEarned && !practice && <p>历史成就 · {course.badge}</p>}
           {verified && course.nextLessonId && <WorkspaceLink href={`/learn/catalog/${course.nextLessonId}`} className="kc-action-surface kc-btn-outline kc-btn-sm">下一课</WorkspaceLink>}
