@@ -32,6 +32,23 @@ async function revealWorkspace(page: Page) {
   if (await collapse.isVisible().catch(() => false)) await collapse.click()
 }
 
+/**
+ * Check right after an edit. The GUI can post its last `project-changed` while the
+ * check is already judging; the editor then refuses that check on purpose
+ * (“检查期间发现积木又改了”) and asks for a new one. Do what the message says and
+ * check again, at most three times; the expected judgment text is unchanged.
+ */
+async function checkAfterEdit(page: Page, expected: string) {
+  const raced = page.getByRole('alert').filter({ hasText: '检查期间发现积木又改了' })
+  for (let attempt = 1; ; attempt++) {
+    await expect(check(page)).toBeEnabled({ timeout: 60_000 })
+    await check(page).click()
+    await expect(status(page).filter({ hasText: expected }).or(raced)).toBeVisible({ timeout: 30_000 })
+    if (!(await raced.isVisible()) || attempt === 3) break
+  }
+  await expect(status(page)).toContainText(expected)
+}
+
 async function editText(page: Page, workspace: Locator, original: string, updated: string) {
   await workspace.getByText(original, { exact: true }).click()
   const input = gui(page).locator('input.blocklyHtmlInput')
@@ -146,14 +163,12 @@ test('OPS-088 G2 basic practice fails without grass, recovers with the real chir
   await revealWorkspace(page)
   await selectStage(page)
   await selectMenu(page, script(gui(page)), '夜晚森林', '绿色草地')
-  await check(page).click()
-  await expect(status(page)).toContainText('还没有听到小鸟的啾啾', { timeout: 30_000 })
+  await checkAfterEdit(page, '还没有听到小鸟的啾啾')
 
   // Positive: the bird now really chirps; both practice goals are met.
   await revealWorkspace(page)
   await addChirp(page)
-  await check(page).click()
-  await expect(status(page)).toContainText('绿色草地出现，小鸟也唱出了啾啾。', { timeout: 30_000 })
+  await checkAfterEdit(page, '绿色草地出现，小鸟也唱出了啾啾。')
   await expect(page.getByText(/当前作品已通过检查/)).toBeVisible()
   await expect(page.getByTestId('practice-tab-basic')).toContainText('已完成')
 
@@ -188,8 +203,7 @@ test('OPS-088 G2 advanced practice records the repeated bell first and passes af
   // Positive: real backdrop switch plus repeat 3 -> 1.
   await revealWorkspace(page)
   await ringOnce(page)
-  await check(page).click()
-  await expect(status(page)).toContainText('绿色草地出现，开幕铃只响了一声。', { timeout: 30_000 })
+  await checkAfterEdit(page, '绿色草地出现，开幕铃只响了一声。')
   await expect(page.getByTestId('practice-tab-advanced')).toContainText('已完成')
 
   await page.reload()
@@ -213,8 +227,7 @@ test('OPS-088 G2 creative practice really runs a self-written host line with the
   await gui(page).getByRole('button', { name: '小橘猫', exact: true }).click()
   await editText(page, script(gui(page)), '欢迎来到森林音乐会！', '森林里的朋友们，音乐会开始啦！')
 
-  await check(page).click()
-  await expect(status(page)).toContainText('绿色草地、只响一次的开幕铃、小鸟的啾啾和你写的开场词都出现了。', { timeout: 30_000 })
+  await checkAfterEdit(page, '绿色草地、只响一次的开幕铃、小鸟的啾啾和你写的开场词都出现了。')
   await expect(page.getByText(/当前作品已通过检查/)).toBeVisible()
   await expect(page.getByTestId('practice-tab-creative')).toContainText('已完成')
 
