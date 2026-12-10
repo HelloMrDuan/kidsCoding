@@ -59,6 +59,18 @@ type FrameTrack = { count: number; first: number; last: number; end: string }
 
 export type BoatPress = { key: 'right arrow' | 'left arrow'; from: number; to: number }
 
+/**
+ * One step of a keyboard-lesson check: a real arrow-key hat, a green flag, or
+ * `back-left` — press left until the boat is back at (or past) the start, or a
+ * left press stops bringing it closer.
+ */
+export type BoatPlanAction = BoatPress['key'] | 'flag' | 'back-left'
+
+export type LegacyG2Options = {
+  /** Keyboard lessons only: replaces the classroom step's key plan (practice goals). */
+  boatPlan?: readonly BoatPlanAction[]
+}
+
 export type LegacyG2Run = {
   observations: G2Observations
   reachedFrameCap: boolean
@@ -107,7 +119,9 @@ const pause = () => new Promise<void>(resolve => setTimeout(resolve, 0))
  * sandbox. Every value comes from executed VM primitives; nothing is inferred
  * from which blocks exist.
  */
-export async function observeLegacyG2(bytes: ArrayBuffer, lessonId: string, stepIndex: number): Promise<LegacyG2Run> {
+export async function observeLegacyG2(
+  bytes: ArrayBuffer, lessonId: string, stepIndex: number, options: LegacyG2Options = {},
+): Promise<LegacyG2Run> {
   const { VirtualMachine, ScratchStorage } = await loadVmEngine()
   const vm: Vm = new VirtualMachine()
   const runtime = vm.runtime
@@ -441,31 +455,37 @@ export async function observeLegacyG2(bytes: ArrayBuffer, lessonId: string, step
       return finished
     }
 
+    // Press left until the boat is back at (or past) the start, or a left press stops
+    // bringing it closer; one check never presses more than MAX_BOAT_PRESSES keys.
+    async function backLeft() {
+      while (result.boatPresses.length < MAX_BOAT_PRESSES && (result.boatX ?? U3_BOAT_START_X) > U3_BOAT_START_X) {
+        const before = result.boatX ?? U3_BOAT_START_X
+        if (!await press('left arrow')) return false
+        if ((result.boatX ?? before) >= before) break
+      }
+      return true
+    }
+
     async function boatRoute() {
       // Each check starts from the green flag; the prediction resets once more between keys.
-      const plans: (BoatPress['key'] | 'flag')[][] = [
+      const plans: BoatPlanAction[][] = [
         ['right arrow', 'flag', 'left arrow'],
         ['right arrow', 'right arrow', 'right arrow'],
         ['right arrow', 'left arrow'],
         ['left arrow'],
       ]
       if (!await greenFlag()) return false
-      const plan = plans[stepIndex]
+      const plan = options.boatPlan ?? plans[stepIndex]
       if (plan) {
         for (const action of plan) {
-          if (!await (action === 'flag' ? greenFlag() : press(action))) return false
+          const done = action === 'flag' ? await greenFlag() : action === 'back-left' ? await backLeft() : await press(action)
+          if (!done) return false
         }
         return true
       }
-      // Patrol: drive out with the right key, then press left until the boat is back at
-      // (or past) the start, or a left press stops bringing it closer.
+      // Patrol: drive out with the right key, then press left until the boat is back.
       if (!await press('right arrow')) return false
-      for (let n = 1; n < MAX_BOAT_PRESSES && (result.boatX ?? U3_BOAT_START_X) > U3_BOAT_START_X; n++) {
-        const before = result.boatX ?? U3_BOAT_START_X
-        if (!await press('left arrow')) return false
-        if ((result.boatX ?? before) >= before) break
-      }
-      return true
+      return backLeft()
     }
 
     let finished: boolean
