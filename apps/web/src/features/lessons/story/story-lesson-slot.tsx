@@ -19,7 +19,7 @@ import type { EditorSlotProps, JudgmentResult } from '@/features/lessons/workspa
 
 import { coerceStoryDraft, emptyStoryDraft, programForStep, type StoryDraft } from './story-draft'
 import { STORY_FIELD_SPECS, storyFieldValue } from './story-field-specs'
-import { getStoryLesson } from './story-registry'
+import { useStoryLesson } from './story-lesson-context'
 import type { StoryStep } from './story-model'
 
 const BlocklyWorkspace = dynamic(
@@ -105,7 +105,7 @@ export function StoryLessonEditorSlot({
   v3 = false,
   onRunRequest,
 }: StoryLessonEditorProps) {
-  const lesson = getStoryLesson(lessonId)
+  const lesson = useStoryLesson(lessonId)
   const [draft, setDraft] = useState<StoryDraft | null>(() => {
     if (!lesson) return null
     return coerceStoryDraft(initial, lesson) ?? emptyStoryDraft(lesson)
