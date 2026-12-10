@@ -88,6 +88,26 @@ describe('legacy G2 courses judged from real Scratch VM runs', () => {
     expect((await judge('G2-U1-L05', fixed, 3, true)).passed).toBe(true)
   }, 120_000)
 
+  it('G2-U1-L05 does not credit a line said after the broadcast by a non-receiver', async () => {
+    // The cat says a second line after broadcasting "开场", on its own click
+    // thread. It really speaks, but it never received the broadcast, so it must
+    // not count as a broadcast response.
+    const trailing = await edited('G2-U1-L05', s => {
+      s['小橘猫'].cat_say2 = {
+        opcode: 'looks_sayforsecs', next: null, parent: 'cat_bcast',
+        inputs: { MESSAGE: [1, [10, '谢谢大家！']], SECS: [1, [4, '1']] },
+        fields: {}, shadow: false, topLevel: false,
+      }
+      s['小橘猫'].cat_bcast.next = 'cat_say2'
+    })
+    const run = await observeLegacyG2(trailing, 'G2-U1-L05', 0)
+    const opening = run.observations.broadcastRuns.find(r => r.message === '开场')
+    expect(opening).toBeDefined()
+    expect(opening?.speakers ?? []).not.toContain('小橘猫')
+    expect(run.observations.lastSaid['小橘猫']).toBe('谢谢大家！')
+    expect(run.openingDelayMs).toBe(2000)
+  }, 120_000)
+
   it('G2-U1-L06 hears the overlap, the balloon height and the lit-candle song', async () => {
     expect(await judge('G2-U1-L06', starter('G2-U1-L06'), 0)).toMatchObject({ passed: true, observed: true })
     expect((await judge('G2-U1-L06', starter('G2-U1-L06'), 1)).passed).toBe(false)
@@ -188,6 +208,23 @@ describe('legacy G2 courses judged from real Scratch VM runs', () => {
     expect((await judge('G2-U2-L05', together, 4)).passed).toBe(false)
   }, 120_000)
 
+  it('G2-U2-L05 does not credit a flag script’s line as a broadcast response', async () => {
+    // The rabbit's script is re-hatted as a green-flag script: it still says its
+    // line after "开演" is broadcast, but it never received the broadcast, so the
+    // debug task (fix the rabbit to listen) must not pass on its line.
+    const impersonating = await edited('G2-U2-L05', s => {
+      s['小白兔'].rabbit_recv.opcode = 'event_whenflagclicked'
+    })
+    const run = await observeLegacyG2(impersonating, 'G2-U2-L05', 0)
+    const show = run.observations.broadcastRuns.find(r => r.message === '开演')
+    expect(show).toBeDefined()
+    expect(show?.speakers ?? []).toContain('小狐狸')
+    expect(show?.speakers ?? []).not.toContain('小白兔')
+    // The line really was said — just not as a broadcast response.
+    expect(run.observations.lastSaid['小白兔']).toBe('我是小白兔！')
+    expect((await judge('G2-U2-L05', impersonating, 3, true)).passed).toBe(false)
+  }, 120_000)
+
   it('G2-U2-L06 plays the whole film and watches what keeps running after the ending', async () => {
     const run = await observeLegacyG2(starter('G2-U2-L06'), 'G2-U2-L06', 0)
     expect(run.reachedFrameCap).toBe(true)
@@ -217,6 +254,48 @@ describe('legacy G2 courses judged from real Scratch VM runs', () => {
     // A 26 s film is too short.
     const short = await film('all', '21')
     expect((await judge('G2-U2-L06', short, 2)).passed).toBe(false)
+  }, 240_000)
+
+  it('G2-U2-L06 only credits the cat’s own 结尾-thread stop as the finale stop', async () => {
+    // The stage's "结尾" script also runs a stop block, right after switching the
+    // backdrop. It fires before the cat finishes its closing line, but it is not
+    // the cat's finale stop, so the film's recorded stop must still be the cat's.
+    const stageStop = await edited('G2-U2-L06', s => {
+      s.Stage.stage_end_stop = {
+        opcode: 'control_stop', next: null, parent: 'stage_to_curtain',
+        inputs: {}, fields: { STOP_OPTION: ['this script', null] },
+        shadow: false, topLevel: false,
+      }
+      s.Stage.stage_to_curtain.next = 'stage_end_stop'
+    })
+    const run = await observeLegacyG2(stageStop, 'G2-U2-L06', 0)
+    const film = run.observations.filmRuns[0]
+    const endAt = film.broadcasts.find(b => b.message === '结尾')?.t
+    expect(endAt).toBeDefined()
+    // The recorded stop is the cat's, after its 2 s closing line — not the
+    // stage's stop, which fires in the same frame as the "结尾" broadcast.
+    expect(film.stop).toMatchObject({ option: 'this script' })
+    expect((film.stop?.t ?? 0) - (endAt ?? 0)).toBeGreaterThanOrEqual(1500)
+
+    // With the cat's stop fixed to "全部脚本", the same unrelated stage stop
+    // must not steal the finale: the debug task passes on the cat's stop alone.
+    const fixed = await edited('G2-U2-L06', s => {
+      s.Stage.stage_end_stop = {
+        opcode: 'control_stop', next: null, parent: 'stage_to_curtain',
+        inputs: {}, fields: { STOP_OPTION: ['this script', null] },
+        shadow: false, topLevel: false,
+      }
+      s.Stage.stage_to_curtain.next = 'stage_end_stop'
+      setField(s['小橘猫'].cat_stop, 'STOP_OPTION', 'all')
+      setInput(s.Stage.stage_wait1, 'DURATION', '5')
+      setInput(s.Stage.stage_wait2, 'DURATION', '35')
+      setInput(s['小橘猫'].cat_wait, 'DURATION', '0.5')
+      setInput(s['小橘猫'].cat_hello, 'MESSAGE', '欢迎来看我们的短片！')
+      setInput(s['小橘猫'].cat_bye, 'MESSAGE', '下次再见！')
+    })
+    const fixedRun = await observeLegacyG2(fixed, 'G2-U2-L06', 4)
+    expect(fixedRun.observations.filmRuns[0].stop).toMatchObject({ option: 'all' })
+    expect((await judge('G2-U2-L06', fixed, 3, true)).passed).toBe(true)
   }, 240_000)
 
   it('G2-U3-L01 presses the real arrow-key hats and follows the live boat x', async () => {

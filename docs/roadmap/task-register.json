@@ -4986,9 +4986,9 @@
       ],
       "evidence": {
         "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/644",
-        "verification": "2026-12-07 本地真实 Chrome（1440×900 / 1366×768 / 768×1024 / 375×812）与生产构建：g2-golden-park-friends.spec.ts 7 项全通过；park-friends-runtime 单测 2/2；改动文件 tsc/eslint 0 错误；golden 路由已进入构建产物。CI（HEAD 54537844）：curriculum content checks（run 47749486695）、Creation workspaces real Chrome（run 47749486672）、mandatory task accountability 全部 success。等待独立审核。"
+        "verification": "2026-12-10 独立增量复审（HEAD 0de5cd2c，ChatGPT）：除 4 项 HOLD 外其余通过并冻结；三个 G2 golden spec 在真实 Chrome CI 里实际执行 42/42（g2-golden-park-friends 8、g2-golden-cat-costumes 6、g2-golden-legacy-courses 9），新增 23 项；实际迁移 11 节（G2-U1-L01、G2-U1-L02、九节 legacy：G2-U1-L04/L05/L06、G2-U2-L01/L03/L04/L05/L06、G2-U3-L01），G2-U2-L02（红色停止按钮）仍阻塞、未迁入；HOLD 整改：广播发言与结尾停止观测改为按接收线程归因，补 3 组反例测试（legacy-g2-runtime.test.ts 12/12）；改动文件 tsc/eslint 0 错误；等待整改增量复审。"
       },
-      "notes": "2026-12-07 实施完成，PR #644（待独立审核，HEAD 54537844 CI 全绿）：G2-U1-L01 迁入已验收 ScratchCourseEditor，仅本课接线、判定与测试；未改宿主、未改 V2、未合并、未部署。旧路由保留。"
+      "notes": "2026-12-10 HOLD 整改（ChatGPT 独立增量复审 HEAD 0de5cd2c）：实际迁移 11 节（G2-U1-L01/L02、九节 legacy），G2-U2-L02 仍阻塞；广播发言与结尾停止观测改为按接收线程归因，补 3 组反例测试；Chrome 新增 23 项、完整 42 项通过。迁入已验收 ScratchCourseEditor；未改宿主、未改 V2、未合并、未部署。旧路由保留。"
     },
     {
       "id": "OPS-087",

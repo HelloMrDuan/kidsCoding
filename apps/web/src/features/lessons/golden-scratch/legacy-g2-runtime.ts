@@ -129,6 +129,12 @@ export async function observeLegacyG2(bytes: ArrayBuffer, lessonId: string, step
   const sayStarted = new Map<string, number>()
   const bubbleUse = new Map<Target, number>()
   const saidForSecs = new Map<Thread, number>()
+  /** Threads started by each broadcast, keyed by thread: which message it received. */
+  const broadcastReceivers = new Map<Thread, string>()
+  /** Thread running the looks_say / looks_think primitive that is showing a bubble
+   * right now. The SAY event carries no thread, and it fires synchronously inside
+   * the primitive, so this is exact while the bubble is being shown. */
+  let sayingThread: Thread | null = null
 
   try {
     vm.attachStorage(new ScratchStorage())
@@ -175,7 +181,11 @@ export async function observeLegacyG2(bytes: ArrayBuffer, lessonId: string, step
       })
       sayStarted.set(name, now)
       const said = line.slice(0, 60)
-      if (broadcastRun && !broadcastRun.speakers.includes(name)) {
+      // Only a thread that actually received this broadcast counts as responding
+      // to it: speech from an independent green-flag script, or from the
+      // broadcaster's own thread, must not impersonate a broadcast response.
+      if (broadcastRun && sayingThread !== null && broadcastReceivers.get(sayingThread) === broadcastRun.message
+        && !broadcastRun.speakers.includes(name)) {
         broadcastRun.speakers.push(name)
         broadcastRun.saidAt[name] = Math.round(now - broadcastRun.t0)
       }
@@ -196,6 +206,21 @@ export async function observeLegacyG2(bytes: ArrayBuffer, lessonId: string, step
     const wrap = (opcode: string, make: (original: Primitive) => Primitive) => {
       const original = primitives[opcode]
       if (typeof original === 'function') primitives[opcode] = make(original)
+    }
+
+    // Speech bubbles are shown by looks_say / looks_think; remember which thread
+    // is speaking while the primitive runs (see sayingThread). This wrap must
+    // come before the say-for-secs wrap below, so its showBubble calls the
+    // wrapped primitive and the thread is recorded for those lines too.
+    for (const opcode of ['looks_say', 'looks_think']) {
+      wrap(opcode, original => (args, util) => {
+        sayingThread = util.thread ?? null
+        try {
+          return original(args, util)
+        } finally {
+          sayingThread = null
+        }
+      })
     }
 
     // Say/think for secs: the VM shows the bubble; the course clock decides when it ends.
@@ -244,8 +269,16 @@ export async function observeLegacyG2(bytes: ArrayBuffer, lessonId: string, step
       wrap(opcode, original => (args, util) => {
         const option = args?.BROADCAST_OPTION
         const found = runtime.getTargetForStage().lookupBroadcastMsg(option?.id, option?.name)
-        if (found && !(util.stackFrame && util.stackFrame.startedThreads)) {
+        const firstCall = !!found && !(util.stackFrame && util.stackFrame.startedThreads)
+        const before = firstCall ? new Set(runtime.threads) : null
+        const value = original(args, util)
+        if (firstCall && before) {
           const message = String(found.name).slice(0, 40)
+          // The VM starts the receiving threads synchronously inside the
+          // broadcast primitive; remember which message each new thread received.
+          for (const thread of runtime.threads) {
+            if (!before.has(thread)) broadcastReceivers.set(thread, message)
+          }
           const now = clock.now
           const film = lastFilm()
           if (showFilm && film) film.broadcasts = [...film.broadcasts, { message, t: now }].slice(-10)
@@ -256,14 +289,17 @@ export async function observeLegacyG2(bytes: ArrayBuffer, lessonId: string, step
             result.openingDelayMs = Math.round(now - said)
           }
         }
-        return original(args, util)
+        return value
       })
     }
 
     wrap('control_stop', original => (args, util) => {
       const option = String(args?.STOP_OPTION ?? '').slice(0, 30)
       const film = lastFilm()
-      if (showFilm && option && film) {
+      // The finale stop must come from the cat's own thread that received "结尾":
+      // a stop block on any other thread (the stage, the drum, a dance loop) is
+      // not the ending, even if it fires first.
+      if (showFilm && option && film && broadcastReceivers.get(util.thread) === '结尾' && util.target.getName() === CAT) {
         filmStopPending = true
         if (!film.stop) film.stop = { option, t: clock.now }
       }
