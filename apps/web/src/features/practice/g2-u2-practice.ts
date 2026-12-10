@@ -9,6 +9,7 @@
 import type { G2Lesson, G2Task } from '@/content/curriculum/g2-u1-scratch-lessons'
 import { g2u2ScratchLessons } from '@/content/curriculum/g2-u2-scratch-lessons'
 
+import { g2PracticePlatform } from './g2-golden-lessons'
 import type { ScratchPracticeExercise, ScratchPracticeLevel, UnitPracticeProject } from './practice-model'
 
 const U2 = 'G2-U2'
@@ -45,6 +46,7 @@ function makeExercise(lesson: G2Lesson, spec: PracticeSpec): ScratchPracticeExer
     transfer: spec.transfer,
     sourceLessonId: lesson.id,
     taskId: spec.taskId,
+    ...g2PracticePlatform(lesson.id),
     requiredCapabilities: [task.skill],
     openEnded: spec.openEnded ?? spec.kind === 'creative',
   }
@@ -372,4 +374,6 @@ export const G2_U2_PROJECT: UnitPracticeProject = {
   showcase: '完成的作品保存在本机作品中心，可重新打开继续编辑；审美和同伴反馈由课堂展示环节人工完成。',
   sourceLessonId: 'G2-U2-L06',
   sourceTaskId: 'create',
+  // OPS-088: same golden workbench and real VM classroom `create` judge as the source lesson.
+  platform: 'g2-golden',
 }

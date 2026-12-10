@@ -8,6 +8,7 @@
 import type { G2Lesson, G2Task } from '@/content/curriculum/g2-u1-scratch-lessons'
 import { g2u3ScratchLessons } from '@/content/curriculum/g2-u3-scratch-lessons'
 
+import { g2PracticePlatform } from './g2-golden-lessons'
 import type { ScratchPracticeExercise, ScratchPracticeLevel } from './practice-model'
 
 const U3 = 'G2-U3'
@@ -44,6 +45,7 @@ function makeExercise(lesson: G2Lesson, spec: PracticeSpec): ScratchPracticeExer
     transfer: spec.transfer,
     sourceLessonId: lesson.id,
     taskId: spec.taskId,
+    ...g2PracticePlatform(lesson.id),
     requiredCapabilities: [task.skill],
     openEnded: spec.openEnded ?? spec.kind === 'creative',
   }
