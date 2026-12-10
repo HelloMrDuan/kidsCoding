@@ -24,13 +24,18 @@ import { GridAdapter, GridRunAdapter } from '@/features/lessons/grid-v3/grid-v3-
 import { createGridSessionStore, GridSessionContext } from '@/features/lessons/grid-v3/grid-v3-session'
 import { GridEditorSlot } from '@/features/lessons/grid-v3/grid-v3-slot'
 import { GridStageSlot } from '@/features/lessons/grid-v3/grid-v3-stage'
+import { StoryAdapter } from '@/features/lessons/story/g1-u1-l01-run-adapter'
+import { StoryLessonOverrideContext } from '@/features/lessons/story/story-lesson-context'
+import { StoryLessonEditorSlot } from '@/features/lessons/story/story-lesson-slot'
+import { StoryLessonStage } from '@/features/lessons/story/story-lesson-stage'
+import { StoryLessonRunAdapter } from '@/features/lessons/story/story-run-adapter'
 import { StudioShell } from '@/features/lessons/studio/studio-shell'
 import { toLessonContract } from '@/features/lessons/studio/studio-lesson'
 import { LessonWorkspace, type WorkspaceDraftStore } from '@/features/lessons/workspace/lesson-workspace'
 import type { SlotRunAdapter } from '@/features/lessons/workspace/workspace-adapters'
-import type { JudgmentResult, SaveState, ShellControl } from '@/features/lessons/workspace/workspace-slots'
+import type { EditorSlotProps, JudgmentResult, SaveState, ShellControl } from '@/features/lessons/workspace/workspace-slots'
 
-import type { EventPracticeExercise, GridPracticeExercise } from './practice-model'
+import type { EventPracticeExercise, GridPracticeExercise, StoryPracticeExercise } from './practice-model'
 import {
   eventPracticeDraftStore,
   eventPracticeInitial,
@@ -43,6 +48,12 @@ import {
   type PracticeRunnerMode,
 } from './practice-v3'
 import {
+  storyPracticeDraftStore,
+  storyPracticeInitial,
+  storyPracticeLesson,
+  storyPracticeRunAdapter,
+} from './practice-v3-story'
+import {
   PRACTICE_CHANGED_EVENT,
   PRACTICE_UNREADABLE_MESSAGE,
   practiceDraftKey,
@@ -50,7 +61,7 @@ import {
   savePracticeDraft,
 } from './practice-storage'
 
-type Practice = GridPracticeExercise | EventPracticeExercise
+type Practice = GridPracticeExercise | EventPracticeExercise | StoryPracticeExercise
 
 type RunReport = { passed: boolean; failure: string | null }
 
@@ -386,4 +397,100 @@ export function EventPracticeRunner({
       </LessonDraftBoundary>
     </PracticeV3Frame>
   )
+}
+
+/**
+ * G1 故事练习的编辑插槽：课堂同一个 StoryLessonEditorSlot，只打开 V3 布局
+ * （任务卡进任务面板、关卡条进步骤栏、Blockly 停靠积木栏），与故事金课外框的包装一致。
+ * 模块级定义，插槽组件身份稳定。V3 布局下插槽不渲染“完成本课”，
+ * 练习关固定 guided，也不会出现复盘题。
+ */
+function StoryPracticeEditorSlot(props: EditorSlotProps) {
+  return <StoryLessonEditorSlot {...props} v3 />
+}
+
+function StoryPracticeWorkbench({
+  exercise,
+  lesson,
+  owner,
+  onSaved,
+  mode,
+}: {
+  exercise: StoryPracticeExercise
+  lesson: NonNullable<ReturnType<typeof storyPracticeLesson>>
+  owner: string | null
+  onSaved: () => void
+  mode: PracticeRunnerMode
+}) {
+  const runAdapter = useMemo(() => new StoryLessonRunAdapter(lesson), [lesson])
+  // 离开页面时停止播放并移除舞台点击监听。
+  useEffect(() => () => runAdapter.stop(), [runAdapter])
+  const adapter = useMemo(() => new StoryAdapter(), [])
+  const initialScript = useMemo(() => storyPracticeInitial(lesson), [lesson])
+  const studioLesson = useMemo(() => practiceStudioLesson(exercise, lesson.id, mode), [exercise, lesson.id, mode])
+  const [titleBox] = useState(() => createBox(''))
+  const draftStore = useMemo<WorkspaceDraftStore>(
+    () => storyPracticeDraftStore(exercise, lesson, mode, titleBox.get),
+    [exercise, lesson, mode, titleBox],
+  )
+  const [report, setReport] = useState<RunReport | null>(null)
+  const shellRunAdapter = useMemo(
+    () => storyPracticeRunAdapter(runAdapter, exercise, setReport, () => setReport(null)),
+    [runAdapter, exercise],
+  )
+  const studio = useStudioState(onSaved)
+
+  if (!isKnownOwner(owner)) return <UnknownOwner exercise={exercise} />
+  return (
+    <PracticeV3Frame exercise={exercise} owner={owner} mode={mode} titleBox={titleBox} report={report}>
+      <LessonDraftBoundary owner={owner}>
+        <StudioShell lesson={studioLesson} saveState={studio.saveState} saveMessage={studio.saveMessage} shellControl={studio.shellControl} layout="blockly-v3">
+          <StoryLessonOverrideContext.Provider value={lesson}>
+            <LessonWorkspace
+              contract={toLessonContract(studioLesson)}
+              adapter={adapter}
+              editorSlot={StoryPracticeEditorSlot}
+              stageSlot={StoryLessonStage}
+              runAdapter={shellRunAdapter}
+              draftStore={draftStore}
+              initialScript={initialScript}
+              chrome="studio"
+              studioLayout="blockly-v3"
+              onSaveStateChange={studio.handleSaveStateChange}
+              onShellControl={studio.handleShellControl}
+              missionCollapsed={studio.missionCollapsed}
+              onMissionToggle={studio.handleMissionToggle}
+            />
+          </StoryLessonOverrideContext.Provider>
+        </StudioShell>
+      </LessonDraftBoundary>
+    </PracticeV3Frame>
+  )
+}
+
+/**
+ * G1 故事课后练习 / 单元项目（OPS-088）：派生单关故事课，挂课堂同一套故事插槽、
+ * 舞台与 StoryLessonRunAdapter。对话类（G1-U1-L02）不走这条路径，由分派继续交给共享故事运行器。
+ * 命名带 V3：G1-U1-L01 黄金课的练习运行器已占用 StoryPracticeRunner。
+ */
+export function StoryV3PracticeRunner({
+  exercise,
+  owner,
+  onSaved,
+  mode = 'exercise',
+}: {
+  exercise: StoryPracticeExercise
+  owner: string | null
+  onSaved: () => void
+  mode?: PracticeRunnerMode
+}) {
+  const lesson = useMemo(() => storyPracticeLesson(exercise), [exercise])
+  if (!lesson) {
+    return (
+      <p className="rounded-2xl bg-white p-5 text-sm text-slate-600" data-testid={`practice-runner-${exercise.kind}`}>
+        这道练习依赖的课堂关卡还没有集成。
+      </p>
+    )
+  }
+  return <StoryPracticeWorkbench exercise={exercise} lesson={lesson} owner={owner} onSaved={onSaved} mode={mode} />
 }

@@ -23,7 +23,7 @@ import type { StudioLesson } from '@/features/lessons/studio/studio-lesson'
 import { draftKeyFor } from '@/features/lessons/workspace/lesson-contract'
 import type { WorkspaceDraftStore } from '@/features/lessons/workspace/lesson-workspace'
 
-import type { EventPracticeExercise, GridPracticeExercise } from './practice-model'
+import type { EventPracticeExercise, GridPracticeExercise, StoryPracticeExercise } from './practice-model'
 import {
   PRACTICE_UNREADABLE_MESSAGE,
   readPracticeDraftState,
@@ -38,7 +38,8 @@ export type PracticeRunnerMode = 'exercise' | 'project'
 
 const KIND_LABEL = { basic: '基础', advanced: '进阶', creative: '创作' } as const
 
-type AnyPractice = GridPracticeExercise | EventPracticeExercise
+/** G0 网格 / 事件 + G1 故事练习共用的派生规则（OPS-088）。 */
+export type AnyPractice = GridPracticeExercise | EventPracticeExercise | StoryPracticeExercise
 
 /** 派生课的 lessonId：与课程 id 不同，课堂旧草稿与课程草稿键永远不会被读到。 */
 export function practiceLessonId(exercise: Pick<AnyPractice, 'id'>): string {
@@ -51,7 +52,7 @@ export function practiceLabel(exercise: Pick<AnyPractice, 'kind' | 'minutes'>, m
   return `课后练习 · ${KIND_LABEL[exercise.kind]} · ${exercise.minutes[0]}–${exercise.minutes[1]} 分钟`
 }
 
-function practiceHints(exercise: AnyPractice): [string, string, string] {
+export function practiceHints(exercise: AnyPractice): [string, string, string] {
   return [exercise.hints[0], exercise.hints[1], exercise.hints[2]]
 }
 
@@ -210,7 +211,7 @@ function browserStorage(): Storage | null {
  * - 写：先重读信封，读不出就拒绝写；通过记录 = 本次草稿通过 或 已有通过（只升不降）。
  * - workTitle 由外层输入框提供；没填时沿用已有作品名。
  */
-function createPracticeDraftStore<Data>({
+export function createPracticeDraftStore<Data>({
   exercise,
   mode,
   toData,
@@ -310,6 +311,7 @@ export function eventPracticeDraftStore(
 /** 回课堂入口（与练习中心“回课堂”相同的路由）。 */
 export function practiceClassroomHref(exercise: Pick<AnyPractice, 'engine' | 'lessonId'>, mode: PracticeRunnerMode): string {
   if (mode === 'project') return '/learn/map'
+  if (exercise.engine === 'story') return `/learn/story-lab/${exercise.lessonId}/golden`
   return exercise.engine === 'event' ? `/studio/blockly/event/${exercise.lessonId}` : `/studio/blockly/grid/${exercise.lessonId}`
 }
 

@@ -12,6 +12,7 @@ import type {
 export type PracticeRunnerChoice =
   | { runner: 'StoryPracticeRunner'; exercise: StoryPracticeExercise }
   | { runner: 'SharedStoryPracticeRunner'; exercise: StoryPracticeExercise }
+  | { runner: 'StoryV3PracticeRunner'; exercise: StoryPracticeExercise }
   | { runner: 'EventPracticeRunner'; exercise: EventPracticeExercise }
   | { runner: 'GridPracticeRunner'; exercise: GridPracticeExercise }
   | { runner: 'G3PracticeRunner'; exercise: ScratchPracticeExercise }
@@ -24,13 +25,16 @@ export type PracticeRunnerChoice =
 /**
  * 练习中心与单元项目页共用的唯一引擎 → 运行器映射（OPS-088）。
  * 分支顺序与条件即练习中心原有分派。G1-U1-L01 黄金课堂练习运行器没有项目模式，
- * 项目一律走共享故事运行器；平台标记（g3-golden / g2-golden）对练习与项目同样生效。
+ * 项目不走它；平台标记（g3-golden / g2-golden）对练习与项目同样生效。
+ * G1 其余故事练习与项目（有 practiceGoal、非对话类）走 V3 故事工作台；
+ * 对话类（dialogueExpected，G1-U1-L02）仍走共享故事运行器。
  */
 export function selectPracticeRunner(exercise: PracticeExercise, project: boolean): PracticeRunnerChoice {
   switch (exercise.engine) {
     case 'story':
-      return !project && exercise.lessonId === 'G1-U1-L01'
-        ? { runner: 'StoryPracticeRunner', exercise }
+      if (!project && exercise.lessonId === 'G1-U1-L01') return { runner: 'StoryPracticeRunner', exercise }
+      return !exercise.dialogueExpected && exercise.practiceGoal
+        ? { runner: 'StoryV3PracticeRunner', exercise }
         : { runner: 'SharedStoryPracticeRunner', exercise }
     case 'event':
       return { runner: 'EventPracticeRunner', exercise }

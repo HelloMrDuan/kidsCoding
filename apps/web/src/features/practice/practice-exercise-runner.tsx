@@ -7,6 +7,7 @@ import { G2GoldenPracticeRunner } from './g2-golden-practice-runner'
 import { G3PracticeRunner } from './g3-practice-runner'
 import { GridPracticeRunner } from './grid-practice-runner'
 import { SharedStoryPracticeRunner } from './g1-story-practice-runner'
+import { StoryV3PracticeRunner } from './practice-v3-workspace'
 import { StoryPracticeRunner } from './story-practice-runner'
 import { ScratchPracticeRunner } from './scratch-practice-runner'
 import { U4PracticeRunner } from './u4-practice-runner'
@@ -38,6 +39,8 @@ export function PracticeExerciseRunner({
       return <StoryPracticeRunner exercise={choice.exercise} owner={owner} onSaved={onSaved} />
     case 'SharedStoryPracticeRunner':
       return <SharedStoryPracticeRunner exercise={choice.exercise} owner={owner} onSaved={onSaved} mode={mode} />
+    case 'StoryV3PracticeRunner':
+      return <StoryV3PracticeRunner exercise={choice.exercise} owner={owner} onSaved={onSaved} mode={mode} />
     case 'EventPracticeRunner':
       return <EventPracticeRunner exercise={choice.exercise} owner={owner} onSaved={onSaved} mode={mode} />
     case 'GridPracticeRunner':
