@@ -14,6 +14,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { getKidsBlockLabel } from '@/features/lessons/blockly/block-labels'
 import type { ProgramBlock } from '@/features/lessons/blockly/program-tree'
 import { ReadAloudButton } from '@/features/lessons/voice/read-aloud'
+import { BlocklyStudioMission, BlocklyStudioSteps } from '@/features/lessons/workspace/blockly-studio-layout'
 import type { EditorSlotProps, JudgmentResult } from '@/features/lessons/workspace/workspace-slots'
 
 import { coerceStoryDraft, emptyStoryDraft, programForStep, type StoryDraft } from './story-draft'
@@ -84,6 +85,16 @@ function replaceListAt(blocks: ProgramBlock[], path: TunePath, next: ProgramBloc
   return update(blocks, 0)
 }
 
+type StoryLessonEditorProps = EditorSlotProps & {
+  /**
+   * V3 golden classroom (OPS-085): the task card portals into the mission
+   * panel, the step pills into the step bar, and Blockly renders the docked
+   * palette. Without it the classic all-inline slot renders unchanged.
+   */
+  v3?: boolean
+  onRunRequest?: () => void
+}
+
 export function StoryLessonEditorSlot({
   lessonId,
   initial,
@@ -91,7 +102,9 @@ export function StoryLessonEditorSlot({
   editable,
   shell,
   onJudgment,
-}: EditorSlotProps) {
+  v3 = false,
+  onRunRequest,
+}: StoryLessonEditorProps) {
   const lesson = getStoryLesson(lessonId)
   const [draft, setDraft] = useState<StoryDraft | null>(() => {
     if (!lesson) return null
@@ -119,6 +132,7 @@ export function StoryLessonEditorSlot({
   const blocks: ProgramBlock[] = draft && step ? programForStep(draft, step) : []
   const tuneEntries = flattenProgram(blocks)
   const judgment = shell?.judgment ?? null
+  const running = shell?.running ?? false
   const passedHere = Boolean(draft && step && draft.passed.includes(step.id))
   const observedHere = Boolean(draft && step && (!step.kind.startsWith('error') || draft.observed.includes(step.id)))
 
@@ -134,6 +148,17 @@ export function StoryLessonEditorSlot({
     // Initial is only supplied on mount/reset by the shell.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // OPS-085: the run adapter's pre-run stage must use the restored level's
+  // own start scene (a refresh can restore a later level, e.g. the snow
+  // practice). Sync once per mounted slot after the shell is available.
+  const syncedStepLessonRef = useRef<string | null>(null)
+  useEffect(() => {
+    if (!shell || !lesson) return
+    if (syncedStepLessonRef.current === lesson.id) return
+    syncedStepLessonRef.current = lesson.id
+    shell.syncStep?.(draftRef.current?.stepIndex ?? 0)
+  }, [shell, lesson])
 
   /** A real run judgment arrived: record what happened on this step. */
   useEffect(() => {
@@ -178,7 +203,9 @@ export function StoryLessonEditorSlot({
     appliedRef.current = null
     // OPS-078: clear the previous step's leftover bubbles and run state
     // before the new step renders; the shell's own reset does the same
-    // steps as its manual “重来” button.
+    // steps as its manual “重来” button. OPS-085: report the new level
+    // first so a level with its own start scene resets to that scene.
+    shell?.syncStep?.(nextIndex)
     shell?.resetStage?.()
     persist({ ...current, stepIndex: nextIndex, finished: false })
   }
@@ -294,22 +321,31 @@ export function StoryLessonEditorSlot({
     )
   }
 
-  return (
-    <div data-testid="story-lesson-slot" data-lesson={lesson.id} data-step={step.id} data-step-index={draft.stepIndex}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginBottom: 10 }}>
-        <strong>{lesson.title}</strong>
-        <span style={{ color: '#5b6b82' }}>第 {draft.stepIndex + 1} / {lesson.steps.length} 关</span>
-      </div>
-
-      <div role="group" aria-label="课程关卡" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
-        {lesson.steps.map((item, index) => (
+  const stepPills = (
+    <div
+      data-testid={v3 ? 'story-step-nav' : undefined}
+      role="group"
+      aria-label="课程关卡"
+      className={v3 ? 'kc-v3-stepbar-pills' : undefined}
+      style={v3 ? undefined : { display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}
+    >
+      {lesson.steps.map((item, index) => {
+        const complete = draft.passed.includes(item.id) && index !== draft.stepIndex
+        const shortTitle = item.title.split(/[：:]/)[0]?.trim() || item.title
+        return (
           <button
             key={item.id}
             type="button"
             data-testid={`story-step-${item.id}`}
-            aria-pressed={index === draft.stepIndex}
+            aria-pressed={v3 ? undefined : index === draft.stepIndex}
+            aria-current={v3 && index === draft.stepIndex ? 'step' : undefined}
+            aria-label={v3 ? `第 ${index + 1} 关：${item.title}` : undefined}
+            title={v3 ? item.title : undefined}
+            className={v3
+              ? `kc-v3-step-pill${complete ? ' is-complete' : index === draft.stepIndex ? ' is-active' : ''}`
+              : undefined}
             onClick={() => goToStep(index)}
-            style={{
+            style={v3 ? undefined : {
               border: index === draft.stepIndex ? '2px solid #3f7bd9' : '1px solid #c7d3e3',
               background: draft.passed.includes(item.id) ? '#e7f7ec' : '#fff',
               borderRadius: 999,
@@ -319,180 +355,307 @@ export function StoryLessonEditorSlot({
               cursor: 'pointer',
             }}
           >
-            {index + 1}. {item.title}{draft.passed.includes(item.id) ? ' ✓' : ''}
+            {v3 ? (
+              <>
+                <span className="kc-v3-step-dot" aria-hidden="true">{complete ? '✓' : index + 1}</span>
+                <span className="kc-v3-step-label">{shortTitle}</span>
+              </>
+            ) : (
+              <>{index + 1}. {item.title}{draft.passed.includes(item.id) ? ' ✓' : ''}</>
+            )}
           </button>
-        ))}
-      </div>
+        )
+      })}
+    </div>
+  )
 
-      <section
-        data-testid="story-task-card"
-        style={{ background: '#f4f8ff', border: '1px solid #d6e2f2', borderRadius: 12, padding: '10px 12px', marginBottom: 10 }}
-      >
-        <p style={{ margin: 0, fontWeight: 800 }}>{step.title}</p>
-        <p style={{ margin: '4px 0' }}>{step.instruction}</p>
-        <ReadAloudButton
-          text={step.instruction}
-          testId="story-read-task"
-          audioKey={`${lesson.id}/${step.id}/task`}
-          label="听任务"
-        />
-        <p style={{ margin: 0, color: '#31527a' }}>关卡目标：{step.goalText}</p>
-      </section>
+  const completeButton = (
+    <button
+      type="button"
+      data-testid="story-complete-step"
+      onClick={complete}
+    >
+      {draft.stepIndex === lesson.steps.length - 1 ? '完成本课' : '完成这一关'}
+    </button>
+  )
+
+  const taskCardBody = (
+    <>
+      <p style={{ margin: 0, fontWeight: 800 }}>{step.title}</p>
+      <p style={{ margin: '4px 0' }}>{step.instruction}</p>
+      <ReadAloudButton
+        text={step.instruction}
+        testId="story-read-task"
+        audioKey={`${lesson.id}/${step.id}/task`}
+        label="听任务"
+      />
+      <p style={{ margin: 0, color: '#31527a' }}>关卡目标：{step.goalText}</p>
+    </>
+  )
+
+  const taskCard = (
+    <section
+      data-testid="story-task-card"
+      className={v3 ? 'kc-v3-task' : undefined}
+      style={v3 ? undefined : { background: '#f4f8ff', border: '1px solid #d6e2f2', borderRadius: 12, padding: '10px 12px', marginBottom: 10 }}
+    >
+      {v3 ? (
+        <>
+          <p data-testid="story-step-progress" className="kc-v3-step-index">
+            第 {draft.stepIndex + 1} / {lesson.steps.length} 关{passedHere ? ' ✓' : ''}
+          </p>
+          <div className="kc-v3-task-copy">
+            <h3>{step.title}</h3>
+            <p>{step.instruction}</p>
+            <ReadAloudButton
+              text={step.instruction}
+              testId="story-read-task"
+              audioKey={`${lesson.id}/${step.id}/task`}
+              label="听任务"
+            />
+            <p>关卡目标：{step.goalText}</p>
+          </div>
+          {completeButton}
+        </>
+      ) : (
+        taskCardBody
+      )}
+    </section>
+  )
+
+  const tuner = (
+    <details data-testid="story-block-tuner" style={{ marginTop: 12 }}>
+      <summary data-testid="story-tuner-toggle" style={{ cursor: 'pointer', fontWeight: 700 }}>
+        {/* OPS-078: count the tuner rows (flattened, nested blocks included),
+            not the top-level blocks — “（3 块）” for a 7-block program lied. */}
+        调整积木顺序和选项（{tuneEntries.length} 块）
+      </summary>
+      {blocks.length === 0 ? (
+        <p style={{ color: '#5b6b82' }}>画布还是空的，先用上面的积木按钮添加。</p>
+      ) : (
+        <ol data-testid="story-tuner-list" style={{ paddingLeft: 20 }}>
+          {tuneEntries.map((entry, index) => {
+            const specs = STORY_FIELD_SPECS[entry.block.type] ?? []
+            const siblings = listAt(blocks, entry.path)
+            const position = entry.path[entry.path.length - 1].index
+            const line = entry.block.line
+              ? step.sayChoices.find((choice) => choice.id === entry.block.line)?.text
+              : undefined
+            return (
+              <li key={`${entry.block.type}-${index}`} data-testid={`story-tuner-block-${index}`} style={{ margin: '8px 0' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
+                  <b>{index + 1}. {getKidsBlockLabel(entry.block.type)}</b>
+                  {line ? <span style={{ color: '#31527a' }}>：{line}</span> : null}
+                  <button type="button" data-testid={`story-tuner-up-${index}`} disabled={position === 0}
+                    onClick={() => moveBlock(entry, -1)} aria-label={`上移第 ${index + 1} 块`}>↑</button>
+                  <button type="button" data-testid={`story-tuner-down-${index}`} disabled={position === siblings.length - 1}
+                    onClick={() => moveBlock(entry, 1)} aria-label={`下移第 ${index + 1} 块`}>↓</button>
+                </div>
+                {LINE_BLOCKS.has(entry.block.type) && step.sayChoices.length > 0 ? (
+                  <label style={{ display: 'inline-flex', gap: 4, alignItems: 'center', margin: '4px 12px 0 0' }}>
+                    台词
+                    <select
+                      data-testid={`story-tuner-${index}-LINE`}
+                      value={entry.block.line ?? step.sayChoices[0].id}
+                      onChange={(event) => tuneLine(entry, event.target.value)}
+                    >
+                      {step.sayChoices.map((choice) => (
+                        <option key={choice.id} value={choice.id}>{choice.text}</option>
+                      ))}
+                    </select>
+                  </label>
+                ) : null}
+                {specs.map((spec) => (
+                  <label key={spec.name} style={{ display: 'inline-flex', gap: 4, alignItems: 'center', margin: '4px 12px 0 0' }}>
+                    {spec.label}
+                    <select
+                      data-testid={`story-tuner-${index}-${spec.name}`}
+                      value={storyFieldValue(entry.block.type, entry.block.fields, spec)}
+                      onChange={(event) => tuneField(entry, spec.name, event.target.value)}
+                    >
+                      {spec.options.map((option) => (
+                        <option key={option.value} value={option.value}>{option.label}</option>
+                      ))}
+                    </select>
+                  </label>
+                ))}
+              </li>
+            )
+          })}
+        </ol>
+      )}
+    </details>
+  )
+
+  const reflection = step.kind === 'review' ? (
+    <fieldset data-testid="story-reflection" style={{ marginTop: 12, border: '1px solid #d6e2f2', borderRadius: 12, padding: 10 }}>
+      <legend style={{ fontWeight: 800 }}>{step.reflection?.question ?? '想一想'}</legend>
+      {Object.entries(step.reflection?.options ?? {}).map(([key, option]) => (
+        <label key={key} style={{ display: 'block', margin: '6px 0' }}>
+          <input
+            type="radio"
+            name="story-reflection"
+            value={key}
+            checked={draft.reflection === key}
+            onChange={() => {
+              const current = draftRef.current
+              if (current) persist({ ...current, reflection: key })
+            }}
+          />{' '}
+          {option.text}
+        </label>
+      ))}
+      {/* OPS-078: choosing an answer must say right/wrong at once — the
+          old UI only gated “完成这一关” on the right answer and never
+          told the child which pick was wrong. */}
+      {draft.reflection ? (
+        <p
+          data-testid="story-reflection-result"
+          data-correct={String(step.reflection?.options[draft.reflection]?.correct ?? false)}
+          style={{ fontWeight: 700 }}
+        >
+          {step.reflection?.options[draft.reflection]?.correct ? '✅ 答对了！' : '❌ 还不对，再想想。'}
+        </p>
+      ) : null}
+    </fieldset>
+  ) : null
+
+  const guideContent = (
+    <>
+      <ol>
+        {step.hints.map((hint, index) => (
+          <li key={index}>{hint}</li>
+        ))}
+      </ol>
+      <ul>
+        {step.allowedBlocks.map((type) => (
+          <li key={type}>{getKidsBlockLabel(type)}</li>
+        ))}
+      </ul>
+      {blocks.length > 0 ? (
+        <ol data-testid="story-program-list">
+          {blocks.map((block, index) => (
+            <li key={index}>
+              {getKidsBlockLabel(block.type)}
+              {block.line ? `：${lineLabel(block.line, step)}` : ''}
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p data-testid="story-program-empty">画布还是空的，从积木栏拖入或点选积木开始搭建。</p>
+      )}
+    </>
+  )
+
+  const finished = draft.finished ? (
+    <p data-testid="story-finished" style={{ fontWeight: 800, color: '#1f7a3d' }}>
+      🎉 {lesson.title}：全部关卡完成。作品已交给外壳保存。
+    </p>
+  ) : null
+
+  return (
+    <div
+      data-testid="story-lesson-slot"
+      data-lesson={lesson.id}
+      data-step={step.id}
+      data-step-index={draft.stepIndex}
+      className={v3 ? 'kc-v3-slot-editor kc-v3-slot-editor--guide' : undefined}
+      style={v3 ? { height: '100%', overflowY: 'auto' } : undefined}
+    >
+      {v3 ? (
+        <>
+          <BlocklyStudioMission>{taskCard}</BlocklyStudioMission>
+          <BlocklyStudioSteps>
+            {stepPills}
+            <span className="kc-v3-step-note">
+              第 {draft.stepIndex + 1} / {lesson.steps.length} 关 · {step.title}
+            </span>
+          </BlocklyStudioSteps>
+        </>
+      ) : (
+        <>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginBottom: 10 }}>
+            <strong>{lesson.title}</strong>
+            <span style={{ color: '#5b6b82' }}>第 {draft.stepIndex + 1} / {lesson.steps.length} 关</span>
+          </div>
+          {stepPills}
+          {taskCard}
+        </>
+      )}
 
       <BlocklyWorkspace
         key={`${step.id}:${tuneRevision}`}
         allowedBlocks={step.allowedBlocks}
         blocks={blocks}
-        layoutMode="golden"
+        layoutMode={v3 ? 'legacy' : 'golden'}
+        docked={v3 ? { stepKey: step.id, preferredBlock: step.allowedBlocks.find((type) => type !== 'when_start') } : undefined}
         enableProgramTools
         snapStartOnTop
         sayLineChoices={step.sayChoices}
         onSnapshotChange={handleSnapshot}
       />
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
-        <button type="button" data-testid="story-run-current" onClick={() => shell?.run()} disabled={shell?.running}>
-          {shell?.running ? '运行中…' : '运行这一关'}
-        </button>
-        <button type="button" data-testid="story-stop-current" onClick={() => shell?.stop()} disabled={!shell?.running}>
-          停止
-        </button>
-        <button type="button" data-testid="story-restore-starter" onClick={restoreStarter}>
-          恢复初始程序
-        </button>
-        <button type="button" data-testid="story-complete-step" onClick={complete}>
-          {draft.stepIndex === lesson.steps.length - 1 ? '完成本课' : '完成这一关'}
-        </button>
-      </div>
-
-      {notice ? <p data-testid="story-slot-notice" style={{ color: '#a15c00', fontWeight: 700 }}>{notice}</p> : null}
-
-      <details data-testid="story-block-tuner" style={{ marginTop: 12 }}>
-        <summary data-testid="story-tuner-toggle" style={{ cursor: 'pointer', fontWeight: 700 }}>
-          {/* OPS-078: count the tuner rows (flattened, nested blocks included),
-              not the top-level blocks — “（3 块）” for a 7-block program lied. */}
-          调整积木顺序和选项（{tuneEntries.length} 块）
-        </summary>
-        {blocks.length === 0 ? (
-          <p style={{ color: '#5b6b82' }}>画布还是空的，先用上面的积木按钮添加。</p>
-        ) : (
-          <ol data-testid="story-tuner-list" style={{ paddingLeft: 20 }}>
-            {tuneEntries.map((entry, index) => {
-              const specs = STORY_FIELD_SPECS[entry.block.type] ?? []
-              const siblings = listAt(blocks, entry.path)
-              const position = entry.path[entry.path.length - 1].index
-              const line = entry.block.line
-                ? step.sayChoices.find((choice) => choice.id === entry.block.line)?.text
-                : undefined
-              return (
-                <li key={`${entry.block.type}-${index}`} data-testid={`story-tuner-block-${index}`} style={{ margin: '8px 0' }}>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
-                    <b>{index + 1}. {getKidsBlockLabel(entry.block.type)}</b>
-                    {line ? <span style={{ color: '#31527a' }}>：{line}</span> : null}
-                    <button type="button" data-testid={`story-tuner-up-${index}`} disabled={position === 0}
-                      onClick={() => moveBlock(entry, -1)} aria-label={`上移第 ${index + 1} 块`}>↑</button>
-                    <button type="button" data-testid={`story-tuner-down-${index}`} disabled={position === siblings.length - 1}
-                      onClick={() => moveBlock(entry, 1)} aria-label={`下移第 ${index + 1} 块`}>↓</button>
-                  </div>
-                  {LINE_BLOCKS.has(entry.block.type) && step.sayChoices.length > 0 ? (
-                    <label style={{ display: 'inline-flex', gap: 4, alignItems: 'center', margin: '4px 12px 0 0' }}>
-                      台词
-                      <select
-                        data-testid={`story-tuner-${index}-LINE`}
-                        value={entry.block.line ?? step.sayChoices[0].id}
-                        onChange={(event) => tuneLine(entry, event.target.value)}
-                      >
-                        {step.sayChoices.map((choice) => (
-                          <option key={choice.id} value={choice.id}>{choice.text}</option>
-                        ))}
-                      </select>
-                    </label>
-                  ) : null}
-                  {specs.map((spec) => (
-                    <label key={spec.name} style={{ display: 'inline-flex', gap: 4, alignItems: 'center', margin: '4px 12px 0 0' }}>
-                      {spec.label}
-                      <select
-                        data-testid={`story-tuner-${index}-${spec.name}`}
-                        value={storyFieldValue(entry.block.type, entry.block.fields, spec)}
-                        onChange={(event) => tuneField(entry, spec.name, event.target.value)}
-                      >
-                        {spec.options.map((option) => (
-                          <option key={option.value} value={option.value}>{option.label}</option>
-                        ))}
-                      </select>
-                    </label>
-                  ))}
-                </li>
-              )
-            })}
-          </ol>
-        )}
-      </details>
-
-      {step.kind === 'review' ? (
-        <fieldset data-testid="story-reflection" style={{ marginTop: 12, border: '1px solid #d6e2f2', borderRadius: 12, padding: 10 }}>
-          <legend style={{ fontWeight: 800 }}>{step.reflection?.question ?? '想一想'}</legend>
-          {Object.entries(step.reflection?.options ?? {}).map(([key, option]) => (
-            <label key={key} style={{ display: 'block', margin: '6px 0' }}>
-              <input
-                type="radio"
-                name="story-reflection"
-                value={key}
-                checked={draft.reflection === key}
-                onChange={() => {
-                  const current = draftRef.current
-                  if (current) persist({ ...current, reflection: key })
-                }}
-              />{' '}
-              {option.text}
-            </label>
-          ))}
-          {/* OPS-078: choosing an answer must say right/wrong at once — the
-              old UI only gated “完成这一关” on the right answer and never
-              told the child which pick was wrong. */}
-          {draft.reflection ? (
-            <p
-              data-testid="story-reflection-result"
-              data-correct={String(step.reflection?.options[draft.reflection]?.correct ?? false)}
-              style={{ fontWeight: 700 }}
+      {v3 ? (
+        <>
+          <div className="kc-v3-run-row">
+            <button
+              type="button"
+              data-testid="story-run-current"
+              data-running={running ? 'true' : 'false'}
+              aria-pressed={running}
+              className="kc-v3-run-primary"
+              onClick={() => (running ? shell?.stop() : (onRunRequest ?? shell?.run)?.())}
+              disabled={!shell}
             >
-              {step.reflection?.options[draft.reflection]?.correct ? '✅ 答对了！' : '❌ 还不对，再想想。'}
-            </p>
-          ) : null}
-        </fieldset>
-      ) : null}
+              <span aria-hidden="true">{running ? '■' : '▶'}</span>
+              {running ? '停止' : '运行'}
+            </button>
+            <button
+              type="button"
+              data-testid="story-restore-starter"
+              className="kc-v3-run-secondary"
+              onClick={restoreStarter}
+            >
+              恢复初始程序
+            </button>
+          </div>
+          {notice ? <p data-testid="story-slot-notice" style={{ color: '#a15c00', fontWeight: 700 }}>{notice}</p> : null}
+          <details className="kc-v3-editor-details" data-testid="story-editor-details">
+            <summary>本关指引、积木顺序与调整</summary>
+            {tuner}
+            {reflection}
+            <div data-testid="story-step-guide" style={{ marginTop: 12 }}>{guideContent}</div>
+          </details>
+          {finished}
+        </>
+      ) : (
+        <>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
+            <button type="button" data-testid="story-run-current" onClick={() => shell?.run()} disabled={shell?.running}>
+              {shell?.running ? '运行中…' : '运行这一关'}
+            </button>
+            <button type="button" data-testid="story-stop-current" onClick={() => shell?.stop()} disabled={!shell?.running}>
+              停止
+            </button>
+            <button type="button" data-testid="story-restore-starter" onClick={restoreStarter}>
+              恢复初始程序
+            </button>
+            {completeButton}
+          </div>
 
-      <details data-testid="story-step-guide" style={{ marginTop: 12 }}>
-        <summary style={{ cursor: 'pointer', fontWeight: 700 }}>本关指引、三级提示与积木清单</summary>
-        <ol>
-          {step.hints.map((hint, index) => (
-            <li key={index}>{hint}</li>
-          ))}
-        </ol>
-        <ul>
-          {step.allowedBlocks.map((type) => (
-            <li key={type}>{getKidsBlockLabel(type)}</li>
-          ))}
-        </ul>
-        {blocks.length > 0 ? (
-          <ol data-testid="story-program-list">
-            {blocks.map((block, index) => (
-              <li key={index}>
-                {getKidsBlockLabel(block.type)}
-                {block.line ? `：${lineLabel(block.line, step)}` : ''}
-              </li>
-            ))}
-          </ol>
-        ) : (
-          <p data-testid="story-program-empty">画布还是空的，从积木栏拖入或点选积木开始搭建。</p>
-        )}
-      </details>
+          {notice ? <p data-testid="story-slot-notice" style={{ color: '#a15c00', fontWeight: 700 }}>{notice}</p> : null}
 
-      {draft.finished ? (
-        <p data-testid="story-finished" style={{ fontWeight: 800, color: '#1f7a3d' }}>
-          🎉 {lesson.title}：全部关卡完成。作品已交给外壳保存。
-        </p>
-      ) : null}
+          {tuner}
+          {reflection}
+
+          <details data-testid="story-step-guide" style={{ marginTop: 12 }}>
+            <summary style={{ cursor: 'pointer', fontWeight: 700 }}>本关指引、三级提示与积木清单</summary>
+            {guideContent}
+          </details>
+
+          {finished}
+        </>
+      )}
     </div>
   )
 }

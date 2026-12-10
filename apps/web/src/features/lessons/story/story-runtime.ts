@@ -442,7 +442,9 @@ export function simulateStory(
     : options.clicked
       ? [options.clicked]
       : []
-  const initial = emptyStoryState(lesson, clicks[0] ?? null)
+  // OPS-085: a level may open on its own backdrop (L03 practice "雪山到
+  // forest"); judge and stage must see the same first frame.
+  const initial = emptyStoryState(lesson, clicks[0] ?? null, step.startScene)
   const planning = cloneStoryState(initial)
   const ops: Op[] = []
   const ctx: Ctx = {

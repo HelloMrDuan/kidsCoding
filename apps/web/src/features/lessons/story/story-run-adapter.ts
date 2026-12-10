@@ -22,8 +22,13 @@ import { getStoryLesson } from './story-registry'
 
 const CLICK_EVENT = 'kc-story-click'
 
-function initialStage(lesson: StoryLesson): Record<string, number | string | boolean> {
-  return storyStageState(lesson, emptyStoryState(lesson), 0, 0)
+/**
+ * The stage shown before a run. A level may open on its own scene
+ * (G1-U1-L03's practice level starts on the snow mountain while the lesson
+ * itself opens in the forest), so the seed takes the active level.
+ */
+function initialStage(lesson: StoryLesson, step?: StoryStep | null): Record<string, number | string | boolean> {
+  return storyStageState(lesson, emptyStoryState(lesson, null, step?.startScene), 0, 0)
 }
 
 export function storyStageState(
@@ -65,6 +70,7 @@ export class StoryLessonRunAdapter implements SlotRunAdapter {
   private program: StoryDraft | null = null
   private onEvent: ((event: RunEvent) => void) | null = null
   private timer: ReturnType<typeof setTimeout> | null = null
+  private activeStepIndex = 0
   private pendingClick = false
   private clickListener: ((event: Event) => void) | null = null
   private clickIds: string[] = []
@@ -102,6 +108,7 @@ export class StoryLessonRunAdapter implements SlotRunAdapter {
     if (!step) return
     this.program = draft
     this.step = step
+    this.activeStepIndex = draft.stepIndex
     this.onEvent = onEvent
     this.error = null
     this.judgment = null
@@ -109,7 +116,7 @@ export class StoryLessonRunAdapter implements SlotRunAdapter {
     this.frames = []
     this.index = 0
     this.state = { x: 0, score: 0, running: true, frames: 0 }
-    this.stage = storyStageState(lesson, emptyStoryState(lesson), 0, 0)
+    this.stage = initialStage(lesson, step)
     // The editor shows the starter until the child changes it; the adapter
     // must run exactly what the editor shows (never an empty program).
     const blocks = programForStep(draft, step)
@@ -207,8 +214,23 @@ export class StoryLessonRunAdapter implements SlotRunAdapter {
     this.lastJudgment = null
     this.frames = []
     this.index = 0
-    if (this.lesson) this.stage = initialStage(this.lesson)
+    if (this.lesson) this.stage = initialStage(this.lesson, this.lesson.steps[this.activeStepIndex])
     this.state = { x: 0, score: 0, running: false, frames: 0 }
+  }
+
+  /**
+   * OPS-085: the slot reports the active level before the shell resets the
+   * stage. Seed the pre-run stage from that level's own start scene so the
+   * step-switch reset, the restored stage and the run's first frame agree.
+   */
+  setStep(stepIndex: number): void {
+    if (!this.lesson) {
+      this.activeStepIndex = Math.max(0, stepIndex)
+      return
+    }
+    const bounded = Math.max(0, Math.min(this.lesson.steps.length - 1, stepIndex))
+    this.activeStepIndex = bounded
+    this.stage = initialStage(this.lesson, this.lesson.steps[bounded])
   }
 
   getState(): EngineState {
@@ -241,7 +263,8 @@ export class StoryLessonRunAdapter implements SlotRunAdapter {
     if (this.lesson?.id !== lesson.id) {
       this.reset()
       this.lesson = lesson
-      this.stage = initialStage(lesson)
+      this.activeStepIndex = 0
+      this.stage = initialStage(lesson, lesson.steps[0])
     }
   }
 
