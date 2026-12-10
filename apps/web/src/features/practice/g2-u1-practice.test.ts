@@ -78,7 +78,7 @@ describe('G2-U1 post-lesson practice', () => {
       setItem: (key: string, value: string) => { storage.set(key, value) },
       removeItem: (key: string) => { storage.delete(key) },
     }
-    savePracticeDraft(fake as unknown as Storage, 'owner-a', {
+    savePracticeDraft(fake as unknown as Storage, 'guest:a', {
       exerciseId: 'G2-U1-L01/basic',
       lessonId: 'G2-U1-L01',
       unitId: 'G2-U1',
@@ -90,7 +90,7 @@ describe('G2-U1 post-lesson practice', () => {
       passed: true,
       workTitle: '小鸟回窝',
     })
-    const raw = storage.get('kids-post-practice-v1:owner-a:G2-U1-L01_basic')!
+    const raw = storage.get('kids-post-practice-v1:guest:a:G2-U1-L01_basic')!
     const parsed = parsePracticeDraft(raw)
     expect(parsed?.engine).toBe('scratch')
     expect(parsed?.archiveKey).toBe('G2-U1-L01-basic')
@@ -101,12 +101,12 @@ describe('G2-U1 post-lesson practice', () => {
       key: (index: number) => [...storage.keys()][index] ?? null,
       getItem: (key: string) => storage.get(key) ?? null,
     }
-    const works = collectPracticeWorks(collectable, 'owner-a')
+    const works = collectPracticeWorks(collectable, 'guest:a')
     expect(works).toHaveLength(1)
     expect(works[0].kind).toBe('scratch')
     expect(works[0].href).toContain('/learn/practice/G2-U1-L01')
     expect(works[0].localPassed).toBe(true)
-    expect(collectPracticeWorks(collectable, 'owner-b')).toEqual([])
+    expect(collectPracticeWorks(collectable, 'guest:b')).toEqual([])
   })
 
   it('rejects a Scratch envelope that points outside the separate G2 archive keys', () => {

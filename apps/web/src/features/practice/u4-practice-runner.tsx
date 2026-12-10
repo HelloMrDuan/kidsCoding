@@ -9,12 +9,13 @@
  */
 import { useCallback, useMemo } from 'react'
 
+import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 import type { U4PracticePageConfig } from '@/features/lessons/g2-u4/shared/scratch-course-page'
 import { ScratchCoursePage } from '@/features/lessons/g2-u4/shared/scratch-course-page'
 
 import { u4PracticeLesson } from './g2-u4-practice'
 import type { U4PracticeExercise } from './practice-model'
-import { readPracticeDraft, savePracticeDraft } from './practice-storage'
+import { readPracticeDraftState, savePracticeDraft } from './practice-storage'
 
 const KIND_LABEL = {
   basic: 'AFTER CLASS · 基础练习',
@@ -39,8 +40,11 @@ export function U4PracticeRunner({
 
   const persist = useCallback(
     (passed: boolean) => {
-      const prior = readPracticeDraft(window.localStorage, owner, exercise.id)
-      const nextPassed = passed || prior?.passed === true
+      // An unreadable envelope keeps its real pass record; it is never
+      // overwritten with a possibly lower `passed`.
+      const prior = readPracticeDraftState(window.localStorage, owner, exercise.id)
+      if (prior.status === 'unreadable') return
+      const nextPassed = passed || (prior.status === 'found' && prior.draft.passed)
       try {
         savePracticeDraft(window.localStorage, owner, {
           exerciseId: exercise.id,
@@ -74,5 +78,13 @@ export function U4PracticeRunner({
     [exercise, label, mode, persist],
   )
 
-  return <ScratchCoursePage practice={practice} owner={owner ?? 'guest'} host={host} />
+  if (!isKnownOwner(owner)) {
+    return (
+      <p className="rounded-2xl bg-white p-5 text-sm text-slate-600" data-testid={`practice-runner-${exercise.kind}`}>
+        还没有确认学习身份，这台设备上的作品暂时无法安全保存。请刷新页面，或从课堂重新进入练习。
+      </p>
+    )
+  }
+
+  return <ScratchCoursePage practice={practice} owner={owner} host={host} />
 }

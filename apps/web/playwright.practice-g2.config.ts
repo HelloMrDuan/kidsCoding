@@ -7,6 +7,7 @@ export default defineConfig({
     'ops-065-post-practice-g2.spec.ts',
     'ops-065-g2-u3-workspace-practice.spec.ts',
     'ops-065-g2-u4-gui-practice.spec.ts',
+    'ops-088-g2-golden-practice.spec.ts',
   ],
   outputDir: 'test-results/ops-065',
   fullyParallel: false,

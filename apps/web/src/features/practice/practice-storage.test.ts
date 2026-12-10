@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest'
 
-import { collectPracticeWorks, parsePracticeDraft, practiceDraftKey, savePracticeDraft } from './practice-storage'
+import {
+  PRACTICE_DRAFT_PREFIX,
+  PRACTICE_OWNER_STORAGE_KEY,
+  collectPracticeWorks,
+  parsePracticeDraft,
+  practiceDraftKey,
+  readPracticeDraft,
+  removePracticeDraft,
+  savePracticeDraft,
+} from './practice-storage'
 
 function memoryStorage() {
   const map = new Map<string, string>()
@@ -44,7 +53,7 @@ describe('practice draft storage keeps story block choices', () => {
     ]
     savePracticeDraft(storage, 'guest', { ...base, blocks })
 
-    const restored = parsePracticeDraft(storage.getItem(practiceDraftKey('guest', base.exerciseId)))
+    const restored = parsePracticeDraft(storage.getItem(practiceDraftKey('guest', base.exerciseId)!))
     expect(restored?.blocks).toEqual(blocks)
   })
 
@@ -136,5 +145,157 @@ describe('collectPracticeWorks routes unit projects to the unit page (OPS-067)',
       const work = works.find((item) => item.lessonId === unitId)
       expect(work?.href).toBe(`/learn/practice/unit/${unitId}`)
     }
+  })
+})
+
+describe('practice archives fail closed and never leak between owners (OPS-088 / #647)', () => {
+  const legacyKey = `${PRACTICE_DRAFT_PREFIX}:guest:G1-U2-L03_basic`
+  const scopedA = `${PRACTICE_DRAFT_PREFIX}:guest:kid-a:G1-U2-L03_basic`
+
+  function legacyRaw(overrides: Record<string, unknown> = {}) {
+    return JSON.stringify({
+      version: 1,
+      ...base,
+      blocks: [{ type: 'when_start' }],
+      passed: true,
+      savedAt: '2026-01-02T03:04:05.000Z',
+      ...overrides,
+    })
+  }
+
+  it('never writes a bare guest key when the identity is unresolved', () => {
+    const storage = memoryStorage()
+    expect(practiceDraftKey(null, base.exerciseId)).toBeNull()
+    expect(practiceDraftKey(undefined, base.exerciseId)).toBeNull()
+
+    expect(() => savePracticeDraft(storage, null, { ...base, blocks: [] })).toThrow('practice owner unavailable')
+    expect(() => savePracticeDraft(storage, undefined, { ...base, blocks: [] })).toThrow('practice owner unavailable')
+    expect(storage.length).toBe(0)
+
+    expect(readPracticeDraft(storage, null, base.exerciseId)).toBeNull()
+    expect(collectPracticeWorks(storage, null)).toEqual([])
+    removePracticeDraft(storage, null, base.exerciseId)
+    expect(storage.length).toBe(0)
+  })
+
+  it('lets the first confirmed guest read a pre-isolation draft by stamp only, without deleting it', () => {
+    const storage = memoryStorage()
+    storage.setItem(legacyKey, legacyRaw())
+
+    const read = readPracticeDraft(storage, 'guest:kid-a', base.exerciseId)
+    expect(read?.passed).toBe(true)
+    expect(storage.getItem(PRACTICE_OWNER_STORAGE_KEY)).toBe('guest:kid-a')
+    expect(storage.getItem(legacyKey)).toBe(legacyRaw())
+    // Claiming is a stamp, not a copy or a rewrite.
+    expect(storage.getItem(scopedA)).toBeNull()
+  })
+
+  it('keeps the claim for that guest only and shows nothing to the next guest', () => {
+    const storage = memoryStorage()
+    storage.setItem(legacyKey, legacyRaw())
+    expect(readPracticeDraft(storage, 'guest:kid-a', base.exerciseId)?.passed).toBe(true)
+
+    expect(readPracticeDraft(storage, 'guest:kid-b', base.exerciseId)).toBeNull()
+    expect(collectPracticeWorks(storage, 'guest:kid-b')).toEqual([])
+    expect(storage.getItem(PRACTICE_OWNER_STORAGE_KEY)).toBe('guest:kid-a')
+    expect(storage.getItem(legacyKey)).toBe(legacyRaw())
+  })
+
+  it('adopts a bare guest claim when the concrete guest id arrives', () => {
+    const storage = memoryStorage()
+    storage.setItem(legacyKey, legacyRaw())
+    storage.setItem(PRACTICE_OWNER_STORAGE_KEY, 'guest')
+
+    expect(readPracticeDraft(storage, 'guest:kid-a', base.exerciseId)?.passed).toBe(true)
+    expect(storage.getItem(PRACTICE_OWNER_STORAGE_KEY)).toBe('guest:kid-a')
+  })
+
+  it('never lets a signed-in account inherit browser-guest practice work', () => {
+    const storage = memoryStorage()
+    storage.setItem(legacyKey, legacyRaw())
+
+    expect(readPracticeDraft(storage, 'user:u-1', base.exerciseId)).toBeNull()
+    expect(collectPracticeWorks(storage, 'user:u-1')).toEqual([])
+    expect(storage.getItem(PRACTICE_OWNER_STORAGE_KEY)).toBeNull()
+
+    // The account still saves under its own scoped key; the legacy copy stays.
+    savePracticeDraft(storage, 'user:u-1', { ...base, blocks: [{ type: 'when_start' }] })
+    expect(collectPracticeWorks(storage, 'user:u-1')).toHaveLength(1)
+    expect(storage.getItem(legacyKey)).toBe(legacyRaw())
+    expect(storage.getItem(PRACTICE_OWNER_STORAGE_KEY)).toBeNull()
+  })
+
+  it('keeps one guest\'s scoped envelope out of another guest\'s legacy scan', () => {
+    const storage = memoryStorage()
+    savePracticeDraft(storage, 'guest:kid-a', { ...base, blocks: [{ type: 'when_start' }] })
+
+    expect(collectPracticeWorks(storage, 'guest:kid-b')).toEqual([])
+    expect(storage.getItem(PRACTICE_OWNER_STORAGE_KEY)).toBeNull()
+  })
+
+  it('lists an adopted legacy draft once and keeps the legacy envelope', () => {
+    const storage = memoryStorage()
+    storage.setItem(legacyKey, legacyRaw())
+
+    const first = collectPracticeWorks(storage, 'guest:kid-a')
+    expect(first).toHaveLength(1)
+    expect(first[0]?.href).toBe('/learn/practice/G1-U2-L03?exercise=G1-U2-L03%2Fbasic')
+    expect(storage.getItem(PRACTICE_OWNER_STORAGE_KEY)).toBe('guest:kid-a')
+
+    expect(collectPracticeWorks(storage, 'guest:kid-a')).toHaveLength(1)
+    expect(storage.getItem(legacyKey)).toBe(legacyRaw())
+  })
+
+  it('prefers the scoped draft when both scoped and legacy copies exist', () => {
+    const storage = memoryStorage()
+    savePracticeDraft(storage, 'guest:kid-a', {
+      ...base,
+      title: '新作品',
+      blocks: [{ type: 'when_start' }],
+      savedAt: '2026-02-01T00:00:00.000Z',
+    })
+    storage.setItem(legacyKey, legacyRaw({ title: '旧作品' }))
+
+    const works = collectPracticeWorks(storage, 'guest:kid-a')
+    expect(works).toHaveLength(1)
+    expect(works[0]?.title).toBe('新作品')
+  })
+
+  it('deletes the legacy copy only for the guest who claimed it', () => {
+    const storage = memoryStorage()
+    storage.setItem(legacyKey, legacyRaw())
+    readPracticeDraft(storage, 'guest:kid-a', base.exerciseId)
+
+    removePracticeDraft(storage, 'guest:kid-a', base.exerciseId)
+    expect(storage.getItem(legacyKey)).toBeNull()
+
+    storage.setItem(legacyKey, legacyRaw())
+    removePracticeDraft(storage, 'guest:kid-b', base.exerciseId)
+    expect(storage.getItem(legacyKey)).toBe(legacyRaw())
+  })
+
+  it('keeps the bare guest from reading, overwriting or deleting a claimed envelope', () => {
+    const storage = memoryStorage()
+    storage.setItem(legacyKey, legacyRaw())
+    expect(readPracticeDraft(storage, 'guest:kid-a', base.exerciseId)?.passed).toBe(true)
+
+    // The bare owner shares this key shape but no longer owns the claim.
+    expect(readPracticeDraft(storage, 'guest', base.exerciseId)).toBeNull()
+    expect(() => savePracticeDraft(storage, 'guest', { ...base, title: '覆盖', blocks: [] }))
+      .toThrow('practice owner unavailable')
+    removePracticeDraft(storage, 'guest', base.exerciseId)
+    expect(collectPracticeWorks(storage, 'guest')).toEqual([])
+
+    expect(storage.getItem(legacyKey)).toBe(legacyRaw())
+    expect(readPracticeDraft(storage, 'guest:kid-a', base.exerciseId)?.passed).toBe(true)
+  })
+
+  it('keeps a concrete guest\'s scoped envelope out of the bare guest scan', () => {
+    const storage = memoryStorage()
+    savePracticeDraft(storage, 'guest:kid-a', { ...base, blocks: [{ type: 'when_start' }] })
+    // Saving does not claim; the bare owner must still not see this envelope.
+    expect(storage.getItem(PRACTICE_OWNER_STORAGE_KEY)).toBeNull()
+    expect(collectPracticeWorks(storage, 'guest')).toEqual([])
+    expect(readPracticeDraft(storage, 'guest', base.exerciseId)).toBeNull()
   })
 })
