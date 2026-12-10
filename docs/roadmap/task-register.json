@@ -5183,7 +5183,7 @@
         "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
-        "pr": "待 L02 PR 编号（推送后回填）",
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/650",
         "verification": "2026-12-10 duan 正式裁定独立登记 OPS-090；v2.1 现场切换快照、sessionId/runId/editSeq 三元绑定及 v1 兼容方向认可；本地验证：host.settle.test.mjs 9/9、live-stop-evidence.test.ts 16/16、legacy-g2-runtime.test.ts 12/12、golden-scratch 43/43 + gui-bridge 35/35、E2E g2-golden-day-night.spec.ts 本地 Chromium 10/10、入口保护单测 8/8（lesson-maturity-g2-u2-l02-entry 5 + practice-back-href 3）；真实 Chrome CI 证据待推送后回填；独立增量复审待送审。"
       },
       "notes": "2026-12-10 duan 正式裁定：独立登记，不复用 OPS-086，OPS-086 不提前标 12/12；等 #646 合并、main CI 全绿后基于最新 main 建独立分支推 Draft PR，不叠加未合并分支。v2 方案原则批准（vm.stopAll 实例包装、v1 兼容、下一课 G2-U2-L03）；v2.1 修订补两条件：同次现场运行先满足判据再按停止、五项失效路径；入口保护：isLegacyG2GoldenId 动态生成 golden 入口，仅加路由键也会影响正式入口，须明确区分登记与正式开放；运行中连续点绿旗的验证补上后发现 v2.1 的 PROJECT_RUN_START 机制有真缺陷（运行中重启时该事件根本不发），已改为包 vm.greenFlag，探针 l02-vm-probe.mjs 为证。OPS-090 独立推进，不阻塞 Claude 的 OPS-088 剩余 102 道练习及 6 个项目；不提前解除 SYS-125，不部署宿主或生产，不提前开展 R4、OPS-082。"
