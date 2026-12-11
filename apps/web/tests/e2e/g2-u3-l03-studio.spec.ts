@@ -16,6 +16,9 @@
  * 6. 课程详情页出现试玩入口并链到 Studio（试玩注册已在本 PR
  *    的 lesson-maturity.ts 里落地，route=/studio/scratch/g2-u3-l03、
  *    e2eSpec=本文件；该用例正常跑）。
+ * 7. 保存后真关闭页面、同浏览器上下文重新打开：恢复的作品背景
+ *    （及礼物）造型身份与保存时逐项一致；重开后再检查保存，
+ *    读回的造型身份仍与保存时一致。
  *
  * 前置条件（fail-closed，不跳过）：NEXT_PUBLIC_SCRATCH_GUI_URL
  * 必须指向已部署的 bridge-host（CI 经仓库变量注入构建）；未配
@@ -176,8 +179,15 @@ async function assertSavedProject(page: Page, levelId: string) {
   ])
   const stage = project.targets.find((t) => t.isStage)!
   const gift = project.targets.find((t) => t.name === '礼物')!
-  await expectCostumeArtwork(zip, stage.costumes[0], '果园', BACKDROP_SVG)
-  await expectCostumeArtwork(zip, gift.costumes[0], '礼物', GIFT_SVG)
+  return {
+    backdrop: await expectCostumeArtwork(
+      zip,
+      stage.costumes[0],
+      '果园',
+      BACKDROP_SVG,
+    ),
+    gift: await expectCostumeArtwork(zip, gift.costumes[0], '礼物', GIFT_SVG),
+  }
 }
 
 /**
@@ -200,6 +210,14 @@ async function expectCostumeArtwork(
     'assetId 应为造型文件内容的 md5',
   ).toBe(costume.assetId)
   expect(canonicalSvg(svg)).toBe(canonicalSvg(expectedSvg))
+  // 返回造型身份快照，供保存/关闭/重开前后逐项全等比较：名字、
+  // assetId、zip 内文件名与归一后的图形内容任一变化都会被发现。
+  return {
+    name: costume.name,
+    assetId: costume.assetId,
+    md5ext: costume.md5ext,
+    canonicalSvg: canonicalSvg(svg),
+  }
 }
 
 test('Studio 路由 200 且 GUI iframe 挂载，StudioShell 为唯一外壳', async ({
@@ -297,6 +315,51 @@ test('切关先保存：切到下一关后，上一关的作品已存进本机�
     page.getByTestId('l03-level-current-solve'),
   ).toBeVisible()
   await assertSavedProject(page, 'explore')
+})
+
+test('保存后关闭再重新打开：恢复作品的背景与保存时一致', async ({
+  page,
+  context,
+}) => {
+  test.setTimeout(240_000)
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await openStudio(page)
+  await waitRestored(page)
+  await openPanel(page)
+  await expect(page.getByTestId('l03-level-current-explore')).toBeVisible()
+  // 完成本关检查触发保存，并读回已保存作品的造型身份快照
+  // （背景/礼物的名字、assetId、zip 内文件与归一图形内容）。
+  await page.getByTestId('l03-check-button').click()
+  await expect(page.getByTestId('l03-result')).toBeVisible({
+    timeout: 60000,
+  })
+  const savedBeforeClose = await assertSavedProject(page, 'explore')
+
+  // 真关闭页面（不是 reload）：同浏览器上下文保留本机库与身份，
+  // 随后新开页面重新进入同一课 Studio，走真实恢复路径。
+  await page.close()
+  const reopened = await context.newPage()
+  await reopened.setViewportSize({ width: 1440, height: 900 })
+  await openStudio(reopened)
+  await waitRestored(reopened)
+  await openPanel(reopened)
+  await expect(
+    reopened.getByTestId('l03-level-current-explore'),
+  ).toBeVisible()
+
+  // 重开后本机库里读到的已保存作品，背景（及礼物）造型身份与
+  // 保存时逐项全等。
+  const savedAfterReopen = await assertSavedProject(reopened, 'explore')
+  expect(savedAfterReopen).toEqual(savedBeforeClose)
+
+  // 再点检查保存“已恢复进 GUI 的作品”：若恢复时背景被换成默认
+  // 图或丢失，这次保存读回的造型身份就会与保存时不一致。
+  await reopened.getByTestId('l03-check-button').click()
+  await expect(reopened.getByTestId('l03-result')).toBeVisible({
+    timeout: 60000,
+  })
+  const resavedAfterReopen = await assertSavedProject(reopened, 'explore')
+  expect(resavedAfterReopen).toEqual(savedBeforeClose)
 })
 
 test('初始化读库失败进 fail-closed：IndexedDB 不可用时不载入初始作品、检查保持禁用', async ({

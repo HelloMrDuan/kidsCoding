@@ -2267,8 +2267,8 @@ jobs:
           skipped = sum(int(s.get('skipped', 0)) for s in suites)
           passed = tests - failures - errors - skipped
           print(f'g2-u3-l03-studio-trial: total={tests} passed={passed} skipped={skipped} failed={failures} errors={errors}')
-          # Studio spec：6 个实例（Studio 路由挂载 + 检查禁用 + starter 结构 + 切关保存 + 读库失败 fail-closed + 试玩入口），GUI 地址已配，全部必须执行。
-          want_total = 6
+          # Studio spec：7 个实例（Studio 路由挂载 + 检查禁用 + starter 结构 + 切关保存 + 保存关闭重开背景一致 + 读库失败 fail-closed + 试玩入口），GUI 地址已配，全部必须执行。
+          want_total = 7
           want_skipped = 0
           assert failures == 0 and errors == 0, 'failures present'
           assert tests == want_total, f'unexpected total count: {tests}'
