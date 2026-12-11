@@ -39,14 +39,14 @@ beforeEach(async () => {
 
 describe('G2-U4 草稿库', () => {
   it('按 owner + 课程隔离保存与读取', async () => {
-    const revision = await saveCourseDraft('kid-a', 'G2-U4-L01', courseDraft(1), 0)
+    const revision = await saveCourseDraft('user:kid-a', 'G2-U4-L01', courseDraft(1), 0)
     expect(revision).toBe(1)
-    await saveCourseDraft('kid-b', 'G2-U4-L01', courseDraft(2), 0)
-    await saveCourseDraft('kid-a', 'G2-U4-L02', courseDraft(3), 0)
+    await saveCourseDraft('user:kid-b', 'G2-U4-L01', courseDraft(2), 0)
+    await saveCourseDraft('user:kid-a', 'G2-U4-L02', courseDraft(3), 0)
 
-    const a1 = await loadCourseDraft('kid-a', 'G2-U4-L01')
-    const b1 = await loadCourseDraft('kid-b', 'G2-U4-L01')
-    const a2 = await loadCourseDraft('kid-a', 'G2-U4-L02')
+    const a1 = await loadCourseDraft('user:kid-a', 'G2-U4-L01')
+    const b1 = await loadCourseDraft('user:kid-b', 'G2-U4-L01')
+    const a2 = await loadCourseDraft('user:kid-a', 'G2-U4-L02')
     expect(a1?.revision).toBe(1)
     expect(a1?.levels.l1.form.name).toBe('作品1')
     expect(b1?.levels.l1.form.name).toBe('作品2')
@@ -54,9 +54,9 @@ describe('G2-U4 草稿库', () => {
   })
 
   it('旧版本号保存时拒绝覆盖，并保留已保存内容（含 archive 字节）', async () => {
-    await saveCourseDraft('kid-a', 'G2-U4-L01', courseDraft(1), 0)
-    await expect(saveCourseDraft('kid-a', 'G2-U4-L01', courseDraft(9), 0)).rejects.toThrow(/另一个页面/)
-    const saved = await loadCourseDraft('kid-a', 'G2-U4-L01')
+    await saveCourseDraft('user:kid-a', 'G2-U4-L01', courseDraft(1), 0)
+    await expect(saveCourseDraft('user:kid-a', 'G2-U4-L01', courseDraft(9), 0)).rejects.toThrow(/另一个页面/)
+    const saved = await loadCourseDraft('user:kid-a', 'G2-U4-L01')
     expect(saved?.revision).toBe(1)
     expect(saved?.levels.l1.form.name).toBe('作品1')
     // OPS-071（R3）：revision 冲突时库里字节原样不动——锁防的是并发覆盖，
@@ -72,26 +72,28 @@ describe('G2-U4 草稿库', () => {
     // 损坏/非 sb3 由 features/lessons/dance-show/restore-guard.ts 的
     // hashOfSb3（解析失败返回 null）与恢复时的名集合比对拦截。
     const corrupt = { ...courseDraft(1), levels: { l1: { ...levelDraft(1), archive: new Uint8Array([1, 2, 3]).buffer } } }
-    await saveCourseDraft('kid-a', 'G2-U4-L01', corrupt, 0)
-    const saved = await loadCourseDraft('kid-a', 'G2-U4-L01')
+    await saveCourseDraft('user:kid-a', 'G2-U4-L01', corrupt, 0)
+    const saved = await loadCourseDraft('user:kid-a', 'G2-U4-L01')
     expect(Array.from(new Uint8Array(saved?.levels.l1.archive ?? new ArrayBuffer(0)))).toEqual([1, 2, 3])
   })
 
   it('mergeLevel 只替换当前关卡并保留其他关卡', async () => {
-    await saveCourseDraft('kid-a', 'G2-U4-L01', courseDraft(1), 0)
-    const current = await loadCourseDraft('kid-a', 'G2-U4-L01')
+    await saveCourseDraft('user:kid-a', 'G2-U4-L01', courseDraft(1), 0)
+    const current = await loadCourseDraft('user:kid-a', 'G2-U4-L01')
     const merged = mergeLevel(current, 'l2', levelDraft(2))
     expect(merged.lastLevel).toBe('l2')
     expect(merged.levels.l1.form.name).toBe('作品1')
     expect(merged.levels.l2.form.name).toBe('作品2')
     expect(merged.revision).toBe(current?.revision)
-    const revision = await saveCourseDraft('kid-a', 'G2-U4-L01', merged, current?.revision ?? 0)
+    const revision = await saveCourseDraft('user:kid-a', 'G2-U4-L01', merged, current?.revision ?? 0)
     expect(revision).toBe(2)
-    const reloaded = await loadCourseDraft('kid-a', 'G2-U4-L01')
+    const reloaded = await loadCourseDraft('user:kid-a', 'G2-U4-L01')
     expect(Object.keys(reloaded?.levels ?? {}).sort()).toEqual(['l1', 'l2'])
   })
 
   it('空账号没有草稿', async () => {
-    expect(await loadCourseDraft('kid-none', 'G2-U4-L06')).toBeUndefined()
+    expect(await loadCourseDraft('user:kid-none', 'G2-U4-L06')).toBeUndefined()
+    // R4：未知/空身份在存储层 fail-closed，不读无 owner 数据。
+    await expect(loadCourseDraft('', 'G2-U4-L06')).rejects.toThrow('当前账号无法确认')
   })
 })
