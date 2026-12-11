@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
 
 import { G2_LEGACY_GOLDEN_PRACTICE_LESSONS } from '../../src/features/practice/g2-golden-lessons'
 import { checkButton, editField, gui, selectSprite, status, workspace } from './_fixtures/scratch-golden-edit'
+import { checkOnce, editAndLand, trackProjectChanges } from './_fixtures/scratch-edit-landed'
 
 /**
  * OPS-088：G2 旧 scratch-g2 实验台练习迁移到 golden 工作台（G2-U1-L03 见
@@ -33,22 +34,20 @@ async function closeGuide(page: Page) {
   if (await collapse.isVisible().catch(() => false)) await collapse.click()
 }
 
-/** Same retry contract as ops-088-g2-golden-practice.spec.ts: a GUI change can land mid-check. */
+// Same timing contract as ops-088-g2-golden-practice.spec.ts: each edit waits for its
+// `project-changed` to reach the editor, then one check; a mid-check refusal fails.
+test.beforeEach(async ({ page }) => { await trackProjectChanges(page) })
+
 async function checkAfterEdit(page: Page, expected: string) {
-  const raced = page.getByRole('alert').filter({ hasText: '检查期间发现积木又改了' })
-  for (let attempt = 1; ; attempt++) {
-    await expect(checkButton(page)).toBeEnabled({ timeout: 60_000 })
-    await checkButton(page).click()
-    await expect(status(page).filter({ hasText: expected }).or(raced)).toBeVisible({ timeout: 45_000 })
-    if (!(await raced.isVisible()) || attempt === 3) break
-  }
-  await expect(status(page)).toContainText(expected)
+  await checkOnce(page, expected, 45_000)
 }
 
 async function editText(page: Page, original: string, updated: string) {
   const canvas = workspace(gui(page))
-  await editField(page, canvas.getByText(original, { exact: true }).first(), updated)
-  await expect(canvas.getByText(updated, { exact: true }).first()).toBeVisible()
+  await editAndLand(page, async () => {
+    await editField(page, canvas.getByText(original, { exact: true }).first(), updated)
+    await expect(canvas.getByText(updated, { exact: true }).first()).toBeVisible()
+  })
 }
 
 function blockValue(page: Page, blockId: string, value: string): Locator {
@@ -56,8 +55,10 @@ function blockValue(page: Page, blockId: string, value: string): Locator {
 }
 
 async function editBlock(page: Page, blockId: string, from: string, to: string) {
-  await editField(page, blockValue(page, blockId, from), to)
-  await expect(blockValue(page, blockId, to)).toBeVisible()
+  await editAndLand(page, async () => {
+    await editField(page, blockValue(page, blockId, from), to)
+    await expect(blockValue(page, blockId, to)).toBeVisible()
+  })
 }
 
 /** The park-friends starter puts the bird at x -150, y 110; the nest is around x 110, y 60. */

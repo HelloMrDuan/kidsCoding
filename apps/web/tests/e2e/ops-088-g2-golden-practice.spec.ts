@@ -1,6 +1,8 @@
 import { mkdir } from 'node:fs/promises'
 import { expect, test, type FrameLocator, type Locator, type Page } from '@playwright/test'
 
+import { checkOnce, editAndLand, trackProjectChanges } from './_fixtures/scratch-edit-landed'
+
 /**
  * OPS-088：G2-U1-L03 课后练习迁移到已认可的 golden 工作台。
  *
@@ -32,35 +34,30 @@ async function revealWorkspace(page: Page) {
   if (await collapse.isVisible().catch(() => false)) await collapse.click()
 }
 
-/**
- * Check right after an edit. The GUI can post its last `project-changed` while the
- * check is already judging; the editor then refuses that check on purpose
- * (“检查期间发现积木又改了”) and asks for a new one. Do what the message says and
- * check again, at most three times; the expected judgment text is unchanged.
- */
+// Every check after an edit waits until that edit's `project-changed` has reached
+// the editor, then checks once; the editor's mid-check refusal fails the test.
+test.beforeEach(async ({ page }) => { await trackProjectChanges(page) })
+
 async function checkAfterEdit(page: Page, expected: string) {
-  const raced = page.getByRole('alert').filter({ hasText: '检查期间发现积木又改了' })
-  for (let attempt = 1; ; attempt++) {
-    await expect(check(page)).toBeEnabled({ timeout: 60_000 })
-    await check(page).click()
-    await expect(status(page).filter({ hasText: expected }).or(raced)).toBeVisible({ timeout: 30_000 })
-    if (!(await raced.isVisible()) || attempt === 3) break
-  }
-  await expect(status(page)).toContainText(expected)
+  await checkOnce(page, expected, 30_000)
 }
 
 async function editText(page: Page, workspace: Locator, original: string, updated: string) {
-  await workspace.getByText(original, { exact: true }).click()
-  const input = gui(page).locator('input.blocklyHtmlInput')
-  await input.fill(updated)
-  await input.press('Enter')
-  await expect(workspace.getByText(updated, { exact: true })).toBeVisible()
+  await editAndLand(page, async () => {
+    await workspace.getByText(original, { exact: true }).click()
+    const input = gui(page).locator('input.blocklyHtmlInput')
+    await input.fill(updated)
+    await input.press('Enter')
+    await expect(workspace.getByText(updated, { exact: true })).toBeVisible()
+  })
 }
 
 async function selectMenu(page: Page, workspace: Locator, original: string, updated: string) {
-  await workspace.getByText(original, { exact: true }).click()
-  await gui(page).getByRole('option', { name: updated, exact: true }).click()
-  await expect(workspace.getByText(updated, { exact: true })).toBeVisible()
+  await editAndLand(page, async () => {
+    await workspace.getByText(original, { exact: true }).click()
+    await gui(page).getByRole('option', { name: updated, exact: true }).click()
+    await expect(workspace.getByText(updated, { exact: true })).toBeVisible()
+  })
 }
 
 async function selectStage(page: Page) {
