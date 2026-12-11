@@ -77,7 +77,8 @@ function isProgressDeleted(owner: string): boolean {
   try {
     return window.localStorage.getItem(progressDeletedKeyFor(owner)) !== null
   } catch {
-    return false
+    // Marker read error is not "no marker": fail closed.
+    return true
   }
 }
 
@@ -148,13 +149,6 @@ function readClaimStamp(): string | null {
  * - the bare `guest` never reads a concrete guest's claimed envelope, and a
  *   user-stamped envelope is never guest data. Unknown ≠ adoptable.
  */
-function legacyEnvelopeClaimable(owner: string, stamped: string | null = readClaimStamp()): boolean {
-  if (!isGuestProgressOwner(owner)) return false
-  if (!stamped) return true
-  if (stamped === owner) return true
-  return stamped === 'guest'
-}
-
 /** Confirm the exclusive claim; false means the legacy envelope must
  * not be released (another claimant, or the stamp write failed). */
 function claimLegacyEnvelope(owner: string): boolean {
@@ -168,6 +162,28 @@ function claimLegacyEnvelope(owner: string): boolean {
   } catch {
     return false
   }
+}
+
+const PROGRESS_CLAIM_LOCK = 'kidscoding-progress-legacy-claim-v1'
+
+/**
+ * Exclusive first claim for the progress domain, run by the async
+ * pre-claim under a cross-tab Web Lock. Already-stamped owners pass
+ * without a lock; without Web Locks a first claim fails closed instead
+ * of degrading to the racy synchronous claim.
+ */
+export async function claimProgressLegacyExclusive(owner: string): Promise<boolean> {
+  if (!isGuestProgressOwner(owner) || typeof window === 'undefined') return false
+  if (readClaimStamp() === owner) return true
+  const locks = typeof navigator !== 'undefined' ? navigator.locks : undefined
+  if (locks && typeof locks.request === 'function') {
+    try {
+      return await locks.request(PROGRESS_CLAIM_LOCK, async () => claimLegacyEnvelope(owner))
+    } catch {
+      return false
+    }
+  }
+  return false
 }
 
 function writeEnvelope(key: string, next: GuestProgress) {
@@ -219,20 +235,20 @@ export function readGuestProgress(owner?: string | null): GuestProgress {
     return defaultGuestProgress
   }
 
-  if (!legacyEnvelopeClaimable(owner)) {
+  // Strict synchronous release: never write the claim stamp here (a
+  // synchronous read-modify-write is not atomic across tabs). First
+  // claims happen through claimProgressLegacyExclusive in the async
+  // pre-claim; until the stamp names this owner the historical
+  // envelope stays unread.
+  if (readClaimStamp() !== owner) {
     return defaultGuestProgress
   }
 
   // Bare-`guest` scoped envelope (pre-cookie) first, then the global
-  // historical envelope; both behind the exclusive progress claim.
+  // historical envelope; both behind the confirmed exclusive claim.
   const legacy = readEnvelope(progressStorageKeyFor('guest'))
     ?? readEnvelope(GUEST_PROGRESS_STORAGE_KEY)
   if (!legacy) {
-    return defaultGuestProgress
-  }
-  // Claim before returning, and only release the envelope once the
-  // claim is confirmed for this guest.
-  if (!claimLegacyEnvelope(owner)) {
     return defaultGuestProgress
   }
   return legacy
@@ -261,11 +277,8 @@ export function writeGuestProgress(next: GuestProgress, owner?: string | null) {
   } catch {
     /* A stale marker only blocks the legacy fallback. */
   }
-  // A guest claimant stamps the legacy envelope as adopted; the legacy
-  // original itself is never overwritten or deleted by a save.
-  if (isGuestProgressOwner(owner) && legacyEnvelopeClaimable(owner)) {
-    claimLegacyEnvelope(owner)
-  }
+  // Saving never claims: first claims are exclusive async pre-claims
+  // only, so a write path cannot stamp (or steal) the legacy envelope.
 }
 
 export function clearGuestProgress(owner?: string | null) {

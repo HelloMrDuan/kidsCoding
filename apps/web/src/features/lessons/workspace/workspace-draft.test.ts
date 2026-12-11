@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
 import { draftKeyFor } from './lesson-contract'
+import { LESSON_DRAFT_OWNER_STORAGE_KEY } from '../legacy-draft-claim'
+import { preclaimLegacyArchives } from '../legacy-preclaim'
 import { scopedLessonDraftKey } from '../scoped-draft-key'
 
 const OWNER = 'guest:11111111-1111-4111-8111-111111111111'
@@ -28,6 +30,22 @@ function mapStorage(): StorageLike & { map: Map<string, string> } {
   }
 }
 
+/**
+ * Strict legacy release: synchronous loadDraft reads the historical
+ * envelope only once the claim stamp already names the owner, and first
+ * claims happen through the async Web-Lock pre-claim, which stamps
+ * window.localStorage. loadDraft reads the stamp from the storage it is
+ * handed, so run the real pre-claim and mirror the settled stamp into
+ * the fake storage the case reads through.
+ */
+async function preclaimInto(storage: ReturnType<typeof mapStorage>, owner: string) {
+  window.localStorage.clear()
+  await preclaimLegacyArchives(owner)
+  const stamp = window.localStorage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY)
+  expect(stamp).toBe(owner)
+  if (stamp) storage.map.set(LESSON_DRAFT_OWNER_STORAGE_KEY, stamp)
+}
+
 describe('workspace drafts (owner-scoped kidscoding-draft:{lessonId})', () => {
   it('round-trips save then load under the owner-scoped key', () => {
     const storage = mapStorage()
@@ -39,7 +57,7 @@ describe('workspace drafts (owner-scoped kidscoding-draft:{lessonId})', () => {
     expect(loaded.data).toEqual(script)
   })
 
-  it('isolates owners and legacy drafts are exclusive-claim only', () => {
+  it('isolates owners and legacy drafts are exclusive-claim only', async () => {
     const storage = mapStorage()
     const lesson = 'G1-U1-L01'
     const legacy = [{ type: 'legacy' }]
@@ -59,8 +77,10 @@ describe('workspace drafts (owner-scoped kidscoding-draft:{lessonId})', () => {
 
     expect(loadDraft(storage, lesson, 'user:alice').data).toEqual(alice)
     expect(loadDraft(storage, lesson, 'user:bob').data).toEqual(bob)
-    // First confirmed guest claims the legacy draft; a second guest and
-    // the bare legacy identity never see it, and the original is preserved.
+    // First confirmed guest claims the legacy draft through the async
+    // pre-claim; a second guest and the bare legacy identity never see
+    // it, and the original is preserved.
+    await preclaimInto(storage, OWNER)
     expect(loadDraft(storage, lesson, OWNER).data).toEqual(legacy)
     expect(
       loadDraft(storage, lesson, 'guest:22222222-2222-4222-8222-222222222222').data,
@@ -95,12 +115,13 @@ describe('workspace drafts (owner-scoped kidscoding-draft:{lessonId})', () => {
     expect(loaded.reason).toMatch('64KB')
   })
 
-  it('rejects wrong-lesson envelopes', () => {
+  it('rejects wrong-lesson envelopes', async () => {
     const storage = mapStorage()
     storage.map.set(
       draftKeyFor('demo-a'),
       JSON.stringify({ lessonId: 'demo-b', savedAt: '2026-01-01', script: [] }),
     )
+    await preclaimInto(storage, OWNER)
     const loaded = loadDraft(storage, 'demo-a', OWNER)
     expect(loaded.data).toBeNull()
     expect(loaded.reason).toMatch('其他课节')
@@ -118,25 +139,27 @@ describe('workspace drafts (owner-scoped kidscoding-draft:{lessonId})', () => {
     expect(result.ok).toBe(false)
   })
 
-  it('accepts envelopes without a version as v1-compatible (pre-versioning drafts)', () => {
+  it('accepts envelopes without a version as v1-compatible (pre-versioning drafts)', async () => {
     const storage = mapStorage()
     const script = [{ type: 'when_start' }]
     storage.map.set(
       draftKeyFor('demo-a'),
       JSON.stringify({ lessonId: 'demo-a', savedAt: '2026-01-01', script }),
     )
+    await preclaimInto(storage, OWNER)
     const loaded = loadDraft(storage, 'demo-a', OWNER)
     expect(loaded.reason).toBeNull()
     expect(loaded.data).toEqual(script)
   })
 
-  it('accepts version 1 envelopes', () => {
+  it('accepts version 1 envelopes', async () => {
     const storage = mapStorage()
     const script = [{ type: 'when_start' }]
     storage.map.set(
       draftKeyFor('demo-a'),
       JSON.stringify({ lessonId: 'demo-a', savedAt: '2026-01-01', script, version: 1 }),
     )
+    await preclaimInto(storage, OWNER)
     const loaded = loadDraft(storage, 'demo-a', OWNER)
     expect(loaded.reason).toBeNull()
     expect(loaded.data).toEqual(script)

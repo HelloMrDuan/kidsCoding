@@ -115,6 +115,9 @@ const LEGACY_CLAIM_LOCK = 'kidscoding-legacy-draft-claim-v1'
  */
 export async function claimLegacyDraftsExclusive(owner: string): Promise<boolean> {
   if (!isConcreteGuestOwner(owner) || typeof window === 'undefined') return false
+  // Already-claimed archives need no lock: the stamp naming this owner is
+  // the settled outcome of a previous exclusive claim.
+  if (readLegacyDraftClaim() === owner) return true
   const locks = typeof navigator !== 'undefined' ? navigator.locks : undefined
   if (locks && typeof locks.request === 'function') {
     try {
@@ -123,7 +126,22 @@ export async function claimLegacyDraftsExclusive(owner: string): Promise<boolean
       return false
     }
   }
-  return claimLegacyDrafts(owner)
+  // No Web Locks: a first claim cannot be made exclusive across tabs, so
+  // fail closed instead of silently degrading to the racy synchronous
+  // claim. Historical data stays unread until a lock-capable browser (or
+  // the already-stamped owner) confirms the claim.
+  return false
+}
+
+/**
+ * Strict synchronous release check: historical data is released only when
+ * the claim stamp already names this owner. Synchronous entrances never
+ * write the stamp themselves — a synchronous localStorage read-modify-write
+ * is not atomic across tabs, so first claims happen exclusively through
+ * the async pre-claim (see legacy-preclaim.ts) under a Web Lock.
+ */
+export function hasLegacyClaim(owner: string | null | undefined): boolean {
+  return isConcreteGuestOwner(owner ?? '') && readLegacyDraftClaim() === owner
 }
 
 /**
@@ -143,17 +161,22 @@ export function isLegacyDeleted(owner: string, legacyKey: string): boolean {
   try {
     return window.localStorage.getItem(legacyDeletedKey(owner, legacyKey)) !== null
   } catch {
-    return false
+    // A marker read error is not "no marker": fail closed so a deleted
+    // migrated value can never resurrect through a storage fault.
+    return true
   }
 }
 
 export function markLegacyDeleted(owner: string, legacyKey: string): boolean {
   try {
+    const key = legacyDeletedKey(owner, legacyKey)
     window.localStorage.setItem(
-      legacyDeletedKey(owner, legacyKey),
+      key,
       JSON.stringify({ legacyKey, deletedAt: new Date().toISOString() }),
     )
-    return true
+    // Confirm the marker actually landed; callers must not complete a
+    // delete whose marker write silently failed.
+    return window.localStorage.getItem(key) !== null
   } catch {
     return false
   }

@@ -1,6 +1,6 @@
 import {
-  claimLegacyDrafts,
   clearLegacyDeleted,
+  hasLegacyClaim,
   isConcreteGuestOwner,
   isKnownOwner,
   isLegacyDeleted,
@@ -45,7 +45,7 @@ export function readOwnerScoped(
     // Release the historical value only once the exclusive claim is
     // confirmed for this owner; another claimant or a failed stamp
     // write means the value stays unread.
-    if (!claimLegacyDrafts(owner)) return null
+    if (!hasLegacyClaim(owner)) return null
     return legacy
   } catch {
     return null
@@ -71,16 +71,21 @@ export function writeOwnerScoped(
 export function removeOwnerScoped(
   owner: string | null | undefined,
   legacyKey: string,
-): void {
-  if (!isKnownOwner(owner) || typeof window === 'undefined') return
+): boolean {
+  if (!isKnownOwner(owner) || typeof window === 'undefined') return false
+  // Explicit delete/reset records an owner-scoped deletion marker FIRST
+  // so the legacy fallback cannot resurrect the deleted value on the
+  // next read. If the marker cannot be confirmed, the delete does not
+  // proceed: removing the scoped copy without a marker would let the
+  // historical original resurrect. The original is preserved untouched,
+  // other owners keep their own markers, migration/claim never deletes.
+  if (!markLegacyDeleted(owner, legacyKey)) return false
   try {
     window.localStorage.removeItem(ownerScopedKey(owner, legacyKey))
-    // Explicit delete/reset records an owner-scoped deletion marker so
-    // the legacy fallback cannot resurrect the deleted value on the
-    // next read. The historical original is preserved untouched, other
-    // owners keep their own markers, and migration/claim never deletes.
-    markLegacyDeleted(owner, legacyKey)
+    return true
   } catch {
-    // Removal is best-effort.
+    // Marker landed but the scoped copy could not be removed: report
+    // failure rather than claiming a completed delete.
+    return false
   }
 }

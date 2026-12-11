@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
+import { preclaimLegacyArchives } from '@/features/lessons/legacy-preclaim'
+
 import {
   GUEST_PROGRESS_OWNER_STORAGE_KEY,
   GUEST_PROGRESS_STORAGE_KEY,
@@ -21,9 +23,12 @@ beforeEach(() => {
 })
 
 describe('kc-progress owner attribution (PR #573 review P1-2)', () => {
-  it('claims legacy unclaimed progress for guest:A and keeps it readable', () => {
+  it('claims legacy unclaimed progress for guest:A and keeps it readable', async () => {
     window.localStorage.setItem(GUEST_PROGRESS_STORAGE_KEY, JSON.stringify(progressAt('G1-U1-L01')))
 
+    // Strict sync reads never claim; the first claim is the async
+    // Web-Lock pre-claim once the owner is confirmed.
+    await preclaimLegacyArchives('guest:family-a')
     expect(readGuestProgress('guest:family-a').completedLessonIds).toEqual(['G1-U1-L01'])
     expect(window.localStorage.getItem(GUEST_PROGRESS_OWNER_STORAGE_KEY)).toBe('guest:family-a')
     // Claiming never deletes or rewrites the historical envelope.
@@ -31,8 +36,9 @@ describe('kc-progress owner attribution (PR #573 review P1-2)', () => {
       .toEqual(['G1-U1-L01'])
   })
 
-  it('guest:B\'s write never lands on guest:A\'s envelope or claim', () => {
+  it('guest:B\'s write never lands on guest:A\'s envelope or claim', async () => {
     window.localStorage.setItem(GUEST_PROGRESS_STORAGE_KEY, JSON.stringify(progressAt('G1-U1-L01')))
+    await preclaimLegacyArchives('guest:family-a')
     expect(readGuestProgress('guest:family-a').completedLessonIds).toEqual(['G1-U1-L01'])
 
     // B sees nothing of A's legacy progress.
@@ -93,7 +99,7 @@ describe('kc-progress owner attribution (PR #573 review P1-2)', () => {
       .toEqual(['G1-U1-L01'])
   })
 
-  it('never lets a signed-in account inherit or overwrite browser guest progress', () => {
+  it('never lets a signed-in account inherit or overwrite browser guest progress', async () => {
     // Historical bare-guest archive: global envelope + bare stamp.
     window.localStorage.setItem(GUEST_PROGRESS_STORAGE_KEY, JSON.stringify(progressAt('G1-U1-L01')))
     window.localStorage.setItem(GUEST_PROGRESS_OWNER_STORAGE_KEY, 'guest')
@@ -107,15 +113,18 @@ describe('kc-progress owner attribution (PR #573 review P1-2)', () => {
     expect(window.localStorage.getItem(GUEST_PROGRESS_OWNER_STORAGE_KEY)).toBe('guest')
     expect(readGuestProgress('guest')).toEqual(defaultGuestProgress)
     expect(readGuestProgress('user:a').completedLessonIds).toEqual(['G1-U1-L02'])
+    // Only the confirmed guest's async pre-claim adopts the bare stamp.
+    await preclaimLegacyArchives('guest:family-a')
     expect(readGuestProgress('guest:family-a').completedLessonIds).toEqual(['G1-U1-L01'])
   })
 
-  it('adopts bare-guest progress once the id cookie exists', () => {
+  it('adopts bare-guest progress once the id cookie exists', async () => {
     window.localStorage.setItem(GUEST_PROGRESS_STORAGE_KEY, JSON.stringify(progressAt('lesson-02-forest-greeting')))
     window.localStorage.setItem(GUEST_PROGRESS_OWNER_STORAGE_KEY, 'guest')
     // Bare `guest` is historical only: it cannot read as a normal owner.
     expect(readGuestProgress('guest')).toEqual(defaultGuestProgress)
 
+    await preclaimLegacyArchives('guest:family-a')
     expect(readGuestProgress('guest:family-a').completedLessonIds).toEqual(['lesson-02-forest-greeting'])
     expect(window.localStorage.getItem(GUEST_PROGRESS_OWNER_STORAGE_KEY)).toBe('guest:family-a')
     // Once adopted by the concrete id, a bare guest read is not that record.

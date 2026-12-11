@@ -1,10 +1,8 @@
 import { isMultiPythonLessonId, pythonPracticeLessons } from '@/features/python-lab/python-multi-grade'
 import {
-  isConcreteGuestOwner,
   isKnownOwner,
   isLegacyDeleted,
   LESSON_DRAFT_OWNER_STORAGE_KEY,
-  legacyDraftClaimable,
 } from '@/features/lessons/legacy-draft-claim'
 import { ownerScopedKey } from '@/features/lessons/owner-scoped-storage'
 
@@ -58,7 +56,11 @@ export function collectLocalPractices(
     // An unreadable stamp is not "unstamped": legacy stays closed.
     stampReadable = false
   }
-  const claimable = stampReadable && legacyDraftClaimable(owner, stamp)
+  // Strict release only: synchronous collection never writes the claim
+  // stamp (not atomic across tabs); first claims go through the async
+  // Web-Lock pre-claim. Until the stamp names this owner, legacy works
+  // stay uncollected.
+  const claimable = stampReadable && stamp === owner
   const own: LocalPractice[] = []
   const legacy: LocalPractice[] = []
   for (const id of Object.keys(pythonPracticeLessons)) {
@@ -77,19 +79,6 @@ export function collectLocalPractices(
       continue
     }
   }
-  // Release legacy works only once the exclusive claim is confirmed;
-  // a racing guest or a failed stamp write collects own works only.
-  let released = legacy.length === 0
-  if (!released && isConcreteGuestOwner(owner) && typeof storage.setItem === 'function') {
-    try {
-      if (stamp !== owner) storage.setItem(LESSON_DRAFT_OWNER_STORAGE_KEY, owner)
-      released = storage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY) === owner
-    } catch {
-      released = false
-    }
-  } else if (!released && stamp === owner) {
-    released = true
-  }
-  return [...own, ...(released ? legacy : [])]
+  return [...own, ...legacy]
     .sort((a, b) => Date.parse(b.savedAt) - Date.parse(a.savedAt))
 }

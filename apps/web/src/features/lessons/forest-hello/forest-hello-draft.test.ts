@@ -10,6 +10,7 @@ import {
   isValidForestDraft,
   type ForestSlotData,
 } from './forest-hello-draft'
+import { preclaimLegacyArchives } from '../legacy-preclaim'
 
 const LEGACY_KEY = (step: number) => `kc-lesson-draft:lesson-01-forest-hello:${step}`
 
@@ -29,6 +30,7 @@ function seedLegacy(step: number, blocks: Array<{ type: string }>) {
 describe('forest-hello draft', () => {
   beforeEach(() => {
     window.sessionStorage.clear()
+    window.localStorage.clear()
   })
 
   it('empty draft: step-4 starts on the designed wrong program, others empty', () => {
@@ -107,9 +109,12 @@ describe('forest-hello draft', () => {
     })
   })
 
-  it('legacy import: programs and furthest step carry over, passed stays empty', () => {
+  it('legacy import: programs and furthest step carry over, passed stays empty', async () => {
     seedLegacy(0, [{ type: 'when_start' }])
     seedLegacy(1, [{ type: 'when_start' }, { type: 'move_right' }])
+    // Strict release: the synchronous import only releases the historical
+    // draft once the async pre-claim has stamped this guest as claimant.
+    await preclaimLegacyArchives('guest:11111111-1111-4111-8111-111111111111')
     expect(hasLegacyForestDraft('guest:11111111-1111-4111-8111-111111111111')).toBe(true)
     const result = importLegacyForestDraft('guest:11111111-1111-4111-8111-111111111111')
     expect(result.ok).toBe(true)
@@ -129,9 +134,10 @@ describe('forest-hello draft', () => {
     expect(window.sessionStorage.getItem(LEGACY_KEY(1))).toContain('move_right')
   })
 
-  it('legacy import: unknown block fails the whole import, honestly', () => {
+  it('legacy import: unknown block fails the whole import, honestly', async () => {
     seedLegacy(0, [{ type: 'when_start' }])
     seedLegacy(1, [{ type: 'when_start' }, { type: 'say_line' }])
+    await preclaimLegacyArchives('guest:11111111-1111-4111-8111-111111111111')
     const result = importLegacyForestDraft('guest:11111111-1111-4111-8111-111111111111')
     expect(result.ok).toBe(false)
     if (result.ok) return

@@ -18,6 +18,7 @@ import { removeG2Draft } from '@/features/scratch-g2/scratch-g2-draft'
 import { removeLaunchProjectDraft } from '@/features/lessons/launch-v3/launch-v3-project'
 import { removeOwnerScoped, writeOwnerScoped } from '@/features/lessons/owner-scoped-storage'
 import { useDraftOwnerLock } from '@/features/lessons/use-draft-owner-lock'
+import { preclaimLegacyArchives } from '@/features/lessons/legacy-preclaim'
 
 export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | null } = {}) {
   const gridLocked = useDraftOwnerLock(gridOwner)
@@ -88,9 +89,17 @@ export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | nul
   }, [])
 
   useEffect(() => {
-    refresh()
+    // Exclusive legacy pre-claim settles before the first scan, so the
+    // synchronous collectors only ever see the settled claim stamps.
+    let active = true
+    void preclaimLegacyArchives(gridOwner).then(() => {
+      if (active) refresh()
+    })
     window.addEventListener('storage', refresh)
-    return () => window.removeEventListener('storage', refresh)
+    return () => {
+      active = false
+      window.removeEventListener('storage', refresh)
+    }
   }, [])
 
   useEffect(() => {

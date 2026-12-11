@@ -4,7 +4,7 @@ import {
 
 import { launchLessonHref } from './launch-lesson-routes'
 import {
-  claimLegacyDrafts,
+  hasLegacyClaim,
   isGuestOwner,
   isKnownOwner,
   legacyDraftClaimable,
@@ -150,7 +150,7 @@ export function readLearningRecord(owner?: string | null): LearningRecord | null
   // Release legacy drafts only once the exclusive claim is confirmed
   // for this guest; a racing guest or a failed stamp write keeps them
   // out of the record, and the next guest never sees them.
-  if (legacyLatest.size > 0 && claimLegacyDrafts(owner)) {
+  if (legacyLatest.size > 0 && hasLegacyClaim(owner)) {
     for (const [lessonId, savedAt] of legacyLatest) {
       latest.set(lessonId, Math.max(latest.get(lessonId) ?? 0, savedAt))
     }

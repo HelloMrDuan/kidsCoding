@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   PRACTICE_DRAFT_PREFIX,
+  claimPracticeLegacyExclusive,
   PRACTICE_OWNER_STORAGE_KEY,
   collectPracticeWorks,
   parsePracticeDraft,
@@ -178,10 +179,13 @@ describe('practice archives fail closed and never leak between owners (OPS-088 /
     expect(storage.length).toBe(0)
   })
 
-  it('lets the first confirmed guest read a pre-isolation draft by stamp only, without deleting it', () => {
+  it('lets the first confirmed guest read a pre-isolation draft by stamp only, without deleting it', async () => {
     const storage = memoryStorage()
     storage.setItem(legacyKey, legacyRaw())
 
+    // Strict sync reads never claim; first claim is the async
+    // Web-Lock claim against this storage (pre-claim in production).
+    await claimPracticeLegacyExclusive(storage, 'guest:kid-a')
     const read = readPracticeDraft(storage, 'guest:kid-a', base.exerciseId)
     expect(read?.passed).toBe(true)
     expect(storage.getItem(PRACTICE_OWNER_STORAGE_KEY)).toBe('guest:kid-a')
@@ -190,9 +194,10 @@ describe('practice archives fail closed and never leak between owners (OPS-088 /
     expect(storage.getItem(scopedA)).toBeNull()
   })
 
-  it('keeps the claim for that guest only and shows nothing to the next guest', () => {
+  it('keeps the claim for that guest only and shows nothing to the next guest', async () => {
     const storage = memoryStorage()
     storage.setItem(legacyKey, legacyRaw())
+    await claimPracticeLegacyExclusive(storage, 'guest:kid-a')
     expect(readPracticeDraft(storage, 'guest:kid-a', base.exerciseId)?.passed).toBe(true)
 
     expect(readPracticeDraft(storage, 'guest:kid-b', base.exerciseId)).toBeNull()
@@ -201,11 +206,12 @@ describe('practice archives fail closed and never leak between owners (OPS-088 /
     expect(storage.getItem(legacyKey)).toBe(legacyRaw())
   })
 
-  it('adopts a bare guest claim when the concrete guest id arrives', () => {
+  it('adopts a bare guest claim when the concrete guest id arrives', async () => {
     const storage = memoryStorage()
     storage.setItem(legacyKey, legacyRaw())
     storage.setItem(PRACTICE_OWNER_STORAGE_KEY, 'guest')
 
+    await claimPracticeLegacyExclusive(storage, 'guest:kid-a')
     expect(readPracticeDraft(storage, 'guest:kid-a', base.exerciseId)?.passed).toBe(true)
     expect(storage.getItem(PRACTICE_OWNER_STORAGE_KEY)).toBe('guest:kid-a')
   })
@@ -233,10 +239,11 @@ describe('practice archives fail closed and never leak between owners (OPS-088 /
     expect(storage.getItem(PRACTICE_OWNER_STORAGE_KEY)).toBeNull()
   })
 
-  it('lists an adopted legacy draft once and keeps the legacy envelope', () => {
+  it('lists an adopted legacy draft once and keeps the legacy envelope', async () => {
     const storage = memoryStorage()
     storage.setItem(legacyKey, legacyRaw())
 
+    await claimPracticeLegacyExclusive(storage, 'guest:kid-a')
     const first = collectPracticeWorks(storage, 'guest:kid-a')
     expect(first).toHaveLength(1)
     expect(first[0]?.href).toBe('/learn/practice/G1-U2-L03?exercise=G1-U2-L03%2Fbasic')
@@ -246,7 +253,7 @@ describe('practice archives fail closed and never leak between owners (OPS-088 /
     expect(storage.getItem(legacyKey)).toBe(legacyRaw())
   })
 
-  it('prefers the scoped draft when both scoped and legacy copies exist', () => {
+  it('prefers the scoped draft when both scoped and legacy copies exist', async () => {
     const storage = memoryStorage()
     savePracticeDraft(storage, 'guest:kid-a', {
       ...base,
@@ -255,15 +262,19 @@ describe('practice archives fail closed and never leak between owners (OPS-088 /
       savedAt: '2026-02-01T00:00:00.000Z',
     })
     storage.setItem(legacyKey, legacyRaw({ title: '旧作品' }))
+    // Claim first so the legacy copy is actually visible and the
+    // scoped-over-legacy preference is what dedupes the two.
+    await claimPracticeLegacyExclusive(storage, 'guest:kid-a')
 
     const works = collectPracticeWorks(storage, 'guest:kid-a')
     expect(works).toHaveLength(1)
     expect(works[0]?.title).toBe('新作品')
   })
 
-  it('deletion marks the legacy copy for the claimant only and preserves the original (P1-03)', () => {
+  it('deletion marks the legacy copy for the claimant only and preserves the original (P1-03)', async () => {
     const storage = memoryStorage()
     storage.setItem(legacyKey, legacyRaw())
+    await claimPracticeLegacyExclusive(storage, 'guest:kid-a')
     readPracticeDraft(storage, 'guest:kid-a', base.exerciseId)
 
     removePracticeDraft(storage, 'guest:kid-a', base.exerciseId)
@@ -277,9 +288,10 @@ describe('practice archives fail closed and never leak between owners (OPS-088 /
     expect(storage.getItem(legacyKey)).toBe(legacyRaw())
   })
 
-  it('keeps the bare guest from reading, overwriting or deleting a claimed envelope', () => {
+  it('keeps the bare guest from reading, overwriting or deleting a claimed envelope', async () => {
     const storage = memoryStorage()
     storage.setItem(legacyKey, legacyRaw())
+    await claimPracticeLegacyExclusive(storage, 'guest:kid-a')
     expect(readPracticeDraft(storage, 'guest:kid-a', base.exerciseId)?.passed).toBe(true)
 
     // The bare owner shares this key shape but no longer owns the claim.

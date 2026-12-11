@@ -122,10 +122,14 @@ describe('一课一键草稿', () => {
     expect((shared.data as { programs: { solve: unknown } }).programs.solve).toEqual(SOLVE)
     expect(Object.keys(store.data)).toEqual([scopedLessonDraftKey(OWNER, 'kidscoding-draft:G2-U3-L02')])
 
-    // 课程旧路径写的无 owner 旧键草稿：共享 loadDraft 经独占认领读取，
+    // 课程旧路径写的无 owner 旧键草稿：严格释放下同步 loadDraft 只在
+    // 认领戳已写明 owner 时才读旧键，首次独占认领由身份确认时的异步
+    // preclaim 完成。本文件跑 node 环境（无 window/localStorage，
+    // preclaim 无处落戳），故把已落定的认领戳播种进传入的假 storage；
     // 原件保留、只多认领戳；其他访客读不到（见 workspace-draft.test.ts）。
     const store2 = memoryStorage()
     expect(l02SaveDraft(store2, adapter.session.getSnapshot().state)).toEqual({ ok: true })
+    store2.data['kc-lesson-draft-owner-v1'] = OWNER
     const claimed = sharedLoadDraft(store2, 'G2-U3-L02', OWNER)
     expect(claimed.reason).toBeNull()
     expect(adapter.validateDraft(claimed.data)).toBe(true)

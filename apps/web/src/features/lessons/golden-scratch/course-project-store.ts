@@ -58,7 +58,32 @@ export async function loadCourseProject(owner: string, lessonId: string) {
     const bare = await getRecord(db, ['guest', lessonId])
     if (bare === undefined) return undefined
     if (!(await claimLegacyDraftsExclusive(owner))) return undefined
-    return restoreCourseProject(bare as ScratchCourseProject | PreviousCourseProject)
+    // Materialise the claimed archive into the owner's namespace,
+    // preserving its revision (same pattern as the create library):
+    // the editor saves with the restored revision, and the save-side
+    // optimistic check compares against the owner's own record — with
+    // no owner record it would compare against 0 and every first save
+    // of a restored archive would conflict forever. The historical
+    // original is preserved untouched; `add` keeps a racing tab's
+    // newer owner record authoritative.
+    const restored = restoreCourseProject(bare as ScratchCourseProject | PreviousCourseProject)
+    const materialised = { ...restored, revision: restored?.revision ?? 0 }
+    await new Promise<void>((resolve) => {
+      const tx = db.transaction(STORE, 'readwrite')
+      tx.oncomplete = () => resolve()
+      tx.onabort = () => resolve()
+      tx.onerror = () => resolve()
+      try {
+        tx.objectStore(STORE).add(materialised, [owner, lessonId])
+      } catch {
+        resolve()
+      }
+    })
+    const ownAfter = await getRecord(db, [owner, lessonId])
+    // Materialisation failed (no owner record landed): fail closed
+    // rather than hand back a revision the first save cannot match.
+    if (ownAfter === undefined) return undefined
+    return restoreCourseProject(ownAfter as ScratchCourseProject | PreviousCourseProject)
   } finally {
     db.close()
   }

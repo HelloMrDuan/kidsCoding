@@ -12,6 +12,7 @@ import {
   isKnownOwner,
   LESSON_DRAFT_OWNER_STORAGE_KEY,
 } from './legacy-draft-claim'
+import { preclaimLegacyArchives } from './legacy-preclaim'
 import { readOwnerScoped, removeOwnerScoped, writeOwnerScoped } from './owner-scoped-storage'
 import { scopedLessonDraftKey } from './scoped-draft-key'
 import { loadDraft, saveDraft } from './workspace/workspace-draft'
@@ -53,20 +54,22 @@ describe('OPS-091 HOLD evidence 1/2: exclusive claim', () => {
 })
 
 describe('OPS-091 HOLD evidence 7: bare-guest historical archives recover for the claimant only', () => {
-  it('bare-guest scoped owner-scoped value', () => {
+  it('bare-guest scoped owner-scoped value', async () => {
     window.localStorage.setItem(scopedLessonDraftKey('guest', 'kids-example-v1:L01'), 'bare-work')
     expect(readOwnerScoped(USER, 'kids-example-v1:L01')).toBeNull()
+    await preclaimLegacyArchives(A)
     expect(readOwnerScoped(A, 'kids-example-v1:L01')).toBe('bare-work')
     expect(readOwnerScoped(B, 'kids-example-v1:L01')).toBeNull()
     // Original preserved.
     expect(window.localStorage.getItem(scopedLessonDraftKey('guest', 'kids-example-v1:L01'))).toBe('bare-work')
   })
 
-  it('bare-guest scoped workspace draft', () => {
+  it('bare-guest scoped workspace draft', async () => {
     const lessonId = 'G1-U1-L01'
     const envelope = JSON.stringify({ lessonId, savedAt: '2026-01-01T00:00:00.000Z', script: { stepIndex: 2 } })
     window.localStorage.setItem(scopedLessonDraftKey('guest', `kidscoding-draft:${lessonId}`), envelope)
     expect(loadDraft(window.localStorage, lessonId, USER).data).toBeNull()
+    await preclaimLegacyArchives(A)
     expect(loadDraft(window.localStorage, lessonId, A).data).toEqual({ stepIndex: 2 })
     expect(loadDraft(window.localStorage, lessonId, B).data).toBeNull()
     // Saving copies into the claimant namespace; bare original stays.
@@ -74,7 +77,7 @@ describe('OPS-091 HOLD evidence 7: bare-guest historical archives recover for th
     expect(window.localStorage.getItem(scopedLessonDraftKey('guest', `kidscoding-draft:${lessonId}`))).toBe(envelope)
   })
 
-  it('bare-guest scoped progress envelope', () => {
+  it('bare-guest scoped progress envelope', async () => {
     const progress = {
       currentLessonId: 'G1-U1-L01',
       completedLessonIds: ['G1-U1-L01'],
@@ -83,6 +86,7 @@ describe('OPS-091 HOLD evidence 7: bare-guest historical archives recover for th
     }
     window.localStorage.setItem(progressStorageKeyFor('guest'), JSON.stringify(progress))
     expect(readGuestProgress(USER).completedLessonIds).toEqual([])
+    await preclaimLegacyArchives(A)
     expect(readGuestProgress(A).completedLessonIds).toEqual(['G1-U1-L01'])
     expect(readGuestProgress(B).completedLessonIds).toEqual([])
   })
@@ -137,17 +141,22 @@ describe('OPS-091 HOLD evidence 7: bare-guest historical archives recover for th
     db.close()
 
     expect(await loadU4Draft(USER, 'G2-U4-L01')).toBeUndefined()
-    expect((await loadU4Draft(A, 'G2-U4-L01'))?.lastLevel).toBe('l1')
+    const recovered = await loadU4Draft(A, 'G2-U4-L01')
+    expect(recovered?.lastLevel).toBe('l1')
+    // Materialisation preserves the bare record's revision, and the
+    // page saves with that restored revision as its base.
+    expect(recovered?.revision).toBe(1)
     expect(await loadU4Draft(B, 'G2-U4-L01')).toBeUndefined()
     // Claimant save copies into its own namespace.
-    await saveU4Draft(A, 'G2-U4-L01', { ...draft, lastLevel: 'l2' }, 0)
+    await saveU4Draft(A, 'G2-U4-L01', { ...draft, lastLevel: 'l2' }, recovered?.revision ?? 0)
     expect((await loadU4Draft(A, 'G2-U4-L01'))?.lastLevel).toBe('l2')
   })
 })
 
 describe('OPS-091 HOLD evidence 6/8: other-owner deletion and malformed owners', () => {
-  it('another owner deleting cannot affect the original or the claimant', () => {
+  it('another owner deleting cannot affect the original or the claimant', async () => {
     window.localStorage.setItem('kids-example-v1:L01', 'legacy-work')
+    await preclaimLegacyArchives(A)
     expect(readOwnerScoped(A, 'kids-example-v1:L01')).toBe('legacy-work')
     removeOwnerScoped(B, 'kids-example-v1:L01')
     removeOwnerScoped(USER, 'kids-example-v1:L01')
@@ -160,6 +169,7 @@ describe('OPS-091 HOLD evidence 6/8: other-owner deletion and malformed owners',
       kind: 'basic', title: 't', passed: true, blocks: [{ type: 'when_start' }], savedAt: '2026-01-02T03:04:05.000Z',
     }))
     // Practice claim is a separate stamp; A claims, B deletes, A unaffected.
+    await preclaimLegacyArchives(A)
     expect(readPracticeDraft(window.localStorage, A, 'G1-U2-L03/basic')?.passed).toBe(true)
     removePracticeDraft(window.localStorage, B, 'G1-U2-L03/basic')
     expect(window.localStorage.getItem(legacyKey)).not.toBeNull()
@@ -172,10 +182,31 @@ describe('OPS-091 HOLD evidence 6/8: other-owner deletion and malformed owners',
       expect(writeOwnerScoped(bad, 'kids-example-v1:L01', 'x')).toBe(false)
       expect(readOwnerScoped(bad, 'kids-example-v1:L01')).toBeNull()
       expect(() => writeGuestProgress({
-        currentLessonId: 'G1-U1-L01', completedLessonIds: [], completedProjectIds: [], projectSnapshots: [],
+        currentLessonId: 'G1-U1-L01', completedLessonIds: [], completedProjectIds: [], projectSnapshots: [], stars: 0, badgeIds: [], cardIds: [], streakDays: 0,
       }, bad)).toThrow()
       await expect(loadCourseProject(bad as string, 'G2-U1-L01')).rejects.toThrow()
     }
     expect(window.localStorage.getItem('kids-example-v1:L01')).toBeNull()
+  })
+})
+
+describe('OPS-091 HOLD round 2: strict synchronous entrances and pre-claim', () => {
+  it('a synchronous entrance without pre-claim releases nothing and writes no stamp', () => {
+    window.localStorage.setItem('kids-example-v1:L01', 'legacy-work')
+    expect(readOwnerScoped(A, 'kids-example-v1:L01')).toBeNull()
+    expect(readOwnerScoped(B, 'kids-example-v1:L01')).toBeNull()
+    expect(window.localStorage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY)).toBeNull()
+    expect(window.localStorage.getItem('kids-example-v1:L01')).toBe('legacy-work')
+  })
+
+  it('concurrent pre-claims by two owners: exactly one wins the archive', async () => {
+    window.localStorage.setItem('kids-example-v1:L01', 'legacy-work')
+    await Promise.all([preclaimLegacyArchives(A), preclaimLegacyArchives(B)])
+    const winner = window.localStorage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY)
+    expect([A, B]).toContain(winner)
+    const loser = winner === A ? B : A
+    expect(readOwnerScoped(winner as string, 'kids-example-v1:L01')).toBe('legacy-work')
+    expect(readOwnerScoped(loser, 'kids-example-v1:L01')).toBeNull()
+    expect(window.localStorage.getItem('kids-example-v1:L01')).toBe('legacy-work')
   })
 })

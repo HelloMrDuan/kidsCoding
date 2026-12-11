@@ -2,7 +2,7 @@ import { g0u3LoopLessons } from '@/content/curriculum/g0-u3-loop-lessons'
 import type { GridLesson } from '@/content/curriculum/g0-u1-grid-lessons'
 import { gridDraftKey, parseGridDraft } from '@/features/lessons/grid/grid-draft'
 import { countBlocks, type ProgramBlock } from '@/features/lessons/blockly/program-tree'
-import { claimLegacyDrafts, isConcreteGuestOwner, isKnownOwner } from '@/features/lessons/legacy-draft-claim'
+import { hasLegacyClaim, isConcreteGuestOwner, isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 import { scopedLessonDraftKey } from '@/features/lessons/scoped-draft-key'
 import { isValidGridDraft, type GridSlotData } from '@/features/lessons/grid-v3/grid-v3-draft'
 import { isGridV3LessonId } from '@/features/lessons/grid-v3/grid-v3-lessons'
@@ -30,7 +30,7 @@ type FoundWork = { blocks: ProgramBlock[]; passed: string[]; savedAt: string }
  */
 function readProjectWork(storage: Storage, lesson: GridLesson, stepId: string, owner: string, deleted: boolean): FoundWork | null {
   const raw = storage.getItem(scopedLessonDraftKey(owner, `kidscoding-project:${lesson.id}`))
-    ?? (!deleted && isConcreteGuestOwner(owner) && claimLegacyDrafts(owner)
+    ?? (!deleted && isConcreteGuestOwner(owner) && hasLegacyClaim(owner)
       ? storage.getItem(scopedLessonDraftKey('guest', `kidscoding-project:${lesson.id}`))
       : null)
   if (!raw) return null
@@ -57,7 +57,7 @@ function readProjectWork(storage: Storage, lesson: GridLesson, stepId: string, o
 
 function readV3Work(storage: Storage, lesson: GridLesson, stepId: string, owner: string): FoundWork | null {  if (!isGridV3LessonId(lesson.id)) return null
   const raw = storage.getItem(scopedLessonDraftKey(owner, draftKeyFor(lesson.id)))
-    ?? (isConcreteGuestOwner(owner) && claimLegacyDrafts(owner)
+    ?? (isConcreteGuestOwner(owner) && hasLegacyClaim(owner)
       ? storage.getItem(scopedLessonDraftKey('guest', draftKeyFor(lesson.id)))
       : null)
   if (!raw) return null
@@ -80,10 +80,10 @@ function readLegacyWork(storage: Storage, lesson: GridLesson, stepId: string, ow
   // claim; golden lessons read their owner-scoped key.
   const raw = lesson.layoutMode === 'golden'
     ? storage.getItem(gridDraftKey(lesson.id, owner))
-      ?? (isConcreteGuestOwner(owner) && claimLegacyDrafts(owner)
+      ?? (isConcreteGuestOwner(owner) && hasLegacyClaim(owner)
         ? storage.getItem(gridDraftKey(lesson.id, 'guest'))
         : null)
-    : isConcreteGuestOwner(owner) && claimLegacyDrafts(owner)
+    : isConcreteGuestOwner(owner) && hasLegacyClaim(owner)
       ? storage.getItem(gridDraftKey(lesson.id, 'guest')) ?? storage.getItem(gridDraftKey(lesson.id))
       : null
   const draft = parseGridDraft(lesson, raw)

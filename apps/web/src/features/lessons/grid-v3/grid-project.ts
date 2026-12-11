@@ -17,7 +17,7 @@ import { g0u3LoopLessons } from '@/content/curriculum/g0-u3-loop-lessons'
 import type { GridLesson } from '@/content/curriculum/g0-u1-grid-lessons'
 import { gridDraftKey, parseGridDraft } from '@/features/lessons/grid/grid-draft'
 import { gridV3Route, isGridV3LessonId } from '@/features/lessons/grid-v3/grid-v3-lessons'
-import { claimLegacyDrafts, isConcreteGuestOwner, isKnownOwner } from '@/features/lessons/legacy-draft-claim'
+import { hasLegacyClaim, isConcreteGuestOwner, isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 import { scopedLessonDraftKey } from '@/features/lessons/scoped-draft-key'
 import { loadDraft, type LoadResult, type SaveResult } from '@/features/lessons/workspace/workspace-draft'
 import { isValidGridDraft, type GridSlotData } from './grid-v3-draft'
@@ -140,7 +140,7 @@ export function loadGridProjectDraft(
   try {
     raw = store.getItem(projectKey(lessonId, owner))
     if (raw === null && !isGridProjectDeleted(lessonId, owner)
-      && isConcreteGuestOwner(owner) && claimLegacyDrafts(owner)) {
+      && isConcreteGuestOwner(owner) && hasLegacyClaim(owner)) {
       // Historical bare-`guest` scoped envelope (pre-cookie).
       raw = store.getItem(projectKey(lessonId, 'guest'))
     }
@@ -185,10 +185,10 @@ export function loadGridProjectDraft(
   // already read their owner-scoped key.
   const legacyRaw = project.lesson.layoutMode === 'golden'
     ? store.getItem(gridDraftKey(lessonId, owner))
-      ?? (isConcreteGuestOwner(owner) && claimLegacyDrafts(owner)
+      ?? (isConcreteGuestOwner(owner) && hasLegacyClaim(owner)
         ? store.getItem(gridDraftKey(lessonId, 'guest'))
         : null)
-    : isConcreteGuestOwner(owner) && claimLegacyDrafts(owner)
+    : isConcreteGuestOwner(owner) && hasLegacyClaim(owner)
       ? store.getItem(gridDraftKey(lessonId, 'guest')) ?? store.getItem(gridDraftKey(lessonId))
       : null
   const legacy = parseGridDraft(project.lesson, legacyRaw)

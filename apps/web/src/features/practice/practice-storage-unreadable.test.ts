@@ -4,6 +4,7 @@ import { adoptLegacyPracticeArchive } from './g2-legacy-practice-migration'
 import {
   PRACTICE_DRAFT_PREFIX,
   PRACTICE_OWNER_STORAGE_KEY,
+  claimPracticeLegacyExclusive,
   collectPracticeWorks,
   collectPracticeWorksState,
   practiceDraftKey,
@@ -113,8 +114,12 @@ describe('a practice read failure is never reported as "no saved work" (OPS-088 
     expect(setItem).not.toHaveBeenCalled()
   })
 
-  it('still adopts a readable legacy envelope for the first confirmed guest', () => {
+  it('still adopts a readable legacy envelope for the first confirmed guest', async () => {
     const storage = memoryStorage({ [LEGACY_KEY]: envelope(true) })
+    // Strict release: the synchronous read adopts only after the async
+    // exclusive claim has stamped this guest (fake storage, so claim
+    // against it directly instead of window.localStorage).
+    await claimPracticeLegacyExclusive(storage, GUEST)
     const read = readPracticeDraftState(storage, GUEST, EXERCISE)
     expect(read.status).toBe('found')
     expect(storage.getItem(PRACTICE_OWNER_STORAGE_KEY)).toBe(GUEST)

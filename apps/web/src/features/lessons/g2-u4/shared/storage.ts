@@ -57,7 +57,28 @@ export async function loadCourseDraft(owner: string, lessonId: string): Promise<
     const bare = await getRecord(db, ['guest', lessonId])
     if (bare === undefined) return undefined
     if (!(await claimLegacyDraftsExclusive(owner))) return undefined
-    return bare as U4CourseDraft
+    // Materialise the claimed draft into the owner's namespace,
+    // preserving its revision: the page saves with the restored
+    // revision as baseRevision, and the save-side optimistic check
+    // compares against the owner's own record — with no owner record
+    // it would compare against 0 and the first save would always
+    // conflict. Original preserved; `add` keeps a racing tab's newer
+    // owner record authoritative.
+    const materialised: U4CourseDraft = { ...(bare as U4CourseDraft), revision: (bare as U4CourseDraft).revision ?? 0 }
+    await new Promise<void>((resolve) => {
+      const tx = db.transaction(STORE, 'readwrite')
+      tx.oncomplete = () => resolve()
+      tx.onabort = () => resolve()
+      tx.onerror = () => resolve()
+      try {
+        tx.objectStore(STORE).add(materialised, [owner, lessonId])
+      } catch {
+        resolve()
+      }
+    })
+    const ownAfter = await getRecord(db, [owner, lessonId])
+    if (ownAfter === undefined) return undefined
+    return ownAfter as U4CourseDraft
   } finally {
     db.close()
   }

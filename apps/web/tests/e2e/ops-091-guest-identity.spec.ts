@@ -1,5 +1,7 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test'
 
+import { checkButton, openLesson, selectPrediction } from './_fixtures/scratch-golden-edit'
+
 /**
  * OPS-091（R4）访客身份隔离真实浏览器验收。
  *
@@ -715,5 +717,247 @@ test.describe('OPS-091 访客身份隔离', () => {
     expect(draftKeys).toHaveLength(1)
     expect(draftKeys[0]).toMatch(/^kids-lesson-owner-v1:guest%3A[0-9a-f-]{36}:kidscoding-draft:G0-U1-L01$/)
     expect(resolvedOwner).toMatch(/^guest:/)
+  })
+
+  // ---- OPS-091 HOLD round 2: Scratch in-flight owner switch (real GUI
+  // host in this trial job) + cross-tab exclusive claim. Guest identity
+  // is fully real (cookie swap); user:A→user:B / guest→user in-flight
+  // submission isolation is covered by component tests because the E2E
+  // server has no Supabase to mount a user: owner.
+  const B_GUEST_ID = '00000000-0000-4000-8000-000000000091'
+
+  async function courseRecords(page: Page) {
+    return page.evaluate(async () => {
+      const rows = await new Promise<Array<{ key: unknown; stepIndex?: number; revision?: number }>>((resolve, reject) => {
+        const request = indexedDB.open('kidscoding-scratch-course-projects')
+        request.onerror = () => reject(request.error)
+        request.onsuccess = () => {
+          const db = request.result
+          if (!db.objectStoreNames.contains('projects')) { db.close(); resolve([]); return }
+          const store = db.transaction('projects', 'readonly').objectStore('projects')
+          const keysReq = store.getAllKeys()
+          const valsReq = store.getAll()
+          keysReq.onerror = () => reject(keysReq.error)
+          valsReq.onerror = () => reject(valsReq.error)
+          valsReq.onsuccess = () => {
+            const keys = keysReq.result
+            const vals = valsReq.result as Array<Record<string, unknown>>
+            db.close()
+            resolve(keys.map((key, i) => ({
+              key,
+              stepIndex: typeof vals[i]?.stepIndex === 'number' ? vals[i].stepIndex as number : undefined,
+              revision: typeof vals[i]?.revision === 'number' ? vals[i].revision as number : undefined,
+            })))
+          }
+        }
+      })
+      return rows.map((row) => ({ key: JSON.stringify(row.key), stepIndex: row.stepIndex, revision: row.revision }))
+    })
+  }
+
+  async function swapGuest(context: BrowserContext, page: Page, id: string) {
+    await context.addCookies([{ name: 'kc_guest_id', value: id, url: new URL(page.url()).origin }])
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+  }
+
+  test('Scratch 判定期间 guest A→B 切换：核验失效拒绝发布，A/B 均不推进', async ({ page, context }) => {
+    test.setTimeout(240_000)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await openLesson(page, '/learn/scratch-lab/G2-U2-L02/golden')
+    const a = await guestCookie(context)
+    expect(a).toBeTruthy()
+    const ownerA = `guest:${a!.value}`
+    await selectPrediction(page, /舞台的“重复执行”没有填次数/, '一直换，直到按停止')
+    // Stretch the local-VM judgement window deterministically (CPU
+    // throttling; judgement has no network to intercept).
+    const cdp = await context.newCDPSession(page)
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 20 })
+    try {
+      await checkButton(page).click()
+      await expect(page.getByRole('button', { name: '正在处理…' })).toBeVisible({ timeout: 30_000 })
+      await swapGuest(context, page, B_GUEST_ID)
+      await expect(page.getByText(/课堂作品已锁定/)).toBeVisible({ timeout: 30_000 })
+      // Identity verification at the publish gate sees B, so the old
+      // judgement is rejected: neither A nor B advances.
+      await expect(page.getByRole('button', { name: '检查任务' })).toBeVisible({ timeout: 60_000 })
+      const rowsAfter = await courseRecords(page)
+      expect(rowsAfter.find((row) => row.key.includes(ownerA))?.stepIndex ?? 0).toBe(0)
+      const rows = await courseRecords(page)
+      expect(rows.filter((row) => row.key.includes(B_GUEST_ID))).toEqual([])
+    } finally {
+      await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 })
+    }
+    // Reload as B: fresh start, no inherited step/pass.
+    await page.reload()
+    await expect(page.getByText(/^第 1 \/ 5 关/)).toBeVisible({ timeout: 45_000 })
+    // Back as A: the rejected judgement never landed, still step 1.
+    await swapGuest(context, page, a!.value)
+    await page.reload()
+    await expect(page.getByText(/^第 1 \/ 5 关/)).toBeVisible({ timeout: 45_000 })
+  })
+
+  test('Scratch 持久化期间 guest A→B 切换：发布拒绝，记录只落 A，B 零继承', async ({ page, context }) => {
+    test.setTimeout(240_000)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await openLesson(page, '/learn/scratch-lab/G2-U2-L02/golden')
+    const a = await guestCookie(context)
+    expect(a).toBeTruthy()
+    await selectPrediction(page, /舞台的“重复执行”没有填次数/, '一直换，直到按停止')
+    // Hold the persistence transaction deterministically: an overlapping
+    // readwrite transaction queues saveCourseProject behind it. This is
+    // a controlled storage-layer delay, labelled as such.
+    await page.evaluate(async () => {
+      const db = await new Promise<IDBDatabase>((resolve, reject) => {
+        const request = indexedDB.open('kidscoding-scratch-course-projects', 1)
+        request.onupgradeneeded = () => request.result.createObjectStore('projects')
+        request.onsuccess = () => resolve(request.result)
+        request.onerror = () => reject(request.error)
+      })
+      const w = window as unknown as { __releaseIdbHold?: () => void }
+      await new Promise<void>((resolve) => {
+        const tx = db.transaction('projects', 'readwrite')
+        const store = tx.objectStore('projects')
+        let released = false
+        w.__releaseIdbHold = () => { released = true }
+        const keepAlive = () => {
+          if (released) return
+          const req = store.get(['__hold__', '__hold__'])
+          req.onsuccess = () => keepAlive()
+          req.onerror = () => keepAlive()
+        }
+        keepAlive()
+        resolve()
+      })
+    })
+    await checkButton(page).click()
+    await expect(page.getByRole('button', { name: '正在处理…' })).toBeVisible({ timeout: 30_000 })
+    await page.waitForTimeout(2_000)
+    await swapGuest(context, page, B_GUEST_ID)
+    await expect(page.getByText(/课堂作品已锁定/)).toBeVisible({ timeout: 30_000 })
+    // The publish gate rejects before the commit point; release the
+    // storage hold, then confirm nothing landed for anyone. (Records
+    // cannot be read while the readwrite hold is engaged.)
+    await page.evaluate(() => {
+      const w = window as unknown as { __releaseIdbHold?: () => void }
+      w.__releaseIdbHold?.()
+    })
+    await expect(page.getByRole('button', { name: '检查任务' })).toBeVisible({ timeout: 60_000 })
+    // Persistence was already past the first gate when B arrived, so
+    // the record may land under A only; publication is rejected and
+    // B inherits nothing (asserted below + reload as B step 1).
+    await expect.poll(async () => {
+      const rows = await courseRecords(page)
+      return rows.filter((row) => row.key.includes(B_GUEST_ID)).length
+    }, { timeout: 60_000 }).toBe(0)
+    const rows = await courseRecords(page)
+    expect(rows.filter((row) => row.key.includes(B_GUEST_ID))).toEqual([])
+    await page.reload()
+    await expect(page.getByText(/^第 1 \/ 5 关/)).toBeVisible({ timeout: 45_000 })
+  })
+
+  test('Scratch 练习回调发布隔离：判定在途 A→B 核验失效，练习信封不发布', async ({ page, context }) => {
+    test.setTimeout(240_000)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/learn/practice/G2-U1-L03')
+    await expect(checkButton(page)).toBeEnabled({ timeout: 45_000 })
+    const a = await guestCookie(context)
+    expect(a).toBeTruthy()
+    const cdp = await context.newCDPSession(page)
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 20 })
+    try {
+      await checkButton(page).click()
+      await expect(page.getByRole('button', { name: '正在处理…' })).toBeVisible({ timeout: 30_000 })
+      await swapGuest(context, page, B_GUEST_ID)
+      // Publish gate rejects: no practice envelope for A or B, no
+      // archive record for B (onSaved/onPassed never fire).
+      await expect(page.getByRole('button', { name: '检查任务' })).toBeVisible({ timeout: 90_000 })
+      const keys = await localKeys(page)
+      expect(keys.filter((k) => k.startsWith('kids-post-practice-v1:'))).toEqual([])
+      expect(keys.filter((k) => k.includes(B_GUEST_ID))).toEqual([])
+      const rows = await courseRecords(page)
+      expect(rows.filter((row) => row.key.includes(B_GUEST_ID))).toEqual([])
+    } finally {
+      await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 })
+    }
+    await page.reload()
+    await expect(page.getByText('未完成').first()).toBeVisible({ timeout: 45_000 })
+  })
+
+
+  test('身份核验未返回时旧判定不发布，确认同 owner 后正常发布', async ({ page, context }) => {
+    test.setTimeout(240_000)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await openLesson(page, '/learn/scratch-lab/G2-U2-L02/golden')
+    const a = await guestCookie(context)
+    expect(a).toBeTruthy()
+    const ownerA = `guest:${a!.value}`
+    await selectPrediction(page, /舞台的“重复执行”没有填次数/, '一直换，直到按停止')
+    // Hold the identity verification response at the network layer:
+    // the publish gate must wait, publishing nothing meanwhile.
+    let releaseVerify!: () => void
+    const verifyGate = new Promise<void>((resolve) => { releaseVerify = resolve })
+    let armed = true
+    await page.route('**/create/session', async (route) => {
+      if (armed) await verifyGate
+      await route.continue()
+    })
+    await checkButton(page).click()
+    await expect(page.getByRole('button', { name: '正在处理…' })).toBeVisible({ timeout: 30_000 })
+    await page.waitForTimeout(5_000)
+    const rowsDuring = await courseRecords(page)
+    expect(rowsDuring.find((row) => row.key.includes(ownerA))?.stepIndex ?? 0).toBe(0)
+    await expect(page.getByText(/^第 1 \/ 5 关/)).toBeVisible()
+    armed = false
+    releaseVerify()
+    await expect.poll(async () => {
+      const rows = await courseRecords(page)
+      return rows.find((row) => row.key.includes(ownerA))?.stepIndex
+    }, { timeout: 60_000 }).toBe(1)
+    await expect(page.getByText(/^第 2 \/ 5 关/)).toBeVisible({ timeout: 45_000 })
+  })
+
+  test('双标签页共享存储不同 owner 竞争历史档案：只有一个认领者取得', async ({ context }) => {
+    test.setTimeout(180_000)
+    const page1 = await context.newPage()
+    const page2 = await context.newPage()
+    let owner1 = 'user:seed'
+    let owner2 = 'user:seed'
+    await page1.route('**/api/lesson-draft-owner', async (route) => {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ owner: owner1 }) })
+    })
+    await page2.route('**/api/lesson-draft-owner', async (route) => {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ owner: owner2 }) })
+    })
+    await page1.goto('/cards')
+    await expect(page1.getByTestId('cards-heading')).toBeVisible()
+    // Seed a pre-isolation legacy progress envelope with no claim stamp.
+    await page1.evaluate(() => {
+      window.localStorage.removeItem('kc-progress-owner-v1')
+      window.localStorage.removeItem('kc-lesson-draft-owner-v1')
+      window.localStorage.removeItem('kc-practice-draft-owner-v1')
+      window.localStorage.setItem('kc-progress', JSON.stringify({
+        completedLessonIds: ['lesson-01-forest-hello'],
+        currentLessonId: 'lesson-02-forest-greeting',
+        stars: 7,
+        badgeIds: [],
+        cardIds: ['theme-forest-fox'],
+        streakDays: 2,
+        completedProjectIds: [],
+        projectSnapshots: [],
+      }))
+    })
+    owner1 = 'guest:tab-a'
+    owner2 = 'guest:tab-b'
+    await Promise.all([page1.reload(), page2.goto('/cards')])
+    await expect(page1.getByTestId('cards-heading')).toBeVisible()
+    await expect(page2.getByTestId('cards-heading')).toBeVisible()
+    // Exactly one tab wins the exclusive claim and sees the archive.
+    await expect.poll(async () => {
+      const s1 = await page1.getByTestId('cards-star-count').textContent()
+      const s2 = await page2.getByTestId('cards-star-count').textContent()
+      return [s1?.includes('7'), s2?.includes('7')].filter(Boolean).length
+    }, { timeout: 30_000 }).toBe(1)
+    const stamp = await page1.evaluate(() => window.localStorage.getItem('kc-progress-owner-v1'))
+    expect(['guest:tab-a', 'guest:tab-b']).toContain(stamp)
   })
 })

@@ -51,6 +51,56 @@ describe('course project store identity guard (R4)', () => {
   })
 })
 
+describe('course project store legacy revision handoff (OPS-091 HOLD round 2)', () => {
+  const seedBareGuest = async (lessonId: string, record: unknown) => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const open = indexedDB.open('kidscoding-scratch-course-projects', 1)
+      open.onupgradeneeded = () => open.result.createObjectStore('projects')
+      open.onsuccess = () => resolve(open.result)
+      open.onerror = () => reject(open.error)
+    })
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction('projects', 'readwrite')
+      tx.oncomplete = () => resolve()
+      tx.onerror = () => reject(tx.error)
+      tx.objectStore('projects').put(record, ['guest', lessonId])
+    })
+    db.close()
+  }
+
+  it('restored bare-guest archive saves with its restored revision, reopens, and stale saves still conflict', async () => {
+    window.localStorage.clear()
+    const owner = 'guest:revision-a'
+    const lessonId = 'G2-U2-L02'
+    await seedBareGuest(lessonId, {
+      archive: new ArrayBuffer(4),
+      stepIndex: 1,
+      observed: true,
+      achievementEarned: false,
+      verified: false,
+      revision: 5,
+    })
+    // Restore through the exclusive claim: revision is preserved, never
+    // reset to 0 to bypass the optimistic check.
+    const restored = await loadCourseProject(owner, lessonId)
+    expect(restored?.revision).toBe(5)
+    expect(restored?.stepIndex).toBe(1)
+    // Edit and save with the restored revision.
+    const edited = { ...restored!, stepIndex: 2 }
+    await expect(saveCourseProject(owner, lessonId, edited)).resolves.toBe(6)
+    // Close/reopen: the edited archive comes back at revision 6.
+    const reopened = await loadCourseProject(owner, lessonId)
+    expect(reopened?.revision).toBe(6)
+    expect(reopened?.stepIndex).toBe(2)
+    // The revision gate is intact: replaying the stale revision 5 save
+    // still conflicts and does not overwrite.
+    await expect(saveCourseProject(owner, lessonId, edited)).rejects.toThrow(/另一个页面/)
+    expect((await loadCourseProject(owner, lessonId))?.stepIndex).toBe(2)
+    // Another guest cannot restore the same archive after the claim.
+    expect(await loadCourseProject('guest:revision-b', lessonId)).toBeUndefined()
+  })
+})
+
 describe('course project store blocked write (OPS-091 HOLD follow-up)', () => {
   it('rejects with a friendly message when the local write is blocked mid-transaction', async () => {
     const project = {

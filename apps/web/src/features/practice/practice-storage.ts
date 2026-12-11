@@ -150,6 +150,7 @@ export async function claimPracticeLegacyExclusive(
   owner: string,
 ): Promise<boolean> {
   if (!isConcreteGuestOwner(owner)) return false
+  if (readPracticeClaim(storage) === owner) return true
   const locks = typeof navigator !== 'undefined' ? navigator.locks : undefined
   if (locks && typeof locks.request === 'function') {
     try {
@@ -158,14 +159,17 @@ export async function claimPracticeLegacyExclusive(
       return false
     }
   }
-  return claimPracticeLegacy(storage, owner)
+  // No Web Locks: first claim cannot be exclusive across tabs; fail
+  // closed rather than degrade to the racy synchronous claim.
+  return false
 }
 
 function tryClaim(storage: { getItem: Storage['getItem']; setItem?: Storage['setItem'] }, owner: string): boolean {
-  if (typeof storage.setItem !== 'function') {
-    return readPracticeClaim(storage) === owner
-  }
-  return claimPracticeLegacy(storage as ClaimStorage, owner)
+  // Strict synchronous release: never write the stamp here (a
+  // synchronous read-modify-write is not atomic across tabs). First
+  // claims happen through the async Web-Lock pre-claim; until the stamp
+  // names this owner, historical envelopes stay unread.
+  return readPracticeClaim(storage) === owner
 }
 
 /**
@@ -182,7 +186,8 @@ function isPracticeDeleted(storage: ReadableStorage, owner: string, exerciseId: 
   try {
     return storage.getItem(practiceDeletedKey(owner, exerciseId)) !== null
   } catch {
-    return false
+    // Marker read error is not "no marker": fail closed.
+    return true
   }
 }
 

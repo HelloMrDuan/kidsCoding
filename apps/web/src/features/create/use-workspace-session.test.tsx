@@ -96,4 +96,36 @@ describe('useWorkspaceSession', () => {
     })
     expect(result.current.locked).toBe(false)
   })
+
+  it('OPS-091 三态：核验中状态可见，确认同 owner 后 verifyIdentity 放行', async () => {
+    let resolveFetch!: (value: Response) => void
+    vi.mocked(fetch).mockImplementation((() => new Promise<Response>((resolve) => { resolveFetch = resolve })) as unknown as typeof fetch)
+    const { result } = renderSession('user:1')
+    expect(result.current.identityState).toEqual({ status: 'confirmed', owner: 'user:1' })
+    let verdict!: Promise<boolean>
+    act(() => { verdict = result.current.verifyIdentity() })
+    expect(result.current.identityState.status).toBe('verifying')
+    // A second publisher joins the same in-flight verification.
+    let joined!: Promise<boolean>
+    act(() => { joined = result.current.verifyIdentity() })
+    expect(vi.mocked(fetch)).toHaveBeenCalledTimes(1)
+    await act(async () => {
+      resolveFetch({ ok: true, json: async () => ({ owner: 'user:1' }) } as unknown as Response)
+      await verdict
+    })
+    await expect(verdict).resolves.toBe(true)
+    await expect(joined).resolves.toBe(true)
+    expect(result.current.identityState).toEqual({ status: 'confirmed', owner: 'user:1' })
+    expect(result.current.locked).toBe(false)
+  })
+
+  it('OPS-091 三态：核验返回失效后 verifyIdentity 拒绝并锁定', async () => {
+    vi.mocked(fetch).mockResolvedValue({ ok: true, json: async () => ({ owner: 'user:2' }) } as unknown as Response)
+    const { result } = renderSession('user:1')
+    await act(async () => {
+      await expect(result.current.verifyIdentity()).resolves.toBe(false)
+    })
+    expect(result.current.identityState).toEqual({ status: 'invalid', owner: 'user:1' })
+    expect(result.current.locked).toBe(true)
+  })
 })

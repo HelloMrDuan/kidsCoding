@@ -20,7 +20,7 @@ import {
 } from '@/features/progress/lesson-draft'
 import type { ProgramBlock } from '@/features/lessons/blockly/program-tree'
 import {
-  claimLegacyDrafts,
+  hasLegacyClaim,
   isKnownOwner,
   isLegacyDeleted,
   LESSON_DRAFT_OWNER_STORAGE_KEY,
@@ -239,7 +239,7 @@ export function importLegacyForestDraft(
   }
   // Release the import only once the exclusive claim is confirmed; a
   // racing guest or a failed stamp write imports nothing.
-  if (!isKnownOwner(owner) || !claimLegacyDrafts(owner)) {
+  if (!isKnownOwner(owner) || !hasLegacyClaim(owner)) {
     return { ok: false, reason: '旧课堂草稿归属无法确认，未导入。' }
   }
   return {

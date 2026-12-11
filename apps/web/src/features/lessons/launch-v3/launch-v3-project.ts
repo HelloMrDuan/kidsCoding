@@ -21,7 +21,7 @@ import type { DuoMode } from '@/features/lessons/playable-stage/duo-judge'
 import { readGuestProgress, writeGuestProgress } from '@/features/progress/local-progress'
 import { sanitizeSnapshotBlocks, type SnapshotBlock } from '@/features/progress/project-snapshot'
 
-import { claimLegacyDrafts, isConcreteGuestOwner, isKnownOwner } from '../legacy-draft-claim'
+import { hasLegacyClaim, isConcreteGuestOwner, isKnownOwner } from '../legacy-draft-claim'
 import { scopedLessonDraftKey } from '../scoped-draft-key'
 import type { StudioLesson } from '../studio/studio-lesson'
 import { draftKeyFor, type LessonContract } from '../workspace/lesson-contract'
@@ -279,7 +279,7 @@ export function loadLaunchProjectDraft(
   let raw: string | null = null
   try {
     raw = store.getItem(projectStorageKey(lessonId, owner))
-    if (raw === null && isConcreteGuestOwner(owner) && claimLegacyDrafts(owner)) {
+    if (raw === null && isConcreteGuestOwner(owner) && hasLegacyClaim(owner)) {
       // Historical bare-`guest` scoped envelope (pre-cookie).
       raw = store.getItem(projectStorageKey(lessonId, 'guest'))
     }

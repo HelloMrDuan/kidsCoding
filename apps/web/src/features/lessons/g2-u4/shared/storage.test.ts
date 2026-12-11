@@ -91,6 +91,38 @@ describe('G2-U4 草稿库', () => {
     expect(Object.keys(reloaded?.levels ?? {}).sort()).toEqual(['l1', 'l2'])
   })
 
+  it('裸 guest 历史草稿恢复后以恢复的 revision 保存、重开，旧 revision 仍冲突', async () => {
+    window.localStorage.clear()
+    const owner = 'guest:u4-revision-a'
+    const lessonId = 'G2-U4-L03'
+    const legacy = { ...courseDraft(7), revision: 3 }
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const open = indexedDB.open('kidscoding-g2-u4-course', 1)
+      open.onupgradeneeded = () => open.result.createObjectStore('courses')
+      open.onsuccess = () => resolve(open.result)
+      open.onerror = () => reject(open.error)
+    })
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction('courses', 'readwrite')
+      tx.oncomplete = () => resolve()
+      tx.onerror = () => reject(tx.error)
+      tx.objectStore('courses').put(legacy, ['guest', lessonId])
+    })
+    db.close()
+
+    const restored = await loadCourseDraft(owner, lessonId)
+    expect(restored?.revision).toBe(3)
+    expect(restored?.levels.l1.form.name).toBe('作品7')
+    const edited = mergeLevel(restored, 'l2', levelDraft(8))
+    await expect(saveCourseDraft(owner, lessonId, edited, restored!.revision)).resolves.toBe(4)
+    const reopened = await loadCourseDraft(owner, lessonId)
+    expect(reopened?.revision).toBe(4)
+    expect(Object.keys(reopened?.levels ?? {}).sort()).toEqual(['l1', 'l2'])
+    // Stale baseRevision still conflicts; nothing is overwritten.
+    await expect(saveCourseDraft(owner, lessonId, edited, 3)).rejects.toThrow(/另一个页面/)
+    expect(await loadCourseDraft('guest:u4-revision-b', lessonId)).toBeUndefined()
+  })
+
   it('空账号没有草稿', async () => {
     expect(await loadCourseDraft('user:kid-none', 'G2-U4-L06')).toBeUndefined()
     // R4：未知/空身份在存储层 fail-closed，不读无 owner 数据。

@@ -83,8 +83,17 @@ vi.mock('@/features/scratch-create/gui-origin', () => ({
   scratchGuiUrl: () => new URL('http://127.0.0.1:8610/host.html'),
 }))
 
+/** OPS-091 身份核验门桩：默认确认同一 owner；用例可注入 deferred 核验。 */
+const identityHarness = vi.hoisted(() => ({
+  verifyImpl: null as null | (() => Promise<boolean>),
+}))
+
 vi.mock('@/features/create/use-workspace-session', () => ({
-  useWorkspaceSession: () => ({ locked: false, revalidate: vi.fn() }),
+  useWorkspaceSession: () => ({
+    locked: false,
+    revalidate: vi.fn(),
+    verifyIdentity: () => identityHarness.verifyImpl ? identityHarness.verifyImpl() : Promise.resolve(true),
+  }),
 }))
 
 vi.mock('./course-project-store', () => ({
@@ -122,6 +131,7 @@ type JudgeImpl = () => Promise<{ passed: boolean; detail: string }>
 async function renderReadyEditor(
   saveImpl: SaveImpl,
   judgeImpl: JudgeImpl = async () => ({ passed: true, detail: '目标已达成' }),
+  owner = 'test-owner',
 ) {
   const judge = vi.fn(judgeImpl)
   const onPassed = vi.fn()
@@ -135,10 +145,11 @@ async function renderReadyEditor(
     revision: 0,
   })
   vi.mocked(saveCourseProject).mockImplementation(saveImpl as never)
-  render(
+  const view = render(
     <ScratchCourseEditor
+      key={owner}
       course={singleStepCourse}
-      owner="test-owner"
+      owner={owner}
       host="http://127.0.0.1:8610/host.html"
       judge={judge as never}
       onSaved={onSaved}
@@ -148,7 +159,29 @@ async function renderReadyEditor(
   await waitFor(() => expect(screen.getByTitle('Scratch 完整课程编辑器')).toBeInTheDocument())
   fireEvent.load(screen.getByTitle('Scratch 完整课程编辑器'))
   await waitFor(() => expect(screen.getByRole('button', { name: '检查任务' })).toBeEnabled())
-  return { judge, onPassed, onSaved }
+  // Simulate the identity-boundary remount after an account switch:
+  // a fresh editor for the new owner with its own callbacks, while the
+  // previous owner's in-flight submission is still pending.
+  const switchOwner = async (nextOwner: string) => {
+    const nextOnPassed = vi.fn()
+    const nextOnSaved = vi.fn()
+    view.rerender(
+      <ScratchCourseEditor
+        key={nextOwner}
+        course={singleStepCourse}
+        owner={nextOwner}
+        host="http://127.0.0.1:8610/host.html"
+        judge={judge as never}
+        onSaved={nextOnSaved}
+        onPassed={nextOnPassed}
+      />,
+    )
+    await waitFor(() => expect(screen.getByTitle('Scratch 完整课程编辑器')).toBeInTheDocument())
+    fireEvent.load(screen.getByTitle('Scratch 完整课程编辑器'))
+    await waitFor(() => expect(screen.getByRole('button', { name: '检查任务' })).toBeEnabled())
+    return { onPassed: nextOnPassed, onSaved: nextOnSaved }
+  }
+  return { judge, onPassed, onSaved, switchOwner }
 }
 
 /** 经生产代码同一路径（bridgeMessage）注入宿主推送。 */
@@ -200,6 +233,7 @@ describe('ScratchCourseEditor 最终提交阶段保护（n15 重写）', () => {
     bridgeHarness.hostState.runId = 1
     bridgeHarness.hostState.editSeq = 2
     bridgeHarness.hostState.throwStale = false
+    identityHarness.verifyImpl = null
   })
 
   it('n15a 提交点之前重启绿旗：校验发现身份变化，中止且无提前发布', async () => {
@@ -517,5 +551,129 @@ describe('ScratchCourseEditor 最终提交阶段保护（n15 重写）', () => {
       expect((call[2] as { verified?: boolean }).verified).toBe(true)
     }
     expectGuardReleased()
+  })
+})
+
+/**
+ * OPS-091 HOLD round 2: owner-switch in-flight isolation for signed-in
+ * identities. The E2E trial has no Supabase, so a real browser cannot
+ * mount a `user:` owner; these component tests drive the same editor
+ * submission path with deferred judge/save and the identity-boundary
+ * remount (`key={owner}`), asserting the in-flight submission lands
+ * only under the original owner and publishes only to its callbacks.
+ * Guest A→B judgement/persistence/callback isolation is covered by
+ * real-browser E2E in the ops-091 trial.
+ */
+describe('ScratchCourseEditor owner-switch in-flight isolation (OPS-091 HOLD round 2)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    bridgeHarness.instances.length = 0
+    bridgeHarness.forwardedKeys.length = 0
+    bridgeHarness.hostState.sessionId = 'session-1'
+    bridgeHarness.hostState.runId = 1
+    bridgeHarness.hostState.editSeq = 2
+    bridgeHarness.hostState.throwStale = false
+    identityHarness.verifyImpl = null
+  })
+
+  it('user:A judgement in flight, switch to user:B: submission lands only under A, B inherits nothing', async () => {
+    const judging = deferred<{ passed: boolean; detail: string }>()
+    const { judge, onPassed, onSaved, switchOwner } = await renderReadyEditor(
+      async () => 1,
+      () => judging.promise,
+      'user:a',
+    )
+    fireEvent.click(screen.getByRole('button', { name: '检查任务' }))
+    await waitFor(() => expect(judge).toHaveBeenCalledTimes(1))
+    // Account switch mid-judgement: boundary remounts a fresh editor
+    // for user:B while A's judgement is still pending.
+    const b = await switchOwner('user:b')
+    expect(loadCourseProject).toHaveBeenCalledWith('user:b', 'g2-u2-l02')
+    judging.resolve({ passed: true, detail: '目标已达成' })
+    await waitFor(() => expect(onPassed).toHaveBeenCalledTimes(1))
+    // Persisted exactly once, under A only; B's namespace untouched.
+    expect(saveCourseProject).toHaveBeenCalledTimes(1)
+    expect(saveCourseProject).toHaveBeenCalledWith('user:a', 'g2-u2-l02',
+      expect.objectContaining({ verified: true, achievementEarned: true }))
+    expect(onSaved).toHaveBeenCalledTimes(1)
+    // No callback publication to B, and B's surface shows no pass.
+    expect(b.onPassed).not.toHaveBeenCalled()
+    expect(b.onSaved).not.toHaveBeenCalled()
+    expect(screen.queryByText('全部完成')).not.toBeInTheDocument()
+  })
+
+  it('guest persistence in flight, switch to user: submission lands only under the guest', async () => {
+    const saving = deferred<number>()
+    const { onPassed, onSaved, switchOwner } = await renderReadyEditor(
+      () => saving.promise,
+      async () => ({ passed: true, detail: '目标已达成' }),
+      'guest:11111111-1111-4111-8111-111111111111',
+    )
+    fireEvent.click(screen.getByRole('button', { name: '检查任务' }))
+    // Judgement done, persistence (the commit point) still in flight.
+    await waitFor(() => expect(saveCourseProject).toHaveBeenCalledTimes(1))
+    expect(saveCourseProject).toHaveBeenCalledWith(
+      'guest:11111111-1111-4111-8111-111111111111', 'g2-u2-l02', expect.anything())
+    const b = await switchOwner('user:alice')
+    saving.resolve(1)
+    await waitFor(() => expect(onPassed).toHaveBeenCalledTimes(1))
+    expect(onSaved).toHaveBeenCalledTimes(1)
+    // The signed-in account inherits no pass, work or callback.
+    expect(saveCourseProject).toHaveBeenCalledTimes(1)
+    expect(b.onPassed).not.toHaveBeenCalled()
+    expect(b.onSaved).not.toHaveBeenCalled()
+    expect(screen.queryByText('全部完成')).not.toBeInTheDocument()
+  })
+
+  it('identity verifying: old judgement does not publish until verification returns', async () => {
+    const verifying = deferred<boolean>()
+    identityHarness.verifyImpl = () => verifying.promise
+    const { onPassed, onSaved } = await renderReadyEditor(async () => 1)
+    fireEvent.click(screen.getByRole('button', { name: '检查任务' }))
+    // Judgement finished, commit guard engaged, identity verification
+    // still in flight: nothing persisted, nothing published.
+    await waitFor(() => expect(document.querySelector('[data-commit-guard="on"]')).not.toBeNull())
+    await act(async () => { await Promise.resolve() })
+    expect(saveCourseProject).not.toHaveBeenCalled()
+    expect(onSaved).not.toHaveBeenCalled()
+    expect(onPassed).not.toHaveBeenCalled()
+    verifying.resolve(true)
+    await waitFor(() => expect(onPassed).toHaveBeenCalledTimes(1))
+    expect(saveCourseProject).toHaveBeenCalledTimes(1)
+    expect(onSaved).toHaveBeenCalledTimes(1)
+  })
+
+  it('identity invalid after verification: judgement publication is rejected', async () => {
+    const verifying = deferred<boolean>()
+    identityHarness.verifyImpl = () => verifying.promise
+    const { onPassed, onSaved } = await renderReadyEditor(async () => 1)
+    fireEvent.click(screen.getByRole('button', { name: '检查任务' }))
+    await waitFor(() => expect(document.querySelector('[data-commit-guard="on"]')).not.toBeNull())
+    verifying.resolve(false)
+    await waitFor(() => expect(screen.getByText(/结果未发布/)).toBeInTheDocument())
+    expect(saveCourseProject).not.toHaveBeenCalled()
+    expect(onSaved).not.toHaveBeenCalled()
+    expect(onPassed).not.toHaveBeenCalled()
+    expect(screen.queryByText('全部完成')).not.toBeInTheDocument()
+  })
+
+  it('identity confirmed same owner: judgement publishes normally', async () => {
+    identityHarness.verifyImpl = async () => true
+    const { onPassed, onSaved } = await renderReadyEditor(async () => 1)
+    fireEvent.click(screen.getByRole('button', { name: '检查任务' }))
+    await waitFor(() => expect(onPassed).toHaveBeenCalledTimes(1))
+    expect(saveCourseProject).toHaveBeenCalledTimes(1)
+    expect(onSaved).toHaveBeenCalledWith({ verified: true })
+  })
+
+  it('identity changes during persistence: record lands under A, publication rejected', async () => {
+    let calls = 0
+    identityHarness.verifyImpl = async () => { calls += 1; return calls === 1 }
+    const { onPassed, onSaved } = await renderReadyEditor(async () => 1)
+    fireEvent.click(screen.getByRole('button', { name: '检查任务' }))
+    await waitFor(() => expect(screen.getByText(/结果未发布/)).toBeInTheDocument())
+    expect(saveCourseProject).toHaveBeenCalledTimes(1)
+    expect(onSaved).not.toHaveBeenCalled()
+    expect(onPassed).not.toHaveBeenCalled()
   })
 })
