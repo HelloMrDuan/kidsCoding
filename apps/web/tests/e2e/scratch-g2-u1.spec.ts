@@ -9,11 +9,17 @@ const L01 = 'G2-U1-L01'
 const L01_SAMPLE = 'public/scratch-samples/g2-u1-l01-park-friends.sb3.b64'
 
 test.describe('G2-U1-L01 认识舞台与精灵', () => {
-  test('catalog entry opens the lab; clicking each sprite runs its own click script in the VM (practice A + prediction)', async ({page}) => {
-    test.setTimeout(150_000)
+  test('catalog trial opens the accepted golden workbench; the legacy lab still runs each sprite click script in the VM (practice A + prediction)', async ({page}) => {
+    test.setTimeout(180_000)
     await page.goto(`/learn/catalog/${L01}`)
     await expect(page.getByTestId('catalog-lesson-maturity')).toHaveAttribute('data-level', '3')
     await page.getByTestId('scratch-trial-entry').click()
+    // OPS-086: the catalog trial entry now opens the accepted Scratch teaching
+    // workbench. The legacy lab below stays directly reachable and remains the
+    // page under test for real VM sprite behaviour.
+    await expect(page).toHaveURL(new RegExp(`/learn/scratch-lab/${L01}/golden$`))
+    await expect(page.getByRole('button', {name: '任务指引'})).toBeVisible({timeout: 90_000})
+    await page.goto(`/learn/scratch-lab/${L01}`)
     await expect(page.getByTestId('g2-vm-status')).toContainText('已加载项目', {timeout: 60_000})
     await expect(page.getByRole('heading', {name: '认识舞台与精灵'})).toBeVisible()
     await expect(page.getByText('不保存正式成绩').first()).toBeVisible()
@@ -248,11 +254,13 @@ const L02 = 'G2-U1-L02'
 const L02_SAMPLE = 'public/scratch-samples/g2-u1-l02-cat-costumes.sb3.b64'
 
 test.describe('G2-U1-L02 角色换造型', () => {
-  test('catalog entry opens the costume lab; the VM answers the prediction; switching to “挥手” really changes the sprite costume (practice A)', async ({page}) => {
+  test('catalog opens the golden classroom; the legacy lab still restores and runs the costume project', async ({page}) => {
     test.setTimeout(150_000)
     await page.goto(`/learn/catalog/${L02}`)
     await expect(page.getByTestId('catalog-lesson-maturity')).toHaveAttribute('data-level', '3')
     await page.getByTestId('scratch-trial-entry').click()
+    await expect(page).toHaveURL(new RegExp(`/learn/scratch-lab/${L02}/golden$`))
+    await page.goto(`/learn/scratch-lab/${L02}`)
     await expect(page.getByTestId('g2-vm-status')).toContainText('已加载项目', {timeout: 60_000})
     await expect(page.getByRole('heading', {name: '角色换造型'})).toBeVisible()
     await expect(page.getByTestId('g2-backdrop')).toHaveText('演出舞台')
@@ -632,6 +640,8 @@ test.describe('G2-U1-L04 运动积木初体验', () => {
     await page.goto(`/learn/catalog/${L04}`)
     await expect(page.getByTestId('catalog-lesson-maturity')).toHaveAttribute('data-level', '3')
     await page.getByTestId('scratch-trial-entry').click()
+    await expect(page).toHaveURL(new RegExp(`/learn/scratch-lab/${L04}/golden$`))
+    await page.goto(`/learn/scratch-lab/${L04}`)
     await expect(page.getByTestId('g2-vm-status')).toContainText('已加载项目', {timeout: 60_000})
     await expect(page.getByRole('heading', {name: '运动积木初体验'})).toBeVisible()
     await expect(page.getByTestId('g2-backdrop')).toHaveText('小河边')
@@ -791,6 +801,8 @@ test.describe('G2-U1-L05 广播第一条消息', () => {
     await page.goto(`/learn/catalog/${L05}`)
     await expect(page.getByTestId('catalog-lesson-maturity')).toHaveAttribute('data-level', '3')
     await page.getByTestId('scratch-trial-entry').click()
+    await expect(page).toHaveURL(new RegExp(`/learn/scratch-lab/${L05}/golden$`))
+    await page.goto(`/learn/scratch-lab/${L05}`)
     await expect(page.getByTestId('g2-vm-status')).toContainText('已加载项目', {timeout: 60_000})
     await expect(page.getByRole('heading', {name: '广播第一条消息'})).toBeVisible()
     await expect(page.getByTestId('g2-backdrop')).toHaveText('幕布舞台')
@@ -965,6 +977,8 @@ test.describe('G2-U1-L06 制作生日贺卡', () => {
     await page.goto(`/learn/catalog/${L06}`)
     await expect(page.getByTestId('catalog-lesson-maturity')).toHaveAttribute('data-level', '3')
     await page.getByTestId('scratch-trial-entry').click()
+    await expect(page).toHaveURL(new RegExp(`/learn/scratch-lab/${L06}/golden$`))
+    await page.goto(`/learn/scratch-lab/${L06}`)
     await expect(page.getByTestId('g2-vm-status')).toContainText('已加载项目', {timeout: 60_000})
     await expect(page.getByRole('heading', {name: '制作生日贺卡'})).toBeVisible()
     await expect(speechLog(page)).toContainText('还没有点绿旗')
@@ -1163,6 +1177,8 @@ test.describe('G2-U2-L01 让角色走路有帧动画', () => {
     await page.goto(`/learn/catalog/${U2L01}`)
     await expect(page.getByTestId('catalog-lesson-maturity')).toHaveAttribute('data-level', '3')
     await page.getByTestId('scratch-trial-entry').click()
+    await expect(page).toHaveURL(new RegExp(`/learn/scratch-lab/${U2L01}/golden$`))
+    await page.goto(`/learn/scratch-lab/${U2L01}`)
     await expect(page.getByTestId('g2-vm-status')).toContainText('已加载项目', {timeout: 60_000})
     await expect(page.getByRole('heading', {name: '让角色走路有帧动画'})).toBeVisible()
     await expect(page.getByTestId('g2-backdrop')).toHaveText('回家的小路')
@@ -1526,6 +1542,8 @@ test.describe('G2-U2-L03 音乐节奏舞台', () => {
     await page.goto(`/learn/catalog/${U2L03}`)
     await expect(page.getByTestId('catalog-lesson-maturity')).toHaveAttribute('data-level', '3')
     await page.getByTestId('scratch-trial-entry').click()
+    await expect(page).toHaveURL(new RegExp(`/learn/scratch-lab/${U2L03}/golden$`))
+    await page.goto(`/learn/scratch-lab/${U2L03}`)
     await expect(page.getByTestId('g2-vm-status')).toContainText('已加载项目', {timeout: 60_000})
     await expect(page.getByRole('heading', {name: '音乐节奏舞台'})).toBeVisible()
     await expect(beatLog(page)).toContainText('还没有点绿旗')
@@ -1717,6 +1735,8 @@ test.describe('G2-U2-L04 循环飞舞的蝴蝶', () => {
     await page.goto(`/learn/catalog/${U2L04}`)
     await expect(page.getByTestId('catalog-lesson-maturity')).toHaveAttribute('data-level', '3')
     await page.getByTestId('scratch-trial-entry').click()
+    await expect(page).toHaveURL(new RegExp(`/learn/scratch-lab/${U2L04}/golden$`))
+    await page.goto(`/learn/scratch-lab/${U2L04}`)
     await expect(page.getByTestId('g2-vm-status')).toContainText('已加载项目', {timeout: 60_000})
     await expect(page.getByRole('heading', {name: '循环飞舞的蝴蝶'})).toBeVisible()
     await expect(flightLog(page)).toContainText('还没有点绿旗')
@@ -1864,6 +1884,8 @@ test.describe('G2-U2-L05 两只精灵同步表演', () => {
     await page.goto(`/learn/catalog/${U2L05}`)
     await expect(page.getByTestId('catalog-lesson-maturity')).toHaveAttribute('data-level', '3')
     await page.getByTestId('scratch-trial-entry').click()
+    await expect(page).toHaveURL(new RegExp(`/learn/scratch-lab/${U2L05}/golden$`))
+    await page.goto(`/learn/scratch-lab/${U2L05}`)
     await expect(page.getByTestId('g2-vm-status')).toContainText('已加载项目', {timeout: 60_000})
     await expect(page.getByRole('heading', {name: '两只精灵同步表演'})).toBeVisible()
     await expect(page.getByTestId('g2-backdrop')).toHaveText('森林剧场')
@@ -2035,6 +2057,8 @@ test.describe('G2-U2-L06 音乐动画短片', () => {
     await page.goto(`/learn/catalog/${U2L06}`)
     await expect(page.getByTestId('catalog-lesson-maturity')).toHaveAttribute('data-level', '3')
     await page.getByTestId('scratch-trial-entry').click()
+    await expect(page).toHaveURL(new RegExp(`/learn/scratch-lab/${U2L06}/golden$`))
+    await page.goto(`/learn/scratch-lab/${U2L06}`)
     await expect(page.getByTestId('g2-vm-status')).toContainText('已加载项目', {timeout: 60_000})
     await expect(page.getByRole('heading', {name: '音乐动画短片'})).toBeVisible()
     await expect(page.getByTestId('g2-backdrop')).toHaveText('开场')

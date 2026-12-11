@@ -91,6 +91,14 @@ export type SlotRunAdapter = {
   stop: () => void
   /** Return the stage to its start without replacing or saving the script. */
   reset?: () => void
+  /**
+   * OPS-085: tell an adapter whose stage is seeded per level which level is
+   * active, before the shell resets the stage. G1-U1-L03's practice level
+   * opens on its own start scene (snow mountain) while the lesson defaults to
+   * the forest, so the shell reset must show the level's scene. Absent = the
+   * adapter's stage does not depend on the active step.
+   */
+  setStep?: (stepIndex: number) => void
   /** Same shape as EngineState. Must not throw (the shell keeps the last state on error). */
   getState: () => EngineState
   /**

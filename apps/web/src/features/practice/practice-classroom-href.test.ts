@@ -44,9 +44,14 @@ describe('OPS-084 practice classroom routing', () => {
   })
 
   it('follows a registered non-golden trial route instead of inventing one', () => {
-    const maturity = getLessonMaturity('G2-U1-L02')
-    expect(maturity?.trialRoute).toBe('/learn/scratch-lab/G2-U1-L02')
-    expect(practiceClassroomHref(level('G2-U1-L02', 'scratch'))).toBe('/learn/scratch-lab/G2-U1-L02')
+    // G2-U1-L02 was the original sample (2026-12-07), but #644 migrated it to
+    // the golden workbench afterwards, so its trialRoute is now golden. G2-U3-L03
+    // keeps a registered non-golden Studio route, and it differs from the scratch
+    // fallback ('/learn/scratch-lab/G2-U3-L03'), so this still proves the
+    // registry is followed instead of inventing a route.
+    const maturity = getLessonMaturity('G2-U3-L03')
+    expect(maturity?.trialRoute).toBe('/studio/scratch/g2-u3-l03')
+    expect(practiceClassroomHref(level('G2-U3-L03', 'scratch'))).toBe('/studio/scratch/g2-u3-l03')
   })
 
   it('falls back to the engine classroom only when no trial route is registered', () => {

@@ -97,6 +97,7 @@ on:
       - 'apps/web/tests/e2e/guest-story.spec.ts'
       - 'apps/web/tests/e2e/g1-u1-l01-workspace.spec.ts'
       - 'apps/web/tests/e2e/g1-golden-story.spec.ts'
+      - 'apps/web/tests/e2e/g1-story-golden-family.spec.ts'
       - 'apps/web/tests/e2e/blockly-first-run.spec.ts'
       - 'apps/web/tests/e2e/blockly-forest-sequence.spec.ts'
       - 'apps/web/tests/e2e/blockly-meadow-journey.spec.ts'
@@ -196,7 +197,7 @@ jobs:
       - name: ESLint
         run: npm run lint
       - name: Curriculum contract tests
-        run: npx vitest run src/content/curriculum/full-catalog-v1.test.ts src/features/curriculum/full-catalog-access.test.ts src/app/api/curriculum/catalog/route.test.ts src/features/python-lab/python-lab-grade.test.ts src/features/python-lab/python-multi-grade.test.ts src/features/curriculum/release-readiness.test.ts src/features/progress/local-practice.test.ts src/features/progress/cloud-python-drafts.test.ts src/app/api/practice/drafts/route.test.ts src/features/scratch-vm/scratch-local-draft.test.ts src/features/scratch-vm/scratch-cloud-draft.test.ts src/app/api/practice/scratch/route.test.ts src/features/lessons/playable-stage/use-block-executor.test.ts src/features/lessons/playable-stage/duo-executor.test.ts src/features/lessons/playable-stage/duo-dialogue-executor.test.ts src/features/lessons/playable-stage/duo-graduation-executor.test.ts src/features/lessons/complete-launch-lesson.test.ts src/features/progress/local-progress-storage.test.ts src/features/projects/build-project-completion-copy.test.ts src/features/projects/project-complete-card.test.tsx src/content/curriculum/foundation-units.test.ts src/features/curriculum/teaching-review.test.ts src/content/curriculum/duo-lesson-hints.test.ts src/features/lessons/grid/grid-engine.test.ts src/features/lessons/grid/grid-stage.test.tsx src/features/curriculum/engine-capabilities.test.ts src/content/curriculum/g0-u1-grid-lessons.test.ts src/features/lessons/grid/grid-draft.test.ts src/features/lessons/grid/grid-lab-pointer.test.ts src/features/lessons/voice/read-aloud.test.tsx src/features/curriculum/lesson-maturity.test.ts src/features/curriculum/lesson-schema.test.ts src/features/curriculum/child-trial.test.ts src/features/lessons/build-hint-state.test.ts src/features/lessons/remedial-routing.test.ts src/features/lessons/blockly/run-feedback.test.ts src/features/lessons/blockly/tq008-lesson-judging.test.ts src/features/lessons/blockly/observable-run.test.ts src/features/lessons/playable-stage/playable-stage-feedback.test.tsx src/content/curriculum/tq009-copy-alignment.test.ts src/content/curriculum/tq010-mistake-steps.test.ts src/features/lessons/playable-stage/playable-stage-mistake.test.tsx src/content/curriculum/tq011-practice-steps.test.ts src/features/lessons/playable-stage/playable-stage-practice.test.tsx src/content/curriculum/tq012-unit-projects.test.ts src/features/lessons/playable-stage/unit-project.test.tsx src/features/progress/project-snapshot.test.ts src/features/lessons/playable-stage/stage-walk.test.ts src/features/lessons/use-back-scroll-restore.test.ts src/app/api/guest/route.test.ts src/features/progress/guest-snapshot-payload.test.ts src/features/privacy/child-privacy-migration.test.ts src/features/progress/sync-guest-snapshot.test.ts src/features/lessons/guided-lesson-shell.test.tsx src/features/scratch-g2/scratch-g2-program.test.ts src/features/scratch-g2/scratch-g2-draft.test.ts src/features/lessons/golden-scratch/concert-runtime.test.ts src/features/lessons/golden-scratch/meteor-runtime.test.ts src/content/curriculum/g2-u1-scratch-lessons.test.ts src/app/api/guardian-consent/route.test.ts src/features/privacy/guardian-consent-migration.test.ts src/features/parent/guardian-consent-button.test.tsx src/features/parent/lesson-knowledge.test.ts src/features/parent/build-parent-growth-report.test.ts src/features/parent/growth-knowledge-section.test.tsx src/app/parent/overview/page.test.tsx src/app/admin/catalog/page.test.tsx src/app/learn/catalog/status-sync-sys104.test.tsx src/features/ai-python/fruit-classifier.test.ts src/features/ai-python/u3-local-engines.test.ts
+        run: npx vitest run src/content/curriculum/full-catalog-v1.test.ts src/features/curriculum/full-catalog-access.test.ts src/app/api/curriculum/catalog/route.test.ts src/features/python-lab/python-lab-grade.test.ts src/features/python-lab/python-multi-grade.test.ts src/features/curriculum/release-readiness.test.ts src/features/progress/local-practice.test.ts src/features/progress/cloud-python-drafts.test.ts src/app/api/practice/drafts/route.test.ts src/features/scratch-vm/scratch-local-draft.test.ts src/features/scratch-vm/scratch-cloud-draft.test.ts src/app/api/practice/scratch/route.test.ts src/features/lessons/playable-stage/use-block-executor.test.ts src/features/lessons/playable-stage/duo-executor.test.ts src/features/lessons/playable-stage/duo-dialogue-executor.test.ts src/features/lessons/playable-stage/duo-graduation-executor.test.ts src/features/lessons/complete-launch-lesson.test.ts src/features/progress/local-progress-storage.test.ts src/features/projects/build-project-completion-copy.test.ts src/features/projects/project-complete-card.test.tsx src/content/curriculum/foundation-units.test.ts src/features/curriculum/teaching-review.test.ts src/content/curriculum/duo-lesson-hints.test.ts src/features/lessons/grid/grid-engine.test.ts src/features/lessons/grid/grid-stage.test.tsx src/features/curriculum/engine-capabilities.test.ts src/content/curriculum/g0-u1-grid-lessons.test.ts src/features/lessons/grid/grid-draft.test.ts src/features/lessons/grid/grid-lab-pointer.test.ts src/features/lessons/voice/read-aloud.test.tsx src/features/curriculum/lesson-maturity.test.ts src/features/curriculum/lesson-schema.test.ts src/features/curriculum/child-trial.test.ts src/features/lessons/build-hint-state.test.ts src/features/lessons/remedial-routing.test.ts src/features/lessons/blockly/run-feedback.test.ts src/features/lessons/blockly/tq008-lesson-judging.test.ts src/features/lessons/blockly/observable-run.test.ts src/features/lessons/playable-stage/playable-stage-feedback.test.tsx src/content/curriculum/tq009-copy-alignment.test.ts src/content/curriculum/tq010-mistake-steps.test.ts src/features/lessons/playable-stage/playable-stage-mistake.test.tsx src/content/curriculum/tq011-practice-steps.test.ts src/features/lessons/playable-stage/playable-stage-practice.test.tsx src/content/curriculum/tq012-unit-projects.test.ts src/features/lessons/playable-stage/unit-project.test.tsx src/features/progress/project-snapshot.test.ts src/features/lessons/playable-stage/stage-walk.test.ts src/features/lessons/use-back-scroll-restore.test.ts src/app/api/guest/route.test.ts src/features/progress/guest-snapshot-payload.test.ts src/features/privacy/child-privacy-migration.test.ts src/features/progress/sync-guest-snapshot.test.ts src/features/lessons/guided-lesson-shell.test.tsx src/features/scratch-g2/scratch-g2-program.test.ts src/features/scratch-g2/scratch-g2-draft.test.ts src/features/lessons/golden-scratch/concert-runtime.test.ts src/features/lessons/golden-scratch/meteor-runtime.test.ts src/features/lessons/golden-scratch/cat-costumes-runtime.test.ts src/features/lessons/golden-scratch/legacy-g2-runtime.test.ts src/content/curriculum/g2-u1-scratch-lessons.test.ts src/app/api/guardian-consent/route.test.ts src/features/privacy/guardian-consent-migration.test.ts src/features/parent/guardian-consent-button.test.tsx src/features/parent/lesson-knowledge.test.ts src/features/parent/build-parent-growth-report.test.ts src/features/parent/growth-knowledge-section.test.tsx src/app/parent/overview/page.test.tsx src/app/admin/catalog/page.test.tsx src/app/learn/catalog/status-sync-sys104.test.tsx src/features/ai-python/fruit-classifier.test.ts src/features/ai-python/u3-local-engines.test.ts
       - name: Production build
         run: npm run build
       - name: Frozen V2 tokens and recorded contrast limitations
@@ -703,15 +704,15 @@ jobs:
         run: npx vitest run src/features/lessons/story/g1-u1-l01-contract.test.ts src/features/lessons/story/g1-u1-l01-draft.test.ts src/features/lessons/story/g1-u1-l01-judging.test.ts src/features/lessons/story/g1-u1-l01-blockly-ops.test.ts src/features/lessons/story/g1-u1-l01-run-adapter.test.ts src/features/lessons/story/g1-u1-l01-slot.test.tsx src/content/curriculum/g1-u1-story-lessons.test.ts
       - name: Install real Chrome for browser E2E
         run: npx playwright install chrome --with-deps
-      - name: Run G1-U1-L01 desktop shard and Golden four-viewport suite with real Chrome
+      - name: Run G1 desktop shard, Golden four-viewport and OPS-085 family suites with real Chrome
         timeout-minutes: 7
         env:
           PLAYWRIGHT_JUNIT_OUTPUT_NAME: test-results/g1-u1-l01-desktop/junit.xml
-        run: npx playwright test tests/e2e/g1-u1-l01-workspace.spec.ts tests/e2e/g1-golden-story.spec.ts --project=desktop --grep "E1 |E3 |E5 |E6 |E8 |E9 |E10 |G1-U1-L01 Golden" --reporter=list,junit --output=test-results/g1-u1-l01-desktop
+        run: npx playwright test tests/e2e/g1-u1-l01-workspace.spec.ts tests/e2e/g1-golden-story.spec.ts tests/e2e/g1-story-golden-family.spec.ts --project=desktop --grep "E1 |E3 |E5 |E6 |E8 |E9 |E10 |G1-U1-L01 Golden|OPS-085" --reporter=list,junit --output=test-results/g1-u1-l01-desktop
       - name: Verify desktop shard counts (no silent skipping or shrinking)
         timeout-minutes: 1
         env:
-          WANT_TOTAL: '12'
+          WANT_TOTAL: '15'
           WANT_SKIPPED: '0'
         run: |
           python3 - <<'PY'
@@ -1268,9 +1269,15 @@ jobs:
   # workspace to hydrate on localhost), so it runs in its own job instead of
   # the app-server-only practice-e2e job. Server startup mirrors the g3
   # browser-trial jobs (serve.mjs + production build + next start).
+  # SYS-126 (2026-12-11, documented exception like SYS-113, approved by the
+  # project owner): OPS-088 moves 33 G2 practices + 2 unit projects to the
+  # golden workbench and keeps all 85 practice-g2 cases. Measured locally with
+  # this config: 85 passed in 9.9m (605 s); main 379fd167 step was 5m13s.
+  # Budget only: job 15 -> 18, test step 8 -> 12. Scope, assertions, retries,
+  # workers and triggers are unchanged.
   practice-e2e-g2:
     name: practice-e2e-g2
-    timeout-minutes: 15
+    timeout-minutes: 18
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -1316,7 +1323,7 @@ jobs:
           echo "--- next start log ---"; tail -100 /tmp/next-start.log || true
           exit 1
       - name: Run G2 practice specs (OPS-065, real Chrome, localhost base)
-        timeout-minutes: 8
+        timeout-minutes: 12
         env:
           PRACTICE_E2E_BASE: http://localhost:3100
         run: npx playwright test -c playwright.practice-g2.config.ts

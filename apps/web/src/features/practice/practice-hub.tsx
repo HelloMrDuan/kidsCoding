@@ -6,14 +6,7 @@ import { useCallback, useState, useSyncExternalStore } from 'react'
 import type { PracticeKind, PracticeLevel } from './practice-model'
 import { getPracticeLevel, getUnitPracticeProject, unitPracticeRoute } from './practice-registry'
 import { PRACTICE_CHANGED_EVENT, readPracticeDraft } from './practice-storage'
-import { EventPracticeRunner } from './event-practice-runner'
-import { G3PracticeRunner } from './g3-practice-runner'
-import { GridPracticeRunner } from './grid-practice-runner'
-import { SharedStoryPracticeRunner } from './g1-story-practice-runner'
-import { StoryPracticeRunner } from './story-practice-runner'
-import { ScratchPracticeRunner } from './scratch-practice-runner'
-import { U4PracticeRunner } from './u4-practice-runner'
-import { WorkspacePracticeRunner } from './workspace-practice-runner'
+import { PracticeExerciseRunner } from './practice-exercise-runner'
 
 const KINDS: Array<{ kind: PracticeKind; label: string; hint: string }> = [
   { kind: 'basic', label: '基础', hint: '同一概念，换一个场景独立完成' },
@@ -138,25 +131,7 @@ function PracticeHubBody({
           </nav>
         </header>
 
-        {exercise.engine === 'story' && exercise.lessonId === 'G1-U1-L01' ? (
-          <StoryPracticeRunner key={exercise.id} exercise={exercise} owner={owner} onSaved={() => {}} />
-        ) : exercise.engine === 'story' ? (
-          <SharedStoryPracticeRunner key={exercise.id} exercise={exercise} owner={owner} onSaved={() => {}} />
-        ) : exercise.engine === 'event' ? (
-          <EventPracticeRunner key={exercise.id} exercise={exercise} owner={owner} onSaved={() => {}} />
-        ) : exercise.engine === 'grid' ? (
-          <GridPracticeRunner key={exercise.id} exercise={exercise} owner={owner} onSaved={() => {}} />
-        ) : exercise.engine === 'scratch' && exercise.platform === 'g3-golden' ? (
-          <G3PracticeRunner key={exercise.id} exercise={exercise} owner={owner} host={host} onSaved={() => {}} />
-        ) : exercise.engine === 'scratch' ? (
-          <ScratchPracticeRunner key={exercise.id} exercise={exercise} owner={owner} classroomHref={classroomHref} onSaved={() => {}} />
-        ) : exercise.engine === 'workspace' ? (
-          <WorkspacePracticeRunner key={exercise.id} exercise={exercise} owner={owner} onSaved={() => {}} />
-        ) : exercise.engine === 'u4' ? (
-          <U4PracticeRunner key={exercise.id} exercise={exercise} owner={owner} host={host} onSaved={() => {}} />
-        ) : (
-          <p className="rounded-2xl bg-white p-5 text-sm text-slate-600">这类练习暂时只在单元的正式课堂中使用。</p>
-        )}
+        <PracticeExerciseRunner key={exercise.id} exercise={exercise} owner={owner} host={host} classroomHref={classroomHref} />
 
         {project ? (
           <section className="rounded-[2rem] border-2 border-amber-200 bg-white p-5 shadow-sm">

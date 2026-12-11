@@ -41,6 +41,26 @@ describe('G1-U1 configurable story runtime', () => {
     expect(fail.failure).toBe('wrong_start_scene')
   })
 
+  it('L03 practice opens on its own snow backdrop and still rejects forest-first', () => {
+    const value = lesson('G1-U1-L03')
+    const practice = value.steps.find((step) => step.id === 'scene-practice')!
+    // OPS-085: the level promises “开场雪山”; the lesson default is forest, so
+    // the runtime must seed the level's own start scene. Before this override
+    // the goal was unsatisfiable (frames[0] was always forest).
+    const correct = [...practice.starterBlocks, ...blocks(scene('forest'))]
+    const pass = judgeStory(value, practice, correct)
+    expect(pass.passed).toBe(true)
+    expect(pass.sim.frames[0].state.scene).toBe('snow_mountain')
+
+    const forestFirst = [
+      { type: 'when_start' },
+      ...blocks(scene('forest'), move(40), scene('snow_mountain')),
+    ]
+    expect(judgeStory(value, practice, forestFirst).failure).toBe('wrong_start_scene')
+    // Other levels of the same lesson keep the lesson default.
+    expect(judgeStory(value, value.steps[1], value.steps[1].starterBlocks).sim.frames[0].state.scene).toBe('forest')
+  })
+
   it('L04: enter before say before exit; wrong starter reports wrong order', () => {
     const value = lesson('G1-U1-L04')
     const correct = [

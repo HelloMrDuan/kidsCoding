@@ -6,10 +6,12 @@ import { g2ScratchLessons } from '@/content/curriculum/g2-u1-scratch-lessons'
 import { launchLessons } from '@/content/curriculum/launch-lessons'
 import { eventV3Route, isEventV3LessonId } from '@/features/lessons/event-v3/event-v3-lessons'
 import { gridV3Route, isGridV3LessonId } from '@/features/lessons/grid-v3/grid-v3-lessons'
+import { listStoryLessons } from '@/features/lessons/story/story-registry'
 import { getCatalogLesson, getLessonContentStage } from './full-catalog-access'
 import { validTrialsFor } from './child-trial'
 import { EXAMPLE_DEBT_BASELINE } from './lesson-schema'
 import { evaluateLessonRelease, getLessonReleaseRecord, releaseRequirements, type ReleaseContext } from './release-readiness'
+import { isLegacyG2GoldenId, isLegacyG2GoldenOpen, LEGACY_G2_GOLDEN_OPEN_IDS } from '@/features/lessons/golden-scratch/legacy-g2-routes'
 
 /**
  * SYS-101/SYS-102 — the ONE course maturity source (L0–L5).
@@ -46,9 +48,44 @@ export type TrialIntegration = {
   e2eSpec: string
 }
 
+/**
+ * OPS-090：G2 旧实验课堂的 trial 登记。登记与正式开放彻底区分：
+ * isLegacyG2GoldenId 只说明 golden 实现已登记（golden 页可 URL 直达）；
+ * 正式入口（课程详情 CTA、目录 API、resolveLessonHref）只对
+ * LEGACY_G2_GOLDEN_OPEN_IDS 内的课节生成 /golden 路由。宿主能力
+ * （SYS-125）未激活前，G2-U2-L02 不在白名单内，登记仍为旧课堂。
+ * openIds 参数只供单测演练“开放后”的路径，生产调用一律用默认白名单。
+ * G2-U2-L02 正式开放后用自己的 day-night 专属 spec，不走通用 legacy spec。
+ */
+export function legacyG2TrialIntegrationFor(
+  id: string,
+  openIds: ReadonlySet<string> = LEGACY_G2_GOLDEN_OPEN_IDS,
+): TrialIntegration {
+  const golden = isLegacyG2GoldenId(id) && isLegacyG2GoldenOpen(id, openIds)
+  return {
+    engine: 'scratch-vm',
+    route: `/learn/scratch-lab/${id}${golden ? '/golden' : ''}`,
+    e2eSpec: !golden
+      ? 'tests/e2e/scratch-g2-u1.spec.ts'
+      : id === 'G2-U2-L02'
+        ? 'tests/e2e/g2-golden-day-night.spec.ts'
+        : 'tests/e2e/g2-golden-legacy-courses.spec.ts',
+  }
+}
+
 /** Auditable engine evidence: only lessons with a real runner + routed trial + e2e spec. */
 export const trialIntegrations: Record<string, TrialIntegration> = {
   'G1-U1-L01': { engine: 'blockly', route: '/learn/story-lab/G1-U1-L01/golden', e2eSpec: 'tests/e2e/g1-golden-story.spec.ts' },
+  // OPS-085: the remaining 23 G1 story lessons open the same V3 golden
+  // classroom. L02 keeps its own approved slot; the other 22 are data-driven
+  // by story-registry. One shared spec covers the whole family.
+  'G1-U1-L02': { engine: 'blockly', route: '/learn/story-lab/G1-U1-L02/golden', e2eSpec: 'tests/e2e/g1-story-golden-family.spec.ts' },
+  ...Object.fromEntries(
+    listStoryLessons().map((lesson) => [
+      lesson.id,
+      { engine: 'blockly', route: `/learn/story-lab/${lesson.id}/golden`, e2eSpec: 'tests/e2e/g1-story-golden-family.spec.ts' } satisfies TrialIntegration,
+    ]),
+  ),
   'G3-U1-L02': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U1-L02/golden', e2eSpec: 'tests/e2e/g3-golden-meteor.spec.ts' },
   'G3-U1-L01': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U1-L01/golden', e2eSpec: 'tests/e2e/g3-golden-star-flags.spec.ts' },
   'G3-U1-L03': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U1-L03/golden', e2eSpec: 'tests/e2e/g3-golden-backpack.spec.ts' },
@@ -74,13 +111,13 @@ export const trialIntegrations: Record<string, TrialIntegration> = {
   'G3-U4-L05': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U4-L05/golden', e2eSpec: 'tests/e2e/g3u4-golden-l05.spec.ts' },
   'G3-U4-L06': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U4-L06/golden', e2eSpec: 'tests/e2e/g3u4-golden-l06.spec.ts' },
 
-  // G2 lessons (U1 + U2; one shared spec file) on the restricted G2 Scratch VM lab (scratch-g2-sandbox.html).
+  // The original lab routes remain available for restoring and exporting saved work.
+  // OPS-090：登记与正式开放彻底区分，见 legacyG2TrialIntegrationFor。
   ...Object.fromEntries(
-    Object.keys(g2ScratchLessons).map((id) => [
-      id,
-      { engine: 'scratch-vm', route: `/learn/scratch-lab/${id}`, e2eSpec: 'tests/e2e/scratch-g2-u1.spec.ts' } satisfies TrialIntegration,
-    ]),
+    Object.keys(g2ScratchLessons).map((id) => [id, legacyG2TrialIntegrationFor(id)]),
   ),
+  'G2-U1-L02': { engine: 'scratch-vm', route: '/learn/scratch-lab/G2-U1-L02/golden', e2eSpec: 'tests/e2e/g2-golden-cat-costumes.spec.ts' },
+  'G2-U1-L01': { engine: 'scratch-vm', route: '/learn/scratch-lab/G2-U1-L01/golden', e2eSpec: 'tests/e2e/g2-golden-park-friends.spec.ts' },
   'G2-U1-L03': { engine: 'scratch-vm', route: '/learn/scratch-lab/G2-U1-L03/golden', e2eSpec: 'tests/e2e/g2-golden-concert.spec.ts' },
   // G2-U3 Studio（真实 Scratch GUI 全屏课堂，OPS-072 起逐课接入）：只登记 Studio 路由，不登记旧 /learn 受限课堂。
   'G2-U3-L03': { engine: 'scratch-vm', route: '/studio/scratch/g2-u3-l03', e2eSpec: 'tests/e2e/g2-u3-l03-studio.spec.ts' },

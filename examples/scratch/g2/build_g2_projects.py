@@ -668,10 +668,10 @@ def lesson_g2_u2_l06():
         "stage_middle": block("event_broadcast", "stage_wait2", parent="stage_wait1", inputs={"BROADCAST_INPUT": broadcast_menu("中段", MSG_MIDDLE)}),
         "stage_wait2": block("control_wait", "stage_end", parent="stage_middle", inputs={"DURATION": num(6)}),
         "stage_end": block("event_broadcast", parent="stage_wait2", inputs={"BROADCAST_INPUT": broadcast_menu("结尾", MSG_END)}),
-        "stage_recv_mid": block("event_whenbroadcastreceived", "stage_to_music", top=True, x=40, y=320, fields={"BROADCAST_OPTION": ["中段", MSG_MIDDLE]}),
+        "stage_recv_mid": block("event_whenbroadcastreceived", "stage_to_music", top=True, x=40, y=440, fields={"BROADCAST_OPTION": ["中段", MSG_MIDDLE]}),
         "stage_to_music": block("looks_switchbackdropto", parent="stage_recv_mid", inputs={"BACKDROP": [1, "stage_music_menu"]}),
         "stage_music_menu": block("looks_backdrops", parent="stage_to_music", fields={"BACKDROP": ["音乐舞台", None]}, shadow=True),
-        "stage_recv_end": block("event_whenbroadcastreceived", "stage_to_curtain", top=True, x=40, y=440, fields={"BROADCAST_OPTION": ["结尾", MSG_END]}),
+        "stage_recv_end": block("event_whenbroadcastreceived", "stage_to_curtain", top=True, x=40, y=600, fields={"BROADCAST_OPTION": ["结尾", MSG_END]}),
         "stage_to_curtain": block("looks_switchbackdropto", parent="stage_recv_end", inputs={"BACKDROP": [1, "stage_curtain_menu"]}),
         "stage_curtain_menu": block("looks_backdrops", parent="stage_to_curtain", fields={"BACKDROP": ["谢幕", None]}, shadow=True),
     }
@@ -683,7 +683,7 @@ def lesson_g2_u2_l06():
         "cat_next": block("looks_nextcostume", "cat_wait", parent="cat_dance"),
         # Out of step at the start: the cat changes frame every 0.3 s, the drum beats every 0.5 s.
         "cat_wait": block("control_wait", parent="cat_next", inputs={"DURATION": num(0.3)}),
-        "cat_recv_end": block("event_whenbroadcastreceived", "cat_bye", top=True, x=40, y=320, fields={"BROADCAST_OPTION": ["结尾", MSG_END]}),
+        "cat_recv_end": block("event_whenbroadcastreceived", "cat_bye", top=True, x=40, y=460, fields={"BROADCAST_OPTION": ["结尾", MSG_END]}),
         "cat_bye": block("looks_sayforsecs", "cat_stop", parent="cat_recv_end", inputs={"MESSAGE": text("谢谢观看！"), "SECS": num(2)}),
         # The bug the lesson starts with: 停止 [这个脚本] only ends this receive script, so the cat's
         # dance loop and the drum's beat loop keep running after 结尾.
