@@ -16,6 +16,10 @@
  * resolve/reject），不用 sleep；重启/编辑用真实桥接消息驱动生产代码的
  * 同一路径（bridgeMessage），重挂载用新鲜 getProject 的身份变化驱动，
  * 导出期 stale 用桥接错误原文驱动。
+ *
+ * 后半部分是 duan 6 项风险验证（OPS-090）：在途消息迟到、VM 运行时
+ * 变化、持久化中身份切换、observed 保存分支零写入、身份中止后重试、
+ * 重复点击只发布一次。结论与论证见 risk-report.md。
  */
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -320,6 +324,198 @@ describe('ScratchCourseEditor 最终提交阶段保护（n15 重写）', () => {
     expect(onSaved).toHaveBeenCalledTimes(1)
     expect(onSaved).toHaveBeenCalledWith({ verified: true })
     expect(screen.getByText('全部完成')).toBeInTheDocument()
+    expectGuardReleased()
+  })
+
+  // —— duan 6 项风险验证（OPS-090）——
+  // 重点证明“保护期间忽略宿主推送”不造成数据不一致：推送只是通知，
+  // 提交身份由保护内新鲜 getProject 校验（宿主计数器是真值），落盘
+  // 字节是判定过的快照；忽略迟到推送不会丢失变化检测，也不会污染引用。
+
+  it('风险1 在途消息迟到：真实变化在保护前已发生、推送保护期间才到达，confirm 仍捕获并中止', async () => {
+    const judging = deferred<{ passed: boolean; detail: string }>()
+    const { onPassed, onSaved } = await renderReadyEditor(
+      async () => 1,
+      () => judging.promise,
+    )
+    // 让保护内 confirm 的 getProject 可控挂起，以便在保护接通期间
+    // 投递迟到的在途推送（第一次 getProject 是检查开始捕获，照常返回）。
+    const client = bridgeHarness.instances[0] as { getProject: ReturnType<typeof vi.fn> }
+    const confirmGate = deferred<void>()
+    let getProjectCalls = 0
+    client.getProject = vi.fn(async () => {
+      getProjectCalls += 1
+      if (getProjectCalls === 2) await confirmGate.promise
+      const { sessionId, runId, editSeq, sb3 } = bridgeHarness.hostState
+      return { sb3, sessionId, runId, editSeq }
+    })
+    fireEvent.click(screen.getByRole('button', { name: '检查任务' }))
+    await waitFor(() => expect(getProjectCalls).toBe(1))
+    // 判定期间宿主已真实重启（runSeq 已递增），但 run-started 推送
+    // 还在途、尚未投递到父页面。
+    bridgeHarness.hostState.runId = 2
+    judging.resolve({ passed: true, detail: '目标已达成' })
+    // 保护已接通、confirm 挂起时，迟到推送才到达：必须被忽略，
+    // 不得改动身份引用与按停止证据。
+    await waitFor(() => expect(commitGuardState()).toBe('on'))
+    await waitFor(() => expect(getProjectCalls).toBe(2))
+    dispatchBridge('run-started', { runId: 2 })
+    dispatchBridge('project-changed', { editSeq: 3 })
+    dispatchBridge('gui-stop-pressed', {
+      runId: 2, editSeq: 2, sessionId: 'session-1', switches: [100, 200, 300], pressedAt: 400,
+    })
+    expect(screen.queryByText(/已按红色停止按钮/)).not.toBeInTheDocument()
+    // confirm 读宿主计数器真值：runId 已变 → 中止。忽略推送没有
+    // 丢失变化检测，因为检测不依赖推送、依赖新鲜取回。
+    confirmGate.resolve()
+    await screen.findByText('检查期间运行或作品又变了，请重新检查。')
+    expectNoEarlyPublish(onPassed, onSaved)
+    expectGuardReleased()
+    // 释放后推送处理恢复：同一条按停止推送现在才被记录。
+    dispatchBridge('gui-stop-pressed', {
+      runId: 2, editSeq: 2, sessionId: 'session-1', switches: [100, 200, 300], pressedAt: 400,
+    })
+    expect(screen.getByText(/已按红色停止按钮/)).toBeInTheDocument()
+  })
+
+  it('风险2 VM 运行时变化：持久化期间宿主作品已变，落盘仍是已判定字节', async () => {
+    const saving = deferred<number>()
+    const { judge, onPassed, onSaved } = await renderReadyEditor(() => saving.promise)
+    fireEvent.click(screen.getByRole('button', { name: '检查任务' }))
+    await waitFor(() => expect(saveCourseProject).toHaveBeenCalledTimes(1))
+    expect(commitGuardState()).toBe('on')
+    // VM 线程/广播/克隆继续运行，宿主侧作品运行时状态已变化
+    // （以 sb3 字节变化模拟）：不得影响已导出的判定快照与落盘内容。
+    bridgeHarness.hostState.sb3 = new ArrayBuffer(16)
+    saving.resolve(1)
+    await waitFor(() => expect(onPassed).toHaveBeenCalledTimes(1))
+    // judge 收到的是检查开始导出的 8 字节快照，落盘的也是同一份。
+    const judgeBytes = (judge.mock.calls as unknown as Array<[ArrayBuffer]>)[0][0]
+    expect(judgeBytes.byteLength).toBe(8)
+    const saved = vi.mocked(saveCourseProject).mock.calls[0][2] as { archive: ArrayBuffer; verified: boolean }
+    expect(saved.archive.byteLength).toBe(8)
+    expect(saved.verified).toBe(true)
+    expect(onSaved).toHaveBeenCalledTimes(1)
+    expectGuardReleased()
+  })
+
+  it('风险3 持久化中身份切换：提交按校验身份完成一次，后续检查干净中止不写新会话', async () => {
+    const saving = deferred<number>()
+    const { judge, onPassed, onSaved } = await renderReadyEditor(() => saving.promise)
+    fireEvent.click(screen.getByRole('button', { name: '检查任务' }))
+    await waitFor(() => expect(saveCourseProject).toHaveBeenCalledTimes(1))
+    expect(commitGuardState()).toBe('on')
+    // 持久化在途时宿主重挂载：会话/运行/版本全变，推送也到达（被忽略）。
+    bridgeHarness.hostState.sessionId = 'session-2'
+    bridgeHarness.hostState.runId = 7
+    bridgeHarness.hostState.editSeq = 9
+    dispatchBridge('run-started', { runId: 7 })
+    dispatchBridge('project-changed', { editSeq: 9 })
+    saving.resolve(1)
+    // 提交按校验时的身份完成：已判定字节 + verified 只写一次，
+    // 记录键是 owner/course（不带会话），不存在写进新会话的问题。
+    await waitFor(() => expect(onPassed).toHaveBeenCalledTimes(1))
+    expect(saveCourseProject).toHaveBeenCalledTimes(1)
+    expect(saveCourseProject).toHaveBeenCalledWith('test-owner', 'g2-u2-l02',
+      expect.objectContaining({ verified: true }))
+    expect(onSaved).toHaveBeenCalledTimes(1)
+    expectGuardReleased()
+    // 新会话下再次检查：身份不一致干净中止，绝不二次写入/发布。
+    fireEvent.click(screen.getByRole('button', { name: '检查任务' }))
+    await screen.findByText('检查期间运行或作品又变了，请重新检查。')
+    expect(judge).toHaveBeenCalledTimes(1)
+    expect(saveCourseProject).toHaveBeenCalledTimes(1)
+    expect(onSaved).toHaveBeenCalledTimes(1)
+    expect(onPassed).toHaveBeenCalledTimes(1)
+    expectGuardReleased()
+  })
+
+  it('风险4 observed 进度保存分支身份失败：零写入、零发布', async () => {
+    const judging = deferred<{ passed: boolean; detail: string; observed?: boolean }>()
+    const { judge, onPassed, onSaved } = await renderReadyEditor(
+      async () => 1,
+      () => judging.promise,
+    )
+    fireEvent.click(screen.getByRole('button', { name: '检查任务' }))
+    await waitFor(() => expect(judge).toHaveBeenCalledTimes(1))
+    // 未通过但 observed 翻转 → 同样进入最终提交保存分支；
+    // 判定期间宿主重挂载，confirm 必须在写任何东西之前中止。
+    bridgeHarness.hostState.sessionId = 'session-2'
+    judging.resolve({ passed: false, detail: '还没达成', observed: true })
+    await screen.findByText('检查期间运行或作品又变了，请重新检查。')
+    expect(saveCourseProject).not.toHaveBeenCalled()
+    expect(onSaved).not.toHaveBeenCalled()
+    expect(onPassed).not.toHaveBeenCalled()
+    expectGuardReleased()
+  })
+
+  it('风险5 身份中止后重试：新运行下重新检查正常提交发布', async () => {
+    const judging = deferred<{ passed: boolean; detail: string }>()
+    let judgeCalls = 0
+    const { onPassed, onSaved } = await renderReadyEditor(
+      async () => 1,
+      () => {
+        judgeCalls += 1
+        return judgeCalls === 1
+          ? judging.promise
+          : Promise.resolve({ passed: true, detail: '目标已达成' })
+      },
+    )
+    fireEvent.click(screen.getByRole('button', { name: '检查任务' }))
+    await waitFor(() => expect(judgeCalls).toBe(1))
+    // 判定期间重启绿旗（推送正常投递）：本次检查干净中止。
+    bridgeHarness.hostState.runId = 2
+    dispatchBridge('run-started', { runId: 2 })
+    judging.resolve({ passed: true, detail: '目标已达成' })
+    await screen.findByText('检查期间运行或作品又变了，请重新检查。')
+    expectNoEarlyPublish(onPassed, onSaved)
+    expectGuardReleased()
+    // 界面不锁死、引用不污染：新运行下重新检查，身份重新捕获后
+    // 正常提交并发布恰好一次。
+    fireEvent.click(screen.getByRole('button', { name: '检查任务' }))
+    await waitFor(() => expect(onPassed).toHaveBeenCalledTimes(1))
+    expect(saveCourseProject).toHaveBeenCalledTimes(1)
+    expect(saveCourseProject).toHaveBeenCalledWith('test-owner', 'g2-u2-l02',
+      expect.objectContaining({ verified: true }))
+    expect(onSaved).toHaveBeenCalledTimes(1)
+    expect(screen.getByText('全部完成')).toBeInTheDocument()
+    expectGuardReleased()
+  })
+
+  it('风险6 重复点击与重入：判定/持久化期间重复触发只发布一次，成功后复查不重复 onPassed', async () => {
+    const judging = deferred<{ passed: boolean; detail: string }>()
+    const saving = deferred<number>()
+    const { judge, onPassed, onSaved } = await renderReadyEditor(
+      () => saving.promise,
+      () => judging.promise,
+    )
+    const button = screen.getByRole('button', { name: '检查任务' })
+    // 连点两次：act 的 busyRef 同步占位，第二次直接返回。
+    fireEvent.click(button)
+    fireEvent.click(button)
+    await waitFor(() => expect(judge).toHaveBeenCalledTimes(1))
+    judging.resolve({ passed: true, detail: '目标已达成' })
+    await waitFor(() => expect(saveCourseProject).toHaveBeenCalledTimes(1))
+    expect(commitGuardState()).toBe('on')
+    // 持久化期间再点（按钮已禁用 + busyRef 双保险）：不重入提交。
+    fireEvent.click(screen.getByRole('button', { name: '正在处理…' }))
+    saving.resolve(1)
+    await waitFor(() => expect(onPassed).toHaveBeenCalledTimes(1))
+    expect(judge).toHaveBeenCalledTimes(1)
+    expect(saveCourseProject).toHaveBeenCalledTimes(1)
+    expect(onSaved).toHaveBeenCalledTimes(1)
+    expect(onPassed).toHaveBeenCalledTimes(1)
+    expectGuardReleased()
+    // 成功后复查：可再次保存（onSaved 再次报告 verified:true，
+    // 与手动保存语义一致），但通过发布 onPassed 绝不重复。
+    fireEvent.click(screen.getByRole('button', { name: '检查任务' }))
+    await waitFor(() => expect(onSaved).toHaveBeenCalledTimes(2))
+    expect(onSaved).toHaveBeenLastCalledWith({ verified: true })
+    expect(onPassed).toHaveBeenCalledTimes(1)
+    expect(saveCourseProject).toHaveBeenCalledTimes(2)
+    for (const call of vi.mocked(saveCourseProject).mock.calls) {
+      expect((call[2] as { verified?: boolean }).verified).toBe(true)
+    }
     expectGuardReleased()
   })
 })
