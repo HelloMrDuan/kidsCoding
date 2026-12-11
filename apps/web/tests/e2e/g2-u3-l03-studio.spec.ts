@@ -6,8 +6,9 @@
  * 2. 恢复完成前检查按钮禁用（GUI 文档延迟加载时仍禁用），恢复
  *    完成后启用。
  * 3. 每关 starter：检查后保存到本机库的作品恰好 1 个舞台，角色
- *    名与 compileProject 一致（Stage + 礼物），造型是真实 md5
- *    资源——读的是桥接从 GUI 里直读回来的作品，不是生成器自证。
+ *    名与 compileProject 一致（Stage + 礼物），造型内容与 starter
+ *    原创 SVG 一致（只容 GUI 的自闭合展开序列化，见 BACKDROP_SVG
+ *    注释）——读的是桥接从 GUI 里直读回来的作品，不是生成器自证。
  * 4. 切关先保存：切到下一关后，上一关的作品已存进本机库。
  * 5. 初始化读库失败进 fail-closed：IndexedDB 不可用时不载入初始
  *    作品、检查保持禁用（HOLD 收口 2；旧行为“读不到当无存档、载
@@ -15,6 +16,9 @@
  * 6. 课程详情页出现试玩入口并链到 Studio（试玩注册已在本 PR
  *    的 lesson-maturity.ts 里落地，route=/studio/scratch/g2-u3-l03、
  *    e2eSpec=本文件；该用例正常跑）。
+ * 7. 保存后真关闭页面、同浏览器上下文重新打开：恢复的作品背景
+ *    （及礼物）造型身份与保存时逐项一致；重开后再检查保存，
+ *    读回的造型身份仍与保存时一致。
  *
  * 前置条件（fail-closed，不跳过）：NEXT_PUBLIC_SCRATCH_GUI_URL
  * 必须指向已部署的 bridge-host（CI 经仓库变量注入构建）；未配
@@ -22,6 +26,8 @@
  * 失败，而不是静默跳过。每个用例都用全新浏览器上下文，本机库
  * 起始为空。
  */
+import { createHash } from 'node:crypto'
+
 import JSZip from 'jszip'
 import { expect, test, type Page } from '@playwright/test'
 
@@ -29,8 +35,32 @@ const STUDIO_URL = '/studio/scratch/g2-u3-l03'
 const CATALOG_URL = '/learn/catalog/G2-U3-L03'
 const DB_NAME = 'kidscoding-g2-u3-l03'
 
-const BACKDROP_MD5 = '9211560c23ba387d6b4fec1d96fda899'
-const GIFT_MD5 = 'fa62dda4e8a2b00a89c5362957346ee9'
+// starter 两幅原创 SVG 原文（与 build-starter.ts 的 SVG_BACKDROP /
+// SVG_GIFT 逐字一致；其 md5 分别为 9211560c… / fa62dda4…）。
+// 保存作品的身份按“内容”断言，不按 starter 的原始 md5：真实
+// Scratch GUI 载入时经 scratch-svg-renderer 重新序列化 SVG，把
+// 自闭合标签展开（<rect …/> → <rect …></rect>），图形内容一字
+// 不变，但字节变了、assetId（内容 md5）随之改变——本地用同一
+// 宿主实测：背景 9211560c… → ff0064f8…、礼物 fa62dda4… →
+// 3a8f8a2e…，展开后内容与原文逐元素/逐属性一致；L04/L06 的
+// starter 经同一宿主往返同样如此（其 spec 从未断言原始 md5）。
+// 因此下面断言：造型名正确、zip 内确有该造型文件、assetId 恰为
+// 该文件内容的 md5（不是默认/损坏占位图）、且文件内容与 starter
+// 原文只差自闭合展开这一种序列化差异。
+const BACKDROP_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360"><rect width="480" height="360" fill="#fff4e0"/><rect y="250" width="480" height="110" fill="#f2d9a8"/><circle cx="420" cy="50" r="26" fill="#ffd95a"/></svg>'
+const GIFT_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><rect x="5" y="14" width="30" height="22" rx="3" fill="#e0564f" stroke="#9c2f2a" stroke-width="2"/><rect x="18" y="14" width="4" height="22" fill="#ffd95a"/><rect x="5" y="22" width="30" height="4" fill="#ffd95a"/><path d="M20 14c-6-8-12-2-8 1M20 14c6-8 12-2 8 1" fill="none" stroke="#9c2f2a" stroke-width="2"/></svg>'
+
+/** 只消除空元素写法差异（<tag …/> ↔ <tag …></tag>），其余逐字比较。 */
+function canonicalSvg(svg: string): string {
+  return svg
+    .trim()
+    .replace(
+      /<([a-zA-Z][\w:-]*)((?:\s+[^<>]*?)?)\/>/g,
+      '<$1$2></$1>',
+    )
+}
 
 const LEVELS = [
   { id: 'explore', title: '先猜一猜' },
@@ -135,7 +165,7 @@ async function assertSavedProject(page: Page, levelId: string) {
     targets: {
       isStage: boolean
       name: string
-      costumes: { assetId: string }[]
+      costumes: { assetId: string; name: string; md5ext: string }[]
     }[]
   }
   expect(project.targets).toHaveLength(2)
@@ -149,8 +179,45 @@ async function assertSavedProject(page: Page, levelId: string) {
   ])
   const stage = project.targets.find((t) => t.isStage)!
   const gift = project.targets.find((t) => t.name === '礼物')!
-  expect(stage.costumes[0].assetId).toBe(BACKDROP_MD5)
-  expect(gift.costumes[0].assetId).toBe(GIFT_MD5)
+  return {
+    backdrop: await expectCostumeArtwork(
+      zip,
+      stage.costumes[0],
+      '果园',
+      BACKDROP_SVG,
+    ),
+    gift: await expectCostumeArtwork(zip, gift.costumes[0], '礼物', GIFT_SVG),
+  }
+}
+
+/**
+ * 造型身份断言：名字对、zip 内有文件、assetId 恰为文件内容 md5、
+ * 内容与 starter 原文只差 GUI 的自闭合展开序列化（见文件头注释）。
+ * 背景被换成默认图、文件丢失或图形被改动时，这里都会失败。
+ */
+async function expectCostumeArtwork(
+  zip: JSZip,
+  costume: { assetId: string; name: string; md5ext: string },
+  expectedName: string,
+  expectedSvg: string,
+) {
+  expect(costume.name).toBe(expectedName)
+  const file = zip.file(costume.md5ext)
+  expect(file, `保存的作品里应有造型文件 ${costume.md5ext}`).not.toBeNull()
+  const svg = await file!.async('string')
+  expect(
+    createHash('md5').update(svg).digest('hex'),
+    'assetId 应为造型文件内容的 md5',
+  ).toBe(costume.assetId)
+  expect(canonicalSvg(svg)).toBe(canonicalSvg(expectedSvg))
+  // 返回造型身份快照，供保存/关闭/重开前后逐项全等比较：名字、
+  // assetId、zip 内文件名与归一后的图形内容任一变化都会被发现。
+  return {
+    name: costume.name,
+    assetId: costume.assetId,
+    md5ext: costume.md5ext,
+    canonicalSvg: canonicalSvg(svg),
+  }
 }
 
 test('Studio 路由 200 且 GUI iframe 挂载，StudioShell 为唯一外壳', async ({
@@ -248,6 +315,51 @@ test('切关先保存：切到下一关后，上一关的作品已存进本机�
     page.getByTestId('l03-level-current-solve'),
   ).toBeVisible()
   await assertSavedProject(page, 'explore')
+})
+
+test('保存后关闭再重新打开：恢复作品的背景与保存时一致', async ({
+  page,
+  context,
+}) => {
+  test.setTimeout(240_000)
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await openStudio(page)
+  await waitRestored(page)
+  await openPanel(page)
+  await expect(page.getByTestId('l03-level-current-explore')).toBeVisible()
+  // 完成本关检查触发保存，并读回已保存作品的造型身份快照
+  // （背景/礼物的名字、assetId、zip 内文件与归一图形内容）。
+  await page.getByTestId('l03-check-button').click()
+  await expect(page.getByTestId('l03-result')).toBeVisible({
+    timeout: 60000,
+  })
+  const savedBeforeClose = await assertSavedProject(page, 'explore')
+
+  // 真关闭页面（不是 reload）：同浏览器上下文保留本机库与身份，
+  // 随后新开页面重新进入同一课 Studio，走真实恢复路径。
+  await page.close()
+  const reopened = await context.newPage()
+  await reopened.setViewportSize({ width: 1440, height: 900 })
+  await openStudio(reopened)
+  await waitRestored(reopened)
+  await openPanel(reopened)
+  await expect(
+    reopened.getByTestId('l03-level-current-explore'),
+  ).toBeVisible()
+
+  // 重开后本机库里读到的已保存作品，背景（及礼物）造型身份与
+  // 保存时逐项全等。
+  const savedAfterReopen = await assertSavedProject(reopened, 'explore')
+  expect(savedAfterReopen).toEqual(savedBeforeClose)
+
+  // 再点检查保存“已恢复进 GUI 的作品”：若恢复时背景被换成默认
+  // 图或丢失，这次保存读回的造型身份就会与保存时不一致。
+  await reopened.getByTestId('l03-check-button').click()
+  await expect(reopened.getByTestId('l03-result')).toBeVisible({
+    timeout: 60000,
+  })
+  const resavedAfterReopen = await assertSavedProject(reopened, 'explore')
+  expect(resavedAfterReopen).toEqual(savedBeforeClose)
 })
 
 test('初始化读库失败进 fail-closed：IndexedDB 不可用时不载入初始作品、检查保持禁用', async ({

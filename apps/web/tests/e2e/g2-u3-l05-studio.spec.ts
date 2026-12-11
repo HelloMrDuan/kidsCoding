@@ -120,7 +120,9 @@ test('initial read failure is fail-closed: no starter, check stays disabled', as
   await expect(page.getByTestId('l05-notice')).toContainText('读不到已保存的作品')
   await expect(page.getByTestId('l05-notice')).toContainText('没有载入初始作品')
   await expect(page.getByTestId('l05-check-button')).toBeDisabled()
-  await expect(page.getByTestId('studio-save-message')).toHaveTextContent(
+  // Playwright 无 Jest DOM 的 toHaveTextContent；toContainText 是
+  // 同义的子串断言（saveMessage 此分支恰为该全文，见 studio page）。
+  await expect(page.getByTestId('studio-save-message')).toContainText(
     '恢复失败，请刷新页面重试',
   )
 })
