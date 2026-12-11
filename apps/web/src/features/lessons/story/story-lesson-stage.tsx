@@ -9,7 +9,7 @@
 import { CharacterArt, SceneBackdrop } from '@/features/lessons/playable-stage/character-art'
 import type { StageSlotProps } from '@/features/lessons/workspace/workspace-slots'
 
-import { getStoryLesson } from './story-registry'
+import { useStoryLesson } from './story-lesson-context'
 import type { StoryActorState, StoryPropSpec, StorySceneId } from './story-model'
 
 const CLICK_EVENT = 'kc-story-click'
@@ -75,7 +75,7 @@ function PropArt({ kind }: { kind: StoryPropSpec['kind'] }) {
 }
 
 export function StoryLessonStage({ lessonId, stageState, running }: StageSlotProps) {
-  const lesson = getStoryLesson(lessonId)
+  const lesson = useStoryLesson(lessonId)
   const scene = (stageState?.scene as StorySceneId | undefined) ?? lesson?.startScene ?? 'forest'
   const actors = parseActors(stageState?.actors)
   const collected = parseCollected(stageState?.collected)

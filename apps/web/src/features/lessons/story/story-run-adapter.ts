@@ -251,6 +251,11 @@ export class StoryLessonRunAdapter implements SlotRunAdapter {
     return this.lastJudgment
   }
 
+  /** OPS-088: the raw judgment of the last run (read-only; practice reads its failure code). */
+  getStoryJudgment(): StoryJudgment | null {
+    return this.judgment
+  }
+
   getStageState(): Record<string, number | string | boolean> {
     return { ...this.stage }
   }

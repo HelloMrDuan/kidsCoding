@@ -69,7 +69,9 @@ function blockText(block: EventBlock): string {
 }
 
 export function EventStageSlot({ sceneActions }: StageSlotProps) {
-  const { lesson, store, runAdapter } = useEventSession()
+  const { lesson, store, runAdapter, practice } = useEventSession()
+  // OPS-088：练习模式沿用课堂判定与反馈，只不渲染预测栏与整课完成页。
+  const practiceMode = !!practice
   const sessionState = useEventSessionState()
   const draft = sessionState.draft
   const play = sessionState.play
@@ -217,7 +219,7 @@ export function EventStageSlot({ sceneActions }: StageSlotProps) {
     })
   }
 
-  if (draft.finished === true) {
+  if (!practiceMode && draft.finished === true) {
     return (
       <section className="kc-lesson-shell p-6" data-testid="grid-lesson-finished">
         <div className="kc-feedback kc-feedback-success">
@@ -272,6 +274,7 @@ export function EventStageSlot({ sceneActions }: StageSlotProps) {
       data-drum-live={drumStats.liveNodes}
       data-audio-supported={drumStats.supported ? 'true' : 'false'}
     >
+      {practiceMode ? null : (
       <div
         className="flex flex-wrap items-center gap-2 rounded-[8px] border border-amber-200 bg-amber-50 p-3 text-sm font-bold text-amber-950"
         data-testid="grid-predict"
@@ -297,6 +300,7 @@ export function EventStageSlot({ sceneActions }: StageSlotProps) {
           </div>
         ) : null}
       </div>
+      )}
 
       {step.creative ? (
         <div

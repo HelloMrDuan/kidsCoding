@@ -59,12 +59,13 @@ export function getPracticeLevel(lessonId: string): PracticeLevel | null {
 /**
  * OPS-090：练习“回课堂”的唯一落点（原 practice-hub.tsx 内联三元表达式，
  * 行为逐字一致，抽出只为单测可钉住）。G2-U2-L02 的练习 engine 是 'scratch'
- * 且没有 platform（只有 G3 golden 练习才标 'g3-golden'），因此即使 L02 的
+ * 且没有 platform（只有已迁移 golden 的练习才标 platform：G3 为 'g3-golden'、
+ * G2 为 'g2-golden'），因此即使 L02 的
  * golden 实现已登记，练习返链也始终指旧课堂 /learn/scratch-lab/<id>，
  * 直到正式开放裁定另行改动本函数。
  */
 export function practiceBackHref(levelLessonId: string, exercise: PracticeExercise): string {
-  return exercise.engine === 'scratch' && exercise.platform === 'g3-golden'
+  return exercise.engine === 'scratch' && (exercise.platform === 'g3-golden' || exercise.platform === 'g2-golden')
     ? `/learn/scratch-lab/${exercise.sourceLessonId}/golden`
     : exercise.engine === 'story'
       ? `/learn/story-lab/${levelLessonId}`

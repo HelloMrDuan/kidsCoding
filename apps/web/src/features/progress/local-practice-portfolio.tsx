@@ -11,7 +11,8 @@ import { buildScratchWork } from './scratch-portfolio'
 import { readScratchDraftMeta, removeScratchDraft } from '@/features/scratch-vm/scratch-local-draft'
 import { findUploadConflicts } from './cloud-upload-conflict'
 import { collectGridWorks, removeGridWork } from './grid-portfolio'
-import { collectPracticeWorks, readPracticeDraft, removePracticeDraft } from '@/features/practice/practice-storage'
+import { collectPracticeWorksState, readPracticeDraft, removePracticeDraft } from '@/features/practice/practice-storage'
+import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 import { removeCourseProject } from '@/features/lessons/golden-scratch/course-project-store'
 import { removeG2Draft } from '@/features/scratch-g2/scratch-g2-draft'
 import { removeLaunchProjectDraft } from '@/features/lessons/launch-v3/launch-v3-project'
@@ -34,6 +35,9 @@ export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | nul
   const [gridWorks, setGridWorks] = useState<PortfolioWork[]>([])
   const [practiceWorks, setPracticeWorks] = useState<PortfolioWork[]>([])
   const [deleteMessage, setDeleteMessage] = useState('')
+  // A failed or partial scan is said out loud: an empty or short list must
+  // never be presented as "this device has no other saved work".
+  const [storageMessage, setStorageMessage] = useState('')
   const progress = useSyncExternalStore(
     subscribeGuestProgress,
     () => readGuestProgress(progressOwner),
@@ -41,15 +45,29 @@ export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | nul
   )
 
   function refresh() {
+    // Each collection is read on its own, so one failing store cannot blank
+    // the others; a failed collection keeps what was last shown.
+    let incomplete = false
     try {
       setItems(collectLocalPractices(window.localStorage))
-      setGridWorks(collectGridWorks(window.localStorage, gridOwner))
-      setPracticeWorks(collectPracticeWorks(window.localStorage, gridOwner))
     } catch {
-      setItems([])
-      setGridWorks([])
-      setPracticeWorks([])
+      incomplete = true
     }
+    try {
+      setGridWorks(collectGridWorks(window.localStorage, gridOwner))
+    } catch {
+      incomplete = true
+    }
+    try {
+      const scan = collectPracticeWorksState(window.localStorage, gridOwner)
+      setPracticeWorks(scan.works)
+      if (!scan.complete || scan.unreadable > 0) incomplete = true
+    } catch {
+      incomplete = true
+    }
+    setStorageMessage(incomplete
+      ? '这台设备上有部分已保存的作品暂时读不出来，下面的列表可能不完整；它们没有被删除。请刷新页面重试，或请家长、老师帮忙查看。'
+      : '')
     setLoaded(true)
   }
 
@@ -205,8 +223,8 @@ export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | nul
         const exerciseId = work.id.slice('practice:'.length)
         const draft = readPracticeDraft(window.localStorage, progressOwner, exerciseId)
         removePracticeDraft(window.localStorage, progressOwner, exerciseId)
-        if (draft?.engine === 'scratch' && draft.archiveKey?.startsWith('G3-')) {
-          await removeCourseProject(progressOwner ?? 'guest', draft.archiveKey)
+        if (draft?.engine === 'scratch' && draft.archiveKey?.startsWith('G3-') && isKnownOwner(progressOwner)) {
+          await removeCourseProject(progressOwner, draft.archiveKey)
         }
         refresh()
       } else if (work.id.startsWith('grid:')) {
@@ -256,6 +274,7 @@ export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | nul
       ))}
     </nav>
     {deleteMessage ? <p data-testid="portfolio-delete-status" role="status">{deleteMessage}</p> : null}
+    {storageMessage ? <p data-testid="portfolio-storage-status" role="status">{storageMessage}</p> : null}
 
     <section data-testid="practice-portfolio" aria-label="我的作品">
       {!loaded ? <p className="kc-v2h-panel kc-v2p-loading">正在读取本机作品……</p> : null}

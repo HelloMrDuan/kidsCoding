@@ -78,7 +78,9 @@ function blockText(block: EventBlock): string {
 export function EventEditorSlot({ initial, onChange, editable, shell, onJudgment }: EditorSlotProps) {
   // 进度归属人来自外壳边界；单测直接渲染插槽时没有边界 → 身份未知，旧草稿一律不读。
   const draftOwner = useContext(LessonDraftOwnerContext)
-  const { lesson, store, runAdapter } = useEventSession()
+  const { lesson, store, runAdapter, practice } = useEventSession()
+  // OPS-088：练习模式不渲染课堂关卡流程，判定与课堂同一套。
+  const practiceMode = !!practice
   const sessionState = useEventSessionState()
   const [draft, setDraft] = useState<EventSlotData>(() => coerceEventDraft(lesson, initial))
   const draftRef = useRef(draft)
@@ -148,6 +150,8 @@ export function EventEditorSlot({ initial, onChange, editable, shell, onJudgment
     }
     const coerced = coerceEventDraft(lesson, initial)
     store.setState({ draft: coerced })
+    // OPS-088：练习是派生的单关课，没有旧课堂草稿可导入。
+    if (practiceMode) return
     if (isEmptyEventDraft(lesson, coerced)) {
       if (hasLegacyEventDraft(lesson, draftOwner)) {
         const imported = importLegacyEventDraft(lesson, draftOwner)
@@ -330,7 +334,11 @@ export function EventEditorSlot({ initial, onChange, editable, shell, onJudgment
       <BlocklyStudioMission>
         <div data-testid="grid-step-header" className="kc-v3-task">
           <p className="kc-v3-step-index" data-testid="grid-step-progress">
-            第 {stepIndex + 1} / {lesson.steps.length} 关{passedHere ? ' ✓' : ''}
+            {practiceMode ? (
+              <>{practice?.label}{passedHere ? ' ✓' : ''}</>
+            ) : (
+              <>第 {stepIndex + 1} / {lesson.steps.length} 关{passedHere ? ' ✓' : ''}</>
+            )}
           </p>
           <div className="kc-v3-task-copy">
             <h2 data-testid="grid-step-title">
@@ -358,13 +366,20 @@ export function EventEditorSlot({ initial, onChange, editable, shell, onJudgment
             </div>
           </div>
           <StepCoachCard key={step.id} coach={coach} testId="event-step-coach" audioKeyPrefix={`${lesson.id}/${step.id}`} />
-          <button type="button" data-testid="grid-complete-step" disabled={playing || running} onClick={handleComplete}>
-            {isLastStep ? '完成本课' : '完成这一关'}
-          </button>
+          {practiceMode ? null : (
+            <button type="button" data-testid="grid-complete-step" disabled={playing || running} onClick={handleComplete}>
+              {isLastStep ? '完成本课' : '完成这一关'}
+            </button>
+          )}
         </div>
       </BlocklyStudioMission>
 
       <BlocklyStudioSteps>
+        {practiceMode ? (
+          <span className="kc-v3-step-note" data-testid="grid-practice-step-note">
+            课后练习：真实运行通过就完成，单独记录，不计入正式课程
+          </span>
+        ) : (
         <div className="kc-v3-stepbar-pills" data-testid="grid-stepbar">
           {lesson.steps.map((item, index) => (
             <Fragment key={item.id}>
@@ -383,8 +398,9 @@ export function EventEditorSlot({ initial, onChange, editable, shell, onJudgment
             </Fragment>
           ))}
         </div>
+        )}
         <span className="kc-v3-step-note">
-          第 {stepIndex + 1} / {lesson.steps.length} 关 · {step.title}
+          {practiceMode ? step.title : <>第 {stepIndex + 1} / {lesson.steps.length} 关 · {step.title}</>}
         </span>
       </BlocklyStudioSteps>
 
