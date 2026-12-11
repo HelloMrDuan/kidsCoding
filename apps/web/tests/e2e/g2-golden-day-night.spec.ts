@@ -363,9 +363,20 @@ test('n14 OPS-090 HOLD 整改 2：检查进行中重启绿旗，旧判定不得�
   // 150~400ms 完成，等 100ms 再点绿旗可能落在保存之后、检查已通过
   // （n14 首轮即因此误报通过）；也不要用 toBeDisabled 断言“检查已开始”，
   // 按钮变灰的窗口太短，Playwright 轮询可能一次也抓不到。
+  // 两个 locator click 串行解析+可操作性检查的间隔已足够让检查先提交
+  // （OPS-091 后本地与 CI 均稳定复现误报通过：重启点击被提交保护的
+  // inert 挡到发布后才落地）。预先解析两处坐标，用原始鼠标事件背靠背
+  // 派发，把间隔压到毫秒级，重启真实落在检查进行中。
   await closeGuide(page)
-  await checkButton(page).click()
-  await startProject(page)
+  // 检查按钮可能被吸顶页眉遮挡（boundingBox 在视口内但命中页眉），
+  // 先滚动到可见区再取坐标，两个坐标都在滚动后读取。
+  await checkButton(page).evaluate((el) => el.scrollIntoView({ block: 'center' }))
+  const checkBox = await checkButton(page).boundingBox()
+  const startBox = await gui(page).getByRole('button', { name: 'Start project' }).boundingBox()
+  expect(checkBox, 'check button box').toBeTruthy()
+  expect(startBox, 'green flag box').toBeTruthy()
+  await page.mouse.click(checkBox!.x + checkBox!.width / 2, checkBox!.y + checkBox!.height / 2)
+  await page.mouse.click(startBox!.x + startBox!.width / 2, startBox!.y + startBox!.height / 2)
   await expect(checkButton(page)).toBeEnabled({ timeout: 45_000 })
   // 旧判定干净中止：不推进（仍在第 2 关）、不写通过记录。
   // 中止是抛错（不是判定失败），提示以 role="alert" 呈现，不在

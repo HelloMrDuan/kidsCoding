@@ -421,7 +421,14 @@ test('G0-U3-L05 V3 desktop frees editor space, keeps the workspace and stops wit
   const initialSize = (await editor.boundingBox())!
   const blockCount = await blocks.count()
   expect(blockCount).toBeGreaterThan(0)
+  // OPS-091: a fresh open writes no draft (autosave fires on edit only), so
+  // establish a real saved draft first — otherwise the collapse/expand
+  // comparisons below would compare null with null and prove nothing.
+  await page.getByTestId('studio-file-menu-button').click()
+  await page.getByTestId('studio-file-save').click()
+  await waitForSaved(page)
   const draftBefore = await readKey(page, await fenceKey(page))
+  expect(draftBefore).not.toBeNull()
   await expect(page.getByTestId('lesson-add-turn_right')).toBeHidden()
 
   // OPS-054 ruling: the grid V3 studio reuses the layout's own 收起任务
