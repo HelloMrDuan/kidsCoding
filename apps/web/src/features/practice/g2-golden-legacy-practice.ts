@@ -126,7 +126,7 @@ async function observeOnce(lessonId: G2LegacyGoldenPracticeLesson, exerciseId: s
     return { observations: run.observations, boatX: null, reachedFrameCap: run.reachedFrameCap }
   }
   const boatPlan = lessonId === KEYBOARD_LESSON ? G2_KEYBOARD_PRACTICE_PLANS[exerciseId] : undefined
-  const run = await observeLegacyG2(bytes, lessonId, 0, boatPlan ? { boatPlan } : {})
+  const run = await observeLegacyG2(bytes, lessonId, 0, undefined, boatPlan ? { boatPlan } : {})
   return { observations: run.observations, boatX: run.boatX ?? null, reachedFrameCap: run.reachedFrameCap }
 }
 

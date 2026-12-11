@@ -118,9 +118,20 @@ const pause = () => new Promise<void>(resolve => setTimeout(resolve, 0))
  * clock and records the same observations the classroom lab records from its
  * sandbox. Every value comes from executed VM primitives; nothing is inferred
  * from which blocks exist.
+ *
+ * stopWhen（G2-U2-L02 v2.1）：可选的重跑观测停止条件——每步后检查，为真
+ * 则停掉重跑里的线程并 settle、返回 true。只决定重跑“观测多久”，不改
+ * 任何判据：L02 用它在 3 次背景切换后停（预测需要 ≥3 次切换；见
+ * l02-v2.1-revision.md §1.5）。settle() 的 cycle.stopped 保持 false
+ * （重跑里的停是观测控制，不是学生按停止；practiceA 的 stopped 语义
+ * 由 live 证据承担）。
  */
 export async function observeLegacyG2(
-  bytes: ArrayBuffer, lessonId: string, stepIndex: number, options: LegacyG2Options = {},
+  bytes: ArrayBuffer,
+  lessonId: string,
+  stepIndex: number,
+  stopWhen?: (obs: G2Observations) => boolean,
+  options: LegacyG2Options = {},
 ): Promise<LegacyG2Run> {
   const { VirtualMachine, ScratchStorage } = await loadVmEngine()
   const vm: Vm = new VirtualMachine()
@@ -378,6 +389,11 @@ export async function observeLegacyG2(
         runtime._step()
         const stop = lastFilm()?.stop
         if (showFilm && stop && clock.now > stop.t + FILM_TAIL_MS) break
+        if (stopWhen?.(obs)) {
+          vm.stopAll()
+          settle()
+          return true
+        }
       }
       if (runtime.threads.length > 0) return false
       settle()
