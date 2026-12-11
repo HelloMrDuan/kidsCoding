@@ -22,6 +22,7 @@ import { coerceGridDraft, emptyGridDraft, isValidGridDraft, type GridSlotData } 
 import type { StudioLesson } from '@/features/lessons/studio/studio-lesson'
 import { draftKeyFor } from '@/features/lessons/workspace/lesson-contract'
 import type { WorkspaceDraftStore } from '@/features/lessons/workspace/lesson-workspace'
+import type { PracticeHintCoach } from '@/features/lessons/workspace/practice-hint-coach'
 
 import type { EventPracticeExercise, GridPracticeExercise, StoryPracticeExercise } from './practice-model'
 import {
@@ -54,6 +55,14 @@ export function practiceLabel(exercise: Pick<AnyPractice, 'kind' | 'minutes'>, m
 
 export function practiceHints(exercise: AnyPractice): [string, string, string] {
   return [exercise.hints[0], exercise.hints[1], exercise.hints[2]]
+}
+
+/**
+ * 故事 / 对白练习任务栏三级提示入口的数据（迁移缺失整改）：与 Grid/Event 教练卡
+ * 同一份 practiceHints 原文，换练习即重新折叠。
+ */
+export function practiceHintCoachFor(exercise: AnyPractice): PracticeHintCoach {
+  return { key: exercise.id, title: exercise.title, hints: practiceHints(exercise) }
 }
 
 /**

@@ -35,14 +35,12 @@ import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-import {
-  G1_U1_L02_STORY_LESSON,
-  L02_SAY_CHOICES,
-} from '@/content/curriculum/g1-u1-story-lessons'
+import { L02_SAY_CHOICES } from '@/content/curriculum/g1-u1-story-lessons'
 import { getKidsBlockLabel } from '@/features/lessons/blockly/block-labels'
 import type { ProgramBlock } from '@/features/lessons/blockly/program-tree'
 import { ReadAloudButton } from '@/features/lessons/voice/read-aloud'
 import { BlocklyStudioMission, BlocklyStudioSteps } from '@/features/lessons/workspace/blockly-studio-layout'
+import { PracticeHintCoachCard } from '@/features/lessons/workspace/practice-hint-coach'
 import type { EditorSlotProps, JudgmentResult } from '@/features/lessons/workspace/workspace-slots'
 
 import {
@@ -53,7 +51,8 @@ import {
   storySnapshot,
 } from './g1-u1-l02-blockly-ops'
 import { coerceStoryDraft, emptyStoryDraft, type StorySlotData } from './g1-u1-l02-draft'
-import { buildTurnTakingJudgment, judgeTurnTakingProgram } from './g1-u1-l02-judging'
+import { buildTurnTakingJudgment } from './g1-u1-l02-judging'
+import { useTurnTakingLesson } from './g1-u1-l02-lesson-context'
 
 /**
  * 会话内最近一次好草稿（模块级，仅本页会话内有效）：外壳把外来课节的
@@ -99,8 +98,10 @@ export function TurnTakingEditorSlot({
   v3 = false,
   onRunRequest,
 }: TurnTakingEditorProps) {
-  const lesson = G1_U1_L02_STORY_LESSON
-  const [draft, setDraft] = useState<StorySlotData>(() => coerceStoryDraft(initial))
+  // OPS-088: classroom gets G1_U1_L02_STORY_LESSON + the default judge; a dialogue
+  // practice injects its one-step lesson and practice judge (same judgeTurnTakingProgram).
+  const { lesson, judge } = useTurnTakingLesson()
+  const [draft, setDraft] = useState<StorySlotData>(() => coerceStoryDraft(initial, lesson))
   const draftRef = useRef(draft)
   draftRef.current = draft
   const onChangeRef = useRef(onChange)
@@ -144,7 +145,7 @@ export function TurnTakingEditorSlot({
     const raw = initial as { lessonId?: unknown } | null
     if (raw && typeof raw === 'object' && raw.lessonId !== undefined && raw.lessonId !== 'G1-U1-L02') {
       setNotice('导入文件属于其他课节，已拒绝，原作品未变。')
-      const fallback = lastGoodTurnTakingDraft ?? emptyStoryDraft()
+      const fallback = lastGoodTurnTakingDraft ?? emptyStoryDraft(lesson)
       draftRef.current = fallback
       lastGoodTurnTakingDraft = fallback
       setDraft(fallback)
@@ -152,7 +153,7 @@ export function TurnTakingEditorSlot({
       // 回显的作品可能与画布上以外来数据挂载的程序不一致：按回显数据重建画布。
       const workspace = findStoryWorkspace(containerRef.current)
       if (workspace) {
-        const fallbackStep = G1_U1_L02_STORY_LESSON.steps[fallback.stepIndex]
+        const fallbackStep = lesson.steps[Math.min(fallback.stepIndex, lesson.steps.length - 1)]
         rebuildStoryProgram(workspace, fallback.programs[fallbackStep.id] ?? [], L02_SAY_CHOICES)
       }
     }
@@ -217,7 +218,7 @@ export function TurnTakingEditorSlot({
     const current = draftRef.current
     const runStep = lesson.steps[runStepIndex]
     if (!runStep) return
-    const result = judgeTurnTakingProgram(current.programs[runStep.id] ?? [])
+    const result = judge(current.programs[runStep.id] ?? [])
     if (result.passed) {
       if (runStep.errorLab && !current.observed.includes(runStep.id)) {
         if (current.stepIndex === runStepIndex) {
@@ -241,14 +242,14 @@ export function TurnTakingEditorSlot({
       })
       onJudgmentRef.current?.(judgment)
     }
-  }, [judgment, lesson, persist])
+  }, [judge, judgment, lesson, persist])
 
   /** 最近一次运行的日志（仅当判定仍有效且仍在运行那一关时展示）。 */
   const lastRun = useMemo(() => {
     if (!judgment) return null
     if (draft.stepIndex !== lastRunStep) return null
-    return judgeTurnTakingProgram(draft.programs[step.id] ?? [])
-  }, [judgment, draft, step.id, lastRunStep])
+    return judge(draft.programs[step.id] ?? [])
+  }, [judge, judgment, draft, step.id, lastRunStep])
 
   function goToStep(index: number) {
     const current = draftRef.current
@@ -618,6 +619,7 @@ export function TurnTakingEditorSlot({
                 <p data-testid="g1-u1-l02-instruction">{step.instruction}</p>
                 {readAloud}
               </div>
+              <PracticeHintCoachCard />
               <button type="button" data-testid="g1-u1-l02-complete-step" onClick={handleComplete}>
                 {draft.stepIndex === lesson.steps.length - 1 ? '完成本课' : '完成这一关'}
               </button>

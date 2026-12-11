@@ -102,12 +102,15 @@ function coerceProgram(
  * - passed / observed 只能含已知关 id；mistakes 只能含 9 种失败码；
  * - reflection 若在，须为 0..2 的整数；finished 若在，须为布尔值。
  */
-export function isValidStoryDraft(value: unknown): value is StorySlotData {
+export function isValidStoryDraft(
+  value: unknown,
+  // OPS-088: a dialogue practice validates against its one-step lesson; classroom default unchanged.
+  lesson: StoryLesson = G1_U1_L02_STORY_LESSON,
+): value is StorySlotData {
   if (!value || typeof value !== 'object') return false
   const draft = value as Partial<StorySlotData>
   if (draft.version !== 1) return false
   if (draft.lessonId !== 'G1-U1-L02') return false
-  const lesson = G1_U1_L02_STORY_LESSON
   const ids = stepIds(lesson)
   if (typeof draft.stepIndex !== 'number' || !Number.isInteger(draft.stepIndex) || draft.stepIndex < 0 || draft.stepIndex >= lesson.steps.length) return false
   if (!draft.programs || typeof draft.programs !== 'object') return false

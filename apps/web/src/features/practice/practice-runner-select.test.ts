@@ -4,6 +4,7 @@ import { G2_LEGACY_GOLDEN_PRACTICE_LESSONS } from './g2-golden-lessons'
 import type { StoryPracticeExercise } from './practice-model'
 import { getPracticeExerciseById, getUnitPracticeProject, listPracticeLessons, listUnitPracticeProjects } from './practice-registry'
 import { selectPracticeRunner } from './practice-runner-select'
+import { dialoguePracticeLesson } from './practice-v3-dialogue'
 import { storyPracticeLesson } from './practice-v3-story'
 import { projectAsPracticeExercise } from './unit-project-exercise'
 
@@ -11,8 +12,9 @@ import { projectAsPracticeExercise } from './unit-project-exercise'
  * OPS-088：练习中心与单元项目页共用同一套运行器选择。
  * 期望值取自改动前两处分派的实际结果（%TEMP%/ops088-inventory.json 盘点快照），
  * 有意的变化只有两项：
- * - G1 故事练习 / 项目（非对话类）迁入 V3 故事工作台，
- *   原 SharedStoryPracticeRunner 69 道 = StoryV3PracticeRunner 66 道 + 对话类 3 道；
+ * - G1 故事练习 / 项目迁入 V3 故事工作台：原 SharedStoryPracticeRunner 69 道
+ *   全部改走 StoryV3PracticeRunner（66 道故事类 + G1-U1-L02 对话类 3 道，对话类挂
+ *   课堂同一套轮流说话插槽 / 舞台 / 运行适配器），共享故事运行器不再承接任何练习；
  * - G2 旧 scratch-g2 实验台练习迁入 golden 工作台：11 节 × 3 道 = 33 道
  *   ScratchPracticeRunner → G2GoldenPracticeRunner（原 36 / 3 → 3 / 36），
  *   G2-U1 / G2-U2 单元项目同样改走 G2GoldenPracticeRunner；
@@ -22,8 +24,7 @@ const EXERCISE_RUNNER_COUNTS = {
   GridPracticeRunner: 48,
   EventPracticeRunner: 24,
   StoryPracticeRunner: 3,
-  StoryV3PracticeRunner: 66,
-  SharedStoryPracticeRunner: 3,
+  StoryV3PracticeRunner: 69,
   ScratchPracticeRunner: 3,
   G2GoldenPracticeRunner: 36,
   WorkspacePracticeRunner: 15,
@@ -76,16 +77,21 @@ describe('selectPracticeRunner（练习中心 / 单元项目共用分派）', ()
     expect(G2_LEGACY_GOLDEN_PRACTICE_LESSONS).not.toContain('G2-U2-L02')
   })
 
-  it('V3 故事工作台的练习都能派生单关课；共享故事运行器只剩 G1-U1-L02 对话类', () => {
+  it('V3 故事工作台的练习都能派生单关课；G1-U1-L02 对话类派生轮流说话练习课；共享故事运行器不再承接练习', () => {
     const v3 = exercises.filter((item) => selectPracticeRunner(item, false).runner === 'StoryV3PracticeRunner')
+    const dialogue = v3.filter((item) => (item as StoryPracticeExercise).dialogueExpected)
+    expect(dialogue.map((item) => item.id)).toEqual(['G1-U1-L02/basic', 'G1-U1-L02/advanced', 'G1-U1-L02/creative'])
     for (const exercise of v3) {
-      expect(storyPracticeLesson(exercise as StoryPracticeExercise), exercise.id).not.toBeNull()
+      const story = exercise as StoryPracticeExercise
+      if (story.dialogueExpected) {
+        expect(storyPracticeLesson(story), exercise.id).toBeNull()
+        expect(dialoguePracticeLesson(story), exercise.id).not.toBeNull()
+      } else {
+        expect(storyPracticeLesson(story), exercise.id).not.toBeNull()
+        expect(dialoguePracticeLesson(story), exercise.id).toBeNull()
+      }
     }
-    const shared = exercises.filter((item) => selectPracticeRunner(item, false).runner === 'SharedStoryPracticeRunner')
-    expect(shared.map((item) => item.lessonId)).toEqual(['G1-U1-L02', 'G1-U1-L02', 'G1-U1-L02'])
-    for (const exercise of shared) {
-      expect((exercise as StoryPracticeExercise).dialogueExpected, exercise.id).toBeTruthy()
-    }
+    expect(exercises.filter((item) => selectPracticeRunner(item, false).runner === 'SharedStoryPracticeRunner')).toEqual([])
   })
 
   it('16 个单元项目的运行器与改动前单元项目页分派一致（仅 G1 故事项目迁入 V3、G2-U1/U2 项目迁入 golden）', () => {
