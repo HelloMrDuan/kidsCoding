@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { assessmentQuestions } from '@/content/assessment/questions'
+import { LESSON_DRAFT_OWNER_STORAGE_KEY } from '@/features/lessons/scoped-draft-key'
 import { ONBOARDING_SESSION_STORAGE_KEY } from '@/features/onboarding/onboarding-session'
 
 import AssessmentPage from './page'
@@ -35,6 +36,15 @@ describe('AssessmentPage session load', () => {
 
   it('restores progress from a seeded session after load', async () => {
     const first = assessmentQuestions[0].options[0]
+    // The seeded session sits under the historical global key. Since
+    // OPS-091 HOLD round 2 synchronous entrances only release it once
+    // the exclusive pre-claim stamp names this owner; the mocked
+    // useResolvedDraftOwner bypasses that pre-claim, so seed the settled
+    // stamp it would have written.
+    window.localStorage.setItem(
+      LESSON_DRAFT_OWNER_STORAGE_KEY,
+      'guest:11111111-1111-4111-8111-111111111111',
+    )
     window.localStorage.setItem(
       ONBOARDING_SESSION_STORAGE_KEY,
       JSON.stringify({
