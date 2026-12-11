@@ -5162,7 +5162,7 @@
       ],
       "evidence": {
         "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/654",
-        "verification": "2026-12-11 接线实施 PR 开工：curriculum-content.yml 新增 g2-u3-l03-studio-trial 与 g2-u3-l05-studio-trial 两 job（各 want_total=6、want_skipped=0，复用 #630/#632 本地宿主与 origin 配置），paths 入口补 L03/L05 studio spec；断言不放宽。CI 验收：两 trial job 各 6/6、0 跳过、0 失败。"
+        "verification": "2026-12-11 接线实施 PR 开工：curriculum-content.yml 新增 g2-u3-l03-studio-trial（want_total=7）与 g2-u3-l05-studio-trial（want_total=6）两 job（want_skipped=0，复用 #630/#632 本地宿主与 origin 配置），paths 入口补 L03/L05 studio spec；L03 含保存/关闭/重新打开背景一致性用例，背景/礼物按内容身份断言；断言不放宽。CI 验收：L03 trial 7/7、L05 trial 6/6、0 跳过、0 失败（HEAD 730c9c9c 日志证实，整改增量复审 PASS；接入 main f9f9b3a5 后新 HEAD 重跑确认）。"
       },
       "notes": "2026-12-07 duan 正式裁定登记；L03、L05 统一纳入本编号，不另立。登记阶段临时状态 blocked：本条目为登记新增，尚未开工；blocked 仅为满足台账门禁的登记阶段临时状态，不代表技术实现失败；实施 PR 开工时同步调整为 in_progress。不阻塞当前 P0/P1 剩余 PR 收口（#632、#637）。附带发现：L06 的 classroom/vm spec（g2-u3-l06-classroom.spec.ts、g2-u3-l06-vm.spec.ts）在 main 2183eb18 中无任何 workflow 引用（9 个 workflow 文件均未引用 g2-u3-l06）；#632 只接线 L06 studio spec；classroom/vm 接线缺口另议，不在本项验收内。"
     },
