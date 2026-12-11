@@ -104,7 +104,7 @@ describe('OPS-088 #656 P1-02 practice runner judging session lifecycle', () => {
     view.rerender(<G2GoldenPracticeRunner exercise={exercise} owner="user:bbb" onSaved={() => undefined} />)
     expect(screen.queryByTestId('mounted-owner')).not.toBeInTheDocument()
     expect(screen.getByText('正在准备练习作品…')).toBeVisible()
-    await act(async () => finishPreparation('nothing-to-adopt'))
+    await act(async () => finishPreparation())
     expect(await screen.findByTestId('mounted-owner')).toHaveTextContent('user:bbb')
   })
 
