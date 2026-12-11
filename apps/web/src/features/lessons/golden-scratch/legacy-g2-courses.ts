@@ -1,18 +1,19 @@
 import {
   evaluateG2U1L04, evaluateG2U1L05, evaluateG2U1L06,
   g2u1L04, g2u1L05, g2u1L06, L04_ARRIVAL, L04_CAT_START, L05_BIRD_LINE, L06_CAT_LINE,
-  observedPrediction, type G2Lesson,
+  observedPrediction, type G2Lesson, type G2Observations,
 } from '@/content/curriculum/g2-u1-scratch-lessons'
 import {
-  beatSummary, evaluateG2U2L01, evaluateG2U2L03, evaluateG2U2L05, filmSummary, flightSummary,
-  g2u2L01, g2u2L03, g2u2L04, g2u2L05, g2u2L06,
-  L07_CAT_LINE, L07_TOO_FAST_MS, L07_VISIBLE_MS, L09_CAT_LINE, L10_FLY_LINE,
+  beatSummary, evaluateG2U2L01, evaluateG2U2L02, evaluateG2U2L03, evaluateG2U2L05, filmSummary, flightSummary,
+  g2u2L01, g2u2L02, g2u2L03, g2u2L04, g2u2L05, g2u2L06,
+  L07_CAT_LINE, L07_TOO_FAST_MS, L07_VISIBLE_MS, L08_OWL_LINE, L09_CAT_LINE, L10_FLY_LINE,
   L11_FOX_LINE, L11_RABBIT_LINE, L12_BYE, L12_FILM_MAX_MS, L12_FILM_MIN_MS, L12_HELLO, L12_SCENES,
   syncSummary,
 } from '@/content/curriculum/g2-u2-scratch-lessons'
 import { g2u3L01, U3_BOAT_START_X } from '@/content/curriculum/g2-u3-scratch-lessons'
 import { g2Activity, g2Prediction, type LegacyG2Course } from './legacy-g2-activities'
 import { observeLegacyG2 } from './legacy-g2-runtime'
+import type { LiveStopVerdict } from './live-stop-evidence'
 import type { CourseJudgment } from './scratch-course-editor'
 
 type LegacyRun = Awaited<ReturnType<typeof observeLegacyG2>>
@@ -24,13 +25,15 @@ const incompleteRun: CourseJudgment = {
 
 function judgeLesson(
   lesson: G2Lesson,
-  evaluate: (run: LegacyRun, step: number, observed: boolean) => CourseJudgment,
+  evaluate: (run: LegacyRun, step: number, observed: boolean, live?: LiveStopVerdict) => CourseJudgment,
+  // G2-U2-L02 v2.1：可选的重跑观测停止条件（见 observeLegacyG2 的 stopWhen）。
+  stopWhen?: (obs: G2Observations) => boolean,
 ): LegacyG2Course['judge'] {
-  return async (bytes, step, observed) => {
-    const run = await observeLegacyG2(bytes, lesson.id, step)
+  return async (bytes, step, observed, live) => {
+    const run = await observeLegacyG2(bytes, lesson.id, step, stopWhen)
     // The film can reach the cap after its ending, with evidence of loops still running.
     if (run.reachedFrameCap && lesson !== g2u2L06) return incompleteRun
-    return evaluate(run, step, observed)
+    return evaluate(run, step, observed, live)
   }
 }
 
@@ -316,6 +319,104 @@ export const legacyG2Courses = {
         }
       }
     }),
+  },
+  'G2-U2-L02': {
+    badge: '昼夜导演',
+    activities: [
+      g2Prediction(g2u2L02, '先猜昼夜会一直换还是换 1 次就停。点绿旗，看舞台换背景。', [
+        '舞台的“重复执行”没有填次数。',
+        '“下一个背景”每次把背景换成下一个。',
+        '点绿旗后留意背景换了几次、停没停，再检查任务。',
+      ]),
+      g2Activity(g2u2L02.tasks[0], '让白天和黑夜都长一点：把舞台循环里的等待改成 3 或更大，点绿旗看够 2 次切换，再按红色停止按钮。', [
+        '等待 1 秒时，一天一夜只有 2 秒。',
+        '选中舞台，在循环里把“等待”改成 3。',
+        '点绿旗，看够 2 次切换、每段约 3 秒，再按红色停止按钮。',
+      ]),
+      g2Activity(g2u2L02.tasks[1], '让小橘猫在白天开口：把它的“当背景换成”改成白天，再改它的话。', [
+        '小橘猫现在听的是“夜晚”，所以只在天黑时说话。',
+        '选中小橘猫，把“当背景换成”改成“白天”。',
+        '把它的台词改成早安的话。点绿旗，等背景换成白天再听。',
+      ]),
+      g2Activity(g2u2L02.tasks[2], '看过猫头鹰白天叫，再修好它：把它的“当背景换成”改成夜晚。', [
+        '看看猫头鹰开口时，舞台的背景是白天还是夜晚。',
+        '如果还没记录过它白天叫，先保持原来的“白天”检查一次。',
+        '把猫头鹰的“当背景换成”改成“夜晚”，再点绿旗。',
+      ]),
+      g2Activity(g2u2L02.tasks[3], '给猫头鹰换一句夜里的话：每段至少 3 秒，猫头鹰只在夜晚叫、小橘猫在白天开口。', [
+        '保留舞台 3 秒的等待和猫头鹰“当背景换成夜晚”。',
+        '给猫头鹰写一句夜里的话（1～20 字）。',
+        '点绿旗，等猫头鹰在夜晚开口、小橘猫在白天开口。',
+      ]),
+    ],
+    judge: judgeLesson(g2u2L02, ({ observations }, step, observed, live) => {
+      const checks = evaluateG2U2L02(observations)
+      const cycle = observations.cycleRuns[0]
+      const owlSpoke = (backdrop: string) => !!cycle?.speech.some(s => s.target === '猫头鹰' && s.backdrop === backdrop)
+      const owlOnDay = owlSpoke('白天')
+      const owlOnlyAtNight = owlSpoke('夜晚') && !owlOnDay
+      const catOnDay = !!cycle?.speech.some(s => s.target === '小橘猫' && s.backdrop === '白天')
+      const switches = cycle?.switches ?? 0
+      const cycleDetail = `这次运行换了 ${switches} 次背景。`
+      switch (step) {
+        case 0: {
+          const answer = observedPrediction(g2u2L02.id, observations)
+          return {
+            passed: answer !== null,
+            observed: owlOnDay,
+            detail: answer ? `昼夜${answer}。${cycleDetail}` : `${cycleDetail}请用原来的永远循环再试一遍。`,
+          }
+        }
+        case 1: {
+          // v2.1：practiceA 只认 live 快照——同一次现场运行满足 longPhases
+          // 后按停止。无头重跑的 practiceA（evaluateG2U2L02）不再作证。
+          const verdict = live ?? { passed: false, reason: 'not-pressed', switches: 0, avgMs: null } as const
+          if (verdict.passed) {
+            return {
+              passed: true,
+              detail: `这次运行换了 ${verdict.switches} 次背景，平均每段 ${seconds(verdict.avgMs ?? 0)}，按红色停止按钮后全部脚本停下。`,
+            }
+          }
+          switch (verdict.reason) {
+            case 'old-host':
+              return { passed: false, detail: '当前编辑器版本不会记录按停止（请等宿主更新后重试）。' }
+            case 'stale-run':
+              return { passed: false, detail: '按停止后又点了绿旗，之前的按停止已经作废。请在这次运行里看够 2 次切换后再按停止。' }
+            case 'stale-work':
+              return { passed: false, detail: '按停止后作品又改了。请用现在的作品重新运行、看够 2 次切换后再按停止。' }
+            case 'run-invalidated':
+              // OPS-090 HOLD 整改 1：运行中改了作品或重新载入/导入了作品，
+              // 这轮的按停止证据已失效——必须重新点绿旗跑一遍。
+              return { passed: false, detail: '运行中改了作品或重新载入了作品，这轮的按停止证据已失效。请重新点绿旗跑一遍、看够 2 次切换后再按停止。' }
+            case 'stale-session':
+              return { passed: false, detail: '编辑器重新加载了，之前的按停止已经作废。请重新运行、看够 2 次切换后再按停止。' }
+            case 'too-early': {
+              const behavior = verdict.switches < 2
+                ? `这次运行只换了 ${verdict.switches} 次背景（需要至少 2 次）。`
+                : `每段平均只有 ${seconds(verdict.avgMs ?? 0)}，不到约 3 秒。`
+              return { passed: false, detail: `按停止太早了：${behavior}请等够 2 次切换、每段约 3 秒后再按停止。` }
+            }
+            default:
+              return { passed: false, detail: '这次还没有按红色停止按钮。先点绿旗看够 2 次切换，再按停止。' }
+          }
+        }
+        case 2:
+          return { passed: checks.practiceB, detail: (catOnDay ? '背景换成白天时，小橘猫开口了。' : '背景换成白天时，小橘猫没有开口。') + (checks.practiceB ? '' : '请让小橘猫听“白天”，再改它的台词。') }
+        case 3:
+          return debugJudgment({
+            observed, defect: owlOnDay, fixed: owlOnlyAtNight, detail: owlOnDay ? '猫头鹰在白天开口了。' : '猫头鹰没有在白天开口。',
+            reproduce: '请先让猫头鹰听“白天”，检查一次它大白天就叫的现象。',
+            repair: '请让猫头鹰听“夜晚”，再检查它是不是只在天黑时开口。',
+          })
+        default: {
+          const passed = checks.create && hasNewLine(observations.lastSaid['猫头鹰'], L08_OWL_LINE)
+          return {
+            passed,
+            detail: cycleDetail + (owlOnlyAtNight ? '猫头鹰只在夜晚叫。' : '猫头鹰还会在白天叫。') + (catOnDay ? '小橘猫在白天开口了。' : '小橘猫还没有在白天开口。') + (passed ? '猫头鹰说出了你的新夜话。' : '请检查每段时长、猫头鹰只在夜晚叫、小橘猫在白天开口和新夜话。'),
+          }
+        }
+      }
+    }, (obs) => (obs.cycleRuns.at(-1)?.switches ?? 0) >= 3),
   },
   'G2-U2-L03': {
     badge: '节奏编曲师',

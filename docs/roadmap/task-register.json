@@ -5188,6 +5188,28 @@
         "verification": "2026-12-11 duan 裁定方案 1：批准 practice-e2e-g2 步骤 8→12、Job 15→18，只调两处预算，保留 85 条完整 E2E。本地实测见 scope。"
       },
       "notes": "2026-12-11 登记。SYS-108 第 1 节写“15 分钟是当前已确认的 GitHub Runner 作业硬限制”；GitHub 托管 runner 单 Job 平台上限远高于 15 分钟，18 分钟为本项批准的 documented 例外，规范文本是否修订由主架构账号另行裁定，本项不改规范文档。"
+    },
+    {
+      "id": "OPS-090",
+      "title": "G2-U2-L02 红色停止按钮桥接与课堂迁移",
+      "priority": "P1",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": ["OPS-086"],
+      "scope": "按项目负责人 2026-12-10 正式裁定，独立登记，不复用 OPS-086；OPS-086 不提前标 12/12 完成。G2-U2-L02《制作昼夜交替》是 #644 迁移 11 节之外唯一阻塞的课节：学生按的是宿主 iframe 内官方 GUI 的红色停止按钮，父页面看不见；桥协议无运行状态事件，判定是无头重跑，stopped 写死 false。本项在宿主持有的 VM 实例上包一层 vm.stopAll（行为原样透传，只记录），绑定同一次现场运行的背景切换快照与 {sessionId, runId, editSeq} 三元组，v1 协议兼容（只加可选 capabilities 键）；下一课路由更正为 G2-U2-L03。宿主能力未激活前，详情入口、目录、练习返链全部保持旧课堂（/learn/scratch-lab/G2-U2-L02），不切换正式入口，不提前解除 SYS-125 限制。实施 PR 展开具体验收标准并附真实运行证据。不重建公共平台；V2 冻结，除本任务明确批准的接线外不改视觉与布局。",
+      "acceptance": [
+        "真实 GUI 调用栈探针门通过：vm.stopAll 调用栈集合恰为 {handleStopAllClick, host.js load-project 清理}",
+        "practiceA 只认同一次现场运行的按压瞬间快照（切换时间戳 + 三元绑定），拼接漏洞堵住；连续绿旗重启、载入、导入、宿主重挂载、异步导出期间作品变化均使旧证据失效；运行未停时连续点绿旗，前一轮切换记录不进入下一轮",
+        "入口保护：golden 页可 URL 直达，详情入口、目录、练习返链在宿主能力激活前全部保持旧课堂；正式开放切换点另行裁定",
+        "g2-golden-day-night.spec.ts 在真实 Chrome CI 里实际执行（p1/n1/n2/n3/n6/n7/n8/n9/n10/n11，10 用例）；反例测试含负向对照",
+        "回归测试通过；tsc/eslint 改动文件 0 错误",
+        "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/650",
+        "verification": "2026-12-10 duan 正式裁定独立登记 OPS-090；v2.1 现场切换快照、sessionId/runId/editSeq 三元绑定及 v1 兼容方向认可；本地验证：host.settle.test.mjs 9/9、live-stop-evidence.test.ts 16/16、legacy-g2-runtime.test.ts 12/12、golden-scratch 43/43 + gui-bridge 35/35、E2E g2-golden-day-night.spec.ts 本地 Chromium 10/10、入口保护单测 8/8（lesson-maturity-g2-u2-l02-entry 5 + practice-back-href 3）；真实 Chrome CI（HEAD 4e7ef0d1，PR #650）：85 项检查 81 success + 4 skipped，零失败；7 个 pull_request run 全部 success；Creation 真实 Chrome job（run 48463771772）52 passed，其中 g2-golden-day-night.spec.ts 10/10（p1/n1/n2/n3/n6/n7/n8/n9/n10/n11）；独立增量复审待送审。"
+      },
+      "notes": "2026-12-10 duan 正式裁定：独立登记，不复用 OPS-086，OPS-086 不提前标 12/12；等 #646 合并、main CI 全绿后基于最新 main 建独立分支推 Draft PR，不叠加未合并分支。v2 方案原则批准（vm.stopAll 实例包装、v1 兼容、下一课 G2-U2-L03）；v2.1 修订补两条件：同次现场运行先满足判据再按停止、五项失效路径；入口保护：isLegacyG2GoldenId 动态生成 golden 入口，仅加路由键也会影响正式入口，须明确区分登记与正式开放；运行中连续点绿旗的验证补上后发现 v2.1 的 PROJECT_RUN_START 机制有真缺陷（运行中重启时该事件根本不发），已改为包 vm.greenFlag，探针 l02-vm-probe.mjs 为证。OPS-090 独立推进，不阻塞 Claude 的 OPS-088 剩余 102 道练习及 6 个项目；不提前解除 SYS-125，不部署宿主或生产，不提前开展 R4、OPS-082。"
     }
     ]
 }

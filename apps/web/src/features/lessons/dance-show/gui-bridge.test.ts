@@ -19,6 +19,7 @@ import {
   isValidBridgeEnvelope,
   isValidBridgeKeyPayload,
   isValidGuiMessage,
+  isValidGuiStopPressedPayload,
   postToGui,
 } from './gui-bridge'
 
@@ -153,7 +154,7 @@ describe('isValidBridgeEnvelope（桥接信封校验）', () => {
         payload: {},
       }),
     ).toBe(true)
-    for (const type of ['load-project', 'ready', 'loaded', 'error']) {
+    for (const type of ['load-project', 'ready', 'loaded', 'error', 'gui-stop-pressed', 'run-started']) {
       expect(
         isValidBridgeEnvelope({ ...good, type, requestId: 'r' }),
       ).toBe(true)
@@ -187,6 +188,45 @@ describe('isValidBridgeEnvelope（桥接信封校验）', () => {
     expect(
       isValidBridgeEnvelope({ ...good, requestId: 'x'.repeat(128) }),
     ).toBe(true)
+  })
+})
+
+describe('isValidGuiStopPressedPayload（G2-U2-L02 v2.1 按停止载荷校验）', () => {
+  const good = {
+    runId: 1,
+    editSeq: 2,
+    sessionId: 'session-a',
+    switches: [1000, 4000],
+    pressedAt: 4500,
+  }
+
+  it('合规载荷通过', () => {
+    expect(isValidGuiStopPressedPayload(good)).toBe(true)
+    expect(isValidGuiStopPressedPayload({ ...good, switches: [] })).toBe(true)
+  })
+
+  it('OPS-090 HOLD 整改 1：invalidated 字段可选——旧宿主不发时通过，新宿主发 true/false 时通过', () => {
+    // 旧宿主的载荷没有 invalidated 字段（wire 兼容，按未失效处理）。
+    expect(isValidGuiStopPressedPayload(good)).toBe(true)
+    expect(isValidGuiStopPressedPayload({ ...good, invalidated: false })).toBe(true)
+    expect(isValidGuiStopPressedPayload({ ...good, invalidated: true })).toBe(true)
+  })
+
+  it('畸形载荷拒绝', () => {
+    expect(isValidGuiStopPressedPayload(null)).toBe(false)
+    expect(isValidGuiStopPressedPayload({ ...good, runId: '1' })).toBe(false)
+    expect(isValidGuiStopPressedPayload({ ...good, runId: -1 })).toBe(false)
+    expect(isValidGuiStopPressedPayload({ ...good, editSeq: 1.5 })).toBe(false)
+    expect(isValidGuiStopPressedPayload({ ...good, sessionId: '' })).toBe(false)
+    expect(isValidGuiStopPressedPayload({ ...good, switches: 'x' })).toBe(false)
+    expect(isValidGuiStopPressedPayload({ ...good, switches: [1000, 'x'] })).toBe(false)
+    expect(isValidGuiStopPressedPayload({ ...good, pressedAt: Number.NaN })).toBe(false)
+    // OPS-090 HOLD 整改 1：invalidated present 时必须是布尔值。
+    expect(isValidGuiStopPressedPayload({ ...good, invalidated: 'yes' })).toBe(false)
+    expect(isValidGuiStopPressedPayload({ ...good, invalidated: 1 })).toBe(false)
+    const missing = { ...good }
+    delete (missing as Partial<typeof good>).sessionId
+    expect(isValidGuiStopPressedPayload(missing)).toBe(false)
   })
 })
 
@@ -536,6 +576,96 @@ describe('ScratchBridgeClient（桥接发送端）', () => {
     }
   })
 
+  it('G2-U2-L02 v2.1：get-project 解析计数器；load-project 记录 loadedInfo', async () => {
+    const { posted, client, reply, cleanup } = setupClient()
+    try {
+      expect(client.loadedInfo).toEqual({})
+      // load-project：新宿主回 sessionId 与 capabilities，客户端记下来。
+      const bytes = new Uint8Array([80, 75, 3, 4, 9, 9, 9])
+      const lp = client.loadProject({ format: 'sb3', data: bytes.buffer as ArrayBuffer })
+      const loadRequestId = (posted[0].msg as Record<string, unknown>).requestId as string
+      reply({
+        protocol: 'kidscoding-scratch-bridge',
+        version: 1,
+        type: 'loaded',
+        requestId: loadRequestId,
+        payload: {
+          targets: ['Stage', 'Abby'],
+          sessionId: 'session-a',
+          capabilities: ['gui-stop-pressed', 'run-started'],
+        },
+      })
+      await expect(lp).resolves.toEqual(['Stage', 'Abby'])
+      expect(client.loadedInfo).toEqual({
+        sessionId: 'session-a',
+        capabilities: ['gui-stop-pressed', 'run-started'],
+      })
+
+      // get-project：新宿主回计数器，客户端解析出来；旧宿主不发时为 undefined。
+      const projectJson = JSON.stringify({
+        targets: [{ isStage: true, name: 'Stage', costumes: [], sounds: [], blocks: {} }],
+      })
+      const sb3 = new Uint8Array([80, 75, 3, 4]).buffer as ArrayBuffer
+      const gp = client.getProject()
+      const getRequestId = (posted[1].msg as Record<string, unknown>).requestId as string
+      reply({
+        protocol: 'kidscoding-scratch-bridge',
+        version: 1,
+        type: 'project',
+        requestId: getRequestId,
+        payload: {
+          format: 'sb3',
+          byteLength: sb3.byteLength,
+          projectJson,
+          data: sb3,
+          editSeq: 2,
+          runId: 1,
+          sessionId: 'session-a',
+        },
+      })
+      const res = await gp
+      expect(res.editSeq).toBe(2)
+      expect(res.runId).toBe(1)
+      expect(res.sessionId).toBe('session-a')
+
+      const gpOld = client.getProject()
+      const oldRequestId = (posted[2].msg as Record<string, unknown>).requestId as string
+      reply({
+        protocol: 'kidscoding-scratch-bridge',
+        version: 1,
+        type: 'project',
+        requestId: oldRequestId,
+        payload: { format: 'sb3', byteLength: sb3.byteLength, projectJson, data: sb3 },
+      })
+      const old = await gpOld
+      expect(old.editSeq).toBeUndefined()
+      expect(old.runId).toBeUndefined()
+      expect(old.sessionId).toBeUndefined()
+
+      // 非合规类型不信任：字符串计数器当作旧宿主处理。
+      const gpBad = client.getProject()
+      const badRequestId = (posted[3].msg as Record<string, unknown>).requestId as string
+      reply({
+        protocol: 'kidscoding-scratch-bridge',
+        version: 1,
+        type: 'project',
+        requestId: badRequestId,
+        payload: {
+          format: 'sb3',
+          byteLength: sb3.byteLength,
+          projectJson,
+          data: sb3,
+          editSeq: '2',
+          runId: 1,
+          sessionId: 'session-a',
+        },
+      })
+      expect((await gpBad).editSeq).toBeUndefined()
+    } finally {
+      cleanup()
+    }
+  })
+
   it('waitUntilProjectNonEmpty 不等 ready：空作品后轮询到非空即返回', async () => {
     const { posted, client, reply, cleanup } = setupClient()
     try {
@@ -720,7 +850,7 @@ describe('OPS-060 键盘转发（宿主 → GUI）', () => {
   const ORIGIN = 'http://localhost:8903'
 
   /** 挂载一个真 iframe，截获它发出的 postMessage，返回转发器与清理函数。 */
-  function setupForwarder(allowlist: string[] = [ORIGIN]) {
+  function setupForwarder(allowlist: string[] = [ORIGIN], isEnabled?: () => boolean) {
     const iframe = document.createElement('iframe')
     document.body.appendChild(iframe)
     const posted: Array<{ msg: Record<string, unknown>; target: string }> = []
@@ -729,7 +859,7 @@ describe('OPS-060 键盘转发（宿主 → GUI）', () => {
     win.postMessage = ((msg: Record<string, unknown>, target: string) => {
       posted.push({ msg, target })
     }) as typeof win.postMessage
-    const stop = createGuiKeyboardForwarder({ iframe, targetOrigin: ORIGIN, allowlist })
+    const stop = createGuiKeyboardForwarder({ iframe, targetOrigin: ORIGIN, allowlist, isEnabled })
     return {
       posted,
       cleanup: () => {
@@ -826,6 +956,26 @@ describe('OPS-060 键盘转发（宿主 → GUI）', () => {
       expect((posted[0].msg.payload as Record<string, unknown>).key).toBe('b')
       input.remove()
       textarea.remove()
+    } finally {
+      cleanup()
+    }
+  })
+
+  it('OPS-090 提交保护门控：isEnabled 为 false 时 keydown 不转发、keyup 放行，恢复后照常转发', () => {
+    let enabled = false
+    const { posted, cleanup } = setupForwarder([ORIGIN], () => enabled)
+    try {
+      window.dispatchEvent(key('keydown', { key: ' ', code: 'Space' }))
+      window.dispatchEvent(key('keydown', { key: '1', code: 'Digit1' }))
+      expect(posted).toHaveLength(0)
+      // keyup 放行：保护接通前按下的键必须能松开，不让 VM 以为键还按着。
+      window.dispatchEvent(key('keyup', { key: ' ', code: 'Space' }))
+      expect(posted).toHaveLength(1)
+      expect((posted[0].msg.payload as Record<string, unknown>).kind).toBe('keyup')
+      enabled = true
+      window.dispatchEvent(key('keydown', { key: '1', code: 'Digit1' }))
+      expect(posted).toHaveLength(2)
+      expect((posted[1].msg.payload as Record<string, unknown>).key).toBe('1')
     } finally {
       cleanup()
     }

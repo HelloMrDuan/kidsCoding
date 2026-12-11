@@ -11,7 +11,7 @@ import { getCatalogLesson, getLessonContentStage } from './full-catalog-access'
 import { validTrialsFor } from './child-trial'
 import { EXAMPLE_DEBT_BASELINE } from './lesson-schema'
 import { evaluateLessonRelease, getLessonReleaseRecord, releaseRequirements, type ReleaseContext } from './release-readiness'
-import { isLegacyG2GoldenId } from '@/features/lessons/golden-scratch/legacy-g2-routes'
+import { isLegacyG2GoldenId, isLegacyG2GoldenOpen, LEGACY_G2_GOLDEN_OPEN_IDS } from '@/features/lessons/golden-scratch/legacy-g2-routes'
 
 /**
  * SYS-101/SYS-102 — the ONE course maturity source (L0–L5).
@@ -46,6 +46,31 @@ export type TrialIntegration = {
   /** Route a learner opens; must exist in app/ and be covered by the e2e spec below. */
   route: string
   e2eSpec: string
+}
+
+/**
+ * OPS-090：G2 旧实验课堂的 trial 登记。登记与正式开放彻底区分：
+ * isLegacyG2GoldenId 只说明 golden 实现已登记（golden 页可 URL 直达）；
+ * 正式入口（课程详情 CTA、目录 API、resolveLessonHref）只对
+ * LEGACY_G2_GOLDEN_OPEN_IDS 内的课节生成 /golden 路由。宿主能力
+ * （SYS-125）未激活前，G2-U2-L02 不在白名单内，登记仍为旧课堂。
+ * openIds 参数只供单测演练“开放后”的路径，生产调用一律用默认白名单。
+ * G2-U2-L02 正式开放后用自己的 day-night 专属 spec，不走通用 legacy spec。
+ */
+export function legacyG2TrialIntegrationFor(
+  id: string,
+  openIds: ReadonlySet<string> = LEGACY_G2_GOLDEN_OPEN_IDS,
+): TrialIntegration {
+  const golden = isLegacyG2GoldenId(id) && isLegacyG2GoldenOpen(id, openIds)
+  return {
+    engine: 'scratch-vm',
+    route: `/learn/scratch-lab/${id}${golden ? '/golden' : ''}`,
+    e2eSpec: !golden
+      ? 'tests/e2e/scratch-g2-u1.spec.ts'
+      : id === 'G2-U2-L02'
+        ? 'tests/e2e/g2-golden-day-night.spec.ts'
+        : 'tests/e2e/g2-golden-legacy-courses.spec.ts',
+  }
 }
 
 /** Auditable engine evidence: only lessons with a real runner + routed trial + e2e spec. */
@@ -87,15 +112,9 @@ export const trialIntegrations: Record<string, TrialIntegration> = {
   'G3-U4-L06': { engine: 'scratch-vm', route: '/learn/scratch-lab/G3-U4-L06/golden', e2eSpec: 'tests/e2e/g3u4-golden-l06.spec.ts' },
 
   // The original lab routes remain available for restoring and exporting saved work.
+  // OPS-090：登记与正式开放彻底区分，见 legacyG2TrialIntegrationFor。
   ...Object.fromEntries(
-    Object.keys(g2ScratchLessons).map((id) => [
-      id,
-      {
-        engine: 'scratch-vm',
-        route: `/learn/scratch-lab/${id}${isLegacyG2GoldenId(id) ? '/golden' : ''}`,
-        e2eSpec: isLegacyG2GoldenId(id) ? 'tests/e2e/g2-golden-legacy-courses.spec.ts' : 'tests/e2e/scratch-g2-u1.spec.ts',
-      } satisfies TrialIntegration,
-    ]),
+    Object.keys(g2ScratchLessons).map((id) => [id, legacyG2TrialIntegrationFor(id)]),
   ),
   'G2-U1-L02': { engine: 'scratch-vm', route: '/learn/scratch-lab/G2-U1-L02/golden', e2eSpec: 'tests/e2e/g2-golden-cat-costumes.spec.ts' },
   'G2-U1-L01': { engine: 'scratch-vm', route: '/learn/scratch-lab/G2-U1-L01/golden', e2eSpec: 'tests/e2e/g2-golden-park-friends.spec.ts' },
