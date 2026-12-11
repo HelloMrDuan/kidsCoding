@@ -119,7 +119,12 @@ export function mergeG2Observations(prev: G2Observations, next: G2Observations):
   }
 }
 
-type OneRun = { observations: G2Observations; boatX: number | null; reachedFrameCap: boolean }
+type OneRun = {
+  observations: G2Observations
+  boatX: number | null
+  reachedFrameCap: boolean
+  filmTailTruncated?: true
+}
 
 /** One real VM run of the learner's archive with the classroom observer of that lesson. */
 async function observeOnce(lessonId: G2LegacyGoldenPracticeLesson, exerciseId: string, bytes: ArrayBuffer): Promise<OneRun> {
@@ -133,7 +138,12 @@ async function observeOnce(lessonId: G2LegacyGoldenPracticeLesson, exerciseId: s
   }
   const boatPlan = lessonId === KEYBOARD_LESSON ? G2_KEYBOARD_PRACTICE_PLANS[exerciseId] : undefined
   const run = await observeLegacyG2(bytes, lessonId, 0, undefined, boatPlan ? { boatPlan } : {})
-  return { observations: run.observations, boatX: run.boatX ?? null, reachedFrameCap: run.reachedFrameCap }
+  return {
+    observations: run.observations,
+    boatX: run.boatX ?? null,
+    reachedFrameCap: run.reachedFrameCap,
+    filmTailTruncated: run.filmTailTruncated,
+  }
 }
 
 function keyLog(obs: G2Observations, boatX: number | null) {
@@ -168,17 +178,6 @@ export type G2LegacyPracticeSession = {
 
 /** 会话已重建（作品重新载入、导入或身份变化）时，进行中的旧判定只返回这句话，不落账。 */
 export const G2_PRACTICE_SESSION_RESET = '作品已重新载入，这次运行不计入。请用当前作品再检查一次。'
-
-/**
- * 影片课（G2-U2-L06）触达帧上限的唯一有效例外：本次运行的最后一段影片里，
- * 小橘猫收到“结尾”广播后真的执行了停止积木（`filmRuns[-1].stop`）。之后运行器
- * 再看一段尾巴以发现仍在跑的循环，所以会在尾巴处截断而触达上限。
- * 影片没有放到结尾就用完帧数的运行不属于例外，与普通课一样按运行时限处理。
- */
-export function filmEndedBeforeCap(observations: G2Observations): boolean {
-  const film = observations.filmRuns.at(-1)
-  return !!film && film.stop !== null
-}
 
 /**
  * A judging session for one loaded work of one learner. Returns null when the
@@ -217,7 +216,9 @@ export function createG2LegacyPracticeSession(target: G2LegacyPracticeTarget): G
       const run = await observeOnce(lessonId, exerciseId, bytes)
       // The work was reloaded while the VM ran: this run belongs to the old work.
       if (generation !== startedIn) return { passed: false, detail: G2_PRACTICE_SESSION_RESET }
-      const filmException = lessonId === FILM_LESSON && filmEndedBeforeCap(run.observations)
+      // Only the deliberate tail cutoff qualifies, after the VM actually ran
+      // the cat's ending stop and observed the remaining threads.
+      const filmException = lessonId === FILM_LESSON && run.filmTailTruncated === true
       if (run.reachedFrameCap && !filmException) return { passed: false, detail: G2_PRACTICE_INCOMPLETE_RUN }
 
       const candidateRuns = baseRuns + 1

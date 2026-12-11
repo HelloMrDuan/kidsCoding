@@ -74,6 +74,8 @@ export type LegacyG2Options = {
 export type LegacyG2Run = {
   observations: G2Observations
   reachedFrameCap: boolean
+  /** The VM was still running after the observation window following the cat's ending stop. */
+  filmTailTruncated?: true
   /** Time from the start of 小橘猫's say-for-secs to “开场” in the same click thread. */
   openingDelayMs: number | null
   /** Real executions of 蝴蝶's “move steps” during the green-flag run. */
@@ -388,7 +390,10 @@ export async function observeLegacyG2(
         if (clock.advance() || steps % 30 === 0) await pause()
         runtime._step()
         const stop = lastFilm()?.stop
-        if (showFilm && stop && clock.now > stop.t + FILM_TAIL_MS) break
+        if (showFilm && stop && clock.now > stop.t + FILM_TAIL_MS) {
+          if (runtime.threads.length > 0) result.filmTailTruncated = true
+          break
+        }
         if (stopWhen?.(obs)) {
           vm.stopAll()
           settle()

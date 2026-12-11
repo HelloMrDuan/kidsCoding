@@ -4,12 +4,13 @@ import { describe, expect, it } from 'vitest'
 
 import { emptyG2Observations, g2ScratchLessons } from '@/content/curriculum/g2-u1-scratch-lessons'
 import { decodeSampleArchive } from '@/features/scratch-g2/scratch-g2-draft'
+import { observeLegacyG2 } from '@/features/lessons/golden-scratch/legacy-g2-runtime'
 
 import { G2_LEGACY_GOLDEN_PRACTICE_LESSONS } from './g2-golden-lessons'
 import type { CourseJudgment } from '@/features/lessons/golden-scratch/scratch-course-editor'
 
 import {
-  createG2LegacyPracticeSession, G2_PRACTICE_SESSION_RESET, mergeG2Observations, parkFriendsAsG2Observations,
+  createG2LegacyPracticeSession, G2_PRACTICE_INCOMPLETE_RUN, G2_PRACTICE_SESSION_RESET, mergeG2Observations, parkFriendsAsG2Observations,
 } from './g2-golden-legacy-practice'
 import { getPracticeExerciseById, listPracticeLessons } from './practice-registry'
 
@@ -158,6 +159,22 @@ describe('OPS-088 #656 judged observations commit only when the editor accepts t
     expect(practice.runs()).toBe(2)
   })
 
+  it('an ordinary real VM run cut off in a forever loop leaves no accepted history', async () => {
+    const practice = session('G2-U1-L04/advanced')!
+    const loops = await edited('G2-U1-L04', (s) => {
+      const cat = s['小橘猫']
+      cat.cat_say.next = 'test_forever'
+      cat.test_forever = {
+        opcode: 'control_forever', next: null, parent: 'cat_say',
+        inputs: {}, fields: {}, shadow: false, topLevel: false,
+      }
+    })
+    expect(accept(await practice.judge(loops))).toEqual({ passed: false, detail: G2_PRACTICE_INCOMPLETE_RUN })
+    expect(practice.runs()).toBe(0)
+    expect(accept(await practice.judge(await fixedL04())).passed).toBe(false)
+    expect(practice.runs()).toBe(1)
+  })
+
   it('a late commit computed on an older history is dropped', async () => {
     const practice = session('G2-U1-L04/advanced')!
     const stale = await practice.judge(starter('G2-U1-L04'))
@@ -270,11 +287,25 @@ describe('OPS-088 #656 representative real-VM passes per migrated judgment type'
     expect(accept(await practice.judge(await fixedFilm())).passed).toBe(true)
   }, 240_000)
 
-  it('film practice: the starter that reaches the cap after its ending is judged, not refused', async () => {
-    // Starter film: its ending stop runs, loops keep going, the run reaches the cap (valid exception).
-    const result = accept(await session('G2-U2-L06/advanced')!.judge(starter('G2-U2-L06')))
-    expect(result.detail).not.toContain('运行时限')
-    expect(result.passed).toBe(false) // only “this script” stops at the ending
+  it('film practice accepts the observed tail after the ending stop, while the advanced goal still fails', async () => {
+    const bytes = starter('G2-U2-L06')
+    const run = await observeLegacyG2(bytes, 'G2-U2-L06', 0)
+    expect(run).toMatchObject({ reachedFrameCap: true, filmTailTruncated: true })
+    expect(run.observations.filmRuns.at(-1)).toMatchObject({ stop: { option: 'this script' }, ended: false })
+    const result = accept(await session('G2-U2-L06/advanced')!.judge(bytes))
+    expect(result.detail).toContain('已累计 1 次真实运行')
+    expect(result.passed).toBe(false)
+  }, 240_000)
+
+  it('film practice refuses a real frame-budget timeout before the ending and keeps no history', async () => {
+    const bytes = await edited('G2-U2-L06', (s) => setInput(s.Stage.stage_wait2, 'DURATION', '120'))
+    const run = await observeLegacyG2(bytes, 'G2-U2-L06', 0)
+    expect(run.reachedFrameCap).toBe(true)
+    expect(run.filmTailTruncated).toBeUndefined()
+    expect(run.observations.filmRuns.at(-1)?.stop).toBeNull()
+    const practice = session('G2-U2-L06/advanced')!
+    expect(accept(await practice.judge(bytes))).toEqual({ passed: false, detail: G2_PRACTICE_INCOMPLETE_RUN })
+    expect(practice.runs()).toBe(0)
   }, 240_000)
 
   it('accumulated speech/position practice (G2-U1-L06 creative): two accepted full runs pass', async () => {

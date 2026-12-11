@@ -10,13 +10,14 @@
  * 课堂观测器桩出两次运行（风车右转 90 度、小橘猫停在小鱼区），合起来正好
  * 满足 G2-U1-L04 基础练习，单独任何一次都不满足。
  */
-import { render, waitFor } from '@testing-library/react'
+import { act, render, screen, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { emptyG2Observations } from '@/content/curriculum/g2-u1-scratch-lessons'
 import type { CourseJudgment } from '@/features/lessons/golden-scratch/scratch-course-editor'
 
 import { G2GoldenPracticeRunner } from './g2-golden-practice-runner'
+import { adoptLegacyPracticeArchive } from './g2-legacy-practice-migration'
 import { getPracticeExerciseById } from './practice-registry'
 import type { ScratchPracticeExercise } from './practice-model'
 
@@ -29,7 +30,10 @@ type EditorProps = {
 const harness = vi.hoisted(() => ({ editors: [] as EditorProps[], observeLegacyG2: vi.fn() }))
 
 vi.mock('@/features/lessons/golden-scratch/scratch-course-editor', () => ({
-  ScratchCourseEditor: (props: EditorProps) => { harness.editors.push(props); return null },
+  ScratchCourseEditor: (props: EditorProps) => {
+    harness.editors.push(props)
+    return <output data-testid="mounted-owner">{props.owner}</output>
+  },
 }))
 vi.mock('@/features/lessons/golden-scratch/legacy-g2-runtime', () => ({ observeLegacyG2: harness.observeLegacyG2 }))
 vi.mock('./g2-legacy-practice-migration', () => ({ adoptLegacyPracticeArchive: vi.fn(async () => 'nothing-to-adopt') }))
@@ -87,6 +91,19 @@ describe('OPS-088 #656 P1-02 practice runner judging session lifecycle', () => {
     const forB = await acceptedCheck(catAtFish())
     expect(forB.passed).toBe(false)
     expect(forB.detail).toContain('已累计 1 次真实运行')
+  })
+
+  it('unmounts A’s editor and waits for B’s archive preparation before mounting B', async () => {
+    const view = renderRunner('guest:aaa')
+    expect(await screen.findByTestId('mounted-owner')).toHaveTextContent('guest:aaa')
+    let finishPreparation!: (value: 'nothing-to-adopt') => void
+    vi.mocked(adoptLegacyPracticeArchive).mockReturnValueOnce(new Promise(resolve => { finishPreparation = resolve }))
+
+    view.rerender(<G2GoldenPracticeRunner exercise={exercise} owner="user:bbb" onSaved={() => undefined} />)
+    expect(screen.queryByTestId('mounted-owner')).not.toBeInTheDocument()
+    expect(screen.getByText('正在准备练习作品…')).toBeVisible()
+    await act(async () => finishPreparation('nothing-to-adopt'))
+    expect(await screen.findByTestId('mounted-owner')).toHaveTextContent('user:bbb')
   })
 
   it('switching back to A does not bring B’s runs along either', async () => {

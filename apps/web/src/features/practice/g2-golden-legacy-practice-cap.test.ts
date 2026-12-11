@@ -4,7 +4,7 @@ import { emptyG2Observations, type G2Observations } from '@/content/curriculum/g
 
 import type { CourseJudgment } from '@/features/lessons/golden-scratch/scratch-course-editor'
 
-import { createG2LegacyPracticeSession, filmEndedBeforeCap, G2_PRACTICE_INCOMPLETE_RUN } from './g2-golden-legacy-practice'
+import { createG2LegacyPracticeSession, G2_PRACTICE_INCOMPLETE_RUN } from './g2-golden-legacy-practice'
 
 /** What the editor does when it formally accepts a judgment (#650 commit point passed). */
 function accept(result: CourseJudgment) {
@@ -69,12 +69,15 @@ describe('OPS-088 G2 golden practice session: runs that hit the frame cap', () =
     expect(session.runs()).toBe(2)
   })
 
-  it('film lesson: reaching the cap after the ending stop block is judged and counted', async () => {
+  it('film lesson: only a completed ending observation window can excuse a capped run', async () => {
     const session = createG2LegacyPracticeSession({ exerciseId: 'G2-U2-L06/basic', lessonId: 'G2-U2-L06', goal: '目标', project: false })!
-    observeLegacyG2.mockResolvedValueOnce(run(filmRun({ stop: { option: 'all', t: 31_000 } }), true))
-    expect(filmEndedBeforeCap(filmRun({ stop: { option: 'all', t: 31_000 } }))).toBe(true)
-    const result = accept(await session.judge(bytes))
-    expect(result.detail).not.toBe(G2_PRACTICE_INCOMPLETE_RUN)
+    const capped = run(filmRun({ stop: { option: 'this script', t: 31_000 } }), true)
+    observeLegacyG2.mockResolvedValueOnce(capped)
+    expect(accept(await session.judge(bytes))).toEqual({ passed: false, detail: G2_PRACTICE_INCOMPLETE_RUN })
+    expect(session.runs()).toBe(0)
+
+    observeLegacyG2.mockResolvedValueOnce({ ...capped, filmTailTruncated: true })
+    expect(accept(await session.judge(bytes)).detail).toContain('已累计 1 次真实运行')
     expect(session.runs()).toBe(1)
   })
 

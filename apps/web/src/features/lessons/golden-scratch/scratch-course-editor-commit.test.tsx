@@ -12,7 +12,7 @@
  * 判定与持久化用 deferred promise，不用 sleep。
  */
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { BRIDGE_PROTOCOL, BRIDGE_VERSION } from '@/features/lessons/dance-show/gui-bridge'
 import { loadCourseProject, saveCourseProject } from './course-project-store'
@@ -23,15 +23,17 @@ const hostState = vi.hoisted(() => ({
   runId: 1 as number | undefined,
   editSeq: 2 as number | undefined,
   throwStale: false,
+  owner: 'guest:a' as string | null,
+  loadTargets: ['stage'],
 }))
 
 vi.mock('@/features/lessons/dance-show/gui-bridge', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/features/lessons/dance-show/gui-bridge')>()
   class MockScratchBridgeClient {
-    loadedInfo = { sessionId: 'session-1', capabilities: ['gui-stop-pressed'] }
+    loadedInfo = { sessionId: hostState.sessionId, capabilities: ['gui-stop-pressed'] }
     start = vi.fn()
     dispose = vi.fn()
-    loadProject = vi.fn(async () => ['stage'])
+    loadProject = vi.fn(async () => hostState.loadTargets)
     waitUntilProjectValid = vi.fn(async () => undefined)
     getProject = vi.fn(async () => {
       if (hostState.throwStale) throw new Error('GUI 桥接返回错误：stale（检查期间作品或运行状态变了，请重新检查。）')
@@ -45,9 +47,13 @@ vi.mock('@/features/scratch-create/gui-origin', () => ({
   scratchGuiUrl: () => new URL('http://127.0.0.1:8610/host.html'),
 }))
 
-vi.mock('@/features/create/use-workspace-session', () => ({
-  useWorkspaceSession: () => ({ locked: false, revalidate: vi.fn() }),
-}))
+beforeEach(() => {
+  hostState.owner = 'guest:a'
+  hostState.loadTargets = ['stage']
+  vi.stubGlobal('fetch', vi.fn(async () => Response.json({ owner: hostState.owner })))
+})
+
+afterEach(() => vi.unstubAllGlobals())
 
 vi.mock('./course-project-store', () => ({
   restoreCourseProject: vi.fn(),
@@ -77,7 +83,12 @@ const practiceCourse: ScratchGoldenCourse = {
   activities: [{ title: '练习目标', goal: '先向左再向右', hints: [] }],
 }
 
-async function renderEditor(judge: () => Promise<CourseJudgment>, save: () => Promise<number> = async () => 1) {
+async function renderEditor(
+  judge: () => Promise<CourseJudgment>,
+  save: () => Promise<number> = async () => 1,
+  practiceSession = true,
+) {
+  const run = vi.fn(judge)
   const onWorkLoaded = vi.fn()
   const onSaved = vi.fn()
   const onPassed = vi.fn()
@@ -90,16 +101,16 @@ async function renderEditor(judge: () => Promise<CourseJudgment>, save: () => Pr
       course={practiceCourse}
       owner="guest:a"
       host="http://127.0.0.1:8610/host.html"
-      judge={vi.fn(judge) as never}
+      judge={run}
       onSaved={onSaved}
       onPassed={onPassed}
-      onWorkLoaded={onWorkLoaded}
+      onWorkLoaded={practiceSession ? onWorkLoaded : undefined}
     />,
   )
   await waitFor(() => expect(screen.getByTitle('Scratch 完整课程编辑器')).toBeInTheDocument())
   fireEvent.load(screen.getByTitle('Scratch 完整课程编辑器'))
   await waitFor(() => expect(screen.getByRole('button', { name: '检查任务' })).toBeEnabled())
-  return { ...view, onWorkLoaded, onSaved, onPassed }
+  return { ...view, run, onWorkLoaded, onSaved, onPassed }
 }
 
 function dispatchBridge(type: string, payload: unknown) {
@@ -182,6 +193,51 @@ describe('OPS-088 #656 P1-01 judged state commits only when the editor accepts t
     expect(saveCourseProject).not.toHaveBeenCalled()
   })
 
+  it('rejects a no-save candidate when the host changed without a push', async () => {
+    const commit = vi.fn()
+    const judging = deferred<CourseJudgment>()
+    const { run } = await renderEditor(() => judging.promise)
+    check()
+    await waitFor(() => expect(run).toHaveBeenCalledOnce())
+    hostState.editSeq = 3
+    judging.resolve({ passed: false, detail: '旧候选结果', commit })
+    await screen.findByText('检查期间运行或作品又变了，请重新检查。')
+    expect(commit).not.toHaveBeenCalled()
+    expect(saveCourseProject).not.toHaveBeenCalled()
+    expect(screen.queryByText('旧候选结果')).not.toBeInTheDocument()
+  })
+
+  it.each(['user:b', null])('rejects a pending result when the session endpoint returns %s', async owner => {
+    const commit = vi.fn()
+    const judging = deferred<CourseJudgment>()
+    const { run, onSaved, onPassed } = await renderEditor(() => judging.promise)
+    check()
+    await waitFor(() => expect(run).toHaveBeenCalledOnce())
+    hostState.owner = owner
+    judging.resolve({ passed: true, detail: '旧候选结果', commit })
+    await screen.findByRole('button', { name: '重新核对' })
+    expect(commit).not.toHaveBeenCalled()
+    expect(saveCourseProject).not.toHaveBeenCalled()
+    expect(onSaved).not.toHaveBeenCalled()
+    expect(onPassed).not.toHaveBeenCalled()
+  })
+
+  it('does not publish after the old owner changes during an already-started write', async () => {
+    const commit = vi.fn()
+    const saving = deferred<number>()
+    const { onSaved, onPassed } = await renderEditor(async () => ({ passed: true, detail: '旧候选结果', commit }), () => saving.promise)
+    check()
+    await waitFor(() => expect(saveCourseProject).toHaveBeenCalledWith('guest:a', practiceCourse.id, expect.objectContaining({ verified: true })))
+    hostState.owner = 'user:b'
+    fireEvent(window, new Event('focus'))
+    await screen.findByRole('button', { name: '重新核对' })
+    await act(async () => saving.resolve(1))
+    expect(commit).not.toHaveBeenCalled()
+    expect(onSaved).not.toHaveBeenCalled()
+    expect(onPassed).not.toHaveBeenCalled()
+    expect(saveCourseProject).toHaveBeenCalledTimes(1)
+  })
+
   it('export went stale inside the commit guard: nothing is committed', async () => {
     const commit = vi.fn()
     const judging = deferred<CourseJudgment>()
@@ -204,9 +260,10 @@ describe('OPS-088 #656 P1-01 judged state commits only when the editor accepts t
   })
 
   it('classroom judgments without commit behave as before', async () => {
-    const { onPassed } = await renderEditor(async () => ({ passed: true, detail: '达到目标' }))
+    const { onPassed } = await renderEditor(async () => ({ passed: true, detail: '达到目标' }), undefined, false)
     check()
     await waitFor(() => expect(onPassed).toHaveBeenCalledTimes(1))
+    expect(fetch).not.toHaveBeenCalled()
   })
 })
 
@@ -226,6 +283,32 @@ describe('OPS-088 #656 P1-02 the editor reports every work it loads into the GUI
     fireEvent.change(input, { target: { files: [new File([new ArrayBuffer(16)], 'other.sb3')] } })
     await screen.findByText('作品已导入。请从第一个目标开始验证。')
     expect(onWorkLoaded).toHaveBeenCalledTimes(2)
+  })
+
+  it('a same-element iframe reload rejects the old result and reloads the work', async () => {
+    const commit = vi.fn()
+    const judging = deferred<CourseJudgment>()
+    const { run, onWorkLoaded } = await renderEditor(() => judging.promise)
+    check()
+    await waitFor(() => expect(run).toHaveBeenCalledOnce())
+    hostState.sessionId = 'session-2'
+    fireEvent.load(screen.getByTitle('Scratch 完整课程编辑器'))
+    await waitFor(() => expect(onWorkLoaded).toHaveBeenCalledTimes(2))
+    await act(async () => judging.resolve({ passed: true, detail: '旧候选结果', commit }))
+    expect(screen.getByRole('button', { name: '检查任务' })).toBeEnabled()
+    expect(screen.queryByText('旧候选结果')).not.toBeInTheDocument()
+    expect(commit).not.toHaveBeenCalled()
+    expect(saveCourseProject).not.toHaveBeenCalled()
+  })
+
+  it('clears observations when a replacement started but failed to load', async () => {
+    const { onWorkLoaded, container } = await renderEditor(async () => ({ passed: false, detail: '还没有达到目标' }))
+    hostState.loadTargets = []
+    const input = container.querySelector('input[type="file"]') as HTMLInputElement
+    fireEvent.change(input, { target: { files: [new File([new ArrayBuffer(16)], 'broken.sb3')] } })
+    await screen.findByText('导入的作品缺少有效舞台。')
+    expect(onWorkLoaded).toHaveBeenCalledTimes(2)
+    expect(saveCourseProject).not.toHaveBeenCalled()
   })
 
   it('check, import, check: the import is reported between the two accepted judgments', async () => {

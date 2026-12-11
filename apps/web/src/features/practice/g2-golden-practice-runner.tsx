@@ -37,33 +37,40 @@ const KIND_LABEL: Record<PracticeKind, string> = {
 
 const NOT_INTEGRATED = '这节练习依赖的 Scratch 课堂还没有集成。'
 
-export function G2GoldenPracticeRunner({
-  exercise,
-  owner,
-  host,
-  onSaved,
-  mode = 'practice',
-}: {
+type G2GoldenPracticeRunnerProps = {
   exercise: ScratchPracticeExercise
   owner: string | null
   host?: string
   onSaved: () => void
   mode?: 'practice' | 'project'
-}) {
+}
+
+export function G2GoldenPracticeRunner(props: G2GoldenPracticeRunnerProps) {
+  const { owner, exercise, mode = 'practice' } = props
+  // An owner change retires the editor, its archive and its pending preparation.
+  const key = JSON.stringify([owner, exercise.sourceLessonId, exercise.id, mode])
+  return <G2GoldenPracticeWorkspace key={key} {...props} mode={mode} />
+}
+
+function G2GoldenPracticeWorkspace({
+  exercise,
+  owner,
+  host,
+  onSaved,
+  mode,
+}: G2GoldenPracticeRunnerProps & { mode: 'practice' | 'project' }) {
   const entry = useMemo(() => g2GoldenEntryFor(exercise.sourceLessonId), [exercise.sourceLessonId])
   const archiveKey = g2GoldenArchiveKeyFor(exercise.id, exercise.sourceLessonId)
 
   // One real-VM judging session per learner and loaded work (OPS-088): checks on
-  // the same loaded work accumulate like the old lab. A different owner gets a
-  // brand-new session (owner is a dependency on purpose, #656 P1-02), and the
-  // editor resets it whenever it loads a work into the GUI (onWorkLoaded below).
+  // the same loaded work accumulate like the old lab. The keyed workspace
+  // isolates owners, and the editor resets history whenever it loads a work.
   const legacySession = useMemo(() => createG2LegacyPracticeSession({
     exerciseId: exercise.id,
     lessonId: exercise.sourceLessonId,
     goal: exercise.goal,
     project: mode === 'project',
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- owner keys the session
-  }), [exercise.goal, exercise.id, exercise.sourceLessonId, mode, owner])
+  }), [exercise.goal, exercise.id, exercise.sourceLessonId, mode])
   const resetJudgingSession = useCallback(() => legacySession?.reset(), [legacySession])
 
   const course = useMemo<ScratchGoldenCourse | null>(() => {

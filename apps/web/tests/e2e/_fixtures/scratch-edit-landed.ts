@@ -48,5 +48,5 @@ export async function checkOnce(page: Page, expected: string, timeout = 45_000) 
   await expect(check).toBeEnabled({ timeout: 60_000 })
   await check.click()
   await expect(page.getByRole('status')).toContainText(expected, { timeout })
-  await expect(page.getByRole('alert').filter({ hasText: '检查期间发现积木又改了' })).toHaveCount(0)
+  await expect(page.getByRole('alert').filter({ hasText: /检查期间(?:发现积木又改了|运行或作品又变了)/ })).toHaveCount(0)
 }
