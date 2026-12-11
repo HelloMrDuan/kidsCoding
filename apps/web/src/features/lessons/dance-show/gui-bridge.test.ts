@@ -850,7 +850,7 @@ describe('OPS-060 键盘转发（宿主 → GUI）', () => {
   const ORIGIN = 'http://localhost:8903'
 
   /** 挂载一个真 iframe，截获它发出的 postMessage，返回转发器与清理函数。 */
-  function setupForwarder(allowlist: string[] = [ORIGIN]) {
+  function setupForwarder(allowlist: string[] = [ORIGIN], isEnabled?: () => boolean) {
     const iframe = document.createElement('iframe')
     document.body.appendChild(iframe)
     const posted: Array<{ msg: Record<string, unknown>; target: string }> = []
@@ -859,7 +859,7 @@ describe('OPS-060 键盘转发（宿主 → GUI）', () => {
     win.postMessage = ((msg: Record<string, unknown>, target: string) => {
       posted.push({ msg, target })
     }) as typeof win.postMessage
-    const stop = createGuiKeyboardForwarder({ iframe, targetOrigin: ORIGIN, allowlist })
+    const stop = createGuiKeyboardForwarder({ iframe, targetOrigin: ORIGIN, allowlist, isEnabled })
     return {
       posted,
       cleanup: () => {
@@ -956,6 +956,26 @@ describe('OPS-060 键盘转发（宿主 → GUI）', () => {
       expect((posted[0].msg.payload as Record<string, unknown>).key).toBe('b')
       input.remove()
       textarea.remove()
+    } finally {
+      cleanup()
+    }
+  })
+
+  it('OPS-090 提交保护门控：isEnabled 为 false 时 keydown 不转发、keyup 放行，恢复后照常转发', () => {
+    let enabled = false
+    const { posted, cleanup } = setupForwarder([ORIGIN], () => enabled)
+    try {
+      window.dispatchEvent(key('keydown', { key: ' ', code: 'Space' }))
+      window.dispatchEvent(key('keydown', { key: '1', code: 'Digit1' }))
+      expect(posted).toHaveLength(0)
+      // keyup 放行：保护接通前按下的键必须能松开，不让 VM 以为键还按着。
+      window.dispatchEvent(key('keyup', { key: ' ', code: 'Space' }))
+      expect(posted).toHaveLength(1)
+      expect((posted[0].msg.payload as Record<string, unknown>).kind).toBe('keyup')
+      enabled = true
+      window.dispatchEvent(key('keydown', { key: '1', code: 'Digit1' }))
+      expect(posted).toHaveLength(2)
+      expect((posted[1].msg.payload as Record<string, unknown>).key).toBe('1')
     } finally {
       cleanup()
     }

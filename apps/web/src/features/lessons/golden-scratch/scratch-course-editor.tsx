@@ -95,6 +95,31 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
   // 捕获的身份比对，任一不一致即干净中止（不推进、不写通过记录）。
   const runIdRef = useRef<number | undefined>(undefined)
   const editSeqRef = useRef<number | undefined>(undefined)
+  // OPS-090 最终提交阶段保护（duan 2026-12-11 裁定，替代被否决的保存后
+  // 回滚）：check() 进入最终提交时接通——iframe 容器 inert（绿旗/积木点
+  // 不动）、宿主推送忽略（身份引用不被改动）、键盘转发门控关闭、编辑入口
+  // 禁用。顺序固定：接通保护 → 校验身份 → 持久化（唯一提交点）→ 发布
+  // 结果 → finally 释放。提交点成功之前不写 verified:true、不调
+  // onSaved/onPassed；失败即中止、什么都不发布，不需要回滚。
+  // ref 是桥接消息处理与键盘门控读的真值，state 驱动 inert/禁用渲染。
+  const commitGuardRef = useRef(false)
+  const [commitGuard, setCommitGuard] = useState(false)
+  function engageCommitGuard() {
+    if (commitGuardRef.current) throw new Error('正在提交检查结果，请稍候。')
+    try {
+      commitGuardRef.current = true
+      setCommitGuard(true)
+    } catch (cause) {
+      // 接通失败：释放已接通的部分，绝不带着半套保护进入提交。
+      commitGuardRef.current = false
+      setCommitGuard(false)
+      throw cause
+    }
+  }
+  function releaseCommitGuard() {
+    commitGuardRef.current = false
+    setCommitGuard(false)
+  }
   const [hostCaps, setHostCaps] = useState<string[] | undefined>(undefined)
   function setLiveStop(evidence: LiveStopEvidence | null) {
     liveStopRef.current = evidence
@@ -122,7 +147,7 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
   const [hint, setHint] = useState(0)
   const [prediction, setPrediction] = useState('')
   const { locked: sessionLocked, revalidate: revalidateSession } = useWorkspaceSession(owner, dirty, sessionEndpoint)
-  const canEdit = ready && !busy && !sessionLocked
+  const canEdit = ready && !busy && !sessionLocked && !commitGuard
   const step = course.activities[stepIndex]
 
   useEffect(() => {
@@ -166,6 +191,10 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
       if (event.origin !== origin || event.source !== iframe.contentWindow ||
           event.data?.protocol !== BRIDGE_PROTOCOL || event.data.version !== BRIDGE_VERSION ||
           event.data.requestId !== 'editor') return
+      // OPS-090 提交保护接通期间：宿主推送一律忽略——iframe 已 inert，
+      // 绿旗重启 / 积木编辑 / 按停止在源头就发生不了；即使有推送到达，
+      // 也不得改动 in-flight 提交的身份引用与按停止证据。
+      if (commitGuardRef.current) return
       // G2-U2-L02 v2.1：按停止观测不走 acceptsEdits 门——观测事件在作品
       // 载入前也可能到达（绿旗/停止不依赖编辑就绪），且 run-started 必须
       // 在任何时刻都能清掉旧证据；只有 project-changed（编辑）才等载入完成。
@@ -209,7 +238,11 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
     client.start()
     // OPS-060：焦点在宿主文档时，空格/数字/方向键经桥接转发进 GUI 驱动舞台；
     // 焦点已在 GUI 里时宿主收不到按键，不会重复。随本 effect 清理而停止。
-    const stopKeyForward = createGuiKeyboardForwarder({ iframe, targetOrigin: origin, allowlist: [origin] })
+    const stopKeyForward = createGuiKeyboardForwarder({
+      iframe, targetOrigin: origin, allowlist: [origin],
+      // OPS-090 提交保护：保护接通期间键盘不转发进 GUI（keyup 放行）。
+      isEnabled: () => !commitGuardRef.current,
+    })
     // 冷启动时 load-project 回 'loaded' 后，首个 get-project 仍可能读到
     // 载入中的瞬时工程（0 targets / 舞台未就位），直接启用检查会让首测
     // 被 readScratchImport 以“缺少有效舞台”拒收、无判定可出（G3-U2-L01
@@ -250,7 +283,13 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
     finally { busyRef.current = false; setBusy(false) }
   }
 
-  async function save(bytes: ArrayBuffer, progress: {
+  /**
+   * 只持久化、不发布：写 IndexedDB 并同步本机镜像状态，不调 onSaved、
+   * 不改 verified 显示。check() 的最终提交以它为事务提交点——提交成功
+   * 之前对外零可观测结果；发布（onSaved/onPassed/状态推进）由调用方在
+   * 提交成功后显式做。手动保存/导入走下面的 save() 包装，行为不变。
+   */
+  async function persist(bytes: ArrayBuffer, progress: {
     stepIndex: number; observed: boolean; achievementEarned: boolean; verified: boolean
   }, captured: number) {
     revision.current = await saveCourseProject(owner, course.id, {
@@ -258,8 +297,15 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
     })
     initialArchive.current = bytes
     setDirty(edited.current !== captured)
-    setVerified(progress.verified && edited.current === captured)
-    onSaved?.({ verified: progress.verified && edited.current === captured })
+    return progress.verified && edited.current === captured
+  }
+
+  async function save(bytes: ArrayBuffer, progress: {
+    stepIndex: number; observed: boolean; achievementEarned: boolean; verified: boolean
+  }, captured: number) {
+    const publishedVerified = await persist(bytes, progress, captured)
+    setVerified(publishedVerified)
+    onSaved?.({ verified: publishedVerified })
   }
 
   function check() {
@@ -296,72 +342,55 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
       assertIdentity()
       const outcome = await judge(bytes, stepIndex, observed, liveVerdict)
       assertIdentity()
-      // 保存/提交前最后确认：再取一次新鲜计数器（只比对身份，字节丢弃）。
-      // 推送追踪覆盖重启与编辑；这次新鲜取回覆盖载入与宿主重挂载——
-      // 载入不经过 project-changed 推送（loading 守卫拦住），重挂载不产生
-      // 任何推送，只有新鲜取回能发现。任一不一致即中止，不保存。
-      const confirm = await client.getProject()
-      if (
-        confirm.sessionId !== checkIdentity.sessionId ||
-        confirm.runId !== checkIdentity.runId ||
-        confirm.editSeq !== checkIdentity.editSeq
-      ) {
-        throw new Error('检查期间运行或作品又变了，请重新检查。')
-      }
-      assertIdentity()
-      if (captured !== edited.current) throw new Error('检查期间发现积木又改了。请用新的作品再检查。')
       const nextObserved = observed || !!outcome.observed
       const nextStep = outcome.passed && stepIndex < course.activities.length - 1 ? stepIndex + 1 : stepIndex
       const checked = outcome.passed && stepIndex === course.activities.length - 1
       const earned = achievementEarned || checked
       if (!outcome.passed) setVerified(false)
       if (outcome.passed || nextObserved !== observed || verified) {
-        await save(bytes, {
-          stepIndex: nextStep, observed: nextObserved, achievementEarned: earned, verified: checked,
-        }, captured)
-        // OPS-090 保存阶段尾部缺口：save() 是异步 IndexedDB 事务，等待期间
-        // iframe 仍可交互——重启绿旗 / 改积木 / 载入都可能发生。已持久化的
-        // 通过记录必须属于检查开始时那一轮运行，否则旧判定会被错误推进
-        // 并留下错误通过记录。保存完成后、任何状态推进之前，再做一次最终
-        // 身份校验：新鲜 getProject 覆盖载入与宿主重挂载，推送追踪引用覆盖
-        // 重启与编辑。最终校验与同步提交更新之间不许再有 await（JS 单线程
-        // 下这是边界成立的关键）。
-        let postSaveStale = false
+        // OPS-090 最终提交阶段（duan 2026-12-11 裁定）：顺序固定——
+        // 先接通提交保护，再校验身份，再持久化，最后发布结果；保护在
+        // finally 释放。持久化是唯一事务提交点：提交成功之前不写
+        // verified:true、不调 onSaved/onPassed；身份失败或持久化异常
+        // 时什么都不发布、直接中止，不回滚（什么都没写出去）。
+        engageCommitGuard()
         try {
-          const postSave = await client.getProject()
-          postSaveStale =
-            postSave.sessionId !== checkIdentity.sessionId ||
-            postSave.runId !== checkIdentity.runId ||
-            postSave.editSeq !== checkIdentity.editSeq ||
-            identityChanged()
-        } catch (cause) {
-          // 宿主导出一致性快照回 stale（桥接错误形如“GUI 桥接返回错误：stale…”）
-          // 即身份在导出期间变了——按身份变化处理；其他桥接错误（超时/关闭）
-          // 是传输问题，原样上抛，不回滚、不推进。
-          if (cause instanceof Error && cause.message.includes('GUI 桥接返回错误：stale')) {
-            postSaveStale = true
-          } else {
-            throw cause
+          // 校验身份：新鲜 getProject 只比对身份（字节丢弃）。推送追踪
+          // 覆盖重启与编辑；新鲜取回覆盖载入与宿主重挂载——载入不经过
+          // project-changed 推送（loading 守卫拦住），重挂载不产生任何
+          // 推送，只有新鲜取回能发现。任一不一致即中止，不持久化。
+          // 宿主导出一致性快照回 stale（桥接错误）同样在提交点之前
+          // 抛出：不持久化、不发布，异常原样上抛。
+          const confirm = await client.getProject()
+          if (
+            confirm.sessionId !== checkIdentity.sessionId ||
+            confirm.runId !== checkIdentity.runId ||
+            confirm.editSeq !== checkIdentity.editSeq
+          ) {
+            throw new Error('检查期间运行或作品又变了，请重新检查。')
           }
-        }
-        if (postSaveStale) {
-          // 回滚：把保存前状态写回（闭包旧值，无新通过、旧关卡）。回滚写本身
-          // 是保守的，即使它又被打断也不会造成错误通过；回滚失败是
-          // best-effort，不掩盖本次中止的原因。
-          try {
-            await save(bytes, { stepIndex, observed, achievementEarned, verified }, captured)
-          } catch {
-            // 忽略回滚失败：中止错误仍由下面的 throw 报告。
+          assertIdentity()
+          if (captured !== edited.current) throw new Error('检查期间发现积木又改了。请用新的作品再检查。')
+          // 持久化 = 事务提交点。保护接通期间 iframe inert、宿主推送
+          // 忽略、键盘不转发、编辑入口禁用，身份不可能在提交窗口内
+          // 被交互改动；提交抛错即未提交，不发布任何结果。
+          const publishedVerified = await persist(bytes, {
+            stepIndex: nextStep, observed: nextObserved, achievementEarned: earned, verified: checked,
+          }, captured)
+          // 发布结果：提交成功后才推进状态与回调，顺序与旧 save() 一致
+          // （先 onSaved 后 onPassed，练习包络据此记录）。
+          setVerified(publishedVerified)
+          onSaved?.({ verified: publishedVerified })
+          setStepIndex(nextStep)
+          setObserved(nextObserved)
+          setAchievementEarned(earned)
+          if (checked && !verified) onPassed?.()
+          if (outcome.passed) {
+            setHint(0)
+            setPrediction('')
           }
-          throw new Error('检查期间运行或作品又变了，请重新检查。')
-        }
-        setStepIndex(nextStep)
-        setObserved(nextObserved)
-        setAchievementEarned(earned)
-        if (checked && !verified) onPassed?.()
-        if (outcome.passed) {
-          setHint(0)
-          setPrediction('')
+        } finally {
+          releaseCommitGuard()
         }
       }
       setResult(prediction ? `你的预测：${prediction}。实际运行：${outcome.detail}` : outcome.detail)
@@ -372,6 +401,8 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
   function importProject(event: ChangeEvent<HTMLInputElement>) {
     const picked = event.target.files?.[0]
     event.target.value = ''
+    // OPS-090 提交保护：提交窗口内作品编辑入口关闭，导入直接拒绝。
+    if (commitGuardRef.current) return
     if (!picked) return
     if (dirty && !window.confirm('导入会替换当前未保存的作品。继续吗？')) return
     void act(async client => {
@@ -439,7 +470,8 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
         {sessionLocked && <button type="button" onClick={() => void revalidateSession()}>重新核对</button>}
         {error && !ready && <button type="button" onClick={() => { setError(''); setInitialized(false); setLoaded(undefined); setAttempt(n => n + 1) }}>重试</button>}
       </p>
-      <div className="kc-scratch-course-editor" hidden={sessionLocked} inert={sessionLocked}>
+      <div className="kc-scratch-course-editor" hidden={sessionLocked}
+        inert={sessionLocked || commitGuard} data-commit-guard={commitGuard ? 'on' : 'off'}>
         {initialized && address && <iframe ref={frame} key={attempt} src={address} title="Scratch 完整课程编辑器"
           sandbox="allow-scripts allow-same-origin allow-downloads" onLoad={() => setLoaded(attempt)} />}
         {guide && <aside className="kc-scratch-course-guide" aria-label="任务指引">
@@ -452,7 +484,7 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
           {!verified && <p>{step.goal}</p>}
           {!verified && step.prediction && <label className="kc-scratch-course-prediction">
             {step.prediction.question}
-            <select value={prediction} onChange={event => setPrediction(event.target.value)}>
+            <select value={prediction} disabled={busy || commitGuard} onChange={event => setPrediction(event.target.value)}>
               <option value="">选择你的预测</option>
               {step.prediction.choices.map(choice => <option key={choice}>{choice}</option>)}
             </select>

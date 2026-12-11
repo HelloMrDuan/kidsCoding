@@ -203,6 +203,12 @@ export interface GuiKeyboardForwardOptions {
   iframe: HTMLIFrameElement
   targetOrigin: string
   allowlist: string[]
+  /**
+   * OPS-090 提交保护门控：返回 false 时不转发 keydown（检查结果提交窗口内
+   * 键盘不得驱动舞台重启/编辑）。keyup 始终转发——松开按键是安全动作，
+   * 拦住它会让 VM 以为键还按着。缺省恒启用，既有调用方行为不变。
+   */
+  isEnabled?: () => boolean
 }
 
 /** 按键是否落在可编辑元素上（输入框/文本域/下拉框/可编辑区）：是则不转发。 */
@@ -244,6 +250,8 @@ export function createGuiKeyboardForwarder(
   const { iframe, targetOrigin, allowlist } = options
   let counter = 0
   const onKey = (kind: BridgeKeyKind) => (event: KeyboardEvent) => {
+    // OPS-090 提交保护：保护接通期间 keydown 不转发（keyup 放行，见选项注释）。
+    if (kind === 'keydown' && options.isEnabled && !options.isEnabled()) return
     // 按住不放的重复 keydown 只发一次（键已处于按下状态）。
     if (kind === 'keydown' && event.repeat) return
     if (isEditableTarget(event.target)) return
