@@ -1,6 +1,8 @@
 import { isMultiPythonLessonId, pythonPracticeLessons } from '@/features/python-lab/python-multi-grade'
 import {
+  isConcreteGuestOwner,
   isKnownOwner,
+  isLegacyDeleted,
   LESSON_DRAFT_OWNER_STORAGE_KEY,
   legacyDraftClaimable,
 } from '@/features/lessons/legacy-draft-claim'
@@ -49,34 +51,45 @@ export function collectLocalPractices(
 ): LocalPractice[] {
   if (!isKnownOwner(owner)) return []
   let stamp: string | null = null
+  let stampReadable = true
   try {
     stamp = storage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY)
   } catch {
-    stamp = null
+    // An unreadable stamp is not "unstamped": legacy stays closed.
+    stampReadable = false
   }
-  const claimable = legacyDraftClaimable(owner, stamp)
-  let claimed = false
-  const result = Object.keys(pythonPracticeLessons)
-    .flatMap(id => {
-      try {
-        let raw = storage.getItem(ownerScopedKey(owner, PRACTICE_STORAGE_PREFIX + id))
-        if (raw === null && claimable) {
-          raw = storage.getItem(PRACTICE_STORAGE_PREFIX + id)
-          if (raw !== null) claimed = true
-        }
-        const item = parseLocalPractice(id, raw)
-        return item ? [item] : []
-      } catch {
-        return []
-      }
-    })
-    .sort((a, b) => Date.parse(b.savedAt) - Date.parse(a.savedAt))
-  if (claimed && stamp !== owner && typeof storage.setItem === 'function') {
+  const claimable = stampReadable && legacyDraftClaimable(owner, stamp)
+  const own: LocalPractice[] = []
+  const legacy: LocalPractice[] = []
+  for (const id of Object.keys(pythonPracticeLessons)) {
     try {
-      storage.setItem(LESSON_DRAFT_OWNER_STORAGE_KEY, owner)
+      const raw = storage.getItem(ownerScopedKey(owner, PRACTICE_STORAGE_PREFIX + id))
+      if (raw !== null) {
+        const item = parseLocalPractice(id, raw)
+        if (item) own.push(item)
+        continue
+      }
+      if (claimable && !isLegacyDeleted(owner, PRACTICE_STORAGE_PREFIX + id)) {
+        const item = parseLocalPractice(id, storage.getItem(PRACTICE_STORAGE_PREFIX + id))
+        if (item) legacy.push(item)
+      }
     } catch {
-      // Claim stamp best-effort; collected works are already owner-gated.
+      continue
     }
   }
-  return result
+  // Release legacy works only once the exclusive claim is confirmed;
+  // a racing guest or a failed stamp write collects own works only.
+  let released = legacy.length === 0
+  if (!released && isConcreteGuestOwner(owner) && typeof storage.setItem === 'function') {
+    try {
+      if (stamp !== owner) storage.setItem(LESSON_DRAFT_OWNER_STORAGE_KEY, owner)
+      released = storage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY) === owner
+    } catch {
+      released = false
+    }
+  } else if (!released && stamp === owner) {
+    released = true
+  }
+  return [...own, ...(released ? legacy : [])]
+    .sort((a, b) => Date.parse(b.savedAt) - Date.parse(a.savedAt))
 }

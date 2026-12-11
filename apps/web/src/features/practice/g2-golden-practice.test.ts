@@ -58,7 +58,7 @@ describe('G2-U1-L03 golden practice wiring', () => {
       getItem() { return this.value || null },
       setItem(_key: string, value: string) { this.value = value },
     }
-    savePracticeDraft(store as unknown as Storage, 'guest', {
+    savePracticeDraft(store as unknown as Storage, 'guest:kid-a', {
       exerciseId: 'G2-U1-L03/basic',
       lessonId: 'G2-U1-L03',
       unitId: 'G2-U1',

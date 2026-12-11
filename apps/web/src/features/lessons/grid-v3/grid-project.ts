@@ -17,6 +17,7 @@ import { g0u3LoopLessons } from '@/content/curriculum/g0-u3-loop-lessons'
 import type { GridLesson } from '@/content/curriculum/g0-u1-grid-lessons'
 import { gridDraftKey, parseGridDraft } from '@/features/lessons/grid/grid-draft'
 import { gridV3Route, isGridV3LessonId } from '@/features/lessons/grid-v3/grid-v3-lessons'
+import { claimLegacyDrafts, isConcreteGuestOwner, isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 import { scopedLessonDraftKey } from '@/features/lessons/scoped-draft-key'
 import { loadDraft, type LoadResult, type SaveResult } from '@/features/lessons/workspace/workspace-draft'
 import { isValidGridDraft, type GridSlotData } from './grid-v3-draft'
@@ -78,7 +79,7 @@ export function isGridProjectDeleted(
   owner?: string | null,
 ): boolean {
   const store = storage()
-  if (!store || typeof owner !== 'string' || owner.length === 0) return false
+  if (!store || !isKnownOwner(owner)) return false
   try {
     return store.getItem(projectDeletedKey(lessonId, owner)) !== null
   } catch {
@@ -131,13 +132,18 @@ export function loadGridProjectDraft(
   const project = getGridPortfolioProject(lessonId)
   if (!store) return { data: null, reason: '本机存储不可用' }
   if (!project) return { data: null, reason: '作品课节未登记' }
-  if (typeof owner !== 'string' || owner.length === 0) {
+  if (!isKnownOwner(owner)) {
     return { data: null, reason: '作品归属未确认，已拒绝读取' }
   }
 
   let raw: string | null = null
   try {
     raw = store.getItem(projectKey(lessonId, owner))
+    if (raw === null && !isGridProjectDeleted(lessonId, owner)
+      && isConcreteGuestOwner(owner) && claimLegacyDrafts(owner)) {
+      // Historical bare-`guest` scoped envelope (pre-cookie).
+      raw = store.getItem(projectKey(lessonId, 'guest'))
+    }
   } catch {
     return { data: null, reason: '读取本机存储失败' }
   }
@@ -174,10 +180,18 @@ export function loadGridProjectDraft(
     }
   }
 
-  const legacy = parseGridDraft(
-    project.lesson,
-    store.getItem(gridDraftKey(lessonId, project.lesson.layoutMode === 'golden' ? owner : undefined)),
-  )
+  // The ownerless legacy grid key is released only through the exclusive
+  // claim: a concrete guest whose claim is confirmed. Golden lessons
+  // already read their owner-scoped key.
+  const legacyRaw = project.lesson.layoutMode === 'golden'
+    ? store.getItem(gridDraftKey(lessonId, owner))
+      ?? (isConcreteGuestOwner(owner) && claimLegacyDrafts(owner)
+        ? store.getItem(gridDraftKey(lessonId, 'guest'))
+        : null)
+    : isConcreteGuestOwner(owner) && claimLegacyDrafts(owner)
+      ? store.getItem(gridDraftKey(lessonId, 'guest')) ?? store.getItem(gridDraftKey(lessonId))
+      : null
+  const legacy = parseGridDraft(project.lesson, legacyRaw)
   if (legacy?.savedAt) {
     const legacyDraft = fromLegacyGridDraft(project.lesson, legacy, project.stepIndex)
     if (hasRealWork(project, legacyDraft)) return { data: legacyDraft, reason: null }
@@ -196,7 +210,7 @@ export function saveGridProjectDraft(
   const project = getGridPortfolioProject(lessonId)
   if (!store) return { ok: false, reason: '本机存储不可用，未能保存' }
   if (!project) return { ok: false, reason: '作品课节未登记，未能保存' }
-  if (typeof owner !== 'string' || owner.length === 0) {
+  if (!isKnownOwner(owner)) {
     return { ok: false, reason: '作品归属未确认，未能保存' }
   }
   if (!isValidGridDraft(project.lesson, value)) {
@@ -227,7 +241,7 @@ export function removeGridProjectDraft(
 ): SaveResult {
   const store = storage()
   if (!store) return { ok: false, reason: '本机存储不可用，未能删除' }
-  if (typeof owner !== 'string' || owner.length === 0) {
+  if (!isKnownOwner(owner)) {
     return { ok: false, reason: '作品归属未确认，未能删除' }
   }
   try {
@@ -248,7 +262,7 @@ export function markGridProjectDeleted(
 ): SaveResult {
   const store = storage()
   if (!store) return { ok: false, reason: '本机存储不可用，未能记录删除' }
-  if (typeof owner !== 'string' || owner.length === 0) {
+  if (!isKnownOwner(owner)) {
     return { ok: false, reason: '作品归属未确认，未能记录删除' }
   }
   try {

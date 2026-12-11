@@ -1,6 +1,6 @@
 // Stores genuine Scratch VM .sb3 bytes per G2 lesson in this browser's IndexedDB.
 // Separate database from the G3 meteor lab; never uploads, never a verified grade.
-import { isKnownOwner, LESSON_DRAFT_OWNER_STORAGE_KEY, legacyDraftClaimable } from '@/features/lessons/legacy-draft-claim'
+import { claimLegacyDraftsExclusive, isConcreteGuestOwner, isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 
 const DATABASE = 'kidscoding-scratch-g2-v1'
 const STORE = 'projects'
@@ -52,6 +52,24 @@ function assertKnownOwner(owner: string | null | undefined): asserts owner is st
   if (!isKnownOwner(owner)) throw new Error('当前账号无法确认，无法读写本机草稿。')
 }
 
+/**
+ * OPS-057-style deletion marker for the legacy fallback, stored beside
+ * the drafts under a key no lesson draft can collide with. Deleting a
+ * migrated draft records the marker and preserves the historical
+ * original; saving new work clears it.
+ */
+function deletedMarkerKey(owner: string, lessonId: string): [string, string] {
+  return [owner, `deleted-v1:${lessonId}`]
+}
+
+async function hasDeletedMarker(db: IDBDatabase, owner: string, lessonId: string): Promise<boolean> {
+  return await new Promise((resolve) => {
+    const req = db.transaction(STORE, 'readonly').objectStore(STORE).get(deletedMarkerKey(owner, lessonId))
+    req.onsuccess = () => resolve(req.result !== undefined)
+    req.onerror = () => resolve(false)
+  })
+}
+
 async function readArchive(db: IDBDatabase, key: IDBValidKey): Promise<ArrayBuffer | null> {
   return await new Promise((resolve, reject) => {
     const req = db.transaction(STORE, 'readonly').objectStore(STORE).get(key)
@@ -73,14 +91,15 @@ export async function readG2Draft(
   try {
     const scoped = await readArchive(db, [owner, lessonId])
     if (scoped) return scoped
-    // Exclusive legacy claim for the historical ownerless key; original preserved.
-    let stamp: string | null = null
-    try { stamp = window.localStorage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY) } catch { stamp = null }
-    if (!legacyDraftClaimable(owner, stamp)) return null
+    if (!isConcreteGuestOwner(owner)) return null
+    if (await hasDeletedMarker(db, owner, lessonId)) return null
     const legacy = await readArchive(db, lessonId)
-    if (legacy && stamp !== owner) {
-      try { window.localStorage.setItem(LESSON_DRAFT_OWNER_STORAGE_KEY, owner) } catch { /* stamp best-effort */ }
-    }
+    if (!legacy) return null
+    // Exclusive legacy claim for the historical ownerless key, confirmed
+    // under a cross-tab lock before the archive is released: a racing
+    // guest or a failed stamp write means the archive stays unread.
+    // The original record is preserved.
+    if (!(await claimLegacyDraftsExclusive(owner))) return null
     return legacy
   } finally { db.close() }
 }
@@ -98,6 +117,8 @@ export async function saveG2Draft(
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE, 'readwrite')
       tx.objectStore(STORE).put({archive, savedAt: new Date().toISOString()}, [owner, lessonId])
+      // Saving new work lifts this owner's deletion marker.
+      tx.objectStore(STORE).delete(deletedMarkerKey(owner, lessonId))
       tx.oncomplete = () => resolve()
       tx.onerror = () => reject(tx.error ?? new Error('本机保存失败'))
       tx.onabort = () => reject(tx.error ?? new Error('本机保存已取消'))
@@ -113,13 +134,11 @@ export async function removeG2Draft(owner: string | null | undefined, lessonId: 
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE, 'readwrite')
       tx.objectStore(STORE).delete([owner, lessonId])
-      // Explicit delete by the guest who claimed the legacy record also
-      // clears that claimant's legacy original, so the draft cannot
-      // reappear through the claim fallback. Another guest's legacy
-      // record is never touched; claim/migration itself never deletes.
-      let stamp: string | null = null
-      try { stamp = window.localStorage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY) } catch { stamp = null }
-      if (stamp === owner) tx.objectStore(STORE).delete(lessonId)
+      // Explicit delete records an owner-scoped deletion marker so the
+      // legacy fallback cannot resurrect the draft. The historical
+      // original is preserved untouched; another owner's draft and
+      // marker are never touched; claim/migration itself never deletes.
+      tx.objectStore(STORE).put({ deletedAt: new Date().toISOString() }, deletedMarkerKey(owner, lessonId))
       tx.oncomplete = () => resolve()
       tx.onerror = () => reject(tx.error ?? new Error('删除本机草稿失败'))
       tx.onabort = () => reject(tx.error ?? new Error('删除本机草稿已取消'))

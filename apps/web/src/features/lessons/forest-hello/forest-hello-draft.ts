@@ -20,7 +20,9 @@ import {
 } from '@/features/progress/lesson-draft'
 import type { ProgramBlock } from '@/features/lessons/blockly/program-tree'
 import {
+  claimLegacyDrafts,
   isKnownOwner,
+  isLegacyDeleted,
   LESSON_DRAFT_OWNER_STORAGE_KEY,
   legacyDraftClaimable,
 } from '@/features/lessons/legacy-draft-claim'
@@ -197,6 +199,11 @@ export function importLegacyForestDraft(
   if (!legacyClaimableFor(owner)) {
     return { ok: false, reason: '旧课堂草稿归属无法确认，未导入。' }
   }
+  // A deleted/completed draft must not be re-imported from the legacy
+  // step keys (owner-scoped deletion marker, original preserved).
+  if (isKnownOwner(owner) && isLegacyDeleted(owner, FOREST_DRAFT_KEY)) {
+    return { ok: false, reason: '旧课堂没有找到可导入的草稿。' }
+  }
   const lastStep = readLastLessonStep(FOREST_LESSON_ID)
   if (lastStep === null) {
     return { ok: false, reason: '旧课堂没有找到可导入的草稿。' }
@@ -230,12 +237,10 @@ export function importLegacyForestDraft(
   for (let index = lastStep + 1; index < FOREST_STEP_IDS.length; index += 1) {
     programs[FOREST_STEP_IDS[index]] = forestStarterProgram(FOREST_STEP_IDS[index])
   }
-  if (isKnownOwner(owner)) {
-    try {
-      window.localStorage.setItem(LESSON_DRAFT_OWNER_STORAGE_KEY, owner)
-    } catch {
-      // Claim stamp best-effort; import already owner-gated.
-    }
+  // Release the import only once the exclusive claim is confirmed; a
+  // racing guest or a failed stamp write imports nothing.
+  if (!isKnownOwner(owner) || !claimLegacyDrafts(owner)) {
+    return { ok: false, reason: '旧课堂草稿归属无法确认，未导入。' }
   }
   return {
     ok: true,

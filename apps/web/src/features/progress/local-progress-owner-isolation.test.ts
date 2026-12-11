@@ -94,24 +94,27 @@ describe('kc-progress owner attribution (PR #573 review P1-2)', () => {
   })
 
   it('never lets a signed-in account inherit or overwrite browser guest progress', () => {
-    writeGuestProgress(progressAt('G1-U1-L01'), 'guest')
-    expect(window.localStorage.getItem(GUEST_PROGRESS_OWNER_STORAGE_KEY)).toBe('guest')
+    // Historical bare-guest archive: global envelope + bare stamp.
+    window.localStorage.setItem(GUEST_PROGRESS_STORAGE_KEY, JSON.stringify(progressAt('G1-U1-L01')))
+    window.localStorage.setItem(GUEST_PROGRESS_OWNER_STORAGE_KEY, 'guest')
 
     expect(readGuestProgress('user:a')).toEqual(defaultGuestProgress)
     writeGuestProgress(progressAt('G1-U1-L02'), 'user:a')
 
     // Guest data and the guest claim are untouched by the account write;
-    // the legacy envelope was never written (copy-only).
-    expect(window.localStorage.getItem(GUEST_PROGRESS_STORAGE_KEY)).toBeNull()
+    // the legacy envelope was never written (copy-only). Bare `guest`
+    // is no longer a normal owner and reads nothing.
     expect(window.localStorage.getItem(GUEST_PROGRESS_OWNER_STORAGE_KEY)).toBe('guest')
-    expect(readGuestProgress('guest').completedLessonIds).toEqual(['G1-U1-L01'])
+    expect(readGuestProgress('guest')).toEqual(defaultGuestProgress)
     expect(readGuestProgress('user:a').completedLessonIds).toEqual(['G1-U1-L02'])
+    expect(readGuestProgress('guest:family-a').completedLessonIds).toEqual(['G1-U1-L01'])
   })
 
   it('adopts bare-guest progress once the id cookie exists', () => {
     window.localStorage.setItem(GUEST_PROGRESS_STORAGE_KEY, JSON.stringify(progressAt('lesson-02-forest-greeting')))
-    expect(readGuestProgress('guest').completedLessonIds).toEqual(['lesson-02-forest-greeting'])
-    expect(window.localStorage.getItem(GUEST_PROGRESS_OWNER_STORAGE_KEY)).toBe('guest')
+    window.localStorage.setItem(GUEST_PROGRESS_OWNER_STORAGE_KEY, 'guest')
+    // Bare `guest` is historical only: it cannot read as a normal owner.
+    expect(readGuestProgress('guest')).toEqual(defaultGuestProgress)
 
     expect(readGuestProgress('guest:family-a').completedLessonIds).toEqual(['lesson-02-forest-greeting'])
     expect(window.localStorage.getItem(GUEST_PROGRESS_OWNER_STORAGE_KEY)).toBe('guest:family-a')

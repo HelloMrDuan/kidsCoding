@@ -11,7 +11,7 @@
  * IndexedDB 不可用时（隐私模式禁用等）抛错，调用方如实提示，不静默丢作品。
  */
 
-import { isKnownOwner, LESSON_DRAFT_OWNER_STORAGE_KEY, legacyDraftClaimable } from '../legacy-draft-claim'
+import { claimLegacyDraftsExclusive, isConcreteGuestOwner, isKnownOwner } from '../legacy-draft-claim'
 
 const DB_NAME = 'kidscoding-dance-show'
 const STORE_NAME = 'projects'
@@ -102,6 +102,12 @@ function ownerKey(owner: string) {
   return [owner, CURRENT_KEY]
 }
 
+/** OPS-057-style deletion marker: clearing must not let the legacy
+ * 'current' record resurrect the work; the original is preserved. */
+function deletedMarkerKey(owner: string) {
+  return [owner, `deleted-v1:${CURRENT_KEY}`]
+}
+
 /** 保存当前作品（覆盖上一份）。返回保存时间戳。 */
 export async function saveProjectToStore(
   owner: string | null | undefined,
@@ -116,7 +122,10 @@ export async function saveProjectToStore(
     byteLength: sb3.byteLength,
     source,
   }
-  await run('readwrite', (store) => store.put(record, ownerKey(owner)))
+  await run('readwrite', (store) => {
+    store.delete(deletedMarkerKey(owner))
+    return store.put(record, ownerKey(owner))
+  })
   return savedAt
 }
 
@@ -128,26 +137,18 @@ export async function loadSavedProject(
   let record = await run<SavedProject | undefined>('readonly', (store) =>
     store.get(ownerKey(owner)),
   )
-  if (!record) {
-    // Exclusive legacy claim for the historical ownerless 'current' record:
-    // only the claiming guest reads it; the original is preserved and the
-    // next save copies it under the scoped key.
-    let stamp: string | null = null
-    try {
-      stamp = window.localStorage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY)
-    } catch {
-      stamp = null
-    }
-    if (legacyDraftClaimable(owner, stamp)) {
-      record = await run<SavedProject | undefined>('readonly', (store) =>
+  if (!record && isConcreteGuestOwner(owner)) {
+    // Exclusive legacy claim for the historical ownerless 'current'
+    // record, confirmed under a cross-tab lock before release: a racing
+    // guest or a failed stamp write keeps the record unread. The
+    // original is preserved and the next save copies it scoped.
+    const marker = await run<unknown>('readonly', (store) => store.get(deletedMarkerKey(owner)))
+    if (!marker) {
+      const legacy = await run<SavedProject | undefined>('readonly', (store) =>
         store.get(CURRENT_KEY),
       )
-      if (record && stamp !== owner) {
-        try {
-          window.localStorage.setItem(LESSON_DRAFT_OWNER_STORAGE_KEY, owner)
-        } catch {
-          // Claim stamp could not persist; still return the claimed work.
-        }
+      if (legacy && (await claimLegacyDraftsExclusive(owner))) {
+        record = legacy
       }
     }
   }
@@ -158,5 +159,8 @@ export async function loadSavedProject(
 /** 清空已保存的作品（需要时调用；正常流程不自动清空）。 */
 export async function clearSavedProject(owner: string | null | undefined): Promise<void> {
   assertKnownOwner(owner)
-  await run('readwrite', (store) => store.delete(ownerKey(owner)))
+  await run('readwrite', (store) => {
+    store.put({ deletedAt: new Date().toISOString() }, deletedMarkerKey(owner))
+    return store.delete(ownerKey(owner))
+  })
 }

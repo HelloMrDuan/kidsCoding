@@ -1,5 +1,5 @@
 import { BRIDGE_MAX_PAYLOAD_BYTES } from '@/features/lessons/dance-show/gui-bridge'
-import { isGuestOwner } from '@/features/lessons/legacy-draft-claim'
+import { isConcreteGuestOwner, isGuestOwner, isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 
 export { isGuestOwner }
 
@@ -175,8 +175,22 @@ const CREATE_LEGACY_CLAIM_KEY = 'create-legacy-claim-v1'
 const syncedOwners = new Set<string>()
 
 function assertLibraryOwner(owner: string) {
-  if (owner === 'guest' || /^guest:.+/.test(owner) || /^user:.+/.test(owner)) return
+  // Normal library access requires a concrete owner; the bare `guest`
+  // string is only a historical claim/row value, never a caller identity.
+  if (isKnownOwner(owner)) return
   throw new Error('请重新确认当前账号。')
+}
+
+/**
+ * OPS-057-style deletion markers for migrated works, kept in `meta`
+ * beside the claim stamp. Deleting a migrated work records the marker
+ * and preserves the historical original; the forced legacy rescan on
+ * listing and the old-bookmark adoption both honour it, so the work
+ * cannot resurrect. Markers are owner-scoped: another owner's delete
+ * never affects the claimant or the original.
+ */
+function legacyDeletedMarkerKey(owner: string, id: string) {
+  return `create-legacy-deleted-v1:${owner}:${id}`
 }
 
 async function syncLegacyGuestLibraries(db: IDBDatabase, owner: string, force: boolean) {
@@ -200,6 +214,7 @@ async function syncLegacyGuestLibraries(db: IDBDatabase, owner: string, force: b
           .filter((work): work is StoredWork => work !== null)
         for (const work of works) {
           if (await result(store.get([work.owner, work.id]))) continue
+          if (await result(meta.get(legacyDeletedMarkerKey(owner, work.id)))) continue
           store.put(work)
           adopted += 1
         }
@@ -209,6 +224,7 @@ async function syncLegacyGuestLibraries(db: IDBDatabase, owner: string, force: b
         const bareRows = await result<StoredWork[]>(store.index('owner').getAll('guest'))
         for (const row of bareRows) {
           if (await result(store.get([owner, row.id]))) continue
+          if (await result(meta.get(legacyDeletedMarkerKey(owner, row.id)))) continue
           store.put({ ...row, owner })
           adopted += 1
         }
@@ -243,8 +259,13 @@ async function readLegacyFreeWork(id: string): Promise<LegacyRecord | null> {
 
 /**
  * Adopt one work opened through an old /studio/scratch/free/<id> bookmark.
- * Copies the record under the CURRENT owner (the old page had no owner
- * scoping) and never overwrites an existing work with the same key.
+ * The bookmark goes through the SAME exclusive claim boundary as the
+ * automatic legacy migration: only a concrete guest may adopt, the
+ * claim check, copy and stamp run in one readwrite transaction (so
+ * guests A and B racing the same bookmark cannot both copy it), a
+ * signed-in account never inherits the guest archive through a
+ * bookmark, and a work this owner already deleted stays deleted.
+ * The historical original is never overwritten or removed.
  */
 export async function adoptLegacyFreeCreateWork(owner: string, legacyId: string): Promise<WorkSummary | null> {
   assertLibraryOwner(owner)
@@ -257,6 +278,7 @@ export async function adoptLegacyFreeCreateWork(owner: string, legacyId: string)
     if (existing) return summary(existing)
   } finally { db.close() }
 
+  if (!isConcreteGuestOwner(owner)) return null
   const work = await readLegacyFreeWork(legacyId)
   if (!work) return null
   const sb3 = legacyArchive(work.sb3)
@@ -267,10 +289,14 @@ export async function adoptLegacyFreeCreateWork(owner: string, legacyId: string)
     database.createObjectStore('meta')
   })
   try {
-    return await transact<WorkSummary>(target, STORE, 'readwrite', async (tx) => {
+    return await transact<WorkSummary | null>(target, ['meta', STORE], 'readwrite', async (tx) => {
+      const meta = tx.objectStore('meta')
       const store = tx.objectStore(STORE)
       const again: StoredWork | undefined = await result(store.get([owner, legacyId]))
       if (again) return summary(again)
+      if (await result(meta.get(legacyDeletedMarkerKey(owner, legacyId)))) return null
+      const claim = await result<string | undefined>(meta.get(CREATE_LEGACY_CLAIM_KEY))
+      if (claim && claim !== owner && claim !== 'guest') return null
       const stamp = legacyStamp(work.savedAt) ?? Date.now()
       const adopted: StoredWork = {
         owner,
@@ -283,6 +309,9 @@ export async function adoptLegacyFreeCreateWork(owner: string, legacyId: string)
         revision: 0,
       }
       await result(store.add(adopted))
+      // Stamp the exclusive claim in the same transaction; if this
+      // write fails the transaction aborts and no copy is released.
+      await result(meta.put(owner, CREATE_LEGACY_CLAIM_KEY))
       return summary(adopted)
     })
   } finally { target.close() }
@@ -351,7 +380,25 @@ export function workLibrary(owner: string) {
       await result(store.add(copy))
       return summary(copy)
     }),
-    delete: (id: string) => change(id, async (_, store) => { await result(store.delete([owner, id])) }),
+    delete: async (id: string) => {
+      const db = await open(DATABASE, (database) => {
+        database.createObjectStore(STORE, { keyPath: ['owner', 'id'] }).createIndex('owner', 'owner')
+        database.createObjectStore('meta')
+      })
+      try {
+        if (isGuestOwner(owner)) await syncLegacyGuestLibraries(db, owner, false)
+        await transact(db, ['meta', STORE], 'readwrite', async (tx) => {
+          const store = tx.objectStore(STORE)
+          const work: StoredWork | undefined = await result(store.get([owner, id]))
+          if (!work) throw new Error('当前本机作品库中找不到此作品。它可能已被删除。')
+          await result(store.delete([owner, id]))
+          // Record the deletion so the forced legacy rescan on the next
+          // listing (and any old bookmark) cannot resurrect a migrated
+          // work. The historical original is preserved.
+          await result(tx.objectStore('meta').put(new Date().toISOString(), legacyDeletedMarkerKey(owner, id)))
+        })
+      } finally { db.close() }
+    },
   }
 }
 

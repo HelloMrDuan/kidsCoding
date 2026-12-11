@@ -17,10 +17,10 @@ describe('Unified local project storage', () => {
       request.onsuccess = () => { request.result.close(); resolve() }
     })
     await done
-    const [guest, signedIn] = await Promise.all([workLibrary('guest').open(id, 'scratch'), workLibrary('user:ada').open(id, 'scratch')])
+    const [guest, signedIn] = await Promise.all([workLibrary('guest:aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa').open(id, 'scratch'), workLibrary('user:ada').open(id, 'scratch')])
     expect(guest).toMatchObject({ id, language: 'scratch', revision: 4, sb3 })
     expect(signedIn).toBeNull()
-    expect(await workLibrary('guest').list()).toHaveLength(1)
+    expect(await workLibrary('guest:aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa').list()).toHaveLength(1)
   })
 
   it('separates accounts, filters wrong language reads and refuses wrong-owner edits', async () => {
@@ -71,24 +71,26 @@ describe('R4 guest isolation and exclusive legacy claim', () => {
     expect(() => workLibrary('guest:')).toThrow('请重新确认')
     expect(() => workLibrary('user:')).toThrow('请重新确认')
     expect(() => workLibrary('stranger')).toThrow('请重新确认')
+    // Bare `guest` is a historical row value, never a caller identity.
+    expect(() => workLibrary('guest')).toThrow('请重新确认')
+    expect(() => workLibrary('guest:has space')).toThrow('请重新确认')
   })
 
   it('legacy archives are claimed copy-only by the first guest; the second guest gets nothing', async () => {
-    // The legacy Scratch work seeded by the first test was claimed by the
-    // bare `guest` sync there; the first concrete guest adopts it, the
-    // second must not receive an automatic copy.
+    // The legacy Scratch work seeded by the first test was claimed by
+    // guest A there; guest B must not receive an automatic copy.
     const aList = await workLibrary(A).list()
     const legacy = aList.find((item) => item.name === '老作品')
     expect(legacy).toBeTruthy()
     const bList = await workLibrary(B).list()
     expect(bList.find((item) => item.name === '老作品')).toBeUndefined()
-    // Idempotent for the claimant, originals retained for the bare owner.
+    // Idempotent for the claimant.
     expect((await workLibrary(A).list()).filter((item) => item.name === '老作品')).toHaveLength(1)
-    expect((await workLibrary('guest').list()).filter((item) => item.name === '老作品')).toHaveLength(1)
-    // Deleting the claimant's copy does not delete the original, and the
+    // Deleting the claimant's copy does not delete the historical
+    // original, the forced rescan does not resurrect it for A, and the
     // archive is not re-copied to the other guest afterwards.
     await workLibrary(A).delete(legacy!.id)
-    expect((await workLibrary('guest').list()).filter((item) => item.name === '老作品')).toHaveLength(1)
+    expect((await workLibrary(A).list()).filter((item) => item.name === '老作品')).toHaveLength(0)
     expect((await workLibrary(B).list()).find((item) => item.name === '老作品')).toBeUndefined()
   })
 })

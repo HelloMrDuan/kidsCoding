@@ -30,7 +30,7 @@
  * 注意：这里存的是孩子当前作品的 .sb3 字节，不做任何教学判定。
  */
 
-import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
+import { claimLegacyDraftsExclusive, isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 
 import type { LevelId } from '../params'
 
@@ -108,10 +108,17 @@ export async function loadLevelProject(
   levelId: LevelId,
 ): Promise<StoredProject | null> {
   assertKnownOwner(owner)
-  const record = await run('readonly', (store) =>
+  let record = await run('readonly', (store) =>
     store.get([owner, levelId]),
   )
-  if (record === undefined) return null
+  if (record === undefined) {
+    // Historical bare-`guest` composite key (pre-cookie): released only
+    // through the exclusive claim, original preserved.
+    const bare = await run('readonly', (store) => store.get(['guest', levelId]))
+    if (bare === undefined) return null
+    if (!(await claimLegacyDraftsExclusive(owner))) return null
+    record = bare
+  }
   if (
     !record ||
     typeof record !== 'object' ||
@@ -137,10 +144,15 @@ export async function saveLastLevel(
  */
 export async function loadLastLevel(owner: string): Promise<LevelId | null> {
   assertKnownOwner(owner)
-  const value = await run('readonly', (store) =>
+  let value = await run('readonly', (store) =>
     store.get([owner, META_KEY]),
   )
-  if (value === undefined) return null
+  if (value === undefined) {
+    const bare = await run('readonly', (store) => store.get(['guest', META_KEY]))
+    if (bare === undefined) return null
+    if (!(await claimLegacyDraftsExclusive(owner))) return null
+    value = bare
+  }
   if (typeof value !== 'string') {
     throw new Error('本机上次关卡记录损坏，无法读取')
   }

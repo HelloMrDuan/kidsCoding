@@ -476,4 +476,244 @@ test.describe('OPS-091 访客身份隔离', () => {
     await expect(page.getByTestId('grid-block-1')).toContainText('向右走一格')
     expect(await programLength(ownerA)).toBe(2)
   })
+
+  test('历史作品独占认领：B 与旧书签不能取得，删除后刷新/重开/书签均不复活', async ({ page, context }) => {
+    test.setTimeout(180_000)
+    const B_ID = '00000000-0000-4000-8000-000000000092'
+    await page.goto('/create')
+    await expect(page.getByText('这里还没有作品。')).toBeVisible()
+    const a = await guestCookie(context)
+    expect(a).toBeTruthy()
+
+    // Seed a pre-OPS-091 legacy free-create work exactly as base stored it.
+    await page.evaluate(async () => {
+      await new Promise<void>((resolve, reject) => {
+        const request = indexedDB.open('kidscoding-free-create', 1)
+        request.onupgradeneeded = () => {
+          request.result.createObjectStore('projects', { keyPath: 'id' })
+          request.result.createObjectStore('meta')
+        }
+        request.onerror = () => reject(request.error)
+        request.onsuccess = () => {
+          const db = request.result
+          const tx = db.transaction('projects', 'readwrite')
+          tx.objectStore('projects').put({
+            id: 'legacy-hold-1',
+            name: '旧作品甲',
+            sb3: new Uint8Array([80, 75, 3, 4]).buffer,
+            savedAt: 1234,
+            byteLength: 4,
+          })
+          tx.oncomplete = () => { db.close(); resolve() }
+          tx.onerror = () => reject(tx.error)
+        }
+      })
+    })
+
+    // A claims it through the normal list migration.
+    await page.reload()
+    await expect(page.getByTestId('scratch-work-row')).toHaveCount(1)
+    await expect(page.getByTestId('scratch-work-row')).toContainText('旧作品甲')
+
+    // B (different guest cookie, same browser storage) sees nothing and
+    // the old bookmark cannot hand the work to B.
+    await context.addCookies([
+      { name: 'kc_guest_id', value: B_ID, url: new URL(page.url()).origin },
+    ])
+    await page.goto('/create')
+    await expect(page.getByText('这里还没有作品。')).toBeVisible()
+    await expect(page.getByTestId('scratch-work-row')).toHaveCount(0)
+    await page.goto('/studio/scratch/free/legacy-hold-1')
+    await expect(page.getByTestId('legacy-free-create-missing')).toBeVisible({ timeout: 30_000 })
+
+    // Back to A: delete through the UI; refresh, reopen and the old
+    // bookmark must all stay empty while the legacy original is preserved.
+    await context.addCookies([
+      { name: 'kc_guest_id', value: a!.value, url: new URL(page.url()).origin },
+    ])
+    await page.goto('/create')
+    await expect(page.getByTestId('scratch-work-row')).toHaveCount(1)
+    page.once('dialog', (dialog) => void dialog.accept())
+    await page.getByTestId('scratch-work-row').getByRole('button', { name: '删除' }).click()
+    await expect(page.getByTestId('scratch-work-row')).toHaveCount(0)
+    await page.reload()
+    await expect(page.getByText('这里还没有作品。')).toBeVisible()
+    const reopened = await context.newPage()
+    await reopened.goto('/create')
+    await expect(reopened.getByText('这里还没有作品。')).toBeVisible()
+    await reopened.goto('/studio/scratch/free/legacy-hold-1')
+    await expect(reopened.getByTestId('legacy-free-create-missing')).toBeVisible({ timeout: 30_000 })
+    const legacyStillThere = await reopened.evaluate(async () => {
+      return new Promise<boolean>((resolve, reject) => {
+        const request = indexedDB.open('kidscoding-free-create')
+        request.onerror = () => reject(request.error)
+        request.onsuccess = () => {
+          const db = request.result
+          const get = db.transaction('projects', 'readonly').objectStore('projects').get('legacy-hold-1')
+          get.onerror = () => reject(get.error)
+          get.onsuccess = () => { db.close(); resolve(get.result !== undefined) }
+        }
+      })
+    })
+    expect(legacyStillThere).toBe(true)
+  })
+
+  test('升级前裸 guest 存档升级后合法恢复，其他访客不继承', async ({ page, context }) => {
+    const B_ID = '00000000-0000-4000-8000-000000000093'
+    await page.goto('/cards')
+    await expect(page.getByTestId('cards-heading')).toBeVisible()
+    // Historical bare-`guest` scoped progress envelope (pre-cookie format).
+    await page.evaluate(() => {
+      window.localStorage.setItem(
+        'kids-progress-owner-v1:guest:kc-progress',
+        JSON.stringify({
+          completedLessonIds: ['lesson-01-forest-hello'],
+          currentLessonId: 'lesson-02-forest-greeting',
+          stars: 5,
+          badgeIds: [],
+          cardIds: ['theme-forest-fox'],
+          streakDays: 1,
+          completedProjectIds: [],
+          projectSnapshots: [],
+        }),
+      )
+      window.localStorage.setItem('kc-progress-owner-v1', 'guest')
+    })
+    await page.reload()
+    await expect(page.getByTestId('cards-star-count')).toContainText('5')
+    await expect(page.getByTestId('collection-card-theme-forest-fox')).toHaveAttribute('data-earned', 'true')
+
+    // Another guest in the same browser does not inherit the claimed archive.
+    await context.addCookies([
+      { name: 'kc_guest_id', value: B_ID, url: new URL(page.url()).origin },
+    ])
+    await page.reload()
+    await expect(page.getByTestId('cards-star-count')).toContainText('0')
+    await expect(page.getByTestId('collection-card-theme-forest-fox')).toHaveAttribute('data-earned', 'false')
+  })
+
+  test('可控服务端身份源 user:A→user:B 切换隔离', async ({ page }) => {
+    let currentOwner = 'user:hold-a'
+    await page.route('**/api/lesson-draft-owner', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ owner: currentOwner }),
+      })
+    })
+    await page.goto('/cards')
+    await expect(page.getByTestId('cards-heading')).toBeVisible()
+    const progressKey = (owner: string) =>
+      `kids-progress-owner-v1:${encodeURIComponent(owner)}:kc-progress`
+    await page.evaluate((key) => {
+      window.localStorage.setItem(key, JSON.stringify({
+        completedLessonIds: ['lesson-01-forest-hello'],
+        currentLessonId: 'lesson-02-forest-greeting',
+        stars: 7,
+        badgeIds: [],
+        cardIds: ['theme-forest-fox'],
+        streakDays: 2,
+        completedProjectIds: [],
+        projectSnapshots: [],
+      }))
+    }, progressKey('user:hold-a'))
+    await page.reload()
+    await expect(page.getByTestId('cards-star-count')).toContainText('7')
+
+    // Identity source switches to user B: A's progress must disappear
+    // from view and stay byte-identical in storage; nothing lands under B.
+    currentOwner = 'user:hold-b'
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+    await expect(page.getByTestId('cards-star-count')).toContainText('0')
+    await expect(page.getByTestId('collection-card-theme-forest-fox')).toHaveAttribute('data-earned', 'false')
+    const keys = await localKeys(page)
+    expect(keys.filter((k) => k.includes(encodeURIComponent('user:hold-b')))).toEqual([])
+    expect(keys).toContain(progressKey('user:hold-a'))
+  })
+
+  test('guest→user 在途提交隔离：访客在途保存不落入登录账号命名空间', async ({ page, context }) => {
+    test.setTimeout(180_000)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/studio/blockly/grid/G0-U1-L01')
+    await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
+    const a = await guestCookie(context)
+    expect(a).toBeTruthy()
+    const guestOwner = `guest:${a!.value}`
+    const draftKey = (owner: string) =>
+      `kids-lesson-owner-v1:${encodeURIComponent(owner)}:kidscoding-draft:G0-U1-L01`
+    const readKey = (key: string) => page.evaluate((k) => localStorage.getItem(k), key)
+
+    const tools = page.getByTestId('golden-block-tools')
+    await expect(tools).toBeVisible({ timeout: 30_000 })
+    if (!(await tools.evaluate((el) => el.parentElement?.hasAttribute('open')))) {
+      await tools.click()
+    }
+    await expect(page.getByTestId('lesson-add-when_start')).toBeVisible({ timeout: 30_000 })
+    await page.getByTestId('lesson-add-when_start').click()
+    await expect(page.getByTestId('grid-block-1')).toContainText('向右走一格')
+
+    // Sign-in completes mid-flight: hold the identity re-check open so
+    // the pending autosave fires inside the unconfirmed window; it must
+    // land under the guest, never under the signed-in account.
+    let releaseVerify!: () => void
+    const verifyHeld = new Promise<void>((resolve) => { releaseVerify = resolve })
+    await page.route('**/api/lesson-draft-owner', async (route) => {
+      await verifyHeld
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ owner: 'user:hold-alice' }),
+      })
+    })
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+    await page.waitForTimeout(1_600)
+    expect(await readKey(draftKey('user:hold-alice'))).toBeNull()
+    expect(await readKey(draftKey(guestOwner))).not.toBeNull()
+    expect((await localKeys(page)).filter((k) => k.includes(encodeURIComponent('user:hold-alice')))).toEqual([])
+
+    releaseVerify()
+    await expect(page.getByText(/当前账号无法确认，课堂草稿已锁定/)).toBeVisible({ timeout: 15_000 })
+  })
+
+  test('并发首访未收敛时旧页面不能向其他身份命名空间写入', async ({ context }) => {
+    test.setTimeout(180_000)
+    const B_ID = '00000000-0000-4000-8000-000000000094'
+    const page1 = await context.newPage()
+    const page2 = await context.newPage()
+    await page1.setViewportSize({ width: 1440, height: 900 })
+    await Promise.all([
+      page1.goto('/studio/blockly/grid/G0-U1-L01'),
+      page2.goto('/create'),
+    ])
+    await expect(page1.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
+    const converged = await guestCookie(context)
+    expect(converged!.value).toMatch(UUID_PATTERN)
+    const resolvedOwner = await ownerViaApi(page1)
+    expect(resolvedOwner).toBe(`guest:${converged!.value}`)
+
+    // The cookie is replaced by another identity while page1 (mounted
+    // under the converged identity) still holds an in-flight edit; its
+    // pending write must stay in its own namespace or lock, never B's.
+    const tools = page1.getByTestId('golden-block-tools')
+    await expect(tools).toBeVisible({ timeout: 30_000 })
+    if (!(await tools.evaluate((el) => el.parentElement?.hasAttribute('open')))) {
+      await tools.click()
+    }
+    await expect(page1.getByTestId('lesson-add-when_start')).toBeVisible({ timeout: 30_000 })
+    await page1.getByTestId('lesson-add-when_start').click()
+    await expect(page1.getByTestId('grid-block-1')).toContainText('向右走一格')
+    await context.addCookies([
+      { name: 'kc_guest_id', value: B_ID, url: new URL(page1.url()).origin },
+    ])
+    await page1.evaluate(() => window.dispatchEvent(new Event('focus')))
+    await page1.waitForTimeout(1_600)
+    const keys = await localKeys(page1)
+    expect(keys.filter((k) => k.includes(B_ID))).toEqual([])
+    // Exactly one draft namespace was written: page1's mounted identity
+    // (which may be either concurrently minted guest), never B's.
+    const draftKeys = keys.filter((k) => k.endsWith(':kidscoding-draft:G0-U1-L01'))
+    expect(draftKeys).toHaveLength(1)
+    expect(draftKeys[0]).toMatch(/^kids-lesson-owner-v1:guest%3A[0-9a-f-]{36}:kidscoding-draft:G0-U1-L01$/)
+    expect(resolvedOwner).toMatch(/^guest:/)
+  })
 })

@@ -1,6 +1,6 @@
 // This stores genuine Scratch VM .sb3 bytes locally in IndexedDB.
 // It never claims a verified learner grade or uploads project content.
-import {isKnownOwner,LESSON_DRAFT_OWNER_STORAGE_KEY,legacyDraftClaimable} from '@/features/lessons/legacy-draft-claim'
+import {claimLegacyDraftsExclusive,isConcreteGuestOwner,isKnownOwner} from '@/features/lessons/legacy-draft-claim'
 export const SCRATCH_DRAFT_LESSON_ID='G3-U1-L02'
 const DATABASE='kidscoding-scratch-local-v1'
 const STORE='projects'
@@ -28,6 +28,15 @@ function database():Promise<IDBDatabase> {
 function assertKnownOwner(owner:string|null|undefined):asserts owner is string {
   if(!isKnownOwner(owner))throw new Error('当前账号无法确认，无法读写本机草稿。')
 }
+/** OPS-057-style deletion marker beside the drafts (see scratch-g2-draft). */
+function deletedMarkerKey(owner:string):[string,string]{return [owner,`deleted-v1:${SCRATCH_DRAFT_LESSON_ID}`]}
+async function hasDeletedMarker(db:IDBDatabase,owner:string):Promise<boolean>{
+  return await new Promise((resolve)=>{
+    const req=db.transaction(STORE,'readonly').objectStore(STORE).get(deletedMarkerKey(owner))
+    req.onsuccess=()=>resolve(req.result!==undefined)
+    req.onerror=()=>resolve(false)
+  })
+}
 async function readRecord(db:IDBDatabase,key:IDBValidKey):Promise<unknown> {
   return await new Promise((resolve,reject)=>{
     const req=db.transaction(STORE,'readonly').objectStore(STORE).get(key)
@@ -40,11 +49,13 @@ async function readOwnedRecord(owner:string):Promise<unknown> {
   try {
     const scoped=await readRecord(db,[owner,SCRATCH_DRAFT_LESSON_ID])
     if(scoped)return scoped
-    let stamp:string|null=null
-    try{stamp=window.localStorage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY)}catch{stamp=null}
-    if(!legacyDraftClaimable(owner,stamp))return undefined
+    if(!isConcreteGuestOwner(owner))return undefined
+    if(await hasDeletedMarker(db,owner))return undefined
     const legacy=await readRecord(db,SCRATCH_DRAFT_LESSON_ID)
-    if(legacy&&stamp!==owner){try{window.localStorage.setItem(LESSON_DRAFT_OWNER_STORAGE_KEY,owner)}catch{/* best-effort */}}
+    if(!legacy)return undefined
+    // Exclusive claim confirmed under a cross-tab lock before release;
+    // a racing guest or failed stamp write keeps the archive unread.
+    if(!(await claimLegacyDraftsExclusive(owner)))return undefined
     return legacy
   }finally{db.close()}
 }
@@ -71,6 +82,7 @@ export async function saveScratchDraft(owner:string|null|undefined,archive:Array
     await new Promise<void>((resolve,reject)=>{
       const tx=db.transaction(STORE,'readwrite')
       tx.objectStore(STORE).put({archive,savedAt:new Date().toISOString()},[owner,SCRATCH_DRAFT_LESSON_ID])
+      tx.objectStore(STORE).delete(deletedMarkerKey(owner))
       tx.oncomplete=()=>resolve()
       tx.onerror=()=>reject(tx.error??new Error('本机保存失败'))
       tx.onabort=()=>reject(tx.error??new Error('本机保存已取消'))
@@ -85,13 +97,10 @@ export async function removeScratchDraft(owner:string|null|undefined):Promise<vo
     await new Promise<void>((resolve,reject)=>{
       const tx=db.transaction(STORE,'readwrite')
       tx.objectStore(STORE).delete([owner,SCRATCH_DRAFT_LESSON_ID])
-      // Explicit delete by the guest who claimed the legacy record also
-      // clears that claimant's legacy original, so the draft cannot
-      // reappear through the claim fallback. Another guest's legacy
-      // record is never touched; claim/migration itself never deletes.
-      let stamp:string|null=null
-      try{stamp=window.localStorage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY)}catch{stamp=null}
-      if(stamp===owner)tx.objectStore(STORE).delete(SCRATCH_DRAFT_LESSON_ID)
+      // Explicit delete records an owner-scoped deletion marker; the
+      // historical original is preserved and cannot resurrect through
+      // the claim fallback for this owner.
+      tx.objectStore(STORE).put({deletedAt:new Date().toISOString()},deletedMarkerKey(owner))
       tx.oncomplete=()=>resolve()
       tx.onerror=()=>reject(tx.error??new Error('删除本机草稿失败'))
       tx.onabort=()=>reject(tx.error??new Error('删除本机草稿已取消'))

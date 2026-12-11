@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { LESSON_DRAFT_OWNER_STORAGE_KEY } from './legacy-draft-claim'
 import { readOwnerScoped, removeOwnerScoped, writeOwnerScoped } from './owner-scoped-storage'
@@ -34,12 +34,42 @@ describe('owner-scoped storage (R4)', () => {
     expect(readOwnerScoped(B, KEY)).toBeNull()
   })
 
-  it('explicit delete by the claimant clears the legacy original so work cannot reappear', () => {
+  it('explicit delete by the claimant marks deletion, preserves the original, and never resurrects', () => {
     window.localStorage.setItem(KEY, 'legacy-work')
     expect(readOwnerScoped(A, KEY)).toBe('legacy-work')
     removeOwnerScoped(A, KEY)
-    expect(window.localStorage.getItem(KEY)).toBeNull()
+    // OPS-057-style marker: the historical original stays byte-identical,
+    // but the claim fallback can no longer resurrect it for A.
+    expect(window.localStorage.getItem(KEY)).toBe('legacy-work')
     expect(readOwnerScoped(A, KEY)).toBeNull()
+    expect(readOwnerScoped(B, KEY)).toBeNull()
+    // Saving genuinely new work lifts the marker for the scoped value.
+    writeOwnerScoped(A, KEY, 'a-fresh')
+    expect(readOwnerScoped(A, KEY)).toBe('a-fresh')
+  })
+
+  it('rejects bare guest, empty suffix and malformed owners on normal reads/writes', () => {
+    window.localStorage.setItem(KEY, 'legacy-work')
+    for (const bad of ['guest', 'guest:', 'user:', 'guest:has space', 'guest:a/b', 'guest:a:b', 'admin:root', '']) {
+      expect(readOwnerScoped(bad, KEY)).toBeNull()
+      expect(writeOwnerScoped(bad, KEY, 'x')).toBe(false)
+    }
+    expect(window.localStorage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY)).toBeNull()
+  })
+
+  it('a failed claim-stamp write never releases the legacy value', () => {
+    window.localStorage.setItem(KEY, 'legacy-work')
+    const original = Storage.prototype.setItem
+    const spy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (this: Storage, key: string, value: string) {
+      if (key === LESSON_DRAFT_OWNER_STORAGE_KEY) throw new Error('quota')
+      return original.call(this, key, value)
+    })
+    try {
+      expect(readOwnerScoped(A, KEY)).toBeNull()
+    } finally {
+      spy.mockRestore()
+    }
+    expect(readOwnerScoped(A, KEY)).toBe('legacy-work')
   })
 
   it('delete by another guest or an account never touches the claimed legacy original', () => {

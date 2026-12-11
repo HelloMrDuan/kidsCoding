@@ -1,4 +1,4 @@
-import { isKnownOwner } from '../legacy-draft-claim'
+import { claimLegacyDraftsExclusive, isKnownOwner } from '../legacy-draft-claim'
 
 /** R4: storage-layer identity check — unknown/empty owners never read or write. */
 function assertKnownOwner(owner: string) {
@@ -35,15 +35,30 @@ async function database() {
   })
 }
 
+async function getRecord(db: IDBDatabase, key: IDBValidKey) {
+  return new Promise<unknown>((resolve, reject) => {
+    const request = db.transaction(STORE).objectStore(STORE).get(key)
+    request.onsuccess = () => resolve(request.result)
+    request.onerror = () => reject(request.error)
+  })
+}
+
 export async function loadCourseProject(owner: string, lessonId: string) {
   assertKnownOwner(owner)
   const db = await database()
   try {
-    return await new Promise<ScratchCourseProject | undefined>((resolve, reject) => {
-      const request = db.transaction(STORE).objectStore(STORE).get([owner, lessonId])
-      request.onsuccess = () => resolve(restoreCourseProject(request.result))
-      request.onerror = () => reject(request.error)
-    })
+    const own = await getRecord(db, [owner, lessonId])
+    if (own !== undefined) {
+      return restoreCourseProject(own as ScratchCourseProject | PreviousCourseProject)
+    }
+    // Historical bare-`guest` composite key (pre-cookie): released only
+    // through the exclusive claim, original preserved; a deletion marker
+    // from this owner blocks resurrection.
+    if ((await getRecord(db, [owner, `deleted-v1:${lessonId}`])) !== undefined) return undefined
+    const bare = await getRecord(db, ['guest', lessonId])
+    if (bare === undefined) return undefined
+    if (!(await claimLegacyDraftsExclusive(owner))) return undefined
+    return restoreCourseProject(bare as ScratchCourseProject | PreviousCourseProject)
   } finally {
     db.close()
   }
@@ -67,6 +82,7 @@ export async function saveCourseProject(owner: string, lessonId: string, next: S
           return
         }
         store.put({ ...next, revision }, key)
+        store.delete([owner, `deleted-v1:${lessonId}`])
       }
       tx.oncomplete = () => resolve(revision)
       tx.onabort = () => reject(conflict ? new Error('另一个页面已保存较新版本。请先导出这一份，再打开最新草稿。') : tx.error)
@@ -84,6 +100,9 @@ export async function removeCourseProject(owner: string, lessonId: string) {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE, 'readwrite')
       tx.objectStore(STORE).delete([owner, lessonId])
+      // Deletion marker (OPS-057 pattern): the historical bare-guest
+      // original is preserved but never resurrects for this owner.
+      tx.objectStore(STORE).put({ deletedAt: Date.now() }, [owner, `deleted-v1:${lessonId}`])
       tx.oncomplete = () => resolve()
       tx.onerror = () => reject(tx.error)
       tx.onabort = () => reject(tx.error)

@@ -12,9 +12,9 @@
  *
  * Pure and dependency-injected so the policy can be tested without a browser.
  */
-import { isGuestOwner, isKnownOwner } from '@/features/lessons/legacy-draft-claim'
+import { isConcreteGuestOwner, isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 
-import { claimPracticeLegacy, practiceLegacyClaimState } from './practice-storage'
+import { claimPracticeLegacyExclusive, practiceLegacyClaimState } from './practice-storage'
 
 type MigrationStorage = {
   getItem: Storage['getItem']
@@ -52,7 +52,7 @@ export async function adoptLegacyPracticeArchive(
   deps: LegacyPracticeMigrationDeps,
 ): Promise<LegacyPracticeMigrationResult> {
   if (!isKnownOwner(owner)) return 'skipped-unknown-owner'
-  if (!isGuestOwner(owner)) return 'skipped-account-owner'
+  if (!isConcreteGuestOwner(owner)) return 'skipped-account-owner'
   // A stamp that cannot be read is a failure, never "unstamped": copying on
   // an unreadable claim could hand another child's archive to this guest.
   const claim = practiceLegacyClaimState(deps.storage, owner)
@@ -62,6 +62,14 @@ export async function adoptLegacyPracticeArchive(
     if (await deps.loadProject(owner, archiveKey)) return 'skipped-existing'
     const legacy = await deps.readLegacyArchive(archiveKey)
     if (!legacy) return 'skipped-no-legacy'
+    // Confirm the exclusive claim BEFORE copying, under a cross-tab
+    // lock: a racing guest or a failed stamp write copies nothing.
+    if (typeof deps.storage.setItem !== 'function') return 'failed'
+    const claimed = await claimPracticeLegacyExclusive(
+      deps.storage as MigrationStorage & { setItem: Storage['setItem'] },
+      owner,
+    )
+    if (!claimed) return 'skipped-claimed-by-other'
     await deps.saveProject(owner, archiveKey, {
       archive: legacy,
       stepIndex: 0,
@@ -70,7 +78,6 @@ export async function adoptLegacyPracticeArchive(
       verified: false,
       revision: 0,
     })
-    if (typeof deps.storage.setItem === 'function') claimPracticeLegacy(deps.storage as MigrationStorage & { setItem: Storage['setItem'] }, owner)
     return 'copied'
   } catch {
     return 'failed'

@@ -17,7 +17,7 @@
  */
 
 import { draftKeyFor } from './lesson-contract'
-import { isKnownOwner, LESSON_DRAFT_OWNER_STORAGE_KEY, legacyDraftClaimable } from '../legacy-draft-claim'
+import { isKnownOwner, LESSON_DRAFT_OWNER_STORAGE_KEY, legacyDeletedKey, legacyDraftClaimable } from '../legacy-draft-claim'
 import { scopedLessonDraftKey } from '../scoped-draft-key'
 
 /**
@@ -93,6 +93,11 @@ export function saveDraft(
   }
   try {
     storage.setItem(storageKey(lessonId, owner), text)
+    try {
+      storage.removeItem(legacyDeletedKey(owner, draftKeyFor(lessonId)))
+    } catch {
+      /* A stale marker only blocks the legacy fallback. */
+    }
   } catch {
     return { ok: false, reason: '写入本机存储失败，未能保存' }
   }
@@ -114,10 +119,18 @@ export function loadDraft(
       // ownerless historical draft; claiming stamps ownership and the
       // next save copies it into the scoped key (original preserved).
       const stamp = storage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY)
-      if (legacyDraftClaimable(owner, stamp)) {
-        raw = storage.getItem(draftKeyFor(lessonId))
+      const deleted = storage.getItem(legacyDeletedKey(owner, draftKeyFor(lessonId))) !== null
+      if (!deleted && legacyDraftClaimable(owner, stamp)) {
+        // Bare-`guest` scoped draft (pre-cookie) first, then the
+        // ownerless historical key; both behind the exclusive claim.
+        raw = storage.getItem(storageKey(lessonId, 'guest'))
+          ?? storage.getItem(draftKeyFor(lessonId))
         if (raw !== null && stamp !== owner) {
           storage.setItem(LESSON_DRAFT_OWNER_STORAGE_KEY, owner)
+          // Release only once the claim stamp is confirmed for this owner.
+          if (storage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY) !== owner) {
+            return { data: null, reason: '当前账号无法确认' }
+          }
         }
       }
     }

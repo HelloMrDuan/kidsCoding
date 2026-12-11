@@ -3,7 +3,7 @@
  * 同一账号的不同孩子、不同课程、不同关卡互不覆盖；换设备不会同步。
  */
 
-import { isKnownOwner } from '../../legacy-draft-claim'
+import { claimLegacyDraftsExclusive, isKnownOwner } from '../../legacy-draft-claim'
 
 /** R4: storage-layer identity check — unknown/empty owners never read or write. */
 function assertKnownOwner(owner: string) {
@@ -38,15 +38,26 @@ function database(): Promise<IDBDatabase> {
   })
 }
 
+async function getRecord(db: IDBDatabase, key: IDBValidKey) {
+  return new Promise<unknown>((resolve, reject) => {
+    const request = db.transaction(STORE).objectStore(STORE).get(key)
+    request.onsuccess = () => resolve(request.result)
+    request.onerror = () => reject(request.error)
+  })
+}
+
 export async function loadCourseDraft(owner: string, lessonId: string): Promise<U4CourseDraft | undefined> {
   assertKnownOwner(owner)
   const db = await database()
   try {
-    return await new Promise<U4CourseDraft | undefined>((resolve, reject) => {
-      const request = db.transaction(STORE).objectStore(STORE).get([owner, lessonId])
-      request.onsuccess = () => resolve(request.result as U4CourseDraft | undefined)
-      request.onerror = () => reject(request.error)
-    })
+    const own = await getRecord(db, [owner, lessonId])
+    if (own !== undefined) return own as U4CourseDraft
+    // Historical bare-`guest` composite key (pre-cookie): released only
+    // through the exclusive claim, original preserved.
+    const bare = await getRecord(db, ['guest', lessonId])
+    if (bare === undefined) return undefined
+    if (!(await claimLegacyDraftsExclusive(owner))) return undefined
+    return bare as U4CourseDraft
   } finally {
     db.close()
   }

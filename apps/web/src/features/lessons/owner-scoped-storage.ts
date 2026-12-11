@@ -1,7 +1,10 @@
 import {
+  claimLegacyDrafts,
+  clearLegacyDeleted,
+  isConcreteGuestOwner,
   isKnownOwner,
-  LESSON_DRAFT_OWNER_STORAGE_KEY,
-  legacyDraftClaimable,
+  isLegacyDeleted,
+  markLegacyDeleted,
 } from './legacy-draft-claim'
 import { scopedLessonDraftKey } from './scoped-draft-key'
 
@@ -11,6 +14,13 @@ import { scopedLessonDraftKey } from './scoped-draft-key'
  * global key is read solely through the exclusive legacy claim (first
  * confirmed guest adopts it, original preserved, next write copies into
  * the scoped key). Unknown identity reads nothing and writes nothing.
+ *
+ * OPS-091 HOLD remediation: the legacy value is released only after the
+ * claim stamp is confirmed to name this owner (a failed stamp write
+ * returns null), and explicit delete records an OPS-057-style
+ * owner-scoped deletion marker instead of removing the historical
+ * original, so a deleted migrated value cannot resurrect through the
+ * claim fallback while the original stays byte-identical.
  */
 export function ownerScopedKey(owner: string, legacyKey: string): string {
   return scopedLessonDraftKey(owner, legacyKey)
@@ -24,12 +34,18 @@ export function readOwnerScoped(
   try {
     const scoped = window.localStorage.getItem(ownerScopedKey(owner, legacyKey))
     if (scoped !== null) return scoped
-    const stamp = window.localStorage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY)
-    if (!legacyDraftClaimable(owner, stamp)) return null
-    const legacy = window.localStorage.getItem(legacyKey)
-    if (legacy !== null && stamp !== owner) {
-      window.localStorage.setItem(LESSON_DRAFT_OWNER_STORAGE_KEY, owner)
-    }
+    if (!isConcreteGuestOwner(owner)) return null
+    if (isLegacyDeleted(owner, legacyKey)) return null
+    // Historical bare-`guest` scoped value (written before the guest
+    // cookie existed) is released through the same exclusive claim as
+    // the ownerless legacy key; the original is preserved.
+    const bareScoped = window.localStorage.getItem(ownerScopedKey('guest', legacyKey))
+    const legacy = bareScoped ?? window.localStorage.getItem(legacyKey)
+    if (legacy === null) return null
+    // Release the historical value only once the exclusive claim is
+    // confirmed for this owner; another claimant or a failed stamp
+    // write means the value stays unread.
+    if (!claimLegacyDrafts(owner)) return null
     return legacy
   } catch {
     return null
@@ -44,6 +60,8 @@ export function writeOwnerScoped(
   if (!isKnownOwner(owner) || typeof window === 'undefined') return false
   try {
     window.localStorage.setItem(ownerScopedKey(owner, legacyKey), value)
+    // Saving new work lifts this owner's deletion marker for the key.
+    clearLegacyDeleted(owner, legacyKey)
     return true
   } catch {
     return false
@@ -57,14 +75,11 @@ export function removeOwnerScoped(
   if (!isKnownOwner(owner) || typeof window === 'undefined') return
   try {
     window.localStorage.removeItem(ownerScopedKey(owner, legacyKey))
-    // Explicit delete/reset by the guest who claimed the legacy value also
-    // clears that claimant's legacy original, so the deleted work cannot
-    // reappear through the claim fallback on the next read (same rule as
-    // removePracticeDraft). Migration/claim itself never deletes, and a
-    // legacy value claimed by another guest is never touched.
-    if (window.localStorage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY) === owner) {
-      window.localStorage.removeItem(legacyKey)
-    }
+    // Explicit delete/reset records an owner-scoped deletion marker so
+    // the legacy fallback cannot resurrect the deleted value on the
+    // next read. The historical original is preserved untouched, other
+    // owners keep their own markers, and migration/claim never deletes.
+    markLegacyDeleted(owner, legacyKey)
   } catch {
     // Removal is best-effort.
   }

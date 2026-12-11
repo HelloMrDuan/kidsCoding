@@ -2709,7 +2709,7 @@ jobs:
       - name: Verify the executed counts (no silent skipping or shrinking)
         timeout-minutes: 1
         env:
-          WANT_TOTAL: '10'
+          WANT_TOTAL: '15'
           WANT_SKIPPED: '0'
         run: |
           python3 - <<'PY'
