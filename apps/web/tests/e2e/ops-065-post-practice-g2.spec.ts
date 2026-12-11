@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
+import { expectClassroomLinkMatchesRegistry } from './_fixtures/practice-classroom'
+
 /**
  * OPS-065 G2 课后练习验收（旧 scratch-g2 实验台部分）。
  * 真实 Chrome + 真实 Scratch VM（scratch-vm 5.0.300，iframe 内运行）：
@@ -39,3 +41,18 @@ for (const kind of ['basic', 'advanced', 'creative'] as const) {
     expect(overflow).toBeLessThanOrEqual(1)
   })
 }
+
+test('OPS-084 G2 练习回课堂等于成熟度登记表的路由', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'desktop functional pass')
+  test.setTimeout(120_000)
+  const lesson = 'G2-U1-L01'
+  await page.goto(`/learn/practice/${lesson}`)
+  const runner = page.getByTestId('practice-runner-basic')
+  await expect(runner).toBeVisible({ timeout: 30_000 })
+
+  const { trialRoute, href } = await expectClassroomLinkMatchesRegistry(page, lesson)
+  expect(trialRoute).toBe(`/learn/scratch-lab/${lesson}/golden`)
+  expect(href).toBe(`/learn/scratch-lab/${lesson}/golden`)
+  // The migrated golden workbench repeats the same classroom link in its toolbar.
+  await expect(runner.getByRole('link', { name: '回课堂', exact: true })).toHaveAttribute('href', href)
+})
