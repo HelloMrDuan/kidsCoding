@@ -2698,7 +2698,7 @@ async function seedLegacy(page: Page, raw: string) {
 
 const readKey = (page: Page, key: string) => page.evaluate((k) => localStorage.getItem(k), key)
 
-test('OPS-052 legacy grid draft is owner-isolated: B opening an unclaimed draft first gets nothing; only a matching claim imports', async ({ page }, testInfo) => {
+test('OPS-052 legacy grid draft is owner-isolated: the first confirmed guest claims exclusively; the other guest gets nothing', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'legacy isolation runs once, on desktop')
   test.setTimeout(180_000)
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -2725,33 +2725,32 @@ test('OPS-052 legacy grid draft is owner-isolated: B opening an unclaimed draft 
     expect(await readKey(page, LEGACY_L01_KEY)).toBe(legacy)
   }
 
-  // Review #7149447993 negative case: B is the first to open the page on a
-  // browser holding an unclaimed old draft. The first visitor is not the
-  // owner, so B gets no content and nothing is claimed.
+  // OPS-091 exclusive first claim: B is the first confirmed guest on a
+  // browser holding an unclaimed old draft, so the async pre-claim stamps
+  // B as the sole claimer and B is offered the import. Nothing is
+  // auto-imported and the legacy key stays byte-identical.
   await switchGuestCookie(page, '00000000-0000-4000-8000-000000000006')
   await page.goto('/studio/blockly/grid/G0-U1-L01')
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
   await seedLegacy(page, legacy)
-  expect(await readKey(page, LEGACY_CLAIM_KEY)).toBeNull()
   await page.reload()
-  await expectNothingOfA(B)
-  expect(await readKey(page, LEGACY_CLAIM_KEY)).toBeNull()
+  await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByTestId('grid-legacy-import')).toBeVisible({ timeout: 15_000 })
+  await expect(page.getByTestId('grid-step-progress')).toContainText('第 1 /')
+  await expect(canvasBlocks).toHaveCount(1)
+  expect(await readKey(page, LEGACY_CLAIM_KEY)).toBe(B)
+  expect(await readKey(page, v3DraftKey('G0-U1-L01', B))).toBeNull()
+  expect(await readKey(page, LEGACY_L01_KEY)).toBe(legacy)
 
-  // A without ownership evidence: the same, only the "kept as-is" notice.
+  // A is not the claimer: only the "kept as-is" notice, no import, and
+  // the stamp still names B.
   await switchGuestCookie(page, '00000000-0000-4000-8000-000000000005')
   await page.reload()
   await expectNothingOfA(A)
-  expect(await readKey(page, LEGACY_CLAIM_KEY)).toBeNull()
+  expect(await readKey(page, LEGACY_CLAIM_KEY)).toBe(B)
 
-  // A trusted, matching claim already on the device (written by the old
-  // classroom): B still gets nothing, A is offered the import.
-  await page.evaluate(({ key, value }) => localStorage.setItem(key, value), { key: LEGACY_CLAIM_KEY, value: A })
+  // The claimer imports; the other guest's namespace stays empty.
   await switchGuestCookie(page, '00000000-0000-4000-8000-000000000006')
-  await page.reload()
-  await expectNothingOfA(B)
-  expect(await readKey(page, LEGACY_CLAIM_KEY)).toBe(A)
-
-  await switchGuestCookie(page, '00000000-0000-4000-8000-000000000005')
   await page.reload()
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
   await expect(page.getByTestId('grid-legacy-import')).toBeVisible({ timeout: 15_000 })
@@ -2759,9 +2758,10 @@ test('OPS-052 legacy grid draft is owner-isolated: B opening an unclaimed draft 
   await expect(page.getByTestId('grid-notice')).toContainText('已导入旧课堂的草稿')
   await expect(page.getByTestId('grid-step-progress')).toContainText('第 2 /')
   await waitForSaved(page)
-  expect(await readKey(page, v3DraftKey('G0-U1-L01', A))).not.toBeNull()
-  expect(await readKey(page, v3DraftKey('G0-U1-L01', B))).toBeNull()
+  expect(await readKey(page, v3DraftKey('G0-U1-L01', B))).not.toBeNull()
+  expect(await readKey(page, v3DraftKey('G0-U1-L01', A))).toBeNull()
   expect(await readKey(page, LEGACY_L01_KEY)).toBe(legacy)
+  expect(await readKey(page, LEGACY_CLAIM_KEY)).toBe(B)
 })
 
 test('OPS-052 a finished legacy lesson restores as finished, autosaves and stays finished after refresh', async ({ page }, testInfo) => {
@@ -3140,8 +3140,9 @@ test('OPS-053 three breakpoints: the six entries and a real L01 run work at 1440
 
 /**
  * OPS-053: the old G0-U2 event classroom wrote ownerless drafts
- * (`kids-event-lesson-v1:<id>`). The V3 import reaches only the owner whose
- * claim already matches, never writes the claim or the old key, restores a
+ * (`kids-event-lesson-v1:<id>`). Since OPS-091 the first confirmed guest
+ * claims exclusively (async pre-claim); the V3 import reaches only that
+ * claimer, never changes the old key, restores a
  * finished lesson, never overwrites existing V3 work, and re-checks on click.
  */
 const legacyEventDraft = JSON.stringify({
@@ -3155,7 +3156,7 @@ const legacyEventDraft = JSON.stringify({
   savedAt: null,
 })
 
-test('OPS-053 legacy event draft is owner-isolated: an unclaimed draft is never read; only a matching claim imports', async ({ page }, testInfo) => {
+test('OPS-053 legacy event draft is owner-isolated: the first confirmed guest claims exclusively; the other guest gets nothing', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'legacy isolation runs once, on desktop')
   test.setTimeout(180_000)
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -3170,38 +3171,39 @@ test('OPS-053 legacy event draft is owner-isolated: an unclaimed draft is never 
     expect(await readKey(page, LEGACY_EVENT_L01_KEY)).toBe(legacyEventDraft)
   }
 
-  // B opens first on a browser holding an unclaimed old draft: nothing, nothing claimed.
+  // OPS-091 exclusive first claim: B opens first on a browser holding an
+  // unclaimed old draft, so the async pre-claim stamps B as sole claimer
+  // and B is offered the import; nothing is auto-imported.
   await switchGuestCookie(page, '00000000-0000-4000-8000-000000000012')
   await page.goto('/studio/blockly/event/G0-U2-L01')
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
   await seedLegacyEvent(page, legacyEventDraft)
   await page.reload()
-  await expectNothing(B)
-  expect(await readKey(page, LEGACY_CLAIM_KEY)).toBeNull()
+  await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByTestId('grid-legacy-import')).toBeVisible({ timeout: 15_000 })
+  await expect(page.getByTestId('grid-step-progress')).toContainText('第 1 /')
+  expect(await readKey(page, LEGACY_CLAIM_KEY)).toBe(B)
+  expect(await readKey(page, v3DraftKey('G0-U2-L01', B))).toBeNull()
+  expect(await readKey(page, LEGACY_EVENT_L01_KEY)).toBe(legacyEventDraft)
 
-  // A without ownership evidence: the same.
+  // A is not the claimer: only the "kept as-is" notice, stamp still B.
   await switchGuestCookie(page, '00000000-0000-4000-8000-000000000011')
   await page.reload()
   await expectNothing(A)
-  expect(await readKey(page, LEGACY_CLAIM_KEY)).toBeNull()
+  expect(await readKey(page, LEGACY_CLAIM_KEY)).toBe(B)
 
-  // A's claim on the device: B still gets nothing, A is offered the import.
-  await page.evaluate(({ key, value }) => localStorage.setItem(key, value), { key: LEGACY_CLAIM_KEY, value: A })
+  // The claimer imports; the other guest's namespace stays empty.
   await switchGuestCookie(page, '00000000-0000-4000-8000-000000000012')
-  await page.reload()
-  await expectNothing(B)
-
-  await switchGuestCookie(page, '00000000-0000-4000-8000-000000000011')
   await page.reload()
   await expect(page.getByTestId('grid-legacy-import')).toBeVisible({ timeout: 15_000 })
   await codeClick(page, 'grid-import-legacy')
   await expect(page.getByTestId('grid-notice')).toContainText('已导入旧课堂的草稿')
   await expect(page.getByTestId('grid-step-progress')).toContainText('第 3 /')
   await waitForSaved(page)
-  expect(await v3EventProgramLength(page, 'G0-U2-L01', 'click-to-wake', 'fox', A)).toBe(3)
-  expect(await readKey(page, v3DraftKey('G0-U2-L01', B))).toBeNull()
+  expect(await v3EventProgramLength(page, 'G0-U2-L01', 'click-to-wake', 'fox', B)).toBe(3)
+  expect(await readKey(page, v3DraftKey('G0-U2-L01', A))).toBeNull()
   expect(await readKey(page, LEGACY_EVENT_L01_KEY)).toBe(legacyEventDraft)
-  expect(await readKey(page, LEGACY_CLAIM_KEY)).toBe(A)
+  expect(await readKey(page, LEGACY_CLAIM_KEY)).toBe(B)
 })
 
 test('OPS-053 the import click re-checks ownership: a claim that changed after the prompt imports nothing', async ({ page }, testInfo) => {
@@ -3421,10 +3423,11 @@ test('OPS-054 three breakpoints: the G0-U3 entries and a real L01 run work at 14
 
 /**
  * OPS-054: the G0-U3 grid classroom also wrote ownerless drafts
- * (`kids-grid-lesson-v1:<id>`). Only an owner with a matching claim stamp is
- * offered the import; the old key is never changed; B never sees A's work.
+ * (`kids-grid-lesson-v1:<id>`). Since OPS-091 the first confirmed guest
+ * claims exclusively and is offered the import; the old key is never
+ * changed; the other guest never sees the claimer's work.
  */
-test('OPS-054 legacy G0-U3 grid draft is owner-isolated and only a matching claim imports it', async ({ page }, testInfo) => {
+test('OPS-054 legacy G0-U3 grid draft is owner-isolated: the first confirmed guest claims exclusively and imports it', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'legacy isolation runs once, on desktop')
   test.setTimeout(180_000)
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -3448,30 +3451,41 @@ test('OPS-054 legacy G0-U3 grid draft is owner-isolated and only a matching clai
     expect(await readKey(page, legacyKey)).toBe(legacy)
   }
 
+  // OPS-091 exclusive first claim: B opens first, the async pre-claim
+  // stamps B as sole claimer and B is offered the import; nothing is
+  // auto-imported and the legacy key stays byte-identical.
   await switchGuestCookie(page, '00000000-0000-4000-8000-000000000024')
   await page.goto('/studio/blockly/grid/' + id)
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
   await page.evaluate(({ key, value }) => localStorage.setItem(key, value), { key: legacyKey, value: legacy })
   await page.reload()
-  await expectNothing(B)
-  expect(await readKey(page, LEGACY_CLAIM_KEY)).toBeNull()
+  await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByTestId('grid-legacy-import')).toBeVisible({ timeout: 15_000 })
+  await expect(page.getByTestId('grid-step-progress')).toContainText('第 1 /')
+  expect(await readKey(page, LEGACY_CLAIM_KEY)).toBe(B)
+  expect(await readKey(page, v3DraftKey(id, B))).toBeNull()
+  expect(await readKey(page, legacyKey)).toBe(legacy)
 
-  await page.evaluate(({ key, value }) => localStorage.setItem(key, value), { key: LEGACY_CLAIM_KEY, value: A })
-  await page.reload()
-  await expectNothing(B)
-
+  // A is not the claimer: only the "kept as-is" notice, stamp still B.
   await switchGuestCookie(page, '00000000-0000-4000-8000-000000000023')
+  await page.reload()
+  await expectNothing(A)
+  expect(await readKey(page, LEGACY_CLAIM_KEY)).toBe(B)
+
+  // The claimer imports; the other guest's namespace stays empty.
+  await switchGuestCookie(page, '00000000-0000-4000-8000-000000000024')
   await page.reload()
   await expect(page.getByTestId('grid-legacy-import')).toBeVisible({ timeout: 15_000 })
   await codeClick(page, 'grid-import-legacy')
   await expect(page.getByTestId('grid-notice')).toContainText('已导入旧课堂的草稿')
   await expect(page.getByTestId('grid-step-progress')).toContainText('第 2 /')
   await waitForSaved(page)
-  expect(await readKey(page, v3DraftKey(id, A))).not.toBeNull()
-  expect(await readKey(page, v3DraftKey(id, B))).toBeNull()
+  expect(await readKey(page, v3DraftKey(id, B))).not.toBeNull()
+  expect(await readKey(page, v3DraftKey(id, A))).toBeNull()
   expect(await readKey(page, legacyKey)).toBe(legacy)
+  expect(await readKey(page, LEGACY_CLAIM_KEY)).toBe(B)
 
-  // Refresh restores A's imported progress from the V3 draft, not the legacy key.
+  // Refresh restores B's imported progress from the V3 draft, not the legacy key.
   await page.reload()
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
   await expect(page.getByTestId('grid-step-progress')).toContainText('第 2 /')
