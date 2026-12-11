@@ -4933,7 +4933,7 @@
       "title": "课堂入口、登记及路由统一",
       "priority": "P1",
       "category": "OPS",
-      "status": "blocked",
+      "status": "in_review",
       "dependencies": [],
       "scope": "按项目负责人 2026-12-06 指令，Claude 负责课堂入口、登记及路由统一。依据：Claude 已完成 96 节课程分类整改矩阵，整体方案获 duan 认可。实施 PR 展开具体范围与验收标准，并附真实运行证据。不重建公共平台；V2 冻结，除本任务明确批准的接线外不改视觉与布局。",
       "acceptance": [
@@ -4943,10 +4943,10 @@
         "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
-        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/640",
-        "verification": "2026-12-06 duan 指令一次性登记（OPS-082～088）；负责人见 notes；实施 PR 待建。"
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/648",
+        "verification": "2026-12-07 实施 PR #648（HEAD 559e901d，待独立审核）：练习回课堂统一读 getLessonMaturity(...).trialRoute，chrome 与内层链接同源；单元测试遍历全部已登记练习，G1/G2/G3 真实 Chrome 断言页面链接等于 catalog API 的 trialRoute。本地证据：vitest 6/6；G1 1/1、G2 1/1、G3 2/2（desktop+mobile）；tsc/eslint 改动文件 0 错误；生产构建 exit 0。CI 结果以 PR 回填为准。"
       },
-      "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。登记阶段临时状态 blocked：本条目为 2026-12-06 一次性登记新增，尚未开工；blocked 仅为满足台账门禁的登记阶段临时状态，不代表技术实现失败；#640 合并后由 Claude 启动，实施 PR 开工时同步调整为 in_progress。"
+      "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。登记阶段临时状态 blocked：本条目为 2026-12-06 一次性登记新增，尚未开工；blocked 仅为满足台账门禁的登记阶段临时状态，不代表技术实现失败；#640 合并后由 Claude 启动，实施 PR 开工时同步调整为 in_progress。2026-12-07 实施 PR #648 已提交（in_review，待独立审核）：不重复建设 resolver，统一读成熟度登记表；#646 合并后 G1 23 节自动跟随；与 #647 在同一链接区域有预期重叠，合并后以新 main 重建。不自行合并、不部署。"
     },
     {
       "id": "OPS-085",

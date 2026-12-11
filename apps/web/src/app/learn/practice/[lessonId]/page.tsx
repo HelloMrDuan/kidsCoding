@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 
 import { currentLessonDraftOwner } from '@/features/lessons/draft-identity'
+import { practiceClassroomHref } from '@/features/practice/practice-classroom-href'
 import { PracticeHub } from '@/features/practice/practice-hub'
 import { getPracticeLevel } from '@/features/practice/practice-registry'
 
@@ -29,6 +30,7 @@ export default async function LessonPracticePage({
       owner={owner}
       initialExercise={exercise}
       host={process.env.SCRATCH_CREATE_GUI_URL}
+      classroomHref={practiceClassroomHref(level)}
     />
   )
 }
