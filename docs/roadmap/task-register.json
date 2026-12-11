@@ -5025,8 +5025,8 @@
         "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
-        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/647",
-        "verification": "2026-12-07 实施 PR #647：G2-U1-L03 基础/进阶/创作练习迁移到已认可的 golden Scratch 工作台（与正式课堂共用 ScratchCourseEditor 与真实 VM 判定），旧实验台同键草稿首次打开迁移到统一作品库；真实 Chrome 四断点、正反例、刷新恢复、两阶段进阶与回课堂路由证据见 PR。2026-12-11 剩余成果 PR（issue #652，分支 codex/ops-088-g2-g1-remaining-workbench，基于 main 4496d90f）：G2 剩余 33 道练习（G2-U1 L01/L02/L04～L06、G2-U2 L01/L03～L06、G2-U3-L01）与 G2-U1、G2-U2 单元项目迁到 golden 工作台，判定取自累积真实 VM 运行观测；G1-U1-L02 三道对白练习走 V3 故事工作台（保留 judgeTurnTakingProgram）；V3 练习三级提示恢复为逐级展开；新增与遗漏的 practice 单测与 ops-088-practice-hints 真实 Chrome spec 接入 CI 显式清单。selectPracticeRunner 逐项导出：288 道练习 现有合格冻结 108 / 迁移完成 177 / 依赖阻塞 3（G2-U2-L02，等 OPS-090），16 个单元项目 冻结 6 / 迁移完成 10；CI 结果回填 PR。"
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/656",
+        "verification": "2026-12-07 实施 PR #647：G2-U1-L03 基础/进阶/创作练习迁移到已认可的 golden Scratch 工作台（与正式课堂共用 ScratchCourseEditor 与真实 VM 判定），旧实验台同键草稿首次打开迁移到统一作品库；真实 Chrome 四断点、正反例、刷新恢复、两阶段进阶与回课堂路由证据见 PR。2026-12-11 剩余成果 PR #656（issue #652，分支 codex/ops-088-g2-g1-remaining-workbench，基于 main 4496d90f）：G2 剩余 33 道练习（G2-U1 L01/L02/L04～L06、G2-U2 L01/L03～L06、G2-U3-L01）与 G2-U1、G2-U2 单元项目迁到 golden 工作台，判定取自累积真实 VM 运行观测；G1-U1-L02 三道对白练习走 V3 故事工作台（保留 judgeTurnTakingProgram）；V3 练习三级提示恢复为逐级展开；新增与遗漏的 practice 单测与 ops-088-practice-hints 真实 Chrome spec 接入 CI 显式清单。selectPracticeRunner 逐项导出：288 道练习 现有合格冻结 108 / 迁移完成 177 / 依赖阻塞 3（G2-U2-L02，等 OPS-090），16 个单元项目 冻结 6 / 迁移完成 10；CI 结果回填 PR。"
       },
       "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。登记阶段临时状态 blocked：本条目为 2026-12-06 一次性登记新增，尚未开工；blocked 仅为满足台账门禁的登记阶段临时状态，不代表技术实现失败；#640 合并后由 Claude 启动，实施 PR 开工时同步调整为 in_progress。"
     },
