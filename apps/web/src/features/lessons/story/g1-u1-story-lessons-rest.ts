@@ -118,6 +118,9 @@ const L03: StoryLesson = {
       hints: ['开场积木已经设成雪山。', '走完再切森林。', '顺序：开始 → 雪山 → 向前移动 → 森林。'],
       allowedBlocks: STORY_BLOCKS,
       sayChoices: [],
+      // OPS-085: the level promises to open on the snow mountain; the lesson
+      // itself opens in the forest, so the level seeds its own start scene.
+      startScene: 'snow_mountain',
       starterBlocks: [BLOCK.start, BLOCK.scene('snow_mountain'), BLOCK.move(40)],
       goal: {
         checks: [sceneAtStart('snow_mountain'), scenesInOrder(['snow_mountain', 'forest']), atLeast('move', 1)],

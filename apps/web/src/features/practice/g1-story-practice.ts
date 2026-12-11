@@ -2378,6 +2378,29 @@ export function sourceStepFor(exercise: StoryPracticeExercise): { lesson: StoryL
   return step ? { lesson, step } : null
 }
 
+/**
+ * OPS-088：练习判定用的关卡 = 源关卡 + 练习目标 / 积木 / 台词 / 点击次数。
+ * 练习判定（evaluateG1StoryPractice）与 V3 工作台的单关练习课共用这一个构造，
+ * 两边送进 judgeStory 的 goal / requiredClicks / 运行素材始终是同一份。
+ */
+export function storyPracticeJudgeStep(
+  exercise: StoryPracticeExercise,
+  practiceGoal: NonNullable<StoryPracticeExercise['practiceGoal']>,
+  step: StoryStep,
+): StoryStep {
+  return {
+    ...step,
+    allowedBlocks: exercise.allowedBlocks,
+    starterBlocks: exercise.starterBlocks,
+    sayChoices: [...(exercise.sayChoices ?? step.sayChoices)],
+    goal: {
+      checks: practiceGoal.checks,
+      ...(practiceGoal.extension ? { extension: practiceGoal.extension } : {}),
+    },
+    ...(exercise.requiredClicks !== undefined ? { requiredClicks: exercise.requiredClicks } : {}),
+  }
+}
+
 export function evaluateG1StoryPractice(
   exercise: StoryPracticeExercise,
   blocks: ProgramBlock[],
@@ -2413,17 +2436,7 @@ export function evaluateG1StoryPractice(
     return { passed: false, failure: 'missing_lesson', message: '这道练习依赖的课堂关卡还没有集成。', judgment: null, dialogue: null }
   }
   const { lesson, step } = resolved
-  const practiceStep: StoryStep = {
-    ...step,
-    allowedBlocks: exercise.allowedBlocks,
-    starterBlocks: exercise.starterBlocks,
-    sayChoices: [...(exercise.sayChoices ?? step.sayChoices)],
-    goal: {
-      checks: exercise.practiceGoal.checks,
-      ...(exercise.practiceGoal.extension ? { extension: exercise.practiceGoal.extension } : {}),
-    },
-    ...(exercise.requiredClicks !== undefined ? { requiredClicks: exercise.requiredClicks } : {}),
-  }
+  const practiceStep = storyPracticeJudgeStep(exercise, exercise.practiceGoal, step)
   const judgment = judgeStory(lesson, practiceStep, blocks, { clicks })
   return {
     passed: judgment.passed,

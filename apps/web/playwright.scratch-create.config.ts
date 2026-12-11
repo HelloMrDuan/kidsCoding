@@ -4,7 +4,7 @@ import { defineConfig } from '@playwright/test'
 // Chrome channel and the production Web build in CI.
 export default defineConfig({
   testDir: './tests/e2e',
-  testMatch: ['scratch-create.spec.ts', 'python-create.spec.ts', 'g2-golden-concert.spec.ts', 'g3-golden-meteor.spec.ts', 'g3-golden-*.spec.ts', 'g3u2-golden-*.spec.ts', 'g3u3-golden-*.spec.ts', 'g3u4-golden-*.spec.ts'],
+  testMatch: ['scratch-create.spec.ts', 'python-create.spec.ts', 'g2-golden-concert.spec.ts', 'g2-golden-park-friends.spec.ts', 'g2-golden-cat-costumes.spec.ts', 'g2-golden-legacy-courses.spec.ts', 'g3-golden-meteor.spec.ts', 'g3-golden-*.spec.ts', 'g3u2-golden-*.spec.ts', 'g3u3-golden-*.spec.ts', 'g3u4-golden-*.spec.ts'],
 
   timeout: 120_000,
   expect: { timeout: 15000 },

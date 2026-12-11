@@ -93,11 +93,12 @@ export function GridEditorSlot({ initial, onChange, editable, shell, onJudgment 
   // 进度归属人来自外壳边界（路由在服务端解析）；单测直接渲染插槽时没有
   // 边界，保持 undefined → 身份未知，旧草稿一律不读（fail-closed）。
   const draftOwner = useContext(LessonDraftOwnerContext)
-  const { lesson, store, runAdapter, work } = useGridSession()
+  const { lesson, store, runAdapter, work, practice } = useGridSession()
   const workStepIndex = work
     ? lesson.steps.findIndex((item) => item.id === work.stepId)
     : -1
   const workMode = workStepIndex >= 0
+  const practiceMode = !workMode && !!practice
   const normalizeDraft = useCallback(
     (data: GridSlotData): GridSlotData =>
       workMode ? { ...data, stepIndex: workStepIndex } : data,
@@ -198,6 +199,8 @@ export function GridEditorSlot({ initial, onChange, editable, shell, onJudgment 
     store.setState({ draft: coerced })
     // 作品模式只编辑作品关，不提示导入课堂旧草稿。
     if (workMode) return
+    // OPS-088：练习是派生的单关课，没有旧课堂草稿可导入。
+    if (practiceMode) return
     if (isEmptyGridDraft(lesson, coerced)) {
       if (hasLegacyGridDraft(lesson, draftOwner)) {
         // 归属已确认：未完成与已完成的历史课都提示导入（已完成的保留完成态、
@@ -405,7 +408,11 @@ export function GridEditorSlot({ initial, onChange, editable, shell, onJudgment 
           ) : (
             <>
               <p className="kc-v3-step-index" data-testid="grid-step-progress">
-                第 {stepIndex + 1} / {lesson.steps.length} 关{passedHere ? ' ✓' : ''}
+                {practiceMode ? (
+                  <>{practice?.label}{passedHere ? ' ✓' : ''}</>
+                ) : (
+                  <>第 {stepIndex + 1} / {lesson.steps.length} 关{passedHere ? ' ✓' : ''}</>
+                )}
               </p>
               <div className="kc-v3-task-copy">
                 <h2 data-testid="grid-step-title">
@@ -433,14 +440,16 @@ export function GridEditorSlot({ initial, onChange, editable, shell, onJudgment 
                 </div>
               </div>
               <StepCoachCard key={step.id} coach={coach} testId="grid-step-coach" audioKeyPrefix={`${lesson.id}/${step.id}`} />
-              <button
-                type="button"
-                data-testid="grid-complete-step"
-                disabled={playing || running}
-                onClick={handleComplete}
-              >
-                {isLastStep ? '完成本课' : '完成这一关'}
-              </button>
+              {practiceMode ? null : (
+                <button
+                  type="button"
+                  data-testid="grid-complete-step"
+                  disabled={playing || running}
+                  onClick={handleComplete}
+                >
+                  {isLastStep ? '完成本课' : '完成这一关'}
+                </button>
+              )}
             </>
           )}
         </div>
@@ -450,6 +459,10 @@ export function GridEditorSlot({ initial, onChange, editable, shell, onJudgment 
         {workMode ? (
           <span className="kc-v3-step-note" data-testid="grid-work-step-note">
             作品模式：只编辑实际保存的作品关，不进入课堂关卡流程
+          </span>
+        ) : practiceMode ? (
+          <span className="kc-v3-step-note" data-testid="grid-practice-step-note">
+            课后练习：真实运行通过就完成，单独记录，不计入正式课程
           </span>
         ) : (
           <div className="kc-v3-stepbar-pills" data-testid="grid-stepbar">
@@ -472,7 +485,7 @@ export function GridEditorSlot({ initial, onChange, editable, shell, onJudgment 
           </div>
         )}
         <span className="kc-v3-step-note">
-          {workMode ? '我的作品' : `第 ${stepIndex + 1} / ${lesson.steps.length} 关 · ${step.title}`}
+          {workMode ? '我的作品' : practiceMode ? step.title : `第 ${stepIndex + 1} / ${lesson.steps.length} 关 · ${step.title}`}
         </span>
       </BlocklyStudioSteps>
 

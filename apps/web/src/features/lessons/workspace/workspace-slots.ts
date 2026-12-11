@@ -150,6 +150,14 @@ export interface ShellControl {
    * leftover bubbles and run state never carry over.
    */
   resetStage?: () => void
+  /**
+   * OPS-085: point the run adapter at the active level before `resetStage`
+   * when the stage is seeded from that level (a level's own start scene).
+   * Absent = the run adapter's stage does not depend on the step. Slots call
+   * this on step switch and on restore so the reset stage, the restored
+   * stage and the run's first frame agree.
+   */
+  syncStep?: (stepIndex: number) => void
   /** Shell's current running state, updated on every shell re-render. */
   running: boolean
   /** Shell's current save state. */

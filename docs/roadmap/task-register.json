@@ -4953,11 +4953,11 @@
       "title": "G1故事课堂V3迁移",
       "priority": "P1",
       "category": "OPS",
-      "status": "blocked",
+      "status": "in_review",
       "dependencies": [
         "OPS-078"
       ],
-      "scope": "按项目负责人 2026-12-06 指令，Claude 负责 G1 故事课堂 V3 迁移。依据：Claude 已完成 96 节课程分类整改矩阵，整体方案获 duan 认可。实施 PR 展开具体范围与验收标准，并附真实运行证据。不重建公共平台；V2 冻结。G1 共享文件修改限制已随 #635（OPS-078）合并解除（2026-12-07，merge 447a92c5），可动共享文件。",
+      "scope": "按项目负责人 2026-12-06 指令，Claude 负责 G1 故事课堂 V3 迁移。依据：Claude 已完成 96 节课程分类整改矩阵，整体方案获 duan 认可。2026-12-07 开工：#635（OPS-078）已合并入基线 2183eb18，G1 共享文件限制解除；将剩余 23 节 G1 旧故事课堂（G1-U1-L02 及 registry 驱动的 22 节）迁移到已验收的 StoryGoldenClassroom / V3 工作台，继承 #635 的空事件帽保护、多事件脚本、对白默认值、预测门禁、切关舞台复位、配音与判定机制；不重做 G1-U1-L01 已验收课堂，不新建第二套工作台，不复制外壳。实施 PR 展开具体范围与验收标准，并附真实运行证据。不重建公共平台；V2 冻结。",
       "acceptance": [
         "按 Claude 96 节课程分类整改矩阵实施 G1 故事课堂 V3 迁移",
         "实施 PR 展开具体验收标准并附真实运行证据",
@@ -4965,17 +4965,17 @@
         "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
-        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/640",
-        "verification": "2026-12-06 duan 指令一次性登记（OPS-082～088）；负责人见 notes；实施 PR 待建。"
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/646",
+        "verification": "2026-12-07 实施 PR #646，基线 rebase 至 main c9be8126。本地生产构建（next build --webpack，Node 20）+ next start 127.0.0.1:3100，真实 Chrome（channel=chrome）：family spec 3/3 通过（43.4s）——23 条迁移路由全部挂载 V3 golden shell；L02/L03 在 1440×900/1366×768/768×1024/375×812 四断点保持 V3；L03 引导运行→未运行完成拦截→练习关雪山舞台→起始块恢复→重跑通过→保存/重载→切关/文件“恢复初始”/刷新恢复场景与运行首帧一致→课程详情 CTA 落到 golden 路由。story + 课程门禁单测 21 个文件 296/296 通过（含新增 92 条正反例 94/94）；收口复跑 story + workspace + lesson-schema/lesson-maturity/release-readiness 45 文件 510/510 通过；SYS-105 快照 steps 265、trials 102；release-evidence 证据键 79→102，独立核实原有 79 条未修改、新增 23 条全部 unchecked。迁移中定向修复真实缺陷（1）L03 练习关首帧不可满足（StoryStep.startScene）；（2）收口：StoryLessonRunAdapter 预运行/reset 舞台按当前关卡 startScene 播种，槽位切关/恢复先 syncStep 再 resetStage（可选接线，其它引擎行为不变）。四断点截图 8 张已提交到 docs/product/g1-story-template/evidence/ops-085/。tsc 全仓库仍有 main 既有测试类型错误（非本 PR 改动范围），本 PR 新增文件与改动行无新增 tsc 错误；ESLint 改动文件 0 error。CI 结果待新 HEAD 推送运行后回填；独立审核未完成，不标 completed。"
       },
-      "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。依赖 OPS-078（#635）：G1 共享文件修改限制待 #635 合并后由 chief 通知解除。登记阶段临时状态 blocked：本条目为 2026-12-06 一次性登记新增，尚未开工；blocked 仅为满足台账门禁的登记阶段临时状态，不代表技术实现失败；等待 #635 合并后方可开工，实施 PR 开工时同步调整为 in_progress。正式依赖已补回：dependencies 字段已设为 [\"OPS-078\"]（2026-12-07，#635 已合并 merge 447a92c5，G1 共享文件限制已解除）。"
+      "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。依赖 OPS-078（#635）：G1 共享文件修改限制待 #635 合并后由 chief 通知解除。2026-12-07 开工：#635（OPS-078）已正式合并，最新 main 2183eb18 已同步为基线；本条已由 blocked 调整为 in_progress，正式依赖 OPS-078 已补回 dependencies。迁移范围：G1-U1-L02 + G1_U1_REST/G1_U2/G1_U3/G1_U4 共 23 节；G1-U1-L01 已验收，不重做。验收要求：#635 全部整改继承、真实 Chrome 三断点对比、功能正反与恢复测试、PR/main CI 与日志证据；不自行合并、不部署生产。2026-12-07 提交 PR #646 并 rebase 至最新 main c9be8126（#632 已合并），台账状态转 in_review；等待独立审核与 CI。 2026-12-07 同分支提交 9afaee0f 补齐 92 条 SYS-105 正反例与 23 条 release-evidence 记录；此前口述的 185/185 已由实际运行 21 文件 296/296 取代。2026-12-07 收口：262d2d3f 修复 L03 雪山练习关预运行与重置舞台（setStep/syncStep 可选接线，适配器单测 4/4）；family spec 全量 3/3（真实 Chrome，43.4s）并提交四断点截图 8 张；路由核查：课程详情 story-trial-entry 与 resolveLessonHref 经 trialRoute 自动覆盖新增 23 节，practice-hub “回课堂”仍指旧 /learn/story-lab/<id> 的缺口记录交 OPS-084 统一接线，本 PR 未另建 resolver；PR #646 等待新 HEAD CI 与 ChatGPT 独立复审，不自行合并。"
     },
     {
       "id": "OPS-086",
       "title": "G2旧实验课堂迁移",
       "priority": "P1",
       "category": "OPS",
-      "status": "blocked",
+      "status": "in_review",
       "dependencies": [],
       "scope": "按项目负责人 2026-12-06 指令，Claude 负责 G2 旧实验课堂迁移。依据：Claude 已完成 96 节课程分类整改矩阵，整体方案获 duan 认可。实施 PR 展开具体范围与验收标准，并附真实运行证据。不重建公共平台；V2 冻结，除本任务明确批准的接线外不改视觉与布局。",
       "acceptance": [
@@ -4985,10 +4985,10 @@
         "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
-        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/640",
-        "verification": "2026-12-06 duan 指令一次性登记（OPS-082～088）；负责人见 notes；实施 PR 待建。"
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/644",
+        "verification": "2026-12-10 独立增量复审（HEAD 0de5cd2c，ChatGPT）：除 4 项 HOLD 外其余通过并冻结；三个 G2 golden spec 在真实 Chrome CI 里实际执行 42/42（g2-golden-park-friends 8、g2-golden-cat-costumes 6、g2-golden-legacy-courses 9），新增 23 项；实际迁移 11 节（G2-U1-L01、G2-U1-L02、九节 legacy：G2-U1-L04/L05/L06、G2-U2-L01/L03/L04/L05/L06、G2-U3-L01），G2-U2-L02（红色停止按钮）仍阻塞、未迁入；HOLD 整改：广播发言与结尾停止观测改为按接收线程归因，补 3 组反例测试（legacy-g2-runtime.test.ts 12/12）；改动文件 tsc/eslint 0 错误；等待整改增量复审。"
       },
-      "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。登记阶段临时状态 blocked：本条目为 2026-12-06 一次性登记新增，尚未开工；blocked 仅为满足台账门禁的登记阶段临时状态，不代表技术实现失败；#640 合并后由 Claude 启动，实施 PR 开工时同步调整为 in_progress。"
+      "notes": "2026-12-10 HOLD 整改（ChatGPT 独立增量复审 HEAD 0de5cd2c）：实际迁移 11 节（G2-U1-L01/L02、九节 legacy），G2-U2-L02 仍阻塞；广播发言与结尾停止观测改为按接收线程归因，补 3 组反例测试；Chrome 新增 23 项、完整 42 项通过。迁入已验收 ScratchCourseEditor；未改宿主、未改 V2、未合并、未部署。旧路由保留。"
     },
     {
       "id": "OPS-087",
@@ -5008,14 +5008,14 @@
         "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/649",
         "verification": "2026-12-07 实施并提交独立审核：#649（分支 codex/ops-087-g3-audit，基线 main 674bd525）。核查 G3 全部 24 节 golden 课堂：lesson-maturity 登记完整，课程详情/练习/单元项目入口一致；四个 G3 viewport spec 在真实生产构建（Node 20 next build + next start 3100、真实 Chrome、真实 Scratch GUI 8610、真实 scratch-vm 判定）下 23 passed（7.3m），共 92 次真实加载与 92 次真实判定，覆盖 1440×900/1366×768/768×1024/375×812 四断点，无横向溢出；G3-U1-L02 四断点由 g3-golden-meteor.spec.ts 覆盖。未发现实现或视觉缺陷；唯一缺口为 1366×768 证据覆盖，已在四个 spec 补齐且测试数量不变（23），未改 workflow。工作台一致性交叉复核 ops-066-post-practice-g3.spec.ts 14 passed（2.0m，基础/进阶/创作真实判定、保存/刷新/作品中心重开、G3-U1/U4 单元项目、回课堂 golden 路由）。tsc/eslint 改动文件 0 错误。CI 结果以 PR #649 真实 run 为准，回填前不视为通过。"
       },
-      "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。2026-12-07 实施：核查结论为无实现缺陷，仅补 1366×768 四断点证据覆盖与核查记录，测试数量与 workflow 不变；PR #649 提交独立审核，不自行合并、不部署生产。"
+      "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。登记阶段临时状态 blocked：本条目为 2026-12-06 一次性登记新增，尚未开工；blocked 仅为满足台账门禁的登记阶段临时状态，不代表技术实现失败；#640 合并后由 Claude 启动，实施 PR 开工时同步调整为 in_progress。"
     },
     {
       "id": "OPS-088",
       "title": "课后练习及单元项目布局统一",
       "priority": "P1",
       "category": "OPS",
-      "status": "blocked",
+      "status": "in_review",
       "dependencies": [],
       "scope": "按项目负责人 2026-12-06 指令，Claude 负责课后练习及单元项目布局统一。依据：Claude 已完成 96 节课程分类整改矩阵，整体方案获 duan 认可。实施 PR 展开具体范围与验收标准，并附真实运行证据。不重建公共平台；V2 冻结，除本任务明确批准的接线外不改视觉与布局。",
       "acceptance": [
@@ -5025,8 +5025,8 @@
         "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
-        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/640",
-        "verification": "2026-12-06 duan 指令一次性登记（OPS-082～088）；负责人见 notes；实施 PR 待建。"
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/647",
+        "verification": "2026-12-07 实施 PR #647：G2-U1-L03 基础/进阶/创作练习迁移到已认可的 golden Scratch 工作台（与正式课堂共用 ScratchCourseEditor 与真实 VM 判定），旧实验台同键草稿首次打开迁移到统一作品库；真实 Chrome 四断点、正反例、刷新恢复、两阶段进阶与回课堂路由证据见 PR。"
       },
       "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。登记阶段临时状态 blocked：本条目为 2026-12-06 一次性登记新增，尚未开工；blocked 仅为满足台账门禁的登记阶段临时状态，不代表技术实现失败；#640 合并后由 Claude 启动，实施 PR 开工时同步调整为 in_progress。"
     },
@@ -5165,6 +5165,29 @@
         "verification": "2026-12-07 duan 正式裁定：L03、L05 接线缺口统一纳入 OPS-089，不另立编号；命名「G2-U3 Studio 真实浏览器回归 CI 补齐」；L02～L06 核查见 scope。"
       },
       "notes": "2026-12-07 duan 正式裁定登记；L03、L05 统一纳入本编号，不另立。登记阶段临时状态 blocked：本条目为登记新增，尚未开工；blocked 仅为满足台账门禁的登记阶段临时状态，不代表技术实现失败；实施 PR 开工时同步调整为 in_progress。不阻塞当前 P0/P1 剩余 PR 收口（#632、#637）。附带发现：L06 的 classroom/vm spec（g2-u3-l06-classroom.spec.ts、g2-u3-l06-vm.spec.ts）在 main 2183eb18 中无任何 workflow 引用（9 个 workflow 文件均未引用 g2-u3-l06）；#632 只接线 L06 studio spec；classroom/vm 接线缺口另议，不在本项验收内。"
+    },
+    {
+      "id": "SYS-126",
+      "title": "practice-e2e-g2 时间预算调整：测试步骤 8→12 分钟、Job 15→18 分钟（documented 例外，不改测试）",
+      "priority": "P1",
+      "category": "SYS",
+      "status": "in_review",
+      "dependencies": [
+        "SYS-108"
+      ],
+      "scope": "按项目负责人 2026-12-11 裁定（方案 1，批准调整 CI 时间预算），仅改 .github/workflows/curriculum-content.yml 中 practice-e2e-g2 一个 Job 的两处 timeout-minutes 与说明注释：Job 15→18，步骤“Run G2 practice specs”8→12。依据为实测耗时：OPS-088 把 33 道 G2 练习与 G2-U1/G2-U2 两个单元项目迁到 golden 工作台，practice-g2 配置保留全部 85 条用例（含新增 33 条 basic/advanced/creative 循环用例）；本地按 CI 口径（Node 22、playwright.practice-g2.config.ts、PRACTICE_E2E_BASE=http://localhost:3100、宿主 SCRATCH_PARENT_ORIGIN=http://localhost:3100）85 passed，9.9m（墙钟 605 秒）；main 379fd167 同一步骤 5m13s（run 48504969095 第 1 轮）。不修改测试范围、断言、重试次数、并发策略（workers 1）、触发条件和其他门禁；不改其他 Job、不改产品代码、不改 CI-EXECUTION-STANDARD.md。先例：SYS-113（scratch-real-vm-shard-s3 12→15 documented 例外）。",
+      "acceptance": [
+        "diff 只含 practice-e2e-g2 的 Job timeout-minutes 15→18、测试步骤 timeout-minutes 8→12 与说明注释，其余 workflow 内容零改动",
+        "PR CI 全绿（queued/pending/cancelled 不算通过）；本 PR 不改 practice-g2 用例，practice-e2e-g2 在本 PR 上按原 main 用例集运行通过",
+        "OPS-088 三批提交同步到含本预算的 main 后，practice-e2e-g2 在 CI 上执行全部 85 条用例并在新预算内完成，记录实测步骤与 Job 耗时",
+        "不删除、不跳过、不放宽任何用例与断言；不使用 continue-on-error",
+        "独立定向复审通过后由授权人合并；执行者不自行合并、不部署生产、不关账"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/651",
+        "verification": "2026-12-11 duan 裁定方案 1：批准 practice-e2e-g2 步骤 8→12、Job 15→18，只调两处预算，保留 85 条完整 E2E。本地实测见 scope。"
+      },
+      "notes": "2026-12-11 登记。SYS-108 第 1 节写“15 分钟是当前已确认的 GitHub Runner 作业硬限制”；GitHub 托管 runner 单 Job 平台上限远高于 15 分钟，18 分钟为本项批准的 documented 例外，规范文本是否修订由主架构账号另行裁定，本项不改规范文档。"
     }
     ]
 }

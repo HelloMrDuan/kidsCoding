@@ -178,7 +178,9 @@ for (const viewport of [
 
 const TASK_BY_KIND = { basic: 'practiceB', advanced: 'debug', creative: 'create' } as const
 
-for (const lessonId of ['G2-U1-L02', 'G2-U1-L03', 'G2-U1-L04', 'G2-U1-L05', 'G2-U1-L06']) {
+// G2-U1-L03 is migrated to the golden workbench; ops-088-g2-golden-practice.spec.ts
+// covers its practice end to end, so the old-lab contract stays only for L02/L04–L06.
+for (const lessonId of ['G2-U1-L02', 'G2-U1-L04', 'G2-U1-L05', 'G2-U1-L06']) {
   for (const kind of ['basic', 'advanced', 'creative'] as const) {
     test(`OPS-065 ${lessonId} ${kind}：真实任务未预置答案且 VM 可运行`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== 'desktop', 'desktop functional pass')

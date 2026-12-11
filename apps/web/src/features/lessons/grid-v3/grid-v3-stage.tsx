@@ -43,11 +43,13 @@ function goalPromptFor(step: GridLessonStep): string {
 }
 
 export function GridStageSlot({ sceneActions }: StageSlotProps) {
-  const { lesson, store, runAdapter, work } = useGridSession()
+  const { lesson, store, runAdapter, work, practice } = useGridSession()
   const workStepIndex = work
     ? lesson.steps.findIndex((item) => item.id === work.stepId)
     : -1
   const workMode = workStepIndex >= 0
+  // OPS-088：练习模式沿用课堂判定与反馈，只不渲染预测栏与整课完成页。
+  const practiceMode = !workMode && !!practice
   const sessionState = useGridSessionState()
   const draft = sessionState.draft
   const [notice, setNotice] = useState<string | null>(null)
@@ -227,7 +229,7 @@ export function GridStageSlot({ sceneActions }: StageSlotProps) {
     setNotice(null)
   }
 
-  if (!workMode && draft.finished === true) {
+  if (!workMode && !practiceMode && draft.finished === true) {
     return (
       <section className="kc-lesson-shell p-6" data-testid="grid-lesson-finished">
         <div className="kc-feedback kc-feedback-success">
@@ -287,7 +289,7 @@ export function GridStageSlot({ sceneActions }: StageSlotProps) {
 
   return (
     <div data-testid="grid-stage-slot">
-      {!workMode ? (
+      {!workMode && !practiceMode ? (
         <div
           className="flex flex-wrap items-center gap-2 rounded-[8px] border border-amber-200 bg-amber-50 p-3 text-sm font-bold text-amber-950"
           data-testid="grid-predict"
