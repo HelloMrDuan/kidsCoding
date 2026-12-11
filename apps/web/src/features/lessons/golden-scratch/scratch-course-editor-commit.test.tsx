@@ -102,6 +102,7 @@ async function renderEditor(
       owner="guest:a"
       host="http://127.0.0.1:8610/host.html"
       judge={run}
+      sessionEndpoint={practiceSession ? '/api/lesson-draft-owner' : undefined}
       onSaved={onSaved}
       onPassed={onPassed}
       onWorkLoaded={practiceSession ? onWorkLoaded : undefined}
@@ -135,15 +136,26 @@ describe('OPS-088 #656 P1-01 judged state commits only when the editor accepts t
     hostState.throwStale = false
   })
 
-  it('passing check: commits once, only after persistence succeeded', async () => {
+  it('passing check: commits once after persistence and renewed owner confirmation', async () => {
     const commit = vi.fn()
     const saving = deferred<number>()
-    const { onSaved } = await renderEditor(async () => ({ passed: true, detail: '达到目标', commit }), () => saving.promise)
+    const publishCheck = deferred<Response>()
+    const { onSaved, onPassed } = await renderEditor(async () => ({ passed: true, detail: '达到目标', commit }), () => saving.promise)
     check()
     await waitFor(() => expect(saveCourseProject).toHaveBeenCalledTimes(1))
-    expect(commit).not.toHaveBeenCalled() // the commit point has not succeeded yet
-    saving.resolve(1)
+    expect(commit).not.toHaveBeenCalled()
+    const fetchCount = vi.mocked(fetch).mock.calls.length
+    vi.mocked(fetch).mockImplementationOnce(() => publishCheck.promise)
+    await act(async () => saving.resolve(1))
+    expect(fetch).toHaveBeenCalledTimes(fetchCount + 1)
+    expect(fetch).toHaveBeenLastCalledWith('/api/lesson-draft-owner', { cache: 'no-store' })
+    expect(commit).not.toHaveBeenCalled()
+    expect(onSaved).not.toHaveBeenCalled()
+    expect(onPassed).not.toHaveBeenCalled()
+
+    publishCheck.resolve(Response.json({ owner: 'guest:a' }))
     await waitFor(() => expect(onSaved).toHaveBeenCalledWith({ verified: true }))
+    expect(onPassed).toHaveBeenCalledOnce()
     expect(commit).toHaveBeenCalledTimes(1)
   })
 
@@ -236,6 +248,54 @@ describe('OPS-088 #656 P1-01 judged state commits only when the editor accepts t
     expect(onSaved).not.toHaveBeenCalled()
     expect(onPassed).not.toHaveBeenCalled()
     expect(saveCourseProject).toHaveBeenCalledTimes(1)
+  })
+
+  it('keeps a saved judgment unpublished while identity checks are pending', async () => {
+    const commit = vi.fn()
+    const saving = deferred<number>()
+    const focusCheck = deferred<Response>()
+    const publishCheck = deferred<Response>()
+    const { onSaved, onPassed } = await renderEditor(async () => ({ passed: true, detail: '旧候选结果', commit }), () => saving.promise)
+    check()
+    await waitFor(() => expect(saveCourseProject).toHaveBeenCalledOnce())
+
+    vi.mocked(fetch).mockImplementationOnce(() => focusCheck.promise).mockImplementationOnce(() => publishCheck.promise)
+    fireEvent(window, new Event('focus'))
+    await act(async () => saving.resolve(1))
+
+    expect(commit).not.toHaveBeenCalled()
+    expect(onSaved).not.toHaveBeenCalled()
+    expect(onPassed).not.toHaveBeenCalled()
+    expect(screen.queryByText('旧候选结果')).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '正在处理…' })).toBeDisabled()
+
+    await act(async () => focusCheck.resolve(Response.json({ owner: 'guest:a' })))
+    expect(commit).not.toHaveBeenCalled()
+    publishCheck.resolve(Response.json({ owner: 'user:b' }))
+    await screen.findByRole('button', { name: '重新核对' })
+    expect(commit).not.toHaveBeenCalled()
+    expect(onSaved).not.toHaveBeenCalled()
+    expect(onPassed).not.toHaveBeenCalled()
+    expect(screen.queryByText('旧候选结果')).not.toBeInTheDocument()
+    expect(saveCourseProject).toHaveBeenCalledExactlyOnceWith('guest:a', practiceCourse.id, expect.objectContaining({ verified: true }))
+  })
+
+  it('checks the owner after saving even when switching identities does not fire focus', async () => {
+    const commit = vi.fn()
+    const saving = deferred<number>()
+    const { onSaved, onPassed } = await renderEditor(async () => ({ passed: true, detail: '旧候选结果', commit }), () => saving.promise)
+    check()
+    await waitFor(() => expect(saveCourseProject).toHaveBeenCalledOnce())
+
+    hostState.owner = 'user:b'
+    await act(async () => saving.resolve(1))
+
+    expect(commit).not.toHaveBeenCalled()
+    expect(onSaved).not.toHaveBeenCalled()
+    expect(onPassed).not.toHaveBeenCalled()
+    expect(screen.queryByText('旧候选结果')).not.toBeInTheDocument()
+    await screen.findByRole('button', { name: '重新核对' })
+    expect(saveCourseProject).toHaveBeenCalledExactlyOnceWith('guest:a', practiceCourse.id, expect.objectContaining({ verified: true }))
   })
 
   it('export went stale inside the commit guard: nothing is committed', async () => {

@@ -18,6 +18,7 @@ export function useWorkspaceSession(owner: string, dirty: boolean, sessionUrl = 
   const changed = useRef(dirty)
   changed.current = dirty
   const lockedRef = useRef(false)
+  const revalidatingRef = useRef(false)
   const revalidateRef = useRef<() => Promise<boolean>>(async () => false)
 
   useEffect(() => {
@@ -35,6 +36,7 @@ export function useWorkspaceSession(owner: string, dirty: boolean, sessionUrl = 
     let sequence = 0
     async function validate() {
       const token = ++sequence
+      revalidatingRef.current = true
       let matches = false
       try {
         const response = await fetch(sessionUrl, { cache: 'no-store' })
@@ -46,6 +48,7 @@ export function useWorkspaceSession(owner: string, dirty: boolean, sessionUrl = 
         // An unavailable session endpoint cannot confirm the owner.
       }
       if (token !== sequence) return false
+      revalidatingRef.current = false
       lockedRef.current = !matches
       setLocked(!matches)
       return matches
@@ -57,10 +60,16 @@ export function useWorkspaceSession(owner: string, dirty: boolean, sessionUrl = 
     window.addEventListener('focus', focused)
     return () => {
       ++sequence
+      revalidatingRef.current = false
       window.removeEventListener('pageshow', restored)
       window.removeEventListener('focus', focused)
     }
   }, [owner, sessionUrl])
 
-  return { locked, isLocked: () => lockedRef.current, revalidate: () => revalidateRef.current() }
+  return {
+    locked,
+    isLocked: () => lockedRef.current,
+    isRevalidating: () => revalidatingRef.current,
+    revalidate: () => revalidateRef.current(),
+  }
 }

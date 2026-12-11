@@ -166,7 +166,7 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
   const [guide, setGuide] = useState(false)
   const [hint, setHint] = useState(0)
   const [prediction, setPrediction] = useState('')
-  const { locked: sessionLocked, isLocked, revalidate: revalidateSession } = useWorkspaceSession(owner, dirty, sessionEndpoint)
+  const { locked: sessionLocked, isLocked, isRevalidating, revalidate: revalidateSession } = useWorkspaceSession(owner, dirty, sessionEndpoint)
   useEffect(() => {
     if (sessionLocked) onWorkLoadedRef.current?.()
   }, [sessionLocked])
@@ -405,14 +405,19 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
           }
           assertIdentity()
           if (captured !== edited.current) throw new Error('检查期间发现积木又改了。请用新的作品再检查。')
-          // 持久化 = 事务提交点。保护接通期间 iframe inert、宿主推送
-          // 忽略、键盘不转发、编辑入口禁用，身份不可能在提交窗口内
-          // 被交互改动；提交抛错即未提交，不发布任何结果。
+          // 持久化是事务提交点。保护期间禁止编辑作品，写入异常直接中止。
           const publishedVerified = needsSave ? await persist(bytes, {
             stepIndex: nextStep, observed: nextObserved, achievementEarned: earned, verified: checked,
           }, captured) : false
-          // 已开始的写入属于原 owner。作品或身份已切换时，旧结果不再发布。
-          if (practiceSessionChanged()) return
+          // 已开始的写入属于原 owner。发布前主动重新核对，覆盖写入期间
+          // 尚未返回的身份请求，以及没有触发 focus 的身份切换。
+          if (onWorkLoaded) {
+            if (practiceSessionChanged()) return
+            if (!await revalidateSession() || isRevalidating()) {
+              throw new Error('当前学习身份无法确认，请重新核对。')
+            }
+            if (practiceSessionChanged()) return
+          }
           outcome.commit?.()
           if (needsSave) {
             // 先 onSaved 后 onPassed，练习包络据此记录。
