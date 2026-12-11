@@ -5171,7 +5171,7 @@
       "title": "practice-e2e-g2 时间预算调整：测试步骤 8→12 分钟、Job 15→18 分钟（documented 例外，不改测试）",
       "priority": "P1",
       "category": "SYS",
-      "status": "in_progress",
+      "status": "in_review",
       "dependencies": [
         "SYS-108"
       ],
@@ -5184,6 +5184,7 @@
         "独立定向复审通过后由授权人合并；执行者不自行合并、不部署生产、不关账"
       ],
       "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/651",
         "verification": "2026-12-11 duan 裁定方案 1：批准 practice-e2e-g2 步骤 8→12、Job 15→18，只调两处预算，保留 85 条完整 E2E。本地实测见 scope。"
       },
       "notes": "2026-12-11 登记。SYS-108 第 1 节写“15 分钟是当前已确认的 GitHub Runner 作业硬限制”；GitHub 托管 runner 单 Job 平台上限远高于 15 分钟，18 分钟为本项批准的 documented 例外，规范文本是否修订由主架构账号另行裁定，本项不改规范文档。"
