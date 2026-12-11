@@ -5190,8 +5190,8 @@
       "notes": "2026-12-11 登记。SYS-108 第 1 节写“15 分钟是当前已确认的 GitHub Runner 作业硬限制”；GitHub 托管 runner 单 Job 平台上限远高于 15 分钟，18 分钟为本项批准的 documented 例外，规范文本是否修订由主架构账号另行裁定，本项不改规范文档。"
     },
     {
-      "id": "R4",
-      "title": "访客身份隔离：统一 guest:<id>/user:<id> 与全入口 fail-closed",
+      "id": "OPS-091",
+      "title": "R4 访客身份隔离：统一 guest:<id>/user:<id> 与全入口 fail-closed",
       "priority": "P0",
       "category": "identity",
       "status": "in_progress",
