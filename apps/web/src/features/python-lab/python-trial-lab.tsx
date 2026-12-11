@@ -22,7 +22,9 @@ export function PythonTrialLab() {
   const [status, setStatus] = useState('修改程序后，点击运行。首次运行需要加载 Python 引擎。')
   const [output, setOutput] = useState('')
   const [passed, setPassed] = useState(false)
-  const [hydrated, setHydrated] = useState(false)
+  // OPS-091: hydration is bound to the owner (see python-multi-lab).
+  const [hydratedOwner, setHydratedOwner] = useState<string | null>(null)
+  const hydrated = hydratedOwner !== null && hydratedOwner === owner
   const [savedAt, setSavedAt] = useState<string | null>(null)
   const [saveFailed, setSaveFailed] = useState(false)
   const [practiceB, setPracticeB] = useState(false)
@@ -34,6 +36,7 @@ export function PythonTrialLab() {
   const sourceRef = useRef(source)
 
   useEffect(() => {
+    if (!isKnownOwner(owner)) return
     const timer = window.setTimeout(() => {
       try {
         const raw = readOwnerScoped(owner, TRIAL_DRAFT_KEY)
@@ -47,7 +50,7 @@ export function PythonTrialLab() {
           if (typeof draft.savedAt === 'string') setSavedAt(draft.savedAt)
         }
       } catch { /* Local storage may be blocked; the editor still works. */ }
-      setHydrated(true)
+      setHydratedOwner(owner)
     }, 0)
     return () => clearTimeout(timer)
   }, [owner])
@@ -150,7 +153,7 @@ export function PythonTrialLab() {
     setStatus('程序已重置。调整文字后再运行。')
   }
 
-  if (!isKnownOwner(owner)) {
+  if (!isKnownOwner(owner) || !hydrated) {
     return <main className="min-h-screen px-4 py-8"><p role="alert">当前账号无法确认，课堂草稿已锁定。请刷新页面后重试。</p></main>
   }
   return (

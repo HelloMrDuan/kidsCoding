@@ -32,7 +32,11 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
   const [source,setSource]=useState<string>(lesson.startCode)
   const [ready,setReady]=useState(false)
   const [busy,setBusy]=useState(false)
-  const [hydrated,setHydrated]=useState(false)
+  // OPS-091: hydration is bound to owner+lesson. The owner resolves async;
+  // writing before this owner's stored draft is read would overwrite it
+  // with the initial state, so writes and the editor wait for the read.
+  const [hydratedFor,setHydratedFor]=useState<string|null>(null)
+  const hydrated=hydratedFor!==null&&hydratedFor===`${owner}:${lessonId}`
   const [savedAt,setSavedAt]=useState<string|null>(null)
   const [saveFailed,setSaveFailed]=useState(false)
   const [passed,setPassed]=useState(false)
@@ -54,6 +58,7 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
   const customArgsRef=useRef<string[]>([])
 
   useEffect(()=>{
+    if(!isKnownOwner(owner))return
     const timer=window.setTimeout(()=>{
     try {
       const raw=readOwnerScoped(owner,PREFIX+lessonId)
@@ -65,7 +70,7 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
         if(typeof draft.savedAt==='string')setSavedAt(draft.savedAt)
       }
     } catch { /* Local storage may be blocked; the editor still works. */ }
-    setHydrated(true)
+    setHydratedFor(`${owner}:${lessonId}`)
     },0)
     return ()=>clearTimeout(timer)
   },[lessonId,owner])
@@ -142,7 +147,7 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
     customTimeout.current=setTimeout(()=>{frame.current?.contentWindow?.postMessage({kind:'STOP',id:customId.current},'*');customActive.current=false;setCustomBusy(false);setCustomResult('引擎加载超时，请检查网络。')},35000)
     frame.current.contentWindow.postMessage({kind:'RUN_CUSTOM',id:customId.current,source,function:lesson.cases[0].function,args:[...customArgs]},'*')
   }
-  if (!isKnownOwner(owner)) {
+  if (!isKnownOwner(owner) || !hydrated) {
     return <main className="min-h-screen px-4 py-8"><p role="alert">当前账号无法确认，课堂草稿已锁定。请刷新页面后重试。</p></main>
   }
   return <main className="min-h-screen bg-[var(--kc-canvas)] px-4 py-7">

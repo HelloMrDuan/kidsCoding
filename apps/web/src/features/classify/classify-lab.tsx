@@ -85,7 +85,10 @@ function toolFeedback(toolId: string, evaluation: ReturnType<typeof evaluateA0U1
 export function ClassifyLab() {
   const owner = useResolvedDraftOwner()
   const [draft, setDraft] = useState<DraftState>(emptyDraft)
-  const [hydrated, setHydrated] = useState(false)
+  // OPS-091: hydration is bound to the owner, so an account switch can
+  // never write the previous owner's draft under the new owner.
+  const [hydratedOwner, setHydratedOwner] = useState<string | null>(null)
+  const hydrated = hydratedOwner !== null && hydratedOwner === owner
   const [evaluation, setEvaluation] = useState<ReturnType<typeof evaluateA0U1L01> | null>(null)
   const [counterFeedback, setCounterFeedback] = useState<string | null>(null)
   const [creativeFeedback, setCreativeFeedback] = useState<string | null>(null)
@@ -99,7 +102,7 @@ export function ClassifyLab() {
     if (!isKnownOwner(owner)) return
     // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration exception, see above
     setDraft(readDraft(owner))
-    setHydrated(true)
+    setHydratedOwner(owner)
   }, [owner])
 
   useEffect(() => {
@@ -139,7 +142,7 @@ export function ClassifyLab() {
     }
   }
 
-  if (!isKnownOwner(owner)) {
+  if (!isKnownOwner(owner) || !hydrated) {
     return <main className="min-h-screen px-4 py-8"><p role="alert">当前账号无法确认，课堂草稿已锁定。请刷新页面后重试。</p></main>
   }
   return (
