@@ -1,1 +1,1 @@
-{"protocol":"kidscoding-scratch-bridge","requires":["default-project-dispatch","settle-before-first-load","key-forwarding","cors-star","config-js-parent-origin","dance-show-starter-sb3"],"version":1}
+{"capabilities":["gui-stop-pressed","run-started"],"protocol":"kidscoding-scratch-bridge","requires":["default-project-dispatch","settle-before-first-load","key-forwarding","cors-star","config-js-parent-origin","dance-show-starter-sb3"],"version":1}
