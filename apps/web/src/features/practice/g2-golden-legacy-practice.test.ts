@@ -6,7 +6,11 @@ import { emptyG2Observations, g2ScratchLessons } from '@/content/curriculum/g2-u
 import { decodeSampleArchive } from '@/features/scratch-g2/scratch-g2-draft'
 
 import { G2_LEGACY_GOLDEN_PRACTICE_LESSONS } from './g2-golden-lessons'
-import { createG2LegacyPracticeSession, mergeG2Observations, parkFriendsAsG2Observations } from './g2-golden-legacy-practice'
+import type { CourseJudgment } from '@/features/lessons/golden-scratch/scratch-course-editor'
+
+import {
+  createG2LegacyPracticeSession, G2_PRACTICE_SESSION_RESET, mergeG2Observations, parkFriendsAsG2Observations,
+} from './g2-golden-legacy-practice'
 import { getPracticeExerciseById, listPracticeLessons } from './practice-registry'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -26,12 +30,39 @@ async function edited(lessonId: string, edit: (sprites: Record<string, Blocks>) 
 }
 
 const setInput = (block: Record<string, any>, name: string, value: string) => { block.inputs[name][1][1] = value }
+const setField = (block: Record<string, any>, name: string, value: string) => { block.fields[name][0] = value }
+
+/** G2-U1-L06 birthday card fixed like a learner (same edits as the classroom VM test). */
+const fixedCard = () => edited('G2-U1-L06', (s) => {
+  setField(s['蛋糕'].cake_costume_menu, 'COSTUME', '蜡烛点亮')
+  setInput(s['气球'].balloon_wait, 'DURATION', '2')
+  setInput(s['气球'].balloon_repeat, 'TIMES', '6')
+  setInput(s['小橘猫'].cat_say, 'MESSAGE', '祝你天天开心！')
+})
+
+/** G2-U2-L06 music film fixed like a learner (same edits as the classroom VM test). */
+const fixedFilm = () => edited('G2-U2-L06', (s) => {
+  setField(s['小橘猫'].cat_stop, 'STOP_OPTION', 'all')
+  setInput(s.Stage.stage_wait1, 'DURATION', '5')
+  setInput(s.Stage.stage_wait2, 'DURATION', '35')
+  setInput(s['小橘猫'].cat_wait, 'DURATION', '0.5')
+  setInput(s['小橘猫'].cat_hello, 'MESSAGE', '欢迎来看我们的短片！')
+  setInput(s['小橘猫'].cat_bye, 'MESSAGE', '下次再见！')
+})
 
 function session(exerciseId: string, project = false) {
   const exercise = getPracticeExerciseById(exerciseId)
   const lessonId = exercise?.lessonId ?? exerciseId.split('/')[0]
   return createG2LegacyPracticeSession({ exerciseId, lessonId, goal: exercise?.goal ?? '项目目标', project })
 }
+
+/** What the editor does when it formally accepts a judgment (#650 commit point passed). */
+function accept(result: CourseJudgment) {
+  result.commit?.()
+  return result
+}
+
+const verdict = ({ passed, detail }: CourseJudgment) => ({ passed, detail })
 
 describe('OPS-088 G2 golden practice sessions judged by real VM runs', () => {
   it('only migrated lessons with a registered real-VM check get a session', () => {
@@ -72,28 +103,87 @@ describe('OPS-088 G2 golden practice sessions judged by real VM runs', () => {
     })
 
     const same = session('G2-U1-L04/advanced')!
-    const first = await same.judge(starter('G2-U1-L04'))
+    const first = accept(await same.judge(starter('G2-U1-L04')))
     expect(first.passed).toBe(false)
     expect(first.detail).toContain('已累计 1 次真实运行')
-    const second = await same.judge(fixed)
+    const second = accept(await same.judge(fixed))
     expect(second).toMatchObject({ passed: true })
     expect(same.runs()).toBe(2)
 
     // A fresh page load has no earlier left run: the fixed work alone is not enough.
     const fresh = session('G2-U1-L04/advanced')!
-    expect((await fresh.judge(fixed)).passed).toBe(false)
+    expect(accept(await fresh.judge(fixed)).passed).toBe(false)
     expect(fresh.runs()).toBe(1)
   })
 
   it('G2-U3-L01 keyboard practice restarts from the green flag on every check', async () => {
     const keyboard = session('G2-U3-L01/basic')!
     const bytes = starter('G2-U3-L01')
-    const first = await keyboard.judge(bytes)
-    const second = await keyboard.judge(bytes)
+    const first = accept(await keyboard.judge(bytes))
+    const second = accept(await keyboard.judge(bytes))
     // Accumulated key presses would turn 4 presses into 8 and change the verdict text.
-    expect(second).toEqual(first)
+    expect(verdict(second)).toEqual(verdict(first))
     if (!first.passed) expect(first.detail).toContain('按了 4 次方向键')
     expect(keyboard.runs()).toBe(2)
+  })
+})
+
+/**
+ * #656 复审 P1-01 / P1-02：候选观测与正式提交、累计会话生命周期。
+ * 全部用真实 Scratch VM 跑课堂起始作品与按学生方式改过积木值的作品。
+ */
+describe('OPS-088 #656 judged observations commit only when the editor accepts them', () => {
+  const fixedL04 = () => edited('G2-U1-L04', (s) => {
+    setInput(s['小橘猫'].cat_point, 'DIRECTION', '90')
+    setInput(s['小橘猫'].cat_move, 'STEPS', '240')
+  })
+
+  it('a rejected run never takes part in the next pass judgment', async () => {
+    const practice = session('G2-U1-L04/advanced')!
+    // The left run is judged, but the editor rejects it (work/run changed, save failed…): no commit.
+    const rejected = await practice.judge(starter('G2-U1-L04'))
+    expect(rejected.passed).toBe(false)
+    expect(practice.runs()).toBe(0)
+    // The right run alone does not meet “left first, then right”.
+    const next = accept(await practice.judge(await fixedL04()))
+    expect(next.passed).toBe(false)
+    expect(next.detail).toContain('已累计 1 次真实运行')
+    expect(practice.runs()).toBe(1)
+  })
+
+  it('control: the same two runs, both accepted, still accumulate and pass', async () => {
+    const practice = session('G2-U1-L04/advanced')!
+    expect(accept(await practice.judge(starter('G2-U1-L04'))).passed).toBe(false)
+    expect(accept(await practice.judge(await fixedL04())).passed).toBe(true)
+    expect(practice.runs()).toBe(2)
+  })
+
+  it('a late commit computed on an older history is dropped', async () => {
+    const practice = session('G2-U1-L04/advanced')!
+    const stale = await practice.judge(starter('G2-U1-L04'))
+    accept(await practice.judge(starter('G2-U1-L04')))
+    stale.commit?.() // base changed since it was computed: must not overwrite or double count
+    expect(practice.runs()).toBe(1)
+  })
+
+  it('loading or importing another work drops the old observations', async () => {
+    const practice = session('G2-U1-L04/advanced')!
+    accept(await practice.judge(starter('G2-U1-L04'))) // a legal left run of the first work
+    practice.reset() // the editor loaded another work into the GUI
+    expect(practice.runs()).toBe(0)
+    const afterImport = accept(await practice.judge(await fixedL04()))
+    expect(afterImport.passed).toBe(false)
+    expect(afterImport.detail).toContain('已累计 1 次真实运行')
+  })
+
+  it('a judgment still running when the work is reloaded is refused and cannot commit', async () => {
+    const practice = session('G2-U1-L04/advanced')!
+    accept(await practice.judge(starter('G2-U1-L04')))
+    const inFlight = practice.judge(await fixedL04())
+    practice.reset()
+    const result = accept(await inFlight)
+    expect(result).toEqual({ passed: false, detail: G2_PRACTICE_SESSION_RESET })
+    expect(practice.runs()).toBe(0)
   })
 
   it('unit project sessions use the classroom create judge of the source lesson', async () => {
@@ -149,4 +239,68 @@ describe('OPS-088 G2 observation merge (old lab accumulation rules)', () => {
     } as any)
     expect(moved.stageMoveRejected).toBe(false)
   })
+})
+
+/**
+ * #656 复审补充：按迁移判定类型的代表性真实 VM 正向测试。作品都由课堂起始作品
+ * 按学生方式改积木值得到（与课堂 golden 的 VM / Chrome 测试同一组改动），
+ * 每次检查都由编辑器正式接受（commit）。
+ */
+describe('OPS-088 #656 representative real-VM passes per migrated judgment type', () => {
+  /** Set the only number of a one-input motion block (the boat's step). */
+  const setOnlyNumber = (block: Record<string, any>, value: string) => {
+    const [input] = Object.values(block.inputs) as any[]
+    input[1][1] = value
+  }
+
+  it('G2-U1 unit project (classroom create of G2-U1-L06): the fixed birthday card passes', async () => {
+    const project = createG2LegacyPracticeSession({ exerciseId: 'G2-U1/project', lessonId: 'G2-U1-L06', goal: '项目', project: true })!
+    const result = accept(await project.judge(await fixedCard()))
+    expect(result).toMatchObject({ passed: true, detail: '真实 Scratch VM 的运行结果达到了这个项目能自动确认的验收条件。' })
+  }, 120_000)
+
+  it('G2-U2 unit project (classroom create of G2-U2-L06): the fixed music film passes', async () => {
+    const project = createG2LegacyPracticeSession({ exerciseId: 'G2-U2/project', lessonId: 'G2-U2-L06', goal: '项目', project: true })!
+    const result = accept(await project.judge(await fixedFilm()))
+    expect(result).toMatchObject({ passed: true, detail: '真实 Scratch VM 的运行结果达到了这个项目能自动确认的验收条件。' })
+  }, 240_000)
+
+  it('film practice (G2-U2-L06 advanced): three scenes, the right length and a full stop pass', async () => {
+    const practice = session('G2-U2-L06/advanced')!
+    expect(accept(await practice.judge(await fixedFilm())).passed).toBe(true)
+  }, 240_000)
+
+  it('film practice: the starter that reaches the cap after its ending is judged, not refused', async () => {
+    // Starter film: its ending stop runs, loops keep going, the run reaches the cap (valid exception).
+    const result = accept(await session('G2-U2-L06/advanced')!.judge(starter('G2-U2-L06')))
+    expect(result.detail).not.toContain('运行时限')
+    expect(result.passed).toBe(false) // only “this script” stops at the ending
+  }, 240_000)
+
+  it('accumulated speech/position practice (G2-U1-L06 creative): two accepted full runs pass', async () => {
+    // The goal needs the full turn-taking card at least twice: one accepted check is not enough.
+    const practice = session('G2-U1-L06/creative')!
+    const card = await fixedCard()
+    expect(accept(await practice.judge(card)).passed).toBe(false)
+    expect(accept(await practice.judge(card)).passed).toBe(true)
+    expect(practice.runs()).toBe(2)
+  }, 120_000)
+
+  it('accumulated practice: a rejected first run leaves the second check one short', async () => {
+    const practice = session('G2-U1-L06/creative')!
+    const card = await fixedCard()
+    await practice.judge(card) // judged, then rejected by the editor: never committed
+    expect(accept(await practice.judge(card)).passed).toBe(false)
+    expect(practice.runs()).toBe(1)
+  }, 120_000)
+
+  it('keyboard practice (G2-U3-L01 creative): new step sizes that bring the boat back pass', async () => {
+    const boat = await edited('G2-U3-L01', (s) => {
+      const sprite = Object.values(s).find(blocks => blocks.boat_right_move)!
+      setOnlyNumber(sprite.boat_right_move, '20')
+      setOnlyNumber(sprite.boat_left_move, '-5')
+    })
+    const result = accept(await session('G2-U3-L01/creative')!.judge(boat))
+    expect(result).toMatchObject({ passed: true })
+  }, 120_000)
 })
