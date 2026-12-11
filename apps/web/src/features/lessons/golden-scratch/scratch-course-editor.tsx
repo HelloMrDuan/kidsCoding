@@ -319,6 +319,42 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
         await save(bytes, {
           stepIndex: nextStep, observed: nextObserved, achievementEarned: earned, verified: checked,
         }, captured)
+        // OPS-090 保存阶段尾部缺口：save() 是异步 IndexedDB 事务，等待期间
+        // iframe 仍可交互——重启绿旗 / 改积木 / 载入都可能发生。已持久化的
+        // 通过记录必须属于检查开始时那一轮运行，否则旧判定会被错误推进
+        // 并留下错误通过记录。保存完成后、任何状态推进之前，再做一次最终
+        // 身份校验：新鲜 getProject 覆盖载入与宿主重挂载，推送追踪引用覆盖
+        // 重启与编辑。最终校验与同步提交更新之间不许再有 await（JS 单线程
+        // 下这是边界成立的关键）。
+        let postSaveStale = false
+        try {
+          const postSave = await client.getProject()
+          postSaveStale =
+            postSave.sessionId !== checkIdentity.sessionId ||
+            postSave.runId !== checkIdentity.runId ||
+            postSave.editSeq !== checkIdentity.editSeq ||
+            identityChanged()
+        } catch (cause) {
+          // 宿主导出一致性快照回 stale（桥接错误形如“GUI 桥接返回错误：stale…”）
+          // 即身份在导出期间变了——按身份变化处理；其他桥接错误（超时/关闭）
+          // 是传输问题，原样上抛，不回滚、不推进。
+          if (cause instanceof Error && cause.message.includes('GUI 桥接返回错误：stale')) {
+            postSaveStale = true
+          } else {
+            throw cause
+          }
+        }
+        if (postSaveStale) {
+          // 回滚：把保存前状态写回（闭包旧值，无新通过、旧关卡）。回滚写本身
+          // 是保守的，即使它又被打断也不会造成错误通过；回滚失败是
+          // best-effort，不掩盖本次中止的原因。
+          try {
+            await save(bytes, { stepIndex, observed, achievementEarned, verified }, captured)
+          } catch {
+            // 忽略回滚失败：中止错误仍由下面的 throw 报告。
+          }
+          throw new Error('检查期间运行或作品又变了，请重新检查。')
+        }
         setStepIndex(nextStep)
         setObserved(nextObserved)
         setAchievementEarned(earned)
