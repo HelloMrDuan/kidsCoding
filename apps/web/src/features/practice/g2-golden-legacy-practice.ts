@@ -8,8 +8,14 @@
  * 运行器的退回口径相同）。
  *
  * 旧实验台在同一次载入里持续记录每次绿旗、点击和按键，只在作品重新载入时清空；
- * 这里一个会话对应一次练习页载入，刷新或重新进入即是新会话。因此“先向左再向右”
+ * 这里一个会话对应“一位学习者的一份已载入作品”：作品装进 GUI（首载、重试、
+ * 重挂载、导入）时清空，学习身份变化时整个会话重建。因此“先向左再向右”
  * “至少两次完整广播”等需要前后对比的条件仍然要真的检查多次才成立。
+ *
+ * 候选与正式提交（#656 复审 P1-01）：`judge` 只算出候选累计结果，不改会话；
+ * 编辑器在 #650 的提交点正式接受本次判定后调用返回的 `commit`，候选才成为
+ * 会话历史。被拒收的判定（作品或运行变了、身份失效、保存失败、会话已重建）
+ * 不会被提交，也就进不了下一次检查。
  *
  * 例外：键盘课（G2-U3-L01）每次检查都从绿旗重新开始，按练习目标原文规定的按键
  * 顺序按真实方向键积木，只看本次检查的按键记录与小船的实时 x。
@@ -145,14 +151,40 @@ export type G2LegacyPracticeTarget = {
 }
 
 export type G2LegacyPracticeSession = {
+  /**
+   * Judges one real VM run against the observations already accepted in this
+   * session. Nothing in the session changes here: the merged observations are a
+   * candidate, and they become the session's history only when the editor
+   * accepts this judgment and calls the returned `commit`. A judgment the editor
+   * rejects (identity or work changed, save failed, a newer session started) is
+   * simply never committed and cannot reach a later check.
+   */
   judge(bytes: ArrayBuffer): Promise<CourseJudgment>
-  /** Real VM runs accumulated in this session (capped runs are not counted). */
+  /** Drops every accepted observation; a judgment started before this can no longer commit. */
+  reset(): void
+  /** Real VM runs accepted in this session (capped and rejected runs are not counted). */
   runs(): number
 }
 
+/** 会话已重建（作品重新载入、导入或身份变化）时，进行中的旧判定只返回这句话，不落账。 */
+export const G2_PRACTICE_SESSION_RESET = '作品已重新载入，这次运行不计入。请用当前作品再检查一次。'
+
 /**
- * A judging session for one practice page load. Returns null when the lesson has
- * not moved to the golden workbench or the exercise has no registered real-VM check.
+ * 影片课（G2-U2-L06）触达帧上限的唯一有效例外：本次运行的最后一段影片里，
+ * 小橘猫收到“结尾”广播后真的执行了停止积木（`filmRuns[-1].stop`）。之后运行器
+ * 再看一段尾巴以发现仍在跑的循环，所以会在尾巴处截断而触达上限。
+ * 影片没有放到结尾就用完帧数的运行不属于例外，与普通课一样按运行时限处理。
+ */
+export function filmEndedBeforeCap(observations: G2Observations): boolean {
+  const film = observations.filmRuns.at(-1)
+  return !!film && film.stop !== null
+}
+
+/**
+ * A judging session for one loaded work of one learner. Returns null when the
+ * lesson has not moved to the golden workbench or the exercise has no registered
+ * real-VM check. The runner creates a new session per owner and calls `reset`
+ * whenever the editor loads a work into the GUI.
  */
 export function createG2LegacyPracticeSession(target: G2LegacyPracticeTarget): G2LegacyPracticeSession | null {
   const { exerciseId, lessonId, goal, project } = target
@@ -161,8 +193,11 @@ export function createG2LegacyPracticeSession(target: G2LegacyPracticeTarget): G
   if (!project && !check) return null
   const keyboard = lessonId === KEYBOARD_LESSON
 
+  // Accepted history only. `generation` changes on every reset, so a judgment
+  // computed against an older history can never be written over a newer one.
   let observations = emptyG2Observations()
   let runs = 0
+  let generation = 0
 
   const passed = (obs: G2Observations, boatX: number | null) => project
     ? !!evaluateG2Lesson(lessonId, obs, boatX ?? undefined)?.create
@@ -170,25 +205,42 @@ export function createG2LegacyPracticeSession(target: G2LegacyPracticeTarget): G
 
   return {
     runs: () => runs,
+    reset() {
+      generation += 1
+      observations = emptyG2Observations()
+      runs = 0
+    },
     async judge(bytes) {
+      const startedIn = generation
+      const base = observations
+      const baseRuns = runs
       const run = await observeOnce(lessonId, exerciseId, bytes)
-      // The film can reach the cap after its ending, with evidence of loops still running.
-      if (run.reachedFrameCap && lessonId !== FILM_LESSON) return { passed: false, detail: G2_PRACTICE_INCOMPLETE_RUN }
-      runs += 1
-      const judged = keyboard ? run.observations : mergeG2Observations(observations, run.observations)
-      observations = judged
+      // The work was reloaded while the VM ran: this run belongs to the old work.
+      if (generation !== startedIn) return { passed: false, detail: G2_PRACTICE_SESSION_RESET }
+      const filmException = lessonId === FILM_LESSON && filmEndedBeforeCap(run.observations)
+      if (run.reachedFrameCap && !filmException) return { passed: false, detail: G2_PRACTICE_INCOMPLETE_RUN }
+
+      const candidateRuns = baseRuns + 1
+      const judged = keyboard ? run.observations : mergeG2Observations(base, run.observations)
+      // Accept only onto the exact history this judgment was computed from.
+      const commit = () => {
+        if (generation !== startedIn || observations !== base || runs !== baseRuns) return
+        observations = judged
+        runs = candidateRuns
+      }
       if (passed(judged, run.boatX)) {
         return {
           passed: true,
           detail: project
             ? '真实 Scratch VM 的运行结果达到了这个项目能自动确认的验收条件。'
             : '真实 Scratch VM 的运行结果达到了这道练习的目标。',
+          commit,
         }
       }
       const evidence = keyboard
         ? keyLog(judged, run.boatX)
-        : `本次练习已累计 ${runs} 次真实运行；需要前后对比的目标，要按目标改好后再检查一次。`
-      return { passed: false, detail: `还没有达到目标：${goal} ${evidence}` }
+        : `本次练习已累计 ${candidateRuns} 次真实运行；需要前后对比的目标，要按目标改好后再检查一次。`
+      return { passed: false, detail: `还没有达到目标：${goal} ${evidence}`, commit }
     },
   }
 }

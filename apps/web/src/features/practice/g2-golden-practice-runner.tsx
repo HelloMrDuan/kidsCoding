@@ -53,14 +53,18 @@ export function G2GoldenPracticeRunner({
   const entry = useMemo(() => g2GoldenEntryFor(exercise.sourceLessonId), [exercise.sourceLessonId])
   const archiveKey = g2GoldenArchiveKeyFor(exercise.id, exercise.sourceLessonId)
 
-  // One real-VM judging session per practice page load (OPS-088): checks in the
-  // same load accumulate like the old lab; a refresh or re-entry starts fresh.
+  // One real-VM judging session per learner and loaded work (OPS-088): checks on
+  // the same loaded work accumulate like the old lab. A different owner gets a
+  // brand-new session (owner is a dependency on purpose, #656 P1-02), and the
+  // editor resets it whenever it loads a work into the GUI (onWorkLoaded below).
   const legacySession = useMemo(() => createG2LegacyPracticeSession({
     exerciseId: exercise.id,
     lessonId: exercise.sourceLessonId,
     goal: exercise.goal,
     project: mode === 'project',
-  }), [exercise.goal, exercise.id, exercise.sourceLessonId, mode])
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- owner keys the session
+  }), [exercise.goal, exercise.id, exercise.sourceLessonId, mode, owner])
+  const resetJudgingSession = useCallback(() => legacySession?.reset(), [legacySession])
 
   const course = useMemo<ScratchGoldenCourse | null>(() => {
     if (!entry) return null
@@ -179,6 +183,7 @@ export function G2GoldenPracticeRunner({
       }}
       onSaved={({ verified }) => persist(verified)}
       onPassed={() => persist(true)}
+      onWorkLoaded={resetJudgingSession}
     />
   )
 }

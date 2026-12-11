@@ -40,7 +40,19 @@ export type ScratchGoldenCourse = {
   activities: readonly ScratchGoldenActivity[]
 }
 
-export type CourseJudgment = { passed: boolean; detail: string; observed?: boolean }
+export type CourseJudgment = {
+  passed: boolean
+  detail: string
+  observed?: boolean
+  /**
+   * OPS-088：判定方持有的候选状态（如练习的累计观测）在这里正式落账。
+   * 编辑器只在本次判定被正式接受时调用一次：需要持久化时在持久化成功
+   * （#650 唯一提交点）之后；不需要持久化时在判定后的身份校验通过之后。
+   * 身份失效、作品版本变化、持久化失败等任何中止路径都不会调用它。
+   * 正式课堂的判定不返回本字段，行为不变。
+   */
+  commit?: () => void
+}
 
 /**
  * Optional practice presentation for the same real editor/judge. Practice uses
@@ -55,7 +67,7 @@ export type CoursePracticeChrome = {
   links?: ReadonlyArray<{ href: string; label: string }>
 }
 
-export function ScratchCourseEditor({ course, owner, host, judge, practice, sessionEndpoint, onSaved, onPassed }: {
+export function ScratchCourseEditor({ course, owner, host, judge, practice, sessionEndpoint, onSaved, onPassed, onWorkLoaded }: {
   course: ScratchGoldenCourse
   owner: string
   host?: string
@@ -69,6 +81,11 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
   sessionEndpoint?: string
   onSaved?: (info: { verified: boolean }) => void
   onPassed?: () => void
+  /**
+   * OPS-088：每次把一份作品装进 GUI 时调用（首次载入、重试、宿主重挂载后的
+   * 重新载入、导入）。练习据此重建判定会话，不让两份作品共享累计观测。
+   */
+  onWorkLoaded?: () => void
 }) {
   const hostUrl = scratchGuiUrl(host)
   if (course.fitPhone) hostUrl?.searchParams.set('layout', 'fit-phone')
@@ -77,6 +94,9 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
   const importInput = useRef<HTMLInputElement>(null)
   const bridge = useRef<ScratchBridgeClient | null>(null)
   const initialArchive = useRef<ArrayBuffer | null>(null)
+  // OPS-088：载入 effect 经它调用最新的 onWorkLoaded（见载入处注释）。
+  const onWorkLoadedRef = useRef(onWorkLoaded)
+  useEffect(() => { onWorkLoadedRef.current = onWorkLoaded }, [onWorkLoaded])
   const edited = useRef(0)
   const revision = useRef(0)
   const busyRef = useRef(false)
@@ -247,6 +267,10 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
     // 载入中的瞬时工程（0 targets / 舞台未就位），直接启用检查会让首测
     // 被 readScratchImport 以“缺少有效舞台”拒收、无判定可出（G3-U2-L01
     // 首测 5 败 1 胜）。先轮询到作品结构有效再启用检查按钮与编辑事件。
+    // OPS-088：作品要重新装进 GUI 了（首载 / 重试 / 重挂载）——先通知判定方
+    // 丢弃旧作品的累计观测；此后迟到的旧判定结果也无法再落账。
+    // 经 ref 读最新回调：回调不进依赖，父组件重渲染不会触发重新载入作品。
+    onWorkLoadedRef.current?.()
     void client.loadProject({ format: 'sb3', data: archive }).then(async targets => {
       if (!active) return
       if (!targets.length) throw new Error('Scratch 没有恢复作品舞台。')
@@ -377,6 +401,9 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
           const publishedVerified = await persist(bytes, {
             stepIndex: nextStep, observed: nextObserved, achievementEarned: earned, verified: checked,
           }, captured)
+          // OPS-088：提交点已成功，本次判定被正式接受——判定方的候选状态
+          // （练习累计观测）此时才落账；上面任何一步中止都到不了这里。
+          outcome.commit?.()
           // 发布结果：提交成功后才推进状态与回调，顺序与旧 save() 一致
           // （先 onSaved 后 onPassed，练习包络据此记录）。
           setVerified(publishedVerified)
@@ -392,6 +419,10 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
         } finally {
           releaseCommitGuard()
         }
+      } else {
+        // OPS-088：不需要持久化的检查（未通过、进度不变）：判定后的身份校验
+        // （上方 assertIdentity）已通过，即本次判定被正式接受，候选状态落账。
+        outcome.commit?.()
       }
       setResult(prediction ? `你的预测：${prediction}。实际运行：${outcome.detail}` : outcome.detail)
       setGuide(true)
@@ -408,6 +439,8 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
     void act(async client => {
       const bytes = await readScratchImport(picked)
       if (!(await client.loadProject({ format: 'sb3', data: bytes })).length) throw new Error('导入的作品缺少有效舞台。')
+      // OPS-088：导入换了一份作品——判定方丢弃旧作品的累计观测。
+      onWorkLoaded?.()
       // 导入换了一个作品：旧的按停止证据作废（宿主载入时 editSeq + 1，
       // 检查时还会用新鲜值再验一次）。
       clearLiveStop()
