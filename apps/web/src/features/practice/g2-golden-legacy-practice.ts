@@ -133,7 +133,7 @@ async function observeOnce(lessonId: G2LegacyGoldenPracticeLesson, exerciseId: s
     return { observations: parkFriendsAsG2Observations(run), boatX: null, reachedFrameCap: run.reachedFrameCap }
   }
   if (lessonId === 'G2-U1-L02') {
-    const run = await observeCatCostumes(bytes)
+    const run = await observeCatCostumes(bytes, { observeBirdClick: exerciseId === 'G2-U1-L02/basic' })
     return { observations: run.observations, boatX: null, reachedFrameCap: run.reachedFrameCap }
   }
   const boatPlan = lessonId === KEYBOARD_LESSON ? G2_KEYBOARD_PRACTICE_PLANS[exerciseId] : undefined

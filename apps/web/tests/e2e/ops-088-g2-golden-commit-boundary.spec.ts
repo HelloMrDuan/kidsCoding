@@ -94,6 +94,16 @@ async function envelopePassed(page: Page, exerciseId: string) {
 
 test.beforeEach(async ({ page }) => { await trackProjectChanges(page) })
 
+test('OPS-088 #656 G2-U1-L02：改好猫的舞蹈后由 VM 验证猫和小鸟都换装', async ({ page }) => {
+  await openReady(page, '/learn/practice/G2-U1-L02')
+  await checkOnce(page, NOT_YET)
+  await closeGuide(page)
+  await selectSprite(gui(page), '小橘猫')
+  await editBlock(page, 'cat_repeat', '1', '3')
+  await checkOnce(page, PASSED)
+  await expect(page.getByTestId('practice-tab-basic')).toContainText('已完成')
+})
+
 const L04_ADVANCED = `/learn/practice/G2-U1-L04?exercise=${encodeURIComponent('G2-U1-L04/advanced')}`
 
 test('OPS-088 #656 对照：同一份作品的合法连续运行累计并通过（先左后右）', async ({ page }) => {

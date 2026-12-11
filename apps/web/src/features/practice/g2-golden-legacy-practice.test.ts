@@ -270,6 +270,20 @@ describe('OPS-088 #656 representative real-VM passes per migrated judgment type'
     input[1][1] = value
   }
 
+  it('G2-U1-L02 basic passes after the cat and bird both change costumes on real VM clicks', async () => {
+    const catOnly = await edited('G2-U1-L02', s => {
+      setInput(s['小橘猫'].cat_repeat, 'TIMES', '3')
+      s['小鸟'].bird_click.next = null
+      delete s['小鸟'].bird_next
+    })
+    expect(accept(await session('G2-U1-L02/basic')!.judge(catOnly)).passed).toBe(false)
+
+    const bytes = await edited('G2-U1-L02', s => setInput(s['小橘猫'].cat_repeat, 'TIMES', '3'))
+    const practice = session('G2-U1-L02/basic')!
+    expect(accept(await practice.judge(bytes)).passed).toBe(true)
+    expect(practice.runs()).toBe(1)
+  })
+
   it('G2-U1 unit project (classroom create of G2-U1-L06): the fixed birthday card passes', async () => {
     const project = createG2LegacyPracticeSession({ exerciseId: 'G2-U1/project', lessonId: 'G2-U1-L06', goal: '项目', project: true })!
     const result = accept(await project.judge(await fixedCard()))
@@ -303,6 +317,13 @@ describe('OPS-088 #656 representative real-VM passes per migrated judgment type'
     expect(run.reachedFrameCap).toBe(true)
     expect(run.filmTailTruncated).toBeUndefined()
     expect(run.observations.filmRuns.at(-1)?.stop).toBeNull()
+    const practice = session('G2-U2-L06/advanced')!
+    expect(accept(await practice.judge(bytes))).toEqual({ passed: false, detail: G2_PRACTICE_INCOMPLETE_RUN })
+    expect(practice.runs()).toBe(0)
+  }, 240_000)
+
+  it('film practice refuses a no-op stop option in an imported project', async () => {
+    const bytes = await edited('G2-U2-L06', (s) => setField(s['小橘猫'].cat_stop, 'STOP_OPTION', 'unknown option'))
     const practice = session('G2-U2-L06/advanced')!
     expect(accept(await practice.judge(bytes))).toEqual({ passed: false, detail: G2_PRACTICE_INCOMPLETE_RUN })
     expect(practice.runs()).toBe(0)

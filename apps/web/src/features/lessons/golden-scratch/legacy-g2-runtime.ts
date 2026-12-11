@@ -391,7 +391,10 @@ export async function observeLegacyG2(
         runtime._step()
         const stop = lastFilm()?.stop
         if (showFilm && stop && clock.now > stop.t + FILM_TAIL_MS) {
-          if (runtime.threads.length > 0) result.filmTailTruncated = true
+          // Scratch treats an unknown STOP_OPTION in an imported archive as a no-op.
+          const validStop = stop.option === 'all' || stop.option === 'this script' ||
+            stop.option === 'other scripts in sprite' || stop.option === 'other scripts in stage'
+          if (validStop && runtime.threads.length > 0) result.filmTailTruncated = true
           break
         }
         if (stopWhen?.(obs)) {
