@@ -5150,7 +5150,7 @@
       "title": "G2-U3 Studio 真实浏览器回归 CI 补齐",
       "priority": "P1",
       "category": "OPS",
-      "status": "blocked",
+      "status": "in_progress",
       "dependencies": [],
       "scope": "按项目负责人 2026-12-07 正式裁定，L03、L05 的真实 Studio E2E CI 接线缺口统一纳入本编号，不另立编号。核查结论（main 2183eb18，2026-12-07）：L02 的 classroom/shell-gap-a/vm 三项均已接线，无 studio spec 文件；L03 的 studio spec（g2-u3-l03-studio.spec.ts，6 用例）存在但未被任何 CI job 执行；L04 四项均已接线（含 g2-u3-l04-studio-trial，8 用例）；L05 的 studio spec（g2-u3-l05-studio.spec.ts，6 用例）存在但未被任何 CI job 执行；L06 的 studio spec 由在途 #632 接线（11 用例）。本项为 L03、L05 各补一个专属 trial job，复用 #630（L04）、#632（L06）已验证的做法：本地 Scratch GUI 宿主（npm pack + SHA-512 校验解包，prepare.mjs）、SCRATCH_PARENT_ORIGIN=http://127.0.0.1:3100 与 E2E 服务器 origin 逐字一致、paths 入口、计数门禁（want_total=6、want_skipped=0）。断言不放宽，关键用例不跳过。不阻塞当前 P0/P1 剩余 PR 收口。",
       "acceptance": [
@@ -5162,7 +5162,7 @@
       ],
       "evidence": {
         "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/643",
-        "verification": "2026-12-07 duan 正式裁定：L03、L05 接线缺口统一纳入 OPS-089，不另立编号；命名「G2-U3 Studio 真实浏览器回归 CI 补齐」；L02～L06 核查见 scope。"
+        "verification": "2026-12-11 接线实施 PR 开工：curriculum-content.yml 新增 g2-u3-l03-studio-trial 与 g2-u3-l05-studio-trial 两 job（各 want_total=6、want_skipped=0，复用 #630/#632 本地宿主与 origin 配置），paths 入口补 L03/L05 studio spec；断言不放宽。CI 验收：两 trial job 各 6/6、0 跳过、0 失败。"
       },
       "notes": "2026-12-07 duan 正式裁定登记；L03、L05 统一纳入本编号，不另立。登记阶段临时状态 blocked：本条目为登记新增，尚未开工；blocked 仅为满足台账门禁的登记阶段临时状态，不代表技术实现失败；实施 PR 开工时同步调整为 in_progress。不阻塞当前 P0/P1 剩余 PR 收口（#632、#637）。附带发现：L06 的 classroom/vm spec（g2-u3-l06-classroom.spec.ts、g2-u3-l06-vm.spec.ts）在 main 2183eb18 中无任何 workflow 引用（9 个 workflow 文件均未引用 g2-u3-l06）；#632 只接线 L06 studio spec；classroom/vm 接线缺口另议，不在本项验收内。"
     },
