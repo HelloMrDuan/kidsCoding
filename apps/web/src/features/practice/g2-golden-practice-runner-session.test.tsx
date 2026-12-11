@@ -36,7 +36,7 @@ vi.mock('@/features/lessons/golden-scratch/scratch-course-editor', () => ({
   },
 }))
 vi.mock('@/features/lessons/golden-scratch/legacy-g2-runtime', () => ({ observeLegacyG2: harness.observeLegacyG2 }))
-vi.mock('./g2-legacy-practice-migration', () => ({ adoptLegacyPracticeArchive: vi.fn(async () => 'nothing-to-adopt') }))
+vi.mock('./g2-legacy-practice-migration', () => ({ adoptLegacyPracticeArchive: vi.fn(async () => 'skipped-no-legacy' as const) }))
 
 const bytes = new ArrayBuffer(0)
 const exercise = getPracticeExerciseById('G2-U1-L04/basic') as ScratchPracticeExercise
@@ -96,8 +96,10 @@ describe('OPS-088 #656 P1-02 practice runner judging session lifecycle', () => {
   it('unmounts A’s editor and waits for B’s archive preparation before mounting B', async () => {
     const view = renderRunner('guest:aaa')
     expect(await screen.findByTestId('mounted-owner')).toHaveTextContent('guest:aaa')
-    let finishPreparation!: (value: 'nothing-to-adopt') => void
-    vi.mocked(adoptLegacyPracticeArchive).mockReturnValueOnce(new Promise(resolve => { finishPreparation = resolve }))
+    let finishPreparation!: () => void
+    vi.mocked(adoptLegacyPracticeArchive).mockReturnValueOnce(new Promise(resolve => {
+      finishPreparation = () => resolve('skipped-account-owner')
+    }))
 
     view.rerender(<G2GoldenPracticeRunner exercise={exercise} owner="user:bbb" onSaved={() => undefined} />)
     expect(screen.queryByTestId('mounted-owner')).not.toBeInTheDocument()
