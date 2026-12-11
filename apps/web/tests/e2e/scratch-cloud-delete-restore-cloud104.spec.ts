@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 // CLOUD-104: Scratch local delete and cloud restore chain.
 // The lab buttons require the real Scratch VM (loaded), so this spec runs
@@ -47,6 +47,48 @@ async function readLocalDraftBase64(page): Promise<string | null> {
       let binary = ''
       for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192))
       return btoa(binary)
+    } finally {
+      open.close()
+    }
+  }, { db: DB, store: STORE, key: KEY })
+}
+
+// OPS-091 P1-03: explicit delete clears the owner-scoped draft and writes
+// an owner-scoped deletion marker; the pre-isolation legacy original is
+// preserved untouched and must never resurrect for this owner. Report all
+// three records separately so the assertions cannot confuse them.
+async function readDraftState(page: Page): Promise<{ ownerArchive: string | null; marker: boolean; legacyArchive: string | null }> {
+  return page.evaluate(async ({ db, store, key }: { db: string; store: string; key: string }) => {
+    const open = await new Promise<IDBDatabase>((resolve, reject) => {
+      const req = indexedDB.open(db, 1)
+      req.onsuccess = () => resolve(req.result)
+      req.onerror = () => reject(req.error)
+    })
+    try {
+      const keys = await new Promise<IDBValidKey[]>((resolve, reject) => {
+        const req = open.transaction(store, 'readonly').objectStore(store).getAllKeys()
+        req.onsuccess = () => resolve(req.result)
+        req.onerror = () => reject(req.error)
+      })
+      const read = (k: IDBValidKey) => new Promise<{ archive?: unknown } | undefined>((resolve, reject) => {
+        const req = open.transaction(store, 'readonly').objectStore(store).get(k)
+        req.onsuccess = () => resolve(req.result)
+        req.onerror = () => reject(req.error)
+      })
+      const encode = (record: { archive?: unknown } | undefined): string | null => {
+        if (!record || !(record.archive instanceof ArrayBuffer)) return null
+        const bytes = new Uint8Array(record.archive)
+        let binary = ''
+        for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192))
+        return btoa(binary)
+      }
+      const ownerKey = keys.find((k) => Array.isArray(k) && k[1] === key)
+      const markerKey = keys.find((k) => Array.isArray(k) && k[1] === `deleted-v1:${key}`)
+      return {
+        ownerArchive: ownerKey ? encode(await read(ownerKey)) : null,
+        marker: markerKey !== undefined,
+        legacyArchive: encode(await read(key)),
+      }
     } finally {
       open.close()
     }
@@ -117,7 +159,19 @@ test('Scratch local delete clears the device draft without touching the cloud', 
   await expect(page.getByTestId('scratch-reset-draft')).toBeEnabled({ timeout: 60_000 })
   await page.getByTestId('scratch-reset-draft').click()
   await expect(page.getByTestId('scratch-local-save-status')).toContainText('已清理这台设备保存的 Scratch 草稿。', { timeout: 30_000 })
-  expect(await readLocalDraftBase64(page)).toBeNull()
+  // Owner draft cleared, deletion marker written, legacy original retained.
+  const deleted = await readDraftState(page)
+  expect(deleted.ownerArchive).toBeNull()
+  expect(deleted.marker).toBe(true)
+  expect(deleted.legacyArchive).toBe(SCRATCH_ARCHIVE_BASE64)
+  expect(cloudCalls).toBe(0)
+  // Reload must not resurrect the deleted draft from the legacy original.
+  await page.reload()
+  await expect(page.getByTestId('scratch-reset-draft')).toBeEnabled({ timeout: 60_000 })
+  const afterReload = await readDraftState(page)
+  expect(afterReload.ownerArchive).toBeNull()
+  expect(afterReload.marker).toBe(true)
+  expect(afterReload.legacyArchive).toBe(SCRATCH_ARCHIVE_BASE64)
   expect(cloudCalls).toBe(0)
 })
 

@@ -116,12 +116,18 @@ export async function saveG2Draft(
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE, 'readwrite')
-      tx.objectStore(STORE).put({archive, savedAt: new Date().toISOString()}, [owner, lessonId])
-      // Saving new work lifts this owner's deletion marker.
-      tx.objectStore(STORE).delete(deletedMarkerKey(owner, lessonId))
       tx.oncomplete = () => resolve()
-      tx.onerror = () => reject(tx.error ?? new Error('本机保存失败'))
-      tx.onabort = () => reject(tx.error ?? new Error('本机保存已取消'))
+      // Blocked/aborted writes reject with a friendly message, never an
+      // uncaught handler exception or a raw browser DOMException.
+      tx.onerror = () => reject(new Error('本机保存失败，请重试。'))
+      tx.onabort = () => reject(new Error('本机保存失败，请重试。'))
+      try {
+        tx.objectStore(STORE).put({archive, savedAt: new Date().toISOString()}, [owner, lessonId])
+        // Saving new work lifts this owner's deletion marker.
+        tx.objectStore(STORE).delete(deletedMarkerKey(owner, lessonId))
+      } catch {
+        reject(new Error('本机保存失败，请重试。'))
+      }
     })
   } finally { db.close() }
 }
@@ -133,15 +139,19 @@ export async function removeG2Draft(owner: string | null | undefined, lessonId: 
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE, 'readwrite')
-      tx.objectStore(STORE).delete([owner, lessonId])
-      // Explicit delete records an owner-scoped deletion marker so the
-      // legacy fallback cannot resurrect the draft. The historical
-      // original is preserved untouched; another owner's draft and
-      // marker are never touched; claim/migration itself never deletes.
-      tx.objectStore(STORE).put({ deletedAt: new Date().toISOString() }, deletedMarkerKey(owner, lessonId))
       tx.oncomplete = () => resolve()
-      tx.onerror = () => reject(tx.error ?? new Error('删除本机草稿失败'))
-      tx.onabort = () => reject(tx.error ?? new Error('删除本机草稿已取消'))
+      tx.onerror = () => reject(new Error('删除本机草稿失败，请重试。'))
+      tx.onabort = () => reject(new Error('删除本机草稿失败，请重试。'))
+      try {
+        tx.objectStore(STORE).delete([owner, lessonId])
+        // Explicit delete records an owner-scoped deletion marker so the
+        // legacy fallback cannot resurrect the draft. The historical
+        // original is preserved untouched; another owner's draft and
+        // marker are never touched; claim/migration itself never deletes.
+        tx.objectStore(STORE).put({ deletedAt: new Date().toISOString() }, deletedMarkerKey(owner, lessonId))
+      } catch {
+        reject(new Error('删除本机草稿失败，请重试。'))
+      }
     })
   } finally { db.close() }
 }

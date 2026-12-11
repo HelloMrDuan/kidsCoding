@@ -1,3 +1,4 @@
+import 'fake-indexeddb/auto'
 import JSZip from 'jszip'
 import { describe, expect, it } from 'vitest'
 import { loadCourseProject, removeCourseProject, restoreCourseProject, saveCourseProject } from './course-project-store'
@@ -47,5 +48,32 @@ describe('course project store identity guard (R4)', () => {
     await expect(loadCourseProject('someone', 'G3-U1-L01')).rejects.toThrow('当前账号无法确认')
     await expect(saveCourseProject('', 'G3-U1-L01', project)).rejects.toThrow('当前账号无法确认')
     await expect(removeCourseProject('guest:', 'G3-U1-L01')).rejects.toThrow('当前账号无法确认')
+  })
+})
+
+describe('course project store blocked write (OPS-091 HOLD follow-up)', () => {
+  it('rejects with a friendly message when the local write is blocked mid-transaction', async () => {
+    const project = {
+      archive: new ArrayBuffer(8),
+      stepIndex: 0,
+      observed: false,
+      achievementEarned: false,
+      verified: false,
+      revision: 0,
+    }
+    const original = IDBObjectStore.prototype.put
+    IDBObjectStore.prototype.put = function () {
+      IDBObjectStore.prototype.put = original
+      this.transaction.abort()
+      return {} as ReturnType<typeof original>
+    }
+    try {
+      await expect(saveCourseProject('guest:blocked-write', 'G2-U1-L03', project))
+        .rejects.toThrow('操作失败')
+    } finally {
+      IDBObjectStore.prototype.put = original
+    }
+    // Retry after the block succeeds and lifts any deletion marker.
+    await expect(saveCourseProject('guest:blocked-write', 'G2-U1-L03', project)).resolves.toBe(1)
   })
 })

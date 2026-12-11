@@ -81,11 +81,14 @@ export async function saveScratchDraft(owner:string|null|undefined,archive:Array
   try {
     await new Promise<void>((resolve,reject)=>{
       const tx=db.transaction(STORE,'readwrite')
-      tx.objectStore(STORE).put({archive,savedAt:new Date().toISOString()},[owner,SCRATCH_DRAFT_LESSON_ID])
-      tx.objectStore(STORE).delete(deletedMarkerKey(owner))
       tx.oncomplete=()=>resolve()
-      tx.onerror=()=>reject(tx.error??new Error('本机保存失败'))
-      tx.onabort=()=>reject(tx.error??new Error('本机保存已取消'))
+      // Blocked/aborted writes reject friendly, never uncaught/raw DOMException.
+      tx.onerror=()=>reject(new Error('本机保存失败，请重试。'))
+      tx.onabort=()=>reject(new Error('本机保存失败，请重试。'))
+      try{
+        tx.objectStore(STORE).put({archive,savedAt:new Date().toISOString()},[owner,SCRATCH_DRAFT_LESSON_ID])
+        tx.objectStore(STORE).delete(deletedMarkerKey(owner))
+      }catch{reject(new Error('本机保存失败，请重试。'))}
     })
   }finally{db.close()}
 }
@@ -96,14 +99,16 @@ export async function removeScratchDraft(owner:string|null|undefined):Promise<vo
   try {
     await new Promise<void>((resolve,reject)=>{
       const tx=db.transaction(STORE,'readwrite')
-      tx.objectStore(STORE).delete([owner,SCRATCH_DRAFT_LESSON_ID])
-      // Explicit delete records an owner-scoped deletion marker; the
-      // historical original is preserved and cannot resurrect through
-      // the claim fallback for this owner.
-      tx.objectStore(STORE).put({deletedAt:new Date().toISOString()},deletedMarkerKey(owner))
       tx.oncomplete=()=>resolve()
-      tx.onerror=()=>reject(tx.error??new Error('删除本机草稿失败'))
-      tx.onabort=()=>reject(tx.error??new Error('删除本机草稿已取消'))
+      tx.onerror=()=>reject(new Error('删除本机草稿失败，请重试。'))
+      tx.onabort=()=>reject(new Error('删除本机草稿失败，请重试。'))
+      try{
+        tx.objectStore(STORE).delete([owner,SCRATCH_DRAFT_LESSON_ID])
+        // Explicit delete records an owner-scoped deletion marker; the
+        // historical original is preserved and cannot resurrect through
+        // the claim fallback for this owner.
+        tx.objectStore(STORE).put({deletedAt:new Date().toISOString()},deletedMarkerKey(owner))
+      }catch{reject(new Error('删除本机草稿失败，请重试。'))}
     })
   }finally{db.close()}
 }

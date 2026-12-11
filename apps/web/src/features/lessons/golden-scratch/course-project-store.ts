@@ -76,16 +76,25 @@ export async function saveCourseProject(owner: string, lessonId: string, next: S
       let conflict = false
       const revision = next.revision + 1
       request.onsuccess = () => {
-        if ((request.result?.revision ?? 0) !== next.revision) {
-          conflict = true
-          tx.abort()
-          return
+        try {
+          if ((request.result?.revision ?? 0) !== next.revision) {
+            conflict = true
+            tx.abort()
+            return
+          }
+          store.put({ ...next, revision }, key)
+          store.delete([owner, `deleted-v1:${lessonId}`])
+        } catch {
+          // A blocked/aborted write must surface as a friendly rejection,
+          // never as an uncaught exception inside the IDB event handler
+          // (which also poisons tx.error with an English browser message).
+          reject(new Error('操作失败，请重试。'))
         }
-        store.put({ ...next, revision }, key)
-        store.delete([owner, `deleted-v1:${lessonId}`])
       }
       tx.oncomplete = () => resolve(revision)
-      tx.onabort = () => reject(conflict ? new Error('另一个页面已保存较新版本。请先导出这一份，再打开最新草稿。') : tx.error)
+      tx.onabort = () => reject(conflict
+        ? new Error('另一个页面已保存较新版本。请先导出这一份，再打开最新草稿。')
+        : new Error('操作失败，请重试。'))
     })
   } finally {
     db.close()
@@ -99,13 +108,17 @@ export async function removeCourseProject(owner: string, lessonId: string) {
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE, 'readwrite')
-      tx.objectStore(STORE).delete([owner, lessonId])
-      // Deletion marker (OPS-057 pattern): the historical bare-guest
-      // original is preserved but never resurrects for this owner.
-      tx.objectStore(STORE).put({ deletedAt: Date.now() }, [owner, `deleted-v1:${lessonId}`])
       tx.oncomplete = () => resolve()
-      tx.onerror = () => reject(tx.error)
-      tx.onabort = () => reject(tx.error)
+      tx.onerror = () => reject(new Error('操作失败，请重试。'))
+      tx.onabort = () => reject(new Error('操作失败，请重试。'))
+      try {
+        tx.objectStore(STORE).delete([owner, lessonId])
+        // Deletion marker (OPS-057 pattern): the historical bare-guest
+        // original is preserved but never resurrects for this owner.
+        tx.objectStore(STORE).put({ deletedAt: Date.now() }, [owner, `deleted-v1:${lessonId}`])
+      } catch {
+        reject(new Error('操作失败，请重试。'))
+      }
     })
   } finally {
     db.close()
