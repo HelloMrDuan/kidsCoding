@@ -90,7 +90,7 @@ async function start(page: Page) {
   await add(page, 'when_start')
   // Shell autosave is debounced (1000ms): reload only once the real draft
   // envelope in localStorage holds the new block.
-  await expect.poll(() => page.evaluate((id) => localStorage.getItem(`kids-lesson-owner-v1:guest:kidscoding-draft:${id}`) ?? '', lessonId), { timeout: 10_000 }).toContain('when_start')
+  await expect.poll(() => page.evaluate((id) => localStorage.getItem(Object.keys(localStorage).find((k) => k.startsWith('kids-lesson-owner-v1:') && k.endsWith(`:kidscoding-draft:${id}`)) ?? '') ?? '', lessonId), { timeout: 10_000 }).toContain('when_start')
   await page.reload()
   await showLessonPane(page, 'code')
   await expect(page.getByTestId('lesson-blockly-workspace').locator('.blocklySvg')).toBeVisible()
@@ -197,7 +197,7 @@ for (const viewport of [{ name: 'desktop', width: 1440, height: 900 }, { name: '
     await expect(page.getByRole('status').filter({ hasText: '回放完成' })).toBeVisible({ timeout: 25_000 })
     await page.reload()
     await expect(page.getByTestId('project-work-replay')).toBeVisible()
-    const progress = await page.evaluate(() => JSON.parse(localStorage.getItem('kc-progress') ?? '{}'))
+    const progress = await page.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.startsWith('kids-progress-owner-v1:') && k.endsWith(':kc-progress')) ?? '') ?? '{}'))
     expect(progress.completedLessonIds).toContain(lessonId)
     expect(progress.projectSnapshots.find((p: { lessonId: string }) => p.lessonId === lessonId).blocks.map((b: { type: string }) => b.type)).toEqual(['when_start', 'say_line', 'move_right', 'switch_character', 'move_right', 'say_line'])
     expect(errors).toEqual([])

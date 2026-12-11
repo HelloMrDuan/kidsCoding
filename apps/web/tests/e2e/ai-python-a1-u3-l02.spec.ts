@@ -357,17 +357,22 @@ test.describe('A1-U3-L02 lesson page (unified LessonWorkspace integration)', () 
     await page.getByTestId('ai-u3-l02-tab-transfer').click()
     await page.getByTestId('ai-u3-l02-transfer-pick-T1-1').check()
     await waitForShellSaved(page)
+    // OPS-091: draft lives under the owner-scoped key; locate by suffix.
     const stored = await page.evaluate(() => {
-      const raw = window.localStorage.getItem('kidscoding-draft:A1-U3-L02')
+      const key = Object.keys(window.localStorage).find(
+        (item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(':kidscoding-draft:A1-U3-L02'),
+      )
+      const raw = key ? window.localStorage.getItem(key) : null
       return raw ? JSON.parse(raw) : null
     })
     expect(stored.lessonId).toBe('A1-U3-L02')
     expect(stored.script.selected).toContain('P1-1')
     expect(stored.script.transferSelected).toContain('T1-1')
     const keys = await page.evaluate(() =>
-      Object.keys(window.localStorage).filter((key) => key.startsWith('kidscoding-draft:')),
+      Object.keys(window.localStorage).filter((key) => key.includes(':kidscoding-draft:')),
     )
-    expect(keys).toEqual(['kidscoding-draft:A1-U3-L02'])
+    expect(keys).toHaveLength(1)
+    expect(keys[0]).toMatch(/^kids-lesson-owner-v1:guest%3A[^:]+:kidscoding-draft:A1-U3-L02$/)
     await page.goto('/learn/ai-python-lab-u3/A1-U3-L02')
     await page.goto(ROUTE)
     await gotoIndependent(page)

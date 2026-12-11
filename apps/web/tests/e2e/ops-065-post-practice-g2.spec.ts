@@ -228,6 +228,6 @@ test('OPS-065 G2-U2-L01 基础：一次运行里走完整圈并看清每一帧',
   await expect(page.getByTestId('g2-task-practiceA')).toHaveAttribute('data-done', 'true', { timeout: 30_000 })
 
   const keys = await page.evaluate(() => Object.keys(window.localStorage))
-  expect(keys.some((key) => key === 'kids-post-practice-v1:guest:G2-U2-L01_basic')).toBe(true)
+  expect(keys.some((key) => /^kids-post-practice-v1:guest:[^:]+:G2-U2-L01_basic$/.test(key))).toBe(true)
   expect(keys.some((key) => key.startsWith('kidscoding-draft:'))).toBe(false)
 })

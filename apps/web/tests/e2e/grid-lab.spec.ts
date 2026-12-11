@@ -127,18 +127,30 @@ const fenceUrl = '/studio/blockly/grid/' + fenceId
 // OPS-057：作品中心的网格作品进入独立作品模式，不再写课程草稿。
 const fenceWorkUrl = '/studio/blockly/project/grid/' + fenceId
 const oldFenceKey = 'kids-grid-lesson-v1:' + fenceId
-/** V3 draft key: owner-scoped envelope around the per-step programs. */
-const fenceKey = 'kids-lesson-owner-v1:guest:kidscoding-draft:' + fenceId
+/** V3 draft key suffix (OPS-091): owner segment is guest%3A<uuid>, so the
+ * real key is located by suffix at runtime. */
+const fenceKeySuffix = ':kidscoding-draft:' + fenceId
+async function fenceKey(page: Page): Promise<string> {
+  const key = await page.evaluate((suffix) =>
+    Object.keys(localStorage).find(
+      (item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix),
+    ) ?? null, fenceKeySuffix)
+  expect(key, 'owner-scoped fence draft key').not.toBeNull()
+  return key!
+}
 
 /** The V3 studio's own 学习任务 / 积木编程 / 作品舞台 tabs (a no-op on desktop). */
 const fencePane = showLessonPane
 
 function readFenceProgram(page: Page, stepId: string) {
-  return page.evaluate(({ key, stepId }) => {
-    const draft = JSON.parse(localStorage.getItem(key) ?? '{}')
+  return page.evaluate(({ key: suffix, stepId }) => {
+    const key = Object.keys(localStorage).find(
+      (item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix),
+    )
+    const draft = JSON.parse((key ? localStorage.getItem(key) : null) ?? '{}')
     const programs = draft.script?.programs ?? {}
     return programs[stepId]?.map((item: { type: string }) => item.type)
-  }, { key: fenceKey, stepId })
+  }, { key: fenceKeySuffix, stepId })
 }
 
 async function openFence(page: Page) {
@@ -324,7 +336,7 @@ test('G0-U3-L05 fence: five steps, three hints, failed storage retry, portfolio 
       saved.call(this, name, value)
     }
     window.addEventListener('restore-course-storage', () => { Storage.prototype.setItem = saved }, { once: true })
-  }, fenceKey)
+  }, await fenceKey(page))
   await codeClick(page, 'lesson-repeat-times-4')
   await expect(page.getByTestId('studio-save-chip')).toHaveAttribute('data-state', 'failed')
   await expect(page.getByTestId('studio-save-message')).toContainText('未能保存')
@@ -373,8 +385,12 @@ test('G0-U3-L05 fence: five steps, three hints, failed storage retry, portfolio 
   await expect(page.getByTestId('ws-feedback-conclusion')).toHaveCount(0)
 
   // The draft is owner-scoped: another account never reads the guest's work.
-  await page.evaluate(({ scoped, legacy }) => localStorage.setItem(legacy, localStorage.getItem(scoped)!), { scoped: fenceKey, legacy: oldFenceKey })
-  await page.context().addCookies([{ name: 'kc_guest_id', value: 'another-learner', url: new URL(page.url()).origin }])
+  // OPS-091: switch to a different valid guest id; restoring the original
+  // cookie (not clearing it — clearing mints a brand-new guest) brings the
+  // original identity back.
+  const originalGuest = (await page.context().cookies()).find((c) => c.name === 'kc_guest_id')!.value
+  await page.evaluate(({ scoped, legacy }) => localStorage.setItem(legacy, localStorage.getItem(scoped)!), { scoped: await fenceKey(page), legacy: oldFenceKey })
+  await page.context().addCookies([{ name: 'kc_guest_id', value: '33333333-3333-4333-8333-333333333333', url: new URL(page.url()).origin }])
   await page.evaluate(() => window.dispatchEvent(new Event('focus')))
   await expect(page.getByText(/当前账号无法确认，课堂草稿已锁定/)).toBeVisible()
   await page.reload()
@@ -383,7 +399,7 @@ test('G0-U3-L05 fence: five steps, three hints, failed storage retry, portfolio 
   await expect(page.getByTestId('studio-shell')).toHaveCount(0)
   await page.goto('/learn/portfolio')
   await expect(page.getByTestId('portfolio-work-' + fenceId)).toHaveCount(0)
-  await page.context().clearCookies({ name: 'kc_guest_id' })
+  await page.context().addCookies([{ name: 'kc_guest_id', value: originalGuest, url: new URL(page.url()).origin }])
   await page.goto('/learn/portfolio')
   await expect(page.getByTestId('portfolio-work-' + fenceId)).toBeVisible()
 })
@@ -405,7 +421,7 @@ test('G0-U3-L05 V3 desktop frees editor space, keeps the workspace and stops wit
   const initialSize = (await editor.boundingBox())!
   const blockCount = await blocks.count()
   expect(blockCount).toBeGreaterThan(0)
-  const draftBefore = await readKey(page, fenceKey)
+  const draftBefore = await readKey(page, await fenceKey(page))
   await expect(page.getByTestId('lesson-add-turn_right')).toBeHidden()
 
   // OPS-054 ruling: the grid V3 studio reuses the layout's own 收起任务
@@ -429,7 +445,7 @@ test('G0-U3-L05 V3 desktop frees editor space, keeps the workspace and stops wit
   // Same Blockly node, same blocks, same draft: collapsing rebuilds nothing.
   expect(await editor.evaluate((current, prior) => current.isSameNode(prior), mount)).toBe(true)
   await expect(blocks).toHaveCount(blockCount)
-  expect(await readKey(page, fenceKey)).toBe(draftBefore)
+  expect(await readKey(page, await fenceKey(page))).toBe(draftBefore)
 
   // Expanding gives the task panel back at its original size, still the same editor.
   await toggle.click()
@@ -438,7 +454,7 @@ test('G0-U3-L05 V3 desktop frees editor space, keeps the workspace and stops wit
   await expect.poll(async () => Math.abs((await editor.boundingBox())!.width - initialSize.width)).toBeLessThan(2)
   expect(await editor.evaluate((current, prior) => current.isSameNode(prior), mount)).toBe(true)
   await expect(blocks).toHaveCount(blockCount)
-  expect(await readKey(page, fenceKey)).toBe(draftBefore)
+  expect(await readKey(page, await fenceKey(page))).toBe(draftBefore)
 
   // Collapsed again the run still works: run, then stop with the same shell control before it finishes: no pass.
   await toggle.click()
@@ -1776,8 +1792,12 @@ test('EDU-105: instructions and diagnoses are read aloud in Chinese and point at
   const oldDraft = JSON.stringify({ stepIndex: 1, passed: ['locked-door'], observed: ['locked-door'], programs: {}, savedAt: null })
   await page.evaluate((raw) => localStorage.setItem('kids-grid-lesson-v1:G0-U1-L05', raw), oldDraft)
   // Strict ownership (review #7149447993): the old draft is only importable
-  // with a matching claim stamp; without a cookie this visitor is bare `guest`.
-  await page.evaluate(() => localStorage.setItem('kc-lesson-draft-owner-v1', 'guest'))
+  // with a matching claim stamp. OPS-091: the proxy minted kc_guest_id on
+  // first visit, so stamp the actual guest:<uuid> owner.
+  await page.evaluate(async () => {
+    const owner = (await (await fetch('/api/lesson-draft-owner', { cache: 'no-store' })).json()).owner as string
+    localStorage.setItem('kc-lesson-draft-owner-v1', owner)
+  })
   await page.reload()
   await codeClick(page, 'grid-import-legacy')
   await expect(page.getByTestId('grid-notice')).toContainText('已导入旧课堂的草稿')
@@ -2374,11 +2394,11 @@ test('G0-U3-L06 rhythm show: empty repeat, one unit, rabbit enters, off-beat fix
   expect(savedA).not.toBeNull()
 
   // Owner isolation: guest B on the same browser starts fresh and never sees A's show; back to A restores it.
-  await page.context().addCookies([{ name: 'kc_guest_id', value: 'ops055-b', url: new URL(page.url()).origin }])
+  await page.context().addCookies([{ name: 'kc_guest_id', value: '00000000-0000-4000-8000-000000000003', url: new URL(page.url()).origin }])
   await page.reload()
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
   await expect(page.getByTestId('grid-lesson-finished')).toHaveCount(0)
-  expect(await readKey(page, v3DraftKey('G0-U3-L06', 'guest:ops055-b'))).toBeNull()
+  expect(await readKey(page, v3DraftKey('G0-U3-L06', 'guest:00000000-0000-4000-8000-000000000003'))).toBeNull()
   expect(await readKey(page, keyA)).toBe(savedA)
   await page.context().clearCookies({ name: 'kc_guest_id' })
   await page.reload()
@@ -2413,7 +2433,7 @@ fs.mkdirSync(OPS052_EVIDENCE, { recursive: true })
 
 function v3DraftKey(lessonId: string, owner = 'guest') {
   // src/features/lessons/scoped-draft-key.ts encodes the owner, so
-  // `guest:ops052-b` is stored as `guest%3Aops052-b`.
+  // `guest:00000000-0000-4000-8000-000000000004` is stored as `guest%3A00000000-0000-4000-8000-000000000004`.
   return `kids-lesson-owner-v1:${encodeURIComponent(owner)}:kidscoding-draft:${lessonId}`
 }
 
@@ -2540,7 +2560,7 @@ test('OPS-052 save, refresh and restore are owner-scoped: guest A’s draft neve
   test.setTimeout(180_000)
   await page.setViewportSize({ width: 1440, height: 900 })
   const KEY_A = v3DraftKey('G0-U1-L01', 'guest')
-  const KEY_B = v3DraftKey('G0-U1-L01', 'guest:ops052-b')
+  const KEY_B = v3DraftKey('G0-U1-L01', 'guest:00000000-0000-4000-8000-000000000004')
   const canvasBlocks = page.locator('svg.blocklySvg .blocklyBlockCanvas .blocklyDraggable')
 
   await page.goto('/studio/blockly/grid/G0-U1-L01')
@@ -2565,7 +2585,7 @@ test('OPS-052 save, refresh and restore are owner-scoped: guest A’s draft neve
   await expect(page.getByTestId('grid-block-1')).toContainText('向右走一格')
 
   // Guest B on the same browser: a fresh, empty classroom; A's key untouched.
-  await page.context().addCookies([{ name: 'kc_guest_id', value: 'ops052-b', url: 'http://127.0.0.1:3100' }])
+  await page.context().addCookies([{ name: 'kc_guest_id', value: '00000000-0000-4000-8000-000000000004', url: new URL(page.url()).origin }])
   await page.reload()
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
   await expect(canvasBlocks).toHaveCount(1)
@@ -2576,7 +2596,7 @@ test('OPS-052 save, refresh and restore are owner-scoped: guest A’s draft neve
   // B's own work writes only B's key.
   await runAndExpect(page, 'error', '预想')
   await waitForSaved(page)
-  expect(await v3DraftProgramLength(page, 'G0-U1-L01', 'leave-treehouse', 'guest:ops052-b')).toBe(1)
+  expect(await v3DraftProgramLength(page, 'G0-U1-L01', 'leave-treehouse', 'guest:00000000-0000-4000-8000-000000000004')).toBe(1)
   expect(await page.evaluate((key) => localStorage.getItem(key), KEY_A)).toBe(savedA)
 
   // Back to guest A: the original draft is still there.
@@ -2647,8 +2667,9 @@ const LEGACY_L01_KEY = 'kids-grid-lesson-v1:G0-U1-L01'
 const LEGACY_CLAIM_KEY = 'kc-lesson-draft-owner-v1'
 
 async function switchGuestCookie(page: Page, guestId: string) {
+  if (!page.url().startsWith('http')) await page.goto('/')
   await page.context().clearCookies()
-  await page.context().addCookies([{ name: 'kc_guest_id', value: guestId, url: 'http://127.0.0.1:3100' }])
+  await page.context().addCookies([{ name: 'kc_guest_id', value: guestId, url: new URL(page.url()).origin }])
 }
 
 async function seedLegacy(page: Page, raw: string) {
@@ -2661,8 +2682,8 @@ test('OPS-052 legacy grid draft is owner-isolated: B opening an unclaimed draft 
   test.skip(testInfo.project.name !== 'desktop', 'legacy isolation runs once, on desktop')
   test.setTimeout(180_000)
   await page.setViewportSize({ width: 1440, height: 900 })
-  const A = 'guest:ops052-legacy-a'
-  const B = 'guest:ops052-legacy-b'
+  const A = 'guest:00000000-0000-4000-8000-000000000005'
+  const B = 'guest:00000000-0000-4000-8000-000000000006'
   const canvasBlocks = page.locator('svg.blocklySvg .blocklyBlockCanvas .blocklyDraggable')
   const legacy = JSON.stringify({
     stepIndex: 1,
@@ -2687,7 +2708,7 @@ test('OPS-052 legacy grid draft is owner-isolated: B opening an unclaimed draft 
   // Review #7149447993 negative case: B is the first to open the page on a
   // browser holding an unclaimed old draft. The first visitor is not the
   // owner, so B gets no content and nothing is claimed.
-  await switchGuestCookie(page, 'ops052-legacy-b')
+  await switchGuestCookie(page, '00000000-0000-4000-8000-000000000006')
   await page.goto('/studio/blockly/grid/G0-U1-L01')
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
   await seedLegacy(page, legacy)
@@ -2697,7 +2718,7 @@ test('OPS-052 legacy grid draft is owner-isolated: B opening an unclaimed draft 
   expect(await readKey(page, LEGACY_CLAIM_KEY)).toBeNull()
 
   // A without ownership evidence: the same, only the "kept as-is" notice.
-  await switchGuestCookie(page, 'ops052-legacy-a')
+  await switchGuestCookie(page, '00000000-0000-4000-8000-000000000005')
   await page.reload()
   await expectNothingOfA(A)
   expect(await readKey(page, LEGACY_CLAIM_KEY)).toBeNull()
@@ -2705,12 +2726,12 @@ test('OPS-052 legacy grid draft is owner-isolated: B opening an unclaimed draft 
   // A trusted, matching claim already on the device (written by the old
   // classroom): B still gets nothing, A is offered the import.
   await page.evaluate(({ key, value }) => localStorage.setItem(key, value), { key: LEGACY_CLAIM_KEY, value: A })
-  await switchGuestCookie(page, 'ops052-legacy-b')
+  await switchGuestCookie(page, '00000000-0000-4000-8000-000000000006')
   await page.reload()
   await expectNothingOfA(B)
   expect(await readKey(page, LEGACY_CLAIM_KEY)).toBe(A)
 
-  await switchGuestCookie(page, 'ops052-legacy-a')
+  await switchGuestCookie(page, '00000000-0000-4000-8000-000000000005')
   await page.reload()
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
   await expect(page.getByTestId('grid-legacy-import')).toBeVisible({ timeout: 15_000 })
@@ -2727,7 +2748,7 @@ test('OPS-052 a finished legacy lesson restores as finished, autosaves and stays
   test.skip(testInfo.project.name !== 'desktop', 'finished restore runs once, on desktop')
   test.setTimeout(180_000)
   await page.setViewportSize({ width: 1440, height: 900 })
-  const owner = 'guest:ops052-legacy-done'
+  const owner = 'guest:00000000-0000-4000-8000-000000000007'
   const program = [{ type: 'when_start' }, { type: 'move_right_cell' }, { type: 'move_right_cell' }]
   const legacy = JSON.stringify({
     stepIndex: 4,
@@ -2745,7 +2766,7 @@ test('OPS-052 a finished legacy lesson restores as finished, autosaves and stays
     savedAt: null,
   })
 
-  await switchGuestCookie(page, 'ops052-legacy-done')
+  await switchGuestCookie(page, '00000000-0000-4000-8000-000000000007')
   await page.goto('/studio/blockly/grid/G0-U1-L01')
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
   await seedLegacy(page, legacy)
@@ -2778,10 +2799,10 @@ test('OPS-052 an existing V3 draft is never overwritten or prompted over by a le
   test.skip(testInfo.project.name !== 'desktop', 'no-overwrite runs once, on desktop')
   test.setTimeout(180_000)
   await page.setViewportSize({ width: 1440, height: 900 })
-  const owner = 'guest:ops052-legacy-keep'
+  const owner = 'guest:00000000-0000-4000-8000-000000000008'
   const canvasBlocks = page.locator('svg.blocklySvg .blocklyBlockCanvas .blocklyDraggable')
 
-  await switchGuestCookie(page, 'ops052-legacy-keep')
+  await switchGuestCookie(page, '00000000-0000-4000-8000-000000000008')
   await page.goto('/studio/blockly/grid/G0-U1-L01')
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
   await runAndExpect(page, 'error', '预想')
@@ -2812,7 +2833,7 @@ test('OPS-052 editing after the import prompt revokes it: the stale legacy draft
   test.skip(testInfo.project.name !== 'desktop', 'revoke-on-edit runs once, on desktop')
   test.setTimeout(180_000)
   await page.setViewportSize({ width: 1440, height: 900 })
-  const owner = 'guest:ops052-legacy-revoke'
+  const owner = 'guest:00000000-0000-4000-8000-000000000009'
   const canvasBlocks = page.locator('svg.blocklySvg .blocklyBlockCanvas .blocklyDraggable')
   const legacy = JSON.stringify({
     stepIndex: 2,
@@ -2822,7 +2843,7 @@ test('OPS-052 editing after the import prompt revokes it: the stale legacy draft
     savedAt: null,
   })
 
-  await switchGuestCookie(page, 'ops052-legacy-revoke')
+  await switchGuestCookie(page, '00000000-0000-4000-8000-000000000009')
   await page.goto('/studio/blockly/grid/G0-U1-L01')
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
   await seedLegacy(page, legacy)
@@ -3002,7 +3023,7 @@ test('OPS-053 save, refresh and restore are owner-scoped: guest A’s event draf
   test.setTimeout(180_000)
   await page.setViewportSize({ width: 1440, height: 900 })
   const KEY_A = v3DraftKey('G0-U2-L01', 'guest')
-  const KEY_B = v3DraftKey('G0-U2-L01', 'guest:ops053-b')
+  const KEY_B = v3DraftKey('G0-U2-L01', 'guest:00000000-0000-4000-8000-000000000010')
 
   await page.goto('/studio/blockly/event/G0-U2-L01')
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
@@ -3024,7 +3045,7 @@ test('OPS-053 save, refresh and restore are owner-scoped: guest A’s event draf
   await expect(page.getByTestId('grid-block-2')).toHaveCount(0)
 
   // Guest B on the same browser: the starter, no key of its own, A untouched.
-  await page.context().addCookies([{ name: 'kc_guest_id', value: 'ops053-b', url: 'http://127.0.0.1:3100' }])
+  await page.context().addCookies([{ name: 'kc_guest_id', value: '00000000-0000-4000-8000-000000000010', url: new URL(page.url()).origin }])
   await page.reload()
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
   await expect(page.getByTestId('grid-block-0')).toContainText('睁开眼睛', { timeout: 15_000 })
@@ -3034,7 +3055,7 @@ test('OPS-053 save, refresh and restore are owner-scoped: guest A’s event draf
   // B's own work writes only B's key.
   await observeEventErrorLab(page)
   await waitForSaved(page)
-  expect(await v3EventProgramLength(page, 'G0-U2-L01', 'hello-above-start', 'fox', 'guest:ops053-b')).toBe(3)
+  expect(await v3EventProgramLength(page, 'G0-U2-L01', 'hello-above-start', 'fox', 'guest:00000000-0000-4000-8000-000000000010')).toBe(3)
   expect(await readKey(page, KEY_A)).toBe(savedA)
 
   // Back to A: A's own program is still there.
@@ -3115,8 +3136,8 @@ test('OPS-053 legacy event draft is owner-isolated: an unclaimed draft is never 
   test.skip(testInfo.project.name !== 'desktop', 'legacy isolation runs once, on desktop')
   test.setTimeout(180_000)
   await page.setViewportSize({ width: 1440, height: 900 })
-  const A = 'guest:ops053-legacy-a'
-  const B = 'guest:ops053-legacy-b'
+  const A = 'guest:00000000-0000-4000-8000-000000000011'
+  const B = 'guest:00000000-0000-4000-8000-000000000012'
   const expectNothing = async (owner: string) => {
     await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
     await expect(page.getByTestId('grid-notice')).toContainText('原草稿已原样保留', { timeout: 15_000 })
@@ -3127,7 +3148,7 @@ test('OPS-053 legacy event draft is owner-isolated: an unclaimed draft is never 
   }
 
   // B opens first on a browser holding an unclaimed old draft: nothing, nothing claimed.
-  await switchGuestCookie(page, 'ops053-legacy-b')
+  await switchGuestCookie(page, '00000000-0000-4000-8000-000000000012')
   await page.goto('/studio/blockly/event/G0-U2-L01')
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
   await seedLegacyEvent(page, legacyEventDraft)
@@ -3136,18 +3157,18 @@ test('OPS-053 legacy event draft is owner-isolated: an unclaimed draft is never 
   expect(await readKey(page, LEGACY_CLAIM_KEY)).toBeNull()
 
   // A without ownership evidence: the same.
-  await switchGuestCookie(page, 'ops053-legacy-a')
+  await switchGuestCookie(page, '00000000-0000-4000-8000-000000000011')
   await page.reload()
   await expectNothing(A)
   expect(await readKey(page, LEGACY_CLAIM_KEY)).toBeNull()
 
   // A's claim on the device: B still gets nothing, A is offered the import.
   await page.evaluate(({ key, value }) => localStorage.setItem(key, value), { key: LEGACY_CLAIM_KEY, value: A })
-  await switchGuestCookie(page, 'ops053-legacy-b')
+  await switchGuestCookie(page, '00000000-0000-4000-8000-000000000012')
   await page.reload()
   await expectNothing(B)
 
-  await switchGuestCookie(page, 'ops053-legacy-a')
+  await switchGuestCookie(page, '00000000-0000-4000-8000-000000000011')
   await page.reload()
   await expect(page.getByTestId('grid-legacy-import')).toBeVisible({ timeout: 15_000 })
   await codeClick(page, 'grid-import-legacy')
@@ -3164,8 +3185,8 @@ test('OPS-053 the import click re-checks ownership: a claim that changed after t
   test.skip(testInfo.project.name !== 'desktop', 'click-time recheck runs once, on desktop')
   test.setTimeout(180_000)
   await page.setViewportSize({ width: 1440, height: 900 })
-  const owner = 'guest:ops053-legacy-recheck'
-  await switchGuestCookie(page, 'ops053-legacy-recheck')
+  const owner = 'guest:00000000-0000-4000-8000-000000000013'
+  await switchGuestCookie(page, '00000000-0000-4000-8000-000000000013')
   await page.goto('/studio/blockly/event/G0-U2-L01')
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
   await seedLegacyEvent(page, legacyEventDraft, owner)
@@ -3186,7 +3207,7 @@ test('OPS-053 a finished legacy event lesson restores as finished, keeps the cre
   test.skip(testInfo.project.name !== 'desktop', 'finished restore runs once, on desktop')
   test.setTimeout(180_000)
   await page.setViewportSize({ width: 1440, height: 900 })
-  const owner = 'guest:ops053-legacy-done'
+  const owner = 'guest:00000000-0000-4000-8000-000000000014'
   const card = [{ type: 'when_clicked' }, { type: 'wake_up' }, { type: 'say_hello' }]
   const legacy = JSON.stringify({
     stepIndex: 4,
@@ -3204,7 +3225,7 @@ test('OPS-053 a finished legacy event lesson restores as finished, keeps the cre
     savedAt: null,
   })
 
-  await switchGuestCookie(page, 'ops053-legacy-done')
+  await switchGuestCookie(page, '00000000-0000-4000-8000-000000000014')
   await page.goto('/studio/blockly/event/G0-U2-L01')
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
   await seedLegacyEvent(page, legacy, owner)
@@ -3232,8 +3253,8 @@ test('OPS-053 an existing V3 event draft is never overwritten or prompted over b
   test.skip(testInfo.project.name !== 'desktop', 'no-overwrite runs once, on desktop')
   test.setTimeout(180_000)
   await page.setViewportSize({ width: 1440, height: 900 })
-  const owner = 'guest:ops053-legacy-keep'
-  await switchGuestCookie(page, 'ops053-legacy-keep')
+  const owner = 'guest:00000000-0000-4000-8000-000000000015'
+  await switchGuestCookie(page, '00000000-0000-4000-8000-000000000015')
   await page.goto('/studio/blockly/event/G0-U2-L01')
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
   await observeEventErrorLab(page)
@@ -3258,8 +3279,8 @@ test('OPS-053 editing after the import prompt revokes it: the stale legacy event
   test.skip(testInfo.project.name !== 'desktop', 'revoke-on-edit runs once, on desktop')
   test.setTimeout(180_000)
   await page.setViewportSize({ width: 1440, height: 900 })
-  const owner = 'guest:ops053-legacy-revoke'
-  await switchGuestCookie(page, 'ops053-legacy-revoke')
+  const owner = 'guest:00000000-0000-4000-8000-000000000016'
+  await switchGuestCookie(page, '00000000-0000-4000-8000-000000000016')
   await page.goto('/studio/blockly/event/G0-U2-L01')
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
   await seedLegacyEvent(page, legacyEventDraft, owner)
@@ -3386,8 +3407,8 @@ test('OPS-054 legacy G0-U3 grid draft is owner-isolated and only a matching clai
   await page.setViewportSize({ width: 1440, height: 900 })
   const id = 'G0-U3-L01'
   const legacyKey = 'kids-grid-lesson-v1:' + id
-  const A = 'guest:ops054-legacy-a'
-  const B = 'guest:ops054-legacy-b'
+  const A = 'guest:00000000-0000-4000-8000-000000000023'
+  const B = 'guest:00000000-0000-4000-8000-000000000024'
   const legacy = JSON.stringify({
     stepIndex: 1,
     passed: ['two-pairs-only'],
@@ -3404,7 +3425,7 @@ test('OPS-054 legacy G0-U3 grid draft is owner-isolated and only a matching clai
     expect(await readKey(page, legacyKey)).toBe(legacy)
   }
 
-  await switchGuestCookie(page, 'ops054-legacy-b')
+  await switchGuestCookie(page, '00000000-0000-4000-8000-000000000024')
   await page.goto('/studio/blockly/grid/' + id)
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
   await page.evaluate(({ key, value }) => localStorage.setItem(key, value), { key: legacyKey, value: legacy })
@@ -3416,7 +3437,7 @@ test('OPS-054 legacy G0-U3 grid draft is owner-isolated and only a matching clai
   await page.reload()
   await expectNothing(B)
 
-  await switchGuestCookie(page, 'ops054-legacy-a')
+  await switchGuestCookie(page, '00000000-0000-4000-8000-000000000023')
   await page.reload()
   await expect(page.getByTestId('grid-legacy-import')).toBeVisible({ timeout: 15_000 })
   await codeClick(page, 'grid-import-legacy')

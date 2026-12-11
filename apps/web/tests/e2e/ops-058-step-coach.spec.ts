@@ -88,8 +88,9 @@ for (const viewport of VIEWPORTS) {
   }
 }
 
-const DRAFT_KEY = (lessonId: string) =>
-  `kids-lesson-owner-v1:guest:kidscoding-draft:${lessonId}`
+// OPS-091: owner segment is guest%3A<uuid>; seeds resolve the real owner,
+// reads locate the draft by suffix.
+const DRAFT_KEY_SUFFIX = (lessonId: string) => `:kidscoding-draft:${lessonId}`
 
 /** Seed a real owner-scoped draft envelope before opening the studio route. */
 async function seedDraft(
@@ -99,9 +100,15 @@ async function seedDraft(
 ) {
   await page.goto('/')
   await page.evaluate(
-    ({ key, value }) => window.localStorage.setItem(key, value),
+    async ({ lessonId, value }) => {
+      const owner = (await (await fetch('/api/lesson-draft-owner', { cache: 'no-store' })).json()).owner as string
+      window.localStorage.setItem(
+        `kids-lesson-owner-v1:${encodeURIComponent(owner)}:kidscoding-draft:${lessonId}`,
+        value,
+      )
+    },
     {
-      key: DRAFT_KEY(lessonId),
+      lessonId,
       value: JSON.stringify({
         lessonId,
         savedAt: '2026-11-29T00:00:00.000Z',
@@ -161,10 +168,13 @@ test('OPS-058 switching steps replaces guidance and resets expanded tiers; refre
   // Wait for the session's debounced draft save before reloading.
   await expect
     .poll(() =>
-      page.evaluate((key) => {
-        const raw = window.localStorage.getItem(key)
+      page.evaluate((suffix) => {
+        const key = Object.keys(window.localStorage).find(
+          (item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix),
+        )
+        const raw = key ? window.localStorage.getItem(key) : null
         return raw ? (JSON.parse(raw) as { script?: { stepIndex?: number } }).script?.stepIndex : -1
-      }, DRAFT_KEY('G0-U1-L01')),
+      }, DRAFT_KEY_SUFFIX('G0-U1-L01')),
     )
     .toBe(1)
   await page.reload()
@@ -287,9 +297,15 @@ test('OPS-058 work mode shows no classroom coach card or teaching judgment', asy
   const GRID = 'G0-U3-L05'
   await page.goto('/')
   await page.evaluate(
-    ({ key, value }) => window.localStorage.setItem(key, value),
+    async ({ lessonId, value }) => {
+      const owner = (await (await fetch('/api/lesson-draft-owner', { cache: 'no-store' })).json()).owner as string
+      window.localStorage.setItem(
+        `kids-lesson-owner-v1:${encodeURIComponent(owner)}:kidscoding-draft:${lessonId}`,
+        value,
+      )
+    },
     {
-      key: DRAFT_KEY(GRID),
+      lessonId: GRID,
       value: JSON.stringify({
         lessonId: GRID,
         savedAt: '2026-11-01T00:00:00.000Z',

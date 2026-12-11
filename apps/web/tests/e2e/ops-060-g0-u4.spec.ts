@@ -9,7 +9,7 @@ import { showLessonPane } from './lesson-pane-helpers'
  */
 const EVIDENCE_DIR = '../../docs/roadmap/OPS-060-evidence'
 
-const DRAFT_PREFIX = 'kids-lesson-owner-v1:guest:kidscoding-draft:'
+// OPS-091: seeds resolve the real guest:<uuid> owner key at runtime.
 
 const STEP_TITLES: Record<string, string> = {
   'G0-U4-L01': '先拉开关，再过桥',
@@ -95,9 +95,10 @@ const seeds: Seed[] = [
 ]
 
 const seedDraft = (page: Page, seed: Seed) =>
-  page.evaluate(({ key, id, stepId, program }) => {
+  page.evaluate(async ({ id, stepId, program }) => {
+    const owner = (await (await fetch('/api/lesson-draft-owner', { cache: 'no-store' })).json()).owner as string
     window.localStorage.setItem(
-      key,
+      `kids-lesson-owner-v1:${encodeURIComponent(owner)}:kidscoding-draft:${id}`,
       JSON.stringify({
         lessonId: id,
         savedAt: '2026-11-30T00:00:00.000Z',
@@ -112,7 +113,7 @@ const seedDraft = (page: Page, seed: Seed) =>
         },
       }),
     )
-  }, { key: `${DRAFT_PREFIX}${seed.id}`, id: seed.id, stepId: seed.stepId, program: seed.program })
+  }, { id: seed.id, stepId: seed.stepId, program: seed.program })
 
 async function openSeededLesson(page: Page, seed: Seed) {
   await page.goto(`/studio/blockly/grid/${seed.id}`)

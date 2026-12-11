@@ -44,9 +44,13 @@ test.describe('A1-U1-L06 second-batch re-verification', () => {
     await page.goto(ROUTE)
     await expect(page.getByTestId('ai-u1-l06-draft-status')).toContainText('规则 v1：未改动')
     await page.getByTestId('ai-u1-l06-rule-v1').fill('def classify(color, weight):\n    return "橙子"')
-    await page.waitForFunction(
-      () => (window.localStorage.getItem('a1-u1-l06-draft-v1') ?? '').includes('"v1":true'),
-    )
+    // OPS-091: draft key is owner-scoped; locate by suffix.
+    await page.waitForFunction(() => {
+      const key = Object.keys(window.localStorage).find(
+        (item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(':a1-u1-l06-draft-v1'),
+      )
+      return ((key ? window.localStorage.getItem(key) : null) ?? '').includes('"v1":true')
+    })
     await page.reload()
     await expect(page.getByTestId('ai-u1-l06-draft-status')).toContainText('规则 v1：已改动（复验资格：练习记录）')
     await page.getByTestId('ai-u1-l06-reset-v1').click()
@@ -62,7 +66,7 @@ test.describe('A1-U1-L06 second-batch re-verification', () => {
     await page.addInitScript(() => {
       const orig = Storage.prototype.setItem
       Storage.prototype.setItem = function (key: string, value: string) {
-        if (key === 'a1-u1-l06-draft-v1') throw new Error('storage denied')
+        if (key.endsWith(':a1-u1-l06-draft-v1')) throw new Error('storage denied')
         return orig.call(this, key, value)
       }
     })

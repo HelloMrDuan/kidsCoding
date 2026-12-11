@@ -12,7 +12,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
  * /learn/story-lab/G1-U1-L01/golden.
  */
 const ROUTE = '/learn/story-lab/G1-U1-L01/golden'
-const DRAFT_KEY = 'kids-lesson-owner-v1:guest:kidscoding-draft:G1-U1-L01'
+const DRAFT_KEY_SUFFIX = ':kidscoding-draft:G1-U1-L01'
 
 type Box = { x: number; y: number; width: number; height: number; right: number; left: number }
 
@@ -227,12 +227,15 @@ for (const { width, height } of [
       await save.click()
       await expect(save).toHaveAttribute('data-save-state', 'saved')
       await expect(save).toContainText('已保存')
-      await expect.poll(() => page.evaluate((key) => {
-        const parsed = JSON.parse(window.localStorage.getItem(key) ?? '{}') as {
+      await expect.poll(() => page.evaluate((suffix) => {
+        const key = Object.keys(window.localStorage).find(
+          (item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix),
+        )
+        const parsed = JSON.parse((key ? window.localStorage.getItem(key) : null) ?? '{}') as {
           script?: { programs?: Record<string, unknown[]> }
         }
         return parsed.script?.programs?.['error-lab']?.length ?? -1
-      }, DRAFT_KEY)).toBe(2)
+      }, DRAFT_KEY_SUFFIX)).toBe(2)
 
       await page.reload()
       await expect(page.locator('svg.blocklySvg')).toBeVisible({ timeout: 30_000 })

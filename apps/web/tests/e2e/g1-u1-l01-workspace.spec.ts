@@ -15,7 +15,8 @@ import { expect, test, type Page } from '@playwright/test'
  * 里的逐块路径，见 E8。
  */
 const ROUTE = '/learn/story-lab/G1-U1-L01'
-const KEY = 'kids-lesson-owner-v1:guest:kidscoding-draft:G1-U1-L01'
+// OPS-091: owner segment is guest%3A<uuid>; locate the draft by suffix.
+const KEY_SUFFIX = ':kidscoding-draft:G1-U1-L01'
 const LEGACY_KEY = 'kids-story-lesson-v1:G1-U1-L01'
 // Evidence is resolved relative to this spec file so it works on any
 // machine (CI Runner included), not just the author's workstation:
@@ -90,25 +91,31 @@ async function goToStep(page: Page, stepId: string) {
 
 async function draftProgramLength(page: Page, stepId: string) {
   return page.evaluate(
-    ({ key, stepId: id }) => {
-      const raw = window.localStorage.getItem(key)
+    ({ key: suffix, stepId: id }) => {
+      const key = Object.keys(window.localStorage).find(
+        (item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix),
+      )
+      const raw = key ? window.localStorage.getItem(key) : null
       if (!raw) return -1
       const parsed = JSON.parse(raw) as { script?: { programs?: Record<string, unknown[]> } }
       return parsed.script?.programs?.[id]?.length ?? -1
     },
-    { key: KEY, stepId },
+    { key: KEY_SUFFIX, stepId },
   )
 }
 
 async function draftProgramTypes(page: Page, stepId: string) {
   return page.evaluate(
-    ({ key, stepId: id }) => {
-      const raw = window.localStorage.getItem(key)
+    ({ key: suffix, stepId: id }) => {
+      const key = Object.keys(window.localStorage).find(
+        (item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix),
+      )
+      const raw = key ? window.localStorage.getItem(key) : null
       if (!raw) return []
       const parsed = JSON.parse(raw) as { script?: { programs?: Record<string, { type?: string }[]> } }
       return (parsed.script?.programs?.[id] ?? []).map((block) => block.type ?? '')
     },
-    { key: KEY, stepId },
+    { key: KEY_SUFFIX, stepId },
   )
 }
 
@@ -397,7 +404,7 @@ test('E5 desktop: switching lessonId does not pollute the saved draft', async ({
   await add(page, 'move_right')
   await expect.poll(() => draftProgramLength(page, 'build-opening')).toBe(3)
   await waitForShellSaved(page)
-  const saved = await page.evaluate((key) => window.localStorage.getItem(key), KEY)
+  const saved = await page.evaluate((suffix) => { const key = Object.keys(window.localStorage).find((item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix)); return key ? window.localStorage.getItem(key) : null }, KEY_SUFFIX)
   expect(saved).not.toBeNull()
 
   // G1-U1-L02 is a real lesson since PR #530, so the 404 probe must use a
@@ -405,7 +412,7 @@ test('E5 desktop: switching lessonId does not pollute the saved draft', async ({
   // must not pollute the saved draft) is unchanged.
   const resp = await page.goto('/learn/story-lab/G1-U1-L99')
   expect(resp?.status()).toBe(404)
-  await expect.poll(() => page.evaluate((key) => window.localStorage.getItem(key), KEY)).toBe(saved)
+  await expect.poll(() => page.evaluate((suffix) => { const key = Object.keys(window.localStorage).find((item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix)); return key ? window.localStorage.getItem(key) : null }, KEY_SUFFIX)).toBe(saved)
   expect(await page.evaluate(() => window.localStorage.getItem('kidscoding-draft:G1-U1-L02'))).toBeNull()
   // The legacy key is abandoned (Q9 option A): it is never written.
   expect(await page.evaluate((key) => window.localStorage.getItem(key), LEGACY_KEY)).toBeNull()

@@ -10,6 +10,8 @@ import {readFileSync} from 'node:fs'
 import {expect, test, type Locator, type Page, type TestInfo} from '@playwright/test'
 
 const URL = '/learn/g2-u3-l04'
+// Legacy ownerless key: corrupt/evil seeds go here (exclusive-claim read path);
+// live drafts are owner-scoped and located by suffix (OPS-091).
 const DRAFT_KEY = 'kidscoding-draft:G2-U3-L04'
 
 // 本地沙箱的浏览器没有中文字体，汉字会渲染成空白，宽度也不对（溢出检查会失真）。
@@ -28,7 +30,7 @@ async function injectCjkFont(page: Page) {
 
 async function open(page: Page, opts: {fresh?: boolean} = {}) {
   await injectCjkFont(page)
-  if (opts.fresh !== false) await page.addInitScript(() => { if (!sessionStorage.getItem('l4-keep')) localStorage.removeItem('kidscoding-draft:G2-U3-L04') })
+  if (opts.fresh !== false) await page.addInitScript(() => { if (!sessionStorage.getItem('l4-keep')) { localStorage.removeItem('kidscoding-draft:G2-U3-L04'); for (const k of Object.keys(localStorage)) if (k.startsWith('kids-lesson-owner-v1:') && k.endsWith(':kidscoding-draft:G2-U3-L04')) localStorage.removeItem(k) } })
   await page.goto(URL)
   await expect(page.getByTestId('l4-engine-status')).toHaveText('Scratch VM 已就绪', {timeout: 60_000})
 }
@@ -131,7 +133,7 @@ async function noHorizontalOverflow(page: Page) {
 
 const programAttr = async (page: Page) => (await page.getByTestId('l4-script-host').getAttribute('data-program'))!
 const programOf = async (page: Page) => JSON.parse(await programAttr(page))
-const draftKeys = (page: Page) => page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('kidscoding-draft')))
+const draftKeys = (page: Page) => page.evaluate(() => Object.keys(localStorage).filter(k => k.includes(':kidscoding-draft:')))
 /** 数字框改完后，工作区同步到程序要一点时间：轮询到期望的结构再往下。 */
 const expectProgram = (page: Page, expected: unknown) => expect.poll(() => programOf(page)).toEqual(expected)
 
@@ -446,7 +448,7 @@ for (const vp of VIEWPORTS) {
         await expect(stage(page)).toHaveAttribute('data-score', '0') // 舞台回到起点，不显示上次的分数
         await runAndWait(page, info)
         await expectConclusion(page, true)
-        const stored = await page.evaluate(k => localStorage.getItem(k), DRAFT_KEY)
+        const stored = await page.evaluate(() => { const k = Object.keys(localStorage).find(x => x.startsWith('kids-lesson-owner-v1:') && x.endsWith(':kidscoding-draft:' + 'G2-U3-L04')); return k ? localStorage.getItem(k) : null })
         expect(stored).toContain('"lessonId":"G2-U3-L04"')
         expect(stored).not.toMatch(/scores|checks|passedAt|finalScore|trace/)
       })
@@ -823,8 +825,8 @@ for (const vp of VIEWPORTS) {
         await expect(page.getByTestId('ws-feedback-conclusion')).toContainText('需要进一步解释或练习')
         await expect(page.getByTestId('ws-feedback')).not.toContainText(/已(经)?掌握/)
         await expect(page.getByTestId('ws-save-chip')).toContainText('已保存', {timeout: 15_000})
-        expect(await draftKeys(page)).toEqual([DRAFT_KEY])
-        const env = JSON.parse((await page.evaluate(k => localStorage.getItem(k), DRAFT_KEY))!)
+        { const ks = await draftKeys(page); expect(ks).toHaveLength(1); expect(ks[0]).toMatch(/^kids-lesson-owner-v1:guest%3A[^:]+:kidscoding-draft:G2-U3-L04$/) }
+        const env = JSON.parse((await page.evaluate(() => { const k = Object.keys(localStorage).find(x => x.startsWith('kids-lesson-owner-v1:') && x.endsWith(':kidscoding-draft:' + 'G2-U3-L04')); return k ? localStorage.getItem(k) : null }))!)
         expect(env).toMatchObject({lessonId: 'G2-U3-L04', version: 1})
         expect(Object.keys(env.script).sort()).toEqual(['levelId', 'predictions', 'programs', 'version'])
         expect(env.script.predictions).toEqual({explore: {score: '3', blue: '会'}})
@@ -847,7 +849,7 @@ for (const vp of VIEWPORTS) {
         expect(await programAttr(page)).toBe(before)
         await expect(page.getByTestId('ws-feedback-conclusion')).toHaveCount(0)
         for (const id of ['transferPoints', 'transferSlow', 'explore', 'solve']) await goLevel(page, id)
-        expect(await draftKeys(page)).toEqual([DRAFT_KEY])
+        { const ks = await draftKeys(page); expect(ks).toHaveLength(1); expect(ks[0]).toMatch(/^kids-lesson-owner-v1:guest%3A[^:]+:kidscoding-draft:G2-U3-L04$/) }
       })
 
       test('不合法或损坏的草稿：不恢复、从课程起点开始、不覆盖已存的内容', async ({page}) => {

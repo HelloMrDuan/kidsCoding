@@ -16,7 +16,7 @@ import { clickLessonControl, openForestTools, showLessonPane } from './lesson-pa
  * Existing editable works: lesson-02 (single role) and lesson-12 (duo role, graduation mode)
  * open from their legacy `progress.projectSnapshots` entries.
  */
-const OWNER_ID = 'ops057-a'
+const OWNER_ID = '00000000-0000-4000-8000-000000000019'
 const OWNER = `guest:${OWNER_ID}`
 
 const L02 = 'lesson-02-forest-greeting'
@@ -222,13 +222,13 @@ test.describe('OPS-057: Blockly V3 work edit mode', () => {
 
     // Owner isolation: another guest sees neither the saved envelope nor a workbench
     // pretending there is one — the route says honestly that it has no work.
-    await useOwner(page, 'ops057-b')
+    await useOwner(page, '00000000-0000-4000-8000-000000000020')
     await page.goto(PROJECT_PATH(L02))
     await expect(page.getByTestId('project-work-missing')).toBeVisible({ timeout: 30_000 })
     await expect(page.getByTestId('launch-project-slot')).toHaveCount(0)
     const otherStorage = await page.evaluate(
       ({ ownProjectKey }) => window.localStorage.getItem(ownProjectKey),
-      { ownProjectKey: projectKey(L02, 'guest:ops057-b') },
+      { ownProjectKey: projectKey(L02, 'guest:00000000-0000-4000-8000-000000000020') },
     )
     expect(otherStorage).toBeNull()
     const aStorage = await page.evaluate(
@@ -451,20 +451,20 @@ test.describe('OPS-057: Blockly V3 work edit mode', () => {
   })
 
   test('work route is honest: no saved work and a broken work never fall back to a default program', async ({ page }) => {
-    await useOwner(page, 'ops057-honest')
+    await useOwner(page, '00000000-0000-4000-8000-000000000021')
     await page.goto('/')
     await page.evaluate(({ progress, lessonKey, ownKey }) => {
       window.localStorage.removeItem(progress)
       window.localStorage.removeItem(lessonKey)
       window.localStorage.removeItem(ownKey)
-    }, { progress: progressKey('guest:ops057-honest'), lessonKey: lessonDraftKey(L02, 'guest:ops057-honest'), ownKey: projectKey(L02, 'guest:ops057-honest') })
+    }, { progress: progressKey('guest:00000000-0000-4000-8000-000000000021'), lessonKey: lessonDraftKey(L02, 'guest:00000000-0000-4000-8000-000000000021'), ownKey: projectKey(L02, 'guest:00000000-0000-4000-8000-000000000021') })
 
     await page.goto(PROJECT_PATH(L02))
     await expect(page.getByTestId('project-work-missing')).toBeVisible({ timeout: 30_000 })
     await expect(page.getByTestId('project-work-missing')).toContainText('还没有保存过这件作品')
     await expect(page.getByTestId('launch-project-slot')).toHaveCount(0)
 
-    await page.evaluate((key) => window.localStorage.setItem(key, '{broken'), projectKey(L02, 'guest:ops057-honest'))
+    await page.evaluate((key) => window.localStorage.setItem(key, '{broken'), projectKey(L02, 'guest:00000000-0000-4000-8000-000000000021'))
     await page.reload()
     await expect(page.getByTestId('project-work-broken')).toBeVisible({ timeout: 30_000 })
     await expect(page.getByTestId('project-work-broken')).toContainText('已拒绝恢复')

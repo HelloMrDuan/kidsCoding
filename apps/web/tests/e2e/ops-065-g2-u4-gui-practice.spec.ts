@@ -58,7 +58,7 @@ async function open(page: Page, url: string) {
     if (sessionStorage.getItem('ops065-u4-seeded')) return
     sessionStorage.setItem('ops065-u4-seeded', '1')
     for (const key of Object.keys(localStorage)) {
-      if (key.startsWith('kidscoding-draft:') || key.startsWith('kids-post-practice-v1:')) localStorage.removeItem(key)
+      if (key.includes(':kidscoding-draft:') || key.startsWith('kidscoding-draft:') || key.startsWith('kids-post-practice-v1:')) localStorage.removeItem(key)
     }
   })
   await page.goto(url)
@@ -208,8 +208,12 @@ async function draftRows(page: Page): Promise<string[]> {
 }
 
 function readEnvelope(page: Page, exerciseId: string) {
-  const key = `kids-post-practice-v1:guest:${exerciseId.replace(/[^A-Za-z0-9_-]+/g, '_')}`
-  return page.evaluate((k) => localStorage.getItem(k), key)
+  // OPS-091: practice key carries guest:<uuid>; locate by exercise suffix.
+  const suffix = `:${exerciseId.replace(/[^A-Za-z0-9_-]+/g, '_')}`
+  return page.evaluate((s) => {
+    const k = Object.keys(localStorage).find((key) => key.startsWith('kids-post-practice-v1:guest:') && key.endsWith(s))
+    return k ? localStorage.getItem(k) : null
+  }, suffix)
 }
 
 async function expectEnvelopePassed(page: Page, exerciseId: string, draftId: string) {
