@@ -258,6 +258,9 @@ test.describe('OPS-091 访客身份隔离', () => {
   })
 
   test('练习记录按 owner 隔离：A 通过后 B 仍是未完成', async ({ browser }) => {
+    // Two full practice-page loads plus a reload: the 30s default test
+    // timeout is shorter than this case's own inner waits on CI.
+    test.setTimeout(180_000)
     const contextA = await browser.newContext()
     const contextB = await browser.newContext()
     try {
@@ -270,14 +273,17 @@ test.describe('OPS-091 访客身份隔离', () => {
       const cookieA = await guestCookie(contextA)
       expect(cookieA).toBeTruthy()
 
+      // OPS-088 V3 工作台：点按添加工具收在折叠区里，先展开再拼（同 ops-063）。
+      const tools = pageA.getByTestId('golden-block-tools')
+      if (!(await tools.evaluate((el) => (el.parentElement as HTMLDetailsElement).open))) await tools.click()
       await pageA.getByTestId('lesson-clear-program').click()
       for (const type of ['when_start', 'move_right_cell', 'move_right_cell']) {
         await pageA.getByTestId(`lesson-add-${type}`).click()
       }
-      await pageA.getByTestId('practice-run').click()
-      await expect(pageA.getByTestId('practice-pass')).toBeVisible({ timeout: 15_000 })
+      await pageA.getByTestId('ws-run-toggle').click()
+      await expect(pageA.getByTestId('practice-status')).toHaveAttribute('data-run', 'passed', { timeout: 15_000 })
       await expect(pageA.getByTestId('practice-status')).toContainText('已完成')
-      await expect(pageA.getByTestId('practice-save-state')).toHaveAttribute('data-state', 'saved')
+      await expect(pageA.getByTestId('studio-save-chip')).toHaveAttribute('data-state', 'saved')
 
       const keysA = await localKeys(pageA)
       expect(keysA.some((key) => key.startsWith(`kids-post-practice-v1:guest:${cookieA!.value}:`))).toBe(true)

@@ -227,7 +227,7 @@ test('OPS-088 G2 creative practice really runs a self-written host line with the
 test('OPS-088 G2 practice copies an existing old-lab draft without deleting it', async ({ page }) => {
   test.setTimeout(240_000)
   // A confirmed guest, so the adoption is scoped to this guest only.
-  const guestId = `e2e-${Date.now()}`
+  const guestId = crypto.randomUUID()
   await page.context().addCookies([{ name: 'kc_guest_id', value: guestId, url: 'http://localhost:3100' }])
   await page.goto('/learn/map')
   const seededBytes = await page.evaluate(async () => {
@@ -281,7 +281,7 @@ test('OPS-088 G2 practice copies an existing old-lab draft without deleting it',
 
 /** A confirmed guest on the configured origin (the server resolves `guest:<id>` from this cookie). */
 async function confirmGuest(page: Page) {
-  const guestId = `e2e-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
+  const guestId = crypto.randomUUID()
   const base = test.info().project.use.baseURL ?? 'http://127.0.0.1:3502'
   await page.context().addCookies([{ name: 'kc_guest_id', value: guestId, url: base }])
   await page.goto('/learn/map')
