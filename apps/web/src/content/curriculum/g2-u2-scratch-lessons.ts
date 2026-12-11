@@ -722,7 +722,7 @@ export function evaluateG2U2L06(obs: G2Observations): G2TaskState {
 
 type CycleRun = G2Observations['cycleRuns'][number]
 const spokeOn = (run: CycleRun, target: string, backdrop: string) => run.speech.some(s => s.target === target && s.backdrop === backdrop)
-const longPhases = (run: CycleRun) => run.switches >= 2 && run.avgMs !== null && run.avgMs >= L08_LONG_PHASE_MS
+export const longPhases = (run: CycleRun) => run.switches >= 2 && run.avgMs !== null && run.avgMs >= L08_LONG_PHASE_MS
 const owlOnlyAtNight = (run: CycleRun) => spokeOn(run, '猫头鹰', '夜晚') && !spokeOn(run, '猫头鹰', '白天')
 
 export function evaluateG2U2L02(obs: G2Observations): G2TaskState {
