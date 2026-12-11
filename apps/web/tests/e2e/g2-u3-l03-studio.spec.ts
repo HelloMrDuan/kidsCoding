@@ -6,8 +6,9 @@
  * 2. 恢复完成前检查按钮禁用（GUI 文档延迟加载时仍禁用），恢复
  *    完成后启用。
  * 3. 每关 starter：检查后保存到本机库的作品恰好 1 个舞台，角色
- *    名与 compileProject 一致（Stage + 礼物），造型是真实 md5
- *    资源——读的是桥接从 GUI 里直读回来的作品，不是生成器自证。
+ *    名与 compileProject 一致（Stage + 礼物），造型内容与 starter
+ *    原创 SVG 一致（只容 GUI 的自闭合展开序列化，见 BACKDROP_SVG
+ *    注释）——读的是桥接从 GUI 里直读回来的作品，不是生成器自证。
  * 4. 切关先保存：切到下一关后，上一关的作品已存进本机库。
  * 5. 初始化读库失败进 fail-closed：IndexedDB 不可用时不载入初始
  *    作品、检查保持禁用（HOLD 收口 2；旧行为“读不到当无存档、载
@@ -22,6 +23,8 @@
  * 失败，而不是静默跳过。每个用例都用全新浏览器上下文，本机库
  * 起始为空。
  */
+import { createHash } from 'node:crypto'
+
 import JSZip from 'jszip'
 import { expect, test, type Page } from '@playwright/test'
 
@@ -29,8 +32,32 @@ const STUDIO_URL = '/studio/scratch/g2-u3-l03'
 const CATALOG_URL = '/learn/catalog/G2-U3-L03'
 const DB_NAME = 'kidscoding-g2-u3-l03'
 
-const BACKDROP_MD5 = '9211560c23ba387d6b4fec1d96fda899'
-const GIFT_MD5 = 'fa62dda4e8a2b00a89c5362957346ee9'
+// starter 两幅原创 SVG 原文（与 build-starter.ts 的 SVG_BACKDROP /
+// SVG_GIFT 逐字一致；其 md5 分别为 9211560c… / fa62dda4…）。
+// 保存作品的身份按“内容”断言，不按 starter 的原始 md5：真实
+// Scratch GUI 载入时经 scratch-svg-renderer 重新序列化 SVG，把
+// 自闭合标签展开（<rect …/> → <rect …></rect>），图形内容一字
+// 不变，但字节变了、assetId（内容 md5）随之改变——本地用同一
+// 宿主实测：背景 9211560c… → ff0064f8…、礼物 fa62dda4… →
+// 3a8f8a2e…，展开后内容与原文逐元素/逐属性一致；L04/L06 的
+// starter 经同一宿主往返同样如此（其 spec 从未断言原始 md5）。
+// 因此下面断言：造型名正确、zip 内确有该造型文件、assetId 恰为
+// 该文件内容的 md5（不是默认/损坏占位图）、且文件内容与 starter
+// 原文只差自闭合展开这一种序列化差异。
+const BACKDROP_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360"><rect width="480" height="360" fill="#fff4e0"/><rect y="250" width="480" height="110" fill="#f2d9a8"/><circle cx="420" cy="50" r="26" fill="#ffd95a"/></svg>'
+const GIFT_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><rect x="5" y="14" width="30" height="22" rx="3" fill="#e0564f" stroke="#9c2f2a" stroke-width="2"/><rect x="18" y="14" width="4" height="22" fill="#ffd95a"/><rect x="5" y="22" width="30" height="4" fill="#ffd95a"/><path d="M20 14c-6-8-12-2-8 1M20 14c6-8 12-2 8 1" fill="none" stroke="#9c2f2a" stroke-width="2"/></svg>'
+
+/** 只消除空元素写法差异（<tag …/> ↔ <tag …></tag>），其余逐字比较。 */
+function canonicalSvg(svg: string): string {
+  return svg
+    .trim()
+    .replace(
+      /<([a-zA-Z][\w:-]*)((?:\s+[^<>]*?)?)\/>/g,
+      '<$1$2></$1>',
+    )
+}
 
 const LEVELS = [
   { id: 'explore', title: '先猜一猜' },
@@ -135,7 +162,7 @@ async function assertSavedProject(page: Page, levelId: string) {
     targets: {
       isStage: boolean
       name: string
-      costumes: { assetId: string }[]
+      costumes: { assetId: string; name: string; md5ext: string }[]
     }[]
   }
   expect(project.targets).toHaveLength(2)
@@ -149,8 +176,30 @@ async function assertSavedProject(page: Page, levelId: string) {
   ])
   const stage = project.targets.find((t) => t.isStage)!
   const gift = project.targets.find((t) => t.name === '礼物')!
-  expect(stage.costumes[0].assetId).toBe(BACKDROP_MD5)
-  expect(gift.costumes[0].assetId).toBe(GIFT_MD5)
+  await expectCostumeArtwork(zip, stage.costumes[0], '果园', BACKDROP_SVG)
+  await expectCostumeArtwork(zip, gift.costumes[0], '礼物', GIFT_SVG)
+}
+
+/**
+ * 造型身份断言：名字对、zip 内有文件、assetId 恰为文件内容 md5、
+ * 内容与 starter 原文只差 GUI 的自闭合展开序列化（见文件头注释）。
+ * 背景被换成默认图、文件丢失或图形被改动时，这里都会失败。
+ */
+async function expectCostumeArtwork(
+  zip: JSZip,
+  costume: { assetId: string; name: string; md5ext: string },
+  expectedName: string,
+  expectedSvg: string,
+) {
+  expect(costume.name).toBe(expectedName)
+  const file = zip.file(costume.md5ext)
+  expect(file, `保存的作品里应有造型文件 ${costume.md5ext}`).not.toBeNull()
+  const svg = await file!.async('string')
+  expect(
+    createHash('md5').update(svg).digest('hex'),
+    'assetId 应为造型文件内容的 md5',
+  ).toBe(costume.assetId)
+  expect(canonicalSvg(svg)).toBe(canonicalSvg(expectedSvg))
 }
 
 test('Studio 路由 200 且 GUI iframe 挂载，StudioShell 为唯一外壳', async ({
