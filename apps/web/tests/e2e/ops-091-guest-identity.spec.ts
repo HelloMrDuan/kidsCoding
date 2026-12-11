@@ -5,6 +5,7 @@ import { expect, test, type BrowserContext, type Page } from '@playwright/test'
  *
  * 覆盖 duan 特别要求的浏览器层证据：首访 Cookie 生成与当次请求身份一致、
  * 并发首访收敛、刷新/重开恢复、A/B 访客切换隔离（作品/草稿/进度/练习）、
+ * 提交进行中 owner 切换的在途保存隔离、
  * Cookie 失效 fail-closed、绑定登录不丢访客数据。
  *
  * 口径说明（不虚报）：
@@ -388,5 +389,85 @@ test.describe('OPS-091 访客身份隔离', () => {
     const works = await idbWorks(page)
     expect(works).toHaveLength(1)
     expect(works[0].owner).toBe(`guest:${reminted!.value}`)
+  })
+
+  test('提交进行中切换 owner：A 的在途保存只落 A 键，B 不继承草稿/进度/判定', async ({ page, context }) => {
+    test.setTimeout(180_000)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    const B_ID = '00000000-0000-4000-8000-000000000091'
+    const draftKey = (owner: string) =>
+      `kids-lesson-owner-v1:${encodeURIComponent(owner)}:kidscoding-draft:G0-U1-L01`
+    const readKey = (key: string) => page.evaluate((k) => localStorage.getItem(k), key)
+    const programLength = async (owner: string) => {
+      const raw = await readKey(draftKey(owner))
+      if (!raw) return -1
+      const parsed = JSON.parse(raw) as { script?: { programs?: Record<string, unknown[]> } }
+      return parsed.script?.programs?.['leave-treehouse']?.length ?? -1
+    }
+
+    // Guest A opens the grid studio and really observes the error lab, then
+    // edits (adds 开始时): an autosave is now pending (1000ms debounce).
+    await page.goto('/studio/blockly/grid/G0-U1-L01')
+    await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
+    const a = await guestCookie(context)
+    expect(a).toBeTruthy()
+    const ownerA = `guest:${a!.value}`
+    const ownerB = `guest:${B_ID}`
+    expect(await ownerViaApi(page)).toBe(ownerA)
+    await page.getByTestId('ws-run-toggle').click()
+    await expect(page.getByTestId('grid-feedback')).toHaveAttribute('data-tone', 'error', { timeout: 15_000 })
+    const tools = page.getByTestId('golden-block-tools')
+    if ((await tools.count()) > 0 && !(await tools.evaluate((el) => el.parentElement?.hasAttribute('open')))) {
+      await tools.click()
+    }
+    await page.getByTestId('lesson-add-when_start').click()
+    await expect(page.getByTestId('grid-block-1')).toContainText('向右走一格')
+
+    // Owner switches to B while A's autosave is still in flight. Hold the
+    // identity re-check (focus verify) open so the debounce fires inside the
+    // unconfirmed window: the pending write must land under A, never B.
+    let releaseVerify!: () => void
+    const verifyHeld = new Promise<void>((resolve) => { releaseVerify = resolve })
+    await page.route('**/api/lesson-draft-owner', async (route) => {
+      await verifyHeld
+      await route.continue()
+    })
+    await context.addCookies([
+      { name: 'kc_guest_id', value: B_ID, url: new URL(page.url()).origin },
+    ])
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+    await page.waitForTimeout(1_600)
+    expect(await readKey(draftKey(ownerB))).toBeNull()
+    expect(await programLength(ownerA)).toBe(2)
+    const savedA = await readKey(draftKey(ownerA))
+    expect((await localKeys(page)).filter((k) => k.includes(encodeURIComponent(ownerB)))).toEqual([])
+
+    // Identity re-check completes: the mounted A classroom locks instead of
+    // continuing under B.
+    releaseVerify()
+    await expect(page.getByText(/当前账号无法确认，课堂草稿已锁定/)).toBeVisible({ timeout: 15_000 })
+
+    // Reload as B: fresh starter, no inherited draft/progress/judgment,
+    // nothing written under B, A's saved draft byte-identical.
+    await page.reload()
+    await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByTestId('grid-step-progress')).toContainText('第 1 /')
+    await expect(page.getByTestId('grid-block-1')).toHaveCount(0)
+    expect(await readKey(draftKey(ownerB))).toBeNull()
+    // A's draft content is unchanged (the lock unmount may re-save the same
+    // script under A with a fresh savedAt; the script itself must not move).
+    const afterA = JSON.parse((await readKey(draftKey(ownerA)))!) as { script: unknown }
+    expect(afterA.script).toEqual((JSON.parse(savedA!) as { script: unknown }).script)
+    expect((await localKeys(page)).filter((k) => k.includes(encodeURIComponent(ownerB)))).toEqual([])
+
+    // Back to A (restore A's cookie): A's own in-flight-saved draft returns.
+    await context.addCookies([
+      { name: 'kc_guest_id', value: a!.value, url: new URL(page.url()).origin },
+    ])
+    await page.reload()
+    await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
+    await expect(page.getByTestId('grid-block-0')).toContainText('开始时')
+    await expect(page.getByTestId('grid-block-1')).toContainText('向右走一格')
+    expect(await programLength(ownerA)).toBe(2)
   })
 })

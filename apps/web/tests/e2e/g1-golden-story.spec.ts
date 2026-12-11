@@ -224,7 +224,9 @@ test('G1-U1-L01 Golden verifies wrong program, an independently edited encore an
   await page.goto(route)
   await expect(page.getByTestId('g1-u1-l01-step-title')).toContainText('第 1 关')
   await expect(page.getByTestId('golden-story-badge')).toHaveCount(0)
-  await page.context().clearCookies({ name: 'kc_guest_id' })
+  // Back to the first guest: restore its cookie (clearing would mint a
+  // brand-new guest who must not see the claimed draft).
+  await page.context().addCookies([{ name: 'kc_guest_id', value: firstOwner.slice('guest:'.length), url: origin }])
   await page.reload()
   await expect(page.getByTestId('golden-story-badge')).toBeVisible()
 

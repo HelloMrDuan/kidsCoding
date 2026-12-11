@@ -2389,7 +2389,8 @@ test('G0-U3-L06 rhythm show: empty repeat, one unit, rabbit enters, off-beat fix
   await lessonPane(page, 'stage')
   await expect(page.getByTestId('grid-lesson-finished')).toBeVisible()
   await expect(page.getByTestId('grid-project-status')).toContainText('副歌：跳、跳、咚')
-  const keyA = v3DraftKey('G0-U3-L06', 'guest')
+  const guestA = await currentGuest(page)
+  const keyA = v3DraftKey('G0-U3-L06', guestA.owner)
   const savedA = await readKey(page, keyA)
   expect(savedA).not.toBeNull()
 
@@ -2400,7 +2401,7 @@ test('G0-U3-L06 rhythm show: empty repeat, one unit, rabbit enters, off-beat fix
   await expect(page.getByTestId('grid-lesson-finished')).toHaveCount(0)
   expect(await readKey(page, v3DraftKey('G0-U3-L06', 'guest:00000000-0000-4000-8000-000000000003'))).toBeNull()
   expect(await readKey(page, keyA)).toBe(savedA)
-  await page.context().clearCookies({ name: 'kc_guest_id' })
+  await page.context().addCookies([{ name: 'kc_guest_id', value: guestA.id, url: new URL(page.url()).origin }])
   await page.reload()
   await lessonPane(page, 'stage')
   await expect(page.getByTestId('grid-lesson-finished')).toBeVisible()
@@ -2431,14 +2432,24 @@ const G0_U1_GRID_IDS = ['G0-U1-L01', 'G0-U1-L02', 'G0-U1-L03', 'G0-U1-L04', 'G0-
 const OPS052_EVIDENCE = path.resolve(__dirname, '../../test-results/ops-052-evidence')
 fs.mkdirSync(OPS052_EVIDENCE, { recursive: true })
 
-function v3DraftKey(lessonId: string, owner = 'guest') {
+async function currentGuest(page: Page): Promise<{ id: string; owner: string }> {
+  // OPS-091: the first document GET mints kc_guest_id; the draft owner is
+  // guest:<uuid>, never the bare pre-R4 guest. Clearing the cookie mints a
+  // brand-new guest, so returning to guest A means restoring A's cookie.
+  const cookie = (await page.context().cookies()).find((c) => c.name === 'kc_guest_id')
+  expect(cookie, 'kc_guest_id cookie minted by proxy').toBeTruthy()
+  return { id: cookie!.value, owner: `guest:${cookie!.value}` }
+}
+
+function v3DraftKey(lessonId: string, owner: string) {
   // src/features/lessons/scoped-draft-key.ts encodes the owner, so
   // `guest:00000000-0000-4000-8000-000000000004` is stored as `guest%3A00000000-0000-4000-8000-000000000004`.
   return `kids-lesson-owner-v1:${encodeURIComponent(owner)}:kidscoding-draft:${lessonId}`
 }
 
 /** Program length as actually persisted in the owner-scoped draft envelope. */
-async function v3DraftProgramLength(page: Page, lessonId: string, stepId: string, owner = 'guest') {
+async function v3DraftProgramLength(page: Page, lessonId: string, stepId: string, owner?: string) {
+  owner ??= (await currentGuest(page)).owner
   return page.evaluate(
     ({ key, stepId: id }) => {
       const raw = window.localStorage.getItem(key)
@@ -2559,12 +2570,13 @@ test('OPS-052 save, refresh and restore are owner-scoped: guest A’s draft neve
   test.skip(testInfo.project.name !== 'desktop', 'owner isolation runs once, on desktop')
   test.setTimeout(180_000)
   await page.setViewportSize({ width: 1440, height: 900 })
-  const KEY_A = v3DraftKey('G0-U1-L01', 'guest')
   const KEY_B = v3DraftKey('G0-U1-L01', 'guest:00000000-0000-4000-8000-000000000004')
   const canvasBlocks = page.locator('svg.blocklySvg .blocklyBlockCanvas .blocklyDraggable')
 
   await page.goto('/studio/blockly/grid/G0-U1-L01')
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
+  const guestA = await currentGuest(page)
+  const KEY_A = v3DraftKey('G0-U1-L01', guestA.owner)
   // Opening a lesson does not by itself write a draft.
   expect(await page.evaluate((key) => localStorage.getItem(key), KEY_A)).toBeNull()
 
@@ -2581,14 +2593,14 @@ test('OPS-052 save, refresh and restore are owner-scoped: guest A’s draft neve
   // Refresh: the child's own work comes back, not the starter.
   await page.reload()
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
-  await expect(canvasBlocks).toHaveCount(2)
+  await expect(canvasBlocks).toHaveCount(2, { timeout: 30_000 })
   await expect(page.getByTestId('grid-block-1')).toContainText('向右走一格')
 
   // Guest B on the same browser: a fresh, empty classroom; A's key untouched.
   await page.context().addCookies([{ name: 'kc_guest_id', value: '00000000-0000-4000-8000-000000000004', url: new URL(page.url()).origin }])
   await page.reload()
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
-  await expect(canvasBlocks).toHaveCount(1)
+  await expect(canvasBlocks).toHaveCount(1, { timeout: 30_000 })
   await expect(page.getByTestId('grid-block-1')).toHaveCount(0)
   expect(await page.evaluate((key) => localStorage.getItem(key), KEY_B)).toBeNull()
   expect(await page.evaluate((key) => localStorage.getItem(key), KEY_A)).toBe(savedA)
@@ -2599,11 +2611,12 @@ test('OPS-052 save, refresh and restore are owner-scoped: guest A’s draft neve
   expect(await v3DraftProgramLength(page, 'G0-U1-L01', 'leave-treehouse', 'guest:00000000-0000-4000-8000-000000000004')).toBe(1)
   expect(await page.evaluate((key) => localStorage.getItem(key), KEY_A)).toBe(savedA)
 
-  // Back to guest A: the original draft is still there.
-  await page.context().clearCookies()
+  // Back to guest A (restore A's cookie; clearing would mint a new guest):
+  // the original draft is still there.
+  await page.context().addCookies([{ name: 'kc_guest_id', value: guestA.id, url: new URL(page.url()).origin }])
   await page.reload()
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
-  await expect(canvasBlocks).toHaveCount(2)
+  await expect(canvasBlocks).toHaveCount(2, { timeout: 30_000 })
   await expect(page.getByTestId('grid-step-progress')).toContainText('第 1 /')
 })
 
@@ -2894,7 +2907,8 @@ fs.mkdirSync(OPS053_EVIDENCE, { recursive: true })
 const LEGACY_EVENT_L01_KEY = 'kids-event-lesson-v1:G0-U2-L01'
 
 /** One character's program in one step, as persisted in the owner-scoped V3 envelope. */
-async function v3EventProgramLength(page: Page, lessonId: string, stepId: string, actor: string, owner = 'guest') {
+async function v3EventProgramLength(page: Page, lessonId: string, stepId: string, actor: string, owner?: string) {
+  owner ??= (await currentGuest(page)).owner
   return page.evaluate(
     ({ key, stepId: id, actor: who }) => {
       const raw = window.localStorage.getItem(key)
@@ -3022,11 +3036,12 @@ test('OPS-053 save, refresh and restore are owner-scoped: guest A’s event draf
   test.skip(testInfo.project.name !== 'desktop', 'owner isolation runs once, on desktop')
   test.setTimeout(180_000)
   await page.setViewportSize({ width: 1440, height: 900 })
-  const KEY_A = v3DraftKey('G0-U2-L01', 'guest')
   const KEY_B = v3DraftKey('G0-U2-L01', 'guest:00000000-0000-4000-8000-000000000010')
 
   await page.goto('/studio/blockly/event/G0-U2-L01')
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
+  const guestA = await currentGuest(page)
+  const KEY_A = v3DraftKey('G0-U2-L01', guestA.owner)
   expect(await readKey(page, KEY_A)).toBeNull()
 
   await observeEventErrorLab(page)
@@ -3058,8 +3073,9 @@ test('OPS-053 save, refresh and restore are owner-scoped: guest A’s event draf
   expect(await v3EventProgramLength(page, 'G0-U2-L01', 'hello-above-start', 'fox', 'guest:00000000-0000-4000-8000-000000000010')).toBe(3)
   expect(await readKey(page, KEY_A)).toBe(savedA)
 
-  // Back to A: A's own program is still there.
-  await page.context().clearCookies()
+  // Back to A (restore A's cookie; clearing would mint a new guest):
+  // A's own program is still there.
+  await page.context().addCookies([{ name: 'kc_guest_id', value: guestA.id, url: new URL(page.url()).origin }])
   await page.reload()
   await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
   await expect(page.getByTestId('grid-block-0')).toContainText('开始时', { timeout: 15_000 })
