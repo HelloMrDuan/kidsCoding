@@ -1269,9 +1269,15 @@ jobs:
   # workspace to hydrate on localhost), so it runs in its own job instead of
   # the app-server-only practice-e2e job. Server startup mirrors the g3
   # browser-trial jobs (serve.mjs + production build + next start).
+  # SYS-126 (2026-12-11, documented exception like SYS-113, approved by the
+  # project owner): OPS-088 moves 33 G2 practices + 2 unit projects to the
+  # golden workbench and keeps all 85 practice-g2 cases. Measured locally with
+  # this config: 85 passed in 9.9m (605 s); main 379fd167 step was 5m13s.
+  # Budget only: job 15 -> 18, test step 8 -> 12. Scope, assertions, retries,
+  # workers and triggers are unchanged.
   practice-e2e-g2:
     name: practice-e2e-g2
-    timeout-minutes: 15
+    timeout-minutes: 18
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -1317,7 +1323,7 @@ jobs:
           echo "--- next start log ---"; tail -100 /tmp/next-start.log || true
           exit 1
       - name: Run G2 practice specs (OPS-065, real Chrome, localhost base)
-        timeout-minutes: 8
+        timeout-minutes: 12
         env:
           PRACTICE_E2E_BASE: http://localhost:3100
         run: npx playwright test -c playwright.practice-g2.config.ts
