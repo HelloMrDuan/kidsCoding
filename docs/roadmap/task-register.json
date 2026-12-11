@@ -5165,6 +5165,28 @@
         "verification": "2026-12-07 duan 正式裁定：L03、L05 接线缺口统一纳入 OPS-089，不另立编号；命名「G2-U3 Studio 真实浏览器回归 CI 补齐」；L02～L06 核查见 scope。"
       },
       "notes": "2026-12-07 duan 正式裁定登记；L03、L05 统一纳入本编号，不另立。登记阶段临时状态 blocked：本条目为登记新增，尚未开工；blocked 仅为满足台账门禁的登记阶段临时状态，不代表技术实现失败；实施 PR 开工时同步调整为 in_progress。不阻塞当前 P0/P1 剩余 PR 收口（#632、#637）。附带发现：L06 的 classroom/vm spec（g2-u3-l06-classroom.spec.ts、g2-u3-l06-vm.spec.ts）在 main 2183eb18 中无任何 workflow 引用（9 个 workflow 文件均未引用 g2-u3-l06）；#632 只接线 L06 studio spec；classroom/vm 接线缺口另议，不在本项验收内。"
+    },
+    {
+      "id": "SYS-126",
+      "title": "practice-e2e-g2 时间预算调整：测试步骤 8→12 分钟、Job 15→18 分钟（documented 例外，不改测试）",
+      "priority": "P1",
+      "category": "SYS",
+      "status": "in_progress",
+      "dependencies": [
+        "SYS-108"
+      ],
+      "scope": "按项目负责人 2026-12-11 裁定（方案 1，批准调整 CI 时间预算），仅改 .github/workflows/curriculum-content.yml 中 practice-e2e-g2 一个 Job 的两处 timeout-minutes 与说明注释：Job 15→18，步骤“Run G2 practice specs”8→12。依据为实测耗时：OPS-088 把 33 道 G2 练习与 G2-U1/G2-U2 两个单元项目迁到 golden 工作台，practice-g2 配置保留全部 85 条用例（含新增 33 条 basic/advanced/creative 循环用例）；本地按 CI 口径（Node 22、playwright.practice-g2.config.ts、PRACTICE_E2E_BASE=http://localhost:3100、宿主 SCRATCH_PARENT_ORIGIN=http://localhost:3100）85 passed，9.9m（墙钟 605 秒）；main 379fd167 同一步骤 5m13s（run 48504969095 第 1 轮）。不修改测试范围、断言、重试次数、并发策略（workers 1）、触发条件和其他门禁；不改其他 Job、不改产品代码、不改 CI-EXECUTION-STANDARD.md。先例：SYS-113（scratch-real-vm-shard-s3 12→15 documented 例外）。",
+      "acceptance": [
+        "diff 只含 practice-e2e-g2 的 Job timeout-minutes 15→18、测试步骤 timeout-minutes 8→12 与说明注释，其余 workflow 内容零改动",
+        "PR CI 全绿（queued/pending/cancelled 不算通过）；本 PR 不改 practice-g2 用例，practice-e2e-g2 在本 PR 上按原 main 用例集运行通过",
+        "OPS-088 三批提交同步到含本预算的 main 后，practice-e2e-g2 在 CI 上执行全部 85 条用例并在新预算内完成，记录实测步骤与 Job 耗时",
+        "不删除、不跳过、不放宽任何用例与断言；不使用 continue-on-error",
+        "独立定向复审通过后由授权人合并；执行者不自行合并、不部署生产、不关账"
+      ],
+      "evidence": {
+        "verification": "2026-12-11 duan 裁定方案 1：批准 practice-e2e-g2 步骤 8→12、Job 15→18，只调两处预算，保留 85 条完整 E2E。本地实测见 scope。"
+      },
+      "notes": "2026-12-11 登记。SYS-108 第 1 节写“15 分钟是当前已确认的 GitHub Runner 作业硬限制”；GitHub 托管 runner 单 Job 平台上限远高于 15 分钟，18 分钟为本项批准的 documented 例外，规范文本是否修订由主架构账号另行裁定，本项不改规范文档。"
     }
     ]
 }
