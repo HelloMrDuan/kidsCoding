@@ -113,6 +113,13 @@ export async function removeG2Draft(owner: string | null | undefined, lessonId: 
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE, 'readwrite')
       tx.objectStore(STORE).delete([owner, lessonId])
+      // Explicit delete by the guest who claimed the legacy record also
+      // clears that claimant's legacy original, so the draft cannot
+      // reappear through the claim fallback. Another guest's legacy
+      // record is never touched; claim/migration itself never deletes.
+      let stamp: string | null = null
+      try { stamp = window.localStorage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY) } catch { stamp = null }
+      if (stamp === owner) tx.objectStore(STORE).delete(lessonId)
       tx.oncomplete = () => resolve()
       tx.onerror = () => reject(tx.error ?? new Error('删除本机草稿失败'))
       tx.onabort = () => reject(tx.error ?? new Error('删除本机草稿已取消'))

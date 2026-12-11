@@ -57,7 +57,15 @@ export function removeOwnerScoped(
   if (!isKnownOwner(owner) || typeof window === 'undefined') return
   try {
     window.localStorage.removeItem(ownerScopedKey(owner, legacyKey))
+    // Explicit delete/reset by the guest who claimed the legacy value also
+    // clears that claimant's legacy original, so the deleted work cannot
+    // reappear through the claim fallback on the next read (same rule as
+    // removePracticeDraft). Migration/claim itself never deletes, and a
+    // legacy value claimed by another guest is never touched.
+    if (window.localStorage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY) === owner) {
+      window.localStorage.removeItem(legacyKey)
+    }
   } catch {
-    // Removal is best-effort; the legacy original is never deleted here.
+    // Removal is best-effort.
   }
 }

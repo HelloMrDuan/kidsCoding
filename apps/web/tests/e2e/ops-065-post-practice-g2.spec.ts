@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
+import { expectClassroomLinkMatchesRegistry } from './_fixtures/practice-classroom'
+
 /**
  * OPS-065 G2-U1 课后练习验收。
  * 真实 Chrome + 真实 Scratch VM（scratch-vm 5.0.300，iframe 内运行）：
@@ -230,4 +232,19 @@ test('OPS-065 G2-U2-L01 基础：一次运行里走完整圈并看清每一帧',
   const keys = await page.evaluate(() => Object.keys(window.localStorage))
   expect(keys.some((key) => /^kids-post-practice-v1:guest:[^:]+:G2-U2-L01_basic$/.test(key))).toBe(true)
   expect(keys.some((key) => key.startsWith('kidscoding-draft:'))).toBe(false)
+})
+
+test('OPS-084 G2 练习回课堂等于成熟度登记表的路由', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'desktop functional pass')
+  test.setTimeout(120_000)
+  await page.goto(`/learn/practice/${L01}`)
+  await expect(page.getByTestId('practice-runner-basic')).toBeVisible({ timeout: 30_000 })
+
+  const { trialRoute, href } = await expectClassroomLinkMatchesRegistry(page, L01)
+  // G2-U1-L01 was migrated to the golden workbench by #644 after this test was
+  // written (2026-12-07), so the registered route is now the golden one.
+  expect(trialRoute).toBe(`/learn/scratch-lab/${L01}/golden`)
+  expect(href).toBe(`/learn/scratch-lab/${L01}/golden`)
+  // The runner header repeats the same classroom target, not the old hardcoded lab path.
+  await expect(page.getByTestId('practice-classroom-link-inner')).toHaveAttribute('href', href)
 })

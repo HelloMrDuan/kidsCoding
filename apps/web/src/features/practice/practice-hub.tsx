@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useCallback, useState, useSyncExternalStore } from 'react'
 
 import type { PracticeKind, PracticeLevel } from './practice-model'
-import { getPracticeLevel, getUnitPracticeProject, practiceBackHref, unitPracticeRoute } from './practice-registry'
+import { getPracticeLevel, getUnitPracticeProject, unitPracticeRoute } from './practice-registry'
 import { PRACTICE_CHANGED_EVENT, readPracticeDraft } from './practice-storage'
 import { PracticeExerciseRunner } from './practice-exercise-runner'
 
@@ -45,11 +45,14 @@ export function PracticeHub({
   owner,
   initialExercise,
   host,
+  classroomHref,
 }: {
   lessonId: string
   owner: string | null
   initialExercise?: string
   host?: string
+  /** OPS-084：课堂入口由服务端按成熟度登记表解析，客户端不再自行拼路由。 */
+  classroomHref: string
 }) {
   const level = getPracticeLevel(lessonId)
   if (!level) {
@@ -59,7 +62,7 @@ export function PracticeHub({
       </main>
     )
   }
-  return <PracticeHubBody level={level} owner={owner} initialExercise={initialExercise} host={host} />
+  return <PracticeHubBody level={level} owner={owner} initialExercise={initialExercise} host={host} classroomHref={classroomHref} />
 }
 
 function PracticeHubBody({
@@ -67,11 +70,13 @@ function PracticeHubBody({
   owner,
   initialExercise,
   host,
+  classroomHref,
 }: {
   level: PracticeLevel
   owner: string | null
   initialExercise?: string
   host?: string
+  classroomHref: string
 }) {
   const initialKind = KINDS.find((item) => initialExercise === `${level.lessonId}/${item.kind}`)?.kind ?? 'basic'
   const [kind, setKind] = useState<PracticeKind>(initialKind)
@@ -97,7 +102,7 @@ function PracticeHubBody({
               <p className="mt-2 text-sm leading-7 text-slate-600">这里不是课堂的重播：基础换场景、进阶改条件、创作由你决定。只有真实运行通过才算练习完成，并且单独记录，不影响正式课程进度。</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              <Link href={practiceBackHref(level.lessonId, exercise)} className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">回课堂</Link>
+              <Link href={classroomHref} data-testid="practice-classroom-link" className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">回课堂</Link>
               <Link href="/learn/map" className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">返回学习地图</Link>
               <Link href="/learn/portfolio" className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">查看我的作品</Link>
             </div>
@@ -126,7 +131,7 @@ function PracticeHubBody({
           </nav>
         </header>
 
-        <PracticeExerciseRunner key={exercise.id} exercise={exercise} owner={owner} host={host} />
+        <PracticeExerciseRunner key={exercise.id} exercise={exercise} owner={owner} host={host} classroomHref={classroomHref} />
 
         {project ? (
           <section className="rounded-[2rem] border-2 border-amber-200 bg-white p-5 shadow-sm">

@@ -31,8 +31,23 @@ describe('owner-scoped storage (R4)', () => {
     // Claimant writes copy into its scoped key; legacy original untouched.
     writeOwnerScoped(A, KEY, 'a-new')
     expect(window.localStorage.getItem(KEY)).toBe('legacy-work')
-    removeOwnerScoped(A, KEY)
-    expect(window.localStorage.getItem(KEY)).toBe('legacy-work')
     expect(readOwnerScoped(B, KEY)).toBeNull()
+  })
+
+  it('explicit delete by the claimant clears the legacy original so work cannot reappear', () => {
+    window.localStorage.setItem(KEY, 'legacy-work')
+    expect(readOwnerScoped(A, KEY)).toBe('legacy-work')
+    removeOwnerScoped(A, KEY)
+    expect(window.localStorage.getItem(KEY)).toBeNull()
+    expect(readOwnerScoped(A, KEY)).toBeNull()
+  })
+
+  it('delete by another guest or an account never touches the claimed legacy original', () => {
+    window.localStorage.setItem(KEY, 'legacy-work')
+    expect(readOwnerScoped(A, KEY)).toBe('legacy-work')
+    removeOwnerScoped(B, KEY)
+    removeOwnerScoped('user:alice', KEY)
+    expect(window.localStorage.getItem(KEY)).toBe('legacy-work')
+    expect(readOwnerScoped(A, KEY)).toBe('legacy-work')
   })
 })

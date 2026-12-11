@@ -26,12 +26,15 @@ export function PracticeExerciseRunner({
   host,
   project = false,
   onSaved = noop,
+  classroomHref,
 }: {
   exercise: PracticeExercise
   owner: string | null
   host?: string
   project?: boolean
   onSaved?: () => void
+  /** OPS-084：内层“回课堂”与练习 chrome 共用服务端解析的同一入口；仅 ScratchPracticeRunner 用。 */
+  classroomHref?: string
 }) {
   // R4: unknown identity locks every engine at this single mount point
   // (practice hub + unit project), including scratch/workspace runners
@@ -61,7 +64,7 @@ export function PracticeExerciseRunner({
     case 'G2GoldenPracticeRunner':
       return <G2GoldenPracticeRunner exercise={choice.exercise} owner={owner} host={host} onSaved={onSaved} mode={mode} />
     case 'ScratchPracticeRunner':
-      return <ScratchPracticeRunner exercise={choice.exercise} owner={owner} onSaved={onSaved} mode={mode} />
+      return <ScratchPracticeRunner exercise={choice.exercise} owner={owner} onSaved={onSaved} mode={mode} classroomHref={classroomHref} />
     case 'WorkspacePracticeRunner':
       return <WorkspacePracticeRunner exercise={choice.exercise} owner={owner} onSaved={onSaved} mode={mode} />
     case 'U4PracticeRunner':

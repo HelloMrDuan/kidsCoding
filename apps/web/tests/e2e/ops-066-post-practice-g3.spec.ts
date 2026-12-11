@@ -1,5 +1,6 @@
 import { expect, test, type FrameLocator, type Locator, type Page } from '@playwright/test'
 
+import { expectClassroomLinkMatchesRegistry } from './_fixtures/practice-classroom'
 import { selectSprite } from './_fixtures/scratch-golden-edit'
 
 /**
@@ -80,6 +81,17 @@ async function editNumber(page: Page, block: Locator, from: string, to: string) 
 
 test.describe('G3 Scratch 课后练习', () => {
   test.skip(!process.env.G3_GOLDEN_E2E, '需要真实 Scratch GUI：设置 G3_GOLDEN_E2E=1 与 SCRATCH_CREATE_GUI_URL')
+
+  test('OPS-084 G3 练习回课堂等于成熟度登记表的 golden 课堂', async ({ page }) => {
+    test.setTimeout(120_000)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/learn/practice/${RAIN}`)
+    await expect(page.getByTestId('practice-runner-basic')).toBeVisible({ timeout: 45_000 })
+
+    const { trialRoute, href } = await expectClassroomLinkMatchesRegistry(page, RAIN)
+    expect(trialRoute).toBe(`/learn/scratch-lab/${RAIN}/golden`)
+    expect(href).toBe(trialRoute)
+  })
 
   test('基础：独立修好雨滴下落，真实判定通过，保存、刷新、作品中心重开', async ({ page }, testInfo) => {
     test.setTimeout(300_000)

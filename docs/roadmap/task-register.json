@@ -4933,7 +4933,7 @@
       "title": "课堂入口、登记及路由统一",
       "priority": "P1",
       "category": "OPS",
-      "status": "blocked",
+      "status": "in_review",
       "dependencies": [],
       "scope": "按项目负责人 2026-12-06 指令，Claude 负责课堂入口、登记及路由统一。依据：Claude 已完成 96 节课程分类整改矩阵，整体方案获 duan 认可。实施 PR 展开具体范围与验收标准，并附真实运行证据。不重建公共平台；V2 冻结，除本任务明确批准的接线外不改视觉与布局。",
       "acceptance": [
@@ -4943,10 +4943,10 @@
         "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
-        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/640",
-        "verification": "2026-12-06 duan 指令一次性登记（OPS-082～088）；负责人见 notes；实施 PR 待建。"
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/648",
+        "verification": "2026-12-07 实施 PR #648（HEAD 559e901d，待独立审核）：练习回课堂统一读 getLessonMaturity(...).trialRoute，chrome 与内层链接同源；单元测试遍历全部已登记练习，G1/G2/G3 真实 Chrome 断言页面链接等于 catalog API 的 trialRoute。本地证据：vitest 6/6；G1 1/1、G2 1/1、G3 2/2（desktop+mobile）；tsc/eslint 改动文件 0 错误；生产构建 exit 0。CI 结果以 PR 回填为准。"
       },
-      "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。登记阶段临时状态 blocked：本条目为 2026-12-06 一次性登记新增，尚未开工；blocked 仅为满足台账门禁的登记阶段临时状态，不代表技术实现失败；#640 合并后由 Claude 启动，实施 PR 开工时同步调整为 in_progress。"
+      "notes": "2026-12-06 duan 指令：OPS-083～088 全部交由 Claude 负责；Claude 已完成 96 节课程分类整改矩阵、整体方案认可；编号已核实为空号。Claude 独立负责产品整改；不要求等全部六张 P0/P1 PR 合并后才开始无冲突任务；样板获用户验收后由 chief 负责后续集成；不覆盖 Claude 已完成的成果，不重复开发同一功能。登记阶段临时状态 blocked：本条目为 2026-12-06 一次性登记新增，尚未开工；blocked 仅为满足台账门禁的登记阶段临时状态，不代表技术实现失败；#640 合并后由 Claude 启动，实施 PR 开工时同步调整为 in_progress。2026-12-07 实施 PR #648 已提交（in_review，待独立审核）：不重复建设 resolver，统一读成熟度登记表；#646 合并后 G1 23 节自动跟随；与 #647 在同一链接区域有预期重叠，合并后以新 main 重建。不自行合并、不部署。"
     },
     {
       "id": "OPS-085",
@@ -5150,7 +5150,7 @@
       "title": "G2-U3 Studio 真实浏览器回归 CI 补齐",
       "priority": "P1",
       "category": "OPS",
-      "status": "blocked",
+      "status": "in_progress",
       "dependencies": [],
       "scope": "按项目负责人 2026-12-07 正式裁定，L03、L05 的真实 Studio E2E CI 接线缺口统一纳入本编号，不另立编号。核查结论（main 2183eb18，2026-12-07）：L02 的 classroom/shell-gap-a/vm 三项均已接线，无 studio spec 文件；L03 的 studio spec（g2-u3-l03-studio.spec.ts，6 用例）存在但未被任何 CI job 执行；L04 四项均已接线（含 g2-u3-l04-studio-trial，8 用例）；L05 的 studio spec（g2-u3-l05-studio.spec.ts，6 用例）存在但未被任何 CI job 执行；L06 的 studio spec 由在途 #632 接线（11 用例）。本项为 L03、L05 各补一个专属 trial job，复用 #630（L04）、#632（L06）已验证的做法：本地 Scratch GUI 宿主（npm pack + SHA-512 校验解包，prepare.mjs）、SCRATCH_PARENT_ORIGIN=http://127.0.0.1:3100 与 E2E 服务器 origin 逐字一致、paths 入口、计数门禁（want_total=6、want_skipped=0）。断言不放宽，关键用例不跳过。不阻塞当前 P0/P1 剩余 PR 收口。",
       "acceptance": [
@@ -5161,8 +5161,8 @@
         "不修改未合并课程实现、其他 Agent 分支、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
-        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/643",
-        "verification": "2026-12-07 duan 正式裁定：L03、L05 接线缺口统一纳入 OPS-089，不另立编号；命名「G2-U3 Studio 真实浏览器回归 CI 补齐」；L02～L06 核查见 scope。"
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/654",
+        "verification": "2026-12-11 接线实施 PR 开工：curriculum-content.yml 新增 g2-u3-l03-studio-trial（want_total=7）与 g2-u3-l05-studio-trial（want_total=6）两 job（want_skipped=0，复用 #630/#632 本地宿主与 origin 配置），paths 入口补 L03/L05 studio spec；L03 含保存/关闭/重新打开背景一致性用例，背景/礼物按内容身份断言；断言不放宽。CI 验收：L03 trial 7/7、L05 trial 6/6、0 跳过、0 失败（HEAD 730c9c9c 日志证实，整改增量复审 PASS；接入 main f9f9b3a5 后新 HEAD 重跑确认）。"
       },
       "notes": "2026-12-07 duan 正式裁定登记；L03、L05 统一纳入本编号，不另立。登记阶段临时状态 blocked：本条目为登记新增，尚未开工；blocked 仅为满足台账门禁的登记阶段临时状态，不代表技术实现失败；实施 PR 开工时同步调整为 in_progress。不阻塞当前 P0/P1 剩余 PR 收口（#632、#637）。附带发现：L06 的 classroom/vm spec（g2-u3-l06-classroom.spec.ts、g2-u3-l06-vm.spec.ts）在 main 2183eb18 中无任何 workflow 引用（9 个 workflow 文件均未引用 g2-u3-l06）；#632 只接线 L06 studio spec；classroom/vm 接线缺口另议，不在本项验收内。"
     },
@@ -5212,26 +5212,26 @@
       "notes": "2026-12-10 duan 正式裁定：独立登记，不复用 OPS-086，OPS-086 不提前标 12/12；等 #646 合并、main CI 全绿后基于最新 main 建独立分支推 Draft PR，不叠加未合并分支。v2 方案原则批准（vm.stopAll 实例包装、v1 兼容、下一课 G2-U2-L03）；v2.1 修订补两条件：同次现场运行先满足判据再按停止、五项失效路径；入口保护：isLegacyG2GoldenId 动态生成 golden 入口，仅加路由键也会影响正式入口，须明确区分登记与正式开放；运行中连续点绿旗的验证补上后发现 v2.1 的 PROJECT_RUN_START 机制有真缺陷（运行中重启时该事件根本不发），已改为包 vm.greenFlag，探针 l02-vm-probe.mjs 为证。OPS-090 独立推进，不阻塞 Claude 的 OPS-088 剩余 102 道练习及 6 个项目；不提前解除 SYS-125，不部署宿主或生产，不提前开展 R4、OPS-082。"
     },
     {
-          "id": "OPS-091",
-          "title": "R4 访客身份隔离：统一 guest:<id>/user:<id> 与全入口 fail-closed",
-          "priority": "P0",
-          "category": "identity",
-          "status": "in_progress",
-          "dependencies": [],
-          "scope": "首访生成 kc_guest_id（httpOnly、sameSite lax、生产 secure、path /、30 天，Next 16 proxy 文档请求生成并注入当次请求，matcher 收窄）；创作与课堂两身份源统一为已验证账号 user:<id>、访客 guest:<id>、无 Cookie/空/畸形/解析失败一律 null fail-closed，永不回退裸 guest 读写；创作作品库守卫放行 guest:<id>，历史裸 guest/旧库作品独占认领后 copy-only 复制、原件保留、不自动复制给每个新访客、不自动归入登录账号；练习空身份抛错、练习中心与单元项目单点锁定未知身份；全入口核查（课程/创作/练习/单元项目/学习进度）逐项修复无 owner 全局键与 owner ?? undefined 降级，存储层具体身份校验；相同 Cookie 是同一身份，不虚报隔离。不碰登录流程、Supabase 表结构、guest_snapshots/child_profiles 与 OPS-082 本身；不部署生产，SYS-125 不动。实施基线 main 4496d90f，issue #653。",
-          "acceptance": [
-            "首访 Cookie 实际生效且并发首访收敛为单一身份；回访不重发；已登录用户不发访客 Cookie",
-            "访客 A/B 切换、账号切换、Cookie 失效均不串读串写；无 Cookie/空身份/解析失败不回退裸 guest",
-            "历史裸 guest 作品独占认领后 copy-only，原件保留，未认领者与登录账号不可见",
-            "课程/创作/练习/单元项目/学习进度全部入口逐项核查结论入 PR 说明，无可达无 owner 全局键读写",
-            "方案 §5 测试清单与特别要求验证全过；tsc/eslint 改动文件 0 错误",
-            "独立复审 PASS、CI 全绿、mergeable clean 后合并；不部署生产、不提前关账，OPS-082 在本项合并后启动"
-          ],
-          "evidence": {
-            "pr": "",
-            "verification": "本地实施完成（基线 main 4496d90f）：身份源/首访/并发、创作隔离与独占认领、练习/进度/草稿 owner 隔离等本地测试全过，数字见 PR 说明；真实浏览器与 CI 证据待 PR 后补。"
-          },
-          "notes": "2026-12-11 duan 批准独立实施，须在 OPS-082 之前完成（issue #653）。设计口径：方案步骤 2 的无 cookie 回退裸 guest 与 duan 特别要求冲突，按特别要求 fail-closed；Next 16 已有 proxy.ts，首访生成接在 proxy 而非新增 middleware.ts；方案步骤 3 的 legacy 复制按独占认领收紧。guest_snapshots 保留期天数未核实（代码仅注释提及迁移 202610220011）。"
-        }
+              "id": "OPS-091",
+              "title": "R4 访客身份隔离：统一 guest:<id>/user:<id> 与全入口 fail-closed",
+              "priority": "P0",
+              "category": "identity",
+              "status": "in_progress",
+              "dependencies": [],
+              "scope": "首访生成 kc_guest_id（httpOnly、sameSite lax、生产 secure、path /、30 天，Next 16 proxy 文档请求生成并注入当次请求，matcher 收窄）；创作与课堂两身份源统一为已验证账号 user:<id>、访客 guest:<id>、无 Cookie/空/畸形/解析失败一律 null fail-closed，永不回退裸 guest 读写；创作作品库守卫放行 guest:<id>，历史裸 guest/旧库作品独占认领后 copy-only 复制、原件保留、不自动复制给每个新访客、不自动归入登录账号；练习空身份抛错、练习中心与单元项目单点锁定未知身份；全入口核查（课程/创作/练习/单元项目/学习进度）逐项修复无 owner 全局键与 owner ?? undefined 降级，存储层具体身份校验；相同 Cookie 是同一身份，不虚报隔离。不碰登录流程、Supabase 表结构、guest_snapshots/child_profiles 与 OPS-082 本身；不部署生产，SYS-125 不动。实施基线 main 4496d90f，issue #653。",
+              "acceptance": [
+                "首访 Cookie 实际生效且并发首访收敛为单一身份；回访不重发；已登录用户不发访客 Cookie",
+                "访客 A/B 切换、账号切换、Cookie 失效均不串读串写；无 Cookie/空身份/解析失败不回退裸 guest",
+                "历史裸 guest 作品独占认领后 copy-only，原件保留，未认领者与登录账号不可见",
+                "课程/创作/练习/单元项目/学习进度全部入口逐项核查结论入 PR 说明，无可达无 owner 全局键读写",
+                "方案 §5 测试清单与特别要求验证全过；tsc/eslint 改动文件 0 错误",
+                "独立复审 PASS、CI 全绿、mergeable clean 后合并；不部署生产、不提前关账，OPS-082 在本项合并后启动"
+              ],
+              "evidence": {
+                "pr": "",
+                "verification": "本地实施完成（基线 main 4496d90f）：身份源/首访/并发、创作隔离与独占认领、练习/进度/草稿 owner 隔离等本地测试全过，数字见 PR 说明；真实浏览器与 CI 证据待 PR 后补。"
+              },
+              "notes": "2026-12-11 duan 批准独立实施，须在 OPS-082 之前完成（issue #653）。设计口径：方案步骤 2 的无 cookie 回退裸 guest 与 duan 特别要求冲突，按特别要求 fail-closed；Next 16 已有 proxy.ts，首访生成接在 proxy 而非新增 middleware.ts；方案步骤 3 的 legacy 复制按独占认领收紧。guest_snapshots 保留期天数未核实（代码仅注释提及迁移 202610220011）。"
+            }
     ]
 }

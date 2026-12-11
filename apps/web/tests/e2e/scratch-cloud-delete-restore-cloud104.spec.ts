@@ -27,9 +27,18 @@ async function readLocalDraftBase64(page): Promise<string | null> {
       req.onerror = () => reject(req.error)
     })
     try {
+      // OPS-091: drafts live under the owner-scoped key [owner, lessonId];
+      // the bare lessonId key is the pre-isolation legacy record. Scan keys
+      // and prefer the scoped record, falling back to the legacy original.
+      const keys = await new Promise<IDBValidKey[]>((resolve, reject) => {
+        const req = open.transaction(store, 'readonly').objectStore(store).getAllKeys()
+        req.onsuccess = () => resolve(req.result)
+        req.onerror = () => reject(req.error)
+      })
+      const scoped = keys.find((k) => Array.isArray(k) && k[1] === key)
       const record = await new Promise<{ archive?: unknown } | undefined>((resolve, reject) => {
         const tx = open.transaction(store, 'readonly')
-        const req = tx.objectStore(store).get(key)
+        const req = tx.objectStore(store).get(scoped ?? key)
         req.onsuccess = () => resolve(req.result)
         req.onerror = () => reject(req.error)
       })
