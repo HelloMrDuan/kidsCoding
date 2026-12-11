@@ -1,6 +1,17 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
+// R4: shell drafts are owner-scoped; tests render under a confirmed guest.
+vi.mock('../lesson-draft-boundary', async () => {
+  const { createContext } = await import('react')
+  return {
+    LessonDraftOwnerContext: createContext<string | undefined>(
+      'guest:11111111-1111-4111-8111-111111111111',
+    ),
+    LessonDraftBoundary: ({ children }: { children: React.ReactNode }) => children,
+  }
+})
+
 import { DEMO_A, DEMO_B } from './demo-contracts'
 import { draftKeyFor } from './lesson-contract'
 import { LessonWorkspace } from './lesson-workspace'
@@ -283,7 +294,7 @@ describe('F2 + OPS-023 coexistence: the two stop paths must not double-stop or m
     expect(newRun.stopped).toBe(0)
     expect(screen.getByTestId('ws-probe-running')).toHaveTextContent('未运行')
     // The old lesson's draft stays under its own key.
-    const oldDraft = window.localStorage.getItem(draftKeyFor(DEMO_A.contract.lessonId))
+    const oldDraft = window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:' + draftKeyFor(DEMO_A.contract.lessonId))
     expect(oldDraft).toContain('initial')
     // A late 'finished' from the old run must not pollute the new lesson.
     oldRun.onEvent?.({ kind: 'finished', state: { x: 40, score: 1, running: false, frames: 2 } })

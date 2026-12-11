@@ -5188,6 +5188,28 @@
         "verification": "2026-12-11 duan 裁定方案 1：批准 practice-e2e-g2 步骤 8→12、Job 15→18，只调两处预算，保留 85 条完整 E2E。本地实测见 scope。"
       },
       "notes": "2026-12-11 登记。SYS-108 第 1 节写“15 分钟是当前已确认的 GitHub Runner 作业硬限制”；GitHub 托管 runner 单 Job 平台上限远高于 15 分钟，18 分钟为本项批准的 documented 例外，规范文本是否修订由主架构账号另行裁定，本项不改规范文档。"
+    },
+    {
+      "id": "R4",
+      "title": "访客身份隔离：统一 guest:<id>/user:<id> 与全入口 fail-closed",
+      "priority": "P0",
+      "category": "identity",
+      "status": "in_progress",
+      "dependencies": [],
+      "scope": "首访生成 kc_guest_id（httpOnly、sameSite lax、生产 secure、path /、30 天，Next 16 proxy 文档请求生成并注入当次请求，matcher 收窄）；创作与课堂两身份源统一为已验证账号 user:<id>、访客 guest:<id>、无 Cookie/空/畸形/解析失败一律 null fail-closed，永不回退裸 guest 读写；创作作品库守卫放行 guest:<id>，历史裸 guest/旧库作品独占认领后 copy-only 复制、原件保留、不自动复制给每个新访客、不自动归入登录账号；练习空身份抛错、练习中心与单元项目单点锁定未知身份；全入口核查（课程/创作/练习/单元项目/学习进度）逐项修复无 owner 全局键与 owner ?? undefined 降级，存储层具体身份校验；相同 Cookie 是同一身份，不虚报隔离。不碰登录流程、Supabase 表结构、guest_snapshots/child_profiles 与 OPS-082 本身；不部署生产，SYS-125 不动。实施基线 main 4496d90f，issue #653。",
+      "acceptance": [
+        "首访 Cookie 实际生效且并发首访收敛为单一身份；回访不重发；已登录用户不发访客 Cookie",
+        "访客 A/B 切换、账号切换、Cookie 失效均不串读串写；无 Cookie/空身份/解析失败不回退裸 guest",
+        "历史裸 guest 作品独占认领后 copy-only，原件保留，未认领者与登录账号不可见",
+        "课程/创作/练习/单元项目/学习进度全部入口逐项核查结论入 PR 说明，无可达无 owner 全局键读写",
+        "方案 §5 测试清单与特别要求验证全过；tsc/eslint 改动文件 0 错误",
+        "独立复审 PASS、CI 全绿、mergeable clean 后合并；不部署生产、不提前关账，OPS-082 在本项合并后启动"
+      ],
+      "evidence": {
+        "pr": "",
+        "verification": "本地实施完成（基线 main 4496d90f）：身份源/首访/并发、创作隔离与独占认领、练习/进度/草稿 owner 隔离等本地测试全过，数字见 PR 说明；真实浏览器与 CI 证据待 PR 后补。"
+      },
+      "notes": "2026-12-11 duan 批准独立实施，须在 OPS-082 之前完成（issue #653）。设计口径：方案步骤 2 的无 cookie 回退裸 guest 与 duan 特别要求冲突，按特别要求 fail-closed；Next 16 已有 proxy.ts，首访生成接在 proxy 而非新增 middleware.ts；方案步骤 3 的 legacy 复制按独占认领收紧。guest_snapshots 保留期天数未核实（代码仅注释提及迁移 202610220011）。"
     }
     ]
 }

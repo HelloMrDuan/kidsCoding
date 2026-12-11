@@ -21,6 +21,7 @@ import { CitationAdapter } from '@/features/ai-python/a1-u3-l05-adapter'
 import { L05_WORKSPACE_CONTRACT } from '@/features/ai-python/a1-u3-l05-contract'
 import { emptyDraft } from '@/features/ai-python/a1-u3-l05-draft'
 import { CitationEditorSlot } from '@/features/ai-python/a1-u3-l05-slot'
+import { ClientDraftBoundary } from '@/features/lessons/client-draft-boundary'
 import { LessonWorkspace } from '@/features/lessons/workspace/lesson-workspace'
 
 export default function AiPythonU3L05Page({ params }: { params: Promise<{ lessonId: string }> }) {
@@ -39,6 +40,7 @@ export default function AiPythonU3L05Page({ params }: { params: Promise<{ lesson
   }
 
   return (
+    <ClientDraftBoundary>
     <main className="min-h-screen bg-[var(--kc-canvas)]">
       <section className="kc-page-main">
         <LessonWorkspace
@@ -49,5 +51,6 @@ export default function AiPythonU3L05Page({ params }: { params: Promise<{ lesson
         />
       </section>
     </main>
+    </ClientDraftBoundary>
   )
 }

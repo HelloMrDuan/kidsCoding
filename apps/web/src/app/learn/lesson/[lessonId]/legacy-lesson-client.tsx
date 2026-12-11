@@ -67,19 +67,19 @@ export default function LessonPage() {
   // after hydration. (The blocks initializer below still reads the step-0
   // draft during render, as before: blocks never reach the rendered HTML —
   // they only feed the Blockly effect — so it cannot mismatch hydration.)
+  const draftOwner = useResolvedDraftOwner()
   const [stepIndex, setStepIndex] = useState(0)
   const [resumedFromStep, setResumedFromStep] = useState<number | null>(null)
   const [blocks, setBlocks] = useState<Array<{ type: string }>>(() => {
     if (!lessonId) {
       return []
     }
-    const draft = loadLessonDraft(lessonId, 0)
+    const draft = loadLessonDraft(lessonId, 0, draftOwner)
     return draft && draft.blocks.length > 0 ? draft.blocks : []
   })
   const [localSaveState, setLocalSaveState] =
     useState<LessonLocalSaveState>('unsaved')
   const restoredForRef = useRef<string | null>(null)
-  const draftOwner = useResolvedDraftOwner()
   // 完成流程（奖励 + 本机进度 + 云端同步 + 重试 / 仅用本机继续 + 跳转）：
   // 与新 studio 路由共用的共享 hook（launch-lesson-session.ts）；清草稿
   // 仍按旧路由的按步 sessionStorage 模型（clearLessonDraftsForLesson）。
@@ -93,7 +93,7 @@ export default function LessonPage() {
     lessonId: lessonId ?? '',
     owner: draftOwner,
     onClearDrafts: () => {
-      if (lessonId) clearLessonDraftsForLesson(lessonId)
+      if (lessonId) clearLessonDraftsForLesson(lessonId, draftOwner)
     },
   })
   const blocksRef = useRef<Array<{ type: string }>>(blocks)
@@ -136,11 +136,11 @@ export default function LessonPage() {
         return
       }
 
-      const lastStep = readLastLessonStep(lessonId) ?? 0
+      const lastStep = readLastLessonStep(lessonId, draftOwner) ?? 0
       if (lastStep > 0) {
         setResumedFromStep(lastStep)
         setStepIndex(lastStep)
-        const draft = loadLessonDraft(lessonId, lastStep)
+        const draft = loadLessonDraft(lessonId, lastStep, draftOwner)
         const resumedMistake = getMistakeStepAt(lessonId, lastStep)
         if (draft && draft.blocks.length > 0) {
           blocksRef.current = draft.blocks
@@ -158,13 +158,13 @@ export default function LessonPage() {
         return
       }
 
-      const draft = loadLessonDraft(lessonId, 0)
+      const draft = loadLessonDraft(lessonId, 0, draftOwner)
       setLocalSaveState(draft ? 'saved' : 'unsaved')
     })
     return () => {
       cancelled = true
     }
-  }, [lessonId])
+  }, [draftOwner, lessonId])
 
   const handleSnapshotChange = useCallback(
     (nextBlocks: Array<{ type: string }>) => {
@@ -176,13 +176,13 @@ export default function LessonPage() {
         // The boolean result is the save truth: a failed write must show
         // as failed, never as saved.
         setLocalSaveState(
-          saveLessonDraft(lessonId, stepIndex, nextBlocks)
+          saveLessonDraft(lessonId, stepIndex, nextBlocks, draftOwner)
             ? 'saved'
             : 'failed',
         )
       }
     },
-    [lessonId, stepIndex, setHasRunSuccess],
+    [draftOwner, lessonId, stepIndex, setHasRunSuccess],
   )
 
   const handleRetryLocalSave = useCallback(() => {
@@ -191,16 +191,16 @@ export default function LessonPage() {
     }
 
     setLocalSaveState(
-      saveLessonDraft(lessonId, stepIndex, blocksRef.current)
+      saveLessonDraft(lessonId, stepIndex, blocksRef.current, draftOwner)
         ? 'saved'
         : 'failed',
     )
-  }, [lessonId, stepIndex])
+  }, [draftOwner, lessonId, stepIndex])
 
   const goToStep = useCallback(
     (nextStepIndex: number) => {
       const draft = lessonId
-        ? loadLessonDraft(lessonId, nextStepIndex)
+        ? loadLessonDraft(lessonId, nextStepIndex, draftOwner)
         : null
       // Carry the current blocks forward when there is no saved draft for the
       // next step. Only a saved draft should override the in-progress blocks.
@@ -211,13 +211,13 @@ export default function LessonPage() {
       // UX-502: persist the carried program as the new step's draft, so a
       // reload resumes at the new step instead of restarting at step 0.
       // This also covers the mistake-step pre-built program case.
-      if (lessonId) saveLessonDraft(lessonId, nextStepIndex, nextBlocks)
+      if (lessonId) saveLessonDraft(lessonId, nextStepIndex, nextBlocks, draftOwner)
       blocksRef.current = nextBlocks
       setBlocks(nextBlocks)
       setStepIndex(nextStepIndex)
       setResumedFromStep(null)
       setLocalSaveState(
-        lessonId && loadLessonDraft(lessonId, nextStepIndex)
+        lessonId && loadLessonDraft(lessonId, nextStepIndex, draftOwner)
           ? 'saved'
           : 'unsaved',
       )
@@ -227,7 +227,7 @@ export default function LessonPage() {
       setMistakeAnswer(null)
       setPracticeAnswer(null)
     },
-    [lessonId, setHasRunSuccess, setMistakeObserved, setMistakeAnswer, setPracticeAnswer],
+    [draftOwner, lessonId, setHasRunSuccess, setMistakeObserved, setMistakeAnswer, setPracticeAnswer],
   )
 
   const handleRunSuccess=useCallback(() => {
@@ -257,9 +257,9 @@ export default function LessonPage() {
     blocksRef.current = wrong
     setBlocks(wrong)
     setHasRunSuccess(false)
-    if (lessonId) setLocalSaveState(saveLessonDraft(lessonId, stepIndex, wrong) ? 'saved' : 'failed')
+    if (lessonId) setLocalSaveState(saveLessonDraft(lessonId, stepIndex, wrong, draftOwner) ? 'saved' : 'failed')
     setWorkspaceVersion((version) => version + 1)
-  }, [lessonId, stepIndex, setHasRunSuccess, setWorkspaceVersion])
+  }, [draftOwner, lessonId, stepIndex, setHasRunSuccess, setWorkspaceVersion])
   // TQ-011: once the child answers, the “先回答/先猜一猜” nudge is no longer true; show the
   // last real result again instead of a stale instruction.
   const handlePracticeAnswer = useCallback((answerId: string) => {
@@ -397,7 +397,7 @@ export default function LessonPage() {
     setHasRunSuccess(false)
 
     if (stepIndex < currentLesson.steps.length - 1) {
-      clearLessonDraft(currentLesson.id, stepIndex)
+      clearLessonDraft(currentLesson.id, stepIndex, draftOwner)
       goToStep(stepIndex + 1)
       // TQ-011: after the practice the result is the practice's own (not the main build's again).
       setFeedback(practiceStep ? practiceStep.done : getFoundationLessonFeedback(currentLesson.id, 'progress'))

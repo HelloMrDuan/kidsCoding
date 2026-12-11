@@ -100,8 +100,8 @@ describe('forest-hello draft', () => {
   })
 
   it('legacy import: no old draft means no import', () => {
-    expect(hasLegacyForestDraft()).toBe(false)
-    expect(importLegacyForestDraft()).toEqual({
+    expect(hasLegacyForestDraft('guest:11111111-1111-4111-8111-111111111111')).toBe(false)
+    expect(importLegacyForestDraft('guest:11111111-1111-4111-8111-111111111111')).toEqual({
       ok: false,
       reason: '旧课堂没有找到可导入的草稿。',
     })
@@ -110,8 +110,8 @@ describe('forest-hello draft', () => {
   it('legacy import: programs and furthest step carry over, passed stays empty', () => {
     seedLegacy(0, [{ type: 'when_start' }])
     seedLegacy(1, [{ type: 'when_start' }, { type: 'move_right' }])
-    expect(hasLegacyForestDraft()).toBe(true)
-    const result = importLegacyForestDraft()
+    expect(hasLegacyForestDraft('guest:11111111-1111-4111-8111-111111111111')).toBe(true)
+    const result = importLegacyForestDraft('guest:11111111-1111-4111-8111-111111111111')
     expect(result.ok).toBe(true)
     if (!result.ok) return
     expect(result.fromStep).toBe(1)
@@ -132,7 +132,7 @@ describe('forest-hello draft', () => {
   it('legacy import: unknown block fails the whole import, honestly', () => {
     seedLegacy(0, [{ type: 'when_start' }])
     seedLegacy(1, [{ type: 'when_start' }, { type: 'say_line' }])
-    const result = importLegacyForestDraft()
+    const result = importLegacyForestDraft('guest:11111111-1111-4111-8111-111111111111')
     expect(result.ok).toBe(false)
     if (result.ok) return
     expect(result.reason).toContain('say_line')
@@ -141,7 +141,7 @@ describe('forest-hello draft', () => {
 
   it('legacy import: corrupt JSON in an old key is ignored, not imported', () => {
     window.sessionStorage.setItem(LEGACY_KEY(0), '{not json')
-    expect(hasLegacyForestDraft()).toBe(false)
-    expect(importLegacyForestDraft().ok).toBe(false)
+    expect(hasLegacyForestDraft('guest:11111111-1111-4111-8111-111111111111')).toBe(false)
+    expect(importLegacyForestDraft('guest:11111111-1111-4111-8111-111111111111').ok).toBe(false)
   })
 })

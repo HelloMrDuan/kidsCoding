@@ -5,10 +5,13 @@
  * 存到浏览器 IndexedDB（不要只靠内存）；页面加载时若库里有已保存作品，
  * 通过桥接把它载入 GUI，恢复上次的作品。保存、关闭、重新打开后作品仍在。
  *
- * 安全与隐私：只存本页自己的作品（key 固定为 'current'，单份）；
+ * 安全与隐私：只存当前 owner 自己的作品（key 为 owner + 'current'，单份）；
+ * 历史无 owner 的 'current' 只经独占认领读取，原件保留；
  * 不上传、不跨站共享；数据只在孩子自己的浏览器里。
  * IndexedDB 不可用时（隐私模式禁用等）抛错，调用方如实提示，不静默丢作品。
  */
+
+import { isKnownOwner, LESSON_DRAFT_OWNER_STORAGE_KEY, legacyDraftClaimable } from '../legacy-draft-claim'
 
 const DB_NAME = 'kidscoding-dance-show'
 const STORE_NAME = 'projects'
@@ -91,11 +94,21 @@ function run<T>(
   )
 }
 
+function assertKnownOwner(owner: string | null | undefined): asserts owner is string {
+  if (!isKnownOwner(owner)) throw new Error('当前账号无法确认，无法读写本机作品。')
+}
+
+function ownerKey(owner: string) {
+  return [owner, CURRENT_KEY]
+}
+
 /** 保存当前作品（覆盖上一份）。返回保存时间戳。 */
 export async function saveProjectToStore(
+  owner: string | null | undefined,
   sb3: ArrayBuffer,
   source: SavedProject['source'],
 ): Promise<number> {
+  assertKnownOwner(owner)
   const savedAt = Date.now()
   const record: SavedProject = {
     sb3,
@@ -103,20 +116,47 @@ export async function saveProjectToStore(
     byteLength: sb3.byteLength,
     source,
   }
-  await run('readwrite', (store) => store.put(record, CURRENT_KEY))
+  await run('readwrite', (store) => store.put(record, ownerKey(owner)))
   return savedAt
 }
 
 /** 读出上次保存的作品；没有保存过时返回 null。 */
-export async function loadSavedProject(): Promise<SavedProject | null> {
-  const record = await run<SavedProject | undefined>('readonly', (store) =>
-    store.get(CURRENT_KEY),
+export async function loadSavedProject(
+  owner: string | null | undefined,
+): Promise<SavedProject | null> {
+  assertKnownOwner(owner)
+  let record = await run<SavedProject | undefined>('readonly', (store) =>
+    store.get(ownerKey(owner)),
   )
+  if (!record) {
+    // Exclusive legacy claim for the historical ownerless 'current' record:
+    // only the claiming guest reads it; the original is preserved and the
+    // next save copies it under the scoped key.
+    let stamp: string | null = null
+    try {
+      stamp = window.localStorage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY)
+    } catch {
+      stamp = null
+    }
+    if (legacyDraftClaimable(owner, stamp)) {
+      record = await run<SavedProject | undefined>('readonly', (store) =>
+        store.get(CURRENT_KEY),
+      )
+      if (record && stamp !== owner) {
+        try {
+          window.localStorage.setItem(LESSON_DRAFT_OWNER_STORAGE_KEY, owner)
+        } catch {
+          // Claim stamp could not persist; still return the claimed work.
+        }
+      }
+    }
+  }
   if (!record || !(record.sb3 instanceof ArrayBuffer)) return null
   return record
 }
 
 /** 清空已保存的作品（需要时调用；正常流程不自动清空）。 */
-export async function clearSavedProject(): Promise<void> {
-  await run('readwrite', (store) => store.delete(CURRENT_KEY))
+export async function clearSavedProject(owner: string | null | undefined): Promise<void> {
+  assertKnownOwner(owner)
+  await run('readwrite', (store) => store.delete(ownerKey(owner)))
 }

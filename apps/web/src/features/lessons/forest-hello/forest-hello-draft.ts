@@ -19,6 +19,24 @@ import {
   readLastLessonStep,
 } from '@/features/progress/lesson-draft'
 import type { ProgramBlock } from '@/features/lessons/blockly/program-tree'
+import {
+  isKnownOwner,
+  LESSON_DRAFT_OWNER_STORAGE_KEY,
+  legacyDraftClaimable,
+} from '@/features/lessons/legacy-draft-claim'
+
+/** R4: legacy step drafts are only visible to their exclusive claimant. */
+function legacyClaimableFor(owner: string | null | undefined): boolean {
+  if (!isKnownOwner(owner) || typeof window === 'undefined') return false
+  try {
+    return legacyDraftClaimable(
+      owner,
+      window.localStorage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY),
+    )
+  } catch {
+    return false
+  }
+}
 
 export const FOREST_LESSON_ID = 'lesson-01-forest-hello'
 export const FOREST_DRAFT_KEY = 'kidscoding-draft:lesson-01-forest-hello'
@@ -148,8 +166,8 @@ export function coerceForestDraft(value: unknown): ForestSlotData {
 }
 
 /** 旧课堂是否留有有效草稿（任一关有可读的旧键）。 */
-export function hasLegacyForestDraft(): boolean {
-  return readLastLessonStep(FOREST_LESSON_ID) !== null
+export function hasLegacyForestDraft(owner: string | null | undefined): boolean {
+  return legacyClaimableFor(owner) && readLastLessonStep(FOREST_LESSON_ID) !== null
 }
 
 export type LegacyForestImport =
@@ -173,7 +191,12 @@ export type LegacyForestImport =
  *   须重新运行才能通过；失败次数归零。
  * - 缺失的中间关按初始程序回填（第 4 关为设计错误程序，其余为空）。
  */
-export function importLegacyForestDraft(): LegacyForestImport {
+export function importLegacyForestDraft(
+  owner: string | null | undefined,
+): LegacyForestImport {
+  if (!legacyClaimableFor(owner)) {
+    return { ok: false, reason: '旧课堂草稿归属无法确认，未导入。' }
+  }
   const lastStep = readLastLessonStep(FOREST_LESSON_ID)
   if (lastStep === null) {
     return { ok: false, reason: '旧课堂没有找到可导入的草稿。' }
@@ -206,6 +229,13 @@ export function importLegacyForestDraft(): LegacyForestImport {
   }
   for (let index = lastStep + 1; index < FOREST_STEP_IDS.length; index += 1) {
     programs[FOREST_STEP_IDS[index]] = forestStarterProgram(FOREST_STEP_IDS[index])
+  }
+  if (isKnownOwner(owner)) {
+    try {
+      window.localStorage.setItem(LESSON_DRAFT_OWNER_STORAGE_KEY, owner)
+    } catch {
+      // Claim stamp best-effort; import already owner-gated.
+    }
   }
   return {
     ok: true,

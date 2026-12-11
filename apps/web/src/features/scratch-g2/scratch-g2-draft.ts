@@ -1,5 +1,7 @@
 // Stores genuine Scratch VM .sb3 bytes per G2 lesson in this browser's IndexedDB.
 // Separate database from the G3 meteor lab; never uploads, never a verified grade.
+import { isKnownOwner, LESSON_DRAFT_OWNER_STORAGE_KEY, legacyDraftClaimable } from '@/features/lessons/legacy-draft-claim'
+
 const DATABASE = 'kidscoding-scratch-g2-v1'
 const STORE = 'projects'
 const LIMIT = 5_000_000
@@ -46,29 +48,56 @@ function database(): Promise<IDBDatabase> {
   })
 }
 
-export async function readG2Draft(lessonId: string): Promise<ArrayBuffer | null> {
+function assertKnownOwner(owner: string | null | undefined): asserts owner is string {
+  if (!isKnownOwner(owner)) throw new Error('当前账号无法确认，无法读写本机草稿。')
+}
+
+async function readArchive(db: IDBDatabase, key: IDBValidKey): Promise<ArrayBuffer | null> {
+  return await new Promise((resolve, reject) => {
+    const req = db.transaction(STORE, 'readonly').objectStore(STORE).get(key)
+    req.onsuccess = () => {
+      const candidate: unknown = req.result?.archive
+      resolve(isG2Archive(candidate) ? candidate : null)
+    }
+    req.onerror = () => reject(req.error ?? new Error('草稿读取失败'))
+  })
+}
+
+export async function readG2Draft(
+  owner: string | null | undefined,
+  lessonId: string,
+): Promise<ArrayBuffer | null> {
+  assertKnownOwner(owner)
   if (!isG2DraftKey(lessonId)) return null
   const db = await database()
   try {
-    return await new Promise((resolve, reject) => {
-      const req = db.transaction(STORE, 'readonly').objectStore(STORE).get(lessonId)
-      req.onsuccess = () => {
-        const candidate: unknown = req.result?.archive
-        resolve(isG2Archive(candidate) ? candidate : null)
-      }
-      req.onerror = () => reject(req.error ?? new Error('草稿读取失败'))
-    })
+    const scoped = await readArchive(db, [owner, lessonId])
+    if (scoped) return scoped
+    // Exclusive legacy claim for the historical ownerless key; original preserved.
+    let stamp: string | null = null
+    try { stamp = window.localStorage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY) } catch { stamp = null }
+    if (!legacyDraftClaimable(owner, stamp)) return null
+    const legacy = await readArchive(db, lessonId)
+    if (legacy && stamp !== owner) {
+      try { window.localStorage.setItem(LESSON_DRAFT_OWNER_STORAGE_KEY, owner) } catch { /* stamp best-effort */ }
+    }
+    return legacy
   } finally { db.close() }
 }
 
-export async function saveG2Draft(lessonId: string, archive: ArrayBuffer): Promise<void> {
+export async function saveG2Draft(
+  owner: string | null | undefined,
+  lessonId: string,
+  archive: ArrayBuffer,
+): Promise<void> {
+  assertKnownOwner(owner)
   if (!isG2DraftKey(lessonId)) throw new Error('课程或练习编号无效')
   if (!isG2Archive(archive)) throw new Error('不是有效的 Scratch 项目文件')
   const db = await database()
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE, 'readwrite')
-      tx.objectStore(STORE).put({archive, savedAt: new Date().toISOString()}, lessonId)
+      tx.objectStore(STORE).put({archive, savedAt: new Date().toISOString()}, [owner, lessonId])
       tx.oncomplete = () => resolve()
       tx.onerror = () => reject(tx.error ?? new Error('本机保存失败'))
       tx.onabort = () => reject(tx.error ?? new Error('本机保存已取消'))
@@ -76,13 +105,14 @@ export async function saveG2Draft(lessonId: string, archive: ArrayBuffer): Promi
   } finally { db.close() }
 }
 
-export async function removeG2Draft(lessonId: string): Promise<void> {
+export async function removeG2Draft(owner: string | null | undefined, lessonId: string): Promise<void> {
+  assertKnownOwner(owner)
   if (!isG2DraftKey(lessonId)) return
   const db = await database()
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE, 'readwrite')
-      tx.objectStore(STORE).delete(lessonId)
+      tx.objectStore(STORE).delete([owner, lessonId])
       tx.oncomplete = () => resolve()
       tx.onerror = () => reject(tx.error ?? new Error('删除本机草稿失败'))
       tx.onabort = () => reject(tx.error ?? new Error('删除本机草稿已取消'))

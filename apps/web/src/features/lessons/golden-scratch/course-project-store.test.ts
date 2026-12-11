@@ -1,6 +1,6 @@
 import JSZip from 'jszip'
 import { describe, expect, it } from 'vitest'
-import { restoreCourseProject } from './course-project-store'
+import { loadCourseProject, removeCourseProject, restoreCourseProject, saveCourseProject } from './course-project-store'
 import { sameScratchContents } from './same-scratch-contents'
 
 describe('Scratch course verification', () => {
@@ -30,5 +30,22 @@ describe('Scratch course verification', () => {
     expect(await sameScratchContents(original, await bundle('original', 'chime', secondDate))).toBe(true)
     expect(await sameScratchContents(original, await bundle('changed', 'chime', firstDate))).toBe(false)
     expect(await sameScratchContents(original, await bundle('original', 'quiet', firstDate))).toBe(false)
+  })
+})
+
+describe('course project store identity guard (R4)', () => {
+  it('rejects unknown/empty owners before touching IndexedDB', async () => {
+    const project = {
+      archive: new ArrayBuffer(8),
+      stepIndex: 0,
+      observed: false,
+      achievementEarned: false,
+      verified: false,
+      revision: 0,
+    }
+    await expect(loadCourseProject('', 'G3-U1-L01')).rejects.toThrow('当前账号无法确认')
+    await expect(loadCourseProject('someone', 'G3-U1-L01')).rejects.toThrow('当前账号无法确认')
+    await expect(saveCourseProject('', 'G3-U1-L01', project)).rejects.toThrow('当前账号无法确认')
+    await expect(removeCourseProject('guest:', 'G3-U1-L01')).rejects.toThrow('当前账号无法确认')
   })
 })

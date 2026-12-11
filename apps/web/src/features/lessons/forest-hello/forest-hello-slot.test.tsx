@@ -1,6 +1,17 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+// R4: legacy import is owner-claim gated; tests render under a confirmed guest.
+vi.mock('@/features/lessons/lesson-draft-boundary', async () => {
+  const { createContext } = await import('react')
+  return {
+    LessonDraftOwnerContext: createContext<string | undefined>(
+      'guest:11111111-1111-4111-8111-111111111111',
+    ),
+    LessonDraftBoundary: ({ children }: { children: React.ReactNode }) => children,
+  }
+})
+
 import type { EditorSlotProps } from '@/features/lessons/workspace/workspace-slots'
 
 const { push } = vi.hoisted(() => ({ push: vi.fn() }))

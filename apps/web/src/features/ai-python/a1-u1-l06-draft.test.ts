@@ -71,12 +71,12 @@ describe('A1-U1-L06 draft persistence', () => {
 
   it('saveDraft persists when a window exists and never throws', () => {
     const draft = markEdited(emptyDraft(V1, V2), 'v2')
-    const saved = saveDraft(draft)
+    const saved = saveDraft('guest:11111111-1111-4111-8111-111111111111', draft)
     if (typeof window === 'undefined') {
       expect(saved).toBe(false)
     } else {
       expect(saved).toBe(true)
-      expect(getDraftSnapshot()).toEqual(draft)
+      expect(getDraftSnapshot('guest:11111111-1111-4111-8111-111111111111')).toEqual(draft)
     }
   })
 })

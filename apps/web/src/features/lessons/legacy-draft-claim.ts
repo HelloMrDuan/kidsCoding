@@ -1,5 +1,7 @@
 import { LESSON_DRAFT_OWNER_STORAGE_KEY } from './scoped-draft-key'
 
+export { LESSON_DRAFT_OWNER_STORAGE_KEY }
+
 /**
  * Shared claim policy for ownerless lesson drafts written before owner
  * isolation existed (`kidscoding-draft:<lessonId>` from the launch classrooms
@@ -20,11 +22,13 @@ import { LESSON_DRAFT_OWNER_STORAGE_KEY } from './scoped-draft-key'
  */
 
 export function isGuestOwner(owner: string): boolean {
-  return owner === 'guest' || owner.startsWith('guest:')
+  // Bare `guest` is the historical pre-cookie identity (claim stamps and
+  // legacy rows only; identity sources never produce it after R4).
+  return owner === 'guest' || (owner.startsWith('guest:') && owner.length > 'guest:'.length)
 }
 
 export function isUserOwner(owner: string): boolean {
-  return owner.startsWith('user:')
+  return owner.startsWith('user:') && owner.length > 'user:'.length
 }
 
 export function isKnownOwner(owner: string | null | undefined): owner is string {

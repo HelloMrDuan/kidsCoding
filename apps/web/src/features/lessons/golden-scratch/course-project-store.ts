@@ -1,3 +1,10 @@
+import { isKnownOwner } from '../legacy-draft-claim'
+
+/** R4: storage-layer identity check — unknown/empty owners never read or write. */
+function assertKnownOwner(owner: string) {
+  if (!isKnownOwner(owner)) throw new Error('当前账号无法确认，无法读写本机作品。')
+}
+
 type ScratchCourseProject = {
   archive: ArrayBuffer
   stepIndex: number
@@ -29,6 +36,7 @@ async function database() {
 }
 
 export async function loadCourseProject(owner: string, lessonId: string) {
+  assertKnownOwner(owner)
   const db = await database()
   try {
     return await new Promise<ScratchCourseProject | undefined>((resolve, reject) => {
@@ -42,6 +50,7 @@ export async function loadCourseProject(owner: string, lessonId: string) {
 }
 
 export async function saveCourseProject(owner: string, lessonId: string, next: ScratchCourseProject) {
+  assertKnownOwner(owner)
   const db = await database()
   try {
     return await new Promise<number>((resolve, reject) => {
@@ -69,6 +78,7 @@ export async function saveCourseProject(owner: string, lessonId: string, next: S
 
 /** Remove only the practice archive; classroom keys use a different lessonId and are untouched. */
 export async function removeCourseProject(owner: string, lessonId: string) {
+  assertKnownOwner(owner)
   const db = await database()
   try {
     await new Promise<void>((resolve, reject) => {

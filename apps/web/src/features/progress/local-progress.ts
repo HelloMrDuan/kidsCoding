@@ -165,9 +165,8 @@ function removeEnvelope(key: string) {
 /**
  * The child's progress for the resolved owner.
  *
- * - `owner === undefined` keeps the historical browser-global read for
- *   callers that have not resolved identity yet (tests and compatibility).
- * - `owner === null` / unknown fails closed to the default progress.
+ * - `owner === undefined` / `null` / unknown fails closed to the default
+ *   progress (R4: no caller may read the browser-global envelope).
  * - a resolved owner reads its own scoped envelope first; only its claimant
  *   may fall back to the legacy browser-global envelope.
  * - signed-in accounts never inherit the browser guest's progress.
@@ -177,9 +176,6 @@ export function readGuestProgress(owner?: string | null): GuestProgress {
     return defaultGuestProgress
   }
 
-  if (owner === undefined) {
-    return readEnvelope(GUEST_PROGRESS_STORAGE_KEY) ?? defaultGuestProgress
-  }
   if (!isKnownProgressOwner(owner)) {
     return defaultGuestProgress
   }
@@ -209,44 +205,25 @@ export function readGuestProgress(owner?: string | null): GuestProgress {
 /**
  * Persist progress for the resolved owner.
  *
- * - `owner === undefined` writes the legacy browser-global envelope only.
- * - a resolved owner writes its own scoped key; two guests switching in one
- *   browser can never overwrite each other.
- * - an owner that is the legacy envelope's claimant also mirrors the write
- *   to `kc-progress` (old readers and compatibility fixtures keep working);
- *   mirror failures do not undo the real scoped save.
- * - an unresolved owner (`null`/unknown) refuses to write: silently writing
- *   the browser-global envelope would attribute this child's work to whoever
- *   claimed it before.
+ * - a resolved owner writes its own scoped key only; two guests switching
+ *   in one browser can never overwrite each other, and the legacy
+ *   browser-global envelope is preserved untouched (copy-only claim).
+ * - an unresolved owner (`undefined`/`null`/unknown) refuses to write.
  */
 export function writeGuestProgress(next: GuestProgress, owner?: string | null) {
   if (typeof window === 'undefined') {
     return
   }
 
-  if (owner === undefined) {
-    writeEnvelope(GUEST_PROGRESS_STORAGE_KEY, next)
-    return
-  }
   if (!isKnownProgressOwner(owner)) {
     throw new Error('progress owner unavailable')
   }
 
   writeEnvelope(progressStorageKeyFor(owner), next)
-
-  if (!isGuestProgressOwner(owner)) {
-    return
-  }
-  // A guest's scoped write is already the authoritative save. Mirroring is
-  // only allowed for the legacy envelope's claimant (never for guest:B).
-  if (!legacyEnvelopeClaimable(owner)) {
-    return
-  }
-  claimLegacyEnvelope(owner)
-  try {
-    writeEnvelope(GUEST_PROGRESS_STORAGE_KEY, next)
-  } catch {
-    // The scoped save above succeeded; the compatibility copy is best effort.
+  // A guest claimant stamps the legacy envelope as adopted; the legacy
+  // original itself is never overwritten or deleted by a save.
+  if (isGuestProgressOwner(owner) && legacyEnvelopeClaimable(owner)) {
+    claimLegacyEnvelope(owner)
   }
 }
 
@@ -255,32 +232,13 @@ export function clearGuestProgress(owner?: string | null) {
     return
   }
 
-  if (owner === undefined) {
-    removeEnvelope(GUEST_PROGRESS_STORAGE_KEY)
-    try {
-      window.localStorage.removeItem(GUEST_PROGRESS_OWNER_STORAGE_KEY)
-    } catch {
-      /* ignore */
-    }
-    window.dispatchEvent(new Event(CHANGE_EVENT))
-    return
-  }
-
   if (!isKnownProgressOwner(owner)) {
     return
   }
 
   removeEnvelope(progressStorageKeyFor(owner))
-  // Clearing the claimant's progress also clears the legacy copy it owned;
-  // another guest's envelope is never touched.
-  if (isGuestProgressOwner(owner) && readClaimStamp() === owner) {
-    removeEnvelope(GUEST_PROGRESS_STORAGE_KEY)
-    try {
-      window.localStorage.removeItem(GUEST_PROGRESS_OWNER_STORAGE_KEY)
-    } catch {
-      /* ignore */
-    }
-  }
+  // R4: the legacy original and its claim stamp are preserved, so clearing
+  // one guest can never hand the historical envelope to the next visitor.
   window.dispatchEvent(new Event(CHANGE_EVENT))
 }
 

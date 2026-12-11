@@ -10,6 +10,8 @@ import {beatSummary, filmSummary, flightSummary, syncSummary, L12_FILM_MIN_MS, L
 import {ScratchG2Blocks} from './scratch-g2-blocks'
 import {changedValues, valuesForTarget, type G2Program, type G2Values} from './scratch-g2-program'
 import {decodeSampleArchive, isG2Archive, readG2Draft, removeG2Draft, saveG2Draft} from './scratch-g2-draft'
+import {isKnownOwner} from '@/features/lessons/legacy-draft-claim'
+import {useResolvedDraftOwner} from '@/features/lessons/use-resolved-draft-owner'
 
 type CostumeAsset = {name: string; uri: string; w: number; h: number; cx: number; cy: number}
 type TargetAsset = {name: string; isStage: boolean; costumes: CostumeAsset[]; sounds: string[]; soundUris?: Record<string, string>}
@@ -102,6 +104,7 @@ export type G2PracticeBinding = {
 }
 
 export function ScratchG2Lab({lesson, practice}: {lesson: G2Lesson; practice?: G2PracticeBinding}) {
+  const owner = useResolvedDraftOwner()
   const frame = useRef<HTMLIFrameElement>(null)
   const id = useRef(0)
   const [loaded, setLoaded] = useState(false)
@@ -206,7 +209,7 @@ export function ScratchG2Lab({lesson, practice}: {lesson: G2Lesson; practice?: G
       started = true
       try {
         let saved: ArrayBuffer | null = null
-        try { saved = await readG2Draft(draftKey) } catch { /* IndexedDB may be unavailable; the sample still loads. */ }
+        try { saved = await readG2Draft(owner, draftKey) } catch { /* IndexedDB may be unavailable; the sample still loads. */ }
         if (destroyed) return
         if (saved) {
           loadingSaved = true
@@ -484,7 +487,7 @@ export function ScratchG2Lab({lesson, practice}: {lesson: G2Lesson; practice?: G
           setSaving(false)
           setDraftStatus('Scratch VM 返回的草稿无效，本机原草稿没有改动。')
         } else {
-          void saveG2Draft(draftKey, msg.archive).then(() => {
+          void saveG2Draft(owner, draftKey, msg.archive).then(() => {
             if (!destroyed) setDraftStatus('已在本机自动保存真实 Scratch .sb3，刷新或关闭页面后仍可恢复。')
           }).catch(error => {
             if (!destroyed) setDraftStatus('本机自动保存失败：' + String(error))
@@ -547,7 +550,7 @@ export function ScratchG2Lab({lesson, practice}: {lesson: G2Lesson; practice?: G
       window.removeEventListener('message', listener)
       iframe?.contentWindow?.postMessage({kind: 'STOP', id: id.current}, '*')
     }
-  }, [draftKey, lesson.exportName, lesson.showFilm, loadArchive, loadSample, post])
+  }, [draftKey, lesson.exportName, lesson.showFilm, loadArchive, loadSample, owner, post])
 
   function select(name: string) {
     if (name === selected) return
@@ -576,7 +579,7 @@ export function ScratchG2Lab({lesson, practice}: {lesson: G2Lesson; practice?: G
     if (busy) return
     setImporting(true)
     try {
-      await removeG2Draft(draftKey)
+      await removeG2Draft(owner, draftKey)
       setDraftStatus('已清理这台设备保存的本课草稿。')
       await loadSample()
     } catch (error) {
@@ -612,6 +615,9 @@ export function ScratchG2Lab({lesson, practice}: {lesson: G2Lesson; practice?: G
     return {transform: `rotate(${direction - 90}deg)`, transformOrigin: origin}
   }
 
+  if (!isKnownOwner(owner)) {
+    return <main className="min-h-screen px-4 py-8"><p role="alert">当前账号无法确认，课堂草稿已锁定。请刷新页面后重试。</p></main>
+  }
   return (
     <main className="min-h-screen bg-[linear-gradient(155deg,#eaf8ff,#f5f4ff_60%,#fff3dd)] px-4 py-8 text-slate-900">
       <div className="mx-auto max-w-5xl space-y-5">

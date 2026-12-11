@@ -20,6 +20,7 @@ import { JsonAdapter } from '@/features/ai-python/a1-u3-l03-adapter'
 import { L03_WORKSPACE_CONTRACT } from '@/features/ai-python/a1-u3-l03-contract'
 import { emptyDraft } from '@/features/ai-python/a1-u3-l03-draft'
 import { JsonEditorSlot } from '@/features/ai-python/a1-u3-l03-slot'
+import { ClientDraftBoundary } from '@/features/lessons/client-draft-boundary'
 import { LessonWorkspace } from '@/features/lessons/workspace/lesson-workspace'
 
 export default function AiPythonU3L03Page({ params }: { params: Promise<{ lessonId: string }> }) {
@@ -38,6 +39,7 @@ export default function AiPythonU3L03Page({ params }: { params: Promise<{ lesson
   }
 
   return (
+    <ClientDraftBoundary>
     <main className="min-h-screen bg-[var(--kc-canvas)]">
       <section className="kc-page-main">
         <LessonWorkspace
@@ -48,5 +50,6 @@ export default function AiPythonU3L03Page({ params }: { params: Promise<{ lesson
         />
       </section>
     </main>
+    </ClientDraftBoundary>
   )
 }

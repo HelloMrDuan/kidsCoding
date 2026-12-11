@@ -41,13 +41,14 @@ export default function AssessmentPage() {
   // `loaded` gate is what prevents that race. Correctness is guarded by
   // the production-build E2E, not by the lint heuristic.
   useEffect(() => {
+    if (!draftOwner) return
     // eslint-disable-next-line react-hooks/set-state-in-effect -- see above.
-    setSession(readOnboardingSession())
+    setSession(readOnboardingSession(draftOwner))
     setLoaded(true)
     return subscribeOnboardingSession(() => {
-      setSession(readOnboardingSession())
+      setSession(readOnboardingSession(draftOwner))
     })
-  }, [])
+  }, [draftOwner])
 
   useEffect(() => {
     if (loaded && !session.ageBand) {
@@ -90,7 +91,7 @@ export default function AssessmentPage() {
           questions={assessmentQuestions}
           initialAnswers={session.answers}
           onProgress={(answers) => {
-            writeOnboardingSession({ ...session, answers })
+            writeOnboardingSession(draftOwner, { ...session, answers })
           }}
           onComplete={async ({ answers, recommendedLevel }) => {
             const nextSession = {
@@ -99,7 +100,7 @@ export default function AssessmentPage() {
               recommendedLevel,
             }
 
-            writeOnboardingSession(nextSession)
+            writeOnboardingSession(draftOwner, nextSession)
             await syncGuestSnapshot({
               onboarding: nextSession,
               progress: readGuestProgress(draftOwner),

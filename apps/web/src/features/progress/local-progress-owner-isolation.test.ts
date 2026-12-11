@@ -72,9 +72,8 @@ describe('kc-progress owner attribution (PR #573 review P1-2)', () => {
     expect(readGuestProgress('guest:family-b')).toEqual(bFirst)
     expect(readGuestProgress('guest:family-a')).toEqual(aSecond)
 
-    // The claimant's compatibility mirror carries A's latest state only.
-    expect(JSON.parse(window.localStorage.getItem(GUEST_PROGRESS_STORAGE_KEY) ?? '{}').completedLessonIds)
-      .toEqual(['G1-U1-L01', 'G1-U1-L03'])
+    // R4 copy-only: the legacy envelope is never mirrored/overwritten.
+    expect(window.localStorage.getItem(GUEST_PROGRESS_STORAGE_KEY)).toBeNull()
   })
 
   it('keeps both owners\' scoped envelopes side by side', () => {
@@ -101,9 +100,9 @@ describe('kc-progress owner attribution (PR #573 review P1-2)', () => {
     expect(readGuestProgress('user:a')).toEqual(defaultGuestProgress)
     writeGuestProgress(progressAt('G1-U1-L02'), 'user:a')
 
-    // Guest data and the guest claim are untouched by the account write.
-    expect(JSON.parse(window.localStorage.getItem(GUEST_PROGRESS_STORAGE_KEY) ?? '{}').completedLessonIds)
-      .toEqual(['G1-U1-L01'])
+    // Guest data and the guest claim are untouched by the account write;
+    // the legacy envelope was never written (copy-only).
+    expect(window.localStorage.getItem(GUEST_PROGRESS_STORAGE_KEY)).toBeNull()
     expect(window.localStorage.getItem(GUEST_PROGRESS_OWNER_STORAGE_KEY)).toBe('guest')
     expect(readGuestProgress('guest').completedLessonIds).toEqual(['G1-U1-L01'])
     expect(readGuestProgress('user:a').completedLessonIds).toEqual(['G1-U1-L02'])
@@ -132,11 +131,11 @@ describe('kc-progress owner attribution (PR #573 review P1-2)', () => {
     expect(window.localStorage.getItem(GUEST_PROGRESS_OWNER_STORAGE_KEY)).toBeNull()
   })
 
-  it('keeps the legacy no-argument path for callers without identity', () => {
+  it('fails closed for callers without identity (no legacy no-argument path)', () => {
     window.localStorage.setItem(GUEST_PROGRESS_STORAGE_KEY, JSON.stringify(progressAt('G1-U1-L01')))
-    expect(readGuestProgress().completedLessonIds).toEqual(['G1-U1-L01'])
-    writeGuestProgress(progressAt('G1-U1-L02'))
+    expect(readGuestProgress()).toEqual(defaultGuestProgress)
+    expect(() => writeGuestProgress(progressAt('G1-U1-L02'))).toThrow()
     expect(JSON.parse(window.localStorage.getItem(GUEST_PROGRESS_STORAGE_KEY) ?? '{}').completedLessonIds)
-      .toEqual(['G1-U1-L02'])
+      .toEqual(['G1-U1-L01'])
   })
 })

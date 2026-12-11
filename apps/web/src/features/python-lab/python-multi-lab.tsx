@@ -5,6 +5,9 @@ import { useEffect, useRef, useState } from 'react'
 import {gradeMultiCases,pythonPracticeLessons,isCustomArgsDifferentFromCases,type MultiPythonLessonId} from './python-multi-grade'
 import {pythonHintLayers} from './python-error-hints'
 import {downloadPythonFile} from '@/features/progress/python-download'
+import {isKnownOwner} from '@/features/lessons/legacy-draft-claim'
+import {readOwnerScoped, writeOwnerScoped} from '@/features/lessons/owner-scoped-storage'
+import {useResolvedDraftOwner} from '@/features/lessons/use-resolved-draft-owner'
 
 const PREFIX='kids-python-local-practice-v1:'
 type RunMsg={kind:'FRAME_READY'|'LOADED'|'RESULT';id?:number;error?:string|null;cases?:unknown;output?:string;custom?:unknown}
@@ -24,6 +27,7 @@ const CUSTOM_ARG_TEXTAREA: Partial<Record<MultiPythonLessonId, readonly number[]
 }
 
 export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
+  const owner=useResolvedDraftOwner()
   const lesson=pythonPracticeLessons[lessonId]
   const [source,setSource]=useState<string>(lesson.startCode)
   const [ready,setReady]=useState(false)
@@ -52,7 +56,7 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
   useEffect(()=>{
     const timer=window.setTimeout(()=>{
     try {
-      const raw=window.localStorage.getItem(PREFIX+lessonId)
+      const raw=readOwnerScoped(owner,PREFIX+lessonId)
       if(raw) {
         const draft=JSON.parse(raw) as {source?:string;passed?:boolean;practiceB?:boolean;savedAt?:string}
         if(typeof draft.source==='string'&&draft.source.length<=5000)setSource(draft.source)
@@ -64,17 +68,17 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
     setHydrated(true)
     },0)
     return ()=>clearTimeout(timer)
-  },[lessonId])
+  },[lessonId,owner])
 
   useEffect(()=>{
-    if(!hydrated)return
+    if(!hydrated||!isKnownOwner(owner))return
     try {
       const time=new Date().toISOString()
-      window.localStorage.setItem(PREFIX+lessonId,JSON.stringify({source,passed,practiceB,savedAt:time}))
+      if(!writeOwnerScoped(owner,PREFIX+lessonId,JSON.stringify({source,passed,practiceB,savedAt:time})))throw new Error('save failed')
       window.setTimeout(()=>setSavedAt(time),0)
       window.setTimeout(()=>setSaveFailed(false),0)
     } catch { window.setTimeout(()=>setSaveFailed(true),0) /* Browser privacy or storage limits may block saving. */ }
-  },[lessonId,source,passed,practiceB,hydrated])
+  },[lessonId,owner,source,passed,practiceB,hydrated])
 
   useEffect(()=>{
     const probe=window.setInterval(()=>frame.current?.contentWindow?.postMessage({kind:'PING'},'*'),300)
@@ -137,6 +141,9 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
     setCustomBusy(true);setCustomResult(null)
     customTimeout.current=setTimeout(()=>{frame.current?.contentWindow?.postMessage({kind:'STOP',id:customId.current},'*');customActive.current=false;setCustomBusy(false);setCustomResult('引擎加载超时，请检查网络。')},35000)
     frame.current.contentWindow.postMessage({kind:'RUN_CUSTOM',id:customId.current,source,function:lesson.cases[0].function,args:[...customArgs]},'*')
+  }
+  if (!isKnownOwner(owner)) {
+    return <main className="min-h-screen px-4 py-8"><p role="alert">当前账号无法确认，课堂草稿已锁定。请刷新页面后重试。</p></main>
   }
   return <main className="min-h-screen bg-[var(--kc-canvas)] px-4 py-7">
     <div className="mx-auto max-w-6xl space-y-5">

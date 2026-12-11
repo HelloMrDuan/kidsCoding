@@ -37,9 +37,19 @@ import { StoryLessonStage } from '@/features/lessons/story/story-lesson-stage'
 import { StoryLessonRunAdapter } from '@/features/lessons/story/story-run-adapter'
 import { getStoryLesson as getNewStoryLesson } from '@/features/lessons/story/story-registry'
 import type { StoryLesson } from '@/features/lessons/story/story-model'
+import { ClientDraftBoundary } from '@/features/lessons/client-draft-boundary'
 import { LessonWorkspace } from '@/features/lessons/workspace/lesson-workspace'
 
 export default function StoryLabPage({ params }: { params: Promise<{ lessonId: string }> }) {
+  // R4: identity gate for every story route variant below.
+  return (
+    <ClientDraftBoundary>
+      <StoryLabPageInner params={params} />
+    </ClientDraftBoundary>
+  )
+}
+
+function StoryLabPageInner({ params }: { params: Promise<{ lessonId: string }> }) {
   const { lessonId } = use(params)
   const newLesson = getNewStoryLesson(lessonId)
   const original = getOriginalStoryLesson(lessonId)

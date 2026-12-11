@@ -13,6 +13,10 @@ vi.mock('next/navigation', () => ({
   useRouter: () => ({ replace, push }),
 }))
 
+vi.mock('@/features/lessons/use-resolved-draft-owner', () => ({
+  useResolvedDraftOwner: () => 'guest:11111111-1111-4111-8111-111111111111',
+}))
+
 // HYDRATION-418: the check page used to read the localStorage session during
 // render, so SSR (no session) disagreed with the hydrated render (session)
 // and React reported error #418. The session is now loaded in an effect

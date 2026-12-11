@@ -11,6 +11,9 @@ import {
   type A0Answer,
   type A0ToolCategory,
 } from '@/content/curriculum/a0-u1-ai-lessons'
+import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
+import { readOwnerScoped, writeOwnerScoped } from '@/features/lessons/owner-scoped-storage'
+import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
 
 const DRAFT_KEY = 'kidscoding:classify-draft:A0-U1-L01'
 
@@ -35,9 +38,9 @@ function emptyDraft(): DraftState {
   }
 }
 
-function readDraft(): DraftState {
+function readDraft(owner: string | null): DraftState {
   try {
-    const raw = window.localStorage.getItem(DRAFT_KEY)
+    const raw = readOwnerScoped(owner, DRAFT_KEY)
     if (!raw) return emptyDraft()
     const parsed = JSON.parse(raw) as Partial<DraftState>
     const base = emptyDraft()
@@ -80,6 +83,7 @@ function toolFeedback(toolId: string, evaluation: ReturnType<typeof evaluateA0U1
 }
 
 export function ClassifyLab() {
+  const owner = useResolvedDraftOwner()
   const [draft, setDraft] = useState<DraftState>(emptyDraft)
   const [hydrated, setHydrated] = useState(false)
   const [evaluation, setEvaluation] = useState<ReturnType<typeof evaluateA0U1L01> | null>(null)
@@ -92,19 +96,17 @@ export function ClassifyLab() {
   // is guarded by `hydrated`, so the empty initial state never overwrites
   // a stored draft.
   useEffect(() => {
+    if (!isKnownOwner(owner)) return
     // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration exception, see above
-    setDraft(readDraft())
+    setDraft(readDraft(owner))
     setHydrated(true)
-  }, [])
+  }, [owner])
 
   useEffect(() => {
     if (!hydrated) return
-    try {
-      window.localStorage.setItem(DRAFT_KEY, JSON.stringify(draft))
-    } catch {
-      // Draft saving is best-effort; a full or blocked store must not break judging.
-    }
-  }, [draft, hydrated])
+    // Draft saving is best-effort; a full or blocked store must not break judging.
+    writeOwnerScoped(owner, DRAFT_KEY, JSON.stringify(draft))
+  }, [draft, hydrated, owner])
 
   const setTool = (toolId: string, patch: Partial<ToolDraft>) =>
     setDraft((prev) => ({ ...prev, answers: { ...prev.answers, [toolId]: { ...prev.answers[toolId], ...patch } } }))
@@ -137,6 +139,9 @@ export function ClassifyLab() {
     }
   }
 
+  if (!isKnownOwner(owner)) {
+    return <main className="min-h-screen px-4 py-8"><p role="alert">当前账号无法确认，课堂草稿已锁定。请刷新页面后重试。</p></main>
+  }
   return (
     <main data-testid="classify-lab" className="mx-auto max-w-3xl px-4 py-8">
       <p className="text-xs font-bold tracking-widest text-indigo-700">实验试玩（非正式课程）</p>

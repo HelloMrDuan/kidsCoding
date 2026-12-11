@@ -1,6 +1,17 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+// R4: shell drafts are owner-scoped; tests render under a confirmed guest.
+vi.mock('../lesson-draft-boundary', async () => {
+  const { createContext } = await import('react')
+  return {
+    LessonDraftOwnerContext: createContext<string | undefined>(
+      'guest:11111111-1111-4111-8111-111111111111',
+    ),
+    LessonDraftBoundary: ({ children }: { children: React.ReactNode }) => children,
+  }
+})
+
 import { DEMO_A, DEMO_B, DEMO_S, DEMO_SCRATCH } from './demo-contracts'
 import { draftKeyFor } from './lesson-contract'
 import { LessonWorkspace } from './lesson-workspace'
@@ -304,8 +315,8 @@ describe('OPS-023 ③ 旧课判定/状态/草稿不得污染新课', () => {
         initialScript={DEMO_SCRATCH.initialScript}
       />,
     )
-    expect(window.localStorage.getItem('kidscoding-draft:demo-a')).toContain('"steps":42')
-    expect(window.localStorage.getItem('kidscoding-draft:demo-scratch')).toBeNull()
+    expect(window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:demo-a')).toContain('"steps":42')
+    expect(window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:demo-scratch')).toBeNull()
     expect(c.script).toEqual([])
   })
 })
@@ -472,8 +483,8 @@ describe('OPS-023 ⑥ 三种模式切换的一致性', () => {
     expect(screen.queryByTestId('ws-run-script')).toBeNull()
     expect(screen.queryByTestId('ws-run-toggle')).toBeNull()
     // The old lesson's draft must stay under the old lesson's key.
-    expect(window.localStorage.getItem('kidscoding-draft:demo-scratch')).toContain('"script":[]')
-    expect(window.localStorage.getItem('kidscoding-draft:demo-s')).toBeNull()
+    expect(window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:demo-scratch')).toContain('"script":[]')
+    expect(window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:demo-s')).toBeNull()
     rerender(
       <LessonWorkspace
         contract={DEMO_B.contract}

@@ -3,6 +3,13 @@
  * 同一账号的不同孩子、不同课程、不同关卡互不覆盖；换设备不会同步。
  */
 
+import { isKnownOwner } from '../../legacy-draft-claim'
+
+/** R4: storage-layer identity check — unknown/empty owners never read or write. */
+function assertKnownOwner(owner: string) {
+  if (!isKnownOwner(owner)) throw new Error('当前账号无法确认，无法读写本机草稿。')
+}
+
 export type U4LevelDraft = {
   archive: ArrayBuffer
   updatedAt: number
@@ -32,6 +39,7 @@ function database(): Promise<IDBDatabase> {
 }
 
 export async function loadCourseDraft(owner: string, lessonId: string): Promise<U4CourseDraft | undefined> {
+  assertKnownOwner(owner)
   const db = await database()
   try {
     return await new Promise<U4CourseDraft | undefined>((resolve, reject) => {
@@ -54,6 +62,7 @@ export async function saveCourseDraft(
   draft: U4CourseDraft,
   baseRevision: number,
 ): Promise<number> {
+  assertKnownOwner(owner)
   const db = await database()
   try {
     return await new Promise<number>((resolve, reject) => {

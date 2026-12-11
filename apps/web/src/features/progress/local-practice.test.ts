@@ -18,7 +18,7 @@ describe('local Python practice portfolio is untrusted and defensive', () => {
       [PRACTICE_STORAGE_PREFIX+key, record],
       [PRACTICE_STORAGE_PREFIX+'P0-U1-L03', JSON.stringify({source:'def weather_line(x,y): pass',passed:false,savedAt:'2026-10-10T11:00:00Z'})],
     ])
-    const result = collectLocalPractices({getItem:k=>items.get(k)??null})
+    const result = collectLocalPractices({getItem:k=>items.get(k)??null}, 'guest:11111111-1111-4111-8111-111111111111')
     expect(result.map(x=>x.lessonId)).toEqual(['P0-U1-L03', 'P0-U1-L02'])
   })
   it('accepts a capstone source draft without certifying any grade', () => {
@@ -27,6 +27,7 @@ describe('local Python practice portfolio is untrusted and defensive', () => {
   })
   it('does not throw when browser storage is denied', () => {
     const fail = {getItem:():string|null=>{throw Error('privacy blocked')}}
-    expect(collectLocalPractices(fail)).toEqual([])
+    expect(collectLocalPractices(fail, 'guest:11111111-1111-4111-8111-111111111111')).toEqual([])
+    expect(collectLocalPractices(fail, null)).toEqual([])
   })
 })
