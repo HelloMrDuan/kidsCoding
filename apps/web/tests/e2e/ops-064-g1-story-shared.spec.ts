@@ -14,12 +14,15 @@ import type { PracticeDraft } from '../../src/features/practice/practice-storage
  * - U1 单元项目：项目页真实运行通过、保存后出现在作品中心；
  * - 桌面/平板/手机三断点无横向溢出与截图。
  *
- * OPS-088：除 L02 对白（仍走共享故事运行器）外，故事练习与项目迁入 V3 故事工作台
- * （StudioShell + LessonWorkspace + 课堂 StoryLessonEditorSlot / StoryLessonStage /
- * StoryLessonRunAdapter）。断言语义不变，只换 V3 节点：运行 / 停止 story-run-current；
- * 通过与失败码读外框 practice-status 的 data-run / data-failure；刷新恢复读
- * studio-save-message；保存状态读 studio-save-chip；舞台 story-generic-stage；
- * 台词下拉在“本关指引”折叠区的积木调整里（story-tuner-<序号>-LINE）。
+ * OPS-088：故事练习与项目迁入 V3 故事工作台（StudioShell + LessonWorkspace + 课堂
+ * StoryLessonEditorSlot / StoryLessonStage / StoryLessonRunAdapter）。断言语义不变，
+ * 只换 V3 节点：运行 / 停止 story-run-current；通过与失败码读外框 practice-status 的
+ * data-run / data-failure；刷新恢复读 studio-save-message；保存状态读 studio-save-chip；
+ * 舞台 story-generic-stage；台词下拉在“本关指引”折叠区的积木调整里（story-tuner-<序号>-LINE）。
+ * L02 对白练习挂课堂同一套轮流说话插槽（TurnTakingEditorSlot / TurnTakingStageSlot /
+ * TurnTakingRunAdapter）：运行 / 停止 g1-u1-l02-run，台词下拉在“本关指引与积木顺序”
+ * 折叠区（g1-u1-l02-block-line-<序号>），分层提示在任务卡的练习提示入口
+ * （practice-step-coach，复用课堂 StepCoachCard，默认折叠、逐层展开）。
  */
 // OPS-088 起截图写入独立目录，重复运行不再覆盖 OPS-064 历史证据。
 const EVIDENCE = '../../docs/roadmap/OPS-088-evidence'
@@ -28,10 +31,14 @@ async function waitWorkspace(page: Page) {
   await expect(page.getByTestId('lesson-blockly-workspace').locator('svg.blocklySvg')).toBeVisible({ timeout: 60_000 })
 }
 
-/** 旧共享运行器（L02 对白）：清空后逐个点按添加。 */
-async function build(page: Page, types: string[]) {
-  await page.getByTestId('lesson-clear-program').click()
-  for (const type of types) await page.getByTestId(`lesson-add-${type}`).click()
+/** L02 对白：逐块台词下拉在“本关指引与积木顺序”折叠区里，孩子先展开再选（同课堂 V3）。 */
+async function openDialogueGuide(page: Page) {
+  const details = page.locator('details.kc-v3-editor-details')
+  if (!(await details.evaluate((el) => (el as HTMLDetailsElement).open))) await details.locator('summary').first().click()
+}
+
+function dialogueRun(page: Page) {
+  return page.getByTestId('g1-u1-l02-run')
 }
 
 /** V3 把点按添加 / 清空收在积木工具折叠区里，孩子先展开再用（同 g1-story-golden-family）。 */
@@ -103,39 +110,57 @@ function exercise(lessonId: string, kind: 'basic' | 'advanced' | 'creative') {
 test('OPS-064 L02 对白：初始缺台词真实失败，重拼后通过并可停止重跑、恢复', async ({ page }) => {
   await page.goto('/learn/practice/G1-U1-L02')
   await expect(page.getByTestId('practice-runner-basic')).toBeVisible({ timeout: 30_000 })
+  await expect(page.getByTestId('practice-runner-basic')).toHaveAttribute('data-workbench', 'blockly-v3')
+  await expect(page.getByTestId('g1-u1-l02-slot')).toBeVisible()
   await waitWorkspace(page)
+  const run = dialogueRun(page)
 
   // Starter only has the start hat: the real dialogue judge reports a missing line.
-  await page.getByTestId('practice-run').click()
-  await expect(page.getByTestId('practice-run-status')).toHaveAttribute('data-failure', 'missing_line', { timeout: 10_000 })
-  await expect(page.getByTestId('practice-pass')).toHaveCount(0)
+  await run.click()
+  await expect(status(page)).toHaveAttribute('data-failure', 'missing_line', { timeout: 10_000 })
+  await expect(status(page)).toHaveAttribute('data-run', 'failed')
 
   // Rabbit greets first: switch, say 你好, switch back, fox answers.
-  await build(page, ['when_start', 'switch_character', 'say_line', 'switch_character', 'say_line'])
-  await page.getByTestId('practice-say-line-2').selectOption('hello')
-  await page.getByTestId('practice-say-line-4').selectOption('glad')
-  await page.getByTestId('practice-run').click()
-  await expect(page.getByTestId('practice-pass')).toBeVisible({ timeout: 20_000 })
+  await v3Build(page, ['when_start', 'switch_character', 'say_line', 'switch_character', 'say_line'])
+  await openDialogueGuide(page)
+  await page.getByTestId('g1-u1-l02-block-line-2').selectOption('hello')
+  await page.getByTestId('g1-u1-l02-block-line-4').selectOption('glad')
+  await run.click()
+  await expect(status(page)).toHaveAttribute('data-run', 'passed', { timeout: 20_000 })
+  await expect(status(page)).toHaveAttribute('data-failure', '')
   await page.screenshot({ path: `${EVIDENCE}/G1-U1-L02-basic-desktop-passed.png`, fullPage: true })
 
-  // Stop clears the pass banner without touching the program; rerun passes again.
-  await page.getByTestId('practice-stop').click()
-  await expect(page.getByTestId('practice-pass')).toHaveCount(0)
-  await page.getByTestId('practice-run').click()
-  await expect(page.getByTestId('practice-pass')).toBeVisible({ timeout: 20_000 })
+  // Stop while playing clears the judgment without touching the program; rerun passes again.
+  await run.click()
+  await expect(run).toHaveAttribute('data-running', 'true', { timeout: 10_000 })
+  await run.click()
+  await expect(run).toHaveAttribute('data-running', 'false', { timeout: 10_000 })
+  await expect(status(page)).toHaveAttribute('data-run', 'none')
+  await run.click()
+  await expect(status(page)).toHaveAttribute('data-run', 'passed', { timeout: 20_000 })
 
   // Hints reveal one layer at a time, never the whole answer.
-  await expect(page.getByTestId('practice-hints')).toHaveCount(0)
-  await page.getByTestId('practice-hint').click()
-  await expect(page.getByTestId('practice-hints').locator('li')).toHaveCount(1)
+  // 与 main 原断言同强度：点之前 0 层、点一次恰好 1 层，后面的层不提前出现。
+  const hints = exercise('G1-U1-L02', 'basic').hints
+  const coach = page.getByTestId('practice-step-coach')
+  const shownTiers = coach.locator('[data-testid^="practice-step-coach-hint-"]')
+  await expect(shownTiers).toHaveCount(0)
+  for (const hint of hints.slice(0, 3)) await expect(coach).not.toContainText(hint)
+  await page.getByTestId('practice-step-coach-show').click()
+  await expect(shownTiers).toHaveCount(1)
+  await expect(page.getByTestId('practice-step-coach-hint-1')).toContainText(hints[0])
+  await expect(coach).not.toContainText(hints[1])
+  await expect(coach).not.toContainText(hints[2])
+  // 展开提示不动判定。
+  await expect(status(page)).toHaveAttribute('data-run', 'passed')
 
   // Reload restores only the practice key, never a classroom draft.
+  await expect(page.getByTestId('studio-save-chip')).toHaveAttribute('data-state', 'saved', { timeout: 10_000 })
   await page.reload()
   await waitWorkspace(page)
-  await expect(page.getByTestId('practice-run-status')).toContainText('已恢复', { timeout: 10_000 })
-  await page.getByTestId('practice-run').click()
-  await expect(page.getByTestId('practice-pass')).toBeVisible({ timeout: 20_000 })
-  await expect(page.getByTestId('practice-save-state')).toHaveAttribute('data-state', 'saved')
+  await expect(page.getByTestId('studio-save-message')).toContainText('已恢复', { timeout: 20_000 })
+  await dialogueRun(page).click()
+  await expect(status(page)).toHaveAttribute('data-run', 'passed', { timeout: 20_000 })
 
   const keys = await page.evaluate(() => Object.keys(window.localStorage))
   expect(keys.some((key) => key.startsWith('kids-post-practice-v1:'))).toBe(true)

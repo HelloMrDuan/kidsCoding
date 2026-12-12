@@ -9,12 +9,15 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useContext, useEffect, useRef, useState } from 'react'
 
 import { getKidsBlockLabel } from '@/features/lessons/blockly/block-labels'
 import type { ProgramBlock } from '@/features/lessons/blockly/program-tree'
 import { ReadAloudButton } from '@/features/lessons/voice/read-aloud'
 import { BlocklyStudioMission, BlocklyStudioSteps } from '@/features/lessons/workspace/blockly-studio-layout'
+import { PracticeHintCoachCard } from '@/features/lessons/workspace/practice-hint-coach'
+import { LessonDraftOwnerContext } from '@/features/lessons/lesson-draft-boundary'
+import { recordCourseCompletion } from '@/features/progress/course-completion'
 import type { EditorSlotProps, JudgmentResult } from '@/features/lessons/workspace/workspace-slots'
 
 import { coerceStoryDraft, emptyStoryDraft, programForStep, type StoryDraft } from './story-draft'
@@ -106,6 +109,7 @@ export function StoryLessonEditorSlot({
   onRunRequest,
 }: StoryLessonEditorProps) {
   const lesson = useStoryLesson(lessonId)
+  const draftOwner = useContext(LessonDraftOwnerContext)
   const [draft, setDraft] = useState<StoryDraft | null>(() => {
     if (!lesson) return null
     return coerceStoryDraft(initial, lesson) ?? emptyStoryDraft(lesson)
@@ -290,6 +294,9 @@ export function StoryLessonEditorSlot({
       }
       const passed = current.passed.includes(step.id) ? current.passed : [...current.passed, step.id]
       persist({ ...current, passed, finished: true })
+      // OPS-082 P1-01: 正式课堂真实完成登记统一进度（练习 id 非开放
+      // 范围，recordCourseCompletion 拒绝，不计正式完成）。
+      recordCourseCompletion(draftOwner, lesson.id)
       setNotice(null)
       return
     }
@@ -306,6 +313,7 @@ export function StoryLessonEditorSlot({
       return
     }
     persist({ ...current, finished: true })
+    recordCourseCompletion(draftOwner, lesson.id)
   }
 
   if (!lesson) return null
@@ -415,6 +423,7 @@ export function StoryLessonEditorSlot({
             />
             <p>关卡目标：{step.goalText}</p>
           </div>
+          <PracticeHintCoachCard />
           {completeButton}
         </>
       ) : (

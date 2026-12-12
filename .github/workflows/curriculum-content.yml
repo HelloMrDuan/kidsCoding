@@ -246,6 +246,12 @@ jobs:
       - name: 'OPS-066 practice coverage gate (registry covers the course catalog: lessons, exercises, unit projects)'
         run: npx vitest run src/features/practice/practice-coverage.test.ts
 
+      - name: 'OPS-088 V3 practice hints and dialogue workbench (hint entry card, 288-exercise hint contract, dialogue practice, runner dispatch)'
+        run: npx vitest run src/features/lessons/workspace/practice-hint-coach.test.tsx src/features/practice/practice-hints-contract.test.ts src/features/practice/practice-v3-dialogue.test.ts src/features/practice/practice-runner-select.test.ts
+
+      - name: 'OPS-088 practice workbench unit tests (V3 story practice, practice storage and unreadable archive, G2 golden and legacy practice judging, old-lab draft migration, G2-U1 and G3 practice)'
+        run: npx vitest run src/features/practice/practice-v3-story.test.ts src/features/practice/practice-storage.test.ts src/features/practice/practice-storage-unreadable.test.ts src/features/practice/g2-golden-practice.test.ts src/features/practice/g2-golden-legacy-practice.test.ts src/features/practice/g2-golden-legacy-practice-cap.test.ts src/features/practice/g2-legacy-practice-migration.test.ts src/features/practice/g2-u1-practice.test.ts src/features/practice/g3-practice.test.ts --testTimeout=30000
+
   scratch-rls-postgres:
     runs-on: ubuntu-latest
     services:
@@ -1269,7 +1275,7 @@ jobs:
       - name: Run post-practice specs (OPS-063 G0 + OPS-064 G1, real Chrome)
         env:
           PRACTICE_E2E_BASE: http://127.0.0.1:3100
-        run: npx playwright test tests/e2e/ops-063-post-practice-g0.spec.ts tests/e2e/ops-063-post-practice-g0-expanded.spec.ts tests/e2e/ops-063-post-practice-g0-u4.spec.ts tests/e2e/ops-064-post-practice-g1.spec.ts tests/e2e/ops-064-g1-story-shared.spec.ts --project=desktop --workers=2
+        run: npx playwright test tests/e2e/ops-063-post-practice-g0.spec.ts tests/e2e/ops-063-post-practice-g0-expanded.spec.ts tests/e2e/ops-063-post-practice-g0-u4.spec.ts tests/e2e/ops-064-post-practice-g1.spec.ts tests/e2e/ops-064-g1-story-shared.spec.ts tests/e2e/ops-088-practice-hints.spec.ts --project=desktop --workers=2
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -2754,4 +2760,55 @@ jobs:
         if: always()
         with:
           name: ops-091-guest-identity-chrome-evidence
+          path: apps/web/test-results/
+
+  ops-082-unified-progress-trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify runner Google Chrome with Playwright
+        run: timeout --kill-after=5s 60s node scripts/verify-runner-chrome.mjs
+      - name: Run OPS-082 unified progress spec with real Chrome
+        timeout-minutes: 11
+        env:
+          PLAYWRIGHT_JUNIT_OUTPUT_NAME: test-results/ops-082-unified-progress/junit.xml
+        run: npx playwright test tests/e2e/ops-082-unified-progress.spec.ts --project=desktop --workers=1 --reporter=list,junit --trace=retain-on-failure --output=test-results/ops-082-unified-progress
+      - name: Verify the executed counts (no silent skipping or shrinking)
+        timeout-minutes: 1
+        env:
+          WANT_TOTAL: '6'
+          WANT_SKIPPED: '0'
+        run: |
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          root = ET.parse('test-results/ops-082-unified-progress/junit.xml').getroot()
+          suites = [root] if root.tag == 'testsuite' else list(root.iter('testsuite'))
+          tests = sum(int(s.get('tests', 0)) for s in suites)
+          failures = sum(int(s.get('failures', 0)) for s in suites)
+          errors = sum(int(s.get('errors', 0)) for s in suites)
+          skipped = sum(int(s.get('skipped', 0)) for s in suites)
+          passed = tests - failures - errors - skipped
+          want_total = int(os.environ['WANT_TOTAL'])
+          want_skipped = int(os.environ['WANT_SKIPPED'])
+          print(f'ops-082-unified-progress-trial: total={tests} passed={passed} skipped={skipped} failed={failures} errors={errors}')
+          assert failures == 0 and errors == 0, 'failures present'
+          assert tests == want_total, f'unexpected total count: {tests}'
+          assert skipped == want_skipped, f'unexpected skipped count: {skipped}'
+          assert passed == want_total - want_skipped, f'unexpected passed count: {passed}'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ops-082-unified-progress-chrome-evidence
           path: apps/web/test-results/

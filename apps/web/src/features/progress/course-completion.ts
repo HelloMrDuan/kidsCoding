@@ -1,6 +1,8 @@
 import { launchLessons } from '@/content/curriculum/launch-lessons'
 import { trialIntegrations } from '@/features/curriculum/lesson-maturity'
 import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
+import { readOwnerScoped } from '@/features/lessons/owner-scoped-storage'
+import { loadDraftFromLocal } from '@/features/lessons/workspace/workspace-draft'
 
 import {
   readGuestProgress,
@@ -132,7 +134,18 @@ async function scanGoldenCompletions(owner: string): Promise<string[]> {
     for (const [key, value] of entries) {
       if (!Array.isArray(key) || key[0] !== owner || typeof key[1] !== 'string') continue
       if (key[1].startsWith('deleted-v1:')) continue
-      const record = value as { verified?: unknown; achievementEarned?: unknown; finished?: unknown }
+      const record = value as {
+        verified?: unknown
+        achievementEarned?: unknown
+        finished?: unknown
+        completionPublished?: unknown
+      }
+      // OPS-082 P1-03: a check that persisted verified/earned but whose
+      // publish stage was refused (identity switched / verification never
+      // returned) is marked completionPublished:false by the editor; the
+      // historical scan must not bypass that unpublished judgment boundary.
+      // Legacy records without the flag predate the boundary and count.
+      if (record?.completionPublished === false) continue
       if (record?.verified === true || record?.achievementEarned === true || record?.finished === true) {
         ids.push(key[1])
       }
@@ -145,21 +158,41 @@ async function scanGoldenCompletions(owner: string): Promise<string[]> {
   }
 }
 
-/** grid/event 旧草稿历史完成：仅当前 owner 分键键，finished===true。 */
-function scanLegacyDraftCompletions(owner: string): string[] {
+/**
+ * Workspace 草稿历史完成（G0 grid/event、G1 story 等正式课堂）：
+ * 复用正式草稿读取/解析机制 `loadDraftFromLocal`——精确 owner 分键、
+ * 独占认领戳、删除标记边界全部由该机制 enforce，禁止 owner 子串
+ * 匹配。V3 信封 script.finished 与旧版无 version 信封的 finished
+ * 都由同一解析路径释放；损坏信封/异课节信封返回 null，不伪造。
+ * 只逐课读取开放范围课节，练习 id 草稿永不进入扫描。
+ */
+function scanWorkspaceDraftCompletions(owner: string, open: Set<string>): string[] {
   const ids: string[] = []
-  try {
-    for (let i = 0; i < window.localStorage.length; i += 1) {
-      const key = window.localStorage.key(i)
-      if (!key || !key.includes(encodeURIComponent(owner))) continue
-      const match = key.match(/(G0-U\d-L\d+)(?::|$)/)
-      if (!match) continue
-      try {
-        const parsed = JSON.parse(window.localStorage.getItem(key) ?? '') as { finished?: unknown }
-        if (parsed?.finished === true) ids.push(match[1])
-      } catch { /* 损坏草稿不伪造完成 */ }
+  for (const lessonId of open) {
+    const { data } = loadDraftFromLocal(lessonId, owner)
+    if (data && typeof data === 'object' && (data as { finished?: unknown }).finished === true) {
+      ids.push(lessonId)
     }
-  } catch { /* 存储不可用：不伪造 */ }
+  }
+  return ids
+}
+
+/**
+ * Python 多用例实验室历史完成：草稿经 owner 分键存储且持久化了真实
+ * 多用例判定 `passed`；只读当前 owner 的精确键。P0-U1-L01 试玩草稿
+ * 不持久化判定，不在此识别（完成时由写入口登记）。
+ */
+function scanPythonCompletions(owner: string, open: Set<string>): string[] {
+  const ids: string[] = []
+  for (const lessonId of open) {
+    if (!lessonId.startsWith('P0-')) continue
+    try {
+      const raw = readOwnerScoped(owner, `kids-python-local-practice-v1:${lessonId}`)
+      if (!raw) continue
+      const parsed = JSON.parse(raw) as { passed?: unknown }
+      if (parsed?.passed === true) ids.push(lessonId)
+    } catch { /* 损坏草稿不伪造完成 */ }
+  }
   return ids
 }
 
@@ -174,7 +207,8 @@ export async function reconcileHistoricalCompletions(
   const open = new Set(openCourseIds())
   const found = [...new Set([
     ...(await scanGoldenCompletions(owner)),
-    ...scanLegacyDraftCompletions(owner),
+    ...scanWorkspaceDraftCompletions(owner, open),
+    ...scanPythonCompletions(owner, open),
   ])].filter((id) => open.has(id))
   const progress = readGuestProgress(owner)
   const known = new Set(unifiedCompletedIds(progress))

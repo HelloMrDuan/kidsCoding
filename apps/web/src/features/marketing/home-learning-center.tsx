@@ -1,13 +1,14 @@
 'use client'
 
 import Link from 'next/link'
-import { useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 
 import { buildLaunchMap } from '@/features/curriculum/build-launch-map'
 import { useLaunchCurriculum } from '@/features/curriculum/use-launch-curriculum'
 import { launchLessonHref } from '@/features/lessons/launch-lesson-routes'
 import { useOwnerProgress } from '@/features/progress/use-owner-progress'
 import { summarizeCourseCompletion } from '@/features/progress/course-completion'
+import { countLocalSavedWorks, hasScratchSavedWork } from '@/features/progress/saved-works-count'
 
 /**
  * UX-601 home = frozen V2 学习中心 (docs/design/kidscoding-v2/prototype.html
@@ -55,7 +56,7 @@ export function HomeLearningCenter() {
   const { allLessons } = buildLaunchMap(curriculum.lessons)
   // Progress is read for the resolved owner only: an unresolved identity
   // shows the not-started state instead of the browser-wide legacy record.
-  const { progress } = useOwnerProgress()
+  const { owner, progress } = useOwnerProgress()
   const hello = useSyncExternalStore(() => () => {}, greeting, () => '你好')
   const today = useSyncExternalStore(() => () => {}, todayIndex, () => -1)
 
@@ -68,8 +69,15 @@ export function HomeLearningCenter() {
     allLessons.find((l) => l.id === progress.currentLessonId) ??
     allLessons[0]
   const percent = total > 0 ? Math.round((done / total) * 100) : 0
-  // 完成与作品保存分开统计：作品数只计真实保存的作品快照。
-  const works = progress.projectSnapshots.length
+  // OPS-082 P2: 完成与保存分开——作品数复用作品中心口径（启蒙快照 +
+  // Python/Grid/练习本机作品 + Scratch 本机草稿），只数真实保存。
+  const [scratchWork, setScratchWork] = useState(false)
+  useEffect(() => {
+    let active = true
+    void hasScratchSavedWork(owner).then((has) => { if (active) setScratchWork(has) })
+    return () => { active = false }
+  }, [owner])
+  const works = countLocalSavedWorks(owner, progress) + (scratchWork ? 1 : 0)
   // Days of this week covered by the real streak (only counts once learning started).
   const streak = started ? progress.streakDays : 0
   const activeDay = (i: number) => today >= 0 && i <= today && i > today - streak
@@ -134,7 +142,7 @@ export function HomeLearningCenter() {
             </div>
             <div className="kc-v2h-stats">
               <div><b><i className="kc-v2h-dot" />{done} 节</b><small>完成课程</small></div>
-              <div><b><i className="kc-v2h-dot kc-v2h-dot-green" />{works} 件</b><small>完成作品</small></div>
+              <div><b><i className="kc-v2h-dot kc-v2h-dot-green" />{works} 件</b><small>保存作品</small></div>
               <div><b><i className="kc-v2h-dot kc-v2h-dot-amber" />{progress.stars} 颗</b><small>获得星星</small></div>
             </div>
           </div>

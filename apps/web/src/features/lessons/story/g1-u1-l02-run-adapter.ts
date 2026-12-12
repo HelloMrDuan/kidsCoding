@@ -27,7 +27,7 @@
  * getFileCapabilities 作后备（runAdapter 已有 validateDraft 时外壳优先
  * 用 runAdapter 的）。
  */
-import { G1_U1_L02_STORY_LESSON } from '@/content/curriculum/g1-u1-story-lessons'
+import { G1_U1_L02_STORY_LESSON, type StoryLesson } from '@/content/curriculum/g1-u1-story-lessons'
 import type {
   EngineAdapter,
   EngineState,
@@ -50,12 +50,30 @@ import {
 export const TURN_TAKING_FRAME_MS = 450
 
 /** 当前关的程序：只取 programs[stepIndex]，不得用别关的程序。 */
-export function currentTurnTakingProgram(data: StorySlotData): ProgramBlock[] {
-  const step = G1_U1_L02_STORY_LESSON.steps[data.stepIndex]
+export function currentTurnTakingProgram(data: StorySlotData, lesson: StoryLesson = G1_U1_L02_STORY_LESSON): ProgramBlock[] {
+  const step = lesson.steps[data.stepIndex]
   return data.programs[step.id] ?? []
 }
 
+/**
+ * OPS-088: a dialogue practice passes its one-step lesson and practice judge (the same
+ * judgeTurnTakingProgram with the practice's expected lines and line counts). The
+ * classroom constructs the adapter without options and keeps the lesson + G1_EXPECTED_LINES.
+ */
+export type TurnTakingRunOptions = {
+  lesson?: StoryLesson
+  judge?: (blocks: ProgramBlock[]) => TurnTakingJudgeResult
+}
+
 export class TurnTakingRunAdapter implements SlotRunAdapter {
+  private readonly lesson: StoryLesson
+  private readonly judge: (blocks: ProgramBlock[]) => TurnTakingJudgeResult
+
+  constructor(options: TurnTakingRunOptions = {}) {
+    this.lesson = options.lesson ?? G1_U1_L02_STORY_LESSON
+    this.judge = options.judge ?? ((blocks) => judgeTurnTakingProgram(blocks, G1_EXPECTED_LINES))
+  }
+
   private timer: ReturnType<typeof setTimeout> | null = null
   private state: EngineState = { x: 0, score: 0, running: false, frames: 0 }
   private lastJudgment: JudgmentResult | null = null
@@ -74,8 +92,8 @@ export class TurnTakingRunAdapter implements SlotRunAdapter {
   runProgram(program: unknown, onEvent: (event: RunEvent) => void): void {
     // 先停掉旧 run：同一时刻至多一个 live run，新 run 替换并停止旧 run。
     this.stop()
-    const data = coerceStoryDraft(program)
-    const result = judgeTurnTakingProgram(currentTurnTakingProgram(data), G1_EXPECTED_LINES)
+    const data = coerceStoryDraft(program, this.lesson)
+    const result = this.judge(currentTurnTakingProgram(data, this.lesson))
     this.result = result
     this.frames = result.frames
     this.lastSpeaker = ''
@@ -125,7 +143,7 @@ export class TurnTakingRunAdapter implements SlotRunAdapter {
   }
 
   validateDraft(data: unknown): boolean {
-    return isValidStoryDraft(data)
+    return isValidStoryDraft(data, this.lesson)
   }
 
   getJudgmentResult(): JudgmentResult | null {

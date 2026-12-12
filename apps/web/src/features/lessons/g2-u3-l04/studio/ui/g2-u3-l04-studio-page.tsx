@@ -59,6 +59,7 @@ import { validateRestoredProject } from '@/features/lessons/dance-show/restore-g
 import { StudioShell } from '@/features/lessons/studio/studio-shell'
 import { useDraftOwnerLock } from '@/features/lessons/use-draft-owner-lock'
 import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
+import { recordCourseCompletion } from '@/features/progress/course-completion'
 import type {
   SaveState,
   ShellControl,
@@ -191,6 +192,14 @@ export default function G2U3L04StudioPage() {
       }),
     [results],
   )
+
+  // OPS-082 P1-04: 全部关卡真实判定通过（页面既有「已通过 x/y 关」
+  // 口径）才登记统一完成；身份锁定/未确认时不登记，保存作品不登记。
+  useEffect(() => {
+    if (owner && !ownerLocked && passedLevels.length === L04_LEVEL_ORDER.length) {
+      recordCourseCompletion(owner, 'G2-U3-L04')
+    }
+  }, [owner, ownerLocked, passedLevels])
 
   /* ---------- 保存：桥接/文件来的作品统一走这里 ---------- */
 

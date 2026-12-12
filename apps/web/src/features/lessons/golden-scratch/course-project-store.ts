@@ -1,5 +1,4 @@
 import { claimLegacyDraftsExclusive, isKnownOwner } from '../legacy-draft-claim'
-import { recordCourseCompletion } from '@/features/progress/course-completion'
 
 /** R4: storage-layer identity check — unknown/empty owners never read or write. */
 function assertKnownOwner(owner: string) {
@@ -13,6 +12,12 @@ type ScratchCourseProject = {
   achievementEarned: boolean
   verified: boolean
   revision: number
+  /**
+   * OPS-082 P1-03 发布边界标记：检查持久化时先写 false，最终身份
+   * 确认后的发布阶段才登记完成并写 true。历史扫描跳过显式 false，
+   * 不绕过尚未发布的判定；旧记录无此字段，按历史完成识别。
+   */
+  completionPublished?: boolean
 }
 
 type PreviousCourseProject = Omit<ScratchCourseProject, 'achievementEarned' | 'verified'> & { finished: boolean }
@@ -160,9 +165,8 @@ export async function saveCourseProject(owner: string, lessonId: string, next: S
   } finally {
     db.close()
   }
-  // OPS-082: 真实判定通过（verified）才登记课程完成；仅保存草稿不登记。
-  // 登记失败不回滚已保存作品，历史扫描可补识别。
-  if (next.verified) recordCourseCompletion(owner, lessonId)
+  // OPS-082 P1-03: 完成登记不在保存层发生——保存后身份核验未通过时
+  // 判定尚未发布，登记必须等编辑器最终身份确认后的发布阶段。
   return savedRevision
 }
 

@@ -9,6 +9,8 @@ import {
   unifiedCompletedIds,
 } from './course-completion'
 import { readGuestProgress, writeGuestProgress, defaultGuestProgress } from './local-progress'
+import { saveDraftToLocal } from '@/features/lessons/workspace/workspace-draft'
+import { scopedLessonDraftKey } from '@/features/lessons/scoped-draft-key'
 
 const OWNER = 'guest:11111111-1111-4111-8111-111111111111'
 const OTHER = 'guest:22222222-2222-4222-8222-222222222222'
@@ -62,16 +64,60 @@ describe('OPS-082 unified course completion', () => {
     expect(unifiedCompletedIds(progress)).toContain('G1-U1-L01')
   })
 
-  it('reconciles historical grid finished draft for same owner only', async () => {
-    const key = `kids-lesson-owner-v1:${encodeURIComponent(OWNER)}:kids-grid-lesson-v1:G0-U1-L01`
-    window.localStorage.setItem(key, JSON.stringify({ finished: true }))
-    const otherKey = `kids-lesson-owner-v1:${encodeURIComponent(OTHER)}:kids-grid-lesson-v1:G0-U1-L02`
-    window.localStorage.setItem(otherKey, JSON.stringify({ finished: true }))
+  it('reconciles historical V3 finished drafts (grid + G1 story) via real saveDraft, same owner only', async () => {
+    // P1-02: 测试数据由真实 saveDraft 生成（V3 信封 script.finished）。
+    expect(saveDraftToLocal('G0-U1-L01', { finished: true, programs: {} }, OWNER).ok).toBe(true)
+    expect(saveDraftToLocal('G1-U1-L03', { finished: true, passed: ['a'], programs: {} }, OWNER).ok).toBe(true)
+    expect(saveDraftToLocal('G0-U1-L02', { finished: true, programs: {} }, OTHER).ok).toBe(true)
     writeGuestProgress({ ...defaultGuestProgress }, OWNER)
     const fresh = await reconcileHistoricalCompletions(OWNER)
-    expect(fresh).toEqual(['G0-U1-L01'])
-    expect(readGuestProgress(OWNER).completedCourseIds).toEqual(['G0-U1-L01'])
+    expect([...fresh].sort()).toEqual(['G0-U1-L01', 'G1-U1-L03'])
+    expect([...readGuestProgress(OWNER).completedCourseIds].sort()).toEqual(['G0-U1-L01', 'G1-U1-L03'])
     expect(await reconcileHistoricalCompletions(OWNER)).toEqual([])
+  })
+
+  it('historical scan: old-version finished envelope counts, similar owner / practice / work / corrupt do not', async () => {
+    // 旧版信封（无 version 字段）finished 经同一正式解析释放。
+    const legacyKey = scopedLessonDraftKey(OWNER, 'kidscoding-draft:G1-U1-L02')
+    window.localStorage.setItem(legacyKey, JSON.stringify({
+      lessonId: 'G1-U1-L02', savedAt: '2026-01-01T00:00:00.000Z', script: { finished: true },
+    }))
+    // 相似 owner（子串关系）：旧子串扫描会误认，精确分键不得认。
+    const similar = 'guest:11111111-1111-4111-8111-1111111111111'
+    expect(saveDraftToLocal('G0-U1-L03', { finished: true, programs: {} }, similar).ok).toBe(true)
+    // 练习草稿 finished 不是正式完成。
+    expect(saveDraftToLocal('G2-U1-L03-basic', { finished: true }, OWNER).ok).toBe(true)
+    // 只保存未完成（作品/草稿）不计数。
+    expect(saveDraftToLocal('G0-U1-L04', { finished: false, programs: { a: [1] } }, OWNER).ok).toBe(true)
+    // 损坏信封不伪造。
+    window.localStorage.setItem(
+      scopedLessonDraftKey(OWNER, 'kidscoding-draft:G0-U1-L05'),
+      '{not-json',
+    )
+    // 异课节信封（键与信封 lessonId 不一致）不伪造。
+    window.localStorage.setItem(
+      scopedLessonDraftKey(OWNER, 'kidscoding-draft:G0-U1-L06'),
+      JSON.stringify({ lessonId: 'G0-U1-L01', savedAt: '2026-01-01T00:00:00.000Z', script: { finished: true }, version: 1 }),
+    )
+    writeGuestProgress({ ...defaultGuestProgress }, OWNER)
+    const fresh = await reconcileHistoricalCompletions(OWNER)
+    expect(fresh).toEqual(['G1-U1-L02'])
+  })
+
+  it('historical golden scan skips unpublished (completionPublished:false) records', async () => {
+    const { saveCourseProject } = await import('@/features/lessons/golden-scratch/course-project-store')
+    const archive = new Uint8Array([1, 2, 3]).buffer
+    await saveCourseProject(OWNER, 'G3-U1-L01', {
+      archive, stepIndex: 0, observed: true, achievementEarned: true,
+      verified: true, completionPublished: false, revision: 0,
+    })
+    await saveCourseProject(OWNER, 'G3-U1-L02', {
+      archive, stepIndex: 0, observed: true, achievementEarned: true,
+      verified: true, revision: 0,
+    })
+    writeGuestProgress({ ...defaultGuestProgress }, OWNER)
+    const fresh = await reconcileHistoricalCompletions(OWNER)
+    expect(fresh).toEqual(['G3-U1-L02'])
   })
 
   it('historical scan never creates the golden database when it does not exist', async () => {
