@@ -25,6 +25,10 @@ import { createGridSessionStore, GridSessionContext } from '@/features/lessons/g
 import { GridEditorSlot } from '@/features/lessons/grid-v3/grid-v3-slot'
 import { GridStageSlot } from '@/features/lessons/grid-v3/grid-v3-stage'
 import { StoryAdapter } from '@/features/lessons/story/g1-u1-l01-run-adapter'
+import { TurnTakingLessonContext } from '@/features/lessons/story/g1-u1-l02-lesson-context'
+import { TurnTakingAdapter, TurnTakingRunAdapter } from '@/features/lessons/story/g1-u1-l02-run-adapter'
+import { TurnTakingEditorSlot } from '@/features/lessons/story/g1-u1-l02-slot'
+import { TurnTakingStageSlot } from '@/features/lessons/story/g1-u1-l02-stage'
 import { StoryLessonOverrideContext } from '@/features/lessons/story/story-lesson-context'
 import { StoryLessonEditorSlot } from '@/features/lessons/story/story-lesson-slot'
 import { StoryLessonStage } from '@/features/lessons/story/story-lesson-stage'
@@ -32,6 +36,7 @@ import { StoryLessonRunAdapter } from '@/features/lessons/story/story-run-adapte
 import { StudioShell } from '@/features/lessons/studio/studio-shell'
 import { toLessonContract } from '@/features/lessons/studio/studio-lesson'
 import { LessonWorkspace, type WorkspaceDraftStore } from '@/features/lessons/workspace/lesson-workspace'
+import { PracticeHintCoachContext } from '@/features/lessons/workspace/practice-hint-coach'
 import type { SlotRunAdapter } from '@/features/lessons/workspace/workspace-adapters'
 import type { EditorSlotProps, JudgmentResult, SaveState, ShellControl } from '@/features/lessons/workspace/workspace-slots'
 
@@ -43,10 +48,18 @@ import {
   gridPracticeDraftStore,
   gridPracticeInitial,
   gridPracticeLesson,
+  practiceHintCoachFor,
   practiceLabel,
   practiceStudioLesson,
   type PracticeRunnerMode,
 } from './practice-v3'
+import {
+  dialoguePracticeDraftStore,
+  dialoguePracticeInitial,
+  dialoguePracticeLesson,
+  dialoguePracticeRunAdapter,
+  dialoguePracticeSource,
+} from './practice-v3-dialogue'
 import {
   storyPracticeDraftStore,
   storyPracticeInitial,
@@ -438,6 +451,7 @@ function StoryPracticeWorkbench({
     () => storyPracticeRunAdapter(runAdapter, exercise, setReport, () => setReport(null)),
     [runAdapter, exercise],
   )
+  const hintCoach = useMemo(() => practiceHintCoachFor(exercise), [exercise])
   const studio = useStudioState(onSaved)
 
   if (!isKnownOwner(owner)) return <UnknownOwner exercise={exercise} />
@@ -446,6 +460,7 @@ function StoryPracticeWorkbench({
       <LessonDraftBoundary owner={owner}>
         <StudioShell lesson={studioLesson} saveState={studio.saveState} saveMessage={studio.saveMessage} shellControl={studio.shellControl} layout="blockly-v3">
           <StoryLessonOverrideContext.Provider value={lesson}>
+            <PracticeHintCoachContext.Provider value={hintCoach}>
             <LessonWorkspace
               contract={toLessonContract(studioLesson)}
               adapter={adapter}
@@ -461,6 +476,7 @@ function StoryPracticeWorkbench({
               missionCollapsed={studio.missionCollapsed}
               onMissionToggle={studio.handleMissionToggle}
             />
+            </PracticeHintCoachContext.Provider>
           </StoryLessonOverrideContext.Provider>
         </StudioShell>
       </LessonDraftBoundary>
@@ -469,8 +485,80 @@ function StoryPracticeWorkbench({
 }
 
 /**
+ * G1-U1-L02 对白练习的编辑插槽：课堂同一个 TurnTakingEditorSlot，只打开 V3 布局
+ * （与课堂金课外框的包装一致）。插槽经 TurnTakingLessonContext 拿到这节练习课与练习判定。
+ */
+function DialoguePracticeEditorSlot(props: EditorSlotProps) {
+  return <TurnTakingEditorSlot {...props} v3 />
+}
+
+function DialoguePracticeWorkbench({
+  exercise,
+  lesson,
+  owner,
+  onSaved,
+  mode,
+}: {
+  exercise: StoryPracticeExercise
+  lesson: NonNullable<ReturnType<typeof dialoguePracticeLesson>>
+  owner: string | null
+  onSaved: () => void
+  mode: PracticeRunnerMode
+}) {
+  const source = useMemo(() => dialoguePracticeSource(exercise, lesson), [exercise, lesson])
+  const runAdapter = useMemo(() => new TurnTakingRunAdapter({ lesson: source.lesson, judge: source.judge }), [source])
+  // 离开页面时停止播放。
+  useEffect(() => () => runAdapter.stop(), [runAdapter])
+  const adapter = useMemo(() => new TurnTakingAdapter(), [])
+  const initialScript = useMemo(() => dialoguePracticeInitial(lesson), [lesson])
+  const studioLesson = useMemo(() => practiceStudioLesson(exercise, lesson.id, mode), [exercise, lesson.id, mode])
+  const [titleBox] = useState(() => createBox(''))
+  const draftStore = useMemo<WorkspaceDraftStore>(
+    () => dialoguePracticeDraftStore(exercise, lesson, mode, titleBox.get),
+    [exercise, lesson, mode, titleBox],
+  )
+  const [report, setReport] = useState<RunReport | null>(null)
+  const shellRunAdapter = useMemo(
+    () => dialoguePracticeRunAdapter(runAdapter, exercise, lesson, setReport, () => setReport(null)),
+    [runAdapter, exercise, lesson],
+  )
+  const hintCoach = useMemo(() => practiceHintCoachFor(exercise), [exercise])
+  const studio = useStudioState(onSaved)
+
+  if (!isKnownOwner(owner)) return <UnknownOwner exercise={exercise} />
+  return (
+    <PracticeV3Frame exercise={exercise} owner={owner} mode={mode} titleBox={titleBox} report={report}>
+      <LessonDraftBoundary owner={owner}>
+        <StudioShell lesson={studioLesson} saveState={studio.saveState} saveMessage={studio.saveMessage} shellControl={studio.shellControl} layout="blockly-v3">
+          <TurnTakingLessonContext.Provider value={source}>
+            <PracticeHintCoachContext.Provider value={hintCoach}>
+            <LessonWorkspace
+              contract={toLessonContract(studioLesson)}
+              adapter={adapter}
+              editorSlot={DialoguePracticeEditorSlot}
+              stageSlot={TurnTakingStageSlot}
+              runAdapter={shellRunAdapter}
+              draftStore={draftStore}
+              initialScript={initialScript}
+              chrome="studio"
+              studioLayout="blockly-v3"
+              onSaveStateChange={studio.handleSaveStateChange}
+              onShellControl={studio.handleShellControl}
+              missionCollapsed={studio.missionCollapsed}
+              onMissionToggle={studio.handleMissionToggle}
+            />
+            </PracticeHintCoachContext.Provider>
+          </TurnTakingLessonContext.Provider>
+        </StudioShell>
+      </LessonDraftBoundary>
+    </PracticeV3Frame>
+  )
+}
+
+/**
  * G1 故事课后练习 / 单元项目（OPS-088）：派生单关故事课，挂课堂同一套故事插槽、
- * 舞台与 StoryLessonRunAdapter。对话类（G1-U1-L02）不走这条路径，由分派继续交给共享故事运行器。
+ * 舞台与 StoryLessonRunAdapter。对话类（G1-U1-L02）派生单关轮流说话课，挂课堂
+ * 同一套 TurnTakingEditorSlot / TurnTakingStageSlot / TurnTakingRunAdapter。
  * 命名带 V3：G1-U1-L01 黄金课的练习运行器已占用 StoryPracticeRunner。
  */
 export function StoryV3PracticeRunner({
@@ -485,6 +573,10 @@ export function StoryV3PracticeRunner({
   mode?: PracticeRunnerMode
 }) {
   const lesson = useMemo(() => storyPracticeLesson(exercise), [exercise])
+  const dialogue = useMemo(() => dialoguePracticeLesson(exercise), [exercise])
+  if (dialogue) {
+    return <DialoguePracticeWorkbench exercise={exercise} lesson={dialogue} owner={owner} onSaved={onSaved} mode={mode} />
+  }
   if (!lesson) {
     return (
       <p className="rounded-2xl bg-white p-5 text-sm text-slate-600" data-testid={`practice-runner-${exercise.kind}`}>

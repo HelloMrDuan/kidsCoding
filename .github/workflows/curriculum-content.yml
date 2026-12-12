@@ -246,6 +246,12 @@ jobs:
       - name: 'OPS-066 practice coverage gate (registry covers the course catalog: lessons, exercises, unit projects)'
         run: npx vitest run src/features/practice/practice-coverage.test.ts
 
+      - name: 'OPS-088 V3 practice hints and dialogue workbench (hint entry card, 288-exercise hint contract, dialogue practice, runner dispatch)'
+        run: npx vitest run src/features/lessons/workspace/practice-hint-coach.test.tsx src/features/practice/practice-hints-contract.test.ts src/features/practice/practice-v3-dialogue.test.ts src/features/practice/practice-runner-select.test.ts
+
+      - name: 'OPS-088 practice workbench unit tests (V3 story practice, practice storage and unreadable archive, G2 golden and legacy practice judging, old-lab draft migration, G2-U1 and G3 practice)'
+        run: npx vitest run src/features/practice/practice-v3-story.test.ts src/features/practice/practice-storage.test.ts src/features/practice/practice-storage-unreadable.test.ts src/features/practice/g2-golden-practice.test.ts src/features/practice/g2-golden-legacy-practice.test.ts src/features/practice/g2-golden-legacy-practice-cap.test.ts src/features/practice/g2-legacy-practice-migration.test.ts src/features/practice/g2-u1-practice.test.ts src/features/practice/g3-practice.test.ts --testTimeout=30000
+
   scratch-rls-postgres:
     runs-on: ubuntu-latest
     services:
@@ -1269,7 +1275,7 @@ jobs:
       - name: Run post-practice specs (OPS-063 G0 + OPS-064 G1, real Chrome)
         env:
           PRACTICE_E2E_BASE: http://127.0.0.1:3100
-        run: npx playwright test tests/e2e/ops-063-post-practice-g0.spec.ts tests/e2e/ops-063-post-practice-g0-expanded.spec.ts tests/e2e/ops-063-post-practice-g0-u4.spec.ts tests/e2e/ops-064-post-practice-g1.spec.ts tests/e2e/ops-064-g1-story-shared.spec.ts --project=desktop --workers=2
+        run: npx playwright test tests/e2e/ops-063-post-practice-g0.spec.ts tests/e2e/ops-063-post-practice-g0-expanded.spec.ts tests/e2e/ops-063-post-practice-g0-u4.spec.ts tests/e2e/ops-064-post-practice-g1.spec.ts tests/e2e/ops-064-g1-story-shared.spec.ts tests/e2e/ops-088-practice-hints.spec.ts --project=desktop --workers=2
       - uses: actions/upload-artifact@v4
         if: always()
         with:

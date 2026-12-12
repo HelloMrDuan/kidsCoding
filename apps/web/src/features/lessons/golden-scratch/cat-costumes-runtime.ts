@@ -50,7 +50,7 @@ function startWithCostume(target: CostumeTarget, name: string) {
   target.setCostume(index)
 }
 
-export async function observeCatCostumes(bytes: ArrayBuffer): Promise<{
+export async function observeCatCostumes(bytes: ArrayBuffer, options?: { observeBirdClick?: boolean }): Promise<{
   observations: G2Observations
   reachedFrameCap: boolean
 }> {
@@ -91,6 +91,7 @@ export async function observeCatCostumes(bytes: ArrayBuffer): Promise<{
     observations.costumesAfterRun = { [CAT]: costumeOf(cat), [BIRD]: costumeOf(bird) }
 
     startWithCostume(cat, STANDING)
+    let clicked = cat
     let changes = 0
     for (const opcode of ['looks_nextcostume', 'looks_switchcostumeto']) {
       const original = runtime._primitives[opcode]
@@ -98,8 +99,8 @@ export async function observeCatCostumes(bytes: ArrayBuffer): Promise<{
         const from = costumeOf(utility.target)
         const result = original(args, utility)
         const to = costumeOf(utility.target)
-        if (utility.target === cat && from !== to) {
-          if (changes === 0) observations.firstClickTransition[CAT] = { from, to }
+        if (utility.target === clicked && from !== to) {
+          if (changes === 0) observations.firstClickTransition[clicked.getName()] = { from, to }
           changes++
         }
         return result
@@ -108,6 +109,15 @@ export async function observeCatCostumes(bytes: ArrayBuffer): Promise<{
     runtime.startHats('event_whenthisspriteclicked', null, cat)
     if (!await runToEnd()) return { observations, reachedFrameCap: true }
     observations.clickCostumeChanges[CAT] = changes
+
+    // The basic practice also asks the learner to click the bird after the cat.
+    if (options?.observeBirdClick) {
+      clicked = bird
+      changes = 0
+      runtime.startHats('event_whenthisspriteclicked', null, bird)
+      if (!await runToEnd()) return { observations, reachedFrameCap: true }
+      observations.clickCostumeChanges[BIRD] = changes
+    }
 
     // Give the real stage costume primitive the cat's costume name and compare
     // every target's costume around that call. The stage has its own backdrops.

@@ -15,6 +15,7 @@ import { getKidsBlockLabel } from '@/features/lessons/blockly/block-labels'
 import type { ProgramBlock } from '@/features/lessons/blockly/program-tree'
 import { ReadAloudButton } from '@/features/lessons/voice/read-aloud'
 import { BlocklyStudioMission, BlocklyStudioSteps } from '@/features/lessons/workspace/blockly-studio-layout'
+import { PracticeHintCoachCard } from '@/features/lessons/workspace/practice-hint-coach'
 import type { EditorSlotProps, JudgmentResult } from '@/features/lessons/workspace/workspace-slots'
 
 import { coerceStoryDraft, emptyStoryDraft, programForStep, type StoryDraft } from './story-draft'
@@ -415,6 +416,7 @@ export function StoryLessonEditorSlot({
             />
             <p>关卡目标：{step.goalText}</p>
           </div>
+          <PracticeHintCoachCard />
           {completeButton}
         </>
       ) : (

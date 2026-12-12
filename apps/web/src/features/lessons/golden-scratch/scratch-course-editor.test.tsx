@@ -91,7 +91,9 @@ const identityHarness = vi.hoisted(() => ({
 vi.mock('@/features/create/use-workspace-session', () => ({
   useWorkspaceSession: () => ({
     locked: false,
-    revalidate: vi.fn(),
+    isLocked: () => false,
+    isRevalidating: () => false,
+    revalidate: vi.fn(async () => true),
     verifyIdentity: () => identityHarness.verifyImpl ? identityHarness.verifyImpl() : Promise.resolve(true),
   }),
 }))

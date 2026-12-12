@@ -34,7 +34,12 @@ export function useWorkspaceSession(owner: string, dirty: boolean, sessionUrl = 
   const [identityState, setIdentityState] = useState<IdentityVerificationState>({ status: 'confirmed', owner })
   const changed = useRef(dirty)
   changed.current = dirty
-  const revalidateRef = useRef<() => Promise<void>>(async () => {})
+  // Synchronous mirrors for callers that must decide inside an event
+  // handler without waiting for a re-render (#656 practice session
+  // guards): isLocked() reads the last settled verdict, isRevalidating()
+  // reports whether the newest verification is still in flight.
+  const lockedRef = useRef(false)
+  const revalidatingRef = useRef(false)
   const verifyRef = useRef<() => Promise<boolean>>(async () => false)
 
   useEffect(() => {
@@ -57,6 +62,7 @@ export function useWorkspaceSession(owner: string, dirty: boolean, sessionUrl = 
       // the save completed, not by one that was already in flight
       // while the save was still running.
       const token = ++sequence
+      revalidatingRef.current = true
       setIdentityState({ status: 'verifying', owner })
       return (async () => {
         let confirmed = false
@@ -77,12 +83,13 @@ export function useWorkspaceSession(owner: string, dirty: boolean, sessionUrl = 
           // verification owns the lock/identity state.
           return false
         }
+        revalidatingRef.current = false
+        lockedRef.current = !confirmed
         setLocked(!confirmed)
         setIdentityState({ status: confirmed ? 'confirmed' : 'invalid', owner })
         return confirmed
       })()
     }
-    revalidateRef.current = async () => { await validate() }
     verifyRef.current = validate
     function restored(event: PageTransitionEvent) { if (event.persisted) void validate() }
     function focused() { void validate() }
@@ -90,6 +97,7 @@ export function useWorkspaceSession(owner: string, dirty: boolean, sessionUrl = 
     window.addEventListener('focus', focused)
     return () => {
       ++sequence
+      revalidatingRef.current = false
       window.removeEventListener('pageshow', restored)
       window.removeEventListener('focus', focused)
     }
@@ -98,7 +106,12 @@ export function useWorkspaceSession(owner: string, dirty: boolean, sessionUrl = 
   return {
     locked,
     identityState,
-    revalidate: () => revalidateRef.current(),
+    isLocked: () => lockedRef.current,
+    isRevalidating: () => revalidatingRef.current,
+    // One verification implementation: revalidate (lock banner / manual
+    // recheck) and verifyIdentity (publish gate) are the same fresh
+    // verification; there is no second identity check to drift apart.
+    revalidate: () => verifyRef.current(),
     verifyIdentity: () => verifyRef.current(),
   }
 }

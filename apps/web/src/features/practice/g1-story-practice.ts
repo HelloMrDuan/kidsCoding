@@ -2401,13 +2401,18 @@ export function storyPracticeJudgeStep(
   }
 }
 
-export function evaluateG1StoryPractice(
+/**
+ * OPS-088：对白练习（G1-U1-L02）的判定，原样取自 evaluateG1StoryPractice 的对白分支：
+ * 课堂同一个 judgeTurnTakingProgram，换成练习的期望序列，再叠加第三句 / 句数 / 每人句数要求。
+ * 旧共享运行器与 V3 对白工作台共用这一个函数。
+ */
+export function judgeDialoguePractice(
   exercise: StoryPracticeExercise,
+  dialogueExpected: NonNullable<StoryPracticeExercise['dialogueExpected']>,
   blocks: ProgramBlock[],
-  clicks: string[] = [],
 ): G1StoryPracticeCheck {
-  if (exercise.dialogueExpected) {
-    const result = judgeTurnTakingProgram(blocks, exercise.dialogueExpected)
+  {
+    const result = judgeTurnTakingProgram(blocks, dialogueExpected)
     const fail = (failure: string, message = result.message): G1StoryPracticeCheck => ({
       passed: false,
       failure,
@@ -2430,6 +2435,14 @@ export function evaluateG1StoryPractice(
     }
     return { passed: true, failure: null, message: exercise.successText, judgment: null, dialogue: result }
   }
+}
+
+export function evaluateG1StoryPractice(
+  exercise: StoryPracticeExercise,
+  blocks: ProgramBlock[],
+  clicks: string[] = [],
+): G1StoryPracticeCheck {
+  if (exercise.dialogueExpected) return judgeDialoguePractice(exercise, exercise.dialogueExpected, blocks)
 
   const resolved = sourceStepFor(exercise)
   if (!resolved || !exercise.practiceGoal) {

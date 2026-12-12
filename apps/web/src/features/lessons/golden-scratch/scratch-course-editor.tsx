@@ -40,7 +40,19 @@ export type ScratchGoldenCourse = {
   activities: readonly ScratchGoldenActivity[]
 }
 
-export type CourseJudgment = { passed: boolean; detail: string; observed?: boolean }
+export type CourseJudgment = {
+  passed: boolean
+  detail: string
+  observed?: boolean
+  /**
+   * OPS-088：判定方持有的候选状态（如练习的累计观测）在这里正式落账。
+   * 编辑器只在本次判定被正式接受时调用一次：需要持久化时在持久化成功
+   * （#650 唯一提交点）之后；不需要持久化时在保护阶段内重新确认身份之后。
+   * 身份失效、作品版本变化、持久化失败等任何中止路径都不会调用它。
+   * 正式课堂的判定不返回本字段，行为不变。
+   */
+  commit?: () => void
+}
 
 /**
  * Optional practice presentation for the same real editor/judge. Practice uses
@@ -55,7 +67,7 @@ export type CoursePracticeChrome = {
   links?: ReadonlyArray<{ href: string; label: string }>
 }
 
-export function ScratchCourseEditor({ course, owner, host, judge, practice, sessionEndpoint, onSaved, onPassed }: {
+export function ScratchCourseEditor({ course, owner, host, judge, practice, sessionEndpoint, onSaved, onPassed, onWorkLoaded }: {
   course: ScratchGoldenCourse
   owner: string
   host?: string
@@ -69,6 +81,11 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
   sessionEndpoint?: string
   onSaved?: (info: { verified: boolean }) => void
   onPassed?: () => void
+  /**
+   * OPS-088：每次把一份作品装进 GUI 时调用（首次载入、重试、宿主重挂载后的
+   * 重新载入、导入）。练习据此重建判定会话，不让两份作品共享累计观测。
+   */
+  onWorkLoaded?: () => void
 }) {
   const hostUrl = scratchGuiUrl(host)
   if (course.fitPhone) hostUrl?.searchParams.set('layout', 'fit-phone')
@@ -77,6 +94,9 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
   const importInput = useRef<HTMLInputElement>(null)
   const bridge = useRef<ScratchBridgeClient | null>(null)
   const initialArchive = useRef<ArrayBuffer | null>(null)
+  // OPS-088：载入 effect 经它调用最新的 onWorkLoaded（见载入处注释）。
+  const onWorkLoadedRef = useRef(onWorkLoaded)
+  useEffect(() => { onWorkLoadedRef.current = onWorkLoaded }, [onWorkLoaded])
   const edited = useRef(0)
   const revision = useRef(0)
   const busyRef = useRef(false)
@@ -132,7 +152,7 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
     setLiveStopState(null)
   }
   const [attempt, setAttempt] = useState(0)
-  const [loaded, setLoaded] = useState<number>()
+  const [loaded, setLoaded] = useState<{ attempt: number }>()
   const [initialized, setInitialized] = useState(false)
   const [ready, setReady] = useState(false)
   const [dirty, setDirty] = useState(false)
@@ -146,7 +166,10 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
   const [guide, setGuide] = useState(false)
   const [hint, setHint] = useState(0)
   const [prediction, setPrediction] = useState('')
-  const { locked: sessionLocked, revalidate: revalidateSession, verifyIdentity } = useWorkspaceSession(owner, dirty, sessionEndpoint)
+  const { locked: sessionLocked, isLocked, isRevalidating, revalidate: revalidateSession, verifyIdentity } = useWorkspaceSession(owner, dirty, sessionEndpoint)
+  useEffect(() => {
+    if (sessionLocked) onWorkLoadedRef.current?.()
+  }, [sessionLocked])
   const canEdit = ready && !busy && !sessionLocked && !commitGuard
   const step = course.activities[stepIndex]
 
@@ -181,7 +204,7 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
   useEffect(() => {
     const iframe = frame.current
     const archive = initialArchive.current
-    if (!address || !iframe || !archive || !initialized || loaded !== attempt) return
+    if (!address || !iframe || !archive || !initialized || loaded?.attempt !== attempt) return
     const origin = new URL(address).origin
     const client = new ScratchBridgeClient({ iframe, targetOrigin: origin, allowlist: [origin], requestTimeoutMs: 15_000 })
     bridge.current = client
@@ -247,6 +270,10 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
     // 载入中的瞬时工程（0 targets / 舞台未就位），直接启用检查会让首测
     // 被 readScratchImport 以“缺少有效舞台”拒收、无判定可出（G3-U2-L01
     // 首测 5 败 1 胜）。先轮询到作品结构有效再启用检查按钮与编辑事件。
+    // OPS-088：作品要重新装进 GUI 了（首载 / 重试 / 重挂载）——先通知判定方
+    // 丢弃旧作品的累计观测；此后迟到的旧判定结果也无法再落账。
+    // 经 ref 读最新回调：回调不进依赖，父组件重渲染不会触发重新载入作品。
+    onWorkLoadedRef.current?.()
     void client.loadProject({ format: 'sb3', data: archive }).then(async targets => {
       if (!active) return
       if (!targets.length) throw new Error('Scratch 没有恢复作品舞台。')
@@ -274,7 +301,7 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
   }, [address, attempt, initialized, loaded])
 
   async function act(operation: (client: ScratchBridgeClient) => Promise<void>) {
-    if (!bridge.current || !ready || busyRef.current || sessionLocked) return
+    if (!bridge.current || !ready || busyRef.current || sessionLocked || (onWorkLoaded && isLocked())) return
     busyRef.current = true
     setBusy(true)
     setError('')
@@ -332,7 +359,9 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
       // 推送会改动它们，校验即能发现检查期间的重启与编辑。
       runIdRef.current = runId
       editSeqRef.current = editSeq
+      const practiceSessionChanged = () => onWorkLoaded && (bridge.current !== client || isLocked())
       const identityChanged = () =>
+        practiceSessionChanged() ||
         runIdRef.current !== checkIdentity.runId ||
         editSeqRef.current !== checkIdentity.editSeq ||
         hostSessionRef.current !== checkIdentity.sessionId ||
@@ -353,8 +382,9 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
       const nextStep = outcome.passed && stepIndex < course.activities.length - 1 ? stepIndex + 1 : stepIndex
       const checked = outcome.passed && stepIndex === course.activities.length - 1
       const earned = achievementEarned || checked
-      if (!outcome.passed) setVerified(false)
-      if (outcome.passed || nextObserved !== observed || verified) {
+      const needsSave = outcome.passed || nextObserved !== observed || verified
+      if (!outcome.passed && !onWorkLoaded) setVerified(false)
+      if (needsSave || onWorkLoaded || outcome.commit) {
         // OPS-090 最终提交阶段（duan 2026-12-11 裁定）：顺序固定——
         // 先接通提交保护，再校验身份，再持久化，最后发布结果；保护在
         // finally 释放。持久化是唯一事务提交点：提交成功之前不写
@@ -362,6 +392,10 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
         // 时什么都不发布、直接中止，不回滚（什么都没写出去）。
         engageCommitGuard()
         try {
+          // 练习累积观测也是一次提交。复用工作区身份源确认学习 owner，
+          // 再取宿主快照，覆盖推送事件未到达的作品替换或运行重启。
+          if (onWorkLoaded && !await verifyIdentity()) throw new Error('当前学习身份无法确认，请重新核对。')
+          assertIdentity()
           // 校验身份：新鲜 getProject 只比对身份（字节丢弃）。推送追踪
           // 覆盖重启与编辑；新鲜取回覆盖载入与宿主重挂载——载入不经过
           // project-changed 推送（loading 守卫拦住），重挂载不产生任何
@@ -384,26 +418,33 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
           if (!(await verifyIdentity())) throw new Error('检查期间账号已变化，结果未发布。请恢复原账号后重新检查。')
           // 持久化 = 事务提交点。保护接通期间 iframe inert、宿主推送
           // 忽略、键盘不转发、编辑入口禁用，身份不可能在提交窗口内
-          // 被交互改动；提交抛错即未提交，不发布任何结果。
-          const publishedVerified = await persist(bytes, {
+          // 被交互改动；提交抛错即未提交，不发布任何结果。无需保存时
+          // （练习累积观测）不写作品记录，但候选观测的 commit 同样是
+          // 一次提交，必须走同一发布门。
+          const publishedVerified = needsSave ? await persist(bytes, {
             stepIndex: nextStep, observed: nextObserved, achievementEarned: earned, verified: checked,
-          }, captured)
+          }, captured) : false
           // 持久化期间真实 owner 切换：发布依据必须是持久化完成后发出
           // 的新鲜核验（#656 新鲜核验语义），不得复用持久化前已发出的
-          // 在途请求。失效则拒绝发布（不推进界面、不调回调）；记录只
-          // 落在原 owner 命名空间，新身份零继承。
-          if (!(await verifyIdentity())) throw new Error('检查期间账号已变化，结果未发布。请恢复原账号后重新检查。')
-          // 发布结果：提交成功后才推进状态与回调，顺序与旧 save() 一致
-          // （先 onSaved 后 onPassed，练习包络据此记录）。
-          setVerified(publishedVerified)
-          onSaved?.({ verified: publishedVerified })
-          setStepIndex(nextStep)
-          setObserved(nextObserved)
-          setAchievementEarned(earned)
-          if (checked && !verified) onPassed?.()
-          if (outcome.passed) {
-            setHint(0)
-            setPrediction('')
+          // 在途请求。失效则拒绝发布（不推进界面、不调回调、不 commit
+          // 候选观测）；记录只落在原 owner 命名空间，新身份零继承。
+          if (practiceSessionChanged()) return
+          if (!(await verifyIdentity()) || isRevalidating()) throw new Error('检查期间账号已变化，结果未发布。请恢复原账号后重新检查。')
+          if (practiceSessionChanged()) return
+          // 候选观测 commit 与结果发布同属提交后阶段：身份确认后才
+          // commit，先 onSaved 后 onPassed（练习包络据此记录）。
+          outcome.commit?.()
+          if (needsSave) {
+            setVerified(publishedVerified)
+            onSaved?.({ verified: publishedVerified })
+            setStepIndex(nextStep)
+            setObserved(nextObserved)
+            setAchievementEarned(earned)
+            if (checked && !verified) onPassed?.()
+            if (outcome.passed) {
+              setHint(0)
+              setPrediction('')
+            }
           }
         } finally {
           releaseCommitGuard()
@@ -423,7 +464,11 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
     if (dirty && !window.confirm('导入会替换当前未保存的作品。继续吗？')) return
     void act(async client => {
       const bytes = await readScratchImport(picked)
+      if (onWorkLoaded && (bridge.current !== client || isLocked())) return
+      // 一旦开始替换，宿主可能已经动过作品，即使最终载入失败也清空旧观测。
+      onWorkLoaded?.()
       if (!(await client.loadProject({ format: 'sb3', data: bytes })).length) throw new Error('导入的作品缺少有效舞台。')
+      if (onWorkLoaded && (bridge.current !== client || isLocked())) return
       // 导入换了一个作品：旧的按停止证据作废（宿主载入时 editSeq + 1，
       // 检查时还会用新鲜值再验一次）。
       clearLiveStop()
@@ -489,7 +534,17 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
       <div className="kc-scratch-course-editor" hidden={sessionLocked}
         inert={sessionLocked || commitGuard} data-commit-guard={commitGuard ? 'on' : 'off'}>
         {initialized && address && <iframe ref={frame} key={attempt} src={address} title="Scratch 完整课程编辑器"
-          sandbox="allow-scripts allow-same-origin allow-downloads" onLoad={() => setLoaded(attempt)} />}
+          sandbox="allow-scripts allow-same-origin allow-downloads" onLoad={() => {
+            if (onWorkLoadedRef.current) {
+              bridge.current = null
+              setReady(false)
+              setResult('')
+              setError('')
+              setLoaded({ attempt })
+            } else {
+              setLoaded(current => current?.attempt === attempt ? current : { attempt })
+            }
+          }} />}
         {guide && <aside className="kc-scratch-course-guide" aria-label="任务指引">
           <button type="button" className="kc-action-surface kc-btn-outline kc-btn-sm" onClick={() => setGuide(false)}>收起指引</button>
           <p>{course.story}</p>
