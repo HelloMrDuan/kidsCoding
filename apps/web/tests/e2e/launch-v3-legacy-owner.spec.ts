@@ -10,9 +10,10 @@ import { clickLessonControl, showLessonPane } from './lesson-pane-helpers'
  * OPS-091: the proxy mints `kc_guest_id` (UUID) on first document visit and there is no bare
  * `guest` owner anymore; the matching-claim cases stamp the actual `guest:<uuid>` owner.
  *
- * Pages are opened at /studio/blockly/launch/<id> directly: the /learn/lesson entry
- * (classroom-entry.ts) is the only writer of the claim stamp, so going around it keeps the
- * "unclaimed" cases honest.
+ * Pages are opened at /studio/blockly/launch/<id> directly. OPS-091 HOLD round 2: the
+ * first confirmed guest exclusively pre-claims unstamped legacy drafts (legacy-preclaim)
+ * before the slot mounts, so an unstamped draft yields the import banner for that guest
+ * and the kept notice for everyone else.
  */
 const LESSON = 'lesson-02-forest-greeting'
 const STUDIO_PATH = `/studio/blockly/launch/${LESSON}`
@@ -111,17 +112,44 @@ test.describe('OPS-056 P0: launch V3 legacy import is owner-safe', () => {
     expect(after.claim).toBe(owner)
   })
 
-  test('no claim stamp: nothing is read, shown or imported; the stamp is not written', async ({ page }) => {
-    test.setTimeout(120_000)
+  test('no claim stamp: the first confirmed guest claims exclusively; others only see the kept notice', async ({ page }) => {
+    test.setTimeout(150_000)
+    // OPS-091 HOLD round 2: the first confirmed guest pre-claims unstamped legacy
+    // drafts (Web Locks, before the slot mounts) and gets the import banner; the
+    // "cannot confirm ownership" notice now belongs to non-claimants only.
+    const B = 'guest:00000000-0000-4000-8000-000000000019'
+    const A = 'guest:00000000-0000-4000-8000-000000000020'
     await openStudio(page)
-    await seedLegacy(page, null)
+    await switchGuest(page, '00000000-0000-4000-8000-000000000019')
+    await seedLegacy(page, null, B)
+    await showLessonPane(page, 'code')
+    await expect(page.getByTestId('launch-v3-legacy-import')).toBeVisible()
+    const claimed = await storage(page, B)
+    expect(claimed.claim).toBe(B)
+    expect(claimed.legacy).toBe(LEGACY_RAW)
+    expect(await v3Program(page, B)).not.toEqual(LEGACY_BLOCKS)
+
+    // A is not the claimant: honest notice, no import entry, nothing lands for A.
+    await switchGuest(page, '00000000-0000-4000-8000-000000000020')
     await showLessonPane(page, 'code')
     await expect(page.getByTestId('launch-v3-notice')).toContainText('无法确认属于当前账号')
     await expect(page.getByTestId('launch-v3-legacy-import')).toHaveCount(0)
-    const after = await storage(page)
+    expect(await v3Program(page, A)).not.toEqual(LEGACY_BLOCKS)
+    const seenByA = await storage(page, B)
+    expect(seenByA.claim).toBe(B)
+    expect(seenByA.legacy).toBe(LEGACY_RAW)
+
+    // Back to claimant B: the banner imports; the old key and stamp stay untouched.
+    await switchGuest(page, '00000000-0000-4000-8000-000000000019')
+    await showLessonPane(page, 'code')
+    await expect(page.getByTestId('launch-v3-legacy-import')).toBeVisible()
+    await page.getByTestId('launch-v3-import-legacy').click()
+    await expect(page.getByTestId('launch-v3-notice')).toContainText('已导入旧课堂的草稿')
+    await expect.poll(() => v3Program(page, B), { timeout: 10_000 }).toEqual(LEGACY_BLOCKS)
+    expect(await v3Program(page, A)).not.toEqual(LEGACY_BLOCKS)
+    const after = await storage(page, B)
     expect(after.legacy).toBe(LEGACY_RAW)
-    expect(after.claim).toBeNull()
-    expect(await v3Program(page)).not.toEqual(LEGACY_BLOCKS)
+    expect(after.claim).toBe(B)
   })
 
   test('same tab A -> B: A may import, B cannot; switching back to A keeps A\'s work', async ({ page }) => {
