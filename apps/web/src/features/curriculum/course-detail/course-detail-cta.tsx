@@ -1,14 +1,15 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useSyncExternalStore } from 'react'
+import { useSyncExternalStore } from 'react'
 
 import { WorkspaceLink } from '@/features/create/workspace'
 
 import { gridDraftKey } from '@/features/lessons/grid/grid-draft'
 import { scopedLessonDraftKey } from '@/features/lessons/scoped-draft-key'
 import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
-import { reconcileHistoricalCompletions, summarizeCourseCompletion } from '@/features/progress/course-completion'
+import { summarizeCourseCompletion } from '@/features/progress/course-completion'
+import { useHistoricalReconcileReady } from '@/features/progress/use-historical-reconcile'
 import { readGuestProgress, subscribeGuestProgress } from '@/features/progress/local-progress'
 
 import styles from './course-detail.module.css'
@@ -33,7 +34,8 @@ import styles from './course-detail.module.css'
  *   without re-learning; G2/G3 .sb3 drafts live in IndexedDB and cannot be
  *   checked synchronously, so an unfinished golden lesson keeps the honest
  *   default 「开始学习」.
- * OPS-092: while the owner is unconfirmed the label is a loading
+ * OPS-092: while the owner is unconfirmed, or the current owner's first
+ * historical recognition has not settled, the label is a loading
  * placeholder, never 「开始学习」 — that label would claim a first visit
  * the page has not verified. The href never changes and the link stays
  * clickable into the classroom; the client snapshot subscribes to
@@ -100,14 +102,14 @@ export function CourseDetailCta({
   documentNavigation?: boolean
 }) {
   const owner = useResolvedDraftOwner()
-  // OPS-082: recognize historical real completions into the unified
-  // registry for the confirmed owner only (fail-closed while null).
-  useEffect(() => {
-    if (owner) void reconcileHistoricalCompletions(owner)
-  }, [owner])
+  // OPS-082/092: recognize historical real completions into the unified
+  // registry for the confirmed owner only (fail-closed while null), and
+  // keep the loading label until that first scan settles so a historical
+  // completion cannot flash 「开始学习」 before it is recognized.
+  const historyReady = useHistoricalReconcileReady(owner)
   const state = useSyncExternalStore<EntryState>(
     subscribeStorage,
-    () => (owner ? detectEntryState(lessonId, owner) : 'loading'),
+    () => (owner && historyReady ? detectEntryState(lessonId, owner) : 'loading'),
     () => 'loading',
   )
 
