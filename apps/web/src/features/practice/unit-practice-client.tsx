@@ -1,9 +1,8 @@
 'use client'
 
-import Link from 'next/link'
-
 import { PracticeExerciseRunner } from './practice-exercise-runner'
 import { getUnitPracticeProject } from './practice-registry'
+import { PracticeWorkbenchContext } from './practice-workbench'
 import { projectAsPracticeExercise } from './unit-project-exercise'
 
 export function UnitPracticeClient({ unitId, owner, host }: { unitId: string; owner: string | null; host?: string }) {
@@ -16,54 +15,29 @@ export function UnitPracticeClient({ unitId, owner, host }: { unitId: string; ow
     )
   }
   const exercise = projectAsPracticeExercise(project)
+  const projectTask = (
+    <section className="kc-practice-project-task" aria-label="单元项目任务" data-testid="practice-project-task">
+      <p>{project.theme}</p>
+      <h3>项目目标</h3>
+      <ul>{project.goals.map((item) => <li key={item}>{item}</li>)}</ul>
+      <h3>客观验收与开放部分</h3>
+      <ul>{project.objectiveAcceptance.map((item) => <li key={item}>{item}</li>)}</ul>
+      <p>作品名、路线风格和讲述由你决定，机器不会假装评价好看或同伴意见。</p>
+      <details open>
+        <summary>知识清单</summary>
+        <ul>{project.knowledge.map((item) => <li key={item}>{item}</li>)}</ul>
+      </details>
+      <details>
+        <summary>分阶段建议（不是答案）</summary>
+        <ol>{project.suggestions.map((item) => <li key={item}>{item}</li>)}</ol>
+        <p>创意延伸：{project.creativeExtensions.join('；')}。</p>
+        <p>展示：{project.showcase}</p>
+      </details>
+    </section>
+  )
   return (
-    <main className="min-h-screen bg-[linear-gradient(150deg,#eaf7f0_0%,#f7faff_65%,#fff9ea_100%)] px-4 py-6 md:px-8">
-      <div className="mx-auto max-w-6xl space-y-4">
-        <header className="rounded-[2rem] bg-white p-5 shadow-sm md:p-7">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <p className="text-xs font-bold tracking-[0.18em] text-amber-700">UNIT PROJECT · 单元综合项目</p>
-              <h1 className="mt-2 text-2xl font-black md:text-3xl">{project.title}</h1>
-              <p className="mt-2 text-sm leading-7 text-slate-600">{project.theme}</p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Link href="/learn/map" className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">返回学习地图</Link>
-              <Link href="/learn/portfolio" className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">查看我的作品</Link>
-            </div>
-          </div>
-          <div className="mt-4 grid gap-3 md:grid-cols-3">
-            <section className="rounded-2xl bg-emerald-50 p-4">
-              <h2 className="font-black text-emerald-950">知识清单</h2>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-emerald-950">
-                {project.knowledge.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-            </section>
-            <section className="rounded-2xl bg-sky-50 p-4">
-              <h2 className="font-black text-sky-950">项目目标</h2>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-sky-950">
-                {project.goals.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-            </section>
-            <section className="rounded-2xl bg-amber-50 p-4">
-              <h2 className="font-black text-amber-950">客观验收与开放部分</h2>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-amber-950">
-                {project.objectiveAcceptance.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-              <p className="mt-2 text-xs leading-5 text-amber-900">作品名、路线风格和讲述由你决定，机器不会假装评价好看或同伴意见。</p>
-            </section>
-          </div>
-          <details className="mt-3 rounded-2xl bg-slate-50 p-4">
-            <summary className="cursor-pointer font-bold">分阶段建议（不是答案）</summary>
-            <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-6 text-slate-700">
-              {project.suggestions.map((item) => <li key={item}>{item}</li>)}
-            </ol>
-            <p className="mt-2 text-sm leading-6 text-slate-600">创意延伸：{project.creativeExtensions.join('；')}。</p>
-            <p className="mt-1 text-sm leading-6 text-slate-600">展示：{project.showcase}</p>
-          </details>
-        </header>
-
-        <PracticeExerciseRunner key={project.id} exercise={exercise} owner={owner} host={host} project />
-      </div>
-    </main>
+    <PracticeWorkbenchContext.Provider value={{ backHref: `/learn/catalog/${project.unitId}-L06`, projectTask }}>
+      <PracticeExerciseRunner key={project.id} exercise={exercise} owner={owner} host={host} project />
+    </PracticeWorkbenchContext.Provider>
   )
 }

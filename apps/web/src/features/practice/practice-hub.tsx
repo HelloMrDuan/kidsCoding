@@ -1,10 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
 import type { PracticeKind, PracticeLevel } from './practice-model'
 import { getPracticeLevel, getUnitPracticeProject, unitPracticeRoute } from './practice-registry'
+import { PracticeWorkbenchContext } from './practice-workbench'
+import { usesPracticeWorkbench } from './practice-workbench-scope'
 import { PRACTICE_CHANGED_EVENT, readPracticeDraft } from './practice-storage'
 import { PracticeExerciseRunner } from './practice-exercise-runner'
 import { isConcreteGuestOwner } from '@/features/lessons/legacy-draft-claim'
@@ -82,6 +84,24 @@ function PracticeHubBody({
 }) {
   const initialKind = KINDS.find((item) => initialExercise === `${level.lessonId}/${item.kind}`)?.kind ?? 'basic'
   const [kind, setKind] = useState<PracticeKind>(initialKind)
+  const workbench = usesPracticeWorkbench(level.lessonId)
+  const focusVariant = useRef<PracticeKind | null>(null)
+  const restoreVariantFocus = useCallback((button: HTMLButtonElement | null) => {
+    if (button && button.dataset.kind === focusVariant.current) {
+      button.focus({ preventScroll: true })
+      focusVariant.current = null
+    }
+  }, [])
+  useEffect(() => {
+    if (!workbench) return
+    const restoreVariant = () => {
+      const exerciseId = new URLSearchParams(window.location.search).get('exercise')
+      setKind(level.exercises.find((item) => item.id === exerciseId)?.kind ?? 'basic')
+    }
+    window.addEventListener('popstate', restoreVariant)
+    return () => window.removeEventListener('popstate', restoreVariant)
+  }, [level, workbench])
+
   const exercise = level.exercises.find((item) => item.kind === kind) ?? level.exercises[0]
   const project = getUnitPracticeProject(level.unitId)
   // Exclusive legacy pre-claim settles before practice surfaces read
@@ -107,6 +127,42 @@ function PracticeHubBody({
   }
 
   if (owner && isConcreteGuestOwner(owner) && claimSettledFor !== owner) return null
+
+  if (workbench) {
+    const navigation = (
+      <nav className="kc-practice-variants" aria-label="选择练习类型">
+        {KINDS.map((item) => (
+          <button
+            key={item.kind}
+            type="button"
+            ref={restoreVariantFocus}
+            data-kind={item.kind}
+            className="kc-practice-variant"
+            data-testid={`practice-tab-${item.kind}`}
+            aria-pressed={item.kind === kind}
+            title={item.hint}
+            onClick={(event) => {
+              if (item.kind === kind) return
+              if (document.activeElement === event.currentTarget) focusVariant.current = item.kind
+              const url = new URL(window.location.href)
+              url.searchParams.set('exercise', `${level.lessonId}/${item.kind}`)
+              window.history.pushState(null, '', url)
+              setKind(item.kind)
+            }}
+          >
+            {item.label}
+            {states[item.kind] && <span className="kc-practice-variant-done" aria-hidden="true">✓</span>}
+            <span className="sr-only">{states[item.kind] ? '已完成' : '未完成'}</span>
+          </button>
+        ))}
+      </nav>
+    )
+    return (
+      <PracticeWorkbenchContext.Provider value={{ backHref: classroomHref, navigation }}>
+        <PracticeExerciseRunner key={exercise.id} exercise={exercise} owner={owner} host={host} classroomHref={classroomHref} />
+      </PracticeWorkbenchContext.Provider>
+    )
+  }
 
   return (
     <main className="min-h-screen bg-[linear-gradient(150deg,#eaf7f0_0%,#f7faff_65%,#fff9ea_100%)] px-4 py-6 md:px-8">

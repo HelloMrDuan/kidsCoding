@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useRef, useState, type ChangeEvent } from 'react'
+import { useContext, useEffect, useRef, useState, type ChangeEvent } from 'react'
+import { PracticeWorkbenchBar, PracticeWorkbenchContext } from '@/features/practice/practice-workbench'
 import { BRIDGE_PROTOCOL, BRIDGE_VERSION, ScratchBridgeClient, createGuiKeyboardForwarder, isValidGuiStopPressedPayload } from '@/features/lessons/dance-show/gui-bridge'
 import { decodeSampleArchive } from '@/features/scratch-g2/scratch-g2-draft'
 import { scratchGuiUrl } from '@/features/scratch-create/gui-origin'
@@ -88,6 +89,8 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
    */
   onWorkLoaded?: () => void
 }) {
+  const practiceWorkbench = useContext(PracticeWorkbenchContext)
+  const workbench = practice ? practiceWorkbench : null
   const hostUrl = scratchGuiUrl(host)
   if (course.fitPhone) hostUrl?.searchParams.set('layout', 'fit-phone')
   const address = hostUrl?.href
@@ -168,7 +171,7 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
   const [observed, setObserved] = useState(false)
   const [achievementEarned, setAchievementEarned] = useState(false)
   const [verified, setVerified] = useState(false)
-  const [guide, setGuide] = useState(false)
+  const [guide, setGuide] = useState(Boolean(workbench?.projectTask))
   const [hint, setHint] = useState(0)
   const [prediction, setPrediction] = useState('')
   const { locked: sessionLocked, isLocked, isRevalidating, revalidate: revalidateSession, verifyIdentity } = useWorkspaceSession(owner, dirty, sessionEndpoint)
@@ -530,8 +533,8 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
   }
 
   return (
-    <main className="kc-scratch-course" data-testid={practice?.testId} data-practice={practice ? 'true' : undefined}>
-      {practice && (
+    <main className="kc-scratch-course" data-testid={practice?.testId} data-practice={practice ? 'true' : undefined} data-layout={workbench ? 'practice' : undefined}>
+      {practice && !workbench && (
         <section className="kc-scratch-course-practice" aria-label="练习目标">
           <p className="kc-scratch-course-practice-eyebrow">{practice.label}</p>
           <h2>{step.title}</h2>
@@ -540,10 +543,12 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
         </section>
       )}
       <header className="kc-scratch-course-toolbar">
-        <div><h1>{course.title}</h1><p>{practice ? `${practice.label} · ${step.title} · ${practice.note} · ` : `第 ${stepIndex + 1} / ${course.activities.length} 关 · `}{dirty ? '有改动未保存' : '本机作品'}{achievementEarned && (verified ? ' · 当前作品已通过检查' : ' · 当前作品待重新检查')}</p></div>
+        <div><h1>{course.title}</h1><p>{workbench ? '' : practice ? `${practice.label} · ${step.title} · ${practice.note} · ` : `第 ${stepIndex + 1} / ${course.activities.length} 关 · `}{dirty ? '有改动未保存' : '本机作品'}{achievementEarned && (verified ? ' · 当前作品已通过检查' : ' · 当前作品待重新检查')}</p></div>
         <div className="kc-scratch-course-actions">
-          <WorkspaceLink href={practice?.backHref ?? `/learn/catalog/${course.id}`} className="kc-action-surface kc-btn-outline kc-btn-sm">{practice ? '回课堂' : '返回'}</WorkspaceLink>
-          {practice?.links?.map((link) => (
+          <WorkspaceLink href={workbench?.backHref ?? practice?.backHref ?? `/learn/catalog/${course.id}`} data-testid={workbench?.navigation ? 'practice-classroom-link' : undefined} className="kc-action-surface kc-btn-outline kc-btn-sm">
+            {workbench?.projectTask || !practice ? '返回' : '回课堂'}
+          </WorkspaceLink>
+          {!workbench && practice?.links?.map((link) => (
             <WorkspaceLink key={link.href} href={link.href} className="kc-action-surface kc-btn-outline kc-btn-sm">{link.label}</WorkspaceLink>
           ))}
           <button className="kc-action-surface kc-btn-outline kc-btn-sm" type="button" onClick={() => setGuide(v => !v)} aria-expanded={guide}>任务指引</button>
@@ -567,6 +572,11 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
           <button className="kc-action-surface kc-btn-sm" type="button" disabled={!canEdit} onClick={check}>{busy ? '正在处理…' : '检查任务'}</button>
         </div>
       </header>
+      {workbench && practice && (
+        <PracticeWorkbenchBar>
+          <p data-testid="practice-goal"><strong>{practice.label}</strong> · {practice.note} · {step.goal}</p>
+        </PracticeWorkbenchBar>
+      )}
       <p role={error || sessionLocked ? 'alert' : 'status'} className="kc-scratch-course-status">
         {sessionLocked ? '当前账号无法确认，课堂作品已锁定。请恢复原账号或返回课程。' :
           error || (!address ? 'Scratch 编辑服务尚未配置。' : !ready ? '正在加载 Scratch 编辑器…' : result || '在 Scratch 中用绿旗运行、用红色按钮停止，再检查任务。空格、数字与方向键不用先点进编辑器。')}
@@ -597,6 +607,7 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
           {achievementEarned && !practice && <p>历史成就 · {course.badge}</p>}
           {verified && course.nextLessonId && <WorkspaceLink href={`/learn/catalog/${course.nextLessonId}`} className="kc-action-surface kc-btn-outline kc-btn-sm">下一课</WorkspaceLink>}
           {!verified && <p>{step.goal}</p>}
+          {workbench?.projectTask}
           {!verified && step.prediction && <label className="kc-scratch-course-prediction">
             {step.prediction.question}
             <select value={prediction} disabled={busy || commitGuard} onChange={event => setPrediction(event.target.value)}>
