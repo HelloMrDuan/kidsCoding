@@ -2,7 +2,7 @@
  * 课后练习草稿：按 owner 分键，与课程草稿、课程进度、星星/卡片完全分开。
  * 只保存孩子真实写过的程序、所选目标与真实通过记录；审美和同伴反馈不在这里伪造。
  */
-import { isGuestOwner, isKnownOwner, legacyDraftClaimable } from '@/features/lessons/legacy-draft-claim'
+import { isConcreteGuestOwner, isKnownOwner, legacyDraftClaimable } from '@/features/lessons/legacy-draft-claim'
 import type { ProgramBlock } from '@/features/lessons/blockly/program-tree'
 import type { PortfolioWork } from '@/features/progress/portfolio-works'
 
@@ -102,7 +102,7 @@ export function practiceLegacyClaimable(
   storage: ReadableStorage,
   owner: string | null | undefined,
 ): owner is string {
-  if (!isKnownOwner(owner) || !isGuestOwner(owner)) return false
+  if (!isKnownOwner(owner) || !isConcreteGuestOwner(owner)) return false
   return legacyDraftClaimable(owner, readPracticeClaim(storage))
 }
 
@@ -111,15 +111,17 @@ export function practiceLegacyClaimable(
  * A concrete claim cannot be overwritten by another guest; a bare `guest`
  * claim is upgraded to the concrete id that proves it.
  */
-export function claimPracticeLegacy(storage: ClaimStorage, owner: string) {
-  if (!isGuestOwner(owner)) return
+export function claimPracticeLegacy(storage: ClaimStorage, owner: string): boolean {
+  if (!isConcreteGuestOwner(owner)) return false
   try {
     const stamped = storage.getItem(PRACTICE_OWNER_STORAGE_KEY)
-    if (!stamped || stamped === LEGACY_PRACTICE_OWNER || stamped === owner) {
-      storage.setItem(PRACTICE_OWNER_STORAGE_KEY, owner)
-    }
+    if (stamped === owner) return true
+    if (stamped && stamped !== LEGACY_PRACTICE_OWNER) return false
+    storage.setItem(PRACTICE_OWNER_STORAGE_KEY, owner)
+    return storage.getItem(PRACTICE_OWNER_STORAGE_KEY) === owner
   } catch {
-    // Quota/denied storage: the read still works, only the stamp is skipped.
+    // Stamp write failed: historical data must not be released.
+    return false
   }
 }
 
@@ -135,9 +137,84 @@ function bareGuestDisplaced(storage: ReadableStorage, owner: string | null | und
   return typeof stamped === 'string' && stamped.startsWith('guest:')
 }
 
-function tryClaim(storage: { getItem: Storage['getItem']; setItem?: Storage['setItem'] }, owner: string) {
-  if (typeof storage.setItem !== 'function') return
-  claimPracticeLegacy(storage as ClaimStorage, owner)
+/**
+ * Whether a historical bare-`guest` practice envelope actually exists.
+ * The async pre-claim only stamps then, so an empty browser never
+ * occupies the practice claim. (Scratch practice archives in
+ * IndexedDB claim on demand at their async migration entrance.)
+ */
+export function hasLegacyPracticeArchives(
+  storage: Pick<Storage, 'length' | 'key'>,
+): boolean {
+  const legacyPrefix = `${PRACTICE_DRAFT_PREFIX}:${LEGACY_PRACTICE_OWNER}:`
+  try {
+    for (let index = 0; index < storage.length; index += 1) {
+      const key = storage.key(index)
+      if (!key?.startsWith(legacyPrefix)) continue
+      // Scoped guest keys (`...:guest:<id>:<exercise>`) and deletion
+      // markers (`...:deleted-v1`) are not historical envelopes;
+      // sanitized exercise ids never contain `:`.
+      if (key.slice(legacyPrefix.length).includes(':')) continue
+      return true
+    }
+  } catch {
+    return false
+  }
+  return false
+}
+
+const PRACTICE_CLAIM_LOCK = 'kidscoding-practice-legacy-claim-v1'
+
+/**
+ * Exclusive claim confirmation for async entrances: the stamp sequence
+ * runs under a cross-tab Web Lock so two guests cannot both adopt the
+ * same practice archive. False means historical data must not be
+ * copied or released.
+ */
+export async function claimPracticeLegacyExclusive(
+  storage: ClaimStorage,
+  owner: string,
+): Promise<boolean> {
+  if (!isConcreteGuestOwner(owner)) return false
+  if (readPracticeClaim(storage) === owner) return true
+  const locks = typeof navigator !== 'undefined' ? navigator.locks : undefined
+  if (locks && typeof locks.request === 'function') {
+    try {
+      return await locks.request(PRACTICE_CLAIM_LOCK, async () => claimPracticeLegacy(storage, owner))
+    } catch {
+      return false
+    }
+  }
+  // No Web Locks: first claim cannot be exclusive across tabs; fail
+  // closed rather than degrade to the racy synchronous claim.
+  return false
+}
+
+function tryClaim(storage: { getItem: Storage['getItem']; setItem?: Storage['setItem'] }, owner: string): boolean {
+  // Strict synchronous release: never write the stamp here (a
+  // synchronous read-modify-write is not atomic across tabs). First
+  // claims happen through the async Web-Lock pre-claim; until the stamp
+  // names this owner, historical envelopes stay unread.
+  return readPracticeClaim(storage) === owner
+}
+
+/**
+ * OPS-057-style deletion marker for a migrated practice envelope.
+ * Deleting records the marker and preserves the historical original;
+ * the legacy fallback and the portfolio scan honour it, so the work
+ * cannot resurrect. Saving new work clears it.
+ */
+function practiceDeletedKey(owner: string, exerciseId: string): string {
+  return `${PRACTICE_DRAFT_PREFIX}:${owner}:${sanitizeExerciseId(exerciseId)}:deleted-v1`
+}
+
+function isPracticeDeleted(storage: ReadableStorage, owner: string, exerciseId: string): boolean {
+  try {
+    return storage.getItem(practiceDeletedKey(owner, exerciseId)) !== null
+  } catch {
+    // Marker read error is not "no marker": fail closed.
+    return true
+  }
 }
 
 const MAX_BLOCK_DEPTH = 5
@@ -305,7 +382,7 @@ export function practiceLegacyClaimState(
   storage: ReadableStorage,
   owner: string | null | undefined,
 ): 'claimable' | 'not-claimable' | 'unreadable' {
-  if (!isKnownOwner(owner) || !isGuestOwner(owner)) return 'not-claimable'
+  if (!isKnownOwner(owner) || !isConcreteGuestOwner(owner)) return 'not-claimable'
   let stamped: string | null
   try {
     stamped = storage.getItem(PRACTICE_OWNER_STORAGE_KEY)
@@ -330,11 +407,16 @@ export function readPracticeDraftState(
   // written before owner scoping. Reading claims it by stamp only.
   const legacyKey = legacyPracticeDraftKey(exerciseId)
   if (legacyKey === key) return own
+  if (isPracticeDeleted(storage, owner as string, exerciseId)) return own
   const claim = practiceLegacyClaimState(storage, owner)
   if (claim === 'unreadable') return { status: 'unreadable', reason: 'storage' }
   if (claim === 'not-claimable') return own
   const legacy = readEnvelope(storage, legacyKey)
-  if (legacy.status === 'found') tryClaim(storage, owner as string)
+  if (legacy.status === 'found' && !tryClaim(storage, owner as string)) {
+    // Claim could not be confirmed (racing guest or failed stamp
+    // write): the historical envelope stays unread.
+    return own
+  }
   return legacy
 }
 
@@ -372,21 +454,45 @@ export function savePracticeDraft(
     savedAt: draft.savedAt ?? new Date().toISOString(),
   }
   storage.setItem(key, JSON.stringify(value))
+  try {
+    storage.removeItem(practiceDeletedKey(owner as string, draft.exerciseId))
+  } catch {
+    /* A stale marker only blocks the legacy fallback. */
+  }
   notifyPracticeChanged()
   return value
 }
 
-export function removePracticeDraft(storage: Storage, owner: string | null | undefined, exerciseId: string) {
+export function removePracticeDraft(storage: Storage, owner: string | null | undefined, exerciseId: string): boolean {
   const key = practiceDraftKey(owner, exerciseId)
-  if (!key || bareGuestDisplaced(storage, owner)) return
-  storage.removeItem(key)
-  // An explicit delete by the guest who claimed the legacy envelope also
-  // clears that claimant's legacy copy so the work cannot reappear. Another
-  // guest's data is never touched, and migration itself never deletes.
-  if (typeof owner === 'string' && isGuestOwner(owner) && practiceDraftKey(LEGACY_PRACTICE_OWNER, exerciseId) !== key && readPracticeClaim(storage) === owner) {
-    storage.removeItem(legacyPracticeDraftKey(exerciseId))
+  if (!key || bareGuestDisplaced(storage, owner)) return false
+  // Explicit delete records an owner-scoped deletion marker FIRST so
+  // the legacy fallback cannot resurrect the work, and confirms it
+  // landed before the scoped envelope is removed: deleting the scoped
+  // copy without a confirmed marker would let the historical original
+  // resurrect. The original is preserved, another guest's data is
+  // never touched, and migration itself never deletes. A failed
+  // marker write aborts the delete and reports failure.
+  const markerKey = practiceDeletedKey(owner as string, exerciseId)
+  try {
+    storage.setItem(
+      markerKey,
+      JSON.stringify({ exerciseId, deletedAt: new Date().toISOString() }),
+    )
+    if (storage.getItem(markerKey) === null) return false
+  } catch {
+    return false
+  }
+  try {
+    storage.removeItem(key)
+  } catch {
+    // Marker landed but the scoped envelope could not be removed:
+    // report failure rather than claiming a completed delete.
+    notifyPracticeChanged()
+    return false
   }
   notifyPracticeChanged()
+  return true
 }
 
 export function practiceDraftForExercise(
@@ -489,7 +595,7 @@ export function collectPracticeWorksState(
     if (claim === 'unreadable') complete = false
     if (claim === 'claimable') {
       const legacyPrefix = `${PRACTICE_DRAFT_PREFIX}:${LEGACY_PRACTICE_OWNER}:`
-      let adopted = false
+      const legacyDrafts: PracticeDraft[] = []
       for (let index = 0; index < storage.length; index += 1) {
         const key = storage.key(index)
         if (!key?.startsWith(legacyPrefix)) continue
@@ -499,15 +605,17 @@ export function collectPracticeWorksState(
         if (key.slice(legacyPrefix.length).includes(':')) continue
         const read = readEnvelope(storage, key)
         if (read.status === 'found') {
-          if (add(read.draft)) adopted = true
+          if (!isPracticeDeleted(storage, owner, read.draft.exerciseId)) legacyDrafts.push(read.draft)
         } else if (read.status === 'unreadable') {
           if (read.reason === 'storage') complete = false
           else unreadable += 1
         }
       }
-      // Claim only when this guest actually adopted something, and only by
-      // stamp — the legacy envelopes themselves stay untouched.
-      if (adopted) tryClaim(storage, owner)
+      // Release adopted works only once the exclusive claim is
+      // confirmed for this guest; the legacy envelopes stay untouched.
+      if (legacyDrafts.length > 0 && tryClaim(storage, owner)) {
+        for (const draft of legacyDrafts) add(draft)
+      }
     }
   } catch {
     // `length` / `key()` failed part-way: what was read is kept, and the scan

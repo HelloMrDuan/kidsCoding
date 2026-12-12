@@ -25,6 +25,20 @@ const ALL_MIGRATED = ['G1-U1-L02', ...GENERIC_LESSONS]
 
 const BREAKPOINTS = [[1440, 900], [1366, 768], [768, 1024], [375, 812]] as const
 
+/** OPS-091: the draft key's owner segment is guest%3A<uuid> (or user%3A<id>);
+ * locate the saved draft by suffix instead of a hard-coded bare-guest key. */
+async function draftStepIndex(page: Page, lessonId: string) {
+  return page.evaluate((suffix) => {
+    const key = Object.keys(window.localStorage).find(
+      (item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix),
+    )
+    const raw = key ? window.localStorage.getItem(key) : null
+    if (!raw) return null
+    const draft = JSON.parse(raw)
+    return draft.script?.stepIndex ?? draft.stepIndex ?? null
+  }, `:kidscoding-draft:${lessonId}`)
+}
+
 async function expectV3Shell(page: Page, id: string) {
   const lesson = page.getByTestId('golden-story')
   await expect(lesson).toBeVisible()
@@ -154,12 +168,7 @@ test('OPS-085 G1 story family: guided run, blocked completion, starter recovery 
   // Save → reload keeps the learner on the same step with the same draft.
   await lesson.getByRole('button', { name: '保存', exact: true }).click()
   await expect(lesson.getByRole('status').first()).toHaveText('已保存到本机')
-  await expect.poll(() => page.evaluate(key => {
-    const raw = localStorage.getItem(key)
-    if (!raw) return null
-    const draft = JSON.parse(raw)
-    return draft.script?.stepIndex ?? draft.stepIndex ?? null
-  }, 'kids-lesson-owner-v1:guest:kidscoding-draft:G1-U1-L03')).toBe(3)
+  await expect.poll(() => draftStepIndex(page, 'G1-U1-L03')).toBe(3)
   await page.reload()
   await expectV3Shell(page, 'G1-U1-L03')
   await expect(page.getByTestId('story-lesson-slot')).toHaveAttribute('data-step', 'scene-creative')
@@ -180,12 +189,7 @@ test('OPS-085 G1 story family: guided run, blocked completion, starter recovery 
   await page.getByTestId('story-step-scene-practice').click()
   await expect(slot).toHaveAttribute('data-step', 'scene-practice')
   await expect(stage).toHaveAttribute('data-scene', 'snow_mountain')
-  await expect.poll(() => page.evaluate(key => {
-    const raw = localStorage.getItem(key)
-    if (!raw) return null
-    const draft = JSON.parse(raw)
-    return draft.script?.stepIndex ?? draft.stepIndex ?? null
-  }, 'kids-lesson-owner-v1:guest:kidscoding-draft:G1-U1-L03')).toBe(2)
+  await expect.poll(() => draftStepIndex(page, 'G1-U1-L03')).toBe(2)
   await page.reload()
   await expectV3Shell(page, 'G1-U1-L03')
   await expect(page.getByTestId('story-lesson-slot')).toHaveAttribute('data-step', 'scene-practice')

@@ -1,4 +1,4 @@
-import { cleanup, render } from '@testing-library/react'
+import { cleanup, render, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import WorkspaceDemoPage from './page'
@@ -71,21 +71,31 @@ function paramsFor(lessonId: string) {
 
 beforeEach(() => {
   window.localStorage.clear()
+  // R4：路由外层 ClientDraftBoundary 先向 /api/lesson-draft-owner 确认身份，
+  // 确认前课堂锁定（adapter 不挂载）；真实访客由 kc_guest_id cookie 确认。
+  vi.stubGlobal(
+    'fetch',
+    vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ owner: 'guest:11111111-1111-4111-8111-111111111111' }),
+    }),
+  )
 })
 
 afterEach(() => {
   cleanup()
+  vi.unstubAllGlobals()
 })
 
 describe('demo route adapter instances (compat 2b/4a)', () => {
-  it('two lessons with the same engine + target get separate adapter instances', () => {
+  it('two lessons with the same engine + target get separate adapter instances', async () => {
     const mountSpy = vi.spyOn(BlocklyAdapter.prototype, 'mount')
     try {
       const { rerender } = render(<WorkspaceDemoPage params={paramsFor('demo-a')} />)
-      expect(mountSpy).toHaveBeenCalledTimes(1)
+      await waitFor(() => expect(mountSpy).toHaveBeenCalledTimes(1))
       // Same engine + target, different lesson: a new instance must mount.
       rerender(<WorkspaceDemoPage params={paramsFor('demo-a2')} />)
-      expect(mountSpy).toHaveBeenCalledTimes(2)
+      await waitFor(() => expect(mountSpy).toHaveBeenCalledTimes(2))
       // Same lesson re-rendered: no remount.
       rerender(<WorkspaceDemoPage params={paramsFor('demo-a2')} />)
       expect(mountSpy).toHaveBeenCalledTimes(2)

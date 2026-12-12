@@ -10,11 +10,15 @@ import { judgeSharedTrace, l02JudgmentAdapter, LessonL02Adapter, toJudgmentResul
 import { framesToLand, L02_LEVEL_ORDER, L02_LEVELS, L02_PARAMS } from './params'
 import type { Block, Program } from './program'
 import { parseStageState, stageStateOf, startPositions } from './stage-state'
-import { loadDraft as l02LoadDraft, saveDraft as l02SaveDraft, type StorageLike } from './state'
+import { saveDraft as l02SaveDraft, type StorageLike } from './state'
 import { FakeVmPort, flush, syntheticTrace } from './testing/fake-vm-port'
 import type { EngineAdapter, RunEvent } from '../workspace/workspace-adapters'
 import { draftKeyFor } from '../workspace/lesson-contract'
 import { loadDraft as sharedLoadDraft, saveDraft as sharedSaveDraft } from '../workspace/workspace-draft'
+import { scopedLessonDraftKey } from '../scoped-draft-key'
+
+/** R4：已知访客身份（真实访客由 kc_guest_id cookie 提供）；未知身份保存 fail-closed。 */
+const OWNER = 'guest:11111111-1111-4111-8111-111111111111'
 import { stableFingerprint } from '../workspace/workspace-slots'
 
 const move = (dx: number): Block => ({ t: 'move', dx })
@@ -106,21 +110,31 @@ describe('一课一键草稿', () => {
     expect(L02_CONTRACT.draftKey).toBe('kidscoding-draft:G2-U3-L02')
   })
 
-  it('共享 workspace-draft 写的草稿，课程自己的 loadDraft 能读；反过来共享 loadDraft 也能读课程写的', () => {
+  it('共享 workspace-draft 以 owner 键写的草稿适配器能校验恢复；课程旧键草稿共享 loadDraft 经独占认领能读', () => {
     const { adapter } = setup()
     ready(adapter)
+    // R4：共享外壳只写 owner 键；读回的信封脚本须能被本课适配器校验恢复。
     const store = memoryStorage()
-    expect(sharedSaveDraft(store, 'G2-U3-L02', adapter.getScript())).toEqual({ ok: true })
-    const own = l02LoadDraft(store)
-    expect(own.reason).toBeNull()
-    expect(own.state?.programs.solve).toEqual(SOLVE)
-
-    const store2 = memoryStorage()
-    expect(l02SaveDraft(store2, adapter.session.getSnapshot().state)).toEqual({ ok: true })
-    const shared = sharedLoadDraft(store2, 'G2-U3-L02')
+    expect(sharedSaveDraft(store, 'G2-U3-L02', adapter.getScript(), OWNER)).toEqual({ ok: true })
+    const shared = sharedLoadDraft(store, 'G2-U3-L02', OWNER)
     expect(shared.reason).toBeNull()
     expect(adapter.validateDraft(shared.data)).toBe(true)
-    expect(Object.keys(store2.data)).toEqual(['kidscoding-draft:G2-U3-L02'])
+    expect((shared.data as { programs: { solve: unknown } }).programs.solve).toEqual(SOLVE)
+    expect(Object.keys(store.data)).toEqual([scopedLessonDraftKey(OWNER, 'kidscoding-draft:G2-U3-L02')])
+
+    // 课程旧路径写的无 owner 旧键草稿：严格释放下同步 loadDraft 只在
+    // 认领戳已写明 owner 时才读旧键，首次独占认领由身份确认时的异步
+    // preclaim 完成。本文件跑 node 环境（无 window/localStorage，
+    // preclaim 无处落戳），故把已落定的认领戳播种进传入的假 storage；
+    // 原件保留、只多认领戳；其他访客读不到（见 workspace-draft.test.ts）。
+    const store2 = memoryStorage()
+    expect(l02SaveDraft(store2, adapter.session.getSnapshot().state)).toEqual({ ok: true })
+    store2.data['kc-lesson-draft-owner-v1'] = OWNER
+    const claimed = sharedLoadDraft(store2, 'G2-U3-L02', OWNER)
+    expect(claimed.reason).toBeNull()
+    expect(adapter.validateDraft(claimed.data)).toBe(true)
+    expect(Object.keys(store2.data).sort()).toEqual(['kc-lesson-draft-owner-v1', 'kidscoding-draft:G2-U3-L02'])
+    expect(store2.data['kc-lesson-draft-owner-v1']).toBe(OWNER)
   })
 
   it('整个作品（四关）只落在一个键里，不拆成四个课节', () => {
@@ -129,10 +143,10 @@ describe('一课一键草稿', () => {
     for (const id of L02_LEVEL_ORDER) {
       adapter.session.switchLevel(id)
       if (id !== 'explore') adapter.session.editProgram(flag(repeat(2, move(10 + L02_LEVEL_ORDER.indexOf(id)))))
-      sharedSaveDraft(store, 'G2-U3-L02', adapter.getScript())
+      sharedSaveDraft(store, 'G2-U3-L02', adapter.getScript(), OWNER)
     }
-    expect(Object.keys(store.data)).toEqual(['kidscoding-draft:G2-U3-L02'])
-    const saved = (JSON.parse(store.data['kidscoding-draft:G2-U3-L02']).script as ReturnType<LessonL02Adapter['session']['draft']>)
+    expect(Object.keys(store.data)).toEqual([scopedLessonDraftKey(OWNER, 'kidscoding-draft:G2-U3-L02')])
+    const saved = (JSON.parse(store.data[scopedLessonDraftKey(OWNER, 'kidscoding-draft:G2-U3-L02')]).script as ReturnType<LessonL02Adapter['session']['draft']>)
     expect(Object.keys(saved.programs).sort()).toEqual(['solve', 'transferFast', 'transferLeft'])
   })
 

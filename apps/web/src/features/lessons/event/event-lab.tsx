@@ -16,6 +16,9 @@ import { ReadAloudButton } from '@/features/lessons/voice/read-aloud'
 import { ResetIcon } from '@/features/ui/reset-icon'
 import { checkEventGoal, runEventProgram, type EventActorId, type EventBlock, type EventCheck, type EventFailure, type EventInteraction, type EventScripts } from './event-engine'
 import { eventDraftKey, parseEventDraft, type EventDraft } from './event-draft'
+import { isKnownOwner } from '../legacy-draft-claim'
+import { readOwnerScoped, writeOwnerScoped } from '../owner-scoped-storage'
+import { useDraftOwnerLock } from '../use-draft-owner-lock'
 import { EventStage, useEventPlayback } from './event-stage'
 
 /** Short names for the mistakes listed in 复盘. */
@@ -64,7 +67,15 @@ export function describeInteractions(step: EventLessonStep, interactions: EventI
  * per character and the event-stage engine. A step passes only after a real
  * check run (start flag, then the clicks the goal names) matches the goal.
  */
-export function EventLab({ lesson }: { lesson: EventLesson }) {
+export function EventLab({ lesson, draftOwner }: { lesson: EventLesson; draftOwner?: string | null }) {
+  const locked = useDraftOwnerLock(draftOwner)
+  if (locked || !isKnownOwner(draftOwner)) {
+    return <p role="alert">当前账号无法确认，课堂草稿已锁定。请恢复原账号后重新打开课堂。</p>
+  }
+  return <EventLabSession key={draftOwner} lesson={lesson} owner={draftOwner} />
+}
+
+function EventLabSession({ lesson, owner }: { lesson: EventLesson; owner: string }) {
   const [draft, setDraft] = useState<EventDraft>({ stepIndex: 0, programs: {}, passed: [], savedAt: null })
   const [hydrated, setHydrated] = useState(false)
   const [resumedFrom, setResumedFrom] = useState<number | null>(null)
@@ -93,7 +104,7 @@ export function EventLab({ lesson }: { lesson: EventLesson }) {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       try {
-        const saved = parseEventDraft(lesson, window.localStorage.getItem(eventDraftKey(lesson.id)))
+        const saved = parseEventDraft(lesson, readOwnerScoped(owner, eventDraftKey(lesson.id)))
         if (saved) {
           setDraft(saved)
           if (saved.stepIndex > 0 || saved.passed.length) setResumedFrom(saved.stepIndex)
@@ -109,7 +120,7 @@ export function EventLab({ lesson }: { lesson: EventLesson }) {
   const persist = useCallback((next: EventDraft) => {
     setDraft(next)
     try {
-      window.localStorage.setItem(eventDraftKey(lesson.id), JSON.stringify({ ...next, savedAt: new Date().toISOString() }))
+      if (!writeOwnerScoped(owner, eventDraftKey(lesson.id), JSON.stringify({ ...next, savedAt: new Date().toISOString() }))) throw new Error('save failed')
       setSaveState('saved')
     } catch {
       setSaveState('failed')
@@ -124,7 +135,7 @@ export function EventLab({ lesson }: { lesson: EventLesson }) {
       if (JSON.stringify(prev.programs[s.id]?.[who] ?? null) === JSON.stringify(next)) return prev
       const updated = { ...prev, programs: { ...prev.programs, [s.id]: { ...(s.starter ?? {}), ...(prev.programs[s.id] ?? {}), [who]: next } } }
       try {
-        window.localStorage.setItem(eventDraftKey(lesson.id), JSON.stringify({ ...updated, savedAt: new Date().toISOString() }))
+        if (!writeOwnerScoped(owner, eventDraftKey(lesson.id), JSON.stringify({ ...updated, savedAt: new Date().toISOString() }))) throw new Error('save failed')
         setSaveState('saved')
       } catch { setSaveState('failed') }
       return updated

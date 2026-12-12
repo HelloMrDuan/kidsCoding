@@ -146,8 +146,8 @@ export type WorkspaceDraftStore = {
 }
 
 const LOCAL_DRAFT_STORE: WorkspaceDraftStore = {
-  load: (lessonId, owner) => loadDraftFromLocal(lessonId, owner ?? undefined),
-  save: (lessonId, script, owner) => saveDraftToLocal(lessonId, script, owner ?? undefined),
+  load: (lessonId, owner) => loadDraftFromLocal(lessonId, owner ?? null),
+  save: (lessonId, script, owner) => saveDraftToLocal(lessonId, script, owner ?? null),
 }
 
 /**

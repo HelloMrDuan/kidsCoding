@@ -2,13 +2,45 @@ import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 
+import {
+  GUEST_COOKIE_NAME,
+  GUEST_COOKIE_OPTIONS,
+  shouldMintGuestCookie,
+} from '@/features/lessons/guest-cookie'
 import { getRequiredEnv, hasSupabaseEnv } from '@/lib/env'
 
+/**
+ * R4 first-visit guest identity. When a document request arrives without a
+ * valid `kc_guest_id`, mint one and inject it into the request cookies so
+ * server components in THIS request already resolve `guest:<id>` (not the
+ * shared bare `guest`). The Set-Cookie is only persisted for visitors: a
+ * signed-in account keeps its `user:<id>` identity and is not given a guest
+ * cookie it never asked for.
+ */
+function mintGuestId(request: NextRequest): string | null {
+  const cookieValue = request.cookies.get(GUEST_COOKIE_NAME)?.value
+  if (!shouldMintGuestCookie({ method: request.method, headers: request.headers, cookieValue })) {
+    return null
+  }
+  const guestId = crypto.randomUUID()
+  request.cookies.set(GUEST_COOKIE_NAME, guestId)
+  return guestId
+}
+
+function persistGuestCookie(response: NextResponse, guestId: string | null) {
+  if (!guestId) return response
+  response.cookies.set(GUEST_COOKIE_NAME, guestId, {
+    ...GUEST_COOKIE_OPTIONS,
+    secure: process.env.NODE_ENV === 'production',
+  })
+  return response
+}
+
 export async function updateSession(request: NextRequest) {
+  const mintedGuestId = mintGuestId(request)
+
   if (!hasSupabaseEnv()) {
-    return NextResponse.next({
-      request,
-    })
+    return persistGuestCookie(NextResponse.next({ request }), mintedGuestId)
   }
 
   let response = NextResponse.next({
@@ -40,7 +72,10 @@ export async function updateSession(request: NextRequest) {
     },
   )
 
-  await supabase.auth.getUser()
+  const { data } = await supabase.auth.getUser()
 
-  return response
+  // Signed-in accounts resolve as `user:<id>`; do not persist a guest cookie
+  // for them. The injected request cookie is inert for this request because
+  // both identity sources prefer the verified user.
+  return persistGuestCookie(response, data.user ? null : mintedGuestId)
 }

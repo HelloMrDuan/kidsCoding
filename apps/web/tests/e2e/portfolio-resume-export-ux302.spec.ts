@@ -51,7 +51,7 @@ test('Python work: open from portfolio, edit, save, reopen, export real .py', as
   await page.getByTestId('python-multi-source').fill(PYTHON_EDITED)
   // The save line already reads "saved" from the seeded draft, so it cannot
   // prove the edit persisted: poll storage itself before reloading.
-  await expect.poll(() => page.evaluate((key) => window.localStorage.getItem(key), PYTHON_DRAFT_KEY)).toContain('你好呀')
+  await expect.poll(() => page.evaluate(() => { const k = Object.keys(window.localStorage).find((x) => x.startsWith('kids-lesson-owner-v1:') && x.endsWith(':kids-python-local-practice-v1:P0-U1-L02')); return k ? window.localStorage.getItem(k) : null })).toContain('你好呀')
   await page.reload()
   await expect(page.getByTestId('python-multi-source')).toHaveValue(PYTHON_EDITED)
   const downloadPromise = page.waitForEvent('download')
@@ -114,7 +114,7 @@ test('Upload conflict: newer cloud draft is never silently overwritten', async (
   await page.getByTestId('cloud-upload-drafts').click()
   await expect(page.getByTestId('cloud-drafts-status')).toContainText('未上传')
   expect(putCount).toBe(0)
-  const localAfterCancel = await page.evaluate((key) => window.localStorage.getItem(key), PYTHON_DRAFT_KEY)
+  const localAfterCancel = await page.evaluate(() => { const k = Object.keys(window.localStorage).find((x) => x.endsWith(':kids-python-local-practice-v1:P0-U1-L02')) ?? 'kids-python-local-practice-v1:P0-U1-L02'; return window.localStorage.getItem(k) })
   expect(localAfterCancel).toContain('你好，')
   page.once('dialog', (dialog) => dialog.accept())
   await page.getByTestId('cloud-upload-drafts').click()

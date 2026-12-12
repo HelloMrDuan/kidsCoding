@@ -13,7 +13,7 @@ import { showLessonPane } from './lesson-pane-helpers'
  */
 
 const route = (id: string) => '/studio/blockly/grid/' + id
-const draftKey = (id: string) => 'kids-lesson-owner-v1:guest:kidscoding-draft:' + id
+const draftKeySuffix = (id: string) => ':kidscoding-draft:' + id
 const evidence = process.env.KC_G0U4_EVIDENCE_DIR
 
 async function open(page: Page, id: string) {
@@ -81,10 +81,13 @@ async function waitForDraft(page: Page) {
 }
 
 async function readProgram(page: Page, id: string, stepId: string) {
-  return page.evaluate(({ key, stepId }) => {
-    const draft = JSON.parse(localStorage.getItem(key) ?? '{}')
+  return page.evaluate(({ key: suffix, stepId }) => {
+    const key = Object.keys(localStorage).find(
+      (item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix),
+    )
+    const draft = JSON.parse((key ? localStorage.getItem(key) : null) ?? '{}')
     return draft.script?.programs?.[stepId]?.map((item: { type: string }) => item.type)
-  }, { key: draftKey(id), stepId })
+  }, { key: draftKeySuffix(id), stepId })
 }
 
 async function flyoutDrag(page: Page, type: string, target: { x: number; y: number }) {

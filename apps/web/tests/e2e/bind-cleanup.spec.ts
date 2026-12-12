@@ -39,8 +39,30 @@ async function mockSupabaseAuthSuccess(page: import('@playwright/test').Page) {
   })
 }
 
+
+// OPS-091: progress/onboarding live under owner-scoped keys; bind cleanup
+// removes the scoped copies and intentionally retains the legacy originals.
+async function seedScopedGuestData(page: import('@playwright/test').Page) {
+  await page.evaluate(async () => {
+    const owner = (await (await fetch('/api/lesson-draft-owner', { cache: 'no-store' })).json()).owner as string
+    const enc = encodeURIComponent(owner)
+    window.localStorage.setItem(`kids-progress-owner-v1:${enc}:kc-progress`, window.localStorage.getItem('kc-progress') ?? '{}')
+    window.localStorage.setItem(`kids-lesson-owner-v1:${enc}:kc-onboarding`, window.localStorage.getItem('kc-onboarding') ?? '{}')
+  })
+}
+
+async function scopedGuestData(page: import('@playwright/test').Page) {
+  return page.evaluate(() => {
+    const keys = Object.keys(window.localStorage)
+    return {
+      progress: keys.some((k) => k.startsWith('kids-progress-owner-v1:') && k.endsWith(':kc-progress')),
+      onboarding: keys.some((k) => k.startsWith('kids-lesson-owner-v1:') && k.endsWith(':kc-onboarding')),
+    }
+  })
+}
+
 test.describe('bind account local cleanup', () => {
-  test('clears kc-progress and kc-onboarding after a successful bind', async ({
+  test('clears owner-scoped kc-progress and kc-onboarding after a successful bind (legacy originals retained)', async ({
     page,
   }) => {
     await seedGuestProgress(page)
@@ -56,6 +78,7 @@ test.describe('bind account local cleanup', () => {
     })
 
     await page.goto('/auth/bind')
+    await seedScopedGuestData(page)
 
     await page.getByLabel('邮箱或手机号').fill('family@example.com')
     await page.getByRole('button', { name: '发送验证码' }).click()
@@ -66,18 +89,20 @@ test.describe('bind account local cleanup', () => {
 
     await page.waitForURL('**/parent/overview', { timeout: 10_000 })
 
+    // Scoped copies are cleared; legacy originals are retained by design.
+    expect(await scopedGuestData(page)).toEqual({ progress: false, onboarding: false })
     expect(
       await page.evaluate(
         (k) => window.localStorage.getItem(k),
         GUEST_PROGRESS_STORAGE_KEY,
       ),
-    ).toBeNull()
+    ).not.toBeNull()
     expect(
       await page.evaluate(
         (k) => window.localStorage.getItem(k),
         ONBOARDING_SESSION_STORAGE_KEY,
       ),
-    ).toBeNull()
+    ).not.toBeNull()
   })
 
   test('keeps local data when the bind-account API fails', async ({ page }) => {

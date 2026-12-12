@@ -3,6 +3,13 @@
  * 同一账号的不同孩子、不同课程、不同关卡互不覆盖；换设备不会同步。
  */
 
+import { claimLegacyDraftsExclusive, isKnownOwner } from '../../legacy-draft-claim'
+
+/** R4: storage-layer identity check — unknown/empty owners never read or write. */
+function assertKnownOwner(owner: string) {
+  if (!isKnownOwner(owner)) throw new Error('当前账号无法确认，无法读写本机草稿。')
+}
+
 export type U4LevelDraft = {
   archive: ArrayBuffer
   updatedAt: number
@@ -31,14 +38,62 @@ function database(): Promise<IDBDatabase> {
   })
 }
 
+async function getRecord(db: IDBDatabase, key: IDBValidKey) {
+  return new Promise<unknown>((resolve, reject) => {
+    const request = db.transaction(STORE).objectStore(STORE).get(key)
+    request.onsuccess = () => resolve(request.result)
+    request.onerror = () => reject(request.error)
+  })
+}
+
 export async function loadCourseDraft(owner: string, lessonId: string): Promise<U4CourseDraft | undefined> {
+  assertKnownOwner(owner)
   const db = await database()
   try {
-    return await new Promise<U4CourseDraft | undefined>((resolve, reject) => {
-      const request = db.transaction(STORE).objectStore(STORE).get([owner, lessonId])
-      request.onsuccess = () => resolve(request.result as U4CourseDraft | undefined)
-      request.onerror = () => reject(request.error)
+    const own = await getRecord(db, [owner, lessonId])
+    if (own !== undefined) return own as U4CourseDraft
+    // Historical bare-`guest` composite key (pre-cookie): released only
+    // through the exclusive claim, original preserved.
+    const bare = await getRecord(db, ['guest', lessonId])
+    if (bare === undefined) return undefined
+    if (!(await claimLegacyDraftsExclusive(owner))) return undefined
+    // Materialise the claimed draft into the owner's namespace,
+    // preserving its revision: the page saves with the restored
+    // revision as baseRevision, and the save-side optimistic check
+    // compares against the owner's own record — with no owner record
+    // it would compare against 0 and the first save would always
+    // conflict. Original preserved; `add` keeps a racing tab's newer
+    // owner record authoritative.
+    const materialised: U4CourseDraft = { ...(bare as U4CourseDraft), revision: (bare as U4CourseDraft).revision ?? 0 }
+    // Recheck the owner record inside the materialisation transaction
+    // so a racing tab's newer record stays authoritative, and surface
+    // a failed materialisation as an error: returning undefined would
+    // be read as "no saved draft" and load the starter over a real
+    // archive.
+    const existing = await new Promise<unknown>((resolve, reject) => {
+      const tx = db.transaction(STORE, 'readwrite')
+      const store = tx.objectStore(STORE)
+      let found: unknown
+      tx.oncomplete = () => resolve(found)
+      tx.onabort = () => reject(new Error('本机草稿恢复失败，请刷新页面重试。'))
+      tx.onerror = () => reject(new Error('本机草稿恢复失败，请刷新页面重试。'))
+      try {
+        const ownRequest = store.get([owner, lessonId])
+        ownRequest.onsuccess = () => {
+          if (ownRequest.result !== undefined) {
+            found = ownRequest.result
+            return
+          }
+          store.add(materialised, [owner, lessonId])
+        }
+      } catch {
+        reject(new Error('本机草稿恢复失败，请刷新页面重试。'))
+      }
     })
+    if (existing !== undefined) return existing as U4CourseDraft
+    const ownAfter = await getRecord(db, [owner, lessonId])
+    if (ownAfter === undefined) throw new Error('本机草稿恢复失败，请刷新页面重试。')
+    return ownAfter as U4CourseDraft
   } finally {
     db.close()
   }
@@ -54,6 +109,7 @@ export async function saveCourseDraft(
   draft: U4CourseDraft,
   baseRevision: number,
 ): Promise<number> {
+  assertKnownOwner(owner)
   const db = await database()
   try {
     return await new Promise<number>((resolve, reject) => {

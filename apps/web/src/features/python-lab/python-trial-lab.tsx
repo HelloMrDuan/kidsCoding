@@ -5,6 +5,9 @@ import { useEffect, useRef, useState } from 'react'
 import { gradeFirstPythonLesson, PYTHON_TRIAL_EXPECTED_OUTPUT, PYTHON_TRIAL_LESSON_ID } from './python-lab-grade'
 import { pythonHintLayers } from './python-error-hints'
 import { downloadPythonFile } from '@/features/progress/python-download'
+import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
+import { readOwnerScoped, writeOwnerScoped } from '@/features/lessons/owner-scoped-storage'
+import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
 
 const TRIAL_DRAFT_KEY = 'kids-python-local-practice-v1:P0-U1-L01'
 const TRIAL_INITIAL_CODE = 'print("请把我改成正确的问候语")'
@@ -12,13 +15,16 @@ const TRIAL_INITIAL_CODE = 'print("请把我改成正确的问候语")'
 type SandboxEvent = { kind: 'FRAME_READY' | 'LOADED' | 'RESULT'; id?: number; output?: string; error?: string | null }
 
 export function PythonTrialLab() {
+  const owner = useResolvedDraftOwner()
   const [source, setSource] = useState(TRIAL_INITIAL_CODE)
   const [busy, setBusy] = useState(false)
   const [ready, setReady] = useState(false)
   const [status, setStatus] = useState('修改程序后，点击运行。首次运行需要加载 Python 引擎。')
   const [output, setOutput] = useState('')
   const [passed, setPassed] = useState(false)
-  const [hydrated, setHydrated] = useState(false)
+  // OPS-091: hydration is bound to the owner (see python-multi-lab).
+  const [hydratedOwner, setHydratedOwner] = useState<string | null>(null)
+  const hydrated = hydratedOwner !== null && hydratedOwner === owner
   const [savedAt, setSavedAt] = useState<string | null>(null)
   const [saveFailed, setSaveFailed] = useState(false)
   const [practiceB, setPracticeB] = useState(false)
@@ -30,9 +36,10 @@ export function PythonTrialLab() {
   const sourceRef = useRef(source)
 
   useEffect(() => {
+    if (!isKnownOwner(owner)) return
     const timer = window.setTimeout(() => {
       try {
-        const raw = window.localStorage.getItem(TRIAL_DRAFT_KEY)
+        const raw = readOwnerScoped(owner, TRIAL_DRAFT_KEY)
         if (raw) {
           const draft = JSON.parse(raw) as { source?: string; practiceB?: boolean; savedAt?: string }
           if (typeof draft.source === 'string' && draft.source.length <= 5000) {
@@ -43,20 +50,20 @@ export function PythonTrialLab() {
           if (typeof draft.savedAt === 'string') setSavedAt(draft.savedAt)
         }
       } catch { /* Local storage may be blocked; the editor still works. */ }
-      setHydrated(true)
+      setHydratedOwner(owner)
     }, 0)
     return () => clearTimeout(timer)
-  }, [])
+  }, [owner])
 
   useEffect(() => {
-    if (!hydrated) return
+    if (!hydrated || !isKnownOwner(owner)) return
     try {
       const time = new Date().toISOString()
-      window.localStorage.setItem(TRIAL_DRAFT_KEY, JSON.stringify({ source, practiceB, savedAt: time }))
+      if (!writeOwnerScoped(owner, TRIAL_DRAFT_KEY, JSON.stringify({ source, practiceB, savedAt: time }))) throw new Error('save failed')
       window.setTimeout(() => setSavedAt(time), 0)
       window.setTimeout(() => setSaveFailed(false), 0)
     } catch { window.setTimeout(() => setSaveFailed(true), 0) /* Browser privacy or storage limits may block saving. */ }
-  }, [source, practiceB, hydrated])
+  }, [owner, source, practiceB, hydrated])
 
   useEffect(() => {
     const readyProbe = window.setInterval(() => {
@@ -146,6 +153,9 @@ export function PythonTrialLab() {
     setStatus('程序已重置。调整文字后再运行。')
   }
 
+  if (!isKnownOwner(owner) || !hydrated) {
+    return <main className="min-h-screen px-4 py-8"><p role="alert">当前账号无法确认，课堂草稿已锁定。请刷新页面后重试。</p></main>
+  }
   return (
     <main className="min-h-screen bg-[linear-gradient(150deg,#effbf5,#eef6ff_65%,#fff3dc)] px-4 py-7 text-slate-900 md:px-8">
       <div className="mx-auto max-w-6xl space-y-6">

@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { createBlankScratchProject } from '../scratch-create/blank-project'
 import { scratchGuiUrl } from '../scratch-create/gui-origin'
 import styles from '../scratch-create/scratch-create.module.css'
-import { MAX_NAME_LENGTH, workLibrary, type WorkLanguage, type WorkSummary } from './project-store'
+import { isGuestOwner, MAX_NAME_LENGTH, workLibrary, type WorkLanguage, type WorkSummary } from './project-store'
 import { readPythonFile } from './python-file'
 import { useWorkspaceSession } from './use-workspace-session'
 import { WorkspaceLink } from './workspace'
@@ -99,7 +99,7 @@ export function CreateHub({ owner, guiAddress }: { owner: string; guiAddress?: s
       </div>
       <section className={styles.card} aria-labelledby="works-heading">
         <div className={styles.listHeading}>
-          <div><h2 id="works-heading">我的作品</h2><p>{owner === 'guest' ? '当前是此浏览器的访客作品库。' : '当前是此账号在此浏览器的作品库。'}换设备前请导出作品。</p></div>
+          <div><h2 id="works-heading">我的作品</h2><p>{isGuestOwner(owner) ? '当前是此浏览器的访客作品库。' : '当前是此账号在此浏览器的作品库。'}换设备前请导出作品。</p></div>
           <Link className="kc-action-surface kc-btn-outline" href="/learn/portfolio">查看课程作品</Link>
         </div>
         <div className={styles.filters} role="group" aria-label="筛选作品语言">

@@ -87,11 +87,14 @@ describe('legacy G2 practice migration policy (OPS-088 / #647)', () => {
     // The helper has no delete dependency at all: the old archive stays.
   })
 
-  it('fails closed when the copy throws, without claiming the browser', async () => {
+  it('fails closed when the copy throws; the confirmed claim stays with the same guest for retry', async () => {
     const d = deps(memoryStorage())
     d.saveProject.mockRejectedValueOnce(new Error('quota'))
     await expect(adoptLegacyPracticeArchive('guest:kid-a', ARCHIVE_KEY, d)).resolves.toBe('failed')
-    expect(d.storage.getItem(PRACTICE_OWNER_STORAGE_KEY)).toBeNull()
+    // P1-02: the claim is confirmed before any copy, so a failed copy
+    // leaves the stamp with kid-a (retryable by kid-a, never kid-b).
+    expect(d.storage.getItem(PRACTICE_OWNER_STORAGE_KEY)).toBe('guest:kid-a')
+    await expect(adoptLegacyPracticeArchive('guest:kid-b', ARCHIVE_KEY, d)).resolves.toBe('skipped-claimed-by-other')
   })
 
   it('lets a concrete id adopt the bare guest claim', async () => {

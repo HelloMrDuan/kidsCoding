@@ -166,7 +166,7 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
   const [guide, setGuide] = useState(false)
   const [hint, setHint] = useState(0)
   const [prediction, setPrediction] = useState('')
-  const { locked: sessionLocked, isLocked, isRevalidating, revalidate: revalidateSession } = useWorkspaceSession(owner, dirty, sessionEndpoint)
+  const { locked: sessionLocked, isLocked, isRevalidating, revalidate: revalidateSession, verifyIdentity } = useWorkspaceSession(owner, dirty, sessionEndpoint)
   useEffect(() => {
     if (sessionLocked) onWorkLoadedRef.current?.()
   }, [sessionLocked])
@@ -330,7 +330,14 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
   async function save(bytes: ArrayBuffer, progress: {
     stepIndex: number; observed: boolean; achievementEarned: boolean; verified: boolean
   }, captured: number) {
+    // OPS-091 发布门：新鲜核验确认同一 owner 才持久化发布（手动保存与
+    // 导入发布共用此包装）。
+    if (!(await verifyIdentity())) throw new Error('当前账号无法确认，作品未保存。请恢复原账号后重试。')
     const publishedVerified = await persist(bytes, progress, captured)
+    // 持久化期间身份可能已切换：发布依据必须是保存完成后发出的新鲜
+    // 核验（#656 新鲜核验语义），不得复用保存前已发出的在途请求；
+    // 失效则不发布回调/状态（记录只落在原 owner 命名空间）。
+    if (!(await verifyIdentity())) throw new Error('保存期间账号已变化，结果未发布。请恢复原账号后重试。')
     setVerified(publishedVerified)
     onSaved?.({ verified: publishedVerified })
   }
@@ -387,7 +394,7 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
         try {
           // 练习累积观测也是一次提交。复用工作区身份源确认学习 owner，
           // 再取宿主快照，覆盖推送事件未到达的作品替换或运行重启。
-          if (onWorkLoaded && !await revalidateSession()) throw new Error('当前学习身份无法确认，请重新核对。')
+          if (onWorkLoaded && !await verifyIdentity()) throw new Error('当前学习身份无法确认，请重新核对。')
           assertIdentity()
           // 校验身份：新鲜 getProject 只比对身份（字节丢弃）。推送追踪
           // 覆盖重启与编辑；新鲜取回覆盖载入与宿主重挂载——载入不经过
@@ -405,22 +412,29 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
           }
           assertIdentity()
           if (captured !== edited.current) throw new Error('检查期间发现积木又改了。请用新的作品再检查。')
-          // 持久化是事务提交点。保护期间禁止编辑作品，写入异常直接中止。
+          // OPS-091 发布门（与 #650 提交保护衔接）：提交保护已接通、宿主
+          // 身份已校验后，持久化之前新鲜核验身份——核验未返回时旧判定
+          // 不发布，核验失效拒绝，确认同一 owner 才进入提交点。
+          if (!(await verifyIdentity())) throw new Error('检查期间账号已变化，结果未发布。请恢复原账号后重新检查。')
+          // 持久化 = 事务提交点。保护接通期间 iframe inert、宿主推送
+          // 忽略、键盘不转发、编辑入口禁用，身份不可能在提交窗口内
+          // 被交互改动；提交抛错即未提交，不发布任何结果。无需保存时
+          // （练习累积观测）不写作品记录，但候选观测的 commit 同样是
+          // 一次提交，必须走同一发布门。
           const publishedVerified = needsSave ? await persist(bytes, {
             stepIndex: nextStep, observed: nextObserved, achievementEarned: earned, verified: checked,
           }, captured) : false
-          // 已开始的写入属于原 owner。发布前主动重新核对，覆盖写入期间
-          // 尚未返回的身份请求，以及没有触发 focus 的身份切换。
-          if (onWorkLoaded) {
-            if (practiceSessionChanged()) return
-            if (!await revalidateSession() || isRevalidating()) {
-              throw new Error('当前学习身份无法确认，请重新核对。')
-            }
-            if (practiceSessionChanged()) return
-          }
+          // 持久化期间真实 owner 切换：发布依据必须是持久化完成后发出
+          // 的新鲜核验（#656 新鲜核验语义），不得复用持久化前已发出的
+          // 在途请求。失效则拒绝发布（不推进界面、不调回调、不 commit
+          // 候选观测）；记录只落在原 owner 命名空间，新身份零继承。
+          if (practiceSessionChanged()) return
+          if (!(await verifyIdentity()) || isRevalidating()) throw new Error('检查期间账号已变化，结果未发布。请恢复原账号后重新检查。')
+          if (practiceSessionChanged()) return
+          // 候选观测 commit 与结果发布同属提交后阶段：身份确认后才
+          // commit，先 onSaved 后 onPassed（练习包络据此记录）。
           outcome.commit?.()
           if (needsSave) {
-            // 先 onSaved 后 onPassed，练习包络据此记录。
             setVerified(publishedVerified)
             onSaved?.({ verified: publishedVerified })
             setStepIndex(nextStep)

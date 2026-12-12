@@ -1,6 +1,17 @@
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
+// R4: shell drafts are owner-scoped; tests render under a confirmed guest.
+vi.mock('../lesson-draft-boundary', async () => {
+  const { createContext } = await import('react')
+  return {
+    LessonDraftOwnerContext: createContext<string | undefined>(
+      'guest:11111111-1111-4111-8111-111111111111',
+    ),
+    LessonDraftBoundary: ({ children }: { children: React.ReactNode }) => children,
+  }
+})
+
 import { DEMO_A } from './demo-contracts'
 import { LessonWorkspace } from './lesson-workspace'
 import type { EngineAdapter, EngineState } from './workspace-adapters'
@@ -59,7 +70,7 @@ function DraftProbeSlot(props: EditorSlotProps) {
 
 function seedDraft(lessonId: string, script: unknown) {
   window.localStorage.setItem(
-    `kidscoding-draft:${lessonId}`,
+    `kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:${lessonId}`,
     JSON.stringify({ lessonId, savedAt: '2026-11-04T00:00:00.000Z', script }),
   )
 }
@@ -105,7 +116,7 @@ describe('OPS-022 slot draft validation', () => {
     expect(screen.queryByTestId('ws-save-message')).toBeNull()
     expect(screen.getByTestId('ws-save-chip')).not.toHaveTextContent('已保存到本机')
     // The invalid stored draft is left untouched, never overwritten/deleted.
-    expect(window.localStorage.getItem('kidscoding-draft:demo-a')).toContain('"draft"')
+    expect(window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:demo-a')).toContain('"draft"')
   })
 
   it('treats a throwing validator as invalid (fail-closed, no crash)', () => {
@@ -120,7 +131,7 @@ describe('OPS-022 slot draft validation', () => {
     )
     expect(screen.getByTestId('ws-draft-probe-initial')).toHaveTextContent('{"items":["initial"]}')
     expect(screen.queryByTestId('ws-save-message')).toBeNull()
-    expect(window.localStorage.getItem('kidscoding-draft:demo-a')).toContain('"draft"')
+    expect(window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:demo-a')).toContain('"draft"')
   })
 
   it('accepts the draft when the adapter provides no validateDraft', () => {

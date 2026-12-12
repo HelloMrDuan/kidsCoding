@@ -7,7 +7,7 @@ import {readFileSync} from 'node:fs'
 import {expect, test, type Locator, type Page, type TestInfo} from '@playwright/test'
 
 const URL = '/learn/g2-u3-l03'
-const DRAFT_KEY = 'kidscoding-draft:G2-U3-L03'
+// OPS-091: draft key is owner-scoped (kids-lesson-owner-v1:guest%3A<uuid>:kidscoding-draft:<lesson>); located by suffix.
 
 async function injectCjkFont(page: Page) {
   const file = process.env.L02_CJK_FONT_FILE
@@ -23,7 +23,7 @@ async function injectCjkFont(page: Page) {
 
 async function open(page: Page) {
   await injectCjkFont(page)
-  await page.addInitScript(() => { if (!sessionStorage.getItem('l3-keep')) localStorage.removeItem('kidscoding-draft:G2-U3-L03') })
+  await page.addInitScript(() => { if (!sessionStorage.getItem('l3-keep')) { localStorage.removeItem('kidscoding-draft:G2-U3-L03'); for (const k of Object.keys(localStorage)) if (k.startsWith('kids-lesson-owner-v1:') && k.endsWith(':kidscoding-draft:G2-U3-L03')) localStorage.removeItem(k) } })
   await page.goto(URL)
   await expect(page.getByTestId('l3-engine-status')).toHaveText('Scratch VM 已就绪', {timeout: 60_000})
 }
@@ -284,7 +284,7 @@ for (const vp of VIEWPORTS) {
         await runAndWait(page, info)
         const before = await programOf(page)
         await expect(page.getByTestId('ws-save-chip')).toContainText('已保存到本机', {timeout: 15_000})
-        expect(await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('kidscoding-draft')))).toEqual([DRAFT_KEY])
+        { const ks = await page.evaluate(() => Object.keys(localStorage).filter(k => k.includes(':kidscoding-draft:'))); expect(ks).toHaveLength(1); expect(ks[0]).toMatch(/^kids-lesson-owner-v1:guest%3A[^:]+:kidscoding-draft:G2-U3-L03$/) }
         await page.evaluate(() => sessionStorage.setItem('l3-keep', '1'))
         await page.reload()
         await expect(page.getByTestId('l3-engine-status')).toHaveText('Scratch VM 已就绪', {timeout: 60_000})
@@ -351,7 +351,7 @@ for (const vp of VIEWPORTS) {
         await c.save()
         await expect(c.saveState).toContainText('已保存到本机')
         await expect(page.getByTestId('ws-save-chip')).toContainText('已保存到本机')
-        const saved = JSON.parse((await page.evaluate(k => localStorage.getItem(k), DRAFT_KEY))!)
+        const saved = JSON.parse((await page.evaluate(() => { const k = Object.keys(localStorage).find(x => x.startsWith('kids-lesson-owner-v1:') && x.endsWith(':kidscoding-draft:' + 'G2-U3-L03')); return k ? localStorage.getItem(k) : null }))!)
         expect(saved).toMatchObject({lessonId: 'G2-U3-L03'})
         expect(saved.script).toMatchObject({levelId: 'solve'})
         expect(JSON.stringify(saved)).not.toMatch(/placements|draws|passedAt|trail/)
@@ -367,7 +367,7 @@ for (const vp of VIEWPORTS) {
           if (sessionStorage.getItem('l3-keep')) return
           const original = Storage.prototype.setItem
           Storage.prototype.setItem = function (key: string, value: string) {
-            if (String(key).startsWith('kidscoding-draft')) throw new Error('quota')
+            if (String(key).includes(':kidscoding-draft:')) throw new Error('quota')
             return original.call(this, key, value)
           }
         })

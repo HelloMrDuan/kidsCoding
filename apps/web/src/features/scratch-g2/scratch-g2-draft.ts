@@ -1,5 +1,7 @@
 // Stores genuine Scratch VM .sb3 bytes per G2 lesson in this browser's IndexedDB.
 // Separate database from the G3 meteor lab; never uploads, never a verified grade.
+import { claimLegacyDraftsExclusive, isConcreteGuestOwner, isKnownOwner } from '@/features/lessons/legacy-draft-claim'
+
 const DATABASE = 'kidscoding-scratch-g2-v1'
 const STORE = 'projects'
 const LIMIT = 5_000_000
@@ -46,46 +48,113 @@ function database(): Promise<IDBDatabase> {
   })
 }
 
-export async function readG2Draft(lessonId: string): Promise<ArrayBuffer | null> {
+function assertKnownOwner(owner: string | null | undefined): asserts owner is string {
+  if (!isKnownOwner(owner)) throw new Error('当前账号无法确认，无法读写本机草稿。')
+}
+
+/**
+ * OPS-057-style deletion marker for the legacy fallback, stored beside
+ * the drafts under a key no lesson draft can collide with. Deleting a
+ * migrated draft records the marker and preserves the historical
+ * original; saving new work clears it.
+ */
+function deletedMarkerKey(owner: string, lessonId: string): [string, string] {
+  return [owner, `deleted-v1:${lessonId}`]
+}
+
+async function hasDeletedMarker(db: IDBDatabase, owner: string, lessonId: string): Promise<boolean> {
+  return await new Promise((resolve) => {
+    const req = db.transaction(STORE, 'readonly').objectStore(STORE).get(deletedMarkerKey(owner, lessonId))
+    req.onsuccess = () => resolve(req.result !== undefined)
+    // Marker read error is not "no marker": fail closed so a deleted
+    // migrated draft can never resurrect through a storage fault
+    // (same rule as isLegacyDeleted). The historical original stays.
+    req.onerror = () => resolve(true)
+  })
+}
+
+async function readArchive(db: IDBDatabase, key: IDBValidKey): Promise<ArrayBuffer | null> {
+  return await new Promise((resolve, reject) => {
+    const req = db.transaction(STORE, 'readonly').objectStore(STORE).get(key)
+    req.onsuccess = () => {
+      const candidate: unknown = req.result?.archive
+      resolve(isG2Archive(candidate) ? candidate : null)
+    }
+    req.onerror = () => reject(req.error ?? new Error('草稿读取失败'))
+  })
+}
+
+export async function readG2Draft(
+  owner: string | null | undefined,
+  lessonId: string,
+): Promise<ArrayBuffer | null> {
+  assertKnownOwner(owner)
   if (!isG2DraftKey(lessonId)) return null
   const db = await database()
   try {
-    return await new Promise((resolve, reject) => {
-      const req = db.transaction(STORE, 'readonly').objectStore(STORE).get(lessonId)
-      req.onsuccess = () => {
-        const candidate: unknown = req.result?.archive
-        resolve(isG2Archive(candidate) ? candidate : null)
-      }
-      req.onerror = () => reject(req.error ?? new Error('草稿读取失败'))
-    })
+    const scoped = await readArchive(db, [owner, lessonId])
+    if (scoped) return scoped
+    if (!isConcreteGuestOwner(owner)) return null
+    if (await hasDeletedMarker(db, owner, lessonId)) return null
+    const legacy = await readArchive(db, lessonId)
+    if (!legacy) return null
+    // Exclusive legacy claim for the historical ownerless key, confirmed
+    // under a cross-tab lock before the archive is released: a racing
+    // guest or a failed stamp write means the archive stays unread.
+    // The original record is preserved.
+    if (!(await claimLegacyDraftsExclusive(owner))) return null
+    return legacy
   } finally { db.close() }
 }
 
-export async function saveG2Draft(lessonId: string, archive: ArrayBuffer): Promise<void> {
+export async function saveG2Draft(
+  owner: string | null | undefined,
+  lessonId: string,
+  archive: ArrayBuffer,
+): Promise<void> {
+  assertKnownOwner(owner)
   if (!isG2DraftKey(lessonId)) throw new Error('课程或练习编号无效')
   if (!isG2Archive(archive)) throw new Error('不是有效的 Scratch 项目文件')
   const db = await database()
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE, 'readwrite')
-      tx.objectStore(STORE).put({archive, savedAt: new Date().toISOString()}, lessonId)
       tx.oncomplete = () => resolve()
-      tx.onerror = () => reject(tx.error ?? new Error('本机保存失败'))
-      tx.onabort = () => reject(tx.error ?? new Error('本机保存已取消'))
+      // Blocked/aborted writes reject with a friendly message, never an
+      // uncaught handler exception or a raw browser DOMException.
+      tx.onerror = () => reject(new Error('本机保存失败，请重试。'))
+      tx.onabort = () => reject(new Error('本机保存失败，请重试。'))
+      try {
+        tx.objectStore(STORE).put({archive, savedAt: new Date().toISOString()}, [owner, lessonId])
+        // Saving new work lifts this owner's deletion marker.
+        tx.objectStore(STORE).delete(deletedMarkerKey(owner, lessonId))
+      } catch {
+        reject(new Error('本机保存失败，请重试。'))
+      }
     })
   } finally { db.close() }
 }
 
-export async function removeG2Draft(lessonId: string): Promise<void> {
+export async function removeG2Draft(owner: string | null | undefined, lessonId: string): Promise<void> {
+  assertKnownOwner(owner)
   if (!isG2DraftKey(lessonId)) return
   const db = await database()
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE, 'readwrite')
-      tx.objectStore(STORE).delete(lessonId)
       tx.oncomplete = () => resolve()
-      tx.onerror = () => reject(tx.error ?? new Error('删除本机草稿失败'))
-      tx.onabort = () => reject(tx.error ?? new Error('删除本机草稿已取消'))
+      tx.onerror = () => reject(new Error('删除本机草稿失败，请重试。'))
+      tx.onabort = () => reject(new Error('删除本机草稿失败，请重试。'))
+      try {
+        tx.objectStore(STORE).delete([owner, lessonId])
+        // Explicit delete records an owner-scoped deletion marker so the
+        // legacy fallback cannot resurrect the draft. The historical
+        // original is preserved untouched; another owner's draft and
+        // marker are never touched; claim/migration itself never deletes.
+        tx.objectStore(STORE).put({ deletedAt: new Date().toISOString() }, deletedMarkerKey(owner, lessonId))
+      } catch {
+        reject(new Error('删除本机草稿失败，请重试。'))
+      }
     })
   } finally { db.close() }
 }

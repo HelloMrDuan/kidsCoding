@@ -131,7 +131,7 @@ async function finish(page: Page) {
   await expect(page.getByTestId('project-work-replay')).toBeVisible()
 }
 async function progress(page: Page) {
-  return page.evaluate(() => JSON.parse(localStorage.getItem('kc-progress') ?? '{}'))
+  return page.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => k.startsWith('kids-progress-owner-v1:') && k.endsWith(':kc-progress')) ?? '') ?? '{}'))
 }
 for (const viewport of [{ name: 'desktop', width: 1440, height: 900 }, { name: 'tablet', width: 768, height: 1024 }, { name: 'phone', width: 375, height: 812 }]) {
   test(`graduation gift, repair, reopen and repeat rewards on ${viewport.name}`, async ({ page }, testInfo) => {

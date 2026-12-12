@@ -10,6 +10,7 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
+import { LessonDraftBoundary } from '@/features/lessons/lesson-draft-boundary'
 import type { LessonContract } from '@/features/lessons/workspace/lesson-contract'
 import { L02_CONTRACT } from '@/features/lessons/g2-u3-l02/contract'
 import { PracticePage as L02PracticePage } from '@/features/lessons/g2-u3-l02/ui/lesson-page'
@@ -202,7 +203,11 @@ export function WorkspacePracticeRunner({
         <p className="mt-1 break-all font-mono text-[10px] text-slate-400">练习草稿键：{archiveKey} · 与课堂草稿分开</p>
       </header>
 
-      <Page key={exercise.id} practice={config} />
+      {/* OPS-091: LessonWorkspace reads the draft owner from context only;
+          without this boundary every workspace draft save fails closed. */}
+      <LessonDraftBoundary key={owner} owner={owner}>
+        <Page key={exercise.id} practice={config} />
+      </LessonDraftBoundary>
     </div>
   )
 }

@@ -135,9 +135,9 @@ export function practiceLessonId(exerciseId: string, kind: 'basic' | 'advanced' 
 
 export function practiceDraftStore(onSaved: () => void): WorkspaceDraftStore {
   return {
-    load: (lessonId, owner): LoadResult => loadDraftFromLocal(lessonId, owner ?? undefined),
+    load: (lessonId, owner): LoadResult => loadDraftFromLocal(lessonId, owner ?? null),
     save: (lessonId, script, owner): SaveResult => {
-      const result = saveDraftToLocal(lessonId, script, owner ?? undefined)
+      const result = saveDraftToLocal(lessonId, script, owner ?? null)
       if (result.ok) onSaved()
       return result
     },

@@ -25,6 +25,7 @@ import { createDemoStage, DemoRoles } from '@/features/lessons/workspace/demo-st
 import { SlotDemoAdapter } from '@/features/lessons/workspace/demo-slot-adapter'
 import { DemoSlotEditor } from '@/features/lessons/workspace/demo-slot-editor'
 import { DemoSummaryEditor } from '@/features/lessons/workspace/demo-summary-editor'
+import { ClientDraftBoundary } from '@/features/lessons/client-draft-boundary'
 import { LessonWorkspace } from '@/features/lessons/workspace/lesson-workspace'
 import { ScratchVMAdapter } from '@/features/lessons/workspace/scratch-adapter'
 import type { EngineAdapter } from '@/features/lessons/workspace/workspace-adapters'
@@ -92,6 +93,7 @@ export default function WorkspaceDemoPage({
   )
 
   return (
+    <ClientDraftBoundary>
     <main className="min-h-screen bg-[var(--kc-canvas)]">
       {/* Round 4: the test-only demo nav is hidden on phones (it stays in
           the DOM and stays usable on desktop, where the E2E
@@ -141,5 +143,6 @@ export default function WorkspaceDemoPage({
         />
       </section>
     </main>
+    </ClientDraftBoundary>
   )
 }

@@ -15,7 +15,8 @@ import { expect, test, type Page } from '@playwright/test'
  * 里的逐块路径，见 E8。
  */
 const ROUTE = '/learn/story-lab/G1-U1-L01'
-const KEY = 'kids-lesson-owner-v1:guest:kidscoding-draft:G1-U1-L01'
+// OPS-091: owner segment is guest%3A<uuid>; locate the draft by suffix.
+const KEY_SUFFIX = ':kidscoding-draft:G1-U1-L01'
 const LEGACY_KEY = 'kids-story-lesson-v1:G1-U1-L01'
 // Evidence is resolved relative to this spec file so it works on any
 // machine (CI Runner included), not just the author's workstation:
@@ -64,9 +65,40 @@ async function clickRun(page: Page) {
   }
 }
 
-async function next(page: Page) {
-  await pickPredictionIfShown(page)
-  await page.getByTestId('g1-u1-l01-complete-step').click()
+async function next(page: Page, tap = false) {
+  // OPS-091: the identity boundary renders its lock until the owner
+  // resolves, so right after goto the prediction choices may not exist yet
+  // when pickPredictionIfShown checks — the complete click then auto-waits
+  // for the button, lands, and is refused with 先选一个预测. Retry only on
+  // that exact refusal (pick, then complete again); any other refusal is a
+  // real failure and must surface, and the step title must actually change.
+  const title = page.getByTestId('g1-u1-l01-step-title')
+  const complete = page.getByTestId('g1-u1-l01-complete-step')
+  await expect(complete).toBeVisible({ timeout: 30_000 })
+  const before = await title.textContent()
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    await pickPredictionIfShown(page, tap)
+    if (tap) await complete.tap()
+    else await complete.click()
+    try {
+      await expect.poll(async () => {
+        if (await page.getByTestId('g1-u1-l01-finished').isVisible()) return 'finished'
+        return title.textContent()
+      }, { timeout: 3_000 }).not.toBe(before)
+      return
+    } catch {
+      const notices = page.getByTestId('g1-u1-l01-notice')
+      let refusedForPrediction = false
+      for (let i = 0; i < await notices.count(); i += 1) {
+        const notice = notices.nth(i)
+        if (await notice.isVisible() && (await notice.textContent())?.includes('先选一个预测')) {
+          refusedForPrediction = true
+        }
+      }
+      if (!refusedForPrediction) throw new Error(`complete-step did not advance from "${before}" and was not refused for a missing prediction`)
+    }
+  }
+  throw new Error(`complete-step still on "${before}" after picking a prediction`)
 }
 
 // OPS-078: completing a step that asks the child to predict is gated on a
@@ -75,13 +107,16 @@ async function next(page: Page) {
 // choices sit in the visible step guide, not inside the V3 <details>, so
 // the open-if-present guard below is a no-op here; it only matters if a
 // V3 details is ever rendered.)
-async function pickPredictionIfShown(page: Page) {
+async function pickPredictionIfShown(page: Page, tap = false) {
   const details = page.locator('details.kc-v3-editor-details')
   if ((await details.count()) > 0 && !await details.evaluate(el => (el as HTMLDetailsElement).open)) {
     await details.locator('summary').click()
   }
   const choice = page.getByTestId('g1-u1-l01-predict-choice-0')
-  if (await choice.isVisible()) await choice.click()
+  if (await choice.isVisible()) {
+    if (tap) await choice.tap()
+    else await choice.click()
+  }
 }
 
 async function goToStep(page: Page, stepId: string) {
@@ -90,25 +125,31 @@ async function goToStep(page: Page, stepId: string) {
 
 async function draftProgramLength(page: Page, stepId: string) {
   return page.evaluate(
-    ({ key, stepId: id }) => {
-      const raw = window.localStorage.getItem(key)
+    ({ key: suffix, stepId: id }) => {
+      const key = Object.keys(window.localStorage).find(
+        (item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix),
+      )
+      const raw = key ? window.localStorage.getItem(key) : null
       if (!raw) return -1
       const parsed = JSON.parse(raw) as { script?: { programs?: Record<string, unknown[]> } }
       return parsed.script?.programs?.[id]?.length ?? -1
     },
-    { key: KEY, stepId },
+    { key: KEY_SUFFIX, stepId },
   )
 }
 
 async function draftProgramTypes(page: Page, stepId: string) {
   return page.evaluate(
-    ({ key, stepId: id }) => {
-      const raw = window.localStorage.getItem(key)
+    ({ key: suffix, stepId: id }) => {
+      const key = Object.keys(window.localStorage).find(
+        (item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix),
+      )
+      const raw = key ? window.localStorage.getItem(key) : null
       if (!raw) return []
       const parsed = JSON.parse(raw) as { script?: { programs?: Record<string, { type?: string }[]> } }
       return (parsed.script?.programs?.[id] ?? []).map((block) => block.type ?? '')
     },
-    { key: KEY, stepId },
+    { key: KEY_SUFFIX, stepId },
   )
 }
 
@@ -250,11 +291,8 @@ test('E2 mobile 375x812: single-screen touch workspace, build, run, save and reo
   // OPS-078: the first tap is on the guided step, which gates completion on
   // a picked prediction — tap the first choice when the step shows one.
   // (Classic route: the choices sit in the visible step guide.)
-  const pick = page.getByTestId('g1-u1-l01-predict-choice-0')
-  if (await pick.isVisible()) await pick.tap()
-  await page.getByTestId('g1-u1-l01-complete-step').tap()
-  if (await pick.isVisible()) await pick.tap()
-  await page.getByTestId('g1-u1-l01-complete-step').tap()
+  await next(page, true)
+  await next(page, true)
   await expect(page.getByTestId('g1-u1-l01-step-title')).toContainText('第 3 关')
   await page.getByTestId('lesson-add-say_line').tap()
   await page.getByTestId('lesson-add-move_right').tap()
@@ -397,7 +435,7 @@ test('E5 desktop: switching lessonId does not pollute the saved draft', async ({
   await add(page, 'move_right')
   await expect.poll(() => draftProgramLength(page, 'build-opening')).toBe(3)
   await waitForShellSaved(page)
-  const saved = await page.evaluate((key) => window.localStorage.getItem(key), KEY)
+  const saved = await page.evaluate((suffix) => { const key = Object.keys(window.localStorage).find((item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix)); return key ? window.localStorage.getItem(key) : null }, KEY_SUFFIX)
   expect(saved).not.toBeNull()
 
   // G1-U1-L02 is a real lesson since PR #530, so the 404 probe must use a
@@ -405,7 +443,7 @@ test('E5 desktop: switching lessonId does not pollute the saved draft', async ({
   // must not pollute the saved draft) is unchanged.
   const resp = await page.goto('/learn/story-lab/G1-U1-L99')
   expect(resp?.status()).toBe(404)
-  await expect.poll(() => page.evaluate((key) => window.localStorage.getItem(key), KEY)).toBe(saved)
+  await expect.poll(() => page.evaluate((suffix) => { const key = Object.keys(window.localStorage).find((item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix)); return key ? window.localStorage.getItem(key) : null }, KEY_SUFFIX)).toBe(saved)
   expect(await page.evaluate(() => window.localStorage.getItem('kidscoding-draft:G1-U1-L02'))).toBeNull()
   // The legacy key is abandoned (Q9 option A): it is never written.
   expect(await page.evaluate((key) => window.localStorage.getItem(key), LEGACY_KEY)).toBeNull()

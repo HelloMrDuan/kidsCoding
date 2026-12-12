@@ -19,6 +19,7 @@ import { L02Adapter } from '@/features/ai-python/a1-u4-l02-adapter'
 import { L02_WORKSPACE_CONTRACT } from '@/features/ai-python/a1-u4-l02-contract'
 import { emptyDraft } from '@/features/ai-python/a1-u4-l02-draft'
 import { L02EditorSlot } from '@/features/ai-python/a1-u4-l02-slot'
+import { ClientDraftBoundary } from '@/features/lessons/client-draft-boundary'
 import { LessonWorkspace } from '@/features/lessons/workspace/lesson-workspace'
 
 export default function AiPythonU4L02Page({ params }: { params: Promise<{ lessonId: string }> }) {
@@ -37,6 +38,7 @@ export default function AiPythonU4L02Page({ params }: { params: Promise<{ lesson
   }
 
   return (
+    <ClientDraftBoundary>
     <main className="min-h-screen bg-[var(--kc-canvas)]">
       <section className="kc-page-main">
         <LessonWorkspace
@@ -47,5 +49,6 @@ export default function AiPythonU4L02Page({ params }: { params: Promise<{ lesson
         />
       </section>
     </main>
+    </ClientDraftBoundary>
   )
 }

@@ -57,11 +57,15 @@ function spriteOf(spec: ProjectSpec, name: string): SpriteSpec {
 /**
  * 草稿库主键 [owner, 课程 id]。课程 id 取 L02.id（'G2-U4-L02'），不是路由
  * slug 'g2-u4-l02'——写错 slug 会读到 undefined，曾致 corruptDraftArchive
- * 裸 TypeError。owner 在 CI（无 Supabase 环境）下为 'guest'，与
- * currentCreateOwner 的回退值一致。
+ * 裸 TypeError。OPS-091 后访客 owner 为 guest:<kc_guest_id uuid>（proxy
+ * 首访 mint），不再是裸 guest，须在调用时从 cookie 解析。
  * 注意：page.evaluate 回调在浏览器上下文执行，Node 侧变量不可见，须把 key 当参数传进去（曾漏传致 ReferenceError）。
  */
-const DRAFT_KEY: [string, string] = ['guest', L02.id]
+async function draftKey(page: Page): Promise<[string, string]> {
+  const cookie = (await page.context().cookies()).find((c) => c.name === 'kc_guest_id')
+  expect(cookie, 'kc_guest_id cookie minted by proxy').toBeTruthy()
+  return [`guest:${cookie!.value}`, L02.id]
+}
 
 /** 读库里已保存草稿的字节摘要（长度 + FNV 风格累加）：断言“原存档字节不变”用。 */
 async function readDraftArchive(page: Page): Promise<{ hash: string; byteLength: number } | null> {
@@ -94,7 +98,7 @@ async function readDraftArchive(page: Page): Promise<{ hash: string; byteLength:
     } finally {
       db.close()
     }
-  }, DRAFT_KEY)
+  }, await draftKey(page))
 }
 
 /** 把库里已保存草稿的 archive 换成损坏字节（模拟磁盘损坏/写坏的存档）。 */
@@ -133,7 +137,7 @@ async function corruptDraftArchive(page: Page): Promise<void> {
     } finally {
       db.close()
     }
-  }, DRAFT_KEY)
+  }, await draftKey(page))
 }
 
 function withSprite(spec: ProjectSpec, name: string, sprite: SpriteSpec): ProjectSpec {

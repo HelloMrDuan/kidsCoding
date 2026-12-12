@@ -19,6 +19,10 @@ vi.mock('@/features/progress/local-progress', () => ({
   clearGuestProgress: vi.fn(),
 }))
 
+vi.mock('@/features/lessons/use-resolved-draft-owner', () => ({
+  useResolvedDraftOwner: () => 'guest:11111111-1111-4111-8111-111111111111',
+}))
+
 import { clearGuestProgress } from '@/features/progress/local-progress'
 import { clearOnboardingSession } from '@/features/onboarding/onboarding-session'
 

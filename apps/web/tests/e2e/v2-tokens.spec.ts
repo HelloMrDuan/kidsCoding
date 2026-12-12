@@ -55,9 +55,19 @@ test('real pages consume V2 foundation and reduced motion without changing store
   // UX-106: the map hero is the kid-friendly rounded card (24px), still on the V2 canvas.
   await expect(page.locator('.kc-surface-3d').first()).toHaveCSS('border-radius', '24px')
   await expect(page.getByTestId('learning-map-primary-cta')).toHaveCSS('background-color', 'rgb(36, 99, 235)')
-  const before = await page.evaluate(() => JSON.stringify(localStorage))
+  // OPS-091: pre-claim only stamps a legacy domain when a historical
+  // archive actually exists in it. This fresh browser has none, so
+  // opening the map must write nothing at all — no claim stamps
+  // occupying the three domains, no stored progress. Prove storage
+  // stays exactly empty across a reload.
+  const readStorage = () => page.evaluate(() =>
+    Object.fromEntries(Object.keys(localStorage).map(key => [key, localStorage.getItem(key)])))
+  const guestCookie = (await page.context().cookies()).find(cookie => cookie.name === 'kc_guest_id')
+  expect(guestCookie).toBeTruthy()
+  await expect.poll(async () => await readStorage()).toEqual({})
   await page.reload()
-  expect(await page.evaluate(() => JSON.stringify(localStorage))).toBe(before)
+  await expect(page.getByTestId('learning-map-primary-cta')).toBeVisible()
+  expect(await readStorage()).toEqual({})
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(page.getByTestId('learning-map-primary-cta')).toHaveCSS('transition-duration', '0s')
   await page.getByTestId('learning-map-primary-cta').focus()

@@ -169,6 +169,16 @@ on:
       - 'apps/web/tests/e2e/scratch-cloud-delete-restore-cloud104.spec.ts'
       - 'apps/web/src/features/progress/local-practice-portfolio.tsx'
       - 'apps/web/src/features/scratch-vm/scratch-vm-trial.tsx'
+      - 'apps/web/tests/e2e/ops-091-guest-identity.spec.ts'
+      - 'apps/web/src/proxy.ts'
+      - 'apps/web/src/lib/supabase/proxy.ts'
+      - 'apps/web/src/features/lessons/guest-cookie.ts'
+      - 'apps/web/src/features/lessons/legacy-draft-claim.ts'
+      - 'apps/web/src/features/lessons/owner-scoped-storage.ts'
+      - 'apps/web/src/features/create/**'
+      - 'apps/web/src/features/progress/**'
+      - 'apps/web/src/features/onboarding/**'
+      - 'apps/web/src/app/api/lesson-draft-owner/**'
   push:
     branches:
       - main
@@ -2679,4 +2689,75 @@ jobs:
         if: always()
         with:
           name: g2-u3-l03-chrome-evidence
+          path: apps/web/test-results/
+
+  ops-091-guest-identity-trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - name: Verify runner Google Chrome with Playwright
+        run: timeout --kill-after=5s 60s node scripts/verify-runner-chrome.mjs
+      - name: Prepare the pinned Scratch GUI host (npm pack + SHA-512 verified unpack)
+        working-directory: apps/scratch-host
+        run: |
+          npm pack @scratch/scratch-gui@15.3.0
+          node prepare.mjs scratch-scratch-gui-15.3.0.tgz
+      - name: Start the Scratch GUI host (parent origin must match the E2E server origin)
+        timeout-minutes: 3
+        run: |
+          SCRATCH_PARENT_ORIGIN=http://127.0.0.1:3100 nohup node ../scratch-host/serve.mjs > /tmp/scratch-host.log 2>&1 &
+          for i in $(seq 1 12); do
+            if curl -fsS http://127.0.0.1:8610/host.html >/dev/null 2>&1 && curl -fsS http://127.0.0.1:8610/config.js | grep -F 'http://127.0.0.1:3100' >/dev/null 2>&1; then
+              echo "scratch host ready"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "scratch host did not become ready"
+          echo "--- scratch-host log ---"; cat /tmp/scratch-host.log || true
+          exit 1
+      - name: Run OPS-091 guest identity isolation spec with real Chrome
+        timeout-minutes: 11
+        env:
+          PLAYWRIGHT_JUNIT_OUTPUT_NAME: test-results/ops-091-guest-identity/junit.xml
+          SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
+        run: npx playwright test tests/e2e/ops-091-guest-identity.spec.ts --project=desktop --workers=1 --reporter=list,junit --trace=retain-on-failure --output=test-results/ops-091-guest-identity
+      - name: Verify the executed counts (no silent skipping or shrinking)
+        timeout-minutes: 1
+        env:
+          WANT_TOTAL: '20'
+          WANT_SKIPPED: '0'
+        run: |
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          root = ET.parse('test-results/ops-091-guest-identity/junit.xml').getroot()
+          suites = [root] if root.tag == 'testsuite' else list(root.iter('testsuite'))
+          tests = sum(int(s.get('tests', 0)) for s in suites)
+          failures = sum(int(s.get('failures', 0)) for s in suites)
+          errors = sum(int(s.get('errors', 0)) for s in suites)
+          skipped = sum(int(s.get('skipped', 0)) for s in suites)
+          passed = tests - failures - errors - skipped
+          want_total = int(os.environ['WANT_TOTAL'])
+          want_skipped = int(os.environ['WANT_SKIPPED'])
+          print(f'ops-091-guest-identity-trial: total={tests} passed={passed} skipped={skipped} failed={failures} errors={errors}')
+          assert failures == 0 and errors == 0, 'failures present'
+          assert tests == want_total, f'unexpected total count: {tests}'
+          assert skipped == want_skipped, f'unexpected skipped count: {skipped}'
+          assert passed == want_total - want_skipped, f'unexpected passed count: {passed}'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ops-091-guest-identity-chrome-evidence
           path: apps/web/test-results/

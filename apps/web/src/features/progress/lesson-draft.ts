@@ -1,4 +1,27 @@
+import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
+import { scopedLessonDraftKey } from '@/features/lessons/scoped-draft-key'
+
 const STORAGE_PREFIX = 'kc-lesson-draft'
+
+/**
+ * R4 owner scoping: a known owner reads/writes only its scoped key; an
+ * explicitly unknown owner (`null`) fails closed. `undefined` keeps the
+ * historical global key solely for claim-gated legacy imports
+ * (forest-hello / launch-v3), whose callers enforce the exclusive claim.
+ */
+function keyFor(lessonId: string, stepIndex: number, owner?: string | null): string | null {
+  const legacy = buildLessonDraftKey(lessonId, stepIndex)
+  if (owner === undefined) return legacy
+  if (!isKnownOwner(owner)) return null
+  return scopedLessonDraftKey(owner, legacy)
+}
+
+function prefixFor(lessonId: string, owner?: string | null): string | null {
+  const legacy = `${STORAGE_PREFIX}:${lessonId}:`
+  if (owner === undefined) return legacy
+  if (!isKnownOwner(owner)) return null
+  return scopedLessonDraftKey(owner, legacy)
+}
 const SCHEMA_VERSION = 1
 
 export type LessonDraft = {
@@ -28,14 +51,17 @@ function hasStorage(): boolean {
 export function loadLessonDraft(
   lessonId: string,
   stepIndex: number,
+  owner?: string | null,
 ): LessonDraft | null {
   if (!hasStorage()) {
     return null
   }
+  const key = keyFor(lessonId, stepIndex, owner)
+  if (!key) return null
 
   let raw: string | null
   try {
-    raw = window.sessionStorage.getItem(buildLessonDraftKey(lessonId, stepIndex))
+    raw = window.sessionStorage.getItem(key)
   } catch {
     return null
   }
@@ -86,10 +112,13 @@ export function saveLessonDraft(
   lessonId: string,
   stepIndex: number,
   blocks: Array<{ type: string }>,
+  owner?: string | null,
 ): boolean {
   if (!hasStorage()) {
     return false
   }
+  const key = keyFor(lessonId, stepIndex, owner)
+  if (!key) return false
 
   const draft: LessonDraft = {
     schemaVersion: SCHEMA_VERSION,
@@ -100,10 +129,7 @@ export function saveLessonDraft(
   }
 
   try {
-    window.sessionStorage.setItem(
-      buildLessonDraftKey(lessonId, stepIndex),
-      JSON.stringify(draft),
-    )
+    window.sessionStorage.setItem(key, JSON.stringify(draft))
     return true
   } catch {
     // Quota or serialization errors: the caller must surface this instead of
@@ -118,12 +144,16 @@ export function saveLessonDraft(
  * step instead of always restarting at step 0. Corrupt or foreign entries
  * are ignored.
  */
-export function readLastLessonStep(lessonId: string): number | null {
+export function readLastLessonStep(
+  lessonId: string,
+  owner?: string | null,
+): number | null {
   if (!hasStorage()) {
     return null
   }
 
-  const prefix = `${STORAGE_PREFIX}:${lessonId}:`
+  const prefix = prefixFor(lessonId, owner)
+  if (!prefix) return null
   let lastStep: number | null = null
 
   try {
@@ -139,7 +169,7 @@ export function readLastLessonStep(lessonId: string): number | null {
         continue
       }
 
-      if (!loadLessonDraft(lessonId, stepIndex)) {
+      if (!loadLessonDraft(lessonId, stepIndex, owner)) {
         continue
       }
 
@@ -154,24 +184,34 @@ export function readLastLessonStep(lessonId: string): number | null {
   return lastStep
 }
 
-export function clearLessonDraft(lessonId: string, stepIndex: number): void {
+export function clearLessonDraft(
+  lessonId: string,
+  stepIndex: number,
+  owner?: string | null,
+): void {
   if (!hasStorage()) {
     return
   }
+  const key = keyFor(lessonId, stepIndex, owner)
+  if (!key) return
 
   try {
-    window.sessionStorage.removeItem(buildLessonDraftKey(lessonId, stepIndex))
+    window.sessionStorage.removeItem(key)
   } catch {
     /* ignore */
   }
 }
 
-export function clearLessonDraftsForLesson(lessonId: string): void {
+export function clearLessonDraftsForLesson(
+  lessonId: string,
+  owner?: string | null,
+): void {
   if (!hasStorage()) {
     return
   }
 
-  const prefix = `${STORAGE_PREFIX}:${lessonId}:`
+  const prefix = prefixFor(lessonId, owner)
+  if (!prefix) return
 
   const keysToRemove: string[] = []
   try {

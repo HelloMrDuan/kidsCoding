@@ -128,7 +128,8 @@ describe('useLaunchLessonCompletion', () => {
     return renderHook(() =>
       useLaunchLessonCompletion({
         lessonId: LESSON_ID,
-        owner: overrides?.owner,
+        // R4：默认已知访客身份；未知身份用例显式传 owner: null。
+        owner: overrides && 'owner' in overrides ? overrides.owner : 'guest:11111111-1111-4111-8111-111111111111',
         onClearDrafts: overrides?.onClearDrafts ?? onClearDrafts,
         onNavigateToComplete: overrides?.onNavigateToComplete,
       }),
@@ -355,7 +356,7 @@ describe('useLaunchLessonCompletion', () => {
     expect(result.current.isCompleting).toBe(false)
     expect(onClearDrafts).toHaveBeenCalledTimes(1)
     // 本机进度不回滚：完成记录还在。
-    const saved = JSON.parse(window.localStorage.getItem('kc-progress') ?? '{}') as {
+    const saved = JSON.parse(window.localStorage.getItem(progressStorageKeyFor('guest:11111111-1111-4111-8111-111111111111')) ?? '{}') as {
       completedLessonIds?: string[]
     }
     expect(saved.completedLessonIds).toContain(LESSON_ID)
@@ -461,11 +462,10 @@ describe('useLaunchLessonCompletion', () => {
     // Each guest reads exactly its own completion.
     expect(readGuestProgress('guest:family-a').completedLessonIds).toEqual([LESSON_ID])
     expect(readGuestProgress('guest:family-b').completedLessonIds).toEqual([otherLesson.id])
-    // B's write never landed on A's claimed legacy envelope.
-    const legacy = JSON.parse(
-      window.localStorage.getItem(GUEST_PROGRESS_STORAGE_KEY) ?? '{}',
-    ) as { completedLessonIds?: string[] }
-    expect(legacy.completedLessonIds).toEqual([LESSON_ID])
+    // R4: no legacy mirror write at all — the ownerless key is never
+    // written, each guest's progress lives only under its owner key.
+    expect(window.localStorage.getItem(GUEST_PROGRESS_STORAGE_KEY)).toBeNull()
+    expect(window.localStorage.getItem(progressStorageKeyFor('guest:family-a'))).not.toBeNull()
     expect(window.localStorage.getItem(progressStorageKeyFor('guest:family-b'))).not.toBeNull()
   })
 

@@ -1,7 +1,7 @@
 /**
  * Spec-key localStorage drafts — WORKSPACE-API.md §4 / LESSON-CONTRACT.md.
  *
- * Key format is exactly `kidscoding-draft:{lessonId}` (NOT the older
+ * Key format is owner-scoped around `kidscoding-draft:{lessonId}` (NOT the older
  * kids-grid-lesson-v1: / kids-event-lesson-v1: keys and NOT the single-key
  * G3 trial key). Old keys are deliberately NOT migrated here: migration is a
  * chief-level decision (see ENGINE-AUDIT §7); this module only reads and
@@ -17,11 +17,17 @@
  */
 
 import { draftKeyFor } from './lesson-contract'
+import { isKnownOwner, LESSON_DRAFT_OWNER_STORAGE_KEY, legacyDeletedKey } from '../legacy-draft-claim'
 import { scopedLessonDraftKey } from '../scoped-draft-key'
 
-function storageKey(lessonId: string, owner?: string) {
-  const key = draftKeyFor(lessonId)
-  return owner ? scopedLessonDraftKey(owner, key) : key
+/**
+ * R4: drafts are owner-scoped only. An unknown/empty owner never reads or
+ * writes the ownerless legacy key `kidscoding-draft:{lessonId}`; that key
+ * is read solely through the exclusive legacy claim (first confirmed guest
+ * adopts it, copy-on-save into the scoped key, original preserved).
+ */
+function storageKey(lessonId: string, owner: string) {
+  return scopedLessonDraftKey(owner, draftKeyFor(lessonId))
 }
 
 /** Draft byte cap: 64KB. Refuse over-cap, never truncate. */
@@ -66,8 +72,9 @@ export function saveDraft(
   storage: StorageLike | null,
   lessonId: string,
   script: unknown,
-  owner?: string,
+  owner?: string | null,
 ): SaveResult {
+  if (!isKnownOwner(owner)) return { ok: false, reason: '当前账号无法确认，未能保存' }
   if (!storage) return { ok: false, reason: '本机存储不可用，未能保存' }
   let text: string
   try {
@@ -86,17 +93,44 @@ export function saveDraft(
   }
   try {
     storage.setItem(storageKey(lessonId, owner), text)
+    try {
+      storage.removeItem(legacyDeletedKey(owner, draftKeyFor(lessonId)))
+    } catch {
+      /* A stale marker only blocks the legacy fallback. */
+    }
   } catch {
     return { ok: false, reason: '写入本机存储失败，未能保存' }
   }
   return { ok: true }
 }
 
-export function loadDraft(storage: StorageLike | null, lessonId: string, owner?: string): LoadResult {
+export function loadDraft(
+  storage: StorageLike | null,
+  lessonId: string,
+  owner?: string | null,
+): LoadResult {
+  if (!isKnownOwner(owner)) return { data: null, reason: '当前账号无法确认' }
   if (!storage) return { data: null, reason: '本机存储不可用' }
   let raw: string | null
   try {
     raw = storage.getItem(storageKey(lessonId, owner))
+    if (raw === null) {
+      // Exclusive legacy claim: only the claiming guest may read the
+      // ownerless historical draft; claiming stamps ownership and the
+      // next save copies it into the scoped key (original preserved).
+      const stamp = storage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY)
+      const deleted = storage.getItem(legacyDeletedKey(owner, draftKeyFor(lessonId))) !== null
+      // Strict release: synchronous entrances never write the claim
+      // stamp (a synchronous read-modify-write is not atomic across
+      // tabs). First claims happen through the async Web-Lock pre-claim;
+      // until the stamp names this owner the historical draft stays
+      // unread (fail-closed), then bare-`guest` scoped draft first,
+      // ownerless historical key second, original preserved.
+      if (!deleted && stamp === owner) {
+        raw = storage.getItem(storageKey(lessonId, 'guest'))
+          ?? storage.getItem(draftKeyFor(lessonId))
+      }
+    }
   } catch {
     return { data: null, reason: '读取本机存储失败' }
   }
@@ -131,20 +165,29 @@ export function saveDraftForSwitch(
   storage: StorageLike | null,
   lessonId: string,
   script: unknown,
+  owner?: string | null,
 ): SaveResult {
-  return saveDraft(storage, lessonId, script)
+  return saveDraft(storage, lessonId, script, owner)
 }
 
 /** Lesson-switch helper: load the target lesson's draft (null when none/invalid). */
-export function loadDraftForSwitch(storage: StorageLike | null, lessonId: string): LoadResult {
-  return loadDraft(storage, lessonId)
+export function loadDraftForSwitch(
+  storage: StorageLike | null,
+  lessonId: string,
+  owner?: string | null,
+): LoadResult {
+  return loadDraft(storage, lessonId, owner)
 }
 
 /** localStorage-backed convenience wrappers for the shell. */
-export function saveDraftToLocal(lessonId: string, script: unknown, owner?: string): SaveResult {
+export function saveDraftToLocal(
+  lessonId: string,
+  script: unknown,
+  owner?: string | null,
+): SaveResult {
   return saveDraft(defaultStorage(), lessonId, script, owner)
 }
 
-export function loadDraftFromLocal(lessonId: string, owner?: string): LoadResult {
+export function loadDraftFromLocal(lessonId: string, owner?: string | null): LoadResult {
   return loadDraft(defaultStorage(), lessonId, owner)
 }

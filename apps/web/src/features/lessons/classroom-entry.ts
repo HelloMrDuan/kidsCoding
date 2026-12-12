@@ -4,7 +4,7 @@ import {
 
 import { launchLessonHref } from './launch-lesson-routes'
 import {
-  claimLegacyDrafts,
+  hasLegacyClaim,
   isGuestOwner,
   isKnownOwner,
   legacyDraftClaimable,
@@ -45,7 +45,8 @@ export type LearningRecord = {
 /**
  * Owner strings come from the one existing identity source,
  * `currentLessonDraftOwner()`: `user:<supabase id>` for a signed-in account,
- * `guest:<kc_guest_id>` or `guest` for the browser guest. Anything else is
+ * `guest:<kc_guest_id>` for the browser guest (bare `guest` is only a
+ * historical claim-stamp value). Anything else is
  * an unknown identity and reads nothing (the nav falls back to the course
  * picker). The owner helpers and the legacy claim policy live in
  * `legacy-draft-claim.ts` so every legacy-draft reader shares them.
@@ -73,8 +74,12 @@ function hasProgressActivity(value: unknown): value is { currentLessonId: string
 function lessonIdFromDraftKey(key: string, owner: string, legacyReadable: boolean): string | null {
   if (key.startsWith('kids-lesson-owner-v1:')) {
     // Another account's (or another guest's) drafts are never this child's
-    // record, even when they live in the same browser localStorage.
-    if (!key.startsWith(scopedLessonDraftKey(owner, ''))) return null
+    // record, even when they live in the same browser localStorage. The
+    // historical bare-`guest` scoped drafts count as legacy and are
+    // released only through the exclusive claim.
+    if (!key.startsWith(scopedLessonDraftKey(owner, ''))) {
+      if (!legacyReadable || !key.startsWith(scopedLessonDraftKey('guest', ''))) return null
+    }
   } else if (!legacyReadable) {
     return null
   }
@@ -127,24 +132,29 @@ export function readLearningRecord(owner?: string | null): LearningRecord | null
   const legacyReadable =
     isGuestOwner(owner) && legacyDraftClaimable(owner, readLegacyDraftClaim())
   const latest = new Map<string, number>()
-  let sawLegacyDraft = false
+  const legacyLatest = new Map<string, number>()
   try {
     for (let index = 0; index < window.localStorage.length; index += 1) {
       const key = window.localStorage.key(index)
       if (!key) continue
       const lessonId = lessonIdFromDraftKey(key, owner, legacyReadable)
       if (!lessonId) continue
-      if (!key.startsWith('kids-lesson-owner-v1:')) sawLegacyDraft = true
       const savedAt = savedAtOf(window.localStorage.getItem(key))
-      latest.set(lessonId, Math.max(latest.get(lessonId) ?? 0, savedAt))
+      const target = key.startsWith(scopedLessonDraftKey(owner, '')) ? latest : legacyLatest
+      target.set(lessonId, Math.max(target.get(lessonId) ?? 0, savedAt))
     }
   } catch {
     return null
   }
 
-  // Claim before returning: a readable legacy draft becomes this guest's,
-  // and the next guest in this browser no longer sees it.
-  if (sawLegacyDraft) claimLegacyDrafts(owner)
+  // Release legacy drafts only once the exclusive claim is confirmed
+  // for this guest; a racing guest or a failed stamp write keeps them
+  // out of the record, and the next guest never sees them.
+  if (legacyLatest.size > 0 && hasLegacyClaim(owner)) {
+    for (const [lessonId, savedAt] of legacyLatest) {
+      latest.set(lessonId, Math.max(latest.get(lessonId) ?? 0, savedAt))
+    }
+  }
 
   let best: LearningRecord | null = null
   let bestTime = -1

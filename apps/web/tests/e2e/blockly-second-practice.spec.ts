@@ -22,18 +22,20 @@ import {expectProgramFromTop,expectStageWalk,showLessonPane,clickLessonControl,o
  * - 复审 HOLD P1: V3 again renders the practice step's own hint (practice-steps.ts `hint`) and
  *   “刚完成的小结果” (lesson-feedback-preview); the spec at the end asserts both as before.
  */
-const DRAFT_PREFIX='kids-lesson-owner-v1:guest:kidscoding-draft:'
+// OPS-091: owner segment is guest%3A<uuid>; locate the draft key by suffix.
+const DRAFT_SUFFIX=':kidscoding-draft:'
 
 async function expectStep(page:Page,step:number){
   await showLessonPane(page,'task')
   await expect(page.getByTestId('launch-v3-step-progress')).toContainText(`第 ${step} / 4 关`)
 }
 function draftFailures(page:Page,lessonId:string){
-  return page.evaluate((key)=>{
-    const raw=window.localStorage.getItem(key)
+  return page.evaluate((suffix)=>{
+    const key=Object.keys(window.localStorage).find((item)=>item.startsWith('kids-lesson-owner-v1:')&&item.endsWith(suffix))
+    const raw=key?window.localStorage.getItem(key):null
     if(!raw)return null
     try{return (JSON.parse(raw) as {script?:{failures?:number}}).script?.failures ?? null}catch{return null}
-  },`${DRAFT_PREFIX}${lessonId}`)
+  },`${DRAFT_SUFFIX}${lessonId}`)
 }
 async function resumeAtPractice(page:Page,lessonId:string,blocks:Array<{type:string}>){
   // A real V3 draft at 第 3 关 (index 2) holding the main build's program, as if carried over from 第 2 关.

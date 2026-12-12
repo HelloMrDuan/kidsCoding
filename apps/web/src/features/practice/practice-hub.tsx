@@ -1,12 +1,14 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 
 import type { PracticeKind, PracticeLevel } from './practice-model'
 import { getPracticeLevel, getUnitPracticeProject, unitPracticeRoute } from './practice-registry'
 import { PRACTICE_CHANGED_EVENT, readPracticeDraft } from './practice-storage'
 import { PracticeExerciseRunner } from './practice-exercise-runner'
+import { isConcreteGuestOwner } from '@/features/lessons/legacy-draft-claim'
+import { preclaimLegacyArchives } from '@/features/lessons/legacy-preclaim'
 
 const KINDS: Array<{ kind: PracticeKind; label: string; hint: string }> = [
   { kind: 'basic', label: '基础', hint: '同一概念，换一个场景独立完成' },
@@ -82,6 +84,19 @@ function PracticeHubBody({
   const [kind, setKind] = useState<PracticeKind>(initialKind)
   const exercise = level.exercises.find((item) => item.kind === kind) ?? level.exercises[0]
   const project = getUnitPracticeProject(level.unitId)
+  // Exclusive legacy pre-claim settles before practice surfaces read
+  // historical envelopes (synchronous reads are strict-mode only).
+  const [claimSettledFor, setClaimSettledFor] = useState<string | null>(null)
+  useEffect(() => {
+    if (!owner || !isConcreteGuestOwner(owner)) return
+    let active = true
+    void preclaimLegacyArchives(owner).then(() => {
+      if (active) setClaimSettledFor(owner)
+    })
+    return () => {
+      active = false
+    }
+  }, [owner])
   const basicDone = usePracticePassed(owner, level.exercises[0].id)
   const advancedDone = usePracticePassed(owner, level.exercises[1].id)
   const creativeDone = usePracticePassed(owner, level.exercises[2].id)
@@ -90,6 +105,8 @@ function PracticeHubBody({
     advanced: advancedDone,
     creative: creativeDone,
   }
+
+  if (owner && isConcreteGuestOwner(owner) && claimSettledFor !== owner) return null
 
   return (
     <main className="min-h-screen bg-[linear-gradient(150deg,#eaf7f0_0%,#f7faff_65%,#fff9ea_100%)] px-4 py-6 md:px-8">

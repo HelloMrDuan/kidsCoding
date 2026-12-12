@@ -9,7 +9,7 @@ import {readFileSync} from 'node:fs'
 import {expect, test, type Page, type TestInfo} from '@playwright/test'
 
 const URL = '/learn/g2-u3-l06'
-const DRAFT_KEY = 'kidscoding-draft:G2-U3-L06'
+// OPS-091: draft key is owner-scoped (kids-lesson-owner-v1:guest%3A<uuid>:kidscoding-draft:<lesson>); located by suffix.
 
 // 本地沙箱的浏览器没有中文字体，汉字会渲染成空白，宽度也不对（溢出检查会失真）。
 // 设置 L02_CJK_FONT_FILE 指向一个 woff2 中文字体即可注入；CI 的 Chrome 自带中文字体，不需要设置。
@@ -27,7 +27,7 @@ async function injectCjkFont(page: Page) {
 
 async function open(page: Page, opts: {fresh?: boolean} = {}) {
   await injectCjkFont(page)
-  if (opts.fresh !== false) await page.addInitScript(() => { if (!sessionStorage.getItem('l6-keep')) localStorage.removeItem('kidscoding-draft:G2-U3-L06') })
+  if (opts.fresh !== false) await page.addInitScript(() => { if (!sessionStorage.getItem('l6-keep')) { localStorage.removeItem('kidscoding-draft:G2-U3-L06'); for (const k of Object.keys(localStorage)) if (k.startsWith('kids-lesson-owner-v1:') && k.endsWith(':kidscoding-draft:G2-U3-L06')) localStorage.removeItem(k) } })
   await page.goto(URL)
   await expect(page.getByTestId('l6-engine-status')).toHaveText('Scratch VM 已就绪', {timeout: 60_000})
 }
@@ -186,7 +186,7 @@ for (const vp of VIEWPORTS) {
       await page.getByTestId('l6-level-solve').click()
       await expect(page.getByTestId('l6-script-host')).toHaveAttribute('data-program', fp!)
       // 损坏的草稿：fail-closed，干净重开
-      await page.evaluate(key => localStorage.setItem(key, '{"levelId":"solve","program":{"scripts":"垃圾"}}'), DRAFT_KEY)
+      await page.evaluate(() => { const k = Object.keys(localStorage).find(x => x.startsWith('kids-lesson-owner-v1:') && x.endsWith(':kidscoding-draft:G2-U3-L06'))!; localStorage.setItem(k, '{"levelId":"solve","program":{"scripts":"垃圾"}}') })
       await page.reload()
       await expect(page.getByTestId('l6-engine-status')).toHaveText('Scratch VM 已就绪', {timeout: 60_000})
       // 页面骨架完好：舞台 HUD 与关卡导航都在（损坏草稿被拒，课程干净重开）

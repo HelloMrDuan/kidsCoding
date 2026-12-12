@@ -148,7 +148,7 @@ describe('OPS-088 #656 P1-01 judged state commits only when the editor accepts t
     vi.mocked(fetch).mockImplementationOnce(() => publishCheck.promise)
     await act(async () => saving.resolve(1))
     expect(fetch).toHaveBeenCalledTimes(fetchCount + 1)
-    expect(fetch).toHaveBeenLastCalledWith('/api/lesson-draft-owner', { cache: 'no-store' })
+    expect(fetch).toHaveBeenLastCalledWith('/api/lesson-draft-owner', { cache: 'no-store', signal: expect.any(AbortSignal) })
     expect(commit).not.toHaveBeenCalled()
     expect(onSaved).not.toHaveBeenCalled()
     expect(onPassed).not.toHaveBeenCalled()
@@ -323,7 +323,9 @@ describe('OPS-088 #656 P1-01 judged state commits only when the editor accepts t
     const { onPassed } = await renderEditor(async () => ({ passed: true, detail: '达到目标' }), undefined, false)
     check()
     await waitFor(() => expect(onPassed).toHaveBeenCalledTimes(1))
-    expect(fetch).not.toHaveBeenCalled()
+    // OPS-091: formal classroom checks publish through the same fresh
+    // verifyIdentity gate (default /create/session endpoint).
+    expect(fetch).toHaveBeenCalledWith('/create/session', { cache: 'no-store', signal: expect.any(AbortSignal) })
   })
 })
 

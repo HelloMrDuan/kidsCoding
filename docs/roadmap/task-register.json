@@ -5210,6 +5210,28 @@
         "verification": "2026-12-10 duan 正式裁定独立登记 OPS-090；v2.1 现场切换快照、sessionId/runId/editSeq 三元绑定及 v1 兼容方向认可；本地验证：host.settle.test.mjs 9/9、live-stop-evidence.test.ts 16/16、legacy-g2-runtime.test.ts 12/12、golden-scratch 43/43 + gui-bridge 35/35、E2E g2-golden-day-night.spec.ts 本地 Chromium 10/10、入口保护单测 8/8（lesson-maturity-g2-u2-l02-entry 5 + practice-back-href 3）；真实 Chrome CI（HEAD 4e7ef0d1，PR #650）：85 项检查 81 success + 4 skipped，零失败；7 个 pull_request run 全部 success；Creation 真实 Chrome job（run 48463771772）52 passed，其中 g2-golden-day-night.spec.ts 10/10（p1/n1/n2/n3/n6/n7/n8/n9/n10/n11）；独立增量复审待送审。"
       },
       "notes": "2026-12-10 duan 正式裁定：独立登记，不复用 OPS-086，OPS-086 不提前标 12/12；等 #646 合并、main CI 全绿后基于最新 main 建独立分支推 Draft PR，不叠加未合并分支。v2 方案原则批准（vm.stopAll 实例包装、v1 兼容、下一课 G2-U2-L03）；v2.1 修订补两条件：同次现场运行先满足判据再按停止、五项失效路径；入口保护：isLegacyG2GoldenId 动态生成 golden 入口，仅加路由键也会影响正式入口，须明确区分登记与正式开放；运行中连续点绿旗的验证补上后发现 v2.1 的 PROJECT_RUN_START 机制有真缺陷（运行中重启时该事件根本不发），已改为包 vm.greenFlag，探针 l02-vm-probe.mjs 为证。OPS-090 独立推进，不阻塞 Claude 的 OPS-088 剩余 102 道练习及 6 个项目；不提前解除 SYS-125，不部署宿主或生产，不提前开展 R4、OPS-082。"
-    }
+    },
+    {
+              "id": "OPS-091",
+              "title": "R4 访客身份隔离：统一 guest:<id>/user:<id> 与全入口 fail-closed",
+              "priority": "P0",
+              "category": "identity",
+              "status": "in_review",
+              "dependencies": [],
+              "scope": "首访生成 kc_guest_id（httpOnly、sameSite lax、生产 secure、path /、30 天，Next 16 proxy 文档请求生成并注入当次请求，matcher 收窄）；创作与课堂两身份源统一为已验证账号 user:<id>、访客 guest:<id>、无 Cookie/空/畸形/解析失败一律 null fail-closed，永不回退裸 guest 读写；创作作品库守卫放行 guest:<id>，历史裸 guest/旧库作品独占认领后 copy-only 复制、原件保留、不自动复制给每个新访客、不自动归入登录账号；练习空身份抛错、练习中心与单元项目单点锁定未知身份；全入口核查（课程/创作/练习/单元项目/学习进度）逐项修复无 owner 全局键与 owner ?? undefined 降级，存储层具体身份校验；相同 Cookie 是同一身份，不虚报隔离。不碰登录流程、Supabase 表结构、guest_snapshots/child_profiles 与 OPS-082 本身；不部署生产，SYS-125 不动。实施基线 main 29cb9a13，issue #653。",
+              "acceptance": [
+                "首访 Cookie 实际生效且并发首访收敛为单一身份；回访不重发；已登录用户不发访客 Cookie",
+                "访客 A/B 切换、账号切换、Cookie 失效均不串读串写；无 Cookie/空身份/解析失败不回退裸 guest",
+                "历史裸 guest 作品独占认领后 copy-only，原件保留，未认领者与登录账号不可见",
+                "课程/创作/练习/单元项目/学习进度全部入口逐项核查结论入 PR 说明，无可达无 owner 全局键读写",
+                "方案 §5 测试清单与特别要求验证全过；tsc/eslint 改动文件 0 错误",
+                "独立复审 PASS、CI 全绿、mergeable clean 后合并；不部署生产、不提前关账，OPS-082 在本项合并后启动"
+              ],
+              "evidence": {
+                "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/655",
+                "verification": "HEAD 231ab04a CI 90 项全绿、ops-091 trial 10/10；完整独立复审 HOLD 四项（旧书签认领绕过、异步认领竞态、删除后复活、裸 guest 历史存档兼容）整改后本地相关单测 107 文件 1194 过、trial 扩至 15 例（WANT_TOTAL 同步），增量复审与 CI 待补。"
+              },
+              "notes": "2026-12-11 duan 批准独立实施，须在 OPS-082 之前完成（issue #653）。设计口径：方案步骤 2 的无 cookie 回退裸 guest 与 duan 特别要求冲突，按特别要求 fail-closed；Next 16 已有 proxy.ts，首访生成接在 proxy 而非新增 middleware.ts；方案步骤 3 的 legacy 复制按独占认领收紧。guest_snapshots 保留期已核实 30 天（迁移 202610220011:71-108），真实环境调度未开启属既有差距 CLOUD-103/105。"
+            }
     ]
 }
