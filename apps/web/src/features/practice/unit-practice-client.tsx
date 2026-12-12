@@ -23,7 +23,7 @@ export function UnitPracticeClient({ unitId, owner, host }: { unitId: string; ow
       <h3>客观验收与开放部分</h3>
       <ul>{project.objectiveAcceptance.map((item) => <li key={item}>{item}</li>)}</ul>
       <p>作品名、路线风格和讲述由你决定，机器不会假装评价好看或同伴意见。</p>
-      <details>
+      <details open>
         <summary>知识清单</summary>
         <ul>{project.knowledge.map((item) => <li key={item}>{item}</li>)}</ul>
       </details>

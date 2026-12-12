@@ -26,8 +26,10 @@ const PANES: { id: StudioPane; label: string }[] = [
  * instance and the stage stay alive, and the editor's ResizeObserver
  * re-measures Blockly when its pane is shown again.
  */
-export function BlocklyStudioLayout({ mission, editor, stage, missionMeta, stageVisible = true, pane: controlledPane, onPaneChange, paneTestIdPrefix = 'v3-pane', missionCollapsed = false, onMissionToggle }: {
+export function BlocklyStudioLayout({ mission, missionSupplement, editor, stage, missionMeta, stageVisible = true, pane: controlledPane, onPaneChange, paneTestIdPrefix = 'v3-pane', missionCollapsed = false, onMissionToggle }: {
   mission: ReactNode | null
+  /** Additional content after the live task card in a slot-owned mission. */
+  missionSupplement?: ReactNode
   editor: ReactNode
   stage?: ReactNode
   /** Secondary label in the 学习任务 panel head, e.g. "LEVEL 01 · 4 关". */
@@ -102,7 +104,12 @@ export function BlocklyStudioLayout({ mission, editor, stage, missionMeta, stage
                 )}
               </span>
             </header>
-            <div className="kc-v3-mission-portal" ref={setMissionHost} />
+            {missionSupplement ? (
+              <div className="kc-v3-mission-portal">
+                <div ref={setMissionHost} />
+                {missionSupplement}
+              </div>
+            ) : <div className="kc-v3-mission-portal" ref={setMissionHost} />}
             {mission != null && (
               <div className="kc-v3-mission-body" data-testid="v3-mission-body">
                 <div data-testid="ws-task-panel">{mission}</div>

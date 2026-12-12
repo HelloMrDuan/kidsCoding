@@ -2717,6 +2717,7 @@ export function LessonWorkspace({
       {blocklyV3 ? (
         <BlocklyStudioLayout
           mission={contract.taskPanelMode === 'slot' ? null : taskContent}
+          missionSupplement={contract.taskPanelMode === 'slot' ? practiceWorkbench?.projectTask : undefined}
           editor={scriptPanel}
           stageVisible={hasStage && stageVisible}
           stage={hasStage && <div className="kc-v3-stage-region" data-testid="v3-stage-region" hidden={!stageVisible}>{stagePanel}</div>}

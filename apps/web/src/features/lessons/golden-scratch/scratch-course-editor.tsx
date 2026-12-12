@@ -574,7 +574,7 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
       </header>
       {workbench && practice && (
         <PracticeWorkbenchBar>
-          <p data-testid="practice-goal"><strong>{practice.label}</strong> · {step.goal}</p>
+          <p data-testid="practice-goal"><strong>{practice.label}</strong> · {practice.note} · {step.goal}</p>
         </PracticeWorkbenchBar>
       )}
       <p role={error || sessionLocked ? 'alert' : 'status'} className="kc-scratch-course-status">

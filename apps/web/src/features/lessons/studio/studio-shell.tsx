@@ -48,7 +48,6 @@ export type StudioShellProps = {
   backLabel?: string
   backTestId?: string
   toolbar?: ReactNode
-  guideContent?: ReactNode
 }
 
 function saveChipText(state: SaveState): string {
@@ -59,7 +58,7 @@ function saveChipText(state: SaveState): string {
 
 export function StudioShell({
   lesson, saveState, saveMessage, shellControl, children, layout,
-  backLabel = '返回', backTestId = 'studio-back', toolbar, guideContent,
+  backLabel = '返回', backTestId = 'studio-back', toolbar,
 }: StudioShellProps) {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [fileMenuOpen, setFileMenuOpen] = useState(false)
@@ -374,7 +373,6 @@ export function StudioShell({
           <h3>任务</h3>
           <p>{lesson.brief}</p>
           <p>{lesson.step}</p>
-          {guideContent}
           {lesson.methodSteps !== undefined && (
             <>
               <h3>方法步骤</h3>

@@ -260,7 +260,7 @@ function PracticeV3Frame({
       )}
       <LessonDraftBoundary owner={owner}>
         <StudioShell
-          lesson={workbench ? { ...lesson, backHref: workbench.backHref } : lesson}
+          lesson={workbench ? { ...lesson, title: mode === 'project' ? exercise.title : lesson.title, backHref: workbench.backHref } : lesson}
           saveState={studio.saveState}
           saveMessage={studio.saveMessage}
           shellControl={studio.shellControl}
@@ -268,7 +268,6 @@ function PracticeV3Frame({
           backLabel={workbench && mode === 'exercise' ? '回课堂' : undefined}
           backTestId={workbench && mode === 'exercise' ? 'practice-classroom-link' : undefined}
           toolbar={workbench ? <PracticeWorkbenchBar>{record}</PracticeWorkbenchBar> : undefined}
-          guideContent={workbench?.projectTask}
         >
           {children}
         </StudioShell>
