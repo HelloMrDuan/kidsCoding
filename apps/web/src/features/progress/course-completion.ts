@@ -222,7 +222,11 @@ function legacyArchiveDeleted(owner: string, lessonId: string): boolean {
 }
 
 function workspaceDraftCompleted(owner: string, lessonId: string): boolean {
-  const { data } = loadDraftFromLocal(lessonId, owner)
+  const { data, reason } = loadDraftFromLocal(lessonId, owner)
+  // reason 非空 = 当前草稿损坏/超限/异课节/版本不支持/读取异常，
+  // 与「确实不存在」(data=null, reason=null) 严格区分：异常时不得
+  // 回退旧版完成档案，否则会把已损坏的当前状态误升为历史完成。
+  if (reason !== null) return false
   const grid = getGridV3Lesson(lessonId)
   if (grid) {
     if (data !== null) {

@@ -194,6 +194,44 @@ describe('OPS-082 unified course completion', () => {
     expect(fresh).toEqual(['G0-U1-L01'])
   })
 
+  it('corrupt current draft never falls back to a completed legacy archive', async () => {
+    // 旧版 Grid 原始存档已完成，但当前正式草稿损坏：读取 reason 非空，
+    // 必须 fail-closed，不得回退旧档案登记。
+    const corruptLegacy = completedGridDraft('G0-U1-L01')
+    window.localStorage.setItem(gridDraftKey('G0-U1-L01', OWNER), JSON.stringify({
+      stepIndex: corruptLegacy.stepIndex, programs: corruptLegacy.programs,
+      passed: corruptLegacy.passed, observed: corruptLegacy.observed,
+      creative: corruptLegacy.creative, savedAt: null,
+    }))
+    window.localStorage.setItem(
+      scopedLessonDraftKey(OWNER, 'kidscoding-draft:G0-U1-L01'),
+      '{not-json',
+    )
+    // Event 同口径：当前草稿异课节信封（reason 非空）+ 旧档案已完成，
+    // 同样不得登记。
+    const eventLegacy = completedEventDraft('G0-U2-L01')
+    window.localStorage.setItem(scopedLessonDraftKey(OWNER, 'kids-event-lesson-v1:G0-U2-L01'), JSON.stringify({
+      stepIndex: eventLegacy.stepIndex, programs: eventLegacy.programs,
+      passed: eventLegacy.passed, observed: eventLegacy.observed,
+      creative: eventLegacy.creative, savedAt: null,
+    }))
+    window.localStorage.setItem(
+      scopedLessonDraftKey(OWNER, 'kidscoding-draft:G0-U2-L01'),
+      JSON.stringify({ lessonId: 'G0-U2-L02', savedAt: '2026-01-01T00:00:00.000Z', script: { finished: true }, version: 1 }),
+    )
+    // 正向保留：当前草稿确实不存在（reason=null）时，旧档案完成照常登记。
+    const absentLegacy = completedGridDraft('G0-U1-L02')
+    window.localStorage.setItem(gridDraftKey('G0-U1-L02', OWNER), JSON.stringify({
+      stepIndex: absentLegacy.stepIndex, programs: absentLegacy.programs,
+      passed: absentLegacy.passed, observed: absentLegacy.observed,
+      creative: absentLegacy.creative, savedAt: null,
+    }))
+    writeGuestProgress({ ...defaultGuestProgress }, OWNER)
+    const fresh = await reconcileHistoricalCompletions(OWNER)
+    expect(fresh).toEqual(['G0-U1-L02'])
+    expect(readGuestProgress(OWNER).completedCourseIds).toEqual(['G0-U1-L02'])
+  })
+
   it('historical golden scan skips unpublished (completionPublished:false) records', async () => {
     const { saveCourseProject } = await import('@/features/lessons/golden-scratch/course-project-store')
     const archive = new Uint8Array([1, 2, 3]).buffer
