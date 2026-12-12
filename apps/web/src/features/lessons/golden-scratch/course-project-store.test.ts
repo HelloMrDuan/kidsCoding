@@ -214,3 +214,28 @@ describe('course project store materialisation anomalies (OPS-091 HOLD closeout)
     expect(restored?.stepIndex).toBe(1)
   })
 })
+
+describe('OPS-082 HOLD 收口 1: completionPublished marker lifecycle', () => {
+  it('ordinary save/import/edit without the flag preserves unpublished false; only explicit publish flips it', async () => {
+    const owner = 'guest:marker-lifecycle'
+    const base = {
+      archive: new ArrayBuffer(8), stepIndex: 0, observed: true,
+      achievementEarned: true, verified: true,
+    }
+    const r1 = await saveCourseProject(owner, 'G3-U1-L01', { ...base, completionPublished: false, revision: 0 })
+    // 普通保存（不带标记）不得覆盖丢失 false。
+    const r2 = await saveCourseProject(owner, 'G3-U1-L01', { ...base, revision: r1 })
+    expect((await loadCourseProject(owner, 'G3-U1-L01'))?.completionPublished).toBe(false)
+    // 导入保存（verified 清除、成就保留）同样保留 false。
+    const r3 = await saveCourseProject(owner, 'G3-U1-L01', { ...base, verified: false, revision: r2 })
+    const reopened = await loadCourseProject(owner, 'G3-U1-L01')
+    expect(reopened?.completionPublished).toBe(false)
+    expect(reopened?.achievementEarned).toBe(true)
+    // 发布阶段显式补写 true 后，普通保存保留 true。
+    const r4 = await saveCourseProject(owner, 'G3-U1-L01', { ...base, completionPublished: true, revision: r3 })
+    await saveCourseProject(owner, 'G3-U1-L01', { ...base, revision: r4 })
+    expect((await loadCourseProject(owner, 'G3-U1-L01'))?.completionPublished).toBe(true)
+    // 乐观锁不变：过期 revision 仍冲突。
+    await expect(saveCourseProject(owner, 'G3-U1-L01', { ...base, revision: r1 })).rejects.toThrow()
+  })
+})

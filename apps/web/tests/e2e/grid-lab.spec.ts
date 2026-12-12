@@ -2,6 +2,7 @@ import * as fs from 'node:fs'
 import * as path from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 import { showLessonPane } from './lesson-pane-helpers'
+import { expectUnifiedCompletion } from './_fixtures/unified-completion'
 
 /**
  * Select the classroom zone that owns the control under test.
@@ -673,6 +674,8 @@ test('G0-U1-L01 formal course: error lab, two practices, creative remake, review
   await page.reload()
   await lessonPane(page, 'stage')
   await expect(page.getByTestId('grid-lesson-finished')).toBeVisible()
+  // OPS-082: 正式课堂真实完成已登记统一进度。
+  await expectUnifiedCompletion(page, 'G0-U1-L01')
   await expect(page.getByTestId('grid-reflection-option-0')).toHaveAttribute('data-chosen', 'true')
   await expect(page.getByTestId('grid-review-mistakes')).toContainText('掉进小河')
   await expect(page.getByTestId('grid-project-status')).toHaveText('真实运行能走到蘑菇屋')

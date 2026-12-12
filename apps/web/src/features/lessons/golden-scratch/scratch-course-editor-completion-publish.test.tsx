@@ -47,6 +47,10 @@ vi.mock('./course-project-store', () => ({
   removeCourseProject: vi.fn(),
 }))
 
+vi.mock('./same-scratch-contents', () => ({
+  sameScratchContents: vi.fn(async () => true),
+}))
+
 vi.mock('@/features/scratch-create/read-project', () => ({
   readScratchImport: vi.fn(async (file: File) => file.arrayBuffer()),
 }))
@@ -78,11 +82,15 @@ function resolveIdentity(index: number, owner: string) {
   identityFetches[index].resolve(Response.json({ owner }))
 }
 
-async function renderEditor(save: () => Promise<number>) {
+async function renderEditor(
+  save: () => Promise<number>,
+  loaded: Record<string, unknown> = {},
+  onSaved?: (info: { verified: boolean }) => void,
+) {
   vi.mocked(loadCourseProject).mockResolvedValue({
     archive: new ArrayBuffer(8), stepIndex: 0, observed: false,
-    achievementEarned: false, verified: false, revision: 0,
-  })
+    achievementEarned: false, verified: false, revision: 0, ...loaded,
+  } as never)
   vi.mocked(saveCourseProject).mockImplementation(save as never)
   render(
     <ScratchCourseEditor
@@ -90,6 +98,7 @@ async function renderEditor(save: () => Promise<number>) {
       owner="guest:a"
       host="http://127.0.0.1:8610/host.html"
       judge={async () => ({ passed: true, detail: '通过' })}
+      onSaved={onSaved}
       sessionEndpoint="/api/lesson-draft-owner"
     />,
   )
@@ -150,5 +159,46 @@ describe('OPS-082 P1-03 completion registration at publish stage only', () => {
     expect(vi.mocked(saveCourseProject).mock.calls[1][2]).toMatchObject({
       verified: true, completionPublished: true,
     })
+    // 标记补写后还有一次保存后新鲜核验，确认同 owner 才发布回调。
+    await waitFor(() => expect(identityFetches).toHaveLength(3))
+    await act(async () => resolveIdentity(2, 'guest:a'))
+  })
+
+  it('unpublished record reopened: ordinary manual save keeps marker false and never registers', async () => {
+    let revision = 3
+    await renderEditor(async () => ++revision, {
+      observed: true, achievementEarned: true, verified: true,
+      completionPublished: false, revision: 3,
+    })
+    fireEvent.click(screen.getByRole('button', { name: '保存' }))
+    await waitFor(() => expect(identityFetches).toHaveLength(1))
+    await act(async () => resolveIdentity(0, 'guest:a'))
+    await waitFor(() => expect(saveCourseProject).toHaveBeenCalledOnce())
+    expect(vi.mocked(saveCourseProject).mock.calls[0][2]).toMatchObject({
+      verified: true, completionPublished: false,
+    })
+    await waitFor(() => expect(identityFetches).toHaveLength(2))
+    await act(async () => resolveIdentity(1, 'guest:a'))
+    await act(async () => { await Promise.resolve() })
+    expect(recordCourseCompletion).not.toHaveBeenCalled()
+  })
+
+  it('identity switch during marker backfill: registered to original owner only, callbacks not published', async () => {
+    let revision = 0
+    const onSaved = vi.fn()
+    await renderEditor(async () => ++revision, {}, onSaved)
+    fireEvent.click(screen.getByRole('button', { name: '检查任务' }))
+    await waitFor(() => expect(identityFetches).toHaveLength(1))
+    await act(async () => resolveIdentity(0, 'guest:a'))
+    await waitFor(() => expect(identityFetches).toHaveLength(2))
+    await act(async () => resolveIdentity(1, 'guest:a'))
+    await waitFor(() => expect(recordCourseCompletion).toHaveBeenCalledOnce())
+    expect(recordCourseCompletion).toHaveBeenCalledWith('guest:a', 'G3-U1-L01')
+    // 补写完成后的新鲜核验发现身份已切换：不发布 onSaved，不串账。
+    await waitFor(() => expect(identityFetches).toHaveLength(3))
+    await act(async () => resolveIdentity(2, 'guest:b'))
+    await act(async () => { await Promise.resolve() })
+    expect(onSaved).not.toHaveBeenCalled()
+    expect(recordCourseCompletion).toHaveBeenCalledOnce()
   })
 })

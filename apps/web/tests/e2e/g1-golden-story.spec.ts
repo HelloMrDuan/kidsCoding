@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { expectUnifiedCompletion } from './_fixtures/unified-completion'
 
 const route = '/learn/story-lab/G1-U1-L01/golden'
 // OPS-091: owner segment is guest%3A<uuid>; locate the draft by suffix.
@@ -195,6 +196,8 @@ test('G1-U1-L01 Golden verifies wrong program, an independently edited encore an
   await page.getByTestId('g1-u1-l01-reflection-option-0').click()
   await page.getByTestId('g1-u1-l01-complete-step').click()
   await expect(page.getByTestId('golden-story-badge')).toBeVisible()
+  // OPS-082: G1 Story 正式完成已登记统一进度。
+  await expectUnifiedCompletion(page, 'G1-U1-L01')
   await page.getByTestId('golden-story').getByRole('button', { name: '保存', exact: true }).click()
   await expect.poll(() => page.evaluate(suffix => { const key = Object.keys(localStorage).find(item => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix)); return JSON.parse((key ? localStorage.getItem(key) : null) ?? '{}').script?.finished ?? false }, draftKeySuffix)).toBe(true)
   await page.reload()

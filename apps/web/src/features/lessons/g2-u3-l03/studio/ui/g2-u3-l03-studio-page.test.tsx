@@ -165,8 +165,19 @@ function exploreTrace() {
   }
 }
 
+function passingTrace(levelId: string, from: number, to: number) {
+  const values = Array.from({ length: 10 }, (_, i) => Math.round(from + ((to - from) * i) / 9))
+  return {
+    levelId, runId: 1, fingerprint: 'x', endedBy: 'finished' as const,
+    framesRun: 12, seeded: levelId === 'explore',
+    draws: values.map((value, i) => ({ frame: i + 1, from, to, value, inLoop: true })),
+    placements: values.map((x, i) => ({ frame: i + 1, x })),
+  }
+}
+
 beforeEach(() => {
   vi.clearAllMocks()
+  window.localStorage.clear()
   mockWaitUntilNonEmpty.mockResolvedValue(undefined)
   mockWaitUntilProjectValid.mockResolvedValue(bridgeProject())
   mockLoadProject.mockResolvedValue([])
@@ -727,5 +738,46 @@ describe('G2U3L03StudioPage (OPS-072)', () => {
     expect(mockLoadLastLevel).not.toHaveBeenCalled()
     expect(mockLoadLevelProject).not.toHaveBeenCalled()
     expect(screen.getByTestId('l03-check-button')).toBeDisabled()
+  })
+
+  it('OPS-082: 四关全部真实判定通过后登记统一完成（explore 预测不要求正确）', async () => {
+    const { readGuestProgress } = await import('@/features/progress/local-progress')
+    render(<G2U3L03StudioPage />)
+    await waitFor(() =>
+      expect(screen.getByTestId('l03-check-button')).not.toBeDisabled(),
+    )
+    fireEvent.click(screen.getByTestId('l03-levels-toggle'))
+    const levels = [
+      ['explore', -180, 180],
+      ['solve', -180, 180],
+      ['transferRight', 0, 180],
+      ['transferMiddle', -60, 60],
+    ] as const
+    for (const [levelId, from, to] of levels) {
+      if (levelId !== 'explore') {
+        fireEvent.click(screen.getByTestId(`l03-level-switch-${levelId}`))
+        await waitFor(() =>
+          expect(screen.getByTestId(`l03-level-current-${levelId}`)).toBeInTheDocument(),
+        )
+        await waitFor(() =>
+          expect(screen.getByTestId('l03-check-button')).not.toBeDisabled(),
+        )
+      } else {
+        // 预测故意填错：预测仅观察对照，不参与完成登记。
+        fireEvent.change(screen.getByTestId('l03-prediction-count'), { target: { value: '9' } })
+        fireEvent.click(screen.getByTestId('l03-prediction-会'))
+      }
+      mockRunTrace.mockResolvedValue(passingTrace(levelId, from, to))
+      fireEvent.click(screen.getByTestId('l03-check-button'))
+      await waitFor(() =>
+        expect(screen.getByTestId('l03-layer-knowledge')).toHaveTextContent('✓'),
+      )
+      if (levelId !== 'transferMiddle') {
+        expect(readGuestProgress('guest:test-a').completedCourseIds).not.toContain('G2-U3-L03')
+      }
+    }
+    await waitFor(() =>
+      expect(readGuestProgress('guest:test-a').completedCourseIds).toContain('G2-U3-L03'),
+    )
   })
 })

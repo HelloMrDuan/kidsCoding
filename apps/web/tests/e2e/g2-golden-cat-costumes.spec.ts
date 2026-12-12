@@ -5,6 +5,7 @@ import {
   selectSprite, selectStage, status, workspace,
 } from './_fixtures/scratch-golden-edit'
 import { openG2Lab, selectTarget } from './scratch-g2-helpers'
+import { expectUnifiedCompletion } from './_fixtures/unified-completion'
 
 const lessonId = 'G2-U1-L02'
 const legacyUrl = `/learn/scratch-lab/${lessonId}`
@@ -127,6 +128,8 @@ test('G2 Cat costumes verifies native cat and bird edits, restores progress, and
   await editCostume(page, bird, '展翅')
   await checkStep(page, '绿旗后小鸟是“展翅”', 5)
   await expect(completion(page)).toBeVisible()
+  // OPS-082: G2 Golden 发布阶段已登记统一进度。
+  await expectUnifiedCompletion(page, 'G2-U1-L02')
   await screenshotIfRequested(page, 'g2-u1-l02-completed')
 
   await saveAndReload(page)

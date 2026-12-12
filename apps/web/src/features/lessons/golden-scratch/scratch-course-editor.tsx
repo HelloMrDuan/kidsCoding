@@ -100,6 +100,10 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
   useEffect(() => { onWorkLoadedRef.current = onWorkLoaded }, [onWorkLoaded])
   const edited = useRef(0)
   const revision = useRef(0)
+  // OPS-082 HOLD 收口 1：未发布标记的本机镜像。载入时从记录恢复，
+  // 普通保存/导入/后续编辑一律原样带回（persist 兜底），未正式发布
+  // 的判定不得被普通保存升级为完成；只有 check 发布阶段改写。
+  const completionPublishedRef = useRef<boolean | undefined>(undefined)
   const busyRef = useRef(false)
   // G2-U2-L02 v2.1：按红色停止按钮的 live 证据（宿主按压瞬间快照）。
   // ref 是判定用的真值（check() 在异步闭包里读），state 只驱动状态行显示。
@@ -188,6 +192,7 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
         initialArchive.current = archive
         if (draft) {
           revision.current = draft.revision
+          completionPublishedRef.current = draft.completionPublished
           setStepIndex(Math.max(0, Math.min(draft.stepIndex, course.activities.length - 1)))
           setObserved(draft.observed)
           setAchievementEarned(draft.achievementEarned)
@@ -321,9 +326,13 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
     stepIndex: number; observed: boolean; achievementEarned: boolean; verified: boolean
     completionPublished?: boolean
   }, captured: number) {
+    const completionPublished = progress.completionPublished ?? completionPublishedRef.current
     revision.current = await saveCourseProject(owner, course.id, {
-      archive: bytes, ...progress, revision: revision.current,
+      archive: bytes, ...progress,
+      ...(completionPublished !== undefined ? { completionPublished } : {}),
+      revision: revision.current,
     })
+    completionPublishedRef.current = completionPublished
     initialArchive.current = bytes
     setDirty(edited.current !== captured)
     return progress.verified && edited.current === captured
@@ -341,7 +350,11 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
     // 失效则不发布回调/状态（记录只落在原 owner 命名空间）。
     if (!(await verifyIdentity())) throw new Error('保存期间账号已变化，结果未发布。请恢复原账号后重试。')
     // OPS-082 P1-03: 完成登记只在最终身份确认后的发布阶段发生。
-    if (publishedVerified) recordCourseCompletion(owner, course.id)
+    // HOLD 收口 1：记录带未发布标记时，普通保存/导入不得把未正式
+    // 发布的判定升级为完成——登记仍只等 check 发布阶段。
+    if (publishedVerified && completionPublishedRef.current !== false) {
+      recordCourseCompletion(owner, course.id)
+    }
     setVerified(publishedVerified)
     onSaved?.({ verified: publishedVerified })
   }
@@ -448,12 +461,22 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
             // 已登记的完成，登记表本身即发布证据。
             recordCourseCompletion(owner, course.id)
             try {
+              // 标记补写绑定原 owner 与当前 revision（乐观锁不变）；
+              // 补写是新增异步操作，完成后须再做一次保存后新鲜核验，
+              // 身份在补写期间切换则不发布回调（登记已按确认过的原
+              // owner 落账，不串到新身份），不重新打开 #656 竞态。
               revision.current = await saveCourseProject(owner, course.id, {
                 archive: bytes, stepIndex: nextStep, observed: nextObserved,
                 achievementEarned: earned, verified: checked,
                 completionPublished: true, revision: revision.current,
               })
+              completionPublishedRef.current = true
             } catch { /* 登记已落账，标记补写失败不影响发布 */ }
+            if (practiceSessionChanged()) return
+            if (!(await verifyIdentity()) || isRevalidating()) {
+              throw new Error('检查期间账号已变化，结果未发布。请恢复原账号后重新检查。')
+            }
+            if (practiceSessionChanged()) return
           }
           if (needsSave) {
             setVerified(publishedVerified)

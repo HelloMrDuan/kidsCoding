@@ -2,6 +2,7 @@ import { mkdir, readFile } from 'node:fs/promises'
 import { expect, test, type FrameLocator, type Locator, type Page } from '@playwright/test'
 import JSZip from 'jszip'
 import { drag, pickBlock } from './_fixtures/scratch-block-drag'
+import { expectUnifiedCompletion } from './_fixtures/unified-completion'
 
 const url = '/learn/scratch-lab/G3-U1-L03/golden'
 const gui = (page: Page) => page.frameLocator('iframe[title="Scratch 完整课程编辑器"]')
@@ -61,6 +62,8 @@ test.describe('G3-U1-L03 列表管理背包', () => {
     await check(page).click()
     await expect(page.getByRole('status')).toContainText('重复运行也不会乱', { timeout: 30_000 })
     await expect(page.getByText('背包整理完成')).toBeVisible()
+    // OPS-082: G3 Golden 发布阶段已登记统一进度。
+    await expectUnifiedCompletion(page, 'G3-U1-L03')
 
     const archived = await exportBytes(page)
     const projectBlocks = await blocks(page)

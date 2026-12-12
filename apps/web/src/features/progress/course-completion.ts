@@ -1,7 +1,16 @@
 import { launchLessons } from '@/content/curriculum/launch-lessons'
 import { trialIntegrations } from '@/features/curriculum/lesson-maturity'
-import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
+import { importLegacyEventDraft, isValidEventDraft } from '@/features/lessons/event-v3/event-v3-draft'
+import { getEventV3Lesson } from '@/features/lessons/event-v3/event-v3-lessons'
+import { importLegacyGridDraft, isValidGridDraft } from '@/features/lessons/grid-v3/grid-v3-draft'
+import { getGridV3Lesson } from '@/features/lessons/grid-v3/grid-v3-lessons'
+import { isKnownOwner, legacyDeletedKey } from '@/features/lessons/legacy-draft-claim'
 import { readOwnerScoped } from '@/features/lessons/owner-scoped-storage'
+import { isValidStoryDraft as isValidStoryL01Draft } from '@/features/lessons/story/g1-u1-l01-draft'
+import { isValidStoryDraft as isValidStoryL02Draft } from '@/features/lessons/story/g1-u1-l02-draft'
+import { coerceStoryDraft } from '@/features/lessons/story/story-draft'
+import { getOriginalLesson, getStoryLesson } from '@/features/lessons/story/story-registry'
+import { draftKeyFor } from '@/features/lessons/workspace/lesson-contract'
 import { loadDraftFromLocal } from '@/features/lessons/workspace/workspace-draft'
 
 import {
@@ -188,21 +197,79 @@ async function scanGoldenCompletions(owner: string): Promise<string[]> {
 }
 
 /**
- * Workspace 草稿历史完成（G0 grid/event、G1 story 等正式课堂）：
+ * Workspace 草稿历史完成（G0 grid/event、G1 story 正式课堂）：
  * 复用正式草稿读取/解析机制 `loadDraftFromLocal`——精确 owner 分键、
  * 独占认领戳、删除标记边界全部由该机制 enforce，禁止 owner 子串
- * 匹配。V3 信封 script.finished 与旧版无 version 信封的 finished
- * 都由同一解析路径释放；损坏信封/异课节信封返回 null，不伪造。
- * 只逐课读取开放范围课节，练习 id 草稿永不进入扫描。
+ * 匹配。完成合法性复用各课堂内部校验，不仅看 finished:true：
+ * - Grid/Event：isValid*Draft 严格形状 + finished + passed 覆盖全部关
+ *   （与旧课堂导入 finished 语义一致；passed:[] 冒充完成不认）；
+ * - Story 通用：coerceStoryDraft 合法 + finished + 末关在 passed
+ *   （complete() 只在末关真实通过/反思正确时写 finished）；
+ * - G1-U1-L01/L02 专用：各自 isValidStoryDraft + finished + 末关 passed。
+ * 旧版 Grid/Event 原始存档（kids-grid/event-lesson-v1 键）经正式
+ * importLegacy*Draft 解析路径识别：只读当前 owner 分键旧草稿，或
+ * 认领戳与当前 owner 完全一致的未分键旧草稿（#655 认领边界，扫描
+ * 从不写戳）；删除标记存在时不复活；新草稿已存在时不以旧存档覆盖
+ * 新状态（与课堂一次性导入同口径）。只逐课读取开放范围课节，
+ * 练习 id 草稿永不进入扫描。
  */
+function legacyArchiveDeleted(owner: string, lessonId: string): boolean {
+  try {
+    return window.localStorage.getItem(legacyDeletedKey(owner, draftKeyFor(lessonId))) !== null
+  } catch {
+    return true
+  }
+}
+
+function workspaceDraftCompleted(owner: string, lessonId: string): boolean {
+  const { data } = loadDraftFromLocal(lessonId, owner)
+  const grid = getGridV3Lesson(lessonId)
+  if (grid) {
+    if (data !== null) {
+      return isValidGridDraft(grid, data) && data.finished === true &&
+        grid.steps.every((step) => data.passed.includes(step.id))
+    }
+    if (legacyArchiveDeleted(owner, lessonId)) return false
+    const legacy = importLegacyGridDraft(grid, owner)
+    return legacy.ok && legacy.data.finished === true
+  }
+  const event = getEventV3Lesson(lessonId)
+  if (event) {
+    if (data !== null) {
+      return isValidEventDraft(event, data) && data.finished === true &&
+        event.steps.every((step) => data.passed.includes(step.id))
+    }
+    if (legacyArchiveDeleted(owner, lessonId)) return false
+    const legacy = importLegacyEventDraft(event, owner)
+    return legacy.ok && legacy.data.finished === true
+  }
+  if (lessonId === 'G1-U1-L01' || lessonId === 'G1-U1-L02') {
+    const lesson = getOriginalLesson(lessonId)
+    if (!lesson || data === null) return false
+    const valid = lessonId === 'G1-U1-L01' ? isValidStoryL01Draft(data) : isValidStoryL02Draft(data)
+    if (!valid) return false
+    const draft = data as { finished?: unknown; passed: string[] }
+    const last = lesson.steps[lesson.steps.length - 1]
+    return draft.finished === true && draft.passed.includes(last.id)
+  }
+  const story = getStoryLesson(lessonId)
+  if (story) {
+    if (data === null) return false
+    const draft = coerceStoryDraft(data, story)
+    if (!draft || draft.finished !== true) return false
+    const last = story.steps[story.steps.length - 1]
+    return draft.passed.includes(last.id)
+  }
+  return false
+}
+
 function scanWorkspaceDraftCompletions(owner: string, open: Set<string>): string[] {
   const ids: string[] = []
   for (const lessonId of open) {
     if (COMPLETION_EXCEPTION_IDS.has(lessonId)) continue
-    const { data } = loadDraftFromLocal(lessonId, owner)
-    if (data && typeof data === 'object' && (data as { finished?: unknown }).finished === true) {
-      ids.push(lessonId)
-    }
+    try {
+      if (workspaceDraftCompleted(owner, lessonId)) ids.push(lessonId)
+    } catch { /* 单课扫描失败不伪造、不中断其余课节 */ }
   }
   return ids
 }

@@ -13,6 +13,14 @@ import {
 import { readGuestProgress, writeGuestProgress, defaultGuestProgress } from './local-progress'
 import { saveDraftToLocal } from '@/features/lessons/workspace/workspace-draft'
 import { scopedLessonDraftKey } from '@/features/lessons/scoped-draft-key'
+import { emptyEventDraft } from '@/features/lessons/event-v3/event-v3-draft'
+import { getEventV3Lesson } from '@/features/lessons/event-v3/event-v3-lessons'
+import { gridDraftKey } from '@/features/lessons/grid/grid-draft'
+import { emptyGridDraft } from '@/features/lessons/grid-v3/grid-v3-draft'
+import { getGridV3Lesson } from '@/features/lessons/grid-v3/grid-v3-lessons'
+import { legacyDeletedKey } from '@/features/lessons/legacy-draft-claim'
+import { emptyStoryDraft } from '@/features/lessons/story/story-draft'
+import { getOriginalLesson, getStoryLesson } from '@/features/lessons/story/story-registry'
 
 const OWNER = 'guest:11111111-1111-4111-8111-111111111111'
 const OTHER = 'guest:22222222-2222-4222-8222-222222222222'
@@ -26,6 +34,56 @@ function deleteGoldenDb(): Promise<void> {
     deletion.onerror = () => resolve()
     deletion.onblocked = () => resolve()
   })
+}
+
+/** 合法真实完成草稿：课堂内部校验通过 + 全部关 passed + finished。 */
+function completedGridDraft(lessonId: string) {
+  const lesson = getGridV3Lesson(lessonId)!
+  const draft = emptyGridDraft(lesson)
+  draft.passed = lesson.steps.map((step) => step.id)
+  draft.observed = lesson.steps.filter((step) => step.kind === 'error-lab').map((step) => step.id)
+  draft.creative = Object.fromEntries(
+    lesson.steps.filter((step) => step.creative).map((step) => [step.id, { goal: step.creative!.goalChoices[0] }]),
+  )
+  draft.stepIndex = lesson.steps.length - 1
+  draft.finished = true
+  return draft
+}
+
+function completedEventDraft(lessonId: string) {
+  const lesson = getEventV3Lesson(lessonId)!
+  const draft = emptyEventDraft(lesson)
+  draft.passed = lesson.steps.map((step) => step.id)
+  draft.observed = lesson.steps.filter((step) => step.errorLab).map((step) => step.id)
+  draft.creative = Object.fromEntries(
+    lesson.steps.filter((step) => step.creative).map((step) => [step.id, { target: step.creative!.choices[0] }]),
+  )
+  draft.stepIndex = lesson.steps.length - 1
+  draft.finished = true
+  return draft
+}
+
+function completedStoryDraft(lessonId: string) {
+  const lesson = getStoryLesson(lessonId)!
+  const draft = emptyStoryDraft(lesson)
+  draft.passed = lesson.steps.map((step) => step.id)
+  draft.stepIndex = lesson.steps.length - 1
+  draft.finished = true
+  return draft
+}
+
+function completedL02Draft() {
+  const lesson = getOriginalLesson('G1-U1-L02')!
+  return {
+    version: 1,
+    lessonId: 'G1-U1-L02',
+    stepIndex: lesson.steps.length - 1,
+    programs: Object.fromEntries(lesson.steps.map((step) => [step.id, []])),
+    passed: lesson.steps.map((step) => step.id),
+    mistakes: [],
+    observed: [],
+    finished: true,
+  }
 }
 
 beforeEach(async () => {
@@ -67,10 +125,11 @@ describe('OPS-082 unified course completion', () => {
   })
 
   it('reconciles historical V3 finished drafts (grid + G1 story) via real saveDraft, same owner only', async () => {
-    // P1-02: 测试数据由真实 saveDraft 生成（V3 信封 script.finished）。
-    expect(saveDraftToLocal('G0-U1-L01', { finished: true, programs: {} }, OWNER).ok).toBe(true)
-    expect(saveDraftToLocal('G1-U1-L03', { finished: true, passed: ['a'], programs: {} }, OWNER).ok).toBe(true)
-    expect(saveDraftToLocal('G0-U1-L02', { finished: true, programs: {} }, OTHER).ok).toBe(true)
+    // P1-02/HOLD 收口 2: 测试数据由真实 saveDraft 生成，且是课堂内部
+    // 校验合法的真实完成草稿（全部关 passed），不用 passed:[] 冒充。
+    expect(saveDraftToLocal('G0-U1-L01', completedGridDraft('G0-U1-L01'), OWNER).ok).toBe(true)
+    expect(saveDraftToLocal('G1-U1-L03', completedStoryDraft('G1-U1-L03'), OWNER).ok).toBe(true)
+    expect(saveDraftToLocal('G0-U1-L02', completedGridDraft('G0-U1-L02'), OTHER).ok).toBe(true)
     writeGuestProgress({ ...defaultGuestProgress }, OWNER)
     const fresh = await reconcileHistoricalCompletions(OWNER)
     expect([...fresh].sort()).toEqual(['G0-U1-L01', 'G1-U1-L03'])
@@ -82,15 +141,18 @@ describe('OPS-082 unified course completion', () => {
     // 旧版信封（无 version 字段）finished 经同一正式解析释放。
     const legacyKey = scopedLessonDraftKey(OWNER, 'kidscoding-draft:G1-U1-L02')
     window.localStorage.setItem(legacyKey, JSON.stringify({
-      lessonId: 'G1-U1-L02', savedAt: '2026-01-01T00:00:00.000Z', script: { finished: true },
+      lessonId: 'G1-U1-L02', savedAt: '2026-01-01T00:00:00.000Z', script: completedL02Draft(),
     }))
     // 相似 owner（子串关系）：旧子串扫描会误认，精确分键不得认。
     const similar = 'guest:11111111-1111-4111-8111-1111111111111'
-    expect(saveDraftToLocal('G0-U1-L03', { finished: true, programs: {} }, similar).ok).toBe(true)
+    expect(saveDraftToLocal('G0-U1-L03', completedGridDraft('G0-U1-L03'), similar).ok).toBe(true)
     // 练习草稿 finished 不是正式完成。
     expect(saveDraftToLocal('G2-U1-L03-basic', { finished: true }, OWNER).ok).toBe(true)
     // 只保存未完成（作品/草稿）不计数。
-    expect(saveDraftToLocal('G0-U1-L04', { finished: false, programs: { a: [1] } }, OWNER).ok).toBe(true)
+    expect(saveDraftToLocal('G0-U1-L04', { ...completedGridDraft('G0-U1-L04'), finished: false }, OWNER).ok).toBe(true)
+    // finished:true 但 passed 未覆盖全部关（passed:[] 冒充）不认。
+    expect(saveDraftToLocal('G0-U2-L01', { ...completedEventDraft('G0-U2-L01'), passed: [] }, OWNER).ok).toBe(true)
+    expect(saveDraftToLocal('G1-U1-L04', { ...completedStoryDraft('G1-U1-L04'), passed: [] }, OWNER).ok).toBe(true)
     // 损坏信封不伪造。
     window.localStorage.setItem(
       scopedLessonDraftKey(OWNER, 'kidscoding-draft:G0-U1-L05'),
@@ -104,6 +166,32 @@ describe('OPS-082 unified course completion', () => {
     writeGuestProgress({ ...defaultGuestProgress }, OWNER)
     const fresh = await reconcileHistoricalCompletions(OWNER)
     expect(fresh).toEqual(['G1-U1-L02'])
+  })
+
+  it('legacy Grid/Event raw archives: formal parse path, claim + deletion boundaries', async () => {
+    // 旧版 Grid 原始存档（owner 分键旧键，全部关 passed）经正式
+    // importLegacyGridDraft 解析识别。
+    const grid = completedGridDraft('G0-U1-L01')
+    window.localStorage.setItem(gridDraftKey('G0-U1-L01', OWNER), JSON.stringify({
+      stepIndex: grid.stepIndex, programs: grid.programs, passed: grid.passed,
+      observed: grid.observed, creative: grid.creative, savedAt: null,
+    }))
+    // 未分键旧 Event 存档无认领戳：不认（#655 认领边界，扫描不写戳）。
+    const event = completedEventDraft('G0-U2-L01')
+    window.localStorage.setItem('kids-event-lesson-v1:G0-U2-L01', JSON.stringify({
+      stepIndex: event.stepIndex, programs: event.programs, passed: event.passed,
+      observed: event.observed, creative: event.creative, savedAt: null,
+    }))
+    // 删除标记存在时旧存档不复活。
+    const grid2 = completedGridDraft('G0-U1-L02')
+    window.localStorage.setItem(gridDraftKey('G0-U1-L02', OWNER), JSON.stringify({
+      stepIndex: grid2.stepIndex, programs: grid2.programs, passed: grid2.passed,
+      observed: grid2.observed, creative: grid2.creative, savedAt: null,
+    }))
+    window.localStorage.setItem(legacyDeletedKey(OWNER, 'kidscoding-draft:G0-U1-L02'), '1')
+    writeGuestProgress({ ...defaultGuestProgress }, OWNER)
+    const fresh = await reconcileHistoricalCompletions(OWNER)
+    expect(fresh).toEqual(['G0-U1-L01'])
   })
 
   it('historical golden scan skips unpublished (completionPublished:false) records', async () => {

@@ -148,7 +148,16 @@ export async function saveCourseProject(owner: string, lessonId: string, next: S
             tx.abort()
             return
           }
-          store.put({ ...next, revision }, key)
+          // OPS-082 HOLD 收口 1：未发布标记生命周期——普通保存/导入/
+          // 后续编辑不带标记时保留既有标记，completionPublished:false
+          // 不得被覆盖丢失（否则历史扫描会把未发布判定升级为完成）；
+          // 只有发布阶段显式写 true（或新判定显式写 false）才改变它。
+          const existing = request.result as ScratchCourseProject | undefined
+          const completionPublished = next.completionPublished ?? existing?.completionPublished
+          store.put({
+            ...next, revision,
+            ...(completionPublished !== undefined ? { completionPublished } : {}),
+          }, key)
           store.delete([owner, `deleted-v1:${lessonId}`])
         } catch {
           // A blocked/aborted write must surface as a friendly rejection,

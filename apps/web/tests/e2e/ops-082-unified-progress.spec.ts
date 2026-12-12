@@ -1,5 +1,10 @@
 import { expect, test, type Page } from '@playwright/test'
 
+import { emptyGridDraft } from '../../src/features/lessons/grid-v3/grid-v3-draft'
+import { getGridV3Lesson } from '../../src/features/lessons/grid-v3/grid-v3-lessons'
+import { emptyStoryDraft } from '../../src/features/lessons/story/story-draft'
+import { getOriginalLesson, getStoryLesson } from '../../src/features/lessons/story/story-registry'
+
 /**
  * OPS-082 统一学习进度真实浏览器验收（HOLD 整改新增）。
  *
@@ -22,18 +27,62 @@ async function ownerViaApi(page: Page): Promise<string> {
   return owner as string
 }
 
+/** 合法真实完成草稿（课堂内部校验通过、全部关 passed），不用 passed:[] 冒充。 */
+function completedDraftScript(lessonId: string, finished = true): Record<string, unknown> {
+  const grid = getGridV3Lesson(lessonId)
+  if (grid) {
+    const draft = emptyGridDraft(grid)
+    return {
+      ...draft,
+      passed: grid.steps.map((step) => step.id),
+      observed: grid.steps.filter((step) => step.kind === 'error-lab').map((step) => step.id),
+      creative: Object.fromEntries(
+        grid.steps.filter((step) => step.creative)
+          .map((step) => [step.id, { goal: step.creative!.goalChoices[0] }]),
+      ),
+      stepIndex: grid.steps.length - 1,
+      finished,
+    }
+  }
+  const story = getStoryLesson(lessonId)
+  if (story) {
+    const draft = emptyStoryDraft(story)
+    return {
+      ...draft,
+      passed: story.steps.map((step) => step.id),
+      stepIndex: story.steps.length - 1,
+      finished,
+    }
+  }
+  const original = getOriginalLesson(lessonId)
+  if (original) {
+    return {
+      version: 1,
+      lessonId,
+      stepIndex: original.steps.length - 1,
+      programs: Object.fromEntries(original.steps.map((step) => [step.id, []])),
+      passed: original.steps.map((step) => step.id),
+      mistakes: [],
+      observed: [],
+      finished,
+    }
+  }
+  return { finished, programs: {}, passed: [] }
+}
+
 async function seedFinishedDraft(page: Page, owner: string, lessonId: string, finished = true) {
+  const script = completedDraftScript(lessonId, finished)
   await page.evaluate(
-    ({ owner, lessonId, finished }) => {
+    ({ owner, lessonId, script }) => {
       const key = `kids-lesson-owner-v1:${encodeURIComponent(owner)}:kidscoding-draft:${lessonId}`
       window.localStorage.setItem(key, JSON.stringify({
         lessonId,
         savedAt: new Date().toISOString(),
-        script: { finished, programs: {}, passed: [] },
+        script,
         version: 1,
       }))
     },
-    { owner, lessonId, finished },
+    { owner, lessonId, script },
   )
 }
 
