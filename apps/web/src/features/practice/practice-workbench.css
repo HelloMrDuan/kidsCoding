@@ -1,0 +1,54 @@
+.kc-practice-bar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 4px 12px;
+  border-bottom: 1px solid var(--kc-line);
+  background: white;
+  font-size: 12px;
+}
+
+.kc-practice-variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.kc-practice-variant {
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--kc-line);
+  border-radius: 8px;
+  background: white;
+  color: var(--kc-text);
+  font-weight: 700;
+}
+
+.kc-practice-variant[aria-pressed='true'] {
+  background: var(--kc-action);
+  color: white;
+  border-color: var(--kc-action);
+}
+
+.kc-practice-variant-done { margin-inline-start: 4px; }
+.kc-practice-work-title { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; }
+.kc-practice-work-title input { min-width: 0; width: 10rem; min-height: 32px; }
+.kc-practice-bar > [data-testid='practice-status'] { order: -1; }
+.kc-practice-bar > .kc-practice-variants { order: -2; }
+.kc-practice-story-panels { align-content: start; overflow: auto; padding: 12px; }
+.kc-practice-workspace { height: 100dvh; overflow: auto; }
+.kc-practice-workspace .ws-topbar { margin-bottom: 0; border-radius: 0; }
+.kc-practice-workspace .ws-goalstrip { margin-top: 8px; }
+
+.kc-practice-project-task { display: grid; gap: 8px; margin-block: 12px; }
+.kc-practice-project-task h3 { margin: 0; font-weight: 800; }
+.kc-practice-project-task ul, .kc-practice-project-task ol { padding-inline-start: 1.25rem; }
+.kc-practice-project-task ul { list-style: disc; }
+.kc-practice-project-task ol { list-style: decimal; }
+.kc-practice-project-task summary { cursor: pointer; font-weight: 700; }
+
+@media (pointer: coarse) {
+  .kc-practice-variant { min-height: 44px; }
+}

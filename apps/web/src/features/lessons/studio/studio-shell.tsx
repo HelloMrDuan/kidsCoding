@@ -45,6 +45,10 @@ export type StudioShellProps = {
   /** The editing surface (e.g. LessonWorkspace in studio chrome). Always mounted. */
   children: ReactNode
   layout?: 'blockly-v3'
+  backLabel?: string
+  backTestId?: string
+  toolbar?: ReactNode
+  guideContent?: ReactNode
 }
 
 function saveChipText(state: SaveState): string {
@@ -53,7 +57,10 @@ function saveChipText(state: SaveState): string {
   return '未保存'
 }
 
-export function StudioShell({ lesson, saveState, saveMessage, shellControl, children, layout }: StudioShellProps) {
+export function StudioShell({
+  lesson, saveState, saveMessage, shellControl, children, layout,
+  backLabel = '返回', backTestId = 'studio-back', toolbar, guideContent,
+}: StudioShellProps) {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [fileMenuOpen, setFileMenuOpen] = useState(false)
   const [revealedHints, setRevealedHints] = useState(0)
@@ -174,8 +181,8 @@ export function StudioShell({ lesson, saveState, saveMessage, shellControl, chil
 
       <header className="studio-topbar" data-testid="studio-topbar">
         <div className="studio-topbar-main">
-          <a href={lesson.backHref} data-testid="studio-back" className={layout === 'blockly-v3' ? 'studio-back-control' : undefined}>
-            ← <span className="studio-back-label">返回</span>
+          <a href={lesson.backHref} data-testid={backTestId} className={layout === 'blockly-v3' ? 'studio-back-control' : undefined}>
+            ← <span className="studio-back-label">{backLabel}</span>
           </a>
           {layout === 'blockly-v3' ? (
             <>
@@ -342,6 +349,7 @@ export function StudioShell({ lesson, saveState, saveMessage, shellControl, chil
         </div>
       </header>
 
+      {toolbar}
       <main className="studio-main" data-testid="studio-main">
         {children}
       </main>
@@ -366,6 +374,7 @@ export function StudioShell({ lesson, saveState, saveMessage, shellControl, chil
           <h3>任务</h3>
           <p>{lesson.brief}</p>
           <p>{lesson.step}</p>
+          {guideContent}
           {lesson.methodSteps !== undefined && (
             <>
               <h3>方法步骤</h3>

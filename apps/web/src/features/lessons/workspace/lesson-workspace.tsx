@@ -21,6 +21,7 @@
  */
 
 import { useCallback, useContext, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { PracticeWorkbenchBar, PracticeWorkbenchContext } from '@/features/practice/practice-workbench'
 import { LessonDraftOwnerContext } from '../lesson-draft-boundary'
 import { BlocklyStudioLayout, type StudioPane } from './blockly-studio-layout'
 
@@ -299,6 +300,7 @@ export function LessonWorkspace({
   const [runError, setRunError] = useState<string | null>(null)
   const [saveState, setSaveState] = useState<SaveState>('unsaved')
   const draftOwner = useContext(LessonDraftOwnerContext)
+  const practiceWorkbench = useContext(PracticeWorkbenchContext)
   const draftOwnerRef = useRef(draftOwner)
   // OPS-057: every restore/save below goes through this store, so project mode
   // can keep its work data in its own key and never touch the lesson draft.
@@ -1408,7 +1410,7 @@ export function LessonWorkspace({
 
   const taskContent = (
     <div data-testid="ws-task-content">
-      <p>
+      <p data-testid={blocklyV3 && practiceWorkbench ? 'practice-goal' : undefined}>
         <strong>任务简报：</strong>
         {contract.brief}
       </p>
@@ -2566,6 +2568,11 @@ export function LessonWorkspace({
           action keeps working when the topbar is gone. */}
       {chrome !== 'studio' && (
       <header className="ws-topbar" data-testid="ws-topbar">
+        {practiceWorkbench && (
+          <a href={practiceWorkbench.backHref} className="kc-action-surface kc-btn-outline kc-btn-sm" data-testid={practiceWorkbench.navigation ? 'practice-classroom-link' : undefined}>
+            {practiceWorkbench.projectTask ? '← 返回' : '← 回课堂'}
+          </a>
+        )}
         <h1 style={{ margin: 0, fontSize: 18 }}>{contract.title}</h1>
         {contract.demo && <span data-testid="ws-demo-badge">演示</span>}
         <span data-testid="ws-step-meta">{contract.step}</span>
@@ -2645,6 +2652,7 @@ export function LessonWorkspace({
         )}
       </header>
       )}
+      {chrome !== 'studio' && practiceWorkbench && <PracticeWorkbenchBar>{practiceWorkbench.workspaceRecord}</PracticeWorkbenchBar>}
       {/* OPS-039: the import input is invisible chrome — it stays mounted
           outside the gated header so ShellControl.file.import keeps working
           when the workspace topbar is hidden. */}
@@ -2668,7 +2676,7 @@ export function LessonWorkspace({
       <section className="ws-goalstrip">
         <p className="ws-goalstrip-current" data-testid="ws-goal-current">
           <strong>当前目标：</strong>
-          {contract.goal5[0]}
+          {practiceWorkbench ? <span data-testid="practice-goal">{contract.goal5[0]}</span> : contract.goal5[0]}
         </p>
         <p className="ws-goalstrip-meta">
           {contract.step} · {saveState === 'saved' ? '已保存到本机' : saveState === 'failed' ? '未能保存' : '未保存'}
@@ -2696,6 +2704,7 @@ export function LessonWorkspace({
         <section data-testid="ws-task-drawer">
           <h2>任务抽屉</h2>
           {taskContent}
+          {practiceWorkbench?.projectTask}
         </section>
       )}
 

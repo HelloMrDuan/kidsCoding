@@ -8,11 +8,10 @@
  * session.practice 只让插槽不渲染课堂关卡流程；运行、判定、反馈、三层提示与
  * 创意选择全部是课堂已验收的实现。
  *
- * 外框（工作台外层，沿用旧练习运行器的样式类）只放练习自己的东西：
- * 本机完成状态、可选作品名、练习草稿键说明。草稿经 practice-v3 的 draftStore
- * 写原练习信封；不写课程草稿键，也不写正式课程进度。
+ * 本机完成状态与可选作品名放在工作台工具栏。草稿经 practice-v3 的
+ * draftStore 写原练习信封；不写课程草稿键，也不写正式课程进度。
  */
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react'
 
 import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 import { LessonDraftBoundary } from '@/features/lessons/lesson-draft-boundary'
@@ -34,7 +33,8 @@ import { StoryLessonEditorSlot } from '@/features/lessons/story/story-lesson-slo
 import { StoryLessonStage } from '@/features/lessons/story/story-lesson-stage'
 import { StoryLessonRunAdapter } from '@/features/lessons/story/story-run-adapter'
 import { StudioShell } from '@/features/lessons/studio/studio-shell'
-import { toLessonContract } from '@/features/lessons/studio/studio-lesson'
+import { toLessonContract, type StudioLesson } from '@/features/lessons/studio/studio-lesson'
+import { PracticeWorkbenchBar, PracticeWorkbenchContext } from './practice-workbench'
 import { LessonWorkspace, type WorkspaceDraftStore } from '@/features/lessons/workspace/lesson-workspace'
 import { PracticeHintCoachContext } from '@/features/lessons/workspace/practice-hint-coach'
 import type { SlotRunAdapter } from '@/features/lessons/workspace/workspace-adapters'
@@ -167,6 +167,8 @@ function PracticeV3Frame({
   mode,
   titleBox,
   report,
+  lesson,
+  studio,
   children,
 }: {
   exercise: Practice
@@ -174,8 +176,11 @@ function PracticeV3Frame({
   mode: PracticeRunnerMode
   titleBox: Box<string>
   report: RunReport | null
+  lesson: StudioLesson
+  studio: ReturnType<typeof useStudioState>
   children: ReactNode
 }) {
+  const workbench = useContext(PracticeWorkbenchContext)
   const { state: envelope, title: savedTitle } = usePracticeEnvelope(owner, exercise.id)
   // null = 还没在这次打开里改过作品名，输入框显示本机已存的作品名。
   const [edited, setEdited] = useState<string | null>(null)
@@ -210,45 +215,64 @@ function PracticeV3Frame({
   }, [exercise.id, owner, titleBox])
 
   const passed = envelope === 'passed'
+  const record = (
+    <>
+      {showTitle && (
+        <label className="kc-practice-work-title font-bold text-slate-700">
+          作品名（可选）
+          <input
+            value={workTitle}
+            onChange={(event) => changeTitle(event.target.value)}
+            placeholder="给作品起个名字"
+            className="rounded-lg border border-slate-300 bg-white px-2"
+            data-testid="practice-work-title"
+          />
+        </label>
+      )}
+      <span
+        className={`rounded-full px-3 py-1 text-xs font-bold ${passed ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}`}
+        data-testid="practice-status"
+        data-envelope={envelope}
+        data-run={report ? (report.passed ? 'passed' : 'failed') : 'none'}
+        data-failure={report?.failure ?? ''}
+      >
+        {passed ? '本机：已完成' : envelope === 'unreadable' ? '本机：记录读不出' : '本机：继续练习'}
+      </span>
+      {(envelope === 'unreadable' || titleNote) && (
+        <p className="text-amber-900" role="status" data-testid="practice-save-note">
+          {envelope === 'unreadable' ? PRACTICE_UNREADABLE_MESSAGE : titleNote}
+        </p>
+      )}
+    </>
+  )
   return (
-    <div className="space-y-3" data-testid={`practice-runner-${exercise.kind}`} data-workbench="blockly-v3">
-      <section className="kc-panel flex flex-wrap items-center justify-between gap-3 p-4" aria-label={`${exercise.title} · 练习记录`}>
-        <div className="min-w-0">
-          <p className="text-xs font-bold tracking-wide text-emerald-800">{practiceLabel(exercise, mode)}</p>
-          <h2 className="mt-1 text-xl font-black">{exercise.title}</h2>
-          <p className="mt-1 text-sm leading-6 text-slate-600" data-testid="practice-goal">目标：{exercise.goal}</p>
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          {showTitle ? (
-            <label className="text-sm font-bold text-slate-700">
-              作品名（可选）
-              <input
-                value={workTitle}
-                onChange={(event) => changeTitle(event.target.value)}
-                placeholder="给作品起个名字"
-                className="ml-2 min-h-11 w-48 max-w-full rounded-xl border border-slate-300 bg-white px-3"
-                data-testid="practice-work-title"
-              />
-            </label>
-          ) : null}
-          <span
-            className={`rounded-full px-3 py-1 text-xs font-bold ${passed ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}`}
-            data-testid="practice-status"
-            data-envelope={envelope}
-            data-run={report ? (report.passed ? 'passed' : 'failed') : 'none'}
-            data-failure={report?.failure ?? ''}
-          >
-            {passed ? '本机：已完成' : envelope === 'unreadable' ? '本机：记录读不出' : '本机：继续练习'}
-          </span>
-        </div>
-        {envelope === 'unreadable' || titleNote ? (
-          <p className="w-full text-sm text-amber-900" role="status" data-testid="practice-save-note">
-            {envelope === 'unreadable' ? PRACTICE_UNREADABLE_MESSAGE : titleNote}
-          </p>
-        ) : null}
-        <p className="w-full break-all font-mono text-[10px] text-slate-400">练习草稿键：{practiceDraftKey(owner, exercise.id) ?? '身份未确认，暂不能保存到本机'}</p>
-      </section>
-      {children}
+    <div data-testid={`practice-runner-${exercise.kind}`} data-workbench="blockly-v3">
+      {!workbench && (
+        <section className="kc-panel flex flex-wrap items-center gap-3 p-4" aria-label={`${exercise.title} · 练习记录`}>
+          <div className="min-w-0">
+            <p className="text-xs font-bold tracking-wide text-emerald-800">{practiceLabel(exercise, mode)}</p>
+            <h2 className="mt-1 text-xl font-black">{exercise.title}</h2>
+            <p className="mt-1 text-sm leading-6 text-slate-600" data-testid="practice-goal">目标：{exercise.goal}</p>
+          </div>
+          {record}
+          <p className="w-full break-all font-mono text-[10px] text-slate-400">练习草稿键：{practiceDraftKey(owner, exercise.id) ?? '身份未确认，暂不能保存到本机'}</p>
+        </section>
+      )}
+      <LessonDraftBoundary owner={owner}>
+        <StudioShell
+          lesson={workbench ? { ...lesson, backHref: workbench.backHref } : lesson}
+          saveState={studio.saveState}
+          saveMessage={studio.saveMessage}
+          shellControl={studio.shellControl}
+          layout="blockly-v3"
+          backLabel={workbench && mode === 'exercise' ? '回课堂' : undefined}
+          backTestId={workbench && mode === 'exercise' ? 'practice-classroom-link' : undefined}
+          toolbar={workbench ? <PracticeWorkbenchBar>{record}</PracticeWorkbenchBar> : undefined}
+          guideContent={workbench?.projectTask}
+        >
+          {children}
+        </StudioShell>
+      </LessonDraftBoundary>
     </div>
   )
 }
@@ -318,9 +342,7 @@ export function GridPracticeRunner({
 
   if (!isKnownOwner(owner)) return <UnknownOwner exercise={exercise} />
   return (
-    <PracticeV3Frame exercise={exercise} owner={owner} mode={mode} titleBox={titleBox} report={report}>
-      <LessonDraftBoundary owner={owner}>
-        <StudioShell lesson={studioLesson} saveState={studio.saveState} saveMessage={studio.saveMessage} shellControl={studio.shellControl} layout="blockly-v3">
+    <PracticeV3Frame exercise={exercise} owner={owner} mode={mode} titleBox={titleBox} report={report} lesson={studioLesson} studio={studio}>
           <GridSessionContext.Provider value={sessionValue}>
             <LessonWorkspace
               contract={toLessonContract(studioLesson)}
@@ -338,8 +360,6 @@ export function GridPracticeRunner({
               onMissionToggle={studio.handleMissionToggle}
             />
           </GridSessionContext.Provider>
-        </StudioShell>
-      </LessonDraftBoundary>
     </PracticeV3Frame>
   )
 }
@@ -386,9 +406,7 @@ export function EventPracticeRunner({
 
   if (!isKnownOwner(owner)) return <UnknownOwner exercise={exercise} />
   return (
-    <PracticeV3Frame exercise={exercise} owner={owner} mode={mode} titleBox={titleBox} report={report}>
-      <LessonDraftBoundary owner={owner}>
-        <StudioShell lesson={studioLesson} saveState={studio.saveState} saveMessage={studio.saveMessage} shellControl={studio.shellControl} layout="blockly-v3">
+    <PracticeV3Frame exercise={exercise} owner={owner} mode={mode} titleBox={titleBox} report={report} lesson={studioLesson} studio={studio}>
           <EventSessionContext.Provider value={sessionValue}>
             <LessonWorkspace
               contract={toLessonContract(studioLesson)}
@@ -406,8 +424,6 @@ export function EventPracticeRunner({
               onMissionToggle={studio.handleMissionToggle}
             />
           </EventSessionContext.Provider>
-        </StudioShell>
-      </LessonDraftBoundary>
     </PracticeV3Frame>
   )
 }
@@ -456,9 +472,7 @@ function StoryPracticeWorkbench({
 
   if (!isKnownOwner(owner)) return <UnknownOwner exercise={exercise} />
   return (
-    <PracticeV3Frame exercise={exercise} owner={owner} mode={mode} titleBox={titleBox} report={report}>
-      <LessonDraftBoundary owner={owner}>
-        <StudioShell lesson={studioLesson} saveState={studio.saveState} saveMessage={studio.saveMessage} shellControl={studio.shellControl} layout="blockly-v3">
+    <PracticeV3Frame exercise={exercise} owner={owner} mode={mode} titleBox={titleBox} report={report} lesson={studioLesson} studio={studio}>
           <StoryLessonOverrideContext.Provider value={lesson}>
             <PracticeHintCoachContext.Provider value={hintCoach}>
             <LessonWorkspace
@@ -478,8 +492,6 @@ function StoryPracticeWorkbench({
             />
             </PracticeHintCoachContext.Provider>
           </StoryLessonOverrideContext.Provider>
-        </StudioShell>
-      </LessonDraftBoundary>
     </PracticeV3Frame>
   )
 }
@@ -527,9 +539,7 @@ function DialoguePracticeWorkbench({
 
   if (!isKnownOwner(owner)) return <UnknownOwner exercise={exercise} />
   return (
-    <PracticeV3Frame exercise={exercise} owner={owner} mode={mode} titleBox={titleBox} report={report}>
-      <LessonDraftBoundary owner={owner}>
-        <StudioShell lesson={studioLesson} saveState={studio.saveState} saveMessage={studio.saveMessage} shellControl={studio.shellControl} layout="blockly-v3">
+    <PracticeV3Frame exercise={exercise} owner={owner} mode={mode} titleBox={titleBox} report={report} lesson={studioLesson} studio={studio}>
           <TurnTakingLessonContext.Provider value={source}>
             <PracticeHintCoachContext.Provider value={hintCoach}>
             <LessonWorkspace
@@ -549,8 +559,6 @@ function DialoguePracticeWorkbench({
             />
             </PracticeHintCoachContext.Provider>
           </TurnTakingLessonContext.Provider>
-        </StudioShell>
-      </LessonDraftBoundary>
     </PracticeV3Frame>
   )
 }
