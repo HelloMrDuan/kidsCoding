@@ -20,11 +20,14 @@ import styles from './course-detail.module.css'
  * - storage is read only after the owner is confirmed (fail-closed null while
  *   `/api/lesson-draft-owner` is in flight), and only under the owner-scoped
  *   keys, so one account never borrows another account's "continue";
- * - a draft in the grid classroom or the story/Scratch envelope means
- *   「继续学习」; a lesson in the OPS-082 unified completion registry
+ * - a lesson in the OPS-082 unified completion registry
  *   (`completedCourseIds`, summarized exactly like home/map/catalog/parent
  *   surfaces, exception lessons excluded) means 「再学一次」 — G2/G3 golden
- *   completions included, no second progress system;
+ *   completions included, no second progress system. Registered completion
+ *   outranks a retained draft: a lesson really completed and still holding
+ *   its draft stays 「再学一次」, never falls back to 「继续学习」;
+ * - otherwise a draft in the grid classroom or the story/Scratch envelope
+ *   means 「继续学习」;
  * - historical completions are reconciled into that registry on mount
  *   (same call home/map make), so a verified golden archive shows replay
  *   without re-learning; G2/G3 .sb3 drafts live in IndexedDB and cannot be
@@ -37,21 +40,20 @@ import styles from './course-detail.module.css'
 
 type EntryState = 'start' | 'continue' | 'replay'
 
-function detectState(lessonId: string, owner: string): EntryState {
-  let hasDraft = false
-  try {
-    if (window.localStorage.getItem(gridDraftKey(lessonId, owner))) hasDraft = true
-    if (!hasDraft && window.localStorage.getItem(scopedLessonDraftKey(owner, `kidscoding-draft:${lessonId}`))) {
-      hasDraft = true
-    }
-  } catch {
-    hasDraft = false
-  }
-  if (hasDraft) return 'continue'
-
+export function detectEntryState(lessonId: string, owner: string): EntryState {
+  // Registered completion first: it outranks a retained draft.
   try {
     if (summarizeCourseCompletion(readGuestProgress(owner)).completedIds.includes(lessonId)) {
       return 'replay'
+    }
+  } catch {
+    /* storage unavailable: fall through to the draft check */
+  }
+
+  try {
+    if (window.localStorage.getItem(gridDraftKey(lessonId, owner))) return 'continue'
+    if (window.localStorage.getItem(scopedLessonDraftKey(owner, `kidscoding-draft:${lessonId}`))) {
+      return 'continue'
     }
   } catch {
     /* storage unavailable: keep the first-visit label */
@@ -101,7 +103,7 @@ export function CourseDetailCta({
   }, [owner])
   const state = useSyncExternalStore<EntryState>(
     subscribeStorage,
-    () => (owner ? detectState(lessonId, owner) : 'start'),
+    () => (owner ? detectEntryState(lessonId, owner) : 'start'),
     () => 'start',
   )
 

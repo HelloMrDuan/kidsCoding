@@ -9,7 +9,8 @@ import { expect, test, type Page } from '@playwright/test'
  * rolls that template out to all 96 G0–G3 core lessons; the other catalog
  * tracks keep the legacy detail page until their stage is reviewed. The main
  * CTA must stay truthful: first visit → 开始学习, saved draft → 继续学习,
- * completed → 再学一次, and it always links into the real classroom.
+ * completed → 再学一次 (registered completion outranks a retained draft),
+ * and it always links into the real classroom.
  */
 
 const SAMPLES = [
@@ -171,6 +172,16 @@ test('OPS-083: CTA reflects a saved draft and a completed lesson without inventi
     // A completed lesson with no draft is a replay, not a first visit.
     await clearLessonStorage(page)
     await seedProgress(page, owner, item.lessonId)
+    await page.reload()
+    await expect(page.locator('[data-course-detail-cta]')).toHaveAttribute(
+      'data-entry-state',
+      'replay',
+    )
+    await expect(page.locator('[data-course-detail-cta]')).toContainText('再学一次')
+
+    // Registered completion outranks a retained draft: really completed and
+    // still holding its draft stays 再学一次, never 继续学习.
+    await seedDraft(page, item.draftKey)
     await page.reload()
     await expect(page.locator('[data-course-detail-cta]')).toHaveAttribute(
       'data-entry-state',
