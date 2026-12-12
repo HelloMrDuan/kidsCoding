@@ -23,7 +23,33 @@ import {
  *   grid/event 旧草稿 finished 记录，扫描后并入登记表，无须重新学习。
  * - 身份 fail-closed：未知 owner 不读不写；只认当前 owner 的记录，
  *   不跨账号串数据。
+ *
+ * 102 节覆盖矩阵（openCourseIds 动态实测，2026-12-12）：
+ * 启蒙 launch 12（既有 completedLessonIds）/ G0 grid·event 18 /
+ * G1 Story 24 / G2 Golden 12 / G2 Studio L03–L06 4 / G3 Golden 24 /
+ * Python P0 6 / A0-U1-L01 1（evaluation.passed：至少 5/6 分类正确
+ * 且有理由，不含反例/自创例子/理由质量门禁）/ G2-U2-L02 1。
+ * 例外课节 G2-U2-L02：保留在 102 节分母内，暂不能登记完成——
+ * Golden 正式入口未开放、无课程完成判定，待 SYS-125 及专项验收后
+ * 补齐；在此之前不登记、不历史识别、不伪造通过、不缩小分母。
+ * Studio explore 预测仅教学观察/结果对照，不要求预测正确（现有
+ * 预测必填规则不变）；完成只看全部关卡真实判定通过。
  */
+
+/** 暂不能登记完成的例外课节（分母保留，见上）。 */
+export const COMPLETION_EXCEPTION_IDS: ReadonlySet<string> = new Set(['G2-U2-L02'])
+
+/**
+ * Studio 完成登记条件：全部关卡真实判定通过且身份未锁定。
+ * explore 预测不参与（仅观察/对照，必填规则在课堂内不变）。
+ */
+export function studioCompletionReady(
+  passedCount: number,
+  totalLevels: number,
+  ownerLocked: boolean,
+): boolean {
+  return !ownerLocked && totalLevels > 0 && passedCount === totalLevels
+}
 
 /** 实际开放学习范围的课节 id（动态，不写死总数）。 */
 export function openCourseIds(): string[] {
@@ -55,7 +81,9 @@ export function summarizeCourseCompletion(
   progress: Pick<GuestProgress, 'completedLessonIds' | 'completedCourseIds'>,
 ): CourseCompletionSummary {
   const open = new Set(openCourseIds())
-  const completedIds = unifiedCompletedIds(progress).filter((id) => open.has(id))
+  const completedIds = unifiedCompletedIds(progress).filter(
+    (id) => open.has(id) && !COMPLETION_EXCEPTION_IDS.has(id),
+  )
   return { done: completedIds.length, total: open.size, completedIds }
 }
 
@@ -66,6 +94,7 @@ export function summarizeCourseCompletion(
 export function recordCourseCompletion(owner: string | null | undefined, lessonId: string): boolean {
   if (typeof window === 'undefined' || !isKnownOwner(owner)) return false
   if (!openCourseIds().includes(lessonId)) return false
+  if (COMPLETION_EXCEPTION_IDS.has(lessonId)) return false
   const progress = readGuestProgress(owner)
   if (unifiedCompletedIds(progress).includes(lessonId)) return true
   try {
@@ -169,6 +198,7 @@ async function scanGoldenCompletions(owner: string): Promise<string[]> {
 function scanWorkspaceDraftCompletions(owner: string, open: Set<string>): string[] {
   const ids: string[] = []
   for (const lessonId of open) {
+    if (COMPLETION_EXCEPTION_IDS.has(lessonId)) continue
     const { data } = loadDraftFromLocal(lessonId, owner)
     if (data && typeof data === 'object' && (data as { finished?: unknown }).finished === true) {
       ids.push(lessonId)
@@ -209,7 +239,7 @@ export async function reconcileHistoricalCompletions(
     ...(await scanGoldenCompletions(owner)),
     ...scanWorkspaceDraftCompletions(owner, open),
     ...scanPythonCompletions(owner, open),
-  ])].filter((id) => open.has(id))
+  ])].filter((id) => open.has(id) && !COMPLETION_EXCEPTION_IDS.has(id))
   const progress = readGuestProgress(owner)
   const known = new Set(unifiedCompletedIds(progress))
   const fresh = found.filter((id) => !known.has(id))

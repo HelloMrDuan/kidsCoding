@@ -2,7 +2,9 @@ import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import {
+  COMPLETION_EXCEPTION_IDS,
   openCourseIds,
+  studioCompletionReady,
   recordCourseCompletion,
   reconcileHistoricalCompletions,
   summarizeCourseCompletion,
@@ -148,5 +150,40 @@ describe('OPS-082 unified course completion', () => {
       open.onerror = () => reject(open.error)
     })
     expect(storeNames).toEqual(['projects'])
+  })
+
+  it('102-lesson matrix: A0 registers, G2-U2-L02 exception keeps denominator only', async () => {
+    const open = openCourseIds()
+    expect(open).toHaveLength(102)
+    expect(open).toContain('A0-U1-L01')
+    expect(open).toContain('G2-U2-L02')
+    expect(COMPLETION_EXCEPTION_IDS.has('G2-U2-L02')).toBe(true)
+    // A0 write entry (evaluation.passed) registers for the exact owner.
+    expect(recordCourseCompletion(OWNER, 'A0-U1-L01')).toBe(true)
+    expect(readGuestProgress(OTHER).completedCourseIds).toEqual([])
+    // Exception lesson: no registration, no historical recognition,
+    // denominator unchanged, even with a finished draft on disk.
+    expect(recordCourseCompletion(OWNER, 'G2-U2-L02')).toBe(false)
+    saveDraftToLocal('G2-U2-L02', { finished: true }, OWNER)
+    expect(await reconcileHistoricalCompletions(OWNER)).not.toContain('G2-U2-L02')
+    const summary = summarizeCourseCompletion(readGuestProgress(OWNER))
+    expect(summary.total).toBe(102)
+    expect(summary.completedIds).toEqual(['A0-U1-L01'])
+    // A stale pre-exception registration never inflates the count.
+    const stale = summarizeCourseCompletion({
+      ...defaultGuestProgress,
+      completedCourseIds: ['G2-U2-L02'],
+    })
+    expect(stale.done).toBe(0)
+    expect(stale.total).toBe(102)
+  })
+
+  it('studio completion: all levels judged passed, prediction correctness irrelevant', () => {
+    // explore is one of the levels; its prediction is observation-only,
+    // so readiness depends solely on judged-passed count + owner lock.
+    expect(studioCompletionReady(4, 4, false)).toBe(true)
+    expect(studioCompletionReady(3, 4, false)).toBe(false)
+    expect(studioCompletionReady(4, 4, true)).toBe(false)
+    expect(studioCompletionReady(0, 0, false)).toBe(false)
   })
 })

@@ -92,6 +92,21 @@ test.describe('OPS-082 统一学习进度', () => {
     await seedGoldenRecord(page, owner, 'G2-U1-L01', { verified: true, achievementEarned: true })
     await seedGoldenRecord(page, owner, 'G3-U1-L01', { verified: true, achievementEarned: true })
     await expectHomeDone(page, 4)
+    // A0-U1-L01 真实课堂：evaluation.passed（5/6 分类正确且有理由，
+    // 反例/自创例子不作门禁）登记统一完成。
+    await page.goto('/learn/classify-lab/A0-U1-L01')
+    await expect(page.getByTestId('classify-lab')).toBeVisible({ timeout: 30_000 })
+    const expected: Record<string, string> = {
+      'nav-software': 'ai', calculator: 'traditional', 'paper-ruler': 'non_digital',
+      'photo-flower': 'ai', 'alarm-clock': 'traditional', notebook: 'ai',
+    }
+    for (const [toolId, category] of Object.entries(expected)) {
+      await page.getByTestId(`classify-tool-${toolId}-bucket-${category}`).click()
+      await page.getByTestId(`classify-tool-${toolId}-reason`).fill('从数据中识别模式')
+    }
+    await page.getByTestId('classify-submit').click()
+    await expect(page.getByTestId('classify-result')).toHaveText(/通过：5\/6/)
+    await expectHomeDone(page, 5)
   })
 
   test('历史存档刷新后仍识别且不重复计数', async ({ page }) => {
@@ -110,6 +125,8 @@ test.describe('OPS-082 统一学习进度', () => {
     const owner = await ownerViaApi(page)
     await seedFinishedDraft(page, owner, 'G0-U1-L02', false)
     await seedFinishedDraft(page, owner, 'G2-U1-L03-basic', true)
+    // 例外课节 G2-U2-L02：分母保留，finished 草稿也不登记/不识别。
+    await seedFinishedDraft(page, owner, 'G2-U2-L02', true)
     await seedGoldenRecord(page, owner, 'G3-U1-L02', {
       verified: true, achievementEarned: true, completionPublished: false,
     })
@@ -144,7 +161,7 @@ test.describe('OPS-082 统一学习进度', () => {
     await expect.poll(async () => (await homeDone(page)).done, { timeout: 30_000 }).toBe(2)
     const settled = await homeDone(page)
     expect(settled.total).toBe(home.total)
-    expect(settled.total).toBeGreaterThan(12)
+    expect(settled.total).toBe(102)
 
     await page.goto('/learn/map')
     await expect(page.getByText(`已完成 2 / ${settled.total} 节`)).toBeVisible({ timeout: 30_000 })
