@@ -5255,6 +5255,26 @@
                 "verification": "FINAL PASS 绑定 HEAD 09f4fc08921734956a3a472be1d1ccf08df1ea3c；CI 90 项（87 success/3 skipped），五项门禁日志核实（详情页 24/4、入口 14/14、OPS-082 6/6、trial 20/20、G2 Chrome 91/91）。ready 等历史扫描 settle、CTA 同步、旧 owner 不解除新 owner、同 owner 不闪烁。登录四处统计仍 BLOCKED。不部署生产、不提前关账、不开放 G2-U2-L02。"
               },
               "notes": "2026-12-12 平台联动验收 P2 定向修复，基线 main 856b095f。已通过功能冻结，仅受影响范围回归。"
+            },
+            {
+              "id": "OPS-094",
+              "title": "lesson-workspace 失效零请求断言定向修复",
+              "priority": "P2",
+              "category": "OPS",
+              "status": "in_progress",
+              "dependencies": [
+                "OPS-082"
+              ],
+              "scope": "OPS-082 给目录页接入需解析 owner 的统一统计 chip 后，lesson-workspace.spec.ts 账号隔离用例的零 owner 请求断言前提失效（基线遗留，#660 触发暴露）。只改测试：换等强隔离断言（chip 只跟随当前 owner、A/B/null 不串扰、请求只打 owner 端点且有界），保留无课程链接与草稿原样断言。不动产品代码、不放宽标准、不扩大 OPS-093 布局范围。",
+              "acceptance": [
+                "lesson-workspace 三视口账号隔离用例通过，job 全绿",
+                "台账校验通过；不合并、不部署生产、不提前关账"
+              ],
+              "evidence": {
+                "pr": "",
+                "verification": "本地生产构建 Chromium 三视口真跑见交付报告；PR/CI 待 chief 开 PR 后回填。"
+              },
+              "notes": "2026-12-13 根因报告 kc-platform-acceptance/lesson-workspace-root-cause.md；基线 main 89fba7d6。OPS-093 条目在 #660 分支，main 台账尚无，chief 开 PR 时核对依赖登记。"
             }
     ]
 }
