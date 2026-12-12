@@ -1,16 +1,16 @@
 'use client'
 
-import { useEffect, useSyncExternalStore } from 'react'
+import { useSyncExternalStore } from 'react'
 
 import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
 
-import { reconcileHistoricalCompletions } from './course-completion'
 import {
   defaultGuestProgress,
   readGuestProgress,
   subscribeGuestProgress,
   type GuestProgress,
 } from './local-progress'
+import { useHistoricalReconcileReady } from './use-historical-reconcile'
 
 /**
  * Owner-scoped progress for product surfaces (home / learning map).
@@ -29,17 +29,26 @@ import {
 export function useOwnerProgress(): {
   owner: string | null
   progress: GuestProgress
+  /**
+   * OPS-092: false while the owner is unconfirmed, and while the current
+   * owner's first historical completion recognition (OPS-082) has not
+   * settled yet. Surfaces must show a loading placeholder in that window
+   * instead of the fail-closed empty default or a pre-scan registry,
+   * whose zeroes would masquerade as real statistics. Once both are
+   * confirmed this is true and real values (including a real zero)
+   * render. Identity resolution and the scan algorithm are unchanged.
+   */
+  ready: boolean
 } {
   const owner = useResolvedDraftOwner()
   // OPS-082: 历史真实完成（golden verified / grid·event finished）识别并入
-  // 统一登记表，无须重新学习；只扫当前 owner，失败不伪造。
-  useEffect(() => {
-    if (owner) void reconcileHistoricalCompletions(owner)
-  }, [owner])
+  // 统一登记表，无须重新学习；只扫当前 owner，失败不伪造。首次扫描
+  // settle 前 ready 保持 false，避免展示不完整的零值。
+  const ready = useHistoricalReconcileReady(owner)
   const progress = useSyncExternalStore(
     subscribeGuestProgress,
     () => (owner === null ? defaultGuestProgress : readGuestProgress(owner)),
     () => defaultGuestProgress,
   )
-  return { owner, progress }
+  return { owner, progress, ready }
 }

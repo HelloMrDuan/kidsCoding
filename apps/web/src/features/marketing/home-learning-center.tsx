@@ -9,6 +9,7 @@ import { launchLessonHref } from '@/features/lessons/launch-lesson-routes'
 import { useOwnerProgress } from '@/features/progress/use-owner-progress'
 import { summarizeCourseCompletion } from '@/features/progress/course-completion'
 import { countLocalSavedWorks, hasScratchSavedWork } from '@/features/progress/saved-works-count'
+import { StatPlaceholder } from '@/features/progress/stat-placeholder'
 
 /**
  * UX-601 home = frozen V2 学习中心 (docs/design/kidscoding-v2/prototype.html
@@ -56,7 +57,7 @@ export function HomeLearningCenter() {
   const { allLessons } = buildLaunchMap(curriculum.lessons)
   // Progress is read for the resolved owner only: an unresolved identity
   // shows the not-started state instead of the browser-wide legacy record.
-  const { owner, progress } = useOwnerProgress()
+  const { owner, progress, ready } = useOwnerProgress()
   const hello = useSyncExternalStore(() => () => {}, greeting, () => '你好')
   const today = useSyncExternalStore(() => () => {}, todayIndex, () => -1)
 
@@ -71,13 +72,17 @@ export function HomeLearningCenter() {
   const percent = total > 0 ? Math.round((done / total) * 100) : 0
   // OPS-082 P2: 完成与保存分开——作品数复用作品中心口径（启蒙快照 +
   // Python/Grid/练习本机作品 + Scratch 本机草稿），只数真实保存。
-  const [scratchWork, setScratchWork] = useState(false)
+  // OPS-092: the Scratch-draft part of the works count settles async; until
+  // it does (and until the owner is confirmed) the count is a placeholder,
+  // never a partial or zero value dressed as the real total.
+  const [scratchWork, setScratchWork] = useState<{ owner: string | null; has: boolean } | null>(null)
   useEffect(() => {
     let active = true
-    void hasScratchSavedWork(owner).then((has) => { if (active) setScratchWork(has) })
+    void hasScratchSavedWork(owner).then((has) => { if (active) setScratchWork({ owner, has }) })
     return () => { active = false }
   }, [owner])
-  const works = countLocalSavedWorks(owner, progress) + (scratchWork ? 1 : 0)
+  const worksReady = ready && scratchWork?.owner === owner
+  const works = countLocalSavedWorks(owner, progress) + (scratchWork?.has ? 1 : 0)
   // Days of this week covered by the real streak (only counts once learning started).
   const streak = started ? progress.streakDays : 0
   const activeDay = (i: number) => today >= 0 && i <= today && i > today - streak
@@ -97,7 +102,7 @@ export function HomeLearningCenter() {
         <section className="kc-v2h-hero" data-testid="story-stage-hero">
           <div className="kc-v2h-hero-art" role="img" aria-label="孩子和机器人一起编程的插画" />
           <div className="kc-v2h-hero-text">
-            <div className="kc-v2h-hero-kicker">⎯ {started ? '当前学习' : '第一课'} · 图形化编程启蒙</div>
+            <div className="kc-v2h-hero-kicker">⎯ {!ready ? '学习进度' : started ? '当前学习' : '第一课'} · 图形化编程启蒙</div>
             {nextLesson ? (
               <h2 data-testid="home-next-lesson">
                 第 {nextLesson.sortOrder} 课
@@ -112,11 +117,15 @@ export function HomeLearningCenter() {
             </p>
             <div className="kc-v2h-hero-progress">
               <span>主线进度</span>
-              <div className="kc-v2h-line-progress"><i style={{ width: `${percent}%` }} /></div>
-              <b>{done} / {total} 课</b>
+              <div className="kc-v2h-line-progress"><i style={{ width: `${ready ? percent : 0}%` }} /></div>
+              <b>{ready ? `${done} / ${total} 课` : <StatPlaceholder />}</b>
             </div>
             <div className="kc-v2h-hero-buttons">
-              {started && nextLesson ? (
+              {!ready ? (
+                <span className="kc-v2h-btn" data-testid="home-cta-loading" aria-busy="true">
+                  <span className="kc-btn-spinner" aria-hidden="true" /> 加载中…
+                </span>
+              ) : started && nextLesson ? (
                 <Link className="kc-v2h-btn" data-testid="home-continue" href={launchLessonHref(nextLesson.id)}>继续学习 ↗</Link>
               ) : (
                 <Link className="kc-v2h-btn" data-testid="home-start" href="/onboarding/age">开始学第一节</Link>
@@ -134,16 +143,17 @@ export function HomeLearningCenter() {
           <div className="kc-v2h-progress-row">
             <div
               className="kc-v2h-ring"
-              style={{ background: `conic-gradient(#3169ea 0% ${percent}%, #e8effc ${percent}% 100%)` }}
+              style={{ background: `conic-gradient(#3169ea 0% ${ready ? percent : 0}%, #e8effc ${ready ? percent : 0}% 100%)` }}
               role="img"
-              aria-label={`已完成 ${done} / ${total} 课`}
+              aria-label={ready ? `已完成 ${done} / ${total} 课` : '学习进度加载中'}
+              aria-busy={!ready || undefined}
             >
-              <div className="kc-v2h-hole"><strong>{done}/{total}</strong><small>全部课程</small></div>
+              <div className="kc-v2h-hole"><strong>{ready ? `${done}/${total}` : <StatPlaceholder />}</strong><small>全部课程</small></div>
             </div>
             <div className="kc-v2h-stats">
-              <div><b><i className="kc-v2h-dot" />{done} 节</b><small>完成课程</small></div>
-              <div><b><i className="kc-v2h-dot kc-v2h-dot-green" />{works} 件</b><small>保存作品</small></div>
-              <div><b><i className="kc-v2h-dot kc-v2h-dot-amber" />{progress.stars} 颗</b><small>获得星星</small></div>
+              <div><b><i className="kc-v2h-dot" />{ready ? `${done} 节` : <StatPlaceholder />}</b><small>完成课程</small></div>
+              <div><b><i className="kc-v2h-dot kc-v2h-dot-green" />{worksReady ? `${works} 件` : <StatPlaceholder />}</b><small>保存作品</small></div>
+              <div><b><i className="kc-v2h-dot kc-v2h-dot-amber" />{ready ? `${progress.stars} 颗` : <StatPlaceholder />}</b><small>获得星星</small></div>
             </div>
           </div>
           <div className="kc-v2h-days" aria-label={`连续学习 ${streak} 天`}>

@@ -1,6 +1,7 @@
 'use client'
 
 import { summarizeCourseCompletion } from './course-completion'
+import { StatPlaceholder } from './stat-placeholder'
 import { useOwnerProgress } from './use-owner-progress'
 
 /**
@@ -9,8 +10,15 @@ import { useOwnerProgress } from './use-owner-progress'
  * chip 样式，不新增视觉分区。
  */
 export function UnifiedCompletionChip({ className }: { className?: string }) {
-  const { progress } = useOwnerProgress()
+  const { progress, ready } = useOwnerProgress()
   const { done, total } = summarizeCourseCompletion(progress)
+  if (!ready) {
+    return (
+      <span className={className} data-testid="unified-completion" aria-busy="true">
+        已完成 <StatPlaceholder /> / {total} 节
+      </span>
+    )
+  }
   return (
     <span className={className} data-testid="unified-completion">
       已完成 {done} / {total} 节

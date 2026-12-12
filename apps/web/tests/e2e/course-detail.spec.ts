@@ -191,13 +191,14 @@ test('OPS-083: CTA reflects a saved draft and a completed lesson without inventi
   }
 })
 
-test('OPS-083: CTA while identity is unconfirmed stays start and clickable, then resolves', async ({
+test('OPS-083/092: CTA while identity is unconfirmed shows loading and stays clickable, then resolves', async ({
   page,
 }) => {
-  // Item 6 consistency, source-of-truth = course-detail-cta.tsx: while the
-  // owner is unconfirmed the CTA reads no storage, shows the first-visit
-  // label, and stays a real link into the classroom (not locked). Once the
-  // owner API confirms, a saved draft flips it to 继续学习.
+  // OPS-092 supersedes the item-6 label: while the owner is unconfirmed the
+  // CTA reads no storage and shows a loading placeholder (never 开始学习,
+  // which would claim an unverified first visit), and stays a real link
+  // into the classroom (not locked). Once the owner API confirms, a saved
+  // draft flips it to 继续学习.
   let release: () => void = () => {}
   const gate = new Promise<void>((resolve) => {
     release = resolve
@@ -212,8 +213,9 @@ test('OPS-083: CTA while identity is unconfirmed stays start and clickable, then
     `kids-lesson-owner-v1:${encodeURIComponent('guest:00000000-0000-4000-8000-000000000083')}:kids-grid-lesson-v1:G0-U1-L01`,
   )
   const cta = page.locator('[data-course-detail-cta]')
-  await expect(cta).toHaveAttribute('data-entry-state', 'start')
-  await expect(cta).toContainText('开始学习')
+  await expect(cta).toHaveAttribute('data-entry-state', 'loading')
+  await expect(cta).toContainText('加载中')
+  await expect(cta).not.toContainText('开始学习')
   await expect(cta).toHaveAttribute('href', '/studio/blockly/grid/G0-U1-L01')
   release()
   await page.evaluate(() => window.dispatchEvent(new Event('focus')))

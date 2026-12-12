@@ -18,6 +18,7 @@ import {
 } from '@/features/onboarding/onboarding-session'
 import { useOwnerProgress } from '@/features/progress/use-owner-progress'
 import { summarizeCourseCompletion } from '@/features/progress/course-completion'
+import { StatPlaceholder } from '@/features/progress/stat-placeholder'
 
 const startLevelLabels = {
   starter: '启蒙起点',
@@ -31,7 +32,7 @@ export default function LearnMapPage() {
   const { hasLaunchPack } = useCourseAccess()
   // Same owner-scoped source as home: guest:A / guest:B / user:A never
   // inherit each other's record in one browser.
-  const { owner, progress } = useOwnerProgress()
+  const { owner, progress, ready } = useOwnerProgress()
   const readOnboarding = useCallback(() => readOnboardingSession(owner), [owner])
   const onboarding = useSyncExternalStore(
     subscribeOnboardingSession,
@@ -85,8 +86,12 @@ export default function LearnMapPage() {
             <h1>从这里继续学</h1>
             <p>沿着彩色小路一关一关闯过去，和动物朋友一起做出会动的小故事！</p>
             <div className="kc-map-hero-meta">
-              <span className="kc-kid-stars" aria-label={`已完成 ${summarizeCourseCompletion(progress).done} / ${summarizeCourseCompletion(progress).total} 节`}>
-                ⭐ 已完成 {summarizeCourseCompletion(progress).done} / {summarizeCourseCompletion(progress).total} 节
+              <span
+                className="kc-kid-stars"
+                aria-label={ready ? `已完成 ${summarizeCourseCompletion(progress).done} / ${summarizeCourseCompletion(progress).total} 节` : '学习进度加载中'}
+                aria-busy={!ready || undefined}
+              >
+                ⭐ 已完成 {ready ? `${summarizeCourseCompletion(progress).done} / ${summarizeCourseCompletion(progress).total}` : <StatPlaceholder />} 节
               </span>
               <Link className="kc-kid-link" href="/cards">
                 🎁 打开我的卡册
@@ -97,7 +102,11 @@ export default function LearnMapPage() {
             <p className="kc-map-next-kicker">下一步去这里</p>
             <h2>{nextLesson?.title ?? '继续当前作品'}</h2>
             <p className="kc-map-next-goal">{nextLesson?.goal ?? '继续把今天的作品往前推进。'}</p>
-            {nextLesson ? (
+            {!ready ? (
+              <span className="kc-button-3d kc-map-next-cta" data-testid="learning-map-cta-loading" aria-busy="true">
+                <span className="kc-btn-spinner" aria-hidden="true" /> 加载中…
+              </span>
+            ) : nextLesson ? (
               <Link
                 className="kc-button-3d kc-map-next-cta"
                 data-testid="learning-map-primary-cta"
