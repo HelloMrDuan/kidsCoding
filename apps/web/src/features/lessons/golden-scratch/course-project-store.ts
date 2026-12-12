@@ -1,4 +1,5 @@
 import { claimLegacyDraftsExclusive, isKnownOwner } from '../legacy-draft-claim'
+import { recordCourseCompletion } from '@/features/progress/course-completion'
 
 /** R4: storage-layer identity check — unknown/empty owners never read or write. */
 function assertKnownOwner(owner: string) {
@@ -126,8 +127,9 @@ export async function loadCourseProject(owner: string, lessonId: string) {
 export async function saveCourseProject(owner: string, lessonId: string, next: ScratchCourseProject) {
   assertKnownOwner(owner)
   const db = await database()
+  let savedRevision: number
   try {
-    return await new Promise<number>((resolve, reject) => {
+    savedRevision = await new Promise<number>((resolve, reject) => {
       const tx = db.transaction(STORE, 'readwrite')
       const store = tx.objectStore(STORE)
       const key = [owner, lessonId]
@@ -158,6 +160,10 @@ export async function saveCourseProject(owner: string, lessonId: string, next: S
   } finally {
     db.close()
   }
+  // OPS-082: 真实判定通过（verified）才登记课程完成；仅保存草稿不登记。
+  // 登记失败不回滚已保存作品，历史扫描可补识别。
+  if (next.verified) recordCourseCompletion(owner, lessonId)
+  return savedRevision
 }
 
 /** Remove only the practice archive; classroom keys use a different lessonId and are untouched. */

@@ -1,0 +1,167 @@
+import { launchLessons } from '@/content/curriculum/launch-lessons'
+import { trialIntegrations } from '@/features/curriculum/lesson-maturity'
+import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
+
+import {
+  readGuestProgress,
+  writeGuestProgress,
+  type GuestProgress,
+} from './local-progress'
+
+/**
+ * OPS-082 统一学习进度：四条路线（G0/G1/G2/G3）与启蒙主线的真实完成
+ * 状态汇入同一登记表 `completedCourseIds`（owner 分键信封内），首页 /
+ * 学习地图 / 课程体系 / 家长中心共用同一统计口径。
+ *
+ * - 开放范围动态计算：启蒙主线 + trialIntegrations 登记的真实可玩课节，
+ *   不写死 12/96/432；新路线登记 trial 后自动纳入。
+ * - 完成与作品保存分开：只有真实判定通过才登记完成；草稿/作品保存
+ *   （projectSnapshots、completedProjectIds）永不冒充完成。
+ * - 历史成果识别：golden 作品库中 verified/achievementEarned 的记录、
+ *   grid/event 旧草稿 finished 记录，扫描后并入登记表，无须重新学习。
+ * - 身份 fail-closed：未知 owner 不读不写；只认当前 owner 的记录，
+ *   不跨账号串数据。
+ */
+
+/** 实际开放学习范围的课节 id（动态，不写死总数）。 */
+export function openCourseIds(): string[] {
+  return [...new Set([
+    ...launchLessons.map((lesson) => lesson.id),
+    ...Object.keys(trialIntegrations),
+  ])]
+}
+
+/** 统一完成集合：启蒙主线完成 + 四路线登记完成，去重。 */
+export function unifiedCompletedIds(
+  progress: Pick<GuestProgress, 'completedLessonIds' | 'completedCourseIds'>,
+): string[] {
+  return [...new Set([
+    ...(progress.completedLessonIds ?? []),
+    ...(progress.completedCourseIds ?? []),
+  ])]
+}
+
+export type CourseCompletionSummary = {
+  /** 开放范围内已完成数 */
+  done: number
+  /** 开放范围总数（动态） */
+  total: number
+  completedIds: string[]
+}
+
+export function summarizeCourseCompletion(
+  progress: Pick<GuestProgress, 'completedLessonIds' | 'completedCourseIds'>,
+): CourseCompletionSummary {
+  const open = new Set(openCourseIds())
+  const completedIds = unifiedCompletedIds(progress).filter((id) => open.has(id))
+  return { done: completedIds.length, total: open.size, completedIds }
+}
+
+/**
+ * 登记一节课真实完成（判定通过后调用）。幂等；未知 owner 拒绝；
+ * 非开放范围 id（如练习 id）不登记，避免污染课程统计。
+ */
+export function recordCourseCompletion(owner: string | null | undefined, lessonId: string): boolean {
+  if (typeof window === 'undefined' || !isKnownOwner(owner)) return false
+  if (!openCourseIds().includes(lessonId)) return false
+  const progress = readGuestProgress(owner)
+  if (unifiedCompletedIds(progress).includes(lessonId)) return true
+  try {
+    writeGuestProgress(
+      { ...progress, completedCourseIds: [...(progress.completedCourseIds ?? []), lessonId] },
+      owner,
+    )
+    return true
+  } catch {
+    return false
+  }
+}
+
+const GOLDEN_DB = 'kidscoding-scratch-course-projects'
+const GOLDEN_STORE = 'projects'
+
+/** golden 作品库历史完成：当前 owner 记录 verified 或 achievementEarned。 */
+async function scanGoldenCompletions(owner: string): Promise<string[]> {
+  if (typeof indexedDB === 'undefined') return []
+  const db = await new Promise<IDBDatabase | null>((resolve) => {
+    const open = indexedDB.open(GOLDEN_DB, 1)
+    open.onsuccess = () => resolve(open.result)
+    open.onerror = () => resolve(null)
+    open.onblocked = () => resolve(null)
+  })
+  if (!db) return []
+  try {
+    if (!db.objectStoreNames.contains(GOLDEN_STORE)) return []
+    const entries = await new Promise<Array<[IDBValidKey, unknown]>>((resolve) => {
+      const out: Array<[IDBValidKey, unknown]> = []
+      const cursor = db.transaction(GOLDEN_STORE).objectStore(GOLDEN_STORE).openCursor()
+      cursor.onsuccess = () => {
+        const c = cursor.result
+        if (!c) return resolve(out)
+        out.push([c.key, c.value])
+        c.continue()
+      }
+      cursor.onerror = () => resolve(out)
+    })
+    const ids: string[] = []
+    for (const [key, value] of entries) {
+      if (!Array.isArray(key) || key[0] !== owner || typeof key[1] !== 'string') continue
+      if (key[1].startsWith('deleted-v1:')) continue
+      const record = value as { verified?: unknown; achievementEarned?: unknown; finished?: unknown }
+      if (record?.verified === true || record?.achievementEarned === true || record?.finished === true) {
+        ids.push(key[1])
+      }
+    }
+    return ids
+  } catch {
+    return []
+  } finally {
+    db.close()
+  }
+}
+
+/** grid/event 旧草稿历史完成：仅当前 owner 分键键，finished===true。 */
+function scanLegacyDraftCompletions(owner: string): string[] {
+  const ids: string[] = []
+  try {
+    for (let i = 0; i < window.localStorage.length; i += 1) {
+      const key = window.localStorage.key(i)
+      if (!key || !key.includes(encodeURIComponent(owner))) continue
+      const match = key.match(/(G0-U\d-L\d+)(?::|$)/)
+      if (!match) continue
+      try {
+        const parsed = JSON.parse(window.localStorage.getItem(key) ?? '') as { finished?: unknown }
+        if (parsed?.finished === true) ids.push(match[1])
+      } catch { /* 损坏草稿不伪造完成 */ }
+    }
+  } catch { /* 存储不可用：不伪造 */ }
+  return ids
+}
+
+/**
+ * 历史成果识别并并入登记表（幂等）。只扫描当前 owner 的记录；
+ * 扫描失败不伪造、不抛错。返回本次新识别的课节 id。
+ */
+export async function reconcileHistoricalCompletions(
+  owner: string | null | undefined,
+): Promise<string[]> {
+  if (typeof window === 'undefined' || !isKnownOwner(owner)) return []
+  const open = new Set(openCourseIds())
+  const found = [...new Set([
+    ...(await scanGoldenCompletions(owner)),
+    ...scanLegacyDraftCompletions(owner),
+  ])].filter((id) => open.has(id))
+  const progress = readGuestProgress(owner)
+  const known = new Set(unifiedCompletedIds(progress))
+  const fresh = found.filter((id) => !known.has(id))
+  if (fresh.length === 0) return []
+  try {
+    writeGuestProgress(
+      { ...progress, completedCourseIds: [...(progress.completedCourseIds ?? []), ...fresh] },
+      owner,
+    )
+    return fresh
+  } catch {
+    return []
+  }
+}

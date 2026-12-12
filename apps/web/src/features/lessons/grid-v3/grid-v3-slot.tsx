@@ -37,6 +37,7 @@ import type { GridLesson } from '@/content/curriculum/g0-u1-grid-lessons'
 import { getKidsBlockLabel } from '@/features/lessons/blockly/register-kids-blocks'
 import type { ProgramBlock } from '@/features/lessons/blockly/program-tree'
 import { LessonDraftOwnerContext } from '@/features/lessons/lesson-draft-boundary'
+import { recordCourseCompletion } from '@/features/progress/course-completion'
 import { coachOpeningText } from '@/features/lessons/voice/coach-opening'
 import { ReadAloudButton, stopCoachAudio } from '@/features/lessons/voice/read-aloud'
 import { BlocklyStudioMission, BlocklyStudioSteps } from '@/features/lessons/workspace/blockly-studio-layout'
@@ -352,6 +353,8 @@ export function GridEditorSlot({ initial, onChange, editable, shell, onJudgment 
       return
     }
     persist({ ...current, finished: true })
+    // OPS-082: 全部关卡真实跑通才登记统一完成（草稿保存不登记）。
+    recordCourseCompletion(draftOwnerRef.current, lesson.id)
     setNotice('全部关卡都真的跑通了！看看舞台上的复盘和作品卡吧。')
   }
 

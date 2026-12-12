@@ -30,6 +30,8 @@ export type GuestProgress = {
   cardIds: string[]
   streakDays: number
   completedProjectIds: string[]
+  /** OPS-082: G0/G1/G2/G3 真实完成登记（与作品保存分开统计）。 */
+  completedCourseIds: string[]
   projectSnapshots: Array<{
     lessonId: string
     updatedAt: string
@@ -46,6 +48,7 @@ export const defaultGuestProgress: GuestProgress = {
   cardIds: [],
   streakDays: 1,
   completedProjectIds: [],
+  completedCourseIds: [],
   projectSnapshots: [],
 }
 

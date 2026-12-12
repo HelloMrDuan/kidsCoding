@@ -7,6 +7,7 @@ import { buildLaunchMap } from '@/features/curriculum/build-launch-map'
 import { useLaunchCurriculum } from '@/features/curriculum/use-launch-curriculum'
 import { launchLessonHref } from '@/features/lessons/launch-lesson-routes'
 import { useOwnerProgress } from '@/features/progress/use-owner-progress'
+import { summarizeCourseCompletion } from '@/features/progress/course-completion'
 
 /**
  * UX-601 home = frozen V2 学习中心 (docs/design/kidscoding-v2/prototype.html
@@ -58,15 +59,17 @@ export function HomeLearningCenter() {
   const hello = useSyncExternalStore(() => () => {}, greeting, () => '你好')
   const today = useSyncExternalStore(() => () => {}, todayIndex, () => -1)
 
-  const done = progress.completedLessonIds.length
-  const total = allLessons.length
+  // OPS-082: 与学习地图/课程体系/家长中心同一口径——开放范围动态总数，
+  // 启蒙主线 + G0/G1/G2/G3 真实完成统一计数。
+  const { done, total } = summarizeCourseCompletion(progress)
   const started = done > 0 || progress.projectSnapshots.length > 0
   const nextLesson =
     allLessons.find((l) => !progress.completedLessonIds.includes(l.id)) ??
     allLessons.find((l) => l.id === progress.currentLessonId) ??
     allLessons[0]
   const percent = total > 0 ? Math.round((done / total) * 100) : 0
-  const works = progress.completedProjectIds.length
+  // 完成与作品保存分开统计：作品数只计真实保存的作品快照。
+  const works = progress.projectSnapshots.length
   // Days of this week covered by the real streak (only counts once learning started).
   const streak = started ? progress.streakDays : 0
   const activeDay = (i: number) => today >= 0 && i <= today && i > today - streak
@@ -127,7 +130,7 @@ export function HomeLearningCenter() {
               role="img"
               aria-label={`已完成 ${done} / ${total} 课`}
             >
-              <div className="kc-v2h-hole"><strong>{done}/{total}</strong><small>启蒙主线</small></div>
+              <div className="kc-v2h-hole"><strong>{done}/{total}</strong><small>全部课程</small></div>
             </div>
             <div className="kc-v2h-stats">
               <div><b><i className="kc-v2h-dot" />{done} 节</b><small>完成课程</small></div>
