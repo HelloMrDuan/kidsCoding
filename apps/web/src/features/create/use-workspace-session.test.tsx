@@ -44,7 +44,7 @@ describe('useWorkspaceSession', () => {
     const { result } = renderSession('guest:abc-123')
     expect(result.current.locked).toBe(false)
     await focus()
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith('/create/session', { cache: 'no-store' })
+    expect(vi.mocked(fetch)).toHaveBeenCalledWith('/create/session', { cache: 'no-store', signal: expect.any(AbortSignal) })
     expect(result.current.locked).toBe(true)
   })
 
@@ -55,7 +55,7 @@ describe('useWorkspaceSession', () => {
     }) as unknown as typeof fetch)
     const { result } = renderSession('guest:abc-123', '/api/lesson-draft-owner')
     await focus()
-    expect(vi.mocked(fetch)).toHaveBeenCalledWith('/api/lesson-draft-owner', { cache: 'no-store' })
+    expect(vi.mocked(fetch)).toHaveBeenCalledWith('/api/lesson-draft-owner', { cache: 'no-store', signal: expect.any(AbortSignal) })
     expect(result.current.locked).toBe(false)
   })
 

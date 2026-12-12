@@ -214,7 +214,9 @@ test('OPS-088 G2 creative practice really runs a self-written host line with the
   await editText(page, script(gui(page)), '欢迎来到森林音乐会！', '森林里的朋友们，音乐会开始啦！')
 
   await check(page).click()
-  await expect(status(page)).toContainText('绿色草地、只响一次的开幕铃、小鸟的啾啾和你写的开场词都出现了。', { timeout: 30_000 })
+  // 创意判定要跑完整 VM 三阶段并经两次身份核验发布，CI 单 worker 高负载下
+  // 30s 预算曾不够（status 停在初始提示、无错误）；文案断言不变，只给足时限。
+  await expect(status(page)).toContainText('绿色草地、只响一次的开幕铃、小鸟的啾啾和你写的开场词都出现了。', { timeout: 90_000 })
   await expect(page.getByText(/当前作品已通过检查/)).toBeVisible()
   await expect(page.getByTestId('practice-tab-creative')).toContainText('已完成')
 
@@ -290,7 +292,7 @@ async function confirmGuest(page: Page) {
 
 test('OPS-088 G2 practice refuses to open the classroom sample when the old-lab archive cannot be read', async ({ page }) => {
   test.setTimeout(180_000)
-  await confirmGuest(page)
+  const owner = await confirmGuest(page)
   // A real browser failure, not a mock: the old lab database already exists at
   // version 2, so readG2Draft's open(…, 1) rejects with a VersionError.
   await page.evaluate(async (name) => {
@@ -310,7 +312,10 @@ test('OPS-088 G2 practice refuses to open the classroom sample when the old-lab 
   await expect(page.locator('iframe[title="Scratch 完整课程编辑器"]')).toHaveCount(0)
   await expect(check(page)).toHaveCount(0)
 
-  // Nothing was written: the old database is untouched and no claim stamp was set.
+  // Nothing was migrated: the old database is untouched and no copy was made.
+  // The practice claim stamp names this guest because OPS-091 pre-claim
+  // stamps the first confirmed guest on /learn/map before the practice page
+  // opens; the unreadable archive itself is never released or copied.
   const after = await page.evaluate(async (name) => {
     const list = await indexedDB.databases()
     return {
@@ -318,7 +323,9 @@ test('OPS-088 G2 practice refuses to open the classroom sample when the old-lab 
       stamp: window.localStorage.getItem('kc-practice-draft-owner-v1'),
     }
   }, OLD_DB)
-  expect(after).toEqual({ version: 2, stamp: null })
+  expect(after).toEqual({ version: 2, stamp: owner })
+  const newStore = await dumpStore(page, NEW_DB)
+  expect(newStore.keys).not.toContain(JSON.stringify([owner, 'G2-U1-L03-basic']))
 })
 
 test('OPS-088 Blockly practice never restores a corrupt envelope as the starter or overwrites it', async ({ page }) => {

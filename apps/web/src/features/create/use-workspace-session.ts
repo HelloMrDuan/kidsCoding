@@ -56,7 +56,9 @@ export function useWorkspaceSession(owner: string, dirty: boolean, sessionUrl = 
       const pending = (async () => {
         let confirmed = false
         try {
-          const response = await fetch(sessionUrl, { cache: 'no-store' })
+          // 发布门不能无限等待：核验请求超时按核验失败处理（fail-closed，
+          // 拒绝发布并锁定），而不是让判定结果永远挂在未发布状态。
+          const response = await fetch(sessionUrl, { cache: 'no-store', signal: AbortSignal.timeout(15_000) })
           if (!response.ok) throw new Error('session')
           const result: { owner: string | null } = await response.json()
           confirmed = result.owner === owner
