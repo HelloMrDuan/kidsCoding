@@ -45,14 +45,20 @@ const CASES = [
 
 const EVIDENCE_DIR = path.resolve(__dirname, '../../../../docs/roadmap/OPS-059-evidence')
 
-const DRAFT_KEY = (lessonId: string) => `kids-lesson-owner-v1:guest:kidscoding-draft:${lessonId}`
+// OPS-091: seeds resolve the real guest:<uuid> owner key at runtime.
 
 async function seedPassedFirstStep(page: Page, lessonId: string, stepId: string) {
   await page.goto('/')
   await page.evaluate(
-    ({ key, value }) => window.localStorage.setItem(key, value),
+    async ({ lessonId, value }) => {
+      const owner = (await (await fetch('/api/lesson-draft-owner', { cache: 'no-store' })).json()).owner as string
+      window.localStorage.setItem(
+        `kids-lesson-owner-v1:${encodeURIComponent(owner)}:kidscoding-draft:${lessonId}`,
+        value,
+      )
+    },
     {
-      key: DRAFT_KEY(lessonId),
+      lessonId,
       value: JSON.stringify({
         lessonId,
         savedAt: '2026-11-29T00:00:00.000Z',

@@ -78,6 +78,15 @@ export type StoryStep = {
   starterBlocks: ProgramBlock[]
   /** RELEASE-105 G1-U3: how many real clicks this level's trigger needs. */
   requiredClicks?: number
+  /**
+   * OPS-085: this level opens on a different backdrop than the lesson's
+   * default. The practice level "雪山到森林" starts on the snow mountain while
+   * the rest of the lesson opens in the forest, so the runtime must seed the
+   * stage from the level, not from the lesson. Judging (`sceneAtStart`) reads
+   * the same first frame the child sees; without this override the level's
+   * "开场雪山" goal could never be met.
+   */
+  startScene?: StorySceneId
   /** Preset lines for say/subtitle/narration/announcement blocks on this level. */
   sayChoices: StorySayChoice[]
   goal: StoryGoal
@@ -198,7 +207,11 @@ export function cloneStoryState(state: StoryState): StoryState {
   }
 }
 
-export function emptyStoryState(lesson: StoryLesson, clicked: string | null = null): StoryState {
+export function emptyStoryState(
+  lesson: StoryLesson,
+  clicked: string | null = null,
+  startScene: StorySceneId = lesson.startScene,
+): StoryState {
   const actors: Record<string, StoryActorState> = {}
   for (const actor of lesson.actors) {
     actors[actor.id] = {
@@ -212,7 +225,7 @@ export function emptyStoryState(lesson: StoryLesson, clicked: string | null = nu
     }
   }
   return {
-    scene: lesson.startScene,
+    scene: startScene,
     actors,
     variables: { hasKey: false, score: 0, sceneMode: 'day', choice: '' },
     clicked,

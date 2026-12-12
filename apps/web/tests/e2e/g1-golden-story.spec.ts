@@ -1,7 +1,9 @@
 import { expect, test, type Page } from '@playwright/test'
+import { expectUnifiedCompletion } from './_fixtures/unified-completion'
 
 const route = '/learn/story-lab/G1-U1-L01/golden'
-const draftKey = 'kids-lesson-owner-v1:guest:kidscoding-draft:G1-U1-L01'
+// OPS-091: owner segment is guest%3A<uuid>; locate the draft by suffix.
+const draftKeySuffix = ':kidscoding-draft:G1-U1-L01'
 
 async function moveStoryBlock(page: Page, touch: boolean) {
   const editor = page.locator('svg.blocklySvg')
@@ -116,11 +118,12 @@ for (const [width, height] of [[1440, 900], [1366, 768], [768, 1024], [375, 812]
       await moveStoryBlock(page, width <= 768)
       const lesson = page.getByTestId('golden-story')
       const save = lesson.getByRole('button', { name: '保存', exact: true })
-      await expect.poll(() => page.evaluate(key => {
-        const program = JSON.parse(localStorage.getItem(key) ?? '{}').script?.programs?.['build-opening']
+      await expect.poll(() => page.evaluate(suffix => {
+        const key = Object.keys(localStorage).find(item => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix))
+        const program = JSON.parse((key ? localStorage.getItem(key) : null) ?? '{}').script?.programs?.['build-opening']
         return program?.filter((block: { disconnected?: boolean }) => !block.disconnected)
           .map((block: { type: string }) => block.type) ?? []
-      }, draftKey)).toEqual(['when_start', 'say_line', 'move_right'])
+      }, draftKeySuffix)).toEqual(['when_start', 'say_line', 'move_right'])
       if (width <= 768) {
         // V3 pane mode: the stage pane (and its ws-run-toggle) is hidden
         // while 编程 is selected, so the slot's own 运行 button is the
@@ -193,18 +196,29 @@ test('G1-U1-L01 Golden verifies wrong program, an independently edited encore an
   await page.getByTestId('g1-u1-l01-reflection-option-0').click()
   await page.getByTestId('g1-u1-l01-complete-step').click()
   await expect(page.getByTestId('golden-story-badge')).toBeVisible()
+  // OPS-082: G1 Story 正式完成已登记统一进度。
+  await expectUnifiedCompletion(page, 'G1-U1-L01')
   await page.getByTestId('golden-story').getByRole('button', { name: '保存', exact: true }).click()
-  await expect.poll(() => page.evaluate(key => JSON.parse(localStorage.getItem(key) ?? '{}').script?.finished ?? false, draftKey)).toBe(true)
+  await expect.poll(() => page.evaluate(suffix => { const key = Object.keys(localStorage).find(item => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix)); return JSON.parse((key ? localStorage.getItem(key) : null) ?? '{}').script?.finished ?? false }, draftKeySuffix)).toBe(true)
   await page.reload()
   await expect(page.getByTestId('golden-story-badge')).toBeVisible()
   // The classic and Golden routes share the same owned story, even on one device.
   await page.goto('/learn/story-lab/G1-U1-L01')
   await expect(page.getByText(/给狐狸一个开场：7 关全部真的跑通了/)).toBeVisible()
-  await page.evaluate(key => {
+  // OPS-091: copy the owned draft into the legacy key AND stamp it as
+  // claimed by this guest (the state a real first claimant leaves), then
+  // switch to a different valid guest identity. The new guest must neither
+  // read the scoped draft nor adopt the claimed legacy copy.
+  const firstOwner = await page.evaluate(async (suffix) => {
+    const key = Object.keys(localStorage).find(item => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix))!
     localStorage.setItem('kidscoding-draft:G1-U1-L01', localStorage.getItem(key)!)
-  }, draftKey)
+    const owner = (await (await fetch('/api/lesson-draft-owner', { cache: 'no-store' })).json()).owner as string
+    localStorage.setItem('kc-lesson-draft-owner-v1', owner)
+    return owner
+  }, draftKeySuffix)
+  expect(firstOwner).toMatch(/^guest:/)
   const origin = new URL(page.url()).origin
-  await page.context().addCookies([{ name: 'kc_guest_id', value: 'another-story-family', url: origin }])
+  await page.context().addCookies([{ name: 'kc_guest_id', value: '22222222-2222-4222-8222-222222222222', url: origin }])
   await page.evaluate(() => window.dispatchEvent(new Event('focus')))
   await expect(page.getByText(/当前账号无法确认，课堂草稿已锁定/)).toBeVisible()
   await expect(page.locator('svg.blocklySvg')).toHaveCount(0)
@@ -213,7 +227,9 @@ test('G1-U1-L01 Golden verifies wrong program, an independently edited encore an
   await page.goto(route)
   await expect(page.getByTestId('g1-u1-l01-step-title')).toContainText('第 1 关')
   await expect(page.getByTestId('golden-story-badge')).toHaveCount(0)
-  await page.context().clearCookies({ name: 'kc_guest_id' })
+  // Back to the first guest: restore its cookie (clearing would mint a
+  // brand-new guest who must not see the claimed draft).
+  await page.context().addCookies([{ name: 'kc_guest_id', value: firstOwner.slice('guest:'.length), url: origin }])
   await page.reload()
   await expect(page.getByTestId('golden-story-badge')).toBeVisible()
 

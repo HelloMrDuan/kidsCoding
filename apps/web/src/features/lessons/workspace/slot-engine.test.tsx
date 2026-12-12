@@ -1,6 +1,17 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
+// R4: shell drafts are owner-scoped; tests render under a confirmed guest.
+vi.mock('../lesson-draft-boundary', async () => {
+  const { createContext } = await import('react')
+  return {
+    LessonDraftOwnerContext: createContext<string | undefined>(
+      'guest:11111111-1111-4111-8111-111111111111',
+    ),
+    LessonDraftBoundary: ({ children }: { children: React.ReactNode }) => children,
+  }
+})
+
 import { DEMO_A, DEMO_SLOT } from './demo-contracts'
 import { DemoSlotEditor } from './demo-slot-editor'
 import { SlotDemoAdapter } from './demo-slot-adapter'
@@ -20,7 +31,7 @@ import type { JudgmentResult } from './workspace-slots'
 
 function seedDraft(lessonId: string, script: unknown) {
   window.localStorage.setItem(
-    `kidscoding-draft:${lessonId}`,
+    `kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:${lessonId}`,
     JSON.stringify({ lessonId, savedAt: '2026-11-06T00:00:00.000Z', script }),
   )
 }
@@ -206,7 +217,7 @@ describe('OPS-026 slot engine contract', () => {
     expect(checked(1)).toBe(false)
     expect(checked(2)).toBe(false)
     expect(screen.queryByTestId('ws-save-message')).toBeNull()
-    expect(window.localStorage.getItem('kidscoding-draft:demo-slot')).toContain('"items":[true]')
+    expect(window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:demo-slot')).toContain('"items":[true]')
   })
 
   it('a slot course with a real runAdapter still gets a run button and a real run', () => {
@@ -268,7 +279,7 @@ describe('OPS-026 slot lifecycle', () => {
       />,
     )
     // Outgoing lesson saved under its own key (OPS-023 rule).
-    const saved = JSON.parse(window.localStorage.getItem('kidscoding-draft:demo-slot') ?? '{}')
+    const saved = JSON.parse(window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:demo-slot') ?? '{}')
     expect(saved.script).toEqual({ version: 1, items: [true, false, false] })
     // New lesson mounts with its own initial, not the old lesson's data.
     expect(checked(0)).toBe(false)
@@ -297,7 +308,7 @@ describe('OPS-026 slot lifecycle', () => {
     expect(checked(1)).toBe(false)
     expect(checked(2)).toBe(false)
     // The outgoing blockly lesson is saved under its own key.
-    const saved = JSON.parse(window.localStorage.getItem('kidscoding-draft:demo-a') ?? '{}')
+    const saved = JSON.parse(window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:demo-a') ?? '{}')
     expect(saved.script).toEqual([
       { type: 'when_start' },
       { type: 'ws_move_right', steps: 30 },

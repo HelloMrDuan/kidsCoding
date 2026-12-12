@@ -1,5 +1,6 @@
 import { expect, test, type FrameLocator, type Locator, type Page } from '@playwright/test'
 
+import { expectClassroomLinkMatchesRegistry } from './_fixtures/practice-classroom'
 import { selectSprite } from './_fixtures/scratch-golden-edit'
 
 /**
@@ -81,6 +82,17 @@ async function editNumber(page: Page, block: Locator, from: string, to: string) 
 test.describe('G3 Scratch 课后练习', () => {
   test.skip(!process.env.G3_GOLDEN_E2E, '需要真实 Scratch GUI：设置 G3_GOLDEN_E2E=1 与 SCRATCH_CREATE_GUI_URL')
 
+  test('OPS-084 G3 练习回课堂等于成熟度登记表的 golden 课堂', async ({ page }) => {
+    test.setTimeout(120_000)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(`/learn/practice/${RAIN}`)
+    await expect(page.getByTestId('practice-runner-basic')).toBeVisible({ timeout: 45_000 })
+
+    const { trialRoute, href } = await expectClassroomLinkMatchesRegistry(page, RAIN)
+    expect(trialRoute).toBe(`/learn/scratch-lab/${RAIN}/golden`)
+    expect(href).toBe(trialRoute)
+  })
+
   test('基础：独立修好雨滴下落，真实判定通过，保存、刷新、作品中心重开', async ({ page }, testInfo) => {
     test.setTimeout(300_000)
     await page.setViewportSize({ width: 1440, height: 900 })
@@ -109,14 +121,20 @@ test.describe('G3 Scratch 课后练习', () => {
     await expect(page.getByTestId('practice-tab-basic')).toContainText('已完成')
 
     const envelope = await page.evaluate((id) => {
-      const raw = window.localStorage.getItem('kids-post-practice-v1:guest:' + id.replace(/[^A-Za-z0-9_-]+/g, '_'))
+      const suffix = ':' + id.replace(/[^A-Za-z0-9_-]+/g, '_')
+      const key = Object.keys(window.localStorage).find((k) => k.startsWith('kids-post-practice-v1:guest:') && k.endsWith(suffix))
+      const raw = key ? window.localStorage.getItem(key) : null
       return raw ? JSON.parse(raw) as { passed: boolean; engine: string; archiveKey: string } : null
     }, `${RAIN}/basic`)
     expect(envelope).toMatchObject({ passed: true, engine: 'scratch', archiveKey: `${RAIN}-basic` })
 
     // Practice archive is separate from the classroom draft key.
     expect(await classroomDraftKeys(page)).toEqual([`${RAIN}-basic`])
-    expect(await practiceKeys(page)).toEqual([`kids-post-practice-v1:guest:${RAIN}_basic`])
+    {
+      const keys = await practiceKeys(page)
+      expect(keys).toHaveLength(1)
+      expect(keys[0]).toMatch(new RegExp(`^kids-post-practice-v1:guest:[^:]+:${RAIN}_basic$`))
+    }
     await page.screenshot({ path: testInfo.outputPath('G3-U3-L02-basic-desktop-passed.png'), fullPage: true })
 
     // Save + reload restores the real archive and the pass record.
@@ -145,7 +163,7 @@ test.describe('G3 Scratch 课后练习', () => {
     // 先把 cookie 种上，复现验收条件。
     await context.addCookies([{
       name: 'kc_guest_id',
-      value: 'e2e-ops-068-guest',
+      value: '00000000-0000-4000-8000-000000000022',
       domain: new URL(BASE).hostname,
       path: '/',
       httpOnly: true,

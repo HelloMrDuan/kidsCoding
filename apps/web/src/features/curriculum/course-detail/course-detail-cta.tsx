@@ -1,14 +1,15 @@
 'use client'
 
 import Link from 'next/link'
-import { useSyncExternalStore } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 
 import { WorkspaceLink } from '@/features/create/workspace'
 
 import { gridDraftKey } from '@/features/lessons/grid/grid-draft'
 import { scopedLessonDraftKey } from '@/features/lessons/scoped-draft-key'
 import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
-import { readGuestProgress } from '@/features/progress/local-progress'
+import { reconcileHistoricalCompletions, summarizeCourseCompletion } from '@/features/progress/course-completion'
+import { readGuestProgress, subscribeGuestProgress } from '@/features/progress/local-progress'
 
 import styles from './course-detail.module.css'
 
@@ -20,9 +21,15 @@ import styles from './course-detail.module.css'
  *   `/api/lesson-draft-owner` is in flight), and only under the owner-scoped
  *   keys, so one account never borrows another account's "continue";
  * - a draft in the grid classroom or the story/Scratch envelope means
- *   「继续学习」, a completed guest lesson means 「再学一次」;
- * - G2/G3 .sb3 drafts live in IndexedDB and cannot be checked synchronously,
- *   so those lessons keep the honest default 「开始学习」.
+ *   「继续学习」; a lesson in the OPS-082 unified completion registry
+ *   (`completedCourseIds`, summarized exactly like home/map/catalog/parent
+ *   surfaces, exception lessons excluded) means 「再学一次」 — G2/G3 golden
+ *   completions included, no second progress system;
+ * - historical completions are reconciled into that registry on mount
+ *   (same call home/map make), so a verified golden archive shows replay
+ *   without re-learning; G2/G3 .sb3 drafts live in IndexedDB and cannot be
+ *   checked synchronously, so an unfinished golden lesson keeps the honest
+ *   default 「开始学习」.
  * The server render always says 「开始学习」 and the href never changes; the
  * client snapshot subscribes to storage/focus so an account switch or a
  * classroom save updates the label instead of freezing the first one.
@@ -43,7 +50,9 @@ function detectState(lessonId: string, owner: string): EntryState {
   if (hasDraft) return 'continue'
 
   try {
-    if (readGuestProgress(owner).completedLessonIds.includes(lessonId)) return 'replay'
+    if (summarizeCourseCompletion(readGuestProgress(owner)).completedIds.includes(lessonId)) {
+      return 'replay'
+    }
   } catch {
     /* storage unavailable: keep the first-visit label */
   }
@@ -51,11 +60,13 @@ function detectState(lessonId: string, owner: string): EntryState {
 }
 
 function subscribeStorage(onChange: () => void) {
+  const unsubscribeProgress = subscribeGuestProgress(onChange)
   window.addEventListener('storage', onChange)
   window.addEventListener('focus', onChange)
   window.addEventListener('pageshow', onChange)
   document.addEventListener('visibilitychange', onChange)
   return () => {
+    unsubscribeProgress()
     window.removeEventListener('storage', onChange)
     window.removeEventListener('focus', onChange)
     window.removeEventListener('pageshow', onChange)
@@ -83,6 +94,11 @@ export function CourseDetailCta({
   documentNavigation?: boolean
 }) {
   const owner = useResolvedDraftOwner()
+  // OPS-082: recognize historical real completions into the unified
+  // registry for the confirmed owner only (fail-closed while null).
+  useEffect(() => {
+    if (owner) void reconcileHistoricalCompletions(owner)
+  }, [owner])
   const state = useSyncExternalStore<EntryState>(
     subscribeStorage,
     () => (owner ? detectState(lessonId, owner) : 'start'),

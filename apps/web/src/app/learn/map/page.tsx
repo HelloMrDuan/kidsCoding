@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useSyncExternalStore } from 'react'
+import { useCallback, useSyncExternalStore } from 'react'
 
 import { buildLaunchMap } from '@/features/curriculum/build-launch-map'
 import { useLaunchCurriculum } from '@/features/curriculum/use-launch-curriculum'
@@ -17,6 +17,7 @@ import {
   subscribeOnboardingSession,
 } from '@/features/onboarding/onboarding-session'
 import { useOwnerProgress } from '@/features/progress/use-owner-progress'
+import { summarizeCourseCompletion } from '@/features/progress/course-completion'
 
 const startLevelLabels = {
   starter: '启蒙起点',
@@ -30,10 +31,11 @@ export default function LearnMapPage() {
   const { hasLaunchPack } = useCourseAccess()
   // Same owner-scoped source as home: guest:A / guest:B / user:A never
   // inherit each other's record in one browser.
-  const { progress } = useOwnerProgress()
+  const { owner, progress } = useOwnerProgress()
+  const readOnboarding = useCallback(() => readOnboardingSession(owner), [owner])
   const onboarding = useSyncExternalStore(
     subscribeOnboardingSession,
-    readOnboardingSession,
+    readOnboarding,
     () => defaultOnboardingSession,
   )
   const recommendedLevel = onboarding.recommendedLevel ?? 'starter'
@@ -83,8 +85,8 @@ export default function LearnMapPage() {
             <h1>从这里继续学</h1>
             <p>沿着彩色小路一关一关闯过去，和动物朋友一起做出会动的小故事！</p>
             <div className="kc-map-hero-meta">
-              <span className="kc-kid-stars" aria-label={`已完成 ${progress.completedLessonIds.length} / ${allLessons.length} 节`}>
-                ⭐ 已完成 {progress.completedLessonIds.length} / {allLessons.length} 节
+              <span className="kc-kid-stars" aria-label={`已完成 ${summarizeCourseCompletion(progress).done} / ${summarizeCourseCompletion(progress).total} 节`}>
+                ⭐ 已完成 {summarizeCourseCompletion(progress).done} / {summarizeCourseCompletion(progress).total} 节
               </span>
               <Link className="kc-kid-link" href="/cards">
                 🎁 打开我的卡册

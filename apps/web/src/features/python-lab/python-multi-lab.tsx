@@ -5,6 +5,10 @@ import { useEffect, useRef, useState } from 'react'
 import {gradeMultiCases,pythonPracticeLessons,isCustomArgsDifferentFromCases,type MultiPythonLessonId} from './python-multi-grade'
 import {pythonHintLayers} from './python-error-hints'
 import {downloadPythonFile} from '@/features/progress/python-download'
+import {isKnownOwner} from '@/features/lessons/legacy-draft-claim'
+import {readOwnerScoped, writeOwnerScoped} from '@/features/lessons/owner-scoped-storage'
+import {useResolvedDraftOwner} from '@/features/lessons/use-resolved-draft-owner'
+import {recordCourseCompletion} from '@/features/progress/course-completion'
 
 const PREFIX='kids-python-local-practice-v1:'
 type RunMsg={kind:'FRAME_READY'|'LOADED'|'RESULT';id?:number;error?:string|null;cases?:unknown;output?:string;custom?:unknown}
@@ -24,11 +28,16 @@ const CUSTOM_ARG_TEXTAREA: Partial<Record<MultiPythonLessonId, readonly number[]
 }
 
 export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
+  const owner=useResolvedDraftOwner()
   const lesson=pythonPracticeLessons[lessonId]
   const [source,setSource]=useState<string>(lesson.startCode)
   const [ready,setReady]=useState(false)
   const [busy,setBusy]=useState(false)
-  const [hydrated,setHydrated]=useState(false)
+  // OPS-091: hydration is bound to owner+lesson. The owner resolves async;
+  // writing before this owner's stored draft is read would overwrite it
+  // with the initial state, so writes and the editor wait for the read.
+  const [hydratedFor,setHydratedFor]=useState<string|null>(null)
+  const hydrated=hydratedFor!==null&&hydratedFor===`${owner}:${lessonId}`
   const [savedAt,setSavedAt]=useState<string|null>(null)
   const [saveFailed,setSaveFailed]=useState(false)
   const [passed,setPassed]=useState(false)
@@ -48,11 +57,14 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
   const customActive=useRef(false)
   const customTimeout=useRef<ReturnType<typeof setTimeout>|null>(null)
   const customArgsRef=useRef<string[]>([])
+  const ownerRef=useRef(owner);ownerRef.current=owner
+  const runOwnerRef=useRef<string|null>(null)
 
   useEffect(()=>{
+    if(!isKnownOwner(owner))return
     const timer=window.setTimeout(()=>{
     try {
-      const raw=window.localStorage.getItem(PREFIX+lessonId)
+      const raw=readOwnerScoped(owner,PREFIX+lessonId)
       if(raw) {
         const draft=JSON.parse(raw) as {source?:string;passed?:boolean;practiceB?:boolean;savedAt?:string}
         if(typeof draft.source==='string'&&draft.source.length<=5000)setSource(draft.source)
@@ -61,20 +73,20 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
         if(typeof draft.savedAt==='string')setSavedAt(draft.savedAt)
       }
     } catch { /* Local storage may be blocked; the editor still works. */ }
-    setHydrated(true)
+    setHydratedFor(`${owner}:${lessonId}`)
     },0)
     return ()=>clearTimeout(timer)
-  },[lessonId])
+  },[lessonId,owner])
 
   useEffect(()=>{
-    if(!hydrated)return
+    if(!hydrated||!isKnownOwner(owner))return
     try {
       const time=new Date().toISOString()
-      window.localStorage.setItem(PREFIX+lessonId,JSON.stringify({source,passed,practiceB,savedAt:time}))
+      if(!writeOwnerScoped(owner,PREFIX+lessonId,JSON.stringify({source,passed,practiceB,savedAt:time})))throw new Error('save failed')
       window.setTimeout(()=>setSavedAt(time),0)
       window.setTimeout(()=>setSaveFailed(false),0)
     } catch { window.setTimeout(()=>setSaveFailed(true),0) /* Browser privacy or storage limits may block saving. */ }
-  },[lessonId,source,passed,practiceB,hydrated])
+  },[lessonId,owner,source,passed,practiceB,hydrated])
 
   useEffect(()=>{
     const probe=window.setInterval(()=>frame.current?.contentWindow?.postMessage({kind:'PING'},'*'),300)
@@ -105,6 +117,9 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
         setObserved(results.filter((x):x is string=>typeof x==='string'))
         const verdict=gradeMultiCases(lesson.cases,results,event.data.error??null)
         setPassed(verdict.passed);setPassedCount(verdict.passedCount)
+        // OPS-082 P1-04: 全部用例真实判定通过才登记；运行期间身份
+        // 切换则不登记到新身份。非开放课节由登记表拒绝。
+        if(verdict.passed&&runOwnerRef.current&&runOwnerRef.current===ownerRef.current)recordCourseCompletion(runOwnerRef.current,lessonId)
         setStatus(event.data.error?'程序报错：'+event.data.error:verdict.feedback)
         const firstCaseError=results.find((x):x is string=>typeof x==='string'&&x.startsWith('ERROR:'))
         if(event.data.error)setHintLayers(pythonHintLayers(event.data.error).layers)
@@ -121,6 +136,7 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
     if(busy||!ready||!frame.current?.contentWindow)return
     if(source.length>5000){setStatus('代码超过5000字符，无法运行。');return}
     id.current+=1
+    runOwnerRef.current=owner
     active.current=true
     setBusy(true);setPassed(false);setPassedCount(0);setObserved([])
     setStatus('正在加载 Pyodide 并开始真实多用例运行……')
@@ -137,6 +153,9 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
     setCustomBusy(true);setCustomResult(null)
     customTimeout.current=setTimeout(()=>{frame.current?.contentWindow?.postMessage({kind:'STOP',id:customId.current},'*');customActive.current=false;setCustomBusy(false);setCustomResult('引擎加载超时，请检查网络。')},35000)
     frame.current.contentWindow.postMessage({kind:'RUN_CUSTOM',id:customId.current,source,function:lesson.cases[0].function,args:[...customArgs]},'*')
+  }
+  if (!isKnownOwner(owner) || !hydrated) {
+    return <main className="min-h-screen px-4 py-8"><p role="alert">当前账号无法确认，课堂草稿已锁定。请刷新页面后重试。</p></main>
   }
   return <main className="min-h-screen bg-[var(--kc-canvas)] px-4 py-7">
     <div className="mx-auto max-w-6xl space-y-5">

@@ -350,7 +350,7 @@ export function useLaunchLessonCompletion({
       let syncResult: Awaited<ReturnType<typeof syncGuestSnapshot>>
       try {
         syncResult = await syncGuestSnapshot({
-          onboarding: readOnboardingSession(),
+          onboarding: readOnboardingSession(owner),
           progress: nextProgress,
         })
       } catch {
@@ -406,7 +406,7 @@ export function useLaunchLessonCompletion({
     let syncResult: Awaited<ReturnType<typeof syncGuestSnapshot>>
     try {
       syncResult = await syncGuestSnapshot({
-        onboarding: readOnboardingSession(),
+        onboarding: readOnboardingSession(owner),
         progress: pending,
       })
     } catch {
@@ -446,7 +446,7 @@ export function useLaunchLessonCompletion({
     completingRef.current = false
     setIsCompleting(false)
     return 'completed'
-  }, [navigateToComplete, onClearDrafts, scheduleNavigationArrivalCheck])
+  }, [navigateToComplete, onClearDrafts, owner, scheduleNavigationArrivalCheck])
 
   const continueLocalOnly = useCallback(() => {
     // Explicit choice: the local save is real, the cloud copy is missing,

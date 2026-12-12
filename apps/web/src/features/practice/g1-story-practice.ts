@@ -2378,13 +2378,41 @@ export function sourceStepFor(exercise: StoryPracticeExercise): { lesson: StoryL
   return step ? { lesson, step } : null
 }
 
-export function evaluateG1StoryPractice(
+/**
+ * OPS-088：练习判定用的关卡 = 源关卡 + 练习目标 / 积木 / 台词 / 点击次数。
+ * 练习判定（evaluateG1StoryPractice）与 V3 工作台的单关练习课共用这一个构造，
+ * 两边送进 judgeStory 的 goal / requiredClicks / 运行素材始终是同一份。
+ */
+export function storyPracticeJudgeStep(
   exercise: StoryPracticeExercise,
+  practiceGoal: NonNullable<StoryPracticeExercise['practiceGoal']>,
+  step: StoryStep,
+): StoryStep {
+  return {
+    ...step,
+    allowedBlocks: exercise.allowedBlocks,
+    starterBlocks: exercise.starterBlocks,
+    sayChoices: [...(exercise.sayChoices ?? step.sayChoices)],
+    goal: {
+      checks: practiceGoal.checks,
+      ...(practiceGoal.extension ? { extension: practiceGoal.extension } : {}),
+    },
+    ...(exercise.requiredClicks !== undefined ? { requiredClicks: exercise.requiredClicks } : {}),
+  }
+}
+
+/**
+ * OPS-088：对白练习（G1-U1-L02）的判定，原样取自 evaluateG1StoryPractice 的对白分支：
+ * 课堂同一个 judgeTurnTakingProgram，换成练习的期望序列，再叠加第三句 / 句数 / 每人句数要求。
+ * 旧共享运行器与 V3 对白工作台共用这一个函数。
+ */
+export function judgeDialoguePractice(
+  exercise: StoryPracticeExercise,
+  dialogueExpected: NonNullable<StoryPracticeExercise['dialogueExpected']>,
   blocks: ProgramBlock[],
-  clicks: string[] = [],
 ): G1StoryPracticeCheck {
-  if (exercise.dialogueExpected) {
-    const result = judgeTurnTakingProgram(blocks, exercise.dialogueExpected)
+  {
+    const result = judgeTurnTakingProgram(blocks, dialogueExpected)
     const fail = (failure: string, message = result.message): G1StoryPracticeCheck => ({
       passed: false,
       failure,
@@ -2407,23 +2435,21 @@ export function evaluateG1StoryPractice(
     }
     return { passed: true, failure: null, message: exercise.successText, judgment: null, dialogue: result }
   }
+}
+
+export function evaluateG1StoryPractice(
+  exercise: StoryPracticeExercise,
+  blocks: ProgramBlock[],
+  clicks: string[] = [],
+): G1StoryPracticeCheck {
+  if (exercise.dialogueExpected) return judgeDialoguePractice(exercise, exercise.dialogueExpected, blocks)
 
   const resolved = sourceStepFor(exercise)
   if (!resolved || !exercise.practiceGoal) {
     return { passed: false, failure: 'missing_lesson', message: '这道练习依赖的课堂关卡还没有集成。', judgment: null, dialogue: null }
   }
   const { lesson, step } = resolved
-  const practiceStep: StoryStep = {
-    ...step,
-    allowedBlocks: exercise.allowedBlocks,
-    starterBlocks: exercise.starterBlocks,
-    sayChoices: [...(exercise.sayChoices ?? step.sayChoices)],
-    goal: {
-      checks: exercise.practiceGoal.checks,
-      ...(exercise.practiceGoal.extension ? { extension: exercise.practiceGoal.extension } : {}),
-    },
-    ...(exercise.requiredClicks !== undefined ? { requiredClicks: exercise.requiredClicks } : {}),
-  }
+  const practiceStep = storyPracticeJudgeStep(exercise, exercise.practiceGoal, step)
   const judgment = judgeStory(lesson, practiceStep, blocks, { clicks })
   return {
     passed: judgment.passed,

@@ -1,6 +1,17 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
+// R4: shell drafts are owner-scoped; tests render under a confirmed guest.
+vi.mock('../lesson-draft-boundary', async () => {
+  const { createContext } = await import('react')
+  return {
+    LessonDraftOwnerContext: createContext<string | undefined>(
+      'guest:11111111-1111-4111-8111-111111111111',
+    ),
+    LessonDraftBoundary: ({ children }: { children: React.ReactNode }) => children,
+  }
+})
+
 import { DEMO_A } from './demo-contracts'
 import { LessonWorkspace } from './lesson-workspace'
 import type { EngineAdapter, EngineState, RunEvent, SlotRunAdapter } from './workspace-adapters'
@@ -107,7 +118,7 @@ function DraftProbeSlot(props: EditorSlotProps) {
 
 function seedDraft(lessonId: string, script: unknown) {
   window.localStorage.setItem(
-    `kidscoding-draft:${lessonId}`,
+    `kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:${lessonId}`,
     JSON.stringify({ lessonId, savedAt: '2026-11-04T00:00:00.000Z', script }),
   )
 }
@@ -146,7 +157,7 @@ describe('OPS-028 runAdapter-owned draft validation (3d)', () => {
     )
     expect(screen.queryByTestId('ws-save-message')).toBeNull()
     expect(screen.getByTestId('ws-save-chip')).not.toHaveTextContent('已保存到本机')
-    expect(window.localStorage.getItem('kidscoding-draft:demo-a')).toContain('今天学到了循环')
+    expect(window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:demo-a')).toContain('今天学到了循环')
   })
 
   it('runAdapter acceptance wins over a rejecting mounted adapter (no wrongful veto)', () => {
@@ -181,7 +192,7 @@ describe('OPS-028 runAdapter-owned draft validation (3d)', () => {
       '{"version":1,"items":["initial"]}',
     )
     expect(screen.queryByTestId('ws-save-message')).toBeNull()
-    expect(window.localStorage.getItem('kidscoding-draft:demo-a')).toContain('今天学到了循环')
+    expect(window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:demo-a')).toContain('今天学到了循环')
   })
 
   it('a throwing runAdapter validator is invalid (fail-closed, no crash)', () => {
@@ -199,7 +210,7 @@ describe('OPS-028 runAdapter-owned draft validation (3d)', () => {
       '{"version":1,"items":["initial"]}',
     )
     expect(screen.queryByTestId('ws-save-message')).toBeNull()
-    expect(window.localStorage.getItem('kidscoding-draft:demo-a')).toContain('今天学到了循环')
+    expect(window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:demo-a')).toContain('今天学到了循环')
   })
 
   it('fallback preserved: a runAdapter without a validator defers to the mounted adapter', () => {
@@ -261,7 +272,7 @@ describe('OPS-028 JSON import legitimacy validation', () => {
     expect(screen.getByTestId('ws-notice')).not.toHaveTextContent('已导入作品数据')
     // No autosave of the rejected payload, even after the debounce window.
     await new Promise((resolve) => setTimeout(resolve, 1300))
-    expect(window.localStorage.getItem('kidscoding-draft:demo-a')).toBeNull()
+    expect(window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:demo-a')).toBeNull()
   })
 
   it('importing a valid JSON payload into an editorSlot is accepted', async () => {
@@ -299,7 +310,7 @@ describe('OPS-028 JSON import legitimacy validation', () => {
     expect(screen.getByTestId('ws-draft-probe-initial')).toHaveTextContent(
       '{"version":1,"items":["initial"]}',
     )
-    expect(window.localStorage.getItem('kidscoding-draft:demo-a')).toBeNull()
+    expect(window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:demo-a')).toBeNull()
   })
 
   it('importing with a throwing validator is rejected (fail-closed, no crash)', async () => {
@@ -323,7 +334,7 @@ describe('OPS-028 JSON import legitimacy validation', () => {
     )
     expect(screen.getByTestId('ws-notice')).not.toHaveTextContent('已导入作品数据')
     await new Promise((resolve) => setTimeout(resolve, 1300))
-    expect(window.localStorage.getItem('kidscoding-draft:demo-a')).toBeNull()
+    expect(window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:demo-a')).toBeNull()
   })
 
   it('importing illegal JSON with no validator anywhere is accepted (?? true)', async () => {
@@ -404,6 +415,6 @@ describe('OPS-028 JSON import legitimacy validation', () => {
     )
     expect(screen.getByTestId('ws-notice')).not.toHaveTextContent('已导入作品数据')
     await new Promise((resolve) => setTimeout(resolve, 1300))
-    expect(window.localStorage.getItem('kidscoding-draft:demo-a')).toBeNull()
+    expect(window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:demo-a')).toBeNull()
   })
 })

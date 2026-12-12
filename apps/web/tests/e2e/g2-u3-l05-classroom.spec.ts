@@ -12,7 +12,7 @@ import {readFileSync} from 'node:fs'
 import {expect, test, type Page, type TestInfo} from '@playwright/test'
 
 const URL = '/learn/g2-u3-l05'
-const DRAFT_KEY = 'kidscoding-draft:G2-U3-L05'
+// OPS-091: draft key is owner-scoped (kids-lesson-owner-v1:guest%3A<uuid>:kidscoding-draft:<lesson>); located by suffix.
 
 // 本地沙箱的浏览器没有中文字体，汉字会渲染成空白，宽度也不对（溢出检查会失真）。
 // 设置 L02_CJK_FONT_FILE 指向一个 woff2 中文字体即可注入；CI 的 Chrome 自带中文字体，不需要设置。
@@ -30,7 +30,7 @@ async function injectCjkFont(page: Page) {
 
 async function open(page: Page, opts: {fresh?: boolean} = {}) {
   await injectCjkFont(page)
-  if (opts.fresh !== false) await page.addInitScript(() => { if (!sessionStorage.getItem('l5-keep')) localStorage.removeItem('kidscoding-draft:G2-U3-L05') })
+  if (opts.fresh !== false) await page.addInitScript(() => { if (!sessionStorage.getItem('l5-keep')) { localStorage.removeItem('kidscoding-draft:G2-U3-L05'); for (const k of Object.keys(localStorage)) if (k.startsWith('kids-lesson-owner-v1:') && k.endsWith(':kidscoding-draft:G2-U3-L05')) localStorage.removeItem(k) } })
   await page.goto(URL)
   await expect(page.getByTestId('l5-engine-status')).toHaveText('Scratch VM 已就绪', {timeout: 60_000})
 }
@@ -145,7 +145,7 @@ async function noHorizontalOverflow(page: Page) {
 
 const programAttr = async (page: Page) => (await page.getByTestId('l5-script-host').getAttribute('data-program-json'))!
 const programOf = async (page: Page) => JSON.parse(await programAttr(page))
-const draftKeys = (page: Page) => page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('kidscoding-draft')))
+const draftKeys = (page: Page) => page.evaluate(() => Object.keys(localStorage).filter(k => k.includes(':kidscoding-draft:')))
 /** 数字框改完后，工作区同步到程序要一点时间：轮询到期望的结构再往下。 */
 const expectProgram = (page: Page, expected: unknown) => expect.poll(() => programOf(page)).toEqual(expected)
 
@@ -373,7 +373,7 @@ for (const vp of VIEWPORTS) {
         await expect(page.getByTestId('l5-engine-status')).toHaveText('Scratch VM 已就绪', {timeout: 60_000})
         await expect(page.getByTestId('l5-level-solve')).toHaveAttribute('aria-current', 'step')
         await expectProgram(page, standard())
-        await expect.poll(() => draftKeys(page)).toEqual([DRAFT_KEY])
+        await expect.poll(async () => { const ks = await draftKeys(page); return ks.length === 1 && /^kids-lesson-owner-v1:guest%3A[^:]+:kidscoding-draft:G2-U3-L05$/.test(ks[0]) }).toBe(true)
         // 草稿里不含运行结果：没运行过就不会有“已通过”，舞台回到本关起点
         await expect(page.getByTestId('l5-level-solve')).toHaveAttribute('data-done', 'false')
         await expect(stage(page)).toHaveAttribute('data-time-left', '10')
@@ -383,13 +383,13 @@ for (const vp of VIEWPORTS) {
         await expect(page.getByTestId('l5-pred-time')).toHaveValue('-5')
         await expect(page.getByTestId('l5-pred-after-no')).toBeChecked()
         // 损坏的草稿：不是 JSON
-        await page.evaluate(() => { localStorage.setItem('kidscoding-draft:G2-U3-L05', '{不是草稿'); sessionStorage.setItem('l5-keep', '1') })
+        await page.evaluate(() => { const k = Object.keys(localStorage).find(x => x.startsWith('kids-lesson-owner-v1:') && x.endsWith(':kidscoding-draft:G2-U3-L05'))!; localStorage.setItem(k, '{不是草稿'); sessionStorage.setItem('l5-keep', '1') })
         await page.reload()
         await expect(page.getByTestId('l5-engine-status')).toHaveText('Scratch VM 已就绪', {timeout: 60_000})
         await expect(page.getByTestId('l5-level-explore')).toHaveAttribute('aria-current', 'step')
         // 别课的草稿（lessonId 对不上）：同样拒绝，回到初始状态
         await page.evaluate(() => {
-          localStorage.setItem('kidscoding-draft:G2-U3-L05', JSON.stringify({lessonId: 'G2-U3-L04', savedAt: new Date().toISOString(), script: {version: 1, levelId: 'solve', levels: {}, explore: {time: '', after: ''}}}))
+          localStorage.setItem(Object.keys(localStorage).find(x => x.startsWith('kids-lesson-owner-v1:') && x.endsWith(':kidscoding-draft:G2-U3-L05'))!, JSON.stringify({lessonId: 'G2-U3-L04', savedAt: new Date().toISOString(), script: {version: 1, levelId: 'solve', levels: {}, explore: {time: '', after: ''}}}))
           sessionStorage.setItem('l5-keep', '1')
         })
         await page.reload()

@@ -1,6 +1,17 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+// R4: shell drafts are owner-scoped; tests render under a confirmed guest.
+vi.mock('../lesson-draft-boundary', async () => {
+  const { createContext } = await import('react')
+  return {
+    LessonDraftOwnerContext: createContext<string | undefined>(
+      'guest:11111111-1111-4111-8111-111111111111',
+    ),
+    LessonDraftBoundary: ({ children }: { children: React.ReactNode }) => children,
+  }
+})
+
 import { DEMO_A, DEMO_B } from './demo-contracts'
 import { buildJudgment } from './demo-judging'
 import { draftKeyFor, type LessonContract } from './lesson-contract'
@@ -153,7 +164,7 @@ describe('LessonWorkspace shell (fake engine)', () => {
     fireEvent.click(screen.getByTestId('ws-file-menu-button'))
     fireEvent.click(screen.getByTestId('ws-file-save'))
     expect(screen.getByTestId('ws-save-chip')).toHaveTextContent('已保存到本机')
-    expect(window.localStorage.getItem('kidscoding-draft:demo-a')).toMatch('when_start')
+    expect(window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:demo-a')).toMatch('when_start')
   })
 
   it('goal strip shows only the current goal until expanded', () => {
@@ -279,7 +290,7 @@ class RejectingDraftAdapter extends FakeAdapter {
 
 function seedDraft(lessonId: string, script: unknown) {
   window.localStorage.setItem(
-    `kidscoding-draft:${lessonId}`,
+    `kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:${lessonId}`,
     JSON.stringify({ lessonId, savedAt: '2026-11-04T00:00:00.000Z', script }),
   )
 }
@@ -415,7 +426,7 @@ describe('LessonWorkspace shell: slots + R1–R8 regressions', () => {
     expect(screen.getByTestId('ws-feedback-conclusion')).toHaveTextContent('已完成，已掌握')
     fireEvent.click(screen.getByTestId('ws-file-menu-button'))
     fireEvent.click(screen.getByTestId('ws-file-save'))
-    const draft = window.localStorage.getItem('kidscoding-draft:demo-a') ?? ''
+    const draft = window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:demo-a') ?? ''
     expect(draft).not.toMatch('passed')
     expect(draft).not.toMatch('conclusion')
     expect(draft).not.toMatch('judgment')
@@ -516,7 +527,7 @@ describe('LessonWorkspace shell: slots + R1–R8 regressions', () => {
     expect(screen.getByTestId('ws-summary-count')).toHaveTextContent('1 句')
     fireEvent.click(screen.getByTestId('ws-file-menu-button'))
     fireEvent.click(screen.getByTestId('ws-file-save'))
-    expect(window.localStorage.getItem('kidscoding-draft:demo-s')).toMatch('今天学了循环')
+    expect(window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:demo-s')).toMatch('今天学了循环')
     unmount()
     // Fresh mount restores the saved summary text through the slot.
     render(
@@ -622,8 +633,8 @@ describe('LessonWorkspace round 3 (slots, hints, switch flush, phone defaults)',
       act(() => {
         vi.advanceTimersByTime(5000)
       })
-      expect(window.localStorage.getItem('kidscoding-draft:demo-a')).toContain('"steps":42')
-      expect(window.localStorage.getItem('kidscoding-draft:demo-b')).toBeNull()
+      expect(window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:demo-a')).toContain('"steps":42')
+      expect(window.localStorage.getItem('kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:demo-b')).toBeNull()
     } finally {
       vi.useRealTimers()
     }

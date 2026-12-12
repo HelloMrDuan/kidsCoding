@@ -28,7 +28,10 @@ import {
  *
  * 2026-12-07 refinement: the preview scene is now composed from the real
  * classroom art per stage (G0 grid lesson, G1 theatre story, G2 Scratch stage,
- * G3 self-made-block workshop) instead of one standalone sprite. Practice and
+ * G3 self-made-block workshop) instead of one standalone sprite. The backdrop
+ * and characters are real classroom art; the speech bubble and command chips
+ * are generic per-variant illustrations, explicitly labelled 示意 on the page
+ * — they are NOT this lesson's real dialogue or block sequence. Practice and
  * unit-project cards carry a thumbnail derived from the practice engine's real
  * data (grid level / story / Scratch), never unrelated decoration.
  */
@@ -69,8 +72,10 @@ export type CourseDetailScene = {
   /** Licensed in-repo backdrop art (forest/garden/stage...). */
   backdrop?: string
   characters: { id: CharacterId; slot: CourseSceneCharacterSlot }[]
-  /** Real lesson line shown in the theatre bubble, e.g. the G1 opening line. */
+  /** Illustrative theatre bubble (generic per variant, labelled 示意). */
   bubble?: string
+  /** Visible note marking the bubble/chips as illustrative, not lesson copy. */
+  illustrativeNote?: string
   chips: CourseSceneChip[]
   /** Six self-made-block star flags for the G3 workshop preview. */
   flagCount?: number
@@ -235,7 +240,7 @@ function firstScenery(detail: DetailedLesson | null): string | null {
   return detail?.steps?.find((step) => step.level?.scenery)?.level?.scenery ?? null
 }
 
-/** Composed previews reuse only real classroom art and real lesson copy. */
+/** Backdrops/characters are real classroom art; bubble/chips are illustrative. */
 function sceneFor(lessonId: string, detail: DetailedLesson | null, focusConcept: string): CourseDetailScene | null {
   const storyLesson = getStoryLesson(lessonId)
   if (storyLesson) {
@@ -248,8 +253,10 @@ function sceneFor(lessonId: string, detail: DetailedLesson | null, focusConcept:
         { id: 'fox', slot: 'left' },
         { id: 'rabbit', slot: 'right' },
       ],
-      // The exact opening line this lesson asks the child to make the fox say.
+      // Generic theatre illustration (only G1-U1-L01's real opening line is
+      // this sentence); labelled 示意 so it never poses as lesson copy.
       bubble: '欢迎来到森林剧场',
+      illustrativeNote: '气泡与积木为示意，不是本课的真实台词与积木顺序',
       chips: [
         { label: '当故事开始', color: '#f0a73a' },
         { label: '说 开场白', color: '#4c97ff' },
@@ -265,6 +272,7 @@ function sceneFor(lessonId: string, detail: DetailedLesson | null, focusConcept:
       alt: 'Scratch 舞台上的春日公园里，小鸟精灵和绿旗积木',
       backdrop: '/kc-scenes/garden.svg',
       characters: [{ id: 'bird', slot: 'center' }],
+      illustrativeNote: '积木为示意，不是本课的真实积木顺序',
       chips: [
         { label: '当绿旗被点击', color: '#ffab19' },
         { label: '移到 x:80 y:60', color: '#4c97ff' },
@@ -281,6 +289,7 @@ function sceneFor(lessonId: string, detail: DetailedLesson | null, focusConcept:
       backdrop: '/kc-scenes/morning-glade.svg',
       characters: [{ id: 'robot', slot: 'left' }],
       flagCount: 6,
+      illustrativeNote: '积木为示意，不是本课的真实积木顺序',
       chips: [
         { label: '定义 画星形(大小)', color: '#ff6680' },
         { label: '重复执行 6 次', color: '#ffab19' },
@@ -300,6 +309,7 @@ function sceneFor(lessonId: string, detail: DetailedLesson | null, focusConcept:
         { id: 'fox', slot: 'left' },
         { id: 'bear', slot: 'right' },
       ],
+      illustrativeNote: '指令牌为示意，不是本课的真实指令顺序',
       chips: [
         { label: '开始', color: '#ffbf00' },
         { label: '向前 1 格', color: '#4c97ff' },

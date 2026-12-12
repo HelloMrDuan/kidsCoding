@@ -38,7 +38,9 @@
  */
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+
+import { LessonDraftOwnerContext } from '@/features/lessons/lesson-draft-boundary'
 import {
   DANCE_SHOW_STEPS,
 } from '@/features/lessons/dance-show/dance-show-steps'
@@ -101,6 +103,7 @@ const AMBER = '#ad6b20'
 const RED = '#d64c4c'
 
 export default function DanceShowStudioPage() {
+  const draftOwner = useContext(LessonDraftOwnerContext) ?? null
   const [panelOpen, setPanelOpen] = useState(false)
   const [currentStep, setCurrentStep] = useState(0)
   const [revealedHints, setRevealedHints] = useState<Record<string, number>>({})
@@ -180,7 +183,7 @@ export default function DanceShowStudioPage() {
         // 默认作品写进 IndexedDB，静默覆盖用户已保存的作品；
         // 恢复期间在 GUI 里编辑也会被 loadProject 覆盖。
         setRestoring(true)
-        const saved = await loadSavedProject().catch(() => null)
+        const saved = await loadSavedProject(draftOwner).catch(() => null)
         if (cancelled) return
         if (saved) {
           await client.loadProject({ format: 'sb3', data: saved.sb3 })
@@ -271,7 +274,7 @@ export default function DanceShowStudioPage() {
     ): Promise<boolean> => {
       setSavePhase('saving')
       try {
-        const at = await saveProjectToStore(sb3, source)
+        const at = await saveProjectToStore(draftOwner, sb3, source)
         setSavedInfo({ at, hash })
         setSavePhase('saved')
         setSaveError('')

@@ -8,11 +8,11 @@ import styles from './course-detail.module.css'
 /**
  * OPS-083: preview composed from real classroom art.
  *
- * Every element below already exists inside the published classroom: the
- * CharacterArt actors, the licensed /kc-scenes backdrops, the grid lesson's
- * treehouse + mushroom-house targets and the block colours. Nothing here is a
- * new illustration or an unrelated decoration; the composition just frames
- * them so the child can see what the lesson actually looks like.
+ * The backdrop and CharacterArt actors are real classroom art. The speech
+ * bubble and command chips are generic per-variant illustrations, rendered
+ * with a visible 示意 note so they never pose as this lesson's real dialogue
+ * or block sequence. The composition frames the real art so the child can
+ * see what the lesson's stage looks like.
  */
 
 /** Six flags of different sizes — the G3 G3-U1-L01 outcome ("尺寸按输入参数变化"). */
@@ -112,6 +112,12 @@ export function CourseSceneCard({ scene }: { scene: CourseDetailScene }) {
 
         <figcaption className={styles.sceneLabel}>课堂预览 · {scene.label}</figcaption>
       </div>
+
+      {scene.illustrativeNote ? (
+        <p className={styles.illustrativeNote} data-testid="course-detail-scene-illustrative">
+          示意：{scene.illustrativeNote}
+        </p>
+      ) : null}
 
       {scene.chips.length ? (
         <div className={styles.chipStrip}>

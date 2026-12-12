@@ -21,8 +21,9 @@ import { expect, test, type Page } from '@playwright/test'
  */
 const ROUTE = '/learn/story-lab/G1-U1-L02'
 const L01_ROUTE = '/learn/story-lab/G1-U1-L01'
-const KEY = 'kidscoding-draft:G1-U1-L02'
-const L01_KEY = 'kidscoding-draft:G1-U1-L01'
+// OPS-091: autosave writes the owner-scoped key; locate it by suffix.
+const KEY = ':kidscoding-draft:G1-U1-L02'
+const L01_KEY = ':kidscoding-draft:G1-U1-L01'
 const LEGACY_KEY = 'kids-story-lesson-v1:G1-U1-L02'
 // Evidence is resolved relative to this spec file so it works on any
 // machine (CI Runner included), not just the author's workstation:
@@ -77,8 +78,11 @@ async function goToStep(page: Page, stepId: string) {
 
 async function draftProgramLength(page: Page, stepId: string, key: string = KEY) {
   return page.evaluate(
-    ({ key: k, stepId: id }) => {
-      const raw = window.localStorage.getItem(k)
+    ({ key: suffix, stepId: id }) => {
+      const k = Object.keys(window.localStorage).find(
+        (item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix),
+      )
+      const raw = k ? window.localStorage.getItem(k) : null
       if (!raw) return -1
       const parsed = JSON.parse(raw) as { script?: { programs?: Record<string, unknown[]> } }
       return parsed.script?.programs?.[id]?.length ?? -1
@@ -380,8 +384,11 @@ test('E5 desktop: switching lessonId does not pollute the saved draft', async ({
   // read right after waitForShellSaved is racy.
   await expect
     .poll(async () =>
-      page.evaluate((key) => {
-        const raw = window.localStorage.getItem(key)
+      page.evaluate((suffix) => {
+        const key = Object.keys(window.localStorage).find(
+          (item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix),
+        )
+        const raw = key ? window.localStorage.getItem(key) : null
         const parsed = JSON.parse(raw!) as {
           script?: { programs?: Record<string, { type: string; line?: string }[]> }
         }
@@ -389,21 +396,21 @@ test('E5 desktop: switching lessonId does not pollute the saved draft', async ({
       }, KEY),
     )
     .toEqual(['when_start', 'hello', 'switch_character', 'glad'])
-  const saved = await page.evaluate((key) => window.localStorage.getItem(key), KEY)
+  const saved = await page.evaluate((suffix) => { const key = Object.keys(window.localStorage).find((item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix)); return key ? window.localStorage.getItem(key) : null }, KEY)
   expect(saved).not.toBeNull()
 
   // The route guard still 404s for a lesson that does not exist.
   const resp = await page.goto('/learn/story-lab/G1-U1-L99')
   expect(resp?.status()).toBe(404)
-  await expect.poll(() => page.evaluate((key) => window.localStorage.getItem(key), KEY)).toBe(saved)
+  await expect.poll(() => page.evaluate((suffix) => { const key = Object.keys(window.localStorage).find((item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix)); return key ? window.localStorage.getItem(key) : null }, KEY)).toBe(saved)
   // The legacy key is abandoned (Q9 option A): it is never written.
   expect(await page.evaluate((key) => window.localStorage.getItem(key), LEGACY_KEY)).toBeNull()
 
   // The sibling lesson loads on its own route without touching this draft.
   await page.goto(L01_ROUTE)
   await expect(page.getByTestId('story-lab-title-row')).toContainText('给狐狸一个开场')
-  await expect.poll(() => page.evaluate((key) => window.localStorage.getItem(key), KEY)).toBe(saved)
-  expect(await page.evaluate((key) => window.localStorage.getItem(key), L01_KEY)).toBeNull()
+  await expect.poll(() => page.evaluate((suffix) => { const key = Object.keys(window.localStorage).find((item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix)); return key ? window.localStorage.getItem(key) : null }, KEY)).toBe(saved)
+  expect(await page.evaluate((suffix) => Object.keys(window.localStorage).some((item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix)), L01_KEY)).toBe(false)
 
   // Back on this lesson the draft is restored intact and still runs.
   await page.goto(ROUTE)

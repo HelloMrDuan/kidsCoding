@@ -32,7 +32,7 @@ async function open(page: Page, url: string, engine: 'l2' | 'l3' | 'l4' | 'l5' |
     if (sessionStorage.getItem('ops065-seeded')) return
     sessionStorage.setItem('ops065-seeded', '1')
     for (const key of Object.keys(localStorage)) {
-      if (key.startsWith('kidscoding-draft:') || key.startsWith('kids-post-practice-v1:')) localStorage.removeItem(key)
+      if (key.includes(':kidscoding-draft:') || key.startsWith('kidscoding-draft:') || key.startsWith('kids-post-practice-v1:')) localStorage.removeItem(key)
     }
   })
   await page.goto(url)
@@ -153,8 +153,12 @@ async function noHorizontalOverflow(page: Page) {
 }
 
 function readEnvelope(page: Page, exerciseId: string) {
-  const key = `kids-post-practice-v1:guest:${exerciseId.replace(/[^A-Za-z0-9_-]+/g, '_')}`
-  return page.evaluate((k) => localStorage.getItem(k), key)
+  // OPS-091: practice key carries guest:<uuid>; locate by exercise suffix.
+  const suffix = `:${exerciseId.replace(/[^A-Za-z0-9_-]+/g, '_')}`
+  return page.evaluate((s) => {
+    const k = Object.keys(localStorage).find((key) => key.startsWith('kids-post-practice-v1:guest:') && key.endsWith(s))
+    return k ? localStorage.getItem(k) : null
+  }, suffix)
 }
 
 async function expectPracticePassed(page: Page, exerciseId: string) {
@@ -167,7 +171,8 @@ async function expectPracticePassed(page: Page, exerciseId: string) {
 }
 
 async function expectNoClassroomDraft(page: Page, lessonId: string) {
-  const keys = await page.evaluate((id) => Object.keys(localStorage).filter((key) => key === `kidscoding-draft:${id}`), lessonId)
+  // No classroom draft for this lesson under any owner (scoped or legacy).
+  const keys = await page.evaluate((id) => Object.keys(localStorage).filter((key) => key.endsWith(`:kidscoding-draft:${id}`) || key === `kidscoding-draft:${id}`), lessonId)
   expect(keys).toEqual([])
 }
 
@@ -187,8 +192,9 @@ for (const vp of VIEWPORTS) {
       await expectPracticePassed(page, 'G2-U3-L02/basic')
       await page.screenshot({path: info.outputPath(`G2-U3-L02-basic-${vpOf(info)}-passed.png`), fullPage: true})
       await expectNoClassroomDraft(page, 'G2-U3-L02')
-      const practiceDraft = await page.evaluate(() => Object.keys(localStorage).filter((key) => key === 'kidscoding-draft:G2-U3-L02-practice-basic'))
-      expect(practiceDraft).toEqual(['kidscoding-draft:G2-U3-L02-practice-basic'])
+      const practiceDraft = await page.evaluate(() => Object.keys(localStorage).filter((key) => key.endsWith(':kidscoding-draft:G2-U3-L02-practice-basic')))
+      expect(practiceDraft).toHaveLength(1)
+      expect(practiceDraft[0]).toMatch(/^kids-lesson-owner-v1:guest%3A[^:]+:kidscoding-draft:G2-U3-L02-practice-basic$/)
       await noHorizontalOverflow(page)
 
       await page.reload()
@@ -270,8 +276,9 @@ test.describe('G2-U3 单元项目', () => {
     const raw = await readEnvelope(page, 'G2-U3/project')
     expect(raw).not.toBeNull()
     expect(JSON.parse(raw!)).toMatchObject({engine: 'workspace', archiveKey: 'G2-U3-project', passed: false})
-    const draftKeys = await page.evaluate(() => Object.keys(localStorage).filter((key) => key === 'kidscoding-draft:G2-U3-project'))
-    expect(draftKeys).toEqual(['kidscoding-draft:G2-U3-project'])
+    const draftKeys = await page.evaluate(() => Object.keys(localStorage).filter((key) => key.endsWith(':kidscoding-draft:G2-U3-project')))
+    expect(draftKeys).toHaveLength(1)
+    expect(draftKeys[0]).toMatch(/^kids-lesson-owner-v1:guest%3A[^:]+:kidscoding-draft:G2-U3-project$/)
     await page.screenshot({path: testInfo.outputPath('G2-U3-project-desktop.png'), fullPage: true})
   })
 })

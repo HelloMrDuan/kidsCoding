@@ -32,7 +32,9 @@ const SAMPLES = [
     track: 'G2',
     variant: 'scratch',
     actors: 1,
-    cta: '/learn/scratch-lab/G2-U1-L01',
+    // OPS-086/#644 migrated G2-U1-L01 to the golden workbench; the detail
+    // CTA must follow the main registry route, not the old lab route.
+    cta: '/learn/scratch-lab/G2-U1-L01/golden',
   },
   {
     id: 'G3-U1-L01',
@@ -48,6 +50,20 @@ const seedDraft = (page: Page, key: string) =>
     localStorage.setItem(storageKey, JSON.stringify({ stepIndex: 0 }))
   }, key)
 
+// OPS-091/OPS-082: the owner is a concrete guest:<id>/user:<id> confirmed
+// by /api/lesson-draft-owner — never the bare legacy 'guest'. Completion is
+// seeded through the unified completedCourseIds registry, the same source
+// home/map/catalog/parent surfaces summarize.
+const confirmedOwner = async (page: Page): Promise<string> => {
+  const owner = await page.evaluate(async () => {
+    const response = await fetch('/api/lesson-draft-owner', { cache: 'no-store' })
+    if (!response.ok) return null
+    return ((await response.json()) as { owner?: unknown }).owner ?? null
+  })
+  expect(owner).toMatch(/^(guest|user):.+/)
+  return owner as string
+}
+
 const seedProgress = (page: Page, owner: string, lessonId: string) =>
   page.evaluate(
     ([progressKey, id]) => {
@@ -55,13 +71,14 @@ const seedProgress = (page: Page, owner: string, lessonId: string) =>
         progressKey,
         JSON.stringify({
           currentLessonId: null,
-          completedLessonIds: [id],
+          completedLessonIds: [],
+          completedCourseIds: [id],
           completedProjectIds: [],
           projectSnapshots: [],
         }),
       )
     },
-    [`kids-progress-owner-v1:${owner}:kc-progress`, lessonId] as const,
+    [`kids-progress-owner-v1:${encodeURIComponent(owner)}:kc-progress`, lessonId] as const,
   )
 
 const clearLessonStorage = (page: Page) =>
@@ -97,6 +114,9 @@ for (const sample of SAMPLES) {
     await expect(scene.locator('[data-slot]')).toHaveCount(sample.actors)
     // The command strip makes the scene teach, not decorate.
     await expect(scene.locator('[class*="commandChip"]').first()).toBeVisible()
+    // Generic bubble/chips are explicitly labelled illustrative (示意), so
+    // they never pose as this lesson's real dialogue or block sequence.
+    await expect(page.getByTestId('course-detail-scene-illustrative')).toContainText('示意')
 
     await expect(page.getByTestId('course-detail-goals')).toBeVisible()
     await expect(page.getByTestId('course-detail-route')).toBeVisible()
@@ -121,17 +141,19 @@ test('OPS-083: CTA reflects a saved draft and a completed lesson without inventi
   page,
 }) => {
   // G0 (grid classroom) and G1 (story envelope) both store drafts in
-  // localStorage under owner-scoped keys; the owner is `guest` without a
-  // session cookie.
-  const owner = 'guest'
+  // localStorage under the confirmed owner's exact scoped keys.
+  await page.goto('/learn/catalog/G0-U1-L01')
+  const owner = await confirmedOwner(page)
+  const scoped = (legacyKey: string) =>
+    `kids-lesson-owner-v1:${encodeURIComponent(owner)}:${legacyKey}`
   const cases = [
     {
       lessonId: 'G0-U1-L01',
-      draftKey: `kids-lesson-owner-v1:${owner}:kids-grid-lesson-v1:G0-U1-L01`,
+      draftKey: scoped('kids-grid-lesson-v1:G0-U1-L01'),
     },
     {
       lessonId: 'G1-U1-L01',
-      draftKey: `kids-lesson-owner-v1:${owner}:kidscoding-draft:G1-U1-L01`,
+      draftKey: scoped('kidscoding-draft:G1-U1-L01'),
     },
   ]
 
@@ -156,6 +178,36 @@ test('OPS-083: CTA reflects a saved draft and a completed lesson without inventi
     )
     await expect(page.locator('[data-course-detail-cta]')).toContainText('再学一次')
   }
+})
+
+test('OPS-083: CTA while identity is unconfirmed stays start and clickable, then resolves', async ({
+  page,
+}) => {
+  // Item 6 consistency, source-of-truth = course-detail-cta.tsx: while the
+  // owner is unconfirmed the CTA reads no storage, shows the first-visit
+  // label, and stays a real link into the classroom (not locked). Once the
+  // owner API confirms, a saved draft flips it to 继续学习.
+  let release: () => void = () => {}
+  const gate = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await page.route('**/api/lesson-draft-owner', async (route) => {
+    await gate
+    await route.fulfill({ json: { owner: 'guest:00000000-0000-4000-8000-000000000083' } })
+  })
+  await page.goto('/learn/catalog/G0-U1-L01')
+  await seedDraft(
+    page,
+    `kids-lesson-owner-v1:${encodeURIComponent('guest:00000000-0000-4000-8000-000000000083')}:kids-grid-lesson-v1:G0-U1-L01`,
+  )
+  const cta = page.locator('[data-course-detail-cta]')
+  await expect(cta).toHaveAttribute('data-entry-state', 'start')
+  await expect(cta).toContainText('开始学习')
+  await expect(cta).toHaveAttribute('href', '/studio/blockly/grid/G0-U1-L01')
+  release()
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await expect(cta).toHaveAttribute('data-entry-state', 'continue')
+  await expect(cta).toContainText('继续学习')
 })
 
 test('OPS-083: practice anchor lands below the sticky topbar', async ({ page }) => {
@@ -185,6 +237,15 @@ test('OPS-083: every core stage renders the shared template beyond the approved 
     await expect(page.getByRole('heading', { level: 1 })).not.toBeEmpty()
     await expect(page.getByTestId('course-detail-goals')).toBeVisible()
   }
+
+  // G2-U2-L02 is not opened in golden yet: the detail CTA keeps the old
+  // classroom entry (no /golden) until SYS-125 + its own acceptance.
+  await page.goto('/learn/catalog/G2-U2-L02')
+  await expect(page.getByTestId('course-detail')).toBeVisible()
+  await expect(page.locator('[data-course-detail-cta]')).toHaveAttribute(
+    'href',
+    '/learn/scratch-lab/G2-U2-L02',
+  )
 })
 
 const CORE_LESSON_IDS = ['G0', 'G1', 'G2', 'G3'].flatMap((track) =>

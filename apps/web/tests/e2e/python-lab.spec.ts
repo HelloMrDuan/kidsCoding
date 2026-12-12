@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { expectUnifiedCompletion } from './_fixtures/unified-completion'
 
 test('real Pyodide evaluates the first Python lesson, then corrects a failure', async ({ page }) => {
   test.setTimeout(180_000)
@@ -15,6 +16,8 @@ test('real Pyodide evaluates the first Python lesson, then corrects a failure', 
   await run.click()
   await expect(page.getByTestId('python-passed')).toBeVisible({timeout:70_000})
   await expect(page.getByTestId('python-output')).toHaveText('你好，编程世界')
+  // OPS-082: Python 真实判定通过已登记统一进度。
+  await expectUnifiedCompletion(page, 'P0-U1-L01')
 })
 
 test('TQ-005 first lesson saves its draft and counts only an edited custom greeting as practice B', async ({ page }) => {

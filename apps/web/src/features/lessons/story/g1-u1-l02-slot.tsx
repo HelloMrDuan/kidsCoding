@@ -33,16 +33,17 @@
 
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 
-import {
-  G1_U1_L02_STORY_LESSON,
-  L02_SAY_CHOICES,
-} from '@/content/curriculum/g1-u1-story-lessons'
+import { L02_SAY_CHOICES } from '@/content/curriculum/g1-u1-story-lessons'
 import { getKidsBlockLabel } from '@/features/lessons/blockly/block-labels'
 import type { ProgramBlock } from '@/features/lessons/blockly/program-tree'
 import { ReadAloudButton } from '@/features/lessons/voice/read-aloud'
+import { BlocklyStudioMission, BlocklyStudioSteps } from '@/features/lessons/workspace/blockly-studio-layout'
+import { PracticeHintCoachCard } from '@/features/lessons/workspace/practice-hint-coach'
 import type { EditorSlotProps, JudgmentResult } from '@/features/lessons/workspace/workspace-slots'
+import { LessonDraftOwnerContext } from '@/features/lessons/lesson-draft-boundary'
+import { recordCourseCompletion } from '@/features/progress/course-completion'
 
 import {
   findStoryWorkspace,
@@ -52,7 +53,8 @@ import {
   storySnapshot,
 } from './g1-u1-l02-blockly-ops'
 import { coerceStoryDraft, emptyStoryDraft, type StorySlotData } from './g1-u1-l02-draft'
-import { buildTurnTakingJudgment, judgeTurnTakingProgram } from './g1-u1-l02-judging'
+import { buildTurnTakingJudgment } from './g1-u1-l02-judging'
+import { useTurnTakingLesson } from './g1-u1-l02-lesson-context'
 
 /**
  * 会话内最近一次好草稿（模块级，仅本页会话内有效）：外壳把外来课节的
@@ -83,9 +85,26 @@ function blockLabel(block: ProgramBlock): string {
   return base
 }
 
-export function TurnTakingEditorSlot({ initial, onChange, editable, shell, onJudgment }: EditorSlotProps) {
-  const lesson = G1_U1_L02_STORY_LESSON
-  const [draft, setDraft] = useState<StorySlotData>(() => coerceStoryDraft(initial))
+type TurnTakingEditorProps = EditorSlotProps & {
+  goldenLayout?: boolean
+  v3?: boolean
+  onRunRequest?: () => void
+}
+
+export function TurnTakingEditorSlot({
+  initial,
+  onChange,
+  editable,
+  shell,
+  onJudgment,
+  v3 = false,
+  onRunRequest,
+}: TurnTakingEditorProps) {
+  // OPS-088: classroom gets G1_U1_L02_STORY_LESSON + the default judge; a dialogue
+  // practice injects its one-step lesson and practice judge (same judgeTurnTakingProgram).
+  const { lesson, judge } = useTurnTakingLesson()
+  const draftOwner = useContext(LessonDraftOwnerContext)
+  const [draft, setDraft] = useState<StorySlotData>(() => coerceStoryDraft(initial, lesson))
   const draftRef = useRef(draft)
   draftRef.current = draft
   const onChangeRef = useRef(onChange)
@@ -129,7 +148,7 @@ export function TurnTakingEditorSlot({ initial, onChange, editable, shell, onJud
     const raw = initial as { lessonId?: unknown } | null
     if (raw && typeof raw === 'object' && raw.lessonId !== undefined && raw.lessonId !== 'G1-U1-L02') {
       setNotice('导入文件属于其他课节，已拒绝，原作品未变。')
-      const fallback = lastGoodTurnTakingDraft ?? emptyStoryDraft()
+      const fallback = lastGoodTurnTakingDraft ?? emptyStoryDraft(lesson)
       draftRef.current = fallback
       lastGoodTurnTakingDraft = fallback
       setDraft(fallback)
@@ -137,7 +156,7 @@ export function TurnTakingEditorSlot({ initial, onChange, editable, shell, onJud
       // 回显的作品可能与画布上以外来数据挂载的程序不一致：按回显数据重建画布。
       const workspace = findStoryWorkspace(containerRef.current)
       if (workspace) {
-        const fallbackStep = G1_U1_L02_STORY_LESSON.steps[fallback.stepIndex]
+        const fallbackStep = lesson.steps[Math.min(fallback.stepIndex, lesson.steps.length - 1)]
         rebuildStoryProgram(workspace, fallback.programs[fallbackStep.id] ?? [], L02_SAY_CHOICES)
       }
     }
@@ -202,7 +221,7 @@ export function TurnTakingEditorSlot({ initial, onChange, editable, shell, onJud
     const current = draftRef.current
     const runStep = lesson.steps[runStepIndex]
     if (!runStep) return
-    const result = judgeTurnTakingProgram(current.programs[runStep.id] ?? [])
+    const result = judge(current.programs[runStep.id] ?? [])
     if (result.passed) {
       if (runStep.errorLab && !current.observed.includes(runStep.id)) {
         if (current.stepIndex === runStepIndex) {
@@ -226,14 +245,14 @@ export function TurnTakingEditorSlot({ initial, onChange, editable, shell, onJud
       })
       onJudgmentRef.current?.(judgment)
     }
-  }, [judgment, lesson, persist])
+  }, [judge, judgment, lesson, persist])
 
   /** 最近一次运行的日志（仅当判定仍有效且仍在运行那一关时展示）。 */
   const lastRun = useMemo(() => {
     if (!judgment) return null
     if (draft.stepIndex !== lastRunStep) return null
-    return judgeTurnTakingProgram(draft.programs[step.id] ?? [])
-  }, [judgment, draft, step.id, lastRunStep])
+    return judge(draft.programs[step.id] ?? [])
+  }, [judge, judgment, draft, step.id, lastRunStep])
 
   function goToStep(index: number) {
     const current = draftRef.current
@@ -273,6 +292,8 @@ export function TurnTakingEditorSlot({ initial, onChange, editable, shell, onJud
       if (current.stepIndex < lesson.steps.length - 1) goToStep(current.stepIndex + 1)
       else {
         persist({ ...current, finished: true })
+        // OPS-082 P1-01: G1-U1-L02 专用 slot 正式完成登记统一进度。
+        recordCourseCompletion(draftOwner, 'G1-U1-L02')
       }
       return
     }
@@ -285,7 +306,10 @@ export function TurnTakingEditorSlot({ initial, onChange, editable, shell, onJud
       return
     }
     if (current.stepIndex < lesson.steps.length - 1) goToStep(current.stepIndex + 1)
-    else persist({ ...current, finished: true })
+    else {
+      persist({ ...current, finished: true })
+      recordCourseCompletion(draftOwner, 'G1-U1-L02')
+    }
   }
 
   function moveBlock(index: number, direction: -1 | 1) {
@@ -352,6 +376,227 @@ export function TurnTakingEditorSlot({ initial, onChange, editable, shell, onJud
         : lastRun.failure === guessPicked.when
       : null
 
+  /** V3 step pills reuse the approved G0 bar; classic keeps its button row. */
+  const stepNav = (
+    <div data-testid="g1-u1-l02-step-nav" className={v3 ? 'kc-v3-stepbar-pills' : undefined}>
+      {lesson.steps.map((s, i) => {
+        const complete = draft.passed.includes(s.id) && i !== draft.stepIndex
+        const shortTitle = s.title.split(/[：:]/)[0]?.trim() || s.title
+        return (
+          <Fragment key={s.id}>
+            {v3 && i > 0 ? <span className="kc-v3-step-line" aria-hidden="true" /> : null}
+            <button
+              type="button"
+              data-testid={`g1-u1-l02-goto-${s.id}`}
+              className={v3
+                ? `kc-v3-step-pill${complete ? ' is-complete' : i === draft.stepIndex ? ' is-active' : ''}`
+                : undefined}
+              aria-current={v3 ? (i === draft.stepIndex ? 'step' : undefined) : i === draft.stepIndex}
+              aria-label={v3 ? `第 ${i + 1} 关：${s.title}` : undefined}
+              title={v3 ? s.title : undefined}
+              onClick={() => goToStep(i)}
+            >
+              {v3 ? (
+                <>
+                  <span className="kc-v3-step-dot" aria-hidden="true">{complete ? '✓' : i + 1}</span>
+                  <span className="kc-v3-step-label">{shortTitle}</span>
+                </>
+              ) : (
+                <>第 {i + 1} 关{complete ? ' ✓' : ''}</>
+              )}
+            </button>
+          </Fragment>
+        )
+      })}
+    </div>
+  )
+
+  const readAloud = (
+    <ReadAloudButton
+      text={step.instruction}
+      testId="g1-u1-l02-read-task"
+      audioKey={`${lesson.id}/${step.id}/task`}
+      label="听任务"
+    />
+  )
+
+  const predictBlock = (
+    <div data-testid="g1-u1-l02-predict">
+      <p>🤔 {step.predict}</p>
+      {step.predictChoices ? (
+        <div data-testid="g1-u1-l02-predict-choices">
+          {step.predictChoices.map((choice, i) => (
+            <button
+              key={choice.text}
+              type="button"
+              data-testid={`g1-u1-l02-predict-choice-${i}`}
+              data-chosen={guess === i ? 'true' : 'false'}
+              aria-pressed={guess === i}
+              onClick={() => setGuess(i)}
+            >
+              {choice.text}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      {guessPicked ? <p>你猜“{guessPicked.text}”。运行后对照一下，猜错也没关系。</p> : null}
+      {/* OPS-078: the old text promised a comparison after running but
+          nothing ever compared the guess with the run outcome. `when`
+          is 'pass' or the exact failure code the judge returns, so the
+          guess is right exactly when the run matches it. */}
+      {guessPicked && lastRun && predictCorrect !== null ? (
+        <p
+          data-testid="g1-u1-l02-predict-result"
+          data-correct={String(predictCorrect)}
+        >
+          {predictCorrect ? '✅ 猜对了！运行结果和你猜的一样。' : '❌ 猜错了，再看看运行结果，想一想为什么。'}
+        </p>
+      ) : null}
+    </div>
+  )
+
+  const creativeBlock = step.creative ? (
+    <div data-testid="g1-u1-l02-creative">
+      <p>🎤 {step.creative.prompt}</p>
+    </div>
+  ) : null
+
+  const lineNote = (
+    <p data-testid="g1-u1-l02-line-note">
+      提醒：“选一句对白”按钮会改写全部“说一句话”积木；要给两块各配一句，用每块积木自己的
+      下拉框（点积木上的对白小箭头），或下面列表里每块后面的选句。第一句属于狐狸、第二句属于
+      兔子，中间要切换角色，不然两句都是同一个人说的。
+    </p>
+  )
+
+  const blockList = (
+    <ol data-testid="g1-u1-l02-block-list">
+      {blocks.map((block, index) => (
+        <li key={`${block.type}-${index}`} data-testid={`g1-u1-l02-block-${index}`}>
+          <span>
+            {index + 1}. {blockLabel(block)}
+            {block.disconnected ? '（散块，不计入运行）' : ''}
+          </span>{' '}
+          <button
+            type="button"
+            data-testid={`g1-u1-l02-block-up-${index}`}
+            disabled={index <= 1 || index >= chainLength}
+            onClick={() => moveBlock(index, -1)}
+            aria-label={`第 ${index + 1} 块上移`}
+          >
+            ↑
+          </button>{' '}
+          <button
+            type="button"
+            data-testid={`g1-u1-l02-block-down-${index}`}
+            disabled={index < 1 || index >= chainLength - 1}
+            onClick={() => moveBlock(index, 1)}
+            aria-label={`第 ${index + 1} 块下移`}
+          >
+            ↓
+          </button>
+          {block.type === 'say_line' && index < chainLength ? (
+            <label>
+              选句
+              <select
+                data-testid={`g1-u1-l02-block-line-${index}`}
+                value={block.line ?? 'hello'}
+                onChange={(event) => setBlockLine(index, event.target.value)}
+              >
+                {L02_SAY_CHOICES.map((choice) => (
+                  <option key={choice.id} value={choice.id}>
+                    {choice.text}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : null}
+        </li>
+      ))}
+    </ol>
+  )
+
+  const actionRow = (
+    <div className={v3 ? 'kc-v3-run-row' : undefined}>
+      <button
+        type="button"
+        data-testid="g1-u1-l02-run"
+        data-running={v3 ? (running ? 'true' : 'false') : undefined}
+        aria-pressed={v3 ? running : undefined}
+        className={v3 ? 'kc-v3-run-primary' : undefined}
+        disabled={!shell}
+        onClick={() => (v3
+          ? (running ? shell?.stop() : (onRunRequest ?? shell?.run)?.())
+          : shell?.run())}
+      >
+        {v3 ? (
+          <>
+            <span aria-hidden="true">{running ? '■' : '▶'}</span>
+            {running ? '停止' : '运行'}
+          </>
+        ) : running ? (
+          '停止'
+        ) : (
+          '▶ 运行'
+        )}
+      </button>{' '}
+      <button
+        type="button"
+        data-testid="g1-u1-l02-save"
+        data-save-state={v3 ? (shell?.saveState ?? 'unsaved') : undefined}
+        className={v3 ? 'kc-v3-run-secondary' : undefined}
+        disabled={!shell}
+        onClick={() => shell?.save()}
+      >
+        {v3
+          ? shell?.saveState === 'saved' ? '✓ 已保存' : shell?.saveState === 'failed' ? '⚠ 保存失败' : '保存作品'
+          : '保存作品'}
+      </button>{' '}
+      {step.errorLab && !observedHere && JSON.stringify(blocks) !== JSON.stringify(step.starterBlocks ?? []) ? (
+        <button type="button" data-testid="g1-u1-l02-restore-starter" onClick={restoreStarter}>
+          换回原来的错误程序
+        </button>
+      ) : null}
+    </div>
+  )
+
+  const reflectionBlock = step.kind === 'review' ? (
+    <div data-testid="g1-u1-l02-reflection">
+      <p>💭 想一想：{lesson.reflection.question}</p>
+      <div>
+        {lesson.reflection.options.map((option, i) => (
+          <button
+            key={option.text}
+            type="button"
+            data-testid={`g1-u1-l02-reflection-option-${i}`}
+            data-chosen={draft.reflection === i ? 'true' : 'false'}
+            data-correct={option.correct ? 'true' : 'false'}
+            onClick={() => persist({ ...draftRef.current, reflection: i })}
+          >
+            {option.text}
+          </button>
+        ))}
+      </div>
+      {draft.reflection !== undefined ? (
+        <p data-testid="g1-u1-l02-reflection-result" data-correct={lesson.reflection.options[draft.reflection].correct ? 'true' : 'false'}>
+          {/* OPS-078: the answer used to render with no right/wrong signal
+              at all — only the data-correct attribute said so. */}
+          {lesson.reflection.options[draft.reflection].correct ? '✅ 答对了！' : '❌ 还不对，再想想：'}
+          {lesson.reflection.why}
+        </p>
+      ) : null}
+      <p>给家长：{lesson.parentQuestion}</p>
+    </div>
+  ) : null
+
+  const runLogBlock = lastRun ? (
+    <ol data-testid="g1-u1-l02-run-log">
+      {lastRun.log.map((line, i) => (
+        <li key={i}>{line}</li>
+      ))}
+    </ol>
+  ) : null
+
   // 画布 Gate 1（平板 ≥300px、手机 ≥220px，有效可视高度 = 视口 ∩ 画布）：
   // 画布上方只留一行紧凑步骤行（进度 + 标题 + 完成按钮）；指导、预测、
   // 创意、关间导航移到画布下方（仍在同一插槽内，testid 不变），否则
@@ -359,206 +604,108 @@ export function TurnTakingEditorSlot({ initial, onChange, editable, shell, onJud
   // 为共享布局，本课不动；本课只压缩自己的画布上方内容。任务简报与三级
   // 提示仍在外壳任务抽屉内，无需滚动可达。
   // 通过标记只写 ✓ 不写“（已通过）”，否则步骤行换行、画布顶再下沉。
+  // OPS-085：V3 工作台下任务卡进 mission 位、关卡行进 stepbar 位，
+  // 画布用 V3 docked 模式；旧课堂 DOM 与 testid 原样保留。
   return (
-    <div ref={containerRef} data-testid="g1-u1-l02-slot">
-      <div
-        data-testid="g1-u1-l02-step-header"
-        style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '4px 6px' }}
-      >
-        <p data-testid="g1-u1-l02-step-progress">
-          第 {draft.stepIndex + 1} / {lesson.steps.length} 关{passedHere ? ' ✓' : ''}
-        </p>
-        <h3 data-testid="g1-u1-l02-step-title">
-          第 {draft.stepIndex + 1} 关：{step.title}
-        </h3>
-        <button type="button" data-testid="g1-u1-l02-complete-step" onClick={handleComplete}>
-          {draft.stepIndex === lesson.steps.length - 1 ? '完成本课' : '完成这一关'}
-        </button>
-      </div>
+    <div
+      ref={containerRef}
+      data-testid="g1-u1-l02-slot"
+      className={v3 ? 'kc-v3-slot-editor kc-v3-slot-editor--guide' : undefined}
+      style={v3 ? { height: '100%', overflowY: 'auto' } : undefined}
+    >
+      {v3 ? (
+        <>
+          <BlocklyStudioMission>
+            <div data-testid="g1-u1-l02-step-header" className="kc-v3-task">
+              <p data-testid="g1-u1-l02-step-progress" className="kc-v3-step-index">
+                第 {draft.stepIndex + 1} / {lesson.steps.length} 关{passedHere ? ' ✓' : ''}
+              </p>
+              <div className="kc-v3-task-copy">
+                <h3 data-testid="g1-u1-l02-step-title">
+                  第 {draft.stepIndex + 1} 关：{step.title}
+                </h3>
+                <p data-testid="g1-u1-l02-instruction">{step.instruction}</p>
+                {readAloud}
+              </div>
+              <PracticeHintCoachCard />
+              <button type="button" data-testid="g1-u1-l02-complete-step" onClick={handleComplete}>
+                {draft.stepIndex === lesson.steps.length - 1 ? '完成本课' : '完成这一关'}
+              </button>
+            </div>
+          </BlocklyStudioMission>
+          <BlocklyStudioSteps>
+            {stepNav}
+            <span className="kc-v3-step-note">
+              第 {draft.stepIndex + 1} / {lesson.steps.length} 关 · {step.title}
+            </span>
+          </BlocklyStudioSteps>
+        </>
+      ) : (
+        <div
+          data-testid="g1-u1-l02-step-header"
+          style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '4px 6px' }}
+        >
+          <p data-testid="g1-u1-l02-step-progress">
+            第 {draft.stepIndex + 1} / {lesson.steps.length} 关{passedHere ? ' ✓' : ''}
+          </p>
+          <h3 data-testid="g1-u1-l02-step-title">
+            第 {draft.stepIndex + 1} 关：{step.title}
+          </h3>
+          <button type="button" data-testid="g1-u1-l02-complete-step" onClick={handleComplete}>
+            {draft.stepIndex === lesson.steps.length - 1 ? '完成本课' : '完成这一关'}
+          </button>
+        </div>
+      )}
 
       <BlocklyWorkspace
         allowedBlocks={step.allowedBlocks}
         blocks={blocks}
+        layoutMode={v3 ? 'legacy' : undefined}
+        docked={v3 ? { stepKey: step.id, preferredBlock: step.allowedBlocks.find((type) => type !== 'when_start') } : undefined}
         enableProgramTools
         snapStartOnTop
         sayLineChoices={L02_SAY_CHOICES}
         onSnapshotChange={handleSnapshot}
       />
 
-      <div data-testid="g1-u1-l02-step-guide">
-        <p data-testid="g1-u1-l02-instruction">{step.instruction}</p>
-        {/* OPS-080: this lesson had no read-aloud wiring at all. The task
-            reads through the shared voice chain; there is no static clip
-            for L01/L02 in the manifest (option A: no new audio), so it uses
-            the browser-voice fallback and reports its failures. */}
-        <ReadAloudButton
-          text={step.instruction}
-          testId="g1-u1-l02-read-task"
-          audioKey={`${lesson.id}/${step.id}/task`}
-          label="听任务"
-        />
-
-        <div data-testid="g1-u1-l02-predict">
-          <p>🤔 {step.predict}</p>
-          {step.predictChoices ? (
-            <div data-testid="g1-u1-l02-predict-choices">
-              {step.predictChoices.map((choice, i) => (
-                <button
-                  key={choice.text}
-                  type="button"
-                  data-testid={`g1-u1-l02-predict-choice-${i}`}
-                  data-chosen={guess === i ? 'true' : 'false'}
-                  aria-pressed={guess === i}
-                  onClick={() => setGuess(i)}
-                >
-                  {choice.text}
-                </button>
-              ))}
+      {v3 ? (
+        <>
+          {actionRow}
+          {notice && <p data-testid="g1-u1-l02-notice">{notice}</p>}
+          <details className="kc-v3-editor-details">
+            <summary>本关指引与积木顺序</summary>
+            <div data-testid="g1-u1-l02-step-guide">
+              {predictBlock}
+              {creativeBlock}
             </div>
-          ) : null}
-          {guessPicked ? <p>你猜“{guessPicked.text}”。运行后对照一下，猜错也没关系。</p> : null}
-          {/* OPS-078: the old text promised a comparison after running but
-              nothing ever compared the guess with the run outcome. `when`
-              is 'pass' or the exact failure code the judge returns, so the
-              guess is right exactly when the run matches it. */}
-          {guessPicked && lastRun && predictCorrect !== null ? (
-            <p
-              data-testid="g1-u1-l02-predict-result"
-              data-correct={String(predictCorrect)}
-            >
-              {predictCorrect ? '✅ 猜对了！运行结果和你猜的一样。' : '❌ 猜错了，再看看运行结果，想一想为什么。'}
-            </p>
-          ) : null}
-        </div>
-
-        {step.creative ? (
-          <div data-testid="g1-u1-l02-creative">
-            <p>🎤 {step.creative.prompt}</p>
+            {lineNote}
+            {blockList}
+            {reflectionBlock}
+            {runLogBlock}
+          </details>
+        </>
+      ) : (
+        <>
+          <div data-testid="g1-u1-l02-step-guide">
+            <p data-testid="g1-u1-l02-instruction">{step.instruction}</p>
+            {/* OPS-080: this lesson had no read-aloud wiring at all. The task
+                reads through the shared voice chain; there is no static clip
+                for L01/L02 in the manifest (option A: no new audio), so it uses
+                the browser-voice fallback and reports its failures. */}
+            {readAloud}
+            {predictBlock}
+            {creativeBlock}
+            {stepNav}
           </div>
-        ) : null}
 
-        <div data-testid="g1-u1-l02-step-nav">
-          {lesson.steps.map((s, i) => (
-            <button
-              key={s.id}
-              type="button"
-              data-testid={`g1-u1-l02-goto-${s.id}`}
-              aria-current={i === draft.stepIndex}
-              onClick={() => goToStep(i)}
-            >
-              第 {i + 1} 关{draft.passed.includes(s.id) ? ' ✓' : ''}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <p data-testid="g1-u1-l02-line-note">
-        提醒：“选一句对白”按钮会改写全部“说一句话”积木；要给两块各配一句，用每块积木自己的
-        下拉框（点积木上的对白小箭头），或下面列表里每块后面的选句。第一句属于狐狸、第二句属于
-        兔子，中间要切换角色，不然两句都是同一个人说的。
-      </p>
-      <ol data-testid="g1-u1-l02-block-list">
-        {blocks.map((block, index) => (
-          <li key={`${block.type}-${index}`} data-testid={`g1-u1-l02-block-${index}`}>
-            <span>
-              {index + 1}. {blockLabel(block)}
-              {block.disconnected ? '（散块，不计入运行）' : ''}
-            </span>{' '}
-            <button
-              type="button"
-              data-testid={`g1-u1-l02-block-up-${index}`}
-              disabled={index <= 1 || index >= chainLength}
-              onClick={() => moveBlock(index, -1)}
-              aria-label={`第 ${index + 1} 块上移`}
-            >
-              ↑
-            </button>{' '}
-            <button
-              type="button"
-              data-testid={`g1-u1-l02-block-down-${index}`}
-              disabled={index < 1 || index >= chainLength - 1}
-              onClick={() => moveBlock(index, 1)}
-              aria-label={`第 ${index + 1} 块下移`}
-            >
-              ↓
-            </button>
-            {block.type === 'say_line' && index < chainLength ? (
-              <label>
-                选句
-                <select
-                  data-testid={`g1-u1-l02-block-line-${index}`}
-                  value={block.line ?? 'hello'}
-                  onChange={(event) => setBlockLine(index, event.target.value)}
-                >
-                  {L02_SAY_CHOICES.map((choice) => (
-                    <option key={choice.id} value={choice.id}>
-                      {choice.text}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ) : null}
-          </li>
-        ))}
-      </ol>
-
-      <div>
-        <button
-          type="button"
-          data-testid="g1-u1-l02-run"
-          disabled={!shell}
-          onClick={() => shell?.run()}
-        >
-          {running ? '停止' : '▶ 运行'}
-        </button>{' '}
-        <button type="button" data-testid="g1-u1-l02-save" disabled={!shell} onClick={() => shell?.save()}>
-          保存作品
-        </button>{' '}
-        {step.errorLab && !observedHere && JSON.stringify(blocks) !== JSON.stringify(step.starterBlocks ?? []) ? (
-          <button type="button" data-testid="g1-u1-l02-restore-starter" onClick={restoreStarter}>
-            换回原来的错误程序
-          </button>
-        ) : null}
-      </div>
-
-      {notice && <p data-testid="g1-u1-l02-notice">{notice}</p>}
-
-      {step.kind === 'review' ? (
-        <div data-testid="g1-u1-l02-reflection">
-          <p>💭 想一想：{lesson.reflection.question}</p>
-          <div>
-            {lesson.reflection.options.map((option, i) => (
-              <button
-                key={option.text}
-                type="button"
-                data-testid={`g1-u1-l02-reflection-option-${i}`}
-                data-chosen={draft.reflection === i ? 'true' : 'false'}
-                data-correct={option.correct ? 'true' : 'false'}
-                onClick={() => persist({ ...draftRef.current, reflection: i })}
-              >
-                {option.text}
-              </button>
-            ))}
-          </div>
-          {draft.reflection !== undefined ? (
-            <p data-testid="g1-u1-l02-reflection-result" data-correct={lesson.reflection.options[draft.reflection].correct ? 'true' : 'false'}>
-              {/* OPS-078: the answer used to render with no right/wrong signal
-                  at all — only the data-correct attribute said so. */}
-              {lesson.reflection.options[draft.reflection].correct ? '✅ 答对了！' : '❌ 还不对，再想想：'}
-              {lesson.reflection.why}
-            </p>
-          ) : null}
-          <p>给家长：{lesson.parentQuestion}</p>
-        </div>
-      ) : null}
-
-      {lastRun ? (
-        <ol data-testid="g1-u1-l02-run-log">
-          {lastRun.log.map((line, i) => (
-            <li key={i}>{line}</li>
-          ))}
-        </ol>
-      ) : null}
+          {lineNote}
+          {blockList}
+          {actionRow}
+          {notice && <p data-testid="g1-u1-l02-notice">{notice}</p>}
+          {reflectionBlock}
+          {runLogBlock}
+        </>
+      )}
     </div>
   )
 }

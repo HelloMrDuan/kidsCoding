@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { getMistakeStep, mistakeSteps } from '@/content/curriculum/mistake-steps'
@@ -933,7 +933,10 @@ describe('OPS-056 复审 HOLD P1：手机端提示切到可见面板', () => {
     reveal.mockClear()
     fireEvent.click(screen.getByTestId('launch-v3-complete-step'))
     expect(await screen.findByTestId('launch-v3-cloud-failed')).toBeInTheDocument()
-    expect(reveal).toHaveBeenCalled()
+    // Reveal fires from an effect keyed on the alert state; under load
+    // the failed pane can paint a tick before that effect flushes, so
+    // wait for the real signal instead of asserting synchronously.
+    await waitFor(() => expect(reveal).toHaveBeenCalled())
     vi.unstubAllGlobals()
   })
 })

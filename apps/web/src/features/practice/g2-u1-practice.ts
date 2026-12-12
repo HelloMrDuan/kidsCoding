@@ -8,6 +8,7 @@
  */
 import { g2u1ScratchLessons, type G2Lesson, type G2Task } from '@/content/curriculum/g2-u1-scratch-lessons'
 
+import { g2PracticePlatform } from './g2-golden-lessons'
 import type { ScratchPracticeExercise, ScratchPracticeLevel, UnitPracticeProject } from './practice-model'
 
 const U1 = 'G2-U1'
@@ -23,6 +24,8 @@ type PracticeSpec = {
   hints: [string, string, string]
   transfer: string
   openEnded?: boolean
+  /** Golden workbench migration (OPS-088): route this exercise to ScratchCourseEditor. */
+  platform?: ScratchPracticeExercise['platform']
 }
 
 function makeExercise(lesson: G2Lesson, spec: PracticeSpec): ScratchPracticeExercise {
@@ -45,6 +48,7 @@ function makeExercise(lesson: G2Lesson, spec: PracticeSpec): ScratchPracticeExer
     transfer: spec.transfer,
     sourceLessonId: lesson.id,
     taskId: spec.taskId,
+    ...g2PracticePlatform(lesson.id, spec.platform),
     requiredCapabilities: [task.skill],
     openEnded: spec.openEnded ?? spec.kind === 'creative',
   }
@@ -168,6 +172,7 @@ export const G2_U1_PRACTICE = {
         '先点“应用积木”，再点绿旗看 VM 的背景，然后点小鸟，看 VM 的声音记录里是不是“啾啾”。',
       ],
       transfer: '课堂由舞台示范背景和声音；练习换到小鸟的点击事件，让孩子自己找到属于这个精灵的声音。',
+      platform: 'g2-golden',
     },
     {
       kind: 'advanced',
@@ -182,6 +187,7 @@ export const G2_U1_PRACTICE = {
         '去修复：选中“舞台”，把“重复执行（ ）次”改成 1 次，同时把背景换成绿色草地，应用后再点绿旗确认。',
       ],
       transfer: '课堂先观察重复里的声音；练习让孩子自己做“听次数 → 找位置 → 改次数”的完整修复。',
+      platform: 'g2-golden',
     },
     {
       kind: 'creative',
@@ -196,6 +202,7 @@ export const G2_U1_PRACTICE = {
         '点绿旗和小橘猫各验证一次，再点小鸟确认啾啾也响了，最后导出 .sb3。',
       ],
       transfer: '课堂示范单个背景/声音操作；练习把主持词、背景和铃声组合成孩子自己的开场，验收只查真实运行结果。',
+      platform: 'g2-golden',
     },
   ]),
 
@@ -372,4 +379,6 @@ export const G2_U1_PROJECT: UnitPracticeProject = {
   showcase: '完成的作品保存在本机作品中心，可重新打开继续编辑；审美和同伴反馈由课堂展示环节人工完成。',
   sourceLessonId: 'G2-U1-L06',
   sourceTaskId: 'create',
+  // OPS-088: same golden workbench and real VM classroom `create` judge as the source lesson.
+  platform: 'g2-golden',
 }

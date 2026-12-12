@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { curriculumTracks } from '@/features/curriculum/full-catalog-access'
+import { getLessonMaturity } from '@/features/curriculum/lesson-maturity'
 
 import { UNIFIED_DETAIL_LESSON_IDS, getCourseDetailView } from './course-detail-data'
 
@@ -88,6 +89,33 @@ describe('OPS-083 unified course-detail rollout covers all 96 core lessons', () 
     expect(getCourseDetailView('G2-U1-L03')!.documentNavigation).toBe(true)
     expect(getCourseDetailView('G2-U3-L04')!.documentNavigation).toBe(false)
     expect(getCourseDetailView('G0-U1-L01')!.documentNavigation).toBe(false)
+  })
+
+  it('syncs every core lesson entry route with the main maturity registry', () => {
+    // OPS-083 item 5: the detail CTA must open exactly the route the main
+    // registry (lesson-maturity.ts) registers — never a locally re-derived
+    // route that can drift from the formal classroom entry.
+    for (const { lesson } of coreLessons) {
+      const detail = getCourseDetailView(lesson.id)!
+      const maturity = getLessonMaturity(lesson.id)
+      expect(detail.trialRoute, lesson.id).toBe(maturity?.trialRoute ?? null)
+      expect(detail.maturityLevel, lesson.id).toBe(maturity?.level ?? 0)
+    }
+  })
+
+  it('opens migrated G2 lessons in golden and keeps the L02 old-entry protection', () => {
+    // G2 lessons migrated to the golden workbench (OPS-086/#644) must enter
+    // via /golden; G2-U2-L02 is NOT opened yet, so its detail entry stays on
+    // the old classroom route (no /golden) until the host capability lands.
+    for (const id of ['G2-U1-L01', 'G2-U1-L02', 'G2-U1-L03', 'G2-U1-L04', 'G2-U2-L01', 'G2-U2-L03', 'G2-U3-L01']) {
+      const detail = getCourseDetailView(id)!
+      expect(detail.trialRoute, id).toBe(`/learn/scratch-lab/${id}/golden`)
+      expect(detail.documentNavigation, id).toBe(true)
+    }
+    const l02 = getCourseDetailView('G2-U2-L02')!
+    expect(l02.trialRoute).toBe('/learn/scratch-lab/G2-U2-L02')
+    expect(l02.trialRoute).not.toContain('/golden')
+    expect(l02.documentNavigation).toBe(false)
   })
 
   it('leaves the other catalog tracks on legacy and returns null for unknown lessons', () => {

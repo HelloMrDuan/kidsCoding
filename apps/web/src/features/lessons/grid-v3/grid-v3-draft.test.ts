@@ -263,8 +263,9 @@ describe('legacy classroom draft (owner-isolated read-only compatibility)', () =
     expect(importLegacyGridDraft(L01, GUEST_A).ok).toBe(false)
     expect(hasUnclaimableLegacyGridDraft(L01, GUEST_A)).toBe(true)
     expect(hasLegacyGridDraft(L01, GUEST_B)).toBe(false)
-    // 戳与 owner 完全一致（裸 guest 本人）才可读。
-    expect(importLegacyGridDraft(L01, 'guest').ok).toBe(true)
+    // OPS-091: bare `guest` is a historical stamp, never a normal
+    // owner — even a matching bare stamp cannot import.
+    expect(importLegacyGridDraft(L01, 'guest').ok).toBe(false)
     expect(stamp()).toBe('guest')
     expect(window.localStorage.getItem(gridDraftKey(L01.id))).toBe(JSON.stringify(old))
   })

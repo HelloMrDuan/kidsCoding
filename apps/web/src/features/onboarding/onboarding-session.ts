@@ -4,6 +4,12 @@ import type {
   StartLevel,
 } from '@/features/domain/types'
 
+import {
+  readOwnerScoped,
+  removeOwnerScoped,
+  writeOwnerScoped,
+} from '@/features/lessons/owner-scoped-storage'
+
 export const ONBOARDING_SESSION_STORAGE_KEY = 'kc-onboarding'
 const CHANGE_EVENT = 'kc-onboarding-change'
 
@@ -19,20 +25,30 @@ export const defaultOnboardingSession: OnboardingSession = {
   recommendedLevel: null,
 }
 
+let cachedOnboardingKey: string | null | undefined
 let cachedOnboardingRaw: string | null | undefined
 let cachedOnboardingSnapshot: OnboardingSession = defaultOnboardingSession
 
-export function readOnboardingSession(): OnboardingSession {
+/**
+ * R4: onboarding answers are owner-scoped. Unknown identity reads the
+ * default session; the historical global key is only read through the
+ * exclusive legacy claim inside readOwnerScoped.
+ */
+export function readOnboardingSession(
+  owner: string | null | undefined,
+): OnboardingSession {
   if (typeof window === 'undefined') {
     return defaultOnboardingSession
   }
 
-  const raw = window.localStorage.getItem(ONBOARDING_SESSION_STORAGE_KEY)
+  const raw = readOwnerScoped(owner, ONBOARDING_SESSION_STORAGE_KEY)
+  const cacheKey = owner ?? null
 
-  if (raw === cachedOnboardingRaw) {
+  if (cacheKey === cachedOnboardingKey && raw === cachedOnboardingRaw) {
     return cachedOnboardingSnapshot
   }
 
+  cachedOnboardingKey = cacheKey
   cachedOnboardingRaw = raw
   cachedOnboardingSnapshot = raw
     ? (JSON.parse(raw) as OnboardingSession)
@@ -59,21 +75,26 @@ export function subscribeOnboardingSession(onChange: () => void) {
   }
 }
 
-export function writeOnboardingSession(session: OnboardingSession) {
+export function writeOnboardingSession(
+  owner: string | null | undefined,
+  session: OnboardingSession,
+) {
   const raw = JSON.stringify(session)
+  if (!writeOwnerScoped(owner, ONBOARDING_SESSION_STORAGE_KEY, raw)) return
+  cachedOnboardingKey = owner ?? null
   cachedOnboardingRaw = raw
   cachedOnboardingSnapshot = session
-  window.localStorage.setItem(ONBOARDING_SESSION_STORAGE_KEY, raw)
   window.dispatchEvent(new Event(CHANGE_EVENT))
 }
 
-export function clearOnboardingSession() {
+export function clearOnboardingSession(owner: string | null | undefined) {
   if (typeof window === 'undefined') {
     return
   }
 
+  cachedOnboardingKey = owner ?? null
   cachedOnboardingRaw = null
   cachedOnboardingSnapshot = defaultOnboardingSession
-  window.localStorage.removeItem(ONBOARDING_SESSION_STORAGE_KEY)
+  removeOwnerScoped(owner, ONBOARDING_SESSION_STORAGE_KEY)
   window.dispatchEvent(new Event(CHANGE_EVENT))
 }

@@ -203,6 +203,12 @@ export interface GuiKeyboardForwardOptions {
   iframe: HTMLIFrameElement
   targetOrigin: string
   allowlist: string[]
+  /**
+   * OPS-090 提交保护门控：返回 false 时不转发 keydown（检查结果提交窗口内
+   * 键盘不得驱动舞台重启/编辑）。keyup 始终转发——松开按键是安全动作，
+   * 拦住它会让 VM 以为键还按着。缺省恒启用，既有调用方行为不变。
+   */
+  isEnabled?: () => boolean
 }
 
 /** 按键是否落在可编辑元素上（输入框/文本域/下拉框/可编辑区）：是则不转发。 */
@@ -244,6 +250,8 @@ export function createGuiKeyboardForwarder(
   const { iframe, targetOrigin, allowlist } = options
   let counter = 0
   const onKey = (kind: BridgeKeyKind) => (event: KeyboardEvent) => {
+    // OPS-090 提交保护：保护接通期间 keydown 不转发（keyup 放行，见选项注释）。
+    if (kind === 'keydown' && options.isEnabled && !options.isEnabled()) return
     // 按住不放的重复 keydown 只发一次（键已处于按下状态）。
     if (kind === 'keydown' && event.repeat) return
     if (isEditableTarget(event.target)) return
@@ -339,8 +347,14 @@ export const LOAD_PROJECT_MAX_RETRIES = 2
 
 export type BridgeRequestType = 'get-project' | 'load-project'
 export type BridgeResponseType = 'ready' | 'project' | 'loaded' | 'error'
+/**
+ * G2-U2-L02 v2.1：宿主 → 父页面的按停止观测（fire-and-forget，不等回复）。
+ * 与 'key' 一样，客户端不接收、不等待——编辑器用自己的 window 监听器
+ * 处理（本客户端会把无在途请求的这类消息丢弃，见 onMessage）。
+ */
+export type BridgePushType = 'gui-stop-pressed' | 'run-started'
 /** 'key' 是宿主 → GUI 的按键转发（OPS-060），fire-and-forget，不等回复。 */
-export type BridgeMessageType = BridgeRequestType | BridgeResponseType | 'key'
+export type BridgeMessageType = BridgeRequestType | BridgeResponseType | BridgePushType | 'key'
 
 export interface BridgeEnvelope {
   protocol: string
@@ -364,10 +378,67 @@ export interface BridgeProjectPayload {
    * 不伪造。
    */
   observations?: RunObservations
+  /**
+   * G2-U2-L02 v2.1：宿主的作品版本 / 运行 / 会话计数器（新宿主才发）。
+   * 旧宿主不发这三个字段。
+   */
+  editSeq?: number
+  runId?: number
+  sessionId?: string
 }
 
 export interface BridgeLoadedPayload {
   targets: string[]
+  /**
+   * G2-U2-L02 v2.1：宿主页面加载时生成的随机标识（重挂载即换新）。
+   * 旧宿主不发本字段。
+   */
+  sessionId?: string
+  /**
+   * G2-U2-L02 v2.1：宿主能力（目前是 ['gui-stop-pressed', 'run-started']）。
+   * 旧宿主不发本字段；父页面据此判断是否显“旧宿主”提示。
+   */
+  capabilities?: string[]
+}
+
+/**
+ * G2-U2-L02 v2.1：按红色停止按钮的瞬间，宿主从现场运行里同步快照的证据。
+ * switches 是本次运行里舞台换背景的时间戳（单调时钟毫秒），按压瞬间记录；
+ * runId/editSeq/sessionId 把证据绑到“这次运行、当前作品、这个宿主会话”。
+ */
+export interface GuiStopPressedPayload {
+  runId: number
+  editSeq: number
+  sessionId: string
+  switches: number[]
+  pressedAt: number
+  /**
+   * OPS-090 HOLD 整改 1：本轮运行是否已失效（运行期间编辑/载入/导入）。
+   * 可选——旧宿主不发本字段时按 false 处理（未失效）；失效的判定另有
+   * 固定作品版本（editSeq）与新鲜计数器的 stale-work 检查做后备。
+   */
+  invalidated?: boolean
+}
+
+/** G2-U2-L02 v2.1：绿旗重启的宣告（新运行开始，旧按停止证据作废）。 */
+export interface RunStartedPayload {
+  runId: number
+  sessionId: string
+}
+
+/** 严格的按停止载荷校验：字段类型与数值范围必须全部合规，否则丢弃。 */
+export function isValidGuiStopPressedPayload(payload: unknown): payload is GuiStopPressedPayload {
+  if (!payload || typeof payload !== 'object') return false
+  const p = payload as Record<string, unknown>
+  if (typeof p.runId !== 'number' || !Number.isInteger(p.runId) || p.runId < 0) return false
+  if (typeof p.editSeq !== 'number' || !Number.isInteger(p.editSeq) || p.editSeq < 0) return false
+  if (typeof p.sessionId !== 'string' || p.sessionId.length === 0) return false
+  if (!Array.isArray(p.switches) || !p.switches.every((t) => typeof t === 'number' && Number.isFinite(t))) return false
+  if (typeof p.pressedAt !== 'number' || !Number.isFinite(p.pressedAt)) return false
+  // OPS-090 HOLD 整改 1：invalidated 缺失时按 false（旧宿主不发本字段）；
+  //  present 时必须是布尔值，否则丢弃。
+  if (p.invalidated !== undefined && typeof p.invalidated !== 'boolean') return false
+  return true
 }
 
 export interface BridgeErrorPayload {
@@ -384,6 +455,9 @@ const BRIDGE_TYPES: readonly string[] = [
   'error',
   // OPS-060：宿主 → GUI 的按键转发（fire-and-forget，客户端不接收、不等待）。
   'key',
+  // G2-U2-L02 v2.1：宿主 → 父页面的按停止观测（fire-and-forget，客户端不接收）。
+  'gui-stop-pressed',
+  'run-started',
 ]
 
 /** 严格的桥接信封校验：protocol/version/type/requestId 必须全部合规。 */
@@ -461,6 +535,14 @@ export interface BridgeProjectResult {
   sb3: ArrayBuffer
   byteLength: number
   observations?: RunObservations
+  /**
+   * G2-U2-L02 v2.1：宿主的作品版本 / 运行 / 会话计数器（新宿主才发）。
+   * 检查时用它们与按停止证据比对，判断证据是否属于“现在这个宿主会话、
+   * 这次运行、当前作品”；缺失即旧宿主，证据按 old-host 不通过。
+   */
+  editSeq?: number
+  runId?: number
+  sessionId?: string
 }
 
 export interface ScratchBridgeClientOptions {
@@ -492,6 +574,12 @@ export class ScratchBridgeClient {
   private readyReceived = false
   private listening = false
   private requestCounter = 0
+  /**
+   * G2-U2-L02 v2.1：最近一次 load-project 成功回复里的 sessionId 与
+   * capabilities。旧宿主不发这两个字段时为空对象，调用方可据此判断
+   * 宿主版本（是否支持按停止观测）。
+   */
+  private lastLoadedInfo: { sessionId?: string; capabilities?: string[] } = {}
   private readonly handler: (event: MessageEvent) => void
 
   constructor(options: ScratchBridgeClientOptions) {
@@ -541,6 +629,11 @@ export class ScratchBridgeClient {
 
   get isReady(): boolean {
     return this.readyReceived
+  }
+
+  /** 最近一次 load-project 成功回复里的 sessionId 与 capabilities（旧宿主为空）。 */
+  get loadedInfo(): { sessionId?: string; capabilities?: string[] } {
+    return this.lastLoadedInfo
   }
 
   private newRequestId(): string {
@@ -685,12 +778,26 @@ export class ScratchBridgeClient {
     ) {
       observations = payload.observations as RunObservations
     }
+    // G2-U2-L02 v2.1：计数器只认合规的数值 / 字符串类型，否则当作旧宿主
+    // （缺失），不信任对端声明的任意值。
+    const editSeq = typeof payload.editSeq === 'number' && Number.isInteger(payload.editSeq) && payload.editSeq >= 0
+      ? payload.editSeq
+      : undefined
+    const runId = typeof payload.runId === 'number' && Number.isInteger(payload.runId) && payload.runId >= 0
+      ? payload.runId
+      : undefined
+    const sessionId = typeof payload.sessionId === 'string' && payload.sessionId.length > 0
+      ? payload.sessionId
+      : undefined
     return {
       project,
       projectJson: payload.projectJson,
       sb3: payload.data,
       byteLength: payload.byteLength,
       observations,
+      editSeq,
+      runId,
+      sessionId,
     }
   }
 
@@ -750,6 +857,16 @@ export class ScratchBridgeClient {
     const payload = msg.payload as unknown as
       | Partial<BridgeLoadedPayload>
       | undefined
+    // G2-U2-L02 v2.1：记录这次载入的宿主会话与能力（旧宿主不发，记为空）。
+    this.lastLoadedInfo = {
+      sessionId:
+        typeof payload?.sessionId === 'string' && payload.sessionId.length > 0
+          ? payload.sessionId
+          : undefined,
+      capabilities: Array.isArray(payload?.capabilities)
+        ? payload.capabilities.filter((c): c is string => typeof c === 'string')
+        : undefined,
+    }
     return Array.isArray(payload?.targets) ? payload.targets : []
   }
 

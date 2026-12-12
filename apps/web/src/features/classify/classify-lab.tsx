@@ -11,6 +11,10 @@ import {
   type A0Answer,
   type A0ToolCategory,
 } from '@/content/curriculum/a0-u1-ai-lessons'
+import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
+import { readOwnerScoped, writeOwnerScoped } from '@/features/lessons/owner-scoped-storage'
+import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
+import { recordCourseCompletion } from '@/features/progress/course-completion'
 
 const DRAFT_KEY = 'kidscoding:classify-draft:A0-U1-L01'
 
@@ -35,9 +39,9 @@ function emptyDraft(): DraftState {
   }
 }
 
-function readDraft(): DraftState {
+function readDraft(owner: string | null): DraftState {
   try {
-    const raw = window.localStorage.getItem(DRAFT_KEY)
+    const raw = readOwnerScoped(owner, DRAFT_KEY)
     if (!raw) return emptyDraft()
     const parsed = JSON.parse(raw) as Partial<DraftState>
     const base = emptyDraft()
@@ -80,8 +84,12 @@ function toolFeedback(toolId: string, evaluation: ReturnType<typeof evaluateA0U1
 }
 
 export function ClassifyLab() {
+  const owner = useResolvedDraftOwner()
   const [draft, setDraft] = useState<DraftState>(emptyDraft)
-  const [hydrated, setHydrated] = useState(false)
+  // OPS-091: hydration is bound to the owner, so an account switch can
+  // never write the previous owner's draft under the new owner.
+  const [hydratedOwner, setHydratedOwner] = useState<string | null>(null)
+  const hydrated = hydratedOwner !== null && hydratedOwner === owner
   const [evaluation, setEvaluation] = useState<ReturnType<typeof evaluateA0U1L01> | null>(null)
   const [counterFeedback, setCounterFeedback] = useState<string | null>(null)
   const [creativeFeedback, setCreativeFeedback] = useState<string | null>(null)
@@ -92,19 +100,22 @@ export function ClassifyLab() {
   // is guarded by `hydrated`, so the empty initial state never overwrites
   // a stored draft.
   useEffect(() => {
+    if (!isKnownOwner(owner)) return
     // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration exception, see above
-    setDraft(readDraft())
-    setHydrated(true)
-  }, [])
+    setDraft(readDraft(owner))
+    setHydratedOwner(owner)
+    // Owner switch: drop the previous owner's judgment display so a
+    // stale passed result can never be read as the new owner's.
+    setEvaluation(null)
+    setCounterFeedback(null)
+    setCreativeFeedback(null)
+  }, [owner])
 
   useEffect(() => {
     if (!hydrated) return
-    try {
-      window.localStorage.setItem(DRAFT_KEY, JSON.stringify(draft))
-    } catch {
-      // Draft saving is best-effort; a full or blocked store must not break judging.
-    }
-  }, [draft, hydrated])
+    // Draft saving is best-effort; a full or blocked store must not break judging.
+    writeOwnerScoped(owner, DRAFT_KEY, JSON.stringify(draft))
+  }, [draft, hydrated, owner])
 
   const setTool = (toolId: string, patch: Partial<ToolDraft>) =>
     setDraft((prev) => ({ ...prev, answers: { ...prev.answers, [toolId]: { ...prev.answers[toolId], ...patch } } }))
@@ -117,7 +128,14 @@ export function ClassifyLab() {
         category: draft.answers[tool.id].category as A0ToolCategory,
         reason: draft.answers[tool.id].reason,
       }))
-    setEvaluation(evaluateA0U1L01(answers))
+    const result = evaluateA0U1L01(answers)
+    setEvaluation(result)
+    // OPS-082: formal completion = existing evaluation.passed only
+    // (>=5/6 correct with reasons; counter-example / creative / reason
+    // quality are not gates). Register for the exact hydrated owner.
+    if (result.passed && hydrated) {
+      recordCourseCompletion(owner, 'A0-U1-L01')
+    }
     if (!draft.counter.category) {
       setCounterFeedback('未通过：请先给收音机选择一个分类')
     } else {
@@ -137,6 +155,9 @@ export function ClassifyLab() {
     }
   }
 
+  if (!isKnownOwner(owner) || !hydrated) {
+    return <main className="min-h-screen px-4 py-8"><p role="alert">当前账号无法确认，课堂草稿已锁定。请刷新页面后重试。</p></main>
+  }
   return (
     <main data-testid="classify-lab" className="mx-auto max-w-3xl px-4 py-8">
       <p className="text-xs font-bold tracking-widest text-indigo-700">实验试玩（非正式课程）</p>

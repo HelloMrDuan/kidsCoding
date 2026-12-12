@@ -9,6 +9,7 @@
  */
 import { useCallback, useMemo } from 'react'
 
+import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 import type { CourseJudgment, ScratchGoldenCourse } from '@/features/lessons/golden-scratch/scratch-course-editor'
 import { ScratchCourseEditor } from '@/features/lessons/golden-scratch/scratch-course-editor'
 
@@ -17,7 +18,7 @@ import { G3_GOLDEN_JUDGES } from './g3-practice-judges'
 import type { PracticeKind, ScratchPracticeExercise } from './practice-model'
 import {
   PRACTICE_CHANGED_EVENT,
-  readPracticeDraft,
+  readPracticeDraftState,
   savePracticeDraft,
 } from './practice-storage'
 
@@ -63,8 +64,11 @@ export function G3PracticeRunner({
   }, [archiveKey, entry, exercise, mode])
 
   const persist = useCallback((passed: boolean) => {
-    const prior = readPracticeDraft(window.localStorage, owner, exercise.id)
-    const nextPassed = passed || prior?.passed === true
+    // An unreadable envelope keeps its real pass record; it is never
+    // overwritten with a possibly lower `passed`.
+    const prior = readPracticeDraftState(window.localStorage, owner, exercise.id)
+    if (prior.status === 'unreadable') return
+    const nextPassed = passed || (prior.status === 'found' && prior.draft.passed)
     try {
       savePracticeDraft(window.localStorage, owner, {
         exerciseId: exercise.id,
@@ -98,10 +102,18 @@ export function G3PracticeRunner({
     return <p className="rounded-2xl bg-white p-5 text-sm text-slate-600" data-testid={`practice-runner-${exercise.kind}`}>这节练习依赖的 Scratch 课堂还没有集成。</p>
   }
 
+  if (!isKnownOwner(owner)) {
+    return (
+      <p className="rounded-2xl bg-white p-5 text-sm text-slate-600" data-testid={`practice-runner-${exercise.kind}`}>
+        还没有确认学习身份，这台设备上的作品暂时无法安全保存。请刷新页面，或从课堂重新进入练习。
+      </p>
+    )
+  }
+
   return (
     <ScratchCourseEditor
       course={course}
-      owner={owner ?? 'guest'}
+      owner={owner}
       host={host}
       judge={judge}
       sessionEndpoint="/api/lesson-draft-owner"

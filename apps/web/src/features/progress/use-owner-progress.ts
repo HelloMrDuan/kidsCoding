@@ -1,9 +1,10 @@
 'use client'
 
-import { useSyncExternalStore } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 
 import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
 
+import { reconcileHistoricalCompletions } from './course-completion'
 import {
   defaultGuestProgress,
   readGuestProgress,
@@ -30,6 +31,11 @@ export function useOwnerProgress(): {
   progress: GuestProgress
 } {
   const owner = useResolvedDraftOwner()
+  // OPS-082: 历史真实完成（golden verified / grid·event finished）识别并入
+  // 统一登记表，无须重新学习；只扫当前 owner，失败不伪造。
+  useEffect(() => {
+    if (owner) void reconcileHistoricalCompletions(owner)
+  }, [owner])
   const progress = useSyncExternalStore(
     subscribeGuestProgress,
     () => (owner === null ? defaultGuestProgress : readGuestProgress(owner)),

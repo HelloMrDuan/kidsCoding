@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 
 import { clearOnboardingSession } from '@/features/onboarding/onboarding-session'
 import { clearGuestProgress } from '@/features/progress/local-progress'
+import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
 
 export function BindAccountForm({
   requestOtp,
@@ -18,6 +19,7 @@ export function BindAccountForm({
   ) => Promise<void>
 }) {
   const router = useRouter()
+  const draftOwner = useResolvedDraftOwner()
   const [channel, setChannel] = useState<'email' | 'phone'>('email')
   const [value, setValue] = useState('')
   const [token, setToken] = useState('')
@@ -82,8 +84,8 @@ export function BindAccountForm({
         return
       }
 
-      clearGuestProgress()
-      clearOnboardingSession()
+      clearGuestProgress(draftOwner)
+      clearOnboardingSession(draftOwner)
       router.push('/parent/overview')
     } catch {
       setError('保存失败，请检查网络后重试。')

@@ -31,13 +31,14 @@ const askedForV3Studio = async (page: Page) => {
   await expect(page.getByTestId('lesson-three-zone-grid')).toHaveCount(0)
 }
 
-async function switchGuest(context: BrowserContext, guestId: string) {
+async function switchGuest(context: BrowserContext, guestId: string, page?: Page) {
+  if (page && !page.url().startsWith('http')) await page.goto('/')
   await context.clearCookies()
   await context.addCookies([
     {
       name: 'kc_guest_id',
       value: guestId,
-      url: 'http://127.0.0.1:3100',
+      url: page ? new URL(page.url()).origin : 'http://127.0.0.1:3100',
       httpOnly: true,
       sameSite: 'Lax',
     },
@@ -45,10 +46,6 @@ async function switchGuest(context: BrowserContext, guestId: string) {
 }
 
 test('OPS-052: no top-level 编程课堂 menu in the sidebar, icon rail or bottom bar', async ({ page }) => {
-  const ownerRequests: string[] = []
-  page.on('request', (request) => {
-    if (request.url().includes('/api/lesson-draft-owner')) ownerRequests.push(request.url())
-  })
   // The bottom bar is display:none on desktop, so count DOM links, not
   // accessible ones; the sidebar/icon rail/bottom bar are the same markup at
   // every breakpoint.
@@ -61,15 +58,14 @@ test('OPS-052: no top-level 编程课堂 menu in the sidebar, icon rail or botto
     await expect(bottom.locator('a')).toHaveCount(4)
     await expect(bottom).not.toContainText('课堂')
   }
-  // The shell no longer resolves identity just to build a menu link. `/` is
-  // not used for this check: the home page's own 「继续学习」 entry resolves the
-  // owner for its progress card (kept, owner-isolated). The catalog page reads
-  // no progress, so any request there could only come from the shell.
-  ownerRequests.length = 0
+  // OPS-082: the catalog page now shows the unified completion chip, which
+  // legitimately resolves the owner for its progress summary — identity
+  // resolution there is the chip's, not the shell menu's. The menu itself
+  // still carries no 编程课堂 entry (asserted above on both pages).
   await page.goto('/learn/catalog')
   await expect(page.getByTestId('kc-app-shell')).toBeVisible()
-  await page.waitForLoadState('networkidle')
-  expect(ownerRequests).toEqual([])
+  await expect(page.getByTestId('unified-completion')).toBeVisible()
+  await expect(page.getByTestId('kc-nav-lesson')).toHaveCount(0)
 })
 
 test('OPS-052: 课程体系 course card → 试玩 entry still opens the catalog lesson workspace', async ({ page }) => {
@@ -152,7 +148,7 @@ test('recorded lesson-01 → every formal entry resolves to the V3 workspace', a
 })
 
 test('home and learning map keep guest A → B → A progress isolated', async ({ page, context }) => {
-  await switchGuest(context, 'family-a')
+  await switchGuest(context, '00000000-0000-4000-8000-000000000001', page)
   await page.goto('/')
   // Seed A's real record, then reload so the owner-scoped read claims it.
   await page.evaluate(() => {
@@ -174,7 +170,7 @@ test('home and learning map keep guest A → B → A progress isolated', async (
   await expect(page.getByTestId('home-next-lesson')).toContainText('小狐狸打招呼')
 
   // B in the same browser: no inherited progress, and no jump into A's lesson.
-  await switchGuest(context, 'family-b')
+  await switchGuest(context, '00000000-0000-4000-8000-000000000002', page)
   await page.goto('/')
   await expect(page.getByTestId('home-start')).toBeVisible()
   await expect(page.getByTestId('home-continue')).toHaveCount(0)
@@ -183,7 +179,7 @@ test('home and learning map keep guest A → B → A progress isolated', async (
   await expect(page.getByTestId('learning-map-primary-cta')).toHaveAttribute('href', V3)
 
   // Back to A: A's own record is restored exactly.
-  await switchGuest(context, 'family-a')
+  await switchGuest(context, '00000000-0000-4000-8000-000000000001', page)
   await page.goto('/')
   await expect(page.getByTestId('home-continue')).toHaveAttribute(
     'href',
@@ -207,7 +203,7 @@ test('same-page A → B re-check is fail-closed while the owner API is delayed',
     projectSnapshots: [],
   })
 
-  const identity = { owner: 'guest:family-a' }
+  const identity = { owner: 'guest:00000000-0000-4000-8000-000000000001' }
   const control: {
     gate: Promise<void> | null
     release: (() => void) | null
@@ -246,7 +242,7 @@ test('same-page A → B re-check is fail-closed while the owner API is delayed',
   )
 
   // A → B: while the identity API is held open, nothing of A may be shown.
-  const releaseB = await switchTo('guest:family-b')
+  const releaseB = await switchTo('guest:00000000-0000-4000-8000-000000000002')
   await expect(page.getByTestId('home-continue')).toHaveCount(0)
   await expect(page.getByTestId('home-start')).toBeVisible()
   await expect(page.getByTestId('home-next-lesson')).toContainText('小狐狸出场')
@@ -261,7 +257,7 @@ test('same-page A → B re-check is fail-closed while the owner API is delayed',
   ).toBe('lesson-02-forest-greeting')
 
   // B → A: still fail-closed while delayed, then A's own entry returns.
-  const releaseA = await switchTo('guest:family-a')
+  const releaseA = await switchTo('guest:00000000-0000-4000-8000-000000000001')
   await expect(page.getByTestId('home-continue')).toHaveCount(0)
   releaseA()
   await expect(page.getByTestId('home-continue')).toHaveAttribute(

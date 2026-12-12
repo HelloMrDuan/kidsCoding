@@ -146,8 +146,8 @@ export type WorkspaceDraftStore = {
 }
 
 const LOCAL_DRAFT_STORE: WorkspaceDraftStore = {
-  load: (lessonId, owner) => loadDraftFromLocal(lessonId, owner ?? undefined),
-  save: (lessonId, script, owner) => saveDraftToLocal(lessonId, script, owner ?? undefined),
+  load: (lessonId, owner) => loadDraftFromLocal(lessonId, owner ?? null),
+  save: (lessonId, script, owner) => saveDraftToLocal(lessonId, script, owner ?? null),
 }
 
 /**
@@ -970,6 +970,17 @@ export function LessonWorkspace({
     setRunError(null)
   }, [handleRunStop, runAdapter])
 
+  /**
+   * OPS-085: a level may seed its own start scene (G1-U1-L03's snow-mountain
+   * practice). The slot reports the active level before it resets, so the
+   * adapter's initial stage, the restored stage and the run's first frame all
+   * show the same scene.
+   */
+  const handleSyncStep = useCallback((stepIndex: number) => {
+    runAdapter?.setStep?.(stepIndex)
+    if (runAdapter) setEngineState(runAdapter.getState())
+  }, [runAdapter])
+
   const handleSave = useCallback(() => {
     if (testFailSave) {
       // TEST HOOK (demo route only): report failure without writing.
@@ -1550,6 +1561,9 @@ export function LessonWorkspace({
       // state carried over. The manual “重来” button below stays V3-only
       // (visual); this is wiring only, no new UI.
       ...(runAdapter?.reset ? { resetStage: handleResetStage } : {}),
+      // OPS-085: same gate pattern — only present when the adapter really
+      // seeds its stage per level, so slots never call a dead entry.
+      ...(runAdapter?.setStep ? { syncStep: handleSyncStep } : {}),
       // OPS-039: the same surface, extended so StudioShell can drive the
       // file menu and the stage toggle that used to live in this shell's
       // topbar. `file.save` is intentionally NOT repeated here: save is
@@ -1576,6 +1590,7 @@ export function LessonWorkspace({
       handleRunStop,
       handleSave,
       handleResetStage,
+      handleSyncStep,
       runAdapter,
       handleNew,
       handleExport,

@@ -17,7 +17,8 @@ import { practiceCheckFor } from './g2-practice-checks'
 import type { ScratchPracticeExercise } from './practice-model'
 import {
   PRACTICE_CHANGED_EVENT,
-  readPracticeDraft,
+  PRACTICE_UNREADABLE_MESSAGE,
+  readPracticeDraftState,
   savePracticeDraft,
 } from './practice-storage'
 
@@ -64,11 +65,14 @@ export function ScratchPracticeRunner({
   owner,
   onSaved,
   mode = 'practice',
+  classroomHref,
 }: {
   exercise: ScratchPracticeExercise
   owner: string | null
   onSaved: () => void
   mode?: 'practice' | 'project'
+  /** OPS-084：内层“回课堂”与练习 chrome 共用服务端解析的同一入口。 */
+  classroomHref?: string
 }) {
   const base = useMemo(() => lessonFor(exercise), [exercise])
   const taskId = (exercise.taskId ?? (exercise.kind === 'basic' ? 'practiceB' : exercise.kind === 'advanced' ? 'debug' : 'create')) as G2Task['id']
@@ -76,13 +80,15 @@ export function ScratchPracticeRunner({
   const [restored, setRestored] = useState(false)
   const [passed, setPassed] = useState(false)
   const [savedAt, setSavedAt] = useState<string | null>(null)
-  const [saveState, setSaveState] = useState<'unsaved' | 'saved' | 'failed'>('unsaved')
+  const [saveState, setSaveState] = useState<'unsaved' | 'saved' | 'failed' | 'unreadable'>('unsaved')
   const [workTitle, setWorkTitle] = useState('')
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      const draft = readPracticeDraft(window.localStorage, owner, exercise.id)
-      if (!draft) return
+      const read = readPracticeDraftState(window.localStorage, owner, exercise.id)
+      if (read.status === 'unreadable') { setSaveState('unreadable'); return }
+      if (read.status !== 'found') return
+      const draft = read.draft
       setRestored(true)
       setPassed(draft.passed)
       setSavedAt(draft.savedAt)
@@ -93,6 +99,10 @@ export function ScratchPracticeRunner({
   }, [exercise.id, owner])
 
   const persist = useCallback((nextPassed: boolean) => {
+    if (readPracticeDraftState(window.localStorage, owner, exercise.id).status === 'unreadable') {
+      setSaveState('unreadable')
+      return
+    }
     try {
       const draft = savePracticeDraft(window.localStorage, owner, {
         exerciseId: exercise.id,
@@ -141,7 +151,7 @@ export function ScratchPracticeRunner({
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Link href={`/learn/scratch-lab/${exercise.sourceLessonId}`} className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">{copy.back}</Link>
+            <Link href={classroomHref ?? `/learn/scratch-lab/${exercise.sourceLessonId}`} data-testid="practice-classroom-link-inner" className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">{copy.back}</Link>
             <Link href="/learn/map" className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">返回学习地图</Link>
             <Link href="/learn/portfolio" className="kc-button-3d rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700">查看我的作品</Link>
           </div>
@@ -171,7 +181,7 @@ export function ScratchPracticeRunner({
           </label>
           <button type="button" onClick={() => persist(passed)} className="kc-button-3d min-h-11 rounded-full border border-emerald-700 bg-white px-4 font-bold text-emerald-800" data-testid="practice-save">保存作品</button>
           <span className="text-xs text-slate-500" data-testid="practice-save-state" data-state={saveState}>
-            {saveState === 'saved' ? `已保存到这台设备${savedAt ? `（${new Date(savedAt).toLocaleString('zh-CN')}）` : ''}，可重新打开继续改。` : saveState === 'failed' ? '本机保存失败：浏览器可能禁用了存储。' : '作品有改动，尚未保存。'}
+            {saveState === 'saved' ? `已保存到这台设备${savedAt ? `（${new Date(savedAt).toLocaleString('zh-CN')}）` : ''}，可重新打开继续改。` : saveState === 'unreadable' ? PRACTICE_UNREADABLE_MESSAGE : saveState === 'failed' ? '本机保存失败：浏览器可能禁用了存储。' : '作品有改动，尚未保存。'}
           </span>
         </div>
         <p className="mt-1 break-all font-mono text-[10px] text-slate-400">练习 .sb3 草稿键：{archiveKey} · 与课堂草稿分开</p>

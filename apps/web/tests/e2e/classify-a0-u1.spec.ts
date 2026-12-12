@@ -68,9 +68,14 @@ test.describe('A0-U1-L01 classify trial', () => {
     await page.goto(ROUTE)
     await pickTool(page, 'nav-software', 'ai')
     await fillToolReason(page, 'nav-software', '草稿理由')
-    await page.waitForFunction(() =>
-      (window.localStorage.getItem('kidscoding:classify-draft:A0-U1-L01') ?? '').includes('草稿理由'),
-    )
+    // OPS-091: the draft lives under the owner-scoped key; locate it by
+    // suffix (the guest uuid is minted per browser context).
+    await page.waitForFunction(() => {
+      const key = Object.keys(window.localStorage).find(
+        (k) => k.startsWith('kids-lesson-owner-v1:') && k.endsWith(':kidscoding:classify-draft:A0-U1-L01'),
+      )
+      return key !== undefined && (window.localStorage.getItem(key) ?? '').includes('草稿理由')
+    })
     await page.close()
     const reopened = await context.newPage()
     await reopened.goto(ROUTE)

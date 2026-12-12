@@ -2,13 +2,15 @@
 /**
  * OPS-083 visual/interaction evidence capture.
  *
- * Candidate: the shared course-detail page on :3100 for the approved sample
- *            and the three cross-stage preview lessons (G0/G1/G2/G3 U1 L01).
- * Baseline:  the legacy catalog lesson page for G0-U1-L01 on :3101.
+ * Candidate: the shared course-detail page on :3100 for the four stage
+ *            samples (G0/G1/G2/G3 U1 L01) of the unified 96-lesson template.
+ * Baseline:  optional legacy catalog lesson page for G0-U1-L01 on :3101
+ *            (OPS083_BASELINE); skipped when unreachable, never faked.
  *
  * Real Chrome is driven through Playwright at the four required viewports.
- * Screenshots and a JSON report are written outside the repo (OPS083_OUT)
- * so this script stays a reproducible harness, not committed evidence blobs.
+ * Screenshots and a JSON report are written to docs/roadmap/OPS-083-evidence/
+ * (override with OPS083_OUT) so the evidence is committed with the PR and the
+ * measurements can be re-checked from GitHub.
  */
 import fs from 'node:fs/promises'
 import path from 'node:path'
@@ -16,7 +18,9 @@ import { chromium } from '@playwright/test'
 
 const CANDIDATE = process.env.OPS083_CANDIDATE ?? 'http://127.0.0.1:3100'
 const BASELINE = process.env.OPS083_BASELINE ?? 'http://127.0.0.1:3101'
-const OUT = process.env.OPS083_OUT ?? path.resolve(process.cwd(), '../../../ops083-evidence')
+const OUT =
+  process.env.OPS083_OUT ??
+  path.resolve(path.dirname(new URL(import.meta.url).pathname), '../../../docs/roadmap/OPS-083-evidence')
 const ROUTES = [
   { key: 'g0', lessonId: 'G0-U1-L01' },
   { key: 'g1', lessonId: 'G1-U1-L01' },
@@ -108,7 +112,7 @@ async function measure(page) {
       })(),
       outcomeRow: !!document.querySelector('[class*="outcome"]'),
       cta: (() => {
-        const el = document.querySelector('[data-testid="course-detail-start"]')
+        const el = document.querySelector('[data-course-detail-cta]')
         return el
           ? {
               label: el.textContent?.trim() ?? null,
@@ -185,9 +189,9 @@ async function interactions(browser, route) {
       href: await page.locator('a.kc-v2h-sub-action').getAttribute('href'),
     },
     start: {
-      label: (await page.locator('[data-testid="course-detail-start"]').textContent())?.trim(),
-      state: await page.locator('[data-testid="course-detail-start"]').getAttribute('data-entry-state'),
-      href: await page.locator('[data-testid="course-detail-start"]').getAttribute('href'),
+      label: (await page.locator('[data-course-detail-cta]').textContent())?.trim(),
+      state: await page.locator('[data-course-detail-cta]').getAttribute('data-entry-state'),
+      href: await page.locator('[data-course-detail-cta]').getAttribute('href'),
     },
   }
 
@@ -216,13 +220,23 @@ async function interactions(browser, route) {
   })
 
   // CTA states: first visit → start; seeded draft → continue; completed → replay.
-  // Draft keys follow the real owner-scoped format used by the classrooms.
+  // OPS-091/OPS-082: seed under the confirmed concrete owner
+  // (guest:<id>/user:<id> from /api/lesson-draft-owner, never bare 'guest')
+  // and record completion in the unified completedCourseIds registry.
+  const owner = await page.evaluate(async () => {
+    const response = await fetch('/api/lesson-draft-owner', { cache: 'no-store' })
+    if (!response.ok) return null
+    return (await response.json()).owner ?? null
+  })
+  const scoped = (legacyKey) =>
+    `kids-lesson-owner-v1:${encodeURIComponent(owner)}:${legacyKey}`
+  const progressKey = `kids-progress-owner-v1:${encodeURIComponent(owner)}:kc-progress`
   const seeds = {
     g0: [
-      ['kids-lesson-owner-v1:guest:kids-grid-lesson-v1:G0-U1-L01', '{"stepIndex":0}'],
-      ['kids-lesson-owner-v1:guest:kidscoding-draft:G0-U1-L01', '{"stepIndex":0}'],
+      [scoped('kids-grid-lesson-v1:G0-U1-L01'), '{"stepIndex":0}'],
+      [scoped('kidscoding-draft:G0-U1-L01'), '{"stepIndex":0}'],
     ],
-    g1: [['kids-lesson-owner-v1:guest:kidscoding-draft:G1-U1-L01', '{"stepIndex":0}']],
+    g1: [[scoped('kidscoding-draft:G1-U1-L01'), '{"stepIndex":0}']],
   }[route.key]
 
   if (seeds) {
@@ -231,21 +245,28 @@ async function interactions(browser, route) {
       for (const [key, value] of entries) localStorage.setItem(key, value)
     }, seeds)
     await page.reload({ waitUntil: 'networkidle' })
+    // Owner resolution is async; wait for the CTA to flip before recording.
+    await page.waitForFunction(
+      () => document.querySelector('[data-course-detail-cta]')?.getAttribute('data-entry-state') === 'continue',
+      null,
+      { timeout: 15000 },
+    ).catch(() => {})
     result.continueState = {
-      label: (await page.locator('[data-testid="course-detail-start"]').textContent())?.trim(),
-      state: await page.locator('[data-testid="course-detail-start"]').getAttribute('data-entry-state'),
+      label: (await page.locator('[data-course-detail-cta]').textContent())?.trim(),
+      state: await page.locator('[data-course-detail-cta]').getAttribute('data-entry-state'),
     }
-    await page.evaluate(() => {
+    await page.evaluate((key) => {
       localStorage.setItem(
-        'kids-progress-owner-v1:guest:kc-progress',
+        key,
         JSON.stringify({
           currentLessonId: null,
           completedLessonIds: [],
+          completedCourseIds: [],
           completedProjectIds: [],
           projectSnapshots: [],
         }),
       )
-    })
+    }, progressKey)
     // Replay: no draft left, but the lesson is recorded as completed.
     await page.evaluate(() => {
       for (const key of Object.keys(localStorage)) {
@@ -255,18 +276,23 @@ async function interactions(browser, route) {
       }
     })
     await page.evaluate(
-      ([lessonId]) => {
-        const key = 'kids-progress-owner-v1:guest:kc-progress'
+      ([lessonId, key]) => {
         const current = JSON.parse(localStorage.getItem(key) ?? '{}')
-        current.completedLessonIds = [lessonId]
+        current.completedCourseIds = [lessonId]
         localStorage.setItem(key, JSON.stringify(current))
       },
-      [route.lessonId],
+      [route.lessonId, progressKey],
     )
     await page.reload({ waitUntil: 'networkidle' })
+    // Owner resolution is async; wait for the CTA to flip before recording.
+    await page.waitForFunction(
+      () => document.querySelector('[data-course-detail-cta]')?.getAttribute('data-entry-state') === 'replay',
+      null,
+      { timeout: 15000 },
+    ).catch(() => {})
     result.replayState = {
-      label: (await page.locator('[data-testid="course-detail-start"]').textContent())?.trim(),
-      state: await page.locator('[data-testid="course-detail-start"]').getAttribute('data-entry-state'),
+      label: (await page.locator('[data-course-detail-cta]').textContent())?.trim(),
+      state: await page.locator('[data-course-detail-cta]').getAttribute('data-entry-state'),
     }
     await page.evaluate(() => {
       for (const key of Object.keys(localStorage)) {
@@ -280,9 +306,9 @@ async function interactions(browser, route) {
   // Real classroom entry from the CTA.
   await page.goto(CANDIDATE + routeOf(route.lessonId), { waitUntil: 'networkidle' })
   const expectedHref = await page
-    .locator('[data-testid="course-detail-start"]')
+    .locator('[data-course-detail-cta]')
     .getAttribute('href')
-  await page.locator('[data-testid="course-detail-start"]').click()
+  await page.locator('[data-course-detail-cta]').click()
   await page.waitForURL((url) => !url.pathname.startsWith('/learn/catalog/'), { timeout: 90_000 })
   await page.waitForTimeout(2000)
   result.classroom = {
@@ -296,7 +322,7 @@ async function interactions(browser, route) {
   result.recovered = {
     url: new URL(page.url()).pathname,
     detailVisible: await page.locator('[data-testid="course-detail"]').isVisible(),
-    startVisible: await page.locator('[data-testid="course-detail-start"]').isVisible(),
+    startVisible: await page.locator('[data-course-detail-cta]').isVisible(),
   }
 
   result.consoleErrors = errors.filter(
@@ -318,25 +344,43 @@ async function globalChecks(browser) {
     status: missingResponse?.status() ?? null,
   }
 
-  // Non-preview lessons must keep the existing legacy page (no regression).
+  // Since the 2026-12-08 rollout all 96 G0-G3 core lessons use the unified
+  // template; only non-core tracks keep the legacy page (no regression).
   for (const lessonId of ['G0-U1-L02', 'G1-U1-L02', 'G2-U1-L02']) {
     await page.goto(CANDIDATE + routeOf(lessonId), { waitUntil: 'domcontentloaded' })
-    report.checks[`legacy:${lessonId}`] = {
+    report.checks[`unified:${lessonId}`] = {
       hasCourseDetail: (await page.locator('[data-testid="course-detail"]').count()) > 0,
-      hasLegacyEntry:
-        (await page
-          .locator('[data-testid$="trial-entry"], [data-testid="practice-entry"]')
-          .count()) > 0,
     }
+  }
+  await page.goto(CANDIDATE + routeOf('P0-U1-L01'), { waitUntil: 'domcontentloaded' })
+  report.checks['legacy:P0-U1-L01'] = {
+    hasCourseDetail: (await page.locator('[data-testid="course-detail"]').count()) > 0,
+    hasLegacyEntry:
+      (await page
+        .locator('[data-testid$="trial-entry"], [data-testid="practice-entry"]')
+        .count()) > 0,
   }
   await context.close()
 }
 
 await fs.mkdir(OUT, { recursive: true })
-const browser = await chromium.launch({ channel: 'chrome', headless: true })
+// CI/dev machines use the installed Google Chrome channel; OPS083_CHROME_PATH
+// points at a local Chromium binary where no system Chrome exists.
+const browser = await chromium.launch(
+  process.env.OPS083_CHROME_PATH
+    ? { executablePath: process.env.OPS083_CHROME_PATH, headless: true }
+    : { channel: 'chrome', headless: true },
+)
 try {
   for (const route of ROUTES) await collectRoute(browser, CANDIDATE, 'after', route)
-  await collectRoute(browser, BASELINE, 'before', ROUTES[0])
+  try {
+    await collectRoute(browser, BASELINE, 'before', ROUTES[0])
+  } catch (error) {
+    // Baseline is comparison-only; record the skip instead of failing the
+    // candidate evidence or fabricating "before" screenshots.
+    report.checks.baseline = { skipped: true, reason: String(error).slice(0, 200) }
+    console.log('[capture] baseline unreachable, skipped:', String(error).slice(0, 120))
+  }
   for (const route of ROUTES) await interactions(browser, route)
   await globalChecks(browser)
 } finally {

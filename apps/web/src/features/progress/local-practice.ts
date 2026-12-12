@@ -1,4 +1,10 @@
 import { isMultiPythonLessonId, pythonPracticeLessons } from '@/features/python-lab/python-multi-grade'
+import {
+  isKnownOwner,
+  isLegacyDeleted,
+  LESSON_DRAFT_OWNER_STORAGE_KEY,
+} from '@/features/lessons/legacy-draft-claim'
+import { ownerScopedKey } from '@/features/lessons/owner-scoped-storage'
 
 export const PRACTICE_STORAGE_PREFIX = 'kids-python-local-practice-v1:'
 const MAX_SOURCE_LENGTH = 5000
@@ -32,15 +38,47 @@ export function parseLocalPractice(lessonId: string, raw: string | null): LocalP
   }
 }
 
-export function collectLocalPractices(storage: Pick<Storage, 'getItem'>): LocalPractice[] {
-  return Object.keys(pythonPracticeLessons)
-    .flatMap(id => {
-      try {
-        const item = parseLocalPractice(id, storage.getItem(PRACTICE_STORAGE_PREFIX + id))
-        return item ? [item] : []
-      } catch {
-        return []
+/**
+ * R4: only the resolved owner's scoped Python drafts are collected. The
+ * historical global keys are read solely through the exclusive legacy
+ * claim; unknown identity collects nothing.
+ */
+export function collectLocalPractices(
+  storage: Pick<Storage, 'getItem'> & Partial<Pick<Storage, 'setItem'>>,
+  owner: string | null | undefined,
+): LocalPractice[] {
+  if (!isKnownOwner(owner)) return []
+  let stamp: string | null = null
+  let stampReadable = true
+  try {
+    stamp = storage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY)
+  } catch {
+    // An unreadable stamp is not "unstamped": legacy stays closed.
+    stampReadable = false
+  }
+  // Strict release only: synchronous collection never writes the claim
+  // stamp (not atomic across tabs); first claims go through the async
+  // Web-Lock pre-claim. Until the stamp names this owner, legacy works
+  // stay uncollected.
+  const claimable = stampReadable && stamp === owner
+  const own: LocalPractice[] = []
+  const legacy: LocalPractice[] = []
+  for (const id of Object.keys(pythonPracticeLessons)) {
+    try {
+      const raw = storage.getItem(ownerScopedKey(owner, PRACTICE_STORAGE_PREFIX + id))
+      if (raw !== null) {
+        const item = parseLocalPractice(id, raw)
+        if (item) own.push(item)
+        continue
       }
-    })
+      if (claimable && !isLegacyDeleted(owner, PRACTICE_STORAGE_PREFIX + id)) {
+        const item = parseLocalPractice(id, storage.getItem(PRACTICE_STORAGE_PREFIX + id))
+        if (item) legacy.push(item)
+      }
+    } catch {
+      continue
+    }
+  }
+  return [...own, ...legacy]
     .sort((a, b) => Date.parse(b.savedAt) - Date.parse(a.savedAt))
 }

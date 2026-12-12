@@ -2,6 +2,7 @@ import { g0u3LoopLessons } from '@/content/curriculum/g0-u3-loop-lessons'
 import type { GridLesson } from '@/content/curriculum/g0-u1-grid-lessons'
 import { gridDraftKey, parseGridDraft } from '@/features/lessons/grid/grid-draft'
 import { countBlocks, type ProgramBlock } from '@/features/lessons/blockly/program-tree'
+import { hasLegacyClaim, isConcreteGuestOwner, isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 import { scopedLessonDraftKey } from '@/features/lessons/scoped-draft-key'
 import { isValidGridDraft, type GridSlotData } from '@/features/lessons/grid-v3/grid-v3-draft'
 import { isGridV3LessonId } from '@/features/lessons/grid-v3/grid-v3-lessons'
@@ -27,8 +28,11 @@ type FoundWork = { blocks: ProgramBlock[]; passed: string[]; savedAt: string }
  * OPS-057：作品模式保存的独立信封（`kidscoding-project:<id>`，按 owner 分键）。
  * 存在时优先于课程 V3 草稿，因为作品模式里的修改不会写回课程草稿。
  */
-function readProjectWork(storage: Storage, lesson: GridLesson, stepId: string, owner: string): FoundWork | null {
+function readProjectWork(storage: Storage, lesson: GridLesson, stepId: string, owner: string, deleted: boolean): FoundWork | null {
   const raw = storage.getItem(scopedLessonDraftKey(owner, `kidscoding-project:${lesson.id}`))
+    ?? (!deleted && isConcreteGuestOwner(owner) && hasLegacyClaim(owner)
+      ? storage.getItem(scopedLessonDraftKey('guest', `kidscoding-project:${lesson.id}`))
+      : null)
   if (!raw) return null
   try {
     const parsed = JSON.parse(raw) as { lessonId?: unknown; savedAt?: unknown; kind?: unknown; draft?: unknown } | null
@@ -53,6 +57,9 @@ function readProjectWork(storage: Storage, lesson: GridLesson, stepId: string, o
 
 function readV3Work(storage: Storage, lesson: GridLesson, stepId: string, owner: string): FoundWork | null {  if (!isGridV3LessonId(lesson.id)) return null
   const raw = storage.getItem(scopedLessonDraftKey(owner, draftKeyFor(lesson.id)))
+    ?? (isConcreteGuestOwner(owner) && hasLegacyClaim(owner)
+      ? storage.getItem(scopedLessonDraftKey('guest', draftKeyFor(lesson.id)))
+      : null)
   if (!raw) return null
   let savedAt: unknown
   try {
@@ -68,20 +75,32 @@ function readV3Work(storage: Storage, lesson: GridLesson, stepId: string, owner:
 }
 
 function readLegacyWork(storage: Storage, lesson: GridLesson, stepId: string, owner: string | null | undefined): FoundWork | null {
-  if (lesson.layoutMode === 'golden' && !owner) return null
-  const draft = parseGridDraft(lesson, storage.getItem(gridDraftKey(lesson.id, lesson.layoutMode === 'golden' ? owner! : undefined)))
+  if (!isKnownOwner(owner)) return null
+  // The ownerless legacy grid key is released only through the exclusive
+  // claim; golden lessons read their owner-scoped key.
+  const raw = lesson.layoutMode === 'golden'
+    ? storage.getItem(gridDraftKey(lesson.id, owner))
+      ?? (isConcreteGuestOwner(owner) && hasLegacyClaim(owner)
+        ? storage.getItem(gridDraftKey(lesson.id, 'guest'))
+        : null)
+    : isConcreteGuestOwner(owner) && hasLegacyClaim(owner)
+      ? storage.getItem(gridDraftKey(lesson.id, 'guest')) ?? storage.getItem(gridDraftKey(lesson.id))
+      : null
+  const draft = parseGridDraft(lesson, raw)
   const blocks = draft?.programs[stepId]
   if (!draft?.savedAt || !blocks?.length || !draft.creative?.[stepId]) return null
   return { blocks, passed: draft.passed, savedAt: draft.savedAt }
 }
 
 export function collectGridWorks(storage: Storage, owner?: string | null): PortfolioWork[] {
+  // Unresolved or malformed identity sees nothing, including legacy works.
+  if (!isKnownOwner(owner)) return []
   return Object.values(g0u3LoopLessons).flatMap(lesson => {
     const project = lesson.project
-    if (!project?.showInPortfolio || (lesson.layoutMode === 'golden' && !owner)) return []
-    const deleted = !!owner && isGridProjectDeleted(lesson.id, owner)
-    const found = (owner ? readProjectWork(storage, lesson, project.stepId, owner) : null)
-      ?? (owner && !deleted ? readV3Work(storage, lesson, project.stepId, owner) : null)
+    if (!project?.showInPortfolio) return []
+    const deleted = isGridProjectDeleted(lesson.id, owner)
+    const found = readProjectWork(storage, lesson, project.stepId, owner, deleted)
+      ?? (!deleted ? readV3Work(storage, lesson, project.stepId, owner) : null)
       ?? (!deleted ? readLegacyWork(storage, lesson, project.stepId, owner) : null)
     if (!found) return []
     return [{
@@ -102,8 +121,8 @@ export function collectGridWorks(storage: Storage, owner?: string | null): Portf
 export function removeGridWork(storage: Storage, lessonId: string, owner?: string | null) {
   const lesson = g0u3LoopLessons[lessonId]
   const project = lesson?.project
-  if (!project?.showInPortfolio || (lesson.layoutMode === 'golden' && !owner)) return
-  if (typeof owner !== 'string' || owner.length === 0) return
+  if (!project?.showInPortfolio) return
+  if (!isKnownOwner(owner)) return
 
   removeGridProjectDraft(lessonId, owner)
   markGridProjectDeleted(lessonId, owner)

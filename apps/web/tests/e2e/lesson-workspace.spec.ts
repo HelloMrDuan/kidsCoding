@@ -697,8 +697,14 @@ test('R4 corrupt draft degrades safely to the initial script', async ({ page }) 
   await expect(page.locator('[data-testid^="ws-script-item-"]')).toHaveCount(2)
   // Seed via evaluate + reload: addInitScript would re-seed on every
   // navigation (including reload) and mask the real stored draft.
-  await page.evaluate(() => {
-    localStorage.setItem('kidscoding-draft:demo-a', 'not-json{{{')
+  // OPS-091: seed the owner-scoped key directly — the first visit may
+  // already have autosaved a scoped draft, which would shadow a legacy seed.
+  await page.evaluate(async () => {
+    const owner = (await (await fetch('/api/lesson-draft-owner', { cache: 'no-store' })).json()).owner as string
+    localStorage.setItem(
+      `kids-lesson-owner-v1:${encodeURIComponent(owner)}:kidscoding-draft:demo-a`,
+      'not-json{{{',
+    )
   })
   await page.reload()
   await expect(page.locator('[data-testid^="ws-script-item-"]')).toHaveCount(2)
@@ -713,9 +719,11 @@ test('R4 restore prompt survives autosave; autosave persists edits without expli
   await expect(page.locator('[data-testid^="ws-script-item-"]')).toHaveCount(2)
   // Seed via evaluate + reload (see the corrupt-draft test: addInitScript
   // re-seeds on reload and would overwrite the autosaved draft).
-  await page.evaluate(() => {
+  // OPS-091: seed the owner-scoped key directly (see corrupt-draft test).
+  await page.evaluate(async () => {
+    const owner = (await (await fetch('/api/lesson-draft-owner', { cache: 'no-store' })).json()).owner as string
     localStorage.setItem(
-      'kidscoding-draft:demo-a',
+      `kids-lesson-owner-v1:${encodeURIComponent(owner)}:kidscoding-draft:demo-a`,
       JSON.stringify({
         lessonId: 'demo-a',
         savedAt: '2026-11-04T00:00:00.000Z',
@@ -732,7 +740,13 @@ test('R4 restore prompt survives autosave; autosave persists edits without expli
   await expect(page.locator('[data-testid^="ws-script-item-"]')).toHaveCount(2)
   // Autosave (1s debounce) writes the edited script; poll storage, never sleep.
   await page.waitForFunction(() => {
-    const d = localStorage.getItem('kidscoding-draft:demo-a')
+    // OPS-091: autosave writes the owner-scoped key
+    // (kids-lesson-owner-v1:guest%3A<uuid>:kidscoding-draft:demo-a);
+    // locate it by suffix instead of the old ownerless key.
+    const key = Object.keys(localStorage).find(
+      (item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(':kidscoding-draft:demo-a'),
+    )
+    const d = key ? localStorage.getItem(key) : null
     return d !== null && d.includes('"steps":50')
   })
   // Chip shows the current save state (saved); the restore prompt is preserved.

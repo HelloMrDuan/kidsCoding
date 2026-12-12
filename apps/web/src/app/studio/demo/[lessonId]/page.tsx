@@ -27,6 +27,7 @@ import { createDemoStage, DemoRoles } from '@/features/lessons/workspace/demo-st
 import { SlotDemoAdapter } from '@/features/lessons/workspace/demo-slot-adapter'
 import { DemoSlotEditor } from '@/features/lessons/workspace/demo-slot-editor'
 import { DemoSummaryEditor } from '@/features/lessons/workspace/demo-summary-editor'
+import { ClientDraftBoundary } from '@/features/lessons/client-draft-boundary'
 import { LessonWorkspace } from '@/features/lessons/workspace/lesson-workspace'
 import { ScratchVMAdapter } from '@/features/lessons/workspace/scratch-adapter'
 import type { SaveState, ShellControl } from '@/features/lessons/workspace/workspace-slots'
@@ -105,6 +106,7 @@ export default function StudioDemoPage({
   }, [])
 
   return (
+    <ClientDraftBoundary>
     <StudioShell
       lesson={lesson}
       saveState={saveState}
@@ -124,5 +126,6 @@ export default function StudioDemoPage({
         onShellControl={handleShellControl}
       />
     </StudioShell>
+    </ClientDraftBoundary>
   )
 }

@@ -18,7 +18,9 @@ import { ReadAloudButton } from '@/features/lessons/voice/read-aloud'
 import { ResetIcon } from '@/features/ui/reset-icon'
 import { runGridProgram, type GridFailure, type GridLevel, type GridRun } from './grid-engine'
 import { GridStage, useGridPlayback } from './grid-stage'
-import { parseGridDraft, gridDraftKey, type GridDraft } from './grid-draft'
+import { parseGridDraft, GRID_DRAFT_PREFIX, type GridDraft } from './grid-draft'
+import { isKnownOwner } from '../legacy-draft-claim'
+import { readOwnerScoped, writeOwnerScoped } from '../owner-scoped-storage'
 import { useDraftOwnerLock } from '../use-draft-owner-lock'
 import { GRID_PROGRAM_MAX_BYTES, parseGridProgram, serializeGridProgram } from './grid-program-file'
 
@@ -101,13 +103,14 @@ export const MISTAKE_LABELS: Record<GridFailure, string> = {
  */
 export function GridLab({ lesson, draftOwner }: { lesson: GridLesson; draftOwner?: string | null }) {
   const locked = useDraftOwnerLock(draftOwner)
-  if (locked || (lesson.layoutMode === 'golden' && !draftOwner)) {
+  if (locked || !isKnownOwner(draftOwner)) {
     return <p role="alert">当前账号无法确认，课堂草稿已锁定。请恢复原账号后重新打开课堂。</p>
   }
-  return <GridLabSession key={draftOwner} lesson={lesson} draftKey={gridDraftKey(lesson.id, draftOwner ?? undefined)} />
+  return <GridLabSession key={draftOwner} lesson={lesson} owner={draftOwner} />
 }
 
-function GridLabSession({ lesson, draftKey }: { lesson: GridLesson; draftKey: string }) {
+function GridLabSession({ lesson, owner }: { lesson: GridLesson; owner: string }) {
+  const draftKey = GRID_DRAFT_PREFIX + lesson.id
   const [draft, setDraft] = useState<GridDraft>({ stepIndex: 0, programs: {}, passed: [], savedAt: null })
   const [hydrated, setHydrated] = useState(false)
   const [resumedFrom, setResumedFrom] = useState<number | null>(null)
@@ -136,7 +139,7 @@ function GridLabSession({ lesson, draftKey }: { lesson: GridLesson; draftKey: st
   useEffect(() => {
     const timer = window.setTimeout(() => {
       try {
-        const saved = parseGridDraft(lesson, window.localStorage.getItem(draftKey))
+        const saved = parseGridDraft(lesson, readOwnerScoped(owner, draftKey))
         if (saved) {
           setDraft(saved)
           if (saved.stepIndex > 0 || saved.passed.length) setResumedFrom(saved.stepIndex)
@@ -147,18 +150,18 @@ function GridLabSession({ lesson, draftKey }: { lesson: GridLesson; draftKey: st
       setHydrated(true)
     }, 0)
     return () => clearTimeout(timer)
-  }, [draftKey, lesson])
+  }, [draftKey, lesson, owner])
 
   const persist = useCallback((next: GridDraft) => {
     setDraft(next)
     try {
       const value = { ...next, savedAt: new Date().toISOString() }
-      window.localStorage.setItem(draftKey, JSON.stringify(value))
+      if (!writeOwnerScoped(owner, draftKey, JSON.stringify(value))) throw new Error('save failed')
       setSaveState('saved')
     } catch {
       setSaveState('failed')
     }
-  }, [draftKey])
+  }, [draftKey, owner])
 
   const handleSnapshot = useCallback((next: Block[]) => {
     if (!hydrated) return
@@ -168,14 +171,14 @@ function GridLabSession({ lesson, draftKey }: { lesson: GridLesson; draftKey: st
       if (JSON.stringify(prev.programs[key] ?? current.starterBlocks ?? []) === JSON.stringify(next)) return prev
       const updated = { ...prev, programs: { ...prev.programs, [key]: next }, passed: prev.passed.filter(id => id !== key) }
       try {
-        window.localStorage.setItem(draftKey, JSON.stringify({ ...updated, savedAt: new Date().toISOString() }))
+        if (!writeOwnerScoped(owner, draftKey, JSON.stringify({ ...updated, savedAt: new Date().toISOString() }))) throw new Error('save failed')
         setSaveState('saved')
       } catch { setSaveState('failed') }
       return updated
     })
     setRun(null)
     setNotice(null)
-  }, [draftKey, hydrated, lesson])
+  }, [draftKey, hydrated, lesson, owner])
 
   const recordResult = useCallback((result: GridRun) => {
     if (recordedRun.current === result) return
