@@ -1778,10 +1778,10 @@ test('G0-U2-L06 unit project at the meet-and-greet: everyone on start, open and 
 
 test('EDU-105: instructions and diagnoses are read aloud in Chinese and point at the failing block', async ({ page }) => {
   test.setTimeout(60_000)
-  // OPS-059 plays static coach audio first. This legacy test verifies the
-  // browser-speech fallback, so block the MP3s and assert the fallback really
-  // happened instead of weakening or deleting the original speech assertions.
+  // Exercise two exact static clips that must fall back when blocked. The
+  // live diagnosis has no complete recording and must go straight to speech.
   const blockedAudio: string[] = []
+  const spoken = () => page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken)
   await page.route('**/audio/coach/v1/**', (route) => {
     blockedAudio.push(route.request().url())
     return route.abort()
@@ -1822,26 +1822,33 @@ test('EDU-105: instructions and diagnoses are read aloud in Chinese and point at
   // The audio element starts loading on the next task, so wait for the route
   // to see the request rather than sampling the array immediately.
   await expect.poll(() => blockedAudio.length, { timeout: 5000 }).toBeGreaterThan(0)
-  await page.waitForTimeout(1000)
+  await expect.poll(spoken).toEqual([expect.stringMatching(/^zh-CN\|这次钥匙在上面一排/)])
+  await expect(page.getByTestId('grid-read-task')).toHaveAttribute('data-readaloud-state', 'idle')
   await add(page, 'when_start')
   await add(page, 'move_right_cell')
   await add(page, 'move_up')
   await add(page, 'move_right_cell')
   await add(page, 'pick_key')
   await runAndExpect(page, 'error', '问题出在第 4 块')
+  const diagnosis = await page.getByTestId('grid-feedback').locator('span.flex-1').innerText()
+  const requestsBeforeDiagnosis = blockedAudio.length
   await stageClick(page, 'grid-read-feedback')
-  // The static request is issued asynchronously; block it, then wait for the
-  // SpeechSynthesis fallback to actually speak the diagnosis.
+  await expect.poll(async () => (await spoken()).length).toBeGreaterThanOrEqual(2)
+  const messages = await spoken()
+  expect(messages[0]).toMatch(/^zh-CN\|这次钥匙在上面一排/)
+  expect(messages[1]).toMatch(/^zh-CN\|.*问题出在第 4 块/)
+  expect(messages[1]).toBe(`zh-CN|${diagnosis.replace(/\s+/g, ' ').trim()}`)
+  await expect(page.getByTestId('grid-read-feedback')).toHaveAttribute('data-readaloud-state', 'idle')
+  expect(blockedAudio).toHaveLength(requestsBeforeDiagnosis)
+
+  await lessonPane(page, 'task')
+  const question = page.getByTestId('grid-step-coach-read-question')
+  const questionText = await page.getByTestId('grid-step-coach-question').innerText()
+  await question.click()
   await expect.poll(() => blockedAudio.length, { timeout: 5000 }).toBeGreaterThanOrEqual(2)
-  const spoken = await (async () => {
-    await expect.poll(
-      () => page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken.length),
-      { timeout: 5000 },
-    ).toBeGreaterThanOrEqual(2)
-    return page.evaluate(() => (window as unknown as { __spoken: string[] }).__spoken)
-  })()
-  expect(spoken[0]).toMatch(/^zh-CN\|这次钥匙在上面一排/)
-  expect(spoken[1]).toMatch(/^zh-CN\|.*问题出在第 4 块/)
+  await expect.poll(() => blockedAudio.length).toBeGreaterThan(requestsBeforeDiagnosis)
+  await expect.poll(async () => (await spoken())[2]).toBe(`zh-CN|${questionText}`)
+  await expect(question).toHaveAttribute('data-readaloud-state', 'idle')
 })
 
 test('G0-U3-L01 mushroom path pattern: only two pairs, find the unit, repeat four pairs, swapped colours, my rhythm path saved and reopened', async ({ page }) => {

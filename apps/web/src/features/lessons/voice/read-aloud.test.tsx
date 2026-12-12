@@ -32,13 +32,16 @@ class FakeUtterance {
   constructor(public text: string) {}
 }
 
-function stubSpeech(speak?: (utterance: FakeUtterance) => void) {
+function stubSpeech(
+  speak?: (utterance: FakeUtterance) => void,
+  voices: Array<Pick<SpeechSynthesisVoice, 'name' | 'lang' | 'localService'>> = [],
+) {
   const spoken: Array<{ text: string; lang: string }> = []
   const cancel = vi.fn()
   vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance)
   vi.stubGlobal('speechSynthesis', {
     cancel,
-    getVoices: () => [],
+    getVoices: () => voices,
     speak:
       speak ??
       ((utterance: FakeUtterance) => spoken.push({ text: utterance.text, lang: utterance.lang })),
@@ -115,11 +118,31 @@ describe('read aloud', () => {
     expect(sources).toEqual(['static', 'speech'])
   })
 
+  it('speaks the entire dynamic feedback when a keyed diagnosis covers only part of it', () => {
+    const diagnosis = coachAudioIndex.entries.find((entry) => entry.category === 'error')!
+    const text = `你猜对了！${diagnosis.text} 第 1 块积木需要调整。`
+    const instances = stubAudio()
+    const { spoken } = stubSpeech()
+    expect(playCoachAudio({ text, audioKey: diagnosis.audioKey, speaker: diagnosis.speaker })).toBe(true)
+    expect(instances).toHaveLength(0)
+    expect(spoken).toEqual([{ text: speakableText(text), lang: 'zh-CN' }])
+  })
+
   it('speaks with a zh-CN utterance and cancels anything still playing', () => {
     const { spoken, cancel } = stubSpeech()
     expect(readAloud('先猜一猜🤔')).toBe(true)
     expect(cancel).toHaveBeenCalled()
     expect(spoken).toEqual([{ text: '先猜一猜', lang: 'zh-CN' }])
+  })
+
+  it('prefers the matching local Chinese voice when the device has the teaching role', () => {
+    const fallback = { name: 'Microsoft Huihui', lang: 'zh-CN', localService: true }
+    const remoteRole = { name: 'Xiaoyi', lang: 'zh-CN', localService: false }
+    const localRole = { name: 'Microsoft 晓伊', lang: 'zh-CN', localService: true }
+    const speak = vi.fn()
+    stubSpeech(speak, [fallback, remoteRole, localRole])
+    expect(readAloud('这是一个没有录音的完整问题', undefined, { speaker: 'xiaoyi' })).toBe(true)
+    expect(speak).toHaveBeenCalledWith(expect.objectContaining({ voice: localRole }))
   })
 
   it('stops the previous clip when another one starts', () => {
@@ -218,6 +241,18 @@ describe('OPS-080 read-aloud failure states', () => {
     expect(ended).toEqual([true])
   })
 
+  it('falls back to the full text when the MP3 never progresses or reports an error', () => {
+    vi.useFakeTimers()
+    const instances = stubAudio(() => new Promise(() => {}))
+    const { spoken } = stubSpeech()
+    expect(playCoachAudio({ text: STATIC_ENTRY.text, speaker: STATIC_ENTRY.speaker, audioKey: STATIC_ENTRY.audioKey })).toBe(true)
+    vi.advanceTimersByTime(30_000)
+    expect(instances[0].pause).toHaveBeenCalledTimes(1)
+    expect(spoken).toEqual([{ text: STATIC_ENTRY.text, lang: 'zh-CN' }])
+    instances[0].onerror?.()
+    expect(spoken).toHaveLength(1)
+  })
+
   it('reports speech-timeout when the utterance never ends nor errors', () => {
     vi.useFakeTimers()
     stubSpeech(() => {})
@@ -236,9 +271,9 @@ describe('OPS-080 read-aloud failure states', () => {
 
   it('cancels the timed-out utterance and ignores its late events', () => {
     vi.useFakeTimers()
-    let utterance: FakeUtterance | null = null
-    const { cancel } = stubSpeech((u) => {
-      utterance = u
+    const utterances: FakeUtterance[] = []
+    const { cancel } = stubSpeech((utterance) => {
+      utterances.push(utterance)
     })
     const errors: ReadAloudFailureReason[] = []
     const ended: boolean[] = []
@@ -257,8 +292,9 @@ describe('OPS-080 read-aloud failure states', () => {
     // The timed-out utterance is actually cancelled: no late playback.
     expect(cancel).toHaveBeenCalledTimes(1)
     // A late end/error from the cancelled utterance must not report again.
-    utterance?.onend?.()
-    utterance?.onerror?.()
+    expect(utterances).toHaveLength(1)
+    utterances[0].onend?.()
+    utterances[0].onerror?.()
     expect(errors).toEqual(['speech-timeout'])
     expect(ended).toEqual([true])
   })
@@ -279,6 +315,34 @@ describe('OPS-080 ReadAloudButton', () => {
     expect(button).toBeDisabled()
     expect(button).toHaveAttribute('data-readaloud-state', 'unavailable')
     expect(screen.getByTestId('t-read-unavailable')).toHaveTextContent('这台设备暂时不能朗读')
+  })
+
+  it('clears playback and failures when the role changes, without replaying automatically', () => {
+    const stop = vi.fn((utterance: FakeUtterance) => utterance.onerror?.())
+    stubSpeech(stop)
+    const { rerender } = render(<ReadAloudButton text="先猜一猜" testId="t-read" speaker="xiaoxiao" />)
+    fireEvent.click(screen.getByTestId('t-read'))
+    expect(screen.getByTestId('t-read')).toHaveAttribute('data-speaking', 'false')
+    expect(screen.getByTestId('t-read-failure')).toBeInTheDocument()
+    rerender(<ReadAloudButton text="先猜一猜" testId="t-read" speaker="xiaoyi" />)
+    expect(screen.getByTestId('t-read')).toHaveAttribute('data-readaloud-state', 'idle')
+    expect(screen.queryByTestId('t-read-failure')).toBeNull()
+    expect(stop).toHaveBeenCalledTimes(1)
+  })
+
+  it('ignores a disposed clip failure while another button owns playback', () => {
+    const sources = stubAudio()
+    const { spoken } = stubSpeech()
+    const first = <ReadAloudButton key="first" text={STATIC_ENTRY.text} audioKey={STATIC_ENTRY.audioKey} speaker={STATIC_ENTRY.speaker} testId="first" />
+    const second = <ReadAloudButton key="second" text="继续读完整的当前反馈" testId="second" />
+    const { rerender } = render(<>{first}{second}</>)
+    fireEvent.click(screen.getByTestId('first'))
+    fireEvent.click(screen.getByTestId('second'))
+    rerender(<>{second}</>)
+    sources[0].onerror?.()
+    expect(sources[0].pause).toHaveBeenCalledTimes(1)
+    expect(spoken).toEqual([{ text: '继续读完整的当前反馈', lang: 'zh-CN' }])
+    expect(screen.getByTestId('second')).toHaveAttribute('data-speaking', 'true')
   })
 
   it('shows a playback-failed note when the utterance errors', () => {

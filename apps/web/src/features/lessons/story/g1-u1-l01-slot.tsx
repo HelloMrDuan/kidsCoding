@@ -349,9 +349,18 @@ export function StoryEditorSlot({ initial, onChange, editable, shell, onJudgment
 
   if (draft.finished && (!goldenLayout || (openingStoryChecks.every(activity => draft.passed.includes(activity.id))
     && judgeStoryProgram(draft.programs['creative-encore'] ?? []).hasExtension))) {
+    const completion = `🎉 ${lesson.title}：${lesson.steps.length} 关全部真的跑通了！`
     return (
       <section data-testid="g1-u1-l01-finished">
-        <p>🎉 {lesson.title}：{lesson.steps.length} 关全部真的跑通了！</p>
+        <p>{completion}</p>
+        <ReadAloudButton
+          text={completion}
+          testId="g1-u1-l01-read-completion"
+          label="听完成回顾"
+          speaker="xiaoyi"
+          audioKey={`${lesson.id}/completion`}
+          className="kc-read-aloud-sm"
+        />
         {goldenLayout && <p data-testid="golden-story-badge">本机成就 · 森林小导演</p>}
         <p>给家长：{lesson.parentQuestion}</p>
         <p>这是实验课，成绩只保存在本机，不是正式课程成绩。</p>
@@ -434,6 +443,14 @@ export function StoryEditorSlot({ initial, onChange, editable, shell, onJudgment
     <>
       <div data-testid="g1-u1-l01-predict">
         <p>🤔 {step.predict}</p>
+        <ReadAloudButton
+          text={step.predict}
+          testId="g1-u1-l01-read-predict"
+          label="听预测"
+          speaker="xiaoyi"
+          audioKey={`${lesson.id}/${step.id}/predict`}
+          className="kc-read-aloud-sm"
+        />
         {step.predictChoices ? (
           <div data-testid="g1-u1-l01-predict-choices">
             {step.predictChoices.map((choice, i) => (
@@ -468,6 +485,14 @@ export function StoryEditorSlot({ initial, onChange, editable, shell, onJudgment
       {step.creative ? (
         <div data-testid="g1-u1-l01-creative">
           <p>🎤 {step.creative.prompt}</p>
+          <ReadAloudButton
+            text={step.creative.prompt}
+            testId="g1-u1-l01-read-creative"
+            label="听创作提示"
+            speaker="xiaoyi"
+            audioKey={`${lesson.id}/${step.id}/creative-prompt`}
+            className="kc-read-aloud-sm"
+          />
         </div>
       ) : null}
     </>
@@ -570,6 +595,14 @@ export function StoryEditorSlot({ initial, onChange, editable, shell, onJudgment
   const reflectionBlock = step.kind === 'review' ? (
     <div data-testid="g1-u1-l01-reflection">
       <p>💭 想一想：{lesson.reflection.question}</p>
+      <ReadAloudButton
+        text={lesson.reflection.question}
+        testId="g1-u1-l01-read-reflection"
+        label="听问题"
+        speaker="xiaoyi"
+        audioKey={`${lesson.id}/${step.id}/question`}
+        className="kc-read-aloud-sm"
+      />
       <div>
         {lesson.reflection.options.map((option, i) => (
           <button
