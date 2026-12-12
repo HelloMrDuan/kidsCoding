@@ -5261,7 +5261,7 @@
               "title": "lesson-workspace 失效零请求断言定向修复",
               "priority": "P2",
               "category": "OPS",
-              "status": "in_progress",
+              "status": "in_review",
               "dependencies": [
                 "OPS-082"
               ],
@@ -5271,8 +5271,8 @@
                 "台账校验通过；不合并、不部署生产、不提前关账"
               ],
               "evidence": {
-                "pr": "",
-                "verification": "本地生产构建 Chromium 三视口真跑见交付报告；PR/CI 待 chief 开 PR 后回填。"
+                "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/661",
+                "verification": "FINAL PASS 绑定 HEAD 942633f72247a0530070efabb2f257c8ad01c784；CI 14 项（11 success/3 skipped），lesson-workspace 原始日志 127 passed/2 skipped/0 failed，三视口账号隔离通过。仅改测试及台账，未改产品代码、未降低标准。"
               },
               "notes": "2026-12-13 根因报告 kc-platform-acceptance/lesson-workspace-root-cause.md；基线 main 89fba7d6。OPS-093 条目在 #660 分支，main 台账尚无，chief 开 PR 时核对依赖登记。"
             }
