@@ -84,9 +84,13 @@ test.describe('G3-U1-L03 列表管理背包', () => {
     await check(page).click()
     await expect(page.getByRole('status')).toContainText('背包还没有达到本步要求', { timeout: 30_000 })
     await page.getByRole('button', { name: '保存', exact: true }).click()
+    // 保存是异步的（身份核验发布门 + IndexedDB 落盘）：必须等保存完成
+    // 状态再刷新，否则刷新会中止在途保存，旧的完成记录被恢复。
+    await expect(page.getByRole('status')).toContainText('作品已保存到本机')
     await page.reload()
     await expect(check(page)).toBeEnabled({ timeout: 45_000 })
     await expect(page.getByText('背包整理完成')).toHaveCount(0)
+    await expect(page.getByText(/当前作品待重新检查/)).toBeVisible()
     await collapse(page)
     await frame.getByRole('button', { name: '管理员', exact: true }).click()
     await editNumber(page, deleteId, '1', '2')

@@ -55,9 +55,23 @@ test('real pages consume V2 foundation and reduced motion without changing store
   // UX-106: the map hero is the kid-friendly rounded card (24px), still on the V2 canvas.
   await expect(page.locator('.kc-surface-3d').first()).toHaveCSS('border-radius', '24px')
   await expect(page.getByTestId('learning-map-primary-cta')).toHaveCSS('background-color', 'rgb(36, 99, 235)')
-  const before = await page.evaluate(() => JSON.stringify(localStorage))
+  // OPS-091: the first confirmed guest pre-claims the three legacy
+  // domains (course drafts / practice / progress) under Web Locks,
+  // writing one owner stamp per domain. The stamps are identity
+  // metadata, not stored progress. Wait for the pre-claim to settle,
+  // pin the exact storage contents (three stamps naming this guest,
+  // nothing else), then prove a reload changes nothing.
+  const stampKeys = ['kc-lesson-draft-owner-v1', 'kc-practice-draft-owner-v1', 'kc-progress-owner-v1']
+  const readStorage = () => page.evaluate(() =>
+    Object.fromEntries(Object.keys(localStorage).map(key => [key, localStorage.getItem(key)])))
+  await expect.poll(async () => Object.keys(await readStorage()).sort()).toEqual([...stampKeys].sort())
+  const guestCookie = (await page.context().cookies()).find(cookie => cookie.name === 'kc_guest_id')
+  expect(guestCookie).toBeTruthy()
+  const before = await readStorage()
+  for (const key of stampKeys) expect(before[key]).toBe(`guest:${guestCookie!.value}`)
   await page.reload()
-  expect(await page.evaluate(() => JSON.stringify(localStorage))).toBe(before)
+  await expect(page.getByTestId('learning-map-primary-cta')).toBeVisible()
+  expect(await readStorage()).toEqual(before)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(page.getByTestId('learning-map-primary-cta')).toHaveCSS('transition-duration', '0s')
   await page.getByTestId('learning-map-primary-cta').focus()
