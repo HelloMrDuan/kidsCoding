@@ -7,6 +7,7 @@ import {
 } from './classroom-entry'
 import { getLessonMaturity } from '@/features/curriculum/lesson-maturity'
 import { GUEST_PROGRESS_OWNER_STORAGE_KEY, GUEST_PROGRESS_STORAGE_KEY } from '@/features/progress/local-progress'
+import { preclaimLegacyArchives } from './legacy-preclaim'
 import { LESSON_DRAFT_OWNER_STORAGE_KEY } from './scoped-draft-key'
 
 const scoped = (owner: string, legacyKey: string) =>
@@ -31,15 +32,16 @@ beforeEach(() => {
 
 describe('classroom entry for 编程课堂', () => {
   it('offers the course picker when there is no learning record', async () => {
-    expect(readLearningRecord('guest')).toBeNull()
-    await expect(resolveClassroomHref('guest')).resolves.toBe(COURSE_PICKER_HREF)
+    expect(readLearningRecord('guest:kid-a')).toBeNull()
+    await expect(resolveClassroomHref('guest:kid-a')).resolves.toBe(COURSE_PICKER_HREF)
     expect(COURSE_PICKER_HREF).toBe('/learn/catalog')
   })
 
   it('continues the launch lesson recorded in guest progress at its V3 studio URL', async () => {
     window.localStorage.setItem(GUEST_PROGRESS_STORAGE_KEY, progress('lesson-02-forest-greeting'))
-    expect(readLearningRecord('guest')).toEqual({ lessonId: 'lesson-02-forest-greeting' })
-    await expect(resolveClassroomHref('guest')).resolves.toBe('/studio/blockly/launch/lesson-02-forest-greeting')
+    await preclaimLegacyArchives('guest:kid-a')
+    expect(readLearningRecord('guest:kid-a')).toEqual({ lessonId: 'lesson-02-forest-greeting' })
+    await expect(resolveClassroomHref('guest:kid-a')).resolves.toBe('/studio/blockly/launch/lesson-02-forest-greeting')
   })
 
   it('gives lesson-01 and lesson-02…12 exactly one official V3 entry each', async () => {
@@ -56,9 +58,10 @@ describe('classroom entry for 编程课堂', () => {
 
   it('opens the same route the catalog card uses for a catalog lesson', async () => {
     window.localStorage.setItem(GUEST_PROGRESS_STORAGE_KEY, progress('G1-U1-L01'))
+    await preclaimLegacyArchives('guest:kid-a')
     const catalogRoute = getLessonMaturity('G1-U1-L01')?.trialRoute
     expect(catalogRoute).toBe('/learn/story-lab/G1-U1-L01/golden')
-    await expect(resolveClassroomHref('guest')).resolves.toBe(catalogRoute)
+    await expect(resolveClassroomHref('guest:kid-a')).resolves.toBe(catalogRoute)
   })
 
   it('falls back to the newest saved classroom draft, not the demo lesson', async () => {
@@ -70,8 +73,9 @@ describe('classroom entry for 编程课堂', () => {
       scoped('guest', 'kidscoding-draft:G1-U1-L02'),
       draft('G1-U1-L02', '2026-11-21T10:00:00.000Z'),
     )
-    expect(readLearningRecord('guest')?.lessonId).toBe('G1-U1-L02')
-    await expect(resolveClassroomHref('guest')).resolves.toBe(routeFor('G1-U1-L02'))
+    await preclaimLegacyArchives('guest:kid-a')
+    expect(readLearningRecord('guest:kid-a')?.lessonId).toBe('G1-U1-L02')
+    await expect(resolveClassroomHref('guest:kid-a')).resolves.toBe(routeFor('G1-U1-L02'))
   })
 
   it('ignores an empty progress envelope and still finds the draft', async () => {
@@ -82,20 +86,23 @@ describe('classroom entry for 编程课堂', () => {
       projectSnapshots: [],
     }))
     window.localStorage.setItem('kidscoding-draft:lesson-01-forest-hello', draft('lesson-01-forest-hello', '2026-11-22T08:00:00.000Z'))
-    expect(readLearningRecord('guest')).toEqual({ lessonId: 'lesson-01-forest-hello' })
-    await expect(resolveClassroomHref('guest')).resolves.toBe('/studio/blockly/lesson-01-forest-hello')
+    await preclaimLegacyArchives('guest:kid-a')
+    expect(readLearningRecord('guest:kid-a')).toEqual({ lessonId: 'lesson-01-forest-hello' })
+    await expect(resolveClassroomHref('guest:kid-a')).resolves.toBe('/studio/blockly/lesson-01-forest-hello')
   })
 
   it('fails closed to the course picker for an unknown lesson id', async () => {
     window.localStorage.setItem('kidscoding-draft:not-a-lesson', draft('not-a-lesson', '2026-11-22T08:00:00.000Z'))
-    expect(readLearningRecord('guest')).toEqual({ lessonId: 'not-a-lesson' })
-    await expect(resolveClassroomHref('guest')).resolves.toBe(COURSE_PICKER_HREF)
+    await preclaimLegacyArchives('guest:kid-a')
+    expect(readLearningRecord('guest:kid-a')).toEqual({ lessonId: 'not-a-lesson' })
+    await expect(resolveClassroomHref('guest:kid-a')).resolves.toBe(COURSE_PICKER_HREF)
   })
 
   it('survives corrupt progress and draft payloads', async () => {
     window.localStorage.setItem(GUEST_PROGRESS_STORAGE_KEY, '{not json')
     window.localStorage.setItem('kidscoding-draft:broken', '{not json')
-    expect(readLearningRecord('guest')).toEqual({ lessonId: 'broken' })
+    await preclaimLegacyArchives('guest:kid-a')
+    expect(readLearningRecord('guest:kid-a')).toEqual({ lessonId: 'broken' })
   })
 })
 
@@ -156,6 +163,7 @@ describe('编程课堂 guest progress isolation (kc-progress claim)', () => {
   it('claims legacy unmarked progress for the first confirmed guest and keeps it readable', async () => {
     // Existing guest data written before the claim existed must stay usable.
     window.localStorage.setItem(GUEST_PROGRESS_STORAGE_KEY, progress('lesson-02-forest-greeting'))
+    await preclaimLegacyArchives('guest:family-a')
     expect(readLearningRecord('guest:family-a')).toEqual({ lessonId: 'lesson-02-forest-greeting' })
     expect(window.localStorage.getItem(GUEST_PROGRESS_OWNER_STORAGE_KEY)).toBe('guest:family-a')
     await expect(resolveClassroomHref('guest:family-a')).resolves.toBe('/studio/blockly/launch/lesson-02-forest-greeting')
@@ -163,6 +171,7 @@ describe('编程课堂 guest progress isolation (kc-progress claim)', () => {
 
   it('never lets guest:B continue guest:A\'s progress in the same browser', async () => {
     window.localStorage.setItem(GUEST_PROGRESS_STORAGE_KEY, progress('G1-U1-L01'))
+    await preclaimLegacyArchives('guest:family-a')
     expect(readLearningRecord('guest:family-a')?.lessonId).toBe('G1-U1-L01')
 
     // B has no scoped draft of its own: A's progress is not B's learning.
@@ -178,12 +187,13 @@ describe('编程课堂 guest progress isolation (kc-progress claim)', () => {
   it('adopts progress written before the guest id cookie existed', async () => {
     // The id cookie is minted on the first cloud sync, after the first lesson.
     window.localStorage.setItem(GUEST_PROGRESS_STORAGE_KEY, progress('lesson-02-forest-greeting'))
-    expect(readLearningRecord('guest')).toEqual({ lessonId: 'lesson-02-forest-greeting' })
-    expect(window.localStorage.getItem(GUEST_PROGRESS_OWNER_STORAGE_KEY)).toBe('guest')
+    window.localStorage.setItem(GUEST_PROGRESS_OWNER_STORAGE_KEY, 'guest')
+    // Bare `guest` is historical only and reads nothing as an owner.
+    expect(readLearningRecord('guest')).toBeNull()
 
+    await preclaimLegacyArchives('guest:family-a')
     expect(readLearningRecord('guest:family-a')?.lessonId).toBe('lesson-02-forest-greeting')
     expect(window.localStorage.getItem(GUEST_PROGRESS_OWNER_STORAGE_KEY)).toBe('guest:family-a')
-    // Once adopted by the concrete id, the bare guest no longer reads it.
     expect(readLearningRecord('guest')).toBeNull()
   })
 
@@ -195,12 +205,13 @@ describe('编程课堂 guest progress isolation (kc-progress claim)', () => {
 })
 
 describe('编程课堂 legacy ownerless draft isolation (PR #573 review P1-1)', () => {
-  it('claims an ownerless legacy draft for the first guest and keeps the old key', () => {
+  it('claims an ownerless legacy draft for the first guest and keeps the old key', async () => {
     window.localStorage.setItem(
       'kidscoding-draft:G1-U1-L03',
       draft('G1-U1-L03', '2026-11-20T10:00:00.000Z'),
     )
     // Existing guest work from before owner scoping stays usable.
+    await preclaimLegacyArchives('guest:family-a')
     expect(readLearningRecord('guest:family-a')).toEqual({ lessonId: 'G1-U1-L03' })
     expect(window.localStorage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY)).toBe('guest:family-a')
     // The claim must not destroy the historical draft.
@@ -212,6 +223,7 @@ describe('编程课堂 legacy ownerless draft isolation (PR #573 review P1-1)', 
       'kidscoding-draft:G1-U1-L03',
       draft('G1-U1-L03', '2026-11-20T10:00:00.000Z'),
     )
+    await preclaimLegacyArchives('guest:family-a')
     expect(readLearningRecord('guest:family-a')?.lessonId).toBe('G1-U1-L03')
 
     // B has no scoped draft of its own: A's old draft is not B's record.
@@ -222,17 +234,17 @@ describe('编程课堂 legacy ownerless draft isolation (PR #573 review P1-1)', 
     expect(readLearningRecord('guest:family-a')?.lessonId).toBe('G1-U1-L03')
   })
 
-  it('adopts a bare-guest claim once the id cookie is minted', () => {
+  it('adopts a bare-guest claim once the id cookie is minted', async () => {
     window.localStorage.setItem(
       'kidscoding-draft:G1-U1-L03',
       draft('G1-U1-L03', '2026-11-20T10:00:00.000Z'),
     )
-    expect(readLearningRecord('guest')?.lessonId).toBe('G1-U1-L03')
-    expect(window.localStorage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY)).toBe('guest')
+    window.localStorage.setItem(LESSON_DRAFT_OWNER_STORAGE_KEY, 'guest')
+    expect(readLearningRecord('guest')).toBeNull()
 
+    await preclaimLegacyArchives('guest:family-a')
     expect(readLearningRecord('guest:family-a')?.lessonId).toBe('G1-U1-L03')
     expect(window.localStorage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY)).toBe('guest:family-a')
-    // Once adopted by the concrete id, the bare guest no longer sees it.
     expect(readLearningRecord('guest')).toBeNull()
   })
 
@@ -245,9 +257,10 @@ describe('编程课堂 legacy ownerless draft isolation (PR #573 review P1-1)', 
     expect(window.localStorage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY)).toBeNull()
   })
 
-  it('finds guest:B\'s own scoped progress after A claimed the browser envelope', () => {
+  it('finds guest:B\'s own scoped progress after A claimed the browser envelope', async () => {
     // A claims the legacy browser envelope.
     window.localStorage.setItem(GUEST_PROGRESS_STORAGE_KEY, progress('lesson-02-forest-greeting'))
+    await preclaimLegacyArchives('guest:family-a')
     expect(readLearningRecord('guest:family-a')?.lessonId).toBe('lesson-02-forest-greeting')
 
     // B's completion is written to B's own scoped envelope (P1-2); the nav

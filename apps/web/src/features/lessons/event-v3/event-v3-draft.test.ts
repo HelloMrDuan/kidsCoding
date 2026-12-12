@@ -291,8 +291,10 @@ describe('legacy event classroom draft (owner-isolated read-only compatibility)'
     expect(importLegacyEventDraft(L01, GUEST_A).ok).toBe(false)
     expect(hasUnclaimableLegacyEventDraft(L01, GUEST_A)).toBe(true)
     expect(hasLegacyEventDraft(L01, GUEST_B)).toBe(false)
-    // 戳与 owner 完全一致（裸 guest 本人）才可读。
-    expect(importLegacyEventDraft(L01, 'guest').ok).toBe(true)
+    // OPS-091: bare `guest` is a historical stamp, never a normal
+    // owner — even a matching bare stamp cannot import.
+    expect(hasLegacyEventDraft(L01, 'guest')).toBe(false)
+    expect(importLegacyEventDraft(L01, 'guest').ok).toBe(false)
     expect(stamp()).toBe('guest')
     expect(window.localStorage.getItem(eventDraftKey(L01.id))).toBe(JSON.stringify(old))
   })

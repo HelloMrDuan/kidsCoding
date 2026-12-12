@@ -383,7 +383,10 @@ function CoursePage({
       try {
         if (cancelled) return
         setRestoring(true)
-        const stored = await loadCourseDraft(owner, storageKey).catch(() => undefined)
+        // A failed restore (including legacy materialisation) must
+        // surface and lock the page, never fall through to the starter
+        // as if no draft had been saved.
+        const stored = await loadCourseDraft(owner, storageKey)
         if (cancelled) return
         if (stored) {
           draftRef.current = stored

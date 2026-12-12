@@ -17,7 +17,8 @@ import {clearProgramFully,clickLessonControl,expectStageWalk,openForestTools,see
  *   script.failures, so "lesson-hint data-hint-tier=1 after a real failure" is asserted on that
  *   counter (0 after the designed run, 1 after the real failed run) plus the same failure box/reason.
  */
-const DRAFT_PREFIX='kids-lesson-owner-v1:guest:kidscoding-draft:'
+// OPS-091: owner segment is guest%3A<uuid>; locate the draft key by suffix.
+const DRAFT_SUFFIX=':kidscoding-draft:'
 
 async function expectStep(page:Page,step:number){
   await showLessonPane(page,'task')
@@ -32,11 +33,12 @@ async function add(page:Page,...types:string[]){
 }
 /** The real autosaved V3 draft's failure counter (autosave is debounced, so poll it). */
 function draftFailures(page:Page,lessonId:string){
-  return page.evaluate((key)=>{
-    const raw=window.localStorage.getItem(key)
+  return page.evaluate((suffix)=>{
+    const key=Object.keys(window.localStorage).find((item)=>item.startsWith('kids-lesson-owner-v1:')&&item.endsWith(suffix))
+    const raw=key?window.localStorage.getItem(key):null
     if(!raw)return null
     try{return (JSON.parse(raw) as {script?:{failures?:number}}).script?.failures ?? null}catch{return null}
-  },`${DRAFT_PREFIX}${lessonId}`)
+  },`${DRAFT_SUFFIX}${lessonId}`)
 }
 
 async function performClickStep(page:Page,expectedMovement:number,expectSpeech:boolean,predict=false){

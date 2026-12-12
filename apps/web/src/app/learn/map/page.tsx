@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useSyncExternalStore } from 'react'
+import { useCallback, useSyncExternalStore } from 'react'
 
 import { buildLaunchMap } from '@/features/curriculum/build-launch-map'
 import { useLaunchCurriculum } from '@/features/curriculum/use-launch-curriculum'
@@ -30,10 +30,11 @@ export default function LearnMapPage() {
   const { hasLaunchPack } = useCourseAccess()
   // Same owner-scoped source as home: guest:A / guest:B / user:A never
   // inherit each other's record in one browser.
-  const { progress } = useOwnerProgress()
+  const { owner, progress } = useOwnerProgress()
+  const readOnboarding = useCallback(() => readOnboardingSession(owner), [owner])
   const onboarding = useSyncExternalStore(
     subscribeOnboardingSession,
-    readOnboardingSession,
+    readOnboarding,
     () => defaultOnboardingSession,
   )
   const recommendedLevel = onboarding.recommendedLevel ?? 'starter'

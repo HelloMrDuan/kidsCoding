@@ -19,6 +19,7 @@ import { A1U3L04Adapter } from '@/features/ai-python/a1-u3-l04-adapter'
 import { L04_WORKSPACE_CONTRACT } from '@/features/ai-python/a1-u3-l04-contract'
 import { emptyDraft } from '@/features/ai-python/a1-u3-l04-draft'
 import { A1U3L04EditorSlot } from '@/features/ai-python/a1-u3-l04-slot'
+import { ClientDraftBoundary } from '@/features/lessons/client-draft-boundary'
 import { LessonWorkspace } from '@/features/lessons/workspace/lesson-workspace'
 
 export default function AiPythonU3L04Page({ params }: { params: Promise<{ lessonId: string }> }) {
@@ -37,6 +38,7 @@ export default function AiPythonU3L04Page({ params }: { params: Promise<{ lesson
   }
 
   return (
+    <ClientDraftBoundary>
     <main className="min-h-screen bg-[var(--kc-canvas)]">
       <section className="kc-page-main">
         <LessonWorkspace
@@ -47,5 +49,6 @@ export default function AiPythonU3L04Page({ params }: { params: Promise<{ lesson
         />
       </section>
     </main>
+    </ClientDraftBoundary>
   )
 }

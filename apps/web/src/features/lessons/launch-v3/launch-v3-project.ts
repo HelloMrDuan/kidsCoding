@@ -21,6 +21,7 @@ import type { DuoMode } from '@/features/lessons/playable-stage/duo-judge'
 import { readGuestProgress, writeGuestProgress } from '@/features/progress/local-progress'
 import { sanitizeSnapshotBlocks, type SnapshotBlock } from '@/features/progress/project-snapshot'
 
+import { hasLegacyClaim, isConcreteGuestOwner, isKnownOwner } from '../legacy-draft-claim'
 import { scopedLessonDraftKey } from '../scoped-draft-key'
 import type { StudioLesson } from '../studio/studio-lesson'
 import { draftKeyFor, type LessonContract } from '../workspace/lesson-contract'
@@ -272,12 +273,16 @@ export function loadLaunchProjectDraft(
 ): LoadResult {
   const store = storage()
   if (!store) return { data: null, reason: '本机存储不可用' }
-  if (typeof owner !== 'string' || owner.length === 0) {
+  if (!isKnownOwner(owner)) {
     return { data: null, reason: '作品归属未确认，已拒绝读取' }
   }
   let raw: string | null = null
   try {
     raw = store.getItem(projectStorageKey(lessonId, owner))
+    if (raw === null && isConcreteGuestOwner(owner) && hasLegacyClaim(owner)) {
+      // Historical bare-`guest` scoped envelope (pre-cookie).
+      raw = store.getItem(projectStorageKey(lessonId, 'guest'))
+    }
   } catch {
     return { data: null, reason: '读取本机存储失败' }
   }
@@ -354,7 +359,7 @@ export function saveLaunchProjectDraft(
 ): SaveResult {
   const store = storage()
   if (!store) return { ok: false, reason: '本机存储不可用，未能保存' }
-  if (typeof owner !== 'string' || owner.length === 0) {
+  if (!isKnownOwner(owner)) {
     return { ok: false, reason: '作品归属未确认，未能保存' }
   }
   const spec = getLaunchProjectSpec(lessonId)
@@ -394,7 +399,7 @@ export function removeLaunchProjectDraft(
 ): SaveResult {
   const store = storage()
   if (!store) return { ok: false, reason: '本机存储不可用，未能删除' }
-  if (typeof owner !== 'string' || owner.length === 0) {
+  if (!isKnownOwner(owner)) {
     return { ok: false, reason: '作品归属未确认，未能删除' }
   }
   try {

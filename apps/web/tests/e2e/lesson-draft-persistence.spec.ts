@@ -16,20 +16,23 @@ import { clickLessonControl, showLessonPane } from './lesson-pane-helpers'
 // its program) instead of deleting it. The child-facing promise is kept: after completing
 // and reloading, the canvas is the next 关 and the previous blocks do not come back.
 const LESSON_ID = 'lesson-02-forest-greeting'
-const DRAFT_KEY = `kids-lesson-owner-v1:guest:kidscoding-draft:${LESSON_ID}`
+const DRAFT_KEY_SUFFIX = `:kidscoding-draft:${LESSON_ID}`
 
 type Draft = { stepIndex: number; programs: Record<string, Array<{ type: string }>>; passed: string[] }
 
 async function readDraft(page: Page): Promise<Draft | null> {
-  return page.evaluate((k) => {
-    const raw = window.localStorage.getItem(k)
+  return page.evaluate((suffix) => {
+    const k = Object.keys(window.localStorage).find(
+      (item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix),
+    )
+    const raw = k ? window.localStorage.getItem(k) : null
     if (!raw) return null
     try {
       return (JSON.parse(raw).script ?? null) as Draft | null
     } catch {
       return null
     }
-  }, DRAFT_KEY)
+  }, DRAFT_KEY_SUFFIX)
 }
 
 function canvas(page: Page) {

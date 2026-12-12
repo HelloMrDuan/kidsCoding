@@ -37,9 +37,26 @@ import { StoryLessonStage } from '@/features/lessons/story/story-lesson-stage'
 import { StoryLessonRunAdapter } from '@/features/lessons/story/story-run-adapter'
 import { getStoryLesson as getNewStoryLesson } from '@/features/lessons/story/story-registry'
 import type { StoryLesson } from '@/features/lessons/story/story-model'
+import { ClientDraftBoundary } from '@/features/lessons/client-draft-boundary'
 import { LessonWorkspace } from '@/features/lessons/workspace/lesson-workspace'
 
 export default function StoryLabPage({ params }: { params: Promise<{ lessonId: string }> }) {
+  // OPS-091: resolve the lesson before the identity boundary. The boundary
+  // renders its lock (not children) until the owner is confirmed, so a
+  // notFound() inside it would only fire client-side after hydration and
+  // unknown lessonIds would answer HTTP 200. Same order as the
+  // ai-python-lab / workspace / studio-demo routes.
+  const { lessonId } = use(params)
+  if (!getNewStoryLesson(lessonId) && !getOriginalStoryLesson(lessonId)) notFound()
+  // R4: identity gate for every story route variant below.
+  return (
+    <ClientDraftBoundary>
+      <StoryLabPageInner params={params} />
+    </ClientDraftBoundary>
+  )
+}
+
+function StoryLabPageInner({ params }: { params: Promise<{ lessonId: string }> }) {
   const { lessonId } = use(params)
   const newLesson = getNewStoryLesson(lessonId)
   const original = getOriginalStoryLesson(lessonId)

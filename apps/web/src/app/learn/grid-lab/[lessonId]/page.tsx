@@ -15,8 +15,8 @@ export default async function GridLabPage({ params }: { params: Promise<{ lesson
   if (isGridV3LessonId(lessonId)) permanentRedirect(gridV3Route(lessonId))
   const lesson = getGridLesson(lessonId) ?? g0u3LoopLessons[lessonId] ?? null
   if (!lesson) notFound()
+  const owner = await currentLessonDraftOwner()
   if (lesson.layoutMode === 'golden') {
-    const owner = await currentLessonDraftOwner()
     return <main><GridLab key={owner} lesson={lesson} draftOwner={owner} /></main>
   }
   return (
@@ -33,7 +33,7 @@ export default async function GridLabPage({ params }: { params: Promise<{ lesson
             回到课程介绍
           </Link>
         </header>
-        <GridLab lesson={lesson} />
+        <GridLab lesson={lesson} draftOwner={owner} />
       </section>
     </main>
   )

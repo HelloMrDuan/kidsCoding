@@ -53,7 +53,7 @@
  */
 
 import {
-  claimLegacyDrafts,
+  claimLegacyDraftsExclusive,
   isKnownOwner,
   legacyDraftClaimable,
   readLegacyDraftClaim,
@@ -168,10 +168,17 @@ export async function loadLevelProject(
   levelId: LevelId,
 ): Promise<StoredProject | null> {
   assertKnownOwner(owner)
-  const record = await run('readonly', (store) =>
+  let record = await run('readonly', (store) =>
     store.get([owner, levelId]),
   )
-  if (record === undefined) return null
+  if (record === undefined) {
+    // Historical bare-`guest` composite key (pre-cookie): released only
+    // through the exclusive claim, original preserved.
+    const bare = await run('readonly', (store) => store.get(['guest', levelId]))
+    if (bare === undefined) return null
+    if (!(await claimLegacyDraftsExclusive(owner))) return null
+    record = bare
+  }
   if (
     !record ||
     typeof record !== 'object' ||
@@ -197,10 +204,15 @@ export async function saveLastLevel(
  */
 export async function loadLastLevel(owner: string): Promise<LevelId | null> {
   assertKnownOwner(owner)
-  const value = await run('readonly', (store) =>
+  let value = await run('readonly', (store) =>
     store.get([owner, META_KEY]),
   )
-  if (value === undefined) return null
+  if (value === undefined) {
+    const bare = await run('readonly', (store) => store.get(['guest', META_KEY]))
+    if (bare === undefined) return null
+    if (!(await claimLegacyDraftsExclusive(owner))) return null
+    value = bare
+  }
   if (typeof value !== 'string') {
     throw new Error('本机上次关卡记录损坏，无法读取')
   }
@@ -235,6 +247,15 @@ function isStoredProject(record: unknown): record is StoredProject {
  * stamp-on-read）：这份旧作品从此只属于当前访客，同一浏览器的
  * 另一访客不再能列出/认领它；只写认领戳，不删、不改旧记录。
  */
+async function readLegacyLevelRecord(levelId: LevelId): Promise<StoredProject | null> {
+  const record = await run('readonly', (store) => store.get(levelId))
+  if (record === undefined) return null
+  if (!isStoredProject(record)) {
+    throw new Error('本机旧存档损坏，无法读取')
+  }
+  return record
+}
+
 export async function listLegacyLevelArchives(
   owner: string,
 ): Promise<LegacyLevelArchive[]> {
@@ -245,7 +266,7 @@ export async function listLegacyLevelArchives(
   for (const key of keys) {
     if (!isLegacyLevelKey(key)) continue
     try {
-      const record = await loadLegacyLevelProject(owner, key)
+      const record = await readLegacyLevelRecord(key)
       if (record) found.push({ levelId: key, savedAt: record.savedAt })
     } catch {
       // 损坏的旧记录：清单里跳过，不因此拦住其他关的找回；
@@ -256,7 +277,13 @@ export async function listLegacyLevelArchives(
     (a, b) =>
       L02_LEVEL_ORDER.indexOf(a.levelId) - L02_LEVEL_ORDER.indexOf(b.levelId),
   )
-  if (found.length > 0) claimLegacyDrafts(owner)
+  // Release the list only once the exclusive claim is confirmed under
+  // a cross-tab lock; a racing guest or a failed stamp write gets the
+  // same refusal as an already-claimed archive. Empty archives never
+  // stamp, so a later real archive stays claimable.
+  if (found.length > 0 && !(await claimLegacyDraftsExclusive(owner))) {
+    throw new Error('当前账号不能读取旧版访客存档。')
+  }
   return found
 }
 
@@ -273,10 +300,12 @@ export async function loadLegacyLevelProject(
 ): Promise<StoredProject | null> {
   assertKnownOwner(owner)
   assertLegacyClaimable(owner)
-  const record = await run('readonly', (store) => store.get(levelId))
-  if (record === undefined) return null
-  if (!isStoredProject(record)) {
-    throw new Error('本机旧存档损坏，无法读取')
+  const record = await readLegacyLevelRecord(levelId)
+  if (!record) return null
+  // Confirm the exclusive claim before releasing the bytes, so direct
+  // load/claim without a prior list cannot bypass the claim boundary.
+  if (!(await claimLegacyDraftsExclusive(owner))) {
+    throw new Error('当前账号不能读取旧版访客存档。')
   }
   return record
 }

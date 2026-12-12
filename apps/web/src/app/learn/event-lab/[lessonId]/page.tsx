@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from 'next/navigation'
 import { getEventLesson } from '@/content/curriculum/g0-u2-event-lessons'
 import { g0u3EventLessons } from '@/content/curriculum/g0-u3-event-loop-lessons'
 import { EventLab } from '@/features/lessons/event/event-lab'
+import { currentLessonDraftOwner } from '@/features/lessons/draft-identity'
 import { eventV3Route, isEventV3LessonId } from '@/features/lessons/event-v3/event-v3-lessons'
 
 export default async function EventLabPage({ params }: { params: Promise<{ lessonId: string }> }) {
@@ -14,6 +15,7 @@ export default async function EventLabPage({ params }: { params: Promise<{ lesso
   if (isEventV3LessonId(lessonId)) permanentRedirect(eventV3Route(lessonId))
   const lesson = getEventLesson(lessonId) ?? g0u3EventLessons[lessonId]
   if (!lesson) notFound()
+  const owner = await currentLessonDraftOwner()
   return (
     <main className="min-h-screen bg-[var(--kc-canvas)]">
       <section className="kc-page-main">
@@ -28,7 +30,7 @@ export default async function EventLabPage({ params }: { params: Promise<{ lesso
             回到课程介绍
           </Link>
         </header>
-        <EventLab lesson={lesson} />
+        <EventLab lesson={lesson} draftOwner={owner} />
       </section>
     </main>
   )

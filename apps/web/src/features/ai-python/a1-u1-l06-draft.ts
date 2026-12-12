@@ -17,6 +17,8 @@
 
 import { RULE_V1_PYTHON, RULE_V2_PYTHON, type FruitName, type RuleId } from './fruit-classifier'
 
+import { readOwnerScoped, writeOwnerScoped } from '@/features/lessons/owner-scoped-storage'
+
 export const L06_DRAFT_STORAGE_KEY = 'a1-u1-l06-draft-v1'
 
 export type L06Draft = {
@@ -95,12 +97,8 @@ export function subscribeDraft(listener: DraftListener): () => void {
   }
 }
 
-export function readStoredRaw(): string | null {
-  try {
-    return typeof window === 'undefined' ? null : window.localStorage.getItem(L06_DRAFT_STORAGE_KEY)
-  } catch {
-    return null
-  }
+export function readStoredRaw(owner: string | null | undefined): string | null {
+  return readOwnerScoped(owner, L06_DRAFT_STORAGE_KEY)
 }
 
 let cachedRaw: string | null | undefined
@@ -114,8 +112,8 @@ export function getCachedDraft(raw: string | null, fallbackV1: string, fallbackV
   return cachedDraft
 }
 
-export function getDraftSnapshot(): L06Draft {
-  return getCachedDraft(readStoredRaw(), RULE_V1_PYTHON, RULE_V2_PYTHON)
+export function getDraftSnapshot(owner: string | null | undefined): L06Draft {
+  return getCachedDraft(readStoredRaw(owner), RULE_V1_PYTHON, RULE_V2_PYTHON)
 }
 
 export function getServerDraftSnapshot(): L06Draft {
@@ -123,13 +121,8 @@ export function getServerDraftSnapshot(): L06Draft {
 }
 
 /** Persist and notify. Returns false when storage is unavailable; the lesson still works. */
-export function saveDraft(draft: L06Draft): boolean {
-  try {
-    if (typeof window === 'undefined') return false
-    window.localStorage.setItem(L06_DRAFT_STORAGE_KEY, serializeDraft(draft))
-    draftListeners.forEach((listener) => listener())
-    return true
-  } catch {
-    return false
-  }
+export function saveDraft(owner: string | null | undefined, draft: L06Draft): boolean {
+  if (!writeOwnerScoped(owner, L06_DRAFT_STORAGE_KEY, serializeDraft(draft))) return false
+  draftListeners.forEach((listener) => listener())
+  return true
 }

@@ -1,6 +1,8 @@
 'use client'
 
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
+import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
 import {
   confusionMatrix,
   RULE_V1_PYTHON,
@@ -66,10 +68,12 @@ function MatrixTable({ matrix, caption }: { matrix: ConfusionMatrix; caption: st
 const FRUIT_OPTIONS: FruitName[] = ['苹果', '香蕉', '橙子']
 
 export function AiPythonU1L06Lab() {
+  const owner = useResolvedDraftOwner()
+  const getSnapshot = useCallback(() => getDraftSnapshot(owner), [owner])
   // The stored draft is the single source of truth (useSyncExternalStore):
   // no effect loads it with synchronous setState, and edits write through
   // saveDraft so every render reads the persisted state.
-  const draft = useSyncExternalStore(subscribeDraft, getDraftSnapshot, getServerDraftSnapshot)
+  const draft = useSyncExternalStore(subscribeDraft, getSnapshot, getServerDraftSnapshot)
   const ruleV1 = draft.ruleV1
   const ruleV2 = draft.ruleV2
   const predictions = draft.predictions
@@ -83,7 +87,7 @@ export function AiPythonU1L06Lab() {
   // Persist a draft edit and surface a visible "not saved" state when the
   // browser storage write fails, instead of silently dropping the edit.
   function persist(next: L06Draft) {
-    setSaveError(!saveDraft(next))
+    setSaveError(!saveDraft(owner, next))
   }
   const frame = useRef<HTMLIFrameElement>(null)
   const requestId = useRef(0)
@@ -312,6 +316,9 @@ export function AiPythonU1L06Lab() {
     return contaminated[rule] ? '已改动（复验资格：练习记录）' : '未改动（复验资格：未用于调规则的复验）'
   }
 
+  if (!isKnownOwner(owner)) {
+    return <main className="min-h-screen px-4 py-8"><p role="alert">当前账号无法确认，课堂草稿已锁定。请刷新页面后重试。</p></main>
+  }
   return (
     <main data-testid="ai-u1-l06-lab" className="mx-auto max-w-3xl bg-[#f3f6fb] px-4 py-8">
       <p className="text-xs font-bold tracking-widest text-[#2463eb]">课程开发中（未发布、未通过独立复核）</p>

@@ -16,7 +16,7 @@ import { clickLessonControl, seedLaunchV3Draft, showLessonPane, solveMistakeStep
 const LESSON = 'lesson-02-forest-greeting'
 const STUDIO_PATH = `/studio/blockly/launch/${LESSON}`
 const COMPLETE_PATH = `/project/${LESSON}/complete`
-const DRAFT_KEY = `kids-lesson-owner-v1:guest:kidscoding-draft:${LESSON}`
+const DRAFT_KEY_SUFFIX = `:kidscoding-draft:${LESSON}`
 const CLAIM_KEY = 'kc-lesson-draft-owner-v1'
 const FIXED = ['when_start', 'move_right', 'say_line']
 
@@ -64,12 +64,14 @@ async function openAt(page: Page, stepIndex: number, passed: string[] = []) {
     await seedLaunchV3Draft(page, LESSON, stepIndex, {})
   } else {
     await page.evaluate(
-      ({ key, lessonId, stepIndex, passed }) => {
+      async ({ lessonId, stepIndex, passed }) => {
         const script = { version: 1, lessonId, stepIndex, programs: {}, passed, failures: 0 }
+        const owner = (await (await fetch('/api/lesson-draft-owner', { cache: 'no-store' })).json()).owner as string
+        const key = `kids-lesson-owner-v1:${encodeURIComponent(owner)}:kidscoding-draft:${lessonId}`
         window.localStorage.setItem(key, JSON.stringify({ lessonId, savedAt: new Date().toISOString(), script, version: 1 }))
         window.sessionStorage.clear()
       },
-      { key: DRAFT_KEY, lessonId: LESSON, stepIndex, passed },
+      { lessonId: LESSON, stepIndex, passed },
     )
   }
   await page.goto(STUDIO_PATH)
@@ -77,7 +79,7 @@ async function openAt(page: Page, stepIndex: number, passed: string[] = []) {
 }
 
 async function program(page: Page, stepId: string): Promise<Block[] | null> {
-  const raw = await page.evaluate((key) => window.localStorage.getItem(key), DRAFT_KEY)
+  const raw = await page.evaluate((suffix) => { const key = Object.keys(window.localStorage).find((item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix)); return key ? window.localStorage.getItem(key) : null }, DRAFT_KEY_SUFFIX)
   if (!raw) return null
   return (JSON.parse(raw).script?.programs?.[stepId] ?? null) as Block[] | null
 }
@@ -178,7 +180,7 @@ test.describe('OPS-056 G1～G8: lesson-02 森林打招呼 on the launch V3 studi
     await page.goto(STUDIO_PATH)
     await waitStudio(page)
     await page.evaluate(
-      ({ lessonId, claimKey, draftKey }) => {
+      async ({ lessonId, claimKey, draftKey }) => {
         const legacy = (stepIndex: number, blocks: Array<{ type: string; line?: string }>) =>
           JSON.stringify({ schemaVersion: 1, lessonId, stepIndex, blocks, updatedAt: '2026-10-01T08:00:00.000Z' })
         window.sessionStorage.setItem(`kc-lesson-draft:${lessonId}:0`, legacy(0, [{ type: 'when_start' }]))
@@ -186,10 +188,16 @@ test.describe('OPS-056 G1～G8: lesson-02 森林打招呼 on the launch V3 studi
           `kc-lesson-draft:${lessonId}:1`,
           legacy(1, [{ type: 'when_start' }, { type: 'move_right' }, { type: 'say_line', line: 'nice-to-meet' }]),
         )
-        window.localStorage.setItem(claimKey, 'guest')
-        window.localStorage.removeItem(draftKey)
+        // OPS-091: strict claim must equal the actual guest:<uuid> owner.
+        const owner = (await (await fetch('/api/lesson-draft-owner', { cache: 'no-store' })).json()).owner as string
+        window.localStorage.setItem(claimKey, owner)
+        for (const key of Object.keys(window.localStorage)) {
+          if (key.startsWith('kids-lesson-owner-v1:') && key.endsWith(draftKey)) {
+            window.localStorage.removeItem(key)
+          }
+        }
       },
-      { lessonId: LESSON, claimKey: CLAIM_KEY, draftKey: DRAFT_KEY },
+      { lessonId: LESSON, claimKey: CLAIM_KEY, draftKey: DRAFT_KEY_SUFFIX },
     )
     await page.reload()
     await waitStudio(page)

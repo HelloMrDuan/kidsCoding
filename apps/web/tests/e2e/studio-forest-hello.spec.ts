@@ -23,10 +23,13 @@ const ROUTE = '/studio/blockly/lesson-01-forest-hello'
 // (`LessonDraftBoundary`), so LessonWorkspace reads and writes the
 // owner-scoped envelope. This spec's contexts carry no `kc_guest_id`
 // cookie, so the resolved owner is the bare browser guest and the scoped
-// key is `kids-lesson-owner-v1:guest:kidscoding-draft:…`. The unscoped
-// legacy key is intentionally not read by scoped readers
-// (`scopedLessonDraftKey`), matching the isolation contract.
-const KEY = 'kids-lesson-owner-v1:guest:kidscoding-draft:lesson-01-forest-hello'
+// key is `kids-lesson-owner-v1:guest%3A<uuid>:kidscoding-draft:…`
+// (OPS-091: the proxy mints kc_guest_id on first document visit, so there
+// is no bare-guest owner anymore). Seeds below write the ownerless legacy
+// key, which the first confirmed guest adopts via the exclusive claim;
+// reads locate the owner-scoped key by suffix.
+const KEY_SUFFIX = ':kidscoding-draft:lesson-01-forest-hello'
+const LEGACY_KEY = 'kidscoding-draft:lesson-01-forest-hello'
 const EVIDENCE = path.resolve(__dirname, '../../test-results/forest-hello-evidence')
 fs.mkdirSync(EVIDENCE, { recursive: true })
 
@@ -83,7 +86,7 @@ async function seedDraft(page: Page, draft: ForestDraftSeed) {
         )
       }
     },
-    { key: KEY, draft },
+    { key: LEGACY_KEY, draft },
   )
 }
 
@@ -153,23 +156,29 @@ async function complete(page: Page) {
 }
 
 async function draftStepIndex(page: Page) {
-  return page.evaluate((key) => {
-    const raw = window.localStorage.getItem(key)
+  return page.evaluate((suffix) => {
+    const key = Object.keys(window.localStorage).find(
+      (item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix),
+    )
+    const raw = key ? window.localStorage.getItem(key) : null
     if (!raw) return -1
     const parsed = JSON.parse(raw) as { script?: { stepIndex?: number } }
     return parsed.script?.stepIndex ?? -1
-  }, KEY)
+  }, KEY_SUFFIX)
 }
 
 async function draftProgram(page: Page, stepId: string) {
   return page.evaluate(
-    ({ key, id }) => {
-      const raw = window.localStorage.getItem(key)
+    ({ key: suffix, id }) => {
+      const key = Object.keys(window.localStorage).find(
+        (item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix),
+      )
+      const raw = key ? window.localStorage.getItem(key) : null
       if (!raw) return null
       const parsed = JSON.parse(raw) as { script?: { programs?: Record<string, unknown[]> } }
       return parsed.script?.programs?.[id] ?? null
     },
-    { key: KEY, id: stepId },
+    { key: KEY_SUFFIX, id: stepId },
   )
 }
 

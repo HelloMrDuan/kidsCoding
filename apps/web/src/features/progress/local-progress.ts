@@ -1,10 +1,13 @@
+import { isConcreteGuestOwner, isKnownOwner } from '@/features/lessons/legacy-draft-claim'
+
 import type { SnapshotBlock } from './project-snapshot'
 
 export const GUEST_PROGRESS_STORAGE_KEY = 'kc-progress'
 /**
  * `kc-progress` is browser-global, so it carries a claimant stamp: the
- * confirmed guest identity that first read it (`guest:<kc_guest_id>`, or the
- * bare `guest` before the id cookie is minted).
+ * confirmed guest identity that first read it (`guest:<kc_guest_id>`; a
+ * bare `guest` stamp is a historical value written before the id cookie
+ * existed and is adopted by the first concrete guest).
  *
  * Owner-scoped writes (PR #573 review, P1-2):
  * - every resolved owner writes its own `kids-progress-owner-v1:<owner>:kc-progress`;
@@ -51,12 +54,32 @@ export function progressStorageKeyFor(owner: string): string {
   return `${OWNER_SCOPED_PREFIX}${encodeURIComponent(owner)}:${GUEST_PROGRESS_STORAGE_KEY}`
 }
 
+// Normal progress reads/writes accept only a concrete owner, via the
+// shared identity validation: bare `guest`, empty suffixes and malformed
+// ids are rejected. The bare `guest` survives only as a historical
+// claim-stamp value that a concrete guest may adopt.
 function isGuestProgressOwner(owner: string): boolean {
-  return owner === 'guest' || owner.startsWith('guest:')
+  return isConcreteGuestOwner(owner)
 }
 
 function isKnownProgressOwner(owner: string | null | undefined): owner is string {
-  return typeof owner === 'string' && (isGuestProgressOwner(owner) || owner.startsWith('user:'))
+  return isKnownOwner(owner)
+}
+
+/** OPS-057-style deletion marker: clearing progress must not let the
+ * legacy envelope resurrect it on the next read. Owner-scoped; the
+ * historical original is preserved. Saving new progress clears it. */
+function progressDeletedKeyFor(owner: string): string {
+  return `${OWNER_SCOPED_PREFIX}${encodeURIComponent(owner)}:${GUEST_PROGRESS_STORAGE_KEY}-deleted-v1`
+}
+
+function isProgressDeleted(owner: string): boolean {
+  try {
+    return window.localStorage.getItem(progressDeletedKeyFor(owner)) !== null
+  } catch {
+    // Marker read error is not "no marker": fail closed.
+    return true
+  }
 }
 
 type EnvelopeCacheEntry = { raw: string | null; snapshot: GuestProgress }
@@ -126,22 +149,57 @@ function readClaimStamp(): string | null {
  * - the bare `guest` never reads a concrete guest's claimed envelope, and a
  *   user-stamped envelope is never guest data. Unknown ≠ adoptable.
  */
-function legacyEnvelopeClaimable(owner: string, stamped: string | null = readClaimStamp()): boolean {
+/** Confirm the exclusive claim; false means the legacy envelope must
+ * not be released (another claimant, or the stamp write failed). */
+function claimLegacyEnvelope(owner: string): boolean {
   if (!isGuestProgressOwner(owner)) return false
-  if (!stamped) return true
-  if (stamped === owner) return true
-  return stamped === 'guest' && owner.startsWith('guest:')
-}
-
-function claimLegacyEnvelope(owner: string) {
   try {
     const stamped = readClaimStamp()
-    if (!stamped || stamped === 'guest' || stamped === owner) {
-      window.localStorage.setItem(GUEST_PROGRESS_OWNER_STORAGE_KEY, owner)
-    }
+    if (stamped === owner) return true
+    if (stamped && stamped !== 'guest') return false
+    window.localStorage.setItem(GUEST_PROGRESS_OWNER_STORAGE_KEY, owner)
+    return readClaimStamp() === owner
   } catch {
-    // Storage unavailable: the read stays a read-only best effort.
+    return false
   }
+}
+
+/**
+ * Whether a historical progress envelope actually exists (the
+ * browser-global legacy key or its bare-`guest` scoped form). The
+ * async pre-claim only stamps then, so an empty browser never
+ * occupies the progress claim.
+ */
+export function hasLegacyProgressArchive(): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    return window.localStorage.getItem(GUEST_PROGRESS_STORAGE_KEY) !== null
+      || window.localStorage.getItem(progressStorageKeyFor('guest')) !== null
+  } catch {
+    return false
+  }
+}
+
+const PROGRESS_CLAIM_LOCK = 'kidscoding-progress-legacy-claim-v1'
+
+/**
+ * Exclusive first claim for the progress domain, run by the async
+ * pre-claim under a cross-tab Web Lock. Already-stamped owners pass
+ * without a lock; without Web Locks a first claim fails closed instead
+ * of degrading to the racy synchronous claim.
+ */
+export async function claimProgressLegacyExclusive(owner: string): Promise<boolean> {
+  if (!isGuestProgressOwner(owner) || typeof window === 'undefined') return false
+  if (readClaimStamp() === owner) return true
+  const locks = typeof navigator !== 'undefined' ? navigator.locks : undefined
+  if (locks && typeof locks.request === 'function') {
+    try {
+      return await locks.request(PROGRESS_CLAIM_LOCK, async () => claimLegacyEnvelope(owner))
+    } catch {
+      return false
+    }
+  }
+  return false
 }
 
 function writeEnvelope(key: string, next: GuestProgress) {
@@ -153,21 +211,11 @@ function writeEnvelope(key: string, next: GuestProgress) {
   window.dispatchEvent(new Event(CHANGE_EVENT))
 }
 
-function removeEnvelope(key: string) {
-  try {
-    window.localStorage.removeItem(key)
-  } catch {
-    /* ignore */
-  }
-  envelopeCache.delete(key)
-}
-
 /**
  * The child's progress for the resolved owner.
  *
- * - `owner === undefined` keeps the historical browser-global read for
- *   callers that have not resolved identity yet (tests and compatibility).
- * - `owner === null` / unknown fails closed to the default progress.
+ * - `owner === undefined` / `null` / unknown fails closed to the default
+ *   progress (R4: no caller may read the browser-global envelope).
  * - a resolved owner reads its own scoped envelope first; only its claimant
  *   may fall back to the legacy browser-global envelope.
  * - signed-in accounts never inherit the browser guest's progress.
@@ -177,9 +225,6 @@ export function readGuestProgress(owner?: string | null): GuestProgress {
     return defaultGuestProgress
   }
 
-  if (owner === undefined) {
-    return readEnvelope(GUEST_PROGRESS_STORAGE_KEY) ?? defaultGuestProgress
-  }
   if (!isKnownProgressOwner(owner)) {
     return defaultGuestProgress
   }
@@ -193,95 +238,93 @@ export function readGuestProgress(owner?: string | null): GuestProgress {
     return defaultGuestProgress
   }
 
-  if (!legacyEnvelopeClaimable(owner)) {
+  if (isProgressDeleted(owner)) {
     return defaultGuestProgress
   }
 
-  const legacy = readEnvelope(GUEST_PROGRESS_STORAGE_KEY)
+  // Strict synchronous release: never write the claim stamp here (a
+  // synchronous read-modify-write is not atomic across tabs). First
+  // claims happen through claimProgressLegacyExclusive in the async
+  // pre-claim; until the stamp names this owner the historical
+  // envelope stays unread.
+  if (readClaimStamp() !== owner) {
+    return defaultGuestProgress
+  }
+
+  // Bare-`guest` scoped envelope (pre-cookie) first, then the global
+  // historical envelope; both behind the confirmed exclusive claim.
+  const legacy = readEnvelope(progressStorageKeyFor('guest'))
+    ?? readEnvelope(GUEST_PROGRESS_STORAGE_KEY)
   if (!legacy) {
     return defaultGuestProgress
   }
-  // Claim before returning: a readable envelope becomes this guest's.
-  claimLegacyEnvelope(owner)
   return legacy
 }
 
 /**
  * Persist progress for the resolved owner.
  *
- * - `owner === undefined` writes the legacy browser-global envelope only.
- * - a resolved owner writes its own scoped key; two guests switching in one
- *   browser can never overwrite each other.
- * - an owner that is the legacy envelope's claimant also mirrors the write
- *   to `kc-progress` (old readers and compatibility fixtures keep working);
- *   mirror failures do not undo the real scoped save.
- * - an unresolved owner (`null`/unknown) refuses to write: silently writing
- *   the browser-global envelope would attribute this child's work to whoever
- *   claimed it before.
+ * - a resolved owner writes its own scoped key only; two guests switching
+ *   in one browser can never overwrite each other, and the legacy
+ *   browser-global envelope is preserved untouched (copy-only claim).
+ * - an unresolved owner (`undefined`/`null`/unknown) refuses to write.
  */
 export function writeGuestProgress(next: GuestProgress, owner?: string | null) {
   if (typeof window === 'undefined') {
     return
   }
 
-  if (owner === undefined) {
-    writeEnvelope(GUEST_PROGRESS_STORAGE_KEY, next)
-    return
-  }
   if (!isKnownProgressOwner(owner)) {
     throw new Error('progress owner unavailable')
   }
 
   writeEnvelope(progressStorageKeyFor(owner), next)
-
-  if (!isGuestProgressOwner(owner)) {
-    return
-  }
-  // A guest's scoped write is already the authoritative save. Mirroring is
-  // only allowed for the legacy envelope's claimant (never for guest:B).
-  if (!legacyEnvelopeClaimable(owner)) {
-    return
-  }
-  claimLegacyEnvelope(owner)
   try {
-    writeEnvelope(GUEST_PROGRESS_STORAGE_KEY, next)
+    window.localStorage.removeItem(progressDeletedKeyFor(owner))
   } catch {
-    // The scoped save above succeeded; the compatibility copy is best effort.
+    /* A stale marker only blocks the legacy fallback. */
   }
+  // Saving never claims: first claims are exclusive async pre-claims
+  // only, so a write path cannot stamp (or steal) the legacy envelope.
 }
 
-export function clearGuestProgress(owner?: string | null) {
+export function clearGuestProgress(owner?: string | null): boolean {
   if (typeof window === 'undefined') {
-    return
-  }
-
-  if (owner === undefined) {
-    removeEnvelope(GUEST_PROGRESS_STORAGE_KEY)
-    try {
-      window.localStorage.removeItem(GUEST_PROGRESS_OWNER_STORAGE_KEY)
-    } catch {
-      /* ignore */
-    }
-    window.dispatchEvent(new Event(CHANGE_EVENT))
-    return
+    return false
   }
 
   if (!isKnownProgressOwner(owner)) {
-    return
+    return false
   }
 
-  removeEnvelope(progressStorageKeyFor(owner))
-  // Clearing the claimant's progress also clears the legacy copy it owned;
-  // another guest's envelope is never touched.
-  if (isGuestProgressOwner(owner) && readClaimStamp() === owner) {
-    removeEnvelope(GUEST_PROGRESS_STORAGE_KEY)
-    try {
-      window.localStorage.removeItem(GUEST_PROGRESS_OWNER_STORAGE_KEY)
-    } catch {
-      /* ignore */
-    }
+  // Record the deletion marker FIRST and confirm it landed before
+  // removing the scoped envelope, so the legacy fallback cannot
+  // resurrect the cleared progress. The legacy original and its claim
+  // stamp are preserved, so clearing one guest can never hand the
+  // historical envelope to the next visitor. A failed marker write
+  // aborts the clear and reports failure instead of success.
+  const markerKey = progressDeletedKeyFor(owner)
+  try {
+    window.localStorage.setItem(
+      markerKey,
+      JSON.stringify({ deletedAt: new Date().toISOString() }),
+    )
+    if (window.localStorage.getItem(markerKey) === null) return false
+  } catch {
+    return false
   }
+  try {
+    window.localStorage.removeItem(progressStorageKeyFor(owner))
+  } catch {
+    // Marker landed but the scoped envelope could not be removed:
+    // report failure rather than claiming a completed clear.
+    envelopeCache.delete(progressStorageKeyFor(owner))
+    window.dispatchEvent(new Event(CHANGE_EVENT))
+    return false
+  }
+  envelopeCache.delete(progressStorageKeyFor(owner))
   window.dispatchEvent(new Event(CHANGE_EVENT))
+  return true
 }
 
 export function subscribeGuestProgress(onChange: () => void) {

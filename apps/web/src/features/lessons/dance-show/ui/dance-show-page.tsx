@@ -32,7 +32,9 @@
  */
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useContext, useEffect, useRef, useState } from 'react'
+
+import { LessonDraftOwnerContext } from '@/features/lessons/lesson-draft-boundary'
 import {
   DANCE_SHOW_LESSON_GOAL,
   DANCE_SHOW_LESSON_TITLE,
@@ -96,6 +98,7 @@ const RED = '#d64c4c'
 type BridgeStatus = 'unconfigured' | 'connecting' | 'ready' | 'failed'
 
 export default function DanceShowPage() {
+  const draftOwner = useContext(LessonDraftOwnerContext) ?? null
   const [collapsed, setCollapsed] = useState(false)
   const [currentStep, setCurrentStep] = useState(0)
   const [revealedHints, setRevealedHints] = useState<Record<string, number>>({})
@@ -169,7 +172,7 @@ export default function DanceShowPage() {
         // 恢复完成（或确认无已保存作品）后才设 ready；按钮已 gate
         // 在 projectReady 上，随 ready 延后自动保持禁用。
         setRestoring(true)
-        const saved = await loadSavedProject().catch(() => null)
+        const saved = await loadSavedProject(draftOwner).catch(() => null)
         if (cancelled) return
         if (saved) {
           await client.loadProject({ format: 'sb3', data: saved.sb3 })
@@ -263,7 +266,7 @@ export default function DanceShowPage() {
         res.observations,
       )
       // 作品有保存动作时存入 IndexedDB（不要只靠内存）。
-      const at = await saveProjectToStore(res.sb3, 'bridge').catch(() => null)
+      const at = await saveProjectToStore(draftOwner, res.sb3, 'bridge').catch(() => null)
       if (at !== null) setSavedAt(at)
     } catch (e) {
       setError(
@@ -287,7 +290,7 @@ export default function DanceShowPage() {
       applyEvaluated(evaluated, parsed, file.name, undefined)
       // 文件通道读到的作品同样存入 IndexedDB，供下次打开恢复。
       const buf = await file.arrayBuffer()
-      const at = await saveProjectToStore(buf, 'file').catch(() => null)
+      const at = await saveProjectToStore(draftOwner, buf, 'file').catch(() => null)
       if (at !== null) setSavedAt(at)
     } catch (e) {
       setError(`这个文件打不开：${e instanceof Error ? e.message : String(e)}。请确认是从 GUI 里“文件 → 保存到你的电脑”导出的 .sb3 文件。`)
@@ -338,7 +341,7 @@ export default function DanceShowPage() {
         '初始作品（舞蹈秀 starter）',
         res.observations,
       )
-      const at = await saveProjectToStore(res.sb3, 'bridge').catch(() => null)
+      const at = await saveProjectToStore(draftOwner, res.sb3, 'bridge').catch(() => null)
       if (at !== null) setSavedAt(at)
       setStarterState('初始作品已载入：Abby 和两条脚本都在，可以开始了。')
     } catch (e) {

@@ -80,7 +80,7 @@ export function G2GoldenPracticeRunner({
         storage: window.localStorage,
         loadProject: loadCourseProject,
         saveProject: saveCourseProject,
-        readLegacyArchive: readG2Draft,
+        readLegacyArchive: (key) => readG2Draft(owner, key),
       })
       if (active) setMigration(result === 'failed' ? 'failed' : 'ready')
     })()

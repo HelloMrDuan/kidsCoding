@@ -1,5 +1,6 @@
 'use client'
 
+import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 import type { PracticeExercise } from './practice-model'
 import { selectPracticeRunner } from './practice-runner-select'
 import { EventPracticeRunner } from './event-practice-runner'
@@ -35,6 +36,16 @@ export function PracticeExerciseRunner({
   /** OPS-084：内层“回课堂”与练习 chrome 共用服务端解析的同一入口；仅 ScratchPracticeRunner 用。 */
   classroomHref?: string
 }) {
+  // R4: unknown identity locks every engine at this single mount point
+  // (practice hub + unit project), including scratch/workspace runners
+  // whose inner editors keep their own storage.
+  if (!isKnownOwner(owner)) {
+    return (
+      <p role="alert" className="rounded-2xl bg-white p-5 text-sm text-slate-600">
+        当前账号无法确认，练习已锁定。请刷新页面后重试。
+      </p>
+    )
+  }
   const mode = project ? ('project' as const) : undefined
   const choice = selectPracticeRunner(exercise, project)
   switch (choice.runner) {

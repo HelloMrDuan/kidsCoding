@@ -130,7 +130,7 @@ export async function seedForestV3Draft(
   programs: Record<string, ReadonlyArray<{ type: string }>>,
 ) {
   await page.evaluate(
-    ({ stepIndex, programs }) => {
+    async ({ stepIndex, programs }) => {
       const lessonId = 'lesson-01-forest-hello'
       const script = {
         version: 1,
@@ -145,11 +145,12 @@ export async function seedForestV3Draft(
         passed: [],
         failures: 0,
       }
-      // No Supabase user and no kc_guest_id cookie in the E2E context means
-      // the server-resolved owner is the bare guest, which is the key the
-      // studio itself writes (verified against the real workspace).
+      // OPS-091: the proxy mints kc_guest_id on first document visit, so the
+      // resolved owner is guest:<uuid>; seed that owner's scoped key, which
+      // is the key the studio itself writes.
+      const owner = (await (await fetch('/api/lesson-draft-owner', { cache: 'no-store' })).json()).owner as string
       window.localStorage.setItem(
-        `kids-lesson-owner-v1:guest:kidscoding-draft:${lessonId}`,
+        `kids-lesson-owner-v1:${encodeURIComponent(owner)}:kidscoding-draft:${lessonId}`,
         JSON.stringify({ lessonId, savedAt: new Date().toISOString(), script, version: 1 }),
       )
       window.sessionStorage.clear()
@@ -170,7 +171,7 @@ export async function seedLaunchV3Draft(
   programs: Record<string, ReadonlyArray<{ type: string }>>,
 ) {
   await page.evaluate(
-    ({ lessonId, stepIndex, programs }) => {
+    async ({ lessonId, stepIndex, programs }) => {
       const script = {
         version: 1,
         lessonId,
@@ -184,8 +185,9 @@ export async function seedLaunchV3Draft(
         passed: [],
         failures: 0,
       }
+      const owner = (await (await fetch('/api/lesson-draft-owner', { cache: 'no-store' })).json()).owner as string
       window.localStorage.setItem(
-        `kids-lesson-owner-v1:guest:kidscoding-draft:${lessonId}`,
+        `kids-lesson-owner-v1:${encodeURIComponent(owner)}:kidscoding-draft:${lessonId}`,
         JSON.stringify({ lessonId, savedAt: new Date().toISOString(), script, version: 1 }),
       )
       window.sessionStorage.clear()

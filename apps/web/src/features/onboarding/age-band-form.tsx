@@ -8,6 +8,7 @@ import {
   readOnboardingSession,
   writeOnboardingSession,
 } from './onboarding-session'
+import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
 
 const options: Array<{ id: AgeBand; title: string; subtitle: string }> = [
   {
@@ -29,11 +30,12 @@ const options: Array<{ id: AgeBand; title: string; subtitle: string }> = [
 
 export function AgeBandForm() {
   const router = useRouter()
+  const owner = useResolvedDraftOwner()
 
   function chooseAgeBand(ageBand: AgeBand) {
-    const current = readOnboardingSession()
+    const current = readOnboardingSession(owner)
 
-    writeOnboardingSession({
+    writeOnboardingSession(owner, {
       ...current,
       ageBand,
       answers: [],

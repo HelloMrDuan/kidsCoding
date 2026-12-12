@@ -14,7 +14,7 @@
  */
 import 'fake-indexeddb/auto'
 
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import { LESSON_DRAFT_OWNER_STORAGE_KEY } from '@/features/lessons/scoped-draft-key'
 
@@ -226,6 +226,10 @@ describe('project-store 读取区分（HOLD 收口 2）', () => {
 })
 
 describe('project-store 旧单键存档安全恢复（#637 HOLD）', () => {
+  // OPS-091 P1-02: legacy release requires a confirmed claim stamp in
+  // localStorage; install the browser stub for every case here.
+  beforeEach(() => { installWindowLocalStorage() })
+  afterEach(() => { uninstallWindow() })
   it('listLegacy 只列旧单键存档：不含 meta、不含新复合键、不含损坏记录，按关卡顺序', async () => {
     // 先正常存一份（建库），再从底层放旧单键记录。
     await saveLevelProject(OWNER_A, 'explore', bytesOf(1))
@@ -240,11 +244,9 @@ describe('project-store 旧单键存档安全恢复（#637 HOLD）', () => {
       { levelId: 'explore', savedAt: 1000 },
       { levelId: 'solve', savedAt: 2000 },
     ])
-    // 无旧存档时返回空数组，不是 null、不是抛错。
-    expect(await listLegacyLevelArchives(OWNER_B)).toEqual([
-      { levelId: 'explore', savedAt: 1000 },
-      { levelId: 'solve', savedAt: 2000 },
-    ])
+    // OPS-091 P1-02: listing confirms the exclusive claim, so another
+    // guest cannot even enumerate the claimed legacy archives.
+    await expect(listLegacyLevelArchives(OWNER_B)).rejects.toThrow('当前账号不能读取旧版访客存档')
   })
 
   it('listLegacy 未确认身份时抛错，不列任何存档', async () => {

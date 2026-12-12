@@ -1,6 +1,17 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+// R4: legacy import is owner-claim gated; tests render under a confirmed guest.
+vi.mock('@/features/lessons/lesson-draft-boundary', async () => {
+  const { createContext } = await import('react')
+  return {
+    LessonDraftOwnerContext: createContext<string | undefined>(
+      'guest:11111111-1111-4111-8111-111111111111',
+    ),
+    LessonDraftBoundary: ({ children }: { children: React.ReactNode }) => children,
+  }
+})
+
 import type { EditorSlotProps } from '@/features/lessons/workspace/workspace-slots'
 
 const { push } = vi.hoisted(() => ({ push: vi.fn() }))
@@ -12,6 +23,9 @@ import { ForestRunAdapter } from './forest-hello-run-adapter'
 import { buildForestJudgment, judgeForestStep } from './forest-hello-judging'
 import { emptyForestDraft } from './forest-hello-draft'
 import { ForestEditorSlot, resetForestSlotLastGoodForTest } from './forest-hello-slot'
+import { preclaimLegacyArchives } from '../legacy-preclaim'
+
+const GUEST_OWNER = 'guest:11111111-1111-4111-8111-111111111111'
 
 /**
  * 插槽单测：BlocklyWorkspace 在 jsdom 里无法 inject（L01 插槽测试同款
@@ -223,6 +237,10 @@ describe('ForestEditorSlot (mocked Blockly surface)', () => {
         updatedAt: new Date().toISOString(),
       }),
     )
+    // The mocked boundary hands the owner out directly; production
+    // LessonDraftBoundary settles the exclusive legacy pre-claim before
+    // children mount, and the strict synchronous import needs that stamp.
+    await preclaimLegacyArchives(GUEST_OWNER)
     const { onChange } = renderSlot(emptyForestDraft())
     await screen.findByTestId('mock-blockly')
     expect(screen.getByTestId('forest-hello-legacy-import')).toHaveTextContent('到第 2 关')
@@ -249,6 +267,7 @@ describe('ForestEditorSlot (mocked Blockly surface)', () => {
     )
     const draft = emptyForestDraft()
     draft.programs['step-2'] = [START, MOVE]
+    await preclaimLegacyArchives(GUEST_OWNER)
     renderSlot(draft)
     await screen.findByTestId('mock-blockly')
     expect(screen.queryByTestId('forest-hello-legacy-import')).toBeNull()
@@ -265,6 +284,7 @@ describe('ForestEditorSlot (mocked Blockly surface)', () => {
         updatedAt: new Date().toISOString(),
       }),
     )
+    await preclaimLegacyArchives(GUEST_OWNER)
     renderSlot(emptyForestDraft())
     await screen.findByTestId('mock-blockly')
     expect(screen.queryByTestId('forest-hello-legacy-import')).toBeNull()

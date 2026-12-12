@@ -358,22 +358,50 @@ test('n14 OPS-090 HOLD 整改 2：检查进行中重启绿旗，旧判定不得�
   await stopProject(page)
   await expect(status(page)).toContainText('已按红色停止按钮')
   // 点检查后立刻重启绿旗（不等待）：检查的 getProject 已在 click 处理里
-  // 同步发出，重启必然落在检查进行中——导出中（宿主回 stale）或判定中
-  // （编辑器身份校验拦截）。注意：不要等 100ms 再重启——本次检查约
-  // 150~400ms 完成，等 100ms 再点绿旗可能落在保存之后、检查已通过
-  // （n14 首轮即因此误报通过）；也不要用 toBeDisabled 断言“检查已开始”，
-  // 按钮变灰的窗口太短，Playwright 轮询可能一次也抓不到。
+  // 同步发出，重启必然落在检查进行中。注意：不要等 100ms 再重启——本次
+  // 检查约 150~400ms 完成，等 100ms 再点绿旗可能落在保存之后、检查已
+  // 通过（n14 首轮即因此误报通过）；也不要用 toBeDisabled 断言“检查已
+  // 开始”，按钮变灰的窗口太短，Playwright 轮询可能一次也抓不到。
+  // 两个 locator click 串行解析+可操作性检查的间隔已足够让检查先提交
+  // （OPS-091 后本地与 CI 均稳定复现误报通过：重启点击被提交保护的
+  // inert 挡到发布后才落地）。预先解析两处坐标，用原始鼠标事件背靠背
+  // 派发，把间隔压到毫秒级，重启真实落在检查进行中。
+  // 背靠背派发后仍有合法交错，取决于重启相对检查首次 getProject
+  // 身份捕获的落点（捕获无外部可观测信号，无法确定性选一）：
+  // (a) 重启落在捕获之后——宿主导出一致性快照回 stale 抛错
+  //     「GUI 桥接返回错误：stale（检查期间作品或运行状态变了，
+  //     请重新检查。）」，或编辑器身份校验拦截干净中止
+  //     「检查期间运行或作品又变了，请重新检查。」；
+  // (b) 重启落在捕获之前——首次 getProject 已是新运行，旧按停止证据
+  //     对新运行报 stale-run，判定不通过
+  //     「按停止后又点了绿旗，之前的按停止已经作废。…」。
+  // 三者都是旧判定未提交（不推进、不写通过记录），断言核心不变量 +
+  // 状态文案恰为三条合法终态之一；若旧判定被错误提交，文案会是通过
+  // 详情且推进第 3 关，两条断言都会失败。
   await closeGuide(page)
-  await checkButton(page).click()
-  await startProject(page)
+  // 检查按钮可能被吸顶页眉遮挡（boundingBox 在视口内但命中页眉），
+  // 先滚动到可见区再取坐标，两个坐标都在滚动后读取。
+  await checkButton(page).evaluate((el) => el.scrollIntoView({ block: 'center' }))
+  const checkBox = await checkButton(page).boundingBox()
+  const startBox = await gui(page).getByRole('button', { name: 'Start project' }).boundingBox()
+  expect(checkBox, 'check button box').toBeTruthy()
+  expect(startBox, 'green flag box').toBeTruthy()
+  await page.mouse.click(checkBox!.x + checkBox!.width / 2, checkBox!.y + checkBox!.height / 2)
+  await page.mouse.click(startBox!.x + startBox!.width / 2, startBox!.y + startBox!.height / 2)
   await expect(checkButton(page)).toBeEnabled({ timeout: 45_000 })
-  // 旧判定干净中止：不推进（仍在第 2 关）、不写通过记录。
-  // 中止是抛错（不是判定失败），提示以 role="alert" 呈现，不在
-  // role="status" 里；用 .kc-scratch-course-status 定位（两种角色共用此类）。
-  await expect(page.locator('.kc-scratch-course-status')).toContainText(/请重新检查/, { timeout: 15_000 })
+  // 旧判定未提交：不推进（仍在第 2 关）、不写通过记录，状态文案恰为
+  // 上面 (a) 两条中止抛错或 (b) stale-run 判定失败三条合法终态之一。
+  // (a) 是抛错，提示以 role="alert" 呈现，不在 role="status" 里；
+  // 用 .kc-scratch-course-status 定位（两种角色共用此类）。
+  await expect(page.locator('.kc-scratch-course-status')).toContainText(
+    /GUI 桥接返回错误：stale（检查期间作品或运行状态变了，请重新检查。）|检查期间运行或作品又变了，请重新检查。|按停止后又点了绿旗，之前的按停止已经作废。请在这次运行里看够 2 次切换后再按停止。/,
+    { timeout: 15_000 },
+  )
+  await expect(page.locator('.kc-scratch-course-status')).not.toContainText('按红色停止按钮后全部脚本停下')
   await expect(stepLabel(page, 2)).toBeVisible()
-  // 中止后状态干净：新一轮跑够 2 次切换再按停止，仍可通过。
-  // 注意：中止的报错仍留在状态栏里（role 仍是 alert），按停止后
+  await expect(stepLabel(page, 3)).toBeHidden()
+  // 旧判定未提交后状态干净：重启的这一轮跑够 2 次切换再按停止，
+  // 仍可通过。注意：上面的提示仍留在状态栏里，按停止后
   // “已按红色停止按钮”追加在同一栏内；用 .kc-scratch-course-status 定位。
   await page.waitForTimeout(8000)
   await stopProject(page)

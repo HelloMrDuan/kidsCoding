@@ -36,7 +36,7 @@ test('advancing then reloading resumes the new step, not step 1', async ({ page 
  * with a lesson-remedial-link (asserted in the second spec). The return leg below enters the
  * remedial page through the exact URL that link pushes (from + step).
  */
-const LAUNCH_DRAFT_KEY = 'kids-lesson-owner-v1:guest:kidscoding-draft:lesson-05-meadow-order'
+const LAUNCH_DRAFT_KEY_SUFFIX = ':kidscoding-draft:lesson-05-meadow-order'
 
 async function failLesson5ThreeTimes(page: Page) {
   // Lesson 5 step 1 (not lesson 1 step 1, whose palette is when_start only):
@@ -53,11 +53,14 @@ async function failLesson5ThreeTimes(page: Page) {
 }
 
 function draftFailures(page: Page) {
-  return page.evaluate((key) => {
-    const raw = window.localStorage.getItem(key)
+  return page.evaluate((suffix) => {
+    const key = Object.keys(window.localStorage).find(
+      (item) => item.startsWith('kids-lesson-owner-v1:') && item.endsWith(suffix),
+    )
+    const raw = key ? window.localStorage.getItem(key) : null
     if (!raw) return null
     try { return (JSON.parse(raw) as { script?: { failures?: number } }).script?.failures ?? null } catch { return null }
-  }, LAUNCH_DRAFT_KEY)
+  }, LAUNCH_DRAFT_KEY_SUFFIX)
 }
 
 test('remedial return restores the failed lesson step and program', async ({ page }) => {

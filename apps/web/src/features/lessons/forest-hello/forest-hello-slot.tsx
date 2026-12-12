@@ -48,6 +48,7 @@ import { motionVerbForTemplate } from '@/features/lessons/blockly/block-labels'
 import { launchStepGate, useLaunchLessonCompletion } from '@/features/lessons/launch-lesson-session'
 import { LessonDraftOwnerContext } from '@/features/lessons/lesson-draft-boundary'
 import { draftKeyFor } from '@/features/lessons/workspace/lesson-contract'
+import { removeOwnerScoped } from '@/features/lessons/owner-scoped-storage'
 import type { EditorSlotProps, JudgmentResult } from '@/features/lessons/workspace/workspace-slots'
 import { readGuestProgress } from '@/features/progress/local-progress'
 import { BlocklyStudioMission, BlocklyStudioSteps } from '@/features/lessons/workspace/blockly-studio-layout'
@@ -105,8 +106,8 @@ function blockLabel(block: ProgramBlock): string {
 }
 
 export function ForestEditorSlot({ initial, onChange, editable, shell, onJudgment }: EditorSlotProps) {
-  // 进度归属人来自外壳边界（G0/G1 路由均在服务端解析）；单测直接渲染
-  // 插槽时没有边界，保持 undefined → 旧的全局读写路径。
+  // 进度归属人来自外壳边界（G0/G1 路由均在服务端解析）；无边界时
+  // owner 未知，草稿读写 fail-closed，不走全局键。
   const draftOwner = useContext(LessonDraftOwnerContext)
   const { store, runAdapter } = useForestSession()
   const sessionState = useForestSessionState()
@@ -154,9 +155,9 @@ export function ForestEditorSlot({ initial, onChange, editable, shell, onJudgmen
         setDraft(empty)
         store.setState({ draft: empty })
         onChangeRef.current(empty)
-        if (typeof window !== 'undefined') {
-          window.localStorage.removeItem(draftKeyFor(FOREST_LESSON_ID))
-        }
+        // R4: delete only this owner's scoped draft; the legacy global
+        // key (another child's possible original) is never removed here.
+        removeOwnerScoped(draftOwner, draftKeyFor(FOREST_LESSON_ID))
       },
     })
 
@@ -210,7 +211,7 @@ export function ForestEditorSlot({ initial, onChange, editable, shell, onJudgmen
     }
     const coerced = coerceForestDraft(initial)
     store.setState({ draft: coerced })
-    if (isEmptyForestDraft(coerced) && hasLegacyForestDraft()) {
+    if (isEmptyForestDraft(coerced) && hasLegacyForestDraft(draftOwner)) {
       let completed = false
       try {
         completed = readGuestProgress(draftOwner).completedLessonIds.includes(FOREST_LESSON_ID)
@@ -218,7 +219,7 @@ export function ForestEditorSlot({ initial, onChange, editable, shell, onJudgmen
         completed = false
       }
       if (!completed) {
-        const imported = importLegacyForestDraft()
+        const imported = importLegacyForestDraft(draftOwner)
         if (imported.ok) {
           setLegacyImport(imported)
         } else {

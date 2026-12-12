@@ -6,12 +6,15 @@ import {ScratchMeteorBlocks} from './scratch-meteor-blocks'
 import {allProgramsApplied, formatProgram, iconForCharacter, liveClonesByCharacter, type MeteorProgram} from './scratch-character-stats'
 import {readScratchDraft,readScratchDraftMeta,saveScratchDraft,removeScratchDraft,isScratchArchive,SCRATCH_DRAFT_LESSON_ID} from './scratch-local-draft'
 import {checkScratchUploadConflict,encodeScratchDraft,parseScratchCloudResponse,inspectScratchArchive} from './scratch-cloud-draft'
+import {isKnownOwner} from '@/features/lessons/legacy-draft-claim'
+import {useResolvedDraftOwner} from '@/features/lessons/use-resolved-draft-owner'
 
 type Sprite = { id: string; name: string; x: number; y: number; visible: boolean; original: boolean }
 type CharacterInfo = { name: string; costume: string }
 type VMMessage = { kind: 'FRAME_READY' | 'PROJECT_LOADED' | 'STARTED' | 'STOPPED' | 'SNAPSHOT' | 'CONFIGURED' | 'PROJECT_EXPORTED' | 'DRAFT_EXPORTED' | 'DRAFT_SAVE_FAILED' | 'ERROR'; id: number | null; available?: boolean; targets?: Sprite[]; error?: string; targetNames?: string[]; program?:MeteorProgram; programs?:Record<string,MeteorProgram>; characters?:CharacterInfo[]; character?:string; archive?:ArrayBuffer; imported?:boolean; source?:'sample'|'file'|'saved'|'cloud' }
 
 export function ScratchVMTrial() {
+  const owner=useResolvedDraftOwner()
   const frame = useRef<HTMLIFrameElement>(null)
   const id = useRef(0)
   const [loaded, setLoaded] = useState(false)
@@ -89,7 +92,7 @@ export function ScratchVMTrial() {
       fetching=true
       try{
         let saved:ArrayBuffer|null=null
-        try{saved=await readScratchDraft()}catch{ /* Browsers can deny local IndexedDB; sample still loads. */ }
+        try{saved=await readScratchDraft(owner)}catch{ /* Browsers can deny local IndexedDB; sample still loads. */ }
         if(destroyed)return
         if(saved&&inspectScratchArchive(new Uint8Array(saved)).ok){
           loadingSaved=true
@@ -190,7 +193,7 @@ export function ScratchVMTrial() {
           setSaving(false)
           setDraftStatus('Scratch VM 返回的草稿无效，原本机草稿未改动。')
         }else{
-          void saveScratchDraft(msg.archive).then(()=>{
+          void saveScratchDraft(owner,msg.archive).then(()=>{
             if(!destroyed)setDraftStatus('已在本机自动保存真实 Scratch .sb3，关闭或刷新页面后仍可恢复。')
           }).catch(error=>{
             if(!destroyed)setDraftStatus('本机自动保存失败：'+String(error))
@@ -273,7 +276,7 @@ export function ScratchVMTrial() {
       window.removeEventListener('message',listener)
       frame.current?.contentWindow?.postMessage({kind:'STOP',id:id.current},'*')
     }
-  }, [resetRunObservations])
+  }, [owner, resetRunObservations])
 
   const changeProgram = useCallback((value:MeteorProgram|null)=>{
     setDrafts(prev => selectedCharacter ? {...prev, [selectedCharacter]: value} : prev)
@@ -283,11 +286,11 @@ export function ScratchVMTrial() {
     setCloudBusy(true)
     setCloudStatus('正在把当前 Scratch .sb3 保存到登录账号……')
     try {
-      const local=await readScratchDraft()
+      const local=await readScratchDraft(owner)
       const archiveBase64=local?encodeScratchDraft(local):null
       if(!archiveBase64)throw new Error('本机尚无有效项目，请先应用积木')
       if(!local||!inspectScratchArchive(new Uint8Array(local)).ok)throw new Error('本机作品文件结构无效或过大，上传已取消，本机作品没有改变。')
-      const meta=await readScratchDraftMeta()
+      const meta=await readScratchDraftMeta(owner)
       const precheck=await fetch('/api/practice/scratch',{cache:'no-store'})
       if(precheck.status===401)throw new Error('请先登录账号，再保存云端作品')
       if(!precheck.ok)throw new Error('无法读取云端作品，上传已取消，本机作品没有改变。')
@@ -340,7 +343,7 @@ export function ScratchVMTrial() {
       // with source cloud/file triggers SAVE_DRAFT, whose re-serialized
       // export overwrites this record on the normal path). If that autosave
       // fails, the cloud bytes are still here for the next start.
-      await saveScratchDraft(archive)
+      await saveScratchDraft(owner,archive)
       setImporting(true)
       id.current+=1
       frame.current.contentWindow.postMessage({kind:'LOAD',id:id.current,archive,source:'cloud'},'*',[archive])
@@ -358,7 +361,7 @@ export function ScratchVMTrial() {
     setStatus('正在重试加载 Scratch VM，请稍候……')
     try{
       let saved:ArrayBuffer|null=null
-      try{saved=await readScratchDraft()}catch{ /* Browsers can deny local IndexedDB; sample still loads. */ }
+      try{saved=await readScratchDraft(owner)}catch{ /* Browsers can deny local IndexedDB; sample still loads. */ }
       if(saved!==null&&!savedFailedRef.current&&inspectScratchArchive(new Uint8Array(saved)).ok){
         retrySavedRef.current=true
         id.current+=1
@@ -381,7 +384,7 @@ export function ScratchVMTrial() {
     if(running||exporting||importing||saving||cloudBusy)return
     setImporting(true)
     try {
-      await removeScratchDraft()
+      await removeScratchDraft(owner)
       setDraftStatus('已清理这台设备保存的 Scratch 草稿。')
       const response=await fetch('/scratch-samples/meteor-clones.sb3',{cache:'no-store'})
       if(!response.ok)throw new Error('示例项目下载失败')
@@ -421,6 +424,7 @@ export function ScratchVMTrial() {
   }
   const clones=sprites.filter(t=>t.visible&&!t.original)
   const spritesInBounds=clones.filter(t=>Number.isFinite(t.x)&&Number.isFinite(t.y)).slice(0,100)
+  if(!isKnownOwner(owner))return <main className="min-h-screen px-4 py-8"><p role="alert">当前账号无法确认，课堂草稿已锁定。请刷新页面后重试。</p></main>
   return (
     <main className="min-h-screen bg-[linear-gradient(155deg,#eaf8ff,#f5f4ff_60%,#fff3dd)] px-4 py-8 text-slate-900">
       <div className="mx-auto max-w-5xl space-y-5">

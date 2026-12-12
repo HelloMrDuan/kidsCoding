@@ -2,6 +2,8 @@
 
 import { useContext, useEffect, useState } from 'react'
 
+import { isKnownOwner } from './legacy-draft-claim'
+import { preclaimLegacyArchives } from './legacy-preclaim'
 import { LessonDraftOwnerContext } from './lesson-draft-boundary'
 
 /**
@@ -41,11 +43,14 @@ export function useResolvedDraftOwner(): string | null {
         const response = await fetch('/api/lesson-draft-owner', { cache: 'no-store' })
         if (response.ok) {
           const body = (await response.json()) as { owner?: unknown }
-          owner = typeof body.owner === 'string' ? body.owner : null
+          owner = isKnownOwner(body.owner as string) ? (body.owner as string) : null
         }
       } catch {
         // The owner cannot be confirmed: keep failing closed.
       }
+      // Exclusive legacy pre-claim settles before the owner is handed
+      // out, so synchronous entrances only ever see the settled stamp.
+      await preclaimLegacyArchives(owner)
       if (active && token === request) setFetchedOwner(owner)
     }
     void sync()

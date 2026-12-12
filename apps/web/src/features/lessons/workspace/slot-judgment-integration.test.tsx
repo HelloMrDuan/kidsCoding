@@ -1,6 +1,17 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
+// R4: shell drafts are owner-scoped; tests render under a confirmed guest.
+vi.mock('../lesson-draft-boundary', async () => {
+  const { createContext } = await import('react')
+  return {
+    LessonDraftOwnerContext: createContext<string | undefined>(
+      'guest:11111111-1111-4111-8111-111111111111',
+    ),
+    LessonDraftBoundary: ({ children }: { children: React.ReactNode }) => children,
+  }
+})
+
 import { DEMO_S, DEMO_SLOT } from './demo-contracts'
 import { DemoSlotEditor } from './demo-slot-editor'
 import { SlotDemoAdapter } from './demo-slot-adapter'
@@ -22,7 +33,7 @@ import type { EngineAdapter, EngineState } from './workspace-adapters'
 
 function seedDraft(lessonId: string, script: unknown) {
   window.localStorage.setItem(
-    `kidscoding-draft:${lessonId}`,
+    `kids-lesson-owner-v1:guest%3A11111111-1111-4111-8111-111111111111:kidscoding-draft:${lessonId}`,
     JSON.stringify({ lessonId, savedAt: '2026-11-06T00:00:00.000Z', script }),
   )
 }

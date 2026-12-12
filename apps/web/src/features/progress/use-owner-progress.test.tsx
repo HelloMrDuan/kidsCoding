@@ -13,6 +13,8 @@ import {
   defaultGuestProgress,
   type GuestProgress,
 } from './local-progress'
+import { preclaimLegacyArchives } from '@/features/lessons/legacy-preclaim'
+
 import { useOwnerProgress } from './use-owner-progress'
 
 const progressAt = (lessonId: string): GuestProgress => ({
@@ -37,12 +39,17 @@ describe('useOwnerProgress (PR #573 review P1-2)', () => {
     expect(result.current.progress).toEqual(defaultGuestProgress)
   })
 
-  it('reads guest A\'s legacy progress, lets B see nothing, then restores A on the way back', () => {
+  it('reads guest A\'s legacy progress, lets B see nothing, then restores A on the way back', async () => {
     window.localStorage.setItem(
       GUEST_PROGRESS_STORAGE_KEY,
       JSON.stringify(progressAt('lesson-02-forest-greeting')),
     )
 
+    // The mocked identity source hands the owner out directly, bypassing
+    // useResolvedDraftOwner, which in production settles the exclusive
+    // legacy pre-claim before any owner is handed out. Settle it here so
+    // the strict synchronous read can release A's historical envelope.
+    await preclaimLegacyArchives('guest:family-a')
     ownerRef.current = 'guest:family-a'
     const { result, rerender } = renderHook(() => useOwnerProgress())
     expect(result.current.owner).toBe('guest:family-a')

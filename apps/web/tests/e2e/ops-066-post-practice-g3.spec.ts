@@ -121,14 +121,20 @@ test.describe('G3 Scratch 课后练习', () => {
     await expect(page.getByTestId('practice-tab-basic')).toContainText('已完成')
 
     const envelope = await page.evaluate((id) => {
-      const raw = window.localStorage.getItem('kids-post-practice-v1:guest:' + id.replace(/[^A-Za-z0-9_-]+/g, '_'))
+      const suffix = ':' + id.replace(/[^A-Za-z0-9_-]+/g, '_')
+      const key = Object.keys(window.localStorage).find((k) => k.startsWith('kids-post-practice-v1:guest:') && k.endsWith(suffix))
+      const raw = key ? window.localStorage.getItem(key) : null
       return raw ? JSON.parse(raw) as { passed: boolean; engine: string; archiveKey: string } : null
     }, `${RAIN}/basic`)
     expect(envelope).toMatchObject({ passed: true, engine: 'scratch', archiveKey: `${RAIN}-basic` })
 
     // Practice archive is separate from the classroom draft key.
     expect(await classroomDraftKeys(page)).toEqual([`${RAIN}-basic`])
-    expect(await practiceKeys(page)).toEqual([`kids-post-practice-v1:guest:${RAIN}_basic`])
+    {
+      const keys = await practiceKeys(page)
+      expect(keys).toHaveLength(1)
+      expect(keys[0]).toMatch(new RegExp(`^kids-post-practice-v1:guest:[^:]+:${RAIN}_basic$`))
+    }
     await page.screenshot({ path: testInfo.outputPath('G3-U3-L02-basic-desktop-passed.png'), fullPage: true })
 
     // Save + reload restores the real archive and the pass record.
@@ -157,7 +163,7 @@ test.describe('G3 Scratch 课后练习', () => {
     // 先把 cookie 种上，复现验收条件。
     await context.addCookies([{
       name: 'kc_guest_id',
-      value: 'e2e-ops-068-guest',
+      value: '00000000-0000-4000-8000-000000000022',
       domain: new URL(BASE).hostname,
       path: '/',
       httpOnly: true,

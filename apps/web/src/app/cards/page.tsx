@@ -1,23 +1,13 @@
 'use client'
 
-import { useSyncExternalStore } from 'react'
-
 import { cardDefinitions } from '@/content/cards/card-definitions'
 import { badgeDefinitions } from '@/content/rewards/badge-definitions'
 import { buildGrowthGallery } from '@/features/cards/build-growth-gallery'
 import { GrowthGallery } from '@/features/cards/growth-gallery'
-import {
-  defaultGuestProgress,
-  readGuestProgress,
-  subscribeGuestProgress,
-} from '@/features/progress/local-progress'
+import { useOwnerProgress } from '@/features/progress/use-owner-progress'
 
 export default function CardsPage() {
-  const progress = useSyncExternalStore(
-    subscribeGuestProgress,
-    readGuestProgress,
-    () => defaultGuestProgress,
-  )
+  const { progress } = useOwnerProgress()
   const gallery = buildGrowthGallery({
     cardDefinitions,
     badgeDefinitions,
