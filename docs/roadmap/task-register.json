@@ -5238,7 +5238,7 @@
               "title": "首帧统计加载占位（P2）",
               "priority": "P2",
               "category": "OPS",
-              "status": "in_progress",
+              "status": "in_review",
               "dependencies": [
                 "OPS-082",
                 "OPS-083",
@@ -5251,8 +5251,8 @@
                 "独立复审 PASS、CI 全绿后合并；不部署生产、不提前关账、不开放 G2-U2-L02"
               ],
               "evidence": {
-                "pr": "",
-                "verification": "本地相关单测 11/11（use-owner-progress、unified-completion-chip、course-detail-cta、page）；受影响 spec 断言同步（course-detail、classroom-entry）。PR/CI 待 chief 开 PR 后回填。"
+                "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/658",
+                "verification": "FINAL PASS 绑定 HEAD 09f4fc08921734956a3a472be1d1ccf08df1ea3c；CI 90 项（87 success/3 skipped），五项门禁日志核实（详情页 24/4、入口 14/14、OPS-082 6/6、trial 20/20、G2 Chrome 91/91）。ready 等历史扫描 settle、CTA 同步、旧 owner 不解除新 owner、同 owner 不闪烁。登录四处统计仍 BLOCKED。不部署生产、不提前关账、不开放 G2-U2-L02。"
               },
               "notes": "2026-12-12 平台联动验收 P2 定向修复，基线 main 856b095f。已通过功能冻结，仅受影响范围回归。"
             }
