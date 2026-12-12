@@ -12,6 +12,12 @@ type ScratchCourseProject = {
   achievementEarned: boolean
   verified: boolean
   revision: number
+  /**
+   * OPS-082 P1-03 发布边界标记：检查持久化时先写 false，最终身份
+   * 确认后的发布阶段才登记完成并写 true。历史扫描跳过显式 false，
+   * 不绕过尚未发布的判定；旧记录无此字段，按历史完成识别。
+   */
+  completionPublished?: boolean
 }
 
 type PreviousCourseProject = Omit<ScratchCourseProject, 'achievementEarned' | 'verified'> & { finished: boolean }
@@ -126,8 +132,9 @@ export async function loadCourseProject(owner: string, lessonId: string) {
 export async function saveCourseProject(owner: string, lessonId: string, next: ScratchCourseProject) {
   assertKnownOwner(owner)
   const db = await database()
+  let savedRevision: number
   try {
-    return await new Promise<number>((resolve, reject) => {
+    savedRevision = await new Promise<number>((resolve, reject) => {
       const tx = db.transaction(STORE, 'readwrite')
       const store = tx.objectStore(STORE)
       const key = [owner, lessonId]
@@ -141,7 +148,16 @@ export async function saveCourseProject(owner: string, lessonId: string, next: S
             tx.abort()
             return
           }
-          store.put({ ...next, revision }, key)
+          // OPS-082 HOLD 收口 1：未发布标记生命周期——普通保存/导入/
+          // 后续编辑不带标记时保留既有标记，completionPublished:false
+          // 不得被覆盖丢失（否则历史扫描会把未发布判定升级为完成）；
+          // 只有发布阶段显式写 true（或新判定显式写 false）才改变它。
+          const existing = request.result as ScratchCourseProject | undefined
+          const completionPublished = next.completionPublished ?? existing?.completionPublished
+          store.put({
+            ...next, revision,
+            ...(completionPublished !== undefined ? { completionPublished } : {}),
+          }, key)
           store.delete([owner, `deleted-v1:${lessonId}`])
         } catch {
           // A blocked/aborted write must surface as a friendly rejection,
@@ -158,6 +174,9 @@ export async function saveCourseProject(owner: string, lessonId: string, next: S
   } finally {
     db.close()
   }
+  // OPS-082 P1-03: 完成登记不在保存层发生——保存后身份核验未通过时
+  // 判定尚未发布，登记必须等编辑器最终身份确认后的发布阶段。
+  return savedRevision
 }
 
 /** Remove only the practice archive; classroom keys use a different lessonId and are untouched. */

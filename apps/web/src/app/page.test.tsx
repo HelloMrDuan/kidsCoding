@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import { openCourseIds } from '@/features/progress/course-completion'
 import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/' }))
@@ -24,6 +25,6 @@ describe('HomePage (UX-601 学习中心)', () => {
     // Frozen V2 illustrations (hero, tracks, example works), never placeholder shapes.
     expect(screen.getAllByRole('img', { name: /示例作品/ })).toHaveLength(5)
     // Real progress numbers (fresh guest).
-    expect(screen.getByRole('img', { name: '已完成 0 / 12 课' })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: `已完成 0 / ${openCourseIds().length} 课` })).toBeInTheDocument()
   })
 })

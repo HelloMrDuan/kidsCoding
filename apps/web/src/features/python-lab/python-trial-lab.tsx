@@ -8,6 +8,7 @@ import { downloadPythonFile } from '@/features/progress/python-download'
 import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 import { readOwnerScoped, writeOwnerScoped } from '@/features/lessons/owner-scoped-storage'
 import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
+import { recordCourseCompletion } from '@/features/progress/course-completion'
 
 const TRIAL_DRAFT_KEY = 'kids-python-local-practice-v1:P0-U1-L01'
 const TRIAL_INITIAL_CODE = 'print("请把我改成正确的问候语")'
@@ -34,6 +35,9 @@ export function PythonTrialLab() {
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null)
   const active = useRef(false)
   const sourceRef = useRef(source)
+  const ownerRef = useRef(owner)
+  ownerRef.current = owner
+  const runOwnerRef = useRef<string | null>(null)
 
   useEffect(() => {
     if (!isKnownOwner(owner)) return
@@ -96,6 +100,11 @@ export function PythonTrialLab() {
         setOutput(error ? error : actual)
         const verdict = gradeFirstPythonLesson(actual, error)
         setPassed(verdict.passed)
+        // OPS-082 P1-04: 真实判定通过才登记；运行期间身份切换则不登记
+        // 到新身份（runOwner 捕获于运行开始）。
+        if (verdict.passed && runOwnerRef.current && runOwnerRef.current === ownerRef.current) {
+          recordCourseCompletion(runOwnerRef.current, PYTHON_TRIAL_LESSON_ID)
+        }
         setStatus(verdict.feedback)
         if (error) setHintLayers(pythonHintLayers(error).layers)
         else if (!verdict.passed) setHintLayers(pythonHintLayers(null, true).layers)
@@ -124,6 +133,7 @@ export function PythonTrialLab() {
       return
     }
     requestId.current += 1
+    runOwnerRef.current = owner
     const id = requestId.current
     setBusy(true)
     setPassed(false)

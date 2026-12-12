@@ -14,6 +14,7 @@ import {
 import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 import { readOwnerScoped, writeOwnerScoped } from '@/features/lessons/owner-scoped-storage'
 import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
+import { recordCourseCompletion } from '@/features/progress/course-completion'
 
 const DRAFT_KEY = 'kidscoding:classify-draft:A0-U1-L01'
 
@@ -103,6 +104,11 @@ export function ClassifyLab() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration exception, see above
     setDraft(readDraft(owner))
     setHydratedOwner(owner)
+    // Owner switch: drop the previous owner's judgment display so a
+    // stale passed result can never be read as the new owner's.
+    setEvaluation(null)
+    setCounterFeedback(null)
+    setCreativeFeedback(null)
   }, [owner])
 
   useEffect(() => {
@@ -122,7 +128,14 @@ export function ClassifyLab() {
         category: draft.answers[tool.id].category as A0ToolCategory,
         reason: draft.answers[tool.id].reason,
       }))
-    setEvaluation(evaluateA0U1L01(answers))
+    const result = evaluateA0U1L01(answers)
+    setEvaluation(result)
+    // OPS-082: formal completion = existing evaluation.passed only
+    // (>=5/6 correct with reasons; counter-example / creative / reason
+    // quality are not gates). Register for the exact hydrated owner.
+    if (result.passed && hydrated) {
+      recordCourseCompletion(owner, 'A0-U1-L01')
+    }
     if (!draft.counter.category) {
       setCounterFeedback('未通过：请先给收音机选择一个分类')
     } else {

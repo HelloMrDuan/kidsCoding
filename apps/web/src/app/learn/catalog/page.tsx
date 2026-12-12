@@ -8,6 +8,7 @@ import {
 } from '@/features/curriculum/full-catalog-access'
 import { getLessonMaturity, summarizeMaturity, maturityLevels } from '@/features/curriculum/lesson-maturity'
 import { getLaunchLessonsForCatalogLesson } from '@/content/curriculum/launch-catalog-mapping'
+import { UnifiedCompletionChip } from '@/features/progress/unified-completion-chip'
 
 /**
  * UX-501 课程体系 = frozen V2 prototype #page-catalog, split into pages so a
@@ -121,6 +122,7 @@ function ListView({ groupParam, pageParam }: { groupParam?: string; pageParam?: 
         <span className="kc-v2c-chip kc-v2c-chip-gray" data-testid="catalog-stats">
           {stats.tracks} 路线 / {stats.lessons} 课 · 规划总目录
         </span>
+        <UnifiedCompletionChip className="kc-v2c-chip kc-v2c-chip-gray" />
       </div>
 
       <nav className="kc-v2c-filterbar" aria-label="课程方向">

@@ -7,6 +7,7 @@ import { buildParentGrowthReport } from '@/features/parent/build-parent-growth-r
 import { buildParentOverview } from '@/features/parent/build-parent-overview'
 import { GrowthKnowledgeSection } from '@/features/parent/growth-knowledge-section'
 import { GuardianConsentButton } from '@/features/parent/guardian-consent-button'
+import { UnifiedCompletionChip } from '@/features/progress/unified-completion-chip'
 import { hasSupabaseEnv } from '@/lib/env'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 
@@ -173,9 +174,13 @@ export default async function ParentOverviewPage() {
 
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               <article className="kc-panel-3d rounded-[1.4rem] p-4">
-                <p className="text-sm font-semibold text-slate-500">已完成课程</p>
+                <p className="text-sm font-semibold text-slate-500">云端启蒙已完成</p>
                 <p className="mt-2 text-3xl font-black text-slate-950">
                   {summary.completedLessonCount}
+                </p>
+                <p className="mt-1 text-sm text-slate-500">
+                  上为云端启蒙主线统计；本机全课程统一进度 <UnifiedCompletionChip />
+                  （含 G0–G3/Python 等本机完成，未同步云端）
                 </p>
               </article>
               <article className="kc-panel-3d rounded-[1.4rem] p-4">

@@ -8,6 +8,7 @@ import {downloadPythonFile} from '@/features/progress/python-download'
 import {isKnownOwner} from '@/features/lessons/legacy-draft-claim'
 import {readOwnerScoped, writeOwnerScoped} from '@/features/lessons/owner-scoped-storage'
 import {useResolvedDraftOwner} from '@/features/lessons/use-resolved-draft-owner'
+import {recordCourseCompletion} from '@/features/progress/course-completion'
 
 const PREFIX='kids-python-local-practice-v1:'
 type RunMsg={kind:'FRAME_READY'|'LOADED'|'RESULT';id?:number;error?:string|null;cases?:unknown;output?:string;custom?:unknown}
@@ -56,6 +57,8 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
   const customActive=useRef(false)
   const customTimeout=useRef<ReturnType<typeof setTimeout>|null>(null)
   const customArgsRef=useRef<string[]>([])
+  const ownerRef=useRef(owner);ownerRef.current=owner
+  const runOwnerRef=useRef<string|null>(null)
 
   useEffect(()=>{
     if(!isKnownOwner(owner))return
@@ -114,6 +117,9 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
         setObserved(results.filter((x):x is string=>typeof x==='string'))
         const verdict=gradeMultiCases(lesson.cases,results,event.data.error??null)
         setPassed(verdict.passed);setPassedCount(verdict.passedCount)
+        // OPS-082 P1-04: 全部用例真实判定通过才登记；运行期间身份
+        // 切换则不登记到新身份。非开放课节由登记表拒绝。
+        if(verdict.passed&&runOwnerRef.current&&runOwnerRef.current===ownerRef.current)recordCourseCompletion(runOwnerRef.current,lessonId)
         setStatus(event.data.error?'程序报错：'+event.data.error:verdict.feedback)
         const firstCaseError=results.find((x):x is string=>typeof x==='string'&&x.startsWith('ERROR:'))
         if(event.data.error)setHintLayers(pythonHintLayers(event.data.error).layers)
@@ -130,6 +136,7 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
     if(busy||!ready||!frame.current?.contentWindow)return
     if(source.length>5000){setStatus('代码超过5000字符，无法运行。');return}
     id.current+=1
+    runOwnerRef.current=owner
     active.current=true
     setBusy(true);setPassed(false);setPassedCount(0);setObserved([])
     setStatus('正在加载 Pyodide 并开始真实多用例运行……')

@@ -33,7 +33,7 @@
 
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 
 import { L02_SAY_CHOICES } from '@/content/curriculum/g1-u1-story-lessons'
 import { getKidsBlockLabel } from '@/features/lessons/blockly/block-labels'
@@ -42,6 +42,8 @@ import { ReadAloudButton } from '@/features/lessons/voice/read-aloud'
 import { BlocklyStudioMission, BlocklyStudioSteps } from '@/features/lessons/workspace/blockly-studio-layout'
 import { PracticeHintCoachCard } from '@/features/lessons/workspace/practice-hint-coach'
 import type { EditorSlotProps, JudgmentResult } from '@/features/lessons/workspace/workspace-slots'
+import { LessonDraftOwnerContext } from '@/features/lessons/lesson-draft-boundary'
+import { recordCourseCompletion } from '@/features/progress/course-completion'
 
 import {
   findStoryWorkspace,
@@ -101,6 +103,7 @@ export function TurnTakingEditorSlot({
   // OPS-088: classroom gets G1_U1_L02_STORY_LESSON + the default judge; a dialogue
   // practice injects its one-step lesson and practice judge (same judgeTurnTakingProgram).
   const { lesson, judge } = useTurnTakingLesson()
+  const draftOwner = useContext(LessonDraftOwnerContext)
   const [draft, setDraft] = useState<StorySlotData>(() => coerceStoryDraft(initial, lesson))
   const draftRef = useRef(draft)
   draftRef.current = draft
@@ -289,6 +292,8 @@ export function TurnTakingEditorSlot({
       if (current.stepIndex < lesson.steps.length - 1) goToStep(current.stepIndex + 1)
       else {
         persist({ ...current, finished: true })
+        // OPS-082 P1-01: G1-U1-L02 专用 slot 正式完成登记统一进度。
+        recordCourseCompletion(draftOwner, 'G1-U1-L02')
       }
       return
     }
@@ -301,7 +306,10 @@ export function TurnTakingEditorSlot({
       return
     }
     if (current.stepIndex < lesson.steps.length - 1) goToStep(current.stepIndex + 1)
-    else persist({ ...current, finished: true })
+    else {
+      persist({ ...current, finished: true })
+      recordCourseCompletion(draftOwner, 'G1-U1-L02')
+    }
   }
 
   function moveBlock(index: number, direction: -1 | 1) {
