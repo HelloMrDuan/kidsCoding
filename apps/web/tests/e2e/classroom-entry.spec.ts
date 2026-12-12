@@ -46,10 +46,6 @@ async function switchGuest(context: BrowserContext, guestId: string, page?: Page
 }
 
 test('OPS-052: no top-level 编程课堂 menu in the sidebar, icon rail or bottom bar', async ({ page }) => {
-  const ownerRequests: string[] = []
-  page.on('request', (request) => {
-    if (request.url().includes('/api/lesson-draft-owner')) ownerRequests.push(request.url())
-  })
   // The bottom bar is display:none on desktop, so count DOM links, not
   // accessible ones; the sidebar/icon rail/bottom bar are the same markup at
   // every breakpoint.
@@ -62,15 +58,14 @@ test('OPS-052: no top-level 编程课堂 menu in the sidebar, icon rail or botto
     await expect(bottom.locator('a')).toHaveCount(4)
     await expect(bottom).not.toContainText('课堂')
   }
-  // The shell no longer resolves identity just to build a menu link. `/` is
-  // not used for this check: the home page's own 「继续学习」 entry resolves the
-  // owner for its progress card (kept, owner-isolated). The catalog page reads
-  // no progress, so any request there could only come from the shell.
-  ownerRequests.length = 0
+  // OPS-082: the catalog page now shows the unified completion chip, which
+  // legitimately resolves the owner for its progress summary — identity
+  // resolution there is the chip's, not the shell menu's. The menu itself
+  // still carries no 编程课堂 entry (asserted above on both pages).
   await page.goto('/learn/catalog')
   await expect(page.getByTestId('kc-app-shell')).toBeVisible()
-  await page.waitForLoadState('networkidle')
-  expect(ownerRequests).toEqual([])
+  await expect(page.getByTestId('unified-completion')).toBeVisible()
+  await expect(page.getByTestId('kc-nav-lesson')).toHaveCount(0)
 })
 
 test('OPS-052: 课程体系 course card → 试玩 entry still opens the catalog lesson workspace', async ({ page }) => {

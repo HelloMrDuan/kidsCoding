@@ -1,3 +1,5 @@
+import { describe, expect, it } from 'vitest'
+
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
 
@@ -33,6 +35,7 @@ const ACCEPTANCE_SET = [
   'puddle-sign.svg', // G0-U3-L02 story scenery
   'watering-plan.svg', // G0-U3-L03 story scenery
   'firefly-night.svg', // G0-U3-L04 story scenery
+  'mushroom-house.svg', // OPS-083 G0-U1-L01 course-detail scene (grid-stage Goal, extracted verbatim)
 ]
 
 describe('kc-scenes asset register (UX-004)', () => {

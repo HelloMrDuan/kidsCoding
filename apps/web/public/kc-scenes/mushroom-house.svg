@@ -1,0 +1,10 @@
+<!-- KidsCoding original artwork. Source: grid-stage.tsx Goal (the G0 grid classroom's mushroom-house target), extracted verbatim. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 -4 56 68" role="img" aria-label="红顶蘑菇屋">
+<ellipse cx="32" cy="56" rx="22" ry="5" fill="#2f5a3f" opacity=".2"/>
+<rect x="18" y="30" width="28" height="24" rx="6" fill="#fff3df" stroke="#a0704a" stroke-width="2.5"/>
+<path d="M8 34 Q32 0 56 34 Z" fill="#ff5d6c" stroke="#b5303e" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="22" cy="24" r="3.6" fill="#fff"/>
+<circle cx="38" cy="18" r="3" fill="#fff"/>
+<circle cx="44" cy="28" r="2.6" fill="#fff"/>
+<rect x="27" y="40" width="10" height="14" rx="5" fill="#a0704a"/>
+</svg>

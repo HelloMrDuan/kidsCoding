@@ -1,0 +1,1871 @@
+{
+  "generatedAt": "2026-12-12T09:07:31.455Z",
+  "viewports": {
+    "after:g0:desktop-1440x900": {
+      "status": 200,
+      "consoleErrors": [],
+      "title": "",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "horizontalOverflow": false,
+      "hero": {
+        "top": 133,
+        "bottom": 498,
+        "height": 365,
+        "width": 1154
+      },
+      "scene": {
+        "top": 156,
+        "bottom": 407,
+        "height": 251,
+        "width": 475
+      },
+      "goals": {
+        "top": 512,
+        "bottom": 761,
+        "height": 249,
+        "width": 581
+      },
+      "routePanel": {
+        "top": 512,
+        "bottom": 858,
+        "height": 346,
+        "width": 559
+      },
+      "practice": {
+        "top": 872,
+        "bottom": 1145,
+        "height": 273,
+        "width": 1154
+      },
+      "heroBlankBelowActions": 62,
+      "heroCopyBlankBelowActions": 51,
+      "practiceBottomGap": 1145,
+      "titleType": {
+        "font-size": "26px",
+        "font-weight": "800",
+        "letter-spacing": "-0.7px",
+        "line-height": "33.28px"
+      },
+      "heroRadius": {
+        "border-radius": "14px",
+        "padding": "22px 24px"
+      },
+      "panelRadius": {
+        "border-radius": "14px",
+        "padding": "20px 22px"
+      },
+      "statusNoteColor": {
+        "color": "rgb(111, 125, 146)",
+        "font-size": "11.5px",
+        "line-height": "18.4px"
+      },
+      "sceneVariant": "grid",
+      "sceneLabel": "课堂预览 · 小狐狸的树屋",
+      "actorCount": 2,
+      "backdropLoaded": [
+        {
+          "src": "/kc-scenes/forest.svg",
+          "naturalWidth": 300
+        },
+        {
+          "src": "/kc-scenes/treehouse.svg",
+          "naturalWidth": 120
+        },
+        {
+          "src": "/kc-scenes/mushroom-house.svg",
+          "naturalWidth": 124
+        }
+      ],
+      "thumbs": [
+        {
+          "testid": "course-detail-practice",
+          "hasThumbArt": true,
+          "height": 273
+        },
+        {
+          "testid": "course-detail-practice-basic",
+          "hasThumbArt": true,
+          "height": 164
+        },
+        {
+          "testid": "course-detail-practice-advanced",
+          "hasThumbArt": true,
+          "height": 164
+        },
+        {
+          "testid": "course-detail-practice-creative",
+          "hasThumbArt": true,
+          "height": 164
+        }
+      ],
+      "unitProject": {
+        "hasThumbArt": true
+      },
+      "outcomeRow": true,
+      "cta": {
+        "label": "开始学习 →",
+        "state": "start",
+        "href": "/studio/blockly/grid/G0-U1-L01"
+      },
+      "backHref": "/learn/catalog?track=G0",
+      "firstStep": "课堂第一关错误实验：没吹出发哨",
+      "statusRow": "现在可以试玩L3 实验可试玩实验入口，可以试玩；课堂会真的运行，成绩暂不记录。",
+      "topbarHeight": 76
+    },
+    "after:g0:laptop-1366x768": {
+      "status": 200,
+      "consoleErrors": [],
+      "title": "",
+      "scrollWidth": 1366,
+      "clientWidth": 1366,
+      "horizontalOverflow": false,
+      "hero": {
+        "top": 133,
+        "bottom": 498,
+        "height": 365,
+        "width": 1080
+      },
+      "scene": {
+        "top": 156,
+        "bottom": 407,
+        "height": 251,
+        "width": 443
+      },
+      "goals": {
+        "top": 512,
+        "bottom": 761,
+        "height": 249,
+        "width": 544
+      },
+      "routePanel": {
+        "top": 512,
+        "bottom": 858,
+        "height": 346,
+        "width": 522
+      },
+      "practice": {
+        "top": 872,
+        "bottom": 1145,
+        "height": 273,
+        "width": 1080
+      },
+      "heroBlankBelowActions": 62,
+      "heroCopyBlankBelowActions": 51,
+      "practiceBottomGap": 1145,
+      "titleType": {
+        "font-size": "26px",
+        "font-weight": "800",
+        "letter-spacing": "-0.7px",
+        "line-height": "33.28px"
+      },
+      "heroRadius": {
+        "border-radius": "14px",
+        "padding": "22px 24px"
+      },
+      "panelRadius": {
+        "border-radius": "14px",
+        "padding": "20px 22px"
+      },
+      "statusNoteColor": {
+        "color": "rgb(111, 125, 146)",
+        "font-size": "11.5px",
+        "line-height": "18.4px"
+      },
+      "sceneVariant": "grid",
+      "sceneLabel": "课堂预览 · 小狐狸的树屋",
+      "actorCount": 2,
+      "backdropLoaded": [
+        {
+          "src": "/kc-scenes/forest.svg",
+          "naturalWidth": 300
+        },
+        {
+          "src": "/kc-scenes/treehouse.svg",
+          "naturalWidth": 120
+        },
+        {
+          "src": "/kc-scenes/mushroom-house.svg",
+          "naturalWidth": 124
+        }
+      ],
+      "thumbs": [
+        {
+          "testid": "course-detail-practice",
+          "hasThumbArt": true,
+          "height": 273
+        },
+        {
+          "testid": "course-detail-practice-basic",
+          "hasThumbArt": true,
+          "height": 164
+        },
+        {
+          "testid": "course-detail-practice-advanced",
+          "hasThumbArt": true,
+          "height": 164
+        },
+        {
+          "testid": "course-detail-practice-creative",
+          "hasThumbArt": true,
+          "height": 164
+        }
+      ],
+      "unitProject": {
+        "hasThumbArt": true
+      },
+      "outcomeRow": true,
+      "cta": {
+        "label": "开始学习 →",
+        "state": "start",
+        "href": "/studio/blockly/grid/G0-U1-L01"
+      },
+      "backHref": "/learn/catalog?track=G0",
+      "firstStep": "课堂第一关错误实验：没吹出发哨",
+      "statusRow": "现在可以试玩L3 实验可试玩实验入口，可以试玩；课堂会真的运行，成绩暂不记录。",
+      "topbarHeight": 76
+    },
+    "after:g0:tablet-768x1024": {
+      "status": 200,
+      "consoleErrors": [],
+      "title": "",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "horizontalOverflow": false,
+      "hero": {
+        "top": 117,
+        "bottom": 753,
+        "height": 637,
+        "width": 660
+      },
+      "scene": {
+        "top": 415,
+        "bottom": 666,
+        "height": 251,
+        "width": 618
+      },
+      "goals": {
+        "top": 767,
+        "bottom": 1016,
+        "height": 249,
+        "width": 660
+      },
+      "routePanel": {
+        "top": 1030,
+        "bottom": 1377,
+        "height": 346,
+        "width": 660
+      },
+      "practice": {
+        "top": 1391,
+        "bottom": 1796,
+        "height": 405,
+        "width": 660
+      },
+      "heroBlankBelowActions": 336,
+      "heroCopyBlankBelowActions": -10,
+      "practiceBottomGap": 1796,
+      "titleType": {
+        "font-size": "25px",
+        "font-weight": "800",
+        "letter-spacing": "-0.7px",
+        "line-height": "32px"
+      },
+      "heroRadius": {
+        "border-radius": "14px",
+        "padding": "20px 20px 18px"
+      },
+      "panelRadius": {
+        "border-radius": "14px",
+        "padding": "20px 22px"
+      },
+      "statusNoteColor": {
+        "color": "rgb(111, 125, 146)",
+        "font-size": "11.5px",
+        "line-height": "18.4px"
+      },
+      "sceneVariant": "grid",
+      "sceneLabel": "课堂预览 · 小狐狸的树屋",
+      "actorCount": 2,
+      "backdropLoaded": [
+        {
+          "src": "/kc-scenes/forest.svg",
+          "naturalWidth": 300
+        },
+        {
+          "src": "/kc-scenes/treehouse.svg",
+          "naturalWidth": 120
+        },
+        {
+          "src": "/kc-scenes/mushroom-house.svg",
+          "naturalWidth": 124
+        }
+      ],
+      "thumbs": [
+        {
+          "testid": "course-detail-practice",
+          "hasThumbArt": true,
+          "height": 405
+        },
+        {
+          "testid": "course-detail-practice-basic",
+          "hasThumbArt": true,
+          "height": 123
+        },
+        {
+          "testid": "course-detail-practice-advanced",
+          "hasThumbArt": true,
+          "height": 123
+        },
+        {
+          "testid": "course-detail-practice-creative",
+          "hasThumbArt": true,
+          "height": 164
+        }
+      ],
+      "unitProject": {
+        "hasThumbArt": true
+      },
+      "outcomeRow": true,
+      "cta": {
+        "label": "开始学习 →",
+        "state": "start",
+        "href": "/studio/blockly/grid/G0-U1-L01"
+      },
+      "backHref": "/learn/catalog?track=G0",
+      "firstStep": "课堂第一关错误实验：没吹出发哨",
+      "statusRow": "现在可以试玩L3 实验可试玩实验入口，可以试玩；课堂会真的运行，成绩暂不记录。",
+      "topbarHeight": 64
+    },
+    "after:g0:mobile-375x812": {
+      "status": 200,
+      "consoleErrors": [],
+      "title": "",
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "horizontalOverflow": false,
+      "hero": {
+        "top": 107,
+        "bottom": 800,
+        "height": 693,
+        "width": 351
+      },
+      "scene": {
+        "top": 490,
+        "bottom": 716,
+        "height": 225,
+        "width": 321
+      },
+      "goals": {
+        "top": 814,
+        "bottom": 1118,
+        "height": 305,
+        "width": 351
+      },
+      "routePanel": {
+        "top": 1132,
+        "bottom": 1471,
+        "height": 338,
+        "width": 351
+      },
+      "practice": {
+        "top": 1485,
+        "bottom": 2162,
+        "height": 677,
+        "width": 351
+      },
+      "heroBlankBelowActions": 304,
+      "heroCopyBlankBelowActions": -10,
+      "practiceBottomGap": 2162,
+      "titleType": {
+        "font-size": "23px",
+        "font-weight": "800",
+        "letter-spacing": "-0.5px",
+        "line-height": "29.44px"
+      },
+      "heroRadius": {
+        "border-radius": "14px",
+        "padding": "17px 14px 15px"
+      },
+      "panelRadius": {
+        "border-radius": "14px",
+        "padding": "16px 14px"
+      },
+      "statusNoteColor": {
+        "color": "rgb(111, 125, 146)",
+        "font-size": "11.5px",
+        "line-height": "18.4px"
+      },
+      "sceneVariant": "grid",
+      "sceneLabel": "课堂预览 · 小狐狸的树屋",
+      "actorCount": 2,
+      "backdropLoaded": [
+        {
+          "src": "/kc-scenes/forest.svg",
+          "naturalWidth": 300
+        },
+        {
+          "src": "/kc-scenes/treehouse.svg",
+          "naturalWidth": 120
+        },
+        {
+          "src": "/kc-scenes/mushroom-house.svg",
+          "naturalWidth": 124
+        }
+      ],
+      "thumbs": [
+        {
+          "testid": "course-detail-practice",
+          "hasThumbArt": true,
+          "height": 677
+        },
+        {
+          "testid": "course-detail-practice-basic",
+          "hasThumbArt": true,
+          "height": 123
+        },
+        {
+          "testid": "course-detail-practice-advanced",
+          "hasThumbArt": true,
+          "height": 123
+        },
+        {
+          "testid": "course-detail-practice-creative",
+          "hasThumbArt": true,
+          "height": 123
+        }
+      ],
+      "unitProject": {
+        "hasThumbArt": true
+      },
+      "outcomeRow": true,
+      "cta": {
+        "label": "开始学习 →",
+        "state": "start",
+        "href": "/studio/blockly/grid/G0-U1-L01"
+      },
+      "backHref": "/learn/catalog?track=G0",
+      "firstStep": "课堂第一关错误实验：没吹出发哨",
+      "statusRow": "现在可以试玩L3 实验可试玩实验入口，可以试玩；课堂会真的运行，成绩暂不记录。",
+      "topbarHeight": 58
+    },
+    "after:g1:desktop-1440x900": {
+      "status": 200,
+      "consoleErrors": [],
+      "title": "",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "horizontalOverflow": false,
+      "hero": {
+        "top": 133,
+        "bottom": 498,
+        "height": 365,
+        "width": 1154
+      },
+      "scene": {
+        "top": 156,
+        "bottom": 407,
+        "height": 251,
+        "width": 475
+      },
+      "goals": {
+        "top": 512,
+        "bottom": 728,
+        "height": 216,
+        "width": 581
+      },
+      "routePanel": {
+        "top": 512,
+        "bottom": 965,
+        "height": 453,
+        "width": 559
+      },
+      "practice": {
+        "top": 979,
+        "bottom": 1251,
+        "height": 273,
+        "width": 1154
+      },
+      "heroBlankBelowActions": 88,
+      "heroCopyBlankBelowActions": 77,
+      "practiceBottomGap": 1251,
+      "titleType": {
+        "font-size": "26px",
+        "font-weight": "800",
+        "letter-spacing": "-0.7px",
+        "line-height": "33.28px"
+      },
+      "heroRadius": {
+        "border-radius": "14px",
+        "padding": "22px 24px"
+      },
+      "panelRadius": {
+        "border-radius": "14px",
+        "padding": "20px 22px"
+      },
+      "statusNoteColor": {
+        "color": "rgb(111, 125, 146)",
+        "font-size": "11.5px",
+        "line-height": "18.4px"
+      },
+      "sceneVariant": "theatre",
+      "sceneLabel": "课堂预览 · 森林小剧场",
+      "actorCount": 2,
+      "backdropLoaded": [
+        {
+          "src": "/kc-scenes/two-doors.svg",
+          "naturalWidth": 250
+        }
+      ],
+      "thumbs": [
+        {
+          "testid": "course-detail-practice",
+          "hasThumbArt": true,
+          "height": 273
+        },
+        {
+          "testid": "course-detail-practice-basic",
+          "hasThumbArt": true,
+          "height": 164
+        },
+        {
+          "testid": "course-detail-practice-advanced",
+          "hasThumbArt": true,
+          "height": 164
+        },
+        {
+          "testid": "course-detail-practice-creative",
+          "hasThumbArt": true,
+          "height": 164
+        }
+      ],
+      "unitProject": {
+        "hasThumbArt": true
+      },
+      "outcomeRow": false,
+      "cta": {
+        "label": "开始学习 →",
+        "state": "start",
+        "href": "/learn/story-lab/G1-U1-L01/golden"
+      },
+      "backHref": "/learn/catalog?track=G1",
+      "firstStep": "课堂第一关引导：观察与预测",
+      "statusRow": "现在可以试玩L3 实验可试玩实验入口，可以试玩；课堂会真的运行，成绩暂不记录。",
+      "topbarHeight": 76
+    },
+    "after:g1:laptop-1366x768": {
+      "status": 200,
+      "consoleErrors": [],
+      "title": "",
+      "scrollWidth": 1366,
+      "clientWidth": 1366,
+      "horizontalOverflow": false,
+      "hero": {
+        "top": 133,
+        "bottom": 498,
+        "height": 365,
+        "width": 1080
+      },
+      "scene": {
+        "top": 156,
+        "bottom": 407,
+        "height": 251,
+        "width": 443
+      },
+      "goals": {
+        "top": 512,
+        "bottom": 728,
+        "height": 216,
+        "width": 544
+      },
+      "routePanel": {
+        "top": 512,
+        "bottom": 965,
+        "height": 453,
+        "width": 522
+      },
+      "practice": {
+        "top": 979,
+        "bottom": 1269,
+        "height": 290,
+        "width": 1080
+      },
+      "heroBlankBelowActions": 88,
+      "heroCopyBlankBelowActions": 77,
+      "practiceBottomGap": 1269,
+      "titleType": {
+        "font-size": "26px",
+        "font-weight": "800",
+        "letter-spacing": "-0.7px",
+        "line-height": "33.28px"
+      },
+      "heroRadius": {
+        "border-radius": "14px",
+        "padding": "22px 24px"
+      },
+      "panelRadius": {
+        "border-radius": "14px",
+        "padding": "20px 22px"
+      },
+      "statusNoteColor": {
+        "color": "rgb(111, 125, 146)",
+        "font-size": "11.5px",
+        "line-height": "18.4px"
+      },
+      "sceneVariant": "theatre",
+      "sceneLabel": "课堂预览 · 森林小剧场",
+      "actorCount": 2,
+      "backdropLoaded": [
+        {
+          "src": "/kc-scenes/two-doors.svg",
+          "naturalWidth": 250
+        }
+      ],
+      "thumbs": [
+        {
+          "testid": "course-detail-practice",
+          "hasThumbArt": true,
+          "height": 290
+        },
+        {
+          "testid": "course-detail-practice-basic",
+          "hasThumbArt": true,
+          "height": 182
+        },
+        {
+          "testid": "course-detail-practice-advanced",
+          "hasThumbArt": true,
+          "height": 182
+        },
+        {
+          "testid": "course-detail-practice-creative",
+          "hasThumbArt": true,
+          "height": 182
+        }
+      ],
+      "unitProject": {
+        "hasThumbArt": true
+      },
+      "outcomeRow": false,
+      "cta": {
+        "label": "开始学习 →",
+        "state": "start",
+        "href": "/learn/story-lab/G1-U1-L01/golden"
+      },
+      "backHref": "/learn/catalog?track=G1",
+      "firstStep": "课堂第一关引导：观察与预测",
+      "statusRow": "现在可以试玩L3 实验可试玩实验入口，可以试玩；课堂会真的运行，成绩暂不记录。",
+      "topbarHeight": 76
+    },
+    "after:g1:tablet-768x1024": {
+      "status": 200,
+      "consoleErrors": [],
+      "title": "",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "horizontalOverflow": false,
+      "hero": {
+        "top": 117,
+        "bottom": 727,
+        "height": 611,
+        "width": 660
+      },
+      "scene": {
+        "top": 389,
+        "bottom": 640,
+        "height": 251,
+        "width": 618
+      },
+      "goals": {
+        "top": 741,
+        "bottom": 935,
+        "height": 194,
+        "width": 660
+      },
+      "routePanel": {
+        "top": 949,
+        "bottom": 1402,
+        "height": 453,
+        "width": 660
+      },
+      "practice": {
+        "top": 1416,
+        "bottom": 1821,
+        "height": 405,
+        "width": 660
+      },
+      "heroBlankBelowActions": 336,
+      "heroCopyBlankBelowActions": -10,
+      "practiceBottomGap": 1821,
+      "titleType": {
+        "font-size": "25px",
+        "font-weight": "800",
+        "letter-spacing": "-0.7px",
+        "line-height": "32px"
+      },
+      "heroRadius": {
+        "border-radius": "14px",
+        "padding": "20px 20px 18px"
+      },
+      "panelRadius": {
+        "border-radius": "14px",
+        "padding": "20px 22px"
+      },
+      "statusNoteColor": {
+        "color": "rgb(111, 125, 146)",
+        "font-size": "11.5px",
+        "line-height": "18.4px"
+      },
+      "sceneVariant": "theatre",
+      "sceneLabel": "课堂预览 · 森林小剧场",
+      "actorCount": 2,
+      "backdropLoaded": [
+        {
+          "src": "/kc-scenes/two-doors.svg",
+          "naturalWidth": 250
+        }
+      ],
+      "thumbs": [
+        {
+          "testid": "course-detail-practice",
+          "hasThumbArt": true,
+          "height": 405
+        },
+        {
+          "testid": "course-detail-practice-basic",
+          "hasThumbArt": true,
+          "height": 123
+        },
+        {
+          "testid": "course-detail-practice-advanced",
+          "hasThumbArt": true,
+          "height": 123
+        },
+        {
+          "testid": "course-detail-practice-creative",
+          "hasThumbArt": true,
+          "height": 164
+        }
+      ],
+      "unitProject": {
+        "hasThumbArt": true
+      },
+      "outcomeRow": false,
+      "cta": {
+        "label": "开始学习 →",
+        "state": "start",
+        "href": "/learn/story-lab/G1-U1-L01/golden"
+      },
+      "backHref": "/learn/catalog?track=G1",
+      "firstStep": "课堂第一关引导：观察与预测",
+      "statusRow": "现在可以试玩L3 实验可试玩实验入口，可以试玩；课堂会真的运行，成绩暂不记录。",
+      "topbarHeight": 64
+    },
+    "after:g1:mobile-375x812": {
+      "status": 200,
+      "consoleErrors": [],
+      "title": "",
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "horizontalOverflow": false,
+      "hero": {
+        "top": 107,
+        "bottom": 753,
+        "height": 646,
+        "width": 351
+      },
+      "scene": {
+        "top": 443,
+        "bottom": 669,
+        "height": 225,
+        "width": 321
+      },
+      "goals": {
+        "top": 767,
+        "bottom": 997,
+        "height": 230,
+        "width": 351
+      },
+      "routePanel": {
+        "top": 1011,
+        "bottom": 1456,
+        "height": 445,
+        "width": 351
+      },
+      "practice": {
+        "top": 1470,
+        "bottom": 2147,
+        "height": 677,
+        "width": 351
+      },
+      "heroBlankBelowActions": 304,
+      "heroCopyBlankBelowActions": -10,
+      "practiceBottomGap": 2147,
+      "titleType": {
+        "font-size": "23px",
+        "font-weight": "800",
+        "letter-spacing": "-0.5px",
+        "line-height": "29.44px"
+      },
+      "heroRadius": {
+        "border-radius": "14px",
+        "padding": "17px 14px 15px"
+      },
+      "panelRadius": {
+        "border-radius": "14px",
+        "padding": "16px 14px"
+      },
+      "statusNoteColor": {
+        "color": "rgb(111, 125, 146)",
+        "font-size": "11.5px",
+        "line-height": "18.4px"
+      },
+      "sceneVariant": "theatre",
+      "sceneLabel": "课堂预览 · 森林小剧场",
+      "actorCount": 2,
+      "backdropLoaded": [
+        {
+          "src": "/kc-scenes/two-doors.svg",
+          "naturalWidth": 250
+        }
+      ],
+      "thumbs": [
+        {
+          "testid": "course-detail-practice",
+          "hasThumbArt": true,
+          "height": 677
+        },
+        {
+          "testid": "course-detail-practice-basic",
+          "hasThumbArt": true,
+          "height": 123
+        },
+        {
+          "testid": "course-detail-practice-advanced",
+          "hasThumbArt": true,
+          "height": 123
+        },
+        {
+          "testid": "course-detail-practice-creative",
+          "hasThumbArt": true,
+          "height": 123
+        }
+      ],
+      "unitProject": {
+        "hasThumbArt": true
+      },
+      "outcomeRow": false,
+      "cta": {
+        "label": "开始学习 →",
+        "state": "start",
+        "href": "/learn/story-lab/G1-U1-L01/golden"
+      },
+      "backHref": "/learn/catalog?track=G1",
+      "firstStep": "课堂第一关引导：观察与预测",
+      "statusRow": "现在可以试玩L3 实验可试玩实验入口，可以试玩；课堂会真的运行，成绩暂不记录。",
+      "topbarHeight": 58
+    },
+    "after:g2:desktop-1440x900": {
+      "status": 200,
+      "consoleErrors": [],
+      "title": "",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "horizontalOverflow": false,
+      "hero": {
+        "top": 133,
+        "bottom": 498,
+        "height": 365,
+        "width": 1154
+      },
+      "scene": {
+        "top": 156,
+        "bottom": 407,
+        "height": 251,
+        "width": 475
+      },
+      "goals": {
+        "top": 512,
+        "bottom": 738,
+        "height": 226,
+        "width": 581
+      },
+      "routePanel": {
+        "top": 512,
+        "bottom": 805,
+        "height": 293,
+        "width": 559
+      },
+      "practice": {
+        "top": 819,
+        "bottom": 1091,
+        "height": 273,
+        "width": 1154
+      },
+      "heroBlankBelowActions": 62,
+      "heroCopyBlankBelowActions": 51,
+      "practiceBottomGap": 1091,
+      "titleType": {
+        "font-size": "26px",
+        "font-weight": "800",
+        "letter-spacing": "-0.7px",
+        "line-height": "33.28px"
+      },
+      "heroRadius": {
+        "border-radius": "14px",
+        "padding": "22px 24px"
+      },
+      "panelRadius": {
+        "border-radius": "14px",
+        "padding": "20px 22px"
+      },
+      "statusNoteColor": {
+        "color": "rgb(111, 125, 146)",
+        "font-size": "11.5px",
+        "line-height": "18.4px"
+      },
+      "sceneVariant": "scratch",
+      "sceneLabel": "课堂预览 · Scratch 舞台与小精灵",
+      "actorCount": 1,
+      "backdropLoaded": [
+        {
+          "src": "/kc-scenes/garden.svg",
+          "naturalWidth": 300
+        }
+      ],
+      "thumbs": [
+        {
+          "testid": "course-detail-practice",
+          "hasThumbArt": true,
+          "height": 273
+        },
+        {
+          "testid": "course-detail-practice-basic",
+          "hasThumbArt": true,
+          "height": 164
+        },
+        {
+          "testid": "course-detail-practice-advanced",
+          "hasThumbArt": true,
+          "height": 164
+        },
+        {
+          "testid": "course-detail-practice-creative",
+          "hasThumbArt": true,
+          "height": 164
+        }
+      ],
+      "unitProject": {
+        "hasThumbArt": true
+      },
+      "outcomeRow": false,
+      "cta": {
+        "label": "开始学习 →",
+        "state": "start",
+        "href": "/learn/scratch-lab/G2-U1-L01/golden"
+      },
+      "backHref": "/learn/catalog?track=G2",
+      "firstStep": "课堂第一关练习 A：点一点，认识两个精灵",
+      "statusRow": "现在可以试玩L3 实验可试玩实验入口，可以试玩；课堂会真的运行，成绩暂不记录。",
+      "topbarHeight": 76
+    },
+    "after:g2:laptop-1366x768": {
+      "status": 200,
+      "consoleErrors": [],
+      "title": "",
+      "scrollWidth": 1366,
+      "clientWidth": 1366,
+      "horizontalOverflow": false,
+      "hero": {
+        "top": 133,
+        "bottom": 498,
+        "height": 365,
+        "width": 1080
+      },
+      "scene": {
+        "top": 156,
+        "bottom": 407,
+        "height": 251,
+        "width": 443
+      },
+      "goals": {
+        "top": 512,
+        "bottom": 738,
+        "height": 226,
+        "width": 544
+      },
+      "routePanel": {
+        "top": 512,
+        "bottom": 805,
+        "height": 293,
+        "width": 522
+      },
+      "practice": {
+        "top": 819,
+        "bottom": 1109,
+        "height": 290,
+        "width": 1080
+      },
+      "heroBlankBelowActions": 62,
+      "heroCopyBlankBelowActions": 51,
+      "practiceBottomGap": 1109,
+      "titleType": {
+        "font-size": "26px",
+        "font-weight": "800",
+        "letter-spacing": "-0.7px",
+        "line-height": "33.28px"
+      },
+      "heroRadius": {
+        "border-radius": "14px",
+        "padding": "22px 24px"
+      },
+      "panelRadius": {
+        "border-radius": "14px",
+        "padding": "20px 22px"
+      },
+      "statusNoteColor": {
+        "color": "rgb(111, 125, 146)",
+        "font-size": "11.5px",
+        "line-height": "18.4px"
+      },
+      "sceneVariant": "scratch",
+      "sceneLabel": "课堂预览 · Scratch 舞台与小精灵",
+      "actorCount": 1,
+      "backdropLoaded": [
+        {
+          "src": "/kc-scenes/garden.svg",
+          "naturalWidth": 300
+        }
+      ],
+      "thumbs": [
+        {
+          "testid": "course-detail-practice",
+          "hasThumbArt": true,
+          "height": 290
+        },
+        {
+          "testid": "course-detail-practice-basic",
+          "hasThumbArt": true,
+          "height": 182
+        },
+        {
+          "testid": "course-detail-practice-advanced",
+          "hasThumbArt": true,
+          "height": 182
+        },
+        {
+          "testid": "course-detail-practice-creative",
+          "hasThumbArt": true,
+          "height": 182
+        }
+      ],
+      "unitProject": {
+        "hasThumbArt": true
+      },
+      "outcomeRow": false,
+      "cta": {
+        "label": "开始学习 →",
+        "state": "start",
+        "href": "/learn/scratch-lab/G2-U1-L01/golden"
+      },
+      "backHref": "/learn/catalog?track=G2",
+      "firstStep": "课堂第一关练习 A：点一点，认识两个精灵",
+      "statusRow": "现在可以试玩L3 实验可试玩实验入口，可以试玩；课堂会真的运行，成绩暂不记录。",
+      "topbarHeight": 76
+    },
+    "after:g2:tablet-768x1024": {
+      "status": 200,
+      "consoleErrors": [],
+      "title": "",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "horizontalOverflow": false,
+      "hero": {
+        "top": 117,
+        "bottom": 753,
+        "height": 637,
+        "width": 660
+      },
+      "scene": {
+        "top": 415,
+        "bottom": 666,
+        "height": 251,
+        "width": 618
+      },
+      "goals": {
+        "top": 767,
+        "bottom": 993,
+        "height": 226,
+        "width": 660
+      },
+      "routePanel": {
+        "top": 1007,
+        "bottom": 1300,
+        "height": 293,
+        "width": 660
+      },
+      "practice": {
+        "top": 1314,
+        "bottom": 1719,
+        "height": 405,
+        "width": 660
+      },
+      "heroBlankBelowActions": 336,
+      "heroCopyBlankBelowActions": -10,
+      "practiceBottomGap": 1719,
+      "titleType": {
+        "font-size": "25px",
+        "font-weight": "800",
+        "letter-spacing": "-0.7px",
+        "line-height": "32px"
+      },
+      "heroRadius": {
+        "border-radius": "14px",
+        "padding": "20px 20px 18px"
+      },
+      "panelRadius": {
+        "border-radius": "14px",
+        "padding": "20px 22px"
+      },
+      "statusNoteColor": {
+        "color": "rgb(111, 125, 146)",
+        "font-size": "11.5px",
+        "line-height": "18.4px"
+      },
+      "sceneVariant": "scratch",
+      "sceneLabel": "课堂预览 · Scratch 舞台与小精灵",
+      "actorCount": 1,
+      "backdropLoaded": [
+        {
+          "src": "/kc-scenes/garden.svg",
+          "naturalWidth": 300
+        }
+      ],
+      "thumbs": [
+        {
+          "testid": "course-detail-practice",
+          "hasThumbArt": true,
+          "height": 405
+        },
+        {
+          "testid": "course-detail-practice-basic",
+          "hasThumbArt": true,
+          "height": 123
+        },
+        {
+          "testid": "course-detail-practice-advanced",
+          "hasThumbArt": true,
+          "height": 123
+        },
+        {
+          "testid": "course-detail-practice-creative",
+          "hasThumbArt": true,
+          "height": 164
+        }
+      ],
+      "unitProject": {
+        "hasThumbArt": true
+      },
+      "outcomeRow": false,
+      "cta": {
+        "label": "开始学习 →",
+        "state": "start",
+        "href": "/learn/scratch-lab/G2-U1-L01/golden"
+      },
+      "backHref": "/learn/catalog?track=G2",
+      "firstStep": "课堂第一关练习 A：点一点，认识两个精灵",
+      "statusRow": "现在可以试玩L3 实验可试玩实验入口，可以试玩；课堂会真的运行，成绩暂不记录。",
+      "topbarHeight": 64
+    },
+    "after:g2:mobile-375x812": {
+      "status": 200,
+      "consoleErrors": [],
+      "title": "",
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "horizontalOverflow": false,
+      "hero": {
+        "top": 107,
+        "bottom": 800,
+        "height": 693,
+        "width": 351
+      },
+      "scene": {
+        "top": 490,
+        "bottom": 716,
+        "height": 225,
+        "width": 321
+      },
+      "goals": {
+        "top": 814,
+        "bottom": 1032,
+        "height": 218,
+        "width": 351
+      },
+      "routePanel": {
+        "top": 1046,
+        "bottom": 1331,
+        "height": 285,
+        "width": 351
+      },
+      "practice": {
+        "top": 1345,
+        "bottom": 2022,
+        "height": 677,
+        "width": 351
+      },
+      "heroBlankBelowActions": 304,
+      "heroCopyBlankBelowActions": -10,
+      "practiceBottomGap": 2022,
+      "titleType": {
+        "font-size": "23px",
+        "font-weight": "800",
+        "letter-spacing": "-0.5px",
+        "line-height": "29.44px"
+      },
+      "heroRadius": {
+        "border-radius": "14px",
+        "padding": "17px 14px 15px"
+      },
+      "panelRadius": {
+        "border-radius": "14px",
+        "padding": "16px 14px"
+      },
+      "statusNoteColor": {
+        "color": "rgb(111, 125, 146)",
+        "font-size": "11.5px",
+        "line-height": "18.4px"
+      },
+      "sceneVariant": "scratch",
+      "sceneLabel": "课堂预览 · Scratch 舞台与小精灵",
+      "actorCount": 1,
+      "backdropLoaded": [
+        {
+          "src": "/kc-scenes/garden.svg",
+          "naturalWidth": 300
+        }
+      ],
+      "thumbs": [
+        {
+          "testid": "course-detail-practice",
+          "hasThumbArt": true,
+          "height": 677
+        },
+        {
+          "testid": "course-detail-practice-basic",
+          "hasThumbArt": true,
+          "height": 123
+        },
+        {
+          "testid": "course-detail-practice-advanced",
+          "hasThumbArt": true,
+          "height": 123
+        },
+        {
+          "testid": "course-detail-practice-creative",
+          "hasThumbArt": true,
+          "height": 123
+        }
+      ],
+      "unitProject": {
+        "hasThumbArt": true
+      },
+      "outcomeRow": false,
+      "cta": {
+        "label": "开始学习 →",
+        "state": "start",
+        "href": "/learn/scratch-lab/G2-U1-L01/golden"
+      },
+      "backHref": "/learn/catalog?track=G2",
+      "firstStep": "课堂第一关练习 A：点一点，认识两个精灵",
+      "statusRow": "现在可以试玩L3 实验可试玩实验入口，可以试玩；课堂会真的运行，成绩暂不记录。",
+      "topbarHeight": 58
+    },
+    "after:g3:desktop-1440x900": {
+      "status": 200,
+      "consoleErrors": [],
+      "title": "",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "horizontalOverflow": false,
+      "hero": {
+        "top": 133,
+        "bottom": 498,
+        "height": 365,
+        "width": 1154
+      },
+      "scene": {
+        "top": 156,
+        "bottom": 407,
+        "height": 251,
+        "width": 475
+      },
+      "goals": {
+        "top": 512,
+        "bottom": 729,
+        "height": 217,
+        "width": 581
+      },
+      "routePanel": {
+        "top": 512,
+        "bottom": 858,
+        "height": 346,
+        "width": 559
+      },
+      "practice": {
+        "top": 872,
+        "bottom": 1145,
+        "height": 273,
+        "width": 1154
+      },
+      "heroBlankBelowActions": 88,
+      "heroCopyBlankBelowActions": 77,
+      "practiceBottomGap": 1145,
+      "titleType": {
+        "font-size": "26px",
+        "font-weight": "800",
+        "letter-spacing": "-0.7px",
+        "line-height": "33.28px"
+      },
+      "heroRadius": {
+        "border-radius": "14px",
+        "padding": "22px 24px"
+      },
+      "panelRadius": {
+        "border-radius": "14px",
+        "padding": "20px 22px"
+      },
+      "statusNoteColor": {
+        "color": "rgb(111, 125, 146)",
+        "font-size": "11.5px",
+        "line-height": "18.4px"
+      },
+      "sceneVariant": "flags",
+      "sceneLabel": "课堂预览 · 六面星旗工作台",
+      "actorCount": 1,
+      "backdropLoaded": [
+        {
+          "src": "/kc-scenes/morning-glade.svg",
+          "naturalWidth": 250
+        }
+      ],
+      "thumbs": [
+        {
+          "testid": "course-detail-practice",
+          "hasThumbArt": true,
+          "height": 273
+        },
+        {
+          "testid": "course-detail-practice-basic",
+          "hasThumbArt": true,
+          "height": 164
+        },
+        {
+          "testid": "course-detail-practice-advanced",
+          "hasThumbArt": true,
+          "height": 164
+        },
+        {
+          "testid": "course-detail-practice-creative",
+          "hasThumbArt": true,
+          "height": 164
+        }
+      ],
+      "unitProject": {
+        "hasThumbArt": true
+      },
+      "outcomeRow": true,
+      "cta": {
+        "label": "开始学习 →",
+        "state": "start",
+        "href": "/learn/scratch-lab/G3-U1-L01/golden"
+      },
+      "backHref": "/learn/catalog?track=G3",
+      "firstStep": "课堂第一关记录目标：6面旗均有星形，尺寸按输入参数变化。",
+      "statusRow": "现在可以试玩L3 实验可试玩实验入口，可以试玩；课堂会真的运行，成绩暂不记录。",
+      "topbarHeight": 76
+    },
+    "after:g3:laptop-1366x768": {
+      "status": 200,
+      "consoleErrors": [],
+      "title": "",
+      "scrollWidth": 1366,
+      "clientWidth": 1366,
+      "horizontalOverflow": false,
+      "hero": {
+        "top": 133,
+        "bottom": 498,
+        "height": 365,
+        "width": 1080
+      },
+      "scene": {
+        "top": 156,
+        "bottom": 407,
+        "height": 251,
+        "width": 443
+      },
+      "goals": {
+        "top": 512,
+        "bottom": 729,
+        "height": 217,
+        "width": 544
+      },
+      "routePanel": {
+        "top": 512,
+        "bottom": 858,
+        "height": 346,
+        "width": 522
+      },
+      "practice": {
+        "top": 872,
+        "bottom": 1162,
+        "height": 290,
+        "width": 1080
+      },
+      "heroBlankBelowActions": 88,
+      "heroCopyBlankBelowActions": 77,
+      "practiceBottomGap": 1162,
+      "titleType": {
+        "font-size": "26px",
+        "font-weight": "800",
+        "letter-spacing": "-0.7px",
+        "line-height": "33.28px"
+      },
+      "heroRadius": {
+        "border-radius": "14px",
+        "padding": "22px 24px"
+      },
+      "panelRadius": {
+        "border-radius": "14px",
+        "padding": "20px 22px"
+      },
+      "statusNoteColor": {
+        "color": "rgb(111, 125, 146)",
+        "font-size": "11.5px",
+        "line-height": "18.4px"
+      },
+      "sceneVariant": "flags",
+      "sceneLabel": "课堂预览 · 六面星旗工作台",
+      "actorCount": 1,
+      "backdropLoaded": [
+        {
+          "src": "/kc-scenes/morning-glade.svg",
+          "naturalWidth": 250
+        }
+      ],
+      "thumbs": [
+        {
+          "testid": "course-detail-practice",
+          "hasThumbArt": true,
+          "height": 290
+        },
+        {
+          "testid": "course-detail-practice-basic",
+          "hasThumbArt": true,
+          "height": 182
+        },
+        {
+          "testid": "course-detail-practice-advanced",
+          "hasThumbArt": true,
+          "height": 182
+        },
+        {
+          "testid": "course-detail-practice-creative",
+          "hasThumbArt": true,
+          "height": 182
+        }
+      ],
+      "unitProject": {
+        "hasThumbArt": true
+      },
+      "outcomeRow": true,
+      "cta": {
+        "label": "开始学习 →",
+        "state": "start",
+        "href": "/learn/scratch-lab/G3-U1-L01/golden"
+      },
+      "backHref": "/learn/catalog?track=G3",
+      "firstStep": "课堂第一关记录目标：6面旗均有星形，尺寸按输入参数变化。",
+      "statusRow": "现在可以试玩L3 实验可试玩实验入口，可以试玩；课堂会真的运行，成绩暂不记录。",
+      "topbarHeight": 76
+    },
+    "after:g3:tablet-768x1024": {
+      "status": 200,
+      "consoleErrors": [],
+      "title": "",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "horizontalOverflow": false,
+      "hero": {
+        "top": 117,
+        "bottom": 727,
+        "height": 611,
+        "width": 660
+      },
+      "scene": {
+        "top": 389,
+        "bottom": 640,
+        "height": 251,
+        "width": 618
+      },
+      "goals": {
+        "top": 741,
+        "bottom": 958,
+        "height": 217,
+        "width": 660
+      },
+      "routePanel": {
+        "top": 972,
+        "bottom": 1319,
+        "height": 346,
+        "width": 660
+      },
+      "practice": {
+        "top": 1333,
+        "bottom": 1738,
+        "height": 405,
+        "width": 660
+      },
+      "heroBlankBelowActions": 336,
+      "heroCopyBlankBelowActions": -10,
+      "practiceBottomGap": 1738,
+      "titleType": {
+        "font-size": "25px",
+        "font-weight": "800",
+        "letter-spacing": "-0.7px",
+        "line-height": "32px"
+      },
+      "heroRadius": {
+        "border-radius": "14px",
+        "padding": "20px 20px 18px"
+      },
+      "panelRadius": {
+        "border-radius": "14px",
+        "padding": "20px 22px"
+      },
+      "statusNoteColor": {
+        "color": "rgb(111, 125, 146)",
+        "font-size": "11.5px",
+        "line-height": "18.4px"
+      },
+      "sceneVariant": "flags",
+      "sceneLabel": "课堂预览 · 六面星旗工作台",
+      "actorCount": 1,
+      "backdropLoaded": [
+        {
+          "src": "/kc-scenes/morning-glade.svg",
+          "naturalWidth": 250
+        }
+      ],
+      "thumbs": [
+        {
+          "testid": "course-detail-practice",
+          "hasThumbArt": true,
+          "height": 405
+        },
+        {
+          "testid": "course-detail-practice-basic",
+          "hasThumbArt": true,
+          "height": 123
+        },
+        {
+          "testid": "course-detail-practice-advanced",
+          "hasThumbArt": true,
+          "height": 123
+        },
+        {
+          "testid": "course-detail-practice-creative",
+          "hasThumbArt": true,
+          "height": 164
+        }
+      ],
+      "unitProject": {
+        "hasThumbArt": true
+      },
+      "outcomeRow": true,
+      "cta": {
+        "label": "开始学习 →",
+        "state": "start",
+        "href": "/learn/scratch-lab/G3-U1-L01/golden"
+      },
+      "backHref": "/learn/catalog?track=G3",
+      "firstStep": "课堂第一关记录目标：6面旗均有星形，尺寸按输入参数变化。",
+      "statusRow": "现在可以试玩L3 实验可试玩实验入口，可以试玩；课堂会真的运行，成绩暂不记录。",
+      "topbarHeight": 64
+    },
+    "after:g3:mobile-375x812": {
+      "status": 200,
+      "consoleErrors": [],
+      "title": "",
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "horizontalOverflow": false,
+      "hero": {
+        "top": 107,
+        "bottom": 753,
+        "height": 646,
+        "width": 351
+      },
+      "scene": {
+        "top": 443,
+        "bottom": 669,
+        "height": 225,
+        "width": 321
+      },
+      "goals": {
+        "top": 767,
+        "bottom": 1018,
+        "height": 251,
+        "width": 351
+      },
+      "routePanel": {
+        "top": 1032,
+        "bottom": 1464,
+        "height": 433,
+        "width": 351
+      },
+      "practice": {
+        "top": 1478,
+        "bottom": 2155,
+        "height": 677,
+        "width": 351
+      },
+      "heroBlankBelowActions": 304,
+      "heroCopyBlankBelowActions": -10,
+      "practiceBottomGap": 2155,
+      "titleType": {
+        "font-size": "23px",
+        "font-weight": "800",
+        "letter-spacing": "-0.5px",
+        "line-height": "29.44px"
+      },
+      "heroRadius": {
+        "border-radius": "14px",
+        "padding": "17px 14px 15px"
+      },
+      "panelRadius": {
+        "border-radius": "14px",
+        "padding": "16px 14px"
+      },
+      "statusNoteColor": {
+        "color": "rgb(111, 125, 146)",
+        "font-size": "11.5px",
+        "line-height": "18.4px"
+      },
+      "sceneVariant": "flags",
+      "sceneLabel": "课堂预览 · 六面星旗工作台",
+      "actorCount": 1,
+      "backdropLoaded": [
+        {
+          "src": "/kc-scenes/morning-glade.svg",
+          "naturalWidth": 250
+        }
+      ],
+      "thumbs": [
+        {
+          "testid": "course-detail-practice",
+          "hasThumbArt": true,
+          "height": 677
+        },
+        {
+          "testid": "course-detail-practice-basic",
+          "hasThumbArt": true,
+          "height": 123
+        },
+        {
+          "testid": "course-detail-practice-advanced",
+          "hasThumbArt": true,
+          "height": 123
+        },
+        {
+          "testid": "course-detail-practice-creative",
+          "hasThumbArt": true,
+          "height": 123
+        }
+      ],
+      "unitProject": {
+        "hasThumbArt": true
+      },
+      "outcomeRow": true,
+      "cta": {
+        "label": "开始学习 →",
+        "state": "start",
+        "href": "/learn/scratch-lab/G3-U1-L01/golden"
+      },
+      "backHref": "/learn/catalog?track=G3",
+      "firstStep": "课堂第一关记录目标：6面旗均有星形，尺寸按输入参数变化。",
+      "statusRow": "现在可以试玩L3 实验可试玩实验入口，可以试玩；课堂会真的运行，成绩暂不记录。",
+      "topbarHeight": 58
+    }
+  },
+  "checks": {
+    "baseline": {
+      "skipped": true,
+      "reason": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3101/learn/catalog/G0-U1-L01\nCall log:\n  - navigating to \"http://127.0.0.1:3101/learn/catalog/G0-U1-L01\", waiting until \"domcontentloa"
+    },
+    "g0": {
+      "initial": {
+        "back": {
+          "text": "← 返回图形化启蒙与计算思维",
+          "href": "/learn/catalog?track=G0"
+        },
+        "start": {
+          "label": "开始学习 →",
+          "state": "start",
+          "href": "/studio/blockly/grid/G0-U1-L01"
+        }
+      },
+      "practiceAnchor": {
+        "scrollY": 290,
+        "panelTop": 582,
+        "topbarBottom": 76,
+        "visibleBelowTopbar": true,
+        "hitInsidePanel": true,
+        "hash": "#practice"
+      },
+      "continueState": {
+        "label": "继续学习 →",
+        "state": "continue"
+      },
+      "replayState": {
+        "label": "再学一次 →",
+        "state": "replay"
+      },
+      "classroom": {
+        "href": "/studio/blockly/grid/G0-U1-L01",
+        "url": "/studio/blockly/grid/G0-U1-L01",
+        "title": "孩子编程星球",
+        "bodyTextLength": 500
+      },
+      "recovered": {
+        "url": "/learn/catalog/G0-U1-L01",
+        "detailVisible": true,
+        "startVisible": true
+      },
+      "consoleErrors": []
+    },
+    "g1": {
+      "initial": {
+        "back": {
+          "text": "← 返回故事编程与动画",
+          "href": "/learn/catalog?track=G1"
+        },
+        "start": {
+          "label": "开始学习 →",
+          "state": "start",
+          "href": "/learn/story-lab/G1-U1-L01/golden"
+        }
+      },
+      "practiceAnchor": {
+        "scrollY": 396,
+        "panelTop": 583,
+        "topbarBottom": 76,
+        "visibleBelowTopbar": true,
+        "hitInsidePanel": true,
+        "hash": "#practice"
+      },
+      "continueState": {
+        "label": "继续学习 →",
+        "state": "continue"
+      },
+      "replayState": {
+        "label": "再学一次 →",
+        "state": "replay"
+      },
+      "classroom": {
+        "href": "/learn/story-lab/G1-U1-L01/golden",
+        "url": "/learn/story-lab/G1-U1-L01/golden",
+        "title": "孩子编程星球",
+        "bodyTextLength": 717
+      },
+      "recovered": {
+        "url": "/learn/catalog/G1-U1-L01",
+        "detailVisible": true,
+        "startVisible": true
+      },
+      "consoleErrors": []
+    },
+    "g2": {
+      "initial": {
+        "back": {
+          "text": "← 返回Scratch 动画与游戏基础",
+          "href": "/learn/catalog?track=G2"
+        },
+        "start": {
+          "label": "开始学习 →",
+          "state": "start",
+          "href": "/learn/scratch-lab/G2-U1-L01/golden"
+        }
+      },
+      "practiceAnchor": {
+        "scrollY": 236,
+        "panelTop": 583,
+        "topbarBottom": 76,
+        "visibleBelowTopbar": true,
+        "hitInsidePanel": true,
+        "hash": "#practice"
+      },
+      "classroom": {
+        "href": "/learn/scratch-lab/G2-U1-L01/golden",
+        "url": "/learn/scratch-lab/G2-U1-L01/golden",
+        "title": "孩子编程星球",
+        "bodyTextLength": 201
+      },
+      "recovered": {
+        "url": "/learn/catalog/G2-U1-L01",
+        "detailVisible": true,
+        "startVisible": true
+      },
+      "consoleErrors": []
+    },
+    "g3": {
+      "initial": {
+        "back": {
+          "text": "← 返回Scratch 高阶项目与创意设计",
+          "href": "/learn/catalog?track=G3"
+        },
+        "start": {
+          "label": "开始学习 →",
+          "state": "start",
+          "href": "/learn/scratch-lab/G3-U1-L01/golden"
+        }
+      },
+      "practiceAnchor": {
+        "scrollY": 290,
+        "panelTop": 582,
+        "topbarBottom": 76,
+        "visibleBelowTopbar": true,
+        "hitInsidePanel": true,
+        "hash": "#practice"
+      },
+      "classroom": {
+        "href": "/learn/scratch-lab/G3-U1-L01/golden",
+        "url": "/learn/scratch-lab/G3-U1-L01/golden",
+        "title": "孩子编程星球",
+        "bodyTextLength": 195
+      },
+      "recovered": {
+        "url": "/learn/catalog/G3-U1-L01",
+        "detailVisible": true,
+        "startVisible": true
+      },
+      "consoleErrors": []
+    },
+    "missingLesson": {
+      "status": 404
+    },
+    "unified:G0-U1-L02": {
+      "hasCourseDetail": true
+    },
+    "unified:G1-U1-L02": {
+      "hasCourseDetail": true
+    },
+    "unified:G2-U1-L02": {
+      "hasCourseDetail": true
+    },
+    "legacy:P0-U1-L01": {
+      "hasCourseDetail": false,
+      "hasLegacyEntry": true
+    }
+  }
+}
