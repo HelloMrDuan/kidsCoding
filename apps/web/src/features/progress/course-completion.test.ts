@@ -1,3 +1,4 @@
+import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import {
@@ -12,8 +13,20 @@ import { readGuestProgress, writeGuestProgress, defaultGuestProgress } from './l
 const OWNER = 'guest:11111111-1111-4111-8111-111111111111'
 const OTHER = 'guest:22222222-2222-4222-8222-222222222222'
 
-beforeEach(() => {
+const GOLDEN_DB = 'kidscoding-scratch-course-projects'
+
+function deleteGoldenDb(): Promise<void> {
+  return new Promise((resolve) => {
+    const deletion = indexedDB.deleteDatabase(GOLDEN_DB)
+    deletion.onsuccess = () => resolve()
+    deletion.onerror = () => resolve()
+    deletion.onblocked = () => resolve()
+  })
+}
+
+beforeEach(async () => {
   window.localStorage.clear()
+  await deleteGoldenDb()
 })
 
 describe('OPS-082 unified course completion', () => {
@@ -59,5 +72,35 @@ describe('OPS-082 unified course completion', () => {
     expect(fresh).toEqual(['G0-U1-L01'])
     expect(readGuestProgress(OWNER).completedCourseIds).toEqual(['G0-U1-L01'])
     expect(await reconcileHistoricalCompletions(OWNER)).toEqual([])
+  })
+
+  it('historical scan never creates the golden database when it does not exist', async () => {
+    expect(await reconcileHistoricalCompletions(OWNER)).toEqual([])
+    const names = (await indexedDB.databases()).map((entry) => entry.name)
+    expect(names).not.toContain(GOLDEN_DB)
+  })
+
+  it('historical scan repairs a poisoned empty golden database without a store', async () => {
+    // 旧版扫描留下的空库：版本 1、无 object store。
+    await new Promise<void>((resolve, reject) => {
+      const open = indexedDB.open(GOLDEN_DB, 1)
+      open.onsuccess = () => { open.result.close(); resolve() }
+      open.onerror = () => reject(open.error)
+    })
+    expect(await reconcileHistoricalCompletions(OWNER)).toEqual([])
+    // 空库已被删除，作品库下次打开可正常 upgrade 建 store。
+    const names = (await indexedDB.databases()).map((entry) => entry.name)
+    expect(names).not.toContain(GOLDEN_DB)
+    const storeNames = await new Promise<string[]>((resolve, reject) => {
+      const open = indexedDB.open(GOLDEN_DB, 1)
+      open.onupgradeneeded = () => open.result.createObjectStore('projects')
+      open.onsuccess = () => {
+        const names = [...open.result.objectStoreNames]
+        open.result.close()
+        resolve(names)
+      }
+      open.onerror = () => reject(open.error)
+    })
+    expect(storeNames).toEqual(['projects'])
   })
 })

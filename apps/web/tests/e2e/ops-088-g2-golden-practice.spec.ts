@@ -1,6 +1,8 @@
 import { mkdir } from 'node:fs/promises'
 import { expect, test, type FrameLocator, type Locator, type Page } from '@playwright/test'
 
+import { checkOnce, editAndLand, trackProjectChanges } from './_fixtures/scratch-edit-landed'
+
 /**
  * OPS-088：G2-U1-L03 课后练习迁移到已认可的 golden 工作台。
  *
@@ -32,18 +34,30 @@ async function revealWorkspace(page: Page) {
   if (await collapse.isVisible().catch(() => false)) await collapse.click()
 }
 
+// Every check after an edit waits until that edit's `project-changed` has reached
+// the editor, then checks once; the editor's mid-check refusal fails the test.
+test.beforeEach(async ({ page }) => { await trackProjectChanges(page) })
+
+async function checkAfterEdit(page: Page, expected: string, timeout = 30_000) {
+  await checkOnce(page, expected, timeout)
+}
+
 async function editText(page: Page, workspace: Locator, original: string, updated: string) {
-  await workspace.getByText(original, { exact: true }).click()
-  const input = gui(page).locator('input.blocklyHtmlInput')
-  await input.fill(updated)
-  await input.press('Enter')
-  await expect(workspace.getByText(updated, { exact: true })).toBeVisible()
+  await editAndLand(page, async () => {
+    await workspace.getByText(original, { exact: true }).click()
+    const input = gui(page).locator('input.blocklyHtmlInput')
+    await input.fill(updated)
+    await input.press('Enter')
+    await expect(workspace.getByText(updated, { exact: true })).toBeVisible()
+  })
 }
 
 async function selectMenu(page: Page, workspace: Locator, original: string, updated: string) {
-  await workspace.getByText(original, { exact: true }).click()
-  await gui(page).getByRole('option', { name: updated, exact: true }).click()
-  await expect(workspace.getByText(updated, { exact: true })).toBeVisible()
+  await editAndLand(page, async () => {
+    await workspace.getByText(original, { exact: true }).click()
+    await gui(page).getByRole('option', { name: updated, exact: true }).click()
+    await expect(workspace.getByText(updated, { exact: true })).toBeVisible()
+  })
 }
 
 async function selectStage(page: Page) {
@@ -146,14 +160,12 @@ test('OPS-088 G2 basic practice fails without grass, recovers with the real chir
   await revealWorkspace(page)
   await selectStage(page)
   await selectMenu(page, script(gui(page)), '夜晚森林', '绿色草地')
-  await check(page).click()
-  await expect(status(page)).toContainText('还没有听到小鸟的啾啾', { timeout: 30_000 })
+  await checkAfterEdit(page, '还没有听到小鸟的啾啾')
 
   // Positive: the bird now really chirps; both practice goals are met.
   await revealWorkspace(page)
   await addChirp(page)
-  await check(page).click()
-  await expect(status(page)).toContainText('绿色草地出现，小鸟也唱出了啾啾。', { timeout: 30_000 })
+  await checkAfterEdit(page, '绿色草地出现，小鸟也唱出了啾啾。')
   await expect(page.getByText(/当前作品已通过检查/)).toBeVisible()
   await expect(page.getByTestId('practice-tab-basic')).toContainText('已完成')
 
@@ -188,8 +200,7 @@ test('OPS-088 G2 advanced practice records the repeated bell first and passes af
   // Positive: real backdrop switch plus repeat 3 -> 1.
   await revealWorkspace(page)
   await ringOnce(page)
-  await check(page).click()
-  await expect(status(page)).toContainText('绿色草地出现，开幕铃只响了一声。', { timeout: 30_000 })
+  await checkAfterEdit(page, '绿色草地出现，开幕铃只响了一声。')
   await expect(page.getByTestId('practice-tab-advanced')).toContainText('已完成')
 
   await page.reload()
@@ -213,10 +224,9 @@ test('OPS-088 G2 creative practice really runs a self-written host line with the
   await gui(page).getByRole('button', { name: '小橘猫', exact: true }).click()
   await editText(page, script(gui(page)), '欢迎来到森林音乐会！', '森林里的朋友们，音乐会开始啦！')
 
-  await check(page).click()
   // 创意判定要跑完整 VM 三阶段并经两次身份核验发布，CI 单 worker 高负载下
   // 30s 预算曾不够（status 停在初始提示、无错误）；文案断言不变，只给足时限。
-  await expect(status(page)).toContainText('绿色草地、只响一次的开幕铃、小鸟的啾啾和你写的开场词都出现了。', { timeout: 90_000 })
+  await checkAfterEdit(page, '绿色草地、只响一次的开幕铃、小鸟的啾啾和你写的开场词都出现了。', 90_000)
   await expect(page.getByText(/当前作品已通过检查/)).toBeVisible()
   await expect(page.getByTestId('practice-tab-creative')).toContainText('已完成')
 

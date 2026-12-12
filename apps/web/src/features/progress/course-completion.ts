@@ -83,15 +83,40 @@ const GOLDEN_STORE = 'projects'
 /** golden 作品库历史完成：当前 owner 记录 verified 或 achievementEarned。 */
 async function scanGoldenCompletions(owner: string): Promise<string[]> {
   if (typeof indexedDB === 'undefined') return []
+  // 只读扫描绝不能创建数据库：不存在时直接返回。否则会留下一个无
+  // object store 的空库，之后作品库 open(…, 1) 不再触发 upgrade，
+  // transaction('projects') 抛错，练习/课堂草稿全部读不出来。
+  if (typeof indexedDB.databases === 'function') {
+    try {
+      const existing = await indexedDB.databases()
+      if (!existing.some((entry) => entry.name === GOLDEN_DB)) return []
+    } catch { /* 列举失败时走下面的打开路径，upgrade 时补建 store */ }
+  }
   const db = await new Promise<IDBDatabase | null>((resolve) => {
     const open = indexedDB.open(GOLDEN_DB, 1)
+    open.onupgradeneeded = () => {
+      if (!open.result.objectStoreNames.contains(GOLDEN_STORE)) {
+        open.result.createObjectStore(GOLDEN_STORE)
+      }
+    }
     open.onsuccess = () => resolve(open.result)
     open.onerror = () => resolve(null)
     open.onblocked = () => resolve(null)
   })
   if (!db) return []
+  if (!db.objectStoreNames.contains(GOLDEN_STORE)) {
+    // 旧版扫描留下的空库（无 store、无任何数据）：删掉修复，
+    // 让作品库下次打开时正常建库；删除被占用时不挂起。
+    db.close()
+    await new Promise<void>((resolve) => {
+      const deletion = indexedDB.deleteDatabase(GOLDEN_DB)
+      deletion.onsuccess = () => resolve()
+      deletion.onerror = () => resolve()
+      deletion.onblocked = () => resolve()
+    })
+    return []
+  }
   try {
-    if (!db.objectStoreNames.contains(GOLDEN_STORE)) return []
     const entries = await new Promise<Array<[IDBValidKey, unknown]>>((resolve) => {
       const out: Array<[IDBValidKey, unknown]> = []
       const cursor = db.transaction(GOLDEN_STORE).objectStore(GOLDEN_STORE).openCursor()
