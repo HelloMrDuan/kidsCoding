@@ -145,6 +145,56 @@ export function hasLegacyClaim(owner: string | null | undefined): boolean {
 }
 
 /**
+ * Whether any historical course-draft archive actually exists in this
+ * browser, across every synchronous legacy form the claim stamp gates:
+ * ownerless legacy keys, bare-`guest` scoped envelopes, and the
+ * sessionStorage per-step drafts. The async pre-claim only stamps when
+ * this is true, so an empty browser never occupies the claim (the
+ * first guest to merely open a page must not become the claimant of
+ * archives that do not exist yet). IndexedDB archives claim on demand
+ * at their async entrances after the record is found, so they need no
+ * pre-claim. Deletion markers alone are not archives.
+ */
+const LEGACY_DRAFT_KEY_PREFIXES = [
+  'kidscoding-draft:',
+  'kids-grid-lesson-v1:',
+  'kids-event-lesson-v1:',
+  'kidscoding:classify-draft:',
+  'kids-python-local-practice-v1:',
+  // Bare-`guest` scoped envelopes (pre-cookie), minus deletion markers.
+  'kids-lesson-owner-v1:guest:',
+]
+const LEGACY_DRAFT_EXACT_KEYS = ['a1-u1-l06-draft-v1', 'kc-onboarding']
+
+function storageHasLegacyDraft(storage: Storage, prefixes: string[], exactKeys: string[]): boolean {
+  for (let index = 0; index < storage.length; index += 1) {
+    const key = storage.key(index)
+    if (!key) continue
+    if (key.includes('kidscoding-legacy-deleted-v1:')) continue
+    if (exactKeys.includes(key)) return true
+    if (prefixes.some((prefix) => key.startsWith(prefix))) return true
+  }
+  return false
+}
+
+export function hasLegacyDraftArchives(): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    if (storageHasLegacyDraft(window.localStorage, LEGACY_DRAFT_KEY_PREFIXES, LEGACY_DRAFT_EXACT_KEYS)) {
+      return true
+    }
+  } catch {
+    // Unreadable storage proves nothing either way; do not stamp.
+    return false
+  }
+  try {
+    return storageHasLegacyDraft(window.sessionStorage, ['kc-lesson-draft:'], [])
+  } catch {
+    return false
+  }
+}
+
+/**
  * OPS-057-style deletion markers for legacy fallback reads. Deleting a
  * migrated work records an owner-scoped marker instead of touching the
  * historical original: the original stays byte-identical, automatic

@@ -128,4 +128,40 @@ describe('G2-U4 草稿库', () => {
     // R4：未知/空身份在存储层 fail-closed，不读无 owner 数据。
     await expect(loadCourseDraft('', 'G2-U4-L06')).rejects.toThrow('当前账号无法确认')
   })
+
+  it('物化失败显形为错误，绝不当成无存档', async () => {
+    window.localStorage.clear()
+    const owner = 'guest:u4-materialise-fail'
+    const lessonId = 'G2-U4-L04'
+    const legacy = { ...courseDraft(7), revision: 3 }
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const open = indexedDB.open('kidscoding-g2-u4-course', 1)
+      open.onupgradeneeded = () => open.result.createObjectStore('courses')
+      open.onsuccess = () => resolve(open.result)
+      open.onerror = () => reject(open.error)
+    })
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction('courses', 'readwrite')
+      tx.oncomplete = () => resolve()
+      tx.onerror = () => reject(tx.error)
+      tx.objectStore('courses').put(legacy, ['guest', lessonId])
+    })
+    db.close()
+    window.localStorage.setItem('kc-lesson-draft-owner-v1', owner)
+    const original = IDBObjectStore.prototype.add
+    IDBObjectStore.prototype.add = function () {
+      IDBObjectStore.prototype.add = original
+      this.transaction.abort()
+      return {} as ReturnType<typeof original>
+    }
+    try {
+      await expect(loadCourseDraft(owner, lessonId)).rejects.toThrow('恢复失败')
+    } finally {
+      IDBObjectStore.prototype.add = original
+    }
+    // Retry restores the archive with its revision intact.
+    const restored = await loadCourseDraft(owner, lessonId)
+    expect(restored?.revision).toBe(3)
+    expect(restored?.levels.l1.form.name).toBe('作品7')
+  })
 })

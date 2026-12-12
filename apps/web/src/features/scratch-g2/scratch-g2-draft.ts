@@ -66,7 +66,10 @@ async function hasDeletedMarker(db: IDBDatabase, owner: string, lessonId: string
   return await new Promise((resolve) => {
     const req = db.transaction(STORE, 'readonly').objectStore(STORE).get(deletedMarkerKey(owner, lessonId))
     req.onsuccess = () => resolve(req.result !== undefined)
-    req.onerror = () => resolve(false)
+    // Marker read error is not "no marker": fail closed so a deleted
+    // migrated draft can never resurrect through a storage fault
+    // (same rule as isLegacyDeleted). The historical original stays.
+    req.onerror = () => resolve(true)
   })
 }
 

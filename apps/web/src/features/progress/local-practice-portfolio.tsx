@@ -220,7 +220,11 @@ export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | nul
       if (work.id.startsWith('practice:')) {
         const exerciseId = work.id.slice('practice:'.length)
         const draft = readPracticeDraft(window.localStorage, gridOwner, exerciseId)
-        removePracticeDraft(window.localStorage, gridOwner, exerciseId)
+        // A failed deletion marker must not be reported as a
+        // completed delete (the work would resurrect from legacy).
+        if (!removePracticeDraft(window.localStorage, gridOwner, exerciseId)) {
+          throw new Error('delete failed')
+        }
         if (draft?.engine === 'scratch' && draft.archiveKey) await removeG2Draft(progressOwner, draft.archiveKey)
         if (draft?.engine === 'scratch' && draft.archiveKey?.startsWith('G3-') && isKnownOwner(progressOwner)) {
           await removeCourseProject(progressOwner, draft.archiveKey)
@@ -230,7 +234,9 @@ export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | nul
         await removeScratchDraft(progressOwner)
         setScratchWorks([])
       } else if (work.kind === 'python') {
-        removeOwnerScoped(progressOwner, PRACTICE_STORAGE_PREFIX + work.lessonId)
+        if (!removeOwnerScoped(progressOwner, PRACTICE_STORAGE_PREFIX + work.lessonId)) {
+          throw new Error('delete failed')
+        }
         refresh()
       } else if (work.id.startsWith('grid:')) {
         if (gridLocked) return

@@ -137,6 +137,32 @@ function bareGuestDisplaced(storage: ReadableStorage, owner: string | null | und
   return typeof stamped === 'string' && stamped.startsWith('guest:')
 }
 
+/**
+ * Whether a historical bare-`guest` practice envelope actually exists.
+ * The async pre-claim only stamps then, so an empty browser never
+ * occupies the practice claim. (Scratch practice archives in
+ * IndexedDB claim on demand at their async migration entrance.)
+ */
+export function hasLegacyPracticeArchives(
+  storage: Pick<Storage, 'length' | 'key'>,
+): boolean {
+  const legacyPrefix = `${PRACTICE_DRAFT_PREFIX}:${LEGACY_PRACTICE_OWNER}:`
+  try {
+    for (let index = 0; index < storage.length; index += 1) {
+      const key = storage.key(index)
+      if (!key?.startsWith(legacyPrefix)) continue
+      // Scoped guest keys (`...:guest:<id>:<exercise>`) and deletion
+      // markers (`...:deleted-v1`) are not historical envelopes;
+      // sanitized exercise ids never contain `:`.
+      if (key.slice(legacyPrefix.length).includes(':')) continue
+      return true
+    }
+  } catch {
+    return false
+  }
+  return false
+}
+
 const PRACTICE_CLAIM_LOCK = 'kidscoding-practice-legacy-claim-v1'
 
 /**
@@ -437,23 +463,36 @@ export function savePracticeDraft(
   return value
 }
 
-export function removePracticeDraft(storage: Storage, owner: string | null | undefined, exerciseId: string) {
+export function removePracticeDraft(storage: Storage, owner: string | null | undefined, exerciseId: string): boolean {
   const key = practiceDraftKey(owner, exerciseId)
-  if (!key || bareGuestDisplaced(storage, owner)) return
-  storage.removeItem(key)
-  // Explicit delete records an owner-scoped deletion marker so the
-  // legacy fallback cannot resurrect the work. The historical original
-  // is preserved, another guest's data is never touched, and migration
-  // itself never deletes.
+  if (!key || bareGuestDisplaced(storage, owner)) return false
+  // Explicit delete records an owner-scoped deletion marker FIRST so
+  // the legacy fallback cannot resurrect the work, and confirms it
+  // landed before the scoped envelope is removed: deleting the scoped
+  // copy without a confirmed marker would let the historical original
+  // resurrect. The original is preserved, another guest's data is
+  // never touched, and migration itself never deletes. A failed
+  // marker write aborts the delete and reports failure.
+  const markerKey = practiceDeletedKey(owner as string, exerciseId)
   try {
     storage.setItem(
-      practiceDeletedKey(owner as string, exerciseId),
+      markerKey,
       JSON.stringify({ exerciseId, deletedAt: new Date().toISOString() }),
     )
+    if (storage.getItem(markerKey) === null) return false
   } catch {
-    /* ignore */
+    return false
+  }
+  try {
+    storage.removeItem(key)
+  } catch {
+    // Marker landed but the scoped envelope could not be removed:
+    // report failure rather than claiming a completed delete.
+    notifyPracticeChanged()
+    return false
   }
   notifyPracticeChanged()
+  return true
 }
 
 export function practiceDraftForExercise(

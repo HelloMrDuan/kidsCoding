@@ -36,10 +36,13 @@ function mapStorage(): StorageLike & { map: Map<string, string> } {
  * claims happen through the async Web-Lock pre-claim, which stamps
  * window.localStorage. loadDraft reads the stamp from the storage it is
  * handed, so run the real pre-claim and mirror the settled stamp into
- * the fake storage the case reads through.
+ * the fake storage the case reads through. Pre-claim only stamps when
+ * a historical archive actually exists (OPS-091 HOLD closeout), so
+ * seed one legacy draft key for the claim to attach to.
  */
 async function preclaimInto(storage: ReturnType<typeof mapStorage>, owner: string) {
   window.localStorage.clear()
+  window.localStorage.setItem('kidscoding-draft:demo-a', '{"version":2,"script":[]}')
   await preclaimLegacyArchives(owner)
   const stamp = window.localStorage.getItem(LESSON_DRAFT_OWNER_STORAGE_KEY)
   expect(stamp).toBe(owner)

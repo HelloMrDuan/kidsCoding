@@ -314,3 +314,33 @@ describe('practice archives fail closed and never leak between owners (OPS-088 /
     expect(readPracticeDraft(storage, 'guest', base.exerciseId)).toBeNull()
   })
 })
+
+describe('practice deletion-marker failure (OPS-091 HOLD closeout)', () => {
+  const legacyKey = `${PRACTICE_DRAFT_PREFIX}:guest:G1-U2-L03_basic`
+  const legacyRaw = () => JSON.stringify({
+    version: 1, ...base, blocks: [{ type: 'when_start' }],
+    passed: true, savedAt: '2026-01-02T03:04:05.000Z',
+  })
+
+  it('marker write failure aborts the delete, keeps scoped and legacy, reports failure', async () => {
+    const storage = memoryStorage()
+    storage.setItem(legacyKey, legacyRaw())
+    await claimPracticeLegacyExclusive(storage, 'guest:kid-a')
+    savePracticeDraft(storage, 'guest:kid-a', { ...base, blocks: [{ type: 'when_start' }] })
+    const markerKey = `${practiceDraftKey('guest:kid-a', base.exerciseId)}:deleted-v1`
+    const realSet = storage.setItem
+    storage.setItem = (key: string, value: string) => {
+      if (key === markerKey) throw new Error('quota')
+      realSet(key, value)
+    }
+    expect(removePracticeDraft(storage, 'guest:kid-a', base.exerciseId)).toBe(false)
+    // Scoped envelope was not removed, legacy original preserved.
+    expect(readPracticeDraft(storage, 'guest:kid-a', base.exerciseId)).not.toBeNull()
+    expect(storage.getItem(legacyKey)).toBe(legacyRaw())
+    // Once the marker can land, the delete completes and stays deleted.
+    storage.setItem = realSet
+    expect(removePracticeDraft(storage, 'guest:kid-a', base.exerciseId)).toBe(true)
+    expect(readPracticeDraft(storage, 'guest:kid-a', base.exerciseId)).toBeNull()
+    expect(storage.getItem(legacyKey)).toBe(legacyRaw())
+  })
+})

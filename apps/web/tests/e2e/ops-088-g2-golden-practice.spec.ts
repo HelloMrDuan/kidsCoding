@@ -313,9 +313,9 @@ test('OPS-088 G2 practice refuses to open the classroom sample when the old-lab 
   await expect(check(page)).toHaveCount(0)
 
   // Nothing was migrated: the old database is untouched and no copy was made.
-  // The practice claim stamp names this guest because OPS-091 pre-claim
-  // stamps the first confirmed guest on /learn/map before the practice page
-  // opens; the unreadable archive itself is never released or copied.
+  // No practice claim stamp either: pre-claim only stamps a domain with
+  // an actual historical archive, and the unreadable archive is never
+  // released, copied, or claimed.
   const after = await page.evaluate(async (name) => {
     const list = await indexedDB.databases()
     return {
@@ -323,7 +323,7 @@ test('OPS-088 G2 practice refuses to open the classroom sample when the old-lab 
       stamp: window.localStorage.getItem('kc-practice-draft-owner-v1'),
     }
   }, OLD_DB)
-  expect(after).toEqual({ version: 2, stamp: owner })
+  expect(after).toEqual({ version: 2, stamp: null })
   const newStore = await dumpStore(page, NEW_DB)
   expect(newStore.keys).not.toContain(JSON.stringify([owner, 'G2-U1-L03-basic']))
 })

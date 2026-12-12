@@ -17,8 +17,12 @@ import { useEffect, useRef, useState } from 'react'
  * - `confirmed`：最近一次核验确认当前身份仍是 `owner`，可以发布；
  * - `verifying`：核验请求在途，发布必须等待核验返回，不得抢先发布旧判定；
  * - `invalid`：核验返回身份不一致或核验失败，发布必须拒绝，界面锁定。
- * `verifyIdentity()` 是发布门：已有核验在途时加入等待该核验，否则发起
- * 一次新鲜核验；resolve true 仅当核验确认仍是同一 owner。
+ * `verifyIdentity()` 是发布门：每次调用都发起一次新鲜核验，绝不加入
+ * 调用前已发出的在途请求（#656 7a4ead44 新鲜核验语义）——保存完成后
+ * 的发布依据必须是保存完成后发出的核验，保存前发出的请求即使返回
+ * 同一 owner 也不能作为发布依据。resolve true 仅当这次新鲜核验确认
+ * 仍是同一 owner、且返回时没有更新的核验已取代它（更新的核验在途
+ * 说明身份状态未定，发布必须拒绝）。
  */
 export type IdentityVerificationState =
   | { status: 'confirmed'; owner: string }
@@ -32,7 +36,6 @@ export function useWorkspaceSession(owner: string, dirty: boolean, sessionUrl = 
   changed.current = dirty
   const revalidateRef = useRef<() => Promise<void>>(async () => {})
   const verifyRef = useRef<() => Promise<boolean>>(async () => false)
-  const pendingRef = useRef<Promise<boolean> | null>(null)
 
   useEffect(() => {
     if (!dirty) return
@@ -48,12 +51,14 @@ export function useWorkspaceSession(owner: string, dirty: boolean, sessionUrl = 
   useEffect(() => {
     let sequence = 0
     function validate(): Promise<boolean> {
-      // Join an in-flight verification instead of racing a second one:
-      // every publisher waits for the same verdict.
-      if (pendingRef.current) return pendingRef.current
+      // Fresh verification on every call (#656 7a4ead44 semantics):
+      // never join a request issued before this call. A publisher that
+      // calls after saving must be judged by a request issued after
+      // the save completed, not by one that was already in flight
+      // while the save was still running.
       const token = ++sequence
       setIdentityState({ status: 'verifying', owner })
-      const pending = (async () => {
+      return (async () => {
         let confirmed = false
         try {
           // 发布门不能无限等待：核验请求超时按核验失败处理（fail-closed，
@@ -65,17 +70,17 @@ export function useWorkspaceSession(owner: string, dirty: boolean, sessionUrl = 
         } catch {
           confirmed = false
         }
-        if (token === sequence) {
-          setLocked(!confirmed)
-          setIdentityState({ status: confirmed ? 'confirmed' : 'invalid', owner })
+        if (token !== sequence) {
+          // A newer verification superseded this one while it was in
+          // flight: its verdict is stale and must not publish (nor
+          // overwrite the newer verification's state). The newer
+          // verification owns the lock/identity state.
+          return false
         }
+        setLocked(!confirmed)
+        setIdentityState({ status: confirmed ? 'confirmed' : 'invalid', owner })
         return confirmed
       })()
-      pendingRef.current = pending
-      void pending.finally(() => {
-        if (pendingRef.current === pending) pendingRef.current = null
-      })
-      return pending
     }
     revalidateRef.current = async () => { await validate() }
     verifyRef.current = validate
@@ -85,7 +90,6 @@ export function useWorkspaceSession(owner: string, dirty: boolean, sessionUrl = 
     window.addEventListener('focus', focused)
     return () => {
       ++sequence
-      pendingRef.current = null
       window.removeEventListener('pageshow', restored)
       window.removeEventListener('focus', focused)
     }

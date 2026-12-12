@@ -164,6 +164,22 @@ function claimLegacyEnvelope(owner: string): boolean {
   }
 }
 
+/**
+ * Whether a historical progress envelope actually exists (the
+ * browser-global legacy key or its bare-`guest` scoped form). The
+ * async pre-claim only stamps then, so an empty browser never
+ * occupies the progress claim.
+ */
+export function hasLegacyProgressArchive(): boolean {
+  if (typeof window === 'undefined') return false
+  try {
+    return window.localStorage.getItem(GUEST_PROGRESS_STORAGE_KEY) !== null
+      || window.localStorage.getItem(progressStorageKeyFor('guest')) !== null
+  } catch {
+    return false
+  }
+}
+
 const PROGRESS_CLAIM_LOCK = 'kidscoding-progress-legacy-claim-v1'
 
 /**
@@ -193,15 +209,6 @@ function writeEnvelope(key: string, next: GuestProgress) {
   window.localStorage.setItem(key, raw)
   envelopeCache.set(key, { raw, snapshot: next })
   window.dispatchEvent(new Event(CHANGE_EVENT))
-}
-
-function removeEnvelope(key: string) {
-  try {
-    window.localStorage.removeItem(key)
-  } catch {
-    /* ignore */
-  }
-  envelopeCache.delete(key)
 }
 
 /**
@@ -281,29 +288,43 @@ export function writeGuestProgress(next: GuestProgress, owner?: string | null) {
   // only, so a write path cannot stamp (or steal) the legacy envelope.
 }
 
-export function clearGuestProgress(owner?: string | null) {
+export function clearGuestProgress(owner?: string | null): boolean {
   if (typeof window === 'undefined') {
-    return
+    return false
   }
 
   if (!isKnownProgressOwner(owner)) {
-    return
+    return false
   }
 
-  removeEnvelope(progressStorageKeyFor(owner))
-  // Record the deletion so the legacy fallback cannot resurrect the
-  // cleared progress. The legacy original and its claim stamp are
-  // preserved, so clearing one guest can never hand the historical
-  // envelope to the next visitor.
+  // Record the deletion marker FIRST and confirm it landed before
+  // removing the scoped envelope, so the legacy fallback cannot
+  // resurrect the cleared progress. The legacy original and its claim
+  // stamp are preserved, so clearing one guest can never hand the
+  // historical envelope to the next visitor. A failed marker write
+  // aborts the clear and reports failure instead of success.
+  const markerKey = progressDeletedKeyFor(owner)
   try {
     window.localStorage.setItem(
-      progressDeletedKeyFor(owner),
+      markerKey,
       JSON.stringify({ deletedAt: new Date().toISOString() }),
     )
+    if (window.localStorage.getItem(markerKey) === null) return false
   } catch {
-    /* ignore */
+    return false
   }
+  try {
+    window.localStorage.removeItem(progressStorageKeyFor(owner))
+  } catch {
+    // Marker landed but the scoped envelope could not be removed:
+    // report failure rather than claiming a completed clear.
+    envelopeCache.delete(progressStorageKeyFor(owner))
+    window.dispatchEvent(new Event(CHANGE_EVENT))
+    return false
+  }
+  envelopeCache.delete(progressStorageKeyFor(owner))
   window.dispatchEvent(new Event(CHANGE_EVENT))
+  return true
 }
 
 export function subscribeGuestProgress(onChange: () => void) {

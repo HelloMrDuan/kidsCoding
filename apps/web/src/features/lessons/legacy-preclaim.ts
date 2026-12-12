@@ -1,9 +1,9 @@
 'use client'
 
-import { claimPracticeLegacyExclusive } from '@/features/practice/practice-storage'
-import { claimProgressLegacyExclusive } from '@/features/progress/local-progress'
+import { claimPracticeLegacyExclusive, hasLegacyPracticeArchives } from '@/features/practice/practice-storage'
+import { claimProgressLegacyExclusive, hasLegacyProgressArchive } from '@/features/progress/local-progress'
 
-import { claimLegacyDraftsExclusive, isConcreteGuestOwner } from './legacy-draft-claim'
+import { claimLegacyDraftsExclusive, hasLegacyDraftArchives, isConcreteGuestOwner } from './legacy-draft-claim'
 
 /**
  * OPS-091 HOLD round 2 — exclusive first claim, done once, asynchronously.
@@ -25,6 +25,14 @@ import { claimLegacyDraftsExclusive, isConcreteGuestOwner } from './legacy-draft
  * normal owner-scoped work proceeds, and historical archives stay
  * unread rather than being released through a racy claim.
  *
+ * A domain is only pre-claimed when a historical archive actually
+ * exists in it: stamping an empty browser would occupy the claim for
+ * whichever guest happened to open a page first, locking out the
+ * guest whose archives appear later. The existence check runs before
+ * the lock; the claim itself still re-verifies the stamp under the
+ * lock, so two guests racing over real archives keep exactly one
+ * winner. Domains stay independent (four-domain split unchanged).
+ *
  * Concurrent calls for one owner share a single in-flight run.
  */
 const settled = new Map<string, Promise<void>>()
@@ -38,9 +46,11 @@ export function preclaimLegacyArchives(owner: string | null | undefined): Promis
   const run = (async () => {
     try {
       await Promise.all([
-        claimLegacyDraftsExclusive(owner),
-        claimPracticeLegacyExclusive(window.localStorage, owner),
-        claimProgressLegacyExclusive(owner),
+        hasLegacyDraftArchives() ? claimLegacyDraftsExclusive(owner) : Promise.resolve(false),
+        hasLegacyPracticeArchives(window.localStorage)
+          ? claimPracticeLegacyExclusive(window.localStorage, owner)
+          : Promise.resolve(false),
+        hasLegacyProgressArchive() ? claimProgressLegacyExclusive(owner) : Promise.resolve(false),
       ])
     } catch {
       // Each exclusive claim already fails closed on its own; the gate

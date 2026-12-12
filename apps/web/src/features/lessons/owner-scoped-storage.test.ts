@@ -6,7 +6,7 @@ import { readOwnerScoped, removeOwnerScoped, writeOwnerScoped } from './owner-sc
 
 const A = 'guest:11111111-1111-4111-8111-111111111111'
 const B = 'guest:22222222-2222-4222-8222-222222222222'
-const KEY = 'kids-example-v1:L01'
+const KEY = 'kidscoding-draft:L01'
 
 describe('owner-scoped storage (R4)', () => {
   beforeEach(() => window.localStorage.clear())

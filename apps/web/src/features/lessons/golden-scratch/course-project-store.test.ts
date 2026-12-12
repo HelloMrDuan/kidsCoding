@@ -127,3 +127,90 @@ describe('course project store blocked write (OPS-091 HOLD follow-up)', () => {
     await expect(saveCourseProject('guest:blocked-write', 'G2-U1-L03', project)).resolves.toBe(1)
   })
 })
+
+describe('course project store materialisation anomalies (OPS-091 HOLD closeout)', () => {
+  const seedBareGuest = async (lessonId: string, record: unknown) => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const open = indexedDB.open('kidscoding-scratch-course-projects', 1)
+      open.onupgradeneeded = () => open.result.createObjectStore('projects')
+      open.onsuccess = () => resolve(open.result)
+      open.onerror = () => reject(open.error)
+    })
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction('projects', 'readwrite')
+      tx.oncomplete = () => resolve()
+      tx.onerror = () => reject(tx.error)
+      tx.objectStore('projects').put(record, ['guest', lessonId])
+    })
+    db.close()
+  }
+  const bareProject = {
+    archive: new ArrayBuffer(4), stepIndex: 1, observed: true,
+    achievementEarned: false, verified: false, revision: 5,
+  }
+
+  it('deletion marker landing before materialisation stops resurrection', async () => {
+    window.localStorage.clear()
+    const owner = 'guest:materialise-delete'
+    const lessonId = 'G2-U3-L01'
+    await seedBareGuest(lessonId, bareProject)
+    window.localStorage.setItem('kc-lesson-draft-owner-v1', owner)
+    // Simulate a concurrent delete committing after the pre-check but
+    // before the materialisation transaction: the marker recheck
+    // inside the transaction must stop the add.
+    const original = IDBObjectStore.prototype.get
+    let markerReads = 0
+    IDBObjectStore.prototype.get = function (key: IDBValidKey) {
+      if (Array.isArray(key) && String(key[1]).startsWith('deleted-v1:')) {
+        markerReads += 1
+        if (markerReads > 1) {
+          const request = { result: { deletedAt: Date.now() }, error: null } as unknown as IDBRequest
+          queueMicrotask(() => request.onsuccess?.(new Event('success')))
+          return request
+        }
+      }
+      return original.call(this, key)
+    }
+    try {
+      expect(await loadCourseProject(owner, lessonId)).toBeUndefined()
+    } finally {
+      IDBObjectStore.prototype.get = original
+    }
+    // Nothing was materialised into the owner namespace.
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const open = indexedDB.open('kidscoding-scratch-course-projects', 1)
+      open.onsuccess = () => resolve(open.result)
+      open.onerror = () => reject(open.error)
+    })
+    const own = await new Promise((resolve, reject) => {
+      const request = db.transaction('projects').objectStore('projects').get([owner, lessonId])
+      request.onsuccess = () => resolve(request.result)
+      request.onerror = () => reject(request.error)
+    })
+    db.close()
+    expect(own).toBeUndefined()
+  })
+
+  it('materialisation failure surfaces as an error, never as no saved work', async () => {
+    window.localStorage.clear()
+    const owner = 'guest:materialise-fail'
+    const lessonId = 'G2-U3-L02'
+    await seedBareGuest(lessonId, bareProject)
+    window.localStorage.setItem('kc-lesson-draft-owner-v1', owner)
+    const original = IDBObjectStore.prototype.add
+    IDBObjectStore.prototype.add = function () {
+      IDBObjectStore.prototype.add = original
+      this.transaction.abort()
+      return {} as ReturnType<typeof original>
+    }
+    try {
+      await expect(loadCourseProject(owner, lessonId)).rejects.toThrow('恢复失败')
+    } finally {
+      IDBObjectStore.prototype.add = original
+    }
+    // The archive is still there and a retry restores it with revision.
+    const restored = await loadCourseProject(owner, lessonId)
+    expect(restored?.revision).toBe(5)
+    expect(restored?.stepIndex).toBe(1)
+  })
+})

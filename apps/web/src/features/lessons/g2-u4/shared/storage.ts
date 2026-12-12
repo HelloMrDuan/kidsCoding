@@ -65,19 +65,34 @@ export async function loadCourseDraft(owner: string, lessonId: string): Promise<
     // conflict. Original preserved; `add` keeps a racing tab's newer
     // owner record authoritative.
     const materialised: U4CourseDraft = { ...(bare as U4CourseDraft), revision: (bare as U4CourseDraft).revision ?? 0 }
-    await new Promise<void>((resolve) => {
+    // Recheck the owner record inside the materialisation transaction
+    // so a racing tab's newer record stays authoritative, and surface
+    // a failed materialisation as an error: returning undefined would
+    // be read as "no saved draft" and load the starter over a real
+    // archive.
+    const existing = await new Promise<unknown>((resolve, reject) => {
       const tx = db.transaction(STORE, 'readwrite')
-      tx.oncomplete = () => resolve()
-      tx.onabort = () => resolve()
-      tx.onerror = () => resolve()
+      const store = tx.objectStore(STORE)
+      let found: unknown
+      tx.oncomplete = () => resolve(found)
+      tx.onabort = () => reject(new Error('本机草稿恢复失败，请刷新页面重试。'))
+      tx.onerror = () => reject(new Error('本机草稿恢复失败，请刷新页面重试。'))
       try {
-        tx.objectStore(STORE).add(materialised, [owner, lessonId])
+        const ownRequest = store.get([owner, lessonId])
+        ownRequest.onsuccess = () => {
+          if (ownRequest.result !== undefined) {
+            found = ownRequest.result
+            return
+          }
+          store.add(materialised, [owner, lessonId])
+        }
       } catch {
-        resolve()
+        reject(new Error('本机草稿恢复失败，请刷新页面重试。'))
       }
     })
+    if (existing !== undefined) return existing as U4CourseDraft
     const ownAfter = await getRecord(db, [owner, lessonId])
-    if (ownAfter === undefined) return undefined
+    if (ownAfter === undefined) throw new Error('本机草稿恢复失败，请刷新页面重试。')
     return ownAfter as U4CourseDraft
   } finally {
     db.close()

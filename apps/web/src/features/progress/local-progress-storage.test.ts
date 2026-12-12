@@ -27,3 +27,27 @@ describe('graduation persistence failures', () => {
     expect(window.localStorage.getItem(`kids-progress-owner-v1:${encodeURIComponent('guest:11111111-1111-4111-8111-111111111111')}:kc-progress`)).toBeNull()
   })
 })
+
+describe('progress deletion-marker failure (OPS-091 HOLD closeout)', () => {
+  const owner = 'guest:22222222-2222-4222-8222-222222222222'
+  afterEach(() => { vi.restoreAllMocks(); clearGuestProgress(owner); window.localStorage.removeItem('kc-progress') })
+
+  it('marker write failure aborts the clear, keeps scoped progress, reports failure', () => {
+    window.localStorage.setItem('kc-progress', JSON.stringify({ ...defaultGuestProgress, stars: 7 }))
+    writeGuestProgress({ ...defaultGuestProgress, stars: 3 }, owner)
+    const realSet = Storage.prototype.setItem
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (this: Storage, key: string, value: string) {
+      if (key.endsWith('-deleted-v1')) throw new Error('quota')
+      return realSet.call(this, key, value)
+    })
+    expect(clearGuestProgress(owner)).toBe(false)
+    vi.restoreAllMocks()
+    // Scoped progress was not removed; legacy original preserved.
+    expect(readGuestProgress(owner).stars).toBe(3)
+    expect(window.localStorage.getItem('kc-progress')).not.toBeNull()
+    // Once the marker can land, the clear completes and legacy stays buried.
+    expect(clearGuestProgress(owner)).toBe(true)
+    expect(readGuestProgress(owner).stars).toBe(0)
+    expect(window.localStorage.getItem('kc-progress')).not.toBeNull()
+  })
+})

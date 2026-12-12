@@ -68,21 +68,55 @@ export async function loadCourseProject(owner: string, lessonId: string) {
     // newer owner record authoritative.
     const restored = restoreCourseProject(bare as ScratchCourseProject | PreviousCourseProject)
     const materialised = { ...restored, revision: restored?.revision ?? 0 }
-    await new Promise<void>((resolve) => {
+    // Recheck the deletion marker and the owner record INSIDE the
+    // materialisation transaction: a concurrent delete (scoped record
+    // removed + marker written, one transaction) either commits before
+    // this transaction — the marker recheck then stops the add, so the
+    // deleted work cannot resurrect — or after it, in which case the
+    // delete removes the materialised record and marks it. A racing
+    // tab's owner record stays authoritative.
+    const outcome = await new Promise<
+      | { status: 'deleted' }
+      | { status: 'existing'; record: unknown }
+      | { status: 'materialised' }
+    >((resolve, reject) => {
       const tx = db.transaction(STORE, 'readwrite')
-      tx.oncomplete = () => resolve()
-      tx.onabort = () => resolve()
-      tx.onerror = () => resolve()
+      const store = tx.objectStore(STORE)
+      let settled: { status: 'deleted' } | { status: 'existing'; record: unknown } | { status: 'materialised' } =
+        { status: 'materialised' }
+      tx.oncomplete = () => resolve(settled)
+      tx.onabort = () => reject(new Error('本机作品恢复失败，请刷新页面重试。'))
+      tx.onerror = () => reject(new Error('本机作品恢复失败，请刷新页面重试。'))
       try {
-        tx.objectStore(STORE).add(materialised, [owner, lessonId])
+        const markerRequest = store.get([owner, `deleted-v1:${lessonId}`])
+        markerRequest.onsuccess = () => {
+          if (markerRequest.result !== undefined) {
+            settled = { status: 'deleted' }
+            return
+          }
+          const ownRequest = store.get([owner, lessonId])
+          ownRequest.onsuccess = () => {
+            if (ownRequest.result !== undefined) {
+              settled = { status: 'existing', record: ownRequest.result }
+              return
+            }
+            store.add(materialised, [owner, lessonId])
+          }
+        }
       } catch {
-        resolve()
+        reject(new Error('本机作品恢复失败，请刷新页面重试。'))
       }
     })
+    if (outcome.status === 'deleted') return undefined
+    if (outcome.status === 'existing') {
+      return restoreCourseProject(outcome.record as ScratchCourseProject | PreviousCourseProject)
+    }
     const ownAfter = await getRecord(db, [owner, lessonId])
-    // Materialisation failed (no owner record landed): fail closed
-    // rather than hand back a revision the first save cannot match.
-    if (ownAfter === undefined) return undefined
+    // Materialisation claimed success but no owner record landed:
+    // surface the failure instead of returning undefined, which the
+    // editor would read as "no saved work" and load the starter over
+    // a real archive (and hand back a revision no save can match).
+    if (ownAfter === undefined) throw new Error('本机作品恢复失败，请刷新页面重试。')
     return restoreCourseProject(ownAfter as ScratchCourseProject | PreviousCourseProject)
   } finally {
     db.close()
