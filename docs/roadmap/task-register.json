@@ -5232,6 +5232,29 @@
                 "verification": "HEAD 231ab04a CI 90 项全绿、ops-091 trial 10/10；完整独立复审 HOLD 四项（旧书签认领绕过、异步认领竞态、删除后复活、裸 guest 历史存档兼容）整改后本地相关单测 107 文件 1194 过、trial 扩至 15 例（WANT_TOTAL 同步），增量复审与 CI 待补。"
               },
               "notes": "2026-12-11 duan 批准独立实施，须在 OPS-082 之前完成（issue #653）。设计口径：方案步骤 2 的无 cookie 回退裸 guest 与 duan 特别要求冲突，按特别要求 fail-closed；Next 16 已有 proxy.ts，首访生成接在 proxy 而非新增 middleware.ts；方案步骤 3 的 legacy 复制按独占认领收紧。guest_snapshots 保留期已核实 30 天（迁移 202610220011:71-108），真实环境调度未开启属既有差距 CLOUD-103/105。"
+            },
+            {
+              "id": "OPS-092",
+              "title": "首帧统计加载占位（P2）",
+              "priority": "P2",
+              "category": "OPS",
+              "status": "in_progress",
+              "dependencies": [
+                "OPS-082",
+                "OPS-083",
+                "OPS-091"
+              ],
+              "scope": "平台联动验收发现首页/学习地图/课程体系首帧显示 0/102、0 件、CTA 开始学习，数秒后异步更新稳定值。owner 与进度未确认前统计/作品数/CTA 显示 V2 加载占位（kc-btn-spinner + aria-busy），确认后显示真实值含真实零值。不修改 OPS-082 统计逻辑、OPS-091 身份机制、页面布局/V2 视觉。",
+              "acceptance": [
+                "加载中占位、真实零值显示 0、稳定值显示、CTA 待确认不误显开始学习四类测试通过",
+                "受影响范围回归通过；eslint/tsc 改动文件 0 错误",
+                "独立复审 PASS、CI 全绿后合并；不部署生产、不提前关账、不开放 G2-U2-L02"
+              ],
+              "evidence": {
+                "pr": "",
+                "verification": "本地相关单测 11/11（use-owner-progress、unified-completion-chip、course-detail-cta、page）；受影响 spec 断言同步（course-detail、classroom-entry）。PR/CI 待 chief 开 PR 后回填。"
+              },
+              "notes": "2026-12-12 平台联动验收 P2 定向修复，基线 main 856b095f。已通过功能冻结，仅受影响范围回归。"
             }
     ]
 }

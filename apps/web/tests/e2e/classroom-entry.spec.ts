@@ -241,10 +241,12 @@ test('same-page A → B re-check is fail-closed while the owner API is delayed',
     LAUNCH_02,
   )
 
-  // A → B: while the identity API is held open, nothing of A may be shown.
+  // A → B: while the identity API is held open, nothing of A may be shown,
+  // and OPS-092 shows a loading placeholder instead of a fake first visit.
   const releaseB = await switchTo('guest:00000000-0000-4000-8000-000000000002')
   await expect(page.getByTestId('home-continue')).toHaveCount(0)
-  await expect(page.getByTestId('home-start')).toBeVisible()
+  await expect(page.getByTestId('home-cta-loading')).toBeVisible()
+  await expect(page.getByTestId('home-start')).toHaveCount(0)
   await expect(page.getByTestId('home-next-lesson')).toContainText('小狐狸出场')
   releaseB()
   await expect(page.getByTestId('home-start')).toBeVisible()

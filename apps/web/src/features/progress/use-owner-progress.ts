@@ -2,6 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from 'react'
 
+import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
 
 import { reconcileHistoricalCompletions } from './course-completion'
@@ -29,6 +30,14 @@ import {
 export function useOwnerProgress(): {
   owner: string | null
   progress: GuestProgress
+  /**
+   * OPS-092: false while the owner is unconfirmed. Surfaces must show a
+   * loading placeholder in that window instead of the fail-closed empty
+   * default, whose zeroes would masquerade as real statistics. Once a
+   * concrete owner is confirmed this is true and real values (including a
+   * real zero) render. Identity resolution itself is unchanged.
+   */
+  ready: boolean
 } {
   const owner = useResolvedDraftOwner()
   // OPS-082: 历史真实完成（golden verified / grid·event finished）识别并入
@@ -41,5 +50,5 @@ export function useOwnerProgress(): {
     () => (owner === null ? defaultGuestProgress : readGuestProgress(owner)),
     () => defaultGuestProgress,
   )
-  return { owner, progress }
+  return { owner, progress, ready: isKnownOwner(owner) }
 }

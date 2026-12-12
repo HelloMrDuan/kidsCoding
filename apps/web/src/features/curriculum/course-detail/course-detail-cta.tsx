@@ -33,12 +33,15 @@ import styles from './course-detail.module.css'
  *   without re-learning; G2/G3 .sb3 drafts live in IndexedDB and cannot be
  *   checked synchronously, so an unfinished golden lesson keeps the honest
  *   default 「开始学习」.
- * The server render always says 「开始学习」 and the href never changes; the
- * client snapshot subscribes to storage/focus so an account switch or a
- * classroom save updates the label instead of freezing the first one.
+ * OPS-092: while the owner is unconfirmed the label is a loading
+ * placeholder, never 「开始学习」 — that label would claim a first visit
+ * the page has not verified. The href never changes and the link stays
+ * clickable into the classroom; the client snapshot subscribes to
+ * storage/focus so an account switch or a classroom save updates the
+ * label instead of freezing the first one.
  */
 
-type EntryState = 'start' | 'continue' | 'replay'
+type EntryState = 'loading' | 'start' | 'continue' | 'replay'
 
 export function detectEntryState(lessonId: string, owner: string): EntryState {
   // Registered completion first: it outranks a retained draft.
@@ -77,6 +80,7 @@ function subscribeStorage(onChange: () => void) {
 }
 
 const LABELS: Record<EntryState, string> = {
+  loading: '加载中…',
   start: '开始学习',
   continue: '继续学习',
   replay: '再学一次',
@@ -103,8 +107,8 @@ export function CourseDetailCta({
   }, [owner])
   const state = useSyncExternalStore<EntryState>(
     subscribeStorage,
-    () => (owner ? detectEntryState(lessonId, owner) : 'start'),
-    () => 'start',
+    () => (owner ? detectEntryState(lessonId, owner) : 'loading'),
+    () => 'loading',
   )
 
   const props = {
@@ -115,9 +119,11 @@ export function CourseDetailCta({
     'data-testid': testId,
     'data-course-detail-cta': '',
     'data-entry-state': state,
+    'aria-busy': state === 'loading' || undefined,
   }
   const label = (
     <>
+      {state === 'loading' ? <span className="kc-btn-spinner" aria-hidden="true" /> : null}
       {state === 'start' && startLabel ? startLabel : LABELS[state]} <span aria-hidden="true">→</span>
     </>
   )

@@ -37,6 +37,8 @@ describe('useOwnerProgress (PR #573 review P1-2)', () => {
     const { result } = renderHook(() => useOwnerProgress())
     expect(result.current.owner).toBeNull()
     expect(result.current.progress).toEqual(defaultGuestProgress)
+    // OPS-092: surfaces show a placeholder, not the empty default's zeroes.
+    expect(result.current.ready).toBe(false)
   })
 
   it('reads guest A\'s legacy progress, lets B see nothing, then restores A on the way back', async () => {
@@ -52,6 +54,7 @@ describe('useOwnerProgress (PR #573 review P1-2)', () => {
     await preclaimLegacyArchives('guest:family-a')
     ownerRef.current = 'guest:family-a'
     const { result, rerender } = renderHook(() => useOwnerProgress())
+    expect(result.current.ready).toBe(true)
     expect(result.current.owner).toBe('guest:family-a')
     expect(result.current.progress.completedLessonIds).toEqual(['lesson-02-forest-greeting'])
 
@@ -77,5 +80,6 @@ describe('useOwnerProgress (PR #573 review P1-2)', () => {
     ownerRef.current = 'someone-else'
     const { result } = renderHook(() => useOwnerProgress())
     expect(result.current.progress).toEqual(defaultGuestProgress)
+    expect(result.current.ready).toBe(false)
   })
 })
