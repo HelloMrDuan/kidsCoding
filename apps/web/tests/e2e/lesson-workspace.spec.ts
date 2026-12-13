@@ -14,6 +14,9 @@
  */
 import { expect, test, type Page } from '@playwright/test'
 
+import { emptyGridDraft } from '../../src/features/lessons/grid-v3/grid-v3-draft'
+import { getGridV3Lesson } from '../../src/features/lessons/grid-v3/grid-v3-lessons'
+
 const DEMO_A = '/learn/workspace/demo-a'
 const DEMO_S = '/learn/workspace/demo-s'
 const DEMO_SLOT = '/learn/workspace/demo-slot'
@@ -1275,8 +1278,11 @@ test('slot tablet + mobile: editor stays wide, check + save/restore on phone', a
 /**
  * PR #573 review kept two accounts in one browser from seeing each other's
  * lesson through the global 编程课堂 entry. OPS-052 removed that menu: the
- * shell must now expose no lesson link for any account, must not resolve
- * identity for the menu, and must leave both accounts' drafts untouched.
+ * shell must now expose no lesson link for any account and must leave both
+ * accounts' drafts untouched. Since OPS-082 the catalog page itself
+ * legitimately resolves identity for the unified completion chip, so the
+ * isolation standard is that the chip only ever follows the current owner
+ * (A/B/null never leak into each other), not zero owner requests.
  */
 test('account isolation: the global shell exposes no account\'s lesson after 编程课堂 removal', async ({
   page,
@@ -1287,41 +1293,95 @@ test('account isolation: the global shell exposes no account\'s lesson after 编
     ownerRequests.push(route.request().url())
     await route.fulfill({ json: { owner } })
   })
-  await page.addInitScript(() => {
-    const draft = (lessonId: string) =>
-      JSON.stringify({ lessonId, savedAt: '2026-11-21T10:00:00.000Z', script: { stepIndex: 0, programs: {} } })
-    localStorage.setItem(
-      'kids-lesson-owner-v1:user%3Aa:kidscoding-draft:G1-U1-L01',
-      draft('G1-U1-L01'),
-    )
-    localStorage.setItem(
-      'kids-lesson-owner-v1:user%3Ab:kidscoding-draft:lesson-02-forest-greeting',
-      draft('lesson-02-forest-greeting'),
-    )
-  })
+  // Distinct finished evidence per account: A completed 1 lesson, B
+  // completed 2, so the catalog chip proves which owner it follows.
+  const finishedDraft = (lessonId: string) => {
+    const grid = getGridV3Lesson(lessonId)
+    if (!grid) throw new Error(`unknown grid lesson ${lessonId}`)
+    const draft = emptyGridDraft(grid)
+    return JSON.stringify({
+      lessonId,
+      savedAt: '2026-11-21T10:00:00.000Z',
+      version: 1,
+      script: {
+        ...draft,
+        passed: grid.steps.map((step) => step.id),
+        observed: grid.steps.filter((step) => step.kind === 'error-lab').map((step) => step.id),
+        creative: Object.fromEntries(
+          grid.steps
+            .filter((step) => step.creative)
+            .map((step) => [step.id, { goal: step.creative!.goalChoices[0] }]),
+        ),
+        stepIndex: grid.steps.length - 1,
+        finished: true,
+      },
+    })
+  }
+  await page.addInitScript(
+    (seeded: Record<string, string>) => {
+      const draft = (lessonId: string) =>
+        JSON.stringify({ lessonId, savedAt: '2026-11-21T10:00:00.000Z', script: { stepIndex: 0, programs: {} } })
+      localStorage.setItem(
+        'kids-lesson-owner-v1:user%3Aa:kidscoding-draft:G1-U1-L01',
+        draft('G1-U1-L01'),
+      )
+      localStorage.setItem(
+        'kids-lesson-owner-v1:user%3Ab:kidscoding-draft:lesson-02-forest-greeting',
+        draft('lesson-02-forest-greeting'),
+      )
+      for (const [key, value] of Object.entries(seeded)) {
+        localStorage.setItem(key, value)
+      }
+    },
+    {
+      'kids-lesson-owner-v1:user%3Aa:kidscoding-draft:G0-U1-L01': finishedDraft('G0-U1-L01'),
+      'kids-lesson-owner-v1:user%3Ab:kidscoding-draft:G0-U1-L01': finishedDraft('G0-U1-L01'),
+      'kids-lesson-owner-v1:user%3Ab:kidscoding-draft:G0-U1-L02': finishedDraft('G0-U1-L02'),
+    },
+  )
   await page.goto('/learn/catalog')
   await expect(page.getByTestId('kc-app-shell')).toBeVisible()
   const shellLessonLinks = page.locator(
     '.kc-sidebar a[href*="G1-U1-L01"], .kc-sidebar a[href*="lesson-02-forest-greeting"], .kc-mobile-bottom a[href*="G1-U1-L01"], .kc-mobile-bottom a[href*="lesson-02-forest-greeting"]',
   )
 
+  const chip = page.getByTestId('unified-completion')
   for (const next of ['user:a', 'user:b', null, 'user:a'] as const) {
     owner = next
     await page.evaluate(() => window.dispatchEvent(new Event('focus')))
     await expect(page.getByTestId('kc-nav-lesson')).toHaveCount(0)
     await expect(page.locator('.kc-sidebar')).not.toContainText('编程课堂')
     await expect(shellLessonLinks).toHaveCount(0)
+    // The unified chip follows only the current owner: A shows A's 1,
+    // B shows B's 2, and an unknown owner fails closed to the OPS-092
+    // loading placeholder instead of either account's number.
+    if (next === 'user:a') {
+      await expect(chip).toHaveText(/已完成 1 \/ \d+ 节/)
+    } else if (next === 'user:b') {
+      await expect(chip).toHaveText(/已完成 2 \/ \d+ 节/)
+    } else {
+      await expect(chip).toHaveAttribute('aria-busy', 'true')
+      await expect(chip.getByTestId('stat-loading')).toBeVisible()
+      await expect(chip).not.toContainText(/已完成 [12] \//)
+    }
   }
 
-  // The catalog page itself does not resolve identity, and the shell no
-  // longer does it for a menu link.
+  // Identity resolution stays confined to the owner endpoint: one mount
+  // resolve plus one revalidation per focus, nothing else.
   await page.waitForLoadState('networkidle')
-  expect(ownerRequests).toEqual([])
+  expect(ownerRequests.length).toBeGreaterThan(0)
+  expect(ownerRequests.length).toBeLessThanOrEqual(5)
+  for (const url of ownerRequests) {
+    expect(new URL(url).pathname).toBe('/api/lesson-draft-owner')
+  }
 
   // Both accounts' own drafts are left exactly as they were.
   const keys = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('kids-lesson-owner-v1:')).sort())
   expect(keys).toEqual([
+    'kids-lesson-owner-v1:user%3Aa:kidscoding-draft:G0-U1-L01',
     'kids-lesson-owner-v1:user%3Aa:kidscoding-draft:G1-U1-L01',
+    'kids-lesson-owner-v1:user%3Ab:kidscoding-draft:G0-U1-L01',
+    'kids-lesson-owner-v1:user%3Ab:kidscoding-draft:G0-U1-L02',
     'kids-lesson-owner-v1:user%3Ab:kidscoding-draft:lesson-02-forest-greeting',
   ])
 })

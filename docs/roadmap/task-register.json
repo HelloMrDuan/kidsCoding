@@ -5270,9 +5270,31 @@
                 "归档整改前 66 通过和 3 失败、整改后浏览器和试听证据、测试日志和矩阵，供独立复审。既有 CI 门禁、G2-U2-L02 的开放边界和生产部署状态沿用当前规则。"
               ],
               "evidence": {
-                "verification": "语音分支基于 89fba7d6。真实 Chrome 核查了 G0 课堂和练习的完整运行反馈、练习恢复、切关停播、启蒙小结果精确录音、G1 故事场景及 G2 U4 已有朗读。OPS-059 校验 1408 个原录音可用。新增录音试听与其余入口补齐待验收。"
+                "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/659",
+                "verification": "布局已合并（PR #660，FINAL PASS 绑定 8ddd941e268eff112587868cfb716f2334b4c286，93 项 CI 90 success/3 skipped；G0/G1 47/47、G2 91/91、lesson-workspace 127 通过/2 跳过、301 个练习及项目布局覆盖、1280×720 原失败三例通过、G3 本地真实 Chrome 14/14；merge dfcfb40679a7a42183852f6090cd9a08fbcb5b61，main CI 86 全绿）。语音分支基于 89fba7d6（PR #659）：真实 Chrome 核查 G0 课堂和练习完整运行反馈、练习恢复、切关停播、启蒙小结果精确录音、G1 故事场景及 G2 U4 已有朗读；OPS-059 校验 1408 个原录音可用；新增录音试听与其余入口补齐待验收。语音同步最新 main 待独立复审。"
               },
               "notes": "2026-12-12 已批准实施。语音与布局各用独立分支和 PR，共用本条 Task-ID，合并依台账门禁串行协调。"
+            },
+            {
+              "id": "OPS-094",
+              "title": "lesson-workspace 失效零请求断言定向修复",
+              "priority": "P2",
+              "category": "OPS",
+              "status": "in_review",
+              "dependencies": [
+                "OPS-082",
+                "OPS-093"
+              ],
+              "scope": "OPS-082 给目录页接入需解析 owner 的统一统计 chip 后，lesson-workspace.spec.ts 账号隔离用例的零 owner 请求断言前提失效（基线遗留，#660 触发暴露）。只改测试：换等强隔离断言（chip 只跟随当前 owner、A/B/null 不串扰、请求只打 owner 端点且有界），保留无课程链接与草稿原样断言。不动产品代码、不放宽标准、不扩大 OPS-093 布局范围。",
+              "acceptance": [
+                "lesson-workspace 三视口账号隔离用例通过，job 全绿",
+                "台账校验通过；不合并、不部署生产、不提前关账"
+              ],
+              "evidence": {
+                "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/661",
+                "verification": "FINAL PASS 绑定 HEAD 942633f72247a0530070efabb2f257c8ad01c784；CI 14 项（11 success/3 skipped），lesson-workspace 原始日志 127 passed/2 skipped/0 failed，三视口账号隔离通过。仅改测试及台账，未改产品代码、未降低标准。"
+              },
+              "notes": "2026-12-13 根因报告 kc-platform-acceptance/lesson-workspace-root-cause.md；基线 main 89fba7d6。同步 #660 时 OPS-093 条目已并入，dependencies 已补回 OPS-093。"
             }
     ]
 }

@@ -1,7 +1,10 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import { StudioShell } from '@/features/lessons/studio/studio-shell'
+import { PracticeWorkbenchBar, PracticeWorkbenchContext } from './practice-workbench'
+import { practiceStudioLesson } from './practice-v3'
 
 import { STORY_SAY_CHOICES } from '@/content/curriculum/g1-u1-story-lessons'
 import type { ProgramBlock } from '@/features/lessons/blockly/program-tree'
@@ -184,14 +187,15 @@ export function StoryPracticeRunner({
   const passed = !!saved?.passed
   const failure = check && !check.passed ? check.failure : null
   const passNow = !!check?.passed && done
+  const workbench = useContext(PracticeWorkbenchContext)
 
-  return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)]" data-testid={`practice-runner-${exercise.kind}`}>
+  const panels = (
+    <div className={`grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(280px,0.85fr)]${workbench ? ' kc-practice-story-panels' : ''}`} data-testid={`practice-runner-${exercise.kind}`}>
       <section className="kc-panel min-w-0 p-4" aria-label={`${KIND_LABEL[exercise.kind]}练习：${exercise.title}`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="text-xs font-bold tracking-wide text-emerald-800">课后练习 · {KIND_LABEL[exercise.kind]} · {exercise.minutes[0]}–{exercise.minutes[1]} 分钟</p>
-            <h2 className="mt-1 text-2xl font-black">{exercise.title}</h2>
+            {!workbench && <h2 className="mt-1 text-2xl font-black">{exercise.title}</h2>}
           </div>
           <span className={`rounded-full px-3 py-1 text-xs font-bold ${passed ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}`} data-testid="practice-status">
             {passed ? '本机：已完成' : '本机：继续练习'}
@@ -314,8 +318,22 @@ export function StoryPracticeRunner({
         <p className="mt-2 text-xs text-slate-500" data-testid="practice-save-state" data-state={saveState}>
           {saveState === 'saved' ? '已保存到这台设备，可重新打开继续改。' : saveState === 'unreadable' ? PRACTICE_UNREADABLE_MESSAGE : saveState === 'failed' ? '本机保存失败：浏览器可能禁用了存储。' : '程序有改动，尚未保存。'}
         </p>
-        <p className="mt-1 break-all font-mono text-[10px] text-slate-400">练习草稿键：{practiceDraftKey(owner, exercise.id) ?? '身份未确认，暂不能保存到本机'}</p>
+        {!workbench && <p className="mt-1 break-all font-mono text-[10px] text-slate-400">练习草稿键：{practiceDraftKey(owner, exercise.id) ?? '身份未确认，暂不能保存到本机'}</p>}
       </section>
     </div>
+  )
+
+  if (!workbench) return panels
+  const lesson = practiceStudioLesson(exercise, exercise.lessonId, 'exercise')
+  return (
+    <StudioShell
+      lesson={{ ...lesson, backHref: workbench.backHref }}
+      layout="blockly-v3"
+      backLabel="回课堂"
+      backTestId="practice-classroom-link"
+      toolbar={<PracticeWorkbenchBar />}
+    >
+      {panels}
+    </StudioShell>
   )
 }

@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 
 import { G1_STORY_PRACTICE, G1_STORY_PROJECTS } from '../../src/features/practice/g1-story-practice'
-import type { PracticeDraft } from '../../src/features/practice/practice-storage'
+import { practiceDraftKey, type PracticeDraft } from '../../src/features/practice/practice-storage'
 
 /**
  * OPS-064 G1 共享故事练习真实验收（G1-U1-L02 起 + 单元综合项目）。
@@ -80,20 +80,17 @@ async function showPane(page: Page, pane: 'task' | 'code' | 'stage') {
   if (await tabs.isVisible()) await page.getByTestId(`v3-pane-${pane}`).click()
 }
 
-async function draftKey(page: Page): Promise<string> {
-  const text = await page.getByText(/^练习草稿键：/).first().textContent()
-  const key = (text ?? '').replace('练习草稿键：', '').trim()
-  expect(key).toMatch(/^kids-post-practice-v1:/)
-  return key
-}
-
-/** Seeds a draft the same way the editor saves one, then reloads to restore it (V3). */
+/** Seeds a draft for the confirmed browser guest, then reloads to restore it (V3). */
 async function seedDraft(page: Page, draft: Omit<PracticeDraft, 'version' | 'savedAt'>) {
-  const key = await draftKey(page)
+  await expect(page.getByText(/^练习草稿键：/)).toHaveCount(0)
+  const guest = (await page.context().cookies()).find((cookie) => cookie.name === 'kc_guest_id')
+  expect(guest, 'the browser has a confirmed guest identity').toBeTruthy()
+  const key = practiceDraftKey(`guest:${guest!.value}`, draft.exerciseId)
+  expect(key).toMatch(/^kids-post-practice-v1:/)
   const value: PracticeDraft = { ...draft, version: 1, savedAt: new Date().toISOString() }
   await page.evaluate(
     ({ key: storageKey, raw }) => window.localStorage.setItem(storageKey, raw),
-    { key, raw: JSON.stringify(value) },
+    { key: key!, raw: JSON.stringify(value) },
   )
   await page.reload()
   await waitWorkspace(page)
