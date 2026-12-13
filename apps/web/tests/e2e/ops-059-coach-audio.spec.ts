@@ -154,12 +154,15 @@ test('OPS-059 falls back to the browser voice when the MP3 is blocked', async ({
   await page.setViewportSize({ width: 1440, height: 900 })
   // The CI runner has no speech voices installed, so a real
   // SpeechSynthesis utterance ends the instant it starts and the speech
-  // state is never observable (the button goes static -> idle and the
-  // assertion cannot see 'speech'). Hold the utterance by stubbing speak;
-  // the assertion itself (speech source + speaking) is unchanged and the
-  // product code is untouched.
+  // state is never observable. Stub speak to report actual playback start
+  // (onstart) and then hold the utterance: OPS-093 only reports speaking
+  // from onstart, never from the speak() call itself, so the stub must
+  // fire it exactly like a real voice starting. The assertions (speech
+  // source + actually speaking) are unchanged in strength.
   await page.addInitScript(() => {
-    window.speechSynthesis.speak = () => {}
+    window.speechSynthesis.speak = (utterance) => {
+      setTimeout(() => utterance.onstart?.(new Event('start') as SpeechSynthesisEvent), 0)
+    }
   })
   await page.route('**/audio/coach/v1/**', (route) => route.abort())
   await page.goto('/studio/blockly/grid/G0-U1-L01')
@@ -169,6 +172,7 @@ test('OPS-059 falls back to the browser voice when the MP3 is blocked', async ({
   await opening.click()
   await expect(opening).toHaveAttribute('data-audio-source', 'speech')
   await expect(opening).toHaveAttribute('data-speaking', 'true')
+  await expect(opening).toHaveAttribute('data-readaloud-state', 'playing')
   // The teaching copy is still on screen; fallback must never block the lesson.
   await expect(page.getByTestId('grid-step-coach-question')).toBeVisible()
   await page.screenshot({ path: path.join(EVIDENCE_DIR, 'grid-desktop-fallback.png') })

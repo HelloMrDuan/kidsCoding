@@ -1789,9 +1789,12 @@ test('EDU-105: instructions and diagnoses are read aloud in Chinese and point at
   await page.addInitScript(() => {
     const spoken: string[] = []
     ;(window as unknown as { __spoken: string[] }).__spoken = spoken
-    class Utterance { lang = ''; rate = 1; pitch = 1; voice = null; onend: (() => void) | null = null; onerror = null; constructor(public text: string) {} }
+    class Utterance { lang = ''; rate = 1; pitch = 1; voice = null; onstart: (() => void) | null = null; onend: (() => void) | null = null; onerror = null; constructor(public text: string) {} }
     Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: Utterance, configurable: true })
-    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { cancel() {}, getVoices: () => [], speak(u: Utterance) { spoken.push(u.lang + '|' + u.text); setTimeout(() => u.onend?.(), 50) } } })
+    // OPS-093: speaking is only reported from onstart (actual playback),
+    // and a natural finish is 'ended', not the old catch-all 'idle'. Fire
+    // both events like a real voice so the state assertions stay exact.
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { cancel() {}, getVoices: () => [], speak(u: Utterance) { spoken.push(u.lang + '|' + u.text); setTimeout(() => u.onstart?.(), 0); setTimeout(() => u.onend?.(), 50) } } })
   })
   // Error labs show “expected vs actual” instead, so this uses L05 step 2 (error lab already done in a saved draft).
   // OPS-052: the lesson now runs on the V3 studio. The old classroom key is
@@ -1823,7 +1826,7 @@ test('EDU-105: instructions and diagnoses are read aloud in Chinese and point at
   // to see the request rather than sampling the array immediately.
   await expect.poll(() => blockedAudio.length, { timeout: 5000 }).toBeGreaterThan(0)
   await expect.poll(spoken).toEqual([expect.stringMatching(/^zh-CN\|这次钥匙在上面一排/)])
-  await expect(page.getByTestId('grid-read-task')).toHaveAttribute('data-readaloud-state', 'idle')
+  await expect(page.getByTestId('grid-read-task')).toHaveAttribute('data-readaloud-state', 'ended')
   await add(page, 'when_start')
   await add(page, 'move_right_cell')
   await add(page, 'move_up')
@@ -1838,7 +1841,7 @@ test('EDU-105: instructions and diagnoses are read aloud in Chinese and point at
   expect(messages[0]).toMatch(/^zh-CN\|这次钥匙在上面一排/)
   expect(messages[1]).toMatch(/^zh-CN\|.*问题出在第 4 块/)
   expect(messages[1]).toBe(`zh-CN|${diagnosis.replace(/\s+/g, ' ').trim()}`)
-  await expect(page.getByTestId('grid-read-feedback')).toHaveAttribute('data-readaloud-state', 'idle')
+  await expect(page.getByTestId('grid-read-feedback')).toHaveAttribute('data-readaloud-state', 'ended')
   expect(blockedAudio).toHaveLength(requestsBeforeDiagnosis)
 
   await lessonPane(page, 'task')
@@ -1848,7 +1851,7 @@ test('EDU-105: instructions and diagnoses are read aloud in Chinese and point at
   await expect.poll(() => blockedAudio.length, { timeout: 5000 }).toBeGreaterThanOrEqual(2)
   await expect.poll(() => blockedAudio.length).toBeGreaterThan(requestsBeforeDiagnosis)
   await expect.poll(async () => (await spoken())[2]).toBe(`zh-CN|${questionText}`)
-  await expect(question).toHaveAttribute('data-readaloud-state', 'idle')
+  await expect(question).toHaveAttribute('data-readaloud-state', 'ended')
 })
 
 test('G0-U3-L01 mushroom path pattern: only two pairs, find the unit, repeat four pairs, swapped colours, my rhythm path saved and reopened', async ({ page }) => {
