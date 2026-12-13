@@ -16,6 +16,7 @@ type FakeAudioInstance = {
   preload: string
   onended: (() => void) | null
   onerror: (() => void) | null
+  onplaying: (() => void) | null
   play: ReturnType<typeof vi.fn>
   pause: ReturnType<typeof vi.fn>
   removeAttribute: ReturnType<typeof vi.fn>
@@ -27,6 +28,7 @@ class FakeUtterance {
   rate = 1
   pitch = 1
   voice: unknown = null
+  onstart: (() => void) | null = null
   onend: (() => void) | null = null
   onerror: (() => void) | null = null
   constructor(public text: string) {}
@@ -44,7 +46,10 @@ function stubSpeech(
     getVoices: () => voices,
     speak:
       speak ??
-      ((utterance: FakeUtterance) => spoken.push({ text: utterance.text, lang: utterance.lang })),
+      ((utterance: FakeUtterance) => {
+        spoken.push({ text: utterance.text, lang: utterance.lang })
+        utterance.onstart?.()
+      }),
   })
   return { spoken, cancel }
 }
@@ -56,7 +61,15 @@ function stubAudio(play: () => Promise<void> = async () => {}) {
     preload = ''
     onended: (() => void) | null = null
     onerror: (() => void) | null = null
-    play = vi.fn(play)
+    onplaying: (() => void) | null = null
+    play = vi.fn(() => {
+      const result = play()
+      if (result && typeof result.then === 'function') {
+        return result.then(() => this.onplaying?.())
+      }
+      this.onplaying?.()
+      return result
+    })
     pause = vi.fn()
     removeAttribute = vi.fn()
     load = vi.fn()
@@ -353,7 +366,7 @@ describe('OPS-080 ReadAloudButton', () => {
     expect(screen.getByTestId('t-read')).toHaveAttribute('data-readaloud-state', 'failed')
   })
 
-  it('plays the static clip for a known entry and shows no failure note', () => {
+  it('plays the static clip for a known entry and shows no failure note', async () => {
     if (!STATIC_ENTRY) throw new Error('run scripts/ops-059-generate-audio.mjs before this test')
     stubAudio()
     stubSpeech()
@@ -368,7 +381,7 @@ describe('OPS-080 ReadAloudButton', () => {
     )
     fireEvent.click(screen.getByTestId('t-read'))
     expect(screen.getByTestId('t-read')).toHaveAttribute('data-audio-source', 'static')
-    expect(screen.getByTestId('t-read')).toHaveAttribute('data-speaking', 'true')
+    await vi.waitFor(() => expect(screen.getByTestId('t-read')).toHaveAttribute('data-speaking', 'true'))
     expect(screen.queryByTestId('t-read-failure')).toBeNull()
   })
 
@@ -392,5 +405,54 @@ describe('OPS-080 ReadAloudButton', () => {
     expect(screen.getByTestId('t-read')).toHaveAttribute('data-readaloud-state', 'failed')
     expect(screen.getByTestId('t-read-failure')).toHaveTextContent('配音文件打不开')
   })
+
 })
 
+describe('OPS-093 playback state machine', () => {
+  afterEach(() => {
+    stopCoachAudio(false)
+    vi.unstubAllGlobals()
+    cleanup()
+  })
+
+  it('static: loading until the playing event, then ended; play() resolving is not playing', async () => {
+    const instances = stubAudio(() => new Promise<void>(() => {}))
+    stubSpeech()
+    const states: string[] = []
+    playCoachAudio({
+      text: STATIC_ENTRY.text,
+      speaker: STATIC_ENTRY.speaker,
+      audioKey: STATIC_ENTRY.audioKey,
+      onState: (state) => states.push(state),
+    })
+    expect(states).toEqual(['loading'])
+    instances[0].onplaying?.()
+    expect(states).toEqual(['loading', 'playing'])
+    instances[0].onended?.()
+    expect(states).toEqual(['loading', 'playing', 'ended'])
+  })
+
+  it('speech: loading until onstart, stopped is distinct from ended', () => {
+    const utterances: FakeUtterance[] = []
+    stubSpeech((utterance) => utterances.push(utterance))
+    const states: string[] = []
+    readAloud('先猜一猜', undefined, { onState: (state) => states.push(state) })
+    expect(states).toEqual(['loading'])
+    utterances[0].onstart?.()
+    expect(states).toEqual(['loading', 'playing'])
+    stopCoachAudio()
+    expect(states).toEqual(['loading', 'playing', 'stopped'])
+  })
+
+  it('button shows loading, not speaking, before actual playback starts', () => {
+    stubSpeech(() => {})
+    render(<ReadAloudButton text="先猜一猜" testId="t-read" label="听任务" />)
+    fireEvent.click(screen.getByTestId('t-read'))
+    const button = screen.getByTestId('t-read')
+    expect(button).toHaveAttribute('data-readaloud-state', 'loading')
+    expect(button).toHaveAttribute('data-speaking', 'false')
+    expect(button).toHaveTextContent('加载中')
+    fireEvent.click(button)
+    expect(button).toHaveAttribute('data-readaloud-state', 'stopped')
+  })
+})

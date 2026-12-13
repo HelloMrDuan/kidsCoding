@@ -134,9 +134,13 @@ describe('LessonWorkspace shell (fake engine)', () => {
     )
     const reveal2 = screen.getByTestId('ws-hint-reveal-2')
     expect(reveal2).toBeDisabled()
+    expect(screen.queryByTestId('ws-read-hint-1')).toBeNull()
     fireEvent.click(screen.getByTestId('ws-hint-reveal-1'))
     expect(screen.getByTestId('ws-hint-reveal-2')).not.toBeDisabled()
     expect(screen.getByText(/先看水果 x/)).toBeInTheDocument()
+    // OPS-093: revealed generic hint gets shared read-aloud; hidden tiers don't.
+    expect(screen.getByTestId('ws-read-hint-1')).toBeInTheDocument()
+    expect(screen.queryByTestId('ws-read-hint-2')).toBeNull()
   })
 
   it('renders the honest summary note for the summary engine, never a fake editor', () => {

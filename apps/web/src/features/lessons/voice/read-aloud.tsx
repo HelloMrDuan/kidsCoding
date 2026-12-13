@@ -60,6 +60,15 @@ export function readAloudFailureText(reason: ReadAloudFailureReason): string {
   }
 }
 
+/**
+ * OPS-093 playback state machine. `loading` means play()/speak() was called
+ * but no sound has actually started; `playing` is only reported from the
+ * media `playing` event / utterance `onstart`, never from the call itself.
+ * `stopped` (user or a newer clip), `ended` (natural finish) and `failed`
+ * are distinct terminal states.
+ */
+export type ReadAloudPlaybackState = 'idle' | 'loading' | 'playing' | 'stopped' | 'ended' | 'failed'
+
 type PlayOptions = {
   text: string
   speaker?: CoachSpeakerId
@@ -69,6 +78,8 @@ type PlayOptions = {
   onSource?: (source: 'static' | 'speech') => void
   /** Called exactly once per failed attempt, with the reason above. */
   onError?: (reason: ReadAloudFailureReason) => void
+  /** Actual playback state transitions (see ReadAloudPlaybackState). */
+  onState?: (state: ReadAloudPlaybackState) => void
 }
 
 type ActiveSession = {
@@ -76,6 +87,24 @@ type ActiveSession = {
   stop: () => void
   onEnd?: () => void
   clearWatchdog: () => void
+  state: ReadAloudPlaybackState
+  emit: (state: ReadAloudPlaybackState) => void
+}
+
+function makeSession(options: PlayOptions, stop: () => void, clearWatchdog: () => void): ActiveSession {
+  const session: ActiveSession = {
+    owner: options.owner,
+    stop,
+    onEnd: () => options.onEnd?.(),
+    clearWatchdog,
+    state: 'idle',
+    emit: (state) => {
+      if (session.state === state) return
+      session.state = state
+      options.onState?.(state)
+    },
+  }
+  return session
 }
 
 let activeSession: ActiveSession | null = null
@@ -95,6 +124,7 @@ export function stopCoachAudio(notify = true, owner?: symbol): void {
   if (!session || (owner !== undefined && session.owner !== owner)) return
   activeSession = null
   session.clearWatchdog()
+  if (session.state === 'loading' || session.state === 'playing') session.emit('stopped')
   try {
     session.stop()
   } catch {
@@ -107,6 +137,7 @@ function finish(session: ActiveSession): void {
   if (activeSession !== session) return
   session.clearWatchdog()
   activeSession = null
+  session.emit('ended')
   session.onEnd?.()
 }
 
@@ -116,7 +147,14 @@ function fail(session: ActiveSession, reason: ReadAloudFailureReason, onError?: 
   // OPS-080 lifecycle: a failed session must actually stop its playback.
   // Without this, a watchdog timeout leaves the utterance queued in the
   // speech engine and it can play late, overlapping the next clip.
-  stopCoachAudio(false)
+  activeSession = null
+  session.clearWatchdog()
+  try {
+    session.stop()
+  } catch {
+    // A stopped or disposed media element must never break the lesson.
+  }
+  session.emit('failed')
   onError?.(reason)
   session.onEnd?.()
 }
@@ -136,6 +174,7 @@ function playSpeech(options: PlayOptions): boolean {
     // No static clip was found either (callers route here only then, or from
     // the static fallback which suppresses this reason): the browser cannot
     // speak at all.
+    options.onState?.('failed')
     options.onError?.('no-source')
     return false
   }
@@ -162,9 +201,9 @@ function playSpeech(options: PlayOptions): boolean {
       watchdog = null
     }
   }
-  const session: ActiveSession = {
-    owner: options.owner,
-    stop: () => {
+  const session = makeSession(
+    options,
+    () => {
       clearWatchdog()
       try {
         synth.cancel()
@@ -172,12 +211,15 @@ function playSpeech(options: PlayOptions): boolean {
         // Ignore; the button state still resets through onEnd / unmount.
       }
     },
-    onEnd: () => options.onEnd?.(),
     clearWatchdog,
+  )
+  utterance.onstart = () => {
+    if (activeSession === session) session.emit('playing')
   }
   utterance.onend = () => finish(session)
   utterance.onerror = () => fail(session, 'speech-error', options.onError)
   activeSession = session
+  session.emit('loading')
   try {
     synth.speak(utterance)
     if (activeSession === session) {
@@ -187,7 +229,9 @@ function playSpeech(options: PlayOptions): boolean {
     return true
   } catch {
     if (activeSession === session) {
-      stopCoachAudio(false)
+      activeSession = null
+      session.clearWatchdog()
+      session.emit('failed')
       options.onError?.('speech-error')
     }
     return false
@@ -205,9 +249,9 @@ function playStatic(entry: { file: string }, options: PlayOptions): boolean {
   audio.preload = 'auto'
   let watchdog: ReturnType<typeof setTimeout> | undefined
   const clearWatchdog = () => clearTimeout(watchdog)
-  const session: ActiveSession = {
-    owner: options.owner,
-    stop: () => {
+  const session = makeSession(
+    options,
+    () => {
       try {
         audio.pause()
         audio.removeAttribute('src')
@@ -216,12 +260,19 @@ function playStatic(entry: { file: string }, options: PlayOptions): boolean {
         // Never let media cleanup throw into React.
       }
     },
-    onEnd: () => options.onEnd?.(),
     clearWatchdog,
-  }
+  )
   const fallback = (): boolean => {
     if (activeSession !== session) return false
-    stopCoachAudio(false)
+    // Internal handover to the browser voice: not a user stop, so no
+    // 'stopped' state; the speech session continues from 'loading'.
+    activeSession = null
+    session.clearWatchdog()
+    try {
+      session.stop()
+    } catch {
+      // Never let media cleanup throw into React.
+    }
     // The clip exists in the manifest but its file cannot play. The browser
     // voice is the only remaining path: if it cannot start either, the
     // failure is the missing/unplayable resource, not a generic no-source.
@@ -250,9 +301,13 @@ function playStatic(entry: { file: string }, options: PlayOptions): boolean {
     lastPosition = audio.currentTime
     watchForStall()
   }
+  audio.onplaying = () => {
+    if (activeSession === session) session.emit('playing')
+  }
   audio.onended = () => finish(session)
   audio.onerror = fallback
   activeSession = session
+  session.emit('loading')
   watchForStall()
   options.onSource?.('static')
   try {
@@ -290,7 +345,12 @@ export function playCoachAudio(options: PlayOptions): boolean {
 export function readAloud(
   text: string,
   onEnd?: () => void,
-  options: { speaker?: CoachSpeakerId; audioKey?: string; onError?: PlayOptions['onError'] } = {},
+  options: {
+    speaker?: CoachSpeakerId
+    audioKey?: string
+    onError?: PlayOptions['onError']
+    onState?: PlayOptions['onState']
+  } = {},
 ): boolean {
   return playCoachAudio({
     text,
@@ -298,6 +358,7 @@ export function readAloud(
     speaker: options.speaker ?? 'xiaoxiao',
     audioKey: options.audioKey,
     onError: options.onError,
+    onState: options.onState,
   })
 }
 
@@ -333,13 +394,14 @@ function ReadAloudClipButton({
     () => !!text && coachAudioSourceFor({ text, speaker, audioKey }) !== null,
     () => false,
   )
-  const [speaking, setSpeaking] = useState(false)
+  const [playback, setPlayback] = useState<ReadAloudPlaybackState>('idle')
   const [source, setSource] = useState<'static' | 'speech' | null>(null)
   // OPS-080: a failed attempt leaves a one-line, child-readable note instead
   // of silence. Cleared on the next click.
   const [failure, setFailure] = useState<ReadAloudFailureReason | null>(null)
   const [owner] = useState(() => Symbol())
   useLayoutEffect(() => () => stopCoachAudio(false, owner), [owner])
+  const active = playback === 'loading' || playback === 'playing'
 
   if (!text) return null
 
@@ -374,20 +436,19 @@ function ReadAloudClipButton({
         type="button"
         className={`kc-read-aloud${className ? ` ${className}` : ''}`}
         data-testid={testId}
-        data-speaking={speaking ? 'true' : 'false'}
+        data-speaking={playback === 'playing' ? 'true' : 'false'}
         data-audio-source={source ?? undefined}
-        data-readaloud-state={failure ? 'failed' : speaking ? 'speaking' : 'idle'}
+        data-readaloud-state={failure ? 'failed' : playback}
         aria-label={`${label}：把这段话读出来`}
-        aria-pressed={speaking}
+        aria-pressed={active}
+        aria-busy={playback === 'loading'}
         onClick={() => {
-          if (speaking) {
+          if (active) {
             stopCoachAudio(false, owner)
-            setSpeaking(false)
             setSource(null)
             return
           }
           setFailure(null)
-          setSpeaking(true)
           setSource(null)
           const started = playCoachAudio({
             text,
@@ -396,19 +457,19 @@ function ReadAloudClipButton({
             owner,
             onSource: setSource,
             onError: setFailure,
-            onEnd: () => {
-              setSpeaking(false)
-              setSource(null)
+            onState: (state) => {
+              setPlayback(state)
+              if (state !== 'loading' && state !== 'playing') setSource(null)
             },
           })
           if (!started) {
-            setSpeaking(false)
+            setPlayback('failed')
             setSource(null)
             setFailure((reason) => reason ?? 'no-source')
           }
         }}
       >
-        {speaking ? '⏹ 停一停' : `🔊 ${label}`}
+        {playback === 'loading' ? '⏳ 加载中…' : playback === 'playing' ? '⏹ 停一停' : `🔊 ${label}`}
       </button>
       {failure ? (
         <span

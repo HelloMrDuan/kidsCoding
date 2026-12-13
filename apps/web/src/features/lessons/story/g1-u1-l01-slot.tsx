@@ -38,6 +38,7 @@ import {
 import { getKidsBlockLabel } from '@/features/lessons/blockly/block-labels'
 import type { ProgramBlock } from '@/features/lessons/blockly/program-tree'
 import { ReadAloudButton } from '@/features/lessons/voice/read-aloud'
+import { PracticeHintCoachCard } from '@/features/lessons/workspace/practice-hint-coach'
 import type { EditorSlotProps, JudgmentResult } from '@/features/lessons/workspace/workspace-slots'
 import { LessonDraftOwnerContext } from '@/features/lessons/lesson-draft-boundary'
 import { recordCourseCompletion } from '@/features/progress/course-completion'
@@ -662,6 +663,7 @@ export function StoryEditorSlot({ initial, onChange, editable, shell, onJudgment
           第 {draft.stepIndex + 1} / {lesson.steps.length} 关{passedHere ? ' ✓' : ''}
         </p>
         {v3 ? (
+          <>
           <div className="kc-v3-task-copy">
             <h3 data-testid="g1-u1-l01-step-title">
               第 {draft.stepIndex + 1} 关：{step.title}
@@ -678,6 +680,11 @@ export function StoryEditorSlot({ initial, onChange, editable, shell, onJudgment
               label="听任务"
             />
           </div>
+          {/* OPS-093: independent-practice tiered hints with read-aloud,
+              mirroring L02. Formal classroom provides no practice context,
+              so the card renders null there. */}
+          <PracticeHintCoachCard />
+          </>
         ) : (
           <h3 data-testid="g1-u1-l01-step-title">
             第 {draft.stepIndex + 1} 关：{step.title}

@@ -12,6 +12,7 @@ import { TurnTakingEditorSlot } from './g1-u1-l02-slot'
 import { emptyStoryDraft } from './story-draft'
 import { StoryLessonEditorSlot } from './story-lesson-slot'
 import { getStoryLesson } from './story-registry'
+import { PracticeHintCoachContext } from '@/features/lessons/workspace/practice-hint-coach'
 
 vi.mock('@/features/lessons/blockly/blockly-workspace', () => ({
   BlocklyWorkspace: () => <div data-testid="mock-blockly" />,
@@ -19,6 +20,7 @@ vi.mock('@/features/lessons/blockly/blockly-workspace', () => ({
 
 class Utterance {
   voice?: SpeechSynthesisVoice
+  onstart?: () => void
   onerror?: () => void
 
   constructor(readonly text: string) {}
@@ -39,7 +41,7 @@ describe('OPS-093 G1 classroom teaching audio', () => {
     ['g1-u1-l01', G1_U1_L01_STORY_LESSON, StoryEditorSlot, emptyL01Draft()],
     ['g1-u1-l02', G1_U1_L02_STORY_LESSON, TurnTakingEditorSlot, emptyL02Draft()],
   ] as const)('%s reads the current prompt and lets the child retry a failed reflection', async (testId, lesson, Slot, initial) => {
-    const speak = vi.fn<(utterance: Utterance) => void>()
+    const speak = vi.fn<(utterance: Utterance) => void>((utterance) => utterance.onstart?.())
     const cancel = vi.fn()
     vi.stubGlobal('SpeechSynthesisUtterance', Utterance)
     vi.stubGlobal('speechSynthesis', { getVoices: () => localVoices, speak, cancel })
@@ -66,7 +68,7 @@ describe('OPS-093 G1 classroom teaching audio', () => {
     act(() => speak.mock.lastCall?.[0]?.onerror?.())
     expect(reflection).toHaveAttribute('data-readaloud-state', 'failed')
     fireEvent.click(reflection)
-    expect(reflection).toHaveAttribute('data-readaloud-state', 'speaking')
+    expect(reflection).toHaveAttribute('data-readaloud-state', 'playing')
     expect(speak).toHaveBeenCalledTimes(4)
   })
 
@@ -103,6 +105,24 @@ describe('OPS-093 G1 classroom teaching audio', () => {
       expect(loaded.at(-1)).toBe(clip!.file)
     }
     expect(loaded).toHaveLength(2)
-    expect(screen.getByTestId('story-read-reflection')).toHaveAttribute('data-readaloud-state', 'idle')
+    expect(screen.getByTestId('story-read-reflection')).toHaveAttribute('data-readaloud-state', 'stopped')
+  })
+
+  it('OPS-093: G1-U1-L01 independent practice shows the tiered hint card with read-aloud', async () => {
+    const speak = vi.fn<(utterance: Utterance) => void>((utterance) => utterance.onstart?.())
+    vi.stubGlobal('SpeechSynthesisUtterance', Utterance)
+    vi.stubGlobal('speechSynthesis', { getVoices: () => localVoices, speak, cancel: vi.fn() })
+    const hints = ['练习提示一', '练习提示二', '练习提示三'] as const
+    render(
+      <PracticeHintCoachContext.Provider value={{ key: 'ex-1', title: '独立练习', hints }}>
+        <StoryEditorSlot lessonId="G1-U1-L01" initial={emptyL01Draft()} onChange={vi.fn()} editable v3 />
+      </PracticeHintCoachContext.Provider>,
+    )
+    await screen.findByTestId('mock-blockly')
+    fireEvent.click(screen.getByTestId('practice-step-coach-show'))
+    expect(screen.getByTestId('practice-step-coach-hint-1')).toHaveTextContent('练习提示一')
+    fireEvent.click(screen.getByTestId('practice-step-coach-read-hint-1'))
+    expect(speak.mock.lastCall?.[0]?.text).toBe('练习提示一')
+    expect(screen.getByTestId('practice-step-coach-read-hint-1')).toHaveAttribute('data-readaloud-state', 'playing')
   })
 })
