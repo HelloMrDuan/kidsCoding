@@ -5271,7 +5271,7 @@
               ],
               "evidence": {
                 "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/659",
-                "verification": "布局已合并（PR #660，FINAL PASS 绑定 8ddd941e268eff112587868cfb716f2334b4c286，93 项 CI 90 success/3 skipped；G0/G1 47/47、G2 91/91、lesson-workspace 127 通过/2 跳过、301 个练习及项目布局覆盖、1280×720 原失败三例通过、G3 本地真实 Chrome 14/14；merge dfcfb40679a7a42183852f6090cd9a08fbcb5b61，main CI 86 全绿）。语音分支基于 89fba7d6（PR #659）：真实 Chrome 核查 G0 课堂和练习完整运行反馈、练习恢复、切关停播、启蒙小结果精确录音、G1 故事场景及 G2 U4 已有朗读；OPS-059 校验 1408 个原录音可用；新增录音试听与其余入口补齐待验收。语音同步最新 main 待独立复审。"
+                "verification": "布局已合并（PR #660，FINAL PASS 绑定 8ddd941e268eff112587868cfb716f2334b4c286，93 项 CI 90 success/3 skipped；G0/G1 47/47、G2 91/91、lesson-workspace 127 通过/2 跳过、301 个练习及项目布局覆盖、1280×720 原失败三例通过、G3 本地真实 Chrome 14/14；merge dfcfb40679a7a42183852f6090cd9a08fbcb5b61，main CI 86 全绿）。语音分支基于 89fba7d6（PR #659）：真实 Chrome 核查 G0 课堂和练习完整运行反馈、练习恢复、切关停播、启蒙小结果精确录音、G1 故事场景及 G2 U4 已有朗读；OPS-059 校验 1408 个原录音可用；新增录音试听与其余入口补齐待验收。语音同步最新 main 待独立复审。 FINAL PASS 绑定 HEAD 6040a7e1（语音收口：剩余接线/播放状态机/覆盖清单 1418 复用+54 缺失），CI 91（88/3），语音 12/12、G0/G1 47/47、G2 91/91、lesson-workspace 127/2。人工试听与缺失补录纳入 prerelease 验收，不提前 completed。"
               },
               "notes": "2026-12-12 已批准实施。语音与布局各用独立分支和 PR，共用本条 Task-ID，合并依台账门禁串行协调。"
             },
