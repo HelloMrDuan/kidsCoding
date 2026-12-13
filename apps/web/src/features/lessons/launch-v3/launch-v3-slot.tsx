@@ -167,7 +167,7 @@ export function LaunchEditorSlot({ initial, onChange, editable, shell, onJudgmen
    * 复审 HOLD P1：「刚完成的小结果」卡（对齐原课堂 handleNext 的 setFeedback）。
    * 过关后显示 practiceStep.done 或 progress 文案；切到新关后保留到下一次过关或离开本关时更新。
    */
-  const [stepFeedback, setStepFeedback] = useState<string | null>(null)
+  const [stepFeedback, setStepFeedback] = useState<{ text: string; audioKey: string } | null>(null)
 
   const {
     cloudSyncState,
@@ -242,9 +242,8 @@ export function LaunchEditorSlot({ initial, onChange, editable, shell, onJudgmen
   const step = steps[safeIndex]
   const stepId = step?.id ?? ''
   useEffect(() => {
-    stopCoachAudio(false)
-    return () => stopCoachAudio(false)
-  }, [stepId])
+    stopCoachAudio()
+  }, [lessonId, stepId])
   const savedBlocks = draft.programs[stepId]
   const blocks: ProgramBlock[] = savedBlocks ?? launchStarterProgram(lessonId, stepId)
   const passedHere = draft.passed.includes(stepId)
@@ -266,9 +265,13 @@ export function LaunchEditorSlot({ initial, onChange, editable, shell, onJudgmen
   // 「刚完成的小结果」显示进度文案，而不是空着。
   const resumedAtFollowUp = draft.stepIndex > 0 && Boolean(practiceStep || mistakeStep)
   useEffect(() => {
-    if (resumedAtFollowUp) setStepFeedback((current) => current ?? getFoundationLessonFeedback(lessonId, 'progress'))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [resumedAtFollowUp])
+    if (resumedAtFollowUp) {
+      setStepFeedback((current) => current ?? {
+        text: getFoundationLessonFeedback(lessonId, 'progress'),
+        audioKey: `${lessonId}/completion`,
+      })
+    }
+  }, [lessonId, resumedAtFollowUp])
   const hintState = buildHintState({ failedAttempts: draft.failures, hintLayers: lesson?.hintLayers ?? [] })
   const coach = buildLaunchCoach(lessonId, safeIndex, sessionState.observed.includes(stepId))
   const remedialCopy = coach?.hints[2] ?? '先读当前关卡片，再试一次。'
@@ -533,7 +536,13 @@ export function LaunchEditorSlot({ initial, onChange, editable, shell, onJudgmen
     if (!isLastStep) {
       goToStep(current.stepIndex + 1)
       // 复审 HOLD P1：恢复「刚完成的小结果」（原课堂 handleNext：practiceStep.done 或 progress 文案）。
-      setStepFeedback(practiceStep ? practiceStep.done : getFoundationLessonFeedback(lessonId, 'progress'))
+      setStepFeedback(practiceStep ? {
+        text: practiceStep.done,
+        audioKey: `${lessonId}/${stepId}/practice-done`,
+      } : {
+        text: getFoundationLessonFeedback(lessonId, 'progress'),
+        audioKey: `${lessonId}/completion`,
+      })
       setNotice(
         practiceStep
           ? `第 ${current.stepIndex + 1} 关已完成。${practiceStep.done}`
@@ -667,14 +676,14 @@ export function LaunchEditorSlot({ initial, onChange, editable, shell, onJudgmen
           <div className="kc-feedback kc-feedback-success" data-testid="lesson-feedback-card">
             <p className="kc-feedback-title">刚完成的小结果</p>
             <div className="flex flex-wrap items-start gap-2">
-              <p className="mt-1 flex-1" data-testid="lesson-feedback-preview">{stepFeedback}</p>
+              <p className="mt-1 flex-1" data-testid="lesson-feedback-preview">{stepFeedback.text}</p>
               <ReadAloudButton
-                key={stepFeedback}
-                text={stepFeedback}
+                key={stepId}
+                text={stepFeedback.text}
                 testId="launch-read-feedback"
                 label="听鼓励"
                 speaker="xiaoyi"
-                audioKey={`${lesson.id}/completion`}
+                audioKey={stepFeedback.audioKey}
                 className="kc-read-aloud-sm"
               />
             </div>

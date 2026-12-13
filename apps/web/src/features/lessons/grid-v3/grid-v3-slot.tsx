@@ -140,12 +140,10 @@ export function GridEditorSlot({ initial, onChange, editable, shell, onJudgment 
   const step = lesson.steps[stepIndex]
   const coach = buildGridCoach(lesson, step, stepIndex)
   const stepId = step.id
-  // OPS-059: switching the current step (or leaving the lesson) stops the one
-  // teaching clip. The shared controller never touches run/drum sound effects.
+  // A recording can outlive its task card while moving to the next step.
   useEffect(() => {
-    stopCoachAudio(false)
-    return () => stopCoachAudio(false)
-  }, [stepId])
+    stopCoachAudio()
+  }, [lesson.id, stepId])
   const blocks: ProgramBlock[] = draft.programs[stepId] ?? gridStarterProgram(step)
   const passedHere = draft.passed.includes(stepId)
   const isLastStep = stepIndex >= lesson.steps.length - 1

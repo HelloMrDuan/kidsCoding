@@ -162,16 +162,27 @@ describe('OPS-059 static coach audio', () => {
     expect(byHash.size).toBeLessThan(coachAudioManifest.entries.length)
   })
 
-  it('looks up by audio key, exact text, and the longest contained diagnosis', () => {
+  it('requires the complete teaching text and requested role even for an explicit key', () => {
     const task = coachAudioManifest.entries.find((entry) => entry.category === 'task' && entry.available)!
-    expect(findCoachAudio({ text: 'other text', audioKey: task.audioKey })?.audioKey).toBe(task.audioKey)
-    expect(findCoachAudio({ text: `  ${task.text}  `, speaker: task.speaker })?.text).toBe(task.text)
+    const otherSpeaker = task.speaker === 'xiaoxiao' ? 'xiaoyi' : 'xiaoxiao'
+    expect(findCoachAudio({ text: task.text, audioKey: task.audioKey, speaker: task.speaker })?.audioKey).toBe(task.audioKey)
+    expect(findCoachAudio({ text: '完全无关的文案', audioKey: task.audioKey, speaker: task.speaker })).toBeNull()
+    expect(findCoachAudio({ text: task.text, audioKey: task.audioKey, speaker: otherSpeaker })?.audioKey).not.toBe(task.audioKey)
+    expect(findCoachAudio({ text: `  ${task.text}  `, speaker: task.speaker, audioKey: 'unrelated-key' })?.text).toBe(task.text)
 
     const diagnosis = coachAudioManifest.entries.find(
       (entry) => entry.category === 'error' && entry.available && entry.text.length > 12,
     )!
     const dynamic = `你猜“向右走一格”，猜对了！${diagnosis.text}（看看小狐狸的积木）`
-    expect(findCoachAudio({ text: dynamic, speaker: diagnosis.speaker })?.text).toBe(diagnosis.text)
+    expect(findCoachAudio({ text: dynamic, speaker: diagnosis.speaker, audioKey: diagnosis.audioKey })).toBeNull()
+  })
+
+  it('resolves Launch practice feedback to the step recording even with a stale completion key', () => {
+    const lesson = 'lesson-02-forest-greeting'
+    const audioKey = `${lesson}/step-3/practice-done`
+    const step = coachAudioIndex.entries.find((entry) => entry.audioKey === audioKey)!
+    const result = findCoachAudio({ text: step.text, speaker: step.speaker, audioKey: `${lesson}/completion` })
+    expect(result?.file).toBe(step.file)
   })
 
   it('keeps the unverified Edge-TTS batch out of production approval', () => {

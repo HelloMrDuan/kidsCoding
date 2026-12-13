@@ -24,6 +24,7 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState, type CSS
 import { PracticeWorkbenchBar, PracticeWorkbenchContext } from '@/features/practice/practice-workbench'
 import { LessonDraftOwnerContext } from '../lesson-draft-boundary'
 import { BlocklyStudioLayout, type StudioPane } from './blockly-studio-layout'
+import { ReadAloudButton } from '../voice/read-aloud'
 
 import {
   DEMO_HAT,
@@ -1437,7 +1438,14 @@ export function LessonWorkspace({
                   {revealedHints > index ? (
                     <>
                       <strong>{hint.title}：</strong>
-                      {hint.text}
+                      {hint.text}{' '}
+                      <ReadAloudButton
+                        text={hint.text}
+                        testId={`ws-read-hint-${index + 1}`}
+                        label={`听第 ${index + 1} 级提示`}
+                        audioKey={`${contract.lessonId}/hint-${index + 1}`}
+                        className="kc-read-aloud-sm"
+                      />
                     </>
                   ) : (
                     <button
@@ -1455,7 +1463,16 @@ export function LessonWorkspace({
             : contract.hints.map((hint, index) => (
                 <li key={index}>
                   {revealedHints > index ? (
-                    hint
+                    <>
+                      {hint}{' '}
+                      <ReadAloudButton
+                        text={hint}
+                        testId={`ws-read-hint-${index + 1}`}
+                        label={`听第 ${index + 1} 级提示`}
+                        audioKey={`${contract.lessonId}/hint-${index + 1}`}
+                        className="kc-read-aloud-sm"
+                      />
+                    </>
                   ) : (
                     <button
                       type="button"

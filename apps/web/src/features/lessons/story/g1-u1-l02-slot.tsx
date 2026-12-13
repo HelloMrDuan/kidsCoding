@@ -40,7 +40,7 @@ import { getKidsBlockLabel } from '@/features/lessons/blockly/block-labels'
 import type { ProgramBlock } from '@/features/lessons/blockly/program-tree'
 import { ReadAloudButton } from '@/features/lessons/voice/read-aloud'
 import { BlocklyStudioMission, BlocklyStudioSteps } from '@/features/lessons/workspace/blockly-studio-layout'
-import { PracticeHintCoachCard } from '@/features/lessons/workspace/practice-hint-coach'
+import { PracticeHintCoachCard, PracticeHintCoachContext } from '@/features/lessons/workspace/practice-hint-coach'
 import type { EditorSlotProps, JudgmentResult } from '@/features/lessons/workspace/workspace-slots'
 import { LessonDraftOwnerContext } from '@/features/lessons/lesson-draft-boundary'
 import { recordCourseCompletion } from '@/features/progress/course-completion'
@@ -103,6 +103,7 @@ export function TurnTakingEditorSlot({
   // OPS-088: classroom gets G1_U1_L02_STORY_LESSON + the default judge; a dialogue
   // practice injects its one-step lesson and practice judge (same judgeTurnTakingProgram).
   const { lesson, judge } = useTurnTakingLesson()
+  const isPractice = useContext(PracticeHintCoachContext) !== null
   const draftOwner = useContext(LessonDraftOwnerContext)
   const [draft, setDraft] = useState<StorySlotData>(() => coerceStoryDraft(initial, lesson))
   const draftRef = useRef(draft)
@@ -340,9 +341,20 @@ export function TurnTakingEditorSlot({
   }
 
   if (draft.finished) {
+    const completion = `🎉 ${lesson.title}：${lesson.steps.length} 关全部真的跑通了！`
     return (
       <section data-testid="g1-u1-l02-finished">
-        <p>🎉 {lesson.title}：{lesson.steps.length} 关全部真的跑通了！</p>
+        <p>{completion}</p>
+        {!isPractice && (
+          <ReadAloudButton
+            text={completion}
+            testId="g1-u1-l02-read-completion"
+            label="听完成回顾"
+            speaker="xiaoyi"
+            audioKey={`${lesson.id}/completion`}
+            className="kc-read-aloud-sm"
+          />
+        )}
         <p>给家长：{lesson.parentQuestion}</p>
         <p>这是实验课，成绩只保存在本机，不是正式课程成绩。</p>
         <div>
@@ -423,6 +435,16 @@ export function TurnTakingEditorSlot({
   const predictBlock = (
     <div data-testid="g1-u1-l02-predict">
       <p>🤔 {step.predict}</p>
+      {!isPractice && (
+        <ReadAloudButton
+          text={step.predict}
+          testId="g1-u1-l02-read-predict"
+          label="听预测"
+          speaker="xiaoyi"
+          audioKey={`${lesson.id}/${step.id}/predict`}
+          className="kc-read-aloud-sm"
+        />
+      )}
       {step.predictChoices ? (
         <div data-testid="g1-u1-l02-predict-choices">
           {step.predictChoices.map((choice, i) => (
@@ -458,6 +480,14 @@ export function TurnTakingEditorSlot({
   const creativeBlock = step.creative ? (
     <div data-testid="g1-u1-l02-creative">
       <p>🎤 {step.creative.prompt}</p>
+      <ReadAloudButton
+        text={step.creative.prompt}
+        testId="g1-u1-l02-read-creative"
+        label="听创作提示"
+        speaker="xiaoyi"
+        audioKey={`${lesson.id}/${step.id}/creative-prompt`}
+        className="kc-read-aloud-sm"
+      />
     </div>
   ) : null
 
@@ -563,6 +593,14 @@ export function TurnTakingEditorSlot({
   const reflectionBlock = step.kind === 'review' ? (
     <div data-testid="g1-u1-l02-reflection">
       <p>💭 想一想：{lesson.reflection.question}</p>
+      <ReadAloudButton
+        text={lesson.reflection.question}
+        testId="g1-u1-l02-read-reflection"
+        label="听问题"
+        speaker="xiaoyi"
+        audioKey={`${lesson.id}/${step.id}/question`}
+        className="kc-read-aloud-sm"
+      />
       <div>
         {lesson.reflection.options.map((option, i) => (
           <button

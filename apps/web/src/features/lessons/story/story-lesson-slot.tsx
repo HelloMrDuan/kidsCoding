@@ -15,7 +15,7 @@ import { getKidsBlockLabel } from '@/features/lessons/blockly/block-labels'
 import type { ProgramBlock } from '@/features/lessons/blockly/program-tree'
 import { ReadAloudButton } from '@/features/lessons/voice/read-aloud'
 import { BlocklyStudioMission, BlocklyStudioSteps } from '@/features/lessons/workspace/blockly-studio-layout'
-import { PracticeHintCoachCard } from '@/features/lessons/workspace/practice-hint-coach'
+import { PracticeHintCoachCard, PracticeHintCoachContext } from '@/features/lessons/workspace/practice-hint-coach'
 import { LessonDraftOwnerContext } from '@/features/lessons/lesson-draft-boundary'
 import { recordCourseCompletion } from '@/features/progress/course-completion'
 import type { EditorSlotProps, JudgmentResult } from '@/features/lessons/workspace/workspace-slots'
@@ -109,6 +109,7 @@ export function StoryLessonEditorSlot({
   onRunRequest,
 }: StoryLessonEditorProps) {
   const lesson = useStoryLesson(lessonId)
+  const isPractice = useContext(PracticeHintCoachContext) !== null
   const draftOwner = useContext(LessonDraftOwnerContext)
   const [draft, setDraft] = useState<StoryDraft | null>(() => {
     if (!lesson) return null
@@ -499,6 +500,16 @@ export function StoryLessonEditorSlot({
   const reflection = step.kind === 'review' ? (
     <fieldset data-testid="story-reflection" style={{ marginTop: 12, border: '1px solid #d6e2f2', borderRadius: 12, padding: 10 }}>
       <legend style={{ fontWeight: 800 }}>{step.reflection?.question ?? '想一想'}</legend>
+      {step.reflection && (
+        <ReadAloudButton
+          text={step.reflection.question}
+          testId="story-read-reflection"
+          label="听问题"
+          speaker="xiaoyi"
+          audioKey={`${lesson.id}/${step.id}/question`}
+          className="kc-read-aloud-sm"
+        />
+      )}
       {Object.entries(step.reflection?.options ?? {}).map(([key, option]) => (
         <label key={key} style={{ display: 'block', margin: '6px 0' }}>
           <input
@@ -533,7 +544,19 @@ export function StoryLessonEditorSlot({
     <>
       <ol>
         {step.hints.map((hint, index) => (
-          <li key={index}>{hint}</li>
+          <li key={index}>
+            {hint}
+            {!isPractice && (
+              <ReadAloudButton
+                text={hint}
+                testId={`story-read-hint-${index + 1}`}
+                label={`听第 ${index + 1} 层提示`}
+                speaker="xiaoxiao"
+                audioKey={`${lesson.id}/${step.id}/hint-${index + 1}`}
+                className="kc-read-aloud-sm"
+              />
+            )}
+          </li>
         ))}
       </ol>
       <ul>
@@ -556,10 +579,21 @@ export function StoryLessonEditorSlot({
     </>
   )
 
+  const completion = `🎉 ${lesson.title}：全部关卡完成。作品已交给外壳保存。`
   const finished = draft.finished ? (
-    <p data-testid="story-finished" style={{ fontWeight: 800, color: '#1f7a3d' }}>
-      🎉 {lesson.title}：全部关卡完成。作品已交给外壳保存。
-    </p>
+    <>
+      <p data-testid="story-finished" style={{ fontWeight: 800, color: '#1f7a3d' }}>{completion}</p>
+      {!isPractice && (
+        <ReadAloudButton
+          text={completion}
+          testId="story-read-completion"
+          label="听完成回顾"
+          speaker="xiaoyi"
+          audioKey={`${lesson.id}/completion`}
+          className="kc-read-aloud-sm"
+        />
+      )}
+    </>
   ) : null
 
   return (

@@ -42,6 +42,7 @@ export function StepCoachCard({
             testId={`${testId}-read-question`}
             label="听问题"
             speaker="xiaoyi"
+            audioKey={audioKeyPrefix ? `${audioKeyPrefix}/${coach.kind === 'create' ? 'creative-question' : 'question'}` : undefined}
             className="kc-read-aloud-sm"
           />
         </div>

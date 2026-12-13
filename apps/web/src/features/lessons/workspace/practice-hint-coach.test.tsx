@@ -1,9 +1,12 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { PracticeHintCoachCard, PracticeHintCoachContext, practiceHintStepCoach, type PracticeHintCoach } from './practice-hint-coach'
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+})
 
 const HINTS: [string, string, string] = ['先看看兔子和狐狸谁先开口。', '两句话之间要换一位朋友说。', '拖入“切换到另一位朋友”，再接“说一句话”。']
 const value = (key = 'G1-U1-L02/basic', title = '兔子先问好'): PracticeHintCoach => ({ key, title, hints: HINTS })
@@ -61,6 +64,42 @@ describe('OPS-088 PracticeHintCoachCard（V3 练习任务栏三级提示入口�
     )
     expect(screen.getByTestId('practice-step-coach-show')).toBeInTheDocument()
     expect(screen.queryByTestId('practice-step-coach-hint-1')).toBeNull()
+  })
+
+  it('OPS-093 reads only the revealed hint and stops it when the exercise changes', () => {
+    class Utterance {
+      constructor(readonly text: string) {}
+    }
+    const speak = vi.fn<(utterance: Utterance) => void>()
+    const cancel = vi.fn()
+    vi.stubGlobal('SpeechSynthesisUtterance', Utterance)
+    vi.stubGlobal('speechSynthesis', { getVoices: () => [], speak, cancel })
+    const { rerender } = renderCard(value())
+
+    expect(screen.queryByTestId('practice-step-coach-read-hint-1')).toBeNull()
+    fireEvent.click(screen.getByTestId('practice-step-coach-show'))
+    expect(screen.queryByTestId('practice-step-coach-read-hint-2')).toBeNull()
+    fireEvent.click(screen.getByTestId('practice-step-coach-read-hint-1'))
+    expect(speak.mock.lastCall?.[0]?.text).toBe(HINTS[0])
+    const cancelsAtStart = cancel.mock.calls.length
+    fireEvent.click(screen.getByTestId('practice-step-coach-more'))
+    expect(cancel.mock.calls.length).toBeGreaterThan(cancelsAtStart)
+    expect(screen.queryByTestId('practice-step-coach-read-hint-1')).toBeNull()
+    fireEvent.click(screen.getByTestId('practice-step-coach-read-hint-2'))
+    expect(speak.mock.lastCall?.[0]?.text).toBe(HINTS[1])
+
+    const cancelsBeforeSwitch = cancel.mock.calls.length
+    const next: PracticeHintCoach = { ...value('G1-U1-L02/advanced'), hints: ['再用新动作演一次。', HINTS[1], HINTS[2]] }
+    rerender(
+      <PracticeHintCoachContext.Provider value={next}>
+        <PracticeHintCoachCard />
+      </PracticeHintCoachContext.Provider>,
+    )
+    expect(cancel.mock.calls.length).toBeGreaterThan(cancelsBeforeSwitch)
+    expect(screen.queryByTestId('practice-step-coach-read-hint-2')).toBeNull()
+    fireEvent.click(screen.getByTestId('practice-step-coach-show'))
+    fireEvent.click(screen.getByTestId('practice-step-coach-read-hint-1'))
+    expect(speak.mock.lastCall?.[0]?.text).toBe(next.hints[0])
   })
 
   it('教练模型与 Grid/Event 单关 guided 练习同一规则：学一学（回顾为想一想），三层原样', () => {

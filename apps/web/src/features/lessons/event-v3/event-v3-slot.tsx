@@ -109,9 +109,8 @@ export function EventEditorSlot({ initial, onChange, editable, shell, onJudgment
   const coach = buildEventCoach(lesson, step, stepIndex)
   const stepId = step.id
   useEffect(() => {
-    stopCoachAudio(false)
-    return () => stopCoachAudio(false)
-  }, [stepId])
+    stopCoachAudio()
+  }, [lesson.id, stepId])
   const editing = sessionState.editing
   const actor: EventActorId = editing && step.editable.includes(editing) ? editing : step.editable[0]
   const actorRef = useRef(actor)
