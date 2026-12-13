@@ -13,7 +13,8 @@
  * 页面只读课程配置，不硬编码任何一课的判定规则。
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { PracticeWorkbenchBar, PracticeWorkbenchContext } from '@/features/practice/practice-workbench'
 
 import { ScratchBridgeClient, createGuiKeyboardForwarder } from '@/features/lessons/dance-show/gui-bridge'
 import { parseSb3, parseSb3File, projectHash } from '@/features/lessons/dance-show/evaluate-project'
@@ -135,6 +136,8 @@ function CoursePage({
   practice?: U4PracticePageConfig
 }) {
   /** Practice gets its own course draft row; the classroom draft stays untouched. */
+  const practiceWorkbench = useContext(PracticeWorkbenchContext)
+  const workbench = practice ? practiceWorkbench : null
   const storageKey = practice?.draftKey ?? lesson.id
   const address = useMemo(() => scratchGuiUrl(host)?.href ?? '', [host])
   const origin = useMemo(() => {
@@ -735,7 +738,15 @@ function CoursePage({
   const passedCount = lesson.levels.filter((item) => passedLevel(item.id)).length
 
   return (
-    <StudioShell lesson={studioLesson} saveState={saveState} saveMessage={saveMessage} shellControl={shellControl}>
+    <StudioShell
+      lesson={workbench ? { ...studioLesson, backHref: workbench.backHref } : studioLesson}
+      saveState={saveState}
+      saveMessage={saveMessage}
+      shellControl={shellControl}
+      backLabel={workbench?.navigation ? '回课堂' : undefined}
+      backTestId={workbench?.navigation ? 'practice-classroom-link' : undefined}
+      toolbar={workbench?.navigation ? <PracticeWorkbenchBar /> : undefined}
+    >
       <div
         data-testid="u4-studio-main"
         data-practice-testid={practice?.testId}
@@ -854,6 +865,7 @@ function CoursePage({
               <strong>这样做：</strong>
               {level.step}
             </p>
+            {workbench?.projectTask}
 
             <StepCoachCard
               key={`${lesson.id}-${level.id}`}

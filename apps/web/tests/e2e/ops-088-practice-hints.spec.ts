@@ -97,11 +97,12 @@ async function revealTiers(page: Page, item: Surface) {
   await expect(card).toContainText('提示看完了，先自己试一试。')
 }
 
-async function draftKey(page: Page): Promise<string> {
-  const text = await page.getByText(/^练习草稿键：/).first().textContent()
-  const key = (text ?? '').replace('练习草稿键：', '').trim()
-  expect(key).toMatch(/^kids-post-practice-v1:/)
-  return key
+async function savedDraftKey(page: Page): Promise<string> {
+  const keys = await page.evaluate(() =>
+    Object.keys(window.localStorage).filter((key) => key.startsWith('kids-post-practice-v1:')),
+  )
+  expect(keys).toHaveLength(1)
+  return keys[0]!
 }
 
 /** 积木、舞台、运行状态、判定与本机草稿的可比较快照。 */
@@ -133,7 +134,7 @@ for (const name of ['grid', 'event', 'story', 'dialogue', 'project']) {
     const item = surface(name)
     await page.setViewportSize({ width: 1440, height: 900 })
     await open(page, item)
-    const key = await draftKey(page)
+    await expect(page.getByText(/^练习草稿键：/)).toHaveCount(0)
 
     // 真实积木改一次程序，再真实运行到出判定。
     const before = await page.getByTestId('lesson-blockly-workspace').locator('svg.blocklySvg > g.blocklyWorkspace > g.blocklyBlockCanvas g.blocklyDraggable').count()
@@ -142,6 +143,7 @@ for (const name of ['grid', 'event', 'story', 'dialogue', 'project']) {
     await page.getByTestId(item.run).click()
     await expect(status(page)).toHaveAttribute('data-run', /^(passed|failed)$/, { timeout: 30_000 })
     await expect(page.getByTestId('studio-save-chip')).toHaveAttribute('data-state', 'saved', { timeout: 15_000 })
+    const key = await savedDraftKey(page)
     const settled = await workbenchState(page, item, key)
     expect(settled.blockCount).toBe(before + 1)
     expect(settled.draft).not.toBeNull()
