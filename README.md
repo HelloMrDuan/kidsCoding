@@ -1,41 +1,58 @@
-# kidsCoding
+# KidsCoding · 孩子编程星球
 
-A responsive kids coding learning platform repository.
+[English](README.en.md) · [在线预览](https://3000-agqv2gsjiybrpuen46a2rpxohe.instabox.tech/) · [路线图](ROADMAP.md) · [参与贡献](CONTRIBUTING.md) · [安全报告](SECURITY.md)
 
-Current repository contents:
-- MVP product spec: `docs/superpowers/specs/2026-03-30-kids-coding-mvp-design.md`
-- MVP implementation plan: `docs/superpowers/plans/2026-03-30-kids-coding-mvp.md`
-- MVP web app: `apps/web`
+[![课程与浏览器检查](https://github.com/HelloMrDuan/kidsCoding/actions/workflows/curriculum-content.yml/badge.svg?branch=main)](https://github.com/HelloMrDuan/kidsCoding/actions/workflows/curriculum-content.yml)
+[![任务台账检查](https://github.com/HelloMrDuan/kidsCoding/actions/workflows/task-tracking.yml/badge.svg?branch=main)](https://github.com/HelloMrDuan/kidsCoding/actions/workflows/task-tracking.yml)
+[![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-Current MVP scope:
-- responsive Web experience for mobile and desktop
-- onboarding with age routing and lightweight assessment
-- guided Blockly lesson flow and first animated story project
-- collectible cards and progress tracking
-- guest progress save and account binding
-- parent overview page
+KidsCoding 是面向儿童的项目式编程学习平台。孩子先预测程序会怎样运行，再搭建积木或编写代码，观察真实结果，找出错误并改做自己的作品。比如，让小狐狸走到目标格，或者给故事角色安排对白和场景切换。家长可以通过进度和作品了解孩子完成了什么。
 
-License:
-- Apache-2.0 in `LICENSE`
+## 体验课堂
 
+- [图形化启蒙 · 小狐狸认识按钮](https://3000-agqv2gsjiybrpuen46a2rpxohe.instabox.tech/learn/grid-lab/G0-U1-L01)
+- [故事动画 · G1-U1-L01](https://3000-agqv2gsjiybrpuen46a2rpxohe.instabox.tech/learn/story-lab/G1-U1-L01)
 
-## 产品开发主线（先读）
+以上是预发布体验入口。页面开放状态以预览站当前版本为准。
 
-- [产品总纲：开发唯一入口](docs/roadmap/README.md)
-- [当前真实仓库盘点](docs/roadmap/01-REPO-BASELINE.md)
-- [分阶段开发、逐批验收计划](docs/roadmap/02-PHASED-DELIVERY.md)
-- [国内成熟产品课程 + 页面对标规范](docs/roadmap/03-COMPETITOR-CONTENT-UI-BENCHMARK.md)
-- [儿童学习网站页面蓝图与 UI 验收](docs/roadmap/04-UI-EXPERIENCE-BLUEPRINT.md)
-- [国内头部产品视觉参考图谱与差距分析](docs/roadmap/05-CN-PRODUCT-REFERENCE-ATLAS.md)
-- [13 类页面具体实现与布局尺寸规范](docs/roadmap/06-PAGE-LEVEL-IMPLEMENTATION-SPEC.md)
-- [逐 PR 任务拆解、文件与验收清单](docs/roadmap/07-PR-BY-PR-IMPLEMENTATION-BACKLOG.md)
-- [432 课教学质量门槛与单元推进](docs/roadmap/08-CURRICULUM-QUALITY-AND-432-ROADMAP.md)
-- [课程教学品质独立 100 分评分与硬否决](docs/roadmap/09-TEACHING-QUALITY-GATE.md)
-- [Blockly / Python / Scratch 精品课示范验收](docs/roadmap/10-TEACHING-QUALITY-EXEMPLARS.md)
-- [**每次只交付一任务：状态更新与验收记录制度**](docs/roadmap/11-TASK-EXECUTION-POLICY.md)
-- [**任务进度总览**](docs/roadmap/12-TASK-STATUS-BOARD.md)
-- [**61 条产品/工程任务完整台账（JSON）**](docs/roadmap/task-register.json)
-- [**432 节课程逐课任务台账（JSON）**](docs/roadmap/lesson-task-register.json)
-- [**每次任务完成后必须更新的交付日志**](docs/roadmap/TASK-CHANGELOG.md)
+![真实课堂截图：在 Blockly 编辑器里搭建过桥程序，右侧舞台显示运行结果](docs/product/g0-u4-blockly/evidence/G0-U4-L01-desktop.png)
 
-全量课程目录不等于可运行/已发布课程。后续开发按阶段计划执行，PR 记录测试与合并证据。
+截图来自已归档的 [G0 条件课 Chrome 实测](docs/product/g0-u4-blockly/README.md)。另见 [G1 故事课堂实拍](docs/product/g1-u1-story/evidence/L03-desktop.png)和[验证记录](docs/product/g1-u1-story/README.md)。截图对应各自的验收版本。
+
+## 课程体系与产品能力
+
+| 学习方向 | 代表性活动 |
+| --- | --- |
+| 图形化启蒙与故事 | 用 Blockly 练习顺序、条件和事件，让角色移动、对话或切换场景。 |
+| Scratch 项目 | 在所支持的课堂里编辑角色脚本，运行舞台并保存作品。 |
+| Python | 在浏览器运行代码，查看输出、诊断反馈并修订程序。 |
+| 进阶与拓展大纲 | 规划 Web、AI、C++、机器人、网络安全、数学和 STEAM 等方向。 |
+
+课堂提供关卡提示、运行反馈和本机草稿恢复。学习地图、练习、作品和家长中心提供课堂之外的学习入口。运行器和开放范围因课程而异。
+
+## 可核验项目数据
+
+| 指标 | 已核验快照 |
+| --- | --- |
+| 课程设计规模 | 18 条路线、72 个单元、432 节大纲条目 |
+| 单元及组件测试 | `main` CI 执行 4,186 例：4,184 通过、2 预期失败 |
+| Chrome 端到端测试 | 同次 CI 的 Blockly 门禁：桌面和移动端合计 83 通过、7 跳过 |
+| Pull Request | 635 个 PR，436 个已合并，截至 2026-12-14 查询 |
+
+[统计口径、固定提交和 CI 原始记录](docs/repository-metrics.md)区分课程大纲、工程验证和正式发布。432 是课程设计规模，各课验收进度见[逐课台账](docs/roadmap/lesson-task-register.json)。
+
+## 本地开发与维护
+
+使用 Node.js 20（与 CI 一致），Web 应用位于 [`apps/web`](apps/web)。
+
+```sh
+cd apps/web
+npm ci
+npm run dev
+```
+
+打开 [本地开发站](http://localhost:3000)。涉及登录或云端功能时，参照[环境变量示例](apps/web/.env.example)使用开发环境。
+
+项目使用 Vitest、Playwright 和 GitHub Actions。每个 PR 对应一个 Task-ID，保留测试证据并由非作者复核。查看[贡献指南](CONTRIBUTING.md)、[CI 执行规范](docs/engineering/CI-EXECUTION-STANDARD.md)、[产品总纲](docs/roadmap/README.md)和[交付日志](docs/roadmap/TASK-CHANGELOG.md)。
+
+仓库采用 [Apache-2.0](LICENSE) 许可。
