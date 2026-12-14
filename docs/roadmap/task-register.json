@@ -5295,6 +5295,28 @@
                 "verification": "FINAL PASS 绑定 HEAD 942633f72247a0530070efabb2f257c8ad01c784；CI 14 项（11 success/3 skipped），lesson-workspace 原始日志 127 passed/2 skipped/0 failed，三视口账号隔离通过。仅改测试及台账，未改产品代码、未降低标准。"
               },
               "notes": "2026-12-13 根因报告 kc-platform-acceptance/lesson-workspace-root-cause.md；基线 main 89fba7d6。同步 #660 时 OPS-093 条目已并入，dependencies 已补回 OPS-093。"
+            },
+            {
+              "id": "OPS-095",
+              "title": "完善 KidsCoding GitHub 公开仓库首页",
+              "priority": "P2",
+              "category": "OPS",
+              "status": "in_review",
+              "dependencies": [],
+              "scope": "仅更新中英文 README、贡献与安全报告说明、公开路线图入口，以及 GitHub About、Topics 和网站链接。沿用已合并的产品截图、现行规范和 CI 证据。",
+              "acceptance": [
+                "中英文 README 说明实际学习体验，区分大纲规模、可体验课程与正式发布状态。",
+                "核验预发布地址、既有真实产品截图、课程目录规模、已执行测试与 GitHub PR 统计。",
+                "贡献、安全和路线图入口可追溯；检查台账和文档链接，保留独立审核。"
+              ],
+              "evidence": {
+                "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/662",
+                "tests": [
+                  "本地 PR 台账预检与 56 个 Markdown 本地链接或图片路径检查通过；核对两张已合并的真实 Chrome 截图。",
+                  "预发布首页及 G0/G1 示例入口匿名 HTTP 200，GitHub About、网站和 8 个 Topics 读取验证。历史测试统计见 docs/repository-metrics.md。"
+                ]
+              },
+              "notes": "2026-12-14：按负责人请求登记公开仓库首页专项。现有课程、产品 UI、CI 工作流和部署均不在范围内。"
             }
     ]
 }
