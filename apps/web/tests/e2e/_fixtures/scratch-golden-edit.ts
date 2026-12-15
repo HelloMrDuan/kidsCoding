@@ -59,7 +59,7 @@ export async function pickDropdown(frame: FrameLocator, block: Locator, value: s
   await block.locator('.blocklyEditableField').first().click()
   const menu = frame.locator('.blocklyDropDownDiv .blocklyMenuItem').filter({ hasText: value })
   await expect(menu).toBeVisible()
-  await menu.click()
+  await menu.click({ force: true })
   await expect(block.getByText(value, { exact: true })).toBeVisible()
 }
 
