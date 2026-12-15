@@ -1,0 +1,1218 @@
+{
+  "occurrences": 303,
+  "uniqueClips": 301,
+  "entries": [
+    {
+      "audioKey": "G0-U1-L01/leave-treehouse/feedback/counter1/goal-none/guess-0",
+      "hash": "8d056ba923080affb8a0e509aeb28ec7c6da9a1fe7cb91171543e374dc3d714e"
+    },
+    {
+      "audioKey": "G0-U1-L01/leave-treehouse/feedback/counter1/goal-none/guess-1",
+      "hash": "586959b2249d1fa6ea92f21fdc70d2ba7b6210390a9c222b6d8585167aae3cf5"
+    },
+    {
+      "audioKey": "G0-U1-L01/leave-treehouse/feedback/solution0/goal-none/guess-1",
+      "hash": "ea0eeca7b6d49fe967997cb2dade0e57b6d8d11eecf5680dadde2bb1fc0f39e5"
+    },
+    {
+      "audioKey": "G0-U1-L01/leave-treehouse/feedback/starter/goal-none/guess-1",
+      "hash": "11cf1dfffb267a90778eb469f23e559fc94ec1062e94294e5bd4bd1043794370"
+    },
+    {
+      "audioKey": "G0-U1-L01/mushroom-house/feedback/counter1/goal-none/guess-none",
+      "hash": "46904a5edaac8d864aecbeabf65cd024704a273c52b46314148c43687e9e2400"
+    },
+    {
+      "audioKey": "G0-U1-L01/my-start-card/feedback/counter1/goal-0/guess-none",
+      "hash": "e7c8a8c6cee18cc7458036f7e1583b9361b1cc9303227958e1c0478c0b7597b3"
+    },
+    {
+      "audioKey": "G0-U1-L01/my-start-card/feedback/counter1/goal-1/guess-none",
+      "hash": "c2fec8de550057a30bdc2f9200cca0e6d71c2d846271f53a19cc687722d5d412"
+    },
+    {
+      "audioKey": "G0-U1-L01/my-start-card/feedback/counter1/goal-2/guess-none",
+      "hash": "9ddf0cd9c445c137fad77e0e4c07a236eae421d217cb0da61f5f00d6ca701ac8"
+    },
+    {
+      "audioKey": "G0-U1-L01/my-start-card/feedback/counter1/goal-3/guess-none",
+      "hash": "08c0fbc8881b8b3ab56b3f8310dd6495d6afcba03dc95259e5186642794059d3"
+    },
+    {
+      "audioKey": "G0-U1-L02/my-route-card/feedback/counter1/goal-1/guess-none",
+      "hash": "802faec9934b2c61a006e1546c618c8e379c0316af3b31147418df3d4345bf3e"
+    },
+    {
+      "audioKey": "G0-U1-L02/my-route-card/feedback/counter1/goal-2/guess-none",
+      "hash": "fd501085dff79742f694fa1a9497aae5b61152497b92dfaba1c424dd3309692e"
+    },
+    {
+      "audioKey": "G0-U1-L02/my-route-card/feedback/solution0/goal-1/guess-none",
+      "hash": "79e06fe6c45fb8971fd6cf20586122e6d77792d1c39c6e8b8c8a93ed33add9b2"
+    },
+    {
+      "audioKey": "G0-U1-L02/my-route-card/feedback/solution0/goal-3/guess-none",
+      "hash": "4aea8ab8b76051ae16447596cd609629138b81be46324698ac9537039c3c0592"
+    },
+    {
+      "audioKey": "G0-U1-L02/wrong-way/feedback/counter1/goal-none/guess-0",
+      "hash": "e0f98e90d3e0f7444c7e76e0eceb96d2d2e3b2d0c2ed6505a5ee4cec12140a5f"
+    },
+    {
+      "audioKey": "G0-U1-L02/wrong-way/feedback/counter1/goal-none/guess-1",
+      "hash": "1077c92ad9ad8d02bc47e3b63902bdbf511fd648c489b660fd311f52412ef0ed"
+    },
+    {
+      "audioKey": "G0-U1-L02/wrong-way/feedback/counter1/goal-none/guess-none",
+      "hash": "b095f1adc7c39a52db3c43d6233ada0ed258214577ec754ff0d9c6ab52ae8940"
+    },
+    {
+      "audioKey": "G0-U1-L02/wrong-way/feedback/solution0/goal-none/guess-1",
+      "hash": "64254731e508212449c85c527aa9d25271149932f2349d0e403ab655fd485601"
+    },
+    {
+      "audioKey": "G0-U1-L02/wrong-way/feedback/starter/goal-none/guess-1",
+      "hash": "8aaff17c92f0659164332669306a3e8177104279e29f9ee5dac10044a66bb2a0"
+    },
+    {
+      "audioKey": "G0-U1-L03/my-count-card/feedback/counter0/goal-1/guess-none",
+      "hash": "058b2ff5821590f1b0cc75c16d3e1bf17aceac856e8aebed5f47a4ca4a094bf2"
+    },
+    {
+      "audioKey": "G0-U1-L03/my-count-card/feedback/counter0/goal-3/guess-none",
+      "hash": "8bf4ec0f7d4fc5f68a5298f87c0b489932de76944fd6f6bc3fb291a037e02e2b"
+    },
+    {
+      "audioKey": "G0-U1-L03/my-count-card/feedback/counter1/goal-0/guess-none",
+      "hash": "9e576718326dbfe9b911b55c5b2013f90a39efdcda4f72417c886274d20b66ba"
+    },
+    {
+      "audioKey": "G0-U1-L03/my-count-card/feedback/counter2/goal-0/guess-none",
+      "hash": "923d3335bbe6943ae5b6a1f8baecef8abe05cb92f136070e469a7885425f20b5"
+    },
+    {
+      "audioKey": "G0-U1-L03/my-count-card/feedback/counter2/goal-2/guess-none",
+      "hash": "6c56565ee4629a687f08d71d41455b0c718597d7cfa9b291fe06ecf815ea7a5e"
+    },
+    {
+      "audioKey": "G0-U1-L03/one-short/feedback/solution0/goal-none/guess-1",
+      "hash": "f2d527525310766bcf1b381d3414478173a878ec160d4f4e9def67bffa627bbe"
+    },
+    {
+      "audioKey": "G0-U1-L03/one-short/feedback/starter/goal-none/guess-1",
+      "hash": "406ec05daaf831354e2497db5b7f4fc4246afd782f5214a48f37694d94991b08"
+    },
+    {
+      "audioKey": "G0-U1-L04/around-rock/feedback/counter1/goal-none/guess-none",
+      "hash": "a4a4925c5c3ba8f1f9c39b17ea820edb3efbe2077616acc6d87637a7c508f74e"
+    },
+    {
+      "audioKey": "G0-U1-L04/my-turn-card/feedback/counter1/goal-0/guess-none",
+      "hash": "d913652dcd8a3c9647b99a1fb1c693ffc9a44849b840ba06c4c1c5645a2d05da"
+    },
+    {
+      "audioKey": "G0-U1-L04/my-turn-card/feedback/counter1/goal-1/guess-none",
+      "hash": "e52f618bc26b618985a42f0a974c1d602995ee0fb427fbfa70e86402d22635aa"
+    },
+    {
+      "audioKey": "G0-U1-L04/my-turn-card/feedback/counter1/goal-2/guess-none",
+      "hash": "e32582eaa69d1cf5106daf34500dab663f8c4d7266792e269d8a96b96c34faca"
+    },
+    {
+      "audioKey": "G0-U1-L04/my-turn-card/feedback/counter1/goal-3/guess-none",
+      "hash": "255f0e34d635a2198c606f678ae629104160a54719e1f8092f9efcc81905a29f"
+    },
+    {
+      "audioKey": "G0-U1-L04/my-turn-card/feedback/solution0/goal-2/guess-none",
+      "hash": "008cf721015a4ca5f2677d0fa0ff3eba1ecba357acfef1a495d0cafeb960e0b7"
+    },
+    {
+      "audioKey": "G0-U1-L04/my-turn-card/feedback/solution0/goal-3/guess-none",
+      "hash": "c8c48e10106941b218507418f09d6459568fe3e2e52999a33471d62855f268fe"
+    },
+    {
+      "audioKey": "G0-U1-L04/turn-not-walk/feedback/counter1/goal-none/guess-0",
+      "hash": "a4c808a41ad814fd51e90581ff340ea75532c17232f985a8c0220c333e2d8a42"
+    },
+    {
+      "audioKey": "G0-U1-L04/turn-not-walk/feedback/counter1/goal-none/guess-1",
+      "hash": "e2d3c1ebfff7214aa4cb29b1cb5426c51469f228dd39149c3ec5098550b65221"
+    },
+    {
+      "audioKey": "G0-U1-L04/turn-not-walk/feedback/counter1/goal-none/guess-none",
+      "hash": "487c665e7be48e667dae1a5bb4946a4c17f9beb40977a75a581641b659a67dd8"
+    },
+    {
+      "audioKey": "G0-U1-L04/turn-not-walk/feedback/solution0/goal-none/guess-1",
+      "hash": "a0a443299510e2d7260cd7c9928d4b82ecdcbc99847ffa90bebb8cdb066dd6bf"
+    },
+    {
+      "audioKey": "G0-U1-L04/turn-not-walk/feedback/starter/goal-none/guess-1",
+      "hash": "d23832dcf183491c5263c7215efc6feb609ce076e197e303cd0ed26d9a9ba7ce"
+    },
+    {
+      "audioKey": "G0-U1-L05/forgot-key/feedback/counter0/goal-none/guess-none",
+      "hash": "c0abd699aeee3e8817a642e8fda2a479fff02ae452c5112dfd7ce8422f1a1cab"
+    },
+    {
+      "audioKey": "G0-U1-L05/locked-door/feedback/counter1/goal-none/guess-0",
+      "hash": "7756475d40f5e5086591bec699697b659c009a69e1ffceba930b7daaa0150495"
+    },
+    {
+      "audioKey": "G0-U1-L05/locked-door/feedback/counter1/goal-none/guess-1",
+      "hash": "2095eb68002e0c536002173bcbe0779581ce1f3dfc6193393fc4465c9375e14c"
+    },
+    {
+      "audioKey": "G0-U1-L05/locked-door/feedback/solution0/goal-none/guess-1",
+      "hash": "9933e813e1bcdaf0159e171ed2d14c2302288bd6fa06168c2afcfb677a8ec208"
+    },
+    {
+      "audioKey": "G0-U1-L05/locked-door/feedback/starter/goal-none/guess-1",
+      "hash": "61a6134d3ade168117d96437bbf4ef84ace64a78ffae787649a1276aa2141b26"
+    },
+    {
+      "audioKey": "G0-U1-L05/my-key-card/feedback/counter2/goal-0/guess-none",
+      "hash": "33115fc12282f57b90c47b7bade8e5dad3d8bb249ae1c58e137979bbb2ef21d5"
+    },
+    {
+      "audioKey": "G0-U1-L05/my-key-card/feedback/solution0/goal-2/guess-none",
+      "hash": "66f37ded1209a96b6bf1f692c0702e1651b018647f34e846fd33e3d22a116896"
+    },
+    {
+      "audioKey": "G0-U1-L05/my-key-card/feedback/solution0/goal-3/guess-none",
+      "hash": "0b0ce2eeaa2ac6394f8ae646db76710fea4d0a03e8e85bbdfcb220c7441a2b08"
+    },
+    {
+      "audioKey": "G0-U1-L06/mixed-up-card/feedback/counter1/goal-none/guess-0",
+      "hash": "ac2f07cad86844264108932b51f5397a2e2da1abed1692b5a503f4353c507084"
+    },
+    {
+      "audioKey": "G0-U1-L06/mixed-up-card/feedback/counter1/goal-none/guess-1",
+      "hash": "066740806c21dac644d68b4863d6cd51eecfe831547eac20b19d65ca5494d2ed"
+    },
+    {
+      "audioKey": "G0-U1-L06/mixed-up-card/feedback/counter1/goal-none/guess-none",
+      "hash": "d95717dcf983644a7ed59f158bcdb4fd3a6fc05bcb928823f12377c9621e9155"
+    },
+    {
+      "audioKey": "G0-U1-L06/mixed-up-card/feedback/solution0/goal-none/guess-1",
+      "hash": "c4676112d7bc211cccd4267d212f8301283b59cc97ae98a5cab27cb6d064a4ba"
+    },
+    {
+      "audioKey": "G0-U1-L06/mixed-up-card/feedback/starter/goal-none/guess-1",
+      "hash": "c093699f1467f0a4f4df98760370844357b6982511d16564097b5d59a543808b"
+    },
+    {
+      "audioKey": "G0-U1-L06/my-forest-card/feedback/counter2/goal-0/guess-none",
+      "hash": "ebc5b9f1a71858318087ca8d399b6c35a349a182a8279a75c8d0192e545c2d2b"
+    },
+    {
+      "audioKey": "G0-U1-L06/my-forest-card/feedback/solution0/goal-1/guess-none",
+      "hash": "801f2f2201f515779586ba689f3dff2f29639124233d99a5bc6f792dbf11d74c"
+    },
+    {
+      "audioKey": "G0-U1-L06/my-forest-card/feedback/solution0/goal-2/guess-none",
+      "hash": "eb58e43cd5d4673d28ab97c2f834c59b7595b9d1867aebce961a8de7ef3a486e"
+    },
+    {
+      "audioKey": "G0-U1-L06/warmup-obstacles/feedback/counter1/goal-none/guess-none",
+      "hash": "729c14f092b82ff3f3275f9a6759b8a5796494c83040a255f7358a97a7995cc1"
+    },
+    {
+      "audioKey": "G0-U2-L01/hello-above-start/feedback/counter1/target-none/guess-0",
+      "hash": "046d8efb580798e4e45b19eef43e3a8dd5a7835dcfc214fbc1738f84ee33283c"
+    },
+    {
+      "audioKey": "G0-U2-L01/hello-above-start/feedback/counter1/target-none/guess-1",
+      "hash": "07f227f14596dfa223b98575a0124078ddeeb6381e19921a6199c2585553ab63"
+    },
+    {
+      "audioKey": "G0-U2-L01/hello-above-start/feedback/counter1/target-none/guess-none",
+      "hash": "5d390323d0ecbe076a92b659901b5a49fb4f8a9f489890e1384b3e48548d5c78"
+    },
+    {
+      "audioKey": "G0-U2-L01/my-wake-card/feedback/counter0/target-1/guess-none",
+      "hash": "1589b0fd9609d9ba3a3904a8de0b909a94a6be2d3a1decf6cb1a7ef7e169bfd2"
+    },
+    {
+      "audioKey": "G0-U2-L01/wake-then-hello/feedback/counter1/target-none/guess-none",
+      "hash": "118086f0a38ac2aee3f3e2352d97061a9c893767b0ad5bdfda31aff66d6d29bc"
+    },
+    {
+      "audioKey": "G0-U2-L02/flag-before-hello/feedback/counter1/target-none/guess-0",
+      "hash": "19dca8d51d5ed7cd81d39b376ea727f53ab29444a5a36c8bb8ece78af9155ecd"
+    },
+    {
+      "audioKey": "G0-U2-L02/flag-before-hello/feedback/counter1/target-none/guess-1",
+      "hash": "7de3dde49cb14e397a57d1ccf5095313c99af89eba4b2b3e0c3748da50fd39c8"
+    },
+    {
+      "audioKey": "G0-U2-L02/flag-before-hello/feedback/counter1/target-none/guess-none",
+      "hash": "1d6c8056c1f024ce32dd8383fa9525d802e02f6d86e30de406ab6a2ae32669e4"
+    },
+    {
+      "audioKey": "G0-U2-L02/host-then-flag/feedback/counter1/target-none/guess-none",
+      "hash": "9bec2526bc29be4b0aad3acedd7297c335c499fbbcd11054bae893b4870908ca"
+    },
+    {
+      "audioKey": "G0-U2-L02/my-opening/feedback/counter1/target-0/guess-none",
+      "hash": "945dc485c6da342eb729877cde762bc816c67ccf1f0b29bbf0e51dd8ad1e9721"
+    },
+    {
+      "audioKey": "G0-U2-L03/my-bell-card/feedback/counter0/target-0/guess-none",
+      "hash": "89584788ea06f702d7ccc71fc0135c0122ae8b7adec2cab6c639d57b119535fb"
+    },
+    {
+      "audioKey": "G0-U2-L03/my-bell-card/feedback/counter2/target-0/guess-none",
+      "hash": "bff07c10be2ba4e2e39cf5ec4a844fb98b74feed2b2671529b4bcd7cf4210bc5"
+    },
+    {
+      "audioKey": "G0-U2-L03/my-bell-card/feedback/solution0/target-1/guess-none",
+      "hash": "526d5b4e1a1835168236557be730662ef4908732e4515a94ab771cd29f2c1d3e"
+    },
+    {
+      "audioKey": "G0-U2-L03/one-bell-two-friends/feedback/counter1/target-none/guess-none",
+      "hash": "a748e2a7988a6ac7933c2f42568ac7fdc0e7d88df69c53a5bf78d456830e9db6"
+    },
+    {
+      "audioKey": "G0-U2-L03/rabbit-hears-bell/feedback/counter2/target-none/guess-none",
+      "hash": "4e38a45ca4b339039f24b3eaf0ae3bfeb560919f3a1a56ed10a3af4999338a2a"
+    },
+    {
+      "audioKey": "G0-U2-L03/sender-receiver-swapped/feedback/counter1/target-none/guess-0",
+      "hash": "cf553bf5e88e1a81d397f5be5ef3caeec4af72865ff19e89e14b5d58027a084d"
+    },
+    {
+      "audioKey": "G0-U2-L03/sender-receiver-swapped/feedback/counter1/target-none/guess-1",
+      "hash": "9d71510b31362202299990bcd93c68b3582dae3a7db37aa0757d95caaa808527"
+    },
+    {
+      "audioKey": "G0-U2-L03/sender-receiver-swapped/feedback/counter1/target-none/guess-none",
+      "hash": "b4ecfa6b8bf680b1a6c0363cf57eda740567cf2eb627f595303d200883e5454e"
+    },
+    {
+      "audioKey": "G0-U2-L04/my-show-order/feedback/counter1/target-1/guess-none",
+      "hash": "ee2797643158196e5aa5ca53bf37b01e4a129ed973753fa38c668ad10ce0c714"
+    },
+    {
+      "audioKey": "G0-U2-L04/my-show-order/feedback/counter2/target-0/guess-none",
+      "hash": "19ea2ebe1edacf3c6c3d78bf57a912941452e36a96d5c75faff9dd818085c133"
+    },
+    {
+      "audioKey": "G0-U2-L04/my-show-order/feedback/counter2/target-1/guess-none",
+      "hash": "e27e0d64b0918bee7678bbd1587f91d81b84e68485e4b798a73359076fcdfb81"
+    },
+    {
+      "audioKey": "G0-U2-L05/apple-tells-rabbit/feedback/counter2/target-none/guess-none",
+      "hash": "b28bef90e3f391474626f0d41ff275e8151eaf09708097b83c1c7380db0e6de1"
+    },
+    {
+      "audioKey": "G0-U2-L05/event-on-tree/feedback/counter1/target-none/guess-0",
+      "hash": "0557f25ea876d156bfd4806514281de4e2c025b9e1eb02a381ac32118609b481"
+    },
+    {
+      "audioKey": "G0-U2-L05/event-on-tree/feedback/counter1/target-none/guess-1",
+      "hash": "e87fec03e082325f4b8424dc973bbc12177b451623d79b07c6dbfe14a97b87a7"
+    },
+    {
+      "audioKey": "G0-U2-L05/my-apple-catch/feedback/counter0/target-0/guess-none",
+      "hash": "5762054a713fff27afe411b5bb8194c22785e2428a543e4ef73ab30a70edd88e"
+    },
+    {
+      "audioKey": "G0-U2-L05/my-apple-catch/feedback/counter2/target-0/guess-none",
+      "hash": "eda28cbb615205556d05e2ce003344c5e854a535f0f5e40688f9e1e2baca13a7"
+    },
+    {
+      "audioKey": "G0-U2-L05/my-apple-catch/feedback/solution0/target-1/guess-none",
+      "hash": "cb6e4b87591755ddeba410706aba0d4909c0c76e0f1bfcbb2347c288ae102ce9"
+    },
+    {
+      "audioKey": "G0-U2-L06/my-meeting/feedback/counter0/target-0/guess-none",
+      "hash": "a26dfc0dc58f77f5af83b67b6eeac523c13b7227245f0bf322942131c18fa2cb"
+    },
+    {
+      "audioKey": "G0-U2-L06/my-meeting/feedback/counter1/target-1/guess-none",
+      "hash": "08ffdff7e4dfa4268d04e0646d82f06b36381b0fce6a480409db4cd8754bc6a6"
+    },
+    {
+      "audioKey": "G0-U2-L06/my-meeting/feedback/solution0/target-1/guess-none",
+      "hash": "288990cbd88a9fba25d21c57529c44ed870729dbcd29984f3214479e71b43951"
+    },
+    {
+      "audioKey": "G0-U3-L01/find-the-unit/feedback/counter3/goal-none/guess-none",
+      "hash": "7ece4c388fab94895f6a91c4d7c3693a9766dc0ce5c6556279cffbcaf6b079f4"
+    },
+    {
+      "audioKey": "G0-U3-L01/repeat-four-pairs/feedback/counter1/goal-none/guess-none",
+      "hash": "f99d63d639ab9ae4090b3cff2d836bd03dbf217a69204700e4aa5eaead348c44"
+    },
+    {
+      "audioKey": "G0-U3-L01/two-pairs-only/feedback/solution0/goal-none/guess-1",
+      "hash": "1c42efde5baf1864f841b93cd14c19dcaea219a79fb3b53c7dccba6b31c33833"
+    },
+    {
+      "audioKey": "G0-U3-L01/two-pairs-only/feedback/starter/goal-none/guess-1",
+      "hash": "7a064f1c7debd73ea45aa071ed9040479296dbca7d620c65ba0d791c18ebfc92"
+    },
+    {
+      "audioKey": "G0-U3-L02/my-puddle-road/feedback/counter0/goal-1/guess-none",
+      "hash": "b8ad471b6321f74f594a727bdb1012391bd49c21a6dacd8962bb034241042590"
+    },
+    {
+      "audioKey": "G0-U3-L02/my-puddle-road/feedback/counter0/goal-2/guess-none",
+      "hash": "16826d994abc665f8f724d91d458aefab5f52848d6487e43ede773408b9edf6a"
+    },
+    {
+      "audioKey": "G0-U3-L02/one-hop/feedback/counter2/goal-none/guess-none",
+      "hash": "4147016aaf8880420065407ce4d55c0d78d845908bde7917a0d736bdf0b09b0a"
+    },
+    {
+      "audioKey": "G0-U3-L02/only-one-hop/feedback/counter1/goal-none/guess-0",
+      "hash": "17163c4932a49897664eac5c0546cb50c4d069f8b2e36fd938d7d2bfcd8965e2"
+    },
+    {
+      "audioKey": "G0-U3-L02/only-one-hop/feedback/counter1/goal-none/guess-1",
+      "hash": "b6d8355eb8fc118eb19a108ba09723ed26e75767289163ae2c13f698852f67eb"
+    },
+    {
+      "audioKey": "G0-U3-L02/only-one-hop/feedback/solution0/goal-none/guess-1",
+      "hash": "0815d5059c60e69c2382c8dd22521ceaa59b3318cc87772715ae3ed12c8eedff"
+    },
+    {
+      "audioKey": "G0-U3-L02/only-one-hop/feedback/starter/goal-none/guess-1",
+      "hash": "e4555823125877607fbb0b708f1f04b622571950ffc78ccdc526c301c5b708f8"
+    },
+    {
+      "audioKey": "G0-U3-L03/only-three-rounds/feedback/counter1/goal-none/guess-0",
+      "hash": "7dae559a69050f8c31df74f167bf429365843a9634682cc39549583590d08ae0"
+    },
+    {
+      "audioKey": "G0-U3-L03/only-three-rounds/feedback/counter1/goal-none/guess-1",
+      "hash": "38b849cec67b0f4d8a35416bf4b17f74709c001f45e1e04352653a9e039cf6b7"
+    },
+    {
+      "audioKey": "G0-U3-L03/only-three-rounds/feedback/counter1/goal-none/guess-none",
+      "hash": "38ea4b8d7f32e5aaa678f0309a07d41785428b1d74b7fe822fb3b28c83647b27"
+    },
+    {
+      "audioKey": "G0-U3-L03/only-three-rounds/feedback/solution0/goal-none/guess-1",
+      "hash": "79a4b10a82dcfa7a5b1c755491ae4351579e19d750c72f8d0e2ce0d7177d7d34"
+    },
+    {
+      "audioKey": "G0-U3-L03/only-three-rounds/feedback/starter/goal-none/guess-1",
+      "hash": "2bccb05b7afd07b27f29cc3eba70f46fe8e0a83b850df2646ef0ded2bb8c05f3"
+    },
+    {
+      "audioKey": "G0-U3-L04/catch-the-beat/feedback/counter1/target-none/guess-none",
+      "hash": "2858ae02bbd85d02ec8d724801527b0b2ae71173f4648b3ff572e9e165482236"
+    },
+    {
+      "audioKey": "G0-U3-L04/one-flash/feedback/counter1/target-none/guess-none",
+      "hash": "4d453da31438827dffe1e1a89d1b93e250ebdbcf122c03d7f06ed410610b883f"
+    },
+    {
+      "audioKey": "G0-U3-L04/one-flash/feedback/counter2/target-none/guess-none",
+      "hash": "2cc95618a4ee2a86c6800ff33ff9b5293b200f6143281933093104e553c4ce41"
+    },
+    {
+      "audioKey": "G0-U3-L04/only-on/feedback/counter1/target-none/guess-0",
+      "hash": "e0cd9b217c4dcd4d3212e67245da0779e5d97251fd9831c286fc8d28d9c9b3e7"
+    },
+    {
+      "audioKey": "G0-U3-L04/only-on/feedback/counter1/target-none/guess-1",
+      "hash": "a2b3147e855693441df951ed248676a3ba81b5c3cc980bb4dec7f101cfbbd931"
+    },
+    {
+      "audioKey": "G0-U3-L04/three-rounds/feedback/counter1/target-none/guess-none",
+      "hash": "a79b2ba9c453f7f9faf4d52fafc54000126bf881b862fff40568afbb463e7ba0"
+    },
+    {
+      "audioKey": "G0-U3-L04/three-rounds/feedback/counter2/target-none/guess-none",
+      "hash": "e860425f6e54ab36b81eea0144d96bf0bc1a88b683f33109ce4a7616938ecb56"
+    },
+    {
+      "audioKey": "G0-U3-L05/missing-side/feedback/solution0/goal-none/guess-0",
+      "hash": "386e30af35c9b7357d49f46ab7dabf6ad3a21630f5f30d8810445c8376808b9b"
+    },
+    {
+      "audioKey": "G0-U3-L05/missing-side/feedback/starter/goal-none/guess-0",
+      "hash": "4342f2aceb1230fb36e0443253dedf33d4e8dff7b4f24c6fd7f21f6cc06ee9e9"
+    },
+    {
+      "audioKey": "G0-U3-L05/nested-square/feedback/counter3/goal-none/guess-none",
+      "hash": "e590b6b1af5977d2623ada72a381eb853d9c0ce4e8c0c7318474cc4fce086e80"
+    },
+    {
+      "audioKey": "G0-U3-L06/empty-drum-loop/feedback/counter1/target-none/guess-0",
+      "hash": "246bf4bcc21c97447d42ccbe8b3a850ee67bae7f68d40166e475b0521a48820e"
+    },
+    {
+      "audioKey": "G0-U3-L06/empty-drum-loop/feedback/counter1/target-none/guess-1",
+      "hash": "fd4d03fafc6594f31bc831f610c35f9794597aa549d791e9d51e1dbb496845ca"
+    },
+    {
+      "audioKey": "G0-U3-L06/empty-drum-loop/feedback/counter2/target-none/guess-0",
+      "hash": "44ebc18bb4a8c7597a84031a6ef9b21eddfae04c8b37fd11989eaf65bef1c5bf"
+    },
+    {
+      "audioKey": "G0-U3-L06/empty-drum-loop/feedback/counter2/target-none/guess-1",
+      "hash": "6bb3151c1272fa33d523add1c41adf1521f5647976dd9f178da6248e46a25f01"
+    },
+    {
+      "audioKey": "G0-U3-L06/empty-drum-loop/feedback/counter2/target-none/guess-none",
+      "hash": "5794148698d23ad9d8fb38c3e90247af0692d50bc3fb2707952b85e8f8e1bbb1"
+    },
+    {
+      "audioKey": "G0-U3-L06/one-unit/feedback/counter1/target-none/guess-none",
+      "hash": "2b2fe85c82da7a5dadbc5ddb12e6586b6f43a12b81a2b937ba814f3f8876e541"
+    },
+    {
+      "audioKey": "G0-U3-L06/who-is-off-beat/feedback/counter1/target-none/guess-none",
+      "hash": "4025cc3bea5c71d7adbb60ebff8b5513f1ea1fb418e7101afdc05b2fa40a0b58"
+    },
+    {
+      "audioKey": "G0-U4-L01/if-bridge-open/feedback/counter1/goal-none/guess-none",
+      "hash": "1f05bea2ecec6ecceafac53d1b03d7efb5148f7f30d34231abc934586b36ebf9"
+    },
+    {
+      "audioKey": "G0-U4-L01/my-bridge-path/feedback/solution0/goal-1/guess-none",
+      "hash": "19433b4315c8dec0028e635e5cafb73b530f87d6badd9af55eb2eb04a18c6dd6"
+    },
+    {
+      "audioKey": "G0-U4-L01/my-bridge-path/feedback/solution0/goal-2/guess-none",
+      "hash": "f5a6d82614f956eef0f01f75949cf21d8699574cb705975a7f92446a1ff45bd1"
+    },
+    {
+      "audioKey": "G0-U4-L01/no-bridge/feedback/solution0/goal-none/guess-0",
+      "hash": "73e43ecc323dedea62771709d951019e2ed873b12dd8fb8cdccf7444f85420ed"
+    },
+    {
+      "audioKey": "G0-U4-L01/no-bridge/feedback/solution0/goal-none/guess-1",
+      "hash": "1e07e7d8bc2e767fae7cb15c2a72a58126502287bfc6f13a9d3204b2db0dcef1"
+    },
+    {
+      "audioKey": "G0-U4-L01/no-bridge/feedback/starter/goal-none/guess-0",
+      "hash": "0a4fc9c6ff7d563e54766b87eb327dbc5b9de6df0cc816fbbde04cbfa7ba4f4c"
+    },
+    {
+      "audioKey": "G0-U4-L01/no-bridge/feedback/starter/goal-none/guess-1",
+      "hash": "29b3bf9634b3fef56b05dbd4f96a168979dbd0bc75054cd9d611ce57a454c2cb"
+    },
+    {
+      "audioKey": "G0-U4-L02/collect-three/feedback/counter1/goal-none/guess-none",
+      "hash": "1313d7f2a7278a6b9d62b3f67e64d960766832713eb7a18b4d2c2cad28676fe8"
+    },
+    {
+      "audioKey": "G0-U4-L02/my-pinecone-trail/feedback/solution0/goal-1/guess-none",
+      "hash": "a2aa6842aa5c2e0775d65698f999c04e44def7116d7ebbf3374b6e356cf163d3"
+    },
+    {
+      "audioKey": "G0-U4-L02/only-one-cone/feedback/solution0/goal-none/guess-0",
+      "hash": "87145f54ed446d6d6b1e97ec23f2a098bcff0044f693b6b1c82f00975b863dcf"
+    },
+    {
+      "audioKey": "G0-U4-L02/only-one-cone/feedback/solution0/goal-none/guess-1",
+      "hash": "3b0f42f5a402c929e050620e8de22918ddbc06b5fc78dd35b261456f35b7292b"
+    },
+    {
+      "audioKey": "G0-U4-L02/only-one-cone/feedback/starter/goal-none/guess-0",
+      "hash": "43ff81351769ebc3098717c35c7f95fc16b471e125533be47bc119ef0f3eb3e3"
+    },
+    {
+      "audioKey": "G0-U4-L02/only-one-cone/feedback/starter/goal-none/guess-1",
+      "hash": "cfdca8be584ac286331092087f3fdb4d917d9d018ceb94b764900d1dc0023c0a"
+    },
+    {
+      "audioKey": "G0-U4-L03/if-green/feedback/counter1/goal-none/guess-none",
+      "hash": "68bff2dd2960ae87934e009c554b72b9e5642a6e8fe9d5e3d68676487f30743a"
+    },
+    {
+      "audioKey": "G0-U4-L03/my-safe-crossing/feedback/solution0/goal-1/guess-none",
+      "hash": "135b6b55fe5e1ed28804ef0168bad822c15474996e6ea42ce8f0a6ad8945154b"
+    },
+    {
+      "audioKey": "G0-U4-L03/red-light-error/feedback/solution0/goal-none/guess-0",
+      "hash": "0a7ee28c3db314af050400029c5f28fbc49372ac1038e6df4a5c9b1da9463ee8"
+    },
+    {
+      "audioKey": "G0-U4-L03/red-light-error/feedback/solution0/goal-none/guess-1",
+      "hash": "5d5c4c37499c5fee240d1b1a78aad1b4011aec8d7122a98cd8bb13af4364cf78"
+    },
+    {
+      "audioKey": "G0-U4-L03/red-light-error/feedback/starter/goal-none/guess-0",
+      "hash": "cc020bba68a1a3cf2f7f2e3d0930d8822ae059cd451c72ab75f9f6f7d05ef474"
+    },
+    {
+      "audioKey": "G0-U4-L03/red-light-error/feedback/starter/goal-none/guess-1",
+      "hash": "459dbc0fae1ea4e9be482821e861329555841413e83c8c8ec3dea808ca035243"
+    },
+    {
+      "audioKey": "G0-U4-L04/choose-walk-or-jump/feedback/counter0/goal-none/guess-none",
+      "hash": "92997a0dea8dfbb7b6417a8394c17f93366c9ae2039bf9ec2baf97580c23b1bb"
+    },
+    {
+      "audioKey": "G0-U4-L04/my-gap-route/feedback/solution0/goal-1/guess-none",
+      "hash": "8605af9ff8c67e57cfa098eb908ac2dbb206dd1862eb912cf6eb9d18e3315886"
+    },
+    {
+      "audioKey": "G0-U4-L04/two-puddles/feedback/counter0/goal-none/guess-none",
+      "hash": "63343af1fa70aa002e16ea29d20e3839ec889850e77930d61e18490c15735280"
+    },
+    {
+      "audioKey": "G0-U4-L04/two-puddles/feedback/counter1/goal-none/guess-none",
+      "hash": "105f7c7e4dec0cfa5b1fb125df8547d74e5a5024fbfd32f37f3a81a5c824a358"
+    },
+    {
+      "audioKey": "G0-U4-L04/walk-into-water/feedback/solution0/goal-none/guess-0",
+      "hash": "9624941bcf595584d128c27d9fe19ecc32fe644aa4ada1d29282218a85f593d3"
+    },
+    {
+      "audioKey": "G0-U4-L04/walk-into-water/feedback/solution0/goal-none/guess-1",
+      "hash": "7fb94863ef1e35ee4a2484c1a2a42766dbb4a87e1b1a48975432a7b1a0403cfe"
+    },
+    {
+      "audioKey": "G0-U4-L04/walk-into-water/feedback/starter/goal-none/guess-0",
+      "hash": "5fc0a958bb20aa43ce1e46fa38f6cc8e40efb56e06bd7218975990fc22e9013c"
+    },
+    {
+      "audioKey": "G0-U4-L04/walk-into-water/feedback/starter/goal-none/guess-1",
+      "hash": "21fb244bfe0f651a507048dfd162d8008da871047b77ff4bab73cf651234d7cf"
+    },
+    {
+      "audioKey": "G0-U4-L04/wrong-condition/feedback/starter/goal-none/guess-none",
+      "hash": "2c429f329d03a29161ea7cfe054bd0183d99a51a1cbbf6220203b2d8dd576483"
+    },
+    {
+      "audioKey": "G0-U4-L05/branch-in-wrong-place/feedback/starter/goal-none/guess-none",
+      "hash": "72260c5d46c19966537cc229c6c45c0216fd31cd45eebd0b74103a6a343fbee5"
+    },
+    {
+      "audioKey": "G0-U4-L05/door-without-key/feedback/solution0/goal-none/guess-0",
+      "hash": "86d4be60b1dc30dfcd1e6f11029ddffa875574cb091e6fb238f2e723b4f1a65e"
+    },
+    {
+      "audioKey": "G0-U4-L05/door-without-key/feedback/solution0/goal-none/guess-1",
+      "hash": "880d107d0ad6ef0efcf065ad9492db4a2457a955cd598e9ae044056bab40148a"
+    },
+    {
+      "audioKey": "G0-U4-L05/door-without-key/feedback/starter/goal-none/guess-0",
+      "hash": "3b7b3bd731d100bc3dff6db4fcca06e0b39b9ae18bb0f7a6dcca005a761971ec"
+    },
+    {
+      "audioKey": "G0-U4-L05/door-without-key/feedback/starter/goal-none/guess-1",
+      "hash": "80012562efa7c2d0ba30255d6ff13dbcf858202d3090db025b1989d466420f37"
+    },
+    {
+      "audioKey": "G0-U4-L05/key-then-door/feedback/counter0/goal-none/guess-none",
+      "hash": "9441916a320b6299001ff8d6a98bd174e62847b4ab294f338a1d1d1c93ae93c4"
+    },
+    {
+      "audioKey": "G0-U4-L05/key-then-door/feedback/counter1/goal-none/guess-none",
+      "hash": "1dc6dec2fa4cdac3240c3628f2e7578ec276fe2f1fc81bff5eb558fd760f23cc"
+    },
+    {
+      "audioKey": "G0-U4-L05/my-rescue-plan/feedback/counter0/goal-0/guess-none",
+      "hash": "209eca52f0163e83acacb300b95207459ff794654ce20ab27520bbbd75551c3e"
+    },
+    {
+      "audioKey": "G0-U4-L05/my-rescue-plan/feedback/solution0/goal-1/guess-none",
+      "hash": "d3fbf999794a9ecd9d965cba2a620e9c5dae0febca1df3e8f9a32f3fb2de22a4"
+    },
+    {
+      "audioKey": "G0-U4-L06/my-graduation-adventure/feedback/solution0/goal-1/guess-none",
+      "hash": "2cf80a28a69dab0fca1f8325e8f5bbcce4939b79bb92711ddf0245e40baf95b8"
+    },
+    {
+      "audioKey": "G0-U4-L06/only-two-rounds/feedback/solution0/goal-none/guess-0",
+      "hash": "2e5200394efd646cc79ec0b731ab0e4d9c7b7f91df85dfb0bcdd5ecb11ecd239"
+    },
+    {
+      "audioKey": "G0-U4-L06/only-two-rounds/feedback/solution0/goal-none/guess-1",
+      "hash": "ca5cfcf7ce4b635283bf74e16caef9283c47077aae8f9d8484364b5062e22547"
+    },
+    {
+      "audioKey": "G0-U4-L06/only-two-rounds/feedback/starter/goal-none/guess-0",
+      "hash": "a3e9360a42247aefc760ff92b33e93cf2c7c61182889d9161a10605c2e15f4a1"
+    },
+    {
+      "audioKey": "G0-U4-L06/only-two-rounds/feedback/starter/goal-none/guess-1",
+      "hash": "2402fbee2c76aea7e5f39e4633d2484c215eee538673188446926cc1a05c7406"
+    },
+    {
+      "audioKey": "G1-U1-L02/completion",
+      "hash": "d0e695f19b4417e3c90e0c664adf5de7b8b44347473573d4577d03dc8306e5b6"
+    },
+    {
+      "audioKey": "G2-U3-L02-practice-advanced/hint-1",
+      "hash": "20f7ceee2f5892a95446ed4de42166d000210b22b50c00a10cbb43ee35a8f399"
+    },
+    {
+      "audioKey": "G2-U3-L02-practice-advanced/hint-2",
+      "hash": "7bbedfa96ca4b21f487478943061b6cd052e0e63f3165a716d281d358289f95b"
+    },
+    {
+      "audioKey": "G2-U3-L02-practice-advanced/hint-3",
+      "hash": "5f08212236f4c21dd6ac8fc0c0d66535d448a1adcd6c28745fb681e88e678a71"
+    },
+    {
+      "audioKey": "G2-U3-L02-practice-basic/hint-1",
+      "hash": "ed36588fc8847a1d88653f8e12851de760430697defad2f50364b236cfef8028"
+    },
+    {
+      "audioKey": "G2-U3-L02-practice-basic/hint-2",
+      "hash": "986c68c450ba9bcb43f325f1bf5bdc76a5e408d33675a710416e79601beb9f2f"
+    },
+    {
+      "audioKey": "G2-U3-L02-practice-basic/hint-3",
+      "hash": "59bcc7fa7bc8cb89b2bd8b4ec7a861e9311f834d917195f3af9a28ba4e982418"
+    },
+    {
+      "audioKey": "G2-U3-L02-practice-creative/hint-1",
+      "hash": "f14fc03bb46913aa682c70a037a10f65947aa8cc6fd3be9ee9289f447f6d52db"
+    },
+    {
+      "audioKey": "G2-U3-L02-practice-creative/hint-2",
+      "hash": "062c23a2ac61b4d22d68f31cb7abc37a9f893920cb3120fa9f75dcd9d9551599"
+    },
+    {
+      "audioKey": "G2-U3-L02-practice-creative/hint-3",
+      "hash": "fb244e85fc3ec1f4639d4c501ccce4ef452437f85f7bbf87645556cf8a3449f2"
+    },
+    {
+      "audioKey": "G2-U3-L02/hint-1",
+      "hash": "e107a9f4f2c4626c9c665108a92551d73657f44b14e3e5cd03bb5ada171c2baf"
+    },
+    {
+      "audioKey": "G2-U3-L02/hint-2",
+      "hash": "4fc9123e360dc58d45a7d2a3b9ea594394bcd2e6f7ffa8902a5531afe6854871"
+    },
+    {
+      "audioKey": "G2-U3-L02/hint-3",
+      "hash": "7df09fc5295ad37cda1601143ab7d8736e27a1fc0a0864689159dd622805eed2"
+    },
+    {
+      "audioKey": "G2-U3-L03-practice-advanced/hint-1",
+      "hash": "7d68fd4886e22037a8e858a2ccd7b49fc1660a95ae7cf7abb2c316334cfe494c"
+    },
+    {
+      "audioKey": "G2-U3-L03-practice-advanced/hint-2",
+      "hash": "a57aada94c455c1059df5f33014d501b89adc7e4755a83c44c4b12bfee2e6f13"
+    },
+    {
+      "audioKey": "G2-U3-L03-practice-advanced/hint-3",
+      "hash": "59833554f7ca975b3096578ebf9be90c0dddd9e456fb528190396282a7cda648"
+    },
+    {
+      "audioKey": "G2-U3-L03-practice-basic/hint-1",
+      "hash": "ed1904552832985b7ed9cb1d10e634e2bab94fdc9d2c92776d4275cfb8baf7a2"
+    },
+    {
+      "audioKey": "G2-U3-L03-practice-basic/hint-2",
+      "hash": "a114e4a5fd930028a513f537dd1d1020f37a39ad24cd585b301f99280e560408"
+    },
+    {
+      "audioKey": "G2-U3-L03-practice-basic/hint-3",
+      "hash": "af293354eb67d14e478c0f3c9b0da06075fdbbc2a1c89753e4df050aa9dee76e"
+    },
+    {
+      "audioKey": "G2-U3-L03-practice-creative/hint-1",
+      "hash": "7cb72349de0748eb1672facd8b1d48a77151dc3a4c74591f25911390ea9efae2"
+    },
+    {
+      "audioKey": "G2-U3-L03-practice-creative/hint-2",
+      "hash": "fc7b54de575868bd2e1bb22f2298fbc02b2e1f892518fa64a594354ee8d4f912"
+    },
+    {
+      "audioKey": "G2-U3-L03-practice-creative/hint-3",
+      "hash": "5f2ca78baf1d8b4a627e3892f6803857cf783763e57199839f90b98196267a17"
+    },
+    {
+      "audioKey": "G2-U3-L03/hint-1",
+      "hash": "e7094a84db80de995b1a06b096ad6655ea514350af455415190458a03eeb93fe"
+    },
+    {
+      "audioKey": "G2-U3-L03/hint-2",
+      "hash": "2ad8554b1389ca29e3d2d8b71ab336c4e45c43c919d3ffae7aa0406ff85f2dd3"
+    },
+    {
+      "audioKey": "G2-U3-L03/hint-3",
+      "hash": "0f38982902e246beff7a27e3f2a4b5f2885fe99c912d17834f232e1f820fbdf2"
+    },
+    {
+      "audioKey": "G2-U3-L04-practice-advanced/hint-1",
+      "hash": "c92a3cb48c90209800061e1f9086c8f20b2fc2c496c4bf3a23bff2ccc8b054c3"
+    },
+    {
+      "audioKey": "G2-U3-L04-practice-advanced/hint-2",
+      "hash": "4a51fb402c7c34edb187df39956c7fce4e43406be8b619b8213f453eddc58cd4"
+    },
+    {
+      "audioKey": "G2-U3-L04-practice-advanced/hint-3",
+      "hash": "6586e33e673569ab005ccdce3e1d72863e70c14d2be888681f601e8348aaa5c2"
+    },
+    {
+      "audioKey": "G2-U3-L04-practice-basic/hint-1",
+      "hash": "1ed68101f43700096358ec737a3fcc12fb87717ea8d1f92bcf484ca96853ebb3"
+    },
+    {
+      "audioKey": "G2-U3-L04-practice-basic/hint-2",
+      "hash": "51c60bfa5e5d62afe9ce35ff0b4f3aba2df09d62f1f7fc954f05850c5fbba622"
+    },
+    {
+      "audioKey": "G2-U3-L04-practice-basic/hint-3",
+      "hash": "b8c1dac025229de97a735d3e8edb879df3fb62250f36fcb8e71254f172645b54"
+    },
+    {
+      "audioKey": "G2-U3-L04-practice-creative/hint-1",
+      "hash": "1e38eee4b3e060b40f8de2820872fc2c574095715e302b6d0529adfd47a351fc"
+    },
+    {
+      "audioKey": "G2-U3-L04-practice-creative/hint-2",
+      "hash": "2431e9b50d8ad239780f41709cb02a1f2de457119549a9e062b4c4f71ad5cd01"
+    },
+    {
+      "audioKey": "G2-U3-L04-practice-creative/hint-3",
+      "hash": "137446615eaf0ea15c5342206ca86f0e066d82e49d33689043a132c21b5ebae9"
+    },
+    {
+      "audioKey": "G2-U3-L04/hint-1",
+      "hash": "6ef05dcb515aadfdd6337401e8b9887f51eec96b0f7ddfd1726a163f4376b51a"
+    },
+    {
+      "audioKey": "G2-U3-L04/hint-2",
+      "hash": "8d6d2ec1103dacb41cda8e2145e6ff81fd8e60a617389292d2c67b1b0ec32fb9"
+    },
+    {
+      "audioKey": "G2-U3-L04/hint-3",
+      "hash": "daa5c8b6ce624f06140115b4944dbbb85b2b55fc6d99b1a59de02dae1d4010b7"
+    },
+    {
+      "audioKey": "G2-U3-L05-practice-advanced/hint-1",
+      "hash": "0b5f34b1742fcaabbd41e255ba5b74f32d180ba99ed48967a1392a8ec19f7a8a"
+    },
+    {
+      "audioKey": "G2-U3-L05-practice-advanced/hint-2",
+      "hash": "3bd91c7ef999ba1fd44e798d14306c363db9483dd7b4461de3640da12db143a1"
+    },
+    {
+      "audioKey": "G2-U3-L05-practice-advanced/hint-3",
+      "hash": "80951e51d9cbf54359d8f7f6b5054615126fa49747cc476b6ea4da5c31fe6bca"
+    },
+    {
+      "audioKey": "G2-U3-L05-practice-basic/hint-1",
+      "hash": "612197f86cdae1adb341ecbf7cd092a94b2d130ebca9534f514eeba38fc51551"
+    },
+    {
+      "audioKey": "G2-U3-L05-practice-basic/hint-2",
+      "hash": "6008e774294646e8ab17ea002e8febe2f07f01654b992b9c63ea9cbfffa08cf9"
+    },
+    {
+      "audioKey": "G2-U3-L05-practice-basic/hint-3",
+      "hash": "91ae42cdeae4fc47cd4941a52d3a5650d2f75814acd3ad02cecc8bc42995ab9d"
+    },
+    {
+      "audioKey": "G2-U3-L05-practice-creative/hint-1",
+      "hash": "da718f22e1629f57baaccd37b69f8785aaa8a02f1750d85fd33a1bc053fa9201"
+    },
+    {
+      "audioKey": "G2-U3-L05-practice-creative/hint-2",
+      "hash": "4b63bbe8fd453edbed42ee800233d2bb460a1415f30cb4f4f74ce82d6e6d80c8"
+    },
+    {
+      "audioKey": "G2-U3-L05-practice-creative/hint-3",
+      "hash": "f817591e5a132ee310822323e094964d4b2df728ab92bf9625dd5df95ec2607c"
+    },
+    {
+      "audioKey": "G2-U3-L05/hint-1",
+      "hash": "37293933041bae9b80a4d0d6c573a414cb09a40f3d5b2d3872ec8afe2cfd54e6"
+    },
+    {
+      "audioKey": "G2-U3-L05/hint-2",
+      "hash": "907d275a2c361765724345c0a02f3413dad39ec7dc0ccd2a45c430344004b254"
+    },
+    {
+      "audioKey": "G2-U3-L05/hint-3",
+      "hash": "446c3dd3ea69c9f20e5e6fdee05ba5e96fe2feeab60bbf4874801a36f3c6a423"
+    },
+    {
+      "audioKey": "G2-U3-L06-practice-advanced/hint-1",
+      "hash": "eb9f4fa861ce731dfc961f7dd2dd0f68c2100456422158686e60cac9f6bf2142"
+    },
+    {
+      "audioKey": "G2-U3-L06-practice-advanced/hint-2",
+      "hash": "c11ae0998e35d5eff6d914397976abc51ab7a66a93c8e7a485dca5d3c55aca0f"
+    },
+    {
+      "audioKey": "G2-U3-L06-practice-advanced/hint-3",
+      "hash": "bf74b16c45eacb2a51f7190fd91e97ee33dda2fe93e8f72bd84e1e5bd39d9ac1"
+    },
+    {
+      "audioKey": "G2-U3-L06-practice-basic/hint-1",
+      "hash": "f7851b82902219e5fc973898b784b59f325114bcf8e64c7e1f5550ec19445858"
+    },
+    {
+      "audioKey": "G2-U3-L06-practice-basic/hint-2",
+      "hash": "071bffe86fdb6b1a1f44e874e9f21a73b1e66a704fa1f39385a03166bdcaf547"
+    },
+    {
+      "audioKey": "G2-U3-L06-practice-basic/hint-3",
+      "hash": "b3917c34d141f2492607870fcffd2eaf9b397d8b92ead3b0c1bc2dbea981e00b"
+    },
+    {
+      "audioKey": "G2-U3-L06-practice-creative/hint-1",
+      "hash": "fb68a839189ce7556bc8cdc7438ac1f64f902a51f6d8ba798c7cf83514d07524"
+    },
+    {
+      "audioKey": "G2-U3-L06-practice-creative/hint-2",
+      "hash": "488f94265a814f9486b4f2d71448efc4a6ba4f2d90c7ecea41a12cb7d9d270dc"
+    },
+    {
+      "audioKey": "G2-U3-L06-practice-creative/hint-3",
+      "hash": "3410b995bb9a396c00e1fb03a37745dff018950483455bff13be5c1ae2d39c95"
+    },
+    {
+      "audioKey": "G2-U3-L06/hint-1",
+      "hash": "c28445768bcec93b7959a575ed75928b910cefaa69c7a1850f00788154d04908"
+    },
+    {
+      "audioKey": "G2-U3-L06/hint-2",
+      "hash": "c1705447937f41cf3bedd23b2bbf44f69782e2cd2ccf7004311e582c0293e5dc"
+    },
+    {
+      "audioKey": "G2-U3-L06/hint-3",
+      "hash": "e29f92b6074e3f1976b1fdfd631cea17f3569d85e654f3ea748d6eede1fed919"
+    },
+    {
+      "audioKey": "G2-U3-project/hint-1",
+      "hash": "579a1c86d93d6363619623f807cfeffe2772f77e73eb621885a21d064c9c8f87"
+    },
+    {
+      "audioKey": "G2-U3-project/hint-2",
+      "hash": "ce2c416f67a6ded4f09000fce8a62ba2c7427e9fb830a5b3a555fc59317efb4d"
+    },
+    {
+      "audioKey": "G2-U3-project/hint-3",
+      "hash": "0f279db91ccf2229f8b4c7402e1b34a646dfa01f490243d09bc06320f8fb90cf"
+    },
+    {
+      "audioKey": "practice-G0-U1-L01-basic/practice/feedback/counter0/goal-none/guess-none",
+      "hash": "caad3d87a4a2014488bd3c260599c5b0882938acf4d23592480581d005d5055f"
+    },
+    {
+      "audioKey": "practice-G0-U1-L01-basic/practice/feedback/counter1/goal-none/guess-none",
+      "hash": "06823bc620bba4b6a5437e8df9a011925bb202a9d9e06375fc1b8e4f59b3b6cf"
+    },
+    {
+      "audioKey": "practice-G0-U1-L01-creative/practice/feedback/solution0/goal-1/guess-none",
+      "hash": "911db557d749c6aff42b1c91770b512b25b89258b44ec9da2ae18f1f1a95b930"
+    },
+    {
+      "audioKey": "practice-G0-U1-L01-creative/practice/feedback/solution0/goal-2/guess-none",
+      "hash": "237f3551307eed4c4b9fcdf1bc2bd24b48edf24bcbd97110582a0bce622f0009"
+    },
+    {
+      "audioKey": "practice-G0-U1-L02-basic/practice/feedback/counter0/goal-none/guess-none",
+      "hash": "feabb3abda7eb744d2ffcbc8313d1bbcc0af9cef0d3119d8b72da166b98c88ac"
+    },
+    {
+      "audioKey": "practice-G0-U1-L02-basic/practice/feedback/counter1/goal-none/guess-none",
+      "hash": "27a671f0e83142f466a3d501e79c02e4198a24ab3f1978a751527a37848808f3"
+    },
+    {
+      "audioKey": "practice-G0-U1-L02-creative/practice/feedback/solution0/goal-1/guess-none",
+      "hash": "662c2a7dcea42fc45b6b0572ce043d3e0dd7ace380a9054e7c5464944c2a2534"
+    },
+    {
+      "audioKey": "practice-G0-U1-L02-creative/practice/feedback/solution0/goal-2/guess-none",
+      "hash": "b2922271330d65380a68730a0f6f576813889cf506c54bcd417d80c425115c30"
+    },
+    {
+      "audioKey": "practice-G0-U1-L03-advanced/practice/feedback/counter0/goal-none/guess-none",
+      "hash": "f7909e1fd62b2b26eec05f3ccd6f11fce1939e47ea1fb3f7f27c72642e3eca27"
+    },
+    {
+      "audioKey": "practice-G0-U1-L03-creative/practice/feedback/counter0/goal-2/guess-none",
+      "hash": "549ef4cd4a86d4d2280fd2a5b74fff5ec4147c86b0b62af3a35eed376601ce18"
+    },
+    {
+      "audioKey": "practice-G0-U1-L03-creative/practice/feedback/solution0/goal-2/guess-none",
+      "hash": "2066b0fefcaa99693095b1ad1fc1d39866bdddaaf56263db7cb7f09ec6346f62"
+    },
+    {
+      "audioKey": "practice-G0-U1-L04-basic/practice/feedback/counter0/goal-none/guess-none",
+      "hash": "6a7f4d6932b6ff872d34b13bbf2ddf7a78543ccbeb25ec8e3d243dd581814bc8"
+    },
+    {
+      "audioKey": "practice-G0-U1-L04-creative/practice/feedback/counter0/goal-0/guess-none",
+      "hash": "1386ddb2a0fd2d92ff01a78658c107bb05c12ec5ad8e965a3e850e80bde46efc"
+    },
+    {
+      "audioKey": "practice-G0-U1-L04-creative/practice/feedback/solution0/goal-1/guess-none",
+      "hash": "1c3247e92789fb3ab70dd866027055a8478af4cdeb1b5563ea9cc46d152f5e2c"
+    },
+    {
+      "audioKey": "practice-G0-U1-L04-creative/practice/feedback/solution0/goal-2/guess-none",
+      "hash": "e7dfad31cea7647d03f4b6acceaf75675610d6a9d91e15365cc7fd9a5d22160e"
+    },
+    {
+      "audioKey": "practice-G0-U1-L05-basic/practice/feedback/counter0/goal-none/guess-none",
+      "hash": "f57c67251d60f7b40ed59361d22c4ff96e277fbd8b3ae51828661f2306bfad68"
+    },
+    {
+      "audioKey": "practice-G0-U1-L06-basic/practice/feedback/counter0/goal-none/guess-none",
+      "hash": "a12049854926d741efc800f2d28daee2bbb09c242b7a932a2e1f96e8aa8cbfe0"
+    },
+    {
+      "audioKey": "practice-G0-U1-L06-creative/practice/feedback/solution0/goal-2/guess-none",
+      "hash": "0b94dd925bf0c1cb9da78e3eb2c62c57684eb7b93c1c2fd1e652fd619426e3fa"
+    },
+    {
+      "audioKey": "practice-G0-U1-project/practice/feedback/counter0/goal-none/guess-none",
+      "hash": "71bca9c151df6bc3098f3837198b45dcbe08b3fb80f8cce866f138c6b1ddeb86"
+    },
+    {
+      "audioKey": "practice-G0-U1-project/practice/feedback/starter/goal-none/guess-none",
+      "hash": "de37478a8bc62a3df4ff6ed95191cd355ea3621636d0ecc8f8873161c6528253"
+    },
+    {
+      "audioKey": "practice-G0-U2-L01-advanced/practice/feedback/solution0/target-none/guess-none",
+      "hash": "789ce3ac49bcc1fa924c3b70d17a5b207b7773a78f55916fcfd566817d1bd532"
+    },
+    {
+      "audioKey": "practice-G0-U2-L01-basic/practice/feedback/counter0/target-none/guess-none",
+      "hash": "b42593e87b08d653812ed23893a22bd03db00404f14f21afbb0b1128cbea7885"
+    },
+    {
+      "audioKey": "practice-G0-U2-L02-advanced/practice/feedback/solution0/target-none/guess-none",
+      "hash": "5cc19f1109b38f5aad3a51747c693327f6841da57b2571e437559cb1c7f7dc30"
+    },
+    {
+      "audioKey": "practice-G0-U2-L02-basic/practice/feedback/counter0/target-none/guess-none",
+      "hash": "0755db66490a65bd85c582729650284c0e4702a974bd782866939d5bcff332e1"
+    },
+    {
+      "audioKey": "practice-G0-U2-L02-creative/practice/feedback/solution0/target-0/guess-none",
+      "hash": "6ce1fcdaf49c35ebad50debcd4ae89f023eff79f413adf5ef9003e28eb2245c0"
+    },
+    {
+      "audioKey": "practice-G0-U2-L02-creative/practice/feedback/solution0/target-1/guess-none",
+      "hash": "c5b722b841a73fe5a3b0f4b0369130d3663df0edc398294308979de0cf1e1309"
+    },
+    {
+      "audioKey": "practice-G0-U2-L02-creative/practice/feedback/solution1/target-0/guess-none",
+      "hash": "6df8b4776d0e992b1fe1e0e4d6323257f8956f3b86c2e320aa32be92dd1ef386"
+    },
+    {
+      "audioKey": "practice-G0-U2-L03-advanced/practice/feedback/solution0/target-none/guess-none",
+      "hash": "aff44f6d5421688912a2ebd4203c8c15e642f90f9715748d3115abe864399f7c"
+    },
+    {
+      "audioKey": "practice-G0-U2-L03-basic/practice/feedback/counter1/target-none/guess-none",
+      "hash": "13a452245c7a31f01600c17808cd6ca928e8a5704b34c47fef1f42d219b037c2"
+    },
+    {
+      "audioKey": "practice-G0-U2-L03-creative/practice/feedback/solution0/target-0/guess-none",
+      "hash": "3d3383603c7685dc3b34469966fb17e96623d9724f557d2692afd22dbeeca001"
+    },
+    {
+      "audioKey": "practice-G0-U2-L03-creative/practice/feedback/solution1/target-0/guess-none",
+      "hash": "012fff0201ab0e8b024bf7eee141626db9e84563b522519a57773eac639813fe"
+    },
+    {
+      "audioKey": "practice-G0-U2-L03-creative/practice/feedback/solution1/target-1/guess-none",
+      "hash": "a5d76bc2ccb9d2ee04d102507dd3c087e46ac5d1e7082904e185878acdc108fb"
+    },
+    {
+      "audioKey": "practice-G0-U2-L04-basic/practice/feedback/counter1/target-none/guess-none",
+      "hash": "adf8ba5cc8562e03ac7545b7a190158c498b6ec61da897bf34ec6a6275e26d3d"
+    },
+    {
+      "audioKey": "practice-G0-U2-L05-advanced/practice/feedback/counter1/target-none/guess-none",
+      "hash": "a792ebc2577b7df7c9421661c88a8c91092ed2874ab5881850c8f6e532da8e1d"
+    },
+    {
+      "audioKey": "practice-G0-U2-L05-basic/practice/feedback/counter1/target-none/guess-none",
+      "hash": "bab57be815a4749e3b583bee6776c620234ea08c56b6e35d21d264eb7bf3bb08"
+    },
+    {
+      "audioKey": "practice-G0-U2-L05-basic/practice/feedback/solution0/target-none/guess-none",
+      "hash": "dfe6dc2cb14068ceb54caf9399d30478f442e6353dac421b4eccfc4ebda562d0"
+    },
+    {
+      "audioKey": "practice-G0-U2-L06-creative/practice/feedback/solution1/target-0/guess-none",
+      "hash": "5d102cd32ccf6e937090edc28e5c67be814f0ee251247035a0f4798b9b67cf2c"
+    },
+    {
+      "audioKey": "practice-G0-U2-L06-creative/practice/feedback/starter/target-1/guess-none",
+      "hash": "1eaec98564642296d2a1a59c1a97588e93f00db1bda4c98a6ad3acbf7e192ff1"
+    },
+    {
+      "audioKey": "practice-G0-U2-project/practice/feedback/solution0/target-none/guess-none",
+      "hash": "5cc19f1109b38f5aad3a51747c693327f6841da57b2571e437559cb1c7f7dc30"
+    },
+    {
+      "audioKey": "practice-G0-U3-L01-advanced/practice/feedback/counter1/goal-none/guess-none",
+      "hash": "31106bb1cb3dc5a7111b7cd9570f32e770f5281b55672c115c00751da5c69729"
+    },
+    {
+      "audioKey": "practice-G0-U3-L01-basic/practice/feedback/counter0/goal-none/guess-none",
+      "hash": "a4b1fc09e1be2933215b3ccbed7f8343643dca8378d5c7c5dd3c2892a18f0455"
+    },
+    {
+      "audioKey": "practice-G0-U3-L01-basic/practice/feedback/counter1/goal-none/guess-none",
+      "hash": "7cda615697a24ade04d44896d9284584077fd10ab340c793991a60502d5ee243"
+    },
+    {
+      "audioKey": "practice-G0-U3-L01-creative/practice/feedback/counter0/goal-0/guess-none",
+      "hash": "52c1d4e161f9965be1c6aaf14c72204b19670cf965ed1c99379fef1cd574ec54"
+    },
+    {
+      "audioKey": "practice-G0-U3-L01-creative/practice/feedback/counter1/goal-2/guess-none",
+      "hash": "2671cc04c95ef72e25af32abf41829e3a93fa2a6cfe1c858c789c3bc997fc058"
+    },
+    {
+      "audioKey": "practice-G0-U3-L01-creative/practice/feedback/solution1/goal-2/guess-none",
+      "hash": "daad228824b616777192013289d9507e90d2558fdfbdf043ae3a58a2bfdaeae5"
+    },
+    {
+      "audioKey": "practice-G0-U3-L01-creative/practice/feedback/solution2/goal-0/guess-none",
+      "hash": "5a8239be4fb347d147ede25cbfa07303ed949d6d818ca9612dffa27c7f0a1d44"
+    },
+    {
+      "audioKey": "practice-G0-U3-L01-creative/practice/feedback/starter/goal-1/guess-none",
+      "hash": "66d2ef6a9fa6623ddda943c5584254c6d2015575eefdb9a9ebc124b60c2d5771"
+    },
+    {
+      "audioKey": "practice-G0-U3-L02-advanced/practice/feedback/counter1/goal-none/guess-none",
+      "hash": "6d75135f175f8358d98f83a7602f4ced030c32a05009aa6bc380a972db28a394"
+    },
+    {
+      "audioKey": "practice-G0-U3-L02-basic/practice/feedback/counter0/goal-none/guess-none",
+      "hash": "ac7702fb0cd49c3f25cf20a482d3b1c8bdfd23a79407c5621b4d11145d3b5214"
+    },
+    {
+      "audioKey": "practice-G0-U3-L02-basic/practice/feedback/starter/goal-none/guess-none",
+      "hash": "e65e8b3bdac03c697fa8b5bd43b4da3c9a93a6af08cd4a9fca276e18c7aad6ae"
+    },
+    {
+      "audioKey": "practice-G0-U3-L02-creative/practice/feedback/solution1/goal-0/guess-none",
+      "hash": "6de81607e189b67ef0e7300ddc95111b888833e8c7356591de9841a6acdd4c59"
+    },
+    {
+      "audioKey": "practice-G0-U3-L02-creative/practice/feedback/solution2/goal-0/guess-none",
+      "hash": "5349989de1be32efc396293f0488083a65ec88ae4bf182a34c79fd0237149d2a"
+    },
+    {
+      "audioKey": "practice-G0-U3-L02-creative/practice/feedback/starter/goal-2/guess-none",
+      "hash": "ab2194e3327f9f257f0d2da32b32a2544ebbbb51e90d90999b9fcc35b201d4bd"
+    },
+    {
+      "audioKey": "practice-G0-U3-L03-creative/practice/feedback/solution0/goal-1/guess-none",
+      "hash": "6e42c6c105e3c65713d27329b3749f59944404eacec59aa47b46ab5ab92b6ba4"
+    },
+    {
+      "audioKey": "practice-G0-U3-L03-creative/practice/feedback/starter/goal-1/guess-none",
+      "hash": "65dfb90a2192b3017d193858aae92a3be0a0441622bea7b86edadb9ff8793ab8"
+    },
+    {
+      "audioKey": "practice-G0-U3-L04-creative/practice/feedback/counter0/target-none/guess-none",
+      "hash": "742051606a16283fe28fa70ea2b94cc2ac8ca1f087e0c4884ddba290eda580e9"
+    },
+    {
+      "audioKey": "practice-G0-U3-L04-creative/practice/feedback/counter1/target-none/guess-none",
+      "hash": "35c6ea204fa23e5ac92de09ac126cd4f001ec692ea767893e90c5f412ff9c623"
+    },
+    {
+      "audioKey": "practice-G0-U3-L05-advanced/practice/feedback/counter1/goal-none/guess-none",
+      "hash": "e590b6b1af5977d2623ada72a381eb853d9c0ce4e8c0c7318474cc4fce086e80"
+    },
+    {
+      "audioKey": "practice-G0-U3-L06-advanced/practice/feedback/counter1/target-none/guess-none",
+      "hash": "1baecfcaf0580fcf001e1eb85d32dea326c5de218b8eb5da25bfd4a6a5694252"
+    },
+    {
+      "audioKey": "practice-G0-U3-L06-creative/practice/feedback/counter0/target-none/guess-none",
+      "hash": "2481d88ca8ead77d68305c27376f40d610b956a7353e4a4007f401138daebbdd"
+    },
+    {
+      "audioKey": "practice-G0-U4-L01-advanced/practice/feedback/starter/goal-none/guess-none",
+      "hash": "e1489a81942741b6530144dfe64f25c39db25002f96a2230d698b847cc8461fc"
+    },
+    {
+      "audioKey": "practice-G0-U4-L01-basic/practice/feedback/counter0/goal-none/guess-none",
+      "hash": "6f8652ec730e02380ec00aa8fbb517b500d3e28a578734e685103f6ef9caf99a"
+    },
+    {
+      "audioKey": "practice-G0-U4-L01-creative/practice/feedback/solution1/goal-0/guess-none",
+      "hash": "9678ff8aed998488a4ae2009312ee04bc0d57c617136856d9c20813889126f74"
+    },
+    {
+      "audioKey": "practice-G0-U4-L01-creative/practice/feedback/solution2/goal-1/guess-none",
+      "hash": "9e38e7128f76161a3542488e1db6cc0b070b6d7a7052f77a1e7e267547e13f02"
+    },
+    {
+      "audioKey": "practice-G0-U4-L02-advanced/practice/feedback/solution0/goal-none/guess-none",
+      "hash": "ecc9c2fe376a6e074d63b65286e0ad3c3908650f1cc107f4173df9af1d15e488"
+    },
+    {
+      "audioKey": "practice-G0-U4-L02-basic/practice/feedback/solution0/goal-none/guess-none",
+      "hash": "96d6129794336685f3c3c315f415432cf69718f8bf87ec4f6d7c0c4cd0f52e11"
+    },
+    {
+      "audioKey": "practice-G0-U4-L02-creative/practice/feedback/solution1/goal-0/guess-none",
+      "hash": "c406f0a50179704a6aa47e5c2bb2271c85cb39961c65fe21723fbcb2cadcd08b"
+    },
+    {
+      "audioKey": "practice-G0-U4-L02-creative/practice/feedback/solution2/goal-1/guess-none",
+      "hash": "af9f3c487ade51d163c897119673651817a90006a3cfeeb059fbd04ef0c1e643"
+    },
+    {
+      "audioKey": "practice-G0-U4-L02-creative/practice/feedback/solution2/goal-2/guess-none",
+      "hash": "711f2dffcd5f73fe65036eff44054c64eb7fc5174eeb6ed98f8af5f31429d26e"
+    },
+    {
+      "audioKey": "practice-G0-U4-L03-basic/practice/feedback/counter0/goal-none/guess-none",
+      "hash": "4a687b88417cb33ea5a0ca9e0148ae3fa75ab13f7d7c0edc30560b082fe50081"
+    },
+    {
+      "audioKey": "practice-G0-U4-L04-advanced/practice/feedback/counter0/goal-none/guess-none",
+      "hash": "d7952274f79a36689f1e1a63f6cef084a2a670d24343d430cca9290bb17b968b"
+    },
+    {
+      "audioKey": "practice-G0-U4-L04-basic/practice/feedback/counter0/goal-none/guess-none",
+      "hash": "4fcb90926a7f32900e9d6010f0d829eb4a880f66f2aa0811c9948213a22c0992"
+    },
+    {
+      "audioKey": "practice-G0-U4-L04-creative/practice/feedback/solution2/goal-0/guess-none",
+      "hash": "545c1bf725b0023ed5fdd2fb4c00a9e82560ae751593cd8942639c12398c8b94"
+    },
+    {
+      "audioKey": "practice-G0-U4-L05-advanced/practice/feedback/counter0/goal-none/guess-none",
+      "hash": "d03fccf79d71fd6a990bb5594cee89a3401e8c61a803f1e17aa190ec8cb4b7fa"
+    },
+    {
+      "audioKey": "practice-G0-U4-L05-basic/practice/feedback/counter0/goal-none/guess-none",
+      "hash": "c9e638c1adf8bc46d07f7b121e81757c281e0ae717c47e97ae406c21249cedd7"
+    },
+    {
+      "audioKey": "practice-G0-U4-L05-creative/practice/feedback/solution2/goal-1/guess-none",
+      "hash": "1fdc0ea6713d3fb9961b5bfb496792f7f7e74c85768544a138926b715f278fad"
+    },
+    {
+      "audioKey": "practice-G0-U4-L06-basic/practice/feedback/solution0/goal-none/guess-none",
+      "hash": "51412d6166a7051506086c24a7143fc86510ea5001a9387ad423c3957f8519aa"
+    },
+    {
+      "audioKey": "practice-G0-U4-L06-creative/practice/feedback/solution1/goal-0/guess-none",
+      "hash": "b8e4faaf1fe63f044a937f6914f9c4c803209cd1a902eae4531e0f2b4ab6b82a"
+    },
+    {
+      "audioKey": "practice-G0-U4-L06-creative/practice/feedback/solution2/goal-2/guess-none",
+      "hash": "16b58a59a548d3f672e5a1298fe1014cbdea6c0a1d1f960ba332f6eddc2ea9aa"
+    },
+    {
+      "audioKey": "practice-G0-U4-project/practice/feedback/counter1/goal-none/guess-none",
+      "hash": "a5c32c48286cf0f4c73e5a37077252e01335b11691c522e704a1ae6841e99589"
+    }
+  ]
+}

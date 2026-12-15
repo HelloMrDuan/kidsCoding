@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T09:19:16.669Z",
+  "generatedAt": "2026-12-15T06:45:55.103Z",
   "entries": [
     {
       "audioKey": "G0-U1-L01/completion",
@@ -87,6 +87,20 @@
       "file": "/audio/coach/v1/0eb9a2ac737f8a100d59f055.mp3"
     },
     {
+      "audioKey": "G0-U1-L01/leave-treehouse/feedback/counter1/goal-none/guess-0",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“会往右走一格”，实际不一样，猜错也没关系，看看发生了什么。小狐狸停下了，可还没到蘑菇屋。数一数还差几格，再补上同样多的箭头。（小狐狸停下了，但还没到目标：往右还差 1 格。）",
+      "file": "/audio/coach/v1/8d056ba923080affb8a0e509.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L01/leave-treehouse/feedback/counter1/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“一动不动”，实际不一样，猜错也没关系，看看发生了什么。小狐狸停下了，可还没到蘑菇屋。数一数还差几格，再补上同样多的箭头。（小狐狸停下了，但还没到目标：往右还差 1 格。）",
+      "file": "/audio/coach/v1/586959b2249d1fa6ea92f21f.mp3"
+    },
+    {
       "audioKey": "G0-U1-L01/leave-treehouse/feedback/counter1/goal-none/guess-none",
       "speaker": "xiaoxiao",
       "category": "error",
@@ -101,6 +115,13 @@
       "file": "/audio/coach/v1/9bf0c5ffdaa71a857b945442.mp3"
     },
     {
+      "audioKey": "G0-U1-L01/leave-treehouse/feedback/solution0/goal-none/guess-1",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“一动不动”，实际不一样，猜错也没关系，看看发生了什么。到达目标！一共走了 1 格。",
+      "file": "/audio/coach/v1/ea0eeca7b6d49fe967997cb2.mp3"
+    },
+    {
       "audioKey": "G0-U1-L01/leave-treehouse/feedback/solution0/goal-none/guess-none",
       "speaker": "xiaoyi",
       "category": "completion",
@@ -113,6 +134,13 @@
       "category": "error",
       "text": "你猜“会往右走一格”，实际不一样，猜错也没关系，看看发生了什么。预想：如果箭头自己会跑，小狐狸应该走到旁边一格。 实际：小狐狸一动不动：没有“开始时”，下面的积木都不会运行。 现在把它修好吧。",
       "file": "/audio/coach/v1/6ea70e438c962d3838636607.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L01/leave-treehouse/feedback/starter/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“一动不动”，猜对了！预想：如果箭头自己会跑，小狐狸应该走到旁边一格。 实际：小狐狸一动不动：没有“开始时”，下面的积木都不会运行。 现在把它修好吧。",
+      "file": "/audio/coach/v1/11cf1dfffb267a90778eb469.mp3"
     },
     {
       "audioKey": "G0-U1-L01/leave-treehouse/hint-1",
@@ -148,6 +176,13 @@
       "category": "task",
       "text": "先按原样运行，看看每个动作是在什么时候出现的；先不要改积木。",
       "file": "/audio/coach/v1/67791ad027400106a27ffb7c.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L01/mushroom-house/feedback/counter1/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "走过头了，再走就出了森林地图。数一数蘑菇屋在第几格。问题出在第 4 块“向右走一格”。",
+      "file": "/audio/coach/v1/46904a5edaac8d864aecbeab.mp3"
     },
     {
       "audioKey": "G0-U1-L01/mushroom-house/feedback/solution0/goal-none/guess-none",
@@ -204,6 +239,34 @@
       "category": "creative",
       "text": "先猜一猜：蘑菇屋搬得越远，要接的箭头会更多还是更少？",
       "file": "/audio/coach/v1/3b03d288b1530e78e95f387e.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L01/my-start-card/feedback/counter1/goal-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，可还没到蘑菇屋。数一数还差几格，再补上同样多的箭头。（小狐狸停下了，但还没到目标：往右还差 2 格。）",
+      "file": "/audio/coach/v1/e7c8a8c6cee18cc7458036f7.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L01/my-start-card/feedback/counter1/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，可还没到蘑菇屋。数一数还差几格，再补上同样多的箭头。（小狐狸停下了，但还没到目标：往右还差 3 格。）",
+      "file": "/audio/coach/v1/c2fec8de550057a30bdc2f92.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L01/my-start-card/feedback/counter1/goal-2/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，可还没到蘑菇屋。数一数还差几格，再补上同样多的箭头。（小狐狸停下了，但还没到目标：往右还差 4 格。）",
+      "file": "/audio/coach/v1/9ddf0cd9c445c137fad77e0e.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L01/my-start-card/feedback/counter1/goal-3/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，可还没到蘑菇屋。数一数还差几格，再补上同样多的箭头。（小狐狸停下了，但还没到目标：往右还差 5 格。）",
+      "file": "/audio/coach/v1/08c0fbc8881b8b3ab56b3f83.mp3"
     },
     {
       "audioKey": "G0-U1-L01/my-start-card/hint-1",
@@ -444,6 +507,34 @@
       "file": "/audio/coach/v1/468521603361ab5ebb07b6f7.mp3"
     },
     {
+      "audioKey": "G0-U1-L02/my-route-card/feedback/counter1/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停在了别的格子，蘑菇屋还没到。数一数还差几格，换方向或补一块。（小狐狸停下了，但还没到目标：往左还差 3 格，往上还差 1 格。）",
+      "file": "/audio/coach/v1/802faec9934b2c61a006e154.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L02/my-route-card/feedback/counter1/goal-2/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停在了别的格子，蘑菇屋还没到。数一数还差几格，换方向或补一块。（小狐狸停下了，但还没到目标：往左还差 1 格，往上还差 1 格。）",
+      "file": "/audio/coach/v1/fd501085dff79742f694fa1a.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L02/my-route-card/feedback/solution0/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停在了别的格子，蘑菇屋还没到。数一数还差几格，换方向或补一块。（小狐狸停下了，但还没到目标：往左还差 3 格。）",
+      "file": "/audio/coach/v1/79e06fe6c45fb8971fd6cf20.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L02/my-route-card/feedback/solution0/goal-3/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停在了别的格子，蘑菇屋还没到。数一数还差几格，换方向或补一块。（小狐狸停下了，但还没到目标：往下还差 1 格。）",
+      "file": "/audio/coach/v1/4aea8ab8b76051ae16447596.mp3"
+    },
+    {
       "audioKey": "G0-U1-L02/my-route-card/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -535,6 +626,27 @@
       "file": "/audio/coach/v1/edf4f0df5687ea12884bed62.mp3"
     },
     {
+      "audioKey": "G0-U1-L02/wrong-way/feedback/counter1/goal-none/guess-0",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“往上走到蘑菇屋”，实际不一样，猜错也没关系，看看发生了什么。小狐狸停在了别的格子，蘑菇屋还没到。数一数还差几格，换方向或补一块。（小狐狸停下了，但还没到目标：往上还差 1 格。）",
+      "file": "/audio/coach/v1/e0f98e90d3e0f7444c7e76e0.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L02/wrong-way/feedback/counter1/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“往下走出地图”，实际不一样，猜错也没关系，看看发生了什么。小狐狸停在了别的格子，蘑菇屋还没到。数一数还差几格，换方向或补一块。（小狐狸停下了，但还没到目标：往上还差 1 格。）",
+      "file": "/audio/coach/v1/1077c92ad9ad8d02bc47e3b6.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L02/wrong-way/feedback/counter1/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停在了别的格子，蘑菇屋还没到。数一数还差几格，换方向或补一块。（小狐狸停下了，但还没到目标：往上还差 1 格。）",
+      "file": "/audio/coach/v1/b095f1adc7c39a52db3c43d6.mp3"
+    },
+    {
       "audioKey": "G0-U1-L02/wrong-way/feedback/solution0/goal-none/guess-0",
       "speaker": "xiaoyi",
       "category": "completion",
@@ -542,11 +654,25 @@
       "file": "/audio/coach/v1/ba2f3711895783c70c8b51b2.mp3"
     },
     {
+      "audioKey": "G0-U1-L02/wrong-way/feedback/solution0/goal-none/guess-1",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“往下走出地图”，实际不一样，猜错也没关系，看看发生了什么。到达目标！一共走了 2 格。",
+      "file": "/audio/coach/v1/64254731e508212449c85c52.mp3"
+    },
+    {
       "audioKey": "G0-U1-L02/wrong-way/feedback/starter/goal-none/guess-0",
       "speaker": "xiaoxiao",
       "category": "error",
       "text": "你猜“往上走到蘑菇屋”，实际不一样，猜错也没关系，看看发生了什么。预想：如果箭头方向对，小狐狸应该往上走 2 格，到达蘑菇屋。 实际：小狐狸第一步就往下走出了地图：“向下”和蘑菇屋的方向正好相反。 现在把它修好吧。",
       "file": "/audio/coach/v1/ef3da802f28c2b890d8472d7.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L02/wrong-way/feedback/starter/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“往下走出地图”，猜对了！预想：如果箭头方向对，小狐狸应该往上走 2 格，到达蘑菇屋。 实际：小狐狸第一步就往下走出了地图：“向下”和蘑菇屋的方向正好相反。 现在把它修好吧。",
+      "file": "/audio/coach/v1/8aaff17c92f0659164332669.mp3"
     },
     {
       "audioKey": "G0-U1-L02/wrong-way/hint-1",
@@ -675,6 +801,41 @@
       "file": "/audio/coach/v1/0d8c6664cb6c56f5dfecb8f3.mp3"
     },
     {
+      "audioKey": "G0-U1-L03/my-count-card/feedback/counter0/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停的位置不对：看提示差几格、往哪边差，再加一块或撤回一块。（小狐狸停下了，但还没到目标：往左还差 5 格。）",
+      "file": "/audio/coach/v1/058b2ff5821590f1b0cc75c1.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L03/my-count-card/feedback/counter0/goal-3/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停的位置不对：看提示差几格、往哪边差，再加一块或撤回一块。（小狐狸停下了，但还没到目标：往左还差 4 格。）",
+      "file": "/audio/coach/v1/8bf4ec0f7d4fc5f68a5298f8.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L03/my-count-card/feedback/counter1/goal-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "走过头，出了地图。少接一块试试。问题出在第 4 块“向右走一格”。",
+      "file": "/audio/coach/v1/9e576718326dbfe9b911b55c.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L03/my-count-card/feedback/counter2/goal-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停的位置不对：看提示差几格、往哪边差，再加一块或撤回一块。（小狐狸停下了，但还没到目标：往右还差 6 格。）",
+      "file": "/audio/coach/v1/923d3335bbe6943ae5b6a1f8.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L03/my-count-card/feedback/counter2/goal-2/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停的位置不对：看提示差几格、往哪边差，再加一块或撤回一块。（小狐狸停下了，但还没到目标：往右还差 5 格。）",
+      "file": "/audio/coach/v1/6c56565ee4629a687f08d71d.mp3"
+    },
+    {
       "audioKey": "G0-U1-L03/my-count-card/feedback/solution0/goal-1/guess-none",
       "speaker": "xiaoxiao",
       "category": "error",
@@ -724,11 +885,25 @@
       "file": "/audio/coach/v1/b3bd2157e350183c654af5ab.mp3"
     },
     {
+      "audioKey": "G0-U1-L03/one-short/feedback/solution0/goal-none/guess-1",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“停在蘑菇屋前面一格”，实际不一样，猜错也没关系，看看发生了什么。到达目标！一共走了 3 格。",
+      "file": "/audio/coach/v1/f2d527525310766bcf1b381d.mp3"
+    },
+    {
       "audioKey": "G0-U1-L03/one-short/feedback/starter/goal-none/guess-0",
       "speaker": "xiaoxiao",
       "category": "error",
       "text": "你猜“刚好停在蘑菇屋”，实际不一样，猜错也没关系，看看发生了什么。预想：如果步数够，小狐狸应该走 3 格，停在第 4 格的蘑菇屋。 实际：小狐狸只走了 2 格，停在蘑菇屋前面一格：少一块积木，就少走一格。 现在把它修好吧。",
       "file": "/audio/coach/v1/b0551d27797bca83bf862e72.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L03/one-short/feedback/starter/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“停在蘑菇屋前面一格”，猜对了！预想：如果步数够，小狐狸应该走 3 格，停在第 4 格的蘑菇屋。 实际：小狐狸只走了 2 格，停在蘑菇屋前面一格：少一块积木，就少走一格。 现在把它修好吧。",
+      "file": "/audio/coach/v1/406ec05daaf831354e2497db.mp3"
     },
     {
       "audioKey": "G0-U1-L03/one-short/hint-1",
@@ -862,6 +1037,13 @@
       "category": "error",
       "text": "咚！撞到石头了：石头前要先转弯。转完身还要“向前走”才会离开。问题出在第 2 块“向前走一格”。",
       "file": "/audio/coach/v1/a118943019e3e889fc0be238.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L04/around-rock/feedback/counter1/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "转错了方向，走出了地图。站在小狐狸的位置想：它脸朝右时，左手在上面。问题出在第 5 块“向前走一格”。",
+      "file": "/audio/coach/v1/a4a4925c5c3ba8f1f9c39b17.mp3"
     },
     {
       "audioKey": "G0-U1-L04/around-rock/hint-1",
@@ -1011,11 +1193,53 @@
       "file": "/audio/coach/v1/d347777d6ab597774f46d563.mp3"
     },
     {
+      "audioKey": "G0-U1-L04/my-turn-card/feedback/counter1/goal-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，还没到终点。看它脸朝哪边，再决定转弯还是向前走。（小狐狸停下了，但还没到目标：往下还差 1 格。）",
+      "file": "/audio/coach/v1/d913652dcd8a3c9647b99a1f.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L04/my-turn-card/feedback/counter1/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，还没到终点。看它脸朝哪边，再决定转弯还是向前走。（小狐狸停下了，但还没到目标：往左还差 2 格，往上还差 1 格。）",
+      "file": "/audio/coach/v1/e52f618bc26b618985a42f0a.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L04/my-turn-card/feedback/counter1/goal-2/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，还没到终点。看它脸朝哪边，再决定转弯还是向前走。（小狐狸停下了，但还没到目标：往上还差 1 格。）",
+      "file": "/audio/coach/v1/e32582eaa69d1cf5106daf34.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L04/my-turn-card/feedback/counter1/goal-3/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，还没到终点。看它脸朝哪边，再决定转弯还是向前走。（小狐狸停下了，但还没到目标：往左还差 3 格，往上还差 1 格。）",
+      "file": "/audio/coach/v1/255f0e34d635a2198c606f67.mp3"
+    },
+    {
       "audioKey": "G0-U1-L04/my-turn-card/feedback/solution0/goal-1/guess-none",
       "speaker": "xiaoxiao",
       "category": "error",
       "text": "小狐狸停下了，还没到终点。看它脸朝哪边，再决定转弯还是向前走。（小狐狸停下了，但还没到目标：往左还差 2 格，往上还差 2 格。）",
       "file": "/audio/coach/v1/02dd29127fc3662259943b77.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L04/my-turn-card/feedback/solution0/goal-2/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，还没到终点。看它脸朝哪边，再决定转弯还是向前走。（小狐狸停下了，但还没到目标：往上还差 2 格。）",
+      "file": "/audio/coach/v1/008cf721015a4ca5f2677d0f.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L04/my-turn-card/feedback/solution0/goal-3/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，还没到终点。看它脸朝哪边，再决定转弯还是向前走。（小狐狸停下了，但还没到目标：往左还差 3 格，往上还差 2 格。）",
+      "file": "/audio/coach/v1/c8c48e10106941b218507418.mp3"
     },
     {
       "audioKey": "G0-U1-L04/my-turn-card/hint-1",
@@ -1060,6 +1284,27 @@
       "file": "/audio/coach/v1/443080c5713b519bd2ba360a.mp3"
     },
     {
+      "audioKey": "G0-U1-L04/turn-not-walk/feedback/counter1/goal-none/guess-0",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“往上走到蘑菇屋”，实际不一样，猜错也没关系，看看发生了什么。转错了方向，走出了地图。站在小狐狸的位置想：它脸朝右时，左手在上面。问题出在第 2 块“向前走一格”。",
+      "file": "/audio/coach/v1/a4c808a41ad814fd51e90581.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L04/turn-not-walk/feedback/counter1/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“只转身，站在原地”，实际不一样，猜错也没关系，看看发生了什么。转错了方向，走出了地图。站在小狐狸的位置想：它脸朝右时，左手在上面。问题出在第 2 块“向前走一格”。",
+      "file": "/audio/coach/v1/e2d3c1ebfff7214aa4cb29b1.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L04/turn-not-walk/feedback/counter1/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "转错了方向，走出了地图。站在小狐狸的位置想：它脸朝右时，左手在上面。问题出在第 2 块“向前走一格”。",
+      "file": "/audio/coach/v1/487c665e7be48e667dae1a5b.mp3"
+    },
+    {
       "audioKey": "G0-U1-L04/turn-not-walk/feedback/solution0/goal-none/guess-0",
       "speaker": "xiaoyi",
       "category": "completion",
@@ -1067,11 +1312,25 @@
       "file": "/audio/coach/v1/13bbf903c62540ee2aedf730.mp3"
     },
     {
+      "audioKey": "G0-U1-L04/turn-not-walk/feedback/solution0/goal-none/guess-1",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“只转身，站在原地”，实际不一样，猜错也没关系，看看发生了什么。到达目标！一共走了 1 格。",
+      "file": "/audio/coach/v1/a0a443299510e2d7260cd7c9.mp3"
+    },
+    {
       "audioKey": "G0-U1-L04/turn-not-walk/feedback/starter/goal-none/guess-0",
       "speaker": "xiaoxiao",
       "category": "error",
       "text": "你猜“往上走到蘑菇屋”，实际不一样，猜错也没关系，看看发生了什么。预想：如果“转”也会走路，小狐狸应该走到上面的蘑菇屋。 实际：小狐狸只是转身朝上，还站在原地：转弯只改脸的方向，不走路，转完要再“向前走”。 现在把它修好吧。",
       "file": "/audio/coach/v1/238d1f03b15e225c90a7a852.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L04/turn-not-walk/feedback/starter/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“只转身，站在原地”，猜对了！预想：如果“转”也会走路，小狐狸应该走到上面的蘑菇屋。 实际：小狐狸只是转身朝上，还站在原地：转弯只改脸的方向，不走路，转完要再“向前走”。 现在把它修好吧。",
+      "file": "/audio/coach/v1/d23832dcf183491c5263c721.mp3"
     },
     {
       "audioKey": "G0-U1-L04/turn-not-walk/hint-1",
@@ -1221,6 +1480,13 @@
       "file": "/audio/coach/v1/a33fd16ef4402d405d980179.mp3"
     },
     {
+      "audioKey": "G0-U1-L05/forgot-key/feedback/counter0/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "这里没有钥匙。先走到金钥匙那一格，再“捡起钥匙”。问题出在第 4 块“捡起钥匙”。",
+      "file": "/audio/coach/v1/c0abd699aeee3e8817a642e8.mp3"
+    },
+    {
       "audioKey": "G0-U1-L05/forgot-key/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -1354,6 +1620,20 @@
       "file": "/audio/coach/v1/b383dd3fb760774318dcb487.mp3"
     },
     {
+      "audioKey": "G0-U1-L05/locked-door/feedback/counter1/goal-none/guess-0",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“穿过门走到蘑菇屋”，实际不一样，猜错也没关系，看看发生了什么。门打不开：小狐狸手里没有钥匙。路过金钥匙时要用“捡起钥匙”。问题出在第 4 块“打开树洞门”。",
+      "file": "/audio/coach/v1/7756475d40f5e5086591bec6.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L05/locked-door/feedback/counter1/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“被锁着的门挡住”，实际不一样，猜错也没关系，看看发生了什么。门打不开：小狐狸手里没有钥匙。路过金钥匙时要用“捡起钥匙”。问题出在第 4 块“打开树洞门”。",
+      "file": "/audio/coach/v1/2095eb68002e0c536002173b.mp3"
+    },
+    {
       "audioKey": "G0-U1-L05/locked-door/feedback/counter1/goal-none/guess-none",
       "speaker": "xiaoxiao",
       "category": "error",
@@ -1368,11 +1648,25 @@
       "file": "/audio/coach/v1/2be8c2b73e1ce4abdcd847e5.mp3"
     },
     {
+      "audioKey": "G0-U1-L05/locked-door/feedback/solution0/goal-none/guess-1",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“被锁着的门挡住”，实际不一样，猜错也没关系，看看发生了什么。到达目标！一共走了 5 格。",
+      "file": "/audio/coach/v1/9933e813e1bcdaf0159e171e.mp3"
+    },
+    {
       "audioKey": "G0-U1-L05/locked-door/feedback/starter/goal-none/guess-0",
       "speaker": "xiaoxiao",
       "category": "error",
       "text": "你猜“穿过门走到蘑菇屋”，实际不一样，猜错也没关系，看看发生了什么。预想：如果门不锁，小狐狸应该一路走到蘑菇屋。 实际：咚！小狐狸撞在锁着的门上停下了：门不会自己开，要先捡钥匙、在门边开门。 现在把它修好吧。",
       "file": "/audio/coach/v1/e584f66eba47ca5df1912d8b.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L05/locked-door/feedback/starter/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“被锁着的门挡住”，猜对了！预想：如果门不锁，小狐狸应该一路走到蘑菇屋。 实际：咚！小狐狸撞在锁着的门上停下了：门不会自己开，要先捡钥匙、在门边开门。 现在把它修好吧。",
+      "file": "/audio/coach/v1/61a6134d3ade168117d96437.mp3"
     },
     {
       "audioKey": "G0-U1-L05/locked-door/hint-1",
@@ -1431,11 +1725,32 @@
       "file": "/audio/coach/v1/e2d60787aa9675de3e8c9fad.mp3"
     },
     {
+      "audioKey": "G0-U1-L05/my-key-card/feedback/counter2/goal-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "咚！门还锁着就往前走了。要先捡钥匙、在门边开门，再走过去。问题出在第 6 块“向右走一格”。",
+      "file": "/audio/coach/v1/33115fc12282f57b90c47b7b.mp3"
+    },
+    {
       "audioKey": "G0-U1-L05/my-key-card/feedback/solution0/goal-1/guess-none",
       "speaker": "xiaoxiao",
       "category": "error",
       "text": "门开了，但还没走到蘑菇屋。看还差几格。（小狐狸停下了，但还没到目标：往上还差 1 格。）",
       "file": "/audio/coach/v1/2105701e9403c3f6992c456c.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L05/my-key-card/feedback/solution0/goal-2/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "门开了，但还没走到蘑菇屋。看还差几格。（小狐狸停下了，但还没到目标：往左还差 1 格，往下还差 1 格。）",
+      "file": "/audio/coach/v1/66f37ded1209a96b6bf1f692.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L05/my-key-card/feedback/solution0/goal-3/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "门开了，但还没走到蘑菇屋。看还差几格。（小狐狸停下了，但还没到目标：往下还差 1 格。）",
+      "file": "/audio/coach/v1/0b0ce2eeaa2ac6394f8ae646.mp3"
     },
     {
       "audioKey": "G0-U1-L05/my-key-card/hint-1",
@@ -1592,6 +1907,27 @@
       "file": "/audio/coach/v1/a3d2756d1379edd207522c7d.mp3"
     },
     {
+      "audioKey": "G0-U1-L06/mixed-up-card/feedback/counter1/goal-none/guess-0",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“一路顺利走到蘑菇屋”，实际不一样，猜错也没关系，看看发生了什么。门打不开：路过金钥匙时要“捡起钥匙”。问题出在第 4 块“打开树洞门”。",
+      "file": "/audio/coach/v1/ac2f07cad86844264108932b.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L06/mixed-up-card/feedback/counter1/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“在没有钥匙的地方“捡钥匙””，实际不一样，猜错也没关系，看看发生了什么。门打不开：路过金钥匙时要“捡起钥匙”。问题出在第 4 块“打开树洞门”。",
+      "file": "/audio/coach/v1/066740806c21dac644d68b48.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L06/mixed-up-card/feedback/counter1/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "门打不开：路过金钥匙时要“捡起钥匙”。问题出在第 4 块“打开树洞门”。",
+      "file": "/audio/coach/v1/d95717dcf983644a7ed59f15.mp3"
+    },
+    {
       "audioKey": "G0-U1-L06/mixed-up-card/feedback/solution0/goal-none/guess-0",
       "speaker": "xiaoyi",
       "category": "completion",
@@ -1599,11 +1935,25 @@
       "file": "/audio/coach/v1/6983f7b49a84bb5564838768.mp3"
     },
     {
+      "audioKey": "G0-U1-L06/mixed-up-card/feedback/solution0/goal-none/guess-1",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“在没有钥匙的地方“捡钥匙””，实际不一样，猜错也没关系，看看发生了什么。到达目标！一共走了 5 格。",
+      "file": "/audio/coach/v1/c4676112d7bc211cccd4267d.mp3"
+    },
+    {
       "audioKey": "G0-U1-L06/mixed-up-card/feedback/starter/goal-none/guess-0",
       "speaker": "xiaoxiao",
       "category": "error",
       "text": "你猜“一路顺利走到蘑菇屋”，实际不一样，猜错也没关系，看看发生了什么。预想：如果顺序对，小狐狸应该先捡到钥匙，再上去开门，走到蘑菇屋。 实际：小狐狸先往上走了一格，在没有钥匙的地方“捡钥匙”：积木一样，顺序错一块，结果就不一样。 现在把它修好吧。",
       "file": "/audio/coach/v1/edaac0c3bf2a0fde54da292b.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L06/mixed-up-card/feedback/starter/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“在没有钥匙的地方“捡钥匙””，猜对了！预想：如果顺序对，小狐狸应该先捡到钥匙，再上去开门，走到蘑菇屋。 实际：小狐狸先往上走了一格，在没有钥匙的地方“捡钥匙”：积木一样，顺序错一块，结果就不一样。 现在把它修好吧。",
+      "file": "/audio/coach/v1/c093699f1467f0a4f4df9876.mp3"
     },
     {
       "audioKey": "G0-U1-L06/mixed-up-card/hint-1",
@@ -1653,6 +2003,27 @@
       "category": "creative",
       "text": "先猜一猜：你的寻路卡里，要先去拿钥匙还是先去门边？过了门往哪边走？",
       "file": "/audio/coach/v1/91f46a4612c1bfe08019727e.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L06/my-forest-card/feedback/counter2/goal-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "门还锁着就往前走了：先捡钥匙，在门边开门。问题出在第 8 块“向右走一格”。",
+      "file": "/audio/coach/v1/ebc5b9f1a71858318087ca8d.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L06/my-forest-card/feedback/solution0/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "还没到蘑菇屋，看看还差几格。（小狐狸停下了，但还没到目标：往下还差 1 格。）",
+      "file": "/audio/coach/v1/801f2f2201f515779586ba68.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L06/my-forest-card/feedback/solution0/goal-2/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "还没到蘑菇屋，看看还差几格。（小狐狸停下了，但还没到目标：往下还差 2 格。）",
+      "file": "/audio/coach/v1/eb58e43cd5d4673d28ab97c2.mp3"
     },
     {
       "audioKey": "G0-U1-L06/my-forest-card/feedback/solution0/goal-3/guess-none",
@@ -1751,6 +2122,13 @@
       "category": "error",
       "text": "撞到石头了，换一条绕开石头的路。问题出在第 2 块“向右走一格”。",
       "file": "/audio/coach/v1/dc51e2297b090c0e5d0e99a1.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L06/warmup-obstacles/feedback/counter1/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "掉进小河了，小河旁边要绕开走。问题出在第 4 块“向右走一格”。",
+      "file": "/audio/coach/v1/729c14f092b82ff3f3275f9a.mp3"
     },
     {
       "audioKey": "G0-U1-L06/warmup-obstacles/hint-1",
@@ -1928,6 +2306,27 @@
       "file": "/audio/coach/v1/e9d9c249d5cb50ad5cb26b03.mp3"
     },
     {
+      "audioKey": "G0-U2-L01/hello-above-start/feedback/counter1/target-none/guess-0",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“小狐狸醒来说早上好”，实际不一样，猜错也没关系，看看发生了什么。这段积木上面没有事件，它不知道什么时候开始。接到“开始时”或“被点击时”下面。（看看小狐狸的积木）",
+      "file": "/audio/coach/v1/046d8efb580798e4e45b19ee.mp3"
+    },
+    {
+      "audioKey": "G0-U2-L01/hello-above-start/feedback/counter1/target-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“小狐狸继续睡，一动不动”，实际不一样，猜错也没关系，看看发生了什么。这段积木上面没有事件，它不知道什么时候开始。接到“开始时”或“被点击时”下面。（看看小狐狸的积木）",
+      "file": "/audio/coach/v1/07f227f14596dfa223b98575.mp3"
+    },
+    {
+      "audioKey": "G0-U2-L01/hello-above-start/feedback/counter1/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "这段积木上面没有事件，它不知道什么时候开始。接到“开始时”或“被点击时”下面。（看看小狐狸的积木）",
+      "file": "/audio/coach/v1/5d390323d0ecbe076a92b659.mp3"
+    },
+    {
       "audioKey": "G0-U2-L01/hello-above-start/feedback/solution0/target-none/guess-0",
       "speaker": "xiaoyi",
       "category": "completion",
@@ -2012,6 +2411,13 @@
       "file": "/audio/coach/v1/8a5c9391dda9b446255cea41.mp3"
     },
     {
+      "audioKey": "G0-U2-L01/my-wake-card/feedback/counter0/target-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "多了不该有的动作：这一步只让目标角色动，别的角色继续睡。（看看小狐狸的积木）",
+      "file": "/audio/coach/v1/1589b0fd9609d9ba3a3904a8.mp3"
+    },
+    {
       "audioKey": "G0-U2-L01/my-wake-card/feedback/counter1/target-1/guess-none",
       "speaker": "xiaoyi",
       "category": "completion",
@@ -2059,6 +2465,13 @@
       "category": "opening",
       "text": "欢迎来到《点击叫醒小狐狸》。清晨的林间空地上，小狐狸和小兔子还在睡觉。积木要挂在“开始时”或“被点击时”下面，事件发生了，下面的积木才会动起来。",
       "file": "/audio/coach/v1/721ee2a300179fc31dff5033.mp3"
+    },
+    {
+      "audioKey": "G0-U2-L01/wake-then-hello/feedback/counter1/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "还少一个动作：醒来以后还要打招呼。（看看小狐狸的积木）",
+      "file": "/audio/coach/v1/118086f0a38ac2aee3f3e235.mp3"
     },
     {
       "audioKey": "G0-U2-L01/wake-then-hello/hint-1",
@@ -2229,6 +2642,27 @@
       "file": "/audio/coach/v1/f1964c252123238d97597d89.mp3"
     },
     {
+      "audioKey": "G0-U2-L02/flag-before-hello/feedback/counter1/target-none/guess-0",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“主持人先说开幕词，彩旗再升起”，实际不一样，猜错也没关系，看看发生了什么。这段演出没有接在事件下面，按开始旗也不会开始。先在最上面放“开始时”。（看看小狐狸的积木）",
+      "file": "/audio/coach/v1/19dca8d51d5ed7cd81d39b37.mp3"
+    },
+    {
+      "audioKey": "G0-U2-L02/flag-before-hello/feedback/counter1/target-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“彩旗先升起，主持人才说话”，实际不一样，猜错也没关系，看看发生了什么。这段演出没有接在事件下面，按开始旗也不会开始。先在最上面放“开始时”。（看看小狐狸的积木）",
+      "file": "/audio/coach/v1/7de3dde49cb14e397a57d1cc.mp3"
+    },
+    {
+      "audioKey": "G0-U2-L02/flag-before-hello/feedback/counter1/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "这段演出没有接在事件下面，按开始旗也不会开始。先在最上面放“开始时”。（看看小狐狸的积木）",
+      "file": "/audio/coach/v1/1d6c8056c1f024ce32dd8383.mp3"
+    },
+    {
       "audioKey": "G0-U2-L02/flag-before-hello/feedback/solution0/target-none/guess-0",
       "speaker": "xiaoyi",
       "category": "completion",
@@ -2290,6 +2724,13 @@
       "category": "task",
       "text": "先按原样运行，看看每个动作是在什么时候出现的；先不要改积木。",
       "file": "/audio/coach/v1/67791ad027400106a27ffb7c.mp3"
+    },
+    {
+      "audioKey": "G0-U2-L02/host-then-flag/feedback/counter1/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "演出还少一段：先说开幕词，再升彩旗，两块都要有。（看看小狐狸的积木）",
+      "file": "/audio/coach/v1/9bec2526bc29be4b0aad3ace.mp3"
     },
     {
       "audioKey": "G0-U2-L02/host-then-flag/hint-1",
@@ -2388,6 +2829,13 @@
       "category": "creative",
       "text": "先猜一猜：开场积木要拼在谁的名下？",
       "file": "/audio/coach/v1/d3b01f1e7fc58a004a134459.mp3"
+    },
+    {
+      "audioKey": "G0-U2-L02/my-opening/feedback/counter1/target-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "做动作的不是主持人：看看积木拼在了谁的名下。（看看小兔子的积木）",
+      "file": "/audio/coach/v1/945dc485c6da342eb729877c.mp3"
     },
     {
       "audioKey": "G0-U2-L02/my-opening/feedback/solution0/target-1/guess-none",
@@ -2579,6 +3027,20 @@
       "file": "/audio/coach/v1/63c0fd7c0aeed1467924faf8.mp3"
     },
     {
+      "audioKey": "G0-U2-L03/my-bell-card/feedback/counter0/target-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "回应的不是要回应的那位：看看“听到铃铛时”拼在了谁的名下。（看看小狐狸的积木）",
+      "file": "/audio/coach/v1/89584788ea06f702d7ccc71f.mp3"
+    },
+    {
+      "audioKey": "G0-U2-L03/my-bell-card/feedback/counter2/target-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "多了不该有的动作：只有在听铃铛的朋友才回应，别人名下不要拼。（看看小鸟的积木）",
+      "file": "/audio/coach/v1/bff07c10be2ba4e2e39cf5ec.mp3"
+    },
+    {
       "audioKey": "G0-U2-L03/my-bell-card/feedback/counter2/target-2/guess-none",
       "speaker": "xiaoxiao",
       "category": "error",
@@ -2591,6 +3053,13 @@
       "category": "completion",
       "text": "检查通过：按开始旗 ，然后 点松鼠 ，然后 点小兔子 ，然后 点小狐狸 ，然后 点小鸟，每一步都和目标一样。",
       "file": "/audio/coach/v1/b060ed0acf101387dfd38a96.mp3"
+    },
+    {
+      "audioKey": "G0-U2-L03/my-bell-card/feedback/solution0/target-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "回应的不是要回应的那位：看看“听到铃铛时”拼在了谁的名下。（看看小兔子的积木）",
+      "file": "/audio/coach/v1/526d5b4e1a1835168236557b.mp3"
     },
     {
       "audioKey": "G0-U2-L03/my-bell-card/hint-1",
@@ -2626,6 +3095,13 @@
       "category": "error",
       "text": "铃铛响了，可是还有朋友没回应：要回应的朋友名下要接“听到铃铛时”。（看看小狐狸的积木）",
       "file": "/audio/coach/v1/58d9584aa9485cea76ffc35b.mp3"
+    },
+    {
+      "audioKey": "G0-U2-L03/one-bell-two-friends/feedback/counter1/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "还没摇铃，小兔子就先露出惊喜：它的事件选成了“开始时”。要等“听到铃铛时”才回应。（看看小狐狸的积木）",
+      "file": "/audio/coach/v1/a748e2a7988a6ac7933c2f42.mp3"
     },
     {
       "audioKey": "G0-U2-L03/one-bell-two-friends/feedback/solution0/target-none/guess-none",
@@ -2684,6 +3160,13 @@
       "file": "/audio/coach/v1/38fa2b8883eb6ab41731ea9b.mp3"
     },
     {
+      "audioKey": "G0-U2-L03/rabbit-hears-bell/feedback/counter2/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "这个角色做不了这块积木的动作。（看看松鼠的积木）",
+      "file": "/audio/coach/v1/4e38a45ca4b339039f24b3ea.mp3"
+    },
+    {
       "audioKey": "G0-U2-L03/rabbit-hears-bell/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -2724,6 +3207,27 @@
       "category": "error",
       "text": "预想：点松鼠，它摇响铃铛；小兔子听到铃铛，头顶冒出惊喜。 实际：什么都没发生：松鼠在等铃铛，小兔子在等被点，没有人先摇铃。 现在把它修好吧。",
       "file": "/audio/coach/v1/9be8a3d8312e02b6cae14bad.mp3"
+    },
+    {
+      "audioKey": "G0-U2-L03/sender-receiver-swapped/feedback/counter1/target-none/guess-0",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“铃铛响了，小兔子露出惊喜”，实际不一样，猜错也没关系，看看发生了什么。铃铛响了，可是还有朋友没回应：要回应的朋友名下要接“听到铃铛时”。（看看小兔子的积木）",
+      "file": "/audio/coach/v1/cf553bf5e88e1a81d397f5be.mp3"
+    },
+    {
+      "audioKey": "G0-U2-L03/sender-receiver-swapped/feedback/counter1/target-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“什么都没发生”，实际不一样，猜错也没关系，看看发生了什么。铃铛响了，可是还有朋友没回应：要回应的朋友名下要接“听到铃铛时”。（看看小兔子的积木）",
+      "file": "/audio/coach/v1/9d71510b31362202299990bc.mp3"
+    },
+    {
+      "audioKey": "G0-U2-L03/sender-receiver-swapped/feedback/counter1/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "铃铛响了，可是还有朋友没回应：要回应的朋友名下要接“听到铃铛时”。（看看小兔子的积木）",
+      "file": "/audio/coach/v1/b4ecfa6b8bf680b1a6c0363c.mp3"
     },
     {
       "audioKey": "G0-U2-L03/sender-receiver-swapped/feedback/solution0/target-none/guess-0",
@@ -3027,6 +3531,27 @@
       "file": "/audio/coach/v1/747ea0cbc33a8682512fea90.mp3"
     },
     {
+      "audioKey": "G0-U2-L04/my-show-order/feedback/counter1/target-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "多了不该有的动作：这一步只有一位朋友上台。（看看小鸟的积木）",
+      "file": "/audio/coach/v1/ee2797643158196e5aa5ca53.mp3"
+    },
+    {
+      "audioKey": "G0-U2-L04/my-show-order/feedback/counter2/target-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "点小狐狸也有反应：小狐狸只听开始旗，点它不该再上一次台。（看看小兔子的积木）",
+      "file": "/audio/coach/v1/19ea2ebe1edacf3c6c3d78bf.mp3"
+    },
+    {
+      "audioKey": "G0-U2-L04/my-show-order/feedback/counter2/target-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "点小狐狸也有反应：小狐狸只听开始旗，点它不该再上一次台。（看看小鸟的积木）",
+      "file": "/audio/coach/v1/e27e0d64b0918bee7678bbd1.mp3"
+    },
+    {
       "audioKey": "G0-U2-L04/my-show-order/feedback/solution0/target-0/guess-none",
       "speaker": "xiaoyi",
       "category": "completion",
@@ -3188,6 +3713,13 @@
       "file": "/audio/coach/v1/fb57d02c602aeda3bbdcf6c1.mp3"
     },
     {
+      "audioKey": "G0-U2-L05/apple-tells-rabbit/feedback/counter2/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "苹果落了，可是还少一步：要回应的朋友名下接“听到铃铛时”，苹果落下后还要摇铃。（看看苹果的积木）",
+      "file": "/audio/coach/v1/b28bef90e3f391474626f0d4.mp3"
+    },
+    {
       "audioKey": "G0-U2-L05/apple-tells-rabbit/feedback/solution0/target-none/guess-none",
       "speaker": "xiaoyi",
       "category": "completion",
@@ -3328,6 +3860,20 @@
       "file": "/audio/coach/v1/56ca45971dbd58be105a248a.mp3"
     },
     {
+      "audioKey": "G0-U2-L05/event-on-tree/feedback/counter1/target-none/guess-0",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“苹果落到地上”，实际不一样，猜错也没关系，看看发生了什么。还没点，苹果就自己掉下来了：苹果的事件选成了“开始时”。要等被点击时才落。（看看苹果的积木）",
+      "file": "/audio/coach/v1/0557f25ea876d156bfd48065.mp3"
+    },
+    {
+      "audioKey": "G0-U2-L05/event-on-tree/feedback/counter1/target-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“苹果一动不动”，实际不一样，猜错也没关系，看看发生了什么。还没点，苹果就自己掉下来了：苹果的事件选成了“开始时”。要等被点击时才落。（看看苹果的积木）",
+      "file": "/audio/coach/v1/e87fec03e082325f4b8424dc.mp3"
+    },
+    {
       "audioKey": "G0-U2-L05/event-on-tree/feedback/counter1/target-none/guess-none",
       "speaker": "xiaoxiao",
       "category": "error",
@@ -3419,6 +3965,20 @@
       "file": "/audio/coach/v1/532326f398857874cee93e6c.mp3"
     },
     {
+      "audioKey": "G0-U2-L05/my-apple-catch/feedback/counter0/target-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "动的不是要动的那位：看看积木拼在了谁名下。（看看小兔子的积木）",
+      "file": "/audio/coach/v1/5762054a713fff27afe411b5.mp3"
+    },
+    {
+      "audioKey": "G0-U2-L05/my-apple-catch/feedback/counter2/target-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "多了不该有的动作：只有你选的朋友回应。（看看小鸟的积木）",
+      "file": "/audio/coach/v1/eda28cbb615205556d05e2ce.mp3"
+    },
+    {
       "audioKey": "G0-U2-L05/my-apple-catch/feedback/counter2/target-2/guess-none",
       "speaker": "xiaoxiao",
       "category": "error",
@@ -3431,6 +3991,13 @@
       "category": "completion",
       "text": "检查通过：按开始旗 ，然后 点苹果 ，然后 点苹果树 ，然后 点小狐狸 ，然后 点小兔子 ，然后 点小鸟，每一步都和目标一样。",
       "file": "/audio/coach/v1/41baf983b630ee61abbac641.mp3"
+    },
+    {
+      "audioKey": "G0-U2-L05/my-apple-catch/feedback/solution0/target-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "动的不是要动的那位：看看积木拼在了谁名下。（看看小狐狸的积木）",
+      "file": "/audio/coach/v1/cb6e4b87591755ddeba41070.mp3"
     },
     {
       "audioKey": "G0-U2-L05/my-apple-catch/hint-1",
@@ -3762,6 +4329,13 @@
       "file": "/audio/coach/v1/532326f398857874cee93e6c.mp3"
     },
     {
+      "audioKey": "G0-U2-L06/my-meeting/feedback/counter0/target-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "动的不是该动的伙伴：看看积木拼在了谁名下。（看看小青蛙的积木）",
+      "file": "/audio/coach/v1/a26dfc0dc58f77f5af83b67b.mp3"
+    },
+    {
       "audioKey": "G0-U2-L06/my-meeting/feedback/counter1/target-0/guess-none",
       "speaker": "xiaoxiao",
       "category": "error",
@@ -3769,11 +4343,25 @@
       "file": "/audio/coach/v1/c9a5d9b51eeaf959ca7eb1b3.mp3"
     },
     {
+      "audioKey": "G0-U2-L06/my-meeting/feedback/counter1/target-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "多了不该有的表演：只请你选的那位嘉宾上台。（看看小鸟的积木）",
+      "file": "/audio/coach/v1/08ffdff7e4dfa4268d04e064.mp3"
+    },
+    {
       "audioKey": "G0-U2-L06/my-meeting/feedback/solution0/target-0/guess-none",
       "speaker": "xiaoyi",
       "category": "completion",
       "text": "检查通过：按开始旗 ，然后 点小兔子 ，然后 点小狐狸 ，然后 点小鸟 ，然后 点小青蛙 ，然后 点松鼠，每一步都和目标一样。",
       "file": "/audio/coach/v1/33354302d0991b4670a9b7a9.mp3"
+    },
+    {
+      "audioKey": "G0-U2-L06/my-meeting/feedback/solution0/target-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "动的不是该动的伙伴：看看积木拼在了谁名下。（看看小鸟的积木）",
+      "file": "/audio/coach/v1/288990cbd88a9fba25d21c57.mp3"
     },
     {
       "audioKey": "G0-U2-L06/my-meeting/hint-1",
@@ -3944,6 +4532,13 @@
       "file": "/audio/coach/v1/fc8d7454362a828de6118a3d.mp3"
     },
     {
+      "audioKey": "G0-U3-L01/find-the-unit/feedback/counter3/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "脚印都对了，但小狐狸还没走到蘑菇屋。最后一个脚印后面还要再向前走一格。（小狐狸停下了，但还没到目标：往右还差 1 格。）",
+      "file": "/audio/coach/v1/7ece4c388fab94895f6a91c4.mp3"
+    },
+    {
       "audioKey": "G0-U3-L01/find-the-unit/feedback/starter/goal-none/guess-none",
       "speaker": "xiaoxiao",
       "category": "error",
@@ -4035,6 +4630,13 @@
       "file": "/audio/coach/v1/7d2824430ae4b410149ea0ce.mp3"
     },
     {
+      "audioKey": "G0-U3-L01/repeat-four-pairs/feedback/counter1/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "走过头了，蘑菇屋就在脚印的尽头。看看是不是重复的次数太多。问题出在第 1 块“重复”。",
+      "file": "/audio/coach/v1/f99d63d639ab9ae4090b3cff.mp3"
+    },
+    {
       "audioKey": "G0-U3-L01/repeat-four-pairs/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -4119,11 +4721,25 @@
       "file": "/audio/coach/v1/edefeeb4ccc10a0a8c5c2839.mp3"
     },
     {
+      "audioKey": "G0-U3-L01/two-pairs-only/feedback/solution0/goal-none/guess-1",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“脚印不够，停在半路”，实际不一样，猜错也没关系，看看发生了什么。到达目标！一共走了 8 格。",
+      "file": "/audio/coach/v1/1c42efde5baf1864f841b93c.mp3"
+    },
+    {
       "audioKey": "G0-U3-L01/two-pairs-only/feedback/starter/goal-none/guess-0",
       "speaker": "xiaoxiao",
       "category": "error",
       "text": "你猜“能，一直走到蘑菇屋”，实际不一样，猜错也没关系，看看发生了什么。预想：如果重复次数够，小路上应该有 8 个红蓝脚印，小狐狸走到蘑菇屋。 实际：只印了 4 个脚印就停下了：重复 2 次只做了两对“红、蓝”，还差两对。 现在把它修好吧。",
       "file": "/audio/coach/v1/fc013488f47eb9f5c681403c.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L01/two-pairs-only/feedback/starter/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“脚印不够，停在半路”，猜对了！预想：如果重复次数够，小路上应该有 8 个红蓝脚印，小狐狸走到蘑菇屋。 实际：只印了 4 个脚印就停下了：重复 2 次只做了两对“红、蓝”，还差两对。 现在把它修好吧。",
+      "file": "/audio/coach/v1/7a064f1c7debd73ea45aa071.mp3"
     },
     {
       "audioKey": "G0-U3-L01/two-pairs-only/hint-1",
@@ -4252,6 +4868,20 @@
       "file": "/audio/coach/v1/7004a3b82e7032d45a740aac.mp3"
     },
     {
+      "audioKey": "G0-U3-L02/my-puddle-road/feedback/counter0/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小兔子停在两个水坑中间，还没到家。数一数还差几个水坑，就再跳几下。（小兔子停下了，但还没到目标：往右还差 4 格。）",
+      "file": "/audio/coach/v1/b8ad471b6321f74f594a727b.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L02/my-puddle-road/feedback/counter0/goal-2/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小兔子停在两个水坑中间，还没到家。数一数还差几个水坑，就再跳几下。（小兔子停下了，但还没到目标：往右还差 6 格。）",
+      "file": "/audio/coach/v1/16826d994abc665f8f724d91.mp3"
+    },
+    {
       "audioKey": "G0-U3-L02/my-puddle-road/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -4285,6 +4915,13 @@
       "category": "error",
       "text": "扑通！小兔子掉进水坑了。走一格会踩进水里，要用“向前跳一下”跳过去。问题出在第 1 块“向前走一格”。",
       "file": "/audio/coach/v1/62c4532a78434b502fa0bc8e.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L02/one-hop/feedback/counter2/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "跳过头了，家门口就在最后一个水坑后面。重复的次数多了，改小一点。问题出在第 2 块“向前跳一下（跳过一格）”。",
+      "file": "/audio/coach/v1/4147016aaf8880420065407c.mp3"
     },
     {
       "audioKey": "G0-U3-L02/one-hop/hint-1",
@@ -4329,6 +4966,20 @@
       "file": "/audio/coach/v1/91ef1309cb903a0a3dc47c90.mp3"
     },
     {
+      "audioKey": "G0-U3-L02/only-one-hop/feedback/counter1/goal-none/guess-0",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“能，跳到家门口”，实际不一样，猜错也没关系，看看发生了什么。跳过头了，家门口就在最后一个水坑后面。重复的次数多了，改小一点。问题出在第 1 块“重复”。",
+      "file": "/audio/coach/v1/17163c4932a49897664eac5c.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L02/only-one-hop/feedback/counter1/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“停在两个水坑中间”，实际不一样，猜错也没关系，看看发生了什么。跳过头了，家门口就在最后一个水坑后面。重复的次数多了，改小一点。问题出在第 1 块“重复”。",
+      "file": "/audio/coach/v1/b6d8355eb8fc118eb19a108b.mp3"
+    },
+    {
       "audioKey": "G0-U3-L02/only-one-hop/feedback/counter1/goal-none/guess-none",
       "speaker": "xiaoxiao",
       "category": "error",
@@ -4343,11 +4994,25 @@
       "file": "/audio/coach/v1/6359db981389d6ef0d5dc48a.mp3"
     },
     {
+      "audioKey": "G0-U3-L02/only-one-hop/feedback/solution0/goal-none/guess-1",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“停在两个水坑中间”，实际不一样，猜错也没关系，看看发生了什么。到达目标！一共走了 4 格。",
+      "file": "/audio/coach/v1/0815d5059c60e69c2382c8dd.mp3"
+    },
+    {
       "audioKey": "G0-U3-L02/only-one-hop/feedback/starter/goal-none/guess-0",
       "speaker": "xiaoxiao",
       "category": "error",
       "text": "你猜“能，跳到家门口”，实际不一样，猜错也没关系，看看发生了什么。预想：如果跳的次数够，小兔子应该跳过两个水坑，落在家门口。 实际：小兔子只跳了一下，停在两个水坑中间：一下只能跳过一个水坑。 现在把它修好吧。",
       "file": "/audio/coach/v1/cd1789d834c34dcec30f019b.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L02/only-one-hop/feedback/starter/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“停在两个水坑中间”，猜对了！预想：如果跳的次数够，小兔子应该跳过两个水坑，落在家门口。 实际：小兔子只跳了一下，停在两个水坑中间：一下只能跳过一个水坑。 现在把它修好吧。",
+      "file": "/audio/coach/v1/e4555823125877607fbb0b70.mp3"
     },
     {
       "audioKey": "G0-U3-L02/only-one-hop/hint-1",
@@ -4609,6 +5274,27 @@
       "file": "/audio/coach/v1/ee6d29fe7e68e3b0461ae723.mp3"
     },
     {
+      "audioKey": "G0-U3-L03/only-three-rounds/feedback/counter1/goal-none/guess-0",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“四盆都浇到了”，实际不一样，猜错也没关系，看看发生了什么。最后一盆浇完，机器人又往前走出了花园。重复的次数比花盆多了，改小一点。问题出在第 1 块“重复”。",
+      "file": "/audio/coach/v1/7dae559a69050f8c31df74f1.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L03/only-three-rounds/feedback/counter1/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“最后一盆没浇到”，实际不一样，猜错也没关系，看看发生了什么。最后一盆浇完，机器人又往前走出了花园。重复的次数比花盆多了，改小一点。问题出在第 1 块“重复”。",
+      "file": "/audio/coach/v1/38b849cec67b0f4d8a35416b.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L03/only-three-rounds/feedback/counter1/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "最后一盆浇完，机器人又往前走出了花园。重复的次数比花盆多了，改小一点。问题出在第 1 块“重复”。",
+      "file": "/audio/coach/v1/38ea4b8d7f32e5aaa678f030.mp3"
+    },
+    {
       "audioKey": "G0-U3-L03/only-three-rounds/feedback/solution0/goal-none/guess-0",
       "speaker": "xiaoyi",
       "category": "completion",
@@ -4616,11 +5302,25 @@
       "file": "/audio/coach/v1/273fcf2260db21e4130edd2e.mp3"
     },
     {
+      "audioKey": "G0-U3-L03/only-three-rounds/feedback/solution0/goal-none/guess-1",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“最后一盆没浇到”，实际不一样，猜错也没关系，看看发生了什么。到达目标！一共走了 4 格。",
+      "file": "/audio/coach/v1/79a4b10a82dcfa7a5b1c7554.mp3"
+    },
+    {
       "audioKey": "G0-U3-L03/only-three-rounds/feedback/starter/goal-none/guess-0",
       "speaker": "xiaoxiao",
       "category": "error",
       "text": "你猜“四盆都浇到了”，实际不一样，猜错也没关系，看看发生了什么。预想：如果次数对，四盆花都该喝到一份水、开出花来。 实际：只重复了 3 轮，浇了 3 盆，最后一盆还是花苞，没喝到水。 现在把它修好吧。",
       "file": "/audio/coach/v1/8e4fac8e399d433854244863.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L03/only-three-rounds/feedback/starter/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“最后一盆没浇到”，猜对了！预想：如果次数对，四盆花都该喝到一份水、开出花来。 实际：只重复了 3 轮，浇了 3 盆，最后一盆还是花苞，没喝到水。 现在把它修好吧。",
+      "file": "/audio/coach/v1/2bccb05b7afd07b27f29cc3e.mp3"
     },
     {
       "audioKey": "G0-U3-L03/only-three-rounds/hint-1",
@@ -4698,6 +5398,13 @@
       "category": "task",
       "text": "先按原样运行，数一数重复的动作做了几次、每次做了什么；先不要改积木。",
       "file": "/audio/coach/v1/e9054687af7deeed9c24a1c2.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L04/catch-the-beat/feedback/counter1/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "少闪了一轮：数一数亮灭记录有几个黄点，重复的次数要和约好的轮数一样。（看看点点的积木）",
+      "file": "/audio/coach/v1/2858ae02bbd85d02ec8d7248.mp3"
     },
     {
       "audioKey": "G0-U3-L04/catch-the-beat/feedback/starter/target-none/guess-none",
@@ -4847,6 +5554,20 @@
       "file": "/audio/coach/v1/c12891a64cda1d6f0d21eef4.mp3"
     },
     {
+      "audioKey": "G0-U3-L04/one-flash/feedback/counter1/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "这段积木上面没有“开始时”，萤火虫不知道什么时候开始表演。（看看亮亮的积木）",
+      "file": "/audio/coach/v1/4d453da31438827dffe1e1a8.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L04/one-flash/feedback/counter2/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "多闪了一轮：重复的次数比约好的轮数多，改小一点。（看看亮亮的积木）",
+      "file": "/audio/coach/v1/2cc95618a4ee2a86c6800ff3.mp3"
+    },
+    {
       "audioKey": "G0-U3-L04/one-flash/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -4887,6 +5608,20 @@
       "category": "error",
       "text": "预想：如果每一轮都有“亮、灭”，亮灭记录应该是“亮暗亮暗亮暗”，最后是暗的。 实际：重复里面只有“亮起来”，记录是三个黄点，表演完灯还亮着。 现在把它修好吧。",
       "file": "/audio/coach/v1/b6627f5bc17f84e7253afae8.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L04/only-on/feedback/counter1/target-none/guess-0",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“闪了三轮，最后熄灭”，实际不一样，猜错也没关系，看看发生了什么。少闪了一轮：数一数亮灭记录有几个黄点，重复的次数要和约好的轮数一样。（看看亮亮的积木）",
+      "file": "/audio/coach/v1/e0cd9b217c4dcd4d3212e672.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L04/only-on/feedback/counter1/target-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“一直亮着，没有熄灭”，实际不一样，猜错也没关系，看看发生了什么。少闪了一轮：数一数亮灭记录有几个黄点，重复的次数要和约好的轮数一样。（看看亮亮的积木）",
+      "file": "/audio/coach/v1/a2b3147e855693441df951ed.mp3"
     },
     {
       "audioKey": "G0-U3-L04/only-on/feedback/counter1/target-none/guess-none",
@@ -4964,6 +5699,20 @@
       "category": "opening",
       "text": "欢迎来到《萤火虫闪三次》。夏夜的池塘边，三只萤火虫约好表演“闪三轮”：每一轮都要一起亮起来、再一起熄灭。谁快了一拍、慢了一拍，或者最后忘了熄灯，观众一眼就看出来。",
       "file": "/audio/coach/v1/880da5590ba08888bffbc4af.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L04/three-rounds/feedback/counter1/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "多闪了一轮：重复的次数比约好的轮数多，改小一点。（看看闪闪的积木）",
+      "file": "/audio/coach/v1/a79b2ba9c453f7f9faf4d52f.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L04/three-rounds/feedback/counter2/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "有一只萤火虫没跟上节拍：对照它的亮灭记录，第一拍应该是“亮”。看看它重复里面的顺序。（看看闪闪的积木）",
+      "file": "/audio/coach/v1/e860425f6e54ab36b81eea01.mp3"
     },
     {
       "audioKey": "G0-U3-L04/three-rounds/feedback/starter/target-none/guess-none",
@@ -5071,11 +5820,25 @@
       "file": "/audio/coach/v1/b1fe07a6159ffa9e708af8c5.mp3"
     },
     {
+      "audioKey": "G0-U3-L05/missing-side/feedback/solution0/goal-none/guess-0",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“会回到出发点”，猜对了！到达目标！一共走了 8 格。",
+      "file": "/audio/coach/v1/386e30af35c9b7357d49f46a.mp3"
+    },
+    {
       "audioKey": "G0-U3-L05/missing-side/feedback/solution0/goal-none/guess-1",
       "speaker": "xiaoyi",
       "category": "completion",
       "text": "你猜“还留下一个缺口”，实际不一样，猜错也没关系，看看发生了什么。到达目标！一共走了 8 格。",
       "file": "/audio/coach/v1/45bdd535ea6332367e583b95.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L05/missing-side/feedback/starter/goal-none/guess-0",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“会回到出发点”，实际不一样，猜错也没关系，看看发生了什么。预想：四段实线和虚线围栏重合。 实际：只走了三条边，左边还留着一个缺口。 现在把它修好吧。",
+      "file": "/audio/coach/v1/4342f2aceb1230fb36e04432.mp3"
     },
     {
       "audioKey": "G0-U3-L05/missing-side/feedback/starter/goal-none/guess-1",
@@ -5167,6 +5930,13 @@
       "category": "error",
       "text": "这一课只用一层重复。把每边的前进积木和右转直接接进重复里。",
       "file": "/audio/coach/v1/f780962c236a2f8287660eb8.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L05/nested-square/feedback/counter3/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "这一关请用一个重复积木来围花圃。把走一边和转弯的动作放进重复里。",
+      "file": "/audio/coach/v1/e590b6b1af5977d2623ada72.mp3"
     },
     {
       "audioKey": "G0-U3-L05/nested-square/hint-1",
@@ -5330,11 +6100,46 @@
       "file": "/audio/coach/v1/7a545d81a0fbd2b291f63e1e.mp3"
     },
     {
+      "audioKey": "G0-U3-L06/empty-drum-loop/feedback/counter1/target-none/guess-0",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“咚咚跳，演四轮”，实际不一样，猜错也没关系，看看发生了什么。少演了：数一数节奏记录，每轮包含哪些动作？重复的次数要和约好的轮数一样，入场也不能少。（看看小狐狸的积木）",
+      "file": "/audio/coach/v1/246bf4bcc21c97447d42ccbe.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L06/empty-drum-loop/feedback/counter1/target-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“一下鼓声也没有，小狐狸不动”，实际不一样，猜错也没关系，看看发生了什么。少演了：数一数节奏记录，每轮包含哪些动作？重复的次数要和约好的轮数一样，入场也不能少。（看看小狐狸的积木）",
+      "file": "/audio/coach/v1/fd4d03fafc6594f31bc831f6.mp3"
+    },
+    {
       "audioKey": "G0-U3-L06/empty-drum-loop/feedback/counter1/target-none/guess-none",
       "speaker": "xiaoxiao",
       "category": "error",
       "text": "少演了：数一数节奏记录，每轮包含哪些动作？重复的次数要和约好的轮数一样，入场也不能少。（看看小狐狸的积木）",
       "file": "/audio/coach/v1/55b7fe42e8f1a78999ebf5a2.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L06/empty-drum-loop/feedback/counter2/target-none/guess-0",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“咚咚跳，演四轮”，实际不一样，猜错也没关系，看看发生了什么。多演了：重复的次数比约好的轮数多，数四轮结束的时机。（看看小狐狸的积木）",
+      "file": "/audio/coach/v1/44ebc18bb4a8c7597a84031a.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L06/empty-drum-loop/feedback/counter2/target-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“一下鼓声也没有，小狐狸不动”，实际不一样，猜错也没关系，看看发生了什么。多演了：重复的次数比约好的轮数多，数四轮结束的时机。（看看小狐狸的积木）",
+      "file": "/audio/coach/v1/6bb3151c1272fa33d523add1.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L06/empty-drum-loop/feedback/counter2/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "多演了：重复的次数比约好的轮数多，数四轮结束的时机。（看看小狐狸的积木）",
+      "file": "/audio/coach/v1/5794148698d23ad9d8fb38c3.mp3"
     },
     {
       "audioKey": "G0-U3-L06/empty-drum-loop/feedback/solution0/target-none/guess-0",
@@ -5442,6 +6247,13 @@
       "file": "/audio/coach/v1/384bbe3d09d6ca5bd026032e.mp3"
     },
     {
+      "audioKey": "G0-U3-L06/one-unit/feedback/counter1/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "这段积木上面没有“开始时”，乐手不知道什么时候开始演出。（看看小狐狸的积木）",
+      "file": "/audio/coach/v1/2b2fe85c82da7a5dadbc5ddb.mp3"
+    },
+    {
       "audioKey": "G0-U3-L06/one-unit/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -5531,6 +6343,13 @@
       "category": "task",
       "text": "小狐狸已经会“走上舞台”再演四轮了。帮小兔子拼程序：按开始旗后也走上舞台，再用“重复 4 次”演奏同一个节奏，和小狐狸同一拍敲鼓、同一拍跳。",
       "file": "/audio/coach/v1/0979926f6278519c0bbe9062.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L06/who-is-off-beat/feedback/counter1/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "“重复”积木的大嘴巴里是空的：把一轮节奏“敲鼓、敲鼓、跳一下”放进去。（看看小兔子的积木）",
+      "file": "/audio/coach/v1/4025cc3bea5c71d7adbb60eb.mp3"
     },
     {
       "audioKey": "G0-U3-L06/who-is-off-beat/hint-1",
@@ -5645,6 +6464,13 @@
       "file": "/audio/coach/v1/711d4e04543ca7224b8508ce.mp3"
     },
     {
+      "audioKey": "G0-U4-L01/if-bridge-open/feedback/counter1/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "桥放下了，但小狐狸还没走到对岸的树屋。数一数还差几格。（小狐狸停下了，但还没到目标：往右还差 3 格。）",
+      "file": "/audio/coach/v1/1f05bea2ecec6ecceafac53d.mp3"
+    },
+    {
       "audioKey": "G0-U4-L01/if-bridge-open/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -5694,6 +6520,20 @@
       "file": "/audio/coach/v1/f32595368aa75e82e188b008.mp3"
     },
     {
+      "audioKey": "G0-U4-L01/my-bridge-path/feedback/solution0/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "桥放下了，但小狐狸还没走到对岸的树屋。数一数还差几格。（小狐狸停下了，但还没到目标：往右还差 1 格。）",
+      "file": "/audio/coach/v1/19433b4315c8dec0028e635e.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/my-bridge-path/feedback/solution0/goal-2/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "桥放下了，但小狐狸还没走到对岸的树屋。数一数还差几格。（小狐狸停下了，但还没到目标：往右还差 2 格。）",
+      "file": "/audio/coach/v1/f5a6d82614f956eef0f01f75.mp3"
+    },
+    {
       "audioKey": "G0-U4-L01/my-bridge-path/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -5727,6 +6567,34 @@
       "category": "error",
       "text": "预想：如果木桥放下了，小狐狸能走过河到树屋。 实际：木桥还立着，小狐狸走到河边就停住了：桥没放下，不能过河。 现在把它修好吧。",
       "file": "/audio/coach/v1/0b3d728bcfbaa890f61491e2.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/no-bridge/feedback/solution0/goal-none/guess-0",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“顺利走到树屋”，猜对了！到达目标！一共走了 4 格。",
+      "file": "/audio/coach/v1/73e43ecc323dedea62771709.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/no-bridge/feedback/solution0/goal-none/guess-1",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“被小河挡住，走不过去”，实际不一样，猜错也没关系，看看发生了什么。到达目标！一共走了 4 格。",
+      "file": "/audio/coach/v1/1e07e7d8bc2e767fae7cb15c.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/no-bridge/feedback/starter/goal-none/guess-0",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“顺利走到树屋”，实际不一样，猜错也没关系，看看发生了什么。预想：如果木桥放下了，小狐狸能走过河到树屋。 实际：木桥还立着，小狐狸走到河边就停住了：桥没放下，不能过河。 现在把它修好吧。",
+      "file": "/audio/coach/v1/0a4fc9c6ff7d563e54766b87.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L01/no-bridge/feedback/starter/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“被小河挡住，走不过去”，猜对了！预想：如果木桥放下了，小狐狸能走过河到树屋。 实际：木桥还立着，小狐狸走到河边就停住了：桥没放下，不能过河。 现在把它修好吧。",
+      "file": "/audio/coach/v1/29b3bf9634b3fef56b05dbd4.mp3"
     },
     {
       "audioKey": "G0-U4-L01/no-bridge/hint-1",
@@ -5804,6 +6672,13 @@
       "category": "task",
       "text": "开关就在第二格。先走到开关，拉下它；听见“咔哒”一声，木桥就放下了。",
       "file": "/audio/coach/v1/d0fbe6fb2120ce33fb0d9030.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/collect-three/feedback/counter1/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "走过头了，树洞就在小路尽头。数一数松果之间的格数。问题出在第 10 块“向前走一格”。",
+      "file": "/audio/coach/v1/1313d7f2a7278a6b9d62b3f6.mp3"
     },
     {
       "audioKey": "G0-U4-L02/collect-three/hint-1",
@@ -5897,6 +6772,13 @@
       "file": "/audio/coach/v1/ffe009eb0aca3a3ca2109576.mp3"
     },
     {
+      "audioKey": "G0-U4-L02/my-pinecone-trail/feedback/solution0/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "松果捡够了，但还没回到树洞。数一数还差几格。（小狐狸停下了，但还没到目标：往右还差 1 格。）",
+      "file": "/audio/coach/v1/a2aa6842aa5c2e0775d65698.mp3"
+    },
+    {
       "audioKey": "G0-U4-L02/my-pinecone-trail/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -5974,11 +6856,39 @@
       "file": "/audio/coach/v1/618d932e0421a78c36e749ec.mp3"
     },
     {
+      "audioKey": "G0-U4-L02/only-one-cone/feedback/solution0/goal-none/guess-0",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“能，到家就行”，猜对了！到达目标！一共走了 6 格，捡到 3 颗松果。",
+      "file": "/audio/coach/v1/87145f54ed446d6d6b1e97ec.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/only-one-cone/feedback/solution0/goal-none/guess-1",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“不能，松果还没捡够”，实际不一样，猜错也没关系，看看发生了什么。到达目标！一共走了 6 格，捡到 3 颗松果。",
+      "file": "/audio/coach/v1/3b0f42f5a402c929e050620e.mp3"
+    },
+    {
       "audioKey": "G0-U4-L02/only-one-cone/feedback/solution0/goal-none/guess-none",
       "speaker": "xiaoyi",
       "category": "completion",
       "text": "到达目标！一共走了 6 格，捡到 3 颗松果。",
       "file": "/audio/coach/v1/47b9b4437c52644695e482e6.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/only-one-cone/feedback/starter/goal-none/guess-0",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“能，到家就行”，实际不一样，猜错也没关系，看看发生了什么。预想：如果三颗松果都捡到，小狐狸能带着三颗松果回到树洞。 实际：只捡到一颗松果：另外两颗松果经过时没有停下来捡。 现在把它修好吧。",
+      "file": "/audio/coach/v1/43ff81351769ebc3098717c3.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L02/only-one-cone/feedback/starter/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“不能，松果还没捡够”，猜对了！预想：如果三颗松果都捡到，小狐狸能带着三颗松果回到树洞。 实际：只捡到一颗松果：另外两颗松果经过时没有停下来捡。 现在把它修好吧。",
+      "file": "/audio/coach/v1/cfdca8be584ac28633109208.mp3"
     },
     {
       "audioKey": "G0-U4-L02/only-one-cone/hint-1",
@@ -6128,6 +7038,13 @@
       "file": "/audio/coach/v1/711d4e04543ca7224b8508ce.mp3"
     },
     {
+      "audioKey": "G0-U4-L03/if-green/feedback/counter1/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "过了马路，但还没走到目标格。数一数还差几格。（小狐狸停下了，但还没到目标：往右还差 3 格。）",
+      "file": "/audio/coach/v1/68bff2dd2960ae87934e009c.mp3"
+    },
+    {
       "audioKey": "G0-U4-L03/if-green/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -6175,6 +7092,13 @@
       "category": "creative",
       "text": "先猜一猜：目标搬远一格，绿灯后要多走几格？",
       "file": "/audio/coach/v1/ac373d95ccf68f3fc0f13cad.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/my-safe-crossing/feedback/solution0/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "过了马路，但还没走到目标格。数一数还差几格。（小狐狸停下了，但还没到目标：往右还差 1 格。）",
+      "file": "/audio/coach/v1/135b6b55fe5e1ed28804ef01.mp3"
     },
     {
       "audioKey": "G0-U4-L03/my-safe-crossing/hint-1",
@@ -6254,6 +7178,34 @@
       "file": "/audio/coach/v1/36b61dd0057ee63319b3d24e.mp3"
     },
     {
+      "audioKey": "G0-U4-L03/red-light-error/feedback/solution0/goal-none/guess-0",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“能过去”，猜对了！到达目标！一共走了 4 格。",
+      "file": "/audio/coach/v1/0a7ee28c3db314af05040002.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/red-light-error/feedback/solution0/goal-none/guess-1",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“被红灯拦住”，实际不一样，猜错也没关系，看看发生了什么。到达目标！一共走了 4 格。",
+      "file": "/audio/coach/v1/5d5c4c37499c5fee240d1b1a.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/red-light-error/feedback/starter/goal-none/guess-0",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“能过去”，实际不一样，猜错也没关系，看看发生了什么。预想：如果先按按钮把灯变绿，小狐狸能安全走过斑马线。 实际：红灯还亮着，小狐狸刚踏上斑马线就被拦住了：红灯不能过马路。 现在把它修好吧。",
+      "file": "/audio/coach/v1/cc020bba68a1a3cf2f7f2e3d.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L03/red-light-error/feedback/starter/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“被红灯拦住”，猜对了！预想：如果先按按钮把灯变绿，小狐狸能安全走过斑马线。 实际：红灯还亮着，小狐狸刚踏上斑马线就被拦住了：红灯不能过马路。 现在把它修好吧。",
+      "file": "/audio/coach/v1/459dbc0fae1ea4e9be482821.mp3"
+    },
+    {
       "audioKey": "G0-U4-L03/red-light-error/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -6287,6 +7239,13 @@
       "category": "task",
       "text": "先按积木区里的程序原样运行一次，看看小狐狸会往哪里走、最后停在哪里、脸朝哪边；先不要改积木。",
       "file": "/audio/coach/v1/711d4e04543ca7224b8508ce.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/choose-walk-or-jump/feedback/counter0/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "跳过头了，目标就在前面。数一数水坑有几格、还要走几格。问题出在第 3 块“向前跳一下（跳过一格）”。",
+      "file": "/audio/coach/v1/92997a0dea8dfbb7b6417a83.mp3"
     },
     {
       "audioKey": "G0-U4-L04/choose-walk-or-jump/hint-1",
@@ -6373,6 +7332,13 @@
       "file": "/audio/coach/v1/5bca053ff0fc632735d3697a.mp3"
     },
     {
+      "audioKey": "G0-U4-L04/my-gap-route/feedback/solution0/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "前面是水坑，直接走会掉下去。先用“如果”检查，再决定走还是跳。问题出在第 2 块“向前走一格”。",
+      "file": "/audio/coach/v1/8605af9ff8c67e57cfa098eb.mp3"
+    },
+    {
       "audioKey": "G0-U4-L04/my-gap-route/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -6406,6 +7372,20 @@
       "category": "opening",
       "text": "欢迎来到《迷宫找错路线》。雨后的林间小路多了一个水坑。小狐狸要先用“如果”看看前面干不干净：干净就走，不干净就跳过去。",
       "file": "/audio/coach/v1/39f4743ea8fe097f0f8e0a0a.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/two-puddles/feedback/counter0/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "前面是水坑，直接走会掉下去。先用“如果”检查，再决定走还是跳。问题出在第 1 块“向前走一格”。",
+      "file": "/audio/coach/v1/63343af1fa70aa002e16ea29.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/two-puddles/feedback/counter1/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "没走到目标格。看看条件为真或为假时，分支里是不是少了一块动作。（小狐狸停下了，但还没到目标：往右还差 2 格。）",
+      "file": "/audio/coach/v1/105f7c7e4dec0cfa5b1fb125.mp3"
     },
     {
       "audioKey": "G0-U4-L04/two-puddles/hint-1",
@@ -6450,6 +7430,34 @@
       "file": "/audio/coach/v1/e267cfa16a5b3b2f4ee33358.mp3"
     },
     {
+      "audioKey": "G0-U4-L04/walk-into-water/feedback/solution0/goal-none/guess-0",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“顺利走到目标”，猜对了！到达目标！一共走了 3 格。",
+      "file": "/audio/coach/v1/9624941bcf595584d128c27d.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/walk-into-water/feedback/solution0/goal-none/guess-1",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“掉进水坑”，实际不一样，猜错也没关系，看看发生了什么。到达目标！一共走了 3 格。",
+      "file": "/audio/coach/v1/7fb94863ef1e35ee4a2484c1.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/walk-into-water/feedback/starter/goal-none/guess-0",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“顺利走到目标”，实际不一样，猜错也没关系，看看发生了什么。预想：如果先判断前面是水，就跳过去，小狐狸能到目标格。 实际：小狐狸直接走进水坑，掉下去了：它没有先检查前面。 现在把它修好吧。",
+      "file": "/audio/coach/v1/5fc0a958bb20aa43ce1e46fa.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L04/walk-into-water/feedback/starter/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“掉进水坑”，猜对了！预想：如果先判断前面是水，就跳过去，小狐狸能到目标格。 实际：小狐狸直接走进水坑，掉下去了：它没有先检查前面。 现在把它修好吧。",
+      "file": "/audio/coach/v1/21fb244bfe0f651a507048df.mp3"
+    },
+    {
       "audioKey": "G0-U4-L04/walk-into-water/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -6485,6 +7493,13 @@
       "file": "/audio/coach/v1/711d4e04543ca7224b8508ce.mp3"
     },
     {
+      "audioKey": "G0-U4-L04/wrong-condition/feedback/starter/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "跳过头了，目标就在前面。数一数水坑有几格、还要走几格。问题出在第 5 块“向前走一格”。",
+      "file": "/audio/coach/v1/2c429f329d03a29161ea7cfe.mp3"
+    },
+    {
       "audioKey": "G0-U4-L04/wrong-condition/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -6518,6 +7533,13 @@
       "category": "task",
       "text": "先按积木区里的程序原样运行一次，看看小狐狸会往哪里走、最后停在哪里、脸朝哪边；先不要改积木。",
       "file": "/audio/coach/v1/711d4e04543ca7224b8508ce.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/branch-in-wrong-place/feedback/starter/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "离树洞门太远了。走到门旁边的格子再开门。问题出在第 1 块“如果”。",
+      "file": "/audio/coach/v1/72260c5d46c19966537cc229.mp3"
     },
     {
       "audioKey": "G0-U4-L05/branch-in-wrong-place/hint-1",
@@ -6604,6 +7626,34 @@
       "file": "/audio/coach/v1/de26f7ba47050572b7177f3b.mp3"
     },
     {
+      "audioKey": "G0-U4-L05/door-without-key/feedback/solution0/goal-none/guess-0",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“能打开”，猜对了！到达目标！一共走了 4 格。",
+      "file": "/audio/coach/v1/86d4be60b1dc30dfcd1e6f11.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/door-without-key/feedback/solution0/goal-none/guess-1",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“打不开，门锁着”，实际不一样，猜错也没关系，看看发生了什么。到达目标！一共走了 4 格。",
+      "file": "/audio/coach/v1/880d107d0ad6ef0efcf065ad.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/door-without-key/feedback/starter/goal-none/guess-0",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“能打开”，实际不一样，猜错也没关系，看看发生了什么。预想：如果先捡钥匙、再开门，小狐狸能穿过门救出小鸟。 实际：小狐狸撞在门上：手里没有钥匙，门打不开。 现在把它修好吧。",
+      "file": "/audio/coach/v1/3b7b3bd731d100bc3dff6db4.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/door-without-key/feedback/starter/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“打不开，门锁着”，猜对了！预想：如果先捡钥匙、再开门，小狐狸能穿过门救出小鸟。 实际：小狐狸撞在门上：手里没有钥匙，门打不开。 现在把它修好吧。",
+      "file": "/audio/coach/v1/80012562efa7c2d0ba30255d.mp3"
+    },
+    {
       "audioKey": "G0-U4-L05/door-without-key/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -6674,6 +7724,20 @@
       "file": "/audio/coach/v1/6c2429319efdf7ebb4d12cd3.mp3"
     },
     {
+      "audioKey": "G0-U4-L05/key-then-door/feedback/counter0/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "门锁着，小狐狸手里还没有钥匙。先去捡钥匙，再回来开门。问题出在第 3 块“打开树洞门”。",
+      "file": "/audio/coach/v1/9441916a320b6299001ff8d6.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/key-then-door/feedback/counter1/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "这里没有钥匙。先走到金钥匙那一格。问题出在第 1 块“捡起钥匙”。",
+      "file": "/audio/coach/v1/1dc6dec2fa4cdac3240c3628.mp3"
+    },
+    {
       "audioKey": "G0-U4-L05/key-then-door/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -6721,6 +7785,20 @@
       "category": "creative",
       "text": "先猜一猜：树洞搬远一格，最后要多走几格？",
       "file": "/audio/coach/v1/ffe009eb0aca3a3ca2109576.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/my-rescue-plan/feedback/counter0/goal-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "门还关着，撞门过不去。先拿钥匙、再开门，最后才往前走。问题出在第 3 块“向前走一格”。",
+      "file": "/audio/coach/v1/209eca52f0163e83acacb300.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L05/my-rescue-plan/feedback/solution0/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "门开了，但还没走到小鸟那里。数一数还差几格。（小狐狸停下了，但还没到目标：往右还差 1 格。）",
+      "file": "/audio/coach/v1/d3fbf999794a9ecd9d965cba.mp3"
     },
     {
       "audioKey": "G0-U4-L05/my-rescue-plan/hint-1",
@@ -6814,6 +7892,13 @@
       "file": "/audio/coach/v1/547cb44f786d32ef488710da.mp3"
     },
     {
+      "audioKey": "G0-U4-L06/my-graduation-adventure/feedback/solution0/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "冒险还没走到毕业树屋。数一数最后还差几格。（小狐狸停下了，但还没到目标：往右还差 1 格。）",
+      "file": "/audio/coach/v1/2cf80a28a69dab0fca1f8325.mp3"
+    },
+    {
       "audioKey": "G0-U4-L06/my-graduation-adventure/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -6849,11 +7934,39 @@
       "file": "/audio/coach/v1/ecef2f769586a324c434189d.mp3"
     },
     {
+      "audioKey": "G0-U4-L06/only-two-rounds/feedback/solution0/goal-none/guess-0",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“能，捡够三颗”，猜对了！到达目标！一共走了 9 格，捡到 3 颗松果。",
+      "file": "/audio/coach/v1/2e5200394efd646cc79ec0b7.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/only-two-rounds/feedback/solution0/goal-none/guess-1",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "你猜“不能，还差一颗”，实际不一样，猜错也没关系，看看发生了什么。到达目标！一共走了 9 格，捡到 3 颗松果。",
+      "file": "/audio/coach/v1/ca5cfcf7ce4b635283bf74e1.mp3"
+    },
+    {
       "audioKey": "G0-U4-L06/only-two-rounds/feedback/solution0/goal-none/guess-none",
       "speaker": "xiaoyi",
       "category": "completion",
       "text": "到达目标！一共走了 9 格，捡到 3 颗松果。",
       "file": "/audio/coach/v1/18cab17add86af226718b5a8.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/only-two-rounds/feedback/starter/goal-none/guess-0",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“能，捡够三颗”，实际不一样，猜错也没关系，看看发生了什么。预想：如果重复三次，每轮走、捡、走、走，小狐狸能捡够三颗到树屋。 实际：只重复两次，捡到两颗松果就停了：第三颗还没捡。 现在把它修好吧。",
+      "file": "/audio/coach/v1/a3e9360a42247aefc760ff92.mp3"
+    },
+    {
+      "audioKey": "G0-U4-L06/only-two-rounds/feedback/starter/goal-none/guess-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "你猜“不能，还差一颗”，猜对了！预想：如果重复三次，每轮走、捡、走、走，小狐狸能捡够三颗到树屋。 实际：只重复两次，捡到两颗松果就停了：第三颗还没捡。 现在把它修好吧。",
+      "file": "/audio/coach/v1/2402fbee2c76aea7e5f39e46.mp3"
     },
     {
       "audioKey": "G0-U4-L06/only-two-rounds/hint-1",
@@ -7134,6 +8247,13 @@
       "category": "task",
       "text": "将计划变成工作区内实际可运行的指令：先放开始事件，再让狐狸说“你好”，然后切换角色，最后让兔子说“很高兴见到你”。留意：说第二句之前一定要切换角色，不然两句都是同一个人说的。",
       "file": "/audio/coach/v1/7d85abd296e93903f14e7bbb.mp3"
+    },
+    {
+      "audioKey": "G1-U1-L02/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "与兔子轮流说话：7 关全部真的跑通了！",
+      "file": "/audio/coach/v1/d0e695f19b4417e3c90e0c66.mp3"
     },
     {
       "audioKey": "G1-U1-L02/creative-farewell/creative-prompt",
@@ -11084,6 +12204,447 @@
       "file": "/audio/coach/v1/fe17f06f3377deff06111e59.mp3"
     },
     {
+      "audioKey": "G2-U3-L02-practice-advanced/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先算水果这次几帧落地：每帧下落 30，从 150 到篮子的高度差 280。",
+      "file": "/audio/coach/v1/20f7ceee2f5892a95446ed4d.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L02-practice-advanced/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "步子迈得太大，重复次数就会太少；把一步改小，多重复几次。",
+      "file": "/audio/coach/v1/7bbedfa96ca4b21f48747894.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L02-practice-advanced/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "所有移动都放进“重复执行”，运行后看水果落地那一帧篮子是否在水果下面。",
+      "file": "/audio/coach/v1/5f08212236f4c21dd6ac8fc0.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L02-practice-basic/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先看水果和篮子各在什么 x：水果在 -100，篮子在 0，水果在篮子的左边。",
+      "file": "/audio/coach/v1/ed36588fc8847a1d88653f8e.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L02-practice-basic/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "“将 x 坐标增加”可以一次走一大步；负数向左。",
+      "file": "/audio/coach/v1/986c68c450ba9bcb43f325f1.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L02-practice-basic/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把同一步放进“重复执行”，数一数要走几次才能到水果下面。",
+      "file": "/audio/coach/v1/59bcc7fa7bc8cb89b2bd8b4e.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L02-practice-creative/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先看水果的 x 是 150，篮子从 0 出发，一共要向右走 150。",
+      "file": "/audio/coach/v1/f14fc03bb46913aa682c70a0.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L02-practice-creative/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "一步走 50 就重复 3 次；一步走 30 就重复 5 次——都行，自己试。",
+      "file": "/audio/coach/v1/062c23a2ac61b4d22d68f31c.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L02-practice-creative/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "运行后看水果落地那一帧，篮子是不是在水果下面；没接到就改步数或次数再试。",
+      "file": "/audio/coach/v1/fb244e85fc3ec1f4639d4c50.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L02/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先看水果的 x 和篮子的 x：水果在篮子的哪一边？一共差多远？",
+      "file": "/audio/coach/v1/e107a9f4f2c4626c9c665108.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L02/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "想一想上节课和以前学过的：“将 x 坐标增加”改变位置，“重复执行”把同一步走很多次。",
+      "file": "/audio/coach/v1/4fc9123e360dc58d45a7d2a3.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L02/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "试试先让篮子走一个大步，再数数还差几个这样的大步；具体的数字要自己算。",
+      "file": "/audio/coach/v1/7df09fc5295ad37cda160114.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L03-practice-advanced/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "上下界都要改：下界 -60，上界 60，只改一个不够。",
+      "file": "/audio/coach/v1/7d68fd4886e22037a8e858a2.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L03-practice-advanced/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "范围变窄后，位置仍然要不一样，重复次数不能太少。",
+      "file": "/audio/coach/v1/a57aada94c455c1059df5f33.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L03-practice-advanced/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "运行后检查每一次礼物的 x 是否都在 -60 到 60 之间。",
+      "file": "/audio/coach/v1/59833554f7ca975b3096578e.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L03-practice-basic/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "取随机数的两个数字就是礼物能出现的最小和最大 x。",
+      "file": "/audio/coach/v1/ed1904552832985b7ed9cb1d.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L03-practice-basic/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把“将 x 设为（随机数）”放进重复执行，重复 10 次。",
+      "file": "/audio/coach/v1/a114e4a5fd930028a513f537.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L03-practice-basic/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "运行后看礼物出现的位置，是不是都在 0 到 180 之间，而且不止一个位置。",
+      "file": "/audio/coach/v1/af293354eb67d14e478c0f3c.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L03-practice-creative/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "舞台的 x 是 -240 到 240，你的范围要在里面。",
+      "file": "/audio/coach/v1/7cb72349de0748eb1672facd.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L03-practice-creative/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "范围太窄，礼物几乎不动；可以试试 -150～150 这样比较宽的范围。",
+      "file": "/audio/coach/v1/fc7b54de575868bd2e1bb22f.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L03-practice-creative/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "运行后看礼物的位置列表：至少 3 个不同的位置才算真的随机出现。",
+      "file": "/audio/coach/v1/5f2ca78baf1d8b4a627e3892.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L03/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先看本关要求礼物出现在哪个范围（最左到最右）。",
+      "file": "/audio/coach/v1/e7094a84db80de995b1a06b0.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L03/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "“在……之间取随机数”有两个数字：第一个是最小能取到的，第二个是最大能取到的。",
+      "file": "/audio/coach/v1/2ad8554b1389ca29e3d2d8b7.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L03/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "想让礼物不跑出范围，两个数字各要怎么填？先想好，再试一次，看礼物到了哪里。",
+      "file": "/audio/coach/v1/0f38982902e246beff7a27e3.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L04-practice-advanced/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把“将得分增加”的数字改成 2，不能靠多跑几圈凑分。",
+      "file": "/audio/coach/v1/c92a3cb48c90209800061e1f.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L04-practice-advanced/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "“隐藏”要放在“如果〈碰到篮子？〉”里面，和加分一起执行。",
+      "file": "/audio/coach/v1/4a51fb402c7c34edb187df39.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L04-practice-advanced/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "运行后确认最终得分是 2、红球看不见了、蓝球一直没加分。",
+      "file": "/audio/coach/v1/6586e33e673569ab005ccdce.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L04-practice-basic/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "慢球每帧只落 5，从 150 到地面要更多帧。",
+      "file": "/audio/coach/v1/1ed68101f43700096358ec73.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L04-practice-basic/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先把重复次数调够，让检查发生在球真正碰到篮子的那一帧。",
+      "file": "/audio/coach/v1/51c60bfa5e5d62afe9ce35ff.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L04-practice-basic/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "运行后看最终得分是不是 1，以及红球、蓝球各自加了几次分。",
+      "file": "/audio/coach/v1/b8c1dac025229de97a735d3e.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L04-practice-creative/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先选一个分数，例如 3 分；把加分积木的数字改成它。",
+      "file": "/audio/coach/v1/1e38eee4b3e060b40f8de282.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L04-practice-creative/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "“如果〈碰到篮子？〉”只包住加分，蓝球没有碰到篮子就不会进分支。",
+      "file": "/audio/coach/v1/2431e9b50d8ad239780f4170.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L04-practice-creative/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "运行后看红球加了几次、每次几分、蓝球有没有偷偷加分。",
+      "file": "/audio/coach/v1/137446615eaf0ea15c534220.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L04/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先想一想：红球落在篮子上的时候会停留一会儿，它一直碰着篮子。你的“检查”会做几次？",
+      "file": "/audio/coach/v1/6ef05dcb515aadfdd6337401.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L04/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "“重复执行”每转一圈都会再检查一遍。如果球一直碰着篮子，每一遍检查都会是真的。",
+      "file": "/audio/coach/v1/8d6d2ec1103dacb41cda8e21.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L04/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "想一想，怎样让球在得分之后就不再被检查到？再试一次，看红球最后得了几分。",
+      "file": "/audio/coach/v1/daa5c8b6ce624f06140115b4.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L05-practice-advanced/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "起点变了，但“重复执行直到 timeLeft < 1”的结构不用变。",
+      "file": "/audio/coach/v1/0b5f34b1742fcaabbd41e255.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L05-practice-advanced/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "如果写死重复次数，6 秒和 10 秒就会对不上。",
+      "file": "/audio/coach/v1/3bd91c7ef999ba1fd44e798d.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L05-practice-advanced/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "运行后确认 timeLeft 最高到过 6，最后是 0。",
+      "file": "/audio/coach/v1/80951e51d9cbf54359d8f7f6.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L05-practice-basic/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先把 timeLeft 设为 10，再用“重复执行直到”让它一直转到小于 1。",
+      "file": "/audio/coach/v1/612197f86cdae1adb341ecbf.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L05-practice-basic/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "循环里每次都等待、再把 timeLeft 减少 1；循环结束后广播“游戏结束”。",
+      "file": "/audio/coach/v1/6008e774294646e8ab17ea00.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L05-practice-basic/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "运行后看舞台上的 timeLeft 最后是不是 0，广播是不是只有一次。",
+      "file": "/audio/coach/v1/91ae42cdeae4fc47cd4941a5.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L05-practice-creative/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先选一个时长，例如 8 秒或 15 秒，把 timeLeft 的起点设为它。",
+      "file": "/audio/coach/v1/da718f22e1629f57baaccd37.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L05-practice-creative/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "可以用“重复执行直到 timeLeft < 1”，也可以自己设计判断方式，只要真的在 0 秒结束。",
+      "file": "/audio/coach/v1/4b63bbe8fd453edbed42ee80.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L05-practice-creative/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "运行后看起点、终点和广播次数；机器不评价你用哪种写法。",
+      "file": "/audio/coach/v1/f817591e5a132ee310822323.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L05/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先想一想：如果只写“重复 15 次”，可是只需要减 10 次就到 0 了，多出来的次数会把 timeLeft 变成几？",
+      "file": "/audio/coach/v1/37293933041bae9b80a4d0d6.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L05/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "“重复执行直到〈timeLeft < 1〉”会自己检查 timeLeft：还没小于 1 就继续，小于 1 就停下来。",
+      "file": "/audio/coach/v1/907d275a2c361765724345c0.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L05/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "广播要放在重复的外面、后面：先数完，再通知大家“游戏结束”。",
+      "file": "/audio/coach/v1/446c3dd3ea69c9f20e5e6fde.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L06-practice-advanced/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "速度快了，检查“碰到篮子？”的时机更关键；不要只在落地后检查一次。",
+      "file": "/audio/coach/v1/eb9f4fa861ce731dfc961f7d.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L06-practice-advanced/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "记分后要让这颗水果离开，不然下一帧还会碰到篮子。",
+      "file": "/audio/coach/v1/c11ae0998e35d5eff6d91439.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L06-practice-advanced/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "运行后看每一颗水果是不是只加一次分，落地后有没有继续加分。",
+      "file": "/audio/coach/v1/bf74b16c45eacb2a51f7190f.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L06-practice-basic/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先让水果随机出生并一直下落，再接上“如果〈碰到篮子？〉”记分。",
+      "file": "/audio/coach/v1/f7851b82902219e5fc973898.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L06-practice-basic/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "一颗水果只能算一次，得分后让它隐藏或回到顶部再出生。",
+      "file": "/audio/coach/v1/071bffe86fdb6b1a1f44e874.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L06-practice-basic/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "结束条件可以是接满 5 颗，也可以是倒计时归零；两种都要能真的结束。",
+      "file": "/audio/coach/v1/b3917c34d141f2492607870f.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L06-practice-creative/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先决定这局怎么结束：接满几颗，或倒计时多少秒。",
+      "file": "/audio/coach/v1/fb68a839189ce7556bc8cdc7.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L06-practice-creative/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把结束条件和记分连起来；结束时舞台要显示结果。",
+      "file": "/audio/coach/v1/488f94265a814f9486b4f2d7.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L06-practice-creative/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "运行后用鼠标移动篮子接球，看看这局会不会按你定的方式结束。",
+      "file": "/audio/coach/v1/3410b995bb9a396c00e1fb03.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L06/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先想一想：每颗水果出现的位置，是程序第几块积木决定的？如果没有那块积木，水果每次会在哪里出现？",
+      "file": "/audio/coach/v1/c28445768bcec93b7959a575.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L06/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "接力就是“落完一颗，再来一颗”：想想哪块积木能让出生、下落、检查这一串动作一直重复下去。",
+      "file": "/audio/coach/v1/c1705447937f41cf3bedd23b.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L06/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "得分要放在“如果碰到篮子”里面，得分之后让水果隐藏，它就不会被重复记分了。",
+      "file": "/audio/coach/v1/e29f92b6074e3f1976b1fdfd.mp3"
+    },
+    {
+      "audioKey": "G2-U3-project/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先写一张玩法卡：一局多长、接几颗算赢、时间到怎么显示结果。",
+      "file": "/audio/coach/v1/579a1c86d93d6363619623f8.mp3"
+    },
+    {
+      "audioKey": "G2-U3-project/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先让一颗水果完整走一遍：出生、下落、碰到篮子、记分、离开。",
+      "file": "/audio/coach/v1/ce2c416f67a6ded4f09000fc.mp3"
+    },
+    {
+      "audioKey": "G2-U3-project/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "再接上结束条件和结果展示；卡住时回看 L06 的课堂任务。",
+      "file": "/audio/coach/v1/0f279db91ccf2229f8b4c740.mp3"
+    },
+    {
       "audioKey": "g2-u4-l01-practice~advanced/practice/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -14416,6 +15977,20 @@
       "file": "/audio/coach/v1/37196918948d926913761269.mp3"
     },
     {
+      "audioKey": "practice-G0-U1-L01-basic/practice/feedback/counter0/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，但还没到目标：往右还差 1 格。",
+      "file": "/audio/coach/v1/caad3d87a4a2014488bd3c26.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U1-L01-basic/practice/feedback/counter1/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "再往右就走出森林地图了。数一数还剩几格。问题出在第 4 块“向右走一格”。",
+      "file": "/audio/coach/v1/06823bc620bba4b6a5437e8d.mp3"
+    },
+    {
       "audioKey": "practice-G0-U1-L01-basic/practice/feedback/solution0/goal-none/guess-none",
       "speaker": "xiaoyi",
       "category": "completion",
@@ -14484,6 +16059,20 @@
       "category": "error",
       "text": "掉进小河啦！河边要绕开走，换一条路线试试。问题出在第 3 块“向右走一格”。",
       "file": "/audio/coach/v1/a82b35f4d4f16bbdbf758dca.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U1-L01-creative/practice/feedback/solution0/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，但还没到目标：往右还差 2 格。",
+      "file": "/audio/coach/v1/911db557d749c6aff42b1c91.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U1-L01-creative/practice/feedback/solution0/goal-2/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，但还没到目标：往右还差 3 格。",
+      "file": "/audio/coach/v1/237f3551307eed4c4b9fcdf1.mp3"
     },
     {
       "audioKey": "practice-G0-U1-L01-creative/practice/hint-1",
@@ -14584,6 +16173,20 @@
       "file": "/audio/coach/v1/f6456a94b83ee5783a4df1ee.mp3"
     },
     {
+      "audioKey": "practice-G0-U1-L02-basic/practice/feedback/counter0/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，但还没到目标：往上还差 1 格。",
+      "file": "/audio/coach/v1/feabb3abda7eb744d2ffcbc8.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U1-L02-basic/practice/feedback/counter1/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "再往左就走出森林地图了。数一数还剩几格。问题出在第 1 块“向左走一格”。",
+      "file": "/audio/coach/v1/27a671f0e83142f466a3d501.mp3"
+    },
+    {
       "audioKey": "practice-G0-U1-L02-basic/practice/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -14640,6 +16243,20 @@
       "file": "/audio/coach/v1/0fdf56546a680eaf6bc791f8.mp3"
     },
     {
+      "audioKey": "practice-G0-U1-L02-creative/practice/feedback/solution0/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，但还没到目标：往左还差 3 格。",
+      "file": "/audio/coach/v1/662c2a7dcea42fc45b6b0572.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U1-L02-creative/practice/feedback/solution0/goal-2/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，但还没到目标：往左还差 1 格。",
+      "file": "/audio/coach/v1/b2922271330d65380a68730a.mp3"
+    },
+    {
       "audioKey": "practice-G0-U1-L02-creative/practice/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -14680,6 +16297,13 @@
       "category": "opening",
       "text": "欢迎来到《倒着数回家》。小狐狸在路的最右边，脸朝左。家在第 2 格，最左边第 1 格后面就是小河。",
       "file": "/audio/coach/v1/436902324ef664566eb6bd96.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U1-L03-advanced/practice/feedback/counter0/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "掉进小河啦！河边要绕开走，换一条路线试试。问题出在第 5 块“向左走一格”。",
+      "file": "/audio/coach/v1/f7909e1fd62b2b26eec05f3c.mp3"
     },
     {
       "audioKey": "practice-G0-U1-L03-advanced/practice/hint-1",
@@ -14780,6 +16404,20 @@
       "file": "/audio/coach/v1/7c4909d739861c7c5a54c134.mp3"
     },
     {
+      "audioKey": "practice-G0-U1-L03-creative/practice/feedback/counter0/goal-2/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，但还没到目标：往左还差 5 格。",
+      "file": "/audio/coach/v1/549ef4cd4a86d4d2280fd2a5.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U1-L03-creative/practice/feedback/solution0/goal-2/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，但还没到目标：往左还差 6 格。",
+      "file": "/audio/coach/v1/2066b0fefcaa99693095b1ad.mp3"
+    },
+    {
       "audioKey": "practice-G0-U1-L03-creative/practice/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -14871,6 +16509,13 @@
       "file": "/audio/coach/v1/249d4db3346a113892540523.mp3"
     },
     {
+      "audioKey": "practice-G0-U1-L04-basic/practice/feedback/counter0/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，但还没到目标：往左还差 2 格，往上还差 2 格。",
+      "file": "/audio/coach/v1/6a7f4d6932b6ff872d34b13b.mp3"
+    },
+    {
       "audioKey": "practice-G0-U1-L04-basic/practice/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -14918,6 +16563,27 @@
       "category": "creative",
       "text": "先选一个目标：",
       "file": "/audio/coach/v1/7c4909d739861c7c5a54c134.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U1-L04-creative/practice/feedback/counter0/goal-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "掉进小河啦！河边要绕开走，换一条路线试试。问题出在第 2 块“向右走一格”。",
+      "file": "/audio/coach/v1/1386ddb2a0fd2d92ff01a786.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U1-L04-creative/practice/feedback/solution0/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，但还没到目标：往左还差 4 格。",
+      "file": "/audio/coach/v1/1c3247e92789fb3ab70dd866.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U1-L04-creative/practice/feedback/solution0/goal-2/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，但还没到目标：往下还差 2 格。",
+      "file": "/audio/coach/v1/e7dfad31cea7647d03f4b6ac.mp3"
     },
     {
       "audioKey": "practice-G0-U1-L04-creative/practice/hint-1",
@@ -15002,6 +16668,13 @@
       "category": "opening",
       "text": "欢迎来到《借书证开门》。图书馆的门锁着，借书证掉在门口第 2 格。拿到证才能开门进去还书。",
       "file": "/audio/coach/v1/8637a7bbdb92e271eb6da4e9.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U1-L05-basic/practice/feedback/counter0/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "门锁着，小狐狸手里还没有钥匙。先去捡钥匙再回来开门。问题出在第 3 块“打开树洞门”。",
+      "file": "/audio/coach/v1/f57c67251d60f7b40ed59361.mp3"
     },
     {
       "audioKey": "practice-G0-U1-L05-basic/practice/hint-1",
@@ -15144,6 +16817,13 @@
       "file": "/audio/coach/v1/cc499e3985313affdbb0afeb.mp3"
     },
     {
+      "audioKey": "practice-G0-U1-L06-basic/practice/feedback/counter0/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "前面有石头，小狐狸撞到了。在石头前先转弯，绕过去。问题出在第 2 块“向右走一格”。",
+      "file": "/audio/coach/v1/a12049854926d741efc800f2.mp3"
+    },
+    {
       "audioKey": "practice-G0-U1-L06-basic/practice/feedback/solution0/goal-none/guess-none",
       "speaker": "xiaoyi",
       "category": "completion",
@@ -15207,6 +16887,13 @@
       "file": "/audio/coach/v1/a6664686b09437452e6fa230.mp3"
     },
     {
+      "audioKey": "practice-G0-U1-L06-creative/practice/feedback/solution0/goal-2/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，但还没到目标：往左还差 5 格，往下还差 2 格。",
+      "file": "/audio/coach/v1/0b94dd925bf0c1cb9da78e3e.mp3"
+    },
+    {
       "audioKey": "practice-G0-U1-L06-creative/practice/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -15249,11 +16936,25 @@
       "file": "/audio/coach/v1/ac973380baa8fd7631ccc46e.mp3"
     },
     {
+      "audioKey": "practice-G0-U1-project/practice/feedback/counter0/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "掉进小河啦！河边要绕开走，换一条路线试试。问题出在第 4 块“向右走一格”。",
+      "file": "/audio/coach/v1/71bca9c151df6bc3098f3837.mp3"
+    },
+    {
       "audioKey": "practice-G0-U1-project/practice/feedback/solution0/goal-none/guess-none",
       "speaker": "xiaoyi",
       "category": "completion",
       "text": "到达目标！一共走了 9 格。",
       "file": "/audio/coach/v1/a6664686b09437452e6fa230.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U1-project/practice/feedback/starter/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，但还没到目标：往右还差 4 格，往上还差 2 格。",
+      "file": "/audio/coach/v1/de37478a8bc62a3df4ff6ed9.mp3"
     },
     {
       "audioKey": "practice-G0-U1-project/practice/hint-1",
@@ -15296,6 +16997,13 @@
       "category": "opening",
       "text": "欢迎来到《两段不同的起床信号》。小兔子听到开始旗就醒；小狐狸要等被点到才醒。两段程序要分别挂在不同的角色名下。",
       "file": "/audio/coach/v1/00a0180c3be0e0f830d91525.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U2-L01-advanced/practice/feedback/solution0/target-none/guess-none",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "检查通过：按开始旗 ，然后 点小狐狸，每一步都和目标一样。",
+      "file": "/audio/coach/v1/789ce3ac49bcc1fa924c3b70.mp3"
     },
     {
       "audioKey": "practice-G0-U2-L01-advanced/practice/feedback/starter/target-none/guess-none",
@@ -15345,6 +17053,13 @@
       "category": "opening",
       "text": "欢迎来到《点醒午睡的小狐狸》。午后，小狐狸和小兔子都在树荫下打盹。只有手指点到小狐狸，它才醒来打招呼；按开始旗不算数。",
       "file": "/audio/coach/v1/0d9747b28a40e44aec61ab45.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U2-L01-basic/practice/feedback/counter0/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "还没触发就先动了（看看小狐狸的积木）",
+      "file": "/audio/coach/v1/b42593e87b08d653812ed238.mp3"
     },
     {
       "audioKey": "practice-G0-U2-L01-basic/practice/feedback/solution0/target-none/guess-none",
@@ -15466,6 +17181,13 @@
       "file": "/audio/coach/v1/638b76ae42055eeda3377417.mp3"
     },
     {
+      "audioKey": "practice-G0-U2-L02-advanced/practice/feedback/solution0/target-none/guess-none",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "检查通过：按开始旗 ，然后 点小兔子，每一步都和目标一样。",
+      "file": "/audio/coach/v1/5cc19f1109b38f5aad3a5174.mp3"
+    },
+    {
       "audioKey": "practice-G0-U2-L02-advanced/practice/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -15506,6 +17228,13 @@
       "category": "opening",
       "text": "欢迎来到《先问好再升旗》。森林小舞台的开幕顺序不能乱：主持人先问好，再把旗子升上去。",
       "file": "/audio/coach/v1/687388421d784ac0a19c5a43.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U2-L02-basic/practice/feedback/counter0/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "动作顺序反了",
+      "file": "/audio/coach/v1/0755db66490a65bd85c58272.mp3"
     },
     {
       "audioKey": "practice-G0-U2-L02-basic/practice/feedback/solution0/target-none/guess-none",
@@ -15564,6 +17293,27 @@
       "file": "/audio/coach/v1/d29b8677afd15d5d02ba5a1d.mp3"
     },
     {
+      "audioKey": "practice-G0-U2-L02-creative/practice/feedback/solution0/target-0/guess-none",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "检查通过：按开始旗 ，然后 点小兔子 ，然后 点小鸟，每一步都和目标一样。",
+      "file": "/audio/coach/v1/6ce1fcdaf49c35ebad50debc.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U2-L02-creative/practice/feedback/solution0/target-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "动的不是要动的角色（看看小狐狸的积木）",
+      "file": "/audio/coach/v1/c5b722b841a73fe5a3b0f4b0.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U2-L02-creative/practice/feedback/solution1/target-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "动的不是要动的角色（看看小兔子的积木）",
+      "file": "/audio/coach/v1/6df8b4776d0e992b1fe1e0e4.mp3"
+    },
+    {
       "audioKey": "practice-G0-U2-L02-creative/practice/feedback/solution1/target-1/guess-none",
       "speaker": "xiaoyi",
       "category": "completion",
@@ -15620,6 +17370,13 @@
       "file": "/audio/coach/v1/71864ef7ba2a487e6413c72a.mp3"
     },
     {
+      "audioKey": "practice-G0-U2-L03-advanced/practice/feedback/solution0/target-none/guess-none",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "检查通过：点小兔子，每一步都和目标一样。",
+      "file": "/audio/coach/v1/aff44f6d5421688912a2ebd4.mp3"
+    },
+    {
       "audioKey": "practice-G0-U2-L03-advanced/practice/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -15660,6 +17417,13 @@
       "category": "opening",
       "text": "欢迎来到《铃铛叫来小兔子》。小狐狸负责摇铃，小兔子听到铃声才回应。铃声是两位角色之间真正传递的消息。",
       "file": "/audio/coach/v1/d7a3eba35b3118e1004e3de7.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U2-L03-basic/practice/feedback/counter1/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "少了一个动作（看看小兔子的积木）",
+      "file": "/audio/coach/v1/13a452245c7a31f01600c178.mp3"
     },
     {
       "audioKey": "practice-G0-U2-L03-basic/practice/hint-1",
@@ -15709,6 +17473,27 @@
       "category": "creative",
       "text": "先选一位角色：",
       "file": "/audio/coach/v1/d29b8677afd15d5d02ba5a1d.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U2-L03-creative/practice/feedback/solution0/target-0/guess-none",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "检查通过：按开始旗 ，然后 点松鼠 ，然后 点小鸟，每一步都和目标一样。",
+      "file": "/audio/coach/v1/3d3383603c7685dc3b344699.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U2-L03-creative/practice/feedback/solution1/target-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "动的不是要动的角色（看看小鸟的积木）",
+      "file": "/audio/coach/v1/012fff0201ab0e8b024bf7ee.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U2-L03-creative/practice/feedback/solution1/target-1/guess-none",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "检查通过：按开始旗 ，然后 点松鼠 ，然后 点小狐狸，每一步都和目标一样。",
+      "file": "/audio/coach/v1/a5d76bc2ccb9d2ee04d10250.mp3"
     },
     {
       "audioKey": "practice-G0-U2-L03-creative/practice/hint-1",
@@ -15793,6 +17578,13 @@
       "category": "opening",
       "text": "欢迎来到《后台的小鸟请上台》。森林小剧场里，小狐狸先向观众问好，后台的小鸟听到开始旗再走上舞台。",
       "file": "/audio/coach/v1/9f70d5b380916aff53b62cef.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U2-L04-basic/practice/feedback/counter1/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "多了不该有的动作（看看小鸟的积木）",
+      "file": "/audio/coach/v1/adf8ba5cc8562e03ac7545b7.mp3"
     },
     {
       "audioKey": "practice-G0-U2-L04-basic/practice/hint-1",
@@ -15886,6 +17678,13 @@
       "file": "/audio/coach/v1/21118d15112532d3287a36d1.mp3"
     },
     {
+      "audioKey": "practice-G0-U2-L05-advanced/practice/feedback/counter1/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "少了一个动作（看看苹果的积木）",
+      "file": "/audio/coach/v1/a792ebc2577b7df7c9421661.mp3"
+    },
+    {
       "audioKey": "practice-G0-U2-L05-advanced/practice/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -15926,6 +17725,20 @@
       "category": "opening",
       "text": "欢迎来到《点苹果才会掉》。苹果树上挂着一个红苹果。只有点苹果，它才会落下来；按开始旗它要好好挂着。",
       "file": "/audio/coach/v1/b12f7184bb43d546bbf185ce.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U2-L05-basic/practice/feedback/counter1/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "多了不该有的动作（看看苹果的积木）",
+      "file": "/audio/coach/v1/bab57be815a4749e3b583bee.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U2-L05-basic/practice/feedback/solution0/target-none/guess-none",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "检查通过：点苹果，每一步都和目标一样。",
+      "file": "/audio/coach/v1/dfe6dc2cb14068ceb54caf93.mp3"
     },
     {
       "audioKey": "practice-G0-U2-L05-basic/practice/hint-1",
@@ -16110,6 +17923,20 @@
       "file": "/audio/coach/v1/d29b8677afd15d5d02ba5a1d.mp3"
     },
     {
+      "audioKey": "practice-G0-U2-L06-creative/practice/feedback/solution1/target-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "动的不是要动的角色（看看小青蛙的积木）",
+      "file": "/audio/coach/v1/5d102cd32ccf6e937090edc2.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U2-L06-creative/practice/feedback/starter/target-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "少了一个动作（看看小青蛙的积木）",
+      "file": "/audio/coach/v1/1eaec98564642296d2a1a59c.mp3"
+    },
+    {
       "audioKey": "practice-G0-U2-L06-creative/practice/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -16150,6 +17977,13 @@
       "category": "opening",
       "text": "欢迎来到《森林见面会大演出》。把开始旗、点击和铃声串成一场小小见面会：主持人先上台问好，点主持人摇铃请出两位后台嘉宾。",
       "file": "/audio/coach/v1/789986e8ba806b0e81a0c975.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U2-project/practice/feedback/solution0/target-none/guess-none",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "检查通过：按开始旗 ，然后 点小兔子，每一步都和目标一样。",
+      "file": "/audio/coach/v1/5cc19f1109b38f5aad3a5174.mp3"
     },
     {
       "audioKey": "practice-G0-U2-project/practice/feedback/starter/target-none/guess-none",
@@ -16201,6 +18035,13 @@
       "file": "/audio/coach/v1/73360e2c921a61a866ee1cff.mp3"
     },
     {
+      "audioKey": "practice-G0-U3-L01-advanced/practice/feedback/counter1/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "只放了 3 个脚印，规律要 6 个，还差 3 个。数一数重复了几次。",
+      "file": "/audio/coach/v1/31106bb1cb3dc5a7111b7cd9.mp3"
+    },
+    {
       "audioKey": "practice-G0-U3-L01-advanced/practice/feedback/starter/goal-none/guess-none",
       "speaker": "xiaoxiao",
       "category": "error",
@@ -16248,6 +18089,20 @@
       "category": "opening",
       "text": "欢迎来到《蓝红蘑菇路》。小熊这次先踩蓝色脚印，再踩红色脚印：蓝、红、蓝、红……小狐狸要照着重印一条完整的小路。",
       "file": "/audio/coach/v1/beb899283c6d733962a7e226.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U3-L01-basic/practice/feedback/counter0/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "只放了 6 个脚印，规律要 8 个，还差 2 个。数一数重复了几次。",
+      "file": "/audio/coach/v1/a4b1fc09e1be2933215b3ccb.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U3-L01-basic/practice/feedback/counter1/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "第 1 个脚印应该是蓝色，放成了红色。找一找规律从哪里乱了。",
+      "file": "/audio/coach/v1/7cda615697a24ade04d44896.mp3"
     },
     {
       "audioKey": "practice-G0-U3-L01-basic/practice/feedback/solution0/goal-none/guess-none",
@@ -16313,11 +18168,46 @@
       "file": "/audio/coach/v1/7c4909d739861c7c5a54c134.mp3"
     },
     {
+      "audioKey": "practice-G0-U3-L01-creative/practice/feedback/counter0/goal-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "只放了 2 个脚印，规律要 4 个，还差 2 个。数一数重复了几次。",
+      "file": "/audio/coach/v1/52c1d4e161f9965be1c6aaf1.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U3-L01-creative/practice/feedback/counter1/goal-2/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "第 3 个脚印应该是蓝色，放成了红色。找一找规律从哪里乱了。",
+      "file": "/audio/coach/v1/2671cc04c95ef72e25af32ab.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U3-L01-creative/practice/feedback/solution1/goal-2/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "第 2 个脚印应该是蓝色，放成了红色。找一找规律从哪里乱了。",
+      "file": "/audio/coach/v1/daad228824b6167771920132.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U3-L01-creative/practice/feedback/solution2/goal-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "再往右就走出森林地图了。数一数还剩几格。问题出在第 1 块“重复”。",
+      "file": "/audio/coach/v1/5a8239be4fb347d147ede25c.mp3"
+    },
+    {
       "audioKey": "practice-G0-U3-L01-creative/practice/feedback/starter/goal-0/guess-none",
       "speaker": "xiaoxiao",
       "category": "error",
       "text": "只放了 1 个脚印，规律要 4 个，还差 3 个。数一数重复了几次。",
       "file": "/audio/coach/v1/046e0c8debe8c941af4abd69.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U3-L01-creative/practice/feedback/starter/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "第 1 个脚印应该是红色，放成了蓝色。找一找规律从哪里乱了。",
+      "file": "/audio/coach/v1/66d2ef6a9fa6623ddda943c5.mp3"
     },
     {
       "audioKey": "practice-G0-U3-L01-creative/practice/hint-1",
@@ -16362,6 +18252,13 @@
       "file": "/audio/coach/v1/97b2adcbdf83fcb7dfb57a0e.mp3"
     },
     {
+      "audioKey": "practice-G0-U3-L02-advanced/practice/feedback/counter1/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小兔子停下了，但还没到目标：往右还差 3 格。",
+      "file": "/audio/coach/v1/6d75135f175f8358d98f83a7.mp3"
+    },
+    {
       "audioKey": "practice-G0-U3-L02-advanced/practice/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -16404,11 +18301,25 @@
       "file": "/audio/coach/v1/2ce606e7ea470fe21d355fed.mp3"
     },
     {
+      "audioKey": "practice-G0-U3-L02-basic/practice/feedback/counter0/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小兔子停下了，但还没到目标：往右还差 2 格。",
+      "file": "/audio/coach/v1/ac7702fb0cd49c3f25cf20a4.mp3"
+    },
+    {
       "audioKey": "practice-G0-U3-L02-basic/practice/feedback/counter1/goal-none/guess-none",
       "speaker": "xiaoxiao",
       "category": "error",
       "text": "掉进小河啦！河边要绕开走，换一条路线试试。问题出在第 1 块“重复”。",
       "file": "/audio/coach/v1/6526656618fb465b8d014c55.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U3-L02-basic/practice/feedback/starter/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小兔子停下了，但还没到目标：往右还差 4 格。",
+      "file": "/audio/coach/v1/e65e8b3bdac03c697fa8b5bd.mp3"
     },
     {
       "audioKey": "practice-G0-U3-L02-basic/practice/hint-1",
@@ -16458,6 +18369,27 @@
       "category": "creative",
       "text": "先选一个目标：",
       "file": "/audio/coach/v1/7c4909d739861c7c5a54c134.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U3-L02-creative/practice/feedback/solution1/goal-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小兔子停下了，但还没到目标：往左还差 2 格。",
+      "file": "/audio/coach/v1/6de81607e189b67ef0e7300d.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U3-L02-creative/practice/feedback/solution2/goal-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小兔子停下了，但还没到目标：往左还差 4 格。",
+      "file": "/audio/coach/v1/5349989de1be32efc396293f.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U3-L02-creative/practice/feedback/starter/goal-2/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小兔子停下了，但还没到目标：往右还差 6 格。",
+      "file": "/audio/coach/v1/ab2194e3327f9f257f0d2da3.mp3"
     },
     {
       "audioKey": "practice-G0-U3-L02-creative/practice/hint-1",
@@ -16614,11 +18546,25 @@
       "file": "/audio/coach/v1/7c4909d739861c7c5a54c134.mp3"
     },
     {
+      "audioKey": "practice-G0-U3-L03-creative/practice/feedback/solution0/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "只浇了 3 盆花，还有 2 盆没喝到水。数一数重复了几次、重复里有没有“浇水”。",
+      "file": "/audio/coach/v1/6e42c6c105e3c65713d27329.mp3"
+    },
+    {
       "audioKey": "practice-G0-U3-L03-creative/practice/feedback/starter/goal-0/guess-none",
       "speaker": "xiaoxiao",
       "category": "error",
       "text": "只浇了 2 盆花，还有 1 盆没喝到水。数一数重复了几次、重复里有没有“浇水”。",
       "file": "/audio/coach/v1/6674489975bfbe0795c5d36e.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U3-L03-creative/practice/feedback/starter/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "只浇了 2 盆花，还有 3 盆没喝到水。数一数重复了几次、重复里有没有“浇水”。",
+      "file": "/audio/coach/v1/65dfb90a2192b3017d193858.mp3"
     },
     {
       "audioKey": "practice-G0-U3-L03-creative/practice/hint-1",
@@ -16754,6 +18700,20 @@
       "file": "/audio/coach/v1/e6debe686c62ce1c70704430.mp3"
     },
     {
+      "audioKey": "practice-G0-U3-L04-creative/practice/feedback/counter0/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "少了一个动作（看看点点的积木）",
+      "file": "/audio/coach/v1/742051606a16283fe28fa70e.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U3-L04-creative/practice/feedback/counter1/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "表演完灯还亮着（看看亮亮的积木）",
+      "file": "/audio/coach/v1/35c6ea204fa23e5ac92de09a.mp3"
+    },
+    {
       "audioKey": "practice-G0-U3-L04-creative/practice/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -16794,6 +18754,13 @@
       "category": "opening",
       "text": "欢迎来到《三格边长的围栏》。这个花圃每条边长三格。这一关要求真的使用一个重复积木，而不是把动作一块块抄四遍。",
       "file": "/audio/coach/v1/6b692590177a157edd7c80b7.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U3-L05-advanced/practice/feedback/counter1/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "这一关请用一个重复积木来围花圃。把走一边和转弯的动作放进重复里。",
+      "file": "/audio/coach/v1/e590b6b1af5977d2623ada72.mp3"
     },
     {
       "audioKey": "practice-G0-U3-L05-advanced/practice/feedback/solution0/goal-none/guess-none",
@@ -16936,6 +18903,13 @@
       "file": "/audio/coach/v1/0e755831579f0d425142b483.mp3"
     },
     {
+      "audioKey": "practice-G0-U3-L06-advanced/practice/feedback/counter1/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "多了不该有的动作",
+      "file": "/audio/coach/v1/1baecfcaf0580fcf001e1eb8.mp3"
+    },
+    {
       "audioKey": "practice-G0-U3-L06-advanced/practice/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -17018,6 +18992,13 @@
       "category": "opening",
       "text": "欢迎来到《双人同步副歌》。小狐狸和小兔子要一起演一段副歌：同一拍上台、同一拍敲鼓、同一拍跳，重复两轮后一起停。",
       "file": "/audio/coach/v1/b129bcc3e988731672cbfdeb.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U3-L06-creative/practice/feedback/counter0/target-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "有角色没跟上节奏（看看小兔子的积木）",
+      "file": "/audio/coach/v1/2481d88ca8ead77d68305c27.mp3"
     },
     {
       "audioKey": "practice-G0-U3-L06-creative/practice/hint-1",
@@ -17132,6 +19113,13 @@
       "file": "/audio/coach/v1/b6132086f99147d6e61a683a.mp3"
     },
     {
+      "audioKey": "practice-G0-U4-L01-advanced/practice/feedback/starter/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，但还没到目标：往右还差 5 格。",
+      "file": "/audio/coach/v1/e1489a81942741b6530144df.mp3"
+    },
+    {
       "audioKey": "practice-G0-U4-L01-advanced/practice/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -17172,6 +19160,13 @@
       "category": "opening",
       "text": "欢迎来到《更远的树屋》。木桥后面的树屋搬远了一格。小狐狸还是要先到开关，把桥放下，再走过河。",
       "file": "/audio/coach/v1/730a94ca437349cce52b451a.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U4-L01-basic/practice/feedback/counter0/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "木桥还没有放下，前面是小河。先找到开关、拉下木桥，再往前走。",
+      "file": "/audio/coach/v1/6f8652ec730e02380ec00aa8.mp3"
     },
     {
       "audioKey": "practice-G0-U4-L01-basic/practice/feedback/starter/goal-none/guess-none",
@@ -17230,6 +19225,20 @@
       "file": "/audio/coach/v1/7c4909d739861c7c5a54c134.mp3"
     },
     {
+      "audioKey": "practice-G0-U4-L01-creative/practice/feedback/solution1/goal-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "再往右就走出森林地图了。数一数还剩几格。问题出在第 6 块“向前走一格”。",
+      "file": "/audio/coach/v1/9678ff8aed998488a4ae2009.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U4-L01-creative/practice/feedback/solution2/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "再往右就走出森林地图了。数一数还剩几格。问题出在第 7 块“向前走一格”。",
+      "file": "/audio/coach/v1/9e38e7128f76161a3542488e.mp3"
+    },
+    {
       "audioKey": "practice-G0-U4-L01-creative/practice/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -17279,6 +19288,13 @@
       "file": "/audio/coach/v1/7fb01dd46f8ea3caa9188b69.mp3"
     },
     {
+      "audioKey": "practice-G0-U4-L02-advanced/practice/feedback/solution0/goal-none/guess-none",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "到达目标！一共走了 8 格，捡到 4 颗松果。",
+      "file": "/audio/coach/v1/ecc9c2fe376a6e074d63b652.mp3"
+    },
+    {
       "audioKey": "practice-G0-U4-L02-advanced/practice/feedback/starter/goal-none/guess-none",
       "speaker": "xiaoxiao",
       "category": "error",
@@ -17326,6 +19342,13 @@
       "category": "opening",
       "text": "欢迎来到《松果换了位置》。三颗松果不再在原来的格子上，而是换到了 3、5、7 格。树洞在第 8 格。",
       "file": "/audio/coach/v1/2446f2280f2339163a1d5e50.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U4-L02-basic/practice/feedback/solution0/goal-none/guess-none",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "到达目标！一共走了 7 格，捡到 3 颗松果。",
+      "file": "/audio/coach/v1/96d6129794336685f3c3c315.mp3"
     },
     {
       "audioKey": "practice-G0-U4-L02-basic/practice/feedback/starter/goal-none/guess-none",
@@ -17389,6 +19412,27 @@
       "category": "completion",
       "text": "到达目标！一共走了 6 格，捡到 3 颗松果。",
       "file": "/audio/coach/v1/47b9b4437c52644695e482e6.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U4-L02-creative/practice/feedback/solution1/goal-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "再往右就走出森林地图了。数一数还剩几格。问题出在第 10 块“向前走一格”。",
+      "file": "/audio/coach/v1/c406f0a50179704a6aa47e5c.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U4-L02-creative/practice/feedback/solution2/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "再往右就走出森林地图了。数一数还剩几格。问题出在第 11 块“向前走一格”。",
+      "file": "/audio/coach/v1/af9f3c487ade51d163c89711.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U4-L02-creative/practice/feedback/solution2/goal-2/guess-none",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "到达目标！一共走了 8 格，捡到 3 颗松果。",
+      "file": "/audio/coach/v1/711f2dffcd5f73fe65036eff.mp3"
     },
     {
       "audioKey": "practice-G0-U4-L02-creative/practice/feedback/starter/goal-0/guess-none",
@@ -17482,6 +19526,13 @@
       "file": "/audio/coach/v1/4551e300dac74ed58546067e.mp3"
     },
     {
+      "audioKey": "practice-G0-U4-L03-basic/practice/feedback/counter0/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "红灯亮着，不能过马路。按一下信号灯，等它变绿再走。",
+      "file": "/audio/coach/v1/4a687b88417cb33ea5a0ca9e.mp3"
+    },
+    {
       "audioKey": "practice-G0-U4-L03-basic/practice/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -17573,6 +19624,13 @@
       "file": "/audio/coach/v1/867063f96243b18ce7ad56e5.mp3"
     },
     {
+      "audioKey": "practice-G0-U4-L04-advanced/practice/feedback/counter0/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "掉进小河啦！河边要绕开走，换一条路线试试。问题出在第 1 块“向前走一格”。",
+      "file": "/audio/coach/v1/d7952274f79a36689f1e1a63.mp3"
+    },
+    {
       "audioKey": "practice-G0-U4-L04-advanced/practice/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -17613,6 +19671,13 @@
       "category": "opening",
       "text": "欢迎来到《水坑换了格子》。这次水坑在第 3 格，目标在第 5 格。每一步都要先看前面，再决定走还是跳。",
       "file": "/audio/coach/v1/1cf136803fa410b8a3b5d69e.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U4-L04-basic/practice/feedback/counter0/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "掉进小河啦！河边要绕开走，换一条路线试试。问题出在第 2 块“向前走一格”。",
+      "file": "/audio/coach/v1/4fcb90926a7f32900e9d6010.mp3"
     },
     {
       "audioKey": "practice-G0-U4-L04-basic/practice/hint-1",
@@ -17664,6 +19729,13 @@
       "file": "/audio/coach/v1/7c4909d739861c7c5a54c134.mp3"
     },
     {
+      "audioKey": "practice-G0-U4-L04-creative/practice/feedback/solution2/goal-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "再往右就走出森林地图了。数一数还剩几格。问题出在第 3 块“向前走一格”。",
+      "file": "/audio/coach/v1/545c1bf725b0023ed5fdd2fb.mp3"
+    },
+    {
       "audioKey": "practice-G0-U4-L04-creative/practice/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -17706,6 +19778,13 @@
       "file": "/audio/coach/v1/2911057f1ef7f27b7c287c5c.mp3"
     },
     {
+      "audioKey": "practice-G0-U4-L05-advanced/practice/feedback/counter0/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "树洞门还关着，撞门过不去。先拿钥匙、再开门，最后才往前走。问题出在第 3 块“向前走一格”。",
+      "file": "/audio/coach/v1/d03fccf79d71fd6a990bb559.mp3"
+    },
+    {
       "audioKey": "practice-G0-U4-L05-advanced/practice/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -17746,6 +19825,13 @@
       "category": "opening",
       "text": "欢迎来到《钥匙换了位置》。金钥匙在第 3 格，树洞门在第 5 格，小鸟在第 6 格。",
       "file": "/audio/coach/v1/84529d2104a1a06de8f1eb53.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U4-L05-basic/practice/feedback/counter0/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "树洞门还关着，撞门过不去。先拿钥匙、再开门，最后才往前走。问题出在第 4 块“向前走一格”。",
+      "file": "/audio/coach/v1/c9e638c1adf8bc46d07f7b12.mp3"
     },
     {
       "audioKey": "practice-G0-U4-L05-basic/practice/hint-1",
@@ -17795,6 +19881,13 @@
       "category": "creative",
       "text": "先选一个目标：",
       "file": "/audio/coach/v1/7c4909d739861c7c5a54c134.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U4-L05-creative/practice/feedback/solution2/goal-1/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "再往右就走出森林地图了。数一数还剩几格。问题出在第 8 块“向前走一格”。",
+      "file": "/audio/coach/v1/1fdc0ea6713d3fb9961b5bfb.mp3"
     },
     {
       "audioKey": "practice-G0-U4-L05-creative/practice/hint-1",
@@ -17888,6 +19981,13 @@
       "file": "/audio/coach/v1/da27682870b0210860e467bd.mp3"
     },
     {
+      "audioKey": "practice-G0-U4-L06-basic/practice/feedback/solution0/goal-none/guess-none",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "到达目标！一共走了 10 格，捡到 3 颗松果。",
+      "file": "/audio/coach/v1/51412d6166a7051506086c24.mp3"
+    },
+    {
       "audioKey": "practice-G0-U4-L06-basic/practice/feedback/starter/goal-none/guess-none",
       "speaker": "xiaoxiao",
       "category": "error",
@@ -17951,6 +20051,20 @@
       "file": "/audio/coach/v1/18cab17add86af226718b5a8.mp3"
     },
     {
+      "audioKey": "practice-G0-U4-L06-creative/practice/feedback/solution1/goal-0/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "再往右就走出森林地图了。数一数还剩几格。问题出在第 2 块“向前走一格”。",
+      "file": "/audio/coach/v1/b8e4faaf1fe63f044a937f69.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U4-L06-creative/practice/feedback/solution2/goal-2/guess-none",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "到达目标！一共走了 11 格，捡到 3 颗松果。",
+      "file": "/audio/coach/v1/16b58a59a548d3f672e5a129.mp3"
+    },
+    {
       "audioKey": "practice-G0-U4-L06-creative/practice/hint-1",
       "speaker": "xiaoxiao",
       "category": "hint",
@@ -17991,6 +20105,13 @@
       "category": "opening",
       "text": "欢迎来到《我的森林毕业冒险》。把条件判断、计数和重复串成一条完整的毕业路线：遇到松果就捡，捡够四颗才能回到毕业树屋。",
       "file": "/audio/coach/v1/1fa8020393b1b43d69e8a219.mp3"
+    },
+    {
+      "audioKey": "practice-G0-U4-project/practice/feedback/counter1/goal-none/guess-none",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "只捡到 0 颗松果，这一关要捡 4 颗。数一数还有哪一颗漏掉了。",
+      "file": "/audio/coach/v1/a5c32c48286cf0f4c73e5a37.mp3"
     },
     {
       "audioKey": "practice-G0-U4-project/practice/feedback/solution0/goal-none/guess-none",

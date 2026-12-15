@@ -123,7 +123,7 @@ export function parseArgs(argv) {
   return options
 }
 
-const PLANS = ['default', 'ops-095']
+const PLANS = ['default', 'ops-095', 'ops-097']
 
 function isInside(child, parent) {
   const relative = path.relative(parent, child)
@@ -206,6 +206,7 @@ async function loadSource(planName = 'default') {
   })
   try {
     const loaded = await server.ssrLoadModule(SOURCE_MODULE)
+    if (planName === 'ops-097') return loaded.buildAudioSourcePlan({ include: ['ops-095', 'ops-097'] })
     return planName === 'ops-095' ? loaded.buildAudioSourcePlan({ include: ['ops-095'] }) : loaded.buildAudioSourcePlan()
   } finally {
     await server.close()
