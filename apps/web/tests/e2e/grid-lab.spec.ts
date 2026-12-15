@@ -1842,7 +1842,8 @@ test('EDU-105: instructions and diagnoses are read aloud in Chinese and point at
   expect(messages[1]).toMatch(/^zh-CN\|.*问题出在第 4 块/)
   expect(messages[1]).toBe(`zh-CN|${diagnosis.replace(/\s+/g, ' ').trim()}`)
   await expect(page.getByTestId('grid-read-feedback')).toHaveAttribute('data-readaloud-state', 'ended')
-  expect(blockedAudio).toHaveLength(requestsBeforeDiagnosis)
+  // OPS-097: diagnosis now has a static clip; blocked static attempt falls back to TTS.
+  expect(blockedAudio).toHaveLength(requestsBeforeDiagnosis + 1)
 
   await lessonPane(page, 'task')
   const question = page.getByTestId('grid-step-coach-read-question')
