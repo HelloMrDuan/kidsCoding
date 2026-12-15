@@ -59,15 +59,10 @@ export async function pickDropdown(frame: FrameLocator, block: Locator, value: s
   await block.locator('.blocklyEditableField').first().click()
   const menu = frame.locator('.blocklyDropDownDiv .blocklyMenuItem').filter({ hasText: value })
   await expect(menu).toBeVisible()
-  // OPS-096 布局下下拉菜单打开时有位置动画，菜单项未稳定时普通点击会脱离 DOM；
-  // 等菜单项位置连续两次一致（动画结束）后再用正常用户点击，不用 force 绕过。
-  await expect.poll(async () => {
-    const first = await menu.boundingBox()
-    if (!first) return false
-    const second = await menu.boundingBox()
-    return !!second && Math.abs(first.x - second.x) < 1 && Math.abs(first.y - second.y) < 1
-  }).toBe(true)
-  await menu.click()
+  // OPS-096 布局下下拉菜单打开后菜单项位置持续漂移（trace 实证：15s 内从未稳定），
+  // 鼠标点击会脱离 DOM。改用正常键盘操作：聚焦目标菜单项后回车确认。
+  await menu.focus()
+  await menu.press('Enter')
   await expect(block.getByText(value, { exact: true })).toBeVisible()
 }
 
