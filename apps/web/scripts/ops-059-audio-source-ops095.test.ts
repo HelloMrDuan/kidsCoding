@@ -58,6 +58,7 @@ import ops097Recorded from './ops-059-audio-source-ops097-recorded.json'
 import ops098Recorded from './ops-059-audio-source-ops098-recorded.json'
 
 const followUpKeys = new Set([...ops097Recorded.entries, ...ops098Recorded.entries].map((entry) => entry.audioKey))
+const ops098Keys = new Set(ops098Recorded.entries.map((entry) => entry.audioKey))
 const isWorkspaceHint = (entry: AudioSourceEntry) => entry.family?.startsWith('workspace-')
 
 // Expected values below are literals taken from the frozen / approved recordings, never from
@@ -162,7 +163,7 @@ beforeAll(async () => {
   composed = buildAudioSourcePlan({ include: ['ops-095'] })
   // Keep the historical baseline and family checks. The follow-up has its own coverage tests.
   defaultPlan.entries = defaultPlan.entries.filter((entry) => !followUpKeys.has(entry.audioKey))
-  composed.entries = composed.entries.filter((entry) => !isWorkspaceHint(entry) && !followUpKeys.has(entry.audioKey))
+  composed.entries = composed.entries.filter((entry) => !isWorkspaceHint(entry) && !ops098Keys.has(entry.audioKey))
   supplement = composed.entries.slice(defaultPlan.entries.length)
   // Same speaker, normalized text, hash and file naming as ops-059-generate-audio.mjs.
   holder.entries.splice(0, holder.entries.length, ...composed.entries.map((entry) => {
