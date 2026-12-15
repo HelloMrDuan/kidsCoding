@@ -24,6 +24,7 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState, type CSS
 import { PracticeWorkbenchBar, PracticeWorkbenchContext } from '@/features/practice/practice-workbench'
 import { LessonDraftOwnerContext } from '../lesson-draft-boundary'
 import { BlocklyStudioLayout, type StudioPane } from './blockly-studio-layout'
+import { ClassroomReturnContext } from './classroom-return'
 import { ReadAloudButton } from '../voice/read-aloud'
 
 import {
@@ -302,6 +303,7 @@ export function LessonWorkspace({
   const [saveState, setSaveState] = useState<SaveState>('unsaved')
   const draftOwner = useContext(LessonDraftOwnerContext)
   const practiceWorkbench = useContext(PracticeWorkbenchContext)
+  const classroomReturnHref = useContext(ClassroomReturnContext)
   const draftOwnerRef = useRef(draftOwner)
   // OPS-057: every restore/save below goes through this store, so project mode
   // can keep its work data in its own key and never touch the lesson draft.
@@ -2585,10 +2587,12 @@ export function LessonWorkspace({
           action keeps working when the topbar is gone. */}
       {chrome !== 'studio' && (
       <header className="ws-topbar" data-testid="ws-topbar">
-        {practiceWorkbench && (
+        {practiceWorkbench ? (
           <a href={practiceWorkbench.backHref} className="kc-action-surface kc-btn-outline kc-btn-sm" data-testid={practiceWorkbench.navigation ? 'practice-classroom-link' : undefined}>
             {practiceWorkbench.projectTask ? '← 返回' : '← 回课堂'}
           </a>
+        ) : classroomReturnHref && (
+          <a href={classroomReturnHref} className="kc-action-surface kc-btn-outline kc-btn-sm">← 返回课程介绍</a>
         )}
         <h1 style={{ margin: 0, fontSize: 18 }}>{contract.title}</h1>
         {contract.demo && <span data-testid="ws-demo-badge">演示</span>}

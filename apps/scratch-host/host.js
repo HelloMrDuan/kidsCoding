@@ -175,6 +175,13 @@
     if (request?.protocol !== protocol || request.version !== 1 ||
         typeof request.requestId !== 'string' || !request.requestId || request.requestId.length > 128) return
     const { type, requestId, payload } = request
+    if (type === 'get-readiness') {
+      const guiMounted = Boolean(root.querySelector('canvas'))
+      const vmReady = guiMounted && Boolean(vm.renderer && vm.runtime.getTargetForStage())
+      const phase = vmReady ? 'vm-ready' : guiMounted ? 'gui-ready' : 'mounting'
+      reply('readiness', requestId, { phase })
+      return
+    }
     if (type !== 'get-project' && type !== 'load-project' && type !== 'key') return
     // OPS-060：宿主转发的按键。焦点落在宿主文档时，真实按键到不了这个
     // 跨域 iframe；这里按原样在 GUI 自己的 document 上补发一个 KeyboardEvent，

@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest'
 
 import { g0u2EventLessons } from '@/content/curriculum/g0-u2-event-lessons'
 import { g0u3EventLessons } from '@/content/curriculum/g0-u3-event-loop-lessons'
+import { getMistakeStep } from '@/content/curriculum/mistake-steps'
 import { getPracticeStepFor } from '@/content/curriculum/practice-steps'
+import { findCoachAudio } from '@/features/lessons/voice/coach-audio'
 
 import { buildEventCoach } from '../event-v3/event-v3-coach'
 import { EVENT_V3_LESSON_IDS, getEventV3Lesson } from '../event-v3/event-v3-lessons'
@@ -213,6 +215,26 @@ describe('OPS-058 launch current-step coaching (11 lessons / 47 steps)', () => {
         expect(coach.hints[2]).toBe(practice.hint)
       })
     }
+  })
+
+  it('selects the authored mistake question recording only after observing the wrong run', () => {
+    let checked = 0
+    for (const id of LAUNCH_V3_LESSON_IDS) {
+      const lesson = getLaunchV3Lesson(id)!
+      lesson.steps.forEach((step, index) => {
+        const mistake = getMistakeStep(id, step.id)
+        if (!mistake) return
+        checked += 1
+        const before = buildLaunchCoach(id, index)!
+        const after = buildLaunchCoach(id, index, true)!
+        expect(before.questionAudioKeySuffix).toBeUndefined()
+        expect(after.question).toBe(mistake.question)
+        expect(after.questionAudioKeySuffix).toBe('mistake-question')
+        const audioKey = `${id}/${step.id}/${after.questionAudioKeySuffix}`
+        expect(findCoachAudio({ text: mistake.question, speaker: 'xiaoyi', audioKey })?.audioKey).toBe(audioKey)
+      })
+    }
+    expect(checked).toBeGreaterThan(0)
   })
 
   it('duo lessons keep their observation step, mistake step and create step distinct', () => {

@@ -1,6 +1,6 @@
 'use client'
 
-import { useLayoutEffect, useState, useSyncExternalStore } from 'react'
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 
 import {
   coachAudioSourceFor,
@@ -400,8 +400,30 @@ function ReadAloudClipButton({
   // of silence. Cleared on the next click.
   const [failure, setFailure] = useState<ReadAloudFailureReason | null>(null)
   const [owner] = useState(() => Symbol())
+  const button = useRef<HTMLButtonElement>(null)
   useLayoutEffect(() => () => stopCoachAudio(false, owner), [owner])
   const active = playback === 'loading' || playback === 'playing'
+
+  useLayoutEffect(() => {
+    const element = button.current
+    if (!active || !element) return
+
+    const stopIfHidden = () => {
+      if (element.getClientRects().length === 0) stopCoachAudio(true, owner)
+    }
+    const onDisclosureToggle = (event: Event) => {
+      if (event.target instanceof HTMLDetailsElement && !event.target.open && event.target.contains(element)) {
+        stopCoachAudio(true, owner)
+      }
+    }
+    const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(stopIfHidden) : undefined
+    resize?.observe(element)
+    document.addEventListener('toggle', onDisclosureToggle, true)
+    return () => {
+      resize?.disconnect()
+      document.removeEventListener('toggle', onDisclosureToggle, true)
+    }
+  }, [active, owner])
 
   if (!text) return null
 
@@ -433,6 +455,7 @@ function ReadAloudClipButton({
   return (
     <span>
       <button
+        ref={button}
         type="button"
         className={`kc-read-aloud${className ? ` ${className}` : ''}`}
         data-testid={testId}

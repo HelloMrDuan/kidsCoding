@@ -31,13 +31,13 @@ async function fetchHasLaunchPack(): Promise<boolean> {
 }
 
 export function useCourseAccess() {
-  const [hasLaunchPack, setHasLaunchPack] = useState(false)
+  const [access, setAccess] = useState<boolean | null>(null)
   const mountedRef = useRef(true)
 
   const refresh = useCallback(() => {
     void fetchHasLaunchPack().then((value) => {
       if (mountedRef.current) {
-        setHasLaunchPack(value)
+        setAccess(value)
       }
     })
   }, [])
@@ -48,7 +48,7 @@ export function useCourseAccess() {
     // async callback, never synchronously in the effect body.
     void fetchHasLaunchPack().then((value) => {
       if (mountedRef.current) {
-        setHasLaunchPack(value)
+        setAccess(value)
       }
     })
 
@@ -68,5 +68,5 @@ export function useCourseAccess() {
     }
   }, [refresh])
 
-  return { hasLaunchPack }
+  return { hasLaunchPack: access === true, accessReady: access !== null }
 }

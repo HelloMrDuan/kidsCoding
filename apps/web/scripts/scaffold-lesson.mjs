@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 /**
  * KidsCoding 课程脚手架生成器（OPS-030，最小可用版）。
  *

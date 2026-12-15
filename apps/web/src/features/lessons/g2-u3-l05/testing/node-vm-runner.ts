@@ -50,11 +50,13 @@ const toNumber = (v: unknown): number => {
   return Number.isFinite(n) ? n : 0
 }
 
-export async function runProgramInRealVm(program: Program, opts: RunOptions = {}): Promise<RunTrace> {
-  const VM = nodeRequire('scratch-vm') as new () => AnyVm
-  const SS = nodeRequire('scratch-storage')
-  const Storage = typeof SS === 'function' ? SS : (SS.default || SS.ScratchStorage)
+// Resolve the native VM packages during suite collection. Each test still
+// constructs a fresh VM and runs the real project under the same time limit.
+const VM = nodeRequire('scratch-vm') as new () => AnyVm
+const SS = nodeRequire('scratch-storage')
+const Storage = typeof SS === 'function' ? SS : (SS.default || SS.ScratchStorage)
 
+export async function runProgramInRealVm(program: Program, opts: RunOptions = {}): Promise<RunTrace> {
   const realNow = Date.now
   let virtualNow = 1_000_000
   Date.now = () => virtualNow

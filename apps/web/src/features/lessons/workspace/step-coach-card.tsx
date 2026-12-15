@@ -25,6 +25,7 @@ export function StepCoachCard({
 }) {
   const [revealed, setRevealed] = useState(0)
   const visible = Math.min(revealed, coach.hints.length)
+  const questionAudioKeySuffix = coach.questionAudioKeySuffix ?? (coach.kind === 'create' ? 'creative-question' : 'question')
 
   return (
     <div className="kc-v3-step-coach" data-kind={coach.kind} data-testid={testId}>
@@ -42,7 +43,7 @@ export function StepCoachCard({
             testId={`${testId}-read-question`}
             label="听问题"
             speaker="xiaoyi"
-            audioKey={audioKeyPrefix ? `${audioKeyPrefix}/${coach.kind === 'create' ? 'creative-question' : 'question'}` : undefined}
+            audioKey={audioKeyPrefix ? `${audioKeyPrefix}/${questionAudioKeySuffix}` : undefined}
             className="kc-read-aloud-sm"
           />
         </div>

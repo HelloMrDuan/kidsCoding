@@ -34,6 +34,7 @@ vi.mock('@/features/lessons/dance-show/gui-bridge', () => ({
   ScratchBridgeClient: class MockBridgeClient {
     start = mockStart
     dispose = mockDispose
+    getReadiness = vi.fn().mockResolvedValue(null)
     waitUntilProjectNonEmpty = mockWaitUntilNonEmpty
     loadProject = mockLoadProject
     getProject = mockGetProject

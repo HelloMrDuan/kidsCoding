@@ -20,6 +20,8 @@ export type StepCoach = {
   /** Child-facing task text for the current step. */
   task?: string
   question?: string
+  /** The recording for a question revealed after observing a designed mistake. */
+  questionAudioKeySuffix?: 'mistake-question'
   hints: string[]
 }
 

@@ -14,6 +14,7 @@
  */
 
 import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { downloadWork } from '@/features/create/workspace'
 import { PracticeWorkbenchBar, PracticeWorkbenchContext } from '@/features/practice/practice-workbench'
 
 import { ScratchBridgeClient, createGuiKeyboardForwarder } from '@/features/lessons/dance-show/gui-bridge'
@@ -39,10 +40,9 @@ const TEXT = '#18243a'
 type SavePhase = 'unsaved' | 'saving' | 'saved' | 'failed'
 
 /**
- * OPS-071 收口：页面异步操作的种类。导入、重置、检查、切关共用一把
- * 同步互斥锁（operationRef），同一时间只允许一个操作在跑。
+ * 作品异步操作共用同步互斥锁，导出期间也不能切换正在读取的关卡。
  */
-type PageOperation = 'check' | 'switch' | 'import' | 'reset'
+type PageOperation = 'check' | 'switch' | 'import' | 'reset' | 'export'
 
 /**
  * OPS-071：载入一关的恢复结果。
@@ -151,7 +151,9 @@ function CoursePage({
 
   const [levelId, setLevelId] = useState(lesson.levels[0].id)
   const [panelOpen, setPanelOpen] = useState(practice != null)
+  const [loadedFrame, setLoadedFrame] = useState('')
   const [projectReady, setProjectReady] = useState(false)
+  const [exportError, setExportError] = useState('')
   const [restoring, setRestoring] = useState(false)
   const [checking, setChecking] = useState(false)
   // OPS-071 HOLD 整改项 2（收口：四操作共用 operationRef 同步锁）：
@@ -180,8 +182,7 @@ function CoursePage({
   // 关卡。集合里的关无论待写内容改没改过，都不许经普通检查/切关保存
   // 覆盖原存档；只有显式重置/导入（另一条用户明确点的路径）才清掉。
   const fellBackLevelsRef = useRef<Set<string>>(new Set())
-  // OPS-071 收口：导入/重置/检查/切关共用一把同步互斥锁。四个操作
-  // 都在入口同步抢锁（第一个 await 之前），进行中其他操作一律不放行，
+  // 作品操作都在入口同步抢锁（第一个 await 之前），进行中其他操作一律不放行，
   // finally 释放。只用 ref 判锁，不等 state 刷新——state 版的 checking/
   // switching 只负责按钮禁用，不管互斥。锁的持有者只能由自己释放，
   // 避免一个操作的 finally 误放另一个操作的锁。
@@ -692,6 +693,22 @@ function CoursePage({
           ? `未能保存${saveError ? `：${saveError}` : ''}`
           : null
 
+  const exportProject = useCallback(async () => {
+    const client = clientRef.current
+    if (!client || !projectReady || !tryStartOperation('export')) return
+    setExportError('')
+    try {
+      const { sb3 } = await client.getProject()
+      if (clientRef.current === client) downloadWork(sb3, `${lesson.title}-${level.title}`, 'sb3')
+    } catch (error) {
+      if (clientRef.current === client) {
+        setExportError(`未能导出作品：${error instanceof Error ? error.message : '请稍后再试。'}`)
+      }
+    } finally {
+      endOperation('export')
+    }
+  }, [endOperation, lesson.title, level.title, projectReady, tryStartOperation])
+
   const shellControl: ShellControl = useMemo(
     () => ({
       run: () => {},
@@ -704,12 +721,12 @@ function CoursePage({
       judgment: null,
       file: {
         newLesson: () => {},
-        export: () => {},
+        export: () => { void exportProject() },
         import: () => fileRef.current?.click(),
         reset: () => {
           void restoreStarter()
         },
-        capabilities: { canNew: false, canSave: true, canExport: false, canImport: true, canReset: true },
+        capabilities: { canNew: false, canSave: true, canExport: projectReady, canImport: projectReady, canReset: true },
       },
       topbar: {
         showGoal: false,
@@ -732,7 +749,7 @@ function CoursePage({
         ],
       },
     }),
-    [address, checking, handleCheck, panelOpen, projectReady, restoreStarter, saveState, switching],
+    [address, checking, exportProject, handleCheck, panelOpen, projectReady, restoreStarter, saveState, switching],
   )
 
   const passedCount = lesson.levels.filter((item) => passedLevel(item.id)).length
@@ -754,7 +771,11 @@ function CoursePage({
         style={{ position: 'relative', flex: 1, minHeight: 0, display: 'flex', background: '#fff' }}
       >
         <style>{`
-          .u4-narrow-note { display: none; }
+          .u4-loading { position: absolute; inset: 0; display: grid; place-items: center;
+            margin: 0; padding: 24px; text-align: center; }
+          .u4-export-error { position: absolute; right: 12px; bottom: 12px; z-index: 15;
+            max-width: min(390px, calc(100% - 24px)); margin: 0; padding: 8px 12px;
+            border: 1px solid ${BORDER}; border-radius: 8px; background: ${CARD}; color: ${TEXT}; pointer-events: none; }
           .u4-panel { position: absolute; left: 0; top: 0; bottom: 0; width: min(390px, 94vw); z-index: 20;
             background: ${CARD}; color: ${TEXT}; border-right: 1px solid ${BORDER}; padding: 16px;
             overflow-y: auto; box-sizing: border-box; }
@@ -769,11 +790,6 @@ function CoursePage({
             font: inherit; font-size: 13px; resize: vertical; }
           .u4-levels { display: grid; gap: 6px; margin: 8px 0 12px; }
           .u4-levels button { text-align: left; }
-          @media (max-width: 1023px) {
-            .u4-narrow-note { display: block; position: absolute; left: 12px; bottom: 12px; z-index: 15;
-              max-width: min(430px, calc(100vw - 24px)); background: #fff5e9; border: 1px solid #ffba47;
-              border-radius: 10px; padding: 8px 10px; font-size: 12px; line-height: 1.6; color: #7a4d12; }
-          }
           @media (max-width: 767px) {
             .u4-panel { width: 100%; border-right: none; }
           }
@@ -785,7 +801,8 @@ function CoursePage({
             title={`Scratch 创作环境 — ${lesson.title}`}
             src={address}
             data-testid="u4-gui-iframe"
-            style={{ width: '100%', height: '100%', border: 'none', display: 'block' }}
+            onLoad={() => setLoadedFrame(address)}
+            style={{ width: '100%', height: '100%', border: 'none', display: 'block', visibility: projectReady ? 'visible' : 'hidden' }}
           />
         ) : (
           <div
@@ -818,10 +835,28 @@ function CoursePage({
           </div>
         )}
 
-        <p data-testid="u4-narrow-note" className="u4-narrow-note">
-          小屏幕提示：Scratch 编辑器自己的文件菜单在这个宽度下点不到（Scratch 本身的限制）。
-          保存、检查和切换关卡请用上方顶栏；导出 .sb3 请在大屏幕上用编辑器自己的文件菜单。
-        </p>
+        {address && !projectReady && (
+          notice && !restoring ? (
+            <p className="u4-loading" data-testid="u4-notice" role="alert">{notice}</p>
+          ) : (
+            <p className="u4-loading" role="status">
+              {loadedFrame === address ? '正在把课堂作品载入 Scratch…' : '正在打开 Scratch 编辑器…'}
+            </p>
+          )
+        )}
+        {exportError && <p role="alert" className="u4-export-error">{exportError}</p>}
+        <input
+          ref={fileRef}
+          data-testid="u4-file-input"
+          type="file"
+          accept=".sb3"
+          hidden
+          onChange={(event) => {
+            const file = event.target.files?.[0]
+            event.target.value = ''
+            if (file) void importFile(file)
+          }}
+        />
 
         {panelOpen && (
           <aside data-testid="u4-panel" className="u4-panel" aria-label={practice ? '练习目标与提示' : '关卡与提示'}>
@@ -929,20 +964,7 @@ function CoursePage({
               </div>
             )}
 
-            {notice && <p data-testid="u4-notice">{notice}</p>}
-
-            <input
-              ref={fileRef}
-              data-testid="u4-file-input"
-              type="file"
-              accept=".sb3"
-              hidden
-              onChange={(event) => {
-                const file = event.target.files?.[0]
-                event.target.value = ''
-                if (file) void importFile(file)
-              }}
-            />
+            {notice && projectReady && <p data-testid="u4-notice">{notice}</p>}
           </aside>
         )}
       </div>

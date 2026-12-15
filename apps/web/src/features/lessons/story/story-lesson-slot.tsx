@@ -23,7 +23,7 @@ import type { EditorSlotProps, JudgmentResult } from '@/features/lessons/workspa
 import { coerceStoryDraft, emptyStoryDraft, programForStep, type StoryDraft } from './story-draft'
 import { STORY_FIELD_SPECS, storyFieldValue } from './story-field-specs'
 import { useStoryLesson } from './story-lesson-context'
-import type { StoryStep } from './story-model'
+import { storyCompletionText, type StoryStep } from './story-model'
 
 const BlocklyWorkspace = dynamic(
   () => import('@/features/lessons/blockly/blockly-workspace').then((module) => module.BlocklyWorkspace),
@@ -422,7 +422,7 @@ export function StoryLessonEditorSlot({
               audioKey={`${lesson.id}/${step.id}/task`}
               label="听任务"
             />
-            <p>关卡目标：{step.goalText}</p>
+            {step.goalText !== step.instruction && <p>关卡目标：{step.goalText}</p>}
           </div>
           <PracticeHintCoachCard />
           {completeButton}
@@ -542,11 +542,11 @@ export function StoryLessonEditorSlot({
 
   const guideContent = (
     <>
-      <ol>
-        {step.hints.map((hint, index) => (
-          <li key={index}>
-            {hint}
-            {!isPractice && (
+      {!isPractice && (
+        <ol>
+          {step.hints.map((hint, index) => (
+            <li key={index}>
+              {hint}
               <ReadAloudButton
                 text={hint}
                 testId={`story-read-hint-${index + 1}`}
@@ -555,10 +555,10 @@ export function StoryLessonEditorSlot({
                 audioKey={`${lesson.id}/${step.id}/hint-${index + 1}`}
                 className="kc-read-aloud-sm"
               />
-            )}
-          </li>
-        ))}
-      </ol>
+            </li>
+          ))}
+        </ol>
+      )}
       <ul>
         {step.allowedBlocks.map((type) => (
           <li key={type}>{getKidsBlockLabel(type)}</li>
@@ -579,7 +579,7 @@ export function StoryLessonEditorSlot({
     </>
   )
 
-  const completion = `🎉 ${lesson.title}：全部关卡完成。作品已交给外壳保存。`
+  const completion = storyCompletionText(lesson)
   const finished = draft.finished ? (
     <>
       <p data-testid="story-finished" style={{ fontWeight: 800, color: '#1f7a3d' }}>{completion}</p>

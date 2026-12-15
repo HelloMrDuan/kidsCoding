@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 /**
  * KidsCoding 课程脚手架静态校验器（OPS-030）。
  *
@@ -25,7 +24,7 @@
  */
 
 import { readFileSync, readdirSync } from 'node:fs'
-import { join, resolve, dirname } from 'node:path'
+import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 // vitest 下 import.meta.url 可能不是 file: URL，做防御：失败时退回 cwd。
@@ -108,7 +107,7 @@ export function checkCourse({ lessonId, webRoot = WEB_ROOT }) {
   const files = findCourseFiles(webRoot, lessonId)
   const byName = new Map()
   for (const f of files) {
-    const base = f.split('/').pop()
+    const base = basename(f)
     if (!byName.has(base)) byName.set(base, f)
   }
   const required = [

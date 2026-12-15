@@ -27,9 +27,10 @@ import { ReadAloudButton } from '@/features/lessons/voice/read-aloud'
 import type { StageSlotProps } from '@/features/lessons/workspace/workspace-slots'
 
 import { runGridProgram, type GridFailure, type GridRun } from '../grid/grid-engine'
-import { failingBlockNote, MISTAKE_LABELS, stepLevel } from '../grid/grid-lab'
+import { MISTAKE_LABELS, stepLevel } from '../grid/grid-lab'
 import { GridStage, useGridPlayback, type GridStageState } from '../grid/grid-stage'
 import { gridStarterProgram, type GridSlotData } from './grid-v3-draft'
+import { gridTeachingFeedback } from './grid-v3-feedback'
 import { useGridSession, useGridSessionState } from './grid-v3-session'
 import { gridActorName, gridStageLabel } from './grid-v3-actor'
 
@@ -104,7 +105,8 @@ export function GridStageSlot({ sceneActions }: StageSlotProps) {
   const stopped = !!run && !observation.playing && observation.executionState === 'idle'
   const guess = sessionState.guess
   // 角色名在 memo 外派生成字符串，memo 只依赖纯值。
-  const actorName = gridActorName(step.level)
+  const actor = step.level.actor
+  const actorName = gridActorName({ actor })
   // 舞台 aria-label 只读原始值拼字符串：不把 run 派生的帧对象交给函数，
   // React Compiler 才能确认 feedback 的 memo 依赖之后不会被改写。
   const stageLabel = gridStageLabel(
@@ -146,31 +148,9 @@ export function GridStageSlot({ sceneActions }: StageSlotProps) {
       }
     }
     if (!done) return { tone: 'idle', text: `${actorName}正在按积木一块一块走……` }
-    const outcome = run.passed ? 'pass' : run.failure
-    const picked = guess === null ? null : step.predictChoices?.[guess]
-    const guessNote = picked
-      ? picked.when === outcome
-        ? `你猜“${picked.text}”，猜对了！`
-        : `你猜“${picked.text}”，实际不一样，猜错也没关系，看看发生了什么。`
-      : ''
-    if (run.passed && !observedHere) {
-      return {
-        tone: 'warning',
-        text: '程序成功了！不过这是错误实验：先按原样运行一次，看看错在哪，再来修。',
-      }
-    }
-    if (run.passed) return { tone: 'success', text: `🎉 ${guessNote}${run.message}` }
-    if (step.errorLab && run.failure === step.errorLab.expect) {
-      return {
-        tone: 'error',
-        text: `${guessNote}预想：${step.errorLab.expected} 实际：${step.errorLab.actual} 现在把它修好吧。`,
-      }
-    }
-    const diagnosis = lesson.diagnoses[run.failure!] ?? run.message
-    const pointer = failingBlockNote(run, blocks)
-    const text = run.failure === 'not_at_goal' ? `${diagnosis}（${run.message}）` : diagnosis
-    return { tone: 'error', text: `${guessNote}${pointer ? `${text}${pointer}` : text}` }
-  }, [notice, needsGoal, goalPrompt, stopped, run, done, passedHere, lesson.diagnoses, blocks, guess, step, observedHere, actorName])
+    // OPS-095：运行结束后的文案由纯函数拼（静态音频计划调用同一函数）。
+    return gridTeachingFeedback({ diagnoses: lesson.diagnoses, step, run, blocks, guess, observedHere, actor })
+  }, [notice, needsGoal, goalPrompt, stopped, run, done, passedHere, lesson.diagnoses, blocks, guess, step, observedHere, actor, actorName])
 
   const feedback = workFeedback ?? teachingFeedback
 

@@ -4,171 +4,56 @@
  * This file is deliberately data-only (no React, no browser globals). The batch
  * generator loads it with Vite SSR; a Vitest guard imports the same function, so
  * coverage cannot drift from what the product actually teaches.
+ *
+ * OPS-095: `buildAudioSourcePlan()` is the original OPS-059 plan (unchanged prefix)
+ * followed by the OPS-095 supplement occurrences that have an approved recording,
+ * selected by audioKey from ops-059-audio-source-ops095-recorded.json (keys and
+ * hashes only; the text still comes from appendOps095Supplement). The remaining,
+ * unrecorded supplement occurrences stay opt-in:
+ * `buildAudioSourcePlan({ include: ['ops-095'] })` appends them after the default plan.
  */
 import { getMistakeStep } from '@/content/curriculum/mistake-steps'
 import { getPracticeStepFor } from '@/content/curriculum/practice-steps'
 import { getFoundationLessonFeedback } from '@/features/lessons/foundation-lesson-feedback'
-import { buildEventCoach } from '@/features/lessons/event-v3/event-v3-coach'
 import { EVENT_V3_LESSON_IDS, getEventV3Lesson } from '@/features/lessons/event-v3/event-v3-lessons'
-import { buildGridCoach } from '@/features/lessons/grid-v3/grid-v3-coach'
 import { GRID_V3_LESSON_IDS, getGridV3Lesson } from '@/features/lessons/grid-v3/grid-v3-lessons'
 import { buildLaunchCoach } from '@/features/lessons/launch-v3/launch-v3-coach'
 import { getLaunchV3Lesson, LAUNCH_V3_LESSON_IDS } from '@/features/lessons/launch-v3/launch-v3-lessons'
+import { storyCompletionText } from '@/features/lessons/story/story-model'
 import { listStoryLessons } from '@/features/lessons/story/story-registry'
 import { coachOpeningText } from '@/features/lessons/voice/coach-opening'
-import { speakableText } from '@/features/lessons/voice/speakable-text'
 
-export type CoachSpeakerId = 'xiaoxiao' | 'xiaoyi'
+import { createPlanBuilder, emitEventLesson, emitGridLesson, finishPlan, type AudioSourcePlan } from './ops-059-audio-source-core'
+import { appendOps095Supplement } from './ops-059-audio-source-ops095'
+import ops095Recorded from './ops-059-audio-source-ops095-recorded.json'
 
-export type CoachAudioCategory =
-  | 'opening'
-  | 'task'
-  | 'question'
-  | 'hint'
-  | 'error'
-  | 'completion'
-  | 'creative'
+export type { AudioSourceEntry, AudioSourcePlan, CoachAudioCategory, CoachSpeakerId } from './ops-059-audio-source-core'
 
-export type AudioSourceEntry = {
-  /** Stable runtime lookup key: lesson/step/scene[/tier]. */
-  audioKey: string
-  lessonId: string
-  lessonTitle: string
-  stepId?: string
-  stepIndex?: number
-  category: CoachAudioCategory
-  speaker: CoachSpeakerId
-  /** Normalized text; this is exactly what the child hears. */
-  text: string
+export type AudioSourcePlanOptions = {
+  /** Opt-in: also append the unrecorded OPS-095 supplement occurrences. Only 'ops-095' exists. */
+  include?: ReadonlyArray<'ops-095'>
 }
 
-export type AudioSourcePlan = {
-  entries: AudioSourceEntry[]
-  lessons: Array<{
-    lessonId: string
-    title: string
-    steps: number
-    counts: Partial<Record<CoachAudioCategory, number>>
-  }>
-  steps: number
-}
+/** audioKeys of the OPS-095 supplement occurrences whose recording is approved and on disk. */
+const OPS095_RECORDED_KEYS: ReadonlySet<string> = new Set(ops095Recorded.entries.map((entry) => entry.audioKey))
 
 /** Course opening: title plus the lesson's own story/goal, no invented teaching copy. */
 
-function normalize(text: string): string {
-  return speakableText(text)
-}
-
-export function buildAudioSourcePlan(): AudioSourcePlan {
-  const entries: AudioSourceEntry[] = []
-  const seenKeys = new Set<string>()
-  const lessons: AudioSourcePlan['lessons'] = []
-
-  function add(
-    lessonId: string,
-    lessonTitle: string,
-    category: CoachAudioCategory,
-    speaker: CoachSpeakerId,
-    text: string,
-    suffix: string,
-    stepId?: string,
-    stepIndex?: number,
-  ) {
-    const normalized = normalize(text)
-    if (!normalized) return
-    const audioKey = `${lessonId}/${suffix}`
-    if (seenKeys.has(audioKey)) return
-    seenKeys.add(audioKey)
-    entries.push({ audioKey, lessonId, lessonTitle, stepId, stepIndex, category, speaker, text: normalized })
-  }
+export function buildAudioSourcePlan(options: AudioSourcePlanOptions = {}): AudioSourcePlan {
+  const builder = createPlanBuilder()
+  const { add, lessons } = builder
 
   for (const lessonId of GRID_V3_LESSON_IDS) {
     const lesson = getGridV3Lesson(lessonId)
     if (!lesson) throw new Error(`Missing grid lesson ${lessonId}`)
-    add(lesson.id, lesson.title, 'opening', 'xiaoxiao', coachOpeningText(lesson.title, lesson.story), 'opening')
-    lesson.steps.forEach((step, index) => {
-      const coach = buildGridCoach(lesson, step, index)
-      const task = coach.task ?? step.instruction
-      add(lesson.id, lesson.title, 'task', 'xiaoxiao', task, `${step.id}/task`, step.id, index)
-      if (coach.question) {
-        add(
-          lesson.id,
-          lesson.title,
-          coach.kind === 'create' ? 'creative' : 'question',
-          'xiaoyi',
-          coach.question,
-          `${step.id}/${coach.kind === 'create' ? 'creative-question' : 'question'}`,
-          step.id,
-          index,
-        )
-      }
-      coach.hints.forEach((hint, hintIndex) => {
-        add(lesson.id, lesson.title, 'hint', 'xiaoxiao', hint, `${step.id}/hint-${hintIndex + 1}`, step.id, index)
-      })
-      if (step.creative?.prompt) {
-        add(lesson.id, lesson.title, 'creative', 'xiaoyi', step.creative.prompt, `${step.id}/creative-prompt`, step.id, index)
-      }
-      if (step.errorLab) {
-        const text = `预想：${step.errorLab.expected} 实际：${step.errorLab.actual} 现在把它修好吧。`
-        add(lesson.id, lesson.title, 'error', 'xiaoxiao', text, `${step.id}/error-lab`, step.id, index)
-      }
-    })
-    for (const [failure, diagnosis] of Object.entries(lesson.diagnoses)) {
-      if (diagnosis) add(lesson.id, lesson.title, 'error', 'xiaoxiao', diagnosis, `diagnosis/${failure}`)
-    }
-    add(
-      lesson.id,
-      lesson.title,
-      'completion',
-      'xiaoyi',
-      `🎉 ${lesson.title}：${lesson.steps.length} 关全部真的跑通了！`,
-      'completion',
-    )
+    emitGridLesson(add, lesson, { completion: true })
     lessons.push({ lessonId: lesson.id, title: lesson.title, steps: lesson.steps.length, counts: {} })
   }
 
   for (const lessonId of EVENT_V3_LESSON_IDS) {
     const lesson = getEventV3Lesson(lessonId)
     if (!lesson) throw new Error(`Missing event lesson ${lessonId}`)
-    add(lesson.id, lesson.title, 'opening', 'xiaoxiao', coachOpeningText(lesson.title, lesson.story), 'opening')
-    lesson.steps.forEach((step, index) => {
-      const coach = buildEventCoach(lesson, step, index)
-      const task = coach.task ?? step.instruction
-      add(lesson.id, lesson.title, 'task', 'xiaoxiao', task, `${step.id}/task`, step.id, index)
-      if (coach.question) {
-        add(
-          lesson.id,
-          lesson.title,
-          coach.kind === 'create' ? 'creative' : 'question',
-          'xiaoyi',
-          coach.question,
-          `${step.id}/${coach.kind === 'create' ? 'creative-question' : 'question'}`,
-          step.id,
-          index,
-        )
-      }
-      coach.hints.forEach((hint, hintIndex) => {
-        add(lesson.id, lesson.title, 'hint', 'xiaoxiao', hint, `${step.id}/hint-${hintIndex + 1}`, step.id, index)
-      })
-      if (step.creative?.prompt) {
-        add(lesson.id, lesson.title, 'creative', 'xiaoyi', step.creative.prompt, `${step.id}/creative-prompt`, step.id, index)
-      }
-      if (step.errorLab) {
-        const text = `预想：${step.errorLab.expected} 实际：${step.errorLab.actual} 现在把它修好吧。`
-        add(lesson.id, lesson.title, 'error', 'xiaoxiao', text, `${step.id}/error-lab`, step.id, index)
-      }
-    })
-    for (const [failure, diagnosis] of Object.entries(lesson.diagnoses)) {
-      if (diagnosis) add(lesson.id, lesson.title, 'error', 'xiaoxiao', diagnosis, `diagnosis/${failure}`)
-    }
-    add(
-      lesson.id,
-      lesson.title,
-      'completion',
-      'xiaoyi',
-      `🎉 ${lesson.title}：${lesson.steps.length} 关全部真的检查通过了！`,
-      'completion',
-    )
+    emitEventLesson(add, lesson, { completion: true })
     lessons.push({ lessonId: lesson.id, title: lesson.title, steps: lesson.steps.length, counts: {} })
   }
 
@@ -237,20 +122,32 @@ export function buildAudioSourcePlan(): AudioSourcePlan {
       lesson.title,
       'completion',
       'xiaoyi',
-      `🎉 ${lesson.title}：${lesson.steps.length} 关全部真的跑通了！`,
+      storyCompletionText(lesson),
       'completion',
     )
     lessons.push({ lessonId: lesson.id, title: lesson.title, steps: lesson.steps.length, counts: {} })
   }
 
-  for (const entry of entries) {
-    const lesson = lessons.find((item) => item.lessonId === entry.lessonId)
-    if (lesson) lesson.counts[entry.category] = (lesson.counts[entry.category] ?? 0) + 1
+  // OPS-095: the supplement is always enumerated from the runtime sources; only the
+  // occurrences with an approved recording join the default plan, after the unchanged
+  // OPS-059 prefix and in enumeration order. The rest stays opt-in (appended last).
+  const baseEntries = builder.entries.length
+  const baseLessons = builder.lessons.length
+  appendOps095Supplement(builder)
+  const supplement = builder.entries.slice(baseEntries)
+  const recorded = supplement.filter((entry) => OPS095_RECORDED_KEYS.has(entry.audioKey))
+  if (recorded.length !== OPS095_RECORDED_KEYS.size) {
+    const found = new Set(recorded.map((entry) => entry.audioKey))
+    const missing = [...OPS095_RECORDED_KEYS].filter((key) => !found.has(key))
+    throw new Error(`OPS-095 recorded keys not produced by the supplement: ${missing.join(', ')}`)
   }
+  const optIn = supplement.filter((entry) => !OPS095_RECORDED_KEYS.has(entry.audioKey))
+  const composed = !!options.include?.includes('ops-095')
+  const entries = [...builder.entries.slice(0, baseEntries), ...recorded, ...(composed ? optIn : [])]
+  const planned = new Set(entries.map((entry) => entry.lessonId))
+  const planLessons = builder.lessons
+    .filter((lesson, index) => composed || index < baseLessons || planned.has(lesson.lessonId))
+    .map((lesson) => ({ ...lesson, counts: {} }))
 
-  return {
-    entries,
-    lessons,
-    steps: lessons.reduce((sum, lesson) => sum + lesson.steps, 0),
-  }
+  return finishPlan({ ...builder, entries, lessons: planLessons })
 }

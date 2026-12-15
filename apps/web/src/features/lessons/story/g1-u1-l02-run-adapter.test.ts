@@ -153,6 +153,13 @@ describe('TurnTakingRunAdapter', () => {
     expect(adapter.validateDraft?.({ version: 1, lessonId: 'G1-U1-L01' })).toBe(false)
   })
 
+  it('validates a saved fourth-step draft when the workspace extracts the callback', () => {
+    const { validateDraft } = new TurnTakingRunAdapter()
+    const draft = draftWith(CORRECT, 3)
+    expect(validateDraft(draft)).toBe(true)
+    expect(validateDraft({ ...draft, lessonId: 'G1-U1-L01' })).toBe(false)
+  })
+
   it('TurnTakingAdapter is a thin carrier: run finishes immediately with no judgment', () => {
     const adapter = new TurnTakingAdapter()
     const events: RunEvent[] = []

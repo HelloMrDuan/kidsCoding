@@ -29,10 +29,11 @@ const startLevelLabels = {
 export default function LearnMapPage() {
   const curriculum = useLaunchCurriculum()
   const { allLessons, foundationUnits } = buildLaunchMap(curriculum.lessons)
-  const { hasLaunchPack } = useCourseAccess()
+  const { hasLaunchPack, accessReady } = useCourseAccess()
   // Same owner-scoped source as home: guest:A / guest:B / user:A never
   // inherit each other's record in one browser.
   const { owner, progress, ready } = useOwnerProgress()
+  const recommendationReady = ready && accessReady
   const readOnboarding = useCallback(() => readOnboardingSession(owner), [owner])
   const onboarding = useSyncExternalStore(
     subscribeOnboardingSession,
@@ -77,10 +78,10 @@ export default function LearnMapPage() {
           <div className="kc-map-hero-text">
             <div className="kc-map-hero-chips">
               <span className="kc-kid-chip kc-kid-chip-sky">
-                推荐起点：{startLevelLabels[recommendedLevel]}
+                推荐起点：{ready ? startLevelLabels[recommendedLevel] : <StatPlaceholder />}
               </span>
               <span className="kc-kid-chip kc-kid-chip-sun">
-                当前单元：{currentUnit?.title ?? '启蒙主线'}
+                当前单元：{recommendationReady ? currentUnit?.title ?? '启蒙主线' : <StatPlaceholder />}
               </span>
             </div>
             <h1>从这里继续学</h1>
@@ -100,9 +101,9 @@ export default function LearnMapPage() {
           </div>
           <div className="kc-map-next" data-testid="learning-map-focus-preview">
             <p className="kc-map-next-kicker">下一步去这里</p>
-            <h2>{nextLesson?.title ?? '继续当前作品'}</h2>
-            <p className="kc-map-next-goal">{nextLesson?.goal ?? '继续把今天的作品往前推进。'}</p>
-            {!ready ? (
+            <h2>{recommendationReady ? nextLesson?.title ?? '继续当前作品' : <StatPlaceholder />}</h2>
+            <p className="kc-map-next-goal">{recommendationReady ? nextLesson?.goal ?? '继续把今天的作品往前推进。' : <StatPlaceholder />}</p>
+            {!recommendationReady ? (
               <span className="kc-button-3d kc-map-next-cta" data-testid="learning-map-cta-loading" aria-busy="true">
                 <span className="kc-btn-spinner" aria-hidden="true" /> 加载中…
               </span>
