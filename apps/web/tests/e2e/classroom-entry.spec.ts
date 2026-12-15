@@ -174,9 +174,7 @@ test('home and learning map keep guest A → B → A progress isolated', async (
   await page.goto('/')
   await expect(page.getByTestId('home-start')).toBeVisible()
   await expect(page.getByTestId('home-continue')).toHaveCount(0)
-  // OPS-096: while owner re-check is delayed the hero shows a placeholder,
-  // never A's next lesson.
-  await expect(page.getByTestId('home-next-lesson')).toHaveCount(0)
+  await expect(page.getByTestId('home-next-lesson')).toContainText('小狐狸出场')
   await page.goto('/learn/map')
   await expect(page.getByTestId('learning-map-primary-cta')).toHaveAttribute('href', V3)
 
