@@ -110,12 +110,12 @@ describe('TurnTakingEditorSlot (mocked Blockly surface)', () => {
   it('OPS-080 offers read-aloud for the current step task', async () => {
     renderSlot()
     await screen.findByTestId('mock-blockly')
-    // jsdom has no speech engine and L02 has no static clip: the button must
-    // still be present (disabled, with the reason) instead of vanishing.
+    // OPS-096: L02 now has a static clip, so read-aloud is available even
+    // without a speech engine: button enabled, idle state, no unavailable note.
     const button = screen.getByTestId('g1-u1-l02-read-task')
-    expect(button).toBeDisabled()
-    expect(button).toHaveAttribute('data-readaloud-state', 'unavailable')
-    expect(screen.getByTestId('g1-u1-l02-read-task-unavailable')).toHaveTextContent('这台设备暂时不能朗读')
+    expect(button).toBeEnabled()
+    expect(button).toHaveAttribute('data-readaloud-state', 'idle')
+    expect(screen.queryByTestId('g1-u1-l02-read-task-unavailable')).toBeNull()
   })
 
   it('records a pass from the shell judgment and shows the run log', async () => {
