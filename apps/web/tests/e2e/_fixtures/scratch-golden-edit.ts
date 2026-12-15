@@ -64,7 +64,7 @@ export async function pickDropdown(frame: FrameLocator, block: Locator, value: s
   // （正常用户点击，不用 force、不放宽断言）。
   const box = await menu.boundingBox()
   if (!box) throw new Error(`dropdown item ${value} has no bounding box`)
-  await frame.page().mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+  await menu.page().mouse.click(box.x + box.width / 2, box.y + box.height / 2)
   await expect(block.getByText(value, { exact: true })).toBeVisible()
 }
 
