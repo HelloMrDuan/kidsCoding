@@ -54,6 +54,10 @@ import { buildAudioSourcePlan } from './ops-059-audio-source'
 import { createPlanBuilder, type AudioSourceEntry } from './ops-059-audio-source-core'
 import { appendOps095Supplement, OPS095_FAMILIES } from './ops-059-audio-source-ops095'
 import ops095Recorded from './ops-059-audio-source-ops095-recorded.json'
+import ops097Recorded from './ops-059-audio-source-ops097-recorded.json'
+
+const followUpKeys = new Set(ops097Recorded.entries.map((entry) => entry.audioKey))
+const isWorkspaceHint = (entry: AudioSourceEntry) => entry.family?.startsWith('workspace-')
 
 // Expected values below are literals taken from the frozen / approved recordings, never from
 // the functions under test:
@@ -155,6 +159,9 @@ beforeAll(async () => {
   generator = (await import('./ops-059-generate-audio.mjs')) as unknown as Generator
   defaultPlan = buildAudioSourcePlan()
   composed = buildAudioSourcePlan({ include: ['ops-095'] })
+  // Keep the historical baseline and family checks. The follow-up has its own coverage tests.
+  defaultPlan.entries = defaultPlan.entries.filter((entry) => !followUpKeys.has(entry.audioKey))
+  composed.entries = composed.entries.filter((entry) => !isWorkspaceHint(entry))
   supplement = composed.entries.slice(defaultPlan.entries.length)
   // Same speaker, normalized text, hash and file naming as ops-059-generate-audio.mjs.
   holder.entries.splice(0, holder.entries.length, ...composed.entries.map((entry) => {
@@ -174,7 +181,7 @@ describe('OPS-095 default plan stays the committed OPS-059 plan', () => {
       entries: Array<{ audioKey: string; text: string; speaker: string; category: string; voice: string; rate: string; pitch: string; hash: string; family?: string }>
     }
     expect(defaultPlan.entries).toHaveLength(OPS059_ORIGINAL_ENTRIES + OPS095_RECORDED_OCCURRENCES)
-    expect(manifest.entries).toHaveLength(OPS059_ORIGINAL_ENTRIES + OPS095_RECORDED_OCCURRENCES)
+    expect(manifest.entries).toHaveLength(OPS059_ORIGINAL_ENTRIES + OPS095_RECORDED_OCCURRENCES + followUpKeys.size)
     // Prefix: the frozen OPS-059 plan, field for field (pinned digest of the frozen manifest).
     const prefix = defaultPlan.entries.slice(0, OPS059_ORIGINAL_ENTRIES)
     const prefixRows = prefix.map((entry) => {
@@ -192,7 +199,7 @@ describe('OPS-095 default plan stays the committed OPS-059 plan', () => {
     expect(recordedRows.filter((row) => row.family.startsWith('feedback-'))).toHaveLength(OPS095_RECORDED_FEEDBACK)
     const recordedPart = defaultPlan.entries.slice(OPS059_ORIGINAL_ENTRIES)
     expect(digest(recordedPart.map((entry) => [entry.audioKey, entry.lessonId, entry.family, entry.speaker, entry.category, generator.audioHash(entry, generator.voiceFor(entry.speaker, entry.category), GENERATOR_VERSION)]))).toBe(OPS095_RECORDED_DIGEST)
-    const manifestRecorded = manifest.entries.filter((entry) => 'family' in entry)
+    const manifestRecorded = manifest.entries.filter((entry) => 'family' in entry && !followUpKeys.has(entry.audioKey))
     expect(manifestRecorded.map((entry) => entry.audioKey).sort()).toEqual(recordedRows.map((row) => row.audioKey).sort())
     const byKey = new Map(manifest.entries.map((entry) => [entry.audioKey, entry]))
     const mismatches = defaultPlan.entries.filter((entry) => {
