@@ -1,0 +1,30 @@
+{
+  "occurrences": 6,
+  "uniqueClips": 6,
+  "entries": [
+    {
+      "audioKey": "G0-U1-L01/my-start-card/ops098/bb4e7250",
+      "hash": "032f8aa0bd65436a5e0c5200cb5630ceaec1686e5fcf888810d5720b3a3c83fa"
+    },
+    {
+      "audioKey": "G0-U1-L02/my-route-card/ops098/f58bf68a",
+      "hash": "c0690acdcdd247ac2ef210435476592a91ea4daeb9d95c2c44c341faa6e54fa6"
+    },
+    {
+      "audioKey": "G0-U1-L06/my-forest-card/ops098/a2d72d50",
+      "hash": "5e3888cdaacaa2738c33efb41aa998c4cd7c82ef27b6c045b4dfe285a5ac970f"
+    },
+    {
+      "audioKey": "G0-U1-L06/my-forest-card/ops098/b8816b61",
+      "hash": "bb0b8880419a9d2edefa0a39489ab475630a5f96352446373a5b69c41a3e1a14"
+    },
+    {
+      "audioKey": "G0-U2-L04/my-show-order/ops098/e2148c45",
+      "hash": "d70824795a746e184ea68fd882818f4a22035bede20009c7f2b38f7a87417094"
+    },
+    {
+      "audioKey": "G0-U3-L05/one-corner/ops098/5017e9a3",
+      "hash": "245efb6d524e4ddb39acc984193b9f87e3d94a3658976cf9bec7bbae1ee9a2c2"
+    }
+  ]
+}
