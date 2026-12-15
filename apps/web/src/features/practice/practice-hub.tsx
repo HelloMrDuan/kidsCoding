@@ -126,7 +126,13 @@ function PracticeHubBody({
     creative: creativeDone,
   }
 
-  if (owner && isConcreteGuestOwner(owner) && claimSettledFor !== owner) return null
+  if (owner && isConcreteGuestOwner(owner) && claimSettledFor !== owner) {
+    return (
+      <main className="kc-page-main" role="status" aria-busy="true">
+        <span className="kc-btn-spinner" aria-hidden="true" /> 正在打开练习…
+      </main>
+    )
+  }
 
   if (workbench) {
     const navigation = (

@@ -47,10 +47,10 @@ import {
 import { EventStage, useEventPlayback } from '../event/event-stage'
 import { EventDrumKit } from './event-v3-audio'
 import { eventStarterPrograms, isStarterProgram, type EventSlotData } from './event-v3-draft'
+import { eventTeachingFeedback } from './event-v3-feedback'
 import {
   describeEventInteractions,
   eventActorName,
-  eventDiagnosis,
   eventStepGoal,
   eventStepScripts,
   EVENT_FRAME_MS,
@@ -132,26 +132,8 @@ export function EventStageSlot({ sceneActions }: StageSlotProps) {
       }
     }
     if (!done) return { tone: 'idle', text: `正在检查：${checkPlan}……` }
-    const outcome = check.passed ? 'pass' : check.failure
-    const picked = guess === null ? null : step.predictChoices?.[guess]
-    const guessNote = picked
-      ? picked.when === outcome
-        ? `你猜“${picked.text}”，猜对了！`
-        : `你猜“${picked.text}”，实际不一样，猜错也没关系，看看发生了什么。`
-      : ''
-    if (check.passed && !observedHere) {
-      return { tone: 'warning', text: '程序成功了！不过这是错误实验：先按原样运行检查一次，看看错在哪，再来修。' }
-    }
-    if (check.passed) return { tone: 'success', text: `🎉 ${guessNote}检查通过：${checkPlan}，每一步都和目标一样。` }
-    if (step.errorLab && check.failure === step.errorLab.expect) {
-      return {
-        tone: 'error',
-        text: `${guessNote}预想：${step.errorLab.expected} 实际：${step.errorLab.actual} 现在把它修好吧。`,
-      }
-    }
-    const diagnosis = check.failure ? eventDiagnosis(lesson, check.failure) : ''
-    const who = check.actor ? `（看看${eventActorName(step, check.actor)}的积木）` : ''
-    return { tone: 'error', text: `${guessNote}${diagnosis}${who}` }
+    // OPS-095：运行检查结束后的文案由纯函数拼（静态音频计划调用同一函数）。
+    return eventTeachingFeedback({ lesson, step, check, checkPlan, guess, observedHere })
   }, [needsPick, stopped, check, play, step, passedHere, checkPlan, done, guess, observedHere, lesson])
 
   function updateDraft(next: EventSlotData) {

@@ -172,6 +172,44 @@ for (const viewport of VIEWPORTS) {
   })
 }
 
+test('故事创作练习只显示一次任务目标，编辑指引不提前揭示提示', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const item = {
+    ...surface('story'),
+    url: practiceUrl('G1-U1-L03/creative'),
+    runner: 'practice-runner-creative',
+    hints: exerciseHints('G1-U1-L03/creative'),
+  }
+  await open(page, item)
+  const task = page.getByTestId('story-task-card')
+  await expect(task.getByText('森林开场，经过河边，最后到山洞；至少移动两次，并有一句字幕。', { exact: true })).toHaveCount(1)
+  await expect(task.getByText(/^关卡目标：/)).toHaveCount(0)
+  const details = page.getByTestId('story-editor-details')
+  await details.getByText('本关指引、积木顺序与调整', { exact: true }).click()
+  const guide = page.getByTestId('story-step-guide')
+  await expect(guide).toBeVisible()
+  for (const hint of item.hints) await expect(guide).not.toContainText(hint)
+  await revealTiers(page, item)
+})
+
+test('手机切换故事练习面板后停止正在朗读的提示', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  const item = surface('story')
+  await open(page, item)
+  await showPane(page, 'task')
+  await page.getByTestId(`${item.coach}-show`).click()
+  const read = page.getByTestId(`${item.coach}-read-hint-1`)
+  await read.click()
+  await expect(read).toHaveAttribute('aria-pressed', 'true')
+  await showPane(page, 'code')
+  await expect(read).toBeHidden()
+  await expect(read).toHaveAttribute('data-readaloud-state', 'stopped')
+  await expect(read).not.toHaveAttribute('data-audio-source')
+  await showPane(page, 'task')
+  await expect(read).toBeVisible()
+  await expect(read).toHaveAttribute('aria-pressed', 'false')
+})
+
 test('OPS-088 正式故事课堂（V3 金课，同一插槽）不出现练习提示卡', async ({ page }) => {
   test.setTimeout(180_000)
   await page.setViewportSize({ width: 1440, height: 900 })

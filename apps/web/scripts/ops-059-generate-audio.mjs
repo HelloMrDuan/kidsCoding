@@ -10,6 +10,16 @@
  *   node scripts/ops-059-generate-audio.mjs --force --concurrency=6
  *   node scripts/ops-059-generate-audio.mjs --check
  *
+ * OPS-095 (opt-in, backward compatible; no flag = unchanged behaviour):
+ *   --plan=ops-095            default plan + OPS-095 supplement (ops-059-audio-source-ops095.ts)
+ *   --out-dir=<dir>           isolated run: MP3s under <dir>/v1, manifest + report in <dir>;
+ *                             never writes public/audio/coach/** or coach-audio-index.json;
+ *                             valid clips already in public/audio/coach/v1 are reused read-only;
+ *                             --prune is rejected
+ *   --dry-run-out=<file>      with --dry-run: write the selected job list for review
+ *   --coverage-report[=<file>] read-only: list plan entries whose speaker+text has no
+ *                             recording in the current coach-audio index, by family
+ *
  * Pipeline:
  *   real curriculum + StepCoach -> normalized text -> content hash
  *   -> dedupe identical (speaker, voice, rate, pitch, text, generator)
@@ -38,7 +48,7 @@ const INDEX_PATH = path.join(APP_ROOT, 'src', 'features', 'lessons', 'voice', 'c
 const SOURCE_MODULE = '/scripts/ops-059-audio-source.ts'
 const AUDIO_URL_PREFIX = '/audio/coach/v1/'
 
-const VOICES = {
+export const VOICES = {
   xiaoxiao: {
     label: '晓晓',
     voice: 'zh-CN-XiaoxiaoNeural',
@@ -58,7 +68,7 @@ const VOICES = {
   },
 }
 
-function parseArgs(argv) {
+export function parseArgs(argv) {
   const options = {
     dryRun: false,
     check: false,
@@ -70,9 +80,22 @@ function parseArgs(argv) {
     only: '',
     keys: '',
     provider: 'edge',
+    plan: 'default',
+    outDir: '',
+    dryRunOut: '',
+    coverageReport: false,
+    coverageReportFile: '',
   }
   for (const arg of argv) {
     if (arg === '--dry-run') options.dryRun = true
+    else if (arg.startsWith('--plan=')) options.plan = arg.slice('--plan='.length)
+    else if (arg.startsWith('--out-dir=')) options.outDir = arg.slice('--out-dir='.length)
+    else if (arg.startsWith('--dry-run-out=')) options.dryRunOut = arg.slice('--dry-run-out='.length)
+    else if (arg === '--coverage-report') options.coverageReport = true
+    else if (arg.startsWith('--coverage-report=')) {
+      options.coverageReport = true
+      options.coverageReportFile = arg.slice('--coverage-report='.length)
+    }
     else if (arg === '--check') options.check = true
     else if (arg === '--force') options.force = true
     else if (arg === '--prune') options.prune = true
@@ -84,17 +107,44 @@ function parseArgs(argv) {
     else if (arg.startsWith('--provider=')) options.provider = arg.slice('--provider='.length)
     else throw new Error(`Unknown argument: ${arg}`)
   }
+  if (!PLANS.includes(options.plan)) throw new Error(`Unknown plan: ${options.plan}. Known: ${PLANS.join(', ')}`)
+  if (options.outDir) {
+    if (options.prune) throw new Error('--prune cannot be combined with --out-dir (isolated runs never prune)')
+    const outDir = path.resolve(options.outDir)
+    if (isInside(outDir, PUBLIC_DIR) || isInside(PUBLIC_DIR, outDir) || isInside(INDEX_PATH, outDir)) {
+      throw new Error(`--out-dir must be outside ${PUBLIC_DIR} and must not contain the coach-audio index`)
+    }
+  }
+  if (options.dryRunOut) {
+    if (!options.dryRun) throw new Error('--dry-run-out requires --dry-run')
+    assertNotProtected(options.dryRunOut, '--dry-run-out')
+  }
+  if (options.coverageReportFile) assertNotProtected(options.coverageReportFile, '--coverage-report')
   return options
 }
 
-function voiceFor(speaker, category) {
+const PLANS = ['default', 'ops-095']
+
+function isInside(child, parent) {
+  const relative = path.relative(parent, child)
+  return relative === '' || (!relative.startsWith('..') && !path.isAbsolute(relative))
+}
+
+function assertNotProtected(file, flag) {
+  const resolved = path.resolve(file)
+  if (isInside(resolved, PUBLIC_DIR) || resolved === INDEX_PATH) {
+    throw new Error(`${flag} must not point into ${PUBLIC_DIR} or at the coach-audio index`)
+  }
+}
+
+export function voiceFor(speaker, category) {
   const voice = VOICES[speaker]
   if (!voice) throw new Error(`Unknown speaker: ${speaker}`)
   const prosody = voice.byCategory[category] ?? voice.byCategory.default
   return { voice: voice.voice, label: voice.label, ...prosody }
 }
 
-function audioHash(entry, prosody, generatorVersion) {
+export function audioHash(entry, prosody, generatorVersion) {
   const payload = [
     entry.text,
     entry.speaker,
@@ -145,7 +195,7 @@ async function exists(file) {
   }
 }
 
-async function loadSource() {
+async function loadSource(planName = 'default') {
   const server = await createServer({
     root: APP_ROOT,
     configFile: false,
@@ -156,7 +206,7 @@ async function loadSource() {
   })
   try {
     const loaded = await server.ssrLoadModule(SOURCE_MODULE)
-    return loaded.buildAudioSourcePlan()
+    return planName === 'ops-095' ? loaded.buildAudioSourcePlan({ include: ['ops-095'] }) : loaded.buildAudioSourcePlan()
   } finally {
     await server.close()
   }
@@ -196,18 +246,81 @@ function summarize(plan, records) {
   }
 }
 
+async function readIndexTexts() {
+  const index = JSON.parse(await readFile(INDEX_PATH, 'utf8'))
+  return new Set(index.entries.map((entry) => `${entry.speaker}\u0000${entry.text}`))
+}
+
+/** Read-only: composed-plan entries whose speaker+text has no recording in the current index. */
+async function coverageReport(options, records) {
+  const recorded = await readIndexTexts()
+  const missing = records.filter((record) => !recorded.has(`${record.speaker}\u0000${record.text}`))
+  const byFamily = {}
+  for (const record of missing) {
+    const family = record.family ?? 'default'
+    const group = (byFamily[family] ??= { occurrences: 0, uniqueClips: 0, hashes: new Set(), audioKeys: [] })
+    group.occurrences += 1
+    if (!group.hashes.has(record.hash)) {
+      group.hashes.add(record.hash)
+      group.uniqueClips += 1
+    }
+    group.audioKeys.push(record.audioKey)
+  }
+  const families = Object.fromEntries(
+    Object.entries(byFamily).map(([family, group]) => [family, { occurrences: group.occurrences, uniqueClips: group.uniqueClips, audioKeys: group.audioKeys }]),
+  )
+  const report = {
+    plan: options.plan,
+    index: INDEX_PATH,
+    selectedOccurrences: records.length,
+    missingOccurrences: missing.length,
+    missingUniqueClips: new Set(missing.map((record) => record.hash)).size,
+    byFamily: families,
+    entries: missing.map(({ audioKey, family, speaker, category, text, voice, rate, pitch, hash }) => ({
+      audioKey,
+      family: family ?? 'default',
+      speaker,
+      category,
+      text,
+      voice,
+      rate,
+      pitch,
+      hash,
+    })),
+  }
+  const brief = Object.fromEntries(Object.entries(families).map(([family, group]) => [family, { occurrences: group.occurrences, uniqueClips: group.uniqueClips }]))
+  console.log(`[OPS-059] coverage: ${missing.length}/${records.length} selected occurrences have no recording for speaker+text`)
+  console.log(`[OPS-059] coverage by family: ${JSON.stringify(brief)}`)
+  if (options.coverageReportFile) {
+    await writeFile(path.resolve(options.coverageReportFile), `${JSON.stringify(report, null, 2)}\n`, 'utf8')
+    console.log(`[OPS-059] coverage report written to ${path.resolve(options.coverageReportFile)}`)
+  }
+}
+
 async function main() {
   const options = parseArgs(process.argv.slice(2))
+  const isolated = !!options.outDir
+  const outRoot = isolated ? path.resolve(options.outDir) : PUBLIC_DIR
+  const audioDir = isolated ? path.join(outRoot, 'v1') : AUDIO_DIR
+  const manifestPath = isolated ? path.join(outRoot, 'manifest.json') : MANIFEST_PATH
+  const reportPath = isolated ? path.join(outRoot, 'generation-report.json') : REPORT_PATH
   const providerFactory = providers[options.provider]
   if (!providerFactory) throw new Error(`Unknown provider: ${options.provider}. Known: ${Object.keys(providers).join(', ')}`)
   const provider = providerFactory()
 
   console.log(`[OPS-059] loading real curriculum via ${SOURCE_MODULE}`)
-  const plan = await loadSource()
+  const plan = await loadSource(options.plan)
   const categoryCounts = {}
   for (const entry of plan.entries) categoryCounts[entry.category] = (categoryCounts[entry.category] ?? 0) + 1
   console.log(`[OPS-059] ${plan.lessons.length} lessons / ${plan.steps} steps / ${plan.entries.length} audio occurrences`)
   console.log(`[OPS-059] categories: ${JSON.stringify(categoryCounts)}`)
+  if (options.plan !== 'default') {
+    const supplement = plan.entries.filter((entry) => entry.family)
+    const byFamily = {}
+    for (const entry of supplement) byFamily[entry.family] = (byFamily[entry.family] ?? 0) + 1
+    console.log(`[OPS-059] plan=${options.plan}: ${plan.entries.length - supplement.length} default + ${supplement.length} supplement occurrences`)
+    console.log(`[OPS-059] supplement by family: ${JSON.stringify(byFamily)}`)
+  }
 
   const allRecords = plan.entries.map((entry) => {
     const prosody = voiceFor(entry.speaker, entry.category)
@@ -229,6 +342,7 @@ async function main() {
       available: false,
       bytes: 0,
       durationSeconds: 0,
+      ...(entry.family ? { family: entry.family } : {}),
     }
   })
   let keyFilter = null
@@ -253,20 +367,45 @@ async function main() {
 
   console.log(`[OPS-059] ${allRecords.length} occurrences / ${unique.size} unique clips in scope; ${records.length} occurrences selected; ${jobs.length} in this run`)
 
+  // Read-only modes return before any audio/manifest/index write and before the provider is used.
+  if (options.coverageReport) await coverageReport(options, records)
   if (options.dryRun) {
     console.log(JSON.stringify({ categoryCounts, occurrences: records.length, uniqueClips: unique.size, jobs: jobs.length }, null, 2))
-    return
+    if (options.dryRunOut) {
+      const list = {
+        plan: options.plan,
+        generatorVersion: provider.generatorVersion,
+        keysFile: options.keys || null,
+        jobs: jobs.map(({ audioKey, family, lessonId, speaker, category, text, voice, rate, pitch, hash, file }) => ({
+          audioKey,
+          family: family ?? 'default',
+          lessonId,
+          speaker,
+          category,
+          text,
+          voice,
+          rate,
+          pitch,
+          hash,
+          file,
+        })),
+      }
+      await writeFile(path.resolve(options.dryRunOut), `${JSON.stringify(list, null, 2)}\n`, 'utf8')
+      console.log(`[OPS-059] dry-run job list (${jobs.length}) written to ${path.resolve(options.dryRunOut)}`)
+    }
   }
+  if (options.dryRun || options.coverageReport) return
 
-  await mkdir(AUDIO_DIR, { recursive: true })
+  await mkdir(audioDir, { recursive: true })
 
   const outcomes = new Map()
   const failures = []
+  const reusedFromPublic = new Set()
   let generated = 0
   let skipped = 0
 
   await mapLimit(jobs, options.concurrency, async (job) => {
-    const target = path.join(AUDIO_DIR, fileNameByHash.get(job.hash))
+    const target = path.join(audioDir, fileNameByHash.get(job.hash))
     if (options.check) {
       try {
         outcomes.set(job.hash, await probe(target))
@@ -285,8 +424,22 @@ async function main() {
         failures.push({ hash: job.hash, text: job.text.slice(0, 40), stage: 'existing', error: String(error) })
       }
     }
+    if (isolated && !options.force) {
+      // Read-only reuse: a valid clip for the same hash already in public/audio/coach/v1 counts as existing.
+      const published = path.join(AUDIO_DIR, fileNameByHash.get(job.hash))
+      if (await exists(published)) {
+        try {
+          outcomes.set(job.hash, await probe(published))
+          reusedFromPublic.add(job.hash)
+          skipped += 1
+          return
+        } catch {
+          // Corrupt published clip: fall through and generate into the isolated dir.
+        }
+      }
+    }
 
-    const tmp = path.join(AUDIO_DIR, `.tmp-${job.hash.slice(0, 12)}-${process.pid}.mp3`)
+    const tmp = path.join(audioDir, `.tmp-${job.hash.slice(0, 12)}-${process.pid}.mp3`)
     let lastError = null
     for (let attempt = 0; attempt <= options.retries; attempt += 1) {
       try {
@@ -309,7 +462,7 @@ async function main() {
 
   for (const record of allRecords) {
     if (outcomes.has(record.hash)) continue
-    const target = path.join(AUDIO_DIR, fileNameByHash.get(record.hash))
+    const target = path.join(audioDir, fileNameByHash.get(record.hash))
     if (!await exists(target)) continue
     try {
       outcomes.set(record.hash, await probe(target))
@@ -340,20 +493,23 @@ async function main() {
     lessons: plan.lessons,
     entries: allRecords.sort((a, b) => a.audioKey.localeCompare(b.audioKey)),
   }
-  await writeFile(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8')
+  await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8')
 
   // The player only needs these five fields. Keeping the full audit manifest out
   // of the client bundle avoids shipping hashes, voices and durations to every
   // lesson page; the audio files themselves are still fetched one click at a time.
-  const indexEntries = allRecords
-    .filter((record) => record.available)
-    .map(({ audioKey, speaker, category, text, file }) => ({ audioKey, speaker, category, text, file }))
-    .sort((a, b) => a.audioKey.localeCompare(b.audioKey))
-  await writeFile(
-    INDEX_PATH,
-    `${JSON.stringify({ schemaVersion: 1, generatedAt: manifest.generatedAt, entries: indexEntries }, null, 2)}\n`,
-    'utf8',
-  )
+  // An isolated --out-dir run never touches the runtime index.
+  if (!isolated) {
+    const indexEntries = allRecords
+      .filter((record) => record.available)
+      .map(({ audioKey, speaker, category, text, file }) => ({ audioKey, speaker, category, text, file }))
+      .sort((a, b) => a.audioKey.localeCompare(b.audioKey))
+    await writeFile(
+      INDEX_PATH,
+      `${JSON.stringify({ schemaVersion: 1, generatedAt: manifest.generatedAt, entries: indexEntries }, null, 2)}\n`,
+      'utf8',
+    )
+  }
 
   const report = {
     generatedAt: manifest.generatedAt,
@@ -366,19 +522,22 @@ async function main() {
       limit: options.limit || null,
       concurrency: options.concurrency,
       retries: options.retries,
+      ...(options.plan !== 'default' ? { plan: options.plan } : {}),
+      ...(isolated ? { outDir: outRoot } : {}),
     },
     requestedOccurrences: allRecords.length,
     selectedOccurrences: records.length,
     uniqueClips: new Set(allRecords.map((record) => record.hash)).size,
     generated,
     skipped,
+    ...(isolated ? { reusedFromPublic: [...reusedFromPublic].sort() } : {}),
     failed: failures,
     missing: jobs.filter((job) => !outcomes.has(job.hash)).map((job) => ({ hash: job.hash, text: job.text.slice(0, 40), category: job.category })),
     summary,
   }
-  await writeFile(REPORT_PATH, `${JSON.stringify(report, null, 2)}\n`, 'utf8')
+  await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8')
 
-  if (options.prune) {
+  if (options.prune && !isolated) {
     const wanted = new Set([...fileNameByHash.values()])
     for (const name of await readdir(AUDIO_DIR)) {
       if (name.startsWith('.tmp-')) continue
@@ -390,12 +549,14 @@ async function main() {
 
   const missingFiles = []
   for (const record of allRecords.filter((item) => item.available)) {
-    const onDisk = path.join(APP_ROOT, 'public', record.file.replace(/^\//, ''))
+    const onDisk = isolated
+      ? path.join(reusedFromPublic.has(record.hash) ? AUDIO_DIR : audioDir, path.basename(record.file))
+      : path.join(APP_ROOT, 'public', record.file.replace(/^\//, ''))
     if (!await exists(onDisk)) missingFiles.push(record.audioKey)
   }
 
   console.log(`[OPS-059] summary ${JSON.stringify(summary)}`)
-  console.log(`[OPS-059] generated=${generated} skipped=${skipped} failed=${failures.length} manifest=${MANIFEST_PATH} index=${INDEX_PATH}`)
+  console.log(`[OPS-059] generated=${generated} skipped=${skipped} failed=${failures.length} manifest=${manifestPath} index=${isolated ? '(not written: --out-dir)' : INDEX_PATH}`)
   if (missingFiles.length) {
     console.error(`[OPS-059] manifest paths missing on disk: ${missingFiles.length}`)
     process.exitCode = 1
@@ -403,7 +564,11 @@ async function main() {
   if (failures.length) process.exitCode = 1
 }
 
-main().catch((error) => {
-  console.error(error)
-  process.exit(1)
-})
+// Run only when executed as a script, so tests can import parseArgs without side effects.
+const invokedDirectly = !!process.argv[1] && path.resolve(process.argv[1]).toLowerCase() === fileURLToPath(import.meta.url).toLowerCase()
+if (invokedDirectly) {
+  main().catch((error) => {
+    console.error(error)
+    process.exit(1)
+  })
+}

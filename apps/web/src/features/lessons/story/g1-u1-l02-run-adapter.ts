@@ -142,9 +142,8 @@ export class TurnTakingRunAdapter implements SlotRunAdapter {
     return { ...this.state }
   }
 
-  validateDraft(data: unknown): boolean {
-    return isValidStoryDraft(data, this.lesson)
-  }
+  // LessonWorkspace calls the validator as a standalone callback.
+  validateDraft = (data: unknown): boolean => isValidStoryDraft(data, this.lesson)
 
   getJudgmentResult(): JudgmentResult | null {
     return this.lastJudgment

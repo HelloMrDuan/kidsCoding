@@ -194,6 +194,12 @@
   color: #58708e; font-size: 11px; font-weight: 750; cursor: pointer; white-space: nowrap;
 }
 .kc-v3-mission-toggle:hover { background: #f4f8ff; }
+@media (min-width: 1041px) {
+  .kc-v3-regions:not(.is-mission-collapsed) .kc-v3-mission > .kc-v3-panelhead:has(.kc-v3-mission-toggle) {
+    padding-inline: 10px;
+  }
+  .kc-v3-mission > .kc-v3-panelhead:has(.kc-v3-mission-toggle) .kc-v3-paneltitle { white-space: nowrap; }
+}
 
 /* ---------- desktop task collapse (G1 "收起任务") ---------- */
 .kc-v3-regions.is-mission-collapsed {

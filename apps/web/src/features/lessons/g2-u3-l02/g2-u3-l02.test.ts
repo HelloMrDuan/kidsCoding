@@ -186,7 +186,10 @@ describe('沙箱常量与 TypeScript 一致（防止两边数字漂移）', () =
   })
 
   it('沙箱不发起网络请求，内置素材 SVG 不含脚本或事件属性', () => {
-    const script = html.slice(html.indexOf('<script>\n(() =>'))
+    const source = html.replace(/\r\n/g, '\n')
+    const scriptStart = source.indexOf('<script>\n(() =>')
+    expect(scriptStart).toBeGreaterThanOrEqual(0)
+    const script = source.slice(scriptStart)
     expect(script).not.toMatch(/\bfetch\s*\(/)
     expect(script).not.toMatch(/XMLHttpRequest/)
     const svgBlock = /const SVG = \{([\s\S]*?)\n  \};/.exec(script)?.[1] ?? ''

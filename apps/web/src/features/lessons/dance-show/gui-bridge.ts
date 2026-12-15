@@ -345,8 +345,9 @@ export const LOAD_PROJECT_RETRY_DELAY_MS = 300
 /** OPS-062：load-project 最多再试次数（共 1 + 2 次发送）。 */
 export const LOAD_PROJECT_MAX_RETRIES = 2
 
-export type BridgeRequestType = 'get-project' | 'load-project'
-export type BridgeResponseType = 'ready' | 'project' | 'loaded' | 'error'
+export type BridgeRequestType = 'get-project' | 'load-project' | 'get-readiness'
+export type BridgeResponseType = 'ready' | 'project' | 'loaded' | 'readiness' | 'error'
+export type ScratchReadiness = 'mounting' | 'gui-ready' | 'vm-ready'
 /**
  * G2-U2-L02 v2.1：宿主 → 父页面的按停止观测（fire-and-forget，不等回复）。
  * 与 'key' 一样，客户端不接收、不等待——编辑器用自己的 window 监听器
@@ -449,7 +450,9 @@ export interface BridgeErrorPayload {
 const BRIDGE_TYPES: readonly string[] = [
   'get-project',
   'load-project',
+  'get-readiness',
   'ready',
+  'readiness',
   'project',
   'loaded',
   'error',
@@ -717,6 +720,18 @@ export class ScratchBridgeClient {
         reject(e instanceof Error ? e : new Error(String(e)))
       }
     })
+  }
+
+  /** Optional startup observation. Legacy hosts still support the project probe. */
+  async getReadiness(): Promise<ScratchReadiness | null> {
+    try {
+      const reply = await this.request('get-readiness', undefined, 500)
+      if (reply.type !== 'readiness') return null
+      const phase = reply.payload?.phase
+      return phase === 'mounting' || phase === 'gui-ready' || phase === 'vm-ready' ? phase : null
+    } catch {
+      return null
+    }
   }
 
   /**

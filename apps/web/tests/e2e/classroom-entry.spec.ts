@@ -247,7 +247,9 @@ test('same-page A → B re-check is fail-closed while the owner API is delayed',
   await expect(page.getByTestId('home-continue')).toHaveCount(0)
   await expect(page.getByTestId('home-cta-loading')).toBeVisible()
   await expect(page.getByTestId('home-start')).toHaveCount(0)
-  await expect(page.getByTestId('home-next-lesson')).toContainText('小狐狸出场')
+  // OPS-096: while owner re-check is delayed the hero shows a placeholder,
+  // never A's next lesson.
+  await expect(page.getByTestId('home-next-lesson')).toHaveCount(0)
   releaseB()
   await expect(page.getByTestId('home-start')).toBeVisible()
   await expect(page.getByTestId('home-continue')).toHaveCount(0)

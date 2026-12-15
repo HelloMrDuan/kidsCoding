@@ -110,6 +110,10 @@ export type StoryLesson = {
   showClock?: boolean
 }
 
+export function storyCompletionText(lesson: Pick<StoryLesson, 'title' | 'steps'>): string {
+  return `🎉 ${lesson.title}：${lesson.steps.length} 关全部真的跑通了！`
+}
+
 export type StoryActorState = {
   id: StoryActorId
   x: number

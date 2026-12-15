@@ -103,7 +103,9 @@ export function HomeLearningCenter() {
           <div className="kc-v2h-hero-art" role="img" aria-label="孩子和机器人一起编程的插画" />
           <div className="kc-v2h-hero-text">
             <div className="kc-v2h-hero-kicker">⎯ {!ready ? '学习进度' : started ? '当前学习' : '第一课'} · 图形化编程启蒙</div>
-            {nextLesson ? (
+            {!ready ? (
+              <h2><StatPlaceholder /></h2>
+            ) : nextLesson ? (
               <h2 data-testid="home-next-lesson">
                 第 {nextLesson.sortOrder} 课
                 <br />

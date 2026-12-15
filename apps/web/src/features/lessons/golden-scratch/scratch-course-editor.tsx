@@ -162,6 +162,7 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
   const [attempt, setAttempt] = useState(0)
   const [loaded, setLoaded] = useState<{ attempt: number }>()
   const [initialized, setInitialized] = useState(false)
+  const [projectImported, setProjectImported] = useState(false)
   const [ready, setReady] = useState(false)
   const [dirty, setDirty] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -286,6 +287,7 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
     void client.loadProject({ format: 'sb3', data: archive }).then(async targets => {
       if (!active) return
       if (!targets.length) throw new Error('Scratch 没有恢复作品舞台。')
+      setProjectImported(true)
       await client.waitUntilProjectValid()
       if (!active) return
       acceptsEdits = true
@@ -532,8 +534,12 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
     })
   }
 
+  const loadingMessage = !initialized ? '正在读取课堂作品…' :
+    loaded?.attempt !== attempt ? '正在打开 Scratch 编辑器…' :
+    projectImported ? '正在确认作品舞台…' : '正在把课堂作品载入 Scratch…'
+
   return (
-    <main className="kc-scratch-course" data-testid={practice?.testId} data-practice={practice ? 'true' : undefined} data-layout={workbench ? 'practice' : undefined}>
+    <main className="kc-scratch-course" data-testid={practice?.testId} data-practice={practice ? 'true' : undefined} data-layout={workbench ? 'practice' : !practice ? 'classroom' : undefined}>
       {practice && !workbench && (
         <section className="kc-scratch-course-practice" aria-label="练习目标">
           <p className="kc-scratch-course-practice-eyebrow">{practice.label}</p>
@@ -579,19 +585,26 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
       )}
       <p role={error || sessionLocked ? 'alert' : 'status'} className="kc-scratch-course-status">
         {sessionLocked ? '当前账号无法确认，课堂作品已锁定。请恢复原账号或返回课程。' :
-          error || (!address ? 'Scratch 编辑服务尚未配置。' : !ready ? '正在加载 Scratch 编辑器…' : result || '在 Scratch 中用绿旗运行、用红色按钮停止，再检查任务。空格、数字与方向键不用先点进编辑器。')}
+          error || (!address ? 'Scratch 编辑服务尚未配置。' : !ready ? loadingMessage : result || '在 Scratch 中用绿旗运行、用红色按钮停止，再检查任务。空格、数字与方向键不用先点进编辑器。')}
         {ready && liveStop && '已按红色停止按钮。'}
         {ready && hostCaps !== undefined && !hostCaps.includes('gui-stop-pressed') && '当前编辑器版本不会记录按停止。'}
         {sessionLocked && <button type="button" onClick={() => void revalidateSession()}>重新核对</button>}
-        {error && !ready && <button type="button" onClick={() => { setError(''); setInitialized(false); setLoaded(undefined); setAttempt(n => n + 1) }}>重试</button>}
+        {error && !ready && <button type="button" onClick={() => {
+          setError('')
+          setInitialized(false)
+          setLoaded(undefined)
+          setProjectImported(false)
+          setAttempt(n => n + 1)
+        }}>重试</button>}
       </p>
       <div className="kc-scratch-course-editor" hidden={sessionLocked}
         inert={sessionLocked || commitGuard} data-commit-guard={commitGuard ? 'on' : 'off'}>
         {initialized && address && <iframe ref={frame} key={attempt} src={address} title="Scratch 完整课程编辑器"
-          sandbox="allow-scripts allow-same-origin allow-downloads" onLoad={() => {
+          data-ready={ready} sandbox="allow-scripts allow-same-origin allow-downloads" onLoad={() => {
             if (onWorkLoadedRef.current) {
               bridge.current = null
               setReady(false)
+              setProjectImported(false)
               setResult('')
               setError('')
               setLoaded({ attempt })

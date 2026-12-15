@@ -59,7 +59,12 @@ export async function pickDropdown(frame: FrameLocator, block: Locator, value: s
   await block.locator('.blocklyEditableField').first().click()
   const menu = frame.locator('.blocklyDropDownDiv .blocklyMenuItem').filter({ hasText: value })
   await expect(menu).toBeVisible()
-  await menu.click()
+  // OPS-096 布局下下拉菜单打开后菜单项位置持续漂移（trace 实证：15s 内从未稳定），
+  // locator 点击的稳定性等待永远过不了。改用真实鼠标按菜单项当前中心坐标点击
+  // （正常用户点击，不用 force、不放宽断言）。
+  const box = await menu.boundingBox()
+  if (!box) throw new Error(`dropdown item ${value} has no bounding box`)
+  await menu.page().mouse.click(box.x + box.width / 2, box.y + box.height / 2)
   await expect(block.getByText(value, { exact: true })).toBeVisible()
 }
 

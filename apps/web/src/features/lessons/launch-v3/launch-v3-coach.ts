@@ -130,6 +130,7 @@ export function buildLaunchCoach(lessonId: string, stepIndex: number, observedMi
   const labels = blockLabels(lessonId, step)
 
   let question: string | undefined
+  let questionAudioKeySuffix: StepCoach['questionAudioKeySuffix']
   let hints: string[]
   let task = compactTask(step.instruction)
   if (lessonId.startsWith('lesson-12') && stepIndex === 0) {
@@ -147,7 +148,12 @@ export function buildLaunchCoach(lessonId: string, stepIndex: number, observedMi
     ]
   } else if (mistake || (duo !== null && stepIndex === 3)) {
     task = observeTask(domain, actor)
-    question = mistake && observedMistake ? mistake.question : observeQuestion(domain, actor)
+    if (mistake && observedMistake) {
+      question = mistake.question
+      questionAudioKeySuffix = 'mistake-question'
+    } else {
+      question = observeQuestion(domain, actor)
+    }
     hints = mistake
       ? ['先按原样运行，别急着改。', debugClue(domain, actor), mistake.fix]
       : duoHints(lessonId, stepIndex)
@@ -187,5 +193,5 @@ export function buildLaunchCoach(lessonId: string, stepIndex: number, observedMi
     }
   }
 
-  return { kind, domain, task, question, hints }
+  return { kind, domain, task, question, questionAudioKeySuffix, hints }
 }

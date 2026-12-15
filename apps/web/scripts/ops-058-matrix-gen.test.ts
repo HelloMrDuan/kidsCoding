@@ -304,7 +304,8 @@ describe('OPS-058 generated step matrix', () => {
   it('matches the checked-in matrix, or rewrites it when explicitly asked', () => {
     const generated = buildMatrix()
     if (process.env.OPS058_WRITE_MATRIX === '1') writeFileSync(MATRIX_PATH, generated, 'utf8')
-    expect(readFileSync(MATRIX_PATH, 'utf8')).toBe(generated)
+    const checkedIn = readFileSync(MATRIX_PATH, 'utf8').replace(/\r\n/g, '\n')
+    expect(checkedIn).toBe(generated)
   })
 
   it('covers 35 courses and 167 steps from real data', () => {

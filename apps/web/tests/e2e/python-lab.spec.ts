@@ -68,7 +68,8 @@ test('OPS-051 Python lessons stay reachable from 课程体系 without a top-leve
   await page.getByTestId('python-trial-entry').click()
   await expect(page).toHaveURL(/\/learn\/python-lab\/P0-U1-L01$/)
   await expect(page.getByTestId('python-run')).toBeEnabled({ timeout: 15_000 })
-  await expect(sidebar.getByTestId('kc-nav-catalog')).toHaveAttribute('aria-current', 'page')
+  // OPS-096: Python classroom is a fullscreen studio surface (no AppShell sidebar).
+  await expect(page.locator('#kc-sidebar')).toHaveCount(0)
   await page.goto('/create')
   await expect(page.getByRole('button', { name: '新建 Python 作品' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Scratch 图形化创作' })).toBeVisible()

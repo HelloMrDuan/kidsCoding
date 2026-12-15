@@ -1,41 +1,33 @@
 {
-  "generatedAt": "2026-12-06T08:44:45.858Z",
+  "generatedAt": "2026-12-14T09:19:16.669Z",
   "provider": {
     "id": "edge",
     "engine": "Microsoft Edge Read Aloud (edge-tts 7.3.1)"
   },
   "options": {
-    "force": true,
+    "force": false,
     "only": null,
-    "keysFile": "../../docs/roadmap/OPS-077-evidence/audio-keys.txt",
-    "keys": [
-      "G0-U4-L01/diagnosis/no_lever_here",
-      "G0-U4-L01/pull-and-cross/hint-1",
-      "G0-U4-L01/pull-and-cross/task",
-      "G0-U4-L04/walk-into-water/hint-1",
-      "G0-U4-L05/door-without-key/hint-1",
-      "G0-U4-L05/key-then-door/hint-1",
-      "G0-U4-L05/key-then-door/task"
-    ],
+    "keysFile": null,
+    "keys": null,
     "limit": null,
-    "concurrency": 2,
+    "concurrency": 4,
     "retries": 2
   },
-  "requestedOccurrences": 1734,
-  "selectedOccurrences": 7,
-  "uniqueClips": 1408,
-  "generated": 7,
-  "skipped": 0,
+  "requestedOccurrences": 2852,
+  "selectedOccurrences": 2852,
+  "uniqueClips": 2460,
+  "generated": 0,
+  "skipped": 2460,
   "failed": [],
   "missing": [],
   "summary": {
-    "lessons": 57,
-    "steps": 277,
-    "occurrences": 1734,
-    "uniqueClips": 1408,
-    "availableClips": 1408,
+    "lessons": 234,
+    "steps": 477,
+    "occurrences": 2852,
+    "uniqueClips": 2460,
+    "availableClips": 2460,
     "missingClips": 0,
-    "totalBytes": 51368400,
-    "totalDurationSeconds": 8561.43
+    "totalBytes": 92332512,
+    "totalDurationSeconds": 15388.8
   }
 }

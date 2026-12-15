@@ -7,11 +7,8 @@
  *
  * - 右侧是真实的 Scratch GUI（iframe 加载桥接宿主页面 bridge-host.html）。
  *   孩子在里面操作的是同一份真实 Scratch 项目（自己的舞蹈作品）。
- * - 左侧是学习引导层：步骤、目标、提示、检查。指引是浮层抽屉（可收起），
- *   展开时浮在编辑器上方、收起后 GUI 占满整宽，不长期挤占编辑空间。
- *   浮层是必需的：实测 Scratch GUI 在宽度 ≤1000px 时隐藏 File/Edit
- *   菜单（1024px 断点），固定分栏会把 GUI 压到约 860px 导致孩子无法
- *   导入/导出 .sb3；浮层让 GUI 恒得内容区全宽（1220px@1440）。
+ * - 学习指引以可收起抽屉显示。编辑器始终占用宿主全宽，收起指引后即可操作全部原生工具。
+ * - 平台顶栏通过桥接下载 .sb3，也可以选择已有的 .sb3 文件作为检查备用。
  * - P0 fail-closed：GUI 地址只读环境变量 NEXT_PUBLIC_SCRATCH_GUI_URL，
  *   未配置时不渲染 iframe（绝不默认指向访客的 localhost），显示明确
  *   的未配置提示。初始作品地址同理（NEXT_PUBLIC_DANCE_SHOW_STARTER_URL）。
@@ -32,8 +29,10 @@
  */
 'use client'
 
+import Link from 'next/link'
 import { useCallback, useContext, useEffect, useRef, useState } from 'react'
 
+import { downloadWork } from '@/features/create/workspace'
 import { LessonDraftOwnerContext } from '@/features/lessons/lesson-draft-boundary'
 import {
   DANCE_SHOW_LESSON_GOAL,
@@ -53,11 +52,13 @@ import {
 import {
   BRIDGE_MAX_PAYLOAD_BYTES,
   ScratchBridgeClient,
+  type ScratchReadiness,
 } from '@/features/lessons/dance-show/gui-bridge'
 import {
   loadSavedProject,
   saveProjectToStore,
 } from '@/features/lessons/dance-show/project-store'
+import styles from './dance-show-page.module.css'
 
 /**
  * GUI 地址只读环境变量，无默认值（P0 fail-closed）。
@@ -84,7 +85,6 @@ const GUI_ORIGIN = (() => {
 const GUI_CONFIGURED = GUI_URL !== '' && GUI_ORIGIN !== ''
 
 const NAVY = '#152238'
-const NAVY_2 = '#1c2c46'
 const BLUE = '#2463eb'
 const BG = '#f3f6fb'
 const CARD = '#ffffff'
@@ -111,6 +111,8 @@ export default function DanceShowPage() {
     GUI_CONFIGURED ? 'connecting' : 'unconfigured',
   )
   const [projectReady, setProjectReady] = useState(false)
+  const [frameLoaded, setFrameLoaded] = useState(false)
+  const [scratchReadiness, setScratchReadiness] = useState<ScratchReadiness>('mounting')
   /**
    * 是否正在恢复上次保存的作品。
    * 恢复完成前 projectReady 保持 false，检查/加载按钮保持禁用：
@@ -126,6 +128,7 @@ export default function DanceShowPage() {
   )
   const [savedAt, setSavedAt] = useState<number | null>(null)
   const [starterState, setStarterState] = useState('')
+  const [loadingStarter, setLoadingStarter] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
   const iframeRef = useRef<HTMLIFrameElement>(null)
   const clientRef = useRef<ScratchBridgeClient | null>(null)
@@ -160,10 +163,25 @@ export default function DanceShowPage() {
     }
     clientRef.current = client
     client.start()
+    let probing = true
+    let nextProbe: ReturnType<typeof setTimeout> | undefined
+    const stopProbing = () => {
+      probing = false
+      clearTimeout(nextProbe)
+    }
+    const probeReadiness = async () => {
+      const phase = await client.getReadiness()
+      if (!probing) return
+      if (phase) setScratchReadiness(phase)
+      if (phase !== 'vm-ready') nextProbe = setTimeout(() => void probeReadiness(), 250)
+    }
+    void probeReadiness()
     const setup = async () => {
       try {
         await client.waitUntilProjectNonEmpty()
         if (cancelled) return
+        stopProbing()
+        setScratchReadiness('vm-ready')
         setBridgeStatus('ready')
         // 先恢复上次保存的作品，再启用检查/加载按钮。
         // projectReady 之前若已启用，恢复完成前点“检查”会把 GUI
@@ -208,16 +226,18 @@ export default function DanceShowPage() {
         setProjectReady(true)
       } catch (e) {
         if (cancelled) return
+        stopProbing()
         setRestoring(false)
         setBridgeStatus('failed')
         setError(
-          `创作环境连接失败：${e instanceof Error ? e.message : String(e)}。可以改用“从文件检查”：在编辑器里“文件 → 保存到你的电脑”，再选那个 .sb3 文件。`,
+          `创作环境连接失败：${e instanceof Error ? e.message : String(e)}。请刷新重试，或通过“从文件检查”选择已有的 .sb3 文件。`,
         )
       }
     }
     void setup()
     return () => {
       cancelled = true
+      stopProbing()
       client.dispose()
       clientRef.current = null
     }
@@ -270,14 +290,29 @@ export default function DanceShowPage() {
       if (at !== null) setSavedAt(at)
     } catch (e) {
       setError(
-        `桥接取作品失败：${e instanceof Error ? e.message : String(e)}。可以改用“从文件检查”：在编辑器里“文件 → 保存到你的电脑”，再选那个 .sb3 文件。`,
+        `读取作品失败：${e instanceof Error ? e.message : String(e)}。请重试，或通过“从文件检查”选择已有的 .sb3 文件。`,
       )
     } finally {
       setChecking(false)
     }
   }, [applyEvaluated, projectReady, restoreEvidence])
 
-  // “从文件检查”（备用通道）：孩子在 GUI 里导出 .sb3 后选文件评价。
+  const handleDownload = async () => {
+    const client = clientRef.current
+    if (!client || !projectReady || checking) return
+    setChecking(true)
+    setError('')
+    try {
+      const { sb3 } = await client.getProject()
+      if (clientRef.current === client) downloadWork(sb3, DANCE_SHOW_LESSON_TITLE, 'sb3')
+    } catch (e) {
+      setError(`下载作品失败：${e instanceof Error ? e.message : String(e)}`)
+    } finally {
+      setChecking(false)
+    }
+  }
+
+  // “从文件检查”（备用通道）：选现有 .sb3 文件评价。
   const handleFile = useCallback(async (file: File) => {
     setChecking(true)
     setError('')
@@ -293,7 +328,7 @@ export default function DanceShowPage() {
       const at = await saveProjectToStore(draftOwner, buf, 'file').catch(() => null)
       if (at !== null) setSavedAt(at)
     } catch (e) {
-      setError(`这个文件打不开：${e instanceof Error ? e.message : String(e)}。请确认是从 GUI 里“文件 → 保存到你的电脑”导出的 .sb3 文件。`)
+      setError(`这个文件打不开：${e instanceof Error ? e.message : String(e)}。请选择 Scratch 导出的 .sb3 文件。`)
       setResults(null)
       setProject(null)
     } finally {
@@ -315,6 +350,7 @@ export default function DanceShowPage() {
       return
     }
     setChecking(true)
+    setLoadingStarter(true)
     setError('')
     setStarterState('')
     try {
@@ -349,16 +385,35 @@ export default function DanceShowPage() {
         `加载初始作品失败：${e instanceof Error ? e.message : String(e)}`,
       )
     } finally {
+      setLoadingStarter(false)
       setChecking(false)
     }
   }, [applyEvaluated, projectReady, restoreEvidence])
 
   const resultFor = (id: string) => results?.find((r) => r.id === id)
 
+  let editorPhase = frameLoaded ? 'frame-loaded' : 'frame-loading'
+  if (scratchReadiness !== 'mounting') editorPhase = scratchReadiness
+  if (restoring) editorPhase = 'restoring'
+  if (projectReady) editorPhase = loadingStarter ? 'importing' : 'project-ready'
+  if (bridgeStatus === 'failed') editorPhase = 'failed'
+
+  const editorStatus: Record<string, string> = {
+    'frame-loading': '正在加载 Scratch 编辑器页面…',
+    'frame-loaded': '正在打开 Scratch 编辑器界面…',
+    'gui-ready': '编辑器已打开，正在启动 Scratch 运行环境…',
+    'vm-ready': 'Scratch 运行环境已就绪，正在读取作品…',
+    restoring: '正在载入你的上次作品…',
+    importing: '正在载入初始作品…',
+    failed: 'Scratch 无法打开。请刷新重试，或从文件检查已有作品。',
+  }
+  const fileCheckDisabled = checking || (GUI_CONFIGURED && !projectReady && bridgeStatus !== 'failed')
+  const statusMessage = GUI_CONFIGURED ? editorStatus[editorPhase] : undefined
+
   return (
     <main
       style={{
-        height: '100vh',
+        height: '100dvh',
         display: 'flex',
         flexDirection: 'column',
         fontFamily: 'system-ui, sans-serif',
@@ -368,34 +423,26 @@ export default function DanceShowPage() {
     >
       {/* 顶栏：V2 深蓝外壳 */}
       <header
+        className={styles.toolbar}
         style={{
           background: NAVY,
           color: '#fff',
           display: 'flex',
+          flexWrap: 'wrap',
           alignItems: 'center',
-          gap: 12,
-          padding: '0 16px',
-          height: 56,
+          gap: 8,
+          padding: '8px 16px',
+          minHeight: 56,
           flexShrink: 0,
         }}
       >
+        <Link href="/learn/map" className="kc-action-surface kc-btn-outline kc-btn-sm" style={{ color: '#fff', borderColor: '#cfe0ff', background: 'transparent' }}>
+          ← 返回学习地图
+        </Link>
         <div style={{ fontSize: 18, fontWeight: 700 }}>
           {DANCE_SHOW_LESSON_TITLE}
         </div>
-        <span
-          style={{
-            fontSize: 12,
-            background: NAVY_2,
-            border: '1px solid #2f6ae9',
-            borderRadius: 999,
-            padding: '2px 10px',
-            color: '#cfe0ff',
-          }}
-        >
-          Scratch GUI 创作环境 · 桌面样板
-        </span>
-        <div style={{ flex: 1 }} />
-        <span style={{ fontSize: 13, color: '#cfe0ff' }}>
+        <span style={{ fontSize: 13, color: '#cfe0ff', marginInlineStart: 'auto' }}>
           已完成 {doneCount}/{DANCE_SHOW_STEPS.length} 步
         </span>
         <button
@@ -407,7 +454,7 @@ export default function DanceShowPage() {
             color: '#fff',
             border: 'none',
             borderRadius: 8,
-            padding: '8px 14px',
+            padding: '8px var(--dance-action-padding)',
             fontSize: 14,
             cursor: 'pointer',
           }}
@@ -433,7 +480,7 @@ export default function DanceShowPage() {
             color: NAVY,
             border: 'none',
             borderRadius: 8,
-            padding: '8px 14px',
+            padding: '8px var(--dance-action-padding)',
             fontSize: 14,
             fontWeight: 600,
             cursor:
@@ -447,18 +494,28 @@ export default function DanceShowPage() {
         </button>
         <button
           type="button"
+          onClick={() => void handleDownload()}
+          disabled={!projectReady || checking}
+          className="kc-action-surface kc-btn-outline kc-btn-sm"
+          style={{ background: 'transparent', color: '#cfe0ff', borderColor: '#2f6ae9', paddingInline: 'var(--dance-action-padding)' }}
+        >
+          下载作品
+        </button>
+        <button
+          type="button"
           onClick={() => fileRef.current?.click()}
-          disabled={checking}
-          title="备用通道：在编辑器里导出 .sb3 后选文件检查"
+          disabled={fileCheckDisabled}
+          title="选择已有的 Scratch .sb3 作品"
           data-testid="dance-show-check-file-button"
           style={{
             background: 'transparent',
             color: '#cfe0ff',
             border: '1px solid #2f6ae9',
             borderRadius: 8,
-            padding: '8px 14px',
+            padding: '8px var(--dance-action-padding)',
             fontSize: 14,
-            cursor: checking ? 'not-allowed' : 'pointer',
+            cursor: fileCheckDisabled ? 'not-allowed' : 'pointer',
+            opacity: fileCheckDisabled ? 0.6 : 1,
           }}
         >
           从文件检查
@@ -476,15 +533,17 @@ export default function DanceShowPage() {
           }}
         />
       </header>
+      {statusMessage && (
+        <p role={editorPhase === 'failed' ? 'alert' : 'status'} style={{ margin: 0, padding: '8px 16px', background: CARD }}>
+          {statusMessage}
+        </p>
+      )}
+      {collapsed && error && bridgeStatus !== 'failed' && (
+        <p role="alert" style={{ margin: 0, padding: '8px 16px', background: CARD, color: RED }}>{error}</p>
+      )}
 
       <div style={{ flex: 1, display: 'flex', minHeight: 0, position: 'relative' }}>
-        {/* 学习指引（浮层抽屉，可收起；不挤占编辑器宽度）
-            实测：Scratch GUI 在宽度 ≤1000px 时隐藏 File/Edit 菜单
-            （1024px 断点），孩子将无法导入/导出 .sb3。故指引必须
-            是浮层而非固定分栏：GUI 恒得内容区全宽（1220px@1440），
-            File 菜单与 480px 舞台始终可用；读完一步点“收起指引”
-            即可全宽操作，随时再展开。切换指引与自由创作不重载 GUI、
-            不丢作品（iframe 一直挂在页面上，作品只在桥接里流转）。 */}
+        {/* Keep the same iframe mounted when the guide opens or closes. */}
         {!collapsed && (
           <aside
             data-testid="dance-show-guide"
@@ -493,7 +552,8 @@ export default function DanceShowPage() {
               left: 0,
               top: 0,
               bottom: 0,
-              width: 360,
+              width: 'min(360px, 100%)',
+              boxSizing: 'border-box',
               zIndex: 20,
               background: CARD,
               borderRight: `1px solid ${BORDER}`,
@@ -520,7 +580,7 @@ export default function DanceShowPage() {
             <section style={{ marginBottom: 12 }}>
               <div style={{ fontWeight: 700, marginBottom: 8 }}>怎么做</div>
               <ol style={{ margin: 0, paddingLeft: 18, fontSize: 14, lineHeight: 1.7 }}>
-                <li>在右边的编辑器里打开你的 Scratch.sb3 舞蹈作品。</li>
+                <li>继续编辑已恢复的舞蹈作品，或在下面加载初始作品。</li>
                 <li>按下面的步骤一步一步改，每步改完点绿旗看看。</li>
                 <li>
                   读完一步点上面“收起指引”，编辑器就全宽了；随时可以再展开指引。
@@ -735,8 +795,7 @@ export default function DanceShowPage() {
               {!checking && !error && !results && (
                 <div style={{ fontSize: 14, color: MUTED, lineHeight: 1.6 }}>
                   还没检查。改好后点顶栏“检查我的作品”，直接读编辑器里
-                  正在改的作品；也可以在编辑器里点“文件 → 保存到你的电脑”，
-                  再点“从文件检查”选刚保存的 .sb3 文件。
+                  正在改的作品；也可以用顶栏“下载作品”保存 .sb3 文件，再用“从文件检查”选择它。
                   {project ? '' : '（也可以先点“加载初始作品”再开始。）'}
                 </div>
               )}
@@ -829,35 +888,15 @@ export default function DanceShowPage() {
 
         {/* 真实 Scratch GUI（唯一项目编辑环境） */}
         <div style={{ flex: 1, minWidth: 0, position: 'relative', background: '#fff' }}>
-          {collapsed && (
-            <button
-              type="button"
-              onClick={() => setCollapsed(false)}
-              data-testid="dance-show-show-guide"
-              style={{
-                position: 'absolute',
-                top: 12,
-                left: 12,
-                zIndex: 10,
-                background: NAVY,
-                color: '#fff',
-                border: 'none',
-                borderRadius: 8,
-                padding: '8px 14px',
-                fontSize: 14,
-                cursor: 'pointer',
-              }}
-            >
-              展开指引
-            </button>
-          )}
           {GUI_CONFIGURED ? (
             <iframe
               ref={iframeRef}
               title="Scratch GUI — 我的舞蹈秀创作环境"
               src={GUI_URL}
+              onLoad={() => setFrameLoaded(true)}
               data-testid="dance-show-gui-iframe"
-              style={{ width: '100%', height: '100%', border: 'none', display: 'block' }}
+              data-editor-phase={editorPhase}
+              style={{ width: '100%', height: '100%', border: 'none', display: 'block', visibility: editorPhase === 'project-ready' ? 'visible' : 'hidden' }}
             />
           ) : (
             <div
@@ -910,7 +949,6 @@ export default function DanceShowPage() {
       >
         编辑器是官方 Scratch GUI（AGPL-3.0-only，standalone 独立部署）；
         学习引导层由 KidsCoding 提供。正式对外发布前须完成 AGPL 合规审查。
-        本页是桌面样板（1440×900 优先），移动端另行适配。
       </footer>
     </main>
   )

@@ -1,0 +1,9 @@
+.toolbar {
+  --dance-action-padding: 14px;
+}
+
+@media (max-width: 479px) {
+  .toolbar {
+    --dance-action-padding: 8px;
+  }
+}

@@ -211,7 +211,7 @@ for (const vp of VIEWPORTS) {
         const ws = page.getByTestId('l2-blockly')
         await ws.scrollIntoViewIfNeeded() // 先滚到位再量坐标，否则坐标是滚动前的
         const box = (await ws.boundingBox())!
-        const blank = {x: box.x + box.width * 0.7, y: box.y + box.height * 0.5}
+        const blank = {x: box.x + box.width * 0.92, y: box.y + box.height * 0.88}
         if (isPhone(info)) await page.touchscreen.tap(blank.x, blank.y)
         else await page.mouse.click(blank.x, blank.y)
         await expect(page.getByTestId('l2-delete')).toBeDisabled()
