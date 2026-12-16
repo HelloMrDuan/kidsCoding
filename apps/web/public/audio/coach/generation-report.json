@@ -13,21 +13,21 @@
     "concurrency": 4,
     "retries": 2
   },
-  "requestedOccurrences": 3155,
-  "selectedOccurrences": 3155,
-  "uniqueClips": 2761,
+  "requestedOccurrences": 3161,
+  "selectedOccurrences": 3161,
+  "uniqueClips": 2767,
   "generated": 0,
-  "skipped": 2761,
+  "skipped": 2767,
   "failed": [],
   "missing": [],
   "summary": {
     "lessons": 255,
     "steps": 477,
-    "occurrences": 3155,
-    "uniqueClips": 2761,
-    "availableClips": 2761,
+    "occurrences": 3161,
+    "uniqueClips": 2767,
+    "availableClips": 2767,
     "missingClips": 0,
-    "totalBytes": 109857456,
-    "totalDurationSeconds": 18309.62
+    "totalBytes": 110181456,
+    "totalDurationSeconds": 18363.62
   }
 }

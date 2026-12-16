@@ -22086,6 +22086,48 @@
       "category": "task",
       "text": "片头 ，然后 三幕 ，然后 两位演员 ，然后 导演说明 ，然后 结束播报，全部真实出现。",
       "file": "/audio/coach/v1/0d47559c153474a25ba23ceb.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L01/my-start-card/ops098/bb4e7250",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停下了，可还没到蘑菇屋。数一数还差几格，再补上同样多的箭头。（小狐狸停下了，但还没到目标：往左还差 1 格。）",
+      "file": "/audio/coach/v1/032f8aa0bd65436a5e0c5200.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L02/my-route-card/ops098/f58bf68a",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "小狐狸停在了别的格子，蘑菇屋还没到。数一数还差几格，换方向或补一块。（小狐狸停下了，但还没到目标：往右还差 3 格。）",
+      "file": "/audio/coach/v1/c0690acdcdd247ac2ef21043.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L06/my-forest-card/ops098/a2d72d50",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "还没到蘑菇屋，看看还差几格。（小狐狸停下了，但还没到目标：往上还差 3 格。）",
+      "file": "/audio/coach/v1/5e3888cdaacaa2738c33efb4.mp3"
+    },
+    {
+      "audioKey": "G0-U1-L06/my-forest-card/ops098/b8816b61",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "到达目标！一共走了 11 格。",
+      "file": "/audio/coach/v1/bb0b8880419a9d2edefa0a39.mp3"
+    },
+    {
+      "audioKey": "G0-U2-L04/my-show-order/ops098/e2148c45",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "检查通过：按开始旗 ，然后 点小青蛙 ，然后 点小狐狸 ，然后 点小鸟 ，然后 点小兔子，每一步都和目标一样。",
+      "file": "/audio/coach/v1/d70824795a746e184ea68fd8.mp3"
+    },
+    {
+      "audioKey": "G0-U3-L05/one-corner/ops098/5017e9a3",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "有积木没接在“开始时”下面，掉队的积木不会运行。",
+      "file": "/audio/coach/v1/245efb6d524e4ddb39acc984.mp3"
     }
   ]
 }

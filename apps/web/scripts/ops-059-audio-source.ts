@@ -28,12 +28,14 @@ import { appendOps095Supplement } from './ops-059-audio-source-ops095'
 import ops095Recorded from './ops-059-audio-source-ops095-recorded.json'
 import { appendOps097WorkspaceHints } from './ops-059-audio-source-ops097'
 import ops097Recorded from './ops-059-audio-source-ops097-recorded.json'
+import { enumerateOps098Feedback } from './ops-059-audio-source-ops098'
+import ops098Recorded from './ops-059-audio-source-ops098-recorded.json'
 
 export type { AudioSourceEntry, AudioSourcePlan, CoachAudioCategory, CoachSpeakerId } from './ops-059-audio-source-core'
 
 export type AudioSourcePlanOptions = {
   /** Opt-in: preview unrecorded feedback or the OPS-097 workspace hints. */
-  include?: ReadonlyArray<'ops-095' | 'ops-097'>
+  include?: ReadonlyArray<'ops-095' | 'ops-097' | 'ops-098'>
 }
 
 /** audioKeys of the OPS-095 supplement occurrences whose recording is approved and on disk. */
@@ -153,7 +155,13 @@ export function buildAudioSourcePlan(options: AudioSourcePlanOptions = {}): Audi
   if (followUp.length !== followUpKeys.size) throw new Error('OPS-097 recorded keys do not match the current plan')
   const pending = [...(composed ? optIn : []), ...(options.include?.includes('ops-097') ? workspaceHints : [])]
     .filter((entry) => !followUpKeys.has(entry.audioKey))
-  const entries = [...builder.entries.slice(0, baseEntries), ...recorded, ...followUp, ...pending]
+  const dynamicKeys = new Set(ops098Recorded.entries.map((entry) => entry.audioKey))
+  const dynamicFeedback = enumerateOps098Feedback()
+  const dynamicRecorded = dynamicFeedback.filter((entry) => dynamicKeys.has(entry.audioKey))
+  if (dynamicRecorded.length !== dynamicKeys.size) throw new Error('OPS-098 recorded feedback does not match the current plan')
+  const pendingDynamic = options.include?.includes('ops-098')
+    ? dynamicFeedback.filter((entry) => !dynamicKeys.has(entry.audioKey)) : []
+  const entries = [...builder.entries.slice(0, baseEntries), ...recorded, ...followUp, ...dynamicRecorded, ...pending, ...pendingDynamic]
   const planned = new Set(entries.map((entry) => entry.lessonId))
   const planLessons = builder.lessons
     .filter((lesson, index) => composed || index < baseLessons || planned.has(lesson.lessonId))
