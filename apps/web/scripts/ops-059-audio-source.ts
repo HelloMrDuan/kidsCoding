@@ -163,7 +163,7 @@ export function buildAudioSourcePlan(options: AudioSourcePlanOptions = {}): Audi
   if (dynamicRecorded.length !== dynamicKeys.size) throw new Error('OPS-098 recorded feedback does not match the current plan')
   const pendingDynamic = options.include?.includes('ops-098')
     ? dynamicFeedback.filter((entry) => !dynamicKeys.has(entry.audioKey)) : []
-  const hintKeys = new Set(ops099Recorded.entries.map((entry) => entry.audioKey))
+  const hintKeys = new Set((ops099Recorded.entries as { audioKey: string }[]).map((entry) => entry.audioKey))
   const storyHints = enumerateOps099StoryHints()
   const hintRecorded = storyHints.filter((entry) => hintKeys.has(entry.audioKey))
   if (hintRecorded.length !== hintKeys.size) throw new Error('OPS-099 recorded hints do not match the current plan')
