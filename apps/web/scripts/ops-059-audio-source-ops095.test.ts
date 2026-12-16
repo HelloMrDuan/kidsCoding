@@ -56,9 +56,10 @@ import { appendOps095Supplement, OPS095_FAMILIES } from './ops-059-audio-source-
 import ops095Recorded from './ops-059-audio-source-ops095-recorded.json'
 import ops097Recorded from './ops-059-audio-source-ops097-recorded.json'
 import ops098Recorded from './ops-059-audio-source-ops098-recorded.json'
+import ops099Recorded from './ops-059-audio-source-ops099-recorded.json'
 
-const followUpKeys = new Set([...ops097Recorded.entries, ...ops098Recorded.entries].map((entry) => entry.audioKey))
-const ops098Keys = new Set(ops098Recorded.entries.map((entry) => entry.audioKey))
+const followUpKeys = new Set([...ops097Recorded.entries, ...ops098Recorded.entries, ...ops099Recorded.entries].map((entry) => entry.audioKey))
+const ops098Keys = new Set([...ops098Recorded.entries, ...ops099Recorded.entries].map((entry) => entry.audioKey))
 const isWorkspaceHint = (entry: AudioSourceEntry) => entry.family?.startsWith('workspace-')
 
 // Expected values below are literals taken from the frozen / approved recordings, never from
