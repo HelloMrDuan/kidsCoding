@@ -17,7 +17,7 @@ import {
   subscribeOnboardingSession,
 } from '@/features/onboarding/onboarding-session'
 import { useOwnerProgress } from '@/features/progress/use-owner-progress'
-import { summarizeCourseCompletion } from '@/features/progress/course-completion'
+import { summarizeCourseCompletion, unifiedCompletedIds } from '@/features/progress/course-completion'
 import { StatPlaceholder } from '@/features/progress/stat-placeholder'
 
 const startLevelLabels = {
@@ -54,13 +54,12 @@ export default function LearnMapPage() {
   // The all-complete fallback (recorded current lesson) is unchanged.
   const isPlayable = (phase: 'trial' | 'course') =>
     resolveCourseAccess({ lessonPhase: phase, hasLaunchPack }) === 'allowed'
+  const completedIds = new Set(unifiedCompletedIds(progress))
   const nextLesson =
     allLessons.find(
-      (lesson) =>
-        !progress.completedLessonIds.includes(lesson.id) &&
-        isPlayable(lesson.phase),
+      (lesson) => !completedIds.has(lesson.id) && isPlayable(lesson.phase),
     ) ??
-    allLessons.find((lesson) => !progress.completedLessonIds.includes(lesson.id)) ??
+    allLessons.find((lesson) => !completedIds.has(lesson.id)) ??
     allLessons.find((lesson) => lesson.id === progress.currentLessonId) ??
     allLessons.at(-1)
   const currentUnit =

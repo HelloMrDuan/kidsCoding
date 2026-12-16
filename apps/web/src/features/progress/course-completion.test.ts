@@ -124,6 +124,32 @@ describe('OPS-082 unified course completion', () => {
     expect(unifiedCompletedIds(progress)).toContain('G1-U1-L01')
   })
 
+  it('OPS-099 alias: formal completion marks launch lesson-01, count not inflated', () => {
+    const base = { ...defaultGuestProgress, completedLessonIds: [] as string[], completedCourseIds: [] as string[] }
+    // 未学习
+    expect(summarizeCourseCompletion(base).done).toBe(0)
+    // 部分完成（正式课）
+    const partial = { ...base, completedCourseIds: ['G0-U1-L01'] }
+    expect(unifiedCompletedIds(partial)).toContain('lesson-01-forest-hello')
+    expect(summarizeCourseCompletion(partial).done).toBe(1)
+    // 27 节（含 G0-U1-L01）：别名不膨胀
+    const ids27 = ['G0-U1-L01', ...openCourseIds().filter((id) => id !== 'lesson-01-forest-hello' && id !== 'G0-U1-L01' && id !== 'G2-U2-L02').slice(0, 26)]
+    expect(ids27).toContain('G0-U1-L01')
+    const p27 = { ...base, completedCourseIds: ids27 }
+    expect(summarizeCourseCompletion(p27).done).toBe(27)
+    expect(unifiedCompletedIds(p27)).toContain('lesson-01-forest-hello')
+    // 整单元（启蒙 unit-1 三节）
+    const unit = { ...base, completedLessonIds: ['lesson-01-forest-hello', 'lesson-02-forest-greeting', 'lesson-03-forest-story'] }
+    expect(unifiedCompletedIds(unit)).toContain('G0-U1-L01')
+    expect(summarizeCourseCompletion(unit).done).toBe(3)
+    // 历史迁移：旧字段只有 launch id
+    const legacy = { ...base, completedLessonIds: ['lesson-01-forest-hello'] }
+    expect(summarizeCourseCompletion(legacy).done).toBe(1)
+    // bridges 课不互认
+    const bridges = { ...base, completedCourseIds: ['G0-U1-L03'] }
+    expect(unifiedCompletedIds(bridges)).not.toContain('lesson-01-forest-hello')
+  })
+
   it('reconciles historical V3 finished drafts (grid + G1 story) via real saveDraft, same owner only', async () => {
     // P1-02/HOLD 收口 2: 测试数据由真实 saveDraft 生成，且是课堂内部
     // 校验合法的真实完成草稿（全部关 passed），不用 passed:[] 冒充。

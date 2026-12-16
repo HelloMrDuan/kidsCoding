@@ -68,14 +68,30 @@ export function openCourseIds(): string[] {
   ])]
 }
 
-/** 统一完成集合：启蒙主线完成 + 四路线登记完成，去重。 */
+/**
+ * OPS-099 别名互认：仅 lesson-01-forest-hello《小狐狸出场》与正式课
+ * G0-U1-L01 是同一入口的两种 ID（OPS-041 G0 正式课）；其余 11 节启蒙课
+ * 与正式课是 bridges 关系（launch-catalog-mapping.ts），不互认、不硬凑。
+ * 统计按别名对去重，完成数不膨胀。
+ */
+export const LAUNCH_COURSE_ALIASES: Readonly<Record<string, string>> = {
+  'lesson-01-forest-hello': 'G0-U1-L01',
+  'G0-U1-L01': 'lesson-01-forest-hello',
+}
+
+/** 统一完成集合：启蒙主线完成 + 四路线登记完成 + 别名互认，去重。 */
 export function unifiedCompletedIds(
   progress: Pick<GuestProgress, 'completedLessonIds' | 'completedCourseIds'>,
 ): string[] {
-  return [...new Set([
+  const ids = new Set([
     ...(progress.completedLessonIds ?? []),
     ...(progress.completedCourseIds ?? []),
-  ])]
+  ])
+  for (const id of [...ids]) {
+    const alias = LAUNCH_COURSE_ALIASES[id]
+    if (alias) ids.add(alias)
+  }
+  return [...ids]
 }
 
 export type CourseCompletionSummary = {
@@ -93,7 +109,13 @@ export function summarizeCourseCompletion(
   const completedIds = unifiedCompletedIds(progress).filter(
     (id) => open.has(id) && !COMPLETION_EXCEPTION_IDS.has(id),
   )
-  return { done: completedIds.length, total: open.size, completedIds }
+  // 别名对只计一次：done 不因互认膨胀。
+  const counted = new Set<string>()
+  for (const id of completedIds) {
+    const alias = LAUNCH_COURSE_ALIASES[id]
+    counted.add(alias && completedIds.includes(alias) ? [id, alias].sort().join('|') : id)
+  }
+  return { done: counted.size, total: open.size, completedIds }
 }
 
 /**

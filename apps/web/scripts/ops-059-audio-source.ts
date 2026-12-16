@@ -30,12 +30,14 @@ import { appendOps097WorkspaceHints } from './ops-059-audio-source-ops097'
 import ops097Recorded from './ops-059-audio-source-ops097-recorded.json'
 import { enumerateOps098Feedback } from './ops-059-audio-source-ops098'
 import ops098Recorded from './ops-059-audio-source-ops098-recorded.json'
+import { enumerateOps099StoryHints } from './ops-059-audio-source-ops099'
+import ops099Recorded from './ops-059-audio-source-ops099-recorded.json'
 
 export type { AudioSourceEntry, AudioSourcePlan, CoachAudioCategory, CoachSpeakerId } from './ops-059-audio-source-core'
 
 export type AudioSourcePlanOptions = {
   /** Opt-in: preview unrecorded feedback or the OPS-097 workspace hints. */
-  include?: ReadonlyArray<'ops-095' | 'ops-097' | 'ops-098'>
+  include?: ReadonlyArray<'ops-095' | 'ops-097' | 'ops-098' | 'ops-099'>
 }
 
 /** audioKeys of the OPS-095 supplement occurrences whose recording is approved and on disk. */
@@ -161,7 +163,13 @@ export function buildAudioSourcePlan(options: AudioSourcePlanOptions = {}): Audi
   if (dynamicRecorded.length !== dynamicKeys.size) throw new Error('OPS-098 recorded feedback does not match the current plan')
   const pendingDynamic = options.include?.includes('ops-098')
     ? dynamicFeedback.filter((entry) => !dynamicKeys.has(entry.audioKey)) : []
-  const entries = [...builder.entries.slice(0, baseEntries), ...recorded, ...followUp, ...dynamicRecorded, ...pending, ...pendingDynamic]
+  const hintKeys = new Set(ops099Recorded.entries.map((entry) => entry.audioKey))
+  const storyHints = enumerateOps099StoryHints()
+  const hintRecorded = storyHints.filter((entry) => hintKeys.has(entry.audioKey))
+  if (hintRecorded.length !== hintKeys.size) throw new Error('OPS-099 recorded hints do not match the current plan')
+  const pendingHints = options.include?.includes('ops-099')
+    ? storyHints.filter((entry) => !hintKeys.has(entry.audioKey)) : []
+  const entries = [...builder.entries.slice(0, baseEntries), ...recorded, ...followUp, ...dynamicRecorded, ...hintRecorded, ...pending, ...pendingDynamic, ...pendingHints]
   const planned = new Set(entries.map((entry) => entry.lessonId))
   const planLessons = builder.lessons
     .filter((lesson, index) => composed || index < baseLessons || planned.has(lesson.lessonId))

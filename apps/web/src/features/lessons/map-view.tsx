@@ -6,6 +6,7 @@ import { foundationUnits } from '@/content/curriculum/foundation-units'
 import { resolveCourseAccess } from '@/features/billing/resolve-course-access'
 import type { LaunchLessonDefinition } from '@/features/domain/types'
 import type { GuestProgress } from '@/features/progress/local-progress'
+import { unifiedCompletedIds } from '@/features/progress/course-completion'
 import type { LessonCardState } from '@/features/ui/lesson-card'
 
 import { AdventureMap } from './adventure-map'
@@ -54,9 +55,11 @@ function getRecommendedLesson(
   lessons: LaunchLessonDefinition[],
   progress: GuestProgress,
 ) {
+  const completedIds = new Set(unifiedCompletedIds(progress))
+  const current = lessons.find((lesson) => lesson.id === progress.currentLessonId)
   return (
-    lessons.find((lesson) => lesson.id === progress.currentLessonId) ??
-    lessons.find((lesson) => !progress.completedLessonIds.includes(lesson.id)) ??
+    (current && !completedIds.has(current.id) ? current : undefined) ??
+    lessons.find((lesson) => !completedIds.has(lesson.id)) ??
     lessons.at(-1) ??
     null
   )
@@ -80,7 +83,7 @@ function getLessonState(args: {
   ) {
     return 'locked'
   }
-  if (progress.completedLessonIds.includes(lesson.id)) return 'completed'
+  if (unifiedCompletedIds(progress).includes(lesson.id)) return 'completed'
   if (lesson.id === recommendedLessonId) return 'current'
   return 'available'
 }
