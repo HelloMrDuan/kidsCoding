@@ -18,11 +18,7 @@ export default function StudioHomePage() {
             创作中心（统一入口：Scratch / Python，新建 / 导入 / 保存自己的作品）
           </Link>
         </li>
-        <li>
-          <Link href="/studio/scratch/dance-show">
-            我的舞蹈秀（Scratch GUI 全屏创作）
-          </Link>
-        </li>
+        {/* 舞蹈秀未正式开放（不在 102 节范围）：不列入口，直接 URL 由服务端门禁拦截。 */}
         <li>
           <Link href="/studio/scratch/g2-u3-l02">
             接住掉落水果（Scratch GUI 全屏课堂）

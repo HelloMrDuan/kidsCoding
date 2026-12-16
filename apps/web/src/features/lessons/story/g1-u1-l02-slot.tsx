@@ -368,6 +368,9 @@ export function TurnTakingEditorSlot({
               再玩：{s.title}
             </button>
           ))}
+          <Link data-testid="g1-u1-l02-next-lesson" href="/learn/catalog/G1-U1-L03">
+            下一课 →
+          </Link>
           <Link href={`/learn/catalog/${lesson.id}`}>回到课程介绍</Link>
         </div>
       </section>

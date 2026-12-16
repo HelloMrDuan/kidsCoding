@@ -69,29 +69,27 @@ export function openCourseIds(): string[] {
 }
 
 /**
- * OPS-099 别名互认：仅 lesson-01-forest-hello《小狐狸出场》与正式课
- * G0-U1-L01 是同一入口的两种 ID（OPS-041 G0 正式课）；其余 11 节启蒙课
- * 与正式课是 bridges 关系（launch-catalog-mapping.ts），不互认、不硬凑。
- * 统计按别名对去重，完成数不膨胀。
+ * SYS-101：12 节启蒙课全部独立，bridges 永不自动完成。统一完成集合
+ * 仅合并真实完成 ID（completedLessonIds ∪ completedCourseIds），禁止
+ * 跨课程互认、禁止吞掉真实完成记录。启蒙地图进度与全课程进度分开
+ * 计算：地图推荐只看启蒙课真实完成，全课程统计看开放范围全集。
  */
-export const LAUNCH_COURSE_ALIASES: Readonly<Record<string, string>> = {
-  'lesson-01-forest-hello': 'G0-U1-L01',
-  'G0-U1-L01': 'lesson-01-forest-hello',
-}
-
-/** 统一完成集合：启蒙主线完成 + 四路线登记完成 + 别名互认，去重。 */
 export function unifiedCompletedIds(
   progress: Pick<GuestProgress, 'completedLessonIds' | 'completedCourseIds'>,
 ): string[] {
-  const ids = new Set([
+  return [...new Set([
     ...(progress.completedLessonIds ?? []),
     ...(progress.completedCourseIds ?? []),
-  ])
-  for (const id of [...ids]) {
-    const alias = LAUNCH_COURSE_ALIASES[id]
-    if (alias) ids.add(alias)
-  }
-  return [...ids]
+  ])]
+}
+
+/** 启蒙地图进度（仅 launch 12 节真实完成），与全课程统计分开。 */
+export function launchProgressSummary(
+  progress: Pick<GuestProgress, 'completedLessonIds' | 'completedCourseIds'>,
+): CourseCompletionSummary {
+  const launch = new Set(launchLessons.map((lesson) => lesson.id))
+  const completedIds = unifiedCompletedIds(progress).filter((id) => launch.has(id))
+  return { done: completedIds.length, total: launch.size, completedIds }
 }
 
 export type CourseCompletionSummary = {
@@ -109,13 +107,7 @@ export function summarizeCourseCompletion(
   const completedIds = unifiedCompletedIds(progress).filter(
     (id) => open.has(id) && !COMPLETION_EXCEPTION_IDS.has(id),
   )
-  // 别名对只计一次：done 不因互认膨胀。
-  const counted = new Set<string>()
-  for (const id of completedIds) {
-    const alias = LAUNCH_COURSE_ALIASES[id]
-    counted.add(alias && completedIds.includes(alias) ? [id, alias].sort().join('|') : id)
-  }
-  return { done: counted.size, total: open.size, completedIds }
+  return { done: completedIds.length, total: open.size, completedIds }
 }
 
 /**

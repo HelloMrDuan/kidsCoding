@@ -17,7 +17,7 @@ import {
   subscribeOnboardingSession,
 } from '@/features/onboarding/onboarding-session'
 import { useOwnerProgress } from '@/features/progress/use-owner-progress'
-import { summarizeCourseCompletion, unifiedCompletedIds } from '@/features/progress/course-completion'
+import { launchProgressSummary, summarizeCourseCompletion, unifiedCompletedIds } from '@/features/progress/course-completion'
 import { StatPlaceholder } from '@/features/progress/stat-placeholder'
 
 const startLevelLabels = {
@@ -91,7 +91,7 @@ export default function LearnMapPage() {
                 aria-label={ready ? `已完成 ${summarizeCourseCompletion(progress).done} / ${summarizeCourseCompletion(progress).total} 节` : '学习进度加载中'}
                 aria-busy={!ready || undefined}
               >
-                ⭐ 已完成 {ready ? `${summarizeCourseCompletion(progress).done} / ${summarizeCourseCompletion(progress).total}` : <StatPlaceholder />} 节
+                ⭐ 全课程已完成 {ready ? `${summarizeCourseCompletion(progress).done} / ${summarizeCourseCompletion(progress).total}` : <StatPlaceholder />} 节 · 启蒙地图 {ready ? `${launchProgressSummary(progress).done} / ${launchProgressSummary(progress).total}` : <StatPlaceholder />} 节
               </span>
               <Link className="kc-kid-link" href="/cards">
                 🎁 打开我的卡册

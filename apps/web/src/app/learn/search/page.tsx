@@ -23,9 +23,11 @@ function lessonStatus(id: string): { label: string; tone: 'green' | 'amber' | 'g
 export default async function SearchPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string }>
+  searchParams: Promise<{ q?: string | string[] }>
 }) {
-  const query = ((await searchParams).q ?? '').trim()
+  const rawQ = (await searchParams).q
+  // 重复 q 参数（?q=a&q=b）Next 传数组：取第一个非空值；空白视为无查询，永不 500。
+  const query = (Array.isArray(rawQ) ? rawQ.find((v) => typeof v === 'string' && v.trim()) ?? '' : rawQ ?? '').trim()
   const stats = getCatalogStatistics()
   const { total, results } = query ? searchCatalogLessons(query) : { total: 0, results: [] }
 

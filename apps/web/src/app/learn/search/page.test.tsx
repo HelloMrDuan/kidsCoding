@@ -19,6 +19,21 @@ describe('course search page', () => {
     expect(screen.queryByTestId('search-summary')).toBeNull()
   })
 
+  it('handles repeated q params and blank q without crashing', async () => {
+    render(await SearchPage({ searchParams: Promise.resolve({ q: ['G1-U1-L01', '循环'] }) }))
+    expect(screen.getByTestId('search-result-G1-U1-L01')).toBeInTheDocument()
+  })
+
+  it('treats blank q as no query', async () => {
+    render(await SearchPage({ searchParams: Promise.resolve({ q: '   ' }) }))
+    expect(screen.getByTestId('search-hint')).toBeInTheDocument()
+  })
+
+  it('handles repeated blank-first q params', async () => {
+    render(await SearchPage({ searchParams: Promise.resolve({ q: ['', '  ', 'G1-U1-L01'] }) }))
+    expect(screen.getByTestId('search-result-G1-U1-L01')).toBeInTheDocument()
+  })
+
   it('says so when nothing matches', async () => {
     render(await SearchPage({ searchParams: Promise.resolve({ q: '不存在的知识点xyz' }) }))
     expect(screen.getByTestId('search-empty')).toHaveTextContent('没有找到')

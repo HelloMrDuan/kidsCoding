@@ -9,6 +9,7 @@ import {
   reconcileHistoricalCompletions,
   summarizeCourseCompletion,
   unifiedCompletedIds,
+  launchProgressSummary,
 } from './course-completion'
 import { readGuestProgress, writeGuestProgress, defaultGuestProgress } from './local-progress'
 import { saveDraftToLocal } from '@/features/lessons/workspace/workspace-draft'
@@ -124,30 +125,40 @@ describe('OPS-082 unified course completion', () => {
     expect(unifiedCompletedIds(progress)).toContain('G1-U1-L01')
   })
 
-  it('OPS-099 alias: formal completion marks launch lesson-01, count not inflated', () => {
+  it('SYS-101: launch and formal lessons are independent, no cross-recognition', () => {
     const base = { ...defaultGuestProgress, completedLessonIds: [] as string[], completedCourseIds: [] as string[] }
-    // 未学习
     expect(summarizeCourseCompletion(base).done).toBe(0)
-    // 部分完成（正式课）
-    const partial = { ...base, completedCourseIds: ['G0-U1-L01'] }
-    expect(unifiedCompletedIds(partial)).toContain('lesson-01-forest-hello')
-    expect(summarizeCourseCompletion(partial).done).toBe(1)
-    // 27 节（含 G0-U1-L01）：别名不膨胀
-    const ids27 = ['G0-U1-L01', ...openCourseIds().filter((id) => id !== 'lesson-01-forest-hello' && id !== 'G0-U1-L01' && id !== 'G2-U2-L02').slice(0, 26)]
-    expect(ids27).toContain('G0-U1-L01')
-    const p27 = { ...base, completedCourseIds: ids27 }
+    // 单独完成 lesson-01 计 1，不互认 G0-U1-L01
+    const onlyLaunch = { ...base, completedLessonIds: ['lesson-01-forest-hello'] }
+    expect(summarizeCourseCompletion(onlyLaunch).done).toBe(1)
+    expect(unifiedCompletedIds(onlyLaunch)).not.toContain('G0-U1-L01')
+    expect(launchProgressSummary(onlyLaunch)).toMatchObject({ done: 1, total: 12 })
+    // 单独完成 G0-U1-L01 计 1，不互认 lesson-01，启蒙地图进度为 0
+    const onlyFormal = { ...base, completedCourseIds: ['G0-U1-L01'] }
+    expect(summarizeCourseCompletion(onlyFormal).done).toBe(1)
+    expect(unifiedCompletedIds(onlyFormal)).not.toContain('lesson-01-forest-hello')
+    expect(launchProgressSummary(onlyFormal).done).toBe(0)
+    // 均完成计 2，不吞真实记录
+    const both = { ...base, completedLessonIds: ['lesson-01-forest-hello'], completedCourseIds: ['G0-U1-L01'] }
+    expect(summarizeCourseCompletion(both).done).toBe(2)
+    expect(launchProgressSummary(both).done).toBe(1)
+    // 27 节混合进度（启蒙+正式）如实计 27
+    const ids27 = openCourseIds().filter((id) => id !== 'G2-U2-L02').slice(0, 27)
+    const p27 = { ...base, completedLessonIds: ids27.filter((id) => id.startsWith('lesson-')), completedCourseIds: ids27.filter((id) => !id.startsWith('lesson-')) }
     expect(summarizeCourseCompletion(p27).done).toBe(27)
-    expect(unifiedCompletedIds(p27)).toContain('lesson-01-forest-hello')
     // 整单元（启蒙 unit-1 三节）
     const unit = { ...base, completedLessonIds: ['lesson-01-forest-hello', 'lesson-02-forest-greeting', 'lesson-03-forest-story'] }
-    expect(unifiedCompletedIds(unit)).toContain('G0-U1-L01')
     expect(summarizeCourseCompletion(unit).done).toBe(3)
-    // 历史迁移：旧字段只有 launch id
-    const legacy = { ...base, completedLessonIds: ['lesson-01-forest-hello'] }
-    expect(summarizeCourseCompletion(legacy).done).toBe(1)
-    // bridges 课不互认
-    const bridges = { ...base, completedCourseIds: ['G0-U1-L03'] }
-    expect(unifiedCompletedIds(bridges)).not.toContain('lesson-01-forest-hello')
+    expect(launchProgressSummary(unit).done).toBe(3)
+    // 历史迁移：旧字段 launch id 保留计入
+    expect(summarizeCourseCompletion(onlyLaunch).completedIds).toContain('lesson-01-forest-hello')
+    // G2-U2-L02 例外不变：登记拒绝、统计不计
+    expect(recordCourseCompletion(OWNER, 'G2-U2-L02')).toBe(false)
+    expect(summarizeCourseCompletion({ ...base, completedCourseIds: ['G2-U2-L02'] }).done).toBe(0)
+    // owner 隔离
+    writeGuestProgress({ ...defaultGuestProgress, completedLessonIds: ['lesson-01-forest-hello'] }, OWNER)
+    expect(summarizeCourseCompletion(readGuestProgress(OTHER)).done).toBe(0)
+    expect(summarizeCourseCompletion(readGuestProgress(OWNER)).done).toBe(1)
   })
 
   it('reconciles historical V3 finished drafts (grid + G1 story) via real saveDraft, same owner only', async () => {
