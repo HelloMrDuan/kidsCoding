@@ -1,0 +1,174 @@
+{
+  "occurrences": 42,
+  "uniqueClips": 6,
+  "entries": [
+    {
+      "audioKey": "G1-U1-L01/build-opening/hint-1",
+      "hash": "9a6986e62017a703280e04b3bf05025f7d7061134c264bad9bb07e919cf1dd9c"
+    },
+    {
+      "audioKey": "G1-U1-L01/build-opening/hint-2",
+      "hash": "91df91f251141eed2266e1997bf601a13fecd3b9a49656a5c9d1d0e29d65a634"
+    },
+    {
+      "audioKey": "G1-U1-L01/build-opening/hint-3",
+      "hash": "3ca4748775c255c6f7d04595b68638e7ee2f4c7ab0cda9dbfa6c9b23a7c9087f"
+    },
+    {
+      "audioKey": "G1-U1-L01/creative-encore/hint-1",
+      "hash": "9a6986e62017a703280e04b3bf05025f7d7061134c264bad9bb07e919cf1dd9c"
+    },
+    {
+      "audioKey": "G1-U1-L01/creative-encore/hint-2",
+      "hash": "91df91f251141eed2266e1997bf601a13fecd3b9a49656a5c9d1d0e29d65a634"
+    },
+    {
+      "audioKey": "G1-U1-L01/creative-encore/hint-3",
+      "hash": "3ca4748775c255c6f7d04595b68638e7ee2f4c7ab0cda9dbfa6c9b23a7c9087f"
+    },
+    {
+      "audioKey": "G1-U1-L01/design-order/hint-1",
+      "hash": "9a6986e62017a703280e04b3bf05025f7d7061134c264bad9bb07e919cf1dd9c"
+    },
+    {
+      "audioKey": "G1-U1-L01/design-order/hint-2",
+      "hash": "91df91f251141eed2266e1997bf601a13fecd3b9a49656a5c9d1d0e29d65a634"
+    },
+    {
+      "audioKey": "G1-U1-L01/design-order/hint-3",
+      "hash": "3ca4748775c255c6f7d04595b68638e7ee2f4c7ab0cda9dbfa6c9b23a7c9087f"
+    },
+    {
+      "audioKey": "G1-U1-L01/error-lab/hint-1",
+      "hash": "9a6986e62017a703280e04b3bf05025f7d7061134c264bad9bb07e919cf1dd9c"
+    },
+    {
+      "audioKey": "G1-U1-L01/error-lab/hint-2",
+      "hash": "91df91f251141eed2266e1997bf601a13fecd3b9a49656a5c9d1d0e29d65a634"
+    },
+    {
+      "audioKey": "G1-U1-L01/error-lab/hint-3",
+      "hash": "3ca4748775c255c6f7d04595b68638e7ee2f4c7ab0cda9dbfa6c9b23a7c9087f"
+    },
+    {
+      "audioKey": "G1-U1-L01/look-predict/hint-1",
+      "hash": "9a6986e62017a703280e04b3bf05025f7d7061134c264bad9bb07e919cf1dd9c"
+    },
+    {
+      "audioKey": "G1-U1-L01/look-predict/hint-2",
+      "hash": "91df91f251141eed2266e1997bf601a13fecd3b9a49656a5c9d1d0e29d65a634"
+    },
+    {
+      "audioKey": "G1-U1-L01/look-predict/hint-3",
+      "hash": "3ca4748775c255c6f7d04595b68638e7ee2f4c7ab0cda9dbfa6c9b23a7c9087f"
+    },
+    {
+      "audioKey": "G1-U1-L01/review/hint-1",
+      "hash": "9a6986e62017a703280e04b3bf05025f7d7061134c264bad9bb07e919cf1dd9c"
+    },
+    {
+      "audioKey": "G1-U1-L01/review/hint-2",
+      "hash": "91df91f251141eed2266e1997bf601a13fecd3b9a49656a5c9d1d0e29d65a634"
+    },
+    {
+      "audioKey": "G1-U1-L01/review/hint-3",
+      "hash": "3ca4748775c255c6f7d04595b68638e7ee2f4c7ab0cda9dbfa6c9b23a7c9087f"
+    },
+    {
+      "audioKey": "G1-U1-L01/run-verify/hint-1",
+      "hash": "9a6986e62017a703280e04b3bf05025f7d7061134c264bad9bb07e919cf1dd9c"
+    },
+    {
+      "audioKey": "G1-U1-L01/run-verify/hint-2",
+      "hash": "91df91f251141eed2266e1997bf601a13fecd3b9a49656a5c9d1d0e29d65a634"
+    },
+    {
+      "audioKey": "G1-U1-L01/run-verify/hint-3",
+      "hash": "3ca4748775c255c6f7d04595b68638e7ee2f4c7ab0cda9dbfa6c9b23a7c9087f"
+    },
+    {
+      "audioKey": "G1-U1-L02/build-turn-taking/hint-1",
+      "hash": "50a5a4163db59554f16c16296a9bc2e108724ebbfe91b5b73e78b78a083dc44b"
+    },
+    {
+      "audioKey": "G1-U1-L02/build-turn-taking/hint-2",
+      "hash": "7400afd1629df81bb089c072146f6ee80e72f16ba1c60d09869344e902fe3ef5"
+    },
+    {
+      "audioKey": "G1-U1-L02/build-turn-taking/hint-3",
+      "hash": "614ba1672ef41b7420fb83f691913c84c64aa0692777f5f078a06eae2d3d7c68"
+    },
+    {
+      "audioKey": "G1-U1-L02/creative-farewell/hint-1",
+      "hash": "50a5a4163db59554f16c16296a9bc2e108724ebbfe91b5b73e78b78a083dc44b"
+    },
+    {
+      "audioKey": "G1-U1-L02/creative-farewell/hint-2",
+      "hash": "7400afd1629df81bb089c072146f6ee80e72f16ba1c60d09869344e902fe3ef5"
+    },
+    {
+      "audioKey": "G1-U1-L02/creative-farewell/hint-3",
+      "hash": "614ba1672ef41b7420fb83f691913c84c64aa0692777f5f078a06eae2d3d7c68"
+    },
+    {
+      "audioKey": "G1-U1-L02/design-order/hint-1",
+      "hash": "50a5a4163db59554f16c16296a9bc2e108724ebbfe91b5b73e78b78a083dc44b"
+    },
+    {
+      "audioKey": "G1-U1-L02/design-order/hint-2",
+      "hash": "7400afd1629df81bb089c072146f6ee80e72f16ba1c60d09869344e902fe3ef5"
+    },
+    {
+      "audioKey": "G1-U1-L02/design-order/hint-3",
+      "hash": "614ba1672ef41b7420fb83f691913c84c64aa0692777f5f078a06eae2d3d7c68"
+    },
+    {
+      "audioKey": "G1-U1-L02/error-lab/hint-1",
+      "hash": "50a5a4163db59554f16c16296a9bc2e108724ebbfe91b5b73e78b78a083dc44b"
+    },
+    {
+      "audioKey": "G1-U1-L02/error-lab/hint-2",
+      "hash": "7400afd1629df81bb089c072146f6ee80e72f16ba1c60d09869344e902fe3ef5"
+    },
+    {
+      "audioKey": "G1-U1-L02/error-lab/hint-3",
+      "hash": "614ba1672ef41b7420fb83f691913c84c64aa0692777f5f078a06eae2d3d7c68"
+    },
+    {
+      "audioKey": "G1-U1-L02/look-predict/hint-1",
+      "hash": "50a5a4163db59554f16c16296a9bc2e108724ebbfe91b5b73e78b78a083dc44b"
+    },
+    {
+      "audioKey": "G1-U1-L02/look-predict/hint-2",
+      "hash": "7400afd1629df81bb089c072146f6ee80e72f16ba1c60d09869344e902fe3ef5"
+    },
+    {
+      "audioKey": "G1-U1-L02/look-predict/hint-3",
+      "hash": "614ba1672ef41b7420fb83f691913c84c64aa0692777f5f078a06eae2d3d7c68"
+    },
+    {
+      "audioKey": "G1-U1-L02/review/hint-1",
+      "hash": "50a5a4163db59554f16c16296a9bc2e108724ebbfe91b5b73e78b78a083dc44b"
+    },
+    {
+      "audioKey": "G1-U1-L02/review/hint-2",
+      "hash": "7400afd1629df81bb089c072146f6ee80e72f16ba1c60d09869344e902fe3ef5"
+    },
+    {
+      "audioKey": "G1-U1-L02/review/hint-3",
+      "hash": "614ba1672ef41b7420fb83f691913c84c64aa0692777f5f078a06eae2d3d7c68"
+    },
+    {
+      "audioKey": "G1-U1-L02/run-verify/hint-1",
+      "hash": "50a5a4163db59554f16c16296a9bc2e108724ebbfe91b5b73e78b78a083dc44b"
+    },
+    {
+      "audioKey": "G1-U1-L02/run-verify/hint-2",
+      "hash": "7400afd1629df81bb089c072146f6ee80e72f16ba1c60d09869344e902fe3ef5"
+    },
+    {
+      "audioKey": "G1-U1-L02/run-verify/hint-3",
+      "hash": "614ba1672ef41b7420fb83f691913c84c64aa0692777f5f078a06eae2d3d7c68"
+    }
+  ]
+}

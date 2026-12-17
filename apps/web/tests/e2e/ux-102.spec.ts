@@ -152,7 +152,7 @@ for (const [name, width, height] of [
 
     // Trial siblings in the same unit stay playable.
     const sibling = map.getByTestId('lesson-card-lesson-05-meadow-order')
-    await expect(sibling).toContainText('可以开始')
+    await expect(sibling).toContainText('当前练习')
     await expect(sibling).toHaveAttribute(
       'href',
       '/studio/blockly/launch/lesson-05-meadow-order',

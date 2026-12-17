@@ -47,7 +47,7 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
       // 各自进入对应工作台。
       // OPS-051 (#565): the Python lab has no top-level menu; its teaching
       // lessons stay under 课程体系 so the breadcrumb keeps its meaning.
-      { id: 'catalog', label: '课程体系', short: '课程', href: '/learn/catalog', icon: 'catalog', match: (p) => p.startsWith('/learn/catalog') || p.startsWith('/learn/python-lab') },
+      { id: 'catalog', label: '课程体系', short: '课程', href: '/learn/catalog', icon: 'catalog', match: (p) => p.startsWith('/learn/catalog') || p.startsWith('/learn/search') || p.startsWith('/learn/python-lab') },
     ],
   },
   {
@@ -144,7 +144,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span className="kc-breadcrumb">KidsCoding / <b>{current?.label ?? breadcrumbFallback(pathname)}</b></span>
           </div>
           <div className="kc-top-actions">
-            <ShellLink href="/learn/catalog" className="kc-top-search">
+            <ShellLink href="/learn/search" className="kc-top-search">
               <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M16 16l4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
               <span>查找课程和知识点</span>
             </ShellLink>

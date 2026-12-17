@@ -6,6 +6,7 @@ import type { Metadata } from 'next'
 import { currentLessonDraftOwner } from '@/features/lessons/draft-identity'
 import { LessonDraftBoundary } from '@/features/lessons/lesson-draft-boundary'
 import DanceShowStudioPage from '@/features/lessons/dance-show/ui/dance-show-studio-page'
+import { DanceShowNotOpen, danceShowPreviewEnabled } from '@/features/lessons/dance-show/dance-show-gate'
 
 export const metadata: Metadata = {
   title: '我的舞蹈秀 · 全屏课堂',
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 }
 
 export default async function Page() {
+  if (!danceShowPreviewEnabled()) return <DanceShowNotOpen />
   const owner = await currentLessonDraftOwner()
   return (
     <LessonDraftBoundary key={owner} owner={owner}>

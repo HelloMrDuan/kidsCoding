@@ -9,6 +9,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
+import Link from 'next/link'
 import { useCallback, useContext, useEffect, useRef, useState } from 'react'
 
 import { getKidsBlockLabel } from '@/features/lessons/blockly/block-labels'
@@ -24,6 +25,7 @@ import { coerceStoryDraft, emptyStoryDraft, programForStep, type StoryDraft } fr
 import { STORY_FIELD_SPECS, storyFieldValue } from './story-field-specs'
 import { useStoryLesson } from './story-lesson-context'
 import { storyCompletionText, type StoryStep } from './story-model'
+import { listStoryLessons } from './story-registry'
 
 const BlocklyWorkspace = dynamic(
   () => import('@/features/lessons/blockly/blockly-workspace').then((module) => module.BlocklyWorkspace),
@@ -580,9 +582,29 @@ export function StoryLessonEditorSlot({
   )
 
   const completion = storyCompletionText(lesson)
-  const finished = draft.finished ? (
-    <>
-      <p data-testid="story-finished" style={{ fontWeight: 800, color: '#1f7a3d' }}>{completion}</p>
+  // 完成态必须在中栏画布上方直接可见：旧实现把完成文案追加在编辑区
+  // 底部（指引折叠区之后），孩子完成时中栏看不到反馈、也没有后续操作。
+  // 再玩走既有 goToStep（清 finished、重置舞台），下一课按注册表顺序
+  // 直达课程详情；练习注入的合成课不在注册表里，不给下一课/课程介绍。
+  const registered = listStoryLessons()
+  const registeredIndex = registered.findIndex((entry) => entry.id === lesson.id)
+  const nextLesson = !isPractice && registeredIndex >= 0 ? registered[registeredIndex + 1] : undefined
+  const finishedPanel = draft.finished ? (
+    <section
+      data-testid="story-finished-panel"
+      style={{
+        flex: 'none',
+        background: '#e7f7ec',
+        border: '1px solid #b7e2c4',
+        borderRadius: 12,
+        padding: '12px 14px',
+        marginBottom: 10,
+      }}
+    >
+      <p data-testid="story-finished" style={{ margin: 0, fontWeight: 800, color: '#1f7a3d' }}>{completion}</p>
+      <p style={{ margin: '4px 0 0', color: '#31527a' }}>
+        你的程序还留在下面的画布上，可以再运行看看，也可以选一条路继续。
+      </p>
       {!isPractice && (
         <ReadAloudButton
           text={completion}
@@ -593,7 +615,25 @@ export function StoryLessonEditorSlot({
           className="kc-read-aloud-sm"
         />
       )}
-    </>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10, alignItems: 'center' }}>
+        <button type="button" data-testid="story-replay-lesson" onClick={() => goToStep(0)}>
+          从第一关再玩
+        </button>
+        <button type="button" data-testid="story-replay-step" onClick={() => goToStep(draft.stepIndex)}>
+          再玩这一关
+        </button>
+        {nextLesson ? (
+          <Link data-testid="story-next-lesson" href={`/learn/catalog/${nextLesson.id}`}>
+            下一课：{nextLesson.title} →
+          </Link>
+        ) : null}
+        {!isPractice && (
+          <Link data-testid="story-back-to-catalog" href={`/learn/catalog/${lesson.id}`}>
+            回到课程介绍
+          </Link>
+        )}
+      </div>
+    </section>
   ) : null
 
   return (
@@ -625,6 +665,8 @@ export function StoryLessonEditorSlot({
           {taskCard}
         </>
       )}
+
+      {finishedPanel}
 
       <BlocklyWorkspace
         key={`${step.id}:${tuneRevision}`}
@@ -669,7 +711,6 @@ export function StoryLessonEditorSlot({
             {reflection}
             <div data-testid="story-step-guide" style={{ marginTop: 12 }}>{guideContent}</div>
           </details>
-          {finished}
         </>
       ) : (
         <>
@@ -695,8 +736,6 @@ export function StoryLessonEditorSlot({
             <summary style={{ cursor: 'pointer', fontWeight: 700 }}>本关指引、三级提示与积木清单</summary>
             {guideContent}
           </details>
-
-          {finished}
         </>
       )}
     </div>

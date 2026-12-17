@@ -5,7 +5,6 @@ import { useCallback, useSyncExternalStore } from 'react'
 
 import { buildLaunchMap } from '@/features/curriculum/build-launch-map'
 import { useLaunchCurriculum } from '@/features/curriculum/use-launch-curriculum'
-import { resolveCourseAccess } from '@/features/billing/resolve-course-access'
 import { useCourseAccess } from '@/features/billing/use-course-access'
 import { MapView } from '@/features/lessons/map-view'
 import { launchLessonHref } from '@/features/lessons/launch-lesson-routes'
@@ -17,7 +16,8 @@ import {
   subscribeOnboardingSession,
 } from '@/features/onboarding/onboarding-session'
 import { useOwnerProgress } from '@/features/progress/use-owner-progress'
-import { summarizeCourseCompletion } from '@/features/progress/course-completion'
+import { launchProgressSummary, summarizeCourseCompletion } from '@/features/progress/course-completion'
+import { recommendLaunchLesson } from '@/features/progress/map-recommendation'
 import { StatPlaceholder } from '@/features/progress/stat-placeholder'
 
 const startLevelLabels = {
@@ -52,17 +52,9 @@ export default function LearnMapPage() {
   // CTA fall back to the first incomplete lesson, whose destination is
   // the lesson page's lock screen (never the playable workspace).
   // The all-complete fallback (recorded current lesson) is unchanged.
-  const isPlayable = (phase: 'trial' | 'course') =>
-    resolveCourseAccess({ lessonPhase: phase, hasLaunchPack }) === 'allowed'
-  const nextLesson =
-    allLessons.find(
-      (lesson) =>
-        !progress.completedLessonIds.includes(lesson.id) &&
-        isPlayable(lesson.phase),
-    ) ??
-    allLessons.find((lesson) => !progress.completedLessonIds.includes(lesson.id)) ??
-    allLessons.find((lesson) => lesson.id === progress.currentLessonId) ??
-    allLessons.at(-1)
+  // Single recommendation rule shared with MapView (CTA / default unit /
+  // current node): recommendLaunchLesson.
+  const nextLesson = recommendLaunchLesson(allLessons, progress, hasLaunchPack) ?? undefined
   const currentUnit =
     foundationUnits.find((unit) => unit.lessonIds.includes(nextLesson?.id ?? '')) ??
     foundationUnits[0]
@@ -92,7 +84,7 @@ export default function LearnMapPage() {
                 aria-label={ready ? `已完成 ${summarizeCourseCompletion(progress).done} / ${summarizeCourseCompletion(progress).total} 节` : '学习进度加载中'}
                 aria-busy={!ready || undefined}
               >
-                ⭐ 已完成 {ready ? `${summarizeCourseCompletion(progress).done} / ${summarizeCourseCompletion(progress).total}` : <StatPlaceholder />} 节
+                ⭐ 全课程已完成 {ready ? `${summarizeCourseCompletion(progress).done} / ${summarizeCourseCompletion(progress).total}` : <StatPlaceholder />} 节 · 启蒙地图 {ready ? `${launchProgressSummary(progress).done} / ${launchProgressSummary(progress).total}` : <StatPlaceholder />} 节
               </span>
               <Link className="kc-kid-link" href="/cards">
                 🎁 打开我的卡册

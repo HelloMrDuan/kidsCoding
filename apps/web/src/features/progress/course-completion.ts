@@ -68,7 +68,12 @@ export function openCourseIds(): string[] {
   ])]
 }
 
-/** 统一完成集合：启蒙主线完成 + 四路线登记完成，去重。 */
+/**
+ * SYS-101：12 节启蒙课全部独立，bridges 永不自动完成。统一完成集合
+ * 仅合并真实完成 ID（completedLessonIds ∪ completedCourseIds），禁止
+ * 跨课程互认、禁止吞掉真实完成记录。启蒙地图进度与全课程进度分开
+ * 计算：地图推荐只看启蒙课真实完成，全课程统计看开放范围全集。
+ */
 export function unifiedCompletedIds(
   progress: Pick<GuestProgress, 'completedLessonIds' | 'completedCourseIds'>,
 ): string[] {
@@ -76,6 +81,15 @@ export function unifiedCompletedIds(
     ...(progress.completedLessonIds ?? []),
     ...(progress.completedCourseIds ?? []),
   ])]
+}
+
+/** 启蒙地图进度（仅 launch 12 节真实完成），与全课程统计分开。 */
+export function launchProgressSummary(
+  progress: Pick<GuestProgress, 'completedLessonIds' | 'completedCourseIds'>,
+): CourseCompletionSummary {
+  const launch = new Set(launchLessons.map((lesson) => lesson.id))
+  const completedIds = unifiedCompletedIds(progress).filter((id) => launch.has(id))
+  return { done: completedIds.length, total: launch.size, completedIds }
 }
 
 export type CourseCompletionSummary = {

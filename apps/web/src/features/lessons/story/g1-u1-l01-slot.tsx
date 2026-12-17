@@ -351,34 +351,88 @@ export function StoryEditorSlot({ initial, onChange, editable, shell, onJudgment
   if (draft.finished && (!goldenLayout || (openingStoryChecks.every(activity => draft.passed.includes(activity.id))
     && judgeStoryProgram(draft.programs['creative-encore'] ?? []).hasExtension))) {
     const completion = `🎉 ${lesson.title}：${lesson.steps.length} 关全部真的跑通了！`
+    // 完成态不能只剩中栏顶部一小段无样式文字：V3 下任务卡与关卡条走
+    // portal，早期 return 不渲染它们会让左栏与顶栏全空、中栏大面积
+    // 空白。这里补齐两个 portal，中栏改成占满高度的完成面板，并给出
+    // 再玩 / 下一课 / 回课程介绍的后续操作（再玩走既有 goToStep）。
     return (
-      <section data-testid="g1-u1-l01-finished">
-        <p>{completion}</p>
-        <ReadAloudButton
-          text={completion}
-          testId="g1-u1-l01-read-completion"
-          label="听完成回顾"
-          speaker="xiaoyi"
-          audioKey={`${lesson.id}/completion`}
-          className="kc-read-aloud-sm"
-        />
-        {goldenLayout && <p data-testid="golden-story-badge">本机成就 · 森林小导演</p>}
-        <p>给家长：{lesson.parentQuestion}</p>
-        <p>这是实验课，成绩只保存在本机，不是正式课程成绩。</p>
-        <div>
-          {lesson.steps.map((s, i) => (
-            <button
-              key={s.id}
-              type="button"
-              data-testid={`g1-u1-l01-replay-${s.id}`}
-              onClick={() => goToStep(i)}
-            >
-              再玩：{s.title}
-            </button>
-          ))}
-          <Link href={`/learn/catalog/${lesson.id}`}>回到课程介绍</Link>
-        </div>
-      </section>
+      <div
+        className={v3 ? 'kc-v3-slot-editor kc-v3-slot-editor--guide' : undefined}
+        style={v3 ? { height: '100%', overflowY: 'auto', padding: 14 } : undefined}
+      >
+        {v3 && (
+          <>
+            <BlocklyStudioMission>
+              <section className="kc-v3-task" data-testid="g1-u1-l01-finished-mission">
+                <p className="kc-v3-step-index">
+                  第 {lesson.steps.length} / {lesson.steps.length} 关 ✓
+                </p>
+                <div className="kc-v3-task-copy">
+                  <h3>本课已完成</h3>
+                  <p>{lesson.title}的每一关都真的跑通了。可以从中栏再玩任意一关，或去下一课。</p>
+                </div>
+              </section>
+            </BlocklyStudioMission>
+            <BlocklyStudioSteps>
+              <div className="kc-v3-stepbar-pills" role="group" aria-label="课程关卡">
+                {lesson.steps.map((s, i) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    data-testid={`g1-u1-l01-finished-step-${s.id}`}
+                    className="kc-v3-step-pill is-complete"
+                    aria-label={`第 ${i + 1} 关：${s.title}`}
+                    title={s.title}
+                    onClick={() => goToStep(i)}
+                  >
+                    <span className="kc-v3-step-dot" aria-hidden="true">✓</span>
+                    <span className="kc-v3-step-label">{s.title.split(/[：:]/)[0]?.trim() || s.title}</span>
+                  </button>
+                ))}
+              </div>
+              <span className="kc-v3-step-note">全部 {lesson.steps.length} 关已完成</span>
+            </BlocklyStudioSteps>
+          </>
+        )}
+        <section
+          data-testid="g1-u1-l01-finished"
+          style={{
+            background: '#e7f7ec',
+            border: '1px solid #b7e2c4',
+            borderRadius: 12,
+            padding: '16px 18px',
+          }}
+        >
+          <p style={{ margin: 0, fontWeight: 800, color: '#1f7a3d' }}>{completion}</p>
+          <ReadAloudButton
+            text={completion}
+            testId="g1-u1-l01-read-completion"
+            label="听完成回顾"
+            speaker="xiaoyi"
+            audioKey={`${lesson.id}/completion`}
+            className="kc-read-aloud-sm"
+          />
+          {goldenLayout && <p data-testid="golden-story-badge">本机成就 · 森林小导演</p>}
+          <p>给家长：{lesson.parentQuestion}</p>
+          <p>这是实验课，成绩只保存在本机，不是正式课程成绩。</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+            {lesson.steps.map((s, i) => (
+              <button
+                key={s.id}
+                type="button"
+                data-testid={`g1-u1-l01-replay-${s.id}`}
+                onClick={() => goToStep(i)}
+              >
+                再玩：{s.title}
+              </button>
+            ))}
+            <Link data-testid="g1-u1-l01-next-lesson" href="/learn/catalog/G1-U1-L02">
+              下一课 →
+            </Link>
+            <Link href={`/learn/catalog/${lesson.id}`}>回到课程介绍</Link>
+          </div>
+        </section>
+      </div>
     )
   }
 

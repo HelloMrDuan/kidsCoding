@@ -5361,6 +5361,26 @@
                     "经生成范围确认后复用 OPS-059，验证新资产引用及真实 Chrome 播放，并检验未知全文按原机制回退。"
                   ],
                   "notes": "2026-12-15：基于 OPS-096 冻结候选 043b2e978c1df88e55b58812750e0c233347492b 开发。有限范围初步复放 13 个场景，其中 7 个当前全文与 OPS-097 重叠。其余 6 段在确认生成范围后录制。"
-                }
+                },
+    {
+              "id": "OPS-099",
+              "title": "prerelease 验收定向整改（地图推荐/G1提示/搜索/完成态）",
+              "priority": "P0",
+              "category": "OPS",
+              "status": "in_progress",
+              "dependencies": [
+                "OPS-098"
+              ],
+              "scope": "CONDITIONAL FAIL 定向整改：地图统一完成集合（无别名互认）、G1 L01/L02 hint 录音整合、真实搜索、G1 完成态中栏。productionApproved=false，不部署生产。",
+              "acceptance": [
+                "地图推荐与真实进度一致，统计不膨胀。",
+                "G1 hint 6 段 MP3 覆盖 42 处，manifest 3203/2773，Claude 原 41 项测试全过。"
+              ],
+              "evidence": {
+                "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/667",
+                "verification": "2026-12-17 业务 HEAD bf71834a CI 87 成功/3 跳过/0 失败，ChatGPT 最终增量复审 PASS；G1 hint 6 段 MP3 覆盖 42 处引用，manifest 3203 条/2773 段，Claude 专项 41 项测试通过，Chrome 实际播放证据在交接包；登录四项 BLOCKED 延期至后续预发布验收，不视为通过。"
+              },
+              "notes": "基线 deae3e54。舞蹈秀服务端门禁默认关闭、不计入 102。productionApproved=false，等 duan 合并授权。"
+            }
   ]
 }
