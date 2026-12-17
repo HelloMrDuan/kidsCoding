@@ -18,7 +18,7 @@ import { ReadAloudButton } from '@/features/lessons/voice/read-aloud'
 import { BlocklyStudioMission, BlocklyStudioSteps } from '@/features/lessons/workspace/blockly-studio-layout'
 import { PracticeHintCoachCard, PracticeHintCoachContext } from '@/features/lessons/workspace/practice-hint-coach'
 import { LessonDraftOwnerContext } from '@/features/lessons/lesson-draft-boundary'
-import { recordCourseCompletion } from '@/features/progress/course-completion'
+import { hasRecordedCompletion, recordCourseCompletion } from '@/features/progress/course-completion'
 import type { EditorSlotProps, JudgmentResult } from '@/features/lessons/workspace/workspace-slots'
 
 import { coerceStoryDraft, emptyStoryDraft, programForStep, type StoryDraft } from './story-draft'
@@ -589,7 +589,7 @@ export function StoryLessonEditorSlot({
   const registered = listStoryLessons()
   const registeredIndex = registered.findIndex((entry) => entry.id === lesson.id)
   const nextLesson = !isPractice && registeredIndex >= 0 ? registered[registeredIndex + 1] : undefined
-  const finishedPanel = draft.finished || draft.everFinished ? (
+  const finishedPanel = draft.finished || draft.everFinished || hasRecordedCompletion(draftOwner, lesson.id) ? (
     <section
       data-testid="story-finished-panel"
       style={{

@@ -43,7 +43,7 @@ import { BlocklyStudioMission, BlocklyStudioSteps } from '@/features/lessons/wor
 import { PracticeHintCoachCard, PracticeHintCoachContext } from '@/features/lessons/workspace/practice-hint-coach'
 import type { EditorSlotProps, JudgmentResult } from '@/features/lessons/workspace/workspace-slots'
 import { LessonDraftOwnerContext } from '@/features/lessons/lesson-draft-boundary'
-import { recordCourseCompletion } from '@/features/progress/course-completion'
+import { hasRecordedCompletion, recordCourseCompletion } from '@/features/progress/course-completion'
 
 import {
   findStoryWorkspace,
@@ -723,7 +723,7 @@ export function TurnTakingEditorSlot({
               </button>
             </div>
           </BlocklyStudioMission>
-      {draft.everFinished && !draft.finished ? (
+      {(draft.everFinished || hasRecordedCompletion(draftOwner, 'G1-U1-L02')) && !draft.finished ? (
         <section data-testid="g1-u1-l02-replay-banner" style={{ background: '#e7f7ec', border: '1px solid #b7e2c4', borderRadius: 12, padding: '10px 14px', marginBottom: 10 }}>
           <strong style={{ color: '#1f7a3d' }}>本课已完成，正在重玩</strong>
           <span style={{ marginLeft: 8 }}>完成记录保留，不用重新完成。</span>

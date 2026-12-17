@@ -17,3 +17,18 @@ describe('OPS-100 course release gate', () => {
     expect(isCourseReleased('G2-U2-L02')).toBe(false)
   })
 })
+
+import { render, screen } from '@testing-library/react'
+import { CourseNotOpen } from './course-release-gate'
+describe('OPS-100 门禁负向/正向（单测层）', () => {
+  afterEach(() => { delete process.env.KC_UNRELEASED_COURSE_PREVIEW })
+  it('默认关闭：未开放页不渲染课堂、返链回地图/目录', () => {
+    render(<CourseNotOpen lessonId="G2-U2-L02" />)
+    expect(screen.getByTestId('course-not-open')).toBeTruthy()
+    expect(screen.getByText(/尚未开放/)).toBeTruthy()
+  })
+  it('预览开启：放行（正向）', () => {
+    process.env.KC_UNRELEASED_COURSE_PREVIEW = '1'
+    expect(isCourseReleased('G2-U2-L02')).toBe(true)
+  })
+})

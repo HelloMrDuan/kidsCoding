@@ -110,6 +110,17 @@ export function summarizeCourseCompletion(
   return { done: completedIds.length, total: open.size, completedIds }
 }
 
+
+/**
+ * OPS-100：当前 owner 统一进度中是否存在该课真实完成记录。
+ * 兼容升级前已重玩用户（draft finished=false、everFinished 未写）：
+ * 以真实记录为据显示完成态，不伪造、不跨账号（owner 分键读取）。
+ */
+export function hasRecordedCompletion(owner: string | null | undefined, lessonId: string): boolean {
+  if (typeof window === 'undefined' || !isKnownOwner(owner)) return false
+  return unifiedCompletedIds(readGuestProgress(owner)).includes(lessonId)
+}
+
 /**
  * 登记一节课真实完成（判定通过后调用）。幂等；未知 owner 拒绝；
  * 非开放范围 id（如练习 id）不登记，避免污染课程统计。
