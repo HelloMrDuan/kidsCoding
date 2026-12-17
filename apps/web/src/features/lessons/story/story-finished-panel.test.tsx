@@ -3,6 +3,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { emptyStoryDraft as emptyL01Draft } from './g1-u1-l01-draft'
 import { StoryEditorSlot } from './g1-u1-l01-slot'
+import { emptyStoryDraft as emptyL02Draft } from './g1-u1-l02-draft'
+import { TurnTakingEditorSlot } from './g1-u1-l02-slot'
 import { emptyStoryDraft } from './story-draft'
 import { StoryLessonEditorSlot } from './story-lesson-slot'
 import { getStoryLesson } from './story-registry'
@@ -69,6 +71,32 @@ describe('G1 story finished state', () => {
 
     fireEvent.click(screen.getByTestId('g1-u1-l01-replay-build-opening'))
     expect(screen.queryByTestId('g1-u1-l01-finished')).toBeNull()
+    const last = onChange.mock.calls.at(-1)?.[0] as { finished?: boolean }
+    expect(last.finished).toBe(false)
+  })
+
+  it('L02 slot fills mission/steps columns and offers replay plus next lesson', async () => {
+    const onChange = vi.fn()
+    render(
+      <TurnTakingEditorSlot
+        lessonId="G1-U1-L02"
+        initial={{ ...emptyL02Draft(), finished: true }}
+        onChange={onChange}
+        editable
+        v3
+      />,
+    )
+    expect(await screen.findByTestId('g1-u1-l02-finished')).toHaveTextContent('只保存在本机')
+    expect(screen.getByTestId('g1-u1-l02-finished-mission')).toHaveTextContent('本课已完成')
+    expect(screen.getByTestId('g1-u1-l02-next-lesson')).toHaveAttribute(
+      'href',
+      '/learn/catalog/G1-U1-L03',
+    )
+    const stepButtons = screen.getAllByTestId(/^g1-u1-l02-finished-step-/)
+    expect(stepButtons.length).toBeGreaterThan(0)
+
+    fireEvent.click(screen.getAllByTestId(/^g1-u1-l02-replay-/)[0])
+    expect(screen.queryByTestId('g1-u1-l02-finished')).toBeNull()
     const last = onChange.mock.calls.at(-1)?.[0] as { finished?: boolean }
     expect(last.finished).toBe(false)
   })

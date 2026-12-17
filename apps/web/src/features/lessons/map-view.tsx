@@ -7,6 +7,7 @@ import { resolveCourseAccess } from '@/features/billing/resolve-course-access'
 import type { LaunchLessonDefinition } from '@/features/domain/types'
 import type { GuestProgress } from '@/features/progress/local-progress'
 import { unifiedCompletedIds } from '@/features/progress/course-completion'
+import { recommendLaunchLesson } from '@/features/progress/map-recommendation'
 import type { LessonCardState } from '@/features/ui/lesson-card'
 
 import { AdventureMap } from './adventure-map'
@@ -51,19 +52,6 @@ type MapViewProps = {
   hasLaunchPack: boolean
 }
 
-function getRecommendedLesson(
-  lessons: LaunchLessonDefinition[],
-  progress: GuestProgress,
-) {
-  const completedIds = new Set(unifiedCompletedIds(progress))
-  const current = lessons.find((lesson) => lesson.id === progress.currentLessonId)
-  return (
-    (current && !completedIds.has(current.id) ? current : undefined) ??
-    lessons.find((lesson) => !completedIds.has(lesson.id)) ??
-    lessons.at(-1) ??
-    null
-  )
-}
 
 function getLessonState(args: {
   lesson: LaunchLessonDefinition
@@ -89,7 +77,7 @@ function getLessonState(args: {
 }
 
 export function MapView({ lessons, progress, hasLaunchPack }: MapViewProps) {
-  const recommendedLesson = getRecommendedLesson(lessons, progress)
+  const recommendedLesson = recommendLaunchLesson(lessons, progress, hasLaunchPack)
 
   const lessonsById = new Map(lessons.map((lesson) => [lesson.id, lesson]))
   const units: AdventureMapUnit[] = foundationUnits.map((unit) => ({

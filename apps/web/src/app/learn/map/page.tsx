@@ -5,7 +5,6 @@ import { useCallback, useSyncExternalStore } from 'react'
 
 import { buildLaunchMap } from '@/features/curriculum/build-launch-map'
 import { useLaunchCurriculum } from '@/features/curriculum/use-launch-curriculum'
-import { resolveCourseAccess } from '@/features/billing/resolve-course-access'
 import { useCourseAccess } from '@/features/billing/use-course-access'
 import { MapView } from '@/features/lessons/map-view'
 import { launchLessonHref } from '@/features/lessons/launch-lesson-routes'
@@ -17,7 +16,8 @@ import {
   subscribeOnboardingSession,
 } from '@/features/onboarding/onboarding-session'
 import { useOwnerProgress } from '@/features/progress/use-owner-progress'
-import { launchProgressSummary, summarizeCourseCompletion, unifiedCompletedIds } from '@/features/progress/course-completion'
+import { launchProgressSummary, summarizeCourseCompletion } from '@/features/progress/course-completion'
+import { recommendLaunchLesson } from '@/features/progress/map-recommendation'
 import { StatPlaceholder } from '@/features/progress/stat-placeholder'
 
 const startLevelLabels = {
@@ -52,16 +52,9 @@ export default function LearnMapPage() {
   // CTA fall back to the first incomplete lesson, whose destination is
   // the lesson page's lock screen (never the playable workspace).
   // The all-complete fallback (recorded current lesson) is unchanged.
-  const isPlayable = (phase: 'trial' | 'course') =>
-    resolveCourseAccess({ lessonPhase: phase, hasLaunchPack }) === 'allowed'
-  const completedIds = new Set(unifiedCompletedIds(progress))
-  const nextLesson =
-    allLessons.find(
-      (lesson) => !completedIds.has(lesson.id) && isPlayable(lesson.phase),
-    ) ??
-    allLessons.find((lesson) => !completedIds.has(lesson.id)) ??
-    allLessons.find((lesson) => lesson.id === progress.currentLessonId) ??
-    allLessons.at(-1)
+  // Single recommendation rule shared with MapView (CTA / default unit /
+  // current node): recommendLaunchLesson.
+  const nextLesson = recommendLaunchLesson(allLessons, progress, hasLaunchPack) ?? undefined
   const currentUnit =
     foundationUnits.find((unit) => unit.lessonIds.includes(nextLesson?.id ?? '')) ??
     foundationUnits[0]

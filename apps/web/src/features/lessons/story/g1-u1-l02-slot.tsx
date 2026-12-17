@@ -342,9 +342,57 @@ export function TurnTakingEditorSlot({
 
   if (draft.finished) {
     const completion = `🎉 ${lesson.title}：${lesson.steps.length} 关全部真的跑通了！`
+    // 参照 L01：V3 完成态补齐任务卡与关卡条 portal，中栏为完成面板，
+    // 避免左栏/顶栏全空、中栏大面积空白。
     return (
-      <section data-testid="g1-u1-l02-finished">
-        <p>{completion}</p>
+      <div
+        className={v3 ? 'kc-v3-slot-editor kc-v3-slot-editor--guide' : undefined}
+        style={v3 ? { height: '100%', overflowY: 'auto', padding: 14 } : undefined}
+      >
+        {v3 && (
+          <>
+            <BlocklyStudioMission>
+              <section className="kc-v3-task" data-testid="g1-u1-l02-finished-mission">
+                <p className="kc-v3-step-index">
+                  第 {lesson.steps.length} / {lesson.steps.length} 关 ✓
+                </p>
+                <div className="kc-v3-task-copy">
+                  <h3>本课已完成</h3>
+                  <p>{lesson.title}的每一关都真的跑通了。可以从中栏再玩任意一关，或去下一课。</p>
+                </div>
+              </section>
+            </BlocklyStudioMission>
+            <BlocklyStudioSteps>
+              <div className="kc-v3-stepbar-pills" role="group" aria-label="课程关卡">
+                {lesson.steps.map((s, i) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    data-testid={`g1-u1-l02-finished-step-${s.id}`}
+                    className="kc-v3-step-pill is-complete"
+                    aria-label={`第 ${i + 1} 关：${s.title}`}
+                    title={s.title}
+                    onClick={() => goToStep(i)}
+                  >
+                    <span className="kc-v3-step-dot" aria-hidden="true">✓</span>
+                    <span className="kc-v3-step-label">{s.title.split(/[：:]/)[0]?.trim() || s.title}</span>
+                  </button>
+                ))}
+              </div>
+              <span className="kc-v3-step-note">全部 {lesson.steps.length} 关已完成</span>
+            </BlocklyStudioSteps>
+          </>
+        )}
+      <section
+        data-testid="g1-u1-l02-finished"
+        style={{
+          background: '#e7f7ec',
+          border: '1px solid #b7e2c4',
+          borderRadius: 12,
+          padding: '16px 18px',
+        }}
+      >
+        <p style={{ margin: 0, fontWeight: 800, color: '#1f7a3d' }}>{completion}</p>
         {!isPractice && (
           <ReadAloudButton
             text={completion}
@@ -374,6 +422,7 @@ export function TurnTakingEditorSlot({
           <Link href={`/learn/catalog/${lesson.id}`}>回到课程介绍</Link>
         </div>
       </section>
+      </div>
     )
   }
 
