@@ -5377,8 +5377,8 @@
                 "G1 hint 6 段 MP3 覆盖 42 处，manifest 3203/2773，Claude 原 41 项测试全过。"
               ],
               "evidence": {
-                "pr": null,
-                "verification": "2026-12-16 本地 vitest 8 文件 44 过；hint 录音生成 BLOCKED（edge-tts 代理握手失败）。"
+                "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/667",
+                "verification": "2026-12-17 业务 HEAD bf71834a CI 87 成功/3 跳过/0 失败，ChatGPT 最终增量复审 PASS；G1 hint 6 段 MP3 覆盖 42 处引用，manifest 3203 条/2773 段，Claude 专项 41 项测试通过，Chrome 实际播放证据在交接包；登录四项 BLOCKED 延期至后续预发布验收，不视为通过。"
               },
               "notes": "基线 deae3e54。舞蹈秀服务端门禁默认关闭、不计入 102。productionApproved=false，等 duan 合并授权。"
             }
