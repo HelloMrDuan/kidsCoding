@@ -4,6 +4,7 @@ import { currentLessonDraftOwner } from '@/features/lessons/draft-identity'
 import { practiceClassroomHref } from '@/features/practice/practice-classroom-href'
 import { PracticeHub } from '@/features/practice/practice-hub'
 import { getPracticeLevel } from '@/features/practice/practice-registry'
+import { CourseNotOpen, isCourseReleased } from '@/features/curriculum/course-release-gate'
 
 export const dynamic = 'force-dynamic'
 
@@ -21,6 +22,7 @@ export default async function LessonPracticePage({
 }) {
   const { lessonId } = await params
   const { exercise } = await searchParams
+  if (!isCourseReleased(lessonId)) return <CourseNotOpen lessonId={lessonId} />
   const level = getPracticeLevel(lessonId)
   if (!level) notFound()
   const owner = await currentLessonDraftOwner()

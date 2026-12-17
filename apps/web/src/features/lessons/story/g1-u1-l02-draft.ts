@@ -41,6 +41,8 @@ export type StorySlotData = {
   observed: string[]
   reflection?: number
   finished?: boolean
+  /** OPS-100: 持久化完成态，重玩（finished=false）不清除。 */
+  everFinished?: boolean
 }
 
 const KNOWN_BLOCK_TYPES = ['when_start', 'say_line', 'switch_character']
@@ -123,6 +125,7 @@ export function isValidStoryDraft(
   if (!Array.isArray(draft.observed) || !draft.observed.every((id) => ids.includes(id))) return false
   if (draft.reflection !== undefined && (!Number.isInteger(draft.reflection) || draft.reflection < 0 || draft.reflection > 2)) return false
   if (draft.finished !== undefined && typeof draft.finished !== 'boolean') return false
+  if (draft.everFinished !== undefined && typeof draft.everFinished !== 'boolean') return false
   return true
 }
 
@@ -165,6 +168,7 @@ export function coerceStoryDraft(
   if (typeof raw.reflection === 'number' && Number.isInteger(raw.reflection) && raw.reflection >= 0 && raw.reflection <= 2) {
     next.reflection = raw.reflection
   }
-  if (raw.finished === true) next.finished = true
+  if (raw.finished === true) { next.finished = true; next.everFinished = true }
+  if (raw.everFinished === true) next.everFinished = true
   return next
 }

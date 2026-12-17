@@ -10,6 +10,7 @@ import {
   summarizeCourseCompletion,
   unifiedCompletedIds,
   launchProgressSummary,
+  hasRecordedCompletion,
 } from './course-completion'
 import { readGuestProgress, writeGuestProgress, defaultGuestProgress } from './local-progress'
 import { saveDraftToLocal } from '@/features/lessons/workspace/workspace-draft'
@@ -348,5 +349,15 @@ describe('OPS-082 unified course completion', () => {
     expect(studioCompletionReady(3, 4, false)).toBe(false)
     expect(studioCompletionReady(4, 4, true)).toBe(false)
     expect(studioCompletionReady(0, 0, false)).toBe(false)
+  })
+})
+
+describe('OPS-100 重玩完成态兼容升级前用户', () => {
+  it('finished=false 但统一进度有真实记录 → 已完成；跨账号不读', () => {
+    writeGuestProgress({ ...defaultGuestProgress, completedCourseIds: ['G1-U1-L01'] }, OWNER)
+    expect(hasRecordedCompletion(OWNER, 'G1-U1-L01')).toBe(true)
+    expect(hasRecordedCompletion(OTHER, 'G1-U1-L01')).toBe(false)
+    expect(hasRecordedCompletion(null, 'G1-U1-L01')).toBe(false)
+    expect(hasRecordedCompletion(OWNER, 'G1-U1-L02')).toBe(false)
   })
 })

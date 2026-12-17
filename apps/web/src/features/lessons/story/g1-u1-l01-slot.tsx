@@ -41,7 +41,7 @@ import { ReadAloudButton } from '@/features/lessons/voice/read-aloud'
 import { PracticeHintCoachCard } from '@/features/lessons/workspace/practice-hint-coach'
 import type { EditorSlotProps, JudgmentResult } from '@/features/lessons/workspace/workspace-slots'
 import { LessonDraftOwnerContext } from '@/features/lessons/lesson-draft-boundary'
-import { recordCourseCompletion } from '@/features/progress/course-completion'
+import { hasRecordedCompletion, recordCourseCompletion } from '@/features/progress/course-completion'
 import { BlocklyStudioMission, BlocklyStudioSteps } from '@/features/lessons/workspace/blockly-studio-layout'
 
 import {
@@ -300,7 +300,7 @@ export function StoryEditorSlot({ initial, onChange, editable, shell, onJudgment
       const passed = current.passed.includes(step.id) ? current.passed : [...current.passed, step.id]
       if (current.stepIndex < lesson.steps.length - 1) goToStep(current.stepIndex + 1, step.id)
       else {
-        persist({ ...current, passed, finished: true })
+        persist({ ...current, passed, finished: true, everFinished: true })
         // OPS-082 P1-01: G1-U1-L01 正式完成登记统一进度。
         recordCourseCompletion(draftOwner, 'G1-U1-L01')
       }
@@ -316,7 +316,7 @@ export function StoryEditorSlot({ initial, onChange, editable, shell, onJudgment
     }
     if (current.stepIndex < lesson.steps.length - 1) goToStep(current.stepIndex + 1)
     else {
-      persist({ ...current, finished: true })
+      persist({ ...current, finished: true, everFinished: true })
       recordCourseCompletion(draftOwner, 'G1-U1-L01')
     }
   }
@@ -426,10 +426,10 @@ export function StoryEditorSlot({ initial, onChange, editable, shell, onJudgment
                 再玩：{s.title}
               </button>
             ))}
-            <Link data-testid="g1-u1-l01-next-lesson" href="/learn/catalog/G1-U1-L02">
+            <Link data-testid="g1-u1-l01-next-lesson" className="kc-action-surface kc-btn-dark" href="/learn/catalog/G1-U1-L02">
               下一课 →
             </Link>
-            <Link href={`/learn/catalog/${lesson.id}`}>回到课程介绍</Link>
+            <Link className="kc-action-surface kc-btn-outline" href={`/learn/catalog/${lesson.id}`}>回到课程介绍</Link>
           </div>
         </section>
       </div>
@@ -749,6 +749,13 @@ export function StoryEditorSlot({ initial, onChange, editable, shell, onJudgment
         </button>
       </div>
       </BlocklyStudioMission>
+      {(draft.everFinished || hasRecordedCompletion(draftOwner, 'G1-U1-L01')) && !draft.finished ? (
+        <section data-testid="g1-u1-l01-replay-banner" style={{ background: '#e7f7ec', border: '1px solid #b7e2c4', borderRadius: 12, padding: '10px 14px', marginBottom: 10 }}>
+          <strong style={{ color: '#1f7a3d' }}>本课已完成，正在重玩</strong>
+          <span style={{ marginLeft: 8 }}>完成记录保留，不用重新完成。</span>
+          <Link data-testid="g1-u1-l01-replay-next-lesson" className="kc-action-surface kc-btn-dark" style={{ marginLeft: 12 }} href="/learn/catalog/G1-U1-L02">下一课 →</Link>
+        </section>
+      ) : null}
 
       {v3 ? (
         <BlocklyStudioSteps>

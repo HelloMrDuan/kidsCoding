@@ -1332,7 +1332,7 @@ jobs:
           SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
         run: |
           SCRATCH_PARENT_ORIGIN=http://localhost:3100 nohup node ../scratch-host/serve.mjs > /tmp/scratch-host.log 2>&1 &
-          nohup npm run start -- --hostname 127.0.0.1 --port 3100 > /tmp/next-start.log 2>&1 &
+          KC_UNRELEASED_COURSE_PREVIEW=1 nohup npm run start -- --hostname 127.0.0.1 --port 3100 > /tmp/next-start.log 2>&1 &
           for i in $(seq 1 60); do
             if curl -fsS http://127.0.0.1:8610/host.html >/dev/null 2>&1 && curl -fsS http://127.0.0.1:3100/ >/dev/null 2>&1; then
               echo "servers ready"
@@ -1394,7 +1394,7 @@ jobs:
           SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
         run: |
           SCRATCH_PARENT_ORIGIN=http://localhost:3100 nohup node ../scratch-host/serve.mjs > /tmp/scratch-host.log 2>&1 &
-          nohup npm run start -- --hostname 127.0.0.1 --port 3100 > /tmp/next-start.log 2>&1 &
+          KC_UNRELEASED_COURSE_PREVIEW=1 nohup npm run start -- --hostname 127.0.0.1 --port 3100 > /tmp/next-start.log 2>&1 &
           for i in $(seq 1 60); do
             if curl -fsS http://127.0.0.1:8610/host.html >/dev/null 2>&1 && curl -fsS http://127.0.0.1:3100/ >/dev/null 2>&1; then
               echo "servers ready"

@@ -5381,6 +5381,19 @@
                 "verification": "2026-12-17 业务 HEAD bf71834a CI 87 成功/3 跳过/0 失败，ChatGPT 最终增量复审 PASS；G1 hint 6 段 MP3 覆盖 42 处引用，manifest 3203 条/2773 段，Claude 专项 41 项测试通过，Chrome 实际播放证据在交接包；登录四项 BLOCKED 延期至后续预发布验收，不视为通过。"
               },
               "notes": "基线 deae3e54。舞蹈秀服务端门禁默认关闭、不计入 102。productionApproved=false，等 duan 合并授权。"
+            },
+            {
+              "id": "OPS-100",
+              "title": "统一预发布验收定向整改（发布门禁/重玩完成态/地图历史进度）",
+              "priority": "P0",
+              "category": "OPS",
+              "status": "in_progress",
+              "dependencies": ["OPS-099"],
+              "scope": "G2-U2-L02 服务端发布门禁、重玩不丢完成态、地图历史进度保留。productionApproved=false，不部署生产。",
+              "acceptance": ["G2-U2-L02 普通用户不可绕过，内部预览保留。", "重玩保留完成态与下一课入口。", "01未完成/02已完成历史保留，推荐一致。"],
+              "evidence": { "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/668", "verification": "2026-12-17 HEAD 2a5ddc80 CI 88 成功/3 跳过/0 失败，ChatGPT 复审 PASS；双环境门禁验证默认关闭四入口拦截、预览开启可用；登录四项/102逐课/三端 BLOCKED 延期。" },
+              "notes": "基线 main 7f8ba26c。登录四项 BLOCKED 单独验收。"
             }
+
   ]
 }

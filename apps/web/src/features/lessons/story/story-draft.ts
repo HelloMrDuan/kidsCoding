@@ -18,6 +18,8 @@ export type StoryDraft = {
   mistakes: string[]
   reflection?: string
   finished?: boolean
+  /** OPS-100: 持久化完成态，重玩（finished=false）不清除。 */
+  everFinished?: boolean
   /** RELEASE-105 G1-U4 production record: timeline, storyboard and playtests. */
   production?: {
     timeline?: string
@@ -91,6 +93,7 @@ export function coerceStoryDraft(raw: unknown, lesson: StoryLesson): StoryDraft 
     mistakes: strings(data.mistakes),
     reflection: typeof data.reflection === 'string' ? data.reflection : undefined,
     finished: data.finished === true,
+    everFinished: data.everFinished === true || data.finished === true,
     production: data.production && typeof data.production === 'object' ? data.production : undefined,
   }
 }

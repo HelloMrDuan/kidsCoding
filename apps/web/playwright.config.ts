@@ -13,6 +13,7 @@ export default defineConfig({
     timeout: 240 * 1000,
     env: {
       ...process.env,
+      KC_UNRELEASED_COURSE_PREVIEW: '1',
       // AI provider fixtures used by admin AI surfaces
       AI_PROVIDER_MODE: 'openai_compatible',
       AI_PROVIDER_PRIMARY_NAME: 'OpenAI',
