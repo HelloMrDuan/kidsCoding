@@ -5391,7 +5391,7 @@
               "dependencies": ["OPS-099"],
               "scope": "G2-U2-L02 服务端发布门禁、重玩不丢完成态、地图历史进度保留。productionApproved=false，不部署生产。",
               "acceptance": ["G2-U2-L02 普通用户不可绕过，内部预览保留。", "重玩保留完成态与下一课入口。", "01未完成/02已完成历史保留，推荐一致。"],
-              "evidence": { "pr": null, "verification": "本地 vitest 相关套件通过（见 PR）。" },
+              "evidence": { "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/668", "verification": "2026-12-17 HEAD 2a5ddc80 CI 88 成功/3 跳过/0 失败，ChatGPT 复审 PASS；双环境门禁验证默认关闭四入口拦截、预览开启可用；登录四项/102逐课/三端 BLOCKED 延期。" },
               "notes": "基线 main 7f8ba26c。登录四项 BLOCKED 单独验收。"
             }
 
