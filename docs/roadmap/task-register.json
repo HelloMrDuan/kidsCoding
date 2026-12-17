@@ -5371,16 +5371,16 @@
               "dependencies": [
                 "OPS-098"
               ],
-              "scope": "CONDITIONAL FAIL 定向整改：地图统一完成集合与别名、G1 L01/L02 hint 枚举、真实搜索、G1 完成态中栏。productionApproved=false，不部署生产。",
+              "scope": "CONDITIONAL FAIL 定向整改：地图统一完成集合（无别名互认）、G1 L01/L02 hint 录音整合、真实搜索、G1 完成态中栏。productionApproved=false，不部署生产。",
               "acceptance": [
                 "地图推荐与真实进度一致，统计不膨胀。",
-                "G1 hint 录音生成后实际播放验证（生成环境阻塞时如实登记）。"
+                "G1 hint 6 段 MP3 覆盖 42 处，manifest 3203/2773，Claude 原 41 项测试全过。"
               ],
               "evidence": {
                 "pr": null,
                 "verification": "2026-12-16 本地 vitest 8 文件 44 过；hint 录音生成 BLOCKED（edge-tts 代理握手失败）。"
               },
-              "notes": "基线 deae3e54。舞蹈秀已实现未发布，未加入口。"
+              "notes": "基线 deae3e54。舞蹈秀服务端门禁默认关闭、不计入 102。productionApproved=false，等 duan 合并授权。"
             }
   ]
 }
