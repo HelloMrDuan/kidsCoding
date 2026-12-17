@@ -296,7 +296,7 @@ export function StoryLessonEditorSlot({
         return
       }
       const passed = current.passed.includes(step.id) ? current.passed : [...current.passed, step.id]
-      persist({ ...current, passed, finished: true })
+      persist({ ...current, passed, finished: true, everFinished: true })
       // OPS-082 P1-01: 正式课堂真实完成登记统一进度（练习 id 非开放
       // 范围，recordCourseCompletion 拒绝，不计正式完成）。
       recordCourseCompletion(draftOwner, lesson.id)
@@ -315,7 +315,7 @@ export function StoryLessonEditorSlot({
       goToStep(current.stepIndex + 1)
       return
     }
-    persist({ ...current, finished: true })
+    persist({ ...current, finished: true, everFinished: true })
     recordCourseCompletion(draftOwner, lesson.id)
   }
 
@@ -589,7 +589,7 @@ export function StoryLessonEditorSlot({
   const registered = listStoryLessons()
   const registeredIndex = registered.findIndex((entry) => entry.id === lesson.id)
   const nextLesson = !isPractice && registeredIndex >= 0 ? registered[registeredIndex + 1] : undefined
-  const finishedPanel = draft.finished ? (
+  const finishedPanel = draft.finished || draft.everFinished ? (
     <section
       data-testid="story-finished-panel"
       style={{
@@ -623,12 +623,12 @@ export function StoryLessonEditorSlot({
           再玩这一关
         </button>
         {nextLesson ? (
-          <Link data-testid="story-next-lesson" href={`/learn/catalog/${nextLesson.id}`}>
+          <Link data-testid="story-next-lesson" className="kc-action-surface kc-btn-dark" href={`/learn/catalog/${nextLesson.id}`}>
             下一课：{nextLesson.title} →
           </Link>
         ) : null}
         {!isPractice && (
-          <Link data-testid="story-back-to-catalog" href={`/learn/catalog/${lesson.id}`}>
+          <Link data-testid="story-back-to-catalog" className="kc-action-surface kc-btn-outline" href={`/learn/catalog/${lesson.id}`}>
             回到课程介绍
           </Link>
         )}

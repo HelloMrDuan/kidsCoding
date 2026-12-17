@@ -66,3 +66,24 @@ describe('recommendLaunchLesson (single map rule)', () => {
     expect(recommendLaunchLesson(lessons, p, true)?.id).toBe(lessons[2].id)
   })
 })
+
+describe('OPS-100 历史进度裁定', () => {
+  it('01未完成/02已完成保留，推荐回到01不补齐不清记录', () => {
+    const p = progress({ completedLessonIds: [lessons[1].id] })
+    expect(recommendLaunchLesson(lessons, p, false)?.id).toBe(lessons[0].id)
+    expect(p.completedLessonIds).toEqual([lessons[1].id])
+  })
+  it('非连续完成：推荐首个未完成', () => {
+    const p = progress({ completedLessonIds: [lessons[0].id, lessons[2].id, lessons[4].id] })
+    expect(recommendLaunchLesson(lessons, p, false)?.id).toBe(lessons[1].id)
+  })
+  it('账号迁移混合记录只认真实ID', () => {
+    const p = progress({ completedLessonIds: [lessons[1].id], completedCourseIds: ['G0-U1-L01', lessons[0].id] })
+    // lessons[0] 以真实ID出现在统一集合则算完成，推荐跳到03
+    expect(recommendLaunchLesson(lessons, p, false)?.id).toBe(lessons[2].id)
+  })
+  it('全部完成推荐末节重学', () => {
+    const p = progress({ completedLessonIds: lessons.map((l) => l.id), currentLessonId: lessons.at(-1)?.id })
+    expect(recommendLaunchLesson(lessons, p, false)?.id).toBe(lessons.at(-1)?.id)
+  })
+})

@@ -292,7 +292,7 @@ export function TurnTakingEditorSlot({
       }
       if (current.stepIndex < lesson.steps.length - 1) goToStep(current.stepIndex + 1)
       else {
-        persist({ ...current, finished: true })
+        persist({ ...current, finished: true, everFinished: true })
         // OPS-082 P1-01: G1-U1-L02 专用 slot 正式完成登记统一进度。
         recordCourseCompletion(draftOwner, 'G1-U1-L02')
       }
@@ -308,7 +308,7 @@ export function TurnTakingEditorSlot({
     }
     if (current.stepIndex < lesson.steps.length - 1) goToStep(current.stepIndex + 1)
     else {
-      persist({ ...current, finished: true })
+      persist({ ...current, finished: true, everFinished: true })
       recordCourseCompletion(draftOwner, 'G1-U1-L02')
     }
   }
@@ -416,10 +416,10 @@ export function TurnTakingEditorSlot({
               再玩：{s.title}
             </button>
           ))}
-          <Link data-testid="g1-u1-l02-next-lesson" href="/learn/catalog/G1-U1-L03">
+          <Link data-testid="g1-u1-l02-next-lesson" className="kc-action-surface kc-btn-dark" href="/learn/catalog/G1-U1-L03">
             下一课 →
           </Link>
-          <Link href={`/learn/catalog/${lesson.id}`}>回到课程介绍</Link>
+          <Link className="kc-action-surface kc-btn-outline" href={`/learn/catalog/${lesson.id}`}>回到课程介绍</Link>
         </div>
       </section>
       </div>
@@ -723,6 +723,13 @@ export function TurnTakingEditorSlot({
               </button>
             </div>
           </BlocklyStudioMission>
+      {draft.everFinished && !draft.finished ? (
+        <section data-testid="g1-u1-l02-replay-banner" style={{ background: '#e7f7ec', border: '1px solid #b7e2c4', borderRadius: 12, padding: '10px 14px', marginBottom: 10 }}>
+          <strong style={{ color: '#1f7a3d' }}>本课已完成，正在重玩</strong>
+          <span style={{ marginLeft: 8 }}>完成记录保留，不用重新完成。</span>
+          <Link data-testid="g1-u1-l02-replay-next-lesson" className="kc-action-surface kc-btn-dark" style={{ marginLeft: 12 }} href="/learn/catalog/G1-U1-L03">下一课 →</Link>
+        </section>
+      ) : null}
           <BlocklyStudioSteps>
             {stepNav}
             <span className="kc-v3-step-note">

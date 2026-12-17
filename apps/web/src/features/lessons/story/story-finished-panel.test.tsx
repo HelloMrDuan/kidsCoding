@@ -45,7 +45,7 @@ describe('G1 story finished state', () => {
     )
 
     fireEvent.click(screen.getByTestId('story-replay-lesson'))
-    expect(screen.queryByTestId('story-finished-panel')).toBeNull()
+    expect(screen.queryByTestId('story-finished-panel')).not.toBeNull() // OPS-100 重玩保留完成态
     const last = onChange.mock.calls.at(-1)?.[0] as { stepIndex: number; finished?: boolean }
     expect(last.stepIndex).toBe(0)
     expect(last.finished).toBe(false)
