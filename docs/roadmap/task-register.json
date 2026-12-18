@@ -5394,6 +5394,18 @@
               "evidence": { "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/668", "verification": "2026-12-17 HEAD 2a5ddc80 CI 88 成功/3 跳过/0 失败，ChatGPT 复审 PASS；双环境门禁验证默认关闭四入口拦截、预览开启可用；登录四项/102逐课/三端 BLOCKED 延期。" },
               "notes": "基线 main 7f8ba26c。登录四项 BLOCKED 单独验收。"
             }
-
+,
+            {
+              "id": "OPS-102",
+              "title": "44节朗读接入/33节详情步骤/A0入口",
+              "priority": "P1",
+              "category": "OPS",
+              "status": "in_progress",
+              "dependencies": ["OPS-100"],
+              "scope": "Scratch Golden/G3/Python/Classify 教练朗读接入，详情步骤装配，A0 入口。productionApproved=false。",
+              "acceptance": ["44 节朗读按钮与播放验证。", "33 节详情步骤非空。", "A0 正常路径可进课堂。"],
+              "evidence": { "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/670", "verification": "本地相关测试全过；667 条录音待生成，生成前 TTS 降级如实标注。" },
+              "notes": "基线 main 53da2111。登录四项 BLOCKED。"
+            }
   ]
 }
