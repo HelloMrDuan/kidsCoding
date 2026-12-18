@@ -216,4 +216,30 @@ describe('createEnvCheckReport', () => {
       )?.status,
     ).toBe('OK')
   })
+
+  it('fails in production when an internal preview switch is enabled (OPS-102)', () => {
+    for (const field of ['KC_UNRELEASED_COURSE_PREVIEW', 'KC_DANCE_SHOW_PREVIEW']) {
+      const report = createEnvCheckReport({
+        mode: 'production',
+        env: { [field]: '1' },
+      })
+      const group = report.groups.find((g) => g.id === 'preview-gates')
+      expect(group?.status).toBe('FAIL')
+      expect(group?.items.find((item) => item.field === field)?.status).toBe('FAIL')
+    }
+  })
+
+  it('only warns outside production and stays OK when preview switches are off', () => {
+    const dev = createEnvCheckReport({
+      mode: 'development',
+      env: { KC_UNRELEASED_COURSE_PREVIEW: '1' },
+    })
+    expect(dev.groups.find((g) => g.id === 'preview-gates')?.status).toBe('WARN')
+
+    const prod = createEnvCheckReport({
+      mode: 'production',
+      env: { KC_UNRELEASED_COURSE_PREVIEW: '0', KC_DANCE_SHOW_PREVIEW: '' },
+    })
+    expect(prod.groups.find((g) => g.id === 'preview-gates')?.status).toBe('OK')
+  })
 })

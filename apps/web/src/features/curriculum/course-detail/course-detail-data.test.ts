@@ -124,3 +124,33 @@ describe('OPS-083 unified course-detail rollout covers all 96 core lessons', () 
     expect(getCourseDetailView('G0-NOT-A-LESSON')).toBeNull()
   })
 })
+
+describe('OPS-102 detail steps from real classroom data (33 lessons)', () => {
+  const ids33 = [
+    'G1-U1-L03','G1-U1-L04','G1-U1-L05','G1-U1-L06',
+    'G1-U2-L01','G1-U2-L02','G1-U2-L03','G1-U2-L04','G1-U2-L05','G1-U2-L06',
+    'G1-U3-L01','G1-U3-L02','G1-U3-L03','G1-U3-L04','G1-U3-L05','G1-U3-L06',
+    'G1-U4-L01','G1-U4-L02','G1-U4-L03','G1-U4-L04','G1-U4-L05','G1-U4-L06',
+    'G2-U3-L03','G2-U3-L04','G2-U3-L05','G2-U3-L06',
+    'P0-U1-L01','P0-U1-L02','P0-U1-L03','P0-U1-L04','P0-U1-L05','P0-U1-L06',
+    'A0-U1-L01',
+  ]
+  it('every one of the 33 lessons now has non-empty real steps', () => {
+    expect(ids33).toHaveLength(33)
+    for (const id of ids33) {
+      const detail = getCourseDetailView(id)
+      expect(detail, id).not.toBeNull()
+      expect(detail!.steps.length, id).toBeGreaterThan(0)
+      for (const step of detail!.steps) expect(step.title.length, `${id}/${step.id}`).toBeGreaterThan(0)
+    }
+  })
+  it('G2 Studio route uses classroom level titles (L05 has 3 levels)', () => {
+    expect(getCourseDetailView('G2-U3-L03')!.steps.map((s) => s.title)).toEqual(['先猜一猜', '自己搭程序', '只出现在右半边', '只出现在正中间'])
+    expect(getCourseDetailView('G2-U3-L05')!.steps).toHaveLength(3)
+  })
+  it('A0 steps come from classify task data and entry route is registered', () => {
+    const detail = getCourseDetailView('A0-U1-L01')!
+    expect(detail.steps.map((s) => s.title)).toContain('给 6 种工具分类')
+    expect(detail.trialRoute).toBe('/learn/classify-lab/A0-U1-L01')
+  })
+})

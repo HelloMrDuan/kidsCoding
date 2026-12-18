@@ -15,6 +15,7 @@ import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 import { readOwnerScoped, writeOwnerScoped } from '@/features/lessons/owner-scoped-storage'
 import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
 import { recordCourseCompletion } from '@/features/progress/course-completion'
+import { ReadAloudButton } from '@/features/lessons/voice/read-aloud'
 
 const DRAFT_KEY = 'kidscoding:classify-draft:A0-U1-L01'
 
@@ -164,6 +165,8 @@ export function ClassifyLab() {
       <h1 className="mt-2 text-2xl font-black text-slate-900">{a0u1L01.title}</h1>
       <p className="mt-2 leading-7 text-slate-700">{a0u1L01.story}</p>
       <p className="mt-2 leading-7 text-slate-700">分类规则：{a0u1L01.rule}。通过线：至少 {A0_U1_L01_PASS_THRESHOLD} 项分类正确且有理由。</p>
+      {/* OPS-102 coach read-aloud; static clip pending generation, TTS fallback until then. */}
+      <ReadAloudButton text={`${a0u1L01.story}分类规则：${a0u1L01.rule}。`} testId="classify-read-task" label="听任务" audioKey="A0-U1-L01/task" className="kc-read-aloud-sm" />
       <p className="mt-1 text-sm leading-6 text-slate-500">理由只判定有无，不评价理由质量；本试玩不保存正式成绩。</p>
 
       <section className="mt-6">
@@ -219,6 +222,7 @@ export function ClassifyLab() {
       <section data-testid="classify-counterexample" className="mt-8 rounded-[14px] border border-slate-200 bg-white p-4 shadow-sm">
         <h2 className="text-lg font-black text-slate-900">反例辨析：会发声就是 AI 吗</h2>
         <p className="mt-2 text-slate-700">{A0_U1_L01_COUNTER_EXAMPLE.name}，请分类并写出理由。</p>
+        <ReadAloudButton text={`反例辨析：会发声就是 AI 吗？${A0_U1_L01_COUNTER_EXAMPLE.name}，请分类并写出理由。`} testId="classify-read-counterexample" label="听反例" audioKey="A0-U1-L01/counterexample" className="kc-read-aloud-sm" />
         <div className="mt-3 flex flex-wrap gap-2">
           {BUCKETS.map((bucket) => {
             const selected = draft.counter.category === bucket.id

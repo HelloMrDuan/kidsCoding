@@ -35,8 +35,8 @@ describe('OPS-097 Workspace hint enumeration', () => {
 
   it('preserves the composed plan and integrates exactly the reviewed keys and hashes', () => {
     expect(prospectivePlan.entries).toEqual(previousPlan.entries)
-    expect(buildAudioSourcePlan().entries).toHaveLength(3203)
-    expect(manifest.summary).toMatchObject({ occurrences: 3203, uniqueClips: 2773, missingClips: 0 })
+    expect(buildAudioSourcePlan().entries).toHaveLength(3870) // 3203 + OPS-102 667
+    expect(manifest.summary).toMatchObject({ occurrences: 3870, uniqueClips: 3440, missingClips: 0 })
     expect(recorded.entries).toHaveLength(303)
     expect(new Set(recorded.entries.map((entry) => entry.hash)).size).toBe(301)
     expect(createHash('sha256').update(JSON.stringify(recorded.entries)).digest('hex'))

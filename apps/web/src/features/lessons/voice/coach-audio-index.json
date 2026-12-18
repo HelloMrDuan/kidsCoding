@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T09:36:37.260Z",
+  "generatedAt": "2026-12-18T06:16:59.704591Z",
   "entries": [
     {
       "audioKey": "G0-U1-L01/completion",
@@ -22422,6 +22422,4675 @@
       "category": "hint",
       "text": "按步骤重试：拆开两个角色的说话时机，逐句运行对照。",
       "file": "/audio/coach/v1/614ba1672ef41b7420fb83f6.mp3"
+    },
+    {
+      "audioKey": "A0-U1-L01/counterexample",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "反例辨析：会发声就是 AI 吗？会发声的收音机，请分类并写出理由。",
+      "file": "/audio/coach/v1/72ac888491e60ae10764ca0f.mp3"
+    },
+    {
+      "audioKey": "A0-U1-L01/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "校园科技馆摆出导航软件、算术计算器和纸质尺子。分类规则：按是否从数据中识别模式，把生活工具分成 AI 相关、传统程序和非数字工具，并说明理由。",
+      "file": "/audio/coach/v1/bb68b8bad97dcc7e87424ed9.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在角色区选中一个精灵，下面的积木区就显示它自己的脚本。",
+      "file": "/audio/coach/v1/375248b6dd8d1ce11c1883a1.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "“当角色被点击”写在小鸟自己的脚本里，点小鸟只有小鸟会说话。",
+      "file": "/audio/coach/v1/247db486d7be438287b5bada.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "分别点小橘猫和小鸟各一次，让两个精灵都说完，再点“检查任务”。",
+      "file": "/audio/coach/v1/cab684c066f5e49e8f1b0987.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "在舞台上分别点小橘猫和小鸟，让 Scratch VM 执行它们各自的“当角色被点击”脚本。先在 Scratch 里点一点小橘猫、再点一点小鸟，听听谁在说话，最后点“检查任务”。",
+      "file": "/audio/coach/v1/23aabb4abaf90b35df0500fa.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先选中小鸟，再找它“当绿旗被点击”下面的“移到 x y”。",
+      "file": "/audio/coach/v1/f6e8cb2276a83eada6724ff4.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "点数字就能改：x 设在 80～150，y 设在 45～95。",
+      "file": "/audio/coach/v1/1299d2406917aaff2498850e.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "改好后点绿旗，看小鸟是不是停在树上的鸟窝，再点“检查任务”。",
+      "file": "/audio/coach/v1/64e727060b210e6f0b483073.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "改小鸟“当绿旗被点击 ，然后 移到 x y”里的两个数字，应用后点绿旗，让小鸟停在大树的鸟窝上。鸟窝大约在 x 80～150、y 45～95 的地方；不同的数字都可以，只要真的落在鸟窝范围里。",
+      "file": "/audio/coach/v1/e3f374313df57700b6e7dabc.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在角色区点“舞台”，会发现舞台没有位置，也没有“运动”积木。",
+      "file": "/audio/coach/v1/e8af08e40a698fb6a90caf2b.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "舞台是背景；只有精灵才有 x、y，移动积木只属于精灵。",
+      "file": "/audio/coach/v1/e5b3ed26b219dc6de8eb0168.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "回到小鸟，确认“移到 x y”还在它的绿旗脚本里，并且绿旗后落在鸟窝。",
+      "file": "/audio/coach/v1/a06036ee22996e2205257db1.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "在角色区选中“舞台”，把“移到 x y”拼到绿旗下面并应用，观察 Scratch VM 的真实结果。选中舞台仔细看：舞台没有 x、y，积木分类里也没有“运动”。确认小鸟的移动积木留在它自己的绿旗脚本里，再点“检查任务”。",
+      "file": "/audio/coach/v1/79c9ba0eb67d2530b12636e3.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-4/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "选中小橘猫，找到它“当角色被点击”下面的“说”。",
+      "file": "/audio/coach/v1/073d2bf7f7076a442724872e.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-4/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把默认的“你好！我是小橘猫。”改成你自己的话。",
+      "file": "/audio/coach/v1/393bf8a28a048b6b1f9f6d70.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-4/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "点小橘猫验证新开场白，再用“保存”存到本机或“导出 .sb3”。",
+      "file": "/audio/coach/v1/12b0e2d11a6cd0f0a809ea04.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-4/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "把小橘猫说的话改成你自己的一句话（1～20 个字），应用后点小橘猫验证，再保存为 .sb3。改完文字后点一下小橘猫，听它说出你的开场白，再点“检查任务”并保存作品。",
+      "file": "/audio/coach/v1/e575a5073f229197476c5273.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L01/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "公园新朋友完成",
+      "file": "/audio/coach/v1/84066ed55d74b839acb34986.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L01/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "春日公园里，小鸟飞迷路了，想回到大树上的鸟窝；小橘猫想和新朋友打招呼。你是第一次打开 Scratch 工作台：谁能动、谁能说话、谁只是背景？",
+      "file": "/audio/coach/v1/b35ae7e4f63b81fcfafc6824.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "选中小橘猫，看看它有哪些造型。",
+      "file": "/audio/coach/v1/c5cab0377e6f392bb2ba96be.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在“当角色被点击”下找“下一个造型”。",
+      "file": "/audio/coach/v1/9dc7d9b3f3f4e4a2c81c0f4f.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用绿旗回到站立，再点舞台上的小橘猫。留意它第一次换成什么样子。",
+      "file": "/audio/coach/v1/608d40b6b25f57ecd80a249f.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先猜一猜，再从“站立”造型点一下小橘猫，观察第一次变化。",
+      "file": "/audio/coach/v1/7a9d033831cbfbaea0646d4a.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先在角色区选中小橘猫。",
+      "file": "/audio/coach/v1/1e1756bbe3681e7ea7b71c62.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "找到绿旗下面的“换成……造型”。",
+      "file": "/audio/coach/v1/abb711d1085bb9d9ad09947c.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把下拉框从“站立”改成“挥手”，再点绿旗。",
+      "file": "/audio/coach/v1/c53bda84c4759918ea2478a9.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让小橘猫在绿旗后换成“挥手”。改好积木后点绿旗，再检查任务。",
+      "file": "/audio/coach/v1/5ec1f46274740d32524d7f47.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在小橘猫的脚本里找点击事件。",
+      "file": "/audio/coach/v1/f7199e145bf419204aad924e.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把“下一个造型”和“等待”留在同一个重复积木里面。",
+      "file": "/audio/coach/v1/93fb7bd0d71ffd86ff62a4ed.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把重复次数改成 3 或更多。可以用 0.2～1.0 秒的等待比较节奏。",
+      "file": "/audio/coach/v1/87dfbca365e9b236631a8076.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "在舞台上只点小橘猫一次，让它连续换至少 3 次造型。",
+      "file": "/audio/coach/v1/5a7f5ceac347b4b55e2eb062.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-4/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "看现象：你让“舞台”换成“挥手”造型，Scratch VM 报告舞台背景和小橘猫的造型都没有变化。",
+      "file": "/audio/coach/v1/f6312b00a8c160faf1e02573.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-4/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "想原因：“挥手”是小橘猫这个精灵的造型，舞台只有自己的背景（演出舞台），找不到叫“挥手”的造型，所以什么也没换。",
+      "file": "/audio/coach/v1/969b161ac7b876b1bea6d6c1.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-4/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "去修复：在角色区选中“小橘猫”，把它绿旗下面“换成（ ）造型”改成“挥手”，应用后点绿旗。",
+      "file": "/audio/coach/v1/3e51a6e791f1251ec30799c5.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-4/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "选中舞台，查看它的外观积木。检查时会用 Scratch 试一次把舞台换成“挥手”，看看舞台和小橘猫各有什么变化。",
+      "file": "/audio/coach/v1/0385251e70af9627703ead80.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-5/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "选中小鸟，查看它自己的造型。",
+      "file": "/audio/coach/v1/cb455600116a505f982bee16.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-5/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "找到小鸟绿旗下面的“换成……造型”。",
+      "file": "/audio/coach/v1/dee3fa7216dfab72f88635c1.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-5/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把“收翅”改成“展翅”，点绿旗，再点一下小橘猫检查舞蹈。",
+      "file": "/audio/coach/v1/09c0133f6442a575196bd650.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-5/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让小鸟在绿旗后展翅，保留小橘猫的挥手和舞蹈。检查通过后保存或导出作品。",
+      "file": "/audio/coach/v1/c9d36a8361bebe60d96d97b5.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "角色换造型完成",
+      "file": "/audio/coach/v1/a8a334519d210002f2f2480c.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L02/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "演出马上开始！小橘猫上台时要换成“挥手”造型和观众打招呼，被点一下还要跳一段换造型的舞；树上的小鸟也想换个造型来看演出。",
+      "file": "/audio/coach/v1/4cb2180a66f0750f4080b2a7.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "看一看点击绿旗后出现的背景。",
+      "file": "/audio/coach/v1/1596f2e81c738337fdd87849.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "背景属于舞台，背景脚本也要放在舞台下。",
+      "file": "/audio/coach/v1/164480665c71e1402b59801d.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "接好“当绿旗被点击”与“换成绿色草地背景”，再检查。",
+      "file": "/audio/coach/v1/76a6f5373838dad037201c37.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "选择舞台。从“外观”找到换背景积木，让它在绿旗后执行。先猜一猜：不用积木，仅选一个背景，重新点绿旗还会保持吗？",
+      "file": "/audio/coach/v1/272f98b402cf2ef02650a908.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "检查响起来的是“叽叽”还是“啾啾”。",
+      "file": "/audio/coach/v1/35aee9904415686c9b01ce99.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "声音列表跟随选中的角色。",
+      "file": "/audio/coach/v1/2b94d7c52c814155453afc7b.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在小鸟的点击事件下面选择“播放声音 啾啾”。",
+      "file": "/audio/coach/v1/7afcffc6e0e82187efea4d64.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "在小鸟的脚本里，把点击时播放的声音改成“啾啾”，再在舞台点小鸟听听。",
+      "file": "/audio/coach/v1/94dc221c60bf933f666ffff7.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "听一听是否有多声铃。",
+      "file": "/audio/coach/v1/24cde0f359d636dcfc0a6329.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "播放声音在“重复执行”里面。",
+      "file": "/audio/coach/v1/765fd1a9b1c04a798cd51c34.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先保留重复次数 3，点击绿旗后检查。",
+      "file": "/audio/coach/v1/5e26cdd638934edad761c304.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先预测开幕铃会响几次。保持舞台原来的重复脚本，点击绿旗听一听，再检查。",
+      "file": "/audio/coach/v1/cc499084e3aacdefff97051d.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-4/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "检查时看有几次铃声。",
+      "file": "/audio/coach/v1/df3266e1bc6051fcf7e7a4c2.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-4/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "每执行一遍循环就播放一次声音。",
+      "file": "/audio/coach/v1/c5cd6154b626a4fc8478052f.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-4/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把舞台脚本的重复次数改成 1，保留换背景和播放两块积木。",
+      "file": "/audio/coach/v1/565a4521f23684a310def7e7.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-4/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让音乐会每次开始只响一遍开幕铃，绿色草地仍然会出现。",
+      "file": "/audio/coach/v1/6902511acfd1b5cc3cc4524b.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-5/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "开场铃和歌声要各自出现。",
+      "file": "/audio/coach/v1/44879e2cbc881febaee74785.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-5/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "猫的对白应由猫的点击事件触发。",
+      "file": "/audio/coach/v1/10a042a2fa4c2cd93f114017.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-5/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "选小橘猫，改“说”的文字，再点猫试一遍。",
+      "file": "/audio/coach/v1/7c525d45b7992a817b57f238.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-5/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "给小橘猫写一句新的开场词，再检查背景、开幕铃与小鸟的歌声。",
+      "file": "/audio/coach/v1/aacb830acb3f75cc9bc0463d.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "音乐会已完成",
+      "file": "/audio/coach/v1/b4faa0e4d93ecad8c3d456bf.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L03/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "森林音乐会要开幕了！舞台要换上绿色草地背景，开幕铃响一次就请小橘猫主持；可现在点绿旗，开幕铃“叮咚叮咚叮咚”响个不停，把主持词都盖住了。",
+      "file": "/audio/coach/v1/7dfabf6f810b52d632f1eb2b.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "从小橘猫的绿旗脚本找出起点 x。",
+      "file": "/audio/coach/v1/19ff444fbc3cd2e9d00d7293.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "比较“面向 -90 方向”和“移动 100 步”，想想哪块积木决定朝哪边走。",
+      "file": "/audio/coach/v1/81cc9bc838904e6ae06097cd.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "点绿旗后，看看小橘猫停在起点左边还是右边，再检查任务。",
+      "file": "/audio/coach/v1/2476cc124d6f85917dc61624.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先猜小橘猫会朝哪边走。保留原来的方向，点绿旗看它停在哪里。",
+      "file": "/audio/coach/v1/9eb91c5f34c0b38489c1e8f1.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "小鱼在小橘猫的右边。",
+      "file": "/audio/coach/v1/5cae6b9cd005c928fa8e183c.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在小橘猫的绿旗脚本里，把“面向”的方向改成 90，再调移动步数。",
+      "file": "/audio/coach/v1/6df49e587a9bc85b8fed36ef.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "从 x -100 向右走 240 步会到 x 140。保持 y -70，再点绿旗试试。",
+      "file": "/audio/coach/v1/f27a03b4947993c43b7c99d5.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让小橘猫从 x -100、y -70 出发，停在小鱼区。小鱼区的 x 是 100～170，y 是 -90～-50。",
+      "file": "/audio/coach/v1/d4fceb127c6b0d21b4306cf1.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "四分之一圈是 90 度。",
+      "file": "/audio/coach/v1/99316466abfc9e25f99de967.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "选中风车，看看点击脚本中每次右转几度、一共重复几次。",
+      "file": "/audio/coach/v1/ddaa99d1ea2e8bd60469bb55.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "试试重复 3 次，每次右转 30 度。也可以搭配出别的 90 度。",
+      "file": "/audio/coach/v1/f1a5570903787c753fbeb8ba.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "点一下风车，让它累计右转 90 度。",
+      "file": "/audio/coach/v1/ec6ae049ff129afae197808f.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-4/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把小橘猫最后的 x 和起点 -100 比一比。",
+      "file": "/audio/coach/v1/003ebfb00c380cd45937dcf1.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-4/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "如果还没记录过向左走，先把“面向”改成 -90，检查一次。",
+      "file": "/audio/coach/v1/39fb49a5507b76cfe4ea1cd8.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-4/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把方向改回 90，再检查小橘猫的 x 有没有变大。",
+      "file": "/audio/coach/v1/3fc42ac4b7c2fc7b0bf1c281.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-4/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "对比小橘猫朝左走和朝右走的结果。让绿旗运行时它朝小鱼的方向走。",
+      "file": "/audio/coach/v1/1a2c04edd46426c4f453681e.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-5/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "小橘猫要停在小鱼区。给它写一句到达时说的话。",
+      "file": "/audio/coach/v1/5228ce61c915af67626da030.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-5/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "一整圈是 360 度。用重复次数乘每次右转的度数。",
+      "file": "/audio/coach/v1/c05159aa56f44ced3dcaa6ac.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-5/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "试试风车重复 12 次，每次右转 30 度。点绿旗看小橘猫，再点风车。",
+      "file": "/audio/coach/v1/737ea2a3eb46f946cbf23b84.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-5/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让小橘猫走到小鱼区并说一句新台词。点一下风车，让它转满一圈庆祝。",
+      "file": "/audio/coach/v1/a8ad8978b369156b461c6db8.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "运动积木初体验完成",
+      "file": "/audio/coach/v1/0cdee6e1fb1472b70efce601.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L04/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "小河边，小橘猫站在起点，小鱼在右边的“小鱼区”等它；旁边的风车一点就转。可现在点绿旗，小橘猫“嗖”地往左走，离小鱼越来越远！",
+      "file": "/audio/coach/v1/c42ca4989c0c7dd9af091b6f.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "看看小橘猫说完话后会广播哪条消息。",
+      "file": "/audio/coach/v1/b4dc57ee526d82682a4846b4.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "选中小鸟，找“当接收到”积木。",
+      "file": "/audio/coach/v1/569748e11f85b6f7f57e3695.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把小鸟在等的消息和小橘猫发出的消息比一比。",
+      "file": "/audio/coach/v1/4b804661c3791952baa91861.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先猜小鸟会不会说话。点绿旗重置舞台，再点小橘猫，听完开场白后观察小鸟。",
+      "file": "/audio/coach/v1/8ddb263fd6a1cb7c5aa4244a.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "选中舞台，找它的“当接收到 开场”脚本。",
+      "file": "/audio/coach/v1/22dd37f295d2f6484c171368.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在这个脚本里把要换的背景设为“灯光舞台”。",
+      "file": "/audio/coach/v1/4a4f7ac0ac6faa083d5e4c8b.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "点绿旗让幕布出现，再点小橘猫。观察灯光舞台是不是在开场白之后出现。",
+      "file": "/audio/coach/v1/de0eb92010429bede6da6da9.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让小橘猫说完开场白后广播“开场”。舞台收到消息后换成“灯光舞台”。",
+      "file": "/audio/coach/v1/8e3ab6501d9d23820ebebc71.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "绿旗会把小白兔送回右边后台。",
+      "file": "/audio/coach/v1/d20785845f2988b4c217cc83.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "选中小白兔，改它收到“开场”后“移到”积木中的 x。",
+      "file": "/audio/coach/v1/b26bcd5158e8ee1de6418d23.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "试试 x 0。点绿旗，再点小橘猫，看小白兔最后站在哪里。",
+      "file": "/audio/coach/v1/cac659051921e8578218221a.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让小白兔收到“开场”后走到舞台中间，x 在 -40～40。",
+      "file": "/audio/coach/v1/97f051fcce1d8f84a29cfe54.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-4/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "看小橘猫发出“开场”后，小鸟有没有说话。",
+      "file": "/audio/coach/v1/3064af5df46a19d78418be46.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-4/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "如果还没记录过小鸟不响应的样子，先让它等“谢幕”，检查一次。",
+      "file": "/audio/coach/v1/409b49cf8799984da844e833.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-4/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把小鸟的“当接收到”改成“开场”。点小橘猫，再检查小鸟是否开口。",
+      "file": "/audio/coach/v1/d487672e628e3006fded5f24.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-4/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "对比小鸟安静和开口的两次开场。修好小鸟听的消息，让它收到“开场”就说话。",
+      "file": "/audio/coach/v1/3874d009e3ec3024bd6bc154.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-5/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "给小鸟写一句自己的欢迎词，放进收到“开场”的脚本。",
+      "file": "/audio/coach/v1/4b064b6eed36df8e02525eaa.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-5/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "保留舞台的灯光背景和小白兔到中间的动作。",
+      "file": "/audio/coach/v1/8e476c0f3fc376c3456d4273.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-5/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "点绿旗，再点小橘猫。等主持人说完，看看三个对象有没有按你的安排响应。",
+      "file": "/audio/coach/v1/185e933c1dc53194dd138b4c.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-5/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "编一句小鸟的新欢迎词。一次“开场”广播让舞台亮灯、小白兔站到中间、小鸟说出新欢迎词。",
+      "file": "/audio/coach/v1/b255f2b02ced3777f02f20a7.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "广播第一条消息完成",
+      "file": "/audio/coach/v1/97a36eac784317c0d4b8a33d.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L05/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "动物小剧场要开演了！主持人小橘猫一被点击就喊“表演开始！”，再广播一条“开场”消息：舞台该亮灯、小白兔该跳到舞台中间、小鸟该唱欢迎歌。可是现在小鸟一声不吭……",
+      "file": "/audio/coach/v1/94c92b3f5d21f81421094d70.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "找到小橘猫的祝福，看看它说几秒。",
+      "file": "/audio/coach/v1/0d7d4dfed0b2f61e459b7a00.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "选中气球，看看它在说话前等待了几秒。",
+      "file": "/audio/coach/v1/cd6992c44c154f3ed5c0411b.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "点绿旗时留意气球开口的那一刻，小橘猫的话还在舞台上吗？",
+      "file": "/audio/coach/v1/20e23e9f965d482f48305c40.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先猜气球会不会抢话。保持原来的等待时间，点绿旗看两句话出现的先后。",
+      "file": "/audio/coach/v1/197e21a2ef30ba735575e667.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "蛋糕有“蜡烛熄灭”和“蜡烛点亮”两个造型。",
+      "file": "/audio/coach/v1/cbeaa2ed5c14597909294afd.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在蛋糕的点击脚本里找“换成……造型”和播放声音积木。",
+      "file": "/audio/coach/v1/863224ac5bfcf699aa8af898.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "让蛋糕先换成“蜡烛点亮”，再播放“生日歌”。点绿旗重置后试点蛋糕。",
+      "file": "/audio/coach/v1/6244637359bf22cd3dfec88e.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "点蛋糕后先点亮蜡烛，再播放生日歌。",
+      "file": "/audio/coach/v1/155a841305b64fad2e336e82.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "气球要往上飘，y 要变大。",
+      "file": "/audio/coach/v1/253fa856d8faeac8bf6f6c03.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "总共升高的步数是重复次数乘每次增加的 y。",
+      "file": "/audio/coach/v1/119b1490f20261d6f37aa284.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "试试每次增加 10，重复 6 次。气球会停在 y -30。",
+      "file": "/audio/coach/v1/ec21cf2f6428b9f4eacdcbe0.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让气球从 y -90 出发，最后停在彩带的高度 y -40～-20。",
+      "file": "/audio/coach/v1/4ff36b2de6a7613e80869f14.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-4/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "看看气球开口时，小橘猫的祝福是否还显示着。",
+      "file": "/audio/coach/v1/e9ed6881f11b6cec62d57908.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-4/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "如果还没记录过抢话，先把气球说话前的等待设为 0，检查一次。",
+      "file": "/audio/coach/v1/66feac0f946a8ecf5a45166b.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-4/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "试试让气球等 2 秒或更久，再点绿旗听两句祝福。",
+      "file": "/audio/coach/v1/3350d11ca47d91e0d60c2d50.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-4/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "看过气球抢话后，改好说话顺序。让小橘猫说完，气球才开口。",
+      "file": "/audio/coach/v1/7f9faab4de7f604d6d2890af.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-5/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "选中小橘猫，改绿旗脚本里说出的祝福。",
+      "file": "/audio/coach/v1/b7a9b3f3b0ff98907902e1c2.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-5/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "检查气球的等待、重复次数和每次增加的 y。",
+      "file": "/audio/coach/v1/d302a28a425af64b54f78830.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-5/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "点绿旗听完两句祝福，看气球停在哪里。再点蛋糕，检查声音响起时的蜡烛。",
+      "file": "/audio/coach/v1/9273f0b1c4a7b5b66385a8e0.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-5/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "写一句生日祝福。小橘猫先说，气球后说并飘到彩带上。点蛋糕时，蜡烛亮着唱生日歌。",
+      "file": "/audio/coach/v1/eb7c32731bf1565885c3813d.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "制作生日贺卡完成",
+      "file": "/audio/coach/v1/57fee5f6bca753d145c85e28.mp3"
+    },
+    {
+      "audioKey": "G2-U1-L06/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "小橘猫要给好朋友做一张会动的生日贺卡：点绿旗，小橘猫先说祝福，气球再说“许个愿吧！”并飘到彩带上；点蛋糕，蜡烛亮起来、生日歌响起来。可是现在气球一开场就抢着说话，蛋糕点了也不亮……",
+      "file": "/audio/coach/v1/59e0da33eb67af76a646efa6.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "小橘猫有四个走路造型，每个造型是一帧。",
+      "file": "/audio/coach/v1/282d6eb6cd71f8e271fb229a.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在小橘猫的循环里找到“下一个造型”后面的等待。",
+      "file": "/audio/coach/v1/37751b60c7de633d70178531.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "保留 0 秒等待，点绿旗，再看腿的变化。",
+      "file": "/audio/coach/v1/f9d24b5ed662aa687a346756.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先猜不等待时能不能看清脚步。点绿旗，对比小橘猫换动作和小鸟扇翅膀的速度。",
+      "file": "/audio/coach/v1/219cbcbe9acea1dd78b479e9.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "小橘猫从“走路1”开始。",
+      "file": "/audio/coach/v1/b52ed05ada2320659c04a36a.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "每做一次“下一个造型”就往前换一帧，第四帧后回到第一帧。",
+      "file": "/audio/coach/v1/3eb03bf62c73c32ade2d3189.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "试试重复 4 次或 8 次，绿旗后看看停在第几帧。",
+      "file": "/audio/coach/v1/11124f00034e519cc4897f20.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让小橘猫至少换 4 帧，最后停在“走路1”。",
+      "file": "/audio/coach/v1/1a9a28f631ea86a0cebb1642.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "小橘猫从 x -160 出发，需要向右走 260～330 步。",
+      "file": "/audio/coach/v1/9fbd78f2ea47ba8c608dbe6b.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用重复次数乘每次移动的步数，算出走了多远。",
+      "file": "/audio/coach/v1/597d2b9f178013186c7e8362.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "试试重复 12 次，每次走 25 步，最后会到 x 140。",
+      "file": "/audio/coach/v1/d490a08872e0b1bffe27a7db.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让小橘猫沿小路走到 x 100～170 的小屋门口。",
+      "file": "/audio/coach/v1/f7ff33a2f10a72e7504f097e.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-4/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "比较小橘猫和小鸟换造型的速度。",
+      "file": "/audio/coach/v1/48ffff6a430e8efc147ec964.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-4/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "如果还没检查过脚步太快的样子，先把小橘猫循环中的等待改成 0 秒，检查一次。",
+      "file": "/audio/coach/v1/e1cb0f1706678ac92581d5d4.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-4/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "试试把小橘猫的等待改成 0.2 秒，再点绿旗看看。",
+      "file": "/audio/coach/v1/6b7f734744cc4e3a9a09fb8b.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-4/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "看过脚步换得太快的样子后，调整等待，让每帧平均至少停 0.15 秒。",
+      "file": "/audio/coach/v1/7639394f5b3719c42984ef30.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-5/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "保留看得清的帧间等待，再检查最后的 x 和造型。",
+      "file": "/audio/coach/v1/63404d906ed2319d3106b0f5.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-5/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "可以把造型完整循环和走到门口合起来，比如重复 12 次、每次走 25 步。",
+      "file": "/audio/coach/v1/629c1fece6937e603152df6f.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-5/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "改循环后面的台词。点绿旗，看它走完再听它说话。",
+      "file": "/audio/coach/v1/c37f2dd1f289f7889d7b195d.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-5/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让小橘猫一步步走到门口，脚步看得清，停在“走路1”，并说出你写的新台词。",
+      "file": "/audio/coach/v1/e40a1a8407584c1eefaf38c0.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "让角色走路有帧动画完成",
+      "file": "/audio/coach/v1/c99caa829807457ee919e371.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L01/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "傍晚了，小橘猫要沿着小路走回小屋。它有 4 张走路造型（4 帧）：左右脚轮流向前。现在点绿旗，小橘猫像一阵风一样“滑”过去，腿快得看不清，还没走到门口就停下了……",
+      "file": "/audio/coach/v1/b9c9de7a51239102bcc58be6.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "舞台的“重复执行”没有填次数。",
+      "file": "/audio/coach/v1/efb6576421d1778a87021470.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "“下一个背景”每次把背景换成下一个。",
+      "file": "/audio/coach/v1/15256a1adcb383958c8a3252.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "点绿旗后留意背景换了几次、停没停，再检查任务。",
+      "file": "/audio/coach/v1/43d14b3bb7e839bc4b755c35.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先猜昼夜会一直换还是换 1 次就停。点绿旗，看舞台换背景。",
+      "file": "/audio/coach/v1/b32153fe8e4a4f27698283af.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "等待 1 秒时，一天一夜只有 2 秒。",
+      "file": "/audio/coach/v1/868f780957a6ef700d710745.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "选中舞台，在循环里把“等待”改成 3。",
+      "file": "/audio/coach/v1/191b57da5b1d9ec24697d8c3.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "点绿旗，看够 2 次切换、每段约 3 秒，再按红色停止按钮。",
+      "file": "/audio/coach/v1/2ae328303b9bc6f28126700b.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让白天和黑夜都长一点：把舞台循环里的等待改成 3 或更大，点绿旗看够 2 次切换，再按红色停止按钮。",
+      "file": "/audio/coach/v1/df8513c20f46d9dc606172f8.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "小橘猫现在听的是“夜晚”，所以只在天黑时说话。",
+      "file": "/audio/coach/v1/69c9f05189c124e9dcea77f6.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "选中小橘猫，把“当背景换成”改成“白天”。",
+      "file": "/audio/coach/v1/c26d844111079b9f99328015.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把它的台词改成早安的话。点绿旗，等背景换成白天再听。",
+      "file": "/audio/coach/v1/fceb7378fc9dac96280d554d.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让小橘猫在白天开口：把它的“当背景换成”改成白天，再改它的话。",
+      "file": "/audio/coach/v1/9341ae242afceaf6c569569b.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-4/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "看看猫头鹰开口时，舞台的背景是白天还是夜晚。",
+      "file": "/audio/coach/v1/9a8e5abc27cac41519175018.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-4/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "如果还没记录过它白天叫，先保持原来的“白天”检查一次。",
+      "file": "/audio/coach/v1/299772e76a12ea9634f2ff55.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-4/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把猫头鹰的“当背景换成”改成“夜晚”，再点绿旗。",
+      "file": "/audio/coach/v1/bd059dbd69f4003d08c26d0a.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-4/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "看过猫头鹰白天叫，再修好它：把它的“当背景换成”改成夜晚。",
+      "file": "/audio/coach/v1/585c14c9d6d6a5202a84a1d0.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-5/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "保留舞台 3 秒的等待和猫头鹰“当背景换成夜晚”。",
+      "file": "/audio/coach/v1/b9156407703c33d1a45f25d4.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-5/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "给猫头鹰写一句夜里的话（1～20 字）。",
+      "file": "/audio/coach/v1/4b09f47013bb00a02c6303b8.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-5/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "点绿旗，等猫头鹰在夜晚开口、小橘猫在白天开口。",
+      "file": "/audio/coach/v1/75c2035342807e7358d36b00.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-5/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "给猫头鹰换一句夜里的话：每段至少 3 秒，猫头鹰只在夜晚叫、小橘猫在白天开口。",
+      "file": "/audio/coach/v1/650179b86e287c77c1d934d0.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "制作昼夜交替完成",
+      "file": "/audio/coach/v1/e5025ee340f27e3f05586763.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L02/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "森林里白天过去是夜晚，夜晚过去又是白天，一直轮下去。舞台要不停地换背景；猫头鹰应该天黑才醒来“咕咕”叫，小橘猫天黑说晚安。可现在猫头鹰大白天就醒了，而且一天短得只有 1 秒……",
+      "file": "/audio/coach/v1/14f66e549e01933a75e19eb8.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在小鼓脚本里找套在一起的两个“重复执行”。",
+      "file": "/audio/coach/v1/b76133bbab3400bab533f245.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "里层的重复次数决定每小节有几下“咚”。",
+      "file": "/audio/coach/v1/00863be8cf012b6f4a9bffd5.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "原来的里层重复 4 次，外层重复 2 次。点绿旗，听一听你数得对不对。",
+      "file": "/audio/coach/v1/af7ac3d04c72c5c0be410549.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先猜小鼓一共会敲几下“咚”。点绿旗，数一数，重音另算。",
+      "file": "/audio/coach/v1/c57d21bdf6a4530065a26643.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "每听见一次重音，就结束一小节。",
+      "file": "/audio/coach/v1/a5418f0ce9a37f91f86460f5.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "选中小鼓，找到最外面包着整小节的重复积木。",
+      "file": "/audio/coach/v1/19b811da4a0a04555c95eb7a.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把外层重复次数改成 4，点绿旗数重音。",
+      "file": "/audio/coach/v1/f8f87049e6eea211ab9f2152.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让小鼓正好打 4 小节。每小节最后有一下重音。",
+      "file": "/audio/coach/v1/5791cc3d2a018595d77084ff.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "从一拍开始到下一拍开始，隔了多久？听听重音后的那一拍。",
+      "file": "/audio/coach/v1/465df63476320c676dc44611.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用“播放声音等待播完”时，间隔包含声音本身和后面的等待。“咚”长 0.18 秒，“嗒”长 0.06 秒，“啪”长 0.08 秒。",
+      "file": "/audio/coach/v1/7b4720cf9869e24838201601.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "试试“咚”后等 0.4 秒，重音后等 0.5 秒。也可以把两种声音都改用“播放声音”，再用相同的等待。",
+      "file": "/audio/coach/v1/84f833f03e4a3bf886e0a2e3.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "调两个等待，让“咚”之间和重音之后的平均拍间隔相差不超过 0.06 秒。",
+      "file": "/audio/coach/v1/525fbafbc5264996c876a698.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-4/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "每小节有几下“咚”？重音也算一拍。",
+      "file": "/audio/coach/v1/a8c5906bdefe37c80db9fd1a.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-4/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "如果还没记录过 5 拍，先把里层设成 4 次，检查一次。",
+      "file": "/audio/coach/v1/7cd09133fd8812b318e001ba.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-4/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把里层改成 3 次，留下最后一拍重音，就成了“咚、咚、咚、嗒”。",
+      "file": "/audio/coach/v1/a9e525bd0f66210d68a54c5b.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-4/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先听出每小节 5 拍，再用里层循环把每小节改成 4 拍。至少播放两小节来检查。",
+      "file": "/audio/coach/v1/ef3682d391363967f3490377.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-5/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "保留外层 4 次、里层 3 次，把小鼓的重音改成“啪”。",
+      "file": "/audio/coach/v1/8313fb62959cf11d323a843d.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-5/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "“啪”也比“咚”短。用“播放声音等待播完”时，试试“咚”后等 0.4 秒，“啪”后等 0.5 秒。",
+      "file": "/audio/coach/v1/ee35ebae4aaea3aef0dbd58e.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-5/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "改小橘猫的开场白。点绿旗，检查是不是听到了四组“咚、咚、咚、啪”。",
+      "file": "/audio/coach/v1/d94db876038a32ed3159ef24.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-5/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "编一段 4 小节的表演，每小节 4 拍，拍子均匀，重音用“啪”。给小橘猫写一句新开场白。",
+      "file": "/audio/coach/v1/b9bb3d06b70e211965a24339.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "音乐节奏舞台完成",
+      "file": "/audio/coach/v1/cb86661e421d4369dbeaeebc.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L03/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "音乐舞台上，小鼓要为小橘猫打节拍。乐队用的是“4 拍一小节”：咚、咚、咚、嗒，再从头来。可小鼓每小节敲成了 5 下，重音后面还停得特别久，节奏一拖一拖的……",
+      "file": "/audio/coach/v1/da4c24df4e8b6916e2ada117.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "找出蝴蝶的循环里每次右转几度。",
+      "file": "/audio/coach/v1/ae690a238152785d8d42d3fb.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把右转度数乘重复次数，算出总共转了多少度。",
+      "file": "/audio/coach/v1/fa78c75133dfd78dc968bdad.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用 6 × 45 和一整圈的 360 度比一比，再看蝴蝶最后停在哪里。",
+      "file": "/audio/coach/v1/fde88a1b18f072346fcae940.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先猜蝴蝶能不能飞回起点圈。保留原来的次数和角度，点绿旗观察。",
+      "file": "/audio/coach/v1/be8ee3e2be2f7084b977415a.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "移动画出一段路线，右转改变下一段的方向。",
+      "file": "/audio/coach/v1/20920151a48bb58be58fcdb0.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "每圈的累计转角是 360 度。",
+      "file": "/audio/coach/v1/dbcb8402b46f5853919a98e5.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "试试重复 8 次，每次移动 40 步、右转 45 度。",
+      "file": "/audio/coach/v1/b9ba900896083578ee9dd154.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让蝴蝶飞完一整圈或几整圈，最后离起点不超过 12 步。",
+      "file": "/audio/coach/v1/6804d64b5ef46ad5c124d2ac.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "两圈一共转 2 × 360 度。",
+      "file": "/audio/coach/v1/5ef5ddc48d4c5e576b6f752f.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "可以保留每次转的度数，再把能飞一圈的重复次数加倍。",
+      "file": "/audio/coach/v1/fe04b8a03e4021a3feda289b.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "试试重复 16 次，每次右转 45 度，再看落点。",
+      "file": "/audio/coach/v1/649a4ddeee9b103c3e7c2da6.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让蝴蝶累计右转 720 度，绕两圈后飞回起点圈。",
+      "file": "/audio/coach/v1/5e5b374ee4fe8c981d1eb064.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-4/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "查看蝴蝶的总转角和落点。",
+      "file": "/audio/coach/v1/628f87aaf5c14b158e634eda.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-4/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "如果还没检查过没转满整圈的路线，先试重复 6 次、每次右转 45 度。",
+      "file": "/audio/coach/v1/4f87ab5b0f210cffe777481d.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-4/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "修好时可以改次数或角度。试试 6 次，每次右转 60 度。",
+      "file": "/audio/coach/v1/530cce66eb7ec2dbac6e4c41.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-4/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "对比蝴蝶转不到整圈和转满整圈的落点，让它飞回起点。",
+      "file": "/audio/coach/v1/ca3212367774e2da23130201.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-5/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "多飞几小段，每次少转一点，路线看起来会更圆。",
+      "file": "/audio/coach/v1/a6958a82fb86a1458e0b0682.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-5/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在重复积木中保留“移动”和“右转”。试试 12 次，每次移动 20 步、右转 30 度。",
+      "file": "/audio/coach/v1/86b4a936dc72f1801cfdc726.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-5/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把循环后的话改成你写的台词。点绿旗看它有没有飞回起点再开口。",
+      "file": "/audio/coach/v1/ea75367620c36d1de00eae2a.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-5/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "飞出至少 10 段移动组成的整圈路线，回到起点圈，再让蝴蝶说一句自己的台词。",
+      "file": "/audio/coach/v1/5e6354437eff2cc88a2cd51d.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "循环飞舞的蝴蝶完成",
+      "file": "/audio/coach/v1/acc35c0fba7ce7258605ac1c.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L04/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "花园里，蝴蝶从花朵旁边的起点圈出发，想绕着花园飞一圈再回到起点。它每次飞一段、转个弯、扇一下翅膀。可现在它飞了 6 段就停在半路，头还朝着上面……",
+      "file": "/audio/coach/v1/82078ab10238114775127a23.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "选中舞台，找绿旗下广播的消息。",
+      "file": "/audio/coach/v1/bde881cd89d78001b156044c.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "比较小狐狸和小白兔的“当接收到”积木。",
+      "file": "/audio/coach/v1/a5ab0c814e776b1f6cbebaeb.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "保留原来的消息，点绿旗等一等，看看小白兔有没有回应。",
+      "file": "/audio/coach/v1/c8db1579edef6bb0daaff7c8.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先猜小白兔会不会上台。点绿旗，看看“开演”后谁先开口，谁还在后台。",
+      "file": "/audio/coach/v1/3f2521e30c38563aa315c128.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "两只精灵都要听“开演”。",
+      "file": "/audio/coach/v1/9208aa67fdd4f6989e42bf46.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在小白兔的收听脚本里找上台前的等待。",
+      "file": "/audio/coach/v1/d2e0ad53468533f6819481e0.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "让小白兔收到“开演”，把等待设为 0 秒，点绿旗看它和小狐狸是否一起说话。",
+      "file": "/audio/coach/v1/5cbb9a013cae704a1ee53808.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "用同一条“开演”广播叫两只精灵一起亮相。两句台词开始的时间相差不超过 0.15 秒。",
+      "file": "/audio/coach/v1/96862782967b9883137cbea8.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "保留同一条广播，让两只精灵都收到“开演”。",
+      "file": "/audio/coach/v1/6769eff92d8459ba4fc92364.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在小白兔收到消息之后、上台之前安排等待。",
+      "file": "/audio/coach/v1/c870674eb2025d5a8d23cad9.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把小白兔的等待调到 1 秒。点绿旗，听两句台词的先后。",
+      "file": "/audio/coach/v1/b906654651ad1b1d942d7c23.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让小白兔比小狐狸晚约 1 秒开口，时间差在 0.9～1.1 秒。",
+      "file": "/audio/coach/v1/09e837fba9f46602b2c34d5c.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-4/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "对一对舞台发出的消息和小白兔在听的消息。",
+      "file": "/audio/coach/v1/d258480ad7d3ff9a9a067e01.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-4/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "如果还没记录过小白兔没响应，先把它在听的消息改成“谢幕”，检查一次。",
+      "file": "/audio/coach/v1/8b25bbd232157e4510b6347e.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-4/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "再把小白兔改成“当接收到 开演”。点绿旗，检查两只精灵是否都开口。",
+      "file": "/audio/coach/v1/bb7e894e9021d8b3d1ec9f95.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-4/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "看过小狐狸开口、小白兔没响应的场面后，修好小白兔的收听脚本，让它也上台说话。",
+      "file": "/audio/coach/v1/1aff0e40ecd032469157d4de.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-5/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "保留两只精灵的“开演”收听脚本。",
+      "file": "/audio/coach/v1/2838c32f22000763818ab873.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-5/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "想让小白兔一起亮相就等 0 秒，也可以让它等 0.5 秒，稍晚一点。",
+      "file": "/audio/coach/v1/4eb0548d38db1af8e1d1f7b5.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-5/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "分别改两只精灵的台词。点绿旗，确认两句新对白都出现。",
+      "file": "/audio/coach/v1/32eb2a19760795c52b48b86e.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-5/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "给小狐狸和小白兔各写一句新台词，让它们听到同一个“开演”后，按你选的时机上台说话。",
+      "file": "/audio/coach/v1/9d00d5e5995d0337109a3432.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "两只精灵同步表演完成",
+      "file": "/audio/coach/v1/0f1835cf34686de218b4c90a.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L05/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "森林剧场今晚演出！点绿旗，舞台广播“开演”，开演铃响起，小狐狸从左边后台跳上台。可是它的搭档小白兔一直待在右边后台不出来……导演还想让两只精灵先一起亮相，再排一版“兔子晚 1 秒登场”。",
+      "file": "/audio/coach/v1/7e098eff59e773ebdf053eea.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在小橘猫收到“结尾”的脚本中找到“停止”积木。",
+      "file": "/audio/coach/v1/7377d56a4681dd3bbbaeb287.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "找找小鼓在什么脚本里一直敲鼓。",
+      "file": "/audio/coach/v1/3876cdc3189e2de5d6cacc5d.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "保留“停止 这个脚本”，等到谢幕后听听鼓还响不响，再检查任务。",
+      "file": "/audio/coach/v1/d047883670ebb8480c4a2b52.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先猜小鼓谢幕后还会不会响。点绿旗，等小橘猫说完谢幕词后再观察鼓声。",
+      "file": "/audio/coach/v1/e2a47b1545410ecad5a01a54.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "找出小橘猫和小鼓各自收到“中段”的脚本。",
+      "file": "/audio/coach/v1/70f03e4d05c24922c6d99391.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "小鼓用“播放声音”开始敲鼓，两个循环里的等待决定了舞步和鼓点的快慢。",
+      "file": "/audio/coach/v1/a6f13a1873c2d579092e96f5.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "试试小橘猫换造型后等 0.5 秒，小鼓敲一下也等 0.5 秒。",
+      "file": "/audio/coach/v1/2705e693dad6f02ecf07ed0c.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让小橘猫的舞步踩上小鼓的拍子。中段至少有 6 帧和 6 拍，换帧和鼓点的时间相差不超过 0.1 秒。",
+      "file": "/audio/coach/v1/58e5ddd3970201e7ed3d770a.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "两个等待都在舞台的绿旗脚本里。",
+      "file": "/audio/coach/v1/ee1d551153ab7a0483445751.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "第一个等待是开头的时长，第二个等待是中段的时长。",
+      "file": "/audio/coach/v1/2158e6f4913c94652be7eb5c.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "试试开头等 5 秒，中段等 35 秒。两段加起来是 40 秒。",
+      "file": "/audio/coach/v1/facae2d84a3e15cad5ead6c0.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让舞台依次广播“开头”“中段”“结尾”。从“开头”到“结尾”安排 30～60 秒。",
+      "file": "/audio/coach/v1/a3b98c355c242831dfb3e026.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-4/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "想一想，“停止 这个脚本”会停止小鼓自己的循环吗？",
+      "file": "/audio/coach/v1/f7f99937b34b01bb9c5190b0.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-4/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "如果还没记录过谢幕后继续播放的现象，先用“停止 这个脚本”检查一次。",
+      "file": "/audio/coach/v1/a8e34233a0fe6b99ec834ac6.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-4/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在小橘猫收到“结尾”的脚本里改成“停止 全部脚本”，再完整播放一遍。",
+      "file": "/audio/coach/v1/188385cb9e9611122dd18e4d.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-4/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "看过谢幕后还有动作或鼓声的场面，再让小橘猫结束所有脚本。",
+      "file": "/audio/coach/v1/6f57e825cc4a19b9a3ae0546.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-5/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "选中小橘猫，分别改“开头”和“结尾”脚本中的两句台词。",
+      "file": "/audio/coach/v1/99600a39abfceda840b8d7e0.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-5/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "保留舞台的两个等待和猫、鼓同步的节拍。",
+      "file": "/audio/coach/v1/5851190cc589502db1efcdda.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-5/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "完整播放，等谢幕词说完，确认舞步和鼓声都停下。检查通过后保存作品。",
+      "file": "/audio/coach/v1/f34090eca3f93fafc4d877df.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-5/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "给短片写新的开场白和谢幕词。三幕顺序播放，中段舞步踩上鼓点，30～60 秒到“结尾”，谢幕后全部停止。",
+      "file": "/audio/coach/v1/b79014b28723b23215d70150.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "音乐动画短片完成",
+      "file": "/audio/coach/v1/0a675a5e3315384ed203c485.mp3"
+    },
+    {
+      "audioKey": "G2-U2-L06/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "小橘猫要拍一部自己的音乐短片：开场打招呼，中段跟着小鼓跳舞，结尾谢幕。可是试映时，猫的舞步和鼓点总是对不上；谢幕以后，小鼓还在“咚咚咚”，小橘猫也还在一直换动作，短片停不下来……",
+      "file": "/audio/coach/v1/403910e616383ce18b4bbe7b.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "点绿旗后，小船在 x 0。",
+      "file": "/audio/coach/v1/870b485bd24bc05b4436f5de.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "找到小船按右键时运行的“将 x 坐标增加”积木。",
+      "file": "/audio/coach/v1/22ec2c57f9657ba0c9dcb22f.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "分别从原点按右键和左键，看每次按键后 x 变大还是变小。",
+      "file": "/audio/coach/v1/f72f9fb403086e3faf173615.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先猜右方向键会让船去哪边。从原点按一下右键，再点绿旗回到原点，按一下左键作比较。",
+      "file": "/audio/coach/v1/77633277fc005fafd447093c.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先点绿旗回到原点。",
+      "file": "/audio/coach/v1/194f7f8accd8c13647859c92.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在右方向键脚本里，让“将 x 坐标增加”用 10。",
+      "file": "/audio/coach/v1/51b79eae0a72da9df7fd7853.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "一次按一下右键，小船应依次到 x 10、20、30。",
+      "file": "/audio/coach/v1/fc5f5e307b7ee17497c9a26c.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "从 x 0 出发，按三次右方向键，每次向右 10 步，到达 x 30。",
+      "file": "/audio/coach/v1/9ffc0dd42e40ace6662aa36a.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "右方向键让 x 变大，左方向键要让 x 变小。",
+      "file": "/audio/coach/v1/4a256923599dbb0ac9d0c25a.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "试着让左键移动的步数抵消右键移动的步数。",
+      "file": "/audio/coach/v1/700ad6d7c5b47b2536b93100.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "例如右键用 10、左键用 -10。点绿旗后按右键、左键各一次。",
+      "file": "/audio/coach/v1/e5e959eeae771825619b8594.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "从原点按一次右方向键开出去，再按一次左方向键开回 x 0。",
+      "file": "/audio/coach/v1/d9f05b63fc8da1c9e4044dfe.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-4/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "从 x 0 按左方向键，看看 x 怎么变。",
+      "file": "/audio/coach/v1/ff362909e342121492ccb4dc.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-4/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "如果还没记录过左键往右走，先把左键脚本的 x 增量设成 10，检查一次。",
+      "file": "/audio/coach/v1/72f14619de71635ae5b3d5c3.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-4/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把左键脚本改成增加负数，例如 -10。点绿旗再试一次左键。",
+      "file": "/audio/coach/v1/6f2526237889c32cbe1ac31a.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-4/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "看过按左键也向右走的现象，再修好它。点绿旗后按一次左键，小船应向左走。",
+      "file": "/audio/coach/v1/0bdfdd5f4a640da950badb0e.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-5/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "右方向键的 x 增量用正数，左方向键的 x 增量用负数。",
+      "file": "/audio/coach/v1/f469c935e57b8d64278615a1.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-5/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "左右每次移动的步数可以不同。想想怎样让向左和向右的总步数相等。",
+      "file": "/audio/coach/v1/4a02fd4d21df5b6a1960a327.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-5/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "试试右键 20、左键 -5。按一次右键开出去，按四次左键开回来。",
+      "file": "/audio/coach/v1/814f345dee9a21d065e89e69.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-5/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "设计一条从 x 0 出发、最后回到 x 0 的巡逻路线。每次按键往正确方向走 1～20 步，至少改动一个键原来的 10 步。",
+      "file": "/audio/coach/v1/708a123c24d60ccb2f8c9cdf.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "键盘控制小船完成",
+      "file": "/audio/coach/v1/9dd7afa897753e4e94d4b800.mp3"
+    },
+    {
+      "audioKey": "G2-U3-L01/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "海洋巡逻小船要接受左右方向键指挥：按右键往右开，按左键往左开。可现在按左键，小船居然也往右开，永远回不来了……",
+      "file": "/audio/coach/v1/9969da3a3d8cdd90e1763de5.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先观察舞台：六颗星星一样大，说明积木没有使用每次传入的尺寸。",
+      "file": "/audio/coach/v1/40821f210fd712860ed35889.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "找到“定义 画星形 大小”，看循环里的“移动 20 步”是不是写死了。",
+      "file": "/audio/coach/v1/d21c4856dd377e34a90456b6.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把“大小”参数拖进移动积木的数字槽，替换 20；六次调用会各自传入不同尺寸。",
+      "file": "/audio/coach/v1/da567c65aa13afad4fd671de.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "点绿旗，看看六颗星星是不是一样大。打开“画星形”的定义，把移动步数从固定数字改成接收“大小”参数，再运行。",
+      "file": "/audio/coach/v1/a1859998b95a3aa0d5c93969.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "尺寸序列由绿旗下方的“将 size 设为”和“将 size 增加”两块积木控制。",
+      "file": "/audio/coach/v1/e19fb52bed1b64c65373e133.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "一块决定第一颗星的大小，另一块决定相邻两颗的差。",
+      "file": "/audio/coach/v1/624a5abe99633764edc9b948.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把起始的 20 改成 30，再把每次增加的 20 改成 10，保存后重新运行。",
+      "file": "/audio/coach/v1/930c16a13f4324e5cf1db9aa.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "六颗星星现在会变大了。把绿旗下方“将 size 设为”和“将 size 增加”改掉（例如从 30 开始、每次加 10），让旗子换上新的尺寸节奏。",
+      "file": "/audio/coach/v1/f708ba07c9f905566e7ad7b4.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "自制积木可以接收不止一个参数。",
+      "file": "/audio/coach/v1/1f2907d1b221c9536b7a7272.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在定义上点“添加输入项”，输入“颜色”，再把它拖进“将画笔颜色设为”。",
+      "file": "/audio/coach/v1/041079737b1c84432072e9be.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "六次调用各填一个不同的颜色数值，例如 0、30、60、90、120、150。",
+      "file": "/audio/coach/v1/e61a29adcafd8f7be51b1402.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "给“画星形”再加一个“颜色”参数：在定义里用颜色参数设置画笔颜色，六次调用分别传入不同颜色。六颗星星仍要按尺寸从小到大。",
+      "file": "/audio/coach/v1/1cc519a7f0121dce6a6b679a.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L01/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "六颗星星旗完成",
+      "file": "/audio/coach/v1/927a3e12ccfa1be37af47345.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L01/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "星际旗帜工坊要挂出六面大小不同的星星旗。画笔的程序员把“画星形”做成了自制积木，可每面旗都一样大。找出参数没有接上的地方，让六颗星星按尺寸长大。",
+      "file": "/audio/coach/v1/a175ee2af115a3372d85c6e4.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "看一看屏幕上出现了几颗。",
+      "file": "/audio/coach/v1/d0578ceca80b04df839f5d04.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "一颗流星对应一个克隆体。生成循环控制有几颗。",
+      "file": "/audio/coach/v1/50256bb805102b063fa6264e.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在绿旗下的重复循环里保留克隆体和等待，把重复次数改成 10。",
+      "file": "/audio/coach/v1/ad792bf9004fd10124ae973b.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "预测会出现几颗流星。用绿旗试运行，再调整流星发生器，让它每 0.3 秒生成一颗，一口气生成十颗。",
+      "file": "/audio/coach/v1/e14430347683e0b3fe33c033.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把目光移到舞台底边。",
+      "file": "/audio/coach/v1/e8f8b032f430ec9a2b1dfb40.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "原角色隐藏和克隆体消失是两回事。",
+      "file": "/audio/coach/v1/85420942ad82e4537b29a8e0.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "保留原有的下落和缺失的删除动作，检查会报告剩下的分身。",
+      "file": "/audio/coach/v1/4e4c3403bb596205778ccd8b.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先不改下落脚本。看完一整场流星雨，说说掉到舞台底部之后，流星去了哪里？然后检查。",
+      "file": "/audio/coach/v1/35a18b43d630a955d9cbe6e1.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "删除太早，看不到完整的下落。",
+      "file": "/audio/coach/v1/b19e39a5eec43e42f7e6db8d.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "结束的是“作为克隆体启动”的这段脚本。",
+      "file": "/audio/coach/v1/544f12f45b29d05a62d76fc3.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把“删除此克隆体”接到下落循环的底部，留在循环外。",
+      "file": "/audio/coach/v1/7f707fe3a44d9ab4bdf34f96.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "从控制分类拖入删除此克隆体，放到下落脚本最后。再点绿旗，确认流星仍然落到地面，然后才消失。",
+      "file": "/audio/coach/v1/7935bb083c46fbf22ca7666b.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-4/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "想想每颗分身都要执行的动作。",
+      "file": "/audio/coach/v1/e2605004f803b3a27a17eb23.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-4/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "“定义”里的动作只会在调用自制积木时执行。",
+      "file": "/audio/coach/v1/0eaf43e2621aaed0252856ab.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-4/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "试试把“显示”下面的整段动作接到“定义”下，再把自制积木接在“当作为克隆体启动”下面。",
+      "file": "/audio/coach/v1/c6a3f7aa8713140591110d31.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-4/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "把流星出现、下落和退场的动作封装成一个自制积木，在分身启动时调用。十颗分身仍要各自落到底部，再消失。",
+      "file": "/audio/coach/v1/d8527fbb2f6e5325d2c8048f.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L02/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "流星雨项目已完成",
+      "file": "/audio/coach/v1/ab1cb76dd732d82854014478.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L02/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "星球防卫站正在测试流星发生器。先预测一颗流星的生命过程，再修好发生器，让十颗流星落到地面后各自退场。",
+      "file": "/audio/coach/v1/22c5fd87b2fcc6975d72dd66.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "列表监视器就在舞台左上角，能看到每次加入的内容。",
+      "file": "/audio/coach/v1/322d32709d6a57b537e1a94a.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "找到“将……加入背包”积木，检查文字是不是写错了。",
+      "file": "/audio/coach/v1/624916bd4ec586925b8e4c3b.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把第二块加入积木的文字改成“绳索”，再补一块“将钥匙加入背包”。",
+      "file": "/audio/coach/v1/ae64e7210da00e59426b52e2.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "运行一次，看看背包列表。把写错的“绳子”改成“绳索”，并在末尾加入“钥匙”，让背包依次是罗盘、绳索、钥匙。",
+      "file": "/audio/coach/v1/0a0b66f1f50fd4047de47a74.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "列表的项从 1 开始数：罗盘是第 1 项，绳索是第 2 项。",
+      "file": "/audio/coach/v1/f06b2e074e16935c4a5dd312.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在列表分类找“删除背包的第几项”。",
+      "file": "/audio/coach/v1/dbf4d7dc33e581262e17f9ff.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把数字填成 2，放在两次加入之后，保存后再看列表监视器。",
+      "file": "/audio/coach/v1/3f10fade93255ee06f01c828.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "三件装备已经齐了。用“删除背包的第 2 项”取出绳索，让背包剩下罗盘和钥匙。",
+      "file": "/audio/coach/v1/3493f94851d2bffd734e0961.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "Scratch 的列表不会因为重新运行就自动清空。",
+      "file": "/audio/coach/v1/b40980ee9081cd0877989532.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "列表分类里有“删除背包的全部项目”。",
+      "file": "/audio/coach/v1/81f8d34e6ba7e26033e719ed.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把它接在绿旗下面、第一次加入之前，然后连续检查两次。",
+      "file": "/audio/coach/v1/e9595e403abf294924f9f6d9.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "连点两次绿旗，观察背包会不会变成六件。在绿旗开头先清空背包，再做整理；验证两次运行的背包都一样。",
+      "file": "/audio/coach/v1/6fe3a5484d4000272921f8c7.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L03/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "背包整理完成",
+      "file": "/audio/coach/v1/b304a5db6ff08a847e074c04.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L03/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "探险机器人要出发了。背包用一张 Scratch 列表记录装备，可管理员把“绳索”写成了“绳子”，还漏了钥匙。整理好背包，再用位置删除取出中间那件，最后让重复探险也保持整洁。",
+      "file": "/audio/coach/v1/a5b59f099a445b8fc56e676b.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "状态变量已经在左上角监视器里，按右键时它会变成 1。",
+      "file": "/audio/coach/v1/91cf32a671f344327e8bb26a.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "找到“重复执行”里的三段“如果……那么”，看每段切换的造型。",
+      "file": "/audio/coach/v1/474725870e379643309a64bc.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "从“外观”拖入“换成奔跑造型”放进状态 1 的空槽，再点开状态 2 的造型下拉框改成受伤。",
+      "file": "/audio/coach/v1/888901b3be3d90201ec92c75.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "按住右方向键冲向尖刺，主角的造型一直不变。造型映射脚本里，状态 1 的“如果”还空着，状态 2 又错误地换成了待机。给状态 1 拖入“换成奔跑造型”，再把状态 2 改成受伤。",
+      "file": "/audio/coach/v1/31e4db1907c1d8f1672a5a7c.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "移动脚本现在只看右方向键。",
+      "file": "/audio/coach/v1/0980d28e23a309d38fb57b54.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "再加一个条件：状态等于 1。",
+      "file": "/audio/coach/v1/63d288677f7cf084e54d1a99.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用“与”把“按下右键”和“状态 = 1”连起来，放进移动判断。",
+      "file": "/audio/coach/v1/5bcb6b9301f5ca0f669f397b.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "现在造型会变了。给移动脚本加上条件：只有状态是 1 时才向右移动。受伤状态不应该继续往前冲。",
+      "file": "/audio/coach/v1/0eb2fcc94e65c3b7e47d47cc.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "尖刺脚本每一帧都在判断，所以会连续扣血。",
+      "file": "/audio/coach/v1/88efa77a1efe64c4fca403c9.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在判断里再加“状态不是 2”，受伤期间就不会重复进入。",
+      "file": "/audio/coach/v1/c02af7079598248c0f517b47.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "受伤后把 x 减小 60、等待 1 秒，再把状态设回 0。",
+      "file": "/audio/coach/v1/4d0243a1fe502b776563c401.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "现在碰到尖刺会一直扣生命。改成：碰到时只扣 1 点，向后弹开，等 1 秒恢复待机；同一次碰撞不能反复触发。",
+      "file": "/audio/coach/v1/731aae2e28f9d3f9a8a87f60.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L04/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "状态机训练完成",
+      "file": "/audio/coach/v1/c866272f6fac1f3e76d99cc3.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L04/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "训练室里的主角有三种状态：待机、奔跑和受伤。状态变了，造型、移动和碰撞反应都要跟着变。帮主角把“状态”真正用起来。",
+      "file": "/audio/coach/v1/eb687fac28addb93fc16d41f.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "关卡变量已经是 2。",
+      "file": "/audio/coach/v1/4dc1cd746f5f687fba8ec8e1.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "生成次数决定克隆体数量，不能直接写 5。",
+      "file": "/audio/coach/v1/9ce85190b96831f69fc5bc17.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把重复次数换成“3 + 关卡”的加法积木，再运行。",
+      "file": "/audio/coach/v1/9444194e84651eaa5f1f3f1b.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "运行后数一数：现在只出现 3 架。把生成次数改成“3 + 关卡”，让第 2 关出现 5 架。",
+      "file": "/audio/coach/v1/5b0a4030124e4da37eb795c9.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "名单监视器里第一项是不是“敌人0”？那是上次失败尝试留下的积木，不是克隆体加的。",
+      "file": "/audio/coach/v1/819d6401eceaa002de0fa978.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "碰到防御网后先减少存活、增加已消灭，再删除克隆体。",
+      "file": "/audio/coach/v1/3c7b85c77ccec2e8a98c4a6a.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "删掉“将敌人0加入敌人名单”，再把“删除此克隆体”接到克隆体脚本末尾。",
+      "file": "/audio/coach/v1/63de4821ddd18f714ca341e2.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "检查敌机是不是都沿不同跑道下降，碰到防御网后消失，并且存活变 0、已消灭变 5。名单开头还多着一架不存在的“敌人0”，把这块积木拿掉，并让每架敌机退场后真的删除克隆体。",
+      "file": "/audio/coach/v1/509d066a9497b3acce8726a9.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "名单和变量在重新运行时会保留上一次的值。",
+      "file": "/audio/coach/v1/b1358841518347fe98f4a18e.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "列表分类有“删除敌人名单的全部项目”。",
+      "file": "/audio/coach/v1/54ffd74feba73b608133f378.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把清空放到生成循环之前，然后连续检查两次。",
+      "file": "/audio/coach/v1/91acdead24cc1be7048655a7.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "连点两次绿旗。观察敌人名单会不会变成十项。在绿旗开头清空名单，再让每次运行都得到敌人 1 到敌人 5。",
+      "file": "/audio/coach/v1/879c36b8f6fe6bdb0f962a75.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L05/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "敌机编队完成",
+      "file": "/audio/coach/v1/481a40fc312fa4c1e13f8a7f.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L05/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "太空防线要按关卡放出敌机。每架敌机都从上空出现、沿自己的跑道下降，碰到防御网后只退场一次，名单和计数不能乱。",
+      "file": "/audio/coach/v1/58f8664eba18f4cf72b4adb0.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "光弹角色已经有“作为克隆体启动”的脚本，缺的是生成。",
+      "file": "/audio/coach/v1/566dc51c940514219b4adf48.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在飞船的开火判断里找“创建光弹的克隆体”。",
+      "file": "/audio/coach/v1/b0d2c19a142a9f5cca66eb45.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把它放在设置冷却之前，再按空格观察光弹从炮口出发。",
+      "file": "/audio/coach/v1/cc952b6a33fb4151f5db4104.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "按空格试试，现在只有冷却在变，没有光弹。在开火脚本里生成一枚光弹克隆体，让光弹从炮口向上飞。",
+      "file": "/audio/coach/v1/f1682d929495f1681caa218d.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "胜负判断要反复检查，所以放进“重复执行”。",
+      "file": "/audio/coach/v1/f915efbc5f0dbb3562e5a38b.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "结束前先判断“游戏结束 = 0”，避免重复触发。",
+      "file": "/audio/coach/v1/b333fbc244fcac94ed1ee563.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "依次设置游戏结束、广播胜利、广播清理，字幕员会显示胜利文字。",
+      "file": "/audio/coach/v1/45b5334e3f21aae256f2b1cd.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "击落五架敌机后游戏应该结束。加一段判断：得分大于 4 且还没结束时，把游戏结束设为 1，广播“胜利”，再广播“清理”。",
+      "file": "/audio/coach/v1/eacac006155d284506dedac6.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "失败和胜利一样，只需要触发一次。",
+      "file": "/audio/coach/v1/60ae25b1abceadbee8937764.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用“生命 < 1”和“游戏结束 = 0”一起判断。",
+      "file": "/audio/coach/v1/76e83e6285401fb52b4d3442.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "设置游戏结束为 1，再广播失败和清理，让场上分身退场。",
+      "file": "/audio/coach/v1/8d60c02aeeff1ed27f920c18.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "三架敌机越过防线后，生命会变成 0。补上失败判断：生命小于 1 且游戏还没结束时，设置游戏结束、广播“失败”和“清理”。",
+      "file": "/audio/coach/v1/1410e94148dc5019ecbcf7a8.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-4/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "重新开始要回到和第一次绿旗相同的起点。",
+      "file": "/audio/coach/v1/7483676c60e0d1d59af5853a.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-4/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "看着绿旗脚本，把漏掉的变量逐个补进 R 键脚本。",
+      "file": "/audio/coach/v1/47e14a23cd8b66de1727845f.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-4/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "最后广播“开始游戏”，敌机生成循环才会重新工作。",
+      "file": "/audio/coach/v1/59e302fc31ed16c2af9a343c.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-4/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "失败后按 R，现在只把得分清零，生命和结束状态还留着。让 R 键把得分、生命、游戏结束、冷却全部复位，广播“开始游戏”，并重新生成敌机。",
+      "file": "/audio/coach/v1/4749ef109acedad1ea413486.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L06/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "星际防御完成",
+      "file": "/audio/coach/v1/98f7772b82abaa3cac2122df.mp3"
+    },
+    {
+      "audioKey": "G3-U1-L06/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "最后一关：飞船要在敌机越过防线前把它们击落。凑齐五次命中就胜利，生命用完就失败，按 R 还能重新开始。把开火、胜负和重开连成完整游戏。",
+      "file": "/audio/coach/v1/dcf2e1c045a1a0ce2e9fa3e1.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "入口不只是改状态，还要让画面和伙伴都知道冒险开始了。",
+      "file": "/audio/coach/v1/978406394318d942acceaf7a.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在“当按下空格键”的脚本里，找到“将游戏状态设为 1”的下面。",
+      "file": "/audio/coach/v1/13c65eca65e654c2d1bd7bf0.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "接上“换成塔楼背景”，再接“广播 出发”。",
+      "file": "/audio/coach/v1/dffcbdb04d679cc7479b8015.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "点绿旗，按空格。把“游戏状态设为 1”之后缺的两步补上：切到塔楼背景，并广播“出发”给其他角色。",
+      "file": "/audio/coach/v1/91b1ca900c1e46f5e3371bc1.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "第一次按空格后，游戏状态已经是 1 了。",
+      "file": "/audio/coach/v1/32ede6a048114c2fbedc60cb.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把入口的三块积木放进“如果……那么”里，条件用“游戏状态 = 0”。",
+      "file": "/audio/coach/v1/dcd0627fe0476c2620ae17d5.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "再连按两次空格，观察“出发”广播是不是只出现一次。",
+      "file": "/audio/coach/v1/9806c37e305829dc5cab44a9.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "连按两次空格，看看入口会不会被触发两次。用“游戏状态 = 0”做判断，只有还没出发时才执行入口动作。",
+      "file": "/audio/coach/v1/21c03455d2e2d3ac497bfc3d.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "通关条件要同时满足“走够远”和“冒险已经开始”。",
+      "file": "/audio/coach/v1/ab8aea56132a60b4a837419f.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在勇者里新建一个“当绿旗被点击”的循环，用“如果 x 坐标 > 150 并且 游戏状态 = 1”。",
+      "file": "/audio/coach/v1/faf3669e735824584251d7e8.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "满足时接“将游戏状态设为 2”“换成胜利庭院背景”“广播 胜利”，循环里记得加等待。",
+      "file": "/audio/coach/v1/36066f3971af6bc29f42a80f.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "入口打通以后，让勇者向右走到塔楼尽头（x 大于 150）时，把游戏状态改为 2、换成胜利庭院背景并广播“胜利”。",
+      "file": "/audio/coach/v1/4bf3bcaf8676bb9dd8e386a1.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L01/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "城堡入口打通",
+      "file": "/audio/coach/v1/f307ea61102645f3832a2906.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L01/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "奇幻城堡的大门贴着“按空格出发”的路牌。可现在的程序一按空格只改了个数字，背景没换、守卫也没收到出发信号。把入口的状态、背景和广播接成一条线，再想办法让重复按键不会把冒险重开一次。",
+      "file": "/audio/coach/v1/e1af71024973a736dea89614.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "背景的变化由舞台上的“当接收到……”脚本决定。",
+      "file": "/audio/coach/v1/dba26604d6a4d6d3613ed571.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "逐个检查三个接收脚本里的“换成……背景”积木。",
+      "file": "/audio/coach/v1/dcb8f13e5eb78fee555a54b3.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "出发用塔楼、失败用地牢、胜利用胜利庭院；按 1、2、3 验证。",
+      "file": "/audio/coach/v1/f29adfe80342b16c075e6932.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "依次按 1、2、3，看背景按什么顺序出现。修正舞台接收“出发”“失败”“胜利”广播时使用的背景，让三个场景各就各位。",
+      "file": "/audio/coach/v1/291267bc05fca5ec50541f78.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "变量监视器能看到“背景名”当前的值。",
+      "file": "/audio/coach/v1/9c620613b50b0678606a5f9d.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在三个接收广播的脚本里，背景切换之后加一块“将背景名设为……”。",
+      "file": "/audio/coach/v1/ebed6ff221e91bf3d3cd887c.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "三个脚本分别写入对应的背景名，最后按 3 检查。",
+      "file": "/audio/coach/v1/c059f9df23756dedd240ad5b.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "每次切换背景时，把背景名字写进变量“背景名”，让其他脚本知道现在在哪个场景。按完 1、2、3 后，背景名应该是“胜利庭院”。",
+      "file": "/audio/coach/v1/2e940879249daf253a9fe6df.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "第一次按 1 以后，可以把“当前关卡”设为 1。",
+      "file": "/audio/coach/v1/0e2492b19ecd024dd9b47225.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在广播前加“如果 当前关卡 ≠ 1”。",
+      "file": "/audio/coach/v1/fb2aafb0b532de1abe8b2c5e.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "条件里面先“将当前关卡设为 1”，再广播出发；再按两次 1 验证只切一次。",
+      "file": "/audio/coach/v1/4759a88104695e2799eebd41.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "连续按两次 1，观察“出发”广播出现了几次。用变量“当前关卡”做判断，让同一个按键在已经处于该关卡时不再广播。",
+      "file": "/audio/coach/v1/19508140961d315323b328f5.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L02/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "场景切换准确",
+      "file": "/audio/coach/v1/47d793cf0f1a7a317b08a3ba.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L02/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "城堡有大厅、塔楼、地牢和胜利庭院四张背景。守门人用 1、2、3 三个数字键切换场景，可接收广播的脚本把“出发”和“失败”配错了背景，还忘了把当前背景名记下来。修好场景对照表，再让同一个键按两次不会重复切场景。",
+      "file": "/audio/coach/v1/c375bc235d2a134b0a8fee27.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "每个钥匙角色里都有“如果碰到勇者”的判断。",
+      "file": "/audio/coach/v1/59d54fccc303a0d39841c259.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先点选“钥匙3”，看看它的分支是不是只会说话。",
+      "file": "/audio/coach/v1/358676aa54006c1ce9ec384f.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把说话换掉：加入“将 钥匙3 加入背包”，再在下面加“隐藏”。",
+      "file": "/audio/coach/v1/59a7c04e7e83ee5ef75fb35b.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "向右走跑过三把钥匙，观察背包列表。第三把钥匙碰到勇者时只会说话，仓库里缺了它。把第三把钥匙的分支改成“将钥匙3加入背包”并隐藏，背包最后应依次是钥匙1、钥匙2、钥匙3。",
+      "file": "/audio/coach/v1/ce538b00f971cf9ad795b428.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "列表不会因为重新点绿旗自动清空。",
+      "file": "/audio/coach/v1/5196a52a5875066473bb44fa.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在舞台或勇者的“当绿旗被点击”脚本最前面，加“删除背包的全部项目”。",
+      "file": "/audio/coach/v1/6f77936b62eadad65b301ca4.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "连续运行两次，背包都应该是三项。",
+      "file": "/audio/coach/v1/72119a7400fd0037226c0976.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "连点两次绿旗，看看背包会不会变成六项。在绿旗开始时先清空背包，再重新收集，保证两次运行结束都是三把钥匙。",
+      "file": "/audio/coach/v1/d3cf4696cb62996645615c1f.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "门已经有“如果背包长度 = 3”的循环，可以先检查这里的数量。",
+      "file": "/audio/coach/v1/aff6fec700494c024538c49b.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "集齐后接“换成开门造型”和“广播 开门”。",
+      "file": "/audio/coach/v1/4e4c672a5b19e4cedf17343e.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "勇者再判断“碰到门 并且 背包长度 = 3”，切换到胜利庭院。",
+      "file": "/audio/coach/v1/f5bd7e4964e2705be20350ee.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让门在背包凑齐三把钥匙时换成“开门”造型并广播“开门”。勇者走到门口时，把游戏状态设为 2、换成胜利庭院背景。",
+      "file": "/audio/coach/v1/89c522562b347d937d6356fb.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L03/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "三把钥匙集齐",
+      "file": "/audio/coach/v1/6b820ceff0298182461c2a0b.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L03/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "城堡走廊里有三把金钥匙，背包用一个列表记录收获。前两把钥匙已经能进背包，第三把却只会喊一声“捡到3”，门也一直打不开。把第三把钥匙真正放进背包并藏起来，让门按数量解锁，最后走到门口完成关卡。",
+      "file": "/audio/coach/v1/2c568e39a1696b19c7e04f78.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "速度是正数就往右，变成负数就往左。",
+      "file": "/audio/coach/v1/57622c879732aa3348d1dcdc.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在石台的重复执行里，看“如果 x 坐标 > 120”这个判断。",
+      "file": "/audio/coach/v1/fdeb83a284fb78a4277b0847.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把里面的“将平台速度设为 2”改成 -2，保存后重新运行。",
+      "file": "/audio/coach/v1/e881445f87d255bc2ec6b3df.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "点绿旗，石台一直向右跑出舞台。找到“如果 x 坐标 > 120”里的“将平台速度设为 2”，把它改成 -2，让石台到右边界就回头。",
+      "file": "/audio/coach/v1/a5322f9d4ddcace56351cefc.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "勇者每一帧都在往下掉，需要在掉下去之后检查是否碰到平台。",
+      "file": "/audio/coach/v1/c68439330323a90a5bde1480.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在勇者的重复执行里，加“如果碰到 平台，将 x 坐标增加 平台速度”。",
+      "file": "/audio/coach/v1/7ad9fc1757b27228598a9213.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "再补“如果碰到平台，将 y 坐标设为 平台的 y 坐标 + 25”。",
+      "file": "/audio/coach/v1/f7eeea0fe531b7ffd59e2c37.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "石台已经在巡逻，可勇者还是往下掉。让勇者在碰到石台时跟着平台一起横移，并把 y 坐标固定在石台上方。",
+      "file": "/audio/coach/v1/78cef19dc6adc140712c5238.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "起跳只在“碰到平台”时允许，避免在空中连跳。",
+      "file": "/audio/coach/v1/adf86c6edfa61e02bad96a92.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用“如果 按下空格键 并且 碰到平台”。",
+      "file": "/audio/coach/v1/cc618803012c1f72b236c957.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "里面用“重复 5 次：将 y 坐标增加 8、等待 0.04”，让上升看得见。",
+      "file": "/audio/coach/v1/ae02d91882f37454a56b8979.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "勇者已经能跟着平台走。再加一个动作：站在平台上按空格时向上跳一小段，然后落回平台，不能穿过去。",
+      "file": "/audio/coach/v1/bc86a0b16a50b5d484397260.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L04/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "移动平台完成",
+      "file": "/audio/coach/v1/44feb3109353476342b3277f.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L04/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "塔楼电梯是一块会来回巡逻的石台。现在石台只会一直向右跑，跑到舞台外也不回头，勇者踩上去就会一直往下掉。先改对右边界的速度方向，再让勇者站稳并跟着它走，最后给勇者加一个起跳动作。",
+      "file": "/audio/coach/v1/d163b895f48d730c085a7b4c.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "“碰到地刺”的循环每一帧都在检查。",
+      "file": "/audio/coach/v1/884dc2b77d71e47c406f08e6.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "受伤分支里已经有“如果 受伤冷却 = 0”，缺的是把冷却设回 8。",
+      "file": "/audio/coach/v1/06cbc8b752cc5b710fe012e7.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在扣血积木后面加“将 受伤冷却 设为 8”，下面的冷却递减循环就会开始工作。",
+      "file": "/audio/coach/v1/273030b21ae39b703fab0c64.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "按住右方向键冲向地刺，观察生命是不是瞬间掉到 0。“受伤冷却”的判断已经有了，但受伤后没有把它设为 8；补上这一块，让一次碰撞只扣一条命。",
+      "file": "/audio/coach/v1/e4ded18474182be7b5a47d6e.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "失败和复位是两段脚本，不要混在受伤判断里。",
+      "file": "/audio/coach/v1/0bb4184ec28c0eb8617f93b4.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "按 R 的脚本里先设生命为 3、回到起点。",
+      "file": "/audio/coach/v1/93cca57a9eb02b8d9fad51b8.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "再换回城堡大厅背景并广播开始；检查时先失败再按 R。",
+      "file": "/audio/coach/v1/22677d8bd589c923db0c0668.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "生命归零时切到地牢背景并说“失败”。按 R 键要回到城堡大厅、恢复 3 条生命、回到起点并广播“开始”。",
+      "file": "/audio/coach/v1/7f32e90c488d11508e88ebdb.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "重试次数只在按 R 时变化。",
+      "file": "/audio/coach/v1/f1c9c9a86232107e387d7bfc.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在按 R 的脚本末尾加“将重试次数增加 1”。",
+      "file": "/audio/coach/v1/8c29c138adf173f1291bbc85.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "同时检查得分是否回到 0。",
+      "file": "/audio/coach/v1/31044be0f51cfcf49a7e5b0d.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "每次按 R 重新挑战时，把“重试次数”增加 1，并把得分清零，让玩家知道自己挑战了几次。",
+      "file": "/audio/coach/v1/aba7e51cc5c456fd69725ae6.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L05/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "重新挑战可用",
+      "file": "/audio/coach/v1/4a1de37c35e0b907af80002d.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L05/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "勇者一碰到地刺，生命值就像漏水一样往下掉。更要命的是，生命耗光以后按 R 也回不到大厅。先给受伤加冷却，让一次碰撞只扣一条命；再把失败画面和重新挑战的复位接好。",
+      "file": "/audio/coach/v1/cece526b5153124ef154d3ce.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "门脚本里有一个“如果 背包长度 = 2”。",
+      "file": "/audio/coach/v1/499c128df80098f3d95af9da.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把数字 2 改成 3。",
+      "file": "/audio/coach/v1/317d90298171168fca4f4227.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "跑完后对照背包监视器，门应该在第三把钥匙之后才变成开门造型。",
+      "file": "/audio/coach/v1/9440a19cb032bd99e02a0d7c.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "向右跑，看看门在第几把钥匙时打开。把开门条件改成“背包长度 = 3”，确保第三把钥匙进入背包后门才打开并广播“开门”。",
+      "file": "/audio/coach/v1/c431b381af79198ad6288197.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "和上一课一样，地刺循环每一帧都会检查。",
+      "file": "/audio/coach/v1/3492d7e9bec65f0b065a4cfb.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先判断“如果 受伤冷却 = 0”，再扣血并把冷却设为 8。",
+      "file": "/audio/coach/v1/a2f4adbde89ad22164c06be8.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "另外写一个循环，冷却大于 0 时每帧减 1。",
+      "file": "/audio/coach/v1/9d099d0c80798d00d567add7.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让勇者向下碰到地刺，观察生命掉得多快。加上“受伤冷却”：受伤后设为 8，每帧减 1，只有冷却为 0 才扣血。",
+      "file": "/audio/coach/v1/56572243bd49ddab365931c1.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "R 键脚本现在只重置了生命和位置。",
+      "file": "/audio/coach/v1/bd7e99dd5c7aa6bc754ad615.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在 R 脚本里补“将游戏状态设为 0”。",
+      "file": "/audio/coach/v1/4531d234bd89f8b9a4dac2b9.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "再补“换成城堡大厅背景”和“删除背包的全部项目”，然后从胜利后按 R 检查。",
+      "file": "/audio/coach/v1/b5065b2bc9653948fac9cfed.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "通关或失败后按 R，把游戏状态设回 0、背景换回城堡大厅、清空背包、恢复生命和得分。重新开始后应该像刚打开游戏一样。",
+      "file": "/audio/coach/v1/dcb33f02c3e1c94c1a5506e2.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L06/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "奇幻城堡通关",
+      "file": "/audio/coach/v1/17a4a3ff44dba77ce3398e44.mp3"
+    },
+    {
+      "audioKey": "G3-U2-L06/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "最后一关要把入口、背景、钥匙、门和失败重来全部串起来。但现在门只收到两把钥匙就开了，地刺还能在一瞬间清空生命，按 R 也回不到最初的城堡大厅。把三个漏洞补上，让整段冒险可以完整通关、失败、再重来。",
+      "file": "/audio/coach/v1/bdfef38e2ab17f8e9464f806.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先看时间变量怎么变化，再找判断里的数字。",
+      "file": "/audio/coach/v1/8fc199a1755f2134a880b846.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "时间到 24 会被设回 0，所以“大于 24”永远等不到。",
+      "file": "/audio/coach/v1/6ae1bfbfca8f8646ac76f058.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把判断里的 24 改成 17.9，让夜晚在 18 点前一点点开始。",
+      "file": "/audio/coach/v1/6190e33a67ccbf5b44fef4d6.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "点绿旗，观察背景和时间变量。时间涨到 24 就归零，永远碰不到“大于 24”，所以太阳不会落山。把太阳脚本里的 24 改成 17.9，让 18 点左右切到夜晚，温度开始下降。",
+      "file": "/audio/coach/v1/c0872d7f7b8d29e03ac4af64.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "时间从 0 到 24，x 坐标要跟着从 −180 走到 180。",
+      "file": "/audio/coach/v1/c6cfabc679cd1958ba5a5dd8.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用“时间 × 15”把时间放大，再减去 180。",
+      "file": "/audio/coach/v1/9227ea48ff3f7108362f2b31.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把“将 x 坐标设为”放在重复执行里，每帧更新。",
+      "file": "/audio/coach/v1/5f6f8de83c08bf9e1f37751e.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "白天太阳应该从左边升到右边。给太阳加“将 x 坐标设为 时间 × 15 − 180”，让 0 点在左边、18 点接近右侧。",
+      "file": "/audio/coach/v1/30b72b71f920aaea7e93d773.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "每帧比较一次，比记录值更大或更小才更新。",
+      "file": "/audio/coach/v1/78257c2f9ac0c1906e3984c0.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先比较最高温，再比较最低温。",
+      "file": "/audio/coach/v1/769e46bf90d89f9de1255fd7.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "两个“如果”放在温度变化之后，每次变化都检查。",
+      "file": "/audio/coach/v1/f3eff6e7b0adf848d7bf3ed5.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "温度已经会升会降，再把一天里的最高温和最低温记下来：温度比最高温大就更新最高温，比最低温小就更新最低温。",
+      "file": "/audio/coach/v1/890765e1a7fbfaf01feae17e.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L01/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "昼夜温度模拟完成",
+      "file": "/audio/coach/v1/57de503fcdc2696e3a65ce70.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L01/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "科学小队在观测站记录一天的温度。太阳本该在 18 点落山，可现在的程序里时间一到 24 就清零，太阳永远落不下去，温度也一直升高。先修好日落判断，再让太阳按时间移动，最后记录一天的最高温和最低温。",
+      "file": "/audio/coach/v1/5c85904ab8097173df77e9f4.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先看雨滴出生时的 y 坐标，再看重复执行直到里的判断。",
+      "file": "/audio/coach/v1/7eb93ec324f1377f608a864c.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "y 坐标越大越靠上，要往下落就得减少 y。",
+      "file": "/audio/coach/v1/7822a70c2be1e29e9459144b.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把增加 8 改成增加 −8，落地后计数并隐藏。",
+      "file": "/audio/coach/v1/ec9814c0d321fc927753f903.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "点绿旗，雨滴从云里出来后一直往上走，落地数不增加。把克隆体脚本里的“将 y 坐标增加 8”改成 −8，让雨滴落到地面后计数并消失。",
+      "file": "/audio/coach/v1/6e8c819b325bd32dba014386.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "找到克隆体出生后设置坐标的积木。",
+      "file": "/audio/coach/v1/1314b4ed480e995c62dd366e.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "x 坐标决定左右位置，用随机数让每滴雨不同。",
+      "file": "/audio/coach/v1/1d3671e5ecdddd420a3ee598.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把固定的 x 换成“在 −180 和 180 之间取随机数”。",
+      "file": "/audio/coach/v1/555a358f90ea1d49e707abd4.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "现在所有雨滴都从同一个位置落下。把出生位置的 x 坐标换成“在 −180 到 180 之间取随机数”，让雨覆盖整片天空。",
+      "file": "/audio/coach/v1/fd675e66c8660c7fc692bab4.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "余数等于 0，说明正好数到 5 的倍数。",
+      "file": "/audio/coach/v1/78fb721e78ec3640f195d666.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在落地计数之后加判断，别放在计数之前。",
+      "file": "/audio/coach/v1/9ee61f03304e78d44cdd79fa.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用“如果 落地数 除以 5 的余数 = 0 就说”。",
+      "file": "/audio/coach/v1/223e260f696fe5a68b9cab29.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "落地数是累加的，用“落地数除以 5 的余数等于 0”判断，每落 5 滴说一次“雨越下越大”。",
+      "file": "/audio/coach/v1/1817b4c5e813cbbdcfabf448.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L02/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "雨滴下落完成",
+      "file": "/audio/coach/v1/452425fe5bb95b0544adadb8.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L02/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "云朵不断生成雨滴，可现在的雨滴克隆体一出生就往上飞，落不到地面，落地数一直是 0。先让雨滴真正往下落，再让它们从不同位置出生，最后每落 5 滴报一次雨势。",
+      "file": "/audio/coach/v1/9b58a45f6981bf02499c020a.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "骰子面数是 6，随机范围要包含 6。",
+      "file": "/audio/coach/v1/99407a11bdc5e8ed64f7fc42.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "找到设置“点数”的随机数积木。",
+      "file": "/audio/coach/v1/2272db3b0d3962fc88ceb291.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把上界 5 改成 6。",
+      "file": "/audio/coach/v1/d927ac25328c981391b59fa0.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "连续按空格掷几次，结果最大只到 5。把“在 1 和 5 之间取随机数”改成 1 到 6，骰子六面才都有机会出现。",
+      "file": "/audio/coach/v1/c75ee06f765b86ff25b802a1.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "列表用来按顺序保存每次实验数据。",
+      "file": "/audio/coach/v1/1f374c312c6e9325c1ddb39f.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先设置点数，再把点数加入列表。",
+      "file": "/audio/coach/v1/50014f4253eef504717ba150.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用“将 点数 加入 结果”。",
+      "file": "/audio/coach/v1/1c88f81f5236711f98ca4e81.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "每次掷完，把点数加入“结果”列表。列表长度应该和掷次数一致，顺序也和掷出的顺序一致。",
+      "file": "/audio/coach/v1/038588551d147a8030f36f93.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "判断条件要写成“点数等于 6”。",
+      "file": "/audio/coach/v1/892eaea75dd020956ae94478.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "计数之后再用“连接”把文字和数字拼起来说。",
+      "file": "/audio/coach/v1/ceb8be04975a4f0ae2dfef99.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用“这次 点数 点，6 出现 六次数 次”这样的句子播报。",
+      "file": "/audio/coach/v1/967fe5d1d6cc597c9b22e716.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "“六次数”只在不等于 6 时加，一直停在 0。让它在点数为 6 时加 1，并在掷完后说出当前 6 出现的次数。",
+      "file": "/audio/coach/v1/11dac26065e7325a1ec3fee3.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L03/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "概率实验完成",
+      "file": "/audio/coach/v1/b26676f64eb178ccdcb2cf41.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L03/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "科学小队要做概率实验：按空格掷骰子，记录每次点数，统计 6 出现了多少次。现在的骰子只会在 1 到 5 之间取随机数，永远掷不出 6。先修好取值范围，再把结果记进列表，最后播报 6 的次数。",
+      "file": "/audio/coach/v1/1531cc870f6dcaf48303953b.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "看小球碰到下边界那一帧，y 坐标和速度y 的符号。",
+      "file": "/audio/coach/v1/2f6ac8ea6eb08a0c726f1370.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "速度y 为正数时 y 坐标增加，向上运动。",
+      "file": "/audio/coach/v1/d479010ab603c4aba7ef9009.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把下边界的 −2 改成 2。",
+      "file": "/audio/coach/v1/1dcda15beec116dd2c3eb25d.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "点绿旗，小球落到下边界后继续往下走，反弹次数不再增加。把下边界判断里的“将速度y设为 −2”改成 2，让小球向上弹回。",
+      "file": "/audio/coach/v1/7e3c5206da3bf37b35d4cf4c.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "反弹既要换方向，又可以让速度变大。",
+      "file": "/audio/coach/v1/88080a6d9af485b227d8690a.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把乘以 −1 换成乘以 −1.25。",
+      "file": "/audio/coach/v1/7138c85f53702f9ca074304d.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "四个边界（左右上下）都要改。",
+      "file": "/audio/coach/v1/01effcac0643b3b18e7ccf41.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "现在小球速度一直不变。把四个边界判断里的“速度 = 速度 × −1”改成“速度 = 速度 × −1.25”，让每次反弹后速度增加 25%。",
+      "file": "/audio/coach/v1/c6c4cc1d187745a2a7aacbd0.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "每碰到一个边界都要计数。",
+      "file": "/audio/coach/v1/028f539ac0c02d24e708366c.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "计数后马上说，别放在循环外。",
+      "file": "/audio/coach/v1/4dbb4a04fca5eca2a953e901.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用“连接”把“反弹 ”和次数拼起来。",
+      "file": "/audio/coach/v1/1c477f809e5ab73701d1849f.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "每次反弹都让“反弹次数”加 1，并说出“反弹 次数”，方便观察能量变化。",
+      "file": "/audio/coach/v1/04239d3253f519697c1e5233.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L04/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "小球反弹完成",
+      "file": "/audio/coach/v1/3ab81426bbdc9ee708bdc9a8.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L04/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "小球在实验箱里来回弹跳。可它碰到下边界时速度仍然是 −2，于是一直往下钻，再也不回来。先修好下边界的速度方向，再让每次反弹后速度变快一点，最后播报反弹次数。",
+      "file": "/audio/coach/v1/25186bcebb9db93799df2366.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "狐狸吃兔子，繁殖条件应该看兔子。",
+      "file": "/audio/coach/v1/69ca28fb1aefd0bae5074322.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "找到狐狸增加前的那一个“如果”。",
+      "file": "/audio/coach/v1/2dc7b01f67acf3d0a15db044.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把条件里的 30 改成 3。",
+      "file": "/audio/coach/v1/c3dbf8cee9fcb5d77c9c4ce6.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "点绿旗看数量变化：狐狸几乎不繁殖，因为门槛写成了 30。把“兔 > 30”里的 30 改成 3，让狐狸在兔子够多时繁殖。",
+      "file": "/audio/coach/v1/ab9121b8ad32c39dcb377121.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "草 20 时应该能多繁殖几只，草 5 时一只也不多。",
+      "file": "/audio/coach/v1/7caa3821343d55cfb1a2cce0.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "除法之后用“向下取整”得到整数。",
+      "file": "/audio/coach/v1/2ece9d67ddaff63b0721abc4.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把固定的 1 换成“floor(草 ÷ 10)”。",
+      "file": "/audio/coach/v1/c2e2377cac571e296a5dd889.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "现在兔子每年固定 +1。改成按草量繁殖：用“草 ÷ 10 向下取整”作为每年新增兔子数，草越多兔子繁殖越多。",
+      "file": "/audio/coach/v1/0c13fefa67aa0d43c01963a6.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "年份每增加 1，判断是不是整十年。",
+      "file": "/audio/coach/v1/1de1bea3c18bd4f6999c9143.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "余数为 0 表示正好到 10 的倍数。",
+      "file": "/audio/coach/v1/9a13acc7d41b4683ff353961.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把“兔”加入列表，不要加入草或狐。",
+      "file": "/audio/coach/v1/7a63206783b984a9e484413e.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "用“年 除以 10 的余数 = 0”判断，每 10 年把兔子数量加入“生态记录”列表，方便画变化曲线。",
+      "file": "/audio/coach/v1/0157ec0346eaaa64db7ffa32.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L05/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "食物链模拟完成",
+      "file": "/audio/coach/v1/64c5ccb939066e39eee84ac1.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L05/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "草地上有草、兔子和狐狸。兔子吃草会繁殖，狐狸吃兔子也会繁殖。可狐狸脚本里的繁殖门槛多写了一个 0，写成“兔 > 30”，兔子再多也等不到。先修好门槛，再让兔子按草量繁殖，最后每年记录兔子数量。",
+      "file": "/audio/coach/v1/5c1a367a0c0d3ad748b34aec.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "对比三块展板的脚本，找出复制后没改的字符串。",
+      "file": "/audio/coach/v1/9fda20502ab901cfe3c0a8e9.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "按 3 的脚本里有两处写着“雨滴”。",
+      "file": "/audio/coach/v1/ffff83b221d02248ac16454b.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把设置当前展区和加入已参观里的“雨滴”都改成“骰子”。",
+      "file": "/audio/coach/v1/2cbd8afbddf3ea6cca22a72f.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "依次按 1、2、3，观察“当前展区”和讲解员的话。按 3 时显示的却是雨滴。把骰子展板脚本里的“雨滴”改成“骰子”，设置当前展区和加入参观记录两处都要改。",
+      "file": "/audio/coach/v1/f52943c56c385b122febdb58.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "每块展板各说一句，内容要对应自己的展区。",
+      "file": "/audio/coach/v1/79d9b5c2c5311d7cec069e0b.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用“说”积木放在切换展区之后。",
+      "file": "/audio/coach/v1/cc7448ecb955f8b712d49224.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "三句话分别写太阳、雨滴、骰子的知识。",
+      "file": "/audio/coach/v1/ccb101caab4c60640f8abb88.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "讲解员只会说“现在参观 ××”。让每块展板被按下时也说出自己的科学知识：太阳带来光和热、雨滴从云里落下、骰子每面概率相近。",
+      "file": "/audio/coach/v1/2fde2d761f23ba70f2f19dbd.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "每次运行都要从空名单开始。",
+      "file": "/audio/coach/v1/ffa0b64aa598401134f38ecf.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用列表长度判断是不是已经三项。",
+      "file": "/audio/coach/v1/41aad0a8512ea9a2306698f7.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "绿旗脚本里清空列表，展板脚本里判断长度等于 3。",
+      "file": "/audio/coach/v1/e9984efa231df9dbbd73d38f.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "把“已参观”列表在绿旗时清空，并在集齐三项时说出“三个展区都参观完了”。连按两轮也能正确清空重新集章。",
+      "file": "/audio/coach/v1/1525e7728c4c7c403f906a38.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L06/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "科学展板完成",
+      "file": "/audio/coach/v1/b7081ed5175d7810b056d45a.mp3"
+    },
+    {
+      "audioKey": "G3-U3-L06/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "展厅有三块互动展板：按 1 看太阳、按 2 看雨滴、按 3 看骰子。可按 3 时讲解员却报出“雨滴”，因为展板脚本复制后忘了改名字。先修好骰子展板，再让每块展板说出自己的知识，最后集齐三块展板报“参观完成”。",
+      "file": "/audio/coach/v1/7c73d642e117fbaba55f72c4.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "数一数点子库里一共有几个点子。",
+      "file": "/audio/coach/v1/5f89f2a7ba48b4ab352390e6.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "找到设置“点子编号”的随机数积木。",
+      "file": "/audio/coach/v1/2eb11d9142c1abe2f5c6e308.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把随机上界 3 改成 4。",
+      "file": "/audio/coach/v1/f842021b8f61c68a4559d05a.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "点子库里有 4 个点子，按空格抽出的编号却只在 1 到 3 之间，“对战”永远抽不到。把随机上界改成 4，让四个点子都可能出现。",
+      "file": "/audio/coach/v1/a1a0a7341db0fe017bf5daf8.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "列表适合按顺序保存抽到的结果。",
+      "file": "/audio/coach/v1/f063b00a7a6aceb532882cfd.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先选中点子，再加入列表。",
+      "file": "/audio/coach/v1/883e0a87ed788164e03dc7dd.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用“将 选中点子 加入 已抽点子”。",
+      "file": "/audio/coach/v1/3e1dbbd84654dae021cd4a56.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "每抽出一次，就把选中的点子加入“已抽点子”列表。列表的顺序应该和抽出的顺序完全一致。",
+      "file": "/audio/coach/v1/b9e1b269f4bdecc33c0bf62e.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "理由库和点子库的编号是对应的。",
+      "file": "/audio/coach/v1/9421b8c087f52725009a9917.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用“第 点子编号 项”从理由库取内容。",
+      "file": "/audio/coach/v1/f6e36292238a9a0d7fc459fd.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把“理由：”和取出的内容连接起来说。",
+      "file": "/audio/coach/v1/49b10ac65f1ea429f0ae5ae7.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "“理由库”里每个点子都配了一句理由。按同样的编号取出理由，用“理由：”开头说出来，让别人知道你为什么选它。",
+      "file": "/audio/coach/v1/f5a626f0bd51cbc330d8d755.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L01/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "点子转盘完成",
+      "file": "/audio/coach/v1/ddeafa9acabb273aee260bcf.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L01/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "开始做游戏之前，先想清楚要做什么。点子灯里放着四个游戏点子，按空格就能抽一个。可它的随机范围只到 3，“对战”永远抽不到。先修好范围，再把抽过的点子记下来，最后说说为什么选它。",
+      "file": "/audio/coach/v1/7abb6116796a6d46d850c6f7.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先想清楚游戏发生在哪个世界。",
+      "file": "/audio/coach/v1/8bf2c803a722bbd54b76b2ee.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "背景和服装都要和这个世界一致。",
+      "file": "/audio/coach/v1/032aa25975e2a2b02ae773b0.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "背景选“森林营地”，服装选“探险小猫”。",
+      "file": "/audio/coach/v1/c3c0b1e2621e0b8858dc6a65.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "背景和主角服装还不搭：现在是太空基地配探险机器人。把背景换成“森林营地”，把主角服装换成“探险小猫”，让它们属于同一个世界。",
+      "file": "/audio/coach/v1/c180facfa57c744b08985ef1.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "y 越大越靠上，y 越小越靠下。",
+      "file": "/audio/coach/v1/a5854b46c87059c643ef3cab.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "找到绿旗时设置位置的积木。",
+      "file": "/audio/coach/v1/baadb63fe11440646042cf84.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把出生 y 坐标从 40 改成 −80。",
+      "file": "/audio/coach/v1/d4cf001e2c3134c9dc98f655.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "主角现在停在 y=40 的半空中。把出生位置调到 y=−80，让他的脚落在森林地面上。",
+      "file": "/audio/coach/v1/149e470000482e41b9401d75.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "需要一条“当按下右方向键”的脚本。",
+      "file": "/audio/coach/v1/a6eacf177cecba4c21aeb487.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "每次按键改变 x 坐标。",
+      "file": "/audio/coach/v1/2a34fd8d3eeb9ae9f64d3a50.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "走到边界时用判断把 x 限在 180。",
+      "file": "/audio/coach/v1/8ea99cc283d977a14ce11d27.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "按住右方向键，主角应该向右走，到了 x=180 就停住，不能走出舞台。",
+      "file": "/audio/coach/v1/d1d1927cbb0cedffd5317516.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L02/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "世界搭好了",
+      "file": "/audio/coach/v1/e24c94f73c12892c25b06aba.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L02/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "点子想好了，还要把它变成一个世界。主角原本穿着机器人装在太空基地里飘着，可你的游戏发生在森林营地：小猫探险家应该站在地面上，还能向右走到舞台中间。先把世界和角色配对，再调好站位，最后让主角动起来。",
+      "file": "/audio/coach/v1/2cf598ca9aeb6bcac6d04814.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "刚点绿旗时分数是多少？",
+      "file": "/audio/coach/v1/1815335be07963815fa1f8f6.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "通关判断应该和“目标”一致。",
+      "file": "/audio/coach/v1/d28911d2b5c231407d95929e.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把“分数 = 0”里的 0 改成 5。",
+      "file": "/audio/coach/v1/aff911b02144aaccc7b27acf.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "分数从 0 开始，开局就满足“分数 = 0”，游戏立刻宣布成功。把通关判断右边的 0 改成目标 5，让玩家真的集满 5 颗星才算赢。",
+      "file": "/audio/coach/v1/63dffdc4fee153e54fd0c436.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在加分之后马上记录。",
+      "file": "/audio/coach/v1/3e88c8fd66a8af44eab96ba5.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "列表按顺序保存每一次收集。",
+      "file": "/audio/coach/v1/16267fbb3a0119dd7095e89f.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用“将 分数 加入 收集记录”。",
+      "file": "/audio/coach/v1/623cba20c9cf04170d6b4af5.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "每收集一颗星，就把当前分数加入“收集记录”列表。列表应该是 1、2、3、4、5，按顺序记录。",
+      "file": "/audio/coach/v1/7c74ee92cf1cff5a792cbf57.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "找到分数等于 5 时说的那句话。",
+      "file": "/audio/coach/v1/7558de855c3edced3aefba95.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在成功句子里补上奖励。",
+      "file": "/audio/coach/v1/d88d623a2b932e7f3cfdaaf6.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把“说 试玩成功：收集到 5 颗星”改成包含“获得星星徽章”。",
+      "file": "/audio/coach/v1/b7f0d99fd8a7797c1063f08e.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "通关时不仅要说成功，还要说出“获得星星徽章”。让通关播报是一条完整的句子。",
+      "file": "/audio/coach/v1/fc92c63bc4a021d096b77d6f.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L03/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "试玩版通过",
+      "file": "/audio/coach/v1/ec97a2d4676e21020bb07d5a.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L03/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "主角和世界都准备好了，该让游戏真正能玩了。星星会在森林里不断出现，玩家用左右方向键去碰它，碰到就加一分，集满 5 颗星通关。可现在的通关条件写成“分数 = 0”，开局一颗星都没收集就宣布成功。修好它，再补上收集记录和通关播报。",
+      "file": "/audio/coach/v1/387da6f55cccbc40d85ef0eb.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "对比三条反馈的开头编号。",
+      "file": "/audio/coach/v1/15e8586b396649dfd1818677.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "按 3 的那条脚本里写着“第2位”。",
+      "file": "/audio/coach/v1/5beff00058b692ee86d5b2fc.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把“第2位：希望有存档”改成“第3位：希望有存档”。",
+      "file": "/audio/coach/v1/5853fda61cdd275acb47386b.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "按 3 时，反馈墙写的是“第2位：希望有存档”。把这句话改成“第3位：希望有存档”，让三条反馈各自属于一位测试员。",
+      "file": "/audio/coach/v1/6f34c0f4c5e5ef2f1faf81df.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先在列表里查这句话在不在。",
+      "file": "/audio/coach/v1/8c507080f0751cd164bca64f.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用“列表包含”配合“不成立”。",
+      "file": "/audio/coach/v1/6b1c781b6893ea9e3d2e3356.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把加入列表和计数放进“如果 不成立”里面。",
+      "file": "/audio/coach/v1/17858879761a7bb18209e46d.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "同一个键连按两次，反馈墙会出现两条一样的话。加一个“列表里还没有这句话”的判断，重复按键就不再加。",
+      "file": "/audio/coach/v1/b9d02a74ec777033309c2c46.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用反馈数判断是不是已经三条。",
+      "file": "/audio/coach/v1/ccd65a960567d3f3277eafc8.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在计数之后加一句总结。",
+      "file": "/audio/coach/v1/8ff269c8eb2b8e32a9a8a565.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "绿旗时清空列表和反馈数。",
+      "file": "/audio/coach/v1/3b2c22002e62dbf9036006a7.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "三条反馈都记下后，测试员要说“收到 3 条反馈”，提醒大家可以开始改进。连开两轮也要各自从空列表开始。",
+      "file": "/audio/coach/v1/fe7f214dfc533217a0faf40b.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L04/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "反馈收齐了",
+      "file": "/audio/coach/v1/84ca792f460041206840655c.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L04/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "试玩版做好了，要请三位小伙伴来试玩。按 1、2、3 分别记录他们的反馈。可第三位测试员复制了第二位的话，连编号都忘了改。先把编号改对，再让重复按键不重复记录，最后总结收到了几条反馈。",
+      "file": "/audio/coach/v1/15ccb8d890d891f77f011442.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "看看速度是怎么算出来的。",
+      "file": "/audio/coach/v1/0525f1900c99a73788b59e37.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "分数乘 0 永远是 0。",
+      "file": "/audio/coach/v1/8aa856255f24283b2a32ee7b.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把“分数 × 0”改成“分数 × 1”。",
+      "file": "/audio/coach/v1/2b851b4ba21e6558dcab6835.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "分数一直在涨，速度却总是 1，因为“分数 × 0”把增长抹掉了。把乘数 0 改成 1，让速度等于 1 加分数。",
+      "file": "/audio/coach/v1/b77ee4bf83f4152304293353.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用速度判断要不要换造型。",
+      "file": "/audio/coach/v1/f432feff5fad8541cc0fda9c.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "速度大于 6 换炽热造型。",
+      "file": "/audio/coach/v1/1c412bf6fdbd957f34c57742.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "再加一个判断，速度小于 7 换回普通造型。",
+      "file": "/audio/coach/v1/d08a579dbdf57d01178a03a3.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "速度超过 6 时，把陨石换成“炽热陨石”造型；速度降回 6 以下时换回“陨石”，让玩家看得出变难了。",
+      "file": "/audio/coach/v1/c2e3f547b88008f96d10b4f7.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "算出新速度之后马上检查。",
+      "file": "/audio/coach/v1/f0f68156772ff3950575ae9d.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "速度大于 12 时把它设回 12。",
+      "file": "/audio/coach/v1/1911192bd604dcdccb34c1db.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把判断放在改变 y 坐标之前。",
+      "file": "/audio/coach/v1/bccbfc02a7ada852fcfba99b.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "速度一直涨下去会变得没法玩。让速度最高停在 12：一旦超过 12 就把它设回 12。",
+      "file": "/audio/coach/v1/b9ee5b8cb4ba85c3e7dafc16.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L05/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "难度曲线完成",
+      "file": "/audio/coach/v1/4e2c6102c60e80c0e575ea58.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L05/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "试玩反馈说：“一开始还行，后来越玩越无聊。”那就让难度动起来：分数越高，陨石掉得越快；速度变快时陨石还会烫到发红；但速度必须有上限，否则一眨眼就结束。先修好变速，再补表现和上限。",
+      "file": "/audio/coach/v1/828e72ecbfff98fb791842be.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "“未命名”是游戏名变量的占位符。",
+      "file": "/audio/coach/v1/8dcfe4a833e7c9ff42291dbf.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "找到绿旗时设置游戏名的积木。",
+      "file": "/audio/coach/v1/3cc12c38a4674978b95acd24.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把“未命名”换成你的游戏名。",
+      "file": "/audio/coach/v1/679d840d36d6e1a4a9d8e5f4.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "主持人开场说“我的游戏：未命名”。把设置游戏名的那块文字改成你自己想的名字，比如“星星大冒险”。",
+      "file": "/audio/coach/v1/3f5f864dd31887269a38bfb1.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "类型和目标也都放在变量里。",
+      "file": "/audio/coach/v1/c83b1abf5d783112a49f4a02.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用“说”加“连接”拼出介绍句。",
+      "file": "/audio/coach/v1/07f455588925d31ec2ede7c2.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在游戏名之后再补两句介绍。",
+      "file": "/audio/coach/v1/2cd468f456564dc8ee78d0df.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "只说名字还不够。让主持人接着说出游戏类型和游戏目标，比如“类型：收集类”“目标：收集星星”。",
+      "file": "/audio/coach/v1/a7bab2b917882d6bdb88dfb2.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-3/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先用广播通知彩带。",
+      "file": "/audio/coach/v1/7f2ffad1999f3dad02e35524.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-3/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "彩带收到广播后克隆自己 3 次。",
+      "file": "/audio/coach/v1/419b22ce9f8553d2223188ba.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-3/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "克隆体往下飘，落地后删除自己。",
+      "file": "/audio/coach/v1/88f550bb7a89b2aa7a8f460a.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-3/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "介绍完广播“发布会”，让彩带生成 3 条并飘落，主持人最后说“谢谢大家！”。",
+      "file": "/audio/coach/v1/b31dc76712392afaf0a95fcf.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L06/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "发布会完成",
+      "file": "/audio/coach/v1/a12d88f717f66a56e8192926.mp3"
+    },
+    {
+      "audioKey": "G3-U4-L06/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "游戏做完了，该请同学来玩了。发布会上，主持人要介绍游戏名、类型和目标，最后广播“发布会”让彩带飘起来，再鞠躬说“谢谢大家”。可现在的开场白还写着占位符“未命名”。先给游戏起名，再补介绍和谢幕。",
+      "file": "/audio/coach/v1/cfbd924d839a31d9206ff994.mp3"
+    },
+    {
+      "audioKey": "P0-U1-L01/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "提示：Python 用 print 向屏幕输出内容。",
+      "file": "/audio/coach/v1/e33f431d1ad8a6ad1fd8c2d5.mp3"
+    },
+    {
+      "audioKey": "P0-U1-L01/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "任务：让 Python 程序只打印一行：你好，编程世界。自己修改代码，再点击运行。",
+      "file": "/audio/coach/v1/25ff2e357a50600d627dcde7.mp3"
+    },
+    {
+      "audioKey": "P0-U1-L02/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "提示：return f\"我是{name}，喜欢{hobby}\"",
+      "file": "/audio/coach/v1/75c437a768bad508d5657d0f.mp3"
+    },
+    {
+      "audioKey": "P0-U1-L02/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "编写 introduce(name, hobby) 函数。无论名字和爱好如何变化，都要返回“我是{name}，喜欢{hobby}”。",
+      "file": "/audio/coach/v1/a68f385cd4b54608b87fea1b.mp3"
+    },
+    {
+      "audioKey": "P0-U1-L03/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "提示：return f\"{city}今天{weather}\"",
+      "file": "/audio/coach/v1/c39c6b8acd746cfbbd83953a.mp3"
+    },
+    {
+      "audioKey": "P0-U1-L03/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "编写 weather_line(city, weather) 函数。把不同城市和天气组合成“城市今天天气”。",
+      "file": "/audio/coach/v1/61331ccba2e3030d2e06bb33.mp3"
+    },
+    {
+      "audioKey": "P0-U1-L04/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "提示：先用 int(left) + int(right) 求和，再单独用 left + right 拼接。",
+      "file": "/audio/coach/v1/2c9501612338fe15cc0c5102.mp3"
+    },
+    {
+      "audioKey": "P0-U1-L04/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "编写 number_or_text(left, right) 函数。两个参数是数字字符串，要分别计算整数加法和原字符串拼接，返回“相加=结果；拼接=结果”。注意数字 0 和前导 0。",
+      "file": "/audio/coach/v1/4130d894bd803581ad8baccc.mp3"
+    },
+    {
+      "audioKey": "P0-U1-L05/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "提示：clean = name.strip()，如果 not clean 则提示重新输入。",
+      "file": "/audio/coach/v1/55544a8f4cd4ed5bc2561758.mp3"
+    },
+    {
+      "audioKey": "P0-U1-L05/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "编写 greet_name(name, prefix) 函数。先清除名字首尾空格，再返回“称呼，姓名”；如果名字只有空格，就返回“请输入名字”。",
+      "file": "/audio/coach/v1/9a02fd57334b74f3fa85efbe.mp3"
+    },
+    {
+      "audioKey": "P0-U1-L06/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "三步：strip() 去空格；验证空值、长度和换行制表符；用换行符拼成名片。",
+      "file": "/audio/coach/v1/3ddc8174b1626df921691457.mp3"
+    },
+    {
+      "audioKey": "P0-U1-L06/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "单元作品：编写 make_profile(nickname, hobby, color)，返回三行兴趣名片（昵称、爱好、喜欢的颜色）。去除每项首尾空格，空值、超过20字、包含换行或制表符时抛出 ValueError。请只填写虚构昵称，不填真实姓名、电话或住址。",
+      "file": "/audio/coach/v1/ee1764887258eaa394cbac1f.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-engine-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "现象：Python 引擎没能加载或执行。",
+      "file": "/audio/coach/v1/4969e3ba5d35563f69a390ef.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-engine-2",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "可能原因：网络还没拿到 Pyodide，或者浏览器拦住了沙箱。",
+      "file": "/audio/coach/v1/2d66e0f660cde404548d0d8e.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-engine-3",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "动手修复：确认网络可以访问 jsDelivr，刷新页面后再点运行。",
+      "file": "/audio/coach/v1/a162b6486b31e028cbe1b68b.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-indentation-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "现象：程序没能跑起来，Python 抱怨缩进（IndentationError）。",
+      "file": "/audio/coach/v1/4e7a1e549ae11014ec68fce4.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-indentation-2",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "可能原因：函数体里的行没有对齐，或者混用了空格和 Tab。",
+      "file": "/audio/coach/v1/1ce618a92559c5d8ce0771dc.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-indentation-3",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "动手修复：把函数体里的每一行都用同样数量的空格开头，再点运行。",
+      "file": "/audio/coach/v1/f453eb73b9cc02a9f63b3760.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-name-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "现象：程序跑到一半停了，说有个名字找不到（NameError）。",
+      "file": "/audio/coach/v1/08129eb6b9c6e994d4eff8f5.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-name-2",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "可能原因：变量名拼错了，或者用了还没定义的名字。",
+      "file": "/audio/coach/v1/fea9318898358bbf4cefba96.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-name-3",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "动手修复：对照函数参数名逐字检查拼写，确认名字先定义再使用。",
+      "file": "/audio/coach/v1/537e416465e75414bac05b34.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-syntax-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "现象：程序没能跑起来，Python 在读代码时就卡住了（SyntaxError）。",
+      "file": "/audio/coach/v1/72ee749ae6e9810afc069051.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-syntax-2",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "可能原因：括号、引号、冒号不成对，或者某一行少了符号。",
+      "file": "/audio/coach/v1/d861f2a3c8fb92a76e33cd33.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-syntax-3",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "动手修复：从报错指的那一行往前看，先补齐括号和引号，再点运行。",
+      "file": "/audio/coach/v1/692b21e11fb6299b556bba05.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-timeout-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "现象：程序运行超时，被停下来了。",
+      "file": "/audio/coach/v1/97858a6f59ca5bcb66ab1dee.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-timeout-2",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "可能原因：可能写了停不下来的循环，或者引擎还没加载完。",
+      "file": "/audio/coach/v1/89c4cf1a6907c91517f54088.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-timeout-3",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "动手修复：先检查有没有 while 一直成立、循环里有没有出口，再点运行。",
+      "file": "/audio/coach/v1/ae0a61a44b58835c1673a1a3.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-type-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "现象：程序跑到一半停了，说类型对不上（TypeError）。",
+      "file": "/audio/coach/v1/752eb9085f6f0b1e5f883909.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-type-2",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "可能原因：把字符串当数字算，或者把数字直接拼进文字里。",
+      "file": "/audio/coach/v1/1abf9e9f79bbc3128f7c8287.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-type-3",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "动手修复：先想清楚每个值是文字还是数字，需要算就用 int() 转一下再算。",
+      "file": "/audio/coach/v1/6c8ae6a49db57d2fc3a31864.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-unknown-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "现象：程序这次没通过，但原因还不能从报错里确定。",
+      "file": "/audio/coach/v1/47e302e91b8b333a9c51afd6.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-unknown-2",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "可能原因：先看第一组不一样的用例，或者把报错文字逐字读一遍。",
+      "file": "/audio/coach/v1/676797fac742c501d843092c.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-unknown-3",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "动手修复：一次只改一处，改完运行，看结果往目标靠近了没有。",
+      "file": "/audio/coach/v1/d8a06f802c728c47e0905e0e.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-value-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "现象：程序跑到一半停了，说值不合法（ValueError）。",
+      "file": "/audio/coach/v1/7be6a3dfbccc84240e2a07b0.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-value-2",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "可能原因：输入的值不在程序接受的范围里，例如空值、超长或带换行。",
+      "file": "/audio/coach/v1/73045345a8ccc8a2a9e76659.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-value-3",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "动手修复：先检查输入是否为空、是否超长、是否带换行，改掉再运行。",
+      "file": "/audio/coach/v1/fe23a13a5f0b23f8668d2c98.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-wrong-output-1",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "现象：程序跑起来了，但结果和目标不一样。",
+      "file": "/audio/coach/v1/ef2e216a1d0f99e99fb2d43f.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-wrong-output-2",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "可能原因：某一组输入走了另一条路——先找第一组不一样的用例。",
+      "file": "/audio/coach/v1/21c4469855c954a960d68dd9.mp3"
+    },
+    {
+      "audioKey": "python-shared/error-hint-wrong-output-3",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "动手修复：只改那一组涉及的变量或运算，改完再运行，看它先变对。",
+      "file": "/audio/coach/v1/711845608f47596e431ca7e4.mp3"
     }
   ]
 }

@@ -32,12 +32,14 @@ import { enumerateOps098Feedback } from './ops-059-audio-source-ops098'
 import ops098Recorded from './ops-059-audio-source-ops098-recorded.json'
 import { enumerateOps099StoryHints } from './ops-059-audio-source-ops099'
 import ops099Recorded from './ops-059-audio-source-ops099-recorded.json'
+import { appendOps102Lessons, enumerateOps102CoachAudio } from './ops-059-audio-source-ops102'
+import ops102Recorded from './ops-059-audio-source-ops102-recorded.json'
 
 export type { AudioSourceEntry, AudioSourcePlan, CoachAudioCategory, CoachSpeakerId } from './ops-059-audio-source-core'
 
 export type AudioSourcePlanOptions = {
   /** Opt-in: preview unrecorded feedback or the OPS-097 workspace hints. */
-  include?: ReadonlyArray<'ops-095' | 'ops-097' | 'ops-098' | 'ops-099'>
+  include?: ReadonlyArray<'ops-095' | 'ops-097' | 'ops-098' | 'ops-099' | 'ops-102'>
 }
 
 /** audioKeys of the OPS-095 supplement occurrences whose recording is approved and on disk. */
@@ -169,7 +171,14 @@ export function buildAudioSourcePlan(options: AudioSourcePlanOptions = {}): Audi
   if (hintRecorded.length !== hintKeys.size) throw new Error('OPS-099 recorded hints do not match the current plan')
   const pendingHints = options.include?.includes('ops-099')
     ? storyHints.filter((entry) => !hintKeys.has(entry.audioKey)) : []
-  const entries = [...builder.entries.slice(0, baseEntries), ...recorded, ...followUp, ...dynamicRecorded, ...hintRecorded, ...pending, ...pendingDynamic, ...pendingHints]
+  const ops102Keys = new Set((ops102Recorded.entries as { audioKey: string }[]).map((entry) => entry.audioKey))
+  const ops102All = enumerateOps102CoachAudio()
+  const ops102RecordedEntries = ops102All.filter((entry) => ops102Keys.has(entry.audioKey))
+  if (ops102RecordedEntries.length !== ops102Keys.size) throw new Error('OPS-102 recorded entries do not match the frozen manifest')
+  appendOps102Lessons(builder)
+  const pendingOps102 = options.include?.includes('ops-102')
+    ? ops102All.filter((entry) => !ops102Keys.has(entry.audioKey)) : []
+  const entries = [...builder.entries.slice(0, baseEntries), ...recorded, ...followUp, ...dynamicRecorded, ...hintRecorded, ...ops102RecordedEntries, ...pending, ...pendingDynamic, ...pendingHints, ...pendingOps102]
   const planned = new Set(entries.map((entry) => entry.lessonId))
   const planLessons = builder.lessons
     .filter((lesson, index) => composed || index < baseLessons || planned.has(lesson.lessonId))

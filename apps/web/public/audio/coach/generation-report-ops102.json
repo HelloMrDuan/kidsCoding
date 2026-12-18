@@ -1,0 +1,5346 @@
+{
+  "taskId": "OPS-102",
+  "generatedAt": "2026-12-18T06:16:59.464590+00:00",
+  "requested": 667,
+  "generated": 1,
+  "skippedExisting": 666,
+  "failed": [],
+  "clips": [
+    {
+      "audioKey": "A0-U1-L01/counterexample",
+      "status": "skipped-existing",
+      "durationSeconds": 7.44,
+      "bytes": 44640,
+      "sha256": "411627a72dabf4029769eede69439fa46a1a81d004f35e1ee7cdd5c0fe4b8a11",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "A0-U1-L01/task",
+      "status": "skipped-existing",
+      "durationSeconds": 16.75,
+      "bytes": 100512,
+      "sha256": "dcbffca49fb6769fa7488223b63ff3d6682fe6ff1a3db30920aa6e357bf4bf52",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 6.05,
+      "bytes": 36288,
+      "sha256": "31e8f7b3fa000ffd23cbdb5b97180f2fef597e01ece11c3a72c72cea16541b55",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.53,
+      "bytes": 39168,
+      "sha256": "850c1bf51a9755651c6717534ac64e866b9385e61a336c7565f4ecac645ba0b6",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.43,
+      "bytes": 38592,
+      "sha256": "6d4d5c7fa122a1f8ed2f290c07ccecdc82b7208950a6af35237c7ef54c17f5a8",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 15.79,
+      "bytes": 94752,
+      "sha256": "cdbe1207e8e760c715711193926b3e565fff92e1368d66c4cd2be62336405df7",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.66,
+      "bytes": 33984,
+      "sha256": "356b7d4f2d08c37a037054c22eff1d1073afba793c9cb37ddd959ed38bf857aa",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 7.18,
+      "bytes": 43056,
+      "sha256": "e86bfb6f4a4a2213b3221082774878526b0e7985a403ac67d3de3fe36cc20e6f",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.41,
+      "bytes": 38448,
+      "sha256": "1f568928cded1848159e9284fd253fe9a42e166f73dbda1f86ec68dbf1040f5c",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 20.02,
+      "bytes": 120096,
+      "sha256": "d27d4e27c4dda06fcfbe8b719a20b802f6fbe36ac12330d5b5de6be2bddeb61c",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 6.07,
+      "bytes": 36432,
+      "sha256": "6bda76058be68858eac8fcaaced44bc8649dbce708eebf5f5fb35bf716ec6114",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.48,
+      "bytes": 38880,
+      "sha256": "f9cddfa3b40d3b17a226df3b01a68361684c6f13d09cb3ee3db01f848906a9c8",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.15,
+      "bytes": 42912,
+      "sha256": "547ac7f5eda776e21f6af2843b236d6270c1069a29bd4a49d49fe01d583318c0",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 20.95,
+      "bytes": 125712,
+      "sha256": "4c6fa4b4f6e162a972c35b627b525b1e09dd337787536c1b478df1c319a90698",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-4/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.82,
+      "bytes": 28944,
+      "sha256": "b59907040e2a371efcf517b63c8b0c388ea997a9201656d4143c2b08c8bafdba",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-4/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.76,
+      "bytes": 34560,
+      "sha256": "6cca621d4e19468bc599a60aa2f7548a79ff2486d5f7ee1db1d5f139233baab4",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-4/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.58,
+      "bytes": 39456,
+      "sha256": "1619be9f4c1fa6dbacc4e4de204a8554db22ee10f8f3247d688f5855b5ed12df",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-4/task",
+      "status": "skipped-existing",
+      "durationSeconds": 16.66,
+      "bytes": 99936,
+      "sha256": "e16889d4c0fe99e687315c1de1146e9d677204997edad1508a254a1aa2399162",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G2-U1-L01/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.26,
+      "bytes": 13536,
+      "sha256": "447e79500bb0edacac39bfb1bac345a19619b9c6e6663f2847a2965595d85102",
+      "meanVolumeDb": -23.2
+    },
+    {
+      "audioKey": "G2-U1-L01/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 13.78,
+      "bytes": 82656,
+      "sha256": "74b53b8f344c9ce8b9178d69903337ed9d7a4882a972472a84120e5b2a4d46aa",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.74,
+      "bytes": 22464,
+      "sha256": "e55761d5e911f74adf532ab3120b0bd9cb6248cc117f39c5399597002316fb9b",
+      "meanVolumeDb": -20.5
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.77,
+      "bytes": 22608,
+      "sha256": "919172524db26e194f87735e4c6969a246b3c4cfa3ca1fb69b54d363cd6619f7",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.94,
+      "bytes": 41616,
+      "sha256": "3f43f3630f634ef022c717a305f20c1231842e9fe1d6b5e4dc0a2482be76c6ce",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 6.05,
+      "bytes": 36288,
+      "sha256": "01a17a2a4debae0b886c47aef1771999b2c84d76d206a19d66a3babaf8f08311",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.1,
+      "bytes": 18576,
+      "sha256": "4075a5d37dd671498286e7a86fb71d3846ea9f986bb448fd6a784ced659cfa62",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.29,
+      "bytes": 19728,
+      "sha256": "436e7b0b73f296a519ad8b5ab97da352d4fb85dc4f43eda0cdfcb92ab453ac89",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 4.44,
+      "bytes": 26640,
+      "sha256": "0ddec1b64b1638e5b76afd34fb030986ba7af899e82a6dffb17a27dce39cb8f5",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 7.15,
+      "bytes": 42912,
+      "sha256": "b9408260347664f98e0d9e81a530c1bd983e295086568d68f4ea8c774f9ffdfe",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.5,
+      "bytes": 21024,
+      "sha256": "f9d6c76bbc5a71b4317bb0b7793a2219d76a30091a5dfc1ce5b41a6173d4f41d",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.56,
+      "bytes": 27360,
+      "sha256": "7b30107a7877f51040d28ed2d42b713bf8cc3630f79136004cd294ace9543dbb",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.46,
+      "bytes": 44784,
+      "sha256": "bb4b02e933a527b9abc62967115453b53e4df2cb151d798413cb0aabbdefa585",
+      "meanVolumeDb": -19.0
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 5.71,
+      "bytes": 34272,
+      "sha256": "f649d1ec8a6c344bd09c8d688c1db6ce3661dd0aaa929ebc3db094eb51e9db18",
+      "meanVolumeDb": -20.7
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-4/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 9.05,
+      "bytes": 54288,
+      "sha256": "dbb6fffe57d33606afa4682f784114e9343f73adeba9ac0606729b04e67f5bcd",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-4/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 11.09,
+      "bytes": 66528,
+      "sha256": "b12d07b16c50044d228072930c7767a6bde983b1d19aa9fc5bc86ed75a2568b6",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-4/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 8.69,
+      "bytes": 52128,
+      "sha256": "d3e83c8633e631da5432b24ab3c903c75fd7f255679b215510efcee2554c293f",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-4/task",
+      "status": "skipped-existing",
+      "durationSeconds": 11.42,
+      "bytes": 68544,
+      "sha256": "26d8b224da9c6af34a62437125eefac36a64128b988c8e25503e4954023f2a15",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-5/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.53,
+      "bytes": 21168,
+      "sha256": "4cf766986b760b9402cdae8df569611567950b95b9a3230d96c4f3d5e9f53199",
+      "meanVolumeDb": -20.9
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-5/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.7,
+      "bytes": 22176,
+      "sha256": "338f58db8d66f012482c7fbad10f43cedfb1c28ef30c33a085214723b7439eb9",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-5/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.93,
+      "bytes": 35568,
+      "sha256": "33b3a000810779d5faa010ef7d830d515dd08a987236e871599439d1c5c9749c",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-5/task",
+      "status": "skipped-existing",
+      "durationSeconds": 8.69,
+      "bytes": 52128,
+      "sha256": "fb9d486c92f515da0fcb58709669dae0dab0ccdd3bbac9d7ed2e76771954359c",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U1-L02/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.28,
+      "bytes": 13680,
+      "sha256": "6049d5fd9db389000eafef5cd522da7eba6fe36a9e3799f11c2e1750228da72e",
+      "meanVolumeDb": -22.4
+    },
+    {
+      "audioKey": "G2-U1-L02/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 12.91,
+      "bytes": 77472,
+      "sha256": "d74c281a03df64c268b4b6d83f733126eab3f0596ec912fc8d10aceb886727f2",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.46,
+      "bytes": 20736,
+      "sha256": "34231e5ef8b16dc95a0b0f949a4332bb75d390a8f065a1d0f300c714ccbf137b",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.7,
+      "bytes": 28224,
+      "sha256": "ccb6bc8ed1d862f5583d0f30af9602adc78c36a0807f3167f83c9214c25fbc37",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.45,
+      "bytes": 32688,
+      "sha256": "f51be7adc67edbb42bc297afdd33157b3d879419533d7c5d2e3f3eea709edb50",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 13.15,
+      "bytes": 78912,
+      "sha256": "6aa039c1b7f678aea9d790a74cf7afd39126ddde37f78147a3ebeb05dc3fd628",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.43,
+      "bytes": 20592,
+      "sha256": "136f0cd44f78809cb7d737f30fa0e6af1b7523fdf5ce706d5cb1fae840fd0e8a",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.24,
+      "bytes": 19440,
+      "sha256": "23d4736ccfb45d2ebc53d8dc7f5309b055d596459e01bcb376cfb168c019ba78",
+      "meanVolumeDb": -20.5
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 4.85,
+      "bytes": 29088,
+      "sha256": "07ced6f68731b4a639d42adc977bfc0d52241722092c171cff14ae1c5f67c684",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 7.44,
+      "bytes": 44640,
+      "sha256": "55be13d8507a493bcc7c2885f0db2681d58b3abb2a30faa4602729898c2453f6",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 2.78,
+      "bytes": 16704,
+      "sha256": "65c4ba78f314c9217d3913b10205090b2758173695fa4fc9bdf696a09c645633",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.19,
+      "bytes": 19152,
+      "sha256": "821777befadc567e0fddeed1c0ee672807fd3e0f9444ff3c07b26c81df356974",
+      "meanVolumeDb": -19.0
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 4.42,
+      "bytes": 26496,
+      "sha256": "2939a066415c9d333a050b88d44c1066d8207c2017af981911e71b9ea8de10d1",
+      "meanVolumeDb": -20.5
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 8.33,
+      "bytes": 49968,
+      "sha256": "a1233ca229471f62f09d9f7b4a1e8de4e8b22a80c4df7a58f36c82f550eada32",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-4/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 2.88,
+      "bytes": 17280,
+      "sha256": "bb07bde3ce31589a1985bc576d3a12230e91f2868f8ea0b5938089217cee8453",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-4/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.79,
+      "bytes": 22752,
+      "sha256": "b5f88243f0e66bfac742cc5bf302825cc5e37816c527706c341cc7a9d6e4d2bb",
+      "meanVolumeDb": -19.0
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-4/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.22,
+      "bytes": 37296,
+      "sha256": "a9f92cc14a427afa7e67c63599fcad69a2963e3c08827b0dde465fd4b0f61a56",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-4/task",
+      "status": "skipped-existing",
+      "durationSeconds": 6.24,
+      "bytes": 37440,
+      "sha256": "b8386ad1c7fc718cb319a989fa429b1530750d9c91f7713b8a384c7b3f887a28",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-5/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.26,
+      "bytes": 19584,
+      "sha256": "f2bc585cb81acad15fcc926226b00126ebf39f5f55c35779ecb9e9d3ff13edde",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-5/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.46,
+      "bytes": 20736,
+      "sha256": "d2268f304321b68f238ee77ac3bef8ada5effa5b9c8ef3ae5bfd4141d65f4cd2",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-5/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 4.32,
+      "bytes": 25920,
+      "sha256": "f5bce304605436a532c315f68d527ef545c7e96281104af72844d645b889e6a5",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-5/task",
+      "status": "skipped-existing",
+      "durationSeconds": 6.6,
+      "bytes": 39600,
+      "sha256": "bdc0eb9938627aee08c2eb6d0e4906db443416175655cf69d689099cd5947281",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G2-U1-L03/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.04,
+      "bytes": 12240,
+      "sha256": "9859cb069b43772355c4d65e08d2330c7f0daa039f7ddf39c509f1be6a497ee8",
+      "meanVolumeDb": -21.0
+    },
+    {
+      "audioKey": "G2-U1-L03/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 14.14,
+      "bytes": 84816,
+      "sha256": "9e9ad8ca8a99866991dfd2649e26c1fa3fb39dfc1855463e4aecb6a4ae3d6ae6",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.94,
+      "bytes": 23616,
+      "sha256": "2ec3fad25cc4904ac359dd48547c44e9eeb142dd3e6bb9b0385852002dd12d02",
+      "meanVolumeDb": -20.4
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.77,
+      "bytes": 40608,
+      "sha256": "106d5f975b74357244f3fd67eab61346bd6f537aed6cf71f42dbeaca8355953b",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.36,
+      "bytes": 38160,
+      "sha256": "57d33ba00993a504d385174851855ec2105a64181c5c1e89ef15343b16a7336b",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 7.18,
+      "bytes": 43056,
+      "sha256": "f291802b5d5bb3d45cd75dc716af891c455c60a65a0727cb50b3f59a4df353b8",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 2.69,
+      "bytes": 16128,
+      "sha256": "c776898271bae5fa778f918273a993264d96b4be422629151970f03b6cc9c06e",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.67,
+      "bytes": 40032,
+      "sha256": "694fcca244c2ee0ef504e52f1f601a0059ad1a0ee78a8b4e91725b5574654aef",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 8.66,
+      "bytes": 51984,
+      "sha256": "31c59ee4c63aae5e4416d49e1d91870acd72779089270d56942fe05f24bbeee2",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 11.04,
+      "bytes": 66240,
+      "sha256": "693ff1c894d195b1a8af120f81e4b3e37f0d617bb6dc511d1efd777575abee5d",
+      "meanVolumeDb": -20.5
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 2.64,
+      "bytes": 15840,
+      "sha256": "47e9933a9016c1f224289f14f63e37d809daedb7ba0647f8716aaf6613690c0e",
+      "meanVolumeDb": -20.8
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.38,
+      "bytes": 38304,
+      "sha256": "f6ce8063cecd1e967d70352af0ad9ac082eb35fd4b389b4ad9a32c9ba490fd72",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.5,
+      "bytes": 39024,
+      "sha256": "ddd724df8ff5a86226a45fdf8da798d84d066fbf43256200330d56ce03768233",
+      "meanVolumeDb": -20.7
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 3.91,
+      "bytes": 23472,
+      "sha256": "6d3ab141430f580546d91e575e91d9ada00a974c44ebd324a5fc0b25851be453",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-4/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.2,
+      "bytes": 25200,
+      "sha256": "94229854b796d3857539ae3b7ef878a31e17452b66e8298c8c5eb7b174cb178e",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-4/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.83,
+      "bytes": 34992,
+      "sha256": "5a01f184f5276e88b39bcb75370d9679688179c77f3c3a51a2a1bdd6af750161",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-4/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.3,
+      "bytes": 31824,
+      "sha256": "fb3f39d26c3e6a89ace768e53a6a7b23e73c469b8b1215a473eb9b61b89df9d0",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-4/task",
+      "status": "skipped-existing",
+      "durationSeconds": 7.66,
+      "bytes": 45936,
+      "sha256": "e59cc37e60b928ed101d1ed122f08e0f8124f67652685c7156ce27a75ce25a41",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-5/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.35,
+      "bytes": 32112,
+      "sha256": "bb39d6d6b8ee6a954be0a4e976538f1db4ce5cf9a7fb64b618389817ea7b57fd",
+      "meanVolumeDb": -20.5
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-5/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.22,
+      "bytes": 37296,
+      "sha256": "6eca1d6612ef072e892be13dca540a63e8843d8713b864d5f6a71af27b18a4cb",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-5/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.82,
+      "bytes": 46944,
+      "sha256": "12a766955789614a4eed0131f93a23c0d2433158430527c0917657b30a64deaf",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-5/task",
+      "status": "skipped-existing",
+      "durationSeconds": 7.63,
+      "bytes": 45792,
+      "sha256": "187abdd27b3ac40cfaf2366749b5f0f3282636ed7506c50b0e9844d3fadc95eb",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U1-L04/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.76,
+      "bytes": 16560,
+      "sha256": "a5bf685f5fdb81beb409b1a0deba62569e340b0f8b58114b9abc02122a50efe3",
+      "meanVolumeDb": -22.2
+    },
+    {
+      "audioKey": "G2-U1-L04/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 12.48,
+      "bytes": 74880,
+      "sha256": "65c530c478209559f36c61162ab0ba6377dee519a8cfa6c17442413054de5d67",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.18,
+      "bytes": 25056,
+      "sha256": "535aedb0ef19fa4e18a1922d6ad6633e23886672d1ef6ddc4ca79901201d9a21",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.36,
+      "bytes": 20160,
+      "sha256": "1451bca6338bc7859b62d982c452a22565f2668f548a7a894e15530c5bce5ef4",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 4.78,
+      "bytes": 28656,
+      "sha256": "779eb6ec098fba2ccfb8d2df07cd90c2ae6b6ed25e1b891ebdeaa2ed9051496a",
+      "meanVolumeDb": -20.5
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 8.69,
+      "bytes": 52128,
+      "sha256": "e8fd4ea28f33f37256ea50c7910fbf59de4b4b1517d12288ad00d4d3d2d797a7",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.34,
+      "bytes": 26064,
+      "sha256": "fe453266f0ba5f8cf256427a581d4bb4065158c9140de2d2ec1c9b5816bf45e7",
+      "meanVolumeDb": -20.5
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.58,
+      "bytes": 27504,
+      "sha256": "b47090d2ac6d575e7812b7198b883976cb579381c283bf04b60ef4d9fb3bc036",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.78,
+      "bytes": 46656,
+      "sha256": "d6188a9039bdb7a838866498b251e02ee97945fd49678a2e3935e2d9b6c6f53e",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 7.3,
+      "bytes": 43776,
+      "sha256": "32840fc02263ca484602503b2c00ee02794aee375dda467abfdcb155e10beed0",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.65,
+      "bytes": 21888,
+      "sha256": "3c6e73e026f75e35d25e6c37ca091af15a8bd65bbf6bc29a8857429cc7af4a9e",
+      "meanVolumeDb": -20.4
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.16,
+      "bytes": 30960,
+      "sha256": "83712ee19a8c34ded1df672890e5fd6c11e789396544d25abf8756aaafa1a87b",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.96,
+      "bytes": 41760,
+      "sha256": "01388638da05878897fbb159a5f453e58d5c1921e84ab1f135d2bc7977a035a1",
+      "meanVolumeDb": -20.5
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 6.24,
+      "bytes": 37440,
+      "sha256": "cb7d13adc6b35a83d9bf60fd85c79cfffb371cc6525dbe33b58157c3ce844330",
+      "meanVolumeDb": -20.5
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-4/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.3,
+      "bytes": 25776,
+      "sha256": "8455374cde042633223d0431b927be2d18fa54dbf6d6c2abfe2d81ea9e654fd3",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-4/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.24,
+      "bytes": 37440,
+      "sha256": "91dfca55a4283d64cb0afb1de8b5d2f761654a08e5f7a0ffd1ff4b93607dd364",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-4/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.06,
+      "bytes": 42336,
+      "sha256": "7abca1ee5f8d7214680fc70252ea9d19bbdf5945556e0c5d705c319a9261b618",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-4/task",
+      "status": "skipped-existing",
+      "durationSeconds": 8.04,
+      "bytes": 48240,
+      "sha256": "660eb5af105d9476c0c6b4ad24ab4e2aa79e428e6da1e3dc2395880fb0063e5d",
+      "meanVolumeDb": -20.6
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-5/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.26,
+      "bytes": 31536,
+      "sha256": "ae590daebaf882d42140503ba2a4dbf237c503faffca8117db9dc88dd92c9a01",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-5/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.66,
+      "bytes": 27936,
+      "sha256": "c3afd530ef6871c7c5ab99d8c1dbd5ff3bb0e9f2148b23f15e6f8afc2e8baf56",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-5/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.94,
+      "bytes": 47664,
+      "sha256": "5f3bfd1bc7be5aa05bd3e0aac1ffc4b8e57c13af8d15b365c8ef0e95a3679962",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-5/task",
+      "status": "skipped-existing",
+      "durationSeconds": 9.74,
+      "bytes": 58464,
+      "sha256": "c73ebb655816c4b18e6aae30bd4464e1ec1d2cbab44a4656aab95cf33b569763",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U1-L05/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.45,
+      "bytes": 14688,
+      "sha256": "cd1d7789db981658a0cb483a2aaa5f9c2ebfa229c5f4b6b32a4781b770b7384c",
+      "meanVolumeDb": -22.9
+    },
+    {
+      "audioKey": "G2-U1-L05/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 16.1,
+      "bytes": 96624,
+      "sha256": "fe22e5bfa0778f8a18e9bf9f0e6fa58deccc1a09dfaddfe673e3515dfb6daaeb",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.74,
+      "bytes": 22464,
+      "sha256": "7101788de098d4fc6b803b008d4d92a1a613bb6ae0d19f38dc27139b65aca9c3",
+      "meanVolumeDb": -20.7
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.49,
+      "bytes": 26928,
+      "sha256": "8a62d8702a72a5e736a98e5da74d0bd35222827b2a7e3184ba33110ba4e57cce",
+      "meanVolumeDb": -20.6
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.07,
+      "bytes": 36432,
+      "sha256": "7754de110ee675b827fbdd276416a260d9775f4bbc25a0137bbc6d38e54bc90b",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 7.8,
+      "bytes": 46800,
+      "sha256": "902f9c3b67a452be56c08aab70578278c5c12ff371bce3114dae0d3446984c6c",
+      "meanVolumeDb": -20.4
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.13,
+      "bytes": 24768,
+      "sha256": "eb29ffa6dc74af4b936d282f347750d490a67bb275dd3a0cfee7dd6e09c05f6f",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.52,
+      "bytes": 33120,
+      "sha256": "aa7afa21063b2b83e3b02bfb220892e02aa979b48c21f864633c64631c3beafe",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.3,
+      "bytes": 43776,
+      "sha256": "c8321991d978b41d4ce4c0d9cc962500f5d99bc0a375e3a9734aa55e9d604a01",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 4.3,
+      "bytes": 25776,
+      "sha256": "80598c5db529d0e25f05b8d29045bf5484983551b3493968b494b346a29aed9d",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.24,
+      "bytes": 19440,
+      "sha256": "d90188c53cbc87dbbafe80cc9706b2964883d8054fec850b80cbc10d0b4ac321",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.87,
+      "bytes": 29232,
+      "sha256": "bf70708bbb65185f10426886a50e8d9a710b8e2db651b4475a072b45a6706017",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.07,
+      "bytes": 36432,
+      "sha256": "207669d3f6b9cf15e9de3668b78a451cf892f18a61312533ac919d842595dc5b",
+      "meanVolumeDb": -20.4
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 6.55,
+      "bytes": 39312,
+      "sha256": "f2cb8bb7e257394034b2fbc5ded40d74db93a4a3c7dd8d6a6c183701f4810714",
+      "meanVolumeDb": -20.4
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-4/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.09,
+      "bytes": 30528,
+      "sha256": "1e325201e7255f2a45c669eca922bcc8d24888fc7bbefbcb0ad36853a4cd6652",
+      "meanVolumeDb": -21.2
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-4/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.38,
+      "bytes": 38304,
+      "sha256": "9f2a343c45da910857d4b7e313e2d9375eb15d6c895e15890734355066af5294",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-4/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.33,
+      "bytes": 31968,
+      "sha256": "9089cff4cc533cf6462277a08e0635be3fd5a9b68dbdb5b260f9ab755644040c",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-4/task",
+      "status": "skipped-existing",
+      "durationSeconds": 6.91,
+      "bytes": 41472,
+      "sha256": "099d35ec4418c884066291bfda2427678e3346c85e1e277ebb3a4f2326c9921c",
+      "meanVolumeDb": -20.7
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-5/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.46,
+      "bytes": 26784,
+      "sha256": "a5ae95c7c0e51e4ce87777238a9107b464b2209d51a70dab07b106cf188dae27",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-5/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.85,
+      "bytes": 29088,
+      "sha256": "f1012c504c6e8e83d7f8faaa607b5d08474f14d9b13a7777458fa760fc000c01",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-5/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 8.28,
+      "bytes": 49680,
+      "sha256": "8b3c4e9425d3d91105876d69997eee516c5cd6c1a5abd9105d1751167af4f963",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-5/task",
+      "status": "skipped-existing",
+      "durationSeconds": 10.06,
+      "bytes": 60336,
+      "sha256": "3b44044cc499d3d6099b640839728413ceb110d597ac7f48ae5cb655123715ab",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U1-L06/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.4,
+      "bytes": 14400,
+      "sha256": "15eaa94680f5ed5e5923169023e69f503431be14b90a7ac5cd0e137e7791ba55",
+      "meanVolumeDb": -24.0
+    },
+    {
+      "audioKey": "G2-U1-L06/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 18.34,
+      "bytes": 110016,
+      "sha256": "fc396d235c8389f35a0f8758ffcb5ff842a668f5c0adbe24da0db6142a443533",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.39,
+      "bytes": 26352,
+      "sha256": "5c474aedd235613196e1ec8e1ce25e33f0018b00a7af791b9b92cd82e48e2326",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.51,
+      "bytes": 27072,
+      "sha256": "321f83222545eea074d7544341114d92402811912f022228b962ecb58fb33fd6",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 4.37,
+      "bytes": 26208,
+      "sha256": "1c04e1401d2a11916a0559225c2a1d0cc5206e4f4367ab8a9752da244b2c1d83",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 8.86,
+      "bytes": 53136,
+      "sha256": "64e4a38d1c81c7f426c868442a4ddb5cc47ca8337e8e51cb4bafbea3ee189ccc",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 2.69,
+      "bytes": 16128,
+      "sha256": "8ed9e2432a36b6d71f2fabb657aa5f5f0992615672f375b7e30ef73510ce7744",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.07,
+      "bytes": 36432,
+      "sha256": "31d114db617fca81a7eb4658cc9ed3653190a9018bd7594357d9d4ba181a2cc3",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.45,
+      "bytes": 32688,
+      "sha256": "c684035397da4e9bb587a5eca16d3e86eb6e5232347aba8a30e62b8742431e46",
+      "meanVolumeDb": -20.5
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 4.44,
+      "bytes": 26640,
+      "sha256": "f26f3ec10120c680e013e4e309fb32bd7e8b7b0e81c9295f87c39f2ce3f09719",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 6.79,
+      "bytes": 40752,
+      "sha256": "e19e1e2f2466d8e285a729852ba8ec82c1351b27a47d76fcbc12c8d8b660285c",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.06,
+      "bytes": 30384,
+      "sha256": "cd09c58eb0ab3f08f6d5612ea57789914aba60c1b5aaea55fd3b82880d512f73",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.34,
+      "bytes": 38016,
+      "sha256": "9c93a549145d18a7485a590ab4e36e95d267cd30b7c81400365743403ea2739f",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 5.35,
+      "bytes": 32112,
+      "sha256": "c53d60905c65d6115a296232e651fab4bea18343acc1af4a5ae05f70781f20a3",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-4/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.65,
+      "bytes": 21888,
+      "sha256": "42f4124cd8f65fad461eff3c2e10a395c59d8defd69d96584de9d9327a197563",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-4/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 7.94,
+      "bytes": 47664,
+      "sha256": "499e447c3d94eb4990f6be58c4c68f00d47ccd4f18bc893a037df632f00b72d8",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-4/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.38,
+      "bytes": 32256,
+      "sha256": "c8b4872d8f1a359e42afd77e867b8a2e9c21716ebcf16871f002602bfdf653fb",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-4/task",
+      "status": "skipped-existing",
+      "durationSeconds": 7.25,
+      "bytes": 43488,
+      "sha256": "5415d48e10b2ac82654d16b7ae69befa72ae26b0a3c4b4406b50279f3922d30e",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-5/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.28,
+      "bytes": 31680,
+      "sha256": "785514a75207febd281719a18fcecc6a09acd742db9dc797d5d49c289d513f71",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-5/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 7.61,
+      "bytes": 45648,
+      "sha256": "8f9123dba964182993803902c0b3500f3fcd42be89b798bac6dda47925cd20fc",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-5/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.0,
+      "bytes": 36000,
+      "sha256": "6e4a820a05f60bd86e8bd70d54e36afb9b9e45df3fcfe97321d85b92646e48d4",
+      "meanVolumeDb": -20.5
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-5/task",
+      "status": "skipped-existing",
+      "durationSeconds": 7.56,
+      "bytes": 45360,
+      "sha256": "ffe3d205e0ff997920adbf515aae55c904b3c6c60700e6ee0afd8bd9c116bf0b",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G2-U2-L01/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 3.19,
+      "bytes": 19152,
+      "sha256": "994f9fe352d7a804b86c53ea4e6ee4416db7706e61232f67d16883a41ebf5cfb",
+      "meanVolumeDb": -22.6
+    },
+    {
+      "audioKey": "G2-U2-L01/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 15.41,
+      "bytes": 92448,
+      "sha256": "df3e433dd4ddfb614a0e868b1471ebda1bd9cf3bf6294e3c86fef53f2cd7b164",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.22,
+      "bytes": 19296,
+      "sha256": "f5e73f5ec4ed3d8a633a12115f8ecbe9397beb14a763d9d8020727a6eed3e0cf",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.82,
+      "bytes": 22896,
+      "sha256": "75f520d4be6e6ba1e8066ebcd4225d293389fba0feb282c1bb8a6dbc5249c259",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.54,
+      "bytes": 33264,
+      "sha256": "c4a8236052fc621ab90c11e701f27fe56aa865b05f98cb3cdc3a9c81c8ac41ee",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 6.79,
+      "bytes": 40752,
+      "sha256": "7b177708b09c95d977650a14655b1a5edcee378c3e3fc158004b701e84e082cf",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.67,
+      "bytes": 22032,
+      "sha256": "cf7f92f5ad7481631b4c4135dfbf3d4bf0bca8b8f69740b3e7fa1952e1b6f99d",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.2,
+      "bytes": 25200,
+      "sha256": "0eb579361a0e5f17dc48d1691a57cd4c5910fcd84bb7e60a2f97b29eaac5cc52",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.41,
+      "bytes": 38448,
+      "sha256": "b98f293d39524e717c1c537a31bf337c142ae681dfc27cdb63d74011a71fc2ae",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 10.68,
+      "bytes": 64080,
+      "sha256": "0fc6832fd57e2bb0148deb92c72fbe464e1ddfc4e9c40d35b0559e1b8d941f6a",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.82,
+      "bytes": 28944,
+      "sha256": "0cf81773a865de3cf29bbd9d49eaaadd3c056f6681876adc0e991e6d7e814e5d",
+      "meanVolumeDb": -20.5
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.34,
+      "bytes": 26064,
+      "sha256": "36bce7fb379e5809914997dc4f8692662ec4fcc6f889643dfa2ec4b991d8dafb",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.65,
+      "bytes": 39888,
+      "sha256": "f594c5d7c4a11d8360d238968607fb41bc22733b5d39140d25d7e4b1ecb10be8",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 6.72,
+      "bytes": 40320,
+      "sha256": "16010b99097c1965b1da58ea42785c10a8d069917bd5a3c1011a3b79c2a9f434",
+      "meanVolumeDb": -20.5
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-4/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.06,
+      "bytes": 30384,
+      "sha256": "1783906db1a763755a671beef223b51a61b45d3f21333cf07c163009b0a17e72",
+      "meanVolumeDb": -20.9
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-4/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.59,
+      "bytes": 33552,
+      "sha256": "7a3989e5895f765ba9d07ee240cf00b56b2b79c94f9fd9a777a6604fb9ff2ba1",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-4/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 4.8,
+      "bytes": 28800,
+      "sha256": "fa8a0a2f8d2ac6adee24f6744ca78f03e547a509a7dd8ac4635744fe0e4ece43",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-4/task",
+      "status": "skipped-existing",
+      "durationSeconds": 6.36,
+      "bytes": 38160,
+      "sha256": "8815b0455abb3db7c38428cb63e4fcf85c0817b2724acf2c1a919b618f6ae186",
+      "meanVolumeDb": -20.4
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-5/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.11,
+      "bytes": 30672,
+      "sha256": "3ae784a20e5ffb6b8c9406dc9901282dcc3f23ee434ec57bef42c2aeebefdec5",
+      "meanVolumeDb": -19.0
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-5/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.03,
+      "bytes": 24192,
+      "sha256": "906eb21fc9992bed6e2ba122c5cf4c41f071ccf4234b491adaad660ddcbfd561",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-5/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.76,
+      "bytes": 34560,
+      "sha256": "7e4840419f838a94f7a52893fe705c2d84a2469b4a6eac7d9bd685eba3ec5374",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-5/task",
+      "status": "skipped-existing",
+      "durationSeconds": 8.69,
+      "bytes": 52128,
+      "sha256": "2047c0f19cbee61a9176495408619a7386c23ab802391063b049cfa81c1849e4",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U2-L02/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.38,
+      "bytes": 14256,
+      "sha256": "30da018f4fd5683431871f61daad3fde48f68a31ba6338484f7cc8c8d307d896",
+      "meanVolumeDb": -23.1
+    },
+    {
+      "audioKey": "G2-U2-L02/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 18.07,
+      "bytes": 108432,
+      "sha256": "b90e57784425570ded179a8703efa01ff1a87cfcf54b6fecff9f6f278c9079f6",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.42,
+      "bytes": 26496,
+      "sha256": "09e8b781fb92318eaffb219941806483b9b2597205028abd91970b9f649639df",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.2,
+      "bytes": 25200,
+      "sha256": "2dd5d6ba1b2c5ade27aa89e97ceb66f060fdecbd127752fa43f7f49f5751e807",
+      "meanVolumeDb": -19.0
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.66,
+      "bytes": 45936,
+      "sha256": "976916cd8ecc138a4e08c56761434e069e265b0f6cf886b062659e171bad68d5",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 6.65,
+      "bytes": 39888,
+      "sha256": "39c7ec710f154e959ad9592168bfbc64def487d99b1e54a9a9d2d7cbd6f43c63",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.65,
+      "bytes": 21888,
+      "sha256": "982ce7dfeb5e390506ebb5278a529743b9eece06073b33bdbd63b637042c375c",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.99,
+      "bytes": 29952,
+      "sha256": "1f3a4cd68e01d2a91df6c111723b4bfe4c641e5c9bf5d8fe9d2bc9e4d9467bcc",
+      "meanVolumeDb": -19.0
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 4.56,
+      "bytes": 27360,
+      "sha256": "51cbafb512676f9eaac5d7f5e563492f4cd7e39c8f25544f0f06666d5c810a41",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 5.4,
+      "bytes": 32400,
+      "sha256": "eee7dd713a751babb5aeae89113c313366ec66217f33594c47976091ac89d995",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 6.41,
+      "bytes": 38448,
+      "sha256": "5bb61ae95935c7a5d8b4347d49f9d9f5ea16d626714590e0e2afb0da8bb0a3b9",
+      "meanVolumeDb": -20.9
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 12.07,
+      "bytes": 72432,
+      "sha256": "2abd4fc796ba86df0c44fef4b56738e8d3940548ecfe7ef9ff8f40bf8cc4417b",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 10.2,
+      "bytes": 61200,
+      "sha256": "0046592dfb8464d5ca27433f4a9d21f89c9543897670b5c40819b45c81e8b04d",
+      "meanVolumeDb": -19.1
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 7.42,
+      "bytes": 44496,
+      "sha256": "49f82759355c0b4c60e4cd4f8b4d936bbc70f463aaa9491a38727bcf56207660",
+      "meanVolumeDb": -19.0
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-4/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.1,
+      "bytes": 24624,
+      "sha256": "cd9e4c43890eb80d7ab036b41e83ff74ca74e18345d6e672f742dd3892d4374e",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-4/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.42,
+      "bytes": 32544,
+      "sha256": "a163114bc64bd9ad739856ef0e710db3c2d3baa3722a360472fe59790fa8c7a9",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-4/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.62,
+      "bytes": 39744,
+      "sha256": "67d331fd6fb23facadef894b561d0c838cc37dd31cb7645951429e4354b19645",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-4/task",
+      "status": "skipped-existing",
+      "durationSeconds": 8.78,
+      "bytes": 52704,
+      "sha256": "653bea54ac6a58fb93e7eb0b1feb95a6b823e28a23733411fc7341d9475380ec",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-5/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.52,
+      "bytes": 33120,
+      "sha256": "49f09488610aa557218971cfa6cca717bbcc509ba2c96b608c70fd061dc15958",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-5/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 8.81,
+      "bytes": 52848,
+      "sha256": "c025f4a47d450839226c4e795ad4c51033621434c3bda6e9d128ad79199563bd",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-5/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.73,
+      "bytes": 46368,
+      "sha256": "fe3f0654039d52a4ef4688118424d2303b07a084f0c9974ba88a109bbdbed549",
+      "meanVolumeDb": -20.6
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-5/task",
+      "status": "skipped-existing",
+      "durationSeconds": 9.0,
+      "bytes": 54000,
+      "sha256": "1ffe383ba4b1431ee2742fb6e248b9a8ef859902e3a5159eff245543214791d9",
+      "meanVolumeDb": -20.4
+    },
+    {
+      "audioKey": "G2-U2-L03/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.38,
+      "bytes": 14256,
+      "sha256": "efd11cb583a25b515bfef6277431c2995de352740fa017687670f2ab2233ba3d",
+      "meanVolumeDb": -21.8
+    },
+    {
+      "audioKey": "G2-U2-L03/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 15.86,
+      "bytes": 95184,
+      "sha256": "6d03e5bfb794ed24bc696081ad75258bdb78c2dbcce8eedb802dd0b8bb7aed4b",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.7,
+      "bytes": 22176,
+      "sha256": "fb36392e8a3bae46e78636fddaadc0e982c4af0ec6b8658f4e1a8edc68efb735",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.02,
+      "bytes": 30096,
+      "sha256": "bf91847af80e28239c4c46e8cee9a74d87c84ae468cf0bdac7bf3702f2efc1f5",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.15,
+      "bytes": 42912,
+      "sha256": "0fcc6b4a28f7397abd4f5375deb34a054bca43e99664fcf21e439bb6d0751085",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 7.25,
+      "bytes": 43488,
+      "sha256": "c12ce21a2d1b1d3caaf1048e40fb3efd2ff88c6ca5190f8522baecc171209520",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.61,
+      "bytes": 27648,
+      "sha256": "d1364944c5350f69b1b17517d91fe198f47861ae36e8b636c4d2140dcb7e7e7d",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.53,
+      "bytes": 21168,
+      "sha256": "c121294693d4744828fc2fbdab921c2b9f6c372d9b7b094fc26087405504e4f9",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.28,
+      "bytes": 31680,
+      "sha256": "187dd9c8221f1232df02cc5f7cf47e34fe3dbfafa63807c9d692e8cbe0342724",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 6.0,
+      "bytes": 36000,
+      "sha256": "fd450e1c2df15393bc825edbbf6c7758c5520db4cd4a0ac0aaaa7c9f4c874f67",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.5,
+      "bytes": 21024,
+      "sha256": "37f9a3614768f745fa50fadee0d7b3b96d675c15576d01f7e27d881d35aea4f4",
+      "meanVolumeDb": -19.0
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.47,
+      "bytes": 32832,
+      "sha256": "382cc9835b6b2d535f1beeabb88ad924facae1dc183bb2a7386b0e6c1c3adc03",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.28,
+      "bytes": 31680,
+      "sha256": "80540ff7bf27ff403fdef9bebfa9a4442c4069ee85cec0aad27377c12196b14e",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 5.62,
+      "bytes": 33696,
+      "sha256": "499a0fcb98fbead2e3836e5507741877a4cfd4427e14a7c356365f063b858c96",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-4/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.1,
+      "bytes": 18576,
+      "sha256": "e77ea8b1b3b0663c7c066d909c78573c653f6fa8b32e43b8025e5135e8d367b3",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-4/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 7.39,
+      "bytes": 44352,
+      "sha256": "4d61ecc113e040ebad5e0ffedbe2090df4bd4a2ed446fec53052aba482ab14a1",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-4/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.5,
+      "bytes": 39024,
+      "sha256": "0b4820821592dabe73ad0c26de880fa60f538e53b11493c408b68f67f1d1e621",
+      "meanVolumeDb": -20.4
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-4/task",
+      "status": "skipped-existing",
+      "durationSeconds": 5.95,
+      "bytes": 35712,
+      "sha256": "335eb64ceb2a1dc2ee626e316b48d42312ec8245ab7a6656f50eeec427060e19",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-5/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.33,
+      "bytes": 31968,
+      "sha256": "eb76ab5a7ebd84e15682a213a6a87cee0f326e494053f70db223d915ca039a41",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-5/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 8.47,
+      "bytes": 50832,
+      "sha256": "8a8c321fba1ba689a0bee19192ce9bc5b4cd61bddc72665561771e27fcb1aff6",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-5/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.22,
+      "bytes": 43344,
+      "sha256": "4ffeca9a6d71cea5e02be64f8cb40fb94574f87da297f578f6e67b9797298329",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-5/task",
+      "status": "skipped-existing",
+      "durationSeconds": 7.8,
+      "bytes": 46800,
+      "sha256": "3010cbfed31f5249221d05c9124c8b57528f4fa8f3b3973fce5e145ca31bbcf2",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G2-U2-L04/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.62,
+      "bytes": 15696,
+      "sha256": "539ee522a535b3563e8cbba55f1648db2b6e961c53c12ab648a79724868f633f",
+      "meanVolumeDb": -23.2
+    },
+    {
+      "audioKey": "G2-U2-L04/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 15.55,
+      "bytes": 93312,
+      "sha256": "418219a3dda000d3cd73d26a08edcf80ae707434c15c995f29f519a471cdbcfd",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.67,
+      "bytes": 22032,
+      "sha256": "014a710476c67863c9e0e677036f763b00c5d16ccadad40d4bb71ad6790b49da",
+      "meanVolumeDb": -20.6
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.01,
+      "bytes": 24048,
+      "sha256": "dd66ed210344c659e1495d874218fc56dc0a209b18f387d0f546d799898e8722",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.78,
+      "bytes": 34704,
+      "sha256": "4322d6541a9d2e5052252717312e4e69adb6699e0f3ea62a955e4aea39961eac",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 7.9,
+      "bytes": 47376,
+      "sha256": "9a5c48bcc52e362d9e5274ce919e0c343dc24f3cd4cc9c4800cb284c252498ee",
+      "meanVolumeDb": -21.0
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 2.76,
+      "bytes": 16560,
+      "sha256": "525af8677e9e0cc77903e57d80aaa8f2bc4218b2ed74b03a639622d88b5c3264",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.3,
+      "bytes": 25776,
+      "sha256": "8369795cd71e24ed009e1e4ce657082bc311a30ab96c46ad0a7109e4506cb286",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.68,
+      "bytes": 46080,
+      "sha256": "5858554e042cc0a861b7191ff4b968f149db2483d538a8163902b00c282c5d7d",
+      "meanVolumeDb": -20.4
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 9.14,
+      "bytes": 54864,
+      "sha256": "b89f0611f776b9b1f0a025624e0a9f65c687215cd92da0ce1742a1deb6ddc995",
+      "meanVolumeDb": -19.1
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.58,
+      "bytes": 27504,
+      "sha256": "9fccbed9db4e584ceab130e3375a650dc5159ebf8be3523002ef96c69580f94b",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.7,
+      "bytes": 28224,
+      "sha256": "cabd8ee5dff8a8893bff3b5baeebbdf49c89bd94cd3f0c13be0da9433f32318b",
+      "meanVolumeDb": -20.4
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.12,
+      "bytes": 36720,
+      "sha256": "41367e00ec102e61a0a5a418dc64e943e7e4767f64904dd4e4b827241fb25737",
+      "meanVolumeDb": -20.4
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 6.58,
+      "bytes": 39456,
+      "sha256": "b7c38a47c3195d5da1764225eae96714e58a71d68c66f88ddbefcd1e666a3bdb",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-4/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.56,
+      "bytes": 27360,
+      "sha256": "eba9685b77b32ef7fcd5f7db74d7700f8738bb46f521bc4d973cbb054531e47c",
+      "meanVolumeDb": -20.5
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-4/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 7.15,
+      "bytes": 42912,
+      "sha256": "5e62ea4e4799da82e8cb60262b589fa80d31bf1ce31eb0e53257969ec7ad146e",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-4/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.9,
+      "bytes": 47376,
+      "sha256": "0bb7621275cea6a01109ea21e40194a441cb7b884c04b06a68001baee2578a6d",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-4/task",
+      "status": "skipped-existing",
+      "durationSeconds": 8.42,
+      "bytes": 50544,
+      "sha256": "b14cf73d8135654a32d5fca60f055a25b4075297c4ad108865d77eae82cac50b",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-5/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.34,
+      "bytes": 20016,
+      "sha256": "d488a501a3dcd0e538a1605ab9a42d7edc57edc48408ff29b77a1dbc6efc220e",
+      "meanVolumeDb": -19.1
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-5/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.89,
+      "bytes": 41328,
+      "sha256": "3057cfc0ea6cb813a5e3f9314e6ad933546b00112b138fc6421ed1584c6c5d8b",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-5/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.53,
+      "bytes": 39168,
+      "sha256": "0100690d3de709a57bdd939ca90885dbb2b0000147d99b62a2c9a48a3ce793fd",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-5/task",
+      "status": "skipped-existing",
+      "durationSeconds": 8.4,
+      "bytes": 50400,
+      "sha256": "71c0c14df84e1dbd833307f161a6cf6d876a1637470919c0cf17eb0862265cba",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G2-U2-L05/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.78,
+      "bytes": 16704,
+      "sha256": "7556a8db3c4c591f51998a5f713178e92026f501b643523054dac84a8a391325",
+      "meanVolumeDb": -22.9
+    },
+    {
+      "audioKey": "G2-U2-L05/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 18.5,
+      "bytes": 111024,
+      "sha256": "6f9f21f65d4ea1b7410de45abb87c3a391301f203bc0dd0dec56cd6deee1f6d6",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.49,
+      "bytes": 26928,
+      "sha256": "aebfdc6c1e4324ae3057423983a1846e9f39d90f172ebf11364fec943a193a42",
+      "meanVolumeDb": -19.0
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.86,
+      "bytes": 23184,
+      "sha256": "f015b13cd819da939548d6779fe5583ac9afddaad72292a671489c9a64cf917f",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.7,
+      "bytes": 40176,
+      "sha256": "c667f6417be0701a41384ec05fa4695c0d034f410c78643da2c0dc482e707537",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 8.3,
+      "bytes": 49824,
+      "sha256": "76f19e9caea67d36a43b6a7cb8d39b92b03b987179a588f47e0555e0230b6630",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.37,
+      "bytes": 26208,
+      "sha256": "5b3e8d7b83c3740148141bfbf7baac5b8365c51af591fb6d656e4fc71a976745",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 7.08,
+      "bytes": 42480,
+      "sha256": "2a157c3f93276d0960da03cb38178f558394c8fb95897026fdb45a9593a8c35b",
+      "meanVolumeDb": -19.1
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.36,
+      "bytes": 38160,
+      "sha256": "89ad04ffcddc6bda37f07849bef6d5873b757a42360f551c1a75ae3999960cac",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 10.42,
+      "bytes": 62496,
+      "sha256": "2ebcdcb602d25f969b003f821d2bb935be4ba2e56d64aa18a4cca6fc1a68da87",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.46,
+      "bytes": 20736,
+      "sha256": "ff727e52d31a7b5396f76e698201f81d1e283598c8f14b30294a82c22dddf056",
+      "meanVolumeDb": -18.9
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.38,
+      "bytes": 32256,
+      "sha256": "4a5c48fb9197982532917a2498a2bf92ae9a55116bd84050f4fc000c965439e5",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.58,
+      "bytes": 39456,
+      "sha256": "2dd93f532774796bc0a9b82623a3539d3dc9847fb09d696ed82107f228c6e7e8",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 7.66,
+      "bytes": 45936,
+      "sha256": "6c5037c94119c76ea17e814c894ff38d6a458753c0f72904e3b333ad351af11d",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-4/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.28,
+      "bytes": 31680,
+      "sha256": "658ca74395340f8420c11ec53e4dc0d2b84c7f8ec896b732dd842727087a96f5",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-4/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 7.06,
+      "bytes": 42336,
+      "sha256": "75d0282009443776ea5612fa36077d088823854a9db58e298816c34dbc0c0bbe",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-4/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.86,
+      "bytes": 41184,
+      "sha256": "fa4cad2eaad6956ecd5b1ca4a982c8930f6eafe4b10b7ceddc90976ce8a88d48",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-4/task",
+      "status": "skipped-existing",
+      "durationSeconds": 6.55,
+      "bytes": 39312,
+      "sha256": "6f3461be4c213583c0e967718995fc8a1c993687013e9af991ec9d2de8b3ff1e",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-5/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.57,
+      "bytes": 33408,
+      "sha256": "fda5480fb912c3c727a8fdea878774fb831093d96776c6b17bde709e0cc49e5d",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-5/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.22,
+      "bytes": 25344,
+      "sha256": "1b970325ac33960bfb13e5748722b91aa7996f856346d5ceb2b2d86aef376928",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-5/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 8.18,
+      "bytes": 49104,
+      "sha256": "68e09ad436a52ac4bc58b81fe60d812e7c65d9494c84fa18c897c52b08804cf7",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-5/task",
+      "status": "skipped-existing",
+      "durationSeconds": 11.74,
+      "bytes": 70416,
+      "sha256": "132b42a0ce3d1c711e7979c822fe477e42470b0ce5120ca279839e4e347a282d",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G2-U2-L06/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.5,
+      "bytes": 14976,
+      "sha256": "7e3471f83d8bc82aca5a5fe2faecef9bbc2426da8e4f317492506ca464878697",
+      "meanVolumeDb": -21.4
+    },
+    {
+      "audioKey": "G2-U2-L06/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 18.05,
+      "bytes": 108288,
+      "sha256": "b403fc9a3631e2cf7422fe530426a5951547668a5f91ea9e1f55ff5467d54898",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.24,
+      "bytes": 19440,
+      "sha256": "cfdf96923f603f0671182c2d7c452f638e0c677b567f9a22afa0814dcb51115f",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.06,
+      "bytes": 30384,
+      "sha256": "850b05c18fd0e43f29336a27e24b99a2c722c333b8d9ea5c51f17a6a2f5b4088",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.55,
+      "bytes": 39312,
+      "sha256": "17c6cb9d59a6c7516492bd5ff0682127eebf99d5fa8fc5a5f5885d02a725a8d1",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 9.65,
+      "bytes": 57888,
+      "sha256": "c677fa236ff21db92c5c20f72ffdf9cc2116978ad774ff5ce4beb97e2537b840",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 2.52,
+      "bytes": 15120,
+      "sha256": "0fa2e390108dc5d69ba39989dd0bcbfaa0a147e97bf94b08345d93fe8b5b7b95",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.97,
+      "bytes": 29808,
+      "sha256": "715ed7475d970098a589ce07f58cc61f5822f1830706c4c4128a34166773f90b",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.02,
+      "bytes": 36144,
+      "sha256": "7608a10126db2c544e831a92a3398bc09c2cb9b81943469952f59b5f949e960f",
+      "meanVolumeDb": -20.5
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 7.1,
+      "bytes": 42624,
+      "sha256": "5c6d6ad3e6497676c1413213e16c1a306a29f780d96f3d08742063c4a4a1bcc3",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.47,
+      "bytes": 32832,
+      "sha256": "2bc2dde82d7834072ddc0cfe41184da900cede7660f9fff3a04ea03dc902fd51",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.54,
+      "bytes": 27216,
+      "sha256": "65bce7582bd0ba30fd2a00ba2cc244239dc31e593e3d5d5c5d52b279a4842793",
+      "meanVolumeDb": -18.8
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.1,
+      "bytes": 42624,
+      "sha256": "7b14288c67ea4cc2292f7a8f76a1bcdd024fb5ee2b41b1d8f28e02a55ff7ae40",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 6.55,
+      "bytes": 39312,
+      "sha256": "7907e3b4333fec080529130df5e8e251cd68a9862f4a66aaaa7714b5ac86b998",
+      "meanVolumeDb": -19.0
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-4/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.37,
+      "bytes": 26208,
+      "sha256": "d64f3483490dad069e497e37a23431d475fa87bdc17bede9a984b9d4ad270e77",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-4/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 7.39,
+      "bytes": 44352,
+      "sha256": "0151878aa66e43160a24dcf71bb3bb4c4fe33d79ad1e9660872d7230c9407739",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-4/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.74,
+      "bytes": 40464,
+      "sha256": "f4a57d6948d608285e7b9a7562518f3c648659abe53d088897fc35e3f1eac559",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-4/task",
+      "status": "skipped-existing",
+      "durationSeconds": 8.4,
+      "bytes": 50400,
+      "sha256": "dd69d15aaf61b9eef1f9caf8cf235792075bc07e2895aee67e59791efab55633",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-5/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 6.31,
+      "bytes": 37872,
+      "sha256": "8354358eeda464912ecd5676bc97dfb566da0dc9155f4cfe265b2885ab2d0049",
+      "meanVolumeDb": -19.0
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-5/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 7.54,
+      "bytes": 45216,
+      "sha256": "bd20ef0f1bd747eee9035dc3365ed353456bb06c9f1b0b9cf47aa6ec3eebc840",
+      "meanVolumeDb": -18.9
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-5/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.2,
+      "bytes": 43200,
+      "sha256": "6c7f51ea8a0ccaca44400bd79d00d77d73cb25e210698792f988da0e2468dbd5",
+      "meanVolumeDb": -20.4
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-5/task",
+      "status": "skipped-existing",
+      "durationSeconds": 11.83,
+      "bytes": 70992,
+      "sha256": "4d49b330509f7742bdaa9713c807beb37c8541669c957645ff0d6cac83e022e0",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G2-U3-L01/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.52,
+      "bytes": 15120,
+      "sha256": "0c3d5638002e138fd9ff5420b128cb1fe0196ee468694ef784947af256bf31b1",
+      "meanVolumeDb": -23.4
+    },
+    {
+      "audioKey": "G2-U3-L01/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 11.86,
+      "bytes": 71136,
+      "sha256": "4c2a08069d88b388e0687327f4415ef9b3e02cbb121ce9df2cb93dfce691762e",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 6.89,
+      "bytes": 41328,
+      "sha256": "5d969e38ed851874deb775c02d223185e9321e2f51e57a94536c05787ec78b71",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.41,
+      "bytes": 38448,
+      "sha256": "845efafcaf9eac7d61b990e3b3f7fb167e816f7022de2fef16ab0b2fd69b66d7",
+      "meanVolumeDb": -21.2
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 8.26,
+      "bytes": 49536,
+      "sha256": "6a2f490f49c11cc822103ac078e0a8db3e133c5d5b57b94bc3bb4c29bda07d33",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 11.47,
+      "bytes": 68832,
+      "sha256": "28c643e175200f45241e6746f29da330dc0110bb26b3c865ed7f9f95598a84bc",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 6.65,
+      "bytes": 39888,
+      "sha256": "12bbb6be80e7c021a73039a9221cbb521cea656c6bea8e030df48f5830811328",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.28,
+      "bytes": 31680,
+      "sha256": "46de59c7c820147c0884a41194d79a3d5c5fcb965abc5bd68aced450e8ae48ab",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.34,
+      "bytes": 44064,
+      "sha256": "0d4d69a1e276e6eeec2eb261aa88e1d9303716035a29c1dca6fd2c604dc37c96",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 12.77,
+      "bytes": 76608,
+      "sha256": "4bf2b61fc8ea5985902dbbdc52ba0651d47f0ad8781181d4de12558c6e660a1d",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.5,
+      "bytes": 21024,
+      "sha256": "fcea9f658cf67a21b3fb63e80d436747c843583422a86d507c04019009ced522",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.67,
+      "bytes": 40032,
+      "sha256": "2f5ba10288948717be06612deaf226b9e1a019d552364d2019433c95f1247fd1",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 9.24,
+      "bytes": 55440,
+      "sha256": "7b3bc7c3fd68b0cd7c200b861a2be48706d54ac730d2c8cbadd54e195043c4cf",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 13.87,
+      "bytes": 83232,
+      "sha256": "bd5044d19fde65edd4754d368a7b840acabd521965ebebd555f2cfc165abf0f2",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U1-L01/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.35,
+      "bytes": 14112,
+      "sha256": "118606713bd4e16d56efa2b7654e0e7f0202413af86fa81e7a0bab95589b7b5d",
+      "meanVolumeDb": -22.7
+    },
+    {
+      "audioKey": "G3-U1-L01/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 15.48,
+      "bytes": 92880,
+      "sha256": "b84210486ca185c6d1e60db6d4c134b4ae5373dbc7857dcf0a55ea50ef93e995",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.02,
+      "bytes": 18144,
+      "sha256": "ddd3f8f27c0e16b94a625872b3c4b5f1a6454d075ccf2f66eec08512f0f93f7e",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.66,
+      "bytes": 33984,
+      "sha256": "e747eb45f4215c4b5dddd222a25985d1ad4a10853e8808b74f20d0177d17511a",
+      "meanVolumeDb": -19.1
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.55,
+      "bytes": 39312,
+      "sha256": "77b496e479a990088a902b0234440f369d4b9f4e72b74311fe25ec2ede30702d",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 10.87,
+      "bytes": 65232,
+      "sha256": "bcf6e87da8440fe33d87ef51f97786ff4102345d883af585c32faeff8f6722ef",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 2.52,
+      "bytes": 15120,
+      "sha256": "282b0c71f899f22b25f3f400931ee8cf7fbba47524c8365452141a3a81aa4902",
+      "meanVolumeDb": -19.1
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.39,
+      "bytes": 26352,
+      "sha256": "5be3b98cbc64e6b93fb023d43f0b33a6534dcb3ea1d6082cff1276c847823a98",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.26,
+      "bytes": 37584,
+      "sha256": "53a164b61fb5b380717363c8e7989b625bb7f39f02e6d4c8a68525c1f275971d",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 9.58,
+      "bytes": 57456,
+      "sha256": "ef2f1f612d934b98e085fa8d5417a5ae68e5aa034d2f0fce1c2577b3a6da950f",
+      "meanVolumeDb": -20.4
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.53,
+      "bytes": 21168,
+      "sha256": "7e14d6f0f19310be759a1d8d682e83cb3a110d6e9c06d0088efb5a1ee72479fe",
+      "meanVolumeDb": -20.6
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.89,
+      "bytes": 23328,
+      "sha256": "a5b523f4aaef0cbf11348c994b37a30ac5ef48425119f3917c57702925532e0c",
+      "meanVolumeDb": -18.7
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.4,
+      "bytes": 32400,
+      "sha256": "8343a12d4b42dd645c5e1c4c6ce658d730f554944eb7f2bddc68dc7635494f80",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 10.68,
+      "bytes": 64080,
+      "sha256": "1dca63055f445ae49488d80b0caa3abfffa49489dbec7dc565fe6cc423e53b13",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-4/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.53,
+      "bytes": 21168,
+      "sha256": "2c06c57b426dcafc389473a0937fdb8cc693809abe31581ac7aa777651433a7c",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-4/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.34,
+      "bytes": 26064,
+      "sha256": "9c5d7b2905649b729d58704425a109a89f74694bb40121c04d9f03c557672062",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-4/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 8.35,
+      "bytes": 50112,
+      "sha256": "74b2560576918bed94a0c2ae7c733a03a839d03bbcd20df655111d58b3462f81",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-4/task",
+      "status": "skipped-existing",
+      "durationSeconds": 12.02,
+      "bytes": 72144,
+      "sha256": "8c709af84b48657da962b8971931aa01089776aa6d89312c16ef8d939b4ab912",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U1-L02/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.38,
+      "bytes": 14256,
+      "sha256": "430c4ac95e4694e6fed77750787550cd0d5fcb2ace5d6dc8757530a2534a4295",
+      "meanVolumeDb": -21.3
+    },
+    {
+      "audioKey": "G3-U1-L02/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 11.47,
+      "bytes": 68832,
+      "sha256": "04f477d2be44d50e2810aac19d7c4c1a9c1318db5402a334f47bf30600d2386f",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.52,
+      "bytes": 33120,
+      "sha256": "8f346d81a6d59443d03970a26d1e1f7b27e7aebff1045b279d19793ce3420f98",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.04,
+      "bytes": 30240,
+      "sha256": "e647235a4557ce719d3dc60bbc375c4049fa32d6322de084463848588944a02f",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.29,
+      "bytes": 37728,
+      "sha256": "ec2f65555bf8fdebb7c2ba27e5cda6bbed0ae9747bec86007d8d9462fe057f77",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 11.54,
+      "bytes": 69264,
+      "sha256": "3e7fd9a82fa2b20fce32b156263add763143bc15367d9895c9e486f0a064091f",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.54,
+      "bytes": 33264,
+      "sha256": "2bd392c4940eb314d7fe35df8894ca7e0427b2f087d0924333aa84d7842273c3",
+      "meanVolumeDb": -20.5
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.65,
+      "bytes": 21888,
+      "sha256": "8456aa43729ce25556b8aff8f0559fbc4070f3eea7dacf3190cbd1c8ce00f728",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.41,
+      "bytes": 38448,
+      "sha256": "dc9c61bc7c08e63c9d65d92ccbba71865dbf43467293f22f5ba97aa64534f35c",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 8.04,
+      "bytes": 48240,
+      "sha256": "1525606609bc5e377b1098884cd11a82a3140904d1b4c221cbb27fb451fd3a03",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.66,
+      "bytes": 27936,
+      "sha256": "0e17700bcebb774c55b9c0929ad710e9854a0d9045e662e1d2980de93a20bafd",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.84,
+      "bytes": 23040,
+      "sha256": "354ac85418adec6cdf6a7e05894a7095936ee91be53d5b64ebb37a343128e488",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.86,
+      "bytes": 35136,
+      "sha256": "835e0656bad968bdd18b0eb752dc38b7e904d4a1e319e3d439ca0c8adf4f558c",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 11.42,
+      "bytes": 68544,
+      "sha256": "935443ba9ab779bb705425f1091aecf56e91131dcbc0effd4963dce6c670fc6b",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U1-L03/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 1.97,
+      "bytes": 11808,
+      "sha256": "9de5bf6044bf5570547fa90ff329437af1f26b032023f6d2d25534607dd3d059",
+      "meanVolumeDb": -21.8
+    },
+    {
+      "audioKey": "G3-U1-L03/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 16.42,
+      "bytes": 98496,
+      "sha256": "dcad37f7fe945cb76fde4b5a08a00d2d65348e586c651d437696e23bd120d575",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 6.26,
+      "bytes": 37584,
+      "sha256": "af0d1476dfa5f5f41e8e07777e2a98390a0ba4d273785d32596a09035b643782",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.76,
+      "bytes": 34560,
+      "sha256": "0ddbd5a1eca5889e3ef438596a3f60ac9483f7ece47899bcc769e5671f8fea56",
+      "meanVolumeDb": -19.0
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 8.71,
+      "bytes": 52272,
+      "sha256": "7276c9d7e9dffe100372b00bc5ee44b7efa3ee2182090a617b6ca90a9e5aa2a3",
+      "meanVolumeDb": -19.1
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 17.71,
+      "bytes": 106272,
+      "sha256": "8cb2055afad2e34afe15785f7406bb1468ecfa03e4c0164f3ae01cb2f8eb1e16",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.38,
+      "bytes": 20304,
+      "sha256": "efb8e9fd8d1265f6c697fc87afeb9a24bd19321c6338300927ac918908903ccb",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.22,
+      "bytes": 19296,
+      "sha256": "5848a383eb249dae9ab599a8c4c01afe2dd5e360dfbb1995f5c23b596301e651",
+      "meanVolumeDb": -21.0
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.38,
+      "bytes": 32256,
+      "sha256": "3cb8980803b9787b93c8113acb195d0ae523f2fc8800f3777db9f03f82859685",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 10.8,
+      "bytes": 64800,
+      "sha256": "3e093a75cf40409df704a808980c74ed4ae9e0cdf8c9a35e57bb99a929f0ea65",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.56,
+      "bytes": 27360,
+      "sha256": "d94dc36ab0136fcdbc212d61552af16774fbf89d6ddef65d637436b5e1272fa3",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.69,
+      "bytes": 34128,
+      "sha256": "abac6bf35a9b45c5b12dae4ef5e8a400be6bd9881085b423f00e1840e1854614",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.98,
+      "bytes": 35856,
+      "sha256": "52884687db44e8df1d86c6835cb15057e34dccb6ecc2586c55039b894feafeb2",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 11.64,
+      "bytes": 69840,
+      "sha256": "077eda7c09ecfe0515b8ad799f261f7dfd2b83b4ff947569e0c16433163a3b9c",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G3-U1-L04/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.23,
+      "bytes": 13392,
+      "sha256": "061bff0466e5e050a19048a54a94d3f8ecf2a112c88649d2b48538ca8a648d50",
+      "meanVolumeDb": -22.4
+    },
+    {
+      "audioKey": "G3-U1-L04/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 12.82,
+      "bytes": 76896,
+      "sha256": "9a2288b214ec0b0277fe1753cfd79fd80b660ce2f5c06f7db3353ca40a0980b7",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 2.33,
+      "bytes": 13968,
+      "sha256": "fd4e2e0c05225d4ea80779e3bed1e6fb27f5e65789f17fce8258e680400cda54",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.75,
+      "bytes": 28512,
+      "sha256": "0a612380ed2082c6aaf67f382c8b52d68ee4ae02bdd97051c58fca0587c29343",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.14,
+      "bytes": 30816,
+      "sha256": "ed635f320f83419cd0bc679b37ebea86b35f7473048a8375c6e2313bf74b53ae",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 9.0,
+      "bytes": 54000,
+      "sha256": "40495204e6cc6ebe11cde97c4011e231a21573f03497e46e2f28dea88731a743",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 8.47,
+      "bytes": 50832,
+      "sha256": "ac128b3addf58e6d305b49782ccf7c6077439b81c96a65ba388314ca1ad0f302",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.1,
+      "bytes": 36576,
+      "sha256": "3b9c3c54ba3fb4d39bd0937aec44865a1d0fe2f484386e9af1a1b4dad730ab12",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.2,
+      "bytes": 43200,
+      "sha256": "05c36daa8f479d48cf0fc516ef2eca7809115921110753da89d3fcee57d84a04",
+      "meanVolumeDb": -19.1
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 18.07,
+      "bytes": 108432,
+      "sha256": "d6eea295095a28e1698ead5cf8826b8649dca77e7f236a0ac87ecc3838328ddb",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.92,
+      "bytes": 29520,
+      "sha256": "911d483bb37cf0edabb7f39134b6eef76516aee43d650a9e49974a8b7eb5f8c7",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.96,
+      "bytes": 23760,
+      "sha256": "75c46d252011b2121443b5f17f8441d423ce64e4cd211169050e89eff2e8affe",
+      "meanVolumeDb": -18.1
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.06,
+      "bytes": 30384,
+      "sha256": "ce862d18f6e7537f8e2a8b5fca949d6e374f72178c65a98c727c8bf496214835",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 11.74,
+      "bytes": 70416,
+      "sha256": "1f2bdef16ac1c05a6252b94faee65a71155212564a160c70d9cda7ae1051f54c",
+      "meanVolumeDb": -19.1
+    },
+    {
+      "audioKey": "G3-U1-L05/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 1.97,
+      "bytes": 11808,
+      "sha256": "0b110d7d99d772f4aabda47eecf6eb1a2c2fb7923065c059c3859359f34f73e9",
+      "meanVolumeDb": -23.2
+    },
+    {
+      "audioKey": "G3-U1-L05/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 12.07,
+      "bytes": 72432,
+      "sha256": "a5fb8704a6932f93df4c2926676d36577ecb72ec25b11042c73f3df20fe936fe",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.45,
+      "bytes": 32688,
+      "sha256": "f134bc9f896edfca59ebcbb9cc9599412151f788fbb69e021046cd210a2623c4",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.58,
+      "bytes": 27504,
+      "sha256": "6eea81ee0362bf26c91085b932e6b46d50fdd0c2709a4dc422a55e0e3723666b",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.86,
+      "bytes": 35136,
+      "sha256": "b20bbb651e42f8aca078a8d44d113c4ba1c354debdb1e552365c9636c81fdcfe",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 11.16,
+      "bytes": 66960,
+      "sha256": "e3687734e77039b578f22a79e3431999350bac64bd7b8758a78a888c7fa81365",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.78,
+      "bytes": 28656,
+      "sha256": "36b53242641ab8e7860958095d330b198eccc1ab0d7cd930ca718f4e1cf4c2a0",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.14,
+      "bytes": 30816,
+      "sha256": "6165cec8185dde49a2319042b2ebb9b13c7b4966a5ee1379c138705df20da8d7",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.13,
+      "bytes": 42768,
+      "sha256": "654e7d1d19fe17d4ecf24d86b584d1715cbc68d4164bdb75f5e4f3a2052336a1",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 12.31,
+      "bytes": 73872,
+      "sha256": "b79c279b94b6ab6823b9164fa25cbb86a8cc4c2dbeb1a7718094a4867674a873",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.84,
+      "bytes": 23040,
+      "sha256": "44ebaf93b2b31fd3b58eb7392682a47b30572dce690a82329e26925ab0d47c6f",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-3/hint-2",
+      "status": "generated",
+      "durationSeconds": 4.56,
+      "bytes": 27360,
+      "sha256": "05aff6ea75ffacd606a5d56bd461c280e591eb7eeac7f6f8028420a91ee805fa",
+      "meanVolumeDb": -19.1
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.31,
+      "bytes": 37872,
+      "sha256": "b4547c6cef37fbd71c4f047e7c010748378feac15c472f0fd8277f2789315b9b",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 12.7,
+      "bytes": 76176,
+      "sha256": "11559cc03e938d87b40590cae9069e49760fb779e738ed6c74e738524fca7cc9",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-4/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.49,
+      "bytes": 26928,
+      "sha256": "de20987cad7d58a77a0867e5d06d312c5f76ae79b269b7501ac48a7fbcd90ab0",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-4/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.14,
+      "bytes": 30816,
+      "sha256": "ed287a5dc857e81e14e9562dee7f7cf9a39d2d2ee4dcc14550c43c5b2b3a4f2a",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-4/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.35,
+      "bytes": 32112,
+      "sha256": "a32ce1400e55d9db0c6804ca45467e716ef4bec553f1df1d3a177a02df81f85c",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-4/task",
+      "status": "skipped-existing",
+      "durationSeconds": 15.12,
+      "bytes": 90720,
+      "sha256": "bea9e12afd16ddca0d45a9dd81ab683b01f84606c1293d7bab8254245ff8f7d3",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G3-U1-L06/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.06,
+      "bytes": 12384,
+      "sha256": "4120c4a0a37536552216858a9a69ea5c38bd9276dd1c442498b2879dcbea388d",
+      "meanVolumeDb": -22.5
+    },
+    {
+      "audioKey": "G3-U1-L06/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 14.95,
+      "bytes": 89712,
+      "sha256": "0de80a1f0f2701c2343929e2fee5a7f3395c99c8b239a53b728b404b70381fbc",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 6.14,
+      "bytes": 36864,
+      "sha256": "a41b252e4b8b2d1c9b457c52e33f18732d7080b96b1f8fd3b715ed5fc3ea98c8",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.74,
+      "bytes": 34416,
+      "sha256": "13df2ff25d4455dc36aeb5bea7e3023c86866edc926f5e75142b40c394d7986f",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 4.25,
+      "bytes": 25488,
+      "sha256": "d1f57fa6681edb9800f5cac0ee2f83c5695a36aa355c6accdd31f0506abf4903",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 10.39,
+      "bytes": 62352,
+      "sha256": "d652fc848b5ef5e9231ac39b5e8675badd2f53dc7e82cb62287f80cd588e743a",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.01,
+      "bytes": 24048,
+      "sha256": "d64acb09a813f1ef75ef168659d164c2fbd10270205dfe843e3571c46b4f4601",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.41,
+      "bytes": 38448,
+      "sha256": "4c6787473c01a38c40fb8b2701d14c7c9da765e9dbc41034c7ea730a44328ab9",
+      "meanVolumeDb": -18.9
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.5,
+      "bytes": 32976,
+      "sha256": "e37fd27ae2b9c1f3fd288bf9dda07f27ab270ee9ea5ffbe5fd06e717f63124c9",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 10.87,
+      "bytes": 65232,
+      "sha256": "dcab98c6fead832dcab76825c3690ef1a50ff784509d0ce2a546b1db3eab9323",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.35,
+      "bytes": 32112,
+      "sha256": "e6db96f849011e45dadfd535bb4821374010fb4da60e7af567b06c78f6ef4d25",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 9.38,
+      "bytes": 56304,
+      "sha256": "e263973bd4d143a400340de6997cd7f9eaf6ca513aee8c22ea291e0c71b4baf1",
+      "meanVolumeDb": -19.1
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 8.35,
+      "bytes": 50112,
+      "sha256": "ea0d5d61c7d635f9367fccea7f1aebc6ab06466b7087d54d248de2fc33a12c26",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 11.47,
+      "bytes": 68832,
+      "sha256": "e80498bdf0734a0a1aadf8f0624a19a4b333ff2e7c99e256387a8b9515406600",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G3-U2-L01/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.06,
+      "bytes": 12384,
+      "sha256": "93060e2bc6d9f4c551350ae91138246366024c4139ce8d4c588d529a435c2551",
+      "meanVolumeDb": -25.6
+    },
+    {
+      "audioKey": "G3-U2-L01/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 18.91,
+      "bytes": 113472,
+      "sha256": "24153a5a4078519b8891f39e4c5cd3c50da1d8b86cd015f82965d5adb1418cdb",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.63,
+      "bytes": 27792,
+      "sha256": "3b7ad181da265272c17980c663c70f0a27b180492a2b069cb6e66b650b2b7fa6",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.46,
+      "bytes": 26784,
+      "sha256": "919b7171e7baef4cdf212489570c554483be419cb9d8ab02d9a2e5b7364715d5",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.13,
+      "bytes": 42768,
+      "sha256": "ef40b2e59fe8429a4ebc25da84b78902a2b797115fef375fdaeac35f5932f049",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 12.29,
+      "bytes": 73728,
+      "sha256": "466335c858ea8781f7079eae6a227b5e3321ed04af5a1aa800728e1fad31c733",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.94,
+      "bytes": 23616,
+      "sha256": "2ce8b656a1ac21310e4dcb25e8f3731ef392bcfee30b7f0a1a88145244d07872",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.43,
+      "bytes": 38592,
+      "sha256": "f6f4ae19b0563123c352e9b407f89d52ff17cb0b0e62f1ba2f19d2f08dcdbdf3",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.28,
+      "bytes": 31680,
+      "sha256": "304558dc6f7a020c396498a742c1955415fedfd3fe90670a1199bf1c8177b5e8",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 13.42,
+      "bytes": 80496,
+      "sha256": "3f3e7013c04f9df3da2b4bc37dfb2e097e7897c277f783036e9e35836b1b5534",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.15,
+      "bytes": 24912,
+      "sha256": "e111b8bbd0096b51656039c5d3155259523186556a159fdd72d8633451ae1bc3",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.08,
+      "bytes": 24480,
+      "sha256": "aae8fce0000026c8af75307ca4a11bde9dc0a2f24f439149434f35cc73a27c59",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.73,
+      "bytes": 46368,
+      "sha256": "d7ac452b92d0900e6b3fc246f061b36020b629321e93beb3c56fb804d14af0c5",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 11.9,
+      "bytes": 71424,
+      "sha256": "b1290847677efb671d383af0266bdf6690073d89286ebda21d0fab16a395d785",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U2-L02/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.23,
+      "bytes": 13392,
+      "sha256": "1e7153542a1c15e63ceac9c8d8a66e12b67cfe5c37326aa812e72a86e52bbd0c",
+      "meanVolumeDb": -23.2
+    },
+    {
+      "audioKey": "G3-U2-L02/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 21.53,
+      "bytes": 129168,
+      "sha256": "d6360107c259d7d7d4beaff8b53470ca7dc7611b00ffdd7845233bf75920252d",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.2,
+      "bytes": 25200,
+      "sha256": "827eb1928e44b443efbfabaaaeb95b7cc64a998384e543525268c7e0ba17e66b",
+      "meanVolumeDb": -18.8
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.9,
+      "bytes": 29376,
+      "sha256": "8087dd29c067c08c32b359795c82a92a32736b1287c225717ca9c8370d927c70",
+      "meanVolumeDb": -20.7
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.1,
+      "bytes": 36576,
+      "sha256": "c81abeaf3df0e97d5d7813401c8f1085dba0bc4b61cdad57a576b804c72423ad",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 18.94,
+      "bytes": 113616,
+      "sha256": "cde08d13d6a953f9e397583af7e762cb0011d441354770279382f30d04c84586",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.98,
+      "bytes": 23904,
+      "sha256": "0a0ed682d535f3bd8cc2a2d3b028e10729f9dd3615db79c907cdae5e065ce753",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.98,
+      "bytes": 41904,
+      "sha256": "737498b3dcb799bfd3328e66676f903e462f9ed7f8a19fdf5e09ee314506ec3b",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 3.91,
+      "bytes": 23472,
+      "sha256": "dec03a6ee1609898b922ce344e8701ed3c327c17d1f01ec23c9a7daf09fbb0b4",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 12.46,
+      "bytes": 74736,
+      "sha256": "585a877570745826803004164641990eb7e8125b85f7b4595c7f649d2084a486",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.95,
+      "bytes": 35712,
+      "sha256": "f3ef52771f37967eb488a267e725fc4718b5dd277f46122fcce9edfa7a4fccab",
+      "meanVolumeDb": -19.0
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.44,
+      "bytes": 26640,
+      "sha256": "f539a3122e53021cb9f26ea07953aa902c66089fde5d89f0a3b8e53e03a4c19e",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.72,
+      "bytes": 40320,
+      "sha256": "8131b89090014d382fca646fba4a8acf897246f07250455181ccbb94919d31c8",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 12.17,
+      "bytes": 73008,
+      "sha256": "3a34c2b685b26e1f44e1b7892c8fafb53c9acc4f1b3f8b280ffea3b454772ad7",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G3-U2-L03/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.11,
+      "bytes": 12672,
+      "sha256": "760004eea191b36c7b5216de15ccc7dec5eb242f4e5c615dceef934e99f58c4a",
+      "meanVolumeDb": -22.8
+    },
+    {
+      "audioKey": "G3-U2-L03/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 20.33,
+      "bytes": 121968,
+      "sha256": "7c0e51333a12d5ae58a2694bac4327ad9d2eb30ed8bfbd171d10558f13c44e27",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.08,
+      "bytes": 24480,
+      "sha256": "ca7a47d905473ce9c927b5fffa83aac26f62bed2d92f126629d94f3e7ac45112",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.24,
+      "bytes": 37440,
+      "sha256": "144ffd0590eceecce3a7d99059af8a8350032f2ea230f86f6079682c0f1ec828",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.78,
+      "bytes": 34704,
+      "sha256": "5cd64e27f74b57fc6808b780fe470b2d849643924f5f9324716c7fcdae23fbb8",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 13.1,
+      "bytes": 78624,
+      "sha256": "259b5534a0fd5267a4166c9940d9a72ab6cbbbf4fe0a2f9215f13fd7dcda461e",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 6.29,
+      "bytes": 37728,
+      "sha256": "2a88ecadb5a35be117a4842e53e8a70daafff76a82c895d3f80612fdd1b3e104",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 7.51,
+      "bytes": 45072,
+      "sha256": "aa861c8fcb7c305045fe3dfc11684d60e0af5289a6932bf241cad3a87a6573e5",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.46,
+      "bytes": 38736,
+      "sha256": "a5db9110064273a8eb82e3cafa2d45a560174256e4cf366ed89329093e6b7a3c",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 11.47,
+      "bytes": 68832,
+      "sha256": "e5f37f78bcb8ec517bf553db8197339dd5829feebaa79886e6133ef3b8c393ca",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.82,
+      "bytes": 28944,
+      "sha256": "474354eaeee099ad643464f206455c3c2a48cad019a1106bf0e08ff68a13b59c",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.68,
+      "bytes": 28080,
+      "sha256": "2f0c20bb848b89891879a9123f492d0fa02060169a1a1a041eecbe5317db7090",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.22,
+      "bytes": 43344,
+      "sha256": "8afe152cfd983afbe2c4cd3c03b8a9775786c46d4e0e055ef3520caf4fec7d82",
+      "meanVolumeDb": -18.9
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 10.97,
+      "bytes": 65808,
+      "sha256": "828d22599072d22de469bf7160059383dd6f872564e33dc5fc7fc4c0988a7c30",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U2-L04/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.02,
+      "bytes": 12096,
+      "sha256": "00d77f2ed4d7fa15720aca394c4c9524265df2db1fe93a18e157f8d98dfb6673",
+      "meanVolumeDb": -24.4
+    },
+    {
+      "audioKey": "G3-U2-L04/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 19.37,
+      "bytes": 116208,
+      "sha256": "b329ab3310414008c18d3c40924f27edc5a8ea60e3454bfd836f763494f4e250",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.58,
+      "bytes": 21456,
+      "sha256": "1094a245906f3ecb3465c19ce51153c64c7dbed7a35859c7ba7700423295f34b",
+      "meanVolumeDb": -20.6
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.82,
+      "bytes": 40896,
+      "sha256": "a91a6df2d8b64e98a24c3a998f53e68e9854fec44566a5573c17be07ba730933",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 8.35,
+      "bytes": 50112,
+      "sha256": "54ea7666a88333fcf6b8739491b99cd1b25464adb873461904a0d475875c9b79",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 14.98,
+      "bytes": 89856,
+      "sha256": "e44e98986b124d9d4c132c5960ececef4315da80ac8b3298763a83e764265aa5",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.9,
+      "bytes": 29376,
+      "sha256": "ba18a52adcecfa5129d02d0c6418c210680317ad84081ddb237937343e405eb6",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.56,
+      "bytes": 27360,
+      "sha256": "f97a248264879ac5b527277e08fa57d9720df975bfd0549c79d6a5361457426f",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.29,
+      "bytes": 37728,
+      "sha256": "c1904b8327b927e83ed3413fe7bcdb0fb0931a885c5d45be154592c4be885897",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 11.33,
+      "bytes": 67968,
+      "sha256": "ebac8bfdec9b78af82ffacc3b5f4f95a8e1e6e4be6d0ca24952240a9f799cf22",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.36,
+      "bytes": 20160,
+      "sha256": "d906845aa20c5fcab88e7c1dd3a7844a09ea8acbf3387a6fc4fb06fcabb7078a",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.37,
+      "bytes": 26208,
+      "sha256": "f68ef8209176f644488434c8e6d6a50aba564745f2d12a400cf76688f9bac02a",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 3.22,
+      "bytes": 19296,
+      "sha256": "c2a01dd707361990459ccd44e8d0409f69388289a8d77b4b55ff1d6c970ac1d1",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 9.17,
+      "bytes": 55008,
+      "sha256": "6e243ab17c9badcce76b33e3d01fa9c0e619e34b92096563307dd104a223cbd7",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G3-U2-L05/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.06,
+      "bytes": 12384,
+      "sha256": "09e6d9d7cf32f582a6db1762bec1cd2908a1afd04a8110e3aa6410e5fefb3f0b",
+      "meanVolumeDb": -23.6
+    },
+    {
+      "audioKey": "G3-U2-L05/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 17.3,
+      "bytes": 103824,
+      "sha256": "f3954be6d0e433ad9319ad7f42d8d0dd2cd5a3581986f069e171382c97b2f8de",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.03,
+      "bytes": 24192,
+      "sha256": "d83f7de47c28b3e19d4fafe6b90befa8623661ac0df1266d596bd846afb8241e",
+      "meanVolumeDb": -18.7
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 2.26,
+      "bytes": 13536,
+      "sha256": "b5a382b04bc407779c8781cf8e2bd05b634184bf809c87442b8bc87796c68b7a",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.06,
+      "bytes": 42336,
+      "sha256": "78d8a96ea0f64da5cbb6ad11564d9246f11d66e3e7579742ca226826b6df44d7",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 12.94,
+      "bytes": 77616,
+      "sha256": "f82f2b8e89950590f798cc1204a6a8a11a67410011bfd0cfb7b420c32d704213",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.39,
+      "bytes": 26352,
+      "sha256": "88fcc49eb5ce2f77511e8b4c5dc0a9dcbf61749a1758d43fcaf86c6815aba172",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.19,
+      "bytes": 37152,
+      "sha256": "dc8fb14c6463134fc7a817ea3ea70139da4f0ba16528e07f4584a5014b2a3eae",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 4.51,
+      "bytes": 27072,
+      "sha256": "b08a70cebab870f6b0371e08ef4debb00fba39cc7c6a4e217d05ffab7bee1573",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 11.52,
+      "bytes": 69120,
+      "sha256": "9cfcf8e2de990dbc62f5dc7b4dc8ec14f002c7df6eb293fb693464210b05b5d3",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.03,
+      "bytes": 24192,
+      "sha256": "c4d00d18d27c314dc4c5f9e31aa3f1b4a895b93dd31ab7ae13b300431623449b",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.91,
+      "bytes": 23472,
+      "sha256": "b8e88084271ab4713d30b9959f998355a54f2a5a0242b2ab03a3b28abc75d023",
+      "meanVolumeDb": -18.4
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.68,
+      "bytes": 46080,
+      "sha256": "e9591ee35645980964448d5b84bf18edb18165d09ef514cf85935bd6d7ef58df",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 13.13,
+      "bytes": 78768,
+      "sha256": "c5feb60173f015ded77400647385fc9be0c380837b23fe32d79a826fb53d0519",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U2-L06/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.14,
+      "bytes": 12816,
+      "sha256": "989d2b6cac22e7a3b2d0c1b41ca828df54ad774c7efc014a814b5f0ad0c7f1f2",
+      "meanVolumeDb": -22.2
+    },
+    {
+      "audioKey": "G3-U2-L06/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 21.14,
+      "bytes": 126864,
+      "sha256": "b322b995022ab2ebd38cd74694dfdbc5e07a11dee8495849c90e7286d7445166",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.58,
+      "bytes": 27504,
+      "sha256": "491e1e67ca949beda6a1805b1edf9249bb837266a4162b8d5a4637d17f69d75b",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.76,
+      "bytes": 34560,
+      "sha256": "cca94e2be114856d8fa2ba056f80dfce23b79b22cf299b9df055f7f3679cc4ef",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.7,
+      "bytes": 40176,
+      "sha256": "1914c86107f01865e646f8ef36a5bfc03d3f7430250cc85e52e92b68927c11df",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 18.55,
+      "bytes": 111312,
+      "sha256": "8ad40c6bea87ed7c544f9e23923bafa2a77bcccc35119915a996045c78805e6b",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 6.67,
+      "bytes": 40032,
+      "sha256": "79055cb61699c3e09359aca176911624f9068e4b7d17badf0fe382756a30ee41",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.82,
+      "bytes": 28944,
+      "sha256": "4dfcd8787fd9bfbe9d245195551b5bf21ac04fc4c9c5619007e06daebbf52ba4",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.11,
+      "bytes": 30672,
+      "sha256": "d51bd46751ee0a9aec32fb9747ef045cc2ef7d042d2773133e6d035336374187",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 12.36,
+      "bytes": 74160,
+      "sha256": "5b630413d6fcd51872ab40dd3f2365f9a2617094ecca89833769c73ba51b703b",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.9,
+      "bytes": 29376,
+      "sha256": "1511fe0629f774e2ad5b84262b990b3a8eb90fa095f2b0161e7822e6738f06a6",
+      "meanVolumeDb": -20.4
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.43,
+      "bytes": 20592,
+      "sha256": "47859616e05e2a7e0abd38c83927abe960064e9e55307eb85c4dd0db58f49135",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 4.94,
+      "bytes": 29664,
+      "sha256": "4071f1514c8c114fcab2b2ae14fedbeabd1731ac2d7bddcf00588ecc353800b8",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 11.5,
+      "bytes": 68976,
+      "sha256": "8136faef00595153b00478806b334067747d4d6e3c7f4785281d2adffef1b5cd",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G3-U3-L01/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.45,
+      "bytes": 14688,
+      "sha256": "dec3cf1098df33a18ffa9f622419f2ad976ef984d38dc3afb1f1492691bf92db",
+      "meanVolumeDb": -21.8
+    },
+    {
+      "audioKey": "G3-U3-L01/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 19.85,
+      "bytes": 119088,
+      "sha256": "f70a611de826e0645de03f6b256ff8d3cb64f4bfa74f1b0984a3c4f96a105ca3",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.9,
+      "bytes": 35424,
+      "sha256": "55c14d48642ebbef235c31c35c3a971e53bc4b892db71d0791955489a57b78ef",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.73,
+      "bytes": 28368,
+      "sha256": "a778fcf82b5c21570082b0016d07a3d0961019624e08e133ccb730134cde4c31",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.09,
+      "bytes": 30528,
+      "sha256": "ac47d6a877691b3a9ddf61eee898aff4ebcdf1a2cddbbb1a46629060f7db028d",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 13.78,
+      "bytes": 82656,
+      "sha256": "8233a739d948fbb74902f7acb9c2beca522c9309f5db0fb7be180d94247153c7",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.86,
+      "bytes": 23184,
+      "sha256": "6d133786fb4adc6cf44b5688d64d9eb7411adbda92553ca7b43428abefc28678",
+      "meanVolumeDb": -19.0
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.33,
+      "bytes": 31968,
+      "sha256": "877c53da851ba4f69d1441e3445f4182500d69f96c776926faac2874bea85d77",
+      "meanVolumeDb": -19.1
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.19,
+      "bytes": 37152,
+      "sha256": "83c1a301d10f46efb113869efc004bbd360b5b066a5c0b0dc0cf94d4d06b88eb",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 12.48,
+      "bytes": 74880,
+      "sha256": "25f3d9d86a1981c8505d73e478aab9bc259187b95571be2168bcd2cc12e560ff",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.08,
+      "bytes": 24480,
+      "sha256": "cfd7b2b1cd62945f8b1b2bbbc62ba792e0c1a71289126206c56c8e3f95093c9a",
+      "meanVolumeDb": -19.0
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.56,
+      "bytes": 27360,
+      "sha256": "017ee9b8efd6edab90e3d4027c01465bc2520af3d02770813163a8662d49a153",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 4.82,
+      "bytes": 28944,
+      "sha256": "213489457a4ac462b56192d9a4589759f38f6772848cb3aed006c6c7cb41a030",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 8.06,
+      "bytes": 48384,
+      "sha256": "1b4bad9ad6524c05fb58f48c149bdaf7678e4ab93947c7d62b6e7ab19c342ddc",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U3-L02/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.02,
+      "bytes": 12096,
+      "sha256": "51de3b2b05bb6ca0d02112d12ce7c643f1742874a87af296f876d5d66c14f550",
+      "meanVolumeDb": -23.0
+    },
+    {
+      "audioKey": "G3-U3-L02/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 15.24,
+      "bytes": 91440,
+      "sha256": "6b8f33fb957fa606814420863af211d0d20ba78d64414a0cd4c1f16108100e4c",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.96,
+      "bytes": 23760,
+      "sha256": "95df5a2a88b700688c68c9c64120a105ab641420a370e969cf9b08ce70195e22",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.05,
+      "bytes": 18288,
+      "sha256": "b6e1bd2fb11919b566ce4cdabf9cfc9ea2487f044786d21e2d83a188c463e160",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 2.26,
+      "bytes": 13536,
+      "sha256": "a85f441ae79fda49ba6cab7770b64cd3c6ab47c23fe1fd54b8822306cd884fd9",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 10.61,
+      "bytes": 63648,
+      "sha256": "f0bd02e3c320e61c1d208ae3b29e91db0a709ef574cea2eecd8acd8b1be4460a",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.91,
+      "bytes": 23472,
+      "sha256": "20e8b9efe292d8b8e25276462f8955d853e513eb0df03bf22ee028800646f88a",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.84,
+      "bytes": 23040,
+      "sha256": "c0787c0844fd6790f527a1c89b5b5dac5e43a3c3eda548ba62e86816122af8ff",
+      "meanVolumeDb": -20.5
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 3.5,
+      "bytes": 21024,
+      "sha256": "0f4521a6742f938ef6dba64acaa130200ce9b814aeea136866a0ecb2c043cf58",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 9.67,
+      "bytes": 58032,
+      "sha256": "af16e17b2cc0d67f6a6f3aae08d9de63ac4d7e32b3282745c8fc0f90adc21ea0",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.36,
+      "bytes": 20160,
+      "sha256": "ab867f5dfcfd14f8efb98e3a81e4a2c40ba3ccbb9282c08a69301294cf3005a5",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.66,
+      "bytes": 27936,
+      "sha256": "0c0696569991198354d3661d4716f2119ff8cc3370219edc58c66e20517562aa",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.26,
+      "bytes": 37584,
+      "sha256": "86353b60f41b16f3cbec03a840f5caabe386ea3001d8e7502a8cd541fdfd75fe",
+      "meanVolumeDb": -20.6
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 10.49,
+      "bytes": 62928,
+      "sha256": "e4768bfcc545aa2a049b8f05fea72b31211b4899499dd09958b202fb03d8d4cb",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G3-U3-L03/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.02,
+      "bytes": 12096,
+      "sha256": "b4498b488d84b990fdfeba287b143364542a3b4118f9a896073596b85ce14bed",
+      "meanVolumeDb": -23.0
+    },
+    {
+      "audioKey": "G3-U3-L03/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 18.89,
+      "bytes": 113328,
+      "sha256": "66e284235ed7e30ec6a3193cb1b838cb09ad5547672c4db9734154b8da2b65f9",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.4,
+      "bytes": 32400,
+      "sha256": "47c2e6b5552ef7d465ee79b4e11c910188f7b8fe135c759806ccb0fb4ce25738",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.58,
+      "bytes": 27504,
+      "sha256": "12470ea5118486187c98ce8d4f799f5f7184460b3c63568e43814b32f6749ddb",
+      "meanVolumeDb": -18.8
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 2.9,
+      "bytes": 17424,
+      "sha256": "5070a54186bc3fe2da51d8aaeb9a0545f10da38d704b5ecb0e330fee0569be8e",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 13.32,
+      "bytes": 79920,
+      "sha256": "a80f4a4f4259db43eeb5bebc0fa45876f4f2b017be58ce48f8e6d47869386b77",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.84,
+      "bytes": 23040,
+      "sha256": "f05205bb4a491a7d4137376975ed063dccd48d9e3d149f7e033fff7a1c3ae487",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.74,
+      "bytes": 22464,
+      "sha256": "d5652bd10a89b4f793726b6c2e5173afa45be76ad91f716e339551879fa5e9d3",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 3.31,
+      "bytes": 19872,
+      "sha256": "d74c1ea7360d9869abe5c527a1dca4520742a20a5f30748c52f15df279d83158",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 13.61,
+      "bytes": 81648,
+      "sha256": "e0683b9be3597881e84e2f258e9b7615532a965ddb6fbbbb0abe3a3fa7bcf2fe",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.02,
+      "bytes": 18144,
+      "sha256": "856382585ecbba0ed860f42a5c40f58eed9a451d64952edd3e279dce531ceb85",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.5,
+      "bytes": 21024,
+      "sha256": "5a273e7c53e09efc68af3388a8a1d17191b77edf123360368a8e5b7440a7ec35",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 3.38,
+      "bytes": 20304,
+      "sha256": "c6aea2f9e860996771a8c45a8f92a7eaea04836e14272444168b9d76c1faee2c",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 7.68,
+      "bytes": 46080,
+      "sha256": "bfea05692cd1841870ace507a52db596c01858fe4e21212c5e78bd5ae0c0fc26",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U3-L04/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.18,
+      "bytes": 13104,
+      "sha256": "bb04252a7499703d1c26315b18bbb7490418e97441c40ca471d43a5f181a8b68",
+      "meanVolumeDb": -25.1
+    },
+    {
+      "audioKey": "G3-U3-L04/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 16.8,
+      "bytes": 100800,
+      "sha256": "e64b766dfd17761d6c6cd1411c2bdb9833ab8e13e8a90c8ecad49bf1d49fdbcf",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.89,
+      "bytes": 23328,
+      "sha256": "cbb63b9d7df0eaa140601061500ddf240b5f22919008306db6e33672f11e463a",
+      "meanVolumeDb": -20.5
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.05,
+      "bytes": 18288,
+      "sha256": "928dcf641528216149bc75fd5ce1b63b6a21b8b50641d3f48fae7405dd5b4774",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 2.9,
+      "bytes": 17424,
+      "sha256": "aafd40060f23f16d2cc915820a341914f8c5fab08248b493d0a8c7ee416f528e",
+      "meanVolumeDb": -21.0
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 12.6,
+      "bytes": 75600,
+      "sha256": "4faddcac3e2f73dcfd47735693ee3561c5fe9532b2530f711b1a5a44041702c9",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.18,
+      "bytes": 31104,
+      "sha256": "7c6be8391c483be00de16fc4ea66c92ce3b3612aa6d6e6933883326b9d6b412e",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.79,
+      "bytes": 22752,
+      "sha256": "b925f9a56176e84b40947dd1a663f2c4bdeac9218a804b3e2dbf5688a8ac769c",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 3.46,
+      "bytes": 20736,
+      "sha256": "903c02c7a71403e7343a1a5403c0c5aeee838a9c35b85cfee77d9cc76ef816a9",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 11.42,
+      "bytes": 68544,
+      "sha256": "5aba042e9cf5d701e3d58cd07013a381bb49d970389a9ac03185e3203a973e8d",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.98,
+      "bytes": 23904,
+      "sha256": "aa55430edad1798f7ea47fd6028edb3228c46c0799f2158441336727c333042e",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.62,
+      "bytes": 21744,
+      "sha256": "f7fa18de0c4a74d93b8d843b6b9b86e9ca255155e51aa10a48fde33e21077403",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 3.65,
+      "bytes": 21888,
+      "sha256": "acc33f1d58f11de938616142605e50744514794cbc6c3ee25da314d92b46f04e",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 9.34,
+      "bytes": 56016,
+      "sha256": "082a7ffff26cb46f6dbe32be70b5360a51fd597ec787531ba438a073cac06ccd",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U3-L05/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.23,
+      "bytes": 13392,
+      "sha256": "2c85bd5ac024ce7c2de64f8e079c1ad7b5961692c007870b9a25d23611af3ba2",
+      "meanVolumeDb": -22.0
+    },
+    {
+      "audioKey": "G3-U3-L05/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 20.02,
+      "bytes": 120096,
+      "sha256": "937f1197f706da97f4c6ec9315f9f7e8f864146603467a730b24e45e6dc31cf5",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.23,
+      "bytes": 31392,
+      "sha256": "9650ecf1a2c9d83d847caa8a7db83b8470d74f337e98fad67a3749cc994c8fc5",
+      "meanVolumeDb": -20.4
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.53,
+      "bytes": 21168,
+      "sha256": "100225a60ed839bb03717f62c23756752f34e9d9e2c8a1171306b6078c3d3814",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.42,
+      "bytes": 32544,
+      "sha256": "56c20ab977a185e512e7ae2c3db3dc05a775fcd8a72a249a5dd5b496944c4cda",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 16.7,
+      "bytes": 100224,
+      "sha256": "02407f3cdf9265dcf9faa0d2acdf4965df1cecfdec6687bf672a84e9ff534da1",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.61,
+      "bytes": 27648,
+      "sha256": "d88be77063a53e27b0251564d844c2471307d37b85e8fe5fbeb6ab6560688e15",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.38,
+      "bytes": 20304,
+      "sha256": "b8fd0223f679b3212e4dbd87dacdcfa0c972ea5193bee33138ec7fd38c68517e",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 4.66,
+      "bytes": 27936,
+      "sha256": "3b95ef3f431d7dcb2db5023393405b96abc3bf11efa19184d658d3ac061feaa7",
+      "meanVolumeDb": -20.9
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 13.9,
+      "bytes": 83376,
+      "sha256": "8e5d209bf3a1b45cbd01686ed78c21cf02f102e2414e9af4fd3f503b4520e85d",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.43,
+      "bytes": 20592,
+      "sha256": "7e8db717544d89d389c2db8fa96978bf6df860ba51f570e8d3f7a0c15b3bd940",
+      "meanVolumeDb": -19.1
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.58,
+      "bytes": 21456,
+      "sha256": "39145c225df4bed8f90174ea5a0a57bb6ba7399426a5a142867f1ff7c95b4ed2",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.62,
+      "bytes": 33696,
+      "sha256": "a2ee655be2b8673e3d54843c040231b2da373f07c3289d8ee19fe46b4f3e950d",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 11.14,
+      "bytes": 66816,
+      "sha256": "1bdf5e12be9707a9ec3124005769244585f8c57e9d6d29746fcc017389e9f1eb",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U3-L06/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.09,
+      "bytes": 12528,
+      "sha256": "3c3ccc1653ea6d88098139d10fae7215ed719eb7e75fea00a1ab87a663dbe702",
+      "meanVolumeDb": -24.1
+    },
+    {
+      "audioKey": "G3-U3-L06/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 19.99,
+      "bytes": 119952,
+      "sha256": "27103329ed861ab9a2786a02bfb1fd038ff4a8cab4ae43d0e4ad8ad189a4a19a",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.58,
+      "bytes": 21456,
+      "sha256": "df3782fde2f41d55801b2a60b8860eda37c9179eafd978e4d58418982ca7db5f",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.38,
+      "bytes": 20304,
+      "sha256": "6fe1197f88008d5580be476e2ce0504855f231a2e0136a17bd0c8bffcb769e44",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 2.78,
+      "bytes": 16704,
+      "sha256": "87bbd6a9800c3478dd56d264b694158903f1052e76b8e8ffa575ed4b4d131cbc",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 12.29,
+      "bytes": 73728,
+      "sha256": "46b29c590f11ab1d65409210b7b46a3b0302c9ceaae121edda2c85353ada9287",
+      "meanVolumeDb": -20.4
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.67,
+      "bytes": 22032,
+      "sha256": "4a352b680c196711f4ba2fde15ed10798aec26e7942cf92ceb948a41e389d91b",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.17,
+      "bytes": 19008,
+      "sha256": "31307d1231ce6bc188f3a62828289ac0aad926f084196ecb8e5badde56d53dd6",
+      "meanVolumeDb": -20.9
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 4.18,
+      "bytes": 25056,
+      "sha256": "82d1cd5415a8533cb0610482b4a833d4eec3ca97bdfe49336234e9c5acd9d2f6",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 9.26,
+      "bytes": 55584,
+      "sha256": "e6a3f749bd1638265aac849210bf188aca18063dfdfdb2882b2898246ad3cb4a",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.38,
+      "bytes": 20304,
+      "sha256": "843ba7fbf1402dc334020e5e6581db00fb6531d1957aada7555f539425ae6da7",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 4.13,
+      "bytes": 24768,
+      "sha256": "76bb5c6f530d8045e719d692502f286201f2156822c381287c1c8d740e7c530b",
+      "meanVolumeDb": -20.4
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 3.67,
+      "bytes": 22032,
+      "sha256": "7a67132e307652b73fa7a034967663225c045c97f70da88cbc6b005b50c0cc17",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 10.78,
+      "bytes": 64656,
+      "sha256": "decb981cd2a28463b4acbb9e2d48527f9daddc84753727e5ff96486c9eeca297",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U4-L01/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.09,
+      "bytes": 12528,
+      "sha256": "2fe275fa995046e162aa4028e851c96d03da316118220cd04dae49517b3cf5d2",
+      "meanVolumeDb": -23.6
+    },
+    {
+      "audioKey": "G3-U4-L01/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 18.65,
+      "bytes": 111888,
+      "sha256": "0ab77b09cd698f3132df350983d5aab9a542fe2545e7cc47f76ddd65a81b9afc",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.6,
+      "bytes": 21600,
+      "sha256": "8a11cbd20ab838cec8393afcbe60858a685a01ae49fc086de242faca30eb4cc4",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.55,
+      "bytes": 21312,
+      "sha256": "005ecc52f880b73be52761ddd4a670c037dda53bbbe0c136fb8cc6941fec1cc5",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 4.18,
+      "bytes": 25056,
+      "sha256": "e143fe87d03f691199b983d38c3ef3f6fbb9f4fc122f4b61c0137f4397ec7c3e",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 13.73,
+      "bytes": 82368,
+      "sha256": "22cd2b895cc3670e2754a3de10cb42e59f321bb68ff3b582b152d5676246c61f",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.55,
+      "bytes": 21312,
+      "sha256": "7a9703f81791c72ee6aecc196c3fa0c0e5dd65a16543edb85b612f20aa223aa6",
+      "meanVolumeDb": -20.6
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.31,
+      "bytes": 19872,
+      "sha256": "109d5c5c8ede4c0f7b1ac71bdcf9fae268da204f0dbbf0198da8d0b8566b9293",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 4.2,
+      "bytes": 25200,
+      "sha256": "97a7221f7993e29e711b322b2f8cb427cfc5e6640777566fa3cd9b52ff0fdf4a",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 9.67,
+      "bytes": 58032,
+      "sha256": "2152471a2660814ae53024b133eb7da03ac574b5fe5ce40debe26e7d5ae80d02",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.48,
+      "bytes": 20880,
+      "sha256": "dd437d990151c0149dadf3a66897be4af3b7a9889d80a62cbe43f3bfc52be4b8",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.07,
+      "bytes": 18432,
+      "sha256": "2ca98b7a2b286acf64545eedee72ffa38f7f6efdf291267476cfb9961c20dadf",
+      "meanVolumeDb": -19.0
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 4.56,
+      "bytes": 27360,
+      "sha256": "fb66998d3dea79eaeb4adf4d0f2e8dfa93bc8130dccbe37465809787c1926720",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 8.04,
+      "bytes": 48240,
+      "sha256": "1b99ec276b9aa96d63dc3600aae4ac50bdecc9354e5c4ed31eecee6fd6d1b897",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U4-L02/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 1.87,
+      "bytes": 11232,
+      "sha256": "6d81eb669e7bebb7d78c601937f320f8d37f9f118c0f040a55fc177075687622",
+      "meanVolumeDb": -24.5
+    },
+    {
+      "audioKey": "G3-U4-L02/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 20.66,
+      "bytes": 123984,
+      "sha256": "4bb0bf7e654e01aaacb470c780a4c36ebd76646e812ecfad6249cfe8e9da5719",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.02,
+      "bytes": 18144,
+      "sha256": "54288894f0902bfa9736137a4a744ae05cb1900146b4e5ab453f198185dd8478",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.12,
+      "bytes": 18720,
+      "sha256": "2ae89e5d725317f7d9162406677b3b3b5e92342dc1a6eb3a53ae36df9e27983c",
+      "meanVolumeDb": -18.8
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 3.29,
+      "bytes": 19728,
+      "sha256": "d7cc0f047b72bb08312fcc665dd7db6e5707f206b66934bb3879b2b107563fc2",
+      "meanVolumeDb": -19.1
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 12.94,
+      "bytes": 77616,
+      "sha256": "3918c0e0ffc22313d63952c51c94f0a878bb55f613d4fae2cf3403218fef6508",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 2.66,
+      "bytes": 15984,
+      "sha256": "43e00b4edce984af19bd84b57628e30d26cccc7e07ecd66dbba99a54394600cc",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.26,
+      "bytes": 19584,
+      "sha256": "5c44b5bd13b27bc975c477bdc4af5d43635415b536b5fe2dc9d4dc1719256a8f",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 3.84,
+      "bytes": 23040,
+      "sha256": "80330fec5bc3b8bfeb2ebe2573a96bdbc9e44c5185a21466f378b6246da366fc",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 10.78,
+      "bytes": 64656,
+      "sha256": "5402e253b81cd985929c7d99269061336f3040d6d9747dd8c1d8ba954a0277d1",
+      "meanVolumeDb": -20.4
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.38,
+      "bytes": 20304,
+      "sha256": "623e6d6c2366746a1bb0d831d1893b6266585a6bd0b8cc8092cac5944b454d87",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 2.98,
+      "bytes": 17856,
+      "sha256": "820dacfff6840749ef419aa9f48d4be88dffc7a64e537b5726cd5b4f6d22419b",
+      "meanVolumeDb": -20.9
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.0,
+      "bytes": 36000,
+      "sha256": "6799528e759b63ccbc14e9fc05054db6abe1ead9831f8d0f8e08c813c9cc810a",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 8.47,
+      "bytes": 50832,
+      "sha256": "beb858f504b61508b27131e1f6771c41f51d3b4b28972f909fc67f31895474e1",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "G3-U4-L03/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 1.9,
+      "bytes": 11376,
+      "sha256": "908512edd6798eae9337473ad6c470498fd10adf97a0615b009f4310e59e9b1a",
+      "meanVolumeDb": -22.5
+    },
+    {
+      "audioKey": "G3-U4-L03/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 23.38,
+      "bytes": 140256,
+      "sha256": "3f46111f44f32cb9b67860bc6ad7b2ff525c989e941b18c6100f18140c51d205",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.02,
+      "bytes": 18144,
+      "sha256": "a419e88fcada458a68bec0737b17ed0b54701efc3468c26bf420984862957971",
+      "meanVolumeDb": -21.2
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.48,
+      "bytes": 20880,
+      "sha256": "97d0525487c5dcb7ef5891eba026f23fed5c91a7503fe85ea5bdca3d58869eff",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 5.09,
+      "bytes": 30528,
+      "sha256": "127ca7490dc9cf9ef5606a40fca8b15cdf1f5c3dde07b6c6ec871022be5f4dea",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 11.76,
+      "bytes": 70560,
+      "sha256": "60551e166116bcc4f22c37600bba62b4c132e990222822bb9479e37aa5f9d601",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.26,
+      "bytes": 19584,
+      "sha256": "acdbffbb905b62f7f1561a71c556b4867710485bf15ee1c0b91af50522bf22a2",
+      "meanVolumeDb": -21.0
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 2.86,
+      "bytes": 17136,
+      "sha256": "7a79e1f3ba891740f777e11c55d4713fef295af7da438b5b7bad3e646d554419",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 4.58,
+      "bytes": 27504,
+      "sha256": "50279e740f2c07b599cfd1752cde11d20655439dee1291eb3968d9b1bee16bfb",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 10.22,
+      "bytes": 61344,
+      "sha256": "93c32ae1d7719853928e33516e56e2bb4e94481b533abeb9077409e58c5f54e2",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.48,
+      "bytes": 20880,
+      "sha256": "d42486a177f33984aed311d6ab22403f99990ad049b47871fd6aeb72eff39746",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 2.98,
+      "bytes": 17856,
+      "sha256": "d5b956666e5fcc12f1a97042258c0e9f55fc82f7a96b9ddae42679992ba898ab",
+      "meanVolumeDb": -20.6
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 3.26,
+      "bytes": 19584,
+      "sha256": "4e039e0b9d4b7dc6f3bc08eb09c2e182cdb1ff2d2b11c0514a6f4cdff3c7d996",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 11.4,
+      "bytes": 68400,
+      "sha256": "71c6d81b4ed2386e0a6c9d61c5d6d514a85d225d0cbafb88efd694e7a453b974",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G3-U4-L04/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 1.99,
+      "bytes": 11952,
+      "sha256": "494633843de362bd9cbc0a3a33cf6bab7da805c4f2f4ee458f02633f879f861d",
+      "meanVolumeDb": -23.6
+    },
+    {
+      "audioKey": "G3-U4-L04/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 19.56,
+      "bytes": 117360,
+      "sha256": "7277c2b6b42b4f58c9e8cac8e36e1027166eb5eb8a922601598475ce65fcfe8d",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 2.78,
+      "bytes": 16704,
+      "sha256": "bd131f5dcb751ca01d46eef50db3e348b752dd5a26c9795fd04324275bbebefa",
+      "meanVolumeDb": -20.9
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 2.66,
+      "bytes": 15984,
+      "sha256": "c300695d9d4c247aae2b3ce3e077c7ce15a300a373bdc816e9148a1e87388a24",
+      "meanVolumeDb": -19.0
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 3.24,
+      "bytes": 19440,
+      "sha256": "433e111fdb2a4310fceeac5de5e805642a2b2043b1be5926d0294470a47873b8",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 10.46,
+      "bytes": 62784,
+      "sha256": "b3001797aa1f35288979c9105d2becc31c7cf5fe786726143bcb87068fd9f31b",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.12,
+      "bytes": 18720,
+      "sha256": "a99e0c7c3920ee5cd08ec731348dce8c00ec6b6f77f041f6d6fc3214c139b727",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.05,
+      "bytes": 18288,
+      "sha256": "5c3f985a27ad0e6238dc328b022ba84fff6f9db1946370fc909094f5086946d8",
+      "meanVolumeDb": -19.2
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 4.56,
+      "bytes": 27360,
+      "sha256": "b3237c8371e25eb896c0afb0e004d32195c453afdbe16f9688a7791980bd4ff2",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 9.84,
+      "bytes": 59040,
+      "sha256": "a548b56fe35e5a2ccad1f73a2b01e3bd3d5ffa4e7be9db36b0a23e7c81afbbe1",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.24,
+      "bytes": 19440,
+      "sha256": "d11f1044dd8787dc54cf395d48bbe98c88c57a4284b580b61fc7e7eda8624687",
+      "meanVolumeDb": -20.7
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.41,
+      "bytes": 20448,
+      "sha256": "b020568d743fb839160f41939e81a35a07c696fde68cc174a36604d8cef2ed16",
+      "meanVolumeDb": -20.5
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 3.53,
+      "bytes": 21168,
+      "sha256": "32d5961022dc0c40b5ed1fd4c6c7930042dec19f8c175f3bf423acea9792541d",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 9.05,
+      "bytes": 54288,
+      "sha256": "088bd1b7c9d0194891831d46c14854d21497492b266f7e9ca1948b869619fadf",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U4-L05/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 2.14,
+      "bytes": 12816,
+      "sha256": "db2a1d51727e9233aa87dac568cc3f34907492ea5d072b5f80e51c4e4915c6f6",
+      "meanVolumeDb": -23.4
+    },
+    {
+      "audioKey": "G3-U4-L05/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 19.01,
+      "bytes": 114048,
+      "sha256": "8ffc6872b08912641454dc3e721ebbaefd42959b09aa7e40ca20d577b1c5874f",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-1/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.55,
+      "bytes": 21312,
+      "sha256": "436bab782970f433df72039a7eb45783dedbc86bc08e88632815169aa4cb243a",
+      "meanVolumeDb": -18.2
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-1/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.46,
+      "bytes": 20736,
+      "sha256": "bb2245d6b99411e25fb7aa8204ca26918ed1d828feea31bb9b97d9a132ff6e94",
+      "meanVolumeDb": -18.9
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-1/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 3.07,
+      "bytes": 18432,
+      "sha256": "30b3cc83ba6715ca010dfee3077b06df091db1714f9f09eeaf06b72f8c70383d",
+      "meanVolumeDb": -18.1
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-1/task",
+      "status": "skipped-existing",
+      "durationSeconds": 9.79,
+      "bytes": 58752,
+      "sha256": "4a27034bbfd214286593836a9cd0b17dbc5b053306e4b98e4dffc8f8399cf766",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-2/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 3.31,
+      "bytes": 19872,
+      "sha256": "214fdf47139f6ae8d93ad1b148abec7e3f49eb29633dca5ae8e54dfc34cb9191",
+      "meanVolumeDb": -19.0
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-2/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.24,
+      "bytes": 19440,
+      "sha256": "b94bcbba210392bba7e42b85102612556dcb8207019a97ed27f9a6a8ee24eca8",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-2/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 3.31,
+      "bytes": 19872,
+      "sha256": "83c9898a3fa55ca5003197ea175daa3f4d3251cf1ad35c8d3c758c1e98087611",
+      "meanVolumeDb": -18.8
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-2/task",
+      "status": "skipped-existing",
+      "durationSeconds": 9.98,
+      "bytes": 59904,
+      "sha256": "0b587dd71692ba548ca3441f4423d96938137dedc090f5bb1cd87245639c5e1a",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-3/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 2.5,
+      "bytes": 14976,
+      "sha256": "90047eaa4bb632560dd2a14a08162238757330bf383d4e16b9a4bb465198a72d",
+      "meanVolumeDb": -20.4
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-3/hint-2",
+      "status": "skipped-existing",
+      "durationSeconds": 3.65,
+      "bytes": 21888,
+      "sha256": "32e6dbeb0da7048b76550376a02a369f94e25b401fc6693084788f5cc1bfba42",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-3/hint-3",
+      "status": "skipped-existing",
+      "durationSeconds": 3.91,
+      "bytes": 23472,
+      "sha256": "2fd4f183e265fae666968465cd8cf99e51095014368f27d3e180b8a9e00c22c8",
+      "meanVolumeDb": -20.6
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-3/task",
+      "status": "skipped-existing",
+      "durationSeconds": 6.96,
+      "bytes": 41760,
+      "sha256": "c753fe92169bc0ec035783e3e7ae8eac88229bea6433c21de9371de9af1d2768",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "G3-U4-L06/completion",
+      "status": "skipped-existing",
+      "durationSeconds": 1.87,
+      "bytes": 11232,
+      "sha256": "849f3f7876422f24f9947c23a260a472f4a9d876408797da19ea292fc63a083a",
+      "meanVolumeDb": -24.2
+    },
+    {
+      "audioKey": "G3-U4-L06/opening",
+      "status": "skipped-existing",
+      "durationSeconds": 19.78,
+      "bytes": 118656,
+      "sha256": "298e302a5d874d3d3db2784d95d5d10692da23b52e47efce0c69ab2d85bdd48a",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "P0-U1-L01/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.32,
+      "bytes": 25920,
+      "sha256": "d0e6f0ff9568a87a5a814d97c299ee2f8d7d6ed4f0bf555db4deade7ff497255",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "P0-U1-L01/task",
+      "status": "skipped-existing",
+      "durationSeconds": 8.9,
+      "bytes": 53424,
+      "sha256": "20f059e0c74d2146598d444b2ca38cd76fc3e620d2bce80976bf47face6053c5",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "P0-U1-L02/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.37,
+      "bytes": 26208,
+      "sha256": "81532f025cbc6815e5abd9c8049dac1ecb4be68e39b5854803efc9730fa9f3d4",
+      "meanVolumeDb": -20.0
+    },
+    {
+      "audioKey": "P0-U1-L02/task",
+      "status": "skipped-existing",
+      "durationSeconds": 9.65,
+      "bytes": 57888,
+      "sha256": "4926c475c87d75e7b400290781e8f4427431218fe551b9d292899cec8d715e04",
+      "meanVolumeDb": -19.0
+    },
+    {
+      "audioKey": "P0-U1-L03/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.15,
+      "bytes": 24912,
+      "sha256": "a453d7dfa34da8fbc6301cb65422741ed5e661ba1a7db77609cf88077ef03024",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "P0-U1-L03/task",
+      "status": "skipped-existing",
+      "durationSeconds": 8.86,
+      "bytes": 53136,
+      "sha256": "23ecdfc2cc743ab6b7f120b303890e60d1b5a897239a0cf7f7ab305030af2951",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "P0-U1-L04/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 7.27,
+      "bytes": 43632,
+      "sha256": "41e51ec6feedacf2b7c0f656dc16b6e2839e0a28f230d6d47bc48a481658ba52",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "P0-U1-L04/task",
+      "status": "skipped-existing",
+      "durationSeconds": 18.55,
+      "bytes": 111312,
+      "sha256": "d19d9fdf6a70c323a761761f23369b95b9bbdf68e2c6aeb6199b4f3732cf3848",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "P0-U1-L05/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 6.29,
+      "bytes": 37728,
+      "sha256": "7ab7d967834aeca709ee294a005c5de4c4a886c5d70b6ac7023bcdbb47d92cbd",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "P0-U1-L05/task",
+      "status": "skipped-existing",
+      "durationSeconds": 13.1,
+      "bytes": 78624,
+      "sha256": "dd4ccd7ec8ba8d7d0394fefb21f7754cf4b83e1047b939970f6c9d9afdccfed1",
+      "meanVolumeDb": -19.1
+    },
+    {
+      "audioKey": "P0-U1-L06/hint-1",
+      "status": "skipped-existing",
+      "durationSeconds": 8.5,
+      "bytes": 50976,
+      "sha256": "a1552d27d3be5ccd5857f6bc6de4ec26a788bd4b8836d1bde88ce33bd4b30db1",
+      "meanVolumeDb": -20.4
+    },
+    {
+      "audioKey": "P0-U1-L06/task",
+      "status": "skipped-existing",
+      "durationSeconds": 24.38,
+      "bytes": 146304,
+      "sha256": "df43978517fe18dade10e854d89caf167a5f058b7236bc4d8a513bb18d4de558",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "python-shared/error-hint-engine-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.32,
+      "bytes": 25920,
+      "sha256": "ae1df8adf643058814d2f7c62bdfbbeda2af2fe295f9a5ad041134416da6e1f0",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "python-shared/error-hint-engine-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.22,
+      "bytes": 37296,
+      "sha256": "caf3e13f9a77677e04cc56293c1558b3751d314e45dd15258d22168e80e10607",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "python-shared/error-hint-engine-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.08,
+      "bytes": 42480,
+      "sha256": "93c2bba97f6f08c11f421b08f96d45d03d5bf592b44ca411ef0ec33642043ec9",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "python-shared/error-hint-indentation-1",
+      "status": "skipped-existing",
+      "durationSeconds": 6.02,
+      "bytes": 36144,
+      "sha256": "6e14753a21580c10bfbaf2ee03f367b41cd88ef3994b33aeb11408876f8d86aa",
+      "meanVolumeDb": -19.3
+    },
+    {
+      "audioKey": "python-shared/error-hint-indentation-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.0,
+      "bytes": 36000,
+      "sha256": "16e3d8d0963a3b3d1205be126e4a92088869773f09fd3100cf7e3ccc9bff1691",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "python-shared/error-hint-indentation-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.2,
+      "bytes": 43200,
+      "sha256": "23846ae3ba53eda0cf83a2d85dd6a180cefc5ca59046fd8f78a55ec6abd37174",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "python-shared/error-hint-name-1",
+      "status": "skipped-existing",
+      "durationSeconds": 6.02,
+      "bytes": 36144,
+      "sha256": "38806ab82ec30088039336ac32b95482804c1c1fc8795ca872a9825a5483e58c",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "python-shared/error-hint-name-2",
+      "status": "skipped-existing",
+      "durationSeconds": 5.52,
+      "bytes": 33120,
+      "sha256": "2f16a2e1116178d08af6b3ffba179189869bc6b81870e0b4cc91fae7e4e4e18e",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "python-shared/error-hint-name-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.49,
+      "bytes": 44928,
+      "sha256": "9d6888510a409762b9f756b748d299702c4fd5573d211f11a72115786b07eba0",
+      "meanVolumeDb": -19.4
+    },
+    {
+      "audioKey": "python-shared/error-hint-syntax-1",
+      "status": "skipped-existing",
+      "durationSeconds": 7.06,
+      "bytes": 42336,
+      "sha256": "9cd4a9a2a46090b8737adee8b74d9af4f5578426b34e1a858463e22ba7211e72",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "python-shared/error-hint-syntax-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.62,
+      "bytes": 39744,
+      "sha256": "b9fb026fa30734927e471e2ad8217d9ac69df9818cf1281b06eab80edded2ebc",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "python-shared/error-hint-syntax-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.37,
+      "bytes": 44208,
+      "sha256": "9f97c75b3782d69a7ddad728b69fa01a8829dc0aaeaa747ecbb7c2b26acb9960",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "python-shared/error-hint-timeout-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.18,
+      "bytes": 25056,
+      "sha256": "6b11899d77e76c1d6d0367827d90c26f7b7192be240e25ee5041d020ce160eb5",
+      "meanVolumeDb": -20.7
+    },
+    {
+      "audioKey": "python-shared/error-hint-timeout-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.22,
+      "bytes": 37296,
+      "sha256": "e8d3ea4e6d6379fb14ebf17c0e95fa03efade6def427ae99ecab28a63e92a3bf",
+      "meanVolumeDb": -19.5
+    },
+    {
+      "audioKey": "python-shared/error-hint-timeout-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.51,
+      "bytes": 45072,
+      "sha256": "9c94537cc9236074195a841a259be81665f851ca15a95403e75e4035dfc0b254",
+      "meanVolumeDb": -19.9
+    },
+    {
+      "audioKey": "python-shared/error-hint-type-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.59,
+      "bytes": 33552,
+      "sha256": "50bf60b8b67e7364e354b0c8646b6b4a1616853cd7a4fc61323dba61cdedd75a",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "python-shared/error-hint-type-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.53,
+      "bytes": 39168,
+      "sha256": "e13008eb4045ec05ce8207e150bbe7296eaa45d2a017f5961cb3a2617b54f3fa",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "python-shared/error-hint-type-3",
+      "status": "skipped-existing",
+      "durationSeconds": 8.09,
+      "bytes": 48528,
+      "sha256": "9064a15d8dc592592f683a320d6f3d9b03562fcfd0ffaa8d8ff8a596b12bc7ec",
+      "meanVolumeDb": -20.4
+    },
+    {
+      "audioKey": "python-shared/error-hint-unknown-1",
+      "status": "skipped-existing",
+      "durationSeconds": 6.0,
+      "bytes": 36000,
+      "sha256": "3b206f3f756f6f88ffd4a44de1daf29ae5de8d2095523998baa7275248394b30",
+      "meanVolumeDb": -19.8
+    },
+    {
+      "audioKey": "python-shared/error-hint-unknown-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.86,
+      "bytes": 41184,
+      "sha256": "540790dd5b7e8ba96ac3518cd0a6b07cf32a99cc82f50281606a1ba6af76fde2",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "python-shared/error-hint-unknown-3",
+      "status": "skipped-existing",
+      "durationSeconds": 6.96,
+      "bytes": 41760,
+      "sha256": "b5777370b8fb7fc314bf7d326f8b89d5212734c6ebccc2f52e458cdeef51a7f9",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "python-shared/error-hint-value-1",
+      "status": "skipped-existing",
+      "durationSeconds": 5.47,
+      "bytes": 32832,
+      "sha256": "74ad89ee0f14f599f75277f659e6d2eee7543dfdeecb477fef5d802cfd651c09",
+      "meanVolumeDb": -20.2
+    },
+    {
+      "audioKey": "python-shared/error-hint-value-2",
+      "status": "skipped-existing",
+      "durationSeconds": 8.21,
+      "bytes": 49248,
+      "sha256": "033927dc4e280bd4f196cddc1f977f57d10f4deba576a8e9ed0342573986bd0b",
+      "meanVolumeDb": -20.1
+    },
+    {
+      "audioKey": "python-shared/error-hint-value-3",
+      "status": "skipped-existing",
+      "durationSeconds": 8.04,
+      "bytes": 48240,
+      "sha256": "7c4e2c9e1be6469595ff7bf1c31257a54eb97e202af2166667f6a1b7634efc4b",
+      "meanVolumeDb": -20.3
+    },
+    {
+      "audioKey": "python-shared/error-hint-wrong-output-1",
+      "status": "skipped-existing",
+      "durationSeconds": 4.92,
+      "bytes": 29520,
+      "sha256": "6976d773d2636692ba2123df1a1ecfb1e0b7034f0d10794be4dcee0aa4f9bd97",
+      "meanVolumeDb": -19.7
+    },
+    {
+      "audioKey": "python-shared/error-hint-wrong-output-2",
+      "status": "skipped-existing",
+      "durationSeconds": 6.36,
+      "bytes": 38160,
+      "sha256": "da83ae01aa47da9979c3f6bee3c7b32b4e6ffb9d5c6226b2ad1fff3baa445574",
+      "meanVolumeDb": -19.6
+    },
+    {
+      "audioKey": "python-shared/error-hint-wrong-output-3",
+      "status": "skipped-existing",
+      "durationSeconds": 7.37,
+      "bytes": 44208,
+      "sha256": "b8a5d7329d45fd5aa9b35b89ab81f2109f53f35e96fb100607caed7ba1892e32",
+      "meanVolumeDb": -19.5
+    }
+  ]
+}

@@ -1,0 +1,2674 @@
+{
+  "occurrences": 667,
+  "uniqueClips": 667,
+  "entries": [
+    {
+      "audioKey": "A0-U1-L01/counterexample",
+      "hash": "72ac888491e60ae10764ca0fb8cfe16693146ec9c3b21574b875841de53ffb83"
+    },
+    {
+      "audioKey": "A0-U1-L01/task",
+      "hash": "bb68b8bad97dcc7e87424ed9f8c5537c74d120e6ee86e35e1c2096304925bbff"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-1/hint-1",
+      "hash": "375248b6dd8d1ce11c1883a1c209d214c9bb57302a51c65e52f33a8d2670b7a4"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-1/hint-2",
+      "hash": "247db486d7be438287b5badaa681c05fbbaa69422f51b14f9576066f7516de96"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-1/hint-3",
+      "hash": "cab684c066f5e49e8f1b098730b8e4f6cc07ce62c289ecb5ce3f15a98fd66fe3"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-1/task",
+      "hash": "23aabb4abaf90b35df0500fa2543229be123c4e7b3c566eb9dc84d2d2dbba7ab"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-2/hint-1",
+      "hash": "f6e8cb2276a83eada6724ff43b624092040ac098d3f11c1d545c33eca5fa17f1"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-2/hint-2",
+      "hash": "1299d2406917aaff2498850ef8c12b7fb3760d1fd1cfc7542167e11919e722af"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-2/hint-3",
+      "hash": "64e727060b210e6f0b483073b08a5bfcd46f94c821a8d052df6e1ba3454b7407"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-2/task",
+      "hash": "e3f374313df57700b6e7dabcbf7eb42762bf2cea83eb6563a6fe9ea3c4b6bbba"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-3/hint-1",
+      "hash": "e8af08e40a698fb6a90caf2b19a393b04b41ced60371acb784e5346ac3aef6a1"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-3/hint-2",
+      "hash": "e5b3ed26b219dc6de8eb0168b88a71e51abd0cb36cb61e30f022d521cff2661f"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-3/hint-3",
+      "hash": "a06036ee22996e2205257db185f8d954c5024f863b164ef343f6f296e67f4feb"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-3/task",
+      "hash": "79c9ba0eb67d2530b12636e3fb7df427f05d6dad32633e5229f1b475d979350a"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-4/hint-1",
+      "hash": "073d2bf7f7076a442724872e6ac9363fdd752ab9cadf3baa27b78e2048031aa3"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-4/hint-2",
+      "hash": "393bf8a28a048b6b1f9f6d703043e5b669dfd66a29c624ea9429f2ca570073c1"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-4/hint-3",
+      "hash": "12b0e2d11a6cd0f0a809ea044c4c5e612f1ccdc912db80bf1b1fdec2b11f1664"
+    },
+    {
+      "audioKey": "G2-U1-L01/activity-4/task",
+      "hash": "e575a5073f229197476c5273adb9c3e0411649481e1ff104655c89b3a62a0d7c"
+    },
+    {
+      "audioKey": "G2-U1-L01/completion",
+      "hash": "84066ed55d74b839acb34986a42f7d43e85301b70b3964675b60247d92221b16"
+    },
+    {
+      "audioKey": "G2-U1-L01/opening",
+      "hash": "b35ae7e4f63b81fcfafc682423c04d44c0efd5fe1bc037558f8d6eb2d96e8f4d"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-1/hint-1",
+      "hash": "c5cab0377e6f392bb2ba96bee4b302c081c8ab13758003f5d675a741423f4a63"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-1/hint-2",
+      "hash": "9dc7d9b3f3f4e4a2c81c0f4fae594a2bd04643633231e3a37a2130867e456e87"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-1/hint-3",
+      "hash": "608d40b6b25f57ecd80a249f8e210b765aec2fec79ead7c211cf8d12dd4052bb"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-1/task",
+      "hash": "7a9d033831cbfbaea0646d4ad7f033b466b74137821758b2a0ee480439ed5729"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-2/hint-1",
+      "hash": "1e1756bbe3681e7ea7b71c62a632c5a2b7f6f101e80eacabfc34356657727999"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-2/hint-2",
+      "hash": "abb711d1085bb9d9ad09947cf571e68c4f1d7e04f3b7ceb15fbd114ace3c0473"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-2/hint-3",
+      "hash": "c53bda84c4759918ea2478a9c092dd5f45e13a697c037badf567e0efdad4c19a"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-2/task",
+      "hash": "5ec1f46274740d32524d7f47fa5a6a24ff4e3f7f5d2b9ba0eb7d83a61e772583"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-3/hint-1",
+      "hash": "f7199e145bf419204aad924e9c9c3cf3eb86baa2a7c46afd0f84b2d860096bd4"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-3/hint-2",
+      "hash": "93fb7bd0d71ffd86ff62a4ed92a53da973516d988d19b8bf12b26c446de2c402"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-3/hint-3",
+      "hash": "87dfbca365e9b236631a8076eb140da1877037f2dbce83329974d2307140cd29"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-3/task",
+      "hash": "5a7f5ceac347b4b55e2eb06272440940843b7cc4fe80851d4108b15ee3bd6d59"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-4/hint-1",
+      "hash": "f6312b00a8c160faf1e025737d093d1c5eaee43678b3c948b44eb7129d0eaf85"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-4/hint-2",
+      "hash": "969b161ac7b876b1bea6d6c10aa41989a89f66b5900e7666d97bea852a5f0622"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-4/hint-3",
+      "hash": "3e51a6e791f1251ec30799c5e509062e71db001e37975195a904ddd113bc06f8"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-4/task",
+      "hash": "0385251e70af9627703ead807174025f1b923d8ec733315a87fba2fa8a912ce2"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-5/hint-1",
+      "hash": "cb455600116a505f982bee165a1e41dfdcfacf680acdba2c94e29b3e2d0c7b8c"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-5/hint-2",
+      "hash": "dee3fa7216dfab72f88635c1746aaf3e6d779a33b93048ff7edef23899706088"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-5/hint-3",
+      "hash": "09c0133f6442a575196bd650e7716ae35130f47aba3fc5a0cf55ab4a45939d5a"
+    },
+    {
+      "audioKey": "G2-U1-L02/activity-5/task",
+      "hash": "c9d36a8361bebe60d96d97b5cc6a05a16c2e6b3d886bcbf4c700230f84c2c1c2"
+    },
+    {
+      "audioKey": "G2-U1-L02/completion",
+      "hash": "a8a334519d210002f2f2480cf6bb92de1c23d869b83c2d18d21606b662452e1a"
+    },
+    {
+      "audioKey": "G2-U1-L02/opening",
+      "hash": "4cb2180a66f0750f4080b2a7cdbca984c14887644d935b8e4d939956f34ead53"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-1/hint-1",
+      "hash": "1596f2e81c738337fdd87849950a17a73a0145537010ff40153ecee35c46d0c2"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-1/hint-2",
+      "hash": "164480665c71e1402b59801d431b9d77d03e8b21e4203076cb6fce45d28e0cce"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-1/hint-3",
+      "hash": "76a6f5373838dad037201c371a4bb36e020d09b8d9bc5620d6090472dfe993d5"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-1/task",
+      "hash": "272f98b402cf2ef02650a908f08a6a7b1e47afc1ca99d455d388fa705fd9e10b"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-2/hint-1",
+      "hash": "35aee9904415686c9b01ce991bf43983ece7064f6f42e3517c511dd29ba9653f"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-2/hint-2",
+      "hash": "2b94d7c52c814155453afc7b2e8cafc5f9708d4a02b362e99b21bbe8785457a6"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-2/hint-3",
+      "hash": "7afcffc6e0e82187efea4d644d285371111a17beb1eb29e8538d6445ca6e831a"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-2/task",
+      "hash": "94dc221c60bf933f666ffff70ee8436b1805cf7918c51adf1dc1eba1c43cdb13"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-3/hint-1",
+      "hash": "24cde0f359d636dcfc0a63290c8bd0b1b9e0bf240dbfe1541796f1805660951c"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-3/hint-2",
+      "hash": "765fd1a9b1c04a798cd51c34aa3eaeadc41f256dbe044df58f65ec9a0dfb44e6"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-3/hint-3",
+      "hash": "5e26cdd638934edad761c304ad51a7baf28645e85b6f3a0b723e5f46f027b7e7"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-3/task",
+      "hash": "cc499084e3aacdefff97051de7fc219e7b0563cf4100fd8794a0a0664c5239ae"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-4/hint-1",
+      "hash": "df3266e1bc6051fcf7e7a4c255d279f011a38f78c467cc4ce76aaba988820785"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-4/hint-2",
+      "hash": "c5cd6154b626a4fc8478052f59f07c30dbc51e4fe24758d53064460792e74d44"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-4/hint-3",
+      "hash": "565a4521f23684a310def7e71e10b1116fa53464ad9267fb6383cb0d7e7971f9"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-4/task",
+      "hash": "6902511acfd1b5cc3cc4524ba5ad001552f4f0885e996c00fdef646e93bc9a36"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-5/hint-1",
+      "hash": "44879e2cbc881febaee747851d35c4d494348ff11b74ffdda5154b8fe663299f"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-5/hint-2",
+      "hash": "10a042a2fa4c2cd93f1140176f1df454dc27486f26d75c83fd61028db13b70bb"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-5/hint-3",
+      "hash": "7c525d45b7992a817b57f2382fb497e8e48140016e35aec0463cc521f5187641"
+    },
+    {
+      "audioKey": "G2-U1-L03/activity-5/task",
+      "hash": "aacb830acb3f75cc9bc0463daf4b4c765d736ad8dcf3a44f78aaa06caa96b635"
+    },
+    {
+      "audioKey": "G2-U1-L03/completion",
+      "hash": "b4faa0e4d93ecad8c3d456bf972dafea78dc08c78dd8c12ce0137a83a6a63314"
+    },
+    {
+      "audioKey": "G2-U1-L03/opening",
+      "hash": "7dfabf6f810b52d632f1eb2b35c2bde33e55df3febdfea617f907bca9f8fe25a"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-1/hint-1",
+      "hash": "19ff444fbc3cd2e9d00d7293e35f9936f08a807d36801f945a56fa69f070b9a9"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-1/hint-2",
+      "hash": "81cc9bc838904e6ae06097cd5791553139146e9b6e46e69487448feabde05e36"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-1/hint-3",
+      "hash": "2476cc124d6f85917dc6162441b5e9c3c019805997d30f2a66ed435f8032aef0"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-1/task",
+      "hash": "9eb91c5f34c0b38489c1e8f1d55531c005f734f662b657d790eb51955ed5b6bf"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-2/hint-1",
+      "hash": "5cae6b9cd005c928fa8e183c3713b703ec856de4306910394c11264701e979b7"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-2/hint-2",
+      "hash": "6df49e587a9bc85b8fed36efd5db5bcabd376a1b8eff263eba887f8a11d726d5"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-2/hint-3",
+      "hash": "f27a03b4947993c43b7c99d5eaef1e2a159c23b8061aa02c276fcc9ce46228b3"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-2/task",
+      "hash": "d4fceb127c6b0d21b4306cf1ab73522a99a4576e6425fb0cf60800302e893059"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-3/hint-1",
+      "hash": "99316466abfc9e25f99de96717a3de2e004e71c6bc1d9943e25ebc828505bc74"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-3/hint-2",
+      "hash": "ddaa99d1ea2e8bd60469bb557d13e1d181654031b836148280573edb3ddebfa2"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-3/hint-3",
+      "hash": "f1a5570903787c753fbeb8ba2fde086091f37b048c8cb331f73b9663a96cd81c"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-3/task",
+      "hash": "ec6ae049ff129afae197808f410d02e5e20e8232cc700c741b655f0b6adf4dc9"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-4/hint-1",
+      "hash": "003ebfb00c380cd45937dcf1ec732cc5aa6cbe93dc2c588f01701dd30760c38e"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-4/hint-2",
+      "hash": "39fb49a5507b76cfe4ea1cd88a9b0e8a62bc72e9bb406f8dcd7361f59533ae39"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-4/hint-3",
+      "hash": "3fc42ac4b7c2fc7b0bf1c28183c85de94cbae856454b2fa161271c430c4f911d"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-4/task",
+      "hash": "1a2c04edd46426c4f453681e45a53c5555faff0e7be5ef4aac2469306cfe8cbf"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-5/hint-1",
+      "hash": "5228ce61c915af67626da0303544d2934b5091b60958e9ce34f5d3b29e1db2a4"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-5/hint-2",
+      "hash": "c05159aa56f44ced3dcaa6ac8c1bf942adc8edea7560c63626168a953a2df7bf"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-5/hint-3",
+      "hash": "737ea2a3eb46f946cbf23b84d8a98024b7d86db34e350a84df6321468c4d7641"
+    },
+    {
+      "audioKey": "G2-U1-L04/activity-5/task",
+      "hash": "a8ad8978b369156b461c6db807d4e98b8f6587c54cd3bce40608d66763035002"
+    },
+    {
+      "audioKey": "G2-U1-L04/completion",
+      "hash": "0cdee6e1fb1472b70efce6011633958330268884731f70909b530af6b7bf8758"
+    },
+    {
+      "audioKey": "G2-U1-L04/opening",
+      "hash": "c42ca4989c0c7dd9af091b6f78c2ec04b46ab952668f24ea50f12415c721dc1d"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-1/hint-1",
+      "hash": "b4dc57ee526d82682a4846b491eaf78b8fedcced3f1fdea0ac1aeee6938fbb20"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-1/hint-2",
+      "hash": "569748e11f85b6f7f57e36951af0feb0b89117d93435ef251eff0388facb8707"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-1/hint-3",
+      "hash": "4b804661c3791952baa91861ae844a3f8258ac4e785c779db0055a0070ccdd28"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-1/task",
+      "hash": "8ddb263fd6a1cb7c5aa4244a443b34fc9588630483bf57bac34ea5b89773a409"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-2/hint-1",
+      "hash": "22dd37f295d2f6484c171368889af08c4ad1def8f755b9751f66bfd87b3464cc"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-2/hint-2",
+      "hash": "4a4f7ac0ac6faa083d5e4c8b6a8be33eabed4324652a4f015dbf749a06df193d"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-2/hint-3",
+      "hash": "de0eb92010429bede6da6da9e79fe1a83745367f761040159deca19c25649f9a"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-2/task",
+      "hash": "8e3ab6501d9d23820ebebc71be3fa8661caef584bc234b4410ec001fce74be33"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-3/hint-1",
+      "hash": "d20785845f2988b4c217cc839468e52eed2842aafbcddf4cf74a00f665a58a6f"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-3/hint-2",
+      "hash": "b26bcd5158e8ee1de6418d2314dbdea944d308a6ff32cb8be89d05aac1f057d5"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-3/hint-3",
+      "hash": "cac659051921e8578218221aaccdb5a2a6ba467eea200f6f97fcc5b7e5f01a23"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-3/task",
+      "hash": "97f051fcce1d8f84a29cfe540bdb1dab2eca7327172364ee0bebb74e7f9d2a69"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-4/hint-1",
+      "hash": "3064af5df46a19d78418be4608f7482716ee56a7fea8a88cd698e02af12fe830"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-4/hint-2",
+      "hash": "409b49cf8799984da844e83334dbd8b267b4dd9417a64c39d931cc19d1ac2315"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-4/hint-3",
+      "hash": "d487672e628e3006fded5f24d43492a984bb66a15a9502a5bcc40a06ca918dec"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-4/task",
+      "hash": "3874d009e3ec3024bd6bc1547a2cafe6119d67ca9534f3e11ba763a5f8b5c291"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-5/hint-1",
+      "hash": "4b064b6eed36df8e02525eaaddac2b63a62f857dc5512542f55d72ceda80481e"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-5/hint-2",
+      "hash": "8e476c0f3fc376c3456d42734b91241ca5df71d2143f0d6bdf18610ea3b14925"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-5/hint-3",
+      "hash": "185e933c1dc53194dd138b4c165891f6f4b9227f879483352ac60e0ebc4fc4ae"
+    },
+    {
+      "audioKey": "G2-U1-L05/activity-5/task",
+      "hash": "b255f2b02ced3777f02f20a7d95f42df739ade65947b870399e7ea8371f4b9ab"
+    },
+    {
+      "audioKey": "G2-U1-L05/completion",
+      "hash": "97a36eac784317c0d4b8a33dd5b6140cccb00c834ad009b793207eb7d1a794bd"
+    },
+    {
+      "audioKey": "G2-U1-L05/opening",
+      "hash": "94c92b3f5d21f81421094d70fa07c7fa86e11535638ae3dd749107e130874e53"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-1/hint-1",
+      "hash": "0d7d4dfed0b2f61e459b7a00f5b6d900c623efd67806da822692d1e4e0ec1d93"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-1/hint-2",
+      "hash": "cd6992c44c154f3ed5c0411b91e7025e05f4ebd0bfc2f8fcf684a34b91f4765e"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-1/hint-3",
+      "hash": "20e23e9f965d482f48305c4044dca6bdb23a83c6339d745186152f3caed3020c"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-1/task",
+      "hash": "197e21a2ef30ba735575e6677621870c7eeeb4b2c5ee97d81f72c894dc76627e"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-2/hint-1",
+      "hash": "cbeaa2ed5c14597909294afde879c9aea91e5d9b61ebfc11d45e6956b9231e12"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-2/hint-2",
+      "hash": "863224ac5bfcf699aa8af898102a0f6a90a64c195f5192bef15d0769de18912c"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-2/hint-3",
+      "hash": "6244637359bf22cd3dfec88e77c7b74f0913cf63932191c2bc5ae811b971e796"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-2/task",
+      "hash": "155a841305b64fad2e336e82550783478443de00808145bbfc9a7a07ccdea8f1"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-3/hint-1",
+      "hash": "253fa856d8faeac8bf6f6c031488fc2777f973b62190d2a6c05ccdb50d497787"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-3/hint-2",
+      "hash": "119b1490f20261d6f37aa284c9de97f99738e1ebf3fc85162c3655207d539449"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-3/hint-3",
+      "hash": "ec21cf2f6428b9f4eacdcbe02a6fbd0bc39f9a08ba7f8b39446d2aafd794c038"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-3/task",
+      "hash": "4ff36b2de6a7613e80869f14fdfd82e3c14d055f343247fd6928a6a706d69dea"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-4/hint-1",
+      "hash": "e9ed6881f11b6cec62d57908543be22929b332ce128d84e9233a229d2cbfaac3"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-4/hint-2",
+      "hash": "66feac0f946a8ecf5a45166bdb3e0248ab670c20993bb47cd12606b41bd7d320"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-4/hint-3",
+      "hash": "3350d11ca47d91e0d60c2d50fa1276da399764ddabb2e8b66a847766390f9d45"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-4/task",
+      "hash": "7f9faab4de7f604d6d2890af46f373463154be3cce15dd95bbec6493e5cdc53c"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-5/hint-1",
+      "hash": "b7a9b3f3b0ff98907902e1c2efed0aa2fe24c202388b7f2aafe98dc41d7ddf14"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-5/hint-2",
+      "hash": "d302a28a425af64b54f7883049342394bcc5da0cf9136fb5f9994a2d74747c2f"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-5/hint-3",
+      "hash": "9273f0b1c4a7b5b66385a8e0cda68810beecc9e6cc2734642805f46ce8744cf5"
+    },
+    {
+      "audioKey": "G2-U1-L06/activity-5/task",
+      "hash": "eb7c32731bf1565885c3813d1a8a56445fa3ebdb0e81d3885bbe41990b49f9a4"
+    },
+    {
+      "audioKey": "G2-U1-L06/completion",
+      "hash": "57fee5f6bca753d145c85e2834b9d2c7bcb8d2615b8669455c7cafc728b88e8a"
+    },
+    {
+      "audioKey": "G2-U1-L06/opening",
+      "hash": "59e0da33eb67af76a646efa6ff933491e5685993bfd44bb50cf386b6a83acd43"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-1/hint-1",
+      "hash": "282d6eb6cd71f8e271fb229a200fb9162a80e89a945f87c4d60b7ce7a1926838"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-1/hint-2",
+      "hash": "37751b60c7de633d701785314158c0cada74390da9d6adf8d296248d6147cee0"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-1/hint-3",
+      "hash": "f9d24b5ed662aa687a3467566735de7ea2fa2afaca675d89d1baa14e5969ea42"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-1/task",
+      "hash": "219cbcbe9acea1dd78b479e99d87a617537d516a39ba6cee96b14bc2e44315b1"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-2/hint-1",
+      "hash": "b52ed05ada2320659c04a36a431d3b2d803abe505b2ed67ea0dc38c7c2203761"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-2/hint-2",
+      "hash": "3eb03bf62c73c32ade2d3189aa76937178eb389ec1c65e8cbe180ccd5ba8143f"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-2/hint-3",
+      "hash": "11124f00034e519cc4897f20ddc4044463105ee37469b47a7e486266ee5438c6"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-2/task",
+      "hash": "1a9a28f631ea86a0cebb1642ccdfeb0d32e10c82c80ce225047afa90e884f82f"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-3/hint-1",
+      "hash": "9fbd78f2ea47ba8c608dbe6b580979d923866dc1fa6e5532db73b0ea7ee0d938"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-3/hint-2",
+      "hash": "597d2b9f178013186c7e8362bbaf953796450a59e13ba6a60a84466d72d2dc08"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-3/hint-3",
+      "hash": "d490a08872e0b1bffe27a7db3ac2944cc338bb2e700583ea5322eb9056cc36f0"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-3/task",
+      "hash": "f7ff33a2f10a72e7504f097e37645c76fc54691c2d9f8d07e047e4fa99091318"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-4/hint-1",
+      "hash": "48ffff6a430e8efc147ec96436e655f1dd8462b8acf737683a8ad9505565534f"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-4/hint-2",
+      "hash": "e1cb0f1706678ac92581d5d40af397162de5c7615a47994bf4ada73f6c316a33"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-4/hint-3",
+      "hash": "6b7f734744cc4e3a9a09fb8bfb55fc0ad2f1dd3b3424e01ddf9510cc6a355062"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-4/task",
+      "hash": "7639394f5b3719c42984ef30876ae26f092129e8359e0ad69ea503b019444752"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-5/hint-1",
+      "hash": "63404d906ed2319d3106b0f5b6138969faeba83a81056e2eb39e242d3317b3f1"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-5/hint-2",
+      "hash": "629c1fece6937e603152df6f50f48dc0ba6c99a9a650aa89061950775610674c"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-5/hint-3",
+      "hash": "c37f2dd1f289f7889d7b195d8086ed015fd888a773d0dec62e4c9250d3bae2e0"
+    },
+    {
+      "audioKey": "G2-U2-L01/activity-5/task",
+      "hash": "e40a1a8407584c1eefaf38c02f492ff8af27d4b5eeaf13d91fa053507d6871f5"
+    },
+    {
+      "audioKey": "G2-U2-L01/completion",
+      "hash": "c99caa829807457ee919e371d9082f7b4f412ac35d2b519058afc18ab663267d"
+    },
+    {
+      "audioKey": "G2-U2-L01/opening",
+      "hash": "b9c9de7a51239102bcc58be640b76d09694139099ddd73a56ed9ebfe0615ab7e"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-1/hint-1",
+      "hash": "efb6576421d1778a87021470d7c3d590ead797ee2f1a839db9c77b0a315ecb83"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-1/hint-2",
+      "hash": "15256a1adcb383958c8a3252de8d4804e228c1e9f3f765335ee851615f33ce6b"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-1/hint-3",
+      "hash": "43d14b3bb7e839bc4b755c35eaf0f9de1905c8b58cf01668fe1e3774898e5f0b"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-1/task",
+      "hash": "b32153fe8e4a4f27698283af31ceea4da27a6ae78507f9b80bdf7f4bdcbdcab9"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-2/hint-1",
+      "hash": "868f780957a6ef700d710745a9100cd6d94b849fdc07dc89d5c2d3120bf77a7a"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-2/hint-2",
+      "hash": "191b57da5b1d9ec24697d8c30afcc280f270dd6ece3edb9994678deb89b72033"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-2/hint-3",
+      "hash": "2ae328303b9bc6f28126700bf15ceb627eea22244c4c84443ff0a1a1c663e394"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-2/task",
+      "hash": "df8513c20f46d9dc606172f8b1da0d6288f999e963c24e0e80735fae4bb73575"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-3/hint-1",
+      "hash": "69c9f05189c124e9dcea77f6e79cff64db7222c29237f11ff34471ef42a00651"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-3/hint-2",
+      "hash": "c26d844111079b9f9932801517a89f217b7fcdfaa56533d9778d31bd4230bb2d"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-3/hint-3",
+      "hash": "fceb7378fc9dac96280d554dd202939e90066c0885bb7853f02616a08926170b"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-3/task",
+      "hash": "9341ae242afceaf6c569569bc2052a2d87d7774ba3797fa8a6c6cf2824a29722"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-4/hint-1",
+      "hash": "9a8e5abc27cac4151917501899a2f03ae4172e20cbfb90fdf183ed705c1f4a92"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-4/hint-2",
+      "hash": "299772e76a12ea9634f2ff5546a532f00455246f196a5d23b2ebd798869f3b6b"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-4/hint-3",
+      "hash": "bd059dbd69f4003d08c26d0aabc0f88c25b87b596f92aec6a354d71ba2eae1e0"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-4/task",
+      "hash": "585c14c9d6d6a5202a84a1d03ce9b9f45108719abff8e23f718f1be7841986fd"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-5/hint-1",
+      "hash": "b9156407703c33d1a45f25d4d4b732a627a857d8a238222b6921e0f620e748ca"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-5/hint-2",
+      "hash": "4b09f47013bb00a02c6303b8f4198aab3c25fc6c759eb45efc4620143ff1f305"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-5/hint-3",
+      "hash": "75c2035342807e7358d36b0075320416fb094f1b6ae37ceb5339ea4b4a096d75"
+    },
+    {
+      "audioKey": "G2-U2-L02/activity-5/task",
+      "hash": "650179b86e287c77c1d934d0daa6e7b5566399dfc77f6b655a59fd00a146b8b5"
+    },
+    {
+      "audioKey": "G2-U2-L02/completion",
+      "hash": "e5025ee340f27e3f055867631b843e4c8bd6f147a4c75efa9398de21a743468e"
+    },
+    {
+      "audioKey": "G2-U2-L02/opening",
+      "hash": "14f66e549e01933a75e19eb8decba86d0e83bd648c68b0c8c7fb1cba946d1c04"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-1/hint-1",
+      "hash": "b76133bbab3400bab533f245c1f8cf470b4f4eb3ce62935e50652f4b36010073"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-1/hint-2",
+      "hash": "00863be8cf012b6f4a9bffd5a3fb0ab334821d28ecdaae73d44ffa23f2c6ad08"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-1/hint-3",
+      "hash": "af7ac3d04c72c5c0be41054963e0b25dba86af0f7f9c7a30c09a8ea316ff22b0"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-1/task",
+      "hash": "c57d21bdf6a4530065a2664395f298d20425e0a63517132420209ce4c6708fc7"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-2/hint-1",
+      "hash": "a5418f0ce9a37f91f86460f58ff0f5ed0693961e2b6d41c505892335a459b7d3"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-2/hint-2",
+      "hash": "19b811da4a0a04555c95eb7a6332ee504f4eca44cbb4d47708428813222d0517"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-2/hint-3",
+      "hash": "f8f87049e6eea211ab9f215298040988b73552f4fc2252005840e18f4ed4ad45"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-2/task",
+      "hash": "5791cc3d2a018595d77084ff594b0818f8257702f689d67341ae8ff9225ac988"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-3/hint-1",
+      "hash": "465df63476320c676dc446115b56490cf3ddc3df1094328eed25823800ea1b5c"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-3/hint-2",
+      "hash": "7b4720cf9869e2483820160100de090ae9c041097b061cef8feb351876c8cf92"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-3/hint-3",
+      "hash": "84f833f03e4a3bf886e0a2e3041a3c124beba54ed7c1880b03203b6f57758d5d"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-3/task",
+      "hash": "525fbafbc5264996c876a698c64f4f28b697f371b713ba589a8b3d6ae60a1d2f"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-4/hint-1",
+      "hash": "a8c5906bdefe37c80db9fd1a7c28e52644a84c0e68250f4171f9bfa801ef2565"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-4/hint-2",
+      "hash": "7cd09133fd8812b318e001bad0e29269fdafeac90e1004d41fb6fb3ceb7d4b32"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-4/hint-3",
+      "hash": "a9e525bd0f66210d68a54c5b68b46a0123e21304a3af3b00b731b33af89387fc"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-4/task",
+      "hash": "ef3682d391363967f3490377ba8eb5ff587cac79f1524eece698d303583f6672"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-5/hint-1",
+      "hash": "8313fb62959cf11d323a843db78d896cea5afa8e2d7cafa3c4f1e9715f912204"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-5/hint-2",
+      "hash": "ee35ebae4aaea3aef0dbd58e4ce123e2cfb2b24047b2f10ba8c2f90aaacad094"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-5/hint-3",
+      "hash": "d94db876038a32ed3159ef24b2861784c2836dbbdfdfe2f6486a74e99b9e2b31"
+    },
+    {
+      "audioKey": "G2-U2-L03/activity-5/task",
+      "hash": "b9bb3d06b70e211965a24339db1c564ecd990d17902ee73fcc0082d4d23ffa6f"
+    },
+    {
+      "audioKey": "G2-U2-L03/completion",
+      "hash": "cb86661e421d4369dbeaeebccf15c91eb144afec66967d54ccb8dade346407b3"
+    },
+    {
+      "audioKey": "G2-U2-L03/opening",
+      "hash": "da4c24df4e8b6916e2ada117cf76fd52fec2c77750c12c6598a87567cfa05565"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-1/hint-1",
+      "hash": "ae690a238152785d8d42d3fbffa4c79ca1e71ad60ddb51f4f53bbb203dd822fd"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-1/hint-2",
+      "hash": "fa78c75133dfd78dc968bdad19307a490dd182ef9eb3fe69970660ec712ac022"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-1/hint-3",
+      "hash": "fde88a1b18f072346fcae940d858ba866e76bafab198f92721cc3f5b83eca76c"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-1/task",
+      "hash": "be8ee3e2be2f7084b977415a0c9a601f87cc0546d50630379bd0b3776eff7e1c"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-2/hint-1",
+      "hash": "20920151a48bb58be58fcdb04ee20885bede61241b3fc92d9ed930a8852ec9d8"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-2/hint-2",
+      "hash": "dbcb8402b46f5853919a98e570cc42d0ff7484a1758a9899259835db4d924cde"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-2/hint-3",
+      "hash": "b9ba900896083578ee9dd1548e453e06d90a122bc6d39071bcbb2645ba2d1e5e"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-2/task",
+      "hash": "6804d64b5ef46ad5c124d2acd79f7414208545d61802bc297e3bbffe57e73453"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-3/hint-1",
+      "hash": "5ef5ddc48d4c5e576b6f752f6e2ca48382666f4ec20c85b32568a908139738b7"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-3/hint-2",
+      "hash": "fe04b8a03e4021a3feda289bab632080999f902234c6c571712c90a2ffc1978d"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-3/hint-3",
+      "hash": "649a4ddeee9b103c3e7c2da6d1cdc80a2e9c2d5bd0a444dbea89f9e4f4ba0586"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-3/task",
+      "hash": "5e5b374ee4fe8c981d1eb0645eb73c46f0293068b5bc50ad96c141ce1e51396f"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-4/hint-1",
+      "hash": "628f87aaf5c14b158e634eda55c4226bd21e1b4375ff08d51a95fee240703abf"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-4/hint-2",
+      "hash": "4f87ab5b0f210cffe777481db9fc728719923a0196b4f8cdf6e7dbf923cc01b1"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-4/hint-3",
+      "hash": "530cce66eb7ec2dbac6e4c4145e77058dbd2860446782c2f775d252fe032c164"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-4/task",
+      "hash": "ca3212367774e2da231302016122285cad440a2949d0463f675ce5cede60bfe0"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-5/hint-1",
+      "hash": "a6958a82fb86a1458e0b06822741474ad6faef7aa42ee06577f44f4c241cb421"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-5/hint-2",
+      "hash": "86b4a936dc72f1801cfdc7268ad8744331a62594ead63135152c959f7b141c7b"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-5/hint-3",
+      "hash": "ea75367620c36d1de00eae2a29331a1fcafdbc8e03c5507c2a638d264fcbf148"
+    },
+    {
+      "audioKey": "G2-U2-L04/activity-5/task",
+      "hash": "5e6354437eff2cc88a2cd51d9ec9e45fd390eec8214d7f125485a279c148e328"
+    },
+    {
+      "audioKey": "G2-U2-L04/completion",
+      "hash": "acc35c0fba7ce7258605ac1c7a51c637e30059354d5140dbbc33be3ffe653814"
+    },
+    {
+      "audioKey": "G2-U2-L04/opening",
+      "hash": "82078ab10238114775127a236ebf0950c6acb1efcc2fb0c5c0034ba3945ab4da"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-1/hint-1",
+      "hash": "bde881cd89d78001b156044c8f5c349e5a88bf9dc7ee08907a85c54e8179cb9e"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-1/hint-2",
+      "hash": "a5ab0c814e776b1f6cbebaeb9a97f35960635a26247041ff717d4cc3a93b19a3"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-1/hint-3",
+      "hash": "c8db1579edef6bb0daaff7c843de1761ebfccd094de78ad0727deb6cc6a73dcf"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-1/task",
+      "hash": "3f2521e30c38563aa315c128ff7ca1f35b8724c68af3698c84ca5493c509fb42"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-2/hint-1",
+      "hash": "9208aa67fdd4f6989e42bf46be005970d31bc9006ec17bd8c0aad342c3c760ad"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-2/hint-2",
+      "hash": "d2e0ad53468533f6819481e0ad36174a1c5922ab7175b040a2d9db0efb41a42a"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-2/hint-3",
+      "hash": "5cbb9a013cae704a1ee53808fbe9396447c3c4e4548e33894d670858628ca95d"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-2/task",
+      "hash": "96862782967b9883137cbea89122b1cb2c86f6b9b03a85b9a33c4cfc6abac34d"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-3/hint-1",
+      "hash": "6769eff92d8459ba4fc9236454f0ee2de0e35d85baf4abcf414d38750cc3e0c8"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-3/hint-2",
+      "hash": "c870674eb2025d5a8d23cad96fe52ae773100dac012cd14557183452c79a7c9d"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-3/hint-3",
+      "hash": "b906654651ad1b1d942d7c23766a635a23a68fae834a89e13257665407013af9"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-3/task",
+      "hash": "09e837fba9f46602b2c34d5cbb315e56a136319525504f23113c3b6c5b64411c"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-4/hint-1",
+      "hash": "d258480ad7d3ff9a9a067e0167b9b5d424b36d4dfa755152f056ecf92b5c7853"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-4/hint-2",
+      "hash": "8b25bbd232157e4510b6347e9566142ad7c13803286d6d36b43233b4550f5fd9"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-4/hint-3",
+      "hash": "bb7e894e9021d8b3d1ec9f951fadb5bed63d3bfd4d32596449c7d32459cf7b08"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-4/task",
+      "hash": "1aff0e40ecd032469157d4de1656c89c7ea0ae1d97d45d823fa6660b6ef6e374"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-5/hint-1",
+      "hash": "2838c32f22000763818ab8735ac3a746b2c5e87efa73efc95f0032c8a0f2b459"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-5/hint-2",
+      "hash": "4eb0548d38db1af8e1d1f7b51c1bbe238a9c525ee63afe569f72a3922eafd7ef"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-5/hint-3",
+      "hash": "32eb2a19760795c52b48b86ef700213001f3c443254b3e1ece0f151583026984"
+    },
+    {
+      "audioKey": "G2-U2-L05/activity-5/task",
+      "hash": "9d00d5e5995d0337109a3432ed1162f23f510430e83fd6e556b41bc6e9259f8e"
+    },
+    {
+      "audioKey": "G2-U2-L05/completion",
+      "hash": "0f1835cf34686de218b4c90a6f92ff815d26168035c3b9c16ce6371c545be69f"
+    },
+    {
+      "audioKey": "G2-U2-L05/opening",
+      "hash": "7e098eff59e773ebdf053eea64e9abc7aa6f8e4b053dc81538e386d19e82d66d"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-1/hint-1",
+      "hash": "7377d56a4681dd3bbbaeb287dc76b5c90bae586f0292d6d384e44c31b0309c7d"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-1/hint-2",
+      "hash": "3876cdc3189e2de5d6cacc5d103d81c0248b4440a942c9eec5105e93fc744108"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-1/hint-3",
+      "hash": "d047883670ebb8480c4a2b525277da55c8b35dbdb67386944f7292b2f02ef52e"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-1/task",
+      "hash": "e2a47b1545410ecad5a01a54341a0af9d5f0849b9a07c93d0faf3c63b25f1d93"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-2/hint-1",
+      "hash": "70f03e4d05c24922c6d9939138e7ef1b26ea9c99d110421af29dbac1b960ee86"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-2/hint-2",
+      "hash": "a6f13a1873c2d579092e96f500360acaf3742412ed5b9674930ec1b1916c7721"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-2/hint-3",
+      "hash": "2705e693dad6f02ecf07ed0c4df4feef95f9f88624fd5befbc709293f2d9acf5"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-2/task",
+      "hash": "58e5ddd3970201e7ed3d770aea83b3e306885bc589a8ded2e0888a08065f5765"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-3/hint-1",
+      "hash": "ee1d551153ab7a0483445751391cf223a5479e66cb060b6ba4f634eddb0e0852"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-3/hint-2",
+      "hash": "2158e6f4913c94652be7eb5cc0fbfd18ef99c6ac0dd892db44641e3f9a808864"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-3/hint-3",
+      "hash": "facae2d84a3e15cad5ead6c0d5e6c6bce19f09188e9ce904224fd9f498dcd1bb"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-3/task",
+      "hash": "a3b98c355c242831dfb3e02622454b1eff9173c3be3d350c561b45cbdae6f2ff"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-4/hint-1",
+      "hash": "f7f99937b34b01bb9c5190b0e4b73ae22b7f8e9ea63620bd0e805d3f3f60c95c"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-4/hint-2",
+      "hash": "a8e34233a0fe6b99ec834ac6eddd4e6f070d71dc6b9e80add7b05a0a0e803c4c"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-4/hint-3",
+      "hash": "188385cb9e9611122dd18e4daf03f757febe525b661af83002ecb3c89aec9fab"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-4/task",
+      "hash": "6f57e825cc4a19b9a3ae0546a1664120379b9d5738b113d5d5ab13501032a85b"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-5/hint-1",
+      "hash": "99600a39abfceda840b8d7e0164fe3f5eed748a32de65844cbe37dc1bb43d034"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-5/hint-2",
+      "hash": "5851190cc589502db1efcddaa145d96a3279a173e513c1dcba580287b471aaae"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-5/hint-3",
+      "hash": "f34090eca3f93fafc4d877df78324e6e1caa5fb35165fbf46edbdc61e51299cf"
+    },
+    {
+      "audioKey": "G2-U2-L06/activity-5/task",
+      "hash": "b79014b28723b23215d70150ab3374a2d6953c42470da4d6781434992b7a365f"
+    },
+    {
+      "audioKey": "G2-U2-L06/completion",
+      "hash": "0a675a5e3315384ed203c485085ec9ea289aa170d69dd52504984b5a3dc0e38e"
+    },
+    {
+      "audioKey": "G2-U2-L06/opening",
+      "hash": "403910e616383ce18b4bbe7b24c082047cb4548953dff4e0b27408791f7c6435"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-1/hint-1",
+      "hash": "870b485bd24bc05b4436f5de7fc6f91d3fde95ff085840944ec38e069d88250d"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-1/hint-2",
+      "hash": "22ec2c57f9657ba0c9dcb22fd26f3c96e344801c9bf02ff5e24c6bea2485f141"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-1/hint-3",
+      "hash": "f72f9fb403086e3faf173615f23b322707d9456ed62a806097a07e6e6d6fa5d5"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-1/task",
+      "hash": "77633277fc005fafd447093cd123cd3dedc93cc254d34c582a50b296c95e9680"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-2/hint-1",
+      "hash": "194f7f8accd8c13647859c9239a4b2cd8cefc26da261329ed5d6c71463b3e528"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-2/hint-2",
+      "hash": "51b79eae0a72da9df7fd78531fb11caf909033153e8b6b00ecb1ef5c236696cc"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-2/hint-3",
+      "hash": "fc5f5e307b7ee17497c9a26c448aa20f5cfb02740629e57b1c0f2962c06cebea"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-2/task",
+      "hash": "9ffc0dd42e40ace6662aa36a6837896618f500fa222c784ef178e31d0804a910"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-3/hint-1",
+      "hash": "4a256923599dbb0ac9d0c25ae86118c254b43434d86317aaad6de2453d89dcca"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-3/hint-2",
+      "hash": "700ad6d7c5b47b2536b931003e65ab90ea666fdab7fd243e3a2cac7bfdb8ae5c"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-3/hint-3",
+      "hash": "e5e959eeae771825619b85942355963e7850594cb265bc10559101c65a22685d"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-3/task",
+      "hash": "d9f05b63fc8da1c9e4044dfee387b49d0464e1cb65dde8a791ee31b963898535"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-4/hint-1",
+      "hash": "ff362909e342121492ccb4dc9a319c9bc8457891a166eec8362fad512fd23ff8"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-4/hint-2",
+      "hash": "72f14619de71635ae5b3d5c353a533496dece105aa71ce24d1f837871fed04ea"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-4/hint-3",
+      "hash": "6f2526237889c32cbe1ac31a910d9e9dc4e9a27830fe9136d13f2e6429cc72d9"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-4/task",
+      "hash": "0bdfdd5f4a640da950badb0eeb428a427b4508878a365446ff18636eb340333d"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-5/hint-1",
+      "hash": "f469c935e57b8d64278615a179b4371c923abac5ee464a74ea14e52659f29023"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-5/hint-2",
+      "hash": "4a02fd4d21df5b6a1960a3272aaa615581ae67e15fc9ab75addf19396843e393"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-5/hint-3",
+      "hash": "814f345dee9a21d065e89e69cf22aaaafe7193f55bbbd4aecc5c485a9a6d9611"
+    },
+    {
+      "audioKey": "G2-U3-L01/activity-5/task",
+      "hash": "708a123c24d60ccb2f8c9cdfc2d86848c375b5d0f4ae125ce078232838a6ba34"
+    },
+    {
+      "audioKey": "G2-U3-L01/completion",
+      "hash": "9dd7afa897753e4e94d4b8008714b6a4ca772aaac3445ef2b9f604c0c2688842"
+    },
+    {
+      "audioKey": "G2-U3-L01/opening",
+      "hash": "9969da3a3d8cdd90e1763de53f3d807c5324162380a3b78d21dee489036bca05"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-1/hint-1",
+      "hash": "40821f210fd712860ed358898007002319ad30a2f4da971fb52dcd09c653d73a"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-1/hint-2",
+      "hash": "d21c4856dd377e34a90456b6fb2fced2e31dd758980a38ab52b718e852ce9343"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-1/hint-3",
+      "hash": "da567c65aa13afad4fd671dea1b61c50fb6b89a6dd825662b9de4ff483f3e175"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-1/task",
+      "hash": "a1859998b95a3aa0d5c939698cccbfe975a03a59f8ad0ea6d9874b042929f3ab"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-2/hint-1",
+      "hash": "e19fb52bed1b64c65373e133f577d42923401084b0dab633b7c3b18745da56da"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-2/hint-2",
+      "hash": "624a5abe99633764edc9b948b30b01d3419fe8d9c8f201b99ef8b0d23858adb0"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-2/hint-3",
+      "hash": "930c16a13f4324e5cf1db9aa2afff164520f2c1be0ae8a0e2d2de082bd1c47c2"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-2/task",
+      "hash": "f708ba07c9f905566e7ad7b41b39b3859afd4644d34bb38b96814971a88c2413"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-3/hint-1",
+      "hash": "1f2907d1b221c9536b7a7272779a4dc7041e8c742e78398dd3b64c832b05f210"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-3/hint-2",
+      "hash": "041079737b1c84432072e9be02c05bf3f24999d3cc60faff66c6b645591e2bd4"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-3/hint-3",
+      "hash": "e61a29adcafd8f7be51b14026dd9ff0f403efd635ba070fd2ff3c9d18082a28c"
+    },
+    {
+      "audioKey": "G3-U1-L01/activity-3/task",
+      "hash": "1cc519a7f0121dce6a6b679a26d5d10d6c4313576433497d7ac0bf4cd2cac6b6"
+    },
+    {
+      "audioKey": "G3-U1-L01/completion",
+      "hash": "927a3e12ccfa1be37af473456b2fb666515c8f042a1b342998ee629ed4b67007"
+    },
+    {
+      "audioKey": "G3-U1-L01/opening",
+      "hash": "a175ee2af115a3372d85c6e48ebd50c5c92014205f081546da0209c86d09516b"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-1/hint-1",
+      "hash": "d0578ceca80b04df839f5d0485ba681901777b5d043ca03f9fe0b43b81017474"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-1/hint-2",
+      "hash": "50256bb805102b063fa6264e0420a3860b62a7b5e120da425953cd79badb480b"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-1/hint-3",
+      "hash": "ad792bf9004fd10124ae973bdcce5f54e965601a4e091d84932a6e551637d239"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-1/task",
+      "hash": "e14430347683e0b3fe33c033dd1fc3bf32f3f4bc7eaebd4cf7d0127dfdc0b855"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-2/hint-1",
+      "hash": "e8f8b032f430ec9a2b1dfb4082c258cb9b5898aebaf79a46d8ac69d2e25dcf60"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-2/hint-2",
+      "hash": "85420942ad82e4537b29a8e0d474a284adaaa0a7121689a830666f2f82dfe299"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-2/hint-3",
+      "hash": "4e4c3403bb596205778ccd8bdbbcc49925db2ab8b0f2feabe1efb8a5d66308b1"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-2/task",
+      "hash": "35a18b43d630a955d9cbe6e1c1bbcdcbb85638e1e0615f30e4a0664979b544a1"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-3/hint-1",
+      "hash": "b19e39a5eec43e42f7e6db8ded14803f64b315ad0f5c3282a1713d5960898613"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-3/hint-2",
+      "hash": "544f12f45b29d05a62d76fc3f5967963af69f335a5315f48057216b6fbd0c5c7"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-3/hint-3",
+      "hash": "7f707fe3a44d9ab4bdf34f96214787bf7b1a81ae5aa4af4156ed87263adf6d40"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-3/task",
+      "hash": "7935bb083c46fbf22ca7666b1717b1d577a01e816dd80de74de26d3d210b0328"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-4/hint-1",
+      "hash": "e2605004f803b3a27a17eb23f296cfb56bed2081f8d933effc51be8848f0e67b"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-4/hint-2",
+      "hash": "0eaf43e2621aaed0252856ab2f3b26b5c1f42abc75fd86966044c9d0028545ac"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-4/hint-3",
+      "hash": "c6a3f7aa8713140591110d311703ee8063d9f7d5b73bcb3f93ba840b787a5d59"
+    },
+    {
+      "audioKey": "G3-U1-L02/activity-4/task",
+      "hash": "d8527fbb2f6e5325d2c8048f9c551c9db1c3928224dffb679f09e87e0d04ef70"
+    },
+    {
+      "audioKey": "G3-U1-L02/completion",
+      "hash": "ab1cb76dd732d82854014478f19793cac5c46ae152e89ed6d61e57d014eae157"
+    },
+    {
+      "audioKey": "G3-U1-L02/opening",
+      "hash": "22c5fd87b2fcc6975d72dd66050992f3246e49bc9ecf2e6cd14f493504428da7"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-1/hint-1",
+      "hash": "322d32709d6a57b537e1a94a3901614611eaa60f6e4fd6fa50993037e08ad7f9"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-1/hint-2",
+      "hash": "624916bd4ec586925b8e4c3b370ec5087ac8ec748fe7807f3a6800235be72787"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-1/hint-3",
+      "hash": "ae64e7210da00e59426b52e2cd3e615dcc0347c0e2a331074303924c54d441b1"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-1/task",
+      "hash": "0a0b66f1f50fd4047de47a74bf5a0a1daab3aae3cc6fc5a9ffaff5032afdeda0"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-2/hint-1",
+      "hash": "f06b2e074e16935c4a5dd3122c51fb4196f5aab970b45db123fb2343a22eadbc"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-2/hint-2",
+      "hash": "dbf4d7dc33e581262e17f9ffa2c6ada858abb5c1e7603847e6d14d410f4328c9"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-2/hint-3",
+      "hash": "3f10fade93255ee06f01c828474a002b7cb0abb6e32611ab49f321a9f9020b92"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-2/task",
+      "hash": "3493f94851d2bffd734e096172035e1dcb39d123e58a0cbaf678337c5385f669"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-3/hint-1",
+      "hash": "b40980ee9081cd0877989532b2074d5f281efbf3a527d3616bc3d351afef15db"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-3/hint-2",
+      "hash": "81f8d34e6ba7e26033e719edc27574e4ec36a959995341f385db75177e58fc7f"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-3/hint-3",
+      "hash": "e9595e403abf294924f9f6d941bde424677383f5e0e3ec85576f16de9e329734"
+    },
+    {
+      "audioKey": "G3-U1-L03/activity-3/task",
+      "hash": "6fe3a5484d4000272921f8c7457b97dde0df3d4d0102729d29d6f49812a7f81b"
+    },
+    {
+      "audioKey": "G3-U1-L03/completion",
+      "hash": "b304a5db6ff08a847e074c04ecdcf61bfacb1e06c01dfad21be4832504b43cff"
+    },
+    {
+      "audioKey": "G3-U1-L03/opening",
+      "hash": "a5b59f099a445b8fc56e676bd4a3208c398aa086b88660833539630a4f4beada"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-1/hint-1",
+      "hash": "91cf32a671f344327e8bb26ae611db6ef2e52fd260e15ffcb7ef47d6beff4e96"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-1/hint-2",
+      "hash": "474725870e379643309a64bc8d7c7a64a55156965fef6bd5b8f3d1b705d76593"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-1/hint-3",
+      "hash": "888901b3be3d90201ec92c758cdba298eaf16eccac4b94a163233159b47d8e71"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-1/task",
+      "hash": "31e4db1907c1d8f1672a5a7cfa6e310790f26e4cb47e5bfb83a5ed6ff9fbe3a4"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-2/hint-1",
+      "hash": "0980d28e23a309d38fb57b5465d44c041b1c0d193ac01e256b2ca86f4ddc64d6"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-2/hint-2",
+      "hash": "63d288677f7cf084e54d1a991e972f69bed67b47c172bb226365613f018c3ce6"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-2/hint-3",
+      "hash": "5bcb6b9301f5ca0f669f397b5fb28ea9aeb8a306365f15a7b1490cc6748a0ed9"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-2/task",
+      "hash": "0eb2fcc94e65c3b7e47d47ccc73cee770508b54af8dbc0e0be01714eb469f299"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-3/hint-1",
+      "hash": "88efa77a1efe64c4fca403c98d36c6f8be5093324e994f9584ab8b9bb2669adf"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-3/hint-2",
+      "hash": "c02af7079598248c0f517b47d32d3de58ef9a6f893256b05d6ab3b082ab97501"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-3/hint-3",
+      "hash": "4d0243a1fe502b776563c4017c0c069442a92945e1804c0ec93101fb293c3df1"
+    },
+    {
+      "audioKey": "G3-U1-L04/activity-3/task",
+      "hash": "731aae2e28f9d3f9a8a87f6095664569d5916c4172dc8cf7bc3c0eec3fc6e4f1"
+    },
+    {
+      "audioKey": "G3-U1-L04/completion",
+      "hash": "c866272f6fac1f3e76d99cc327546829e22920d0f9d61adcb44bb06c28293646"
+    },
+    {
+      "audioKey": "G3-U1-L04/opening",
+      "hash": "eb687fac28addb93fc16d41fda4392113dd8831395dc0aeed4ee2fb34e111660"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-1/hint-1",
+      "hash": "4dc1cd746f5f687fba8ec8e14bd5055e04c388b845942db0244edb96abbd0c83"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-1/hint-2",
+      "hash": "9ce85190b96831f69fc5bc17ba54003c857abe32ae7eff3896bef03b3de318c6"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-1/hint-3",
+      "hash": "9444194e84651eaa5f1f3f1b2eac0bee9f1f02bbcc91162635acd47f8d7dd813"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-1/task",
+      "hash": "5b0a4030124e4da37eb795c90f85f74af1c33bd8aaf80ee7bb89b12fa2430589"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-2/hint-1",
+      "hash": "819d6401eceaa002de0fa978989f16cb70e2d70c5f197d9d581f5c8f868cfda1"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-2/hint-2",
+      "hash": "3c7b85c77ccec2e8a98c4a6a0fe420ed41a89b20db61665c9b6ed8688bebe6bc"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-2/hint-3",
+      "hash": "63de4821ddd18f714ca341e24e20b6ed32d686d8da04b6174694222cc33fa06c"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-2/task",
+      "hash": "509d066a9497b3acce8726a9ac4310d9479518aaf8cf7080e48d6f3819f6a8e8"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-3/hint-1",
+      "hash": "b1358841518347fe98f4a18e23f5403c12cf8f729dda30596d1a8fe1e4ce0d99"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-3/hint-2",
+      "hash": "54ffd74feba73b608133f37836daf4d4b6ec6ddf672bae3711f6c65a82d805b3"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-3/hint-3",
+      "hash": "91acdead24cc1be7048655a7f8a28a934e29b26ab081797d84607fe93a0429e0"
+    },
+    {
+      "audioKey": "G3-U1-L05/activity-3/task",
+      "hash": "879c36b8f6fe6bdb0f962a7526da2c708847e8ed6552bb90ac23fcc93559fab1"
+    },
+    {
+      "audioKey": "G3-U1-L05/completion",
+      "hash": "481a40fc312fa4c1e13f8a7fc6288be44a670271e07c20fbb52359b91207ff7b"
+    },
+    {
+      "audioKey": "G3-U1-L05/opening",
+      "hash": "58f8664eba18f4cf72b4adb0029f99893d3ff5aa37e55d32f6885f5e64f7bf35"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-1/hint-1",
+      "hash": "566dc51c940514219b4adf483ece003afaee9838f1e0035b4fe42bf7b58a6db5"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-1/hint-2",
+      "hash": "b0d2c19a142a9f5cca66eb45a35f826e0f4c31b743b8c4de674148ae2378b1a0"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-1/hint-3",
+      "hash": "cc952b6a33fb4151f5db4104f4304b8add03c14f2de4b65c544dafe32bfd8c93"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-1/task",
+      "hash": "f1682d929495f1681caa218dfd61acefffb5ebb10d1f5eb156f6a7435f6c7e26"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-2/hint-1",
+      "hash": "f915efbc5f0dbb3562e5a38bd66a274c1a55d294e6094db1731bcd0c224a8e90"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-2/hint-2",
+      "hash": "b333fbc244fcac94ed1ee5632bd4dd5bcb4be240a701202c748ff0c2efedfab0"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-2/hint-3",
+      "hash": "45b5334e3f21aae256f2b1cd945ffe7cbd33cdca7fea60832320f4e35586bb30"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-2/task",
+      "hash": "eacac006155d284506dedac66d36e968a392622efa14e516f8542569caccf318"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-3/hint-1",
+      "hash": "60ae25b1abceadbee8937764e40ae10393f37443b777f29817865c766d17daa7"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-3/hint-2",
+      "hash": "76e83e6285401fb52b4d3442ddef9593a980d8683c6e8d7a825b93ebae79aa0a"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-3/hint-3",
+      "hash": "8d60c02aeeff1ed27f920c18dc4d03b920b3b76b7da793b25ecec85d98f14494"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-3/task",
+      "hash": "1410e94148dc5019ecbcf7a8802339f186461ef2aba8f963d9515e81cdf6b493"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-4/hint-1",
+      "hash": "7483676c60e0d1d59af5853ab15aab15bfbf5411f7a56b0e2cf45f85eb9f3848"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-4/hint-2",
+      "hash": "47e14a23cd8b66de1727845f16679d3f3ae0fc227ca86559f6c9d8cf9cf29fa3"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-4/hint-3",
+      "hash": "59e302fc31ed16c2af9a343cd95138f80af19e8ae8393ea97b7f43d82b8c977d"
+    },
+    {
+      "audioKey": "G3-U1-L06/activity-4/task",
+      "hash": "4749ef109acedad1ea41348641e49538fe666ba923ddd2225b624dfbf2fc7dad"
+    },
+    {
+      "audioKey": "G3-U1-L06/completion",
+      "hash": "98f7772b82abaa3cac2122df40ecbcc76f83f749d9d93f1516d5e18a3afa77f5"
+    },
+    {
+      "audioKey": "G3-U1-L06/opening",
+      "hash": "dcf2e1c045a1a0ce2e9fa3e1bef1d71fddea60b277a39ccb0fe5f96bed9401a6"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-1/hint-1",
+      "hash": "978406394318d942acceaf7a689ebd13d4df80958c6a0d084d1fa24d52294452"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-1/hint-2",
+      "hash": "13c65eca65e654c2d1bd7bf0e82da09909bb3734891819aa6a436f974092f6d6"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-1/hint-3",
+      "hash": "dffcbdb04d679cc7479b8015ecf37cbcdb68b641bfca8af286bbe891aeb18f95"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-1/task",
+      "hash": "91b1ca900c1e46f5e3371bc1ed275a369ab8128633d4e3ad97c42de067e34abd"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-2/hint-1",
+      "hash": "32ede6a048114c2fbedc60cb87a1c472cea69911c0ffdb599c584bbc3259f588"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-2/hint-2",
+      "hash": "dcd0627fe0476c2620ae17d5e50e338e42b50685966459449631eadfff522c0d"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-2/hint-3",
+      "hash": "9806c37e305829dc5cab44a90cfb3dd26a1fe7bcb43000fccf92ba79dba8e7f6"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-2/task",
+      "hash": "21c03455d2e2d3ac497bfc3da99f1890c7334877a17def91a4c7b2c49d8d4ad8"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-3/hint-1",
+      "hash": "ab8aea56132a60b4a837419f4528a1348b53b4a2d689c773f183a920aa9f7ed3"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-3/hint-2",
+      "hash": "faf3669e735824584251d7e84d7c130a78fc145cba09553aa87bfebdbdcc4071"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-3/hint-3",
+      "hash": "36066f3971af6bc29f42a80fe021e3a1a51d7974d02fae00a815b027b50e3aa8"
+    },
+    {
+      "audioKey": "G3-U2-L01/activity-3/task",
+      "hash": "4bf3bcaf8676bb9dd8e386a1f001d32e8177f1b131cbfe982a0d7eef605b78b0"
+    },
+    {
+      "audioKey": "G3-U2-L01/completion",
+      "hash": "f307ea61102645f3832a29069cf2b5642449a4befad154a73b715095ef721726"
+    },
+    {
+      "audioKey": "G3-U2-L01/opening",
+      "hash": "e1af71024973a736dea896141fb44f286cc029703eaea6ca50e41d8de3c96f45"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-1/hint-1",
+      "hash": "dba26604d6a4d6d3613ed571397465564ce68d0e79a453fb5bd53ef54681cad9"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-1/hint-2",
+      "hash": "dcb8f13e5eb78fee555a54b347cc778074f535d040857d1fd9948d37a9ee0000"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-1/hint-3",
+      "hash": "f29adfe80342b16c075e69321701c7d51d2a44bc5d9c62060294616b9c14cf4b"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-1/task",
+      "hash": "291267bc05fca5ec50541f78617e0e5bdfc53316c1c588c9e706c76119e95d03"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-2/hint-1",
+      "hash": "9c620613b50b0678606a5f9dfcb35e599e1ea62829a6d17eb5d8c6928c4ba4e1"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-2/hint-2",
+      "hash": "ebed6ff221e91bf3d3cd887cbfdf68bd528b897c2ea362b039a65f586fa374e1"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-2/hint-3",
+      "hash": "c059f9df23756dedd240ad5be93c77c3c0edb8e300d09b06e011f3cc44c3d235"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-2/task",
+      "hash": "2e940879249daf253a9fe6df514c61f6b5a8bca3b738c17d08d9dd70cdcbd39a"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-3/hint-1",
+      "hash": "0e2492b19ecd024dd9b472254b8f239f9b449236e58840bd10010487d616bc4d"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-3/hint-2",
+      "hash": "fb2aafb0b532de1abe8b2c5ed864e5f01e3ec113d9eff2dd8adf80468dad3832"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-3/hint-3",
+      "hash": "4759a88104695e2799eebd41020be67a3fde0b101d0709c7798624baf340cd78"
+    },
+    {
+      "audioKey": "G3-U2-L02/activity-3/task",
+      "hash": "19508140961d315323b328f53c7d7932cef00492750674999afac3342394f739"
+    },
+    {
+      "audioKey": "G3-U2-L02/completion",
+      "hash": "47d793cf0f1a7a317b08a3baade46dab2ca49eb07e662eb9018a1302e3773a68"
+    },
+    {
+      "audioKey": "G3-U2-L02/opening",
+      "hash": "c375bc235d2a134b0a8fee278d479bc56593e6ab6937794b443e3dacf74c045f"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-1/hint-1",
+      "hash": "59d54fccc303a0d39841c2593370f591d97c20ebcb307baa34c9f41303cf94b2"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-1/hint-2",
+      "hash": "358676aa54006c1ce9ec384f445dffdc4b2f2ef11a491adc8afaa87a634bf689"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-1/hint-3",
+      "hash": "59a7c04e7e83ee5ef75fb35b5efced1ee9f1d0e8460f2705ac839eaceecdb812"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-1/task",
+      "hash": "ce538b00f971cf9ad795b428d86d7465de34eb9c5e2d7073bc668b40af8d28f1"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-2/hint-1",
+      "hash": "5196a52a5875066473bb44fa0b3d81048d43adf29d44c8b18f1460e3e7dcacf8"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-2/hint-2",
+      "hash": "6f77936b62eadad65b301ca4a1a61381000c4532f37788ca7ad27ba09a942b2c"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-2/hint-3",
+      "hash": "72119a7400fd0037226c0976e0f602956d8cb9fb4e5edc40fd39406f02784d47"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-2/task",
+      "hash": "d3cf4696cb62996645615c1f0c1addaa9dacd4837960dd45a9c00be5c80dbe08"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-3/hint-1",
+      "hash": "aff6fec700494c024538c49b277adffd45ad2e75e9307d777c09cbea77f7565e"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-3/hint-2",
+      "hash": "4e4c672a5b19e4cedf17343e5ee30e8d933e190ba7327aa5632ba3c89a6aa15a"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-3/hint-3",
+      "hash": "f5bd7e4964e2705be20350ee0bd9992a52434e49d5b2ccde25c453227e73fe4e"
+    },
+    {
+      "audioKey": "G3-U2-L03/activity-3/task",
+      "hash": "89c522562b347d937d6356fbbb520d9a2a3511040c21f5a8c9ce6c78e57ec72a"
+    },
+    {
+      "audioKey": "G3-U2-L03/completion",
+      "hash": "6b820ceff0298182461c2a0bc10138edcd2c44d8791e328371b579527ff93e86"
+    },
+    {
+      "audioKey": "G3-U2-L03/opening",
+      "hash": "2c568e39a1696b19c7e04f78ed79d6a1cbc255f9e7d16253be3c220361d85568"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-1/hint-1",
+      "hash": "57622c879732aa3348d1dcdc89ad754a41bf8de6c78b334b45f0b16bf4f28d19"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-1/hint-2",
+      "hash": "fdeb83a284fb78a4277b084782e00b6e24e9dbe139d5109b342d5b6a2d0c693f"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-1/hint-3",
+      "hash": "e881445f87d255bc2ec6b3df1ad463725beb5cc86c84adbeea3c74126f58e3cd"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-1/task",
+      "hash": "a5322f9d4ddcace56351cefc6d33951b131bb2d83328723cc0a7e8d719300fbe"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-2/hint-1",
+      "hash": "c68439330323a90a5bde1480d87c2cc70dbde02111a8afc5f255af19b9eace85"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-2/hint-2",
+      "hash": "7ad9fc1757b27228598a92130d9430d264543622fc49af29f31a0f55ad8a2f01"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-2/hint-3",
+      "hash": "f7eeea0fe531b7ffd59e2c3724f4f62398a3406ed4a902d65fbc031cd8178a09"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-2/task",
+      "hash": "78cef19dc6adc140712c5238b1445e8da73cc661f5d9ae095719d5197ae60bd5"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-3/hint-1",
+      "hash": "adf86c6edfa61e02bad96a92019005f1d0c3a2fe6be409d976c53c91d11cf507"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-3/hint-2",
+      "hash": "cc618803012c1f72b236c9579e53c72a283558630da7a98220357c69342cf05d"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-3/hint-3",
+      "hash": "ae02d91882f37454a56b8979a98a1e00c5ba94ba1cd8d5b6a337e95000daf77d"
+    },
+    {
+      "audioKey": "G3-U2-L04/activity-3/task",
+      "hash": "bc86a0b16a50b5d4843972609c1c6d47993acef51732711a862036e2587e13c6"
+    },
+    {
+      "audioKey": "G3-U2-L04/completion",
+      "hash": "44feb3109353476342b3277fcdf9e8ce77aa51694da55fb074a83d3db8126ce3"
+    },
+    {
+      "audioKey": "G3-U2-L04/opening",
+      "hash": "d163b895f48d730c085a7b4cb7603139b6c9ae13bef262e2d1ff553ca811199c"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-1/hint-1",
+      "hash": "884dc2b77d71e47c406f08e60372ccdda4171983cf80127c7f22bc99302007f9"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-1/hint-2",
+      "hash": "06cbc8b752cc5b710fe012e78bb0f5ff020b4b0691fb5237e53c2da7d2d78d0a"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-1/hint-3",
+      "hash": "273030b21ae39b703fab0c64ab71bf2635ac1143181d487313d8051431b7262a"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-1/task",
+      "hash": "e4ded18474182be7b5a47d6e0e5344e01f0accfae64ba0d02834086aa36e490c"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-2/hint-1",
+      "hash": "0bb4184ec28c0eb8617f93b4aa7713de9c04115c6323a1779b699454d2dca4b6"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-2/hint-2",
+      "hash": "93cca57a9eb02b8d9fad51b8826d7b91a01de34fb2acfe29bc6121385b855381"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-2/hint-3",
+      "hash": "22677d8bd589c923db0c06682b275e5dc35a1512da561b88b587b2c5961714bc"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-2/task",
+      "hash": "7f32e90c488d11508e88ebdbe81d1083af52aa682b5466b08ebac8b64bb52796"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-3/hint-1",
+      "hash": "f1c9c9a86232107e387d7bfc9867eb21b270de4cd405f065dba326054801f469"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-3/hint-2",
+      "hash": "8c29c138adf173f1291bbc8588adf788e234e7648a7c4238729471fda75d5275"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-3/hint-3",
+      "hash": "31044be0f51cfcf49a7e5b0d98be979c7a1e616035ba29d4c6552bb92bcc44ab"
+    },
+    {
+      "audioKey": "G3-U2-L05/activity-3/task",
+      "hash": "aba7e51cc5c456fd69725ae6d8f7d8a552514bcca7d2f295e3d56a2d4ed9f001"
+    },
+    {
+      "audioKey": "G3-U2-L05/completion",
+      "hash": "4a1de37c35e0b907af80002d2362238ef98392ab58298ee9b1263f2ca9e2665d"
+    },
+    {
+      "audioKey": "G3-U2-L05/opening",
+      "hash": "cece526b5153124ef154d3ce37651b57a2105c7e718c4964539f598fa8d54354"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-1/hint-1",
+      "hash": "499c128df80098f3d95af9da440883e8894bd76168781aaa59232dacb1953e39"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-1/hint-2",
+      "hash": "317d90298171168fca4f4227049acb48a6d00bfc309130d6c6b74272616e1cb0"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-1/hint-3",
+      "hash": "9440a19cb032bd99e02a0d7ca46ae2caea801818bddc4e9824d140d956259067"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-1/task",
+      "hash": "c431b381af79198ad62881976223ec839349c2616244bcb814139b079487cf90"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-2/hint-1",
+      "hash": "3492d7e9bec65f0b065a4cfb21c2ee7c0c70baf7dd2de4a8fd1285e8356c2755"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-2/hint-2",
+      "hash": "a2f4adbde89ad22164c06be87c6f9ce8208cf34adf6310e2320d650d4401379c"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-2/hint-3",
+      "hash": "9d099d0c80798d00d567add7a222106e840aef325620a936d0978594a9e56ccb"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-2/task",
+      "hash": "56572243bd49ddab365931c1b604eb5cecf1d0adc3107bb53309f73d5dd9581a"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-3/hint-1",
+      "hash": "bd7e99dd5c7aa6bc754ad6153f5737bae6c5584653779108f19d3a62c4ddc106"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-3/hint-2",
+      "hash": "4531d234bd89f8b9a4dac2b9e920e364748f8bd04f456207a5a72179a76b2b88"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-3/hint-3",
+      "hash": "b5065b2bc9653948fac9cfed31e3c414d69381943ac00ae71e64760e7756c4ad"
+    },
+    {
+      "audioKey": "G3-U2-L06/activity-3/task",
+      "hash": "dcb33f02c3e1c94c1a5506e2e33edbaa86e11b1767a5bae0e00c0f23db0211b6"
+    },
+    {
+      "audioKey": "G3-U2-L06/completion",
+      "hash": "17a4a3ff44dba77ce3398e44e3b6fabb30aa42c44ad831ed7bd8282319444dc5"
+    },
+    {
+      "audioKey": "G3-U2-L06/opening",
+      "hash": "bdfef38e2ab17f8e9464f806a345b4616d1ba0c5fe54a4bb7706afccbf47d778"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-1/hint-1",
+      "hash": "8fc199a1755f2134a880b84691afdf512f08f2fb6c3d4d851e8548cd456cd1eb"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-1/hint-2",
+      "hash": "6ae1bfbfca8f8646ac76f05868270c699cbf46d9c168041cf5853a4d10cd7ba9"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-1/hint-3",
+      "hash": "6190e33a67ccbf5b44fef4d61a9ca92d52beed12d417f740921644b7c03a8172"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-1/task",
+      "hash": "c0872d7f7b8d29e03ac4af642386414e95ae83d70c5dd5c84b0a83eb5baee8ba"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-2/hint-1",
+      "hash": "c6cfabc679cd1958ba5a5dd8f34d08ba048f7c9a7169e3ea27d8c8c99bd34819"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-2/hint-2",
+      "hash": "9227ea48ff3f7108362f2b3128ec63d1183720b11e3b6d46ff0af1f0b484123d"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-2/hint-3",
+      "hash": "5f6f8de83c08bf9e1f37751e88b2c34c6843fe5621f74752599fa62d6b1d917b"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-2/task",
+      "hash": "30b72b71f920aaea7e93d773c0b4f3a5c66b46cbdcffc0506d76862d0b4ccb14"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-3/hint-1",
+      "hash": "78257c2f9ac0c1906e3984c0f0cd5b9520772dd995e2495dd4d74eb46c46eb18"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-3/hint-2",
+      "hash": "769e46bf90d89f9de1255fd771cf4ea970c1b3d2ec166a8b65fb6ce6e9334a6b"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-3/hint-3",
+      "hash": "f3eff6e7b0adf848d7bf3ed5b20e983f71f3663ba80f4233faecfa8cbbc17314"
+    },
+    {
+      "audioKey": "G3-U3-L01/activity-3/task",
+      "hash": "890765e1a7fbfaf01feae17eb2e0f038e8c1523c2695dd1da91b0c71c4c2265c"
+    },
+    {
+      "audioKey": "G3-U3-L01/completion",
+      "hash": "57de503fcdc2696e3a65ce7022f3033ec7eac222bbf0d4d9c41f25f5ed250282"
+    },
+    {
+      "audioKey": "G3-U3-L01/opening",
+      "hash": "5c85904ab8097173df77e9f4ab3a0581a782336667b7f24ecb29d855550a4d32"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-1/hint-1",
+      "hash": "7eb93ec324f1377f608a864c27148346e3a79d49c72f2bc7c040a7b12815310e"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-1/hint-2",
+      "hash": "7822a70c2be1e29e9459144b130ed6acec4c584516258beb1fc5898e909d7110"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-1/hint-3",
+      "hash": "ec9814c0d321fc927753f903075306158303d9fd116c62650e71d05f17706005"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-1/task",
+      "hash": "6e8c819b325bd32dba014386f8a7a50e1a8bcc15b66b3872ef5c7c5d6f5faf16"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-2/hint-1",
+      "hash": "1314b4ed480e995c62dd366e7931379c69e4dd3b90961a7375535f92837aae53"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-2/hint-2",
+      "hash": "1d3671e5ecdddd420a3ee59843ca620352b9e9e43b066968e5112bfabd6ebcfc"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-2/hint-3",
+      "hash": "555a358f90ea1d49e707abd4085725c5fdf24a0d6cf047a194eb5c5872c2f163"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-2/task",
+      "hash": "fd675e66c8660c7fc692bab47272cc50a984d06fa51cd9f089dbac674faaca39"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-3/hint-1",
+      "hash": "78fb721e78ec3640f195d6663920624739f0cc7750e5642e4cd1663bd9acc79e"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-3/hint-2",
+      "hash": "9ee61f03304e78d44cdd79faf0d26e8c702549c46f67f0e44904714b87a6d33e"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-3/hint-3",
+      "hash": "223e260f696fe5a68b9cab2926aa0a3a280ae31e3861a5a84df1d5a51374f8f7"
+    },
+    {
+      "audioKey": "G3-U3-L02/activity-3/task",
+      "hash": "1817b4c5e813cbbdcfabf44818a587b4b7b191b548cb1a61cb426a394ab360a9"
+    },
+    {
+      "audioKey": "G3-U3-L02/completion",
+      "hash": "452425fe5bb95b0544adadb8c2b6c2b3e41c7e2ddaaba0552ecca48dcf9e485e"
+    },
+    {
+      "audioKey": "G3-U3-L02/opening",
+      "hash": "9b58a45f6981bf02499c020a25de5bab35c4640f5a5d6e87625502ee87bb41f3"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-1/hint-1",
+      "hash": "99407a11bdc5e8ed64f7fc425dfa95b957e1fafc798d489c5a6eb85e79317df9"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-1/hint-2",
+      "hash": "2272db3b0d3962fc88ceb291b5da3143e6d7bfa3183decb9d34c6fe190eae1a4"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-1/hint-3",
+      "hash": "d927ac25328c981391b59fa07fdeb6fda1c4aa9aad42d4184763befa0166be67"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-1/task",
+      "hash": "c75ee06f765b86ff25b802a1870d399cbabdf4f05e7af59c56e6c46e8e855c9a"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-2/hint-1",
+      "hash": "1f374c312c6e9325c1ddb39fd61cb1dfb6b7b1f0182817c0ae381f5c22d38292"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-2/hint-2",
+      "hash": "50014f4253eef504717ba150fbe9644ea25cbf93839e1d7e00ae593b7a130d40"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-2/hint-3",
+      "hash": "1c88f81f5236711f98ca4e81f89a4d8bc54a77bfc32e52906e1a8c17b9599d65"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-2/task",
+      "hash": "038588551d147a8030f36f939cd140b1689249529bf979452e2e136059661a1d"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-3/hint-1",
+      "hash": "892eaea75dd020956ae94478e5bf27391e6584c2b752f82e579291ecb390f99f"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-3/hint-2",
+      "hash": "ceb8be04975a4f0ae2dfef99e1e3207630ee68fa61ff0a399c6af5f3a1db203b"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-3/hint-3",
+      "hash": "967fe5d1d6cc597c9b22e7169a864587f5fc84588fbe44eb147492ef497a5ac1"
+    },
+    {
+      "audioKey": "G3-U3-L03/activity-3/task",
+      "hash": "11dac26065e7325a1ec3fee33f464096de34f655aa5fdf6f5af5a610faf8ee71"
+    },
+    {
+      "audioKey": "G3-U3-L03/completion",
+      "hash": "b26676f64eb178ccdcb2cf41b19b3a6bd6d3ed4f1786d738bacbc6ba496a6baa"
+    },
+    {
+      "audioKey": "G3-U3-L03/opening",
+      "hash": "1531cc870f6dcaf48303953bccf860e16f8b240fb3b87685a4c5f5dbdd3bf922"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-1/hint-1",
+      "hash": "2f6ac8ea6eb08a0c726f13702a68d74dd692b5ab7fdaaf55b5251e9bae1576cf"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-1/hint-2",
+      "hash": "d479010ab603c4aba7ef9009133e3e4ae20567d48f216dd5f6e155c116ab4d76"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-1/hint-3",
+      "hash": "1dcda15beec116dd2c3eb25d2087e83099688d4171ad477fe775373cd243f0ad"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-1/task",
+      "hash": "7e3c5206da3bf37b35d4cf4c4501b5a62b1d3b30b2589a860f8c1e1022044d49"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-2/hint-1",
+      "hash": "88080a6d9af485b227d8690a310767239118f97fab7eda6e8e11b959be9046e3"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-2/hint-2",
+      "hash": "7138c85f53702f9ca074304dc69fd5d5d3e95572cadd2d47ddafbcd5500b232d"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-2/hint-3",
+      "hash": "01effcac0643b3b18e7ccf4105b5c6b5c1084a29e32287dce2b9f2a83c9afecb"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-2/task",
+      "hash": "c6c4cc1d187745a2a7aacbd04193eb5db06b58bc2223933bb8117a71f99a6ee3"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-3/hint-1",
+      "hash": "028f539ac0c02d24e708366c4f0cbe0e9e8490075fe35da44c304387dedd020c"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-3/hint-2",
+      "hash": "4dbb4a04fca5eca2a953e901c64cad77e5dfd40ec777fb5cd38ee03b491a51fe"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-3/hint-3",
+      "hash": "1c477f809e5ab73701d1849f4d79fd748012e9f0217bf7328a4ca8a2fa014afe"
+    },
+    {
+      "audioKey": "G3-U3-L04/activity-3/task",
+      "hash": "04239d3253f519697c1e5233194404e7bbcea6d75d6392f3db164498e970a4e7"
+    },
+    {
+      "audioKey": "G3-U3-L04/completion",
+      "hash": "3ab81426bbdc9ee708bdc9a85451bc574ffb1cd882c0891b40feeb60404bd9cf"
+    },
+    {
+      "audioKey": "G3-U3-L04/opening",
+      "hash": "25186bcebb9db93799df2366a3fc1d520b2ee7f59f2c0542adcc1626f11c6536"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-1/hint-1",
+      "hash": "69ca28fb1aefd0bae50743222f426df94486da0ec436a77aa01e72cc1b48d910"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-1/hint-2",
+      "hash": "2dc7b01f67acf3d0a15db0444eeadf0b2752e5937093f5c22ebc25279a12cdc6"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-1/hint-3",
+      "hash": "c3dbf8cee9fcb5d77c9c4ce68770a5bde3252dd5fc1cd81425e2891fef994995"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-1/task",
+      "hash": "ab9121b8ad32c39dcb37712180f6a70255dc9e58e9a5f329e8e7679ac8f42cb6"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-2/hint-1",
+      "hash": "7caa3821343d55cfb1a2cce0522654ba31ffee4505f5a4ecdd9c9e271e67de44"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-2/hint-2",
+      "hash": "2ece9d67ddaff63b0721abc48caf8a0fefbf5967c4911cee23634e778bf828dc"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-2/hint-3",
+      "hash": "c2e2377cac571e296a5dd889bcf5420094dfe509de5635d447a91d92b50f8fbe"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-2/task",
+      "hash": "0c13fefa67aa0d43c01963a6d8eaeeccd5665b7496c02ab7fd0e6c252af80473"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-3/hint-1",
+      "hash": "1de1bea3c18bd4f6999c91430d7e1d14edd1ad21da016916537a5f55eef98b55"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-3/hint-2",
+      "hash": "9a13acc7d41b4683ff353961172cf2fbf75a81413cc64243329d9594268156b2"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-3/hint-3",
+      "hash": "7a63206783b984a9e484413e0c18ff6d7d5c8d29b236c1601d45f946ff43693d"
+    },
+    {
+      "audioKey": "G3-U3-L05/activity-3/task",
+      "hash": "0157ec0346eaaa64db7ffa323d3f8819a73c92054cf805d6d41121afa0f35b73"
+    },
+    {
+      "audioKey": "G3-U3-L05/completion",
+      "hash": "64c5ccb939066e39eee84ac160fda3cfd981dc162e993e4720a32bcc502f6c1d"
+    },
+    {
+      "audioKey": "G3-U3-L05/opening",
+      "hash": "5c1a367a0c0d3ad748b34aec114e527cb69cdb07eb929a48160c768344ccaacc"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-1/hint-1",
+      "hash": "9fda20502ab901cfe3c0a8e9fd231169011192ebf0f493efc1589af13d4cd5ca"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-1/hint-2",
+      "hash": "ffff83b221d02248ac16454bd6ab765b90815ec4dce1831074e343561b4cf758"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-1/hint-3",
+      "hash": "2cbd8afbddf3ea6cca22a72fbef07dceb0b6dad5e863d6960f1440c319256a18"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-1/task",
+      "hash": "f52943c56c385b122febdb58e98cd082381dc3ac4a9ac2e2a1150f5fece2d378"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-2/hint-1",
+      "hash": "79d9b5c2c5311d7cec069e0b1d70f9728f0485d3db4a06e78f95d41aa3e9c2e9"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-2/hint-2",
+      "hash": "cc7448ecb955f8b712d49224e6faf7b0d10d9ee68565ad312351e6bab56a4f84"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-2/hint-3",
+      "hash": "ccb101caab4c60640f8abb8892f5a5186a20b258d8d43b4026dbfb621bb0cc6f"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-2/task",
+      "hash": "2fde2d761f23ba70f2f19dbd16b21336e8595772974020ca59f7f6bb8cb6dfac"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-3/hint-1",
+      "hash": "ffa0b64aa598401134f38ecf4f4561309c1c290ed3d5db3cd2e0422488a48dba"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-3/hint-2",
+      "hash": "41aad0a8512ea9a2306698f796121ad0cd34d081e688392ab616d7df1ba640eb"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-3/hint-3",
+      "hash": "e9984efa231df9dbbd73d38f5b1dfb5c20a75862e157ebb0a3da2c28ab98fda7"
+    },
+    {
+      "audioKey": "G3-U3-L06/activity-3/task",
+      "hash": "1525e7728c4c7c403f906a384c9ce3c01836c69ef0be34b5d8819a2395e3c34f"
+    },
+    {
+      "audioKey": "G3-U3-L06/completion",
+      "hash": "b7081ed5175d7810b056d45a524850526b2924ad73d0ecaaa3d7425c39cb12ee"
+    },
+    {
+      "audioKey": "G3-U3-L06/opening",
+      "hash": "7c73d642e117fbaba55f72c43821d598613eb6e633bfa89f248c7c950ee4029c"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-1/hint-1",
+      "hash": "5f89f2a7ba48b4ab352390e63de8193d652c44118badec44047c159a5d88d22a"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-1/hint-2",
+      "hash": "2eb11d9142c1abe2f5c6e308261a2565d3abb01732cd041be404ec556fa8f1c9"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-1/hint-3",
+      "hash": "f842021b8f61c68a4559d05a13f46a25954e6214f96c2ae7b04fb21dbfee47ea"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-1/task",
+      "hash": "a1a0a7341db0fe017bf5daf8278d33b4cbc105e55cb0292e766ec692a299ef1e"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-2/hint-1",
+      "hash": "f063b00a7a6aceb532882cfd3b5c895b5401dc92af0a65099ea998a33639b1c8"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-2/hint-2",
+      "hash": "883e0a87ed788164e03dc7dd38ab1aed1eb4ded5366e1fd64116d2fe4b3e16af"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-2/hint-3",
+      "hash": "3e1dbbd84654dae021cd4a561d1afa2c8bb395e57583b19a7226f27d5e216089"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-2/task",
+      "hash": "b9e1b269f4bdecc33c0bf62e6f3815a1fca702383adae59d870fb53ddf9e9e58"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-3/hint-1",
+      "hash": "9421b8c087f52725009a9917b114f9ecd8e865cb33db9924d99dee22f4c80d68"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-3/hint-2",
+      "hash": "f6e36292238a9a0d7fc459fd933dd1b57b98b124060b9d19e437533fb02c56d5"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-3/hint-3",
+      "hash": "49b10ac65f1ea429f0ae5ae7e290a4b51b3ade794ecf0fb1e0ac186c2c544221"
+    },
+    {
+      "audioKey": "G3-U4-L01/activity-3/task",
+      "hash": "f5a626f0bd51cbc330d8d75580913cdd65a326ae89d3c0377ae5802d55e6b36e"
+    },
+    {
+      "audioKey": "G3-U4-L01/completion",
+      "hash": "ddeafa9acabb273aee260bcf70180bc438d5eb8fbbdfdaea809d246d1f15d10d"
+    },
+    {
+      "audioKey": "G3-U4-L01/opening",
+      "hash": "7abb6116796a6d46d850c6f71b38b62b0eb9b9c92ec0fbac89e6971ff651aa26"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-1/hint-1",
+      "hash": "8bf2c803a722bbd54b76b2eef84dd833d2bd43f7832eb8841ec9eb894f4f9545"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-1/hint-2",
+      "hash": "032aa25975e2a2b02ae773b03e7ca8c1d3df965c3f21aa2aadf8e509bab059e2"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-1/hint-3",
+      "hash": "c3c0b1e2621e0b8858dc6a651e734500ea038e3456f8d37cc874b3f4fee9b0de"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-1/task",
+      "hash": "c180facfa57c744b08985ef13826d4cf90dcf74b0a55795675fc5316b9add524"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-2/hint-1",
+      "hash": "a5854b46c87059c643ef3cab9f434b4548285da189712a8e551ee7849ff14d22"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-2/hint-2",
+      "hash": "baadb63fe11440646042cf848058c03c3540e5f0be1b6539332f51e40bcf1fa9"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-2/hint-3",
+      "hash": "d4cf001e2c3134c9dc98f6557b950142cc3e5bf1929fbc1fe7acc23e3b9d637e"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-2/task",
+      "hash": "149e470000482e41b9401d75c634b0d7422c2e6f16858a34419be70d6813e33d"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-3/hint-1",
+      "hash": "a6eacf177cecba4c21aeb4872ba4bc51945f07b130b5d8c208b73fe1543d24fe"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-3/hint-2",
+      "hash": "2a34fd8d3eeb9ae9f64d3a50c7071edab58dd600b42efaf3108e9cf982d1f222"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-3/hint-3",
+      "hash": "8ea99cc283d977a14ce11d27134b4638fe6cc356893c2f5f9a9bcf9d8bb4329f"
+    },
+    {
+      "audioKey": "G3-U4-L02/activity-3/task",
+      "hash": "d1d1927cbb0cedffd531751606a4ce67a21e159c275ca81d8e640585544ba078"
+    },
+    {
+      "audioKey": "G3-U4-L02/completion",
+      "hash": "e24c94f73c12892c25b06aba8a157208799cd89720e231907fe83125ec131847"
+    },
+    {
+      "audioKey": "G3-U4-L02/opening",
+      "hash": "2cf598ca9aeb6bcac6d04814a3bee0639221c6d2e7c9e27a79c23fa2c2691eb4"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-1/hint-1",
+      "hash": "1815335be07963815fa1f8f6eb4b618b481586d282ccc20ec1c968116e3f2f20"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-1/hint-2",
+      "hash": "d28911d2b5c231407d95929efac72eb52bb48948388e1e90bbcf0bbca886ad28"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-1/hint-3",
+      "hash": "aff911b02144aaccc7b27acf16592418483c1d5704f178f7849ed1fd58bba59f"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-1/task",
+      "hash": "63dffdc4fee153e54fd0c43634cc35728e922aaa5fdf664a30c59ea7cd60a9c8"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-2/hint-1",
+      "hash": "3e88c8fd66a8af44eab96ba5c3ccf3c683bf8aea504107e08bf3116f903138a9"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-2/hint-2",
+      "hash": "16267fbb3a0119dd7095e89ffe47c482b156ea02e626151544dc82623613c907"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-2/hint-3",
+      "hash": "623cba20c9cf04170d6b4af5f1eaf301195dc03b53699404b110a683ec3ec75f"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-2/task",
+      "hash": "7c74ee92cf1cff5a792cbf57bd4aa782d26b8e5ab66ad9429753b909c5fc3179"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-3/hint-1",
+      "hash": "7558de855c3edced3aefba95f1c7e5080ff49835f80ecc3b61302056ee3b6324"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-3/hint-2",
+      "hash": "d88d623a2b932e7f3cfdaaf64a297b41d6efb0f7686dd91da989bf97cc8c736a"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-3/hint-3",
+      "hash": "b7f0d99fd8a7797c1063f08e7b5b8513948a6b2baa389dfffd07e12b69959404"
+    },
+    {
+      "audioKey": "G3-U4-L03/activity-3/task",
+      "hash": "fc92c63bc4a021d096b77d6ff9621142da3375bd3a7f5c4727ce81c079a6919a"
+    },
+    {
+      "audioKey": "G3-U4-L03/completion",
+      "hash": "ec97a2d4676e21020bb07d5a52918a3ad99e7bb485c0137801fcd7534dd5c1cf"
+    },
+    {
+      "audioKey": "G3-U4-L03/opening",
+      "hash": "387da6f55cccbc40d85ef0eb4ab7f272d0b994945b059cd1aa35b92404a7cd4e"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-1/hint-1",
+      "hash": "15e8586b396649dfd1818677c67a632e896c04ab7ec2c5778dd4dcf28bc63f0d"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-1/hint-2",
+      "hash": "5beff00058b692ee86d5b2fce467bddb9f721ce46c745795a6fd68200f5ccaaa"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-1/hint-3",
+      "hash": "5853fda61cdd275acb47386b3ae353db9ff043eb4601141137a155650402b4f8"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-1/task",
+      "hash": "6f34c0f4c5e5ef2f1faf81dfa1022206b1af277d31130d6049f77190ed0e48b3"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-2/hint-1",
+      "hash": "8c507080f0751cd164bca64f810d7bcfba7cd44788dccd549c7a309b4e1240b1"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-2/hint-2",
+      "hash": "6b1c781b6893ea9e3d2e3356f43b3e63cfb6464a5d308380ff3569e00421a0c2"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-2/hint-3",
+      "hash": "17858879761a7bb18209e46d79a22a5652e85cc9bc4e56efd2c48be2161d1f72"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-2/task",
+      "hash": "b9d02a74ec777033309c2c46334cda80aa5c7e0e971f1d92e5b5d492ec7c9f5c"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-3/hint-1",
+      "hash": "ccd65a960567d3f3277eafc8b2a20443f75b87a2b66c2bf8cee8b4c12c7da1c3"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-3/hint-2",
+      "hash": "8ff269c8eb2b8e32a9a8a565295be7d03143d9cc945a4d97d1a42b77f85820d7"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-3/hint-3",
+      "hash": "3b2c22002e62dbf9036006a7a63f8fe1c7275fa36f8f4f164fb40658dfa62dbd"
+    },
+    {
+      "audioKey": "G3-U4-L04/activity-3/task",
+      "hash": "fe7f214dfc533217a0faf40be965eb61bcad81616b334735b02d736576f61e1d"
+    },
+    {
+      "audioKey": "G3-U4-L04/completion",
+      "hash": "84ca792f460041206840655c6324ec9e9bc8bfd788117aefd4fc5af83d7497e1"
+    },
+    {
+      "audioKey": "G3-U4-L04/opening",
+      "hash": "15ccb8d890d891f77f01144295bacacc950588725578169d22b78cfd2f7bf33a"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-1/hint-1",
+      "hash": "0525f1900c99a73788b59e37f144f03aefb6c5d563290d102a421b6f9d6130d8"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-1/hint-2",
+      "hash": "8aa856255f24283b2a32ee7b99d6279f29ddbfc9fc45335ece108baf8f4f159a"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-1/hint-3",
+      "hash": "2b851b4ba21e6558dcab6835b3e64233c1241aafb7d138c22b0becdc6393130b"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-1/task",
+      "hash": "b77ee4bf83f4152304293353e0a0427ae63cce66c94b924b84ba8df40e76530d"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-2/hint-1",
+      "hash": "f432feff5fad8541cc0fda9cc32d3a8a9d1f70a1b53f404ed5b0504b54872e62"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-2/hint-2",
+      "hash": "1c412bf6fdbd957f34c57742181cff60dc64465211894e82a52d16cf710f9281"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-2/hint-3",
+      "hash": "d08a579dbdf57d01178a03a3e87a70386fce3b0225dd1811521f03b604509eea"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-2/task",
+      "hash": "c2e3f547b88008f96d10b4f7c41241c409e6e34605b2cc01b8b208ed405d7df3"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-3/hint-1",
+      "hash": "f0f68156772ff3950575ae9d64a6cfd9d84cc525a0debe02874146d363de21d3"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-3/hint-2",
+      "hash": "1911192bd604dcdccb34c1db63aab190388418dfd0fd96762ac25d6db94c0049"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-3/hint-3",
+      "hash": "bccbfc02a7ada852fcfba99bce35756ff272954cf7308687c98359ee9f2101bb"
+    },
+    {
+      "audioKey": "G3-U4-L05/activity-3/task",
+      "hash": "b9ee5b8cb4ba85c3e7dafc1650b8b20abc895f50c64c9c76f420d52e0f711e32"
+    },
+    {
+      "audioKey": "G3-U4-L05/completion",
+      "hash": "4e2c6102c60e80c0e575ea5857b35b5ac9da989629fb876747eeaeeb6e741080"
+    },
+    {
+      "audioKey": "G3-U4-L05/opening",
+      "hash": "828e72ecbfff98fb791842be3ab636a83b21b1ccdf8e633ec6d4a94154c52858"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-1/hint-1",
+      "hash": "8dcfe4a833e7c9ff42291dbf946f3d50e3e25a91cd5e2746597afc2d382d205e"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-1/hint-2",
+      "hash": "3cc12c38a4674978b95acd243ebeb9a980cdeee9e3a1b0aea87654068db23f33"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-1/hint-3",
+      "hash": "679d840d36d6e1a4a9d8e5f48660554c7a0a369248e58fd1970c436adbfa9410"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-1/task",
+      "hash": "3f5f864dd31887269a38bfb1cf3dcd4e8c97dc5a4f2d253ac746ae894c179a81"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-2/hint-1",
+      "hash": "c83b1abf5d783112a49f4a025a844d890674a9465285e675d1301c21b7b7e53a"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-2/hint-2",
+      "hash": "07f455588925d31ec2ede7c2134df50bfff093222be298296d9d97026d0511b1"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-2/hint-3",
+      "hash": "2cd468f456564dc8ee78d0dff3192f5bf8d283e2af961294320667869a93f23d"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-2/task",
+      "hash": "a7bab2b917882d6bdb88dfb2b5e2e6b3fdc73f12ac78ba819742d375a28bdaa8"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-3/hint-1",
+      "hash": "7f2ffad1999f3dad02e35524e9296f8e8bf1ffe58eac6f5631eb63417e460a0a"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-3/hint-2",
+      "hash": "419b22ce9f8553d2223188bab4852aa3ba64832482ee7f3fc885cf5dd5f6a6d4"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-3/hint-3",
+      "hash": "88f550bb7a89b2aa7a8f460ad5cd5bda877e0f1fd137ed2b7764194b87fd40fa"
+    },
+    {
+      "audioKey": "G3-U4-L06/activity-3/task",
+      "hash": "b31dc76712392afaf0a95fcffda54cb96e166d7a51ad7d48671cd3ca79072005"
+    },
+    {
+      "audioKey": "G3-U4-L06/completion",
+      "hash": "a12d88f717f66a56e8192926ceeeb65689e3adb3efba85ecd11e29fce53ce8a5"
+    },
+    {
+      "audioKey": "G3-U4-L06/opening",
+      "hash": "cfbd924d839a31d9206ff994aec2b7fbe4938935f157b6c1cdd8cf7dbce274d2"
+    },
+    {
+      "audioKey": "P0-U1-L01/hint-1",
+      "hash": "e33f431d1ad8a6ad1fd8c2d5cae8f59bf7c2f7279a29b59e49f18f3f4bc2b4f6"
+    },
+    {
+      "audioKey": "P0-U1-L01/task",
+      "hash": "25ff2e357a50600d627dcde747b6f8c036f08d35df32c11188863822f03417c2"
+    },
+    {
+      "audioKey": "P0-U1-L02/hint-1",
+      "hash": "75c437a768bad508d5657d0fa228f1d9d0d49ce12083758c1333d668bb8c2c22"
+    },
+    {
+      "audioKey": "P0-U1-L02/task",
+      "hash": "a68f385cd4b54608b87fea1bb6645ce2dcce3c38167ef341d3578f3010439e3a"
+    },
+    {
+      "audioKey": "P0-U1-L03/hint-1",
+      "hash": "c39c6b8acd746cfbbd83953adc2919c835145e77c686e4d33b27c925beb026c4"
+    },
+    {
+      "audioKey": "P0-U1-L03/task",
+      "hash": "61331ccba2e3030d2e06bb33ac06a3f32b60bd2a0f1ae3c4cf332f1e410f66c4"
+    },
+    {
+      "audioKey": "P0-U1-L04/hint-1",
+      "hash": "2c9501612338fe15cc0c510240c7948ddcef1c82ad369f8cfa1379b64f4f6af3"
+    },
+    {
+      "audioKey": "P0-U1-L04/task",
+      "hash": "4130d894bd803581ad8bacccfc2999cce57856286902f609ca367badfa464af7"
+    },
+    {
+      "audioKey": "P0-U1-L05/hint-1",
+      "hash": "55544a8f4cd4ed5bc25617584a388743d6f7e3317d052dc0b296ff00f088547f"
+    },
+    {
+      "audioKey": "P0-U1-L05/task",
+      "hash": "9a02fd57334b74f3fa85efbe7ddf5341b83989543a76e1c995b46493a8f8e5c9"
+    },
+    {
+      "audioKey": "P0-U1-L06/hint-1",
+      "hash": "3ddc8174b1626df921691457e5e863721eaed3f40200540ae7d8a7413a74462d"
+    },
+    {
+      "audioKey": "P0-U1-L06/task",
+      "hash": "ee1764887258eaa394cbac1f63a278e96e673d8ea4ae5015d387e70197a17eb0"
+    },
+    {
+      "audioKey": "python-shared/error-hint-engine-1",
+      "hash": "4969e3ba5d35563f69a390ef90e9eb4c633af3d390756fe58bff6e019b272c3c"
+    },
+    {
+      "audioKey": "python-shared/error-hint-engine-2",
+      "hash": "2d66e0f660cde404548d0d8e5df3161702cf10ec48a2c46245f30bf3bec44f47"
+    },
+    {
+      "audioKey": "python-shared/error-hint-engine-3",
+      "hash": "a162b6486b31e028cbe1b68b8524f2f4acc99230731a773dcf933ee93d4f4efa"
+    },
+    {
+      "audioKey": "python-shared/error-hint-indentation-1",
+      "hash": "4e7a1e549ae11014ec68fce4140b178952e2e397bec173a116c46b00df798e31"
+    },
+    {
+      "audioKey": "python-shared/error-hint-indentation-2",
+      "hash": "1ce618a92559c5d8ce0771dcbbf004e8855d60f1f5937b5003d316eb86b22421"
+    },
+    {
+      "audioKey": "python-shared/error-hint-indentation-3",
+      "hash": "f453eb73b9cc02a9f63b3760be19e352d3a1d46c878a8de85a24a4f89cbdc367"
+    },
+    {
+      "audioKey": "python-shared/error-hint-name-1",
+      "hash": "08129eb6b9c6e994d4eff8f5255098841b0819f687239ac8887a8e0b3cc475e2"
+    },
+    {
+      "audioKey": "python-shared/error-hint-name-2",
+      "hash": "fea9318898358bbf4cefba961191495c6f37f54a8fa8e08dbda3e7b27db15754"
+    },
+    {
+      "audioKey": "python-shared/error-hint-name-3",
+      "hash": "537e416465e75414bac05b342aa370d93cd643a424bfab2d040c4170094deb66"
+    },
+    {
+      "audioKey": "python-shared/error-hint-syntax-1",
+      "hash": "72ee749ae6e9810afc06905153cf33541a29fe7394c3efdc888a79a2c58b7da8"
+    },
+    {
+      "audioKey": "python-shared/error-hint-syntax-2",
+      "hash": "d861f2a3c8fb92a76e33cd339574b11ed7f66c11369641b2ad4cffef66765437"
+    },
+    {
+      "audioKey": "python-shared/error-hint-syntax-3",
+      "hash": "692b21e11fb6299b556bba059f20b2de6c5024ded139324255976275283c39f9"
+    },
+    {
+      "audioKey": "python-shared/error-hint-timeout-1",
+      "hash": "97858a6f59ca5bcb66ab1dee7442b20d8c477a368bd1ab40837317485bf36797"
+    },
+    {
+      "audioKey": "python-shared/error-hint-timeout-2",
+      "hash": "89c4cf1a6907c91517f540882265b2c486d01836af1d952dcbbee9990956c28d"
+    },
+    {
+      "audioKey": "python-shared/error-hint-timeout-3",
+      "hash": "ae0a61a44b58835c1673a1a300c108d57be3d93af524881cbfa2c7e9ac1f5b70"
+    },
+    {
+      "audioKey": "python-shared/error-hint-type-1",
+      "hash": "752eb9085f6f0b1e5f883909e995dcce15d61c6fab4b52feab91677aeee48b3b"
+    },
+    {
+      "audioKey": "python-shared/error-hint-type-2",
+      "hash": "1abf9e9f79bbc3128f7c82873a61d4994fba1ce771bddefd57b974d43d847716"
+    },
+    {
+      "audioKey": "python-shared/error-hint-type-3",
+      "hash": "6c8ae6a49db57d2fc3a31864ce35bbc23790828d48ccbf2e08166deaea7b7648"
+    },
+    {
+      "audioKey": "python-shared/error-hint-unknown-1",
+      "hash": "47e302e91b8b333a9c51afd6aa4ee0441379581cafb60e244830c5e544d91558"
+    },
+    {
+      "audioKey": "python-shared/error-hint-unknown-2",
+      "hash": "676797fac742c501d843092cb55fae9d3eae2c71130abe97fd8c21b986563b38"
+    },
+    {
+      "audioKey": "python-shared/error-hint-unknown-3",
+      "hash": "d8a06f802c728c47e0905e0e82d75027a3be7ec5b371fff4fe2149db472a9897"
+    },
+    {
+      "audioKey": "python-shared/error-hint-value-1",
+      "hash": "7be6a3dfbccc84240e2a07b015efb843d6a29e82ac7c70d6f4febc8accbdba4f"
+    },
+    {
+      "audioKey": "python-shared/error-hint-value-2",
+      "hash": "73045345a8ccc8a2a9e76659bbdf42f9c2734d3f5021c79e12f2f3afbcf94d7f"
+    },
+    {
+      "audioKey": "python-shared/error-hint-value-3",
+      "hash": "fe23a13a5f0b23f8668d2c986de8346d283544e4c3f2c4618cafca9e4bfd4e32"
+    },
+    {
+      "audioKey": "python-shared/error-hint-wrong-output-1",
+      "hash": "ef2e216a1d0f99e99fb2d43f630225d8d7816ea665e4b0c7bf15d4be581f0a0e"
+    },
+    {
+      "audioKey": "python-shared/error-hint-wrong-output-2",
+      "hash": "21c4469855c954a960d68dd9274ae6b65da7d99d9eb5e8840f39a0541562f3b4"
+    },
+    {
+      "audioKey": "python-shared/error-hint-wrong-output-3",
+      "hash": "711845608f47596e431ca7e425959b736798bee12274da707feb464ebb023f85"
+    }
+  ]
+}

@@ -12,7 +12,7 @@ import { ScratchCourseEditor, type CourseJudgment, type ScratchGoldenCourse } fr
 const [taskA, taskB, taskC, taskD] = g2u1L01.tasks
 const nest = `x ${BIRD_NEST_ZONE.minX}～${BIRD_NEST_ZONE.maxX}、y ${BIRD_NEST_ZONE.minY}～${BIRD_NEST_ZONE.maxY}`
 
-const parkFriends: ScratchGoldenCourse = {
+export const parkFriendsCourse: ScratchGoldenCourse = {
   id: g2u1L01.id,
   title: g2u1L01.title,
   story: g2u1L01.story,
@@ -131,5 +131,5 @@ export async function judgeParkFriends(bytes: ArrayBuffer, step: number): Promis
 }
 
 export function ParkFriendsCourse({ owner, host }: { owner: string; host?: string }) {
-  return <ScratchCourseEditor course={parkFriends} owner={owner} host={host} judge={judgeParkFriends} />
+  return <ScratchCourseEditor course={parkFriendsCourse} owner={owner} host={host} judge={judgeParkFriends} />
 }

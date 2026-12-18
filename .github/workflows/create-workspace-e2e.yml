@@ -62,6 +62,9 @@ jobs:
           SCRATCH_CREATE_GUI_URL: http://127.0.0.1:8610/host.html
           SCRATCH_PARENT_ORIGIN: http://127.0.0.1:3110
           CREATE_EDITOR: ${{ matrix.editor }}
+          # g2-golden-day-night exercises unreleased G2-U2-L02 via its Golden
+          # route; internal preview keeps the server gate closed in prod.
+          KC_UNRELEASED_COURSE_PREVIEW: '1'
         run: |
           set -euo pipefail
           mkdir -p apps/web/test-results/create-servers
