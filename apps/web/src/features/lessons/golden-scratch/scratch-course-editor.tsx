@@ -615,17 +615,16 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
           }} />}
         {guide && <aside className="kc-scratch-course-guide" aria-label="任务指引">
           <button type="button" className="kc-action-surface kc-btn-outline kc-btn-sm" onClick={() => setGuide(false)}>收起指引</button>
-          <p>{course.story}</p>
-          {/* OPS-102: coach read-aloud for Scratch Golden/G3 classrooms.
-              Static recordings are generated separately (audio-needed list);
-              until then the button honestly falls back to browser TTS. */}
-          <ReadAloudButton text={course.story} testId="scratch-read-story" label="听故事" audioKey={`${course.id}/opening`} className="kc-read-aloud-sm" />
+          {/* OPS-102: coach read-aloud inline with the text so the guide
+              drawer keeps its pre-OPS-102 height (prediction select must
+              stay inside the visible drawer area). Static recordings are
+              generated separately; until then TTS fallback is honest. */}
+          <p>{course.story} <ReadAloudButton text={course.story} testId="scratch-read-story" label="听故事" audioKey={`${course.id}/opening`} className="kc-read-aloud-sm" /></p>
           {course.legacyLabHref && <p data-testid="legacy-lab-note">以前在旧课堂保存的作品不会丢：点“旧课堂作品”打开旧课堂，用“导出 .sb3”下载，再回到这里用“导入 .sb3”继续。</p>}
           <h2>{verified ? course.completionTitle : step.title}</h2>
           {achievementEarned && !practice && <p>历史成就 · {course.badge}</p>}
           {verified && course.nextLessonId && <WorkspaceLink href={`/learn/catalog/${course.nextLessonId}`} className="kc-action-surface kc-btn-outline kc-btn-sm">下一课</WorkspaceLink>}
-          {!verified && <p>{step.goal}</p>}
-          {!verified && <ReadAloudButton text={step.goal} testId="scratch-read-task" label="听任务" audioKey={`${course.id}/activity-${stepIndex + 1}/task`} className="kc-read-aloud-sm" />}
+          {!verified && <p>{step.goal} <ReadAloudButton text={step.goal} testId="scratch-read-task" label="听任务" audioKey={`${course.id}/activity-${stepIndex + 1}/task`} className="kc-read-aloud-sm" /></p>}
           {verified && <ReadAloudButton text={course.completionTitle} testId="scratch-read-completion" label="听完成回顾" speaker="xiaoyi" audioKey={`${course.id}/completion`} className="kc-read-aloud-sm" />}
           {workbench?.projectTask}
           {!verified && step.prediction && <label className="kc-scratch-course-prediction">
@@ -637,10 +636,7 @@ export function ScratchCourseEditor({ course, owner, host, judge, practice, sess
           </label>}
           {!verified && <button type="button" className="kc-action-surface kc-btn-outline kc-btn-sm" disabled={hint >= step.hints.length} onClick={() => setHint(n => n + 1)}>下一层提示</button>}
           {step.hints.slice(0, hint).map((line, index) => (
-            <div key={line}>
-              <p>提示 {index + 1} · {line}</p>
-              <ReadAloudButton text={line} testId={`scratch-read-hint-${index + 1}`} label={`听第 ${index + 1} 层提示`} audioKey={`${course.id}/activity-${stepIndex + 1}/hint-${index + 1}`} className="kc-read-aloud-sm" />
-            </div>
+            <p key={line}>提示 {index + 1} · {line} <ReadAloudButton text={line} testId={`scratch-read-hint-${index + 1}`} label={`听第 ${index + 1} 层提示`} audioKey={`${course.id}/activity-${stepIndex + 1}/hint-${index + 1}`} className="kc-read-aloud-sm" /></p>
           ))}
         </aside>}
       </div>
