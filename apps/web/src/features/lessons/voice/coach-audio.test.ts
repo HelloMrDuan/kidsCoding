@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest'
 import { buildAudioSourcePlan } from '../../../../scripts/ops-059-audio-source'
 import ops095Recorded from '../../../../scripts/ops-059-audio-source-ops095-recorded.json'
 import ops097Recorded from '../../../../scripts/ops-059-audio-source-ops097-recorded.json'
+import ops102Frozen from '../../../../scripts/ops-102-audio-manifest.json'
 import rawManifest from '../../../../public/audio/coach/manifest.json'
 import { EVENT_V3_LESSON_IDS } from '../event-v3/event-v3-lessons'
 import { GRID_V3_LESSON_IDS } from '../grid-v3/grid-v3-lessons'
@@ -81,6 +82,8 @@ describe('OPS-059 static coach audio', () => {
       // (approved recording list, sourced from OPS-095-batch-1052-b8/manifest.json).
       ...ops095Recorded.entries.map((entry) => entry.lessonId),
       ...ops097Recorded.entries.map((entry) => entry.audioKey.split('/')[0]),
+      // OPS-102: 44 lessons + python-shared shared error hints, all recorded.
+      ...ops102Frozen.entries.map((entry) => entry.lessonId),
     ])
     const plannedIds = plan.lessons.map((lesson) => lesson.lessonId)
 
