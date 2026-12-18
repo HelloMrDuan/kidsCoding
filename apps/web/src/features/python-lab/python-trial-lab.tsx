@@ -9,6 +9,7 @@ import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 import { readOwnerScoped, writeOwnerScoped } from '@/features/lessons/owner-scoped-storage'
 import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
 import { recordCourseCompletion } from '@/features/progress/course-completion'
+import { ReadAloudButton } from '@/features/lessons/voice/read-aloud'
 
 const TRIAL_DRAFT_KEY = 'kids-python-local-practice-v1:P0-U1-L01'
 const TRIAL_INITIAL_CODE = 'print("请把我改成正确的问候语")'
@@ -174,12 +175,15 @@ export function PythonTrialLab() {
           <p className="text-sm font-extrabold text-emerald-700">🐍 Python 编程实验室 · 试运行关卡</p>
           <h1 className="mt-3 text-3xl font-black md:text-4xl">第1课 · 让计算机说你好</h1>
           <p className="mt-3 text-base leading-8 text-slate-600">任务：让 Python 程序只打印一行：<strong>{PYTHON_TRIAL_EXPECTED_OUTPUT}</strong>。自己修改代码，再点击运行。</p>
+          {/* OPS-102 coach read-aloud; static clip pending generation, TTS fallback until then. */}
+          <ReadAloudButton text={`任务：让 Python 程序只打印一行：${PYTHON_TRIAL_EXPECTED_OUTPUT}。自己修改代码，再点击运行。`} testId="python-read-task" label="听任务" audioKey="P0-U1-L01/task" className="kc-read-aloud-sm" />
           <p className="mt-3 text-sm text-amber-800">当前是浏览器本地实验关卡：不提交作品、不保存正式学习进度，也不代表 Python 课程已全面开放。首次运行需要下载 Pyodide。</p>
         </header>
         <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr]">
           <section className="rounded-[2rem] bg-white p-5 shadow-sm md:p-7">
             <label htmlFor="python-student-code" className="text-lg font-black">1 · 编写代码</label>
             <p className="mt-2 text-sm text-slate-600">提示：Python 用 <code>print(&quot;文字&quot;)</code> 向屏幕输出内容。</p>
+            <ReadAloudButton text="提示：Python 用 print 向屏幕输出内容。" testId="python-read-hint" label="听提示" audioKey="P0-U1-L01/hint-1" className="kc-read-aloud-sm" />
             <textarea
               id="python-student-code"
               data-testid="python-source"
@@ -210,7 +214,12 @@ export function PythonTrialLab() {
             <pre data-testid="python-output" className="mt-2 min-h-32 whitespace-pre-wrap break-words rounded-xl bg-slate-950 p-4 font-mono text-sm leading-7 text-white">{output || '（等待运行）'}</pre>
             {hintLayers ? <div data-testid="python-error-hints" className="mt-4 space-y-2 rounded-xl bg-amber-50 p-4 text-sm leading-7">
               <p className="font-black text-amber-900">三层错因提示（按顺序看）</p>
-              {hintLayers.map((line, index) => <p key={index} className="text-slate-700">{line}</p>)}
+              {hintLayers.map((line, index) => (
+                <div key={index}>
+                  <p className="text-slate-700">{line}</p>
+                  <ReadAloudButton text={line} testId={`python-read-error-hint-${index + 1}`} label={`听第 ${index + 1} 层错因提示`} audioKey={`python-shared/error-hint-${index + 1}`} className="kc-read-aloud-sm" />
+                </div>
+              ))}
             </div> : null}
             {passed ? <div data-testid="python-passed" className="mt-5 rounded-xl bg-emerald-50 p-4 font-bold text-emerald-800">⭐ 已达成本地练习目标！试试改成自己的问候语，再观察输出会有什么变化。</div> : null}
           </section>

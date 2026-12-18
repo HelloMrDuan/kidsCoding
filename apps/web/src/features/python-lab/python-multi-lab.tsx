@@ -9,6 +9,7 @@ import {isKnownOwner} from '@/features/lessons/legacy-draft-claim'
 import {readOwnerScoped, writeOwnerScoped} from '@/features/lessons/owner-scoped-storage'
 import {useResolvedDraftOwner} from '@/features/lessons/use-resolved-draft-owner'
 import {recordCourseCompletion} from '@/features/progress/course-completion'
+import {ReadAloudButton} from '@/features/lessons/voice/read-aloud'
 
 const PREFIX='kids-python-local-practice-v1:'
 type RunMsg={kind:'FRAME_READY'|'LOADED'|'RESULT';id?:number;error?:string|null;cases?:unknown;output?:string;custom?:unknown}
@@ -164,6 +165,8 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
         <p className="text-sm font-extrabold text-[#6b82ad]">Python 多题评测实验室 · 浏览器本地试验</p>
         <h1 className="mt-3 text-3xl font-black">{lesson.title}</h1>
         <p className="mt-3 leading-8 text-[var(--kc-text)]">{lesson.prompt}</p>
+        {/* OPS-102 coach read-aloud; static clip pending generation, TTS fallback until then. */}
+        <ReadAloudButton text={lesson.prompt} testId="python-read-task" label="听任务" audioKey={`${lessonId}/task`} className="kc-read-aloud-sm" />
         <p className="mt-2 text-xs leading-6 text-[var(--kc-warning)]">真正执行 Python 函数并测试{lesson.cases.length}组不同参数。结果保存在当前浏览器，不是可信的正式考核成绩，也不代表课程已发布。</p>
       </header>
       <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr]">
@@ -202,9 +205,15 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
             </section>
           ) : null}
           <p className="mt-4 text-sm text-[var(--kc-text-muted)]">提示：{lesson.hint}</p>
+          <ReadAloudButton text={lesson.hint} testId="python-read-hint" label="听提示" audioKey={`${lessonId}/hint-1`} className="kc-read-aloud-sm" />
           {hintLayers?<div data-testid="python-error-hints" className="mt-4 space-y-2 rounded-[var(--kc-radius-pane)] border border-[var(--kc-line)] bg-[var(--kc-canvas)] p-4 text-sm leading-7">
             <p className="font-black text-[var(--kc-warning)]">三层错因提示（按顺序看）</p>
-            {hintLayers.map((line,index)=><p key={index} className="text-[var(--kc-text)]">{line}</p>)}
+            {hintLayers.map((line,index)=>(
+              <div key={index}>
+                <p className="text-[var(--kc-text)]">{line}</p>
+                <ReadAloudButton text={line} testId={`python-read-error-hint-${index + 1}`} label={`听第 ${index + 1} 层错因提示`} audioKey={`python-shared/error-hint-${index + 1}`} className="kc-read-aloud-sm" />
+              </div>
+            ))}
           </div>:null}
         </section>
       </div>

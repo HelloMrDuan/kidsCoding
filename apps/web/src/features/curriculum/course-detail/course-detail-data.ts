@@ -10,8 +10,14 @@ import { getCatalogLesson, curriculumTracks } from '@/features/curriculum/full-c
 import { getLessonMaturity } from '@/features/curriculum/lesson-maturity'
 import { EVENT_V3_ROUTE_PREFIX } from '@/features/lessons/event-v3/event-v3-lessons'
 import type { PracticeEngine, PracticeKind } from '@/features/practice/practice-model'
-import {
-  getPracticeLevel,
+import { a0u1L01 } from '@/content/curriculum/a0-u1-ai-lessons'
+import { buildL03StudioLesson, L03_LEVEL_TITLES } from '@/features/lessons/g2-u3-l03/studio/l03-studio-lesson'
+import { buildL04StudioLesson, L04_LEVEL_TITLES } from '@/features/lessons/g2-u3-l04/studio/l04-studio-lesson'
+import { buildL05StudioLesson, L05_LEVEL_TITLES } from '@/features/lessons/g2-u3-l05/studio/l05-studio-lesson'
+import { buildL06StudioLesson, L06_LEVEL_TITLES } from '@/features/lessons/g2-u3-l06/studio/l06-studio-lesson'
+import { getStoryLesson as getRegistryStoryLesson } from '@/features/lessons/story/story-registry'
+import { pythonPracticeLessons } from '@/features/python-lab/python-multi-grade'
+import { getPracticeLevel,
   getUnitPracticeProject,
   practiceRoute,
   unitPracticeRoute,
@@ -242,7 +248,7 @@ function firstScenery(detail: DetailedLesson | null): string | null {
 
 /** Backdrops/characters are real classroom art; bubble/chips are illustrative. */
 function sceneFor(lessonId: string, detail: DetailedLesson | null, focusConcept: string): CourseDetailScene | null {
-  const storyLesson = getStoryLesson(lessonId)
+  const storyLesson = getStoryLesson(lessonId) ?? getRegistryStoryLesson(lessonId)
   if (storyLesson) {
     return {
       variant: 'theatre',
@@ -359,6 +365,14 @@ function gridThumb(source: { engine: PracticeEngine; level?: unknown }): CourseT
   return engineThumb(source.engine)
 }
 
+/** OPS-102: G2 Studio detail route titles, from each lesson's real contract. */
+const STUDIO_DETAIL_LESSONS: Record<string, { titles: string[]; story: string | null; objectives: string[] }> = {
+  'G2-U3-L03': { titles: Object.values(L03_LEVEL_TITLES), story: buildL03StudioLesson('explore').brief, objectives: [...buildL03StudioLesson('explore').goal5] },
+  'G2-U3-L04': { titles: Object.values(L04_LEVEL_TITLES), story: buildL04StudioLesson('explore').brief, objectives: [...buildL04StudioLesson('explore').goal5] },
+  'G2-U3-L05': { titles: Object.values(L05_LEVEL_TITLES), story: buildL05StudioLesson('explore').brief, objectives: [...buildL05StudioLesson('explore').goal5] },
+  'G2-U3-L06': { titles: Object.values(L06_LEVEL_TITLES), story: buildL06StudioLesson('explore').brief, objectives: [...buildL06StudioLesson('explore').goal5] },
+}
+
 function stepsFor(
   lessonId: string,
   detail: DetailedLesson | null,
@@ -376,6 +390,24 @@ function stepsFor(
     }))
   }
 
+  // OPS-102: G1 L03+ classroom data lives in the story registry, not the
+  // content-side registry (which only holds L01/L02). Read the real
+  // classroom steps so the detail route matches the classroom.
+  const registryLesson = getRegistryStoryLesson(lessonId)
+  if (registryLesson) {
+    const kinds: Record<string, CourseStepKind> = {
+      error: 'error-lab',
+      guided: 'guided',
+      practice: 'practice-a',
+      creative: 'creative',
+      review: 'review',
+    }
+    return registryLesson.steps.map((step) => {
+      const kind = kinds[step.kind] ?? 'other'
+      return { id: step.id, title: step.title, kind, kindLabel: STEP_KIND_LABELS[kind] ?? '课堂环节', isProject: step.kind === 'creative' }
+    })
+  }
+
   if (g2Lesson) {
     const kinds: Record<string, CourseStepKind> = {
       practiceA: 'practice-a',
@@ -387,6 +419,49 @@ function stepsFor(
       const kind = kinds[task.id] ?? 'other'
       return { id: task.id, title: task.title, kind, kindLabel: STEP_KIND_LABELS[kind] ?? '课堂环节', isProject: false }
     })
+  }
+
+  // OPS-102: G2 Studio lessons (L03–L06) — route from the real Studio
+  // contract methodSteps / level titles, not the 5-step lesson-plan JSON.
+  const studio = STUDIO_DETAIL_LESSONS[lessonId]
+  if (studio) {
+    return studio.titles.map((title, index) => ({
+      id: `${lessonId}-level-${index + 1}`,
+      title,
+      kind: 'other' as CourseStepKind,
+      kindLabel: '课堂关卡',
+      isProject: index === studio.titles.length - 1,
+    }))
+  }
+
+  // OPS-102: Python labs are single-task classrooms; the route mirrors the
+  // real classroom sections (task → real test feedback → practice B),
+  // sourced from the classroom data, not the lesson-plan JSON.
+  if (lessonId === 'P0-U1-L01') {
+    return [
+      { id: 'task', title: '让 Python 程序只打印一行', kind: 'guided', kindLabel: STEP_KIND_LABELS.guided, isProject: false },
+      { id: 'run', title: '查看运行结果', kind: 'run', kindLabel: STEP_KIND_LABELS.run, isProject: false },
+      { id: 'practice-b', title: '练习 B：改成自己的问候语', kind: 'practice-b', kindLabel: STEP_KIND_LABELS['practice-b'], isProject: true },
+    ]
+  }
+  const pythonLesson = pythonPracticeLessons[lessonId as keyof typeof pythonPracticeLessons]
+  if (pythonLesson && lessonId.startsWith('P0-')) {
+    return [
+      { id: 'task', title: pythonLesson.title.replace(/^第\d+课 · /, ''), kind: 'guided', kindLabel: STEP_KIND_LABELS.guided, isProject: false },
+      { id: 'run', title: `真实 Python 测试反馈（${pythonLesson.cases.length} 组）`, kind: 'run', kindLabel: STEP_KIND_LABELS.run, isProject: false },
+      { id: 'practice-b', title: '练习 B：自选输入实验', kind: 'practice-b', kindLabel: STEP_KIND_LABELS['practice-b'], isProject: true },
+    ]
+  }
+
+  // OPS-102: A0 classify classroom sections from its real task data.
+  if (lessonId === a0u1L01.id) {
+    const kinds: Record<string, CourseStepKind> = { practiceA: 'practice-a', practiceB: 'practice-b', create: 'creative' }
+    return a0u1L01.tasks
+      .filter((task) => task.id in kinds)
+      .map((task) => {
+        const kind = kinds[task.id]
+        return { id: task.id, title: task.title, kind, kindLabel: STEP_KIND_LABELS[kind] ?? '课堂环节', isProject: task.id === 'create' }
+      })
   }
 
   if (g3Item) {
@@ -469,13 +544,26 @@ export function getCourseDetailView(lessonId: string): CourseDetailView | null {
   const unitNumber = track.units.findIndex((item) => item.id === unit.id) + 1
   const lessonNumber = unit.lessons.findIndex((item) => item.id === lesson.id) + 1
 
+  const registryLesson = getRegistryStoryLesson(lesson.id)
+  const studioDetail = STUDIO_DETAIL_LESSONS[lesson.id]
+  const pythonDetail = lesson.id.startsWith('P0-')
+    ? pythonPracticeLessons[lesson.id as keyof typeof pythonPracticeLessons]
+    : undefined
   const objectives = storyLesson?.objectives
     ? storyLesson.objectives
-    : g2Lesson
-      ? g2Lesson.tasks.map((task) => task.skill)
-      : g3Item
-        ? [g3Item.learningOutcome, g3Item.project.learnerBuild]
-        : (detail?.objectives ?? [])
+    : registryLesson
+      ? [registryLesson.objective]
+      : studioDetail
+        ? studioDetail.objectives
+        : lesson.id === a0u1L01.id
+          ? [a0u1L01.rule]
+          : pythonDetail
+            ? [pythonDetail.prompt]
+            : g2Lesson
+              ? g2Lesson.tasks.map((task) => task.skill)
+              : g3Item
+                ? [g3Item.learningOutcome, g3Item.project.learnerBuild]
+                : (detail?.objectives ?? [])
 
   const projectTitle = g3Item?.project.title ?? detail?.project?.title ?? null
 
@@ -491,8 +579,8 @@ export function getCourseDetailView(lessonId: string): CourseDetailView | null {
     phase: lesson.phase,
     concepts: lesson.concepts ?? [],
     focusConcept: lesson.focusConcept,
-    story: storyLesson?.story ?? g2Lesson?.story ?? g3Item?.story ?? detail?.story ?? null,
-    concept: storyLesson?.concept ?? g2Lesson?.concept ?? g3Item?.focusConcept ?? detail?.concept ?? null,
+    story: storyLesson?.story ?? registryLesson?.story ?? studioDetail?.story ?? (lesson.id === a0u1L01.id ? a0u1L01.story : null) ?? g2Lesson?.story ?? g3Item?.story ?? detail?.story ?? null,
+    concept: storyLesson?.concept ?? (lesson.id === a0u1L01.id ? a0u1L01.concept : null) ?? g2Lesson?.concept ?? g3Item?.focusConcept ?? detail?.concept ?? null,
     objectives,
     steps: stepsFor(lesson.id, detail, storyLesson, g2Lesson, g3Item),
     projectTitle,

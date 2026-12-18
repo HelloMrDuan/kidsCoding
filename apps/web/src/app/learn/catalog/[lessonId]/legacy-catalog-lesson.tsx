@@ -7,6 +7,7 @@ import { getLessonMaturity } from '@/features/curriculum/lesson-maturity'
 import { g0u3LoopLessons } from '@/content/curriculum/g0-u3-loop-lessons'
 import { EVENT_V3_ROUTE_PREFIX } from '@/features/lessons/event-v3/event-v3-lessons'
 import { getPracticeLevel, practiceRoute } from '@/features/practice/practice-registry'
+import { getCourseDetailView } from '@/features/curriculum/course-detail/course-detail-data'
 
 /**
  * OPS-083: the previous catalog detail page, kept verbatim while the new
@@ -22,6 +23,8 @@ export function LegacyCatalogLesson({ lessonId }: { lessonId: string }) {
   const trial = maturity.trialAvailable ? maturity.trialRoute : null
   const gridIntroduction = g0u3LoopLessons[lesson.id]?.trialIntroduction
   const practice = getPracticeLevel(lesson.id)
+  // OPS-102: P0/A0 detail steps from the real classroom data assembly.
+  const detailSteps = getCourseDetailView(lesson.id)?.steps ?? []
   // OPS-053/OPS-054/OPS-055: G0-U2 event lessons, G0-U3-L04 and G0-U3-L06 open the V3 studio
   // (/studio/blockly/event/<id>); any unmigrated event lesson keeps /learn/event-lab/<id>.
   // Both keep the same event card.
@@ -52,6 +55,20 @@ export function LegacyCatalogLesson({ lessonId }: { lessonId: string }) {
           <h3 className="mt-6 text-lg font-black">本单元最终挑战</h3>
           <p className="mt-2 leading-8 text-slate-700">{capstone?.title ?? unit.title}</p>
         </section>
+        {detailSteps.length ? (
+          <section className="rounded-[2rem] bg-white p-7 shadow-sm" data-testid="course-detail-route">
+            <h2 className="text-2xl font-black">课堂闯关路线</h2>
+            <ol className="mt-4 space-y-3">
+              {detailSteps.map((step, index) => (
+                <li key={step.id} className="flex items-center gap-3">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 font-black text-emerald-800">{index + 1}</span>
+                  <span className="font-bold text-slate-800">{step.title}</span>
+                  <span className="text-sm text-slate-500">{step.kindLabel}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ) : null}
         {trial && maturity.engine === 'scratch-vm' && trial.endsWith('/golden') ? (
           <section className="rounded-[2rem] border-2 border-indigo-200 bg-white p-6 shadow-sm">
             <h2 className="text-xl font-black">用 Scratch 完成《{lesson.title}》</h2>
@@ -112,6 +129,14 @@ export function LegacyCatalogLesson({ lessonId }: { lessonId: string }) {
             <h2 className="mt-2 text-xl font-black">试试亲手运行第一段 Python 程序</h2>
             <p className="mt-2 text-sm leading-7 text-slate-600">提供可修改的代码、实际 Python 标准输出和本地自动反馈。该入口不是正式课程发布，也不会提交成绩。</p>
             <Link data-testid="python-trial-entry" href={trial} className="mt-4 inline-flex rounded-full bg-emerald-700 px-6 py-3 font-bold text-white">进入 Python 实验室 →</Link>
+          </section>
+        ) : null}
+        {trial && maturity.engine === 'classify' ? (
+          <section className="rounded-[2rem] border-2 border-indigo-200 bg-white p-6 shadow-sm">
+            <p className="text-xs font-bold text-indigo-700">分类判定 · 真实课堂</p>
+            <h2 className="mt-2 text-xl font-black">给生活里的工具分类，说出你的理由</h2>
+            <p className="mt-2 text-sm leading-7 text-slate-600">把工具分成 AI 相关、传统程序和非数字工具，每一项都要写出理由；至少 5 项分类有依据才算通过。</p>
+            <Link href={trial} data-testid="classify-trial-entry" className="mt-4 inline-flex rounded-full bg-indigo-700 px-6 py-3 font-bold text-white">开始分类课堂 →</Link>
           </section>
         ) : null}
         {practice ? (
