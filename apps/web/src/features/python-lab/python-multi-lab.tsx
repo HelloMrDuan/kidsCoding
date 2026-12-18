@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import {gradeMultiCases,pythonPracticeLessons,isCustomArgsDifferentFromCases,type MultiPythonLessonId} from './python-multi-grade'
-import {pythonHintLayers} from './python-error-hints'
+import {pythonHintLayers,type PythonHintLayers} from './python-error-hints'
 import {downloadPythonFile} from '@/features/progress/python-download'
 import {isKnownOwner} from '@/features/lessons/legacy-draft-claim'
 import {readOwnerScoped, writeOwnerScoped} from '@/features/lessons/owner-scoped-storage'
@@ -45,7 +45,7 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
   const [passedCount,setPassedCount]=useState(0)
   const [observed,setObserved]=useState<string[]>([])
   const [status,setStatus]=useState('修改代码后，点击真实 Python 多用例评测。首次运行需要加载引擎。')
-  const [hintLayers,setHintLayers]=useState<[string,string,string]|null>(null)
+  const [hintLayers,setHintLayers]=useState<PythonHintLayers|null>(null)
   const [customArgs,setCustomArgs]=useState<string[]>(()=>lesson.argLabels.map(()=>''))
   const [customBusy,setCustomBusy]=useState(false)
   const [customResult,setCustomResult]=useState<string|null>(null)
@@ -98,10 +98,10 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
         if(event.data.kind==='RESULT'){
           if(customTimeout.current)clearTimeout(customTimeout.current)
           customActive.current=false;setCustomBusy(false)
-          if(event.data.error){setCustomResult('引擎错误：'+event.data.error);setHintLayers(pythonHintLayers(event.data.error).layers);return}
+          if(event.data.error){setCustomResult('引擎错误：'+event.data.error);setHintLayers(pythonHintLayers(event.data.error));return}
           const value=typeof event.data.custom==='string'?event.data.custom:''
           setCustomResult(value)
-          if(value.startsWith('ERROR:')){setHintLayers(pythonHintLayers(value).layers)}
+          if(value.startsWith('ERROR:')){setHintLayers(pythonHintLayers(value))}
           else if(isCustomArgsDifferentFromCases(lessonId,customArgsRef.current)){setPracticeB(true)}
         }
         return
@@ -123,9 +123,9 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
         if(verdict.passed&&runOwnerRef.current&&runOwnerRef.current===ownerRef.current)recordCourseCompletion(runOwnerRef.current,lessonId)
         setStatus(event.data.error?'程序报错：'+event.data.error:verdict.feedback)
         const firstCaseError=results.find((x):x is string=>typeof x==='string'&&x.startsWith('ERROR:'))
-        if(event.data.error)setHintLayers(pythonHintLayers(event.data.error).layers)
-        else if(firstCaseError)setHintLayers(pythonHintLayers(firstCaseError).layers)
-        else if(!verdict.passed)setHintLayers(pythonHintLayers(null,true).layers)
+        if(event.data.error)setHintLayers(pythonHintLayers(event.data.error))
+        else if(firstCaseError)setHintLayers(pythonHintLayers(firstCaseError))
+        else if(!verdict.passed)setHintLayers(pythonHintLayers(null,true))
         else setHintLayers(null)
       }
     }
@@ -208,10 +208,10 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
           <ReadAloudButton text={lesson.hint} testId="python-read-hint" label="听提示" audioKey={`${lessonId}/hint-1`} className="kc-read-aloud-sm" />
           {hintLayers?<div data-testid="python-error-hints" className="mt-4 space-y-2 rounded-[var(--kc-radius-pane)] border border-[var(--kc-line)] bg-[var(--kc-canvas)] p-4 text-sm leading-7">
             <p className="font-black text-[var(--kc-warning)]">三层错因提示（按顺序看）</p>
-            {hintLayers.map((line,index)=>(
+            {hintLayers.layers.map((line,index)=>(
               <div key={index}>
                 <p className="text-[var(--kc-text)]">{line}</p>
-                <ReadAloudButton text={line} testId={`python-read-error-hint-${index + 1}`} label={`听第 ${index + 1} 层错因提示`} audioKey={`python-shared/error-hint-${index + 1}`} className="kc-read-aloud-sm" />
+                <ReadAloudButton text={line} testId={`python-read-error-hint-${index + 1}`} label={`听第 ${index + 1} 层错因提示`} audioKey={`python-shared/error-hint-${hintLayers.kind}-${index + 1}`} className="kc-read-aloud-sm" />
               </div>
             ))}
           </div>:null}

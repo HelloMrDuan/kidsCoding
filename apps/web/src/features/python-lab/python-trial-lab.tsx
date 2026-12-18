@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { gradeFirstPythonLesson, PYTHON_TRIAL_EXPECTED_OUTPUT, PYTHON_TRIAL_LESSON_ID } from './python-lab-grade'
-import { pythonHintLayers } from './python-error-hints'
+import { pythonHintLayers, type PythonHintLayers } from './python-error-hints'
 import { downloadPythonFile } from '@/features/progress/python-download'
 import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
 import { readOwnerScoped, writeOwnerScoped } from '@/features/lessons/owner-scoped-storage'
@@ -30,7 +30,7 @@ export function PythonTrialLab() {
   const [savedAt, setSavedAt] = useState<string | null>(null)
   const [saveFailed, setSaveFailed] = useState(false)
   const [practiceB, setPracticeB] = useState(false)
-  const [hintLayers, setHintLayers] = useState<[string, string, string] | null>(null)
+  const [hintLayers, setHintLayers] = useState<PythonHintLayers | null>(null)
   const frame = useRef<HTMLIFrameElement>(null)
   const requestId = useRef(0)
   const timeout = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -107,8 +107,8 @@ export function PythonTrialLab() {
           recordCourseCompletion(runOwnerRef.current, PYTHON_TRIAL_LESSON_ID)
         }
         setStatus(verdict.feedback)
-        if (error) setHintLayers(pythonHintLayers(error).layers)
-        else if (!verdict.passed) setHintLayers(pythonHintLayers(null, true).layers)
+        if (error) setHintLayers(pythonHintLayers(error))
+        else if (!verdict.passed) setHintLayers(pythonHintLayers(null, true))
         else setHintLayers(null)
         // 练习 B：改过初始代码、成功跑出与目标不同的一行问候，才算换词练习。
         if (!error && sourceRef.current !== TRIAL_INITIAL_CODE) {
@@ -214,10 +214,10 @@ export function PythonTrialLab() {
             <pre data-testid="python-output" className="mt-2 min-h-32 whitespace-pre-wrap break-words rounded-xl bg-slate-950 p-4 font-mono text-sm leading-7 text-white">{output || '（等待运行）'}</pre>
             {hintLayers ? <div data-testid="python-error-hints" className="mt-4 space-y-2 rounded-xl bg-amber-50 p-4 text-sm leading-7">
               <p className="font-black text-amber-900">三层错因提示（按顺序看）</p>
-              {hintLayers.map((line, index) => (
+              {hintLayers.layers.map((line, index) => (
                 <div key={index}>
                   <p className="text-slate-700">{line}</p>
-                  <ReadAloudButton text={line} testId={`python-read-error-hint-${index + 1}`} label={`听第 ${index + 1} 层错因提示`} audioKey={`python-shared/error-hint-${index + 1}`} className="kc-read-aloud-sm" />
+                  <ReadAloudButton text={line} testId={`python-read-error-hint-${index + 1}`} label={`听第 ${index + 1} 层错因提示`} audioKey={`python-shared/error-hint-${hintLayers.kind}-${index + 1}`} className="kc-read-aloud-sm" />
                 </div>
               ))}
             </div> : null}
