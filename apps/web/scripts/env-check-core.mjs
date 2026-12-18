@@ -284,6 +284,29 @@ export function createEnvCheckReport({ env, mode }) {
       ],
     },
     {
+      // OPS-102: internal preview switches must never reach production; a
+      // stray =1 would silently open unreleased courses / the dance show.
+      id: 'preview-gates',
+      label: 'PREVIEW GATES',
+      items: [
+        ['KC_UNRELEASED_COURSE_PREVIEW', 'Unreleased courses (e.g. G2-U2-L02) would open to everyone'],
+        ['KC_DANCE_SHOW_PREVIEW', 'The unreleased dance-show sample would open to everyone'],
+      ].map(([field, hint]) => ({
+        field,
+        status:
+          env[field] === '1'
+            ? mode === 'production'
+              ? 'FAIL'
+              : 'WARN'
+            : 'OK',
+        impact: hint,
+        fix:
+          env[field] === '1'
+            ? `Unset ${field} outside CI/local preview environments`
+            : '',
+      })),
+    },
+    {
       id: 'scratch-gui',
       label: 'SCRATCH GUI',
       items: [

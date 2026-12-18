@@ -121,6 +121,99 @@ def audit(frozen, manifest):
     return problems, present
 
 
+def verify_consistency(frozen, manifest, index, report, public_dir=PUBLIC_DIR,
+                       check_files=True):
+    """Cross-check frozen list, generation report, manifest, runtime index
+    and the actual MP3 files. Returns a list of problems (empty = pass).
+
+    Catches a swapped/replaced recording (file sha256/bytes vs report),
+    a wrong runtime-index mapping (index file/text vs manifest), and any
+    drift between the four records. Read-only; never regenerates audio.
+    """
+    problems = []
+    entries = frozen["entries"]
+    if len(entries) != 667:
+        problems.append(f"frozen count {len(entries)} != 667")
+    man = {}
+    for e in manifest["entries"]:
+        if e["audioKey"] in man:
+            problems.append(f"manifest duplicate audioKey {e['audioKey']}")
+        man[e["audioKey"]] = e
+    idx = {}
+    for e in index["entries"]:
+        if e["audioKey"] in idx:
+            problems.append(f"index duplicate audioKey {e['audioKey']}")
+        idx[e["audioKey"]] = e
+    clips = {c["audioKey"]: c for c in report.get("clips", [])}
+    if len(clips) != len(report.get("clips", [])):
+        problems.append("generation report duplicate audioKey")
+    if report.get("failed"):
+        problems.append(f"generation report has failures: {report['failed'][:3]}")
+
+    # Whole-index mapping must mirror the manifest exactly (all 3870).
+    if set(idx) != set(man):
+        problems.append(
+            f"index/manifest key sets differ: "
+            f"index-only={sorted(set(idx) - set(man))[:5]} "
+            f"manifest-only={sorted(set(man) - set(idx))[:5]}")
+    for key, ie in idx.items():
+        me = man.get(key)
+        if me and (ie["file"] != me["file"] or ie["text"] != me["text"]
+                   or ie["speaker"] != me["speaker"]
+                   or ie["category"] != me["category"]):
+            problems.append(f"{key}: index mapping != manifest")
+
+    ops102 = [e for e in manifest["entries"] if e.get("family") == "ops-102"]
+    if len(ops102) != 667:
+        problems.append(f"manifest ops-102 entries {len(ops102)} != 667")
+    for e in entries:
+        key = e["audioKey"]
+        me = man.get(key)
+        if me is None:
+            problems.append(f"{key}: missing from manifest")
+            continue
+        for field in ("lessonId", "category", "speaker", "text", "voice",
+                      "rate", "pitch", "hash", "file"):
+            if me.get(field) != e[field]:
+                problems.append(f"{key}: manifest {field} != frozen list")
+        if me.get("family") != "ops-102" or me.get("available") is not True:
+            problems.append(f"{key}: manifest family/available wrong")
+        clip = clips.get(key)
+        if clip is None:
+            problems.append(f"{key}: missing from generation report")
+            continue
+        if clip.get("bytes") != me.get("bytes"):
+            problems.append(f"{key}: report bytes != manifest bytes")
+        if check_files:
+            target = public_dir / e["file"].lstrip("/")
+            if not target.exists():
+                problems.append(f"{key}: missing file {e['file']}")
+                continue
+            data = target.read_bytes()
+            if len(data) != clip.get("bytes"):
+                problems.append(f"{key}: file bytes {len(data)} != report {clip.get('bytes')}")
+            if hashlib.sha256(data).hexdigest() != clip.get("sha256"):
+                problems.append(f"{key}: file sha256 != generation report (replaced recording?)")
+
+    summary = manifest.get("summary", {})
+    unique_files = {e["file"] for e in manifest["entries"]}
+    expected = {"occurrences": len(manifest["entries"]),
+                "uniqueClips": len(unique_files)}
+    for field, want in expected.items():
+        if summary.get(field) != want:
+            problems.append(f"manifest summary {field}={summary.get(field)} != {want}")
+    if check_files:
+        missing = [f for f in unique_files
+                   if not (public_dir / f.lstrip("/")).exists()]
+        if summary.get("missingClips") != len(missing):
+            problems.append(
+                f"manifest summary missingClips={summary.get('missingClips')} "
+                f"!= actual {len(missing)}")
+        if summary.get("availableClips") != len(unique_files) - len(missing):
+            problems.append("manifest summary availableClips != actual")
+    return problems
+
+
 async def synth_direct(entry):
     import edge_tts
     comm = edge_tts.Communicate(entry["text"], entry["voice"], rate=entry["rate"],
@@ -309,23 +402,20 @@ async def main_async(args):
     if args.check:
         return 0
     if args.verify:
-        bad = []
+        bad = verify_consistency(frozen, manifest, load_json(INDEX_PATH),
+                                 load_json(REPORT_PATH))
         for e in frozen["entries"]:
             target = PUBLIC_DIR / e["file"].lstrip("/")
             if not target.exists():
-                bad.append(f"{e['audioKey']}: missing file")
-                continue
+                continue  # already reported by verify_consistency
             try:
                 probe(target)
             except Exception as exc:  # noqa: BLE001
                 bad.append(f"{e['audioKey']}: {exc}")
-        in_index = {e["audioKey"] for e in load_json(INDEX_PATH)["entries"]}
-        not_indexed = [e["audioKey"] for e in frozen["entries"]
-                       if e["audioKey"] not in in_index]
-        print(f"verify bad={len(bad)} notIndexed={len(not_indexed)}")
+        print(f"verify bad={len(bad)}")
         for b in bad[:20]:
             print("BAD", b)
-        return 1 if bad or not_indexed else 0
+        return 1 if bad else 0
     proxy_url = os.environ.get("OPS102_PROXY") or os.environ.get("https_proxy") \
         or os.environ.get("HTTPS_PROXY") or ""
     todo = frozen["entries"][:args.limit] if args.limit else frozen["entries"]
