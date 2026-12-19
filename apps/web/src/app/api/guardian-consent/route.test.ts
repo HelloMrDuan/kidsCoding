@@ -86,9 +86,59 @@ describe('guardian consent API', () => {
     expect((await response.json()).error).toBe('cloud-draft-storage-unavailable')
   })
 
-  it('grants only the server-fixed scopes for the session account', async () => {
+  // 反例 2: legacy empty POST (scope version 1, works-only UI text)
+  // grants cloud-drafts only and must never widen to cloud-progress.
+  it('legacy empty POST grants works only, never progress', async () => {
+    const response = await POST(new Request('http://localhost/api/guardian-consent', {
+      method: 'POST', body: '{}',
+    }))
+    expect(response.status).toBe(200)
+    expect(upsert).toHaveBeenCalledWith(
+      [{ user_id: 'account-123', scope: 'cloud-drafts', granted_at: expect.any(String) }],
+      { onConflict: 'user_id,scope' },
+    )
+    await expect(response.json()).resolves.toEqual({
+      granted: true, grantedAt: expect.any(String),
+      progressGranted: false, progressGrantedAt: null,
+      owner: 'user:account-123', consentScopeVersion: 1,
+    })
+  })
+
+  it('legacy POST preserves an existing progress grant without re-granting it', async () => {
+    inFilter.mockResolvedValueOnce({ data: [
+      { scope: 'cloud-drafts', granted_at: '2026-12-19T00:00:00Z' },
+      { scope: 'cloud-progress', granted_at: '2026-12-18T00:00:00Z' },
+    ], error: null })
     const response = await POST(new Request('http://localhost/api/guardian-consent', {
       method: 'POST', body: JSON.stringify({ userId: 'other-user', scope: 'everything' }),
+    }))
+    expect(response.status).toBe(200)
+    const saved = upsert.mock.calls[0][0]
+    expect(saved.map((row: { scope: string }) => row.scope)).toEqual(['cloud-drafts'])
+    expect(saved[0].user_id).toBe('account-123')
+    await expect(response.json()).resolves.toMatchObject({
+      progressGranted: true, progressGrantedAt: '2026-12-18T00:00:00Z',
+    })
+  })
+
+  // 反例 2: version-2 widening requires expected owner matching the
+  // real session; stale page / account switch is rejected, nothing granted.
+  it('version-2 widening requires matching expected owner', async () => {
+    const post = (body: unknown) => POST(new Request('http://localhost/api/guardian-consent', {
+      method: 'POST', body: JSON.stringify(body),
+    }))
+    expect((await post({ consentScopeVersion: 2 })).status).toBe(400)
+    const mismatch = await post({ consentScopeVersion: 2, expectedOwner: 'user:other-user' })
+    expect(mismatch.status).toBe(409)
+    expect((await mismatch.json()).error).toBe('identity-mismatch')
+    expect((await post({ consentScopeVersion: 3, expectedOwner: 'user:account-123' })).status).toBe(400)
+    expect(upsert).not.toHaveBeenCalled()
+  })
+
+  it('version-2 grant with matching owner records both server-fixed scopes', async () => {
+    const response = await POST(new Request('http://localhost/api/guardian-consent', {
+      method: 'POST',
+      body: JSON.stringify({ consentScopeVersion: 2, expectedOwner: 'user:account-123', scope: 'everything' }),
     }))
     expect(response.status).toBe(200)
     expect(upsert).toHaveBeenCalledWith(
@@ -98,12 +148,10 @@ describe('guardian consent API', () => {
       ],
       { onConflict: 'user_id,scope' },
     )
-    const saved = upsert.mock.calls[0][0]
-    expect(saved[0]).not.toHaveProperty('userId')
-    expect(saved.map((row: { scope: string }) => row.scope)).toEqual(['cloud-drafts', 'cloud-progress'])
     await expect(response.json()).resolves.toEqual({
       granted: true, grantedAt: expect.any(String),
       progressGranted: true, progressGrantedAt: expect.any(String),
+      owner: 'user:account-123', consentScopeVersion: 2,
     })
   })
 

@@ -20,11 +20,14 @@ import { createServerSupabaseClient } from '@/lib/supabase/server'
  *   does not authorize progress sync and is never silently widened.
  * - Only real open-course ids are stored; the G2-U2-L02 exception and any
  *   unknown id are dropped, never recorded as completed.
- * - F-05: writes only ever upgrade. A new lesson is inserted completed;
- *   an existing `in_progress` row is upgraded to `completed` in place,
- *   preserving stars and every other field; an existing `completed` row
- *   is left untouched. Repeating a sync is idempotent and a stale device
- *   can never overwrite or lower an existing result.
+ * - F-05: writes only ever upgrade, without a read-then-decide race:
+ *   insert-missing (ignore conflicts), then a conditional upgrade of
+ *   every non-completed target row (including one inserted concurrently
+ *   as `in_progress`), then read-back verification. Only status ever
+ *   changes, preserving stars and every other field; an existing
+ *   `completed` row is left untouched. A lesson not actually completed
+ *   in the database is never reported as synced. Repeating a sync is
+ *   idempotent and a stale device can never overwrite or lower a result.
  * - Writes go through the service-role client because progress_records is
  *   owner-read-only under RLS (child privacy hardening).
  */
@@ -147,52 +150,50 @@ export async function POST(request: Request) {
 
   if (completedCourseIds.length > 0) {
     const admin = createAdminClient()
-    // F-05: read what already exists so the write can only upgrade.
-    const { data: existing, error: existingError } = await admin
-      .from('progress_records')
-      .select('lesson_id,status')
-      .eq('user_id', user.id)
-      .in('lesson_id', completedCourseIds)
-    if (existingError) {
+    // Concurrency-safe, upgrade-only write (no read-then-decide race):
+    // 1) Insert missing rows as completed, ignoring conflicts — a row
+    //    inserted concurrently (e.g. in_progress with stars from
+    //    another device) is never clobbered.
+    const { error: insertError } = await admin.from('progress_records').upsert(
+      completedCourseIds.map((lessonId) => ({
+        user_id: user.id,
+        lesson_id: lessonId,
+        status: 'completed',
+        stars: 0,
+      })),
+      { onConflict: 'user_id,lesson_id', ignoreDuplicates: true },
+    )
+    if (insertError) {
       return NextResponse.json({ error: 'cloud-progress-storage-unavailable' }, { status: 503, headers: HEADERS })
     }
-    const existingStatus = new Map(
-      (existing ?? []).map((row) => [row.lesson_id, row.status]),
-    )
-    const toInsert = completedCourseIds.filter((id) => !existingStatus.has(id))
-    const toUpgrade = completedCourseIds.filter(
-      (id) => existingStatus.get(id) === 'in_progress',
-    )
-    // Existing `completed` rows are deliberately untouched: stars and
-    // every other field survive repeat syncs and stale devices.
-
-    if (toInsert.length > 0) {
-      const { error: insertError } = await admin.from('progress_records').upsert(
-        toInsert.map((lessonId) => ({
-          user_id: user.id,
-          lesson_id: lessonId,
-          status: 'completed',
-          stars: 0,
-        })),
-        // A concurrent insert of the same lesson must not clobber it.
-        { onConflict: 'user_id,lesson_id', ignoreDuplicates: true },
-      )
-      if (insertError) {
-        return NextResponse.json({ error: 'cloud-progress-storage-unavailable' }, { status: 503, headers: HEADERS })
-      }
+    // 2) Conditionally upgrade every target row that is not yet
+    //    completed — including one inserted concurrently as
+    //    in_progress after any earlier read. Only status changes, so
+    //    stars and other history fields are preserved, and a row
+    //    already completed is never rewritten or lowered.
+    const { error: updateError } = await admin
+      .from('progress_records')
+      .update({ status: 'completed' })
+      .eq('user_id', user.id)
+      .neq('status', 'completed')
+      .in('lesson_id', completedCourseIds)
+    if (updateError) {
+      return NextResponse.json({ error: 'cloud-progress-storage-unavailable' }, { status: 503, headers: HEADERS })
     }
-    if (toUpgrade.length > 0) {
-      // Only status changes; the status guard means a row completed in
-      // the meantime (with its stars) is never rewritten or lowered.
-      const { error: updateError } = await admin
-        .from('progress_records')
-        .update({ status: 'completed' })
-        .eq('user_id', user.id)
-        .eq('status', 'in_progress')
-        .in('lesson_id', toUpgrade)
-      if (updateError) {
-        return NextResponse.json({ error: 'cloud-progress-storage-unavailable' }, { status: 503, headers: HEADERS })
-      }
+    // 3) Verify the actual result: a lesson that is not really
+    //    completed in the database must never be reported as synced.
+    const { data: verified, error: verifyError } = await admin
+      .from('progress_records')
+      .select('lesson_id')
+      .eq('user_id', user.id)
+      .eq('status', 'completed')
+      .in('lesson_id', completedCourseIds)
+    if (verifyError) {
+      return NextResponse.json({ error: 'cloud-progress-storage-unavailable' }, { status: 503, headers: HEADERS })
+    }
+    const verifiedIds = new Set((verified ?? []).map((row) => row.lesson_id))
+    if (completedCourseIds.some((id) => !verifiedIds.has(id))) {
+      return NextResponse.json({ error: 'cloud-progress-write-not-confirmed' }, { status: 503, headers: HEADERS })
     }
   }
   return NextResponse.json(

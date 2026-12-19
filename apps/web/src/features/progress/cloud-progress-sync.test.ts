@@ -58,7 +58,7 @@ describe('cloud progress sync (OPS-103 F-01/F-02)', () => {
     writeGuestProgress({ ...defaultGuestProgress, completedCourseIds: ['G0-U1-L01'] }, OWNER)
     const fetchImpl = vi.fn()
       .mockResolvedValueOnce(okJson({ owner: OWNER, completedCourseIds: [] }))
-      .mockResolvedValueOnce(okJson({ ok: true, owner: OWNER }))
+      .mockResolvedValueOnce(okJson({ ok: true, owner: OWNER, completedCourseIds: ['G0-U1-L01'] }))
     vi.stubGlobal('fetch', fetchImpl)
     expect(await syncCloudProgress(OWNER)).toBe(true)
     expect(fetchImpl).toHaveBeenCalledTimes(2)
@@ -115,7 +115,7 @@ describe('cloud progress sync (OPS-103 F-01/F-02)', () => {
     expect(fetchImpl.mock.calls[1][1].signal).toBeInstanceOf(AbortSignal)
     bindCloudSyncIdentity(OTHER)
     expect(fetchImpl.mock.calls[1][1].signal.aborted).toBe(true)
-    gate.resolve(okJson({ ok: true, owner: OWNER }))
+    gate.resolve(okJson({ ok: true, owner: OWNER, completedCourseIds: ['G0-U1-L01'] }))
     expect(await pending).toBe(false)
     expect(readGuestProgress(OWNER).completedCourseIds).toEqual(['G0-U1-L01'])
     expect(readGuestProgress(OTHER).completedCourseIds).toEqual(['G2-U1-L01'])
@@ -159,7 +159,7 @@ describe('cloud progress sync (OPS-103 F-01/F-02)', () => {
     const fetchImpl = vi.fn()
       .mockResolvedValueOnce(okJson({ owner: OWNER, completedCourseIds: ['G0-U1-L01'] }))
       .mockResolvedValueOnce(okJson({ owner: OWNER, completedCourseIds: ['G0-U1-L01'] }))
-      .mockResolvedValueOnce(okJson({ ok: true, owner: OWNER }))
+      .mockResolvedValueOnce(okJson({ ok: true, owner: OWNER, completedCourseIds: ['G0-U1-L01', 'G0-U1-L02'] }))
     vi.stubGlobal('fetch', fetchImpl)
     expect(await syncCloudProgress(OWNER)).toBe(true)
     expect(fetchImpl).toHaveBeenCalledTimes(1)
@@ -203,5 +203,114 @@ describe('cloud progress sync (OPS-103 F-01/F-02)', () => {
     gate.resolve(okJson({ owner: OWNER, completedCourseIds: ['G0-U1-L01'] }))
     expect(await Promise.all([first, second, third])).toEqual([true, true, true])
     expect(fetchImpl).toHaveBeenCalledTimes(1)
+  })
+  // 反例 1: a completion recorded while the POST is in flight is not in
+  // the server-confirmed set, so sync must continue until it is pushed;
+  // the synced signature must never claim it early.
+  it('completion added during delayed POST keeps syncing until confirmed', async () => {
+    writeGuestProgress({ ...defaultGuestProgress, completedCourseIds: ['G0-U1-L01'] }, OWNER)
+    const gate = deferred<unknown>()
+    const fetchImpl = vi.fn()
+      .mockResolvedValueOnce(okJson({ owner: OWNER, completedCourseIds: [] }))
+      .mockReturnValueOnce(gate.promise)
+      .mockResolvedValueOnce(okJson({ owner: OWNER, completedCourseIds: ['G0-U1-L01'] }))
+      .mockResolvedValueOnce(okJson({ ok: true, owner: OWNER, completedCourseIds: ['G0-U1-L01', 'G0-U1-L02'] }))
+    vi.stubGlobal('fetch', fetchImpl)
+    const pending = syncCloudProgress(OWNER)
+    await vi.waitFor(() => expect(fetchImpl).toHaveBeenCalledTimes(2))
+    // New completion lands while the first POST is still in flight.
+    writeGuestProgress(
+      { ...readGuestProgress(OWNER), completedCourseIds: ['G0-U1-L01', 'G0-U1-L02'] },
+      OWNER,
+    )
+    gate.resolve(okJson({ ok: true, owner: OWNER, completedCourseIds: ['G0-U1-L01'] }))
+    expect(await pending).toBe(true)
+    // Follow-up GET+POST pushed the mid-flight completion.
+    expect(fetchImpl).toHaveBeenCalledTimes(4)
+    expect(JSON.parse(fetchImpl.mock.calls[3][1].body).completedCourseIds).toEqual([
+      'G0-U1-L01',
+      'G0-U1-L02',
+    ])
+    // Now genuinely synced: unchanged signature does not refetch.
+    expect(await syncCloudProgress(OWNER)).toBe(true)
+    expect(fetchImpl).toHaveBeenCalledTimes(4)
+  })
+
+  // 反例 1b: a completion added while the GET response is being parsed
+  // is union-merged and pushed in the same run.
+  it('completion added during GET parsing is pushed, not marked synced', async () => {
+    writeGuestProgress({ ...defaultGuestProgress, completedCourseIds: ['G0-U1-L01'] }, OWNER)
+    const fetchImpl = vi.fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => {
+          writeGuestProgress(
+            { ...readGuestProgress(OWNER), completedCourseIds: ['G0-U1-L01', 'G0-U1-L02'] },
+            OWNER,
+          )
+          return { owner: OWNER, completedCourseIds: ['G0-U1-L01'] }
+        },
+      })
+      .mockResolvedValueOnce(okJson({ ok: true, owner: OWNER, completedCourseIds: ['G0-U1-L01', 'G0-U1-L02'] }))
+    vi.stubGlobal('fetch', fetchImpl)
+    expect(await syncCloudProgress(OWNER)).toBe(true)
+    expect(fetchImpl).toHaveBeenCalledTimes(2)
+    expect(JSON.parse(fetchImpl.mock.calls[1][1].body).completedCourseIds).toEqual([
+      'G0-U1-L01',
+      'G0-U1-L02',
+    ])
+  })
+
+  // 反例 1c: server confirms only part of the attempted set — the run
+  // must not report synced and must not spin in a tight loop.
+  it('partially confirmed POST is not reported as synced', async () => {
+    writeGuestProgress({ ...defaultGuestProgress, completedCourseIds: ['G0-U1-L01'] }, OWNER)
+    const fetchImpl = vi.fn()
+      .mockResolvedValueOnce(okJson({ owner: OWNER, completedCourseIds: [] }))
+      .mockResolvedValueOnce(okJson({ ok: true, owner: OWNER, completedCourseIds: [] }))
+    vi.stubGlobal('fetch', fetchImpl)
+    expect(await syncCloudProgress(OWNER)).toBe(false)
+    expect(fetchImpl).toHaveBeenCalledTimes(2)
+  })
+
+  // 退出期间旧事件回调: listeners captured before sign-out (progress
+  // change / consent granted / online) calling sync for the old owner
+  // must not resurrect the cancelled lifecycle.
+  it('stale callbacks after sign-out do not reactivate sync', async () => {
+    writeGuestProgress({ ...defaultGuestProgress, completedCourseIds: ['G0-U1-L01'] }, OWNER)
+    const fetchImpl = vi.fn().mockResolvedValue(
+      okJson({ owner: OWNER, completedCourseIds: ['G0-U1-L01'] }),
+    )
+    vi.stubGlobal('fetch', fetchImpl)
+    expect(await syncCloudProgress(OWNER, { force: true })).toBe(true)
+    expect(fetchImpl).toHaveBeenCalledTimes(1)
+    invalidateCloudSyncIdentity()
+    // Stale callbacks fire with the captured owner.
+    expect(await syncCloudProgress(OWNER)).toBe(false)
+    expect(await syncCloudProgress(OWNER, { force: true })).toBe(false)
+    expect(fetchImpl).toHaveBeenCalledTimes(1)
+    // Explicit re-bind from the confirmed identity source (e.g. failed
+    // sign-out restore / fresh login) re-enables sync.
+    bindCloudSyncIdentity(OWNER)
+    expect(await syncCloudProgress(OWNER, { force: true })).toBe(true)
+    expect(fetchImpl).toHaveBeenCalledTimes(2)
+  })
+
+  // Stale callback for A after switching to B must not switch back.
+  it('stale callback for previous account does not switch identity back', async () => {
+    writeGuestProgress({ ...defaultGuestProgress, completedCourseIds: ['G0-U1-L01'] }, OWNER)
+    const fetchImpl = vi.fn().mockResolvedValue(
+      okJson({ owner: OTHER, completedCourseIds: [] }),
+    )
+    vi.stubGlobal('fetch', fetchImpl)
+    bindCloudSyncIdentity(OWNER)
+    bindCloudSyncIdentity(OTHER)
+    expect(await syncCloudProgress(OWNER, { force: true })).toBe(false)
+    expect(fetchImpl).not.toHaveBeenCalled()
+    expect(await syncCloudProgress(OTHER, { force: true })).toBe(true)
+    expect(fetchImpl.mock.calls[0][0]).toContain(
+      `expectedOwner=${encodeURIComponent(OTHER)}`,
+    )
   })
 })

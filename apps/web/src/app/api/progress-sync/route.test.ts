@@ -25,6 +25,12 @@ describe('progress sync API (OPS-103 F-01/F-02/F-05)', () => {
   let sessionUserId: string | null
   let consentScopes: Set<string>
   let rows: ProgressRow[]
+  // Simulates another device inserting a row concurrently, landing
+  // between this request's insert-missing and conditional upgrade.
+  let concurrentInsert: ProgressRow | null
+  // Simulates a concurrent writer reverting a row after the upgrade,
+  // so read-back verification must catch it.
+  let revertAfterUpgrade: string | null
 
   const OWNER = 'user:account-123'
   const get = (expectedOwner?: string) =>
@@ -42,6 +48,8 @@ describe('progress sync API (OPS-103 F-01/F-02/F-05)', () => {
     mocks.hasSupabaseEnv.mockReturnValue(true)
     sessionUserId = 'account-123'
     consentScopes = new Set(['cloud-drafts', 'cloud-progress'])
+    concurrentInsert = null
+    revertAfterUpgrade = null
     rows = [
       { user_id: 'account-123', lesson_id: 'G0-U1-L01', status: 'completed', stars: 3 },
       { user_id: 'account-123', lesson_id: 'G2-U2-L02', status: 'completed', stars: 0 },
@@ -107,6 +115,11 @@ describe('progress sync API (OPS-103 F-01/F-02/F-05)', () => {
             return chain
           },
           upsert: async (newRows: ProgressRow[]) => {
+            if (concurrentInsert) {
+              rows.push(concurrentInsert)
+              concurrentInsert = null
+    revertAfterUpgrade = null
+            }
             for (const row of newRows) {
               if (!rows.some((r) => r.user_id === row.user_id && r.lesson_id === row.lesson_id)) {
                 rows.push({ ...row })
@@ -116,10 +129,15 @@ describe('progress sync API (OPS-103 F-01/F-02/F-05)', () => {
           },
           update: (patch: Partial<ProgressRow>) => {
             const eqFilters: Record<string, string> = {}
+            const neqFilters: Record<string, string> = {}
             let inIds: string[] | null = null
             const chain = {
               eq: (column: string, value: string) => {
                 eqFilters[column] = value
+                return chain
+              },
+              neq: (column: string, value: string) => {
+                neqFilters[column] = value
                 return chain
               },
               in: (_column: string, values: string[]) => {
@@ -132,10 +150,18 @@ describe('progress sync API (OPS-103 F-01/F-02/F-05)', () => {
                     Object.entries(eqFilters).every(
                       ([column, value]) => row[column as keyof ProgressRow] === value,
                     ) &&
+                    Object.entries(neqFilters).every(
+                      ([column, value]) => row[column as keyof ProgressRow] !== value,
+                    ) &&
                     (inIds === null || inIds.includes(row.lesson_id))
                   ) {
                     Object.assign(row, patch)
                   }
+                }
+                if (revertAfterUpgrade) {
+                  const row = rows.find((r) => r.lesson_id === revertAfterUpgrade)
+                  if (row) row.status = 'in_progress'
+                  revertAfterUpgrade = null
                 }
                 resolve({ error: null })
               },
@@ -241,4 +267,40 @@ describe('progress sync API (OPS-103 F-01/F-02/F-05)', () => {
     const response = await post({ expectedOwner: OWNER, completedCourseIds: 'G0-U1-L01' })
     expect(response.status).toBe(400)
   })
+  // 反例 3: another device concurrently inserts in_progress (with
+  // stars) for a target lesson. The conditional upgrade must still
+  // complete it, preserving stars, before success is reported.
+  it('concurrently inserted in_progress is upgraded, stars preserved', async () => {
+    concurrentInsert = {
+      user_id: 'account-123', lesson_id: 'G0-U1-L02', status: 'in_progress', stars: 2,
+    }
+    const response = await post({
+      expectedOwner: OWNER,
+      completedCourseIds: ['G0-U1-L02', 'G0-U1-L03'],
+    })
+    expect(response.status).toBe(200)
+    await expect(response.json()).resolves.toEqual({
+      ok: true,
+      owner: OWNER,
+      completedCourseIds: ['G0-U1-L02', 'G0-U1-L03'],
+    })
+    expect(rows.find((row) => row.lesson_id === 'G0-U1-L02')).toEqual({
+      user_id: 'account-123', lesson_id: 'G0-U1-L02', status: 'completed', stars: 2,
+    })
+    expect(rows.find((row) => row.lesson_id === 'G0-U1-L03')?.status).toBe('completed')
+  })
+
+  // 反例 3b: if a target row is not actually completed after the
+  // write (concurrent writer reverted it), success must not be
+  // reported for it — the client retries instead of marking synced.
+  it('does not report success for a lesson not actually completed', async () => {
+    rows.push({ user_id: 'account-123', lesson_id: 'G0-U1-L02', status: 'in_progress', stars: 1 })
+    revertAfterUpgrade = 'G0-U1-L02'
+    const response = await post({ expectedOwner: OWNER, completedCourseIds: ['G0-U1-L02'] })
+    expect(response.status).toBe(503)
+    expect((await response.json()).error).toBe('cloud-progress-write-not-confirmed')
+    // Stars/history preserved even in the failure path.
+    expect(rows.find((row) => row.lesson_id === 'G0-U1-L02')?.stars).toBe(1)
+  })
+
 })

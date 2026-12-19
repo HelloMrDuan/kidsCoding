@@ -78,7 +78,11 @@ export function useOwnerProgress(): {
     const onProgressChange = () => {
       void syncCloudProgress(owner)
     }
-    const onConsentGranted = () => {
+    const onConsentGranted = (event: Event) => {
+      // A grant confirmed for a previous identity must not trigger
+      // sync under this (or a stale captured) owner.
+      const detail = (event as CustomEvent<{ owner?: unknown }>).detail
+      if (detail?.owner !== owner) return
       void syncCloudProgress(owner, { force: true })
     }
     const onOnline = () => {
