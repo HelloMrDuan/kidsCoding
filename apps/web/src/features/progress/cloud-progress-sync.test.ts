@@ -4,6 +4,7 @@ import {
   bindCloudSyncIdentity,
   invalidateCloudSyncIdentity,
   resetCloudProgressSyncForTests,
+  restoreCloudSyncIdentityAfterFailedSignOut,
   syncCloudProgress,
 } from './cloud-progress-sync'
 import { defaultGuestProgress, readGuestProgress, writeGuestProgress } from './local-progress'
@@ -28,6 +29,9 @@ describe('cloud progress sync (OPS-103 F-01/F-02)', () => {
     vi.clearAllMocks()
     window.localStorage.clear()
     resetCloudProgressSyncForTests()
+    // Identity lifecycle: sync only runs for the owner confirmed via
+    // bindCloudSyncIdentity; tests start from a confirmed OWNER.
+    bindCloudSyncIdentity(OWNER)
   })
 
   it('guests never sync', async () => {
@@ -312,5 +316,87 @@ describe('cloud progress sync (OPS-103 F-01/F-02)', () => {
     expect(fetchImpl.mock.calls[0][0]).toContain(
       `expectedOwner=${encodeURIComponent(OTHER)}`,
     )
+  })
+
+  // 身份生命周期收尾 1: A → B → sign-out. Stale callbacks for either
+  // old identity must issue zero requests and resurrect neither.
+  it('A→B→sign-out: stale callbacks for A and B issue zero requests', async () => {
+    writeGuestProgress({ ...defaultGuestProgress, completedCourseIds: ['G0-U1-L01'] }, OWNER)
+    writeGuestProgress({ ...defaultGuestProgress, completedCourseIds: ['G2-U1-L01'] }, OTHER)
+    const fetchImpl = vi.fn().mockResolvedValue(
+      okJson({ owner: OWNER, completedCourseIds: ['G0-U1-L01'] }),
+    )
+    vi.stubGlobal('fetch', fetchImpl)
+    bindCloudSyncIdentity(OWNER)
+    bindCloudSyncIdentity(OTHER)
+    invalidateCloudSyncIdentity(OTHER)
+    expect(await syncCloudProgress(OWNER)).toBe(false)
+    expect(await syncCloudProgress(OWNER, { force: true })).toBe(false)
+    expect(await syncCloudProgress(OTHER)).toBe(false)
+    expect(await syncCloudProgress(OTHER, { force: true })).toBe(false)
+    expect(fetchImpl).not.toHaveBeenCalled()
+  })
+
+  // 身份生命周期收尾 2: sync never binds an identity by itself.
+  it('unbound identity never syncs', async () => {
+    writeGuestProgress({ ...defaultGuestProgress, completedCourseIds: ['G0-U1-L01'] }, OWNER)
+    const fetchImpl = vi.fn()
+    vi.stubGlobal('fetch', fetchImpl)
+    resetCloudProgressSyncForTests()
+    expect(await syncCloudProgress(OWNER)).toBe(false)
+    expect(await syncCloudProgress(OWNER, { force: true })).toBe(false)
+    expect(fetchImpl).not.toHaveBeenCalled()
+  })
+
+  // 身份生命周期收尾 3: a normal re-login confirmed through the
+  // identity source re-enables sync for that owner.
+  it('re-login with confirmed identity restores sync', async () => {
+    writeGuestProgress({ ...defaultGuestProgress, completedCourseIds: ['G0-U1-L01'] }, OWNER)
+    const fetchImpl = vi.fn().mockResolvedValue(
+      okJson({ owner: OWNER, completedCourseIds: ['G0-U1-L01'] }),
+    )
+    vi.stubGlobal('fetch', fetchImpl)
+    bindCloudSyncIdentity(OTHER)
+    invalidateCloudSyncIdentity(OTHER)
+    expect(await syncCloudProgress(OWNER, { force: true })).toBe(false)
+    expect(fetchImpl).not.toHaveBeenCalled()
+    bindCloudSyncIdentity(OWNER)
+    expect(await syncCloudProgress(OWNER, { force: true })).toBe(true)
+    expect(fetchImpl).toHaveBeenCalledTimes(1)
+    expect(fetchImpl.mock.calls[0][0]).toContain(
+      `expectedOwner=${encodeURIComponent(OWNER)}`,
+    )
+  })
+
+  // 身份生命周期收尾 4: failed sign-out restore must not overwrite a
+  // newer identity confirmed while sign-out was in flight; with no
+  // takeover it restores the still-signed-in identity.
+  it('failed sign-out restore does not overwrite switched identity', async () => {
+    writeGuestProgress({ ...defaultGuestProgress, completedCourseIds: ['G0-U1-L01'] }, OWNER)
+    writeGuestProgress({ ...defaultGuestProgress, completedCourseIds: ['G2-U1-L01'] }, OTHER)
+    const fetchImpl = vi.fn().mockImplementation(async (url: string) =>
+      okJson({
+        owner: url.includes(encodeURIComponent(OTHER)) ? OTHER : OWNER,
+        completedCourseIds: url.includes(encodeURIComponent(OTHER))
+          ? ['G2-U1-L01']
+          : ['G0-U1-L01'],
+      }),
+    )
+    vi.stubGlobal('fetch', fetchImpl)
+    // A starts sign-out; meanwhile B is confirmed (other tab switch);
+    // A's sign-out then fails and tries to restore.
+    bindCloudSyncIdentity(OWNER)
+    invalidateCloudSyncIdentity(OWNER)
+    bindCloudSyncIdentity(OTHER)
+    restoreCloudSyncIdentityAfterFailedSignOut(OWNER)
+    expect(await syncCloudProgress(OWNER, { force: true })).toBe(false)
+    expect(fetchImpl).not.toHaveBeenCalled()
+    expect(await syncCloudProgress(OTHER, { force: true })).toBe(true)
+    expect(fetchImpl).toHaveBeenCalledTimes(1)
+    // No takeover: restore re-enables the still-signed-in identity.
+    invalidateCloudSyncIdentity(OTHER)
+    restoreCloudSyncIdentityAfterFailedSignOut(OTHER)
+    expect(await syncCloudProgress(OTHER, { force: true })).toBe(true)
+    expect(fetchImpl).toHaveBeenCalledTimes(2)
   })
 })

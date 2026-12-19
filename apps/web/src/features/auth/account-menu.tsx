@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from 'react'
 
 import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
 import {
-  bindCloudSyncIdentity,
   invalidateCloudSyncIdentity,
+  restoreCloudSyncIdentityAfterFailedSignOut,
 } from '@/features/progress/cloud-progress-sync'
 import { createBrowserSupabaseClient } from '@/lib/supabase/browser'
 
@@ -66,7 +66,7 @@ export function AccountMenu() {
     setSignOutError(null)
     // F-01: cancel this identity's pending sync before the session ends,
     // so no late response can write after sign-out.
-    invalidateCloudSyncIdentity()
+    invalidateCloudSyncIdentity(owner)
     try {
       const client = createBrowserSupabaseClient()
       const { error } = await client.auth.signOut()
@@ -78,8 +78,9 @@ export function AccountMenu() {
       }
     } catch {
       // Still signed in: restore the sync lifecycle for this identity
-      // and tell the user plainly instead of navigating away.
-      bindCloudSyncIdentity(owner)
+      // (only if no newer identity was confirmed meanwhile) and tell
+      // the user plainly instead of navigating away.
+      restoreCloudSyncIdentityAfterFailedSignOut(owner)
       setBusy(false)
       setSignOutError('退出失败，登录状态未清除，请重试。')
       return

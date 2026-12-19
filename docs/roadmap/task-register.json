@@ -5416,7 +5416,7 @@
               "dependencies": ["OPS-102"],
               "scope": "统一账户菜单与退出登录、监护人同意后统一进度云同步与跨设备恢复、账号隔离、P0 Python 运行超时根因、390px Scratch 分类栏、首载构成分析、G3 完成回顾抽验。productionApproved=false，不自动合并/部署，不扩大 102 开放范围，服务端门禁不变。",
               "acceptance": ["退出/刷新/重新登录/账号切换真实浏览器验证，数据不串读。", "监护人同意后登录完成课程，本地与 DB 同步一致，新设备恢复。", "P0 Python 真实运行判定通过。", "390 分类栏可用，平板/PC 无回归。"],
-              "evidence": { "pr": null, "verification": "本地实施中，证据见 workspace/ops103/fix-report.md。" },
+              "evidence": { "pr": null, "verification": "PR #672 HEAD 494e8f07 CI 91 成功/5 跳过/0 失败，上一轮三反例独立复审通过；身份生命周期收尾（A→B→退出旧回调零请求、sync 不自行绑定、退出失败恢复不覆盖新身份）本地单测通过，证据见 workspace/ops103/fix-f3.md。真实 Supabase 双账号验收待隔离预发布执行。" },
               "notes": "基线 main 5a7095fc。productionApproved=false。"
             }
   ]

@@ -32,11 +32,6 @@ export const GUARDIAN_CONSENT_SCOPE_VERSION = 2
 
 let activeOwner: string | null = null
 let identityEpoch = 0
-// Owner whose lifecycle was explicitly ended (sign-out / switch away).
-// A stale event callback captured before sign-out must not resurrect it
-// by calling syncCloudProgress again; only an explicit re-bind from the
-// confirmed identity source clears the tombstone.
-let invalidatedOwner: string | null = null
 let inFlight: {
   owner: string
   epoch: number
@@ -62,12 +57,7 @@ function isCurrent(owner: string, epoch: number): boolean {
  */
 export function bindCloudSyncIdentity(owner: string | null | undefined): void {
   const next = owner && owner.startsWith('user:') ? owner : null
-  if (next === activeOwner) {
-    if (next !== null && invalidatedOwner === next) invalidatedOwner = null
-    return
-  }
-  if (activeOwner !== null) invalidatedOwner = activeOwner
-  if (next !== null && invalidatedOwner === next) invalidatedOwner = null
+  if (next === activeOwner) return
   activeOwner = next
   identityEpoch += 1
   if (inFlight && inFlight.owner !== next) {
@@ -76,9 +66,30 @@ export function bindCloudSyncIdentity(owner: string | null | undefined): void {
   }
 }
 
-/** Sign-out / identity loss: cancel pending sync before the session ends. */
-export function invalidateCloudSyncIdentity(): void {
+/**
+ * Sign-out / identity loss: cancel pending sync before the session ends.
+ * When the caller names the identity it is signing out, only that
+ * identity is invalidated — a newer identity confirmed in the meantime
+ * (account switch in another tab) is never cancelled by a stale caller.
+ */
+export function invalidateCloudSyncIdentity(owner?: string | null): void {
+  if (owner !== undefined && activeOwner !== owner) return
   bindCloudSyncIdentity(null)
+}
+
+/**
+ * Failed sign-out: the session is still alive, so restore this
+ * identity's sync lifecycle — but only if nobody else has taken over.
+ * If a different identity was confirmed while sign-out was in flight,
+ * the stale restore must not overwrite it; the confirmed identity
+ * source remains the sole authority and will re-bind on its own.
+ */
+export function restoreCloudSyncIdentityAfterFailedSignOut(
+  owner: string | null | undefined,
+): void {
+  if (!owner || !owner.startsWith('user:')) return
+  if (activeOwner !== null) return
+  bindCloudSyncIdentity(owner)
 }
 
 type SyncOutcome = {
@@ -172,13 +183,13 @@ export async function syncCloudProgress(
   if (typeof window === 'undefined' || !owner || !owner.startsWith('user:')) {
     return false
   }
-  // A stale callback (progress/consent/online listener captured before
-  // sign-out or an account switch) must not resurrect the old identity
-  // or switch the lifecycle back: identity changes only happen through
-  // bindCloudSyncIdentity from the confirmed identity source.
-  if (activeOwner !== null && activeOwner !== owner) return false
-  if (activeOwner === null && invalidatedOwner === owner) return false
-  bindCloudSyncIdentity(owner)
+  // Sync never binds or restores an identity by itself. Only the owner
+  // already confirmed through bindCloudSyncIdentity (the confirmed
+  // identity source) may sync, so a stale callback captured before an
+  // A → B switch and sign-out cannot resurrect either old identity or
+  // issue a request — there is no tombstone to overwrite, the active
+  // binding is the single authority.
+  if (activeOwner !== owner) return false
   const epoch = identityEpoch
   const force = options?.force === true
 
@@ -269,7 +280,6 @@ export async function syncCloudProgress(
 export function resetCloudProgressSyncForTests() {
   identityEpoch += 1
   activeOwner = null
-  invalidatedOwner = null
   inFlight?.controller.abort()
   inFlight = null
   lastSyncedSignature.clear()
