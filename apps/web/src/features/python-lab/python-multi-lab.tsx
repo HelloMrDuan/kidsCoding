@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import {gradeMultiCases,pythonPracticeLessons,isCustomArgsDifferentFromCases,type MultiPythonLessonId} from './python-multi-grade'
 import {pythonHintLayers,type PythonHintLayers} from './python-error-hints'
+import {sendPythonLabRun} from './python-runtime-assets'
 import {downloadPythonFile} from '@/features/progress/python-download'
 import {isKnownOwner} from '@/features/lessons/legacy-draft-claim'
 import {readOwnerScoped, writeOwnerScoped} from '@/features/lessons/owner-scoped-storage'
@@ -142,7 +143,14 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
     setBusy(true);setPassed(false);setPassedCount(0);setObserved([])
     setStatus('正在加载 Pyodide 并开始真实多用例运行……')
     timeout.current=setTimeout(()=>{frame.current?.contentWindow?.postMessage({kind:'STOP',id:id.current},'*');active.current=false;setBusy(false);setStatus('引擎加载超时，请检查网络。')},35000)
-    frame.current.contentWindow.postMessage({kind:'RUN_TESTS',id:id.current,source,tests:lesson.cases.map(t=>({function:t.function,args:[...t.args]}))},'*')
+    const runId=id.current
+    void sendPythonLabRun(frame.current.contentWindow,{kind:'RUN_TESTS',id:runId,source,tests:lesson.cases.map(t=>({function:t.function,args:[...t.args]}))}).catch((error:unknown)=>{
+      if(!active.current||id.current!==runId)return
+      if(timeout.current)clearTimeout(timeout.current)
+      active.current=false;setBusy(false)
+      setStatus(error instanceof Error?error.message:'Python 引擎文件加载失败。请检查网络后重试。')
+      setHintLayers(pythonHintLayers('Python 引擎加载失败'))
+    })
   }
   function runCustom(){
     if(customBusy||!ready||!frame.current?.contentWindow)return
@@ -153,7 +161,13 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
     customArgsRef.current=[...customArgs]
     setCustomBusy(true);setCustomResult(null)
     customTimeout.current=setTimeout(()=>{frame.current?.contentWindow?.postMessage({kind:'STOP',id:customId.current},'*');customActive.current=false;setCustomBusy(false);setCustomResult('引擎加载超时，请检查网络。')},35000)
-    frame.current.contentWindow.postMessage({kind:'RUN_CUSTOM',id:customId.current,source,function:lesson.cases[0].function,args:[...customArgs]},'*')
+    const customRunId=customId.current
+    void sendPythonLabRun(frame.current.contentWindow,{kind:'RUN_CUSTOM',id:customRunId,source,function:lesson.cases[0].function,args:[...customArgs]}).catch((error:unknown)=>{
+      if(!customActive.current||customId.current!==customRunId)return
+      if(customTimeout.current)clearTimeout(customTimeout.current)
+      customActive.current=false;setCustomBusy(false)
+      setCustomResult(error instanceof Error?error.message:'Python 引擎文件加载失败。请检查网络后重试。')
+    })
   }
   if (!isKnownOwner(owner) || !hydrated) {
     return <main className="min-h-screen px-4 py-8"><p role="alert">当前账号无法确认，课堂草稿已锁定。请刷新页面后重试。</p></main>

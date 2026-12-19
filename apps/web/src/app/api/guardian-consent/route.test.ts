@@ -13,7 +13,7 @@ import { GET, POST } from './route'
 describe('guardian consent API', () => {
   const getUser = vi.fn()
   const eq = vi.fn()
-  const maybeSingle = vi.fn()
+  const inFilter = vi.fn()
   const upsert = vi.fn()
   const select = vi.fn()
   const from = vi.fn()
@@ -22,8 +22,8 @@ describe('guardian consent API', () => {
     vi.clearAllMocks()
     mocks.hasSupabaseEnv.mockReturnValue(true)
     getUser.mockResolvedValue({ data: { user: { id: 'account-123' } }, error: null })
-    maybeSingle.mockResolvedValue({ data: null, error: null })
-    eq.mockReturnValue({ eq, maybeSingle })
+    inFilter.mockResolvedValue({ data: [], error: null })
+    eq.mockReturnValue({ eq, in: inFilter })
     select.mockReturnValue({ eq })
     upsert.mockResolvedValue({ error: null })
     from.mockReturnValue({ select, upsert })
@@ -50,37 +50,109 @@ describe('guardian consent API', () => {
     expect(from).toHaveBeenCalledWith('guardian_consents')
     expect(select).toHaveBeenCalledWith('scope,granted_at')
     expect(eq).toHaveBeenCalledWith('user_id', 'account-123')
-    expect(eq).toHaveBeenCalledWith('scope', 'cloud-drafts')
-    await expect(response.json()).resolves.toEqual({ granted: false, grantedAt: null })
+    expect(inFilter).toHaveBeenCalledWith('scope', ['cloud-drafts', 'cloud-progress'])
+    await expect(response.json()).resolves.toEqual({
+      granted: false, grantedAt: null, progressGranted: false, progressGrantedAt: null,
+    })
   })
 
   it('reports granted with the stored timestamp when a row exists', async () => {
-    maybeSingle.mockResolvedValueOnce({ data: { scope: 'cloud-drafts', granted_at: '2026-10-28T00:00:00Z' }, error: null })
+    inFilter.mockResolvedValueOnce({ data: [{ scope: 'cloud-drafts', granted_at: '2026-10-28T00:00:00Z' }], error: null })
     const response = await GET()
     expect(response.status).toBe(200)
-    await expect(response.json()).resolves.toEqual({ granted: true, grantedAt: '2026-10-28T00:00:00Z' })
+    // Legacy works-only grant: progress sync is NOT silently widened.
+    await expect(response.json()).resolves.toEqual({
+      granted: true, grantedAt: '2026-10-28T00:00:00Z',
+      progressGranted: false, progressGrantedAt: null,
+    })
+  })
+
+  it('reports progress consent separately when both scopes exist', async () => {
+    inFilter.mockResolvedValueOnce({ data: [
+      { scope: 'cloud-drafts', granted_at: '2026-10-28T00:00:00Z' },
+      { scope: 'cloud-progress', granted_at: '2026-12-19T00:00:00Z' },
+    ], error: null })
+    const response = await GET()
+    await expect(response.json()).resolves.toEqual({
+      granted: true, grantedAt: '2026-10-28T00:00:00Z',
+      progressGranted: true, progressGrantedAt: '2026-12-19T00:00:00Z',
+    })
   })
 
   it('reports storage failure on status read instead of ungranted', async () => {
-    maybeSingle.mockResolvedValueOnce({ data: null, error: { message: 'db-down' } })
+    inFilter.mockResolvedValueOnce({ data: null, error: { message: 'db-down' } })
     const response = await GET()
     expect(response.status).toBe(503)
     expect((await response.json()).error).toBe('cloud-draft-storage-unavailable')
   })
 
-  it('grants only the server-fixed scope for the session account', async () => {
+  // 反例 2: legacy empty POST (scope version 1, works-only UI text)
+  // grants cloud-drafts only and must never widen to cloud-progress.
+  it('legacy empty POST grants works only, never progress', async () => {
+    const response = await POST(new Request('http://localhost/api/guardian-consent', {
+      method: 'POST', body: '{}',
+    }))
+    expect(response.status).toBe(200)
+    expect(upsert).toHaveBeenCalledWith(
+      [{ user_id: 'account-123', scope: 'cloud-drafts', granted_at: expect.any(String) }],
+      { onConflict: 'user_id,scope' },
+    )
+    await expect(response.json()).resolves.toEqual({
+      granted: true, grantedAt: expect.any(String),
+      progressGranted: false, progressGrantedAt: null,
+      owner: 'user:account-123', consentScopeVersion: 1,
+    })
+  })
+
+  it('legacy POST preserves an existing progress grant without re-granting it', async () => {
+    inFilter.mockResolvedValueOnce({ data: [
+      { scope: 'cloud-drafts', granted_at: '2026-12-19T00:00:00Z' },
+      { scope: 'cloud-progress', granted_at: '2026-12-18T00:00:00Z' },
+    ], error: null })
     const response = await POST(new Request('http://localhost/api/guardian-consent', {
       method: 'POST', body: JSON.stringify({ userId: 'other-user', scope: 'everything' }),
     }))
     expect(response.status).toBe(200)
+    const saved = upsert.mock.calls[0][0]
+    expect(saved.map((row: { scope: string }) => row.scope)).toEqual(['cloud-drafts'])
+    expect(saved[0].user_id).toBe('account-123')
+    await expect(response.json()).resolves.toMatchObject({
+      progressGranted: true, progressGrantedAt: '2026-12-18T00:00:00Z',
+    })
+  })
+
+  // 反例 2: version-2 widening requires expected owner matching the
+  // real session; stale page / account switch is rejected, nothing granted.
+  it('version-2 widening requires matching expected owner', async () => {
+    const post = (body: unknown) => POST(new Request('http://localhost/api/guardian-consent', {
+      method: 'POST', body: JSON.stringify(body),
+    }))
+    expect((await post({ consentScopeVersion: 2 })).status).toBe(400)
+    const mismatch = await post({ consentScopeVersion: 2, expectedOwner: 'user:other-user' })
+    expect(mismatch.status).toBe(409)
+    expect((await mismatch.json()).error).toBe('identity-mismatch')
+    expect((await post({ consentScopeVersion: 3, expectedOwner: 'user:account-123' })).status).toBe(400)
+    expect(upsert).not.toHaveBeenCalled()
+  })
+
+  it('version-2 grant with matching owner records both server-fixed scopes', async () => {
+    const response = await POST(new Request('http://localhost/api/guardian-consent', {
+      method: 'POST',
+      body: JSON.stringify({ consentScopeVersion: 2, expectedOwner: 'user:account-123', scope: 'everything' }),
+    }))
+    expect(response.status).toBe(200)
     expect(upsert).toHaveBeenCalledWith(
-      { user_id: 'account-123', scope: 'cloud-drafts', granted_at: expect.any(String) },
+      [
+        { user_id: 'account-123', scope: 'cloud-drafts', granted_at: expect.any(String) },
+        { user_id: 'account-123', scope: 'cloud-progress', granted_at: expect.any(String) },
+      ],
       { onConflict: 'user_id,scope' },
     )
-    const saved = upsert.mock.calls[0][0]
-    expect(saved).not.toHaveProperty('userId')
-    expect(saved.scope).toBe('cloud-drafts')
-    await expect(response.json()).resolves.toEqual({ granted: true, grantedAt: expect.any(String) })
+    await expect(response.json()).resolves.toEqual({
+      granted: true, grantedAt: expect.any(String),
+      progressGranted: true, progressGrantedAt: expect.any(String),
+      owner: 'user:account-123', consentScopeVersion: 2,
+    })
   })
 
   it('rejects cross-origin grants and reports storage failure', async () => {

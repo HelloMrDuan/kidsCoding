@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { gradeFirstPythonLesson, PYTHON_TRIAL_EXPECTED_OUTPUT, PYTHON_TRIAL_LESSON_ID } from './python-lab-grade'
+import { sendPythonLabRun } from './python-runtime-assets'
 import { pythonHintLayers, type PythonHintLayers } from './python-error-hints'
 import { downloadPythonFile } from '@/features/progress/python-download'
 import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
@@ -145,9 +146,19 @@ export function PythonTrialLab() {
       frame.current?.contentWindow?.postMessage({kind:'STOP',id}, '*')
       active.current = false
       setBusy(false)
-      setStatus('Python 引擎加载超时。请确认网络可以访问 jsDelivr，然后重试。')
+      setStatus('Python 引擎加载超时。请检查网络后重试。')
     }, 35000)
-    frame.current.contentWindow.postMessage({kind:'RUN',id,source}, '*')
+    const target = frame.current.contentWindow
+    void sendPythonLabRun(target, {kind:'RUN',id,source}).catch((error: unknown) => {
+      if (!active.current || requestId.current !== id) return
+      if (timeout.current) clearTimeout(timeout.current)
+      active.current = false
+      setBusy(false)
+      setStatus(error instanceof Error ? error.message : 'Python 引擎文件加载失败。请检查网络后重试。')
+      // OPS-103: self-hosted asset failure bypasses the sandbox RESULT
+      // path that used to surface engine hints; restore them here.
+      setHintLayers(pythonHintLayers('Python 引擎加载失败'))
+    })
   }
 
   function reset() {
@@ -177,7 +188,7 @@ export function PythonTrialLab() {
           <p className="mt-3 text-base leading-8 text-slate-600">任务：让 Python 程序只打印一行：<strong>{PYTHON_TRIAL_EXPECTED_OUTPUT}</strong>。自己修改代码，再点击运行。</p>
           {/* OPS-102 coach read-aloud; static clip pending generation, TTS fallback until then. */}
           <ReadAloudButton text={`任务：让 Python 程序只打印一行：${PYTHON_TRIAL_EXPECTED_OUTPUT}。自己修改代码，再点击运行。`} testId="python-read-task" label="听任务" audioKey="P0-U1-L01/task" className="kc-read-aloud-sm" />
-          <p className="mt-3 text-sm text-amber-800">当前是浏览器本地实验关卡：不提交作品、不保存正式学习进度，也不代表 Python 课程已全面开放。首次运行需要下载 Pyodide。</p>
+          <p className="mt-3 text-sm text-amber-800">当前是浏览器本地实验关卡：不提交作品、不保存正式学习进度，也不代表 Python 课程已全面开放。首次运行需要加载 Python 引擎。</p>
         </header>
         <div className="grid gap-5 lg:grid-cols-[1.1fr_1fr]">
           <section className="rounded-[2rem] bg-white p-5 shadow-sm md:p-7">

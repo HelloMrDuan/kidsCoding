@@ -90,7 +90,7 @@ export default async function ParentOverviewPage() {
     { data: badgeRecords },
     { data: projectSnapshots },
     { data: entitlement },
-    { data: consent },
+    { data: consents },
   ] = await Promise.all([
     loadLaunchCurriculum(),
     supabase.from('child_profiles').select('*').eq('user_id', user.id).single(),
@@ -109,15 +109,21 @@ export default async function ParentOverviewPage() {
       .maybeSingle(),
     supabase
       .from('guardian_consents')
-      .select('granted_at')
+      .select('scope,granted_at')
       .eq('user_id', user.id)
-      .eq('scope', 'cloud-drafts')
-      .maybeSingle(),
+      .in('scope', ['cloud-drafts', 'cloud-progress']),
   ])
 
   if (!profile) {
     redirect('/auth/bind')
   }
+
+  // OPS-103 F-02: works consent and progress-sync consent are separate
+  // scopes. A legacy works-only grant keeps works storage working but
+  // does not authorize progress sync until the guardian confirms the
+  // explicitly expanded scope below.
+  const worksConsent = (consents ?? []).some((row) => row.scope === 'cloud-drafts')
+  const progressConsent = (consents ?? []).some((row) => row.scope === 'cloud-progress')
 
   const summary = buildParentOverview({
     profile,
@@ -157,15 +163,22 @@ export default async function ParentOverviewPage() {
             </div>
 
             <div className="rounded-[1.4rem] bg-white p-4">
-              <p className="text-sm font-semibold text-slate-500">云端作品监护人同意</p>
-              {consent ? (
+              <p className="text-sm font-semibold text-slate-500">监护人同意（云端作品与学习进度同步）</p>
+              {worksConsent && progressConsent ? (
                 <p className="mt-2 text-sm leading-7 text-slate-600" data-testid="guardian-consent-status">
-                  已确认监护人同意：孩子的云端作品按保留策略保存，可随时删除。
+                  已确认监护人同意：孩子的云端作品按保留策略保存、可随时删除；学习进度（课程完成记录）会在登录设备间同步。
                 </p>
+              ) : worksConsent ? (
+                <div className="mt-2 space-y-3">
+                  <p className="text-sm leading-7 text-slate-600" data-testid="guardian-consent-status">
+                    已确认云端作品的监护人同意，作品保存不受影响。学习进度同步是新增范围，尚未授权：确认后，课程完成记录才会在登录设备间同步；不确认则进度只保存在本机。
+                  </p>
+                  <GuardianConsentButton />
+                </div>
               ) : (
                 <div className="mt-2 space-y-3">
                   <p className="text-sm leading-7 text-slate-600" data-testid="guardian-consent-status">
-                    尚未确认监护人同意，请监护人确认。
+                    尚未确认监护人同意，请监护人确认。同意范围包含：孩子的云端作品保存，以及学习进度（课程完成记录）在登录设备间同步。
                   </p>
                   <GuardianConsentButton />
                 </div>
@@ -180,7 +193,7 @@ export default async function ParentOverviewPage() {
                 </p>
                 <p className="mt-1 text-sm text-slate-500">
                   上为云端启蒙主线统计；本机全课程统一进度 <UnifiedCompletionChip />
-                  （含 G0–G3/Python 等本机完成，未同步云端）
+                  （含 G0–G3/Python 等完成；确认含学习进度同步的监护人同意后自动与云端同步）
                 </p>
               </article>
               <article className="kc-panel-3d rounded-[1.4rem] p-4">

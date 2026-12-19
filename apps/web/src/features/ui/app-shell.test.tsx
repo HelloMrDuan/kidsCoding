@@ -26,9 +26,11 @@ describe('AppShell (frozen V2 global shell)', () => {
     expect(screen.queryByText('编程课堂')).toBeNull()
     const bottom = screen.getByRole('navigation', { name: '底部导航' })
     expect(bottom.textContent).not.toContain('课堂')
-    // The menu-only identity request is gone: the shell never asks for the owner.
+    // OPS-103: the account menu resolves identity from the one owner
+    // endpoint (guest here, so no sign-out entry is rendered).
     await new Promise((resolve) => setTimeout(resolve, 0))
-    expect(mockFetch).not.toHaveBeenCalled()
+    expect(mockFetch).toHaveBeenCalledWith('/api/lesson-draft-owner', { cache: 'no-store' })
+    expect(screen.queryByTestId('account-sign-out')).toBeNull()
   })
 
   it('keeps exactly four bottom-bar entries: 首页 / 地图 / 作品 / 家长', () => {

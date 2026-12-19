@@ -12,6 +12,12 @@ body { font-family: system-ui, sans-serif; overflow: hidden; }
 }
 @media (max-width: 450px) {
   #scratch-root { overflow-x: clip; }
+  /* OPS-103: fit-content shrinks the target pane to the small stage width
+     (242px at 390px viewport), hiding later sprites behind the add button
+     and making them untappable. Full width keeps every sprite reachable;
+     the stage canvas itself stays 240x180 centered, undistorted. */
+  #scratch-root [class*="gui_stage-and-target-wrapper"] { width: 100%; }
+  #scratch-root [class*="gui_target-wrapper"] { width: 100%; }
   #scratch-root [aria-label="放大舞台"], #scratch-root [aria-label="进入全屏模式"] { display: none; }
   /* Keep room next to Scratch's native fixed-width flyout for the script. */
   #scratch-root [class*="gui_editor-wrapper"] { width: 125%; height: max(665px, 94dvh); zoom: .8; }

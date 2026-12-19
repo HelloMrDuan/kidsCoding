@@ -150,3 +150,39 @@ test('开发默认行为回归：无 CORS、/ 返回 host.html、/static 映射 
   assert.equal((await get(base, '/health')).status, 404)
   assert.equal((await get(base, '/')).headers.get('access-control-allow-origin'), null)
 })
+
+test('OPS-103 首载优化：gzip、缓存头与 ETag 再验证', async (t) => {
+  const site = makeSite()
+  t.after(() => rmSync(site, { recursive: true, force: true }))
+  writeFileSync(join(site, 'scratch-gui-standalone.js'), '// gui\n' + 'x'.repeat(8192))
+  writeFileSync(join(site, 'chunks', 'fetch-worker.fe2e24cb1cb9c7fefabe.js'), '// chunk\n' + 'y'.repeat(4096))
+  const { child, base } = await startServer(site, 18714, { SCRATCH_HOST_MODE: 'prod' })
+  t.after(() => stopServer(child))
+
+  // 大文本资源 + Accept-Encoding: gzip -> 压缩传输，正文仍可读。
+  const gz = await fetch(base + '/scratch-gui-standalone.js', { headers: { 'accept-encoding': 'gzip' } })
+  assert.equal(gz.status, 200)
+  assert.equal(gz.headers.get('content-encoding'), 'gzip')
+  assert.equal(gz.headers.get('cache-control'), 'public, max-age=3600')
+  assert.match(await gz.text(), /^\/\/ gui\nx+$/)
+
+  // 不接受 gzip 时不压缩、带 Content-Length。
+  const plain = await fetch(base + '/scratch-gui-standalone.js', { headers: { 'accept-encoding': 'identity' } })
+  assert.equal(plain.headers.get('content-encoding'), null)
+  assert.equal(Number(plain.headers.get('content-length')), 8199)
+  await plain.text()
+
+  // 内容哈希命名的 chunk -> immutable 长缓存。
+  const chunk = await get(base, '/chunks/fetch-worker.fe2e24cb1cb9c7fefabe.js')
+  assert.equal(chunk.headers.get('cache-control'), 'public, max-age=31536000, immutable')
+
+  // 入口文件 no-cache；ETag 再验证命中返回 304 且无正文。
+  const index = await fetch(base + '/')
+  assert.equal(index.headers.get('cache-control'), 'no-cache')
+  const etag = index.headers.get('etag')
+  assert.ok(etag)
+  await index.text()
+  const revalidated = await fetch(base + '/', { headers: { 'if-none-match': etag } })
+  assert.equal(revalidated.status, 304)
+  assert.equal(await revalidated.text(), '')
+})

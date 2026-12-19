@@ -1,3 +1,5 @@
+import { launchLessons } from '@/content/curriculum/launch-lessons'
+
 type ParentOverviewInput = {
   profile: { display_name: string; recommended_start_level: string }
   progressRecords: Array<{ lesson_id: string; status: string; stars?: number }>
@@ -69,9 +71,17 @@ export function buildParentOverview({
   lessonCatalog,
   hasLaunchPack,
 }: ParentOverviewInput) {
-  const completedLessonCount = progressRecords.filter(
-    (item) => item.status === 'completed',
-  ).length
+  // OPS-103 F-03: the enlightenment (启蒙) count only ever counts the 12
+  // real launch lesson ids. Cloud-synced completions from other routes
+  // (G0–G3/Python/A0) live in the same progress_records table and belong
+  // to the unified all-course statistic, never to enlightenment
+  // graduation. Duplicate rows for one lesson count once.
+  const launchIds = new Set(launchLessons.map((lesson) => lesson.id))
+  const completedLessonCount = new Set(
+    progressRecords
+      .filter((item) => item.status === 'completed' && launchIds.has(item.lesson_id))
+      .map((item) => item.lesson_id),
+  ).size
   const earnedStarCount = progressRecords.reduce(
     (totalStars, item) => totalStars + (item.stars ?? 0),
     0,

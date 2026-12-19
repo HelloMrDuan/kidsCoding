@@ -5406,6 +5406,18 @@
               "acceptance": ["44 节朗读按钮与播放验证。", "33 节详情步骤非空。", "A0 正常路径可进课堂。"],
               "evidence": { "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/670", "verification": "667 段新增录音已生成并入 manifest/运行时索引：3870 条引用、3440 段 MP3、missingClips=0，原 3203 条/2773 段不变；--verify 覆盖文件 SHA-256/字节数/冻结清单/生成报告/manifest/索引一致性含负向测试；真实课堂数据覆盖测试派生恰 667 条；44 节逐课静态 MP3 播放 44/44（正式开放 43 节与 G2-U2-L02 内部预览 1 节分开统计）；33 节详情步骤逐项核对一致；A0 正常路径 PASS；生产预览变量防呆 env-check FAIL。完成回顾播放、Scratch 编辑器本体三端 NOT_RUN，登录四项 BLOCKED，合并后纳入统一预发布验收。" },
               "notes": "基线 main 53da2111。productionApproved=false，不自动合并/部署。G2-U2-L02 保持默认不开放、服务端门禁不变，内部预览验收不计入正式开放统计。待另行定向处理：A0 收音机错误分类可通过（教学判定问题，本轮不扩大整改）；D1-D5 P3 观察（P0 第1步标题/kindLabel、G2 详情顺序来源、P0-U1-L06 名片预览未入路线、本课作品徽标口径、A0 debug 任务数据与渲染不一致）；P3 Python 4 节朗读无录音 TTS 降级。"
+            },
+            {
+              "id": "OPS-103",
+              "title": "账号退出/云端进度同步/Python运行/390编辑器定向整改",
+              "priority": "P1",
+              "category": "OPS",
+              "status": "in_progress",
+              "dependencies": ["OPS-102"],
+              "scope": "统一账户菜单与退出登录、监护人同意后统一进度云同步与跨设备恢复、账号隔离、P0 Python 运行超时根因、390px Scratch 分类栏、首载构成分析、G3 完成回顾抽验。productionApproved=false，不自动合并/部署，不扩大 102 开放范围，服务端门禁不变。",
+              "acceptance": ["退出/刷新/重新登录/账号切换真实浏览器验证，数据不串读。", "监护人同意后登录完成课程，本地与 DB 同步一致，新设备恢复。", "P0 Python 真实运行判定通过。", "390 分类栏可用，平板/PC 无回归。"],
+              "evidence": { "pr": null, "verification": "PR #672 HEAD 494e8f07 CI 91 成功/5 跳过/0 失败，上一轮三反例独立复审通过；身份生命周期收尾（A→B→退出旧回调零请求、sync 不自行绑定、退出失败恢复不覆盖新身份）本地单测通过，证据见 workspace/ops103/fix-f3.md。真实 Supabase 双账号验收待隔离预发布执行。" },
+              "notes": "基线 main 5a7095fc。productionApproved=false。"
             }
   ]
 }

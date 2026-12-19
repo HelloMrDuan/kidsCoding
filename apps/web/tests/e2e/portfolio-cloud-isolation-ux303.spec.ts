@@ -30,7 +30,9 @@ test('Logged-out: local works shown, cloud section explains login, no cloud data
   await expect(page.getByTestId('cloud-drafts-status')).toContainText('不保存正式成绩')
   await page.getByTestId('cloud-upload-drafts').click()
   await expect(page.getByTestId('cloud-drafts-status')).toContainText('请先登录账号')
-  await expect(page.locator('a[href="/auth/bind"]')).toBeVisible()
+  // OPS-103 account menu adds a second /auth/bind link (guest avatar);
+  // target the portfolio cloud-section login link by its accessible name.
+  await expect(page.getByRole('link', { name: '去登录 / 绑定账号 →' })).toBeVisible()
   await expect(page.getByText('仅在账号云端')).toHaveCount(0)
 })
 

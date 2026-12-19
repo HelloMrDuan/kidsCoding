@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { isKnownOwner } from '@/features/lessons/legacy-draft-claim'
+import { sendPythonLabRun } from '@/features/python-lab/python-runtime-assets'
 import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
 import {
   confusionMatrix,
@@ -183,9 +184,15 @@ export function AiPythonU1L06Lab() {
       frame.current?.contentWindow?.postMessage({ kind: 'STOP', id }, '*')
       active.current = false
       setBusy(null)
-      setStatus('Python 引擎加载超时。请确认网络可以访问 jsDelivr，然后重试。')
+      setStatus('Python 引擎加载超时。请检查网络后重试。')
     }, 35000)
-    frame.current.contentWindow.postMessage({ kind: 'RUN', id, source: built.transmitted }, '*')
+    void sendPythonLabRun(frame.current.contentWindow, { kind: 'RUN', id, source: built.transmitted }).catch((error: unknown) => {
+      if (!active.current || requestId.current !== id) return
+      if (timeout.current) clearTimeout(timeout.current)
+      active.current = false
+      setBusy(null)
+      setStatus(error instanceof Error ? error.message : 'Python 引擎文件加载失败。请检查网络后重试。')
+    })
   }
 
   function lengthLine(rule: RuleId): string {
