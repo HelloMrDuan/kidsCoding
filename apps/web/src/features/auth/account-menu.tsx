@@ -3,36 +3,39 @@
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 
+import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
+import {
+  bindCloudSyncIdentity,
+  invalidateCloudSyncIdentity,
+} from '@/features/progress/cloud-progress-sync'
 import { createBrowserSupabaseClient } from '@/lib/supabase/browser'
 
 /**
- * OPS-103: unified account menu in the top bar. Identity comes from the one
- * server-resolved source (`/api/lesson-draft-owner`); only a confirmed
- * `user:` owner gets the sign-out entry. Guests keep the plain avatar link
- * to the bind page. Sign-out clears the Supabase session (cookies) and
- * lands on /auth/bind; local owner-scoped data stays keyed by owner, so
- * the next account never reads the previous account's progress/drafts.
+ * OPS-103: unified account menu in the top bar. Identity comes from the
+ * one shared source (`useResolvedDraftOwner`, same as progress/drafts),
+ * including its focus/storage/visibility revalidation, so an account
+ * switch in another tab drops the stale user state fail-closed instead
+ * of keeping the previous account's menu. Only a confirmed `user:` owner
+ * gets the sign-out entry; guests keep the plain avatar link.
+ *
+ * F-04 sign-out: pending cloud sync for this identity is cancelled
+ * first; the Supabase signOut error is checked and the session is
+ * verified gone before landing on /auth/bind. Any failure is shown in
+ * the menu and the user stays signed in — never a fake sign-out.
  */
 export function AccountMenu() {
-  const [owner, setOwner] = useState<string | null>(null)
+  const owner = useResolvedDraftOwner()
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [signOutError, setSignOutError] = useState<string | null>(null)
   const rootRef = useRef<HTMLDivElement>(null)
 
+  // Identity changed (switch/sign-out/other tab): never keep the previous
+  // account's open menu or error state.
   useEffect(() => {
-    let cancelled = false
-    fetch('/api/lesson-draft-owner', { cache: 'no-store' })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data) => {
-        if (!cancelled) setOwner(typeof data?.owner === 'string' ? data.owner : null)
-      })
-      .catch(() => {
-        if (!cancelled) setOwner(null)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [])
+    setOpen(false)
+    setSignOutError(null)
+  }, [owner])
 
   useEffect(() => {
     if (!open) return
@@ -60,11 +63,26 @@ export function AccountMenu() {
 
   async function signOut() {
     setBusy(true)
+    setSignOutError(null)
+    // F-01: cancel this identity's pending sync before the session ends,
+    // so no late response can write after sign-out.
+    invalidateCloudSyncIdentity()
     try {
-      await createBrowserSupabaseClient().auth.signOut()
+      const client = createBrowserSupabaseClient()
+      const { error } = await client.auth.signOut()
+      if (error) throw error
+      // Only a verifiably cleared session counts as signed out.
+      const { data, error: sessionError } = await client.auth.getSession()
+      if (sessionError || data.session) {
+        throw sessionError ?? new Error('session-not-cleared')
+      }
     } catch {
-      // Session cookies may already be gone; still leave to the bind page
-      // so the UI never claims a signed-in state it cannot prove.
+      // Still signed in: restore the sync lifecycle for this identity
+      // and tell the user plainly instead of navigating away.
+      bindCloudSyncIdentity(owner)
+      setBusy(false)
+      setSignOutError('退出失败，登录状态未清除，请重试。')
+      return
     }
     window.location.href = '/auth/bind'
   }
@@ -136,6 +154,15 @@ export function AccountMenu() {
           >
             {busy ? '正在退出…' : '退出登录'}
           </button>
+          {signOutError ? (
+            <p
+              role="alert"
+              data-testid="account-sign-out-error"
+              style={{ margin: 0, padding: '6px 12px 8px', color: '#b91c1c', fontSize: 13, fontWeight: 600 }}
+            >
+              {signOutError}
+            </p>
+          ) : null}
         </div>
       ) : null}
     </div>

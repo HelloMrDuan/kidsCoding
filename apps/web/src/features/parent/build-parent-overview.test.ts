@@ -11,8 +11,8 @@ describe('buildParentOverview', () => {
         display_name: '小小创作者',
         recommended_start_level: 'starter',
       },
-      progressRecords: Array.from({ length: 12 }, (_, index) => ({
-        lesson_id: `lesson-${String(index + 1).padStart(2, '0')}`,
+      progressRecords: launchLessons.map((lesson) => ({
+        lesson_id: lesson.id,
         status: 'completed',
         stars: 3,
       })),
@@ -31,6 +31,7 @@ describe('buildParentOverview', () => {
       hasLaunchPack: false,
     })
 
+    expect(summary.completedLessonCount).toBe(12)
     expect(summary.recentProjectCount).toBe(1)
     expect(summary.earnedStarCount).toBe(36)
     expect(summary.nextAction).toContain('启蒙毕业作品')
@@ -197,5 +198,69 @@ describe('buildParentOverview', () => {
 
     expect(summary.earnedStarCount).toBe(6)
     expect(summary.completedLessonCount).toBe(2)
+  })
+})
+
+describe('buildParentOverview enlightenment isolation (OPS-103 F-03)', () => {
+  const base = {
+    profile: { display_name: '小小创作者', recommended_start_level: 'starter' },
+    cardRecords: [],
+    badgeRecords: [],
+    projectSnapshots: [],
+    lessonCatalog: launchLessons,
+    hasLaunchPack: false,
+  }
+
+  it('other-route completions never count toward enlightenment graduation', () => {
+    const summary = buildParentOverview({
+      ...base,
+      progressRecords: [
+        // 12+ completions, but none of them are launch lessons.
+        ...Array.from({ length: 12 }, (_, index) => ({
+          lesson_id: `G0-U1-L${String(index + 1).padStart(2, '0')}`,
+          status: 'completed',
+          stars: 3,
+        })),
+        { lesson_id: 'G1-U1-L01', status: 'completed', stars: 3 },
+        { lesson_id: 'P0-U1-L01', status: 'completed', stars: 3 },
+      ],
+    })
+    expect(summary.completedLessonCount).toBe(0)
+    expect(summary.nextAction).not.toContain('已经完成启蒙毕业作品')
+  })
+
+  it('mixed progress counts only the real launch ids, once each', () => {
+    const summary = buildParentOverview({
+      ...base,
+      progressRecords: [
+        { lesson_id: 'lesson-01-forest-hello', status: 'completed', stars: 3 },
+        { lesson_id: 'lesson-01-forest-hello', status: 'completed', stars: 3 },
+        { lesson_id: 'lesson-02-forest-greeting', status: 'completed', stars: 2 },
+        { lesson_id: 'lesson-03-forest-story', status: 'in_progress', stars: 1 },
+        { lesson_id: 'G0-U1-L01', status: 'completed', stars: 3 },
+        { lesson_id: 'G3-U1-L01', status: 'completed', stars: 3 },
+        { lesson_id: 'G2-U2-L02', status: 'completed', stars: 0 },
+      ],
+    })
+    expect(summary.completedLessonCount).toBe(2)
+    expect(summary.nextAction).not.toContain('已经完成启蒙毕业作品')
+  })
+
+  it('11 launch + many other-route completions still has not graduated', () => {
+    const summary = buildParentOverview({
+      ...base,
+      progressRecords: [
+        ...launchLessons.slice(0, 11).map((lesson) => ({
+          lesson_id: lesson.id,
+          status: 'completed',
+          stars: 3,
+        })),
+        { lesson_id: 'G0-U1-L01', status: 'completed', stars: 3 },
+        { lesson_id: 'G1-U1-L01', status: 'completed', stars: 3 },
+        { lesson_id: 'G2-U1-L01', status: 'completed', stars: 3 },
+      ],
+    })
+    expect(summary.completedLessonCount).toBe(11)
+    expect(summary.nextAction).not.toContain('已经完成启蒙毕业作品')
   })
 })

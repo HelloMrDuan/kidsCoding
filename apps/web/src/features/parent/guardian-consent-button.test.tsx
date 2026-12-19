@@ -19,6 +19,8 @@ describe('guardian consent button', () => {
   it('posts the grant and refreshes the status on success', async () => {
     const fetchImpl = vi.fn().mockResolvedValue({ ok: true })
     vi.stubGlobal('fetch', fetchImpl)
+    const onConsentGranted = vi.fn()
+    window.addEventListener('kc-guardian-consent-granted', onConsentGranted)
     render(<GuardianConsentButton />)
     fireEvent.click(screen.getByTestId('guardian-consent-grant'))
     await waitFor(() => {
@@ -27,6 +29,9 @@ describe('guardian consent button', () => {
     await waitFor(() => {
       expect(refresh).toHaveBeenCalled()
     })
+    // F-02: granting consent immediately triggers progress sync.
+    expect(onConsentGranted).toHaveBeenCalledTimes(1)
+    window.removeEventListener('kc-guardian-consent-granted', onConsentGranted)
     expect(screen.queryByText('确认失败，请重试。')).toBeNull()
   })
 

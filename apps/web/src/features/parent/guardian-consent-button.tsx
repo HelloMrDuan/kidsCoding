@@ -3,6 +3,8 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 
+import { GUARDIAN_CONSENT_GRANTED_EVENT } from '@/features/progress/cloud-progress-sync'
+
 // CLOUD-105: guardian grant button for the parent overview page. Posts to
 // the guardian-consent API and refreshes the server-rendered status line.
 // Styling reuses the page's existing button class; no new colors or layout.
@@ -17,6 +19,9 @@ export function GuardianConsentButton() {
     try {
       const response = await fetch('/api/guardian-consent', { method: 'POST' })
       if (!response.ok) throw new Error('grant failed')
+      // OPS-103 F-02: consent just granted — trigger progress sync for
+      // the current identity right away instead of waiting for a reload.
+      window.dispatchEvent(new Event(GUARDIAN_CONSENT_GRANTED_EVENT))
       router.refresh()
     } catch {
       setFailed(true)

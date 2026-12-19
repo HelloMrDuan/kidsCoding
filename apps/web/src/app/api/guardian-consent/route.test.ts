@@ -13,7 +13,7 @@ import { GET, POST } from './route'
 describe('guardian consent API', () => {
   const getUser = vi.fn()
   const eq = vi.fn()
-  const maybeSingle = vi.fn()
+  const inFilter = vi.fn()
   const upsert = vi.fn()
   const select = vi.fn()
   const from = vi.fn()
@@ -22,8 +22,8 @@ describe('guardian consent API', () => {
     vi.clearAllMocks()
     mocks.hasSupabaseEnv.mockReturnValue(true)
     getUser.mockResolvedValue({ data: { user: { id: 'account-123' } }, error: null })
-    maybeSingle.mockResolvedValue({ data: null, error: null })
-    eq.mockReturnValue({ eq, maybeSingle })
+    inFilter.mockResolvedValue({ data: [], error: null })
+    eq.mockReturnValue({ eq, in: inFilter })
     select.mockReturnValue({ eq })
     upsert.mockResolvedValue({ error: null })
     from.mockReturnValue({ select, upsert })
@@ -50,37 +50,61 @@ describe('guardian consent API', () => {
     expect(from).toHaveBeenCalledWith('guardian_consents')
     expect(select).toHaveBeenCalledWith('scope,granted_at')
     expect(eq).toHaveBeenCalledWith('user_id', 'account-123')
-    expect(eq).toHaveBeenCalledWith('scope', 'cloud-drafts')
-    await expect(response.json()).resolves.toEqual({ granted: false, grantedAt: null })
+    expect(inFilter).toHaveBeenCalledWith('scope', ['cloud-drafts', 'cloud-progress'])
+    await expect(response.json()).resolves.toEqual({
+      granted: false, grantedAt: null, progressGranted: false, progressGrantedAt: null,
+    })
   })
 
   it('reports granted with the stored timestamp when a row exists', async () => {
-    maybeSingle.mockResolvedValueOnce({ data: { scope: 'cloud-drafts', granted_at: '2026-10-28T00:00:00Z' }, error: null })
+    inFilter.mockResolvedValueOnce({ data: [{ scope: 'cloud-drafts', granted_at: '2026-10-28T00:00:00Z' }], error: null })
     const response = await GET()
     expect(response.status).toBe(200)
-    await expect(response.json()).resolves.toEqual({ granted: true, grantedAt: '2026-10-28T00:00:00Z' })
+    // Legacy works-only grant: progress sync is NOT silently widened.
+    await expect(response.json()).resolves.toEqual({
+      granted: true, grantedAt: '2026-10-28T00:00:00Z',
+      progressGranted: false, progressGrantedAt: null,
+    })
+  })
+
+  it('reports progress consent separately when both scopes exist', async () => {
+    inFilter.mockResolvedValueOnce({ data: [
+      { scope: 'cloud-drafts', granted_at: '2026-10-28T00:00:00Z' },
+      { scope: 'cloud-progress', granted_at: '2026-12-19T00:00:00Z' },
+    ], error: null })
+    const response = await GET()
+    await expect(response.json()).resolves.toEqual({
+      granted: true, grantedAt: '2026-10-28T00:00:00Z',
+      progressGranted: true, progressGrantedAt: '2026-12-19T00:00:00Z',
+    })
   })
 
   it('reports storage failure on status read instead of ungranted', async () => {
-    maybeSingle.mockResolvedValueOnce({ data: null, error: { message: 'db-down' } })
+    inFilter.mockResolvedValueOnce({ data: null, error: { message: 'db-down' } })
     const response = await GET()
     expect(response.status).toBe(503)
     expect((await response.json()).error).toBe('cloud-draft-storage-unavailable')
   })
 
-  it('grants only the server-fixed scope for the session account', async () => {
+  it('grants only the server-fixed scopes for the session account', async () => {
     const response = await POST(new Request('http://localhost/api/guardian-consent', {
       method: 'POST', body: JSON.stringify({ userId: 'other-user', scope: 'everything' }),
     }))
     expect(response.status).toBe(200)
     expect(upsert).toHaveBeenCalledWith(
-      { user_id: 'account-123', scope: 'cloud-drafts', granted_at: expect.any(String) },
+      [
+        { user_id: 'account-123', scope: 'cloud-drafts', granted_at: expect.any(String) },
+        { user_id: 'account-123', scope: 'cloud-progress', granted_at: expect.any(String) },
+      ],
       { onConflict: 'user_id,scope' },
     )
     const saved = upsert.mock.calls[0][0]
-    expect(saved).not.toHaveProperty('userId')
-    expect(saved.scope).toBe('cloud-drafts')
-    await expect(response.json()).resolves.toEqual({ granted: true, grantedAt: expect.any(String) })
+    expect(saved[0]).not.toHaveProperty('userId')
+    expect(saved.map((row: { scope: string }) => row.scope)).toEqual(['cloud-drafts', 'cloud-progress'])
+    await expect(response.json()).resolves.toEqual({
+      granted: true, grantedAt: expect.any(String),
+      progressGranted: true, progressGrantedAt: expect.any(String),
+    })
   })
 
   it('rejects cross-origin grants and reports storage failure', async () => {

@@ -18,6 +18,7 @@ const fakeDb = vi.hoisted(() => ({
   snapshots: [] as Array<Row>,
   entitlement: null as Row | null,
   consent: null as Row | null,
+  consents: [] as Array<Row>,
 }))
 
 function createQuery(table: string) {
@@ -36,7 +37,7 @@ function createQuery(table: string) {
       case 'entitlements':
         return fakeDb.entitlement ? [fakeDb.entitlement] : []
       case 'guardian_consents':
-        return fakeDb.consent ? [fakeDb.consent] : []
+        return fakeDb.consents
       default:
         return []
     }
@@ -44,6 +45,7 @@ function createQuery(table: string) {
   const chain = {
     select: () => chain,
     eq: () => chain,
+    in: () => chain,
     single: async () => ({ data: rows[0] ?? null }),
     maybeSingle: async () => ({ data: rows[0] ?? null }),
     then: (resolve: (value: { data: Array<Row> }) => void) => resolve({ data: rows }),
@@ -115,7 +117,10 @@ function setAccountA() {
   fakeDb.badges = []
   fakeDb.snapshots = [{ lesson_id: 'G0-U1-L01', updated_at: '2026-10-29T08:00:00.000Z' }]
   fakeDb.entitlement = null
-  fakeDb.consent = { granted_at: '2026-10-28T10:00:00.000Z' }
+  fakeDb.consents = [
+    { scope: 'cloud-drafts', granted_at: '2026-10-28T10:00:00.000Z' },
+    { scope: 'cloud-progress', granted_at: '2026-12-19T10:00:00.000Z' },
+  ]
 }
 
 function setAccountB() {
@@ -129,7 +134,7 @@ function setAccountB() {
   fakeDb.badges = []
   fakeDb.snapshots = []
   fakeDb.entitlement = null
-  fakeDb.consent = null
+  fakeDb.consents = []
 }
 
 describe('parent overview growth report (UX-503)', () => {
@@ -151,7 +156,7 @@ describe('parent overview growth report (UX-503)', () => {
     ).toBeTruthy()
     expect(within(section).queryByText('小狐狸认识舞台')).toBeNull()
     expect(
-      screen.getByText('已确认监护人同意：孩子的云端作品按保留策略保存，可随时删除。'),
+      screen.getByText(/已确认监护人同意：孩子的云端作品按保留策略保存、可随时删除；学习进度/),
     ).toBeTruthy()
   })
 
@@ -165,7 +170,16 @@ describe('parent overview growth report (UX-503)', () => {
     expect(within(section).queryByText('指令')).toBeNull()
     expect(within(section).queryByText('小狐狸认识按钮')).toBeNull()
     expect(within(section).queryByText('查看作品回放')).toBeNull()
-    expect(screen.getByText('尚未确认监护人同意，请监护人确认。')).toBeTruthy()
+    expect(screen.getByText(/尚未确认监护人同意，请监护人确认。同意范围包含/)).toBeTruthy()
+    expect(screen.getByText(/学习进度（课程完成记录）在登录设备间同步/)).toBeTruthy()
+  })
+
+  it('legacy works-only consent keeps works, asks before progress sync (F-02)', async () => {
+    fakeDb.consents = [{ scope: 'cloud-drafts', granted_at: '2026-10-28T10:00:00.000Z' }]
+    render(await ParentOverviewPage())
+    expect(screen.getByText(/已确认云端作品的监护人同意，作品保存不受影响/)).toBeTruthy()
+    expect(screen.getByText(/学习进度同步是新增范围，尚未授权/)).toBeTruthy()
+    expect(screen.getByTestId('guardian-consent-grant')).toBeTruthy()
   })
 
   it('renders an empty knowledge state when nothing is completed', async () => {

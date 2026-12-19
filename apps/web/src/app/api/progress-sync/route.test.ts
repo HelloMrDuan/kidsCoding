@@ -12,74 +12,233 @@ vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: mocks.createAdminCli
 
 import { GET, POST } from './route'
 
-describe('progress sync API (OPS-103)', () => {
-  const getUser = vi.fn()
-  const consentMaybeSingle = vi.fn()
-  const adminSelectEq2 = vi.fn()
-  const adminUpsert = vi.fn()
+type ProgressRow = { user_id: string; lesson_id: string; status: string; stars: number }
+
+/**
+ * In-memory stand-in for progress_records + guardian_consents that
+ * implements the exact query shapes the route uses, so F-05 upgrade /
+ * idempotence / star-preservation semantics are exercised end to end at
+ * the route level. This is not a real-database verification: real DB +
+ * dual-account browser acceptance runs after merge/deploy (OPS-103).
+ */
+describe('progress sync API (OPS-103 F-01/F-02/F-05)', () => {
+  let sessionUserId: string | null
+  let consentScopes: Set<string>
+  let rows: ProgressRow[]
+
+  const OWNER = 'user:account-123'
+  const get = (expectedOwner?: string) =>
+    GET(new Request(
+      `http://localhost/api/progress-sync${expectedOwner === undefined ? '' : `?expectedOwner=${encodeURIComponent(expectedOwner)}`}`,
+    ))
+  const post = (body: unknown) =>
+    POST(new Request('http://localhost/api/progress-sync', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }))
 
   beforeEach(() => {
     vi.clearAllMocks()
     mocks.hasSupabaseEnv.mockReturnValue(true)
-    getUser.mockResolvedValue({ data: { user: { id: 'account-123' } }, error: null })
-    consentMaybeSingle.mockResolvedValue({ data: { granted_at: '2026-12-19T00:00:00Z' }, error: null })
-    const consentEq2 = vi.fn().mockReturnValue({ maybeSingle: consentMaybeSingle })
-    const consentEq1 = vi.fn().mockReturnValue({ eq: consentEq2 })
-    const consentSelect = vi.fn().mockReturnValue({ eq: consentEq1 })
+    sessionUserId = 'account-123'
+    consentScopes = new Set(['cloud-drafts', 'cloud-progress'])
+    rows = [
+      { user_id: 'account-123', lesson_id: 'G0-U1-L01', status: 'completed', stars: 3 },
+      { user_id: 'account-123', lesson_id: 'G2-U2-L02', status: 'completed', stars: 0 },
+      { user_id: 'account-123', lesson_id: 'NOT-OPEN', status: 'completed', stars: 0 },
+      { user_id: 'other-user', lesson_id: 'G1-U1-L01', status: 'completed', stars: 3 },
+    ]
+
     mocks.createServerSupabaseClient.mockResolvedValue({
-      auth: { getUser },
-      from: vi.fn().mockReturnValue({ select: consentSelect }),
+      auth: {
+        getUser: async () => ({
+          data: { user: sessionUserId ? { id: sessionUserId } : null },
+          error: null,
+        }),
+      },
+      from: (table: string) => {
+        if (table !== 'guardian_consents') throw new Error(`unexpected table ${table}`)
+        const filters: Record<string, string> = {}
+        const chain = {
+          select: () => chain,
+          eq: (column: string, value: string) => {
+            filters[column] = value
+            return chain
+          },
+          maybeSingle: async () => ({
+            data:
+              filters.user_id === sessionUserId && consentScopes.has(filters.scope)
+                ? { granted_at: '2026-12-19T00:00:00Z' }
+                : null,
+            error: null,
+          }),
+        }
+        return chain
+      },
     })
-    adminSelectEq2.mockResolvedValue({
-      data: [{ lesson_id: 'G0-U1-L01' }, { lesson_id: 'G2-U2-L02' }, { lesson_id: 'NOT-OPEN' }],
-      error: null,
-    })
-    const adminEq1 = vi.fn().mockReturnValue({ eq: adminSelectEq2 })
-    const adminSelect = vi.fn().mockReturnValue({ eq: adminEq1 })
-    adminUpsert.mockResolvedValue({ error: null })
+
     mocks.createAdminClient.mockReturnValue({
-      from: vi.fn().mockReturnValue({ select: adminSelect, upsert: adminUpsert }),
+      from: (table: string) => {
+        if (table !== 'progress_records') throw new Error(`unexpected table ${table}`)
+        return {
+          select: () => {
+            const eqFilters: Record<string, string> = {}
+            let inIds: string[] | null = null
+            const chain = {
+              eq: (column: string, value: string) => {
+                eqFilters[column] = value
+                return chain
+              },
+              in: (_column: string, values: string[]) => {
+                inIds = values
+                return chain
+              },
+              then: (resolve: (value: { data: ProgressRow[]; error: null }) => void) =>
+                resolve({
+                  data: rows.filter(
+                    (row) =>
+                      Object.entries(eqFilters).every(
+                        ([column, value]) => row[column as keyof ProgressRow] === value,
+                      ) && (inIds === null || inIds.includes(row.lesson_id)),
+                  ),
+                  error: null,
+                }),
+            }
+            return chain
+          },
+          upsert: async (newRows: ProgressRow[]) => {
+            for (const row of newRows) {
+              if (!rows.some((r) => r.user_id === row.user_id && r.lesson_id === row.lesson_id)) {
+                rows.push({ ...row })
+              }
+            }
+            return { error: null }
+          },
+          update: (patch: Partial<ProgressRow>) => {
+            const eqFilters: Record<string, string> = {}
+            let inIds: string[] | null = null
+            const chain = {
+              eq: (column: string, value: string) => {
+                eqFilters[column] = value
+                return chain
+              },
+              in: (_column: string, values: string[]) => {
+                inIds = values
+                return chain
+              },
+              then: (resolve: (value: { error: null }) => void) => {
+                for (const row of rows) {
+                  if (
+                    Object.entries(eqFilters).every(
+                      ([column, value]) => row[column as keyof ProgressRow] === value,
+                    ) &&
+                    (inIds === null || inIds.includes(row.lesson_id))
+                  ) {
+                    Object.assign(row, patch)
+                  }
+                }
+                resolve({ error: null })
+              },
+            }
+            return chain
+          },
+        }
+      },
     })
   })
 
   it('rejects unauthenticated reads and writes', async () => {
-    getUser.mockResolvedValue({ data: { user: null }, error: null })
-    expect((await GET()).status).toBe(401)
-    expect((await POST(new Request('http://localhost/api/progress-sync', { method: 'POST', body: '{}' }))).status).toBe(401)
+    sessionUserId = null
+    expect((await get(OWNER)).status).toBe(401)
+    expect((await post({ expectedOwner: OWNER, completedCourseIds: [] })).status).toBe(401)
     expect(mocks.createAdminClient).not.toHaveBeenCalled()
   })
 
-  it('requires guardian consent before syncing', async () => {
-    consentMaybeSingle.mockResolvedValue({ data: null, error: null })
-    const response = await GET()
+  // F-01: expected identity is mandatory and must match the session;
+  // it is never used as the authorization identity itself.
+  it('rejects missing or mismatched expected identity before any read/write', async () => {
+    expect((await get()).status).toBe(400)
+    expect((await get('user:other-user')).status).toBe(409)
+    expect((await post({ completedCourseIds: ['G0-U1-L02'] })).status).toBe(400)
+    const mismatch = await post({ expectedOwner: 'user:other-user', completedCourseIds: ['G0-U1-L02'] })
+    expect(mismatch.status).toBe(409)
+    expect((await mismatch.json()).error).toBe('identity-mismatch')
+    expect(mocks.createAdminClient).not.toHaveBeenCalled()
+    expect(rows.some((row) => row.lesson_id === 'G0-U1-L02')).toBe(false)
+  })
+
+  // F-01: a request started under A landing after the session switched
+  // to B (or signed out) writes nothing under B.
+  it('A-started request after switch to B writes nothing under B', async () => {
+    sessionUserId = 'account-999'
+    consentScopes = new Set(['cloud-progress'])
+    const response = await post({ expectedOwner: OWNER, completedCourseIds: ['G0-U1-L02'] })
+    expect(response.status).toBe(409)
+    expect(rows.some((row) => row.user_id === 'account-999')).toBe(false)
+    sessionUserId = null
+    expect((await post({ expectedOwner: OWNER, completedCourseIds: ['G0-U1-L02'] })).status).toBe(401)
+    expect(rows.some((row) => row.lesson_id === 'G0-U1-L02')).toBe(false)
+  })
+
+  // F-02: legacy works-only consent does not authorize progress sync.
+  it('requires progress-scope consent; works-only grant is not widened', async () => {
+    consentScopes = new Set(['cloud-drafts'])
+    const response = await get(OWNER)
     expect(response.status).toBe(403)
     expect((await response.json()).error).toBe('guardian-consent-required')
+    expect((await post({ expectedOwner: OWNER, completedCourseIds: ['G0-U1-L02'] })).status).toBe(403)
+    consentScopes = new Set()
+    expect((await get(OWNER)).status).toBe(403)
   })
 
   it('returns only open-course completions for the session account', async () => {
-    const response = await GET()
+    const response = await get(OWNER)
     expect(response.status).toBe(200)
-    await expect(response.json()).resolves.toEqual({ completedCourseIds: ['G0-U1-L01'] })
+    await expect(response.json()).resolves.toEqual({
+      owner: OWNER,
+      completedCourseIds: ['G0-U1-L01'],
+    })
   })
 
   it('stores only valid ids under the session account, ignoring body user ids', async () => {
-    const response = await POST(new Request('http://localhost/api/progress-sync', {
-      method: 'POST',
-      body: JSON.stringify({ userId: 'other-user', completedCourseIds: ['G0-U1-L01', 'G2-U2-L02', 'NOPE', 'G0-U1-L01'] }),
-    }))
+    const response = await post({
+      expectedOwner: OWNER,
+      userId: 'other-user',
+      completedCourseIds: ['G0-U1-L02', 'G2-U2-L02', 'NOPE', 'G0-U1-L02'],
+    })
     expect(response.status).toBe(200)
-    expect(adminUpsert).toHaveBeenCalledWith(
-      [{ user_id: 'account-123', lesson_id: 'G0-U1-L01', status: 'completed', stars: 0 }],
-      { onConflict: 'user_id,lesson_id', ignoreDuplicates: true },
-    )
+    await expect(response.json()).resolves.toEqual({
+      ok: true,
+      owner: OWNER,
+      completedCourseIds: ['G0-U1-L02'],
+    })
+    expect(rows).toContainEqual({
+      user_id: 'account-123', lesson_id: 'G0-U1-L02', status: 'completed', stars: 0,
+    })
+    expect(rows.some((row) => row.user_id === 'other-user' && row.lesson_id === 'G0-U1-L02')).toBe(false)
+  })
+
+  // F-05: in_progress upgrades to completed, stars preserved; repeat
+  // sync idempotent; completed rows never lowered by a stale device.
+  it('upgrades in_progress, preserves stars, and is idempotent', async () => {
+    rows.push({ user_id: 'account-123', lesson_id: 'G0-U1-L02', status: 'in_progress', stars: 2 })
+    const body = { expectedOwner: OWNER, completedCourseIds: ['G0-U1-L01', 'G0-U1-L02'] }
+    expect((await post(body)).status).toBe(200)
+    expect(rows.find((row) => row.lesson_id === 'G0-U1-L02')).toEqual({
+      user_id: 'account-123', lesson_id: 'G0-U1-L02', status: 'completed', stars: 2,
+    })
+    // Existing completed row keeps its stars.
+    expect(rows.find((row) => row.lesson_id === 'G0-U1-L01')?.stars).toBe(3)
+    const snapshot = JSON.stringify(rows)
+    expect((await post(body)).status).toBe(200)
+    expect(JSON.stringify(rows)).toBe(snapshot)
+    // Stale device syncing an empty/older set cannot lower anything.
+    expect((await post({ expectedOwner: OWNER, completedCourseIds: [] })).status).toBe(200)
+    expect(JSON.stringify(rows)).toBe(snapshot)
   })
 
   it('rejects malformed payloads', async () => {
-    const response = await POST(new Request('http://localhost/api/progress-sync', {
-      method: 'POST',
-      body: JSON.stringify({ completedCourseIds: 'G0-U1-L01' }),
-    }))
+    const response = await post({ expectedOwner: OWNER, completedCourseIds: 'G0-U1-L01' })
     expect(response.status).toBe(400)
-    expect(adminUpsert).not.toHaveBeenCalled()
   })
 })
