@@ -64,8 +64,8 @@ const LAYERS: Record<PythonErrorKind, [string, string, string]> = {
   ],
   engine: [
     '现象：Python 引擎没能加载或执行。',
-    '可能原因：网络还没拿到 Pyodide，或者浏览器拦住了沙箱。',
-    '动手修复：确认网络可以访问 jsDelivr，刷新页面后再点运行。',
+    '可能原因：网络还没拿到 Python 引擎文件，或者浏览器拦住了沙箱。',
+    '动手修复：确认网络正常，刷新页面后再点运行。',
   ],
   unknown: [
     '现象：程序这次没通过，但原因还不能从报错里确定。',

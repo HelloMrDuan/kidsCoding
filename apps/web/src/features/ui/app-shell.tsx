@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState, type ReactNode } from 'react'
 
+import { AccountMenu } from '@/features/auth/account-menu'
+
 /**
  * Frozen V2 global shell: 222px navy sidebar + 76px white top bar.
  * <=1180px the sidebar collapses to a 74px icon rail, <=860px the top bar
@@ -148,9 +150,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M16 16l4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
               <span>查找课程和知识点</span>
             </ShellLink>
-            <ShellLink href="/parent/overview" className="kc-avatar" aria-label="家长中心">
-              <NavIcon name="parent" />
-            </ShellLink>
+            <AccountMenu />
           </div>
         </header>
         <div className="kc-shell-main">{children}</div>

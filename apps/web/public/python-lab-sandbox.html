@@ -2,16 +2,50 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob: https://cdn.jsdelivr.net; connect-src https://cdn.jsdelivr.net; worker-src blob:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Isolated KidsCoding Python runtime</title>
 </head>
 <body>
 <script id="worker-source" type="text/plain">
 let pyodideInstance;
-async function getPython() {
+function importAsset(bytes) {
+  const url = URL.createObjectURL(new Blob([bytes], {type:'text/javascript'}));
+  try { self.importScripts(url); } finally { URL.revokeObjectURL(url); }
+}
+async function getPython(assets) {
   if (pyodideInstance) return pyodideInstance;
-  self.importScripts('https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js');
-  pyodideInstance = await self.loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/'});
+  // OPS-103: Pyodide bytes arrive from the parent page, which fetched them
+  // same-origin from /python-create-runtime/ (self-hosted, same 0.27.7
+  // build the create workspace uses). This worker makes no network
+  // requests: the sandbox CSP is connect-src 'none', so a blocked CDN can
+  // no longer hang or fail classroom judging. Same bootstrap pattern as
+  // src/features/create/python-create-worker.js.
+  const names = ['pyodide.js','pyodide.asm.js','pyodide.asm.wasm','python_stdlib.zip','pyodide-lock.json'];
+  if (!assets || names.some((name) => !(assets[name] instanceof ArrayBuffer))) {
+    throw new Error('Python 引擎资源未随运行请求送达，请刷新页面后重试。');
+  }
+  const indexURL = 'https://python-runtime.invalid/';
+  self.fetch = async (resource) => {
+    const url = typeof resource === 'string' ? resource : resource.url ?? resource.href;
+    if (typeof url !== 'string' || !url.startsWith(indexURL)) throw new Error('课堂沙箱禁止网络访问');
+    const name = url.slice(indexURL.length);
+    if (!Object.hasOwn(assets, name)) throw new Error('无法载入 Python 运行资源');
+    return new Response(assets[name], {headers:{'Content-Type': name.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream'}});
+  };
+  importAsset(assets['pyodide.js']);
+  importAsset(assets['pyodide.asm.js']);
+  const Memory = WebAssembly.Memory;
+  WebAssembly.Memory = new Proxy(Memory, {
+    construct(target, [options]) {
+      return new target({...options, maximum: Math.min(options.maximum ?? 4096, 4096)});
+    },
+  });
+  try {
+    pyodideInstance = await self.loadPyodide({indexURL, jsglobals: Object.create(null)});
+  } finally {
+    WebAssembly.Memory = Memory;
+    self.fetch = async () => { throw new Error('课堂沙箱禁止网络访问'); };
+  }
   self.postMessage({kind:'LOADED'});
   return pyodideInstance;
 }
@@ -22,7 +56,7 @@ self.onmessage = async (event) => {
     return;
   }
   try {
-    const python = await getPython();
+    const python = await getPython(event.data.assets);
     let output = '';
     const addLine = (line) => {
       if (output.length < 4000) output += line + '\n';
@@ -132,7 +166,14 @@ self.onmessage = async (event) => {
       window.parent.postMessage({kind:'RESULT',id:activeId,output:'',error:'Python 引擎加载或执行失败'},'*');
       stop();
     };
-    worker.postMessage({kind:data.kind,source:data.source,tests:data.tests,function:data.function,args:data.args});
+    const assets = data.assets;
+    const names = ['pyodide.js','pyodide.asm.js','pyodide.asm.wasm','python_stdlib.zip','pyodide-lock.json'];
+    if (!assets || names.some((name) => !(assets[name] instanceof ArrayBuffer))) {
+      window.parent.postMessage({kind:'RESULT',id:activeId,output:'',error:'Python 引擎资源未随运行请求送达，请刷新页面后重试。'},'*');
+      stop();
+      return;
+    }
+    worker.postMessage({kind:data.kind,source:data.source,tests:data.tests,function:data.function,args:data.args,assets}, Object.values(assets));
   });
 })();
 </script>

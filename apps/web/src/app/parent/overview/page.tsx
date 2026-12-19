@@ -180,7 +180,7 @@ export default async function ParentOverviewPage() {
                 </p>
                 <p className="mt-1 text-sm text-slate-500">
                   上为云端启蒙主线统计；本机全课程统一进度 <UnifiedCompletionChip />
-                  （含 G0–G3/Python 等本机完成，未同步云端）
+                  （含 G0–G3/Python 等完成；确认监护人同意后自动与云端同步）
                 </p>
               </article>
               <article className="kc-panel-3d rounded-[1.4rem] p-4">

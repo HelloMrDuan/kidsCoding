@@ -1,6 +1,6 @@
 'use client'
 
-import { useSyncExternalStore } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 
 import { useResolvedDraftOwner } from '@/features/lessons/use-resolved-draft-owner'
 
@@ -10,6 +10,7 @@ import {
   subscribeGuestProgress,
   type GuestProgress,
 } from './local-progress'
+import { syncCloudProgress } from './cloud-progress-sync'
 import { useHistoricalReconcileReady } from './use-historical-reconcile'
 
 /**
@@ -41,6 +42,11 @@ export function useOwnerProgress(): {
   ready: boolean
 } {
   const owner = useResolvedDraftOwner()
+  // OPS-103: 登录且已确认监护人同意时，本地统一进度与云端双向合并
+  // （新设备恢复 + 本机完成上传）；访客/未同意静默跳过，不阻塞学习。
+  useEffect(() => {
+    void syncCloudProgress(owner)
+  }, [owner])
   // OPS-082: 历史真实完成（golden verified / grid·event finished）识别并入
   // 统一登记表，无须重新学习；只扫当前 owner，失败不伪造。首次扫描
   // settle 前 ready 保持 false，避免展示不完整的零值。

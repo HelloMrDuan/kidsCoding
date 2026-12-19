@@ -2,6 +2,7 @@ import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { extname, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { gzipSync } from 'node:zlib'
 
 // Scratch GUI 宿主静态服务（开发默认 + 生产 opt-in，SYS-125）。
 //
@@ -35,6 +36,35 @@ const types = {
   '.json': 'application/json', '.png': 'image/png', '.gif': 'image/gif', '.jpg': 'image/jpeg',
   '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.wasm': 'application/wasm', '.woff2': 'font/woff2',
   '.txt': 'text/plain',
+}
+// OPS-103 首载优化（低风险）：standalone 约 17MB，此前无压缩、无缓存头
+// （生产扁平布局下 /static、/chunks、standalone.js 都没有 Cache-Control），
+// 每次打开课程都要整包重下。文本类资源走 gzip（17MB -> 约 5.7MB）；
+// 内容哈希命名的资源 immutable 长缓存；其余静态文件 1 小时缓存 + ETag
+// 再验证（304 不重传正文）；入口 html 与 host.js/css 保持 no-cache，
+// 宿主更新后立刻生效。config.js/health/version.json 仍 no-store 不变。
+const compressible = new Set(['.html', '.js', '.css', '.svg', '.json', '.txt'])
+const hashedName = /[.-][0-9a-f]{8,}\./i
+const entryFiles = new Set(['/host.html', '/bridge-host.html', '/host.js', '/host.css', '/'])
+
+function cacheControlFor(bundledPath) {
+  if (entryFiles.has(bundledPath)) return 'no-cache'
+  if (hashedName.test(bundledPath)) return 'public, max-age=31536000, immutable'
+  return 'public, max-age=3600'
+}
+
+// 压缩结果按 文件+大小+mtime 缓存在内存：standalone 每次流式 gzip 要
+// 白耗约半秒 CPU，缓存后重复请求直接发送（约 5.7MB，可接受）。
+const gzipCache = new Map()
+function gzipped(file, stats) {
+  const key = file + '|' + stats.size + '|' + Math.round(stats.mtimeMs)
+  let body = gzipCache.get(key)
+  if (!body) {
+    body = gzipSync(readFileSync(file), { level: 6 })
+    if (gzipCache.size > 64) gzipCache.clear()
+    gzipCache.set(key, body)
+  }
+  return body
 }
 
 createServer((request, response) => {
@@ -76,10 +106,27 @@ createServer((request, response) => {
     if (!file.startsWith(resolve(root) + sep)) throw new Error('not found')
     const stats = statSync(file)
     if (!stats.isFile()) throw new Error('not found')
-    if (bundledPath.startsWith('/dist/')) response.setHeader('Cache-Control', 'public, max-age=3600')
-    response.writeHead(200, { 'Content-Type': types[extname(file)] ?? 'application/octet-stream', 'Content-Length': stats.size })
-    if (request.method === 'HEAD') response.end()
-    else createReadStream(file).pipe(response)
+    const etag = '"' + stats.size + '-' + Math.round(stats.mtimeMs) + '"'
+    response.setHeader('Cache-Control', cacheControlFor(bundledPath))
+    response.setHeader('ETag', etag)
+    if (request.headers['if-none-match'] === etag) {
+      response.writeHead(304).end()
+      return
+    }
+    const type = types[extname(file)] ?? 'application/octet-stream'
+    const gzip = compressible.has(extname(file)) && stats.size > 1024 &&
+      /\bgzip\b/.test(request.headers['accept-encoding'] ?? '')
+    if (gzip) {
+      const body = gzipped(file, stats)
+      response.setHeader('Content-Encoding', 'gzip')
+      response.setHeader('Vary', 'Accept-Encoding')
+      response.writeHead(200, { 'Content-Type': type, 'Content-Length': body.length })
+      response.end(request.method === 'HEAD' ? undefined : body)
+    } else {
+      response.writeHead(200, { 'Content-Type': type, 'Content-Length': stats.size })
+      if (request.method === 'HEAD') response.end()
+      else createReadStream(file).pipe(response)
+    }
   } catch {
     if (!response.headersSent) response.writeHead(404).end()
   }

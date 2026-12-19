@@ -9,7 +9,7 @@ describe('TQ-005 three-layer Python error hints', () => {
     expect(classifyPythonError("TypeError: can only concatenate str (not \"int\") to str")).toBe('type')
     expect(classifyPythonError('ValueError: 应填写1至20字且不含换行')).toBe('value')
     expect(classifyPythonError('程序运行超时，已停止。')).toBe('timeout')
-    expect(classifyPythonError('Python 引擎加载超时，请确认网络可以访问 jsDelivr，然后重试。')).toBe('engine')
+    expect(classifyPythonError('Python 引擎加载超时。请检查网络后重试。')).toBe('engine')
     expect(classifyPythonError("NetworkError: Failed to execute 'importScripts' on 'WorkerGlobalScope'")).toBe('engine')
   })
   it('maps a wrong result without an exception to the wrong-output layers', () => {
