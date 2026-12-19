@@ -62,10 +62,14 @@ const LAYERS: Record<PythonErrorKind, [string, string, string]> = {
     '可能原因：某一组输入走了另一条路——先找第一组不一样的用例。',
     '动手修复：只改那一组涉及的变量或运算，改完再运行，看它先变对。',
   ],
+  // OPS-103: the runtime is now self-hosted (see python-runtime-assets.ts),
+  // but these three lines are recorded coach audio
+  // (python-shared/error-hint-engine-1/2/3); keep them byte-identical to
+  // the audio index until the recordings are regenerated.
   engine: [
     '现象：Python 引擎没能加载或执行。',
-    '可能原因：网络还没拿到 Python 引擎文件，或者浏览器拦住了沙箱。',
-    '动手修复：确认网络正常，刷新页面后再点运行。',
+    '可能原因：网络还没拿到 Pyodide，或者浏览器拦住了沙箱。',
+    '动手修复：确认网络可以访问 jsDelivr，刷新页面后再点运行。',
   ],
   unknown: [
     '现象：程序这次没通过，但原因还不能从报错里确定。',
