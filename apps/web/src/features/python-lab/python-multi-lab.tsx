@@ -149,6 +149,7 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
       if(timeout.current)clearTimeout(timeout.current)
       active.current=false;setBusy(false)
       setStatus(error instanceof Error?error.message:'Python 引擎文件加载失败。请检查网络后重试。')
+      setHintLayers(pythonHintLayers('Python 引擎加载失败'))
     })
   }
   function runCustom(){

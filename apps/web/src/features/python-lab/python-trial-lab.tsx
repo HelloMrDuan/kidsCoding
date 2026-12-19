@@ -155,6 +155,9 @@ export function PythonTrialLab() {
       active.current = false
       setBusy(false)
       setStatus(error instanceof Error ? error.message : 'Python 引擎文件加载失败。请检查网络后重试。')
+      // OPS-103: self-hosted asset failure bypasses the sandbox RESULT
+      // path that used to surface engine hints; restore them here.
+      setHintLayers(pythonHintLayers('Python 引擎加载失败'))
     })
   }
 

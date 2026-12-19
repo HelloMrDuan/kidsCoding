@@ -17,8 +17,10 @@ async function useLocalPyodideMirror(page: Page) {
 // - 真实 TypeError（试用版直出、多题版逐案）与失败案例三层提示：必须用真实 Pyodide，
 //   本地浏览器沙箱到不了 jsDelivr，走引擎失败路径，故这两条以 CI 真实浏览器为准，
 //   与既有 python-lab / python-multi 执行 spec 同款约束。
-// - 断线：拦截 jsDelivr 确定性模拟网络中断，本地与 CI 均可跑通：引擎三层提示、
-//   运行按钮恢复可重试、失败后草稿重载仍在。
+// - 断线：Pyodide 已自托管于 /python-create-runtime/（OPS-103），拦截本地运行时
+//   资产确定性模拟引擎加载失败，本地与 CI 均可跑通：引擎三层提示（文案含
+//   jsDelivr，与既有录音逐字一致、重录前不得改）、运行按钮恢复可重试、
+//   失败后草稿重载仍在。
 test('trial lab real TypeError shows three ordered hint layers', async ({ page }) => {
   test.setTimeout(180_000)
   await useLocalPyodideMirror(page)
@@ -66,7 +68,7 @@ test('trial lab wrong output shows wrong-output three layers', async ({ page }) 
 
 test('disconnect shows engine hints, retry re-enables, draft survives reload', async ({ page }) => {
   test.setTimeout(120_000)
-  await page.route('https://cdn.jsdelivr.net/**', (route) => route.abort())
+  await page.route('**/python-create-runtime/**', (route) => route.abort())
   await page.goto('/learn/python-lab/P0-U1-L01')
   await expect(page.getByTestId('python-run')).toBeEnabled({ timeout: 15_000 })
   await page.getByTestId('python-source').fill('print("断线测试")')
@@ -76,7 +78,7 @@ test('disconnect shows engine hints, retry re-enables, draft survives reload', a
   await expect(hints).toContainText('Python 引擎没能加载或执行')
   await expect(hints).toContainText('动手修复：')
   await expect(hints).toContainText('jsDelivr')
-  await expect(page.getByTestId('python-feedback')).toContainText('程序报错了')
+  await expect(page.getByTestId('python-feedback')).toContainText('Python 引擎文件加载失败')
   await expect(page.getByTestId('python-run')).toBeEnabled()
   await expect(page.getByTestId('python-local-save')).toContainText('已在本机保存')
   await page.reload()
