@@ -3631,12 +3631,12 @@
         "mergeCommit": null,
         "mainCI": null,
         "tests": [
-      "PR #471 head 647b8707 curriculum content checks（run 41757100374）success：24 个 Job，仅新增 g2-u3-l02-browser-trial，其余 23 个与 #470 运行结论逐个一致",
-      "curriculum-web 新步骤 G2-U3-L02 unit tests 真实执行：g2-u3-l02.test.ts 66 passed (66)",
-      "g2-u3-l02-browser-trial（真实 Chrome、真实 jsDelivr 的 scratch-vm）：69 个用例，64 passed / 5 skipped（按设计）/ 0 failed；vm.spec 21 条 + classroom.spec 48 条；实测 328 秒（5.5 分钟）≤ 12 分钟",
-      "失败演练（一次性 PR #472，已关闭并删分支）：故意让 R2 断言失败 → Job 变红，upload-artifact 仍执行，artifact 含 trace.zip/error-context.md/junit.xml，日志含 Expected/Received 与出错行",
-      "workflow 相对 main +30/-0 纯新增；与并行 PR #468/#464/#462/#265/#260 三方合并 0 冲突块、无重名 Job"
-    ],
+          "PR #471 head 647b8707 curriculum content checks（run 41757100374）success：24 个 Job，仅新增 g2-u3-l02-browser-trial，其余 23 个与 #470 运行结论逐个一致",
+          "curriculum-web 新步骤 G2-U3-L02 unit tests 真实执行：g2-u3-l02.test.ts 66 passed (66)",
+          "g2-u3-l02-browser-trial（真实 Chrome、真实 jsDelivr 的 scratch-vm）：69 个用例，64 passed / 5 skipped（按设计）/ 0 failed；vm.spec 21 条 + classroom.spec 48 条；实测 328 秒（5.5 分钟）≤ 12 分钟",
+          "失败演练（一次性 PR #472，已关闭并删分支）：故意让 R2 断言失败 → Job 变红，upload-artifact 仍执行，artifact 含 trace.zip/error-context.md/junit.xml，日志含 Expected/Received 与出错行",
+          "workflow 相对 main +30/-0 纯新增；与并行 PR #468/#464/#462/#265/#260 三方合并 0 冲突块、无重名 Job"
+        ],
         "reviewer": null
       },
       "notes": "首席 2026-11-04 批准方案 A（独立 CI PR，Stacked）。起因：#470 的三个工作流全绿但未执行任何 G2-U3-L02 测试（审计见 docs/curriculum/g2-u3-l02/CI-COVERAGE-PLAN.md）。本条目仅为本 CI PR 的门禁登记；文件顶层 updatedAt 按现有惯例不随本条改动。"
@@ -3716,7 +3716,7 @@
         "全量 vitest 无回归（198 文件 1567 通过 + 2 有意 expected fail）；ESLint 0 错 0 警告",
         "重复步骤减少量有实测对照（A1-U3-L03 手工 vs A1-U3-L04 脚手架，约 9 类重复步骤）",
         "独立审核通过（非作者复核）"
-],
+      ],
       "evidence": {
         "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/500"
       },
@@ -3822,7 +3822,9 @@
         "已有课程（L02/L03/L04 等）E2E 无回归",
         "不改 V2 冻结 token，不改三层判定语义"
       ],
-      "evidence": {"pr": "https://github.com/HelloMrDuan/kidsCoding/pull/518"},
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/518"
+      },
       "notes": "首席 2026-11-12 裁定（Kitten 总控，#272 E7）：E7 已实测为真实缺口（#272 bedab301 的 E7 用例内 KNOWN GAP 注释，2026-11-12 测量并上报首席）。移动端三块程序栈约 189px，从画布顶 ~608 起至 ~810，超出 750 安全线约 60px；帽块单独在安全线之上，完整程序须滚动约 60px。课层压缩最多省 ~18px，关闭缺口须共享壳布局改动。实施者：2 号（按文件边界实施）。文件责任：共享 LessonWorkspace（lesson-workspace.tsx 及壳样式）。与 OPS-032（E2E 接线）分开，不得混 PR。查重：台账无现有 E7/壳布局/750 任务，故新立本号。2026-11-12 OPS-033 实施（本地提交，未推送，未建 PR）：lesson-workspace.tsx 仅 <=767px 媒体块内纵向间距压缩（顶栏/目标条/面板/粘性运行行 padding 与 margin 各省 2–4px，实测 −30px；未删内容/控件/提示，未改按钮尺寸与舞台高度，未改 V2 token 与三层判定语义）；本课层另在 #272 压缩约 49px（路由 eyebrow 隐藏 + 标题一行 + 通过标记改 ✓）；联合实测 E7 通过（三块程序栈底边 731.1，750 线之上余量 18.9px；通过态 732.9，余量 17.1px）；回归：共享工作区 E2E 118/2/0、A1-U3-L05 + A1-U4-L01/L02 + G2-U3-L02 E2E 103/7/0。evidence.pr 待推送建 PR 后填，届时状态翻 in_review。"
     },
     {
@@ -3840,7 +3842,10 @@
         "Python 引擎、沙箱、课程参数、评测逻辑、草稿与进度语义未变（以测试为证）",
         "独立 UI PR，不混进 #243 课程功能 PR"
       ],
-      "evidence": {"branch": "muse-c/ux-604-python-v2", "pr": 517},
+      "evidence": {
+        "branch": "muse-c/ux-604-python-v2",
+        "pr": 517
+      },
       "notes": "首席 2026-11-12 裁定（Kitten 总控，#243 视觉整改）：查重后新立本号（台账无现有 Python 视觉任务）。duan 2026-11-12 指令：立即处理视觉整改协调，不等其他审核结束；UI PR 合并并完成主线验证后，#243 再同步 main、完成视觉验收和非作者审核。实施者：4 号（#243 作者）或首席指定。文件责任：python-multi-lab.tsx、python-lab 路由页及相关样式/UI 测试。不得改引擎/沙箱/评测/草稿/进度。9 课范围已实核（主线 pythonPracticeLessons 8 项 + P3-U1-L01）。"
     },
     {
@@ -3899,7 +3904,9 @@
         "双层 UI 消除方式明确：LessonWorkspace studio 模式隐藏自身顶栏/目标条/任务抽屉，运行与保存只保留一份",
         "五尺寸真实 Chrome 验证：1920×1080、1440×900、1366×768、768×1024、375×812；单测与共享工作区回归 0 失败"
       ],
-      "evidence": {"pr": "https://github.com/HelloMrDuan/kidsCoding/pull/539"},
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/539"
+      },
       "notes": "2026-11-15 负责人转发主 Muse 指令：先做 OPS-039，完成并合并后再做 OPS-041，各独立分支、独立 PR，不自合。V2 冻结张力已记入 PR 描述：/studio/* 无左侧导航与 AppShell 顶栏/底部导航（路由级不继承）、100dvh 固定壳 + 主区内部滚动（非 V2 文档流）、浮层指引抽屉；顶栏 52px 精简（首席 2026-11-15 裁定，不再固定 76px），颜色/圆角/按钮样式沿用 V2 token，不建第二品牌。台账状态说明：本 PR 建 PR 前为 in_progress（门禁脚本要求 in_review 必须有真实 PR URL，空 pr + in_review 会直接失败）；建 PR 时回填 evidence.pr 并改为 in_review。2026-11-15 首席裁定：#539 以最新 main 为基重建（#540/#542 台账尾部追加冲突），内容不变，只换台账基底；#540/#542 的 OPS-038 内容原样保留；最终基底 819b3ff0。"
     },
     {
@@ -3942,109 +3949,119 @@
         "1920/1440/1366 桌面与平板、手机视口真实浏览器测试；移动端不支持的功能（GUI 内导入/导出）明确标记",
         "独立 PR、非作者复核与 CI；不自行合并；线上部署待部署机器恢复后另行验证"
       ],
-      "evidence": {"pr": "https://github.com/HelloMrDuan/kidsCoding/pull/544"},
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/544"
+      },
       "notes": "2026-11-15 负责人正式开工指令：OPS-039 已合并（merge 40d0ae84）、#537 桥接已合并、前置全满足，从最新 main 建独立分支真实编码，不再写技术方案。执行：3 号 Muse（kid三号小宝）。OPS-040 验收通过后再做 OPS-042 正式迁移。"
     },
     {
-        "id": "OPS-041",
-        "title": "迁移 G0《小狐狸出场》lesson-01-forest-hello 到 /studio/blockly（StudioShell + LessonWorkspace slot）",
-        "priority": "P0",
-        "category": "OPS",
-        "status": "in_review",
-        "dependencies": [
-            "OPS-039"
-        ],
-        "scope": "迁移 G0 真正的《小狐狸出场》（lessonId lesson-01-forest-hello，原路由 /learn/lesson/lesson-01-forest-hello，GuidedLessonShell + Blockly），不是 G1-U1-L01。新路由 /studio/blockly/lesson-01-forest-hello：StudioShell 包 LessonWorkspace（chrome='studio'），engine='slot'，课程自有 contract/draft/judging/run-adapter/slot/stage（features/lessons/forest-hello/），EditorSlot 内嵌真实 BlocklyWorkspace（不复制第二套 Blockly 引擎），舞台复用 PlayableStage（external 模式，唯一运行入口为外壳运行按钮），判定复用 evaluateStep/evaluateObservable 规则；保留原四步教学、积木操作、运行判定、错误实验、提示、进度、本地草稿与云端同步；原路由一字不动、继续可用；旧路由只做最小改动（接共享完成 hook 与过关门控纯函数，行为不变）。分支 muse-c/ops-041-forest-hello，独立 PR，不自合；非作者复核交 4 号或首席指定人员。",
-        "acceptance": [
-            "/studio/blockly/lesson-01-forest-hello 可用：无 AppShell、100dvh、52px 单行顶栏、文档与主区均不滚动",
-            "四步教学与旧路由逐项一致：step-1 仅开始不动、step-2 走 100 步、step-3 预测 + 走 200 步到兔子身边、step-4 错误实验（缺开始）观察→回答→修好",
-            "运行判定与旧路由一致：程序正确且已运行成功方可过关；错误实验运行不计失败尝试；三层判定文本为首席批准的文案",
-            "提示三级与补课跳转保留；进度 关卡 X/4 与恢复上次步骤保留；本地草稿真实保存、刷新恢复、失败 fail-closed",
-            "云端同步在完成时真实发生，失败可重试、可仅用本机继续；完成跳 /project/lesson-01-forest-hello/complete，奖励卡发放",
-            "抽屉开合不销毁编辑器；原路由 9 个旧 E2E spec 全过；新 E2E（五视口 + 正反测试）全过；CI 全绿"
-        ],
-        "evidence": {"pr": "https://github.com/HelloMrDuan/kidsCoding/pull/545"},
-        "notes": "2026-11-15 首席指令：OPS-039 合并后立即衔接 OPS-041，优先迁移 G0 真正的《小狐狸出场》lesson-01-forest-hello，不是 G1-U1-L01。2026-11-15 16:46 首席批准正式实施，七项全部裁定：goal5 从 launch-lessons.ts 与四步教学机械派生；判定 stage/task/knowledge 三层、scopeLabel='教学定向'；舞台方案 A 复用 PlayableStage（SlotRunAdapter 为唯一运行状态与判定来源）；旧 UI（语音/回到上次进度/补课/云同步失败重试/完成）全部保留接入 slot 任务区/反馈区；草稿首次访问兼容导入（只读旧键、不覆盖新草稿、不删原草稿）；OPS-044 已预分配给主号处理 G0 迁移后专属 E2E CI 接线（本 PR 不改 curriculum-content.yml、不改 workflow）；共享逻辑抽 useLaunchLessonSession（完成 hook + 过关门控纯函数），旧路由最小改动、9 个旧 spec 为证。BlocklyAdapter 为演示专用，不可用。G1-U1-L02 的 slot 在未合并 PR #530，不作为依据。台账状态说明：实施中为 in_progress；建 PR 后回填 evidence.pr 再改 in_review（门禁脚本要求 in_review 必须有真实 PR URL）。"
+      "id": "OPS-041",
+      "title": "迁移 G0《小狐狸出场》lesson-01-forest-hello 到 /studio/blockly（StudioShell + LessonWorkspace slot）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [
+        "OPS-039"
+      ],
+      "scope": "迁移 G0 真正的《小狐狸出场》（lessonId lesson-01-forest-hello，原路由 /learn/lesson/lesson-01-forest-hello，GuidedLessonShell + Blockly），不是 G1-U1-L01。新路由 /studio/blockly/lesson-01-forest-hello：StudioShell 包 LessonWorkspace（chrome='studio'），engine='slot'，课程自有 contract/draft/judging/run-adapter/slot/stage（features/lessons/forest-hello/），EditorSlot 内嵌真实 BlocklyWorkspace（不复制第二套 Blockly 引擎），舞台复用 PlayableStage（external 模式，唯一运行入口为外壳运行按钮），判定复用 evaluateStep/evaluateObservable 规则；保留原四步教学、积木操作、运行判定、错误实验、提示、进度、本地草稿与云端同步；原路由一字不动、继续可用；旧路由只做最小改动（接共享完成 hook 与过关门控纯函数，行为不变）。分支 muse-c/ops-041-forest-hello，独立 PR，不自合；非作者复核交 4 号或首席指定人员。",
+      "acceptance": [
+        "/studio/blockly/lesson-01-forest-hello 可用：无 AppShell、100dvh、52px 单行顶栏、文档与主区均不滚动",
+        "四步教学与旧路由逐项一致：step-1 仅开始不动、step-2 走 100 步、step-3 预测 + 走 200 步到兔子身边、step-4 错误实验（缺开始）观察→回答→修好",
+        "运行判定与旧路由一致：程序正确且已运行成功方可过关；错误实验运行不计失败尝试；三层判定文本为首席批准的文案",
+        "提示三级与补课跳转保留；进度 关卡 X/4 与恢复上次步骤保留；本地草稿真实保存、刷新恢复、失败 fail-closed",
+        "云端同步在完成时真实发生，失败可重试、可仅用本机继续；完成跳 /project/lesson-01-forest-hello/complete，奖励卡发放",
+        "抽屉开合不销毁编辑器；原路由 9 个旧 E2E spec 全过；新 E2E（五视口 + 正反测试）全过；CI 全绿"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/545"
+      },
+      "notes": "2026-11-15 首席指令：OPS-039 合并后立即衔接 OPS-041，优先迁移 G0 真正的《小狐狸出场》lesson-01-forest-hello，不是 G1-U1-L01。2026-11-15 16:46 首席批准正式实施，七项全部裁定：goal5 从 launch-lessons.ts 与四步教学机械派生；判定 stage/task/knowledge 三层、scopeLabel='教学定向'；舞台方案 A 复用 PlayableStage（SlotRunAdapter 为唯一运行状态与判定来源）；旧 UI（语音/回到上次进度/补课/云同步失败重试/完成）全部保留接入 slot 任务区/反馈区；草稿首次访问兼容导入（只读旧键、不覆盖新草稿、不删原草稿）；OPS-044 已预分配给主号处理 G0 迁移后专属 E2E CI 接线（本 PR 不改 curriculum-content.yml、不改 workflow）；共享逻辑抽 useLaunchLessonSession（完成 hook + 过关门控纯函数），旧路由最小改动、9 个旧 spec 为证。BlocklyAdapter 为演示专用，不可用。G1-U1-L02 的 slot 在未合并 PR #530，不作为依据。台账状态说明：实施中为 in_progress；建 PR 后回填 evidence.pr 再改 in_review（门禁脚本要求 in_review 必须有真实 PR URL）。"
     },
     {
-        "id": "OPS-045",
-        "title": "G0《小狐狸出场》第 3 关预测按钮被禁用，不刷新无法进入第 4 关（P0 线上缺陷）",
-        "priority": "P0",
-        "category": "OPS",
-        "status": "in_review",
-        "dependencies": [
-            "OPS-041"
-        ],
-        "scope": "修复 /studio/blockly/lesson-01-forest-hello 第 3 关流程缺陷：未刷新前猜测题的两个按钮始终 disabled（点击被拒），“完成这一关”点两次无任何反应、无法进入第 4 关；页面文案自相矛盾，同时显示“运行成功了！先回答上面的问题”和“先选一个你的猜测，运行按钮就会亮起来”。刷新后猜测按钮才可用。根因须由实现者定位（预测状态/运行门控/完成门控的联动逻辑），不靠刷新绕过。范围：仅修第 3 关预测与过关联动，不改其他关卡教学内容，不改旧路由 /learn/lesson/lesson-01-forest-hello。负责人 2 号，独立 PR，不自合。",
-        "acceptance": [
-            "第 3 关不刷新连续通关：第 1→2→3→4 关全程不刷新，猜测按钮在运行成功后即为可用，选对猜测显示“猜对啦！”，“完成这一关”进入第 4 关",
-            "文案不再自相矛盾：运行成功后只显示与当前状态一致的提示",
-            "真实浏览器 E2E 覆盖不刷新连续通关（新 spec 或扩展 studio-forest-hello.spec.ts），不得用“刷新后可通关”的用例冒充正常连续通关",
-            "旧路由 9 个 E2E spec 全过；新旧课程无回归；CI 全绿；4 号非作者复核 PASS",
-            "修复后部署到预发布并在线上地址重新跑完整课程流程验证"
-        ],
-        "evidence": {"pr": "https://github.com/HelloMrDuan/kidsCoding/pull/548"},
-        "notes": "2026-11-16 17:54 duan 下达 P0 缺陷治理指令：为第 3 关预测按钮缺陷建立独立 P0 任务，负责人 2 号；duan 已单独向 2 号下达代码修复指令，主号不代替编码、不重复要求方案审批。缺陷发现于 2026-11-16 ~17:43 线上实测（部署 797291d2，浏览器真实验证）：第 3 关必须靠一次刷新才能走完。OPS-044 已预留给主号做 E2E CI 接线，本任务不用 OPS-044。Task-ID 核对：OPS-045 在建任务时确认未被占用。"
+      "id": "OPS-045",
+      "title": "G0《小狐狸出场》第 3 关预测按钮被禁用，不刷新无法进入第 4 关（P0 线上缺陷）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [
+        "OPS-041"
+      ],
+      "scope": "修复 /studio/blockly/lesson-01-forest-hello 第 3 关流程缺陷：未刷新前猜测题的两个按钮始终 disabled（点击被拒），“完成这一关”点两次无任何反应、无法进入第 4 关；页面文案自相矛盾，同时显示“运行成功了！先回答上面的问题”和“先选一个你的猜测，运行按钮就会亮起来”。刷新后猜测按钮才可用。根因须由实现者定位（预测状态/运行门控/完成门控的联动逻辑），不靠刷新绕过。范围：仅修第 3 关预测与过关联动，不改其他关卡教学内容，不改旧路由 /learn/lesson/lesson-01-forest-hello。负责人 2 号，独立 PR，不自合。",
+      "acceptance": [
+        "第 3 关不刷新连续通关：第 1→2→3→4 关全程不刷新，猜测按钮在运行成功后即为可用，选对猜测显示“猜对啦！”，“完成这一关”进入第 4 关",
+        "文案不再自相矛盾：运行成功后只显示与当前状态一致的提示",
+        "真实浏览器 E2E 覆盖不刷新连续通关（新 spec 或扩展 studio-forest-hello.spec.ts），不得用“刷新后可通关”的用例冒充正常连续通关",
+        "旧路由 9 个 E2E spec 全过；新旧课程无回归；CI 全绿；4 号非作者复核 PASS",
+        "修复后部署到预发布并在线上地址重新跑完整课程流程验证"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/548"
+      },
+      "notes": "2026-11-16 17:54 duan 下达 P0 缺陷治理指令：为第 3 关预测按钮缺陷建立独立 P0 任务，负责人 2 号；duan 已单独向 2 号下达代码修复指令，主号不代替编码、不重复要求方案审批。缺陷发现于 2026-11-16 ~17:43 线上实测（部署 797291d2，浏览器真实验证）：第 3 关必须靠一次刷新才能走完。OPS-044 已预留给主号做 E2E CI 接线，本任务不用 OPS-044。Task-ID 核对：OPS-045 在建任务时确认未被占用。"
     },
     {
-        "id": "OPS-046",
-        "title": "G0《小狐狸出场》“完成本课”点击无明显结果，需核查完成/进度/奖励/同步/跳转（P0 线上缺陷）",
-        "priority": "P0",
-        "category": "OPS",
-        "status": "in_review",
-        "dependencies": [
-            "OPS-041"
-        ],
-        "scope": "核查并修复 /studio/blockly/lesson-01-forest-hello 的“完成本课”链路：点击后当前无可见变化（无跳转、无完成提示）。须逐项核查完成判定、进度更新、奖励发放、云端同步与跳转目标，定位是前端未触发、后端未完成、跳转目标缺失还是完成条件未满足，并修复到可观测的结果。范围：仅修“完成本课”链路，不改四步教学内容，不改旧路由。负责人 2 号，独立 PR，不自合。可与 OPS-045 同一批次并行、各自独立 PR，或各自独立批次，由 2 号按实际改动面决定，但两个 Task-ID 不得合并为一个 PR。",
-        "acceptance": [
-            "点击“完成本课”后有可见结果：完成确认、奖励卡发放、进度更新、或明确的失败提示（非无反应）",
-            "完成、进度、奖励、云同步、跳转逐项真实核查并有证据：完成跳 /project/lesson-01-forest-hello/complete，奖励卡发放，进度写入，云同步成功或失败可重试",
-            "真实浏览器 E2E 覆盖“完成本课”全链路；旧路由 9 个 E2E spec 全过；新旧课程无回归；CI 全绿；4 号非作者复核 PASS",
-            "修复后部署到预发布并在线上地址重新跑完整课程流程验证"
-        ],
-        "evidence": {"pr": "https://github.com/HelloMrDuan/kidsCoding/pull/549"},
-        "notes": "2026-11-16 17:54 duan 下达 P0 缺陷治理指令：为“完成本课”无结果建立独立 P0 任务，负责人 2 号；duan 已单独向 2 号下达代码修复指令，主号不代替编码、不重复要求方案审批。问题发现于 2026-11-16 ~17:43 线上实测（部署 797291d2，浏览器真实验证）：点击“完成本课”后页面无可见变化。OPS-044 已预留给主号做 E2E CI 接线，本任务不用 OPS-044。Task-ID 核对：OPS-046 在建任务时确认未被占用。"
+      "id": "OPS-046",
+      "title": "G0《小狐狸出场》“完成本课”点击无明显结果，需核查完成/进度/奖励/同步/跳转（P0 线上缺陷）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [
+        "OPS-041"
+      ],
+      "scope": "核查并修复 /studio/blockly/lesson-01-forest-hello 的“完成本课”链路：点击后当前无可见变化（无跳转、无完成提示）。须逐项核查完成判定、进度更新、奖励发放、云端同步与跳转目标，定位是前端未触发、后端未完成、跳转目标缺失还是完成条件未满足，并修复到可观测的结果。范围：仅修“完成本课”链路，不改四步教学内容，不改旧路由。负责人 2 号，独立 PR，不自合。可与 OPS-045 同一批次并行、各自独立 PR，或各自独立批次，由 2 号按实际改动面决定，但两个 Task-ID 不得合并为一个 PR。",
+      "acceptance": [
+        "点击“完成本课”后有可见结果：完成确认、奖励卡发放、进度更新、或明确的失败提示（非无反应）",
+        "完成、进度、奖励、云同步、跳转逐项真实核查并有证据：完成跳 /project/lesson-01-forest-hello/complete，奖励卡发放，进度写入，云同步成功或失败可重试",
+        "真实浏览器 E2E 覆盖“完成本课”全链路；旧路由 9 个 E2E spec 全过；新旧课程无回归；CI 全绿；4 号非作者复核 PASS",
+        "修复后部署到预发布并在线上地址重新跑完整课程流程验证"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/549"
+      },
+      "notes": "2026-11-16 17:54 duan 下达 P0 缺陷治理指令：为“完成本课”无结果建立独立 P0 任务，负责人 2 号；duan 已单独向 2 号下达代码修复指令，主号不代替编码、不重复要求方案审批。问题发现于 2026-11-16 ~17:43 线上实测（部署 797291d2，浏览器真实验证）：点击“完成本课”后页面无可见变化。OPS-044 已预留给主号做 E2E CI 接线，本任务不用 OPS-044。Task-ID 核对：OPS-046 在建任务时确认未被占用。"
     },
     {
-        "id": "OPS-047",
-        "title": "G0 第 2 课《小狐狸打招呼》StudioShell / Blockly 迁移（lesson-02-forest-greeting）",
-        "priority": "P1",
-        "category": "OPS",
-        "status": "blocked",
-        "dependencies": [
-            "OPS-041"
-        ],
-        "scope": "将 12 节 Blockly 启蒙课第 2 课《小狐狸打招呼》（lesson-02-forest-greeting）从旧课堂迁移到 StudioShell 全屏课堂，新路由 /studio/blockly/lesson-02-forest-greeting，按 OPS-041（lesson-01 迁移）已验证的模式：不继承 AppShell、100dvh、单条顶栏、指引抽屉默认收起且为浮层 overlay、不挤压引擎。保留旧课已有内容与判定语义（新概念：说一句话、动作与对白的先后顺序；前置 lesson-01 开始时、向右移动），保留原课程运行、进度、保存及同步语义。范围：仅做本课迁移；独立分支，与 #548（OPS-045）、#549（OPS-046）两个 P0 修复分支互不碰代码；不改旧路由，不改 lesson-01，不批量迁移其他课。负责人新 2 号（原 2 号换账号后接任，2026-11-17 duan 指令并行开发）。",
-        "acceptance": [
-            "真实全屏 StudioShell 课堂：/studio/blockly/lesson-02-forest-greeting 可打开，无 AppShell、无重复导航、无任务区遮挡、无多层滚动",
-            "课程内容与判定忠实于旧课 lesson-02：说一句话、动作与对白顺序、步骤与三级提示、保存/恢复真实可用",
-            "真实浏览器 E2E 覆盖本课流程；旧路由 E2E spec 全过；新旧课程无回归；CI 全绿；4 号非作者复核 PASS",
-            "合并后部署到预发布并在线上地址重新跑完整课程流程验证"
-        ],
-        "evidence": {"pr": "https://github.com/HelloMrDuan/kidsCoding/pull/554"},
-        "notes": "2026-11-17 09:35 duan 下达并行开发指令：新 2 号在 #548/#549 审核期间不闲置，并行开发 G0 第 2 课；P0（#548 合并后立即将 #549 正确更新到 main 交 4 号复核）优先于 P1，P0 不阻塞 P1 日常开发、P1 不得延误 P0 合并修复。Task-ID 核对：OPS-047 在建任务时确认未被占用（台账 135 条、最高 OPS-046；开放 PR 无 OPS-047）。lesson-02 为 12 节 Blockly 启蒙课之一，不计入 432 节。3 号继续 OPS-042，不参与本任务。 2026-11-27 duan 裁定：本任务被 OPS-056 / #584 替代，采用统一 launch-v3 实现，不再合并 #554 的独立 lesson-02 工作台，不重复合并两套代码；正式台账处理方案已批准（见 goals/kidscoding-development/files/ops047-superseded-by-ops056-plan-20261127.md）。等价核对结论见 hidden_files/ops047-vs-ops056-equivalence-20261127.md：#584 覆盖大部分已验证功能，但 N10 等价 E2E 缺失、15 秒慢提示代码缺失等缺口 G1～G8 全部选 A，由 #584 补齐；替代在缺口补齐并通过等价验收后完整。#554 暂不关闭、不删分支、不合并，待 #584 正式验收及生产部署通过后再申请关闭授权。4 号对 HEAD 43d35772 的重新正式复核因替代而不再需要。"
+      "id": "OPS-047",
+      "title": "G0 第 2 课《小狐狸打招呼》StudioShell / Blockly 迁移（lesson-02-forest-greeting）",
+      "priority": "P1",
+      "category": "OPS",
+      "status": "blocked",
+      "dependencies": [
+        "OPS-041"
+      ],
+      "scope": "将 12 节 Blockly 启蒙课第 2 课《小狐狸打招呼》（lesson-02-forest-greeting）从旧课堂迁移到 StudioShell 全屏课堂，新路由 /studio/blockly/lesson-02-forest-greeting，按 OPS-041（lesson-01 迁移）已验证的模式：不继承 AppShell、100dvh、单条顶栏、指引抽屉默认收起且为浮层 overlay、不挤压引擎。保留旧课已有内容与判定语义（新概念：说一句话、动作与对白的先后顺序；前置 lesson-01 开始时、向右移动），保留原课程运行、进度、保存及同步语义。范围：仅做本课迁移；独立分支，与 #548（OPS-045）、#549（OPS-046）两个 P0 修复分支互不碰代码；不改旧路由，不改 lesson-01，不批量迁移其他课。负责人新 2 号（原 2 号换账号后接任，2026-11-17 duan 指令并行开发）。",
+      "acceptance": [
+        "真实全屏 StudioShell 课堂：/studio/blockly/lesson-02-forest-greeting 可打开，无 AppShell、无重复导航、无任务区遮挡、无多层滚动",
+        "课程内容与判定忠实于旧课 lesson-02：说一句话、动作与对白顺序、步骤与三级提示、保存/恢复真实可用",
+        "真实浏览器 E2E 覆盖本课流程；旧路由 E2E spec 全过；新旧课程无回归；CI 全绿；4 号非作者复核 PASS",
+        "合并后部署到预发布并在线上地址重新跑完整课程流程验证"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/554"
+      },
+      "notes": "2026-11-17 09:35 duan 下达并行开发指令：新 2 号在 #548/#549 审核期间不闲置，并行开发 G0 第 2 课；P0（#548 合并后立即将 #549 正确更新到 main 交 4 号复核）优先于 P1，P0 不阻塞 P1 日常开发、P1 不得延误 P0 合并修复。Task-ID 核对：OPS-047 在建任务时确认未被占用（台账 135 条、最高 OPS-046；开放 PR 无 OPS-047）。lesson-02 为 12 节 Blockly 启蒙课之一，不计入 432 节。3 号继续 OPS-042，不参与本任务。 2026-11-27 duan 裁定：本任务被 OPS-056 / #584 替代，采用统一 launch-v3 实现，不再合并 #554 的独立 lesson-02 工作台，不重复合并两套代码；正式台账处理方案已批准（见 goals/kidscoding-development/files/ops047-superseded-by-ops056-plan-20261127.md）。等价核对结论见 hidden_files/ops047-vs-ops056-equivalence-20261127.md：#584 覆盖大部分已验证功能，但 N10 等价 E2E 缺失、15 秒慢提示代码缺失等缺口 G1～G8 全部选 A，由 #584 补齐；替代在缺口补齐并通过等价验收后完整。#554 暂不关闭、不删分支、不合并，待 #584 正式验收及生产部署通过后再申请关闭授权。4 号对 HEAD 43d35772 的重新正式复核因替代而不再需要。"
     },
     {
-        "id": "OPS-042",
-        "title": "G2-U3-L02《接住掉落水果》Scratch GUI 全屏课堂迁移（/studio/scratch/g2-u3-l02）",
-        "priority": "P1",
-        "category": "OPS",
-        "status": "in_review",
-        "dependencies": [
-            "OPS-040"
-        ],
-        "scope": "将 G2-U3-L02《接住掉落水果》从受限 VM 固定模型迁移为 Scratch GUI 全屏课堂，StudioShell 新入口 /studio/scratch/g2-u3-l02，保留 params.ts 试点参数、judge.ts 三层判定与四关教学结构，复用现有桥接（gui-bridge）与作品存储机制，判定改为在本机真实 Scratch VM 里运行孩子的 .sb3 采集轨迹。保留真实 Scratch GUI、真实 VM 执行判定、四关教学、保存恢复及错误程序反例。边界：不动 2 号的 G0（OPS-041 / #548 / #549），不动主线，共享 StudioShell 与桥接接口零改动（本课只消费现有接口）。负责人 3 号。",
-        "acceptance": [
-            "真实全屏 StudioShell 课堂：/studio/scratch/g2-u3-l02 可打开，真实 Scratch GUI，无 AppShell、无重复导航、无任务区遮挡",
-            "判定在本机真实 Scratch VM 里运行孩子的 .sb3 采集轨迹接 judge.ts 三层判定；四关教学结构保留；按关 IndexedDB 保存恢复真实可用",
-            "错误程序反例覆盖：参考全过 / 毛病方向反 / 未连接 / 空循环 / 无循环",
-            "真实浏览器 E2E 覆盖本课流程；新旧课程无回归；CI 全绿；4 号非作者复核 PASS",
-            "合并后部署到预发布并在线上地址重新跑完整课程流程验证"
-        ],
-        "evidence": {
+      "id": "OPS-042",
+      "title": "G2-U3-L02《接住掉落水果》Scratch GUI 全屏课堂迁移（/studio/scratch/g2-u3-l02）",
+      "priority": "P1",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [
+        "OPS-040"
+      ],
+      "scope": "将 G2-U3-L02《接住掉落水果》从受限 VM 固定模型迁移为 Scratch GUI 全屏课堂，StudioShell 新入口 /studio/scratch/g2-u3-l02，保留 params.ts 试点参数、judge.ts 三层判定与四关教学结构，复用现有桥接（gui-bridge）与作品存储机制，判定改为在本机真实 Scratch VM 里运行孩子的 .sb3 采集轨迹。保留真实 Scratch GUI、真实 VM 执行判定、四关教学、保存恢复及错误程序反例。边界：不动 2 号的 G0（OPS-041 / #548 / #549），不动主线，共享 StudioShell 与桥接接口零改动（本课只消费现有接口）。负责人 3 号。",
+      "acceptance": [
+        "真实全屏 StudioShell 课堂：/studio/scratch/g2-u3-l02 可打开，真实 Scratch GUI，无 AppShell、无重复导航、无任务区遮挡",
+        "判定在本机真实 Scratch VM 里运行孩子的 .sb3 采集轨迹接 judge.ts 三层判定；四关教学结构保留；按关 IndexedDB 保存恢复真实可用",
+        "错误程序反例覆盖：参考全过 / 毛病方向反 / 未连接 / 空循环 / 无循环",
+        "真实浏览器 E2E 覆盖本课流程；新旧课程无回归；CI 全绿；4 号非作者复核 PASS",
+        "合并后部署到预发布并在线上地址重新跑完整课程流程验证"
+      ],
+      "evidence": {
         "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/555"
       },
-        "notes": "2026-11-17 duan 下达登记指令：3 号已完成《接住掉落水果》本地实现（真实 Chromium 报告 61/61 通过，见 Issue #552），因台账未登记无法正式提交 PR；Issue #552 有任务范围及开发证据。Task-ID 核对：OPS-042 在建任务时确认未被占用（台账 136 条、无 OPS-042 条目；开放 PR 无 OPS-042）。OPS-042 为 2026-11-15 StudioShell 指令预留给 3 号的 G2-U3-L02 迁移任务。登记通过后 3 号即推送已有实现分支并提交独立 PR。"
+      "notes": "2026-11-17 duan 下达登记指令：3 号已完成《接住掉落水果》本地实现（真实 Chromium 报告 61/61 通过，见 Issue #552），因台账未登记无法正式提交 PR；Issue #552 有任务范围及开发证据。Task-ID 核对：OPS-042 在建任务时确认未被占用（台账 136 条、无 OPS-042 条目；开放 PR 无 OPS-042）。OPS-042 为 2026-11-15 StudioShell 指令预留给 3 号的 G2-U3-L02 迁移任务。登记通过后 3 号即推送已有实现分支并提交独立 PR。"
     },
     {
       "id": "OPS-050",
@@ -4077,117 +4094,117 @@
       "notes": "2026-11-20 用户授权在 #564 同一任务整改独立复核并加入 Python 创作。等待新 HEAD 非作者复核与产品验收。部署由 Muse 处理。作品仅本机保存，公开发布前须核对 Scratch 对应源码、许可及素材。"
     },
     {
-        "id": "OPS-048",
-        "title": "KidsCoding V3 Blockly 统一工作区样板整改（G0 第一课《小狐狸出场》）",
-        "priority": "P0",
-        "category": "OPS",
-        "status": "blocked",
-        "dependencies": [
-            "OPS-041"
-        ],
-        "scope": "第一阶段只整改 G0 第一课《小狐狸出场》（/studio/blockly/lesson-01-forest-hello），把已批准的 V3 参考原型（Scratch 3 风格积木 + Kitten 式工作区布局 + KidsCoding 品牌与原有课程体系）实现成真实可用的儿童编程课堂；不改 432 节课程，不批量迁移。真实组件改造：LessonWorkspace 分类栏不再依赖 isBlockly（以真实 EditorSlot / 能力接口供应分类和素材）；BlocklyWorkspace 素材入口与画布并列、按可用高度响应（不再固定 420px 画布把素材挤到下方）；StudioShell 顶部当前学习任务常驻（完整指引可折叠进抽屉）；forest-hello 路由补 rolesSlot（以真实角色数据提供角色区域，无编辑能力的操作显式只读或待实现）；forest-hello-slot 调整区域承载关系（任务引导首屏可见，保留真实 Blockly）；反馈区默认简洁儿童可读，三层判定数据保留在展开详情。积木外观用真实 Blockly Zelos（Blockly.inject renderer: 'zelos' 已有），核对 register-kids-blocks.ts 的 getKidsBlockTheme() 颜色与结构；主题颜色可进入单课样板改造，正式变更须经兼容性测试与产品视觉验收；禁止另写 SVG 积木引擎、禁止再造独立假编辑器。保留 ForestRunAdapter、题目门禁、草稿、奖励、云同步及 #548/#549 修复；原有教学、判定、保存、同步、奖励全部保留。桌面、平板、手机各提供适合布局。负责人 2 号；独立审核 4 号；集成部署主号；主号负责共享文件冲突管理，3 号在本任务期间不得同时修改 Blockly 工作区。",
-        "acceptance": [
-            "原型与真实页面同视口截图对比一致（首屏直接可见积木分类和素材、舞台、角色、真实脚本区、任务与运行）",
-            "真实积木拖拽、吸附、连接和删除（真实 Blockly Zelos，非原型 SVG）",
-            "真实四关无刷新通关（第 1 关仅开始时不走、第 2 关 100 步、第 3 关先预测再 200 步、第 4 关错误实验观察与纠错）",
-            "真实舞台执行和角色状态；运行、停止、重置和简洁反馈清晰可用",
-            "保存、刷新恢复、奖励、云同步异常（含导航失败）回归无缺口",
-            "1440×900、1366×768、768×1024、375×812 四组真实浏览器验证",
-            "4 号非作者功能与视觉复核 PASS；CI 全绿仅为必要条件，不替代产品体验验收",
-            "合并后部署预发布并提交线上截图与真实交互结果；用户最终视觉确认前，不批量复制到更多课程，不宣称儿童试学验收通过"
-        ],
-        "evidence": {},
-        "notes": "2026-11-18 duan 确认新产品设计方向并下达登记指令：Scratch 3 风格积木 + Kitten 式工作区布局 + KidsCoding 品牌与原有课程体系；参考分支 review/kitten-forest-v3-reference（PROTOTYPE-FOREST-v3.html、VISUAL-CONTRACT-FOREST-v3.md、DESIGN.md、ACCEPTANCE.md、WORKSPACE-API.md），原型 SVG 积木与模拟运行不能作为真实产品代码。Task-ID 核对：OPS-048 在建任务时确认未被占用（台账 137 条、最高 OPS-047；开放 PR 无 OPS-048；OPS-044 已预留给主号做 E2E CI 接线，不用）。#554（OPS-047）的 F1 修复仍由 2 号在原 PR 继续（4 号复核 FAIL，review 5951842170），与本任务并行、不合并。3 号保持 Scratch GUI 路线，不参与本任务。2026-11-18 16:12 duan 改派：V3 工作区专项整改现交由 Codex 独立负责；2 号暂停对共享 Blockly 工作区的并行修改，分支 muse-c/v3-forest-workspace（HEAD a1894bc9）保留供 Codex 复用；2 号不得自行合并旧 V3 实现。本条目不再推进，由 OPS-049（Codex）接手同一范围继续实施；4 号负责后续独立审核，主号负责合并部署。"
+      "id": "OPS-048",
+      "title": "KidsCoding V3 Blockly 统一工作区样板整改（G0 第一课《小狐狸出场》）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "blocked",
+      "dependencies": [
+        "OPS-041"
+      ],
+      "scope": "第一阶段只整改 G0 第一课《小狐狸出场》（/studio/blockly/lesson-01-forest-hello），把已批准的 V3 参考原型（Scratch 3 风格积木 + Kitten 式工作区布局 + KidsCoding 品牌与原有课程体系）实现成真实可用的儿童编程课堂；不改 432 节课程，不批量迁移。真实组件改造：LessonWorkspace 分类栏不再依赖 isBlockly（以真实 EditorSlot / 能力接口供应分类和素材）；BlocklyWorkspace 素材入口与画布并列、按可用高度响应（不再固定 420px 画布把素材挤到下方）；StudioShell 顶部当前学习任务常驻（完整指引可折叠进抽屉）；forest-hello 路由补 rolesSlot（以真实角色数据提供角色区域，无编辑能力的操作显式只读或待实现）；forest-hello-slot 调整区域承载关系（任务引导首屏可见，保留真实 Blockly）；反馈区默认简洁儿童可读，三层判定数据保留在展开详情。积木外观用真实 Blockly Zelos（Blockly.inject renderer: 'zelos' 已有），核对 register-kids-blocks.ts 的 getKidsBlockTheme() 颜色与结构；主题颜色可进入单课样板改造，正式变更须经兼容性测试与产品视觉验收；禁止另写 SVG 积木引擎、禁止再造独立假编辑器。保留 ForestRunAdapter、题目门禁、草稿、奖励、云同步及 #548/#549 修复；原有教学、判定、保存、同步、奖励全部保留。桌面、平板、手机各提供适合布局。负责人 2 号；独立审核 4 号；集成部署主号；主号负责共享文件冲突管理，3 号在本任务期间不得同时修改 Blockly 工作区。",
+      "acceptance": [
+        "原型与真实页面同视口截图对比一致（首屏直接可见积木分类和素材、舞台、角色、真实脚本区、任务与运行）",
+        "真实积木拖拽、吸附、连接和删除（真实 Blockly Zelos，非原型 SVG）",
+        "真实四关无刷新通关（第 1 关仅开始时不走、第 2 关 100 步、第 3 关先预测再 200 步、第 4 关错误实验观察与纠错）",
+        "真实舞台执行和角色状态；运行、停止、重置和简洁反馈清晰可用",
+        "保存、刷新恢复、奖励、云同步异常（含导航失败）回归无缺口",
+        "1440×900、1366×768、768×1024、375×812 四组真实浏览器验证",
+        "4 号非作者功能与视觉复核 PASS；CI 全绿仅为必要条件，不替代产品体验验收",
+        "合并后部署预发布并提交线上截图与真实交互结果；用户最终视觉确认前，不批量复制到更多课程，不宣称儿童试学验收通过"
+      ],
+      "evidence": {},
+      "notes": "2026-11-18 duan 确认新产品设计方向并下达登记指令：Scratch 3 风格积木 + Kitten 式工作区布局 + KidsCoding 品牌与原有课程体系；参考分支 review/kitten-forest-v3-reference（PROTOTYPE-FOREST-v3.html、VISUAL-CONTRACT-FOREST-v3.md、DESIGN.md、ACCEPTANCE.md、WORKSPACE-API.md），原型 SVG 积木与模拟运行不能作为真实产品代码。Task-ID 核对：OPS-048 在建任务时确认未被占用（台账 137 条、最高 OPS-047；开放 PR 无 OPS-048；OPS-044 已预留给主号做 E2E CI 接线，不用）。#554（OPS-047）的 F1 修复仍由 2 号在原 PR 继续（4 号复核 FAIL，review 5951842170），与本任务并行、不合并。3 号保持 Scratch GUI 路线，不参与本任务。2026-11-18 16:12 duan 改派：V3 工作区专项整改现交由 Codex 独立负责；2 号暂停对共享 Blockly 工作区的并行修改，分支 muse-c/v3-forest-workspace（HEAD a1894bc9）保留供 Codex 复用；2 号不得自行合并旧 V3 实现。本条目不再推进，由 OPS-049（Codex）接手同一范围继续实施；4 号负责后续独立审核，主号负责合并部署。"
     },
     {
-        "id": "OPS-049",
-        "title": "V3 Blockly 工作区专项整改（Codex 接手，G0 第一课《小狐狸出场》）",
-        "priority": "P0",
-        "category": "OPS",
-        "status": "completed",
-        "dependencies": [
-            "OPS-041",
-            "OPS-048"
+      "id": "OPS-049",
+      "title": "V3 Blockly 工作区专项整改（Codex 接手，G0 第一课《小狐狸出场》）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "completed",
+      "dependencies": [
+        "OPS-041",
+        "OPS-048"
+      ],
+      "scope": "Codex 独立负责 V3 Blockly 工作区专项整改：接手 OPS-048 同一范围（G0 第一课《小狐狸出场》/studio/blockly/lesson-01-forest-hello 的 V3 样板），起点为 2 号分支 muse-c/v3-forest-workspace（HEAD a1894bc97fb8ecdf663bd94bf741cac61aec702d，merge-base 6bdc1959，领先 3 提交：V3 shell 适配器驱动分类栏与可折叠反馈详情、Blockly 满高画布与 Scratch 3 主题变体、lesson-01 真实分类栏/角色/任务带；分支保留、不得删除、不得原样合并）。Codex 在此分支基础上继续实施至可合并状态：真实组件改造（LessonWorkspace 分类栏不再依赖 isBlockly、BlocklyWorkspace 素材与画布并列、StudioShell 顶部当前任务常驻、forest-hello 路由 rolesSlot、反馈区默认简洁）、真实 Blockly Zelos 积木外观、保留 ForestRunAdapter/题目门禁/草稿/奖励/云同步及 #548/#549 修复；不改 432 节课程，不批量迁移。2 号已暂停对共享 Blockly 工作区的并行修改（可继续其他不冲突课程任务，不得自行合并旧 V3 实现）；3 号不得同时修改 Blockly 工作区。4 号负责后续独立审核，主号负责合并部署。",
+      "acceptance": [
+        "原型与真实页面同视口截图对比一致（首屏直接可见积木分类和素材、舞台、角色、真实脚本区、任务与运行）",
+        "真实积木拖拽、吸附、连接和删除（真实 Blockly Zelos，非原型 SVG）",
+        "真实四关无刷新通关（第 1 关仅开始时不走、第 2 关 100 步、第 3 关先预测再 200 步、第 4 关错误实验观察与纠错）",
+        "真实舞台执行和角色状态；运行、停止、重置和简洁反馈清晰可用",
+        "保存、刷新恢复、奖励、云同步异常（含导航失败）回归无缺口",
+        "1440×900、1366×768、768×1024、375×812 四组真实浏览器验证",
+        "4 号非作者功能与视觉复核 PASS；CI 全绿仅为必要条件，不替代产品体验验收",
+        "合并后部署预发布并提交线上截图与真实交互结果；用户最终视觉确认前，不批量复制到更多课程，不宣称儿童试学验收通过"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/573",
+        "mergeCommit": "ef3cd8e49d8cb0fc91596c31f5c1aa18ce9c0932",
+        "mainCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/45543505552",
+        "mainTaskCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/45543505664",
+        "visualEvidence": "docs/product/p0-kitten-workspace/evidence/OPS-049/README.md",
+        "tests": [
+          "手机整改后复跑生产 Next.js 构建、TypeScript 和修改文件 lint（0 错误、1 条既有未用参数警告）。53 文件、455 条相关单测通过。",
+          "Chrome：40 条样板与旧课回归、3 条共享门禁全部通过。四关连续、鼠标与触控积木连接、预测、纠错、旧课堂、奖励幂等均实跑。",
+          "再次注入本机存储、同步超时和导航失败。保存刷新恢复、失败后重试及备用完成页均通过。",
+          "四组第二关原型/生产构建与真实拖拽截图，代码快照证明吸附后运行走 100 步。平板和手机断言实际角色与状态矩形不重叠。",
+          "375px 使用画布外 44×44px 缩放按钮。真实 Chrome 触控和 DOM 矩形验证拖拽前、松手前、连接后与积木分离，并验证顶栏、分类、撤销、适合画面及保存入口可操作。768px 平板布局初审通过。",
+          "第二课隔离复用再次通过：真实对白积木、气泡、保存和刷新。产品继续 HOLD，等待课程全量 CI、4 号独立审核和预发布用户验收。",
+          "2026-11-22 #573：真实 Chrome 21 块长脚本探针在 1440×900、768×1024、375×812 三断点通过（滚轮平移/续滚、空白拖拽平移、底部拆分与重连、底部删除、fit 与双向缩放、素材与画布滚轮互不串扰；起始/底/中/顶四视图 0 遮挡、可见滚动条 0、页面滚动 0、文档溢出 0）。",
+          "2026-11-22 #573：Playwright g1-golden-story + lesson-workspace + studio-forest-hello 139 passed / 3 skipped / 0 failed；classroom-entry 6/6；app-shell 单测 10/10；classroom-entry 单测通过。tsc 81 条与基线一致，改动文件 0 条。Vitest 全量失败集合与基线相同（4 文件 / 3 用例 / 2 expected fail）。",
+          "2026-11-22 #573 复审整改：G1 复用 G0 已批准的 V3 步骤圆点（已完成/当前）与任务卡，旧操作说明收进可折叠辅助区，运行/保存常驻；七关教学、判定、作品保存与 testid 未改。真实 Chrome 生产构建截图见 evidence README（1440×900 与 375×812）。",
+          "2026-11-22 #573 复审整改：编程课堂按草稿 owner 解析继续学习记录；登录账号忽略浏览器 guest 进度、他人 scoped 草稿与旧无主键，身份不明确回退课程选择器；AppShell 在 focus/pageshow/storage/visibility 重新校验。双账号单测与真实浏览器 A→B→未确认→A 测试通过（lesson-workspace.spec.ts）。",
+          "2026-11-22 #573 复审整改本地实测：Vitest 30/30（classroom-entry、app-shell、g1-u1-l01-slot）；Playwright g1-golden-story 5/5、经典 G1 E1/E3–E10 9 passed 1 skipped、lesson-workspace 桌面 42 passed 1 skipped（含 21 块长脚本）、classroom-entry 桌面+手机 6/6；tsc 与 lint 改动文件 0 错误。",
+          "2026-11-22 #573 复审整改 CI 首轮：head 05793943 的 LessonWorkspace E2E 在 CI desktop 失败——21 块回归展开工具抽屉后画布重排，旧代码用重排前的积木矩形点击，未选中底部积木，删除后计数仍为 21（tablet/mobile 通过）。测试改为先展开抽屉、重新平移并测量、用 elementFromPoint 校验命中同一积木、断言 blocklySelected 后再删除，断言强度不变。stock Chromium 本地复跑：desktop 3/3、tablet 1/1、mobile 1/1，desktop 全量 42 passed 1 skipped。同轮 g2-u1-viewport-trial 与 p3-u1-l01-browser-trial (desktop) 在 checkout 阶段因 runner 连不上 github.com:443 失败，属基础设施，与本轮改动无关。",
+          "2026-11-22 #573 收口实测（本地生产构建）：七关导航三断点均为真实 button（边框/胶囊底/圆角、≥36px 与手机 ≥40px 高度、第 7 关不裁切、active/idle/complete 三色互异、hover、focus-visible、点击切关、完成后 ✓ 入草稿并刷新保留）；运行/保存为 V2 主次按钮（≥44px、rgb(36, 99, 235) 主色、保存 data-save-state=saved、刷新回第 5 关）；任务区默认当前关、教案折叠；guest A/B 读隔离与 21 块真实删除用例保留。Vitest 4 文件 56 用例、lesson-workspace 127 passed/2 skipped、g1-v3-classroom-ui 3/3、g1-golden-story 10/10、g1-u1-l01-workspace 11 passed/11 skipped、ESLint 0 错误、next build --webpack 成功。证据：docs/product/p0-kitten-workspace/evidence/OPS-049/README.md 与 g1-v3-ui-{1440,768,375}-{run,final}.png。",
+          "2026-11-23 #573 终审前最小整改（P0-1/P0-2/P1-2）：launchLessonHref 统一 lesson-01 到 /studio/blockly/lesson-01-forest-hello，旧 /learn/lesson/lesson-01-forest-hello 307 重定向（刷新不循环），首页/地图/导航/补救/完成/项目继续入口矩阵均解析 V3，lesson-02～12 保留旧课堂；首页与地图同用 useOwnerProgress，未知身份 fail-closed，guest A→B→A 与 user A→B→未确认→A 真实浏览器隔离通过。本地生产构建：Vitest 9 文件 115 用例 + resolve-project-continue 3 用例；Playwright V3/入口 5 spec 50 passed/2 skipped；旧 lesson-01 流程 4 spec 20 passed；ux-101 组 18 passed；tsc 81 条与基线一致、改动文件 0；ESLint 0。",
+          "2026-11-23 #573 CI head 0079d1a6：scratch-v2-visual-browser 失败——本地复跑同 job 10 个 spec 为 49 passed/3 failed，全部因旧断言仍假设 lesson-01 走旧三栏课堂（ux-102 桌面+手机点击 lesson-01 后期待 lesson-workbench-shell；v2-tokens 期待 /learn/lesson/）。按 P0-2 更新为 V3 断言（studio-shell、forest-hello-slot、V3 URL），未删除断言；同 job 全量复跑 52 passed/0 failed。",
+          "PR #573 门禁：58 项检查 58 成功 + 3 跳过、0 失败（头 e16e0084；合并 SHA ef3cd8e49d8cb0fc91596c31f5c1aa18ce9c0932）",
+          "main CI（主线头 ef3cd8e4）：课程 45543505552、追踪 45543505664、deploy-pipeline 45543505648、LessonWorkspace E2E 45543505645 均 success",
+          "生产核验：ef3cd8e4 部署经 12:25 跟进确认（deploys.log DEPLOYED ef3cd8e4、看门狗 lastDeployedSha ef3cd8e4、main CI 全绿）；最终版 ca570cae 真实浏览器核验（2026-11-25 13:03-13:05）：/api/health {\"status\":\"ok\"}、首页、学习地图、六节 V3 课全部打开，L01 真实运行（错误实验反馈正确）、保存与刷新恢复通过，L06 运行检出顺序错误",
+          "台账校验：scripts/check-task-ledger.py 校验通过（changed == {OPS-049}）"
         ],
-        "scope": "Codex 独立负责 V3 Blockly 工作区专项整改：接手 OPS-048 同一范围（G0 第一课《小狐狸出场》/studio/blockly/lesson-01-forest-hello 的 V3 样板），起点为 2 号分支 muse-c/v3-forest-workspace（HEAD a1894bc97fb8ecdf663bd94bf741cac61aec702d，merge-base 6bdc1959，领先 3 提交：V3 shell 适配器驱动分类栏与可折叠反馈详情、Blockly 满高画布与 Scratch 3 主题变体、lesson-01 真实分类栏/角色/任务带；分支保留、不得删除、不得原样合并）。Codex 在此分支基础上继续实施至可合并状态：真实组件改造（LessonWorkspace 分类栏不再依赖 isBlockly、BlocklyWorkspace 素材与画布并列、StudioShell 顶部当前任务常驻、forest-hello 路由 rolesSlot、反馈区默认简洁）、真实 Blockly Zelos 积木外观、保留 ForestRunAdapter/题目门禁/草稿/奖励/云同步及 #548/#549 修复；不改 432 节课程，不批量迁移。2 号已暂停对共享 Blockly 工作区的并行修改（可继续其他不冲突课程任务，不得自行合并旧 V3 实现）；3 号不得同时修改 Blockly 工作区。4 号负责后续独立审核，主号负责合并部署。",
-        "acceptance": [
-            "原型与真实页面同视口截图对比一致（首屏直接可见积木分类和素材、舞台、角色、真实脚本区、任务与运行）",
-            "真实积木拖拽、吸附、连接和删除（真实 Blockly Zelos，非原型 SVG）",
-            "真实四关无刷新通关（第 1 关仅开始时不走、第 2 关 100 步、第 3 关先预测再 200 步、第 4 关错误实验观察与纠错）",
-            "真实舞台执行和角色状态；运行、停止、重置和简洁反馈清晰可用",
-            "保存、刷新恢复、奖励、云同步异常（含导航失败）回归无缺口",
-            "1440×900、1366×768、768×1024、375×812 四组真实浏览器验证",
-            "4 号非作者功能与视觉复核 PASS；CI 全绿仅为必要条件，不替代产品体验验收",
-            "合并后部署预发布并提交线上截图与真实交互结果；用户最终视觉确认前，不批量复制到更多课程，不宣称儿童试学验收通过"
-        ],
-        "evidence": {
-          "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/573",
-          "mergeCommit": "ef3cd8e49d8cb0fc91596c31f5c1aa18ce9c0932",
-          "mainCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/45543505552",
-          "mainTaskCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/45543505664",
-          "visualEvidence": "docs/product/p0-kitten-workspace/evidence/OPS-049/README.md",
-          "tests": [
-            "手机整改后复跑生产 Next.js 构建、TypeScript 和修改文件 lint（0 错误、1 条既有未用参数警告）。53 文件、455 条相关单测通过。",
-            "Chrome：40 条样板与旧课回归、3 条共享门禁全部通过。四关连续、鼠标与触控积木连接、预测、纠错、旧课堂、奖励幂等均实跑。",
-            "再次注入本机存储、同步超时和导航失败。保存刷新恢复、失败后重试及备用完成页均通过。",
-            "四组第二关原型/生产构建与真实拖拽截图，代码快照证明吸附后运行走 100 步。平板和手机断言实际角色与状态矩形不重叠。",
-            "375px 使用画布外 44×44px 缩放按钮。真实 Chrome 触控和 DOM 矩形验证拖拽前、松手前、连接后与积木分离，并验证顶栏、分类、撤销、适合画面及保存入口可操作。768px 平板布局初审通过。",
-            "第二课隔离复用再次通过：真实对白积木、气泡、保存和刷新。产品继续 HOLD，等待课程全量 CI、4 号独立审核和预发布用户验收。",
-            "2026-11-22 #573：真实 Chrome 21 块长脚本探针在 1440×900、768×1024、375×812 三断点通过（滚轮平移/续滚、空白拖拽平移、底部拆分与重连、底部删除、fit 与双向缩放、素材与画布滚轮互不串扰；起始/底/中/顶四视图 0 遮挡、可见滚动条 0、页面滚动 0、文档溢出 0）。",
-            "2026-11-22 #573：Playwright g1-golden-story + lesson-workspace + studio-forest-hello 139 passed / 3 skipped / 0 failed；classroom-entry 6/6；app-shell 单测 10/10；classroom-entry 单测通过。tsc 81 条与基线一致，改动文件 0 条。Vitest 全量失败集合与基线相同（4 文件 / 3 用例 / 2 expected fail）。",
-            "2026-11-22 #573 复审整改：G1 复用 G0 已批准的 V3 步骤圆点（已完成/当前）与任务卡，旧操作说明收进可折叠辅助区，运行/保存常驻；七关教学、判定、作品保存与 testid 未改。真实 Chrome 生产构建截图见 evidence README（1440×900 与 375×812）。",
-            "2026-11-22 #573 复审整改：编程课堂按草稿 owner 解析继续学习记录；登录账号忽略浏览器 guest 进度、他人 scoped 草稿与旧无主键，身份不明确回退课程选择器；AppShell 在 focus/pageshow/storage/visibility 重新校验。双账号单测与真实浏览器 A→B→未确认→A 测试通过（lesson-workspace.spec.ts）。",
-            "2026-11-22 #573 复审整改本地实测：Vitest 30/30（classroom-entry、app-shell、g1-u1-l01-slot）；Playwright g1-golden-story 5/5、经典 G1 E1/E3–E10 9 passed 1 skipped、lesson-workspace 桌面 42 passed 1 skipped（含 21 块长脚本）、classroom-entry 桌面+手机 6/6；tsc 与 lint 改动文件 0 错误。",
-            "2026-11-22 #573 复审整改 CI 首轮：head 05793943 的 LessonWorkspace E2E 在 CI desktop 失败——21 块回归展开工具抽屉后画布重排，旧代码用重排前的积木矩形点击，未选中底部积木，删除后计数仍为 21（tablet/mobile 通过）。测试改为先展开抽屉、重新平移并测量、用 elementFromPoint 校验命中同一积木、断言 blocklySelected 后再删除，断言强度不变。stock Chromium 本地复跑：desktop 3/3、tablet 1/1、mobile 1/1，desktop 全量 42 passed 1 skipped。同轮 g2-u1-viewport-trial 与 p3-u1-l01-browser-trial (desktop) 在 checkout 阶段因 runner 连不上 github.com:443 失败，属基础设施，与本轮改动无关。",
-            "2026-11-22 #573 收口实测（本地生产构建）：七关导航三断点均为真实 button（边框/胶囊底/圆角、≥36px 与手机 ≥40px 高度、第 7 关不裁切、active/idle/complete 三色互异、hover、focus-visible、点击切关、完成后 ✓ 入草稿并刷新保留）；运行/保存为 V2 主次按钮（≥44px、rgb(36, 99, 235) 主色、保存 data-save-state=saved、刷新回第 5 关）；任务区默认当前关、教案折叠；guest A/B 读隔离与 21 块真实删除用例保留。Vitest 4 文件 56 用例、lesson-workspace 127 passed/2 skipped、g1-v3-classroom-ui 3/3、g1-golden-story 10/10、g1-u1-l01-workspace 11 passed/11 skipped、ESLint 0 错误、next build --webpack 成功。证据：docs/product/p0-kitten-workspace/evidence/OPS-049/README.md 与 g1-v3-ui-{1440,768,375}-{run,final}.png。",
-            "2026-11-23 #573 终审前最小整改（P0-1/P0-2/P1-2）：launchLessonHref 统一 lesson-01 到 /studio/blockly/lesson-01-forest-hello，旧 /learn/lesson/lesson-01-forest-hello 307 重定向（刷新不循环），首页/地图/导航/补救/完成/项目继续入口矩阵均解析 V3，lesson-02～12 保留旧课堂；首页与地图同用 useOwnerProgress，未知身份 fail-closed，guest A→B→A 与 user A→B→未确认→A 真实浏览器隔离通过。本地生产构建：Vitest 9 文件 115 用例 + resolve-project-continue 3 用例；Playwright V3/入口 5 spec 50 passed/2 skipped；旧 lesson-01 流程 4 spec 20 passed；ux-101 组 18 passed；tsc 81 条与基线一致、改动文件 0；ESLint 0。",
-            "2026-11-23 #573 CI head 0079d1a6：scratch-v2-visual-browser 失败——本地复跑同 job 10 个 spec 为 49 passed/3 failed，全部因旧断言仍假设 lesson-01 走旧三栏课堂（ux-102 桌面+手机点击 lesson-01 后期待 lesson-workbench-shell；v2-tokens 期待 /learn/lesson/）。按 P0-2 更新为 V3 断言（studio-shell、forest-hello-slot、V3 URL），未删除断言；同 job 全量复跑 52 passed/0 failed。",
-            "PR #573 门禁：58 项检查 58 成功 + 3 跳过、0 失败（头 e16e0084；合并 SHA ef3cd8e49d8cb0fc91596c31f5c1aa18ce9c0932）",
-            "main CI（主线头 ef3cd8e4）：课程 45543505552、追踪 45543505664、deploy-pipeline 45543505648、LessonWorkspace E2E 45543505645 均 success",
-            "生产核验：ef3cd8e4 部署经 12:25 跟进确认（deploys.log DEPLOYED ef3cd8e4、看门狗 lastDeployedSha ef3cd8e4、main CI 全绿）；最终版 ca570cae 真实浏览器核验（2026-11-25 13:03-13:05）：/api/health {\"status\":\"ok\"}、首页、学习地图、六节 V3 课全部打开，L01 真实运行（错误实验反馈正确）、保存与刷新恢复通过，L06 运行检出顺序错误",
-            "台账校验：scripts/check-task-ledger.py 校验通过（changed == {OPS-049}）"
-          ],
-          "reviewer": "ChatGPT 独立复审 PASS（#573 评论 7098120274，头 e16e0084）；用户视觉验收通过；Claude 合并前审计无阻塞"
-        },
-        "notes": "2026-11-23 #573 终审前最小整改（Codex）：lesson-01 全部正式入口统一 V3、旧 URL 307 兼容重定向、lesson-02～12 不变；首页/地图/继续学习统一 owner 解析，未知身份 fail-closed；仍为 Draft/in_review，未合并、未部署。2026-11-22 #573 收口（Codex）：七关导航为真实 V3 步骤按钮（短名 + 完整 aria-label/title）、运行/保存主次按钮、任务区折叠教案、guest A/B 读隔离、21 块删除用例保留，均已本地实测；仍为 Draft/in_review，未合并、未部署，等待 ChatGPT 复审与 main CI。2026-11-22 #573 复审整改（Codex）：G1 视觉统一与编程课堂账号隔离已提交，仍为 Draft/in_review，未合并、未部署；等待 ChatGPT 复审与 main CI。2026-11-22 #573（Codex）：长脚本整改与编程课堂入口统一提交独立 PR，状态保持 in_review；#554/OPS-047 未改实现，待原负责人 rebase 到最新 main 并适配共享 V3 组件；旧版第二课双滚动条/页面溢出仍为已知缺口，不由本 PR 声称解决。2026-11-18 16:12 duan 下达 Codex 接手指令：V3 Blockly 工作区专项整改现交由 Codex 独立负责；2 号暂停对共享 Blockly 工作区的并行修改，保留其分支 muse-c/v3-forest-workspace（HEAD a1894bc9）供 Codex 复用；4 号负责后续独立审核，主号负责合并部署；2 号可继续其他不冲突课程任务，但不得自行合并旧 V3 实现。Task-ID 核对：OPS-049 在建任务时确认未被占用（台账 138 条、最高 OPS-048；开放 PR 无 OPS-049；OPS-044 已预留给主号做 E2E CI 接线，不用）。OPS-048（2 号 V3 样板）已改为 blocked，由本任务接手同一范围继续实施。参考分支 review/kitten-forest-v3-reference（PROTOTYPE-FOREST-v3.html、VISUAL-CONTRACT-FOREST-v3.md），原型 SVG 积木与模拟运行不能作为真实产品代码。"
+        "reviewer": "ChatGPT 独立复审 PASS（#573 评论 7098120274，头 e16e0084）；用户视觉验收通过；Claude 合并前审计无阻塞"
+      },
+      "notes": "2026-11-23 #573 终审前最小整改（Codex）：lesson-01 全部正式入口统一 V3、旧 URL 307 兼容重定向、lesson-02～12 不变；首页/地图/继续学习统一 owner 解析，未知身份 fail-closed；仍为 Draft/in_review，未合并、未部署。2026-11-22 #573 收口（Codex）：七关导航为真实 V3 步骤按钮（短名 + 完整 aria-label/title）、运行/保存主次按钮、任务区折叠教案、guest A/B 读隔离、21 块删除用例保留，均已本地实测；仍为 Draft/in_review，未合并、未部署，等待 ChatGPT 复审与 main CI。2026-11-22 #573 复审整改（Codex）：G1 视觉统一与编程课堂账号隔离已提交，仍为 Draft/in_review，未合并、未部署；等待 ChatGPT 复审与 main CI。2026-11-22 #573（Codex）：长脚本整改与编程课堂入口统一提交独立 PR，状态保持 in_review；#554/OPS-047 未改实现，待原负责人 rebase 到最新 main 并适配共享 V3 组件；旧版第二课双滚动条/页面溢出仍为已知缺口，不由本 PR 声称解决。2026-11-18 16:12 duan 下达 Codex 接手指令：V3 Blockly 工作区专项整改现交由 Codex 独立负责；2 号暂停对共享 Blockly 工作区的并行修改，保留其分支 muse-c/v3-forest-workspace（HEAD a1894bc9）供 Codex 复用；4 号负责后续独立审核，主号负责合并部署；2 号可继续其他不冲突课程任务，但不得自行合并旧 V3 实现。Task-ID 核对：OPS-049 在建任务时确认未被占用（台账 138 条、最高 OPS-048；开放 PR 无 OPS-049；OPS-044 已预留给主号做 E2E CI 接线，不用）。OPS-048（2 号 V3 样板）已改为 blocked，由本任务接手同一范围继续实施。参考分支 review/kitten-forest-v3-reference（PROTOTYPE-FOREST-v3.html、VISUAL-CONTRACT-FOREST-v3.md），原型 SVG 积木与模拟运行不能作为真实产品代码。"
     },
     {
-        "id": "SYS-123",
-        "title": "修复共享 Chrome 安装问题：预装 Chrome 候选补丁（GitHub Ubuntu 24.04 Runner）",
-        "priority": "P0",
-        "category": "SYS",
-        "status": "completed",
-        "dependencies": [
-            "SYS-108"
-        ],
-        "scope": "修复共享 Chrome 安装步骤结构缺陷：CI 在 GitHub Ubuntu 24.04 Runner 上安装 Chrome 的步骤（Install real Chrome for browser E2E）反复失败——安装步骤 timeout 100 被杀后孤儿 apt-get 占 dpkg 锁，第 2 次重试仅 sleep 5 必撞锁；实证：#558 HEAD 1066258f 的 workflow run 44443329275 中 7 个 browser-trial/vm-trial 作业全部倒在 Chrome 安装步骤（真实测试步骤均 skipped、未执行），另 scratch-touch-browser 被取消。Codex 提交预装 Chrome 候选补丁：以预装 Chrome 替代每轮 apt 安装，须以 GitHub 独立分支与独立 PR 提交，不得并入 #558；须在 GitHub Ubuntu 24.04 Runner 上实测浏览器启动、Playwright 兼容性与原有课程 E2E。禁止删除失败作业、跳过测试或仅凭本机通过宣称 CI 修复。CI 恢复后，核对 #558 最终 HEAD 全部检查结果。负责人 Codex；独立审核 4 号；集成部署主号。",
-        "acceptance": [
-            "候选补丁以 GitHub 独立分支与独立 PR 提交（不并入 #558），正文申报 Task-ID: SYS-123",
-            "在 GitHub Ubuntu 24.04 Runner 上实测：浏览器正常启动、Playwright 兼容、原有课程 E2E 通过（#558 上失败的 7 个 browser-trial/vm-trial 作业与被取消的 scratch-touch-browser 在修复 PR 的 HEAD 上全部通过）",
-            "未删除任何失败作业，未跳过任何测试；修复结论以 CI 证据为准，不以本机通过宣称",
-            "合并后主线 CI 恢复（相关 browser-trial 作业全绿），符合 SYS-108 CI 执行标准（Job ≤12 分钟、硬限 15 分钟、失败分类）",
-            "CI 恢复后核对 #558 最终 HEAD 全部检查结果并记录",
-            "4 号非作者复核 PASS 且 CI 全绿后才合并"
-        ],
-        "evidence": {
-          "mainCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/44477711899",
-          "mainTaskCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/44477711892",
-          "mergeCommit": "9c2d639dfad04eeb9f82f40492198442a91beb94",
-          "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/561",
-          "prCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/44452608723",
-          "prTaskCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/44452608949",
-          "reviewer": "4 号非作者 PASS，2026-11-19，https://github.com/HelloMrDuan/kidsCoding/pull/561#pullrequestreview-5970194191（审核提交 007886b8145afcc8c182a03643f3798f5f39266d）",
-          "tests": [
-            "候选补丁仅将六个作业定义的有界安装步骤替换为实际 Playwright Chrome 启动探测。保留课程断言、项目矩阵、超时及失败退出。",
-            "Windows 本地使用相同 Chrome channel 启动并验证 DOM。GitHub Ubuntu 24.04 Runner 与完整课程 E2E 结果以本 PR 的 Actions 为准。",
-            "基线 run 44443329275 中 scratch-touch-browser 的 Chrome 安装步骤已成功，取消发生在课程 E2E 步骤。本 PR 保持该作业流程，并单独核对这次实际结果。",
-            "主线 CI run 44477711899（main 9c2d639d）：47 作业 46 success、0 failure；Chrome 矩阵 12 作业全部 success（g2-u3-l03、g2-u3-l04 phone/tablet/desktop/vm、g2-u3-l05 desktop/phone/tablet、p3-u1-l01 phone/tablet/desktop、scratch-touch-browser），步骤级核实为真实执行（Verify Chrome + 真实课堂 spec + 执行计数校验）。",
-            "主线 CI 第一次运行的 a1-u3-l05-check 在旧 Install real Chrome 步骤等待 11 分 51 秒后因 12 分钟作业预算被取消，未进入课程断言。其他旧 Chrome 安装步骤仍有超时风险。",
-            "2026-11-20 在原主线合并 SHA 上仅定向重跑被取消的 a1-u3-l05-check。该 Job 的 39 条单测和 13 条真实 Chrome 测试通过，本次主线课程 CI 47/47 作业成功，任务问责与生产验证也已通过。",
-            "OPS-049 #558 集成 SHA f2394614d487c2c58e33224f57d62d1969112bc6 的课程 CI 44648617820（47/47）确认 12 个 Chrome 探测矩阵和此前失败或取消的课程浏览器作业均通过。"
-          ]
-        },
-        "notes": "2026-11-19 10:43 duan 下达立即处理指令：OPS-049 最新 HEAD 1066258f 产品正在最后收口、暂不合并；共享 Chrome 安装问题须立即处理。Task-ID 核对：SYS-123 在建任务时确认未被占用（台账 139 条、最高 SYS-122、OPS-049；SYS-108 已完成且为历史 CI 治理规范、不得复用；开放 PR 无 SYS-123）。实证：#558（OPS-049，Codex，分支 codex/ops-049-v3-blockly，HEAD 1066258f）61 项检查 = 50 成功 + 7 失败 + 3 跳过 + 1 取消，失败的 7 项全部倒在 Install real Chrome 步骤（run 44443329275 作业明细已核），属环境故障、非代码失败；#558 暂不合并，4 号先做非作者代码及功能预审，Codex 手机整改提交新 HEAD 后再做最终增量审核；只有 CI 通过、4 号 PASS 后才进入合并，合并后主号部署预发布。主线 CI：run 44477711899（main 9c2d639d）结论 cancelled——47 作业 46 success、0 failure，唯一取消 a1-u3-l05-check（12 分钟作业超时，旧 Chrome 安装步骤耗时 11 分 51 秒未装完）；Chrome 矩阵 12 作业在主线全部 success；workflow 仍有 21 处旧 Install real Chrome 步骤（仅 6 处已替换），待后续处理；主线未恢复前不通知 Codex 更新 #558。"
+      "id": "SYS-123",
+      "title": "修复共享 Chrome 安装问题：预装 Chrome 候选补丁（GitHub Ubuntu 24.04 Runner）",
+      "priority": "P0",
+      "category": "SYS",
+      "status": "completed",
+      "dependencies": [
+        "SYS-108"
+      ],
+      "scope": "修复共享 Chrome 安装步骤结构缺陷：CI 在 GitHub Ubuntu 24.04 Runner 上安装 Chrome 的步骤（Install real Chrome for browser E2E）反复失败——安装步骤 timeout 100 被杀后孤儿 apt-get 占 dpkg 锁，第 2 次重试仅 sleep 5 必撞锁；实证：#558 HEAD 1066258f 的 workflow run 44443329275 中 7 个 browser-trial/vm-trial 作业全部倒在 Chrome 安装步骤（真实测试步骤均 skipped、未执行），另 scratch-touch-browser 被取消。Codex 提交预装 Chrome 候选补丁：以预装 Chrome 替代每轮 apt 安装，须以 GitHub 独立分支与独立 PR 提交，不得并入 #558；须在 GitHub Ubuntu 24.04 Runner 上实测浏览器启动、Playwright 兼容性与原有课程 E2E。禁止删除失败作业、跳过测试或仅凭本机通过宣称 CI 修复。CI 恢复后，核对 #558 最终 HEAD 全部检查结果。负责人 Codex；独立审核 4 号；集成部署主号。",
+      "acceptance": [
+        "候选补丁以 GitHub 独立分支与独立 PR 提交（不并入 #558），正文申报 Task-ID: SYS-123",
+        "在 GitHub Ubuntu 24.04 Runner 上实测：浏览器正常启动、Playwright 兼容、原有课程 E2E 通过（#558 上失败的 7 个 browser-trial/vm-trial 作业与被取消的 scratch-touch-browser 在修复 PR 的 HEAD 上全部通过）",
+        "未删除任何失败作业，未跳过任何测试；修复结论以 CI 证据为准，不以本机通过宣称",
+        "合并后主线 CI 恢复（相关 browser-trial 作业全绿），符合 SYS-108 CI 执行标准（Job ≤12 分钟、硬限 15 分钟、失败分类）",
+        "CI 恢复后核对 #558 最终 HEAD 全部检查结果并记录",
+        "4 号非作者复核 PASS 且 CI 全绿后才合并"
+      ],
+      "evidence": {
+        "mainCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/44477711899",
+        "mainTaskCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/44477711892",
+        "mergeCommit": "9c2d639dfad04eeb9f82f40492198442a91beb94",
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/561",
+        "prCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/44452608723",
+        "prTaskCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/44452608949",
+        "reviewer": "4 号非作者 PASS，2026-11-19，https://github.com/HelloMrDuan/kidsCoding/pull/561#pullrequestreview-5970194191（审核提交 007886b8145afcc8c182a03643f3798f5f39266d）",
+        "tests": [
+          "候选补丁仅将六个作业定义的有界安装步骤替换为实际 Playwright Chrome 启动探测。保留课程断言、项目矩阵、超时及失败退出。",
+          "Windows 本地使用相同 Chrome channel 启动并验证 DOM。GitHub Ubuntu 24.04 Runner 与完整课程 E2E 结果以本 PR 的 Actions 为准。",
+          "基线 run 44443329275 中 scratch-touch-browser 的 Chrome 安装步骤已成功，取消发生在课程 E2E 步骤。本 PR 保持该作业流程，并单独核对这次实际结果。",
+          "主线 CI run 44477711899（main 9c2d639d）：47 作业 46 success、0 failure；Chrome 矩阵 12 作业全部 success（g2-u3-l03、g2-u3-l04 phone/tablet/desktop/vm、g2-u3-l05 desktop/phone/tablet、p3-u1-l01 phone/tablet/desktop、scratch-touch-browser），步骤级核实为真实执行（Verify Chrome + 真实课堂 spec + 执行计数校验）。",
+          "主线 CI 第一次运行的 a1-u3-l05-check 在旧 Install real Chrome 步骤等待 11 分 51 秒后因 12 分钟作业预算被取消，未进入课程断言。其他旧 Chrome 安装步骤仍有超时风险。",
+          "2026-11-20 在原主线合并 SHA 上仅定向重跑被取消的 a1-u3-l05-check。该 Job 的 39 条单测和 13 条真实 Chrome 测试通过，本次主线课程 CI 47/47 作业成功，任务问责与生产验证也已通过。",
+          "OPS-049 #558 集成 SHA f2394614d487c2c58e33224f57d62d1969112bc6 的课程 CI 44648617820（47/47）确认 12 个 Chrome 探测矩阵和此前失败或取消的课程浏览器作业均通过。"
+        ]
+      },
+      "notes": "2026-11-19 10:43 duan 下达立即处理指令：OPS-049 最新 HEAD 1066258f 产品正在最后收口、暂不合并；共享 Chrome 安装问题须立即处理。Task-ID 核对：SYS-123 在建任务时确认未被占用（台账 139 条、最高 SYS-122、OPS-049；SYS-108 已完成且为历史 CI 治理规范、不得复用；开放 PR 无 SYS-123）。实证：#558（OPS-049，Codex，分支 codex/ops-049-v3-blockly，HEAD 1066258f）61 项检查 = 50 成功 + 7 失败 + 3 跳过 + 1 取消，失败的 7 项全部倒在 Install real Chrome 步骤（run 44443329275 作业明细已核），属环境故障、非代码失败；#558 暂不合并，4 号先做非作者代码及功能预审，Codex 手机整改提交新 HEAD 后再做最终增量审核；只有 CI 通过、4 号 PASS 后才进入合并，合并后主号部署预发布。主线 CI：run 44477711899（main 9c2d639d）结论 cancelled——47 作业 46 success、0 failure，唯一取消 a1-u3-l05-check（12 分钟作业超时，旧 Chrome 安装步骤耗时 11 分 51 秒未装完）；Chrome 矩阵 12 作业在主线全部 success；workflow 仍有 21 处旧 Install real Chrome 步骤（仅 6 处已替换），待后续处理；主线未恢复前不通知 Codex 更新 #558。"
     },
     {
       "id": "OPS-051",
@@ -4358,7 +4375,7 @@
       },
       "notes": "2026-11-25 第三批开工：分支 codex/ops-054-g0-u3-v3 自 3849ea89 创建。L06 无可玩实现且缺 sound 引擎能力，与“六节全部迁移”指令存在差异，已列入汇报待裁定。 2026-11-26：#578 合并后变基到 main d08a22ca，提交 b0a71842，创建 Draft PR #579，状态改为 in_review。 2026-11-28 关账：#579 已合并（4325b2a9），主 CI 全绿，生产部署与真实浏览器核验通过（五节入口全部 PASS）；L06 归 #580 不阻塞本 PR，L05 收起任务已实际实现，手机端运行按钮位置为既定行为；用户产品验收已通过（四批 29 节）。"
     },
-{
+    {
       "id": "OPS-055",
       "title": "G0-U3-L06《森林节奏演出》：event-v3 补齐真实 sound 能力与可玩课程",
       "priority": "P0",
@@ -4387,9 +4404,8 @@
         "gaps": "已完成：合并、部署、main CI、真实浏览器核验。仍未完成：人工耳听（音频管线已验证，耳听待 duan 本人确认）、iOS Safari 与 Android 真机验收；独立教研、儿童试学；创意关/复盘三断点截图；AudioContext 状态及节点计数未取得（生产核验时云浏览器打不开开发者工具，未探针读取），不得虚构；积木保存重开后出现分离的现象尚未定性，作为后续观察事项记录，不阻塞本次关账。"
       },
       "notes": "2026-11-26 开工：分支 codex/ops-055-g0-u3-l06-sound 自 OPS-054 HEAD 245c3f9b 创建；L06 不计入 OPS-054 已完成课程。 2026-11-26：提交 e5665cdd 推送，创建 stacked Draft PR #580（base codex/ops-054-g0-u3-v3，依赖 #579），状态改为 in_review。 2026-11-26：自由试玩逐拍补声音（方案②，OPS-055 内完成），补三场景验收截图，回归与 L06 E2E 在新构建上复跑通过；保持 Draft，不合并、不部署。 2026-11-28：#580 合并 a58b15b8，main CI 全绿，a58b15b8 已部署并通过真实浏览器核验；关账 PR 改台账为 completed（不重新部署生产）。"
-    }
-  ,
-{
+    },
+    {
       "id": "OPS-056",
       "title": "Blockly 全课程 V3 统一第四批：启蒙课 lesson-02～lesson-12 十一节迁移 V3 工作台",
       "priority": "P0",
@@ -4623,18 +4639,18 @@
       "dependencies": [],
       "scope": "按项目负责人 2026-12-02 指令建设 G2 课后练习，2026-12-03 按新基线继续并在原分支 / PR #613 上补齐。当前覆盖 main 已合并的 G2-U1、G2-U2、G2-U3、G2-U4 各六课：24 课 × 3 题 = 72 题，另加四个单元项目。G2-U1/U2/L01 复用 scratch-g2 真实 Scratch VM 实验台、课程 .sb3.b64 样本、IndexedDB .sb3 草稿、PR #611 练习信封与作品中心；G2-U3-L02–L06 复用各课自己的 LessonWorkspace/真实 VM/judgeRun，新增共享练习桥 workspace-practice.ts（withWorkspacePractice / practiceContract / practiceDraftStore）与 WorkspacePracticeRunner；G2-U4 只给共享 scratch-course-page.tsx 增加可选 practice 配置与 U4PracticeRunner，复用官方 Scratch GUI、课堂 starter/events/seed/form 与真实 judge，仅替换练习目标/步骤/提示并使用独立草稿行。质量整改：G2PracticeBinding.evaluate 与 g2-practice-checks.ts 为 U1/U2/L01 每题提供独立练习判定，要求课堂没有的组合，不再直接复用课堂 practiceB/debug/create 的同一目标；U3-L02–L06 在课堂 judgeRun 真实结果上叠加练习附加条件；U4 复用课堂真实 judge 并换练习规格。正式课堂、课程草稿、进度与发布状态不受影响。",
       "acceptance": [
-            "G2-U1/U2/U3/U4 各六课均含基础/进阶/创作，复用真实课堂积木、编辑器与 VM，starter 不预置答案",
-            "每道练习具备独立于课堂任务的判定（U1/U2/L01 同次运行组合两拍、先错后修、连续两次或提高阈值；U3-L02–L06 在课堂 judgeRun 上叠加练习附加条件；U4 复用课堂真实 judge 但换练习规格与场景），不以只改标题/故事/提示冒充",
-            "基础/进阶/创作均由真实 Scratch VM 观察值判定，不使用静态图、预置答案或积木数量判定",
-            "创作保存到既有作品中心与现有 .sb3 / LessonWorkspace / U4 草稿，可重开继续编辑；练习键、练习草稿键与课堂草稿完全分开",
-            "真实 Chrome 正反、保存/恢复、作品中心重开与三断点证据齐全，失败如实记录",
-            "不修改未合并课程、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
+        "G2-U1/U2/U3/U4 各六课均含基础/进阶/创作，复用真实课堂积木、编辑器与 VM，starter 不预置答案",
+        "每道练习具备独立于课堂任务的判定（U1/U2/L01 同次运行组合两拍、先错后修、连续两次或提高阈值；U3-L02–L06 在课堂 judgeRun 上叠加练习附加条件；U4 复用课堂真实 judge 但换练习规格与场景），不以只改标题/故事/提示冒充",
+        "基础/进阶/创作均由真实 Scratch VM 观察值判定，不使用静态图、预置答案或积木数量判定",
+        "创作保存到既有作品中心与现有 .sb3 / LessonWorkspace / U4 草稿，可重开继续编辑；练习键、练习草稿键与课堂草稿完全分开",
+        "真实 Chrome 正反、保存/恢复、作品中心重开与三断点证据齐全，失败如实记录",
+        "不修改未合并课程、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
-            "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/613",
-            "head": "054cc3d4",
-            "dependency": "基底 origin/main 1b0e1553（含 #596 G2-U4、#601–#603 G3 课程、#604/#605）；练习基础设施 PR #611 head db23c984。G1 剩余 23 课依赖 #605–#608，尚未合并，本批未复制、未实现。",
-            "verification": "2026-12-03：vitest 5 文件 35 tests 全通过（g2-u1/u2/u3-practice + g2-u3-workspace-practice + g2-u4-practice）；真实 Chrome（Playwright channel=chrome，dev localhost:3502 + Scratch GUI host 127.0.0.1:8610）整套 54 passed（6.4m）：ops-065-post-practice-g2 23 条、ops-065-g2-u3-workspace-practice 22 条、ops-065-g2-u4-gui-practice 9 条（三端 + L01/L02/L04/L05/L06 真实判定 + 单元项目），含练习信封独立草稿键、课堂键不写入、刷新恢复；课堂回归 g2-u4-course L01 1 passed；tsc 与 eslint 过滤本批文件 0 错误；截图见 docs/roadmap/OPS-065-evidence/。"
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/613",
+        "head": "054cc3d4",
+        "dependency": "基底 origin/main 1b0e1553（含 #596 G2-U4、#601–#603 G3 课程、#604/#605）；练习基础设施 PR #611 head db23c984。G1 剩余 23 课依赖 #605–#608，尚未合并，本批未复制、未实现。",
+        "verification": "2026-12-03：vitest 5 文件 35 tests 全通过（g2-u1/u2/u3-practice + g2-u3-workspace-practice + g2-u4-practice）；真实 Chrome（Playwright channel=chrome，dev localhost:3502 + Scratch GUI host 127.0.0.1:8610）整套 54 passed（6.4m）：ops-065-post-practice-g2 23 条、ops-065-g2-u3-workspace-practice 22 条、ops-065-g2-u4-gui-practice 9 条（三端 + L01/L02/L04/L05/L06 真实判定 + 单元项目），含练习信封独立草稿键、课堂键不写入、刷新恢复；课堂回归 g2-u4-course L01 1 passed；tsc 与 eslint 过滤本批文件 0 错误；截图见 docs/roadmap/OPS-065-evidence/。"
       },
       "notes": "2026-12-02 从 codex/post-practice-g0 head db23c984 新建 worktree 与分支 codex/post-practice-g2；2026-12-03 合并 origin/main 1b0e1553 后在原分支继续，保留 PR #613，不新建重复 PR。实际交付 G2 24/24 课、72/72 题、4/4 项目；G2-U3-L02–L06 以共享 LessonWorkspace 练习桥实现，G2-U4 以共享 Scratch GUI 页面可选 practice 配置实现，均未新建编辑器/运行时；G1 剩余 23 课依赖 #605–#608。未自行合并、部署或关账。"
     },
@@ -4726,34 +4742,34 @@
       },
       "notes": "2026-12-04 从 main 39453147 新建分支 ops-069-g1-u1-project-end-happy；验收依据为 2026-12-04 16 批真实验收（B-G1-U1）。未自行合并，待非作者复核与 CI 全绿后由 chief 合并。修复后须在与 main 一致的部署上真机复核再关闭本项。"
     },
-{
-    "id": "SYS-125",
-    "title": "Scratch GUI 宿主 CI/CD 自动化：容器化构建、版本管理、测试及部署流程",
-    "priority": "P0",
-    "category": "SYS",
-    "status": "in_review",
-    "dependencies": [],
-    "scope": "把 apps/scratch-host 纳入自动构建、版本管理、测试及部署流程，优先容器化（独立 Docker 镜像），不再依赖人工复制静态文件部署宿主。serve.mjs 加 opt-in 生产模式（SCRATCH_HOST_MODE=prod：CORS *、扁平布局、/ 返回 bridge-host.html、/health 与 /version.json、绑定与端口可配；开发默认行为不变）；flatten.mjs 铺平 site/ 并写 version.json；Dockerfile 多阶段构建（node:20，非 root，HEALTHCHECK 调 /health）；contract.json 版本兼容契约 v1；serve-prod.test.mjs 与 flatten.test.mjs（node:test）；scratch-host.yml（test/build/compat/drift-check，宿主代码未变不触发；只发布镜像、永不宣称已部署；CI 镜像内绝无 dance-show-starter.sb3）；scripts/scratch-host-deploy/（backup/deploy/rollback/status + README，只写仓库、不执行）；check-host-compat.mjs 漂移检查；Web 侧 /api/health 返回 GIT_SHA（Dockerfile.web 与 deploy.yml 传 GIT_SHA）。host.js 桥接协议本身不动；dance-show-starter.sb3 绝不进仓库/镜像，部署时只读 bind-mount。机器侧激活（Docker、deploy-agent、GHCR 凭证、starter 目录、8602 映射、备份目录）待部署方按 apps/scratch-host/README.md 核实，不在本任务执行。",
-    "acceptance": [
-          "serve.mjs 生产模式：CORS *、/health、/version.json（含实时 starterPresent）、/config.js 父 origin、/bridge-host.html 200、顶层 /static 与 /chunks 200、/dist/* 兼容、目录穿越 404、非 GET/HEAD 405；开发默认行为回归无变化",
-          "flatten.mjs：dist/* 全部移到 site 根、host.html 引用改写恰好一处、bridge-host.html 为复制品、version.json 内容正确（repoSha/scratchGui/contractVersion/builtAt/image）",
-          "Dockerfile：多阶段构建成功，run 段非 root、HEALTHCHECK 调 /health、EXPOSE 8602；镜像内无 dance-show-starter.sb3",
-          "scratch-host.yml：test（3 个 node:test 文件）通过；PR 只构建不推送 + 本地冒烟；push 推送 GHCR :<sha> 与 channel-<分支>，compat 拉已推送镜像重断言全部通过；drift-check 仅 workflow_dispatch",
-          "scripts/scratch-host-deploy/：backup 按 §3.1 校验、deploy 失败自动回滚并写记录、rollback 按备份恢复并重启旧容器、status 打印两端 SHA；均为仓库内脚本、未在机器上执行",
-          "check-host-compat.mjs：host/web SHA 先后判定正确，漂移非零退出，机器不可达明确报 unreachable",
-          "Web 侧：/api/health 返回 {status:'ok', sha}，GIT_SHA 未设时为 'unknown'；路由测试通过；GIT_SHA 不进 env 检查",
-          "PR 为 draft，不自行合并、不转 ready；台账与 changelog 已登记"
-    ],
-    "evidence": {
-          "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/633",
-          "head": "74dbb46f88833c645d4693117ea09f45adef0898",
-          "verification": "2026-12-04：本地 node --test serve-prod.test.mjs flatten.test.mjs 6 passed；host.settle.test.mjs 2 passed（未改 host.js）；prepare.mjs + flatten.mjs 端到端实测通过（npm pack 15.3.0 sha512 校验通过，site/ 铺平，version.json 正确）；生产模式 serve.mjs 实测：/health 200 + CORS、/version.json repoSha 正确且 starterPresent false、/ 200 扁平引用、真实 /static 与 /chunks 文件 200 + CORS、starter 404、POST 405；vitest src/app/api/health/route.test.ts 2 passed；eslint 改动 web 文件 0 错误；node --check 全部新 mjs、bash -n 全部 hook 脚本、workflow YAML 解析通过；本地无 docker，镜像构建与冒烟以 CI 为准；check-host-compat.mjs 对线上旧宿主实测报 UNREACHABLE（exit 2，旧宿主无 /version.json，如实）。",
-          "tests": [
-                "PR #633 门禁：待 CI 回读后补"
-          ]
+    {
+      "id": "SYS-125",
+      "title": "Scratch GUI 宿主 CI/CD 自动化：容器化构建、版本管理、测试及部署流程",
+      "priority": "P0",
+      "category": "SYS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "把 apps/scratch-host 纳入自动构建、版本管理、测试及部署流程，优先容器化（独立 Docker 镜像），不再依赖人工复制静态文件部署宿主。serve.mjs 加 opt-in 生产模式（SCRATCH_HOST_MODE=prod：CORS *、扁平布局、/ 返回 bridge-host.html、/health 与 /version.json、绑定与端口可配；开发默认行为不变）；flatten.mjs 铺平 site/ 并写 version.json；Dockerfile 多阶段构建（node:20，非 root，HEALTHCHECK 调 /health）；contract.json 版本兼容契约 v1；serve-prod.test.mjs 与 flatten.test.mjs（node:test）；scratch-host.yml（test/build/compat/drift-check，宿主代码未变不触发；只发布镜像、永不宣称已部署；CI 镜像内绝无 dance-show-starter.sb3）；scripts/scratch-host-deploy/（backup/deploy/rollback/status + README，只写仓库、不执行）；check-host-compat.mjs 漂移检查；Web 侧 /api/health 返回 GIT_SHA（Dockerfile.web 与 deploy.yml 传 GIT_SHA）。host.js 桥接协议本身不动；dance-show-starter.sb3 绝不进仓库/镜像，部署时只读 bind-mount。机器侧激活（Docker、deploy-agent、GHCR 凭证、starter 目录、8602 映射、备份目录）待部署方按 apps/scratch-host/README.md 核实，不在本任务执行。",
+      "acceptance": [
+        "serve.mjs 生产模式：CORS *、/health、/version.json（含实时 starterPresent）、/config.js 父 origin、/bridge-host.html 200、顶层 /static 与 /chunks 200、/dist/* 兼容、目录穿越 404、非 GET/HEAD 405；开发默认行为回归无变化",
+        "flatten.mjs：dist/* 全部移到 site 根、host.html 引用改写恰好一处、bridge-host.html 为复制品、version.json 内容正确（repoSha/scratchGui/contractVersion/builtAt/image）",
+        "Dockerfile：多阶段构建成功，run 段非 root、HEALTHCHECK 调 /health、EXPOSE 8602；镜像内无 dance-show-starter.sb3",
+        "scratch-host.yml：test（3 个 node:test 文件）通过；PR 只构建不推送 + 本地冒烟；push 推送 GHCR :<sha> 与 channel-<分支>，compat 拉已推送镜像重断言全部通过；drift-check 仅 workflow_dispatch",
+        "scripts/scratch-host-deploy/：backup 按 §3.1 校验、deploy 失败自动回滚并写记录、rollback 按备份恢复并重启旧容器、status 打印两端 SHA；均为仓库内脚本、未在机器上执行",
+        "check-host-compat.mjs：host/web SHA 先后判定正确，漂移非零退出，机器不可达明确报 unreachable",
+        "Web 侧：/api/health 返回 {status:'ok', sha}，GIT_SHA 未设时为 'unknown'；路由测试通过；GIT_SHA 不进 env 检查",
+        "PR 为 draft，不自行合并、不转 ready；台账与 changelog 已登记"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/633",
+        "head": "74dbb46f88833c645d4693117ea09f45adef0898",
+        "verification": "2026-12-04：本地 node --test serve-prod.test.mjs flatten.test.mjs 6 passed；host.settle.test.mjs 2 passed（未改 host.js）；prepare.mjs + flatten.mjs 端到端实测通过（npm pack 15.3.0 sha512 校验通过，site/ 铺平，version.json 正确）；生产模式 serve.mjs 实测：/health 200 + CORS、/version.json repoSha 正确且 starterPresent false、/ 200 扁平引用、真实 /static 与 /chunks 文件 200 + CORS、starter 404、POST 405；vitest src/app/api/health/route.test.ts 2 passed；eslint 改动 web 文件 0 错误；node --check 全部新 mjs、bash -n 全部 hook 脚本、workflow YAML 解析通过；本地无 docker，镜像构建与冒烟以 CI 为准；check-host-compat.mjs 对线上旧宿主实测报 UNREACHABLE（exit 2，旧宿主无 /version.json，如实）。2026-12-20 OPS-105 机器侧激活完成：新宿主已独立部署生效（镜像 repoSha 411d6515，宿主四文件与固定 HEAD 35436215 逐文件哈希一致），公网 /health 返回 host 标识+repoSha+contractVersion 1+starterPresent=true，bridge-host.html 含 host.css，standalone gzip 线上 5,700,431B（identity 17,083,105B）、Cache-Control max-age=3600+ETag、条件请求 304、CORS *；Scratch 三端 390/768/1440 真实操作 PASS、390 分类栏默认可见可操作（workspace/ops105/reaccept-classroom.md）。回滚脚本与旧静态备份保留，回滚执行 NOT_RUN；热启动实际传输量 NOT_RUN（转发绕过缓存）。 2026-12-20 OPS-106 热启动实测 PASS：冷 transferSize 约6.37MB、热约3KB（standalone 缓存命中0、host.js/css 304），回滚方案与旧宿主备份机器侧复核完整（回滚执行 NOT_RUN，只核对）；自动 CD 闭环未证，保持 in_review。",
+        "tests": [
+          "PR #633 门禁：待 CI 回读后补"
+        ]
+      },
+      "notes": "2026-12-04 从 main 9789099c 新建分支 sys-125-scratch-host-cicd；duan 定机器侧激活不再拿授权清单给他确认、活直接往前干，被安全检查拦住的步骤不绕路、如实记为拦停。机器侧激活清单（back-instabox 的 Docker 与 deploy-agent 配置、GHCR 拉取凭证复用、starter 资产目录、8602 端口映射、备份目录）见 apps/scratch-host/README.md，待部署方核实；自动化部署后的实际验证方案（键盘转发、舞蹈秀首访/回访、自由创作中心、正式课程、课后练习）同见该 README。未自行合并，待非作者复核与 CI 全绿后由 chief 处理。SYS-125 / PR #633 交付容器化与镜像 CI；2026-12-20 OPS-105 完成机器侧激活与新宿主独立部署（手动 deploy.sh，非合并自动 CD），宿主已生效证据见 verification。仍未证：回滚实际执行、合并后自动部署宿主的 CD 闭环；故保持 in_review，不标 completed。productionApproved=false。"
     },
-    "notes": "2026-12-04 从 main 9789099c 新建分支 sys-125-scratch-host-cicd；duan 定机器侧激活不再拿授权清单给他确认、活直接往前干，被安全检查拦住的步骤不绕路、如实记为拦停。机器侧激活清单（back-instabox 的 Docker 与 deploy-agent 配置、GHCR 拉取凭证复用、starter 资产目录、8602 端口映射、备份目录）见 apps/scratch-host/README.md，待部署方核实；自动化部署后的实际验证方案（键盘转发、舞蹈秀首访/回访、自由创作中心、正式课程、课后练习）同见该 README。未自行合并，待非作者复核与 CI 全绿后由 chief 处理。SYS-125 / PR #633 只交付容器化与镜像 CI；CD（自动部署、deploy-agent 接线、机器侧激活）未实现；合入 PR 不部署任何东西；激活事项继续 BLOCKED。"
-},
     {
       "id": "OPS-070",
       "title": "无解关卡修复（G0-U2-L03 进阶缺吓一跳积木；G0-U4-L02 第 7 格越界）",
@@ -5137,7 +5153,7 @@
         "导入进行中切关不执行，锁释放后切关恢复；身份未确认时不读任何存档；读存档异常进 fail-closed，不载入初始作品、不放行保存；账号锁住/中途切换不重读新账号存档",
         "页测试 28 个用例、store 测试 18 个用例通过；tsc 改动文件无新增错误（全仓 123 项与改动前一致，含 page.test.tsx 既有 TS2349 一项），eslint 改动文件 0 错误",
         "旧 levelId 单键存档可被用户在关卡面板里找回：只列清单不自动认领，认领要点两次确认且为复制（旧记录保留）、目标关已有保存作品时拒绝覆盖，导出只下载 .sb3 不写库不认领",
-      "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
+        "不修改未合并课程实现、其他 Agent 分支、workflow、正式发布状态；不自行合并、部署或关账"
       ],
       "evidence": {
         "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/637",
@@ -5195,7 +5211,9 @@
       "priority": "P1",
       "category": "OPS",
       "status": "in_review",
-      "dependencies": ["OPS-086"],
+      "dependencies": [
+        "OPS-086"
+      ],
       "scope": "按项目负责人 2026-12-10 正式裁定，独立登记，不复用 OPS-086；OPS-086 不提前标 12/12 完成。G2-U2-L02《制作昼夜交替》是 #644 迁移 11 节之外唯一阻塞的课节：学生按的是宿主 iframe 内官方 GUI 的红色停止按钮，父页面看不见；桥协议无运行状态事件，判定是无头重跑，stopped 写死 false。本项在宿主持有的 VM 实例上包一层 vm.stopAll（行为原样透传，只记录），绑定同一次现场运行的背景切换快照与 {sessionId, runId, editSeq} 三元组，v1 协议兼容（只加可选 capabilities 键）；下一课路由更正为 G2-U2-L03。宿主能力未激活前，详情入口、目录、练习返链全部保持旧课堂（/learn/scratch-lab/G2-U2-L02），不切换正式入口，不提前解除 SYS-125 限制。实施 PR 展开具体验收标准并附真实运行证据。不重建公共平台；V2 冻结，除本任务明确批准的接线外不改视觉与布局。",
       "acceptance": [
         "真实 GUI 调用栈探针门通过：vm.stopAll 调用栈集合恰为 {handleStopAllClick, host.js load-project 清理}",
@@ -5212,219 +5230,308 @@
       "notes": "2026-12-10 duan 正式裁定：独立登记，不复用 OPS-086，OPS-086 不提前标 12/12；等 #646 合并、main CI 全绿后基于最新 main 建独立分支推 Draft PR，不叠加未合并分支。v2 方案原则批准（vm.stopAll 实例包装、v1 兼容、下一课 G2-U2-L03）；v2.1 修订补两条件：同次现场运行先满足判据再按停止、五项失效路径；入口保护：isLegacyG2GoldenId 动态生成 golden 入口，仅加路由键也会影响正式入口，须明确区分登记与正式开放；运行中连续点绿旗的验证补上后发现 v2.1 的 PROJECT_RUN_START 机制有真缺陷（运行中重启时该事件根本不发），已改为包 vm.greenFlag，探针 l02-vm-probe.mjs 为证。OPS-090 独立推进，不阻塞 Claude 的 OPS-088 剩余 102 道练习及 6 个项目；不提前解除 SYS-125，不部署宿主或生产，不提前开展 R4、OPS-082。"
     },
     {
-              "id": "OPS-091",
-              "title": "R4 访客身份隔离：统一 guest:<id>/user:<id> 与全入口 fail-closed",
-              "priority": "P0",
-              "category": "identity",
-              "status": "in_review",
-              "dependencies": [],
-              "scope": "首访生成 kc_guest_id（httpOnly、sameSite lax、生产 secure、path /、30 天，Next 16 proxy 文档请求生成并注入当次请求，matcher 收窄）；创作与课堂两身份源统一为已验证账号 user:<id>、访客 guest:<id>、无 Cookie/空/畸形/解析失败一律 null fail-closed，永不回退裸 guest 读写；创作作品库守卫放行 guest:<id>，历史裸 guest/旧库作品独占认领后 copy-only 复制、原件保留、不自动复制给每个新访客、不自动归入登录账号；练习空身份抛错、练习中心与单元项目单点锁定未知身份；全入口核查（课程/创作/练习/单元项目/学习进度）逐项修复无 owner 全局键与 owner ?? undefined 降级，存储层具体身份校验；相同 Cookie 是同一身份，不虚报隔离。不碰登录流程、Supabase 表结构、guest_snapshots/child_profiles 与 OPS-082 本身；不部署生产，SYS-125 不动。实施基线 main 29cb9a13，issue #653。",
-              "acceptance": [
-                "首访 Cookie 实际生效且并发首访收敛为单一身份；回访不重发；已登录用户不发访客 Cookie",
-                "访客 A/B 切换、账号切换、Cookie 失效均不串读串写；无 Cookie/空身份/解析失败不回退裸 guest",
-                "历史裸 guest 作品独占认领后 copy-only，原件保留，未认领者与登录账号不可见",
-                "课程/创作/练习/单元项目/学习进度全部入口逐项核查结论入 PR 说明，无可达无 owner 全局键读写",
-                "方案 §5 测试清单与特别要求验证全过；tsc/eslint 改动文件 0 错误",
-                "独立复审 PASS、CI 全绿、mergeable clean 后合并；不部署生产、不提前关账，OPS-082 在本项合并后启动"
-              ],
-              "evidence": {
-                "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/655",
-                "verification": "HEAD 231ab04a CI 90 项全绿、ops-091 trial 10/10；完整独立复审 HOLD 四项（旧书签认领绕过、异步认领竞态、删除后复活、裸 guest 历史存档兼容）整改后本地相关单测 107 文件 1194 过、trial 扩至 15 例（WANT_TOTAL 同步），增量复审与 CI 待补。"
-              },
-              "notes": "2026-12-11 duan 批准独立实施，须在 OPS-082 之前完成（issue #653）。设计口径：方案步骤 2 的无 cookie 回退裸 guest 与 duan 特别要求冲突，按特别要求 fail-closed；Next 16 已有 proxy.ts，首访生成接在 proxy 而非新增 middleware.ts；方案步骤 3 的 legacy 复制按独占认领收紧。guest_snapshots 保留期已核实 30 天（迁移 202610220011:71-108），真实环境调度未开启属既有差距 CLOUD-103/105。"
-            },
-            {
-              "id": "OPS-092",
-              "title": "首帧统计加载占位（P2）",
-              "priority": "P2",
-              "category": "OPS",
-              "status": "in_review",
-              "dependencies": [
-                "OPS-082",
-                "OPS-083",
-                "OPS-091"
-              ],
-              "scope": "平台联动验收发现首页/学习地图/课程体系首帧显示 0/102、0 件、CTA 开始学习，数秒后异步更新稳定值。owner 与进度未确认前统计/作品数/CTA 显示 V2 加载占位（kc-btn-spinner + aria-busy），确认后显示真实值含真实零值。不修改 OPS-082 统计逻辑、OPS-091 身份机制、页面布局/V2 视觉。",
-              "acceptance": [
-                "加载中占位、真实零值显示 0、稳定值显示、CTA 待确认不误显开始学习四类测试通过",
-                "受影响范围回归通过；eslint/tsc 改动文件 0 错误",
-                "独立复审 PASS、CI 全绿后合并；不部署生产、不提前关账、不开放 G2-U2-L02"
-              ],
-              "evidence": {
-                "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/658",
-                "verification": "FINAL PASS 绑定 HEAD 09f4fc08921734956a3a472be1d1ccf08df1ea3c；CI 90 项（87 success/3 skipped），五项门禁日志核实（详情页 24/4、入口 14/14、OPS-082 6/6、trial 20/20、G2 Chrome 91/91）。ready 等历史扫描 settle、CTA 同步、旧 owner 不解除新 owner、同 owner 不闪烁。登录四处统计仍 BLOCKED。不部署生产、不提前关账、不开放 G2-U2-L02。"
-              },
-              "notes": "2026-12-12 平台联动验收 P2 定向修复，基线 main 856b095f。已通过功能冻结，仅受影响范围回归。"
-            },
-            {
-              "id": "OPS-093",
-              "title": "平台教学语音和课后练习工作台统一",
-              "priority": "P1",
-              "category": "OPS",
-              "status": "in_progress",
-              "dependencies": ["OPS-059", "OPS-080", "OPS-088", "OPS-092"],
-              "scope": "以 #658 合并后 main 为基线。语音与布局分别实施和复审。G0/G1 补齐主要教学朗读，统一 G2/G3 已有语音入口。以正式课堂工作台为基准修复 285 道可用练习与 16 个单元项目的外壳。保留课程内容、工作台内部、真实运行判定、保存、身份和统一进度。",
-              "acceptance": [
-                "动态反馈按完整文案朗读，静态录音精确匹配角色和文案，切关停播，异常可重试；正确录音冻结，新增录音完成实际试听并核对角色、语速和情感。",
-                "共享练习外壳先验证 G0-U1-L01，再覆盖全部允许范围并验证桌面、平板、375px 手机。G2-U1-L03 原 1280×720 三用例保留全部操作和断言并通过。",
-                "归档整改前 66 通过和 3 失败、整改后浏览器和试听证据、测试日志和矩阵，供独立复审。既有 CI 门禁、G2-U2-L02 的开放边界和生产部署状态沿用当前规则。"
-              ],
-              "evidence": {
-                "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/659",
-                "verification": "布局已合并（PR #660，FINAL PASS 绑定 8ddd941e268eff112587868cfb716f2334b4c286，93 项 CI 90 success/3 skipped；G0/G1 47/47、G2 91/91、lesson-workspace 127 通过/2 跳过、301 个练习及项目布局覆盖、1280×720 原失败三例通过、G3 本地真实 Chrome 14/14；merge dfcfb40679a7a42183852f6090cd9a08fbcb5b61，main CI 86 全绿）。语音分支基于 89fba7d6（PR #659）：真实 Chrome 核查 G0 课堂和练习完整运行反馈、练习恢复、切关停播、启蒙小结果精确录音、G1 故事场景及 G2 U4 已有朗读；OPS-059 校验 1408 个原录音可用；新增录音试听与其余入口补齐待验收。语音同步最新 main 待独立复审。 FINAL PASS 绑定 HEAD 6040a7e1（语音收口：剩余接线/播放状态机/覆盖清单 1418 复用+54 缺失），CI 91（88/3），语音 12/12、G0/G1 47/47、G2 91/91、lesson-workspace 127/2。人工试听与缺失补录纳入 prerelease 验收，不提前 completed。"
-              },
-              "notes": "2026-12-12 已批准实施。语音与布局各用独立分支和 PR，共用本条 Task-ID，合并依台账门禁串行协调。"
-            },
-            {
-              "id": "OPS-094",
-              "title": "lesson-workspace 失效零请求断言定向修复",
-              "priority": "P2",
-              "category": "OPS",
-              "status": "in_review",
-              "dependencies": [
-                "OPS-082",
-                "OPS-093"
-              ],
-              "scope": "OPS-082 给目录页接入需解析 owner 的统一统计 chip 后，lesson-workspace.spec.ts 账号隔离用例的零 owner 请求断言前提失效（基线遗留，#660 触发暴露）。只改测试：换等强隔离断言（chip 只跟随当前 owner、A/B/null 不串扰、请求只打 owner 端点且有界），保留无课程链接与草稿原样断言。不动产品代码、不放宽标准、不扩大 OPS-093 布局范围。",
-              "acceptance": [
-                "lesson-workspace 三视口账号隔离用例通过，job 全绿",
-                "台账校验通过；不合并、不部署生产、不提前关账"
-              ],
-              "evidence": {
-                "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/661",
-                "verification": "FINAL PASS 绑定 HEAD 942633f72247a0530070efabb2f257c8ad01c784；CI 14 项（11 success/3 skipped），lesson-workspace 原始日志 127 passed/2 skipped/0 failed，三视口账号隔离通过。仅改测试及台账，未改产品代码、未降低标准。"
-              },
-              "notes": "2026-12-13 根因报告 kc-platform-acceptance/lesson-workspace-root-cause.md；基线 main 89fba7d6。同步 #660 时 OPS-093 条目已并入，dependencies 已补回 OPS-093。"
-            },
-            {
-              "id": "OPS-095",
-              "title": "完善 KidsCoding GitHub 公开仓库首页",
-              "priority": "P2",
-              "category": "OPS",
-              "status": "in_review",
-              "dependencies": [],
-              "scope": "仅更新中英文 README、贡献与安全报告说明、公开路线图入口，以及 GitHub About、Topics 和网站链接。沿用已合并的产品截图、现行规范和 CI 证据。",
-              "acceptance": [
-                "中英文 README 说明实际学习体验，区分大纲规模、可体验课程与正式发布状态。",
-                "核验预发布地址、既有真实产品截图、课程目录规模、已执行测试与 GitHub PR 统计。",
-                "贡献、安全和路线图入口可追溯；检查台账和文档链接，保留独立审核。"
-              ],
-              "evidence": {
-                "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/662",
-                "tests": [
-                  "本地 PR 台账预检与 56 个 Markdown 本地链接或图片路径检查通过；核对两张已合并的真实 Chrome 截图。",
-                  "预发布首页及 G0/G1 示例入口匿名 HTTP 200，GitHub About、网站和 8 个 Topics 读取验证。历史测试统计见 docs/repository-metrics.md。"
-                ]
-              },
-              "notes": "2026-12-14：按负责人请求登记公开仓库首页专项。现有课程、产品 UI、CI 工作流和部署均不在范围内。"
-            },
-            {
-              "id": "OPS-096",
-              "title": "平台产品质量集中整改",
-              "priority": "P1",
-              "category": "OPS",
-              "status": "in_progress",
-              "dependencies": ["OPS-092", "OPS-093", "OPS-094"],
-              "scope": "按实际入口核查教学任务、提示、教学朗读、舞台、工作台、加载和推荐。通过共享宿主修复编辑器外壳及尺寸，保留 V2 视觉基线、Scratch 原生能力、真实判定、保存恢复、身份与进度。覆盖正式课堂、各练习类型、单元项目与自由创作。",
-              "acceptance": [
-                "归档全部编辑器类型的宿主矩阵、整改前后截图，以及 1440×900、1280×720、768×1024、375×812 四视口的真实操作证据。",
-                "按实际入口归档语音覆盖、缺失及不合格清单、去重补录方案和试听样本。新增配音经批准统一生成，实听通过后纳入验收。",
-                "归档问题闭环矩阵与完整 CI。由主 Muse 独立体验验收，随后交 ChatGPT 最终复审。生产发布和课程开放按现有授权执行。"
-              ],
-              "notes": "2026-12-13 开始执行，应用基线 6534bf4f2b86850df3dbad1d5e8f0c7ab1c3adcb。2026-12-15 编号调整：执行期工作标号 OPS-095 与已合并 #662 的 OPS-095（公开仓库首页）重复，经主 Muse 确认改用 OPS-096；#662 的 OPS-095 台账与证据保持不变。候选以 main 1704686e 为基线重建，main 自 6534bf4f 后只改了文档与台账，不涉及候选文件。证据目录名、ops095 文件名及 --plan=ops-095 等为执行期标号，内容不变。"
-            },
-            {
-              "id": "OPS-097",
-              "title": "补齐剩余固定教学文案配音",
-              "priority": "P1",
-              "category": "OPS",
-              "status": "in_progress",
-              "dependencies": ["OPS-096"],
-              "scope": "沿用 OPS-059 配音方案及 OPS-096 的差量清单，覆盖 240 条已知固定课程与练习反馈及 63 条 G2-U3 课堂、练习和单元项目三级提示。复用现有录音与全文、角色查找，保留教学判定及发布门禁。",
-              "acceptance": [
-                "逐条核对 303 处实际文案并按现有配音规则去重，核对新录音内容及源文件，保留已集成的 2,460 段录音。",
-                "校验音频计划、manifest、索引及磁盘资源。在真实 Chrome 验证代表性正式课堂、练习及单元项目播放新增静态录音。",
-                "OPS-096 合并后变基，独立 PR 和验收，保持 productionApproved=false。"
-              ],
-              "notes": "2026-12-15：基于 OPS-096 冻结候选 043b2e978c1df88e55b58812750e0c233347492b 并行开发，前置 PR 为 #664。"
-            },
+      "id": "OPS-091",
+      "title": "R4 访客身份隔离：统一 guest:<id>/user:<id> 与全入口 fail-closed",
+      "priority": "P0",
+      "category": "identity",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "首访生成 kc_guest_id（httpOnly、sameSite lax、生产 secure、path /、30 天，Next 16 proxy 文档请求生成并注入当次请求，matcher 收窄）；创作与课堂两身份源统一为已验证账号 user:<id>、访客 guest:<id>、无 Cookie/空/畸形/解析失败一律 null fail-closed，永不回退裸 guest 读写；创作作品库守卫放行 guest:<id>，历史裸 guest/旧库作品独占认领后 copy-only 复制、原件保留、不自动复制给每个新访客、不自动归入登录账号；练习空身份抛错、练习中心与单元项目单点锁定未知身份；全入口核查（课程/创作/练习/单元项目/学习进度）逐项修复无 owner 全局键与 owner ?? undefined 降级，存储层具体身份校验；相同 Cookie 是同一身份，不虚报隔离。不碰登录流程、Supabase 表结构、guest_snapshots/child_profiles 与 OPS-082 本身；不部署生产，SYS-125 不动。实施基线 main 29cb9a13，issue #653。",
+      "acceptance": [
+        "首访 Cookie 实际生效且并发首访收敛为单一身份；回访不重发；已登录用户不发访客 Cookie",
+        "访客 A/B 切换、账号切换、Cookie 失效均不串读串写；无 Cookie/空身份/解析失败不回退裸 guest",
+        "历史裸 guest 作品独占认领后 copy-only，原件保留，未认领者与登录账号不可见",
+        "课程/创作/练习/单元项目/学习进度全部入口逐项核查结论入 PR 说明，无可达无 owner 全局键读写",
+        "方案 §5 测试清单与特别要求验证全过；tsc/eslint 改动文件 0 错误",
+        "独立复审 PASS、CI 全绿、mergeable clean 后合并；不部署生产、不提前关账，OPS-082 在本项合并后启动"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/655",
+        "verification": "HEAD 231ab04a CI 90 项全绿、ops-091 trial 10/10；完整独立复审 HOLD 四项（旧书签认领绕过、异步认领竞态、删除后复活、裸 guest 历史存档兼容）整改后本地相关单测 107 文件 1194 过、trial 扩至 15 例（WANT_TOTAL 同步），增量复审与 CI 待补。"
+      },
+      "notes": "2026-12-11 duan 批准独立实施，须在 OPS-082 之前完成（issue #653）。设计口径：方案步骤 2 的无 cookie 回退裸 guest 与 duan 特别要求冲突，按特别要求 fail-closed；Next 16 已有 proxy.ts，首访生成接在 proxy 而非新增 middleware.ts；方案步骤 3 的 legacy 复制按独占认领收紧。guest_snapshots 保留期已核实 30 天（迁移 202610220011:71-108），真实环境调度未开启属既有差距 CLOUD-103/105。"
+    },
     {
-                  "id": "OPS-098",
-                  "title": "为已知动态教学反馈补充自然语音",
-                  "priority": "P1",
-                  "category": "OPS",
-                  "status": "in_progress",
-                  "dependencies": ["OPS-096"],
-                  "scope": "依据 OPS-096 的动态反馈审计，用真实运行结果和有限场景准备完整句录音。与 OPS-097 按角色、全文和韵律去重，保留运行判定及全文级浏览器语音回退。",
-                  "acceptance": [
-                    "复放既有动态反馈场景并核对实际角色、方向距离、步数、预测和事件顺序。提交去重后的生成范围。",
-                    "经生成范围确认后复用 OPS-059，验证新资产引用及真实 Chrome 播放，并检验未知全文按原机制回退。"
-                  ],
-                  "notes": "2026-12-15：基于 OPS-096 冻结候选 043b2e978c1df88e55b58812750e0c233347492b 开发。有限范围初步复放 13 个场景，其中 7 个当前全文与 OPS-097 重叠。其余 6 段在确认生成范围后录制。"
-                },
+      "id": "OPS-092",
+      "title": "首帧统计加载占位（P2）",
+      "priority": "P2",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [
+        "OPS-082",
+        "OPS-083",
+        "OPS-091"
+      ],
+      "scope": "平台联动验收发现首页/学习地图/课程体系首帧显示 0/102、0 件、CTA 开始学习，数秒后异步更新稳定值。owner 与进度未确认前统计/作品数/CTA 显示 V2 加载占位（kc-btn-spinner + aria-busy），确认后显示真实值含真实零值。不修改 OPS-082 统计逻辑、OPS-091 身份机制、页面布局/V2 视觉。",
+      "acceptance": [
+        "加载中占位、真实零值显示 0、稳定值显示、CTA 待确认不误显开始学习四类测试通过",
+        "受影响范围回归通过；eslint/tsc 改动文件 0 错误",
+        "独立复审 PASS、CI 全绿后合并；不部署生产、不提前关账、不开放 G2-U2-L02"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/658",
+        "verification": "FINAL PASS 绑定 HEAD 09f4fc08921734956a3a472be1d1ccf08df1ea3c；CI 90 项（87 success/3 skipped），五项门禁日志核实（详情页 24/4、入口 14/14、OPS-082 6/6、trial 20/20、G2 Chrome 91/91）。ready 等历史扫描 settle、CTA 同步、旧 owner 不解除新 owner、同 owner 不闪烁。登录四处统计仍 BLOCKED。不部署生产、不提前关账、不开放 G2-U2-L02。"
+      },
+      "notes": "2026-12-12 平台联动验收 P2 定向修复，基线 main 856b095f。已通过功能冻结，仅受影响范围回归。"
+    },
     {
-              "id": "OPS-099",
-              "title": "prerelease 验收定向整改（地图推荐/G1提示/搜索/完成态）",
-              "priority": "P0",
-              "category": "OPS",
-              "status": "in_progress",
-              "dependencies": [
-                "OPS-098"
-              ],
-              "scope": "CONDITIONAL FAIL 定向整改：地图统一完成集合（无别名互认）、G1 L01/L02 hint 录音整合、真实搜索、G1 完成态中栏。productionApproved=false，不部署生产。",
-              "acceptance": [
-                "地图推荐与真实进度一致，统计不膨胀。",
-                "G1 hint 6 段 MP3 覆盖 42 处，manifest 3203/2773，Claude 原 41 项测试全过。"
-              ],
-              "evidence": {
-                "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/667",
-                "verification": "2026-12-17 业务 HEAD bf71834a CI 87 成功/3 跳过/0 失败，ChatGPT 最终增量复审 PASS；G1 hint 6 段 MP3 覆盖 42 处引用，manifest 3203 条/2773 段，Claude 专项 41 项测试通过，Chrome 实际播放证据在交接包；登录四项 BLOCKED 延期至后续预发布验收，不视为通过。"
-              },
-              "notes": "基线 deae3e54。舞蹈秀服务端门禁默认关闭、不计入 102。productionApproved=false，等 duan 合并授权。"
-            },
-            {
-              "id": "OPS-100",
-              "title": "统一预发布验收定向整改（发布门禁/重玩完成态/地图历史进度）",
-              "priority": "P0",
-              "category": "OPS",
-              "status": "in_progress",
-              "dependencies": ["OPS-099"],
-              "scope": "G2-U2-L02 服务端发布门禁、重玩不丢完成态、地图历史进度保留。productionApproved=false，不部署生产。",
-              "acceptance": ["G2-U2-L02 普通用户不可绕过，内部预览保留。", "重玩保留完成态与下一课入口。", "01未完成/02已完成历史保留，推荐一致。"],
-              "evidence": { "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/668", "verification": "2026-12-17 HEAD 2a5ddc80 CI 88 成功/3 跳过/0 失败，ChatGPT 复审 PASS；双环境门禁验证默认关闭四入口拦截、预览开启可用；登录四项/102逐课/三端 BLOCKED 延期。" },
-              "notes": "基线 main 7f8ba26c。登录四项 BLOCKED 单独验收。"
-            }
-,
-            {
-              "id": "OPS-102",
-              "title": "44节朗读接入/33节详情步骤/A0入口",
-              "priority": "P1",
-              "category": "OPS",
-              "status": "in_progress",
-              "dependencies": ["OPS-100"],
-              "scope": "Scratch Golden/G3/Python/Classify 教练朗读接入，详情步骤装配，A0 入口。productionApproved=false。",
-              "acceptance": ["44 节朗读按钮与播放验证。", "33 节详情步骤非空。", "A0 正常路径可进课堂。"],
-              "evidence": { "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/670", "verification": "667 段新增录音已生成并入 manifest/运行时索引：3870 条引用、3440 段 MP3、missingClips=0，原 3203 条/2773 段不变；--verify 覆盖文件 SHA-256/字节数/冻结清单/生成报告/manifest/索引一致性含负向测试；真实课堂数据覆盖测试派生恰 667 条；44 节逐课静态 MP3 播放 44/44（正式开放 43 节与 G2-U2-L02 内部预览 1 节分开统计）；33 节详情步骤逐项核对一致；A0 正常路径 PASS；生产预览变量防呆 env-check FAIL。完成回顾播放、Scratch 编辑器本体三端 NOT_RUN，登录四项 BLOCKED，合并后纳入统一预发布验收。" },
-              "notes": "基线 main 53da2111。productionApproved=false，不自动合并/部署。G2-U2-L02 保持默认不开放、服务端门禁不变，内部预览验收不计入正式开放统计。待另行定向处理：A0 收音机错误分类可通过（教学判定问题，本轮不扩大整改）；D1-D5 P3 观察（P0 第1步标题/kindLabel、G2 详情顺序来源、P0-U1-L06 名片预览未入路线、本课作品徽标口径、A0 debug 任务数据与渲染不一致）；P3 Python 4 节朗读无录音 TTS 降级。"
-            },
-            {
-              "id": "OPS-103",
-              "title": "账号退出/云端进度同步/Python运行/390编辑器定向整改",
-              "priority": "P1",
-              "category": "OPS",
-              "status": "in_progress",
-              "dependencies": ["OPS-102"],
-              "scope": "统一账户菜单与退出登录、监护人同意后统一进度云同步与跨设备恢复、账号隔离、P0 Python 运行超时根因、390px Scratch 分类栏、首载构成分析、G3 完成回顾抽验。productionApproved=false，不自动合并/部署，不扩大 102 开放范围，服务端门禁不变。",
-              "acceptance": ["退出/刷新/重新登录/账号切换真实浏览器验证，数据不串读。", "监护人同意后登录完成课程，本地与 DB 同步一致，新设备恢复。", "P0 Python 真实运行判定通过。", "390 分类栏可用，平板/PC 无回归。"],
-              "evidence": { "pr": null, "verification": "PR #672 HEAD 494e8f07 CI 91 成功/5 跳过/0 失败，上一轮三反例独立复审通过；身份生命周期收尾（A→B→退出旧回调零请求、sync 不自行绑定、退出失败恢复不覆盖新身份）本地单测通过，证据见 workspace/ops103/fix-f3.md。真实 Supabase 双账号验收待隔离预发布执行。" },
-              "notes": "基线 main 5a7095fc。productionApproved=false。"
-            },
+      "id": "OPS-093",
+      "title": "平台教学语音和课后练习工作台统一",
+      "priority": "P1",
+      "category": "OPS",
+      "status": "in_progress",
+      "dependencies": [
+        "OPS-059",
+        "OPS-080",
+        "OPS-088",
+        "OPS-092"
+      ],
+      "scope": "以 #658 合并后 main 为基线。语音与布局分别实施和复审。G0/G1 补齐主要教学朗读，统一 G2/G3 已有语音入口。以正式课堂工作台为基准修复 285 道可用练习与 16 个单元项目的外壳。保留课程内容、工作台内部、真实运行判定、保存、身份和统一进度。",
+      "acceptance": [
+        "动态反馈按完整文案朗读，静态录音精确匹配角色和文案，切关停播，异常可重试；正确录音冻结，新增录音完成实际试听并核对角色、语速和情感。",
+        "共享练习外壳先验证 G0-U1-L01，再覆盖全部允许范围并验证桌面、平板、375px 手机。G2-U1-L03 原 1280×720 三用例保留全部操作和断言并通过。",
+        "归档整改前 66 通过和 3 失败、整改后浏览器和试听证据、测试日志和矩阵，供独立复审。既有 CI 门禁、G2-U2-L02 的开放边界和生产部署状态沿用当前规则。"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/659",
+        "verification": "布局已合并（PR #660，FINAL PASS 绑定 8ddd941e268eff112587868cfb716f2334b4c286，93 项 CI 90 success/3 skipped；G0/G1 47/47、G2 91/91、lesson-workspace 127 通过/2 跳过、301 个练习及项目布局覆盖、1280×720 原失败三例通过、G3 本地真实 Chrome 14/14；merge dfcfb40679a7a42183852f6090cd9a08fbcb5b61，main CI 86 全绿）。语音分支基于 89fba7d6（PR #659）：真实 Chrome 核查 G0 课堂和练习完整运行反馈、练习恢复、切关停播、启蒙小结果精确录音、G1 故事场景及 G2 U4 已有朗读；OPS-059 校验 1408 个原录音可用；新增录音试听与其余入口补齐待验收。语音同步最新 main 待独立复审。 FINAL PASS 绑定 HEAD 6040a7e1（语音收口：剩余接线/播放状态机/覆盖清单 1418 复用+54 缺失），CI 91（88/3），语音 12/12、G0/G1 47/47、G2 91/91、lesson-workspace 127/2。人工试听与缺失补录纳入 prerelease 验收，不提前 completed。"
+      },
+      "notes": "2026-12-12 已批准实施。语音与布局各用独立分支和 PR，共用本条 Task-ID，合并依台账门禁串行协调。"
+    },
+    {
+      "id": "OPS-094",
+      "title": "lesson-workspace 失效零请求断言定向修复",
+      "priority": "P2",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [
+        "OPS-082",
+        "OPS-093"
+      ],
+      "scope": "OPS-082 给目录页接入需解析 owner 的统一统计 chip 后，lesson-workspace.spec.ts 账号隔离用例的零 owner 请求断言前提失效（基线遗留，#660 触发暴露）。只改测试：换等强隔离断言（chip 只跟随当前 owner、A/B/null 不串扰、请求只打 owner 端点且有界），保留无课程链接与草稿原样断言。不动产品代码、不放宽标准、不扩大 OPS-093 布局范围。",
+      "acceptance": [
+        "lesson-workspace 三视口账号隔离用例通过，job 全绿",
+        "台账校验通过；不合并、不部署生产、不提前关账"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/661",
+        "verification": "FINAL PASS 绑定 HEAD 942633f72247a0530070efabb2f257c8ad01c784；CI 14 项（11 success/3 skipped），lesson-workspace 原始日志 127 passed/2 skipped/0 failed，三视口账号隔离通过。仅改测试及台账，未改产品代码、未降低标准。"
+      },
+      "notes": "2026-12-13 根因报告 kc-platform-acceptance/lesson-workspace-root-cause.md；基线 main 89fba7d6。同步 #660 时 OPS-093 条目已并入，dependencies 已补回 OPS-093。"
+    },
+    {
+      "id": "OPS-095",
+      "title": "完善 KidsCoding GitHub 公开仓库首页",
+      "priority": "P2",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "仅更新中英文 README、贡献与安全报告说明、公开路线图入口，以及 GitHub About、Topics 和网站链接。沿用已合并的产品截图、现行规范和 CI 证据。",
+      "acceptance": [
+        "中英文 README 说明实际学习体验，区分大纲规模、可体验课程与正式发布状态。",
+        "核验预发布地址、既有真实产品截图、课程目录规模、已执行测试与 GitHub PR 统计。",
+        "贡献、安全和路线图入口可追溯；检查台账和文档链接，保留独立审核。"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/662",
+        "tests": [
+          "本地 PR 台账预检与 56 个 Markdown 本地链接或图片路径检查通过；核对两张已合并的真实 Chrome 截图。",
+          "预发布首页及 G0/G1 示例入口匿名 HTTP 200，GitHub About、网站和 8 个 Topics 读取验证。历史测试统计见 docs/repository-metrics.md。"
+        ]
+      },
+      "notes": "2026-12-14：按负责人请求登记公开仓库首页专项。现有课程、产品 UI、CI 工作流和部署均不在范围内。"
+    },
+    {
+      "id": "OPS-096",
+      "title": "平台产品质量集中整改",
+      "priority": "P1",
+      "category": "OPS",
+      "status": "in_progress",
+      "dependencies": [
+        "OPS-092",
+        "OPS-093",
+        "OPS-094"
+      ],
+      "scope": "按实际入口核查教学任务、提示、教学朗读、舞台、工作台、加载和推荐。通过共享宿主修复编辑器外壳及尺寸，保留 V2 视觉基线、Scratch 原生能力、真实判定、保存恢复、身份与进度。覆盖正式课堂、各练习类型、单元项目与自由创作。",
+      "acceptance": [
+        "归档全部编辑器类型的宿主矩阵、整改前后截图，以及 1440×900、1280×720、768×1024、375×812 四视口的真实操作证据。",
+        "按实际入口归档语音覆盖、缺失及不合格清单、去重补录方案和试听样本。新增配音经批准统一生成，实听通过后纳入验收。",
+        "归档问题闭环矩阵与完整 CI。由主 Muse 独立体验验收，随后交 ChatGPT 最终复审。生产发布和课程开放按现有授权执行。"
+      ],
+      "notes": "2026-12-13 开始执行，应用基线 6534bf4f2b86850df3dbad1d5e8f0c7ab1c3adcb。2026-12-15 编号调整：执行期工作标号 OPS-095 与已合并 #662 的 OPS-095（公开仓库首页）重复，经主 Muse 确认改用 OPS-096；#662 的 OPS-095 台账与证据保持不变。候选以 main 1704686e 为基线重建，main 自 6534bf4f 后只改了文档与台账，不涉及候选文件。证据目录名、ops095 文件名及 --plan=ops-095 等为执行期标号，内容不变。"
+    },
+    {
+      "id": "OPS-097",
+      "title": "补齐剩余固定教学文案配音",
+      "priority": "P1",
+      "category": "OPS",
+      "status": "in_progress",
+      "dependencies": [
+        "OPS-096"
+      ],
+      "scope": "沿用 OPS-059 配音方案及 OPS-096 的差量清单，覆盖 240 条已知固定课程与练习反馈及 63 条 G2-U3 课堂、练习和单元项目三级提示。复用现有录音与全文、角色查找，保留教学判定及发布门禁。",
+      "acceptance": [
+        "逐条核对 303 处实际文案并按现有配音规则去重，核对新录音内容及源文件，保留已集成的 2,460 段录音。",
+        "校验音频计划、manifest、索引及磁盘资源。在真实 Chrome 验证代表性正式课堂、练习及单元项目播放新增静态录音。",
+        "OPS-096 合并后变基，独立 PR 和验收，保持 productionApproved=false。"
+      ],
+      "notes": "2026-12-15：基于 OPS-096 冻结候选 043b2e978c1df88e55b58812750e0c233347492b 并行开发，前置 PR 为 #664。"
+    },
+    {
+      "id": "OPS-098",
+      "title": "为已知动态教学反馈补充自然语音",
+      "priority": "P1",
+      "category": "OPS",
+      "status": "in_progress",
+      "dependencies": [
+        "OPS-096"
+      ],
+      "scope": "依据 OPS-096 的动态反馈审计，用真实运行结果和有限场景准备完整句录音。与 OPS-097 按角色、全文和韵律去重，保留运行判定及全文级浏览器语音回退。",
+      "acceptance": [
+        "复放既有动态反馈场景并核对实际角色、方向距离、步数、预测和事件顺序。提交去重后的生成范围。",
+        "经生成范围确认后复用 OPS-059，验证新资产引用及真实 Chrome 播放，并检验未知全文按原机制回退。"
+      ],
+      "notes": "2026-12-15：基于 OPS-096 冻结候选 043b2e978c1df88e55b58812750e0c233347492b 开发。有限范围初步复放 13 个场景，其中 7 个当前全文与 OPS-097 重叠。其余 6 段在确认生成范围后录制。"
+    },
+    {
+      "id": "OPS-099",
+      "title": "prerelease 验收定向整改（地图推荐/G1提示/搜索/完成态）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_progress",
+      "dependencies": [
+        "OPS-098"
+      ],
+      "scope": "CONDITIONAL FAIL 定向整改：地图统一完成集合（无别名互认）、G1 L01/L02 hint 录音整合、真实搜索、G1 完成态中栏。productionApproved=false，不部署生产。",
+      "acceptance": [
+        "地图推荐与真实进度一致，统计不膨胀。",
+        "G1 hint 6 段 MP3 覆盖 42 处，manifest 3203/2773，Claude 原 41 项测试全过。"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/667",
+        "verification": "2026-12-17 业务 HEAD bf71834a CI 87 成功/3 跳过/0 失败，ChatGPT 最终增量复审 PASS；G1 hint 6 段 MP3 覆盖 42 处引用，manifest 3203 条/2773 段，Claude 专项 41 项测试通过，Chrome 实际播放证据在交接包；登录四项 BLOCKED 延期至后续预发布验收，不视为通过。"
+      },
+      "notes": "基线 deae3e54。舞蹈秀服务端门禁默认关闭、不计入 102。productionApproved=false，等 duan 合并授权。"
+    },
+    {
+      "id": "OPS-100",
+      "title": "统一预发布验收定向整改（发布门禁/重玩完成态/地图历史进度）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_progress",
+      "dependencies": [
+        "OPS-099"
+      ],
+      "scope": "G2-U2-L02 服务端发布门禁、重玩不丢完成态、地图历史进度保留。productionApproved=false，不部署生产。",
+      "acceptance": [
+        "G2-U2-L02 普通用户不可绕过，内部预览保留。",
+        "重玩保留完成态与下一课入口。",
+        "01未完成/02已完成历史保留，推荐一致。"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/668",
+        "verification": "2026-12-17 HEAD 2a5ddc80 CI 88 成功/3 跳过/0 失败，ChatGPT 复审 PASS；双环境门禁验证默认关闭四入口拦截、预览开启可用；登录四项/102逐课/三端 BLOCKED 延期。"
+      },
+      "notes": "基线 main 7f8ba26c。登录四项 BLOCKED 单独验收。"
+    },
+    {
+      "id": "OPS-101",
+      "title": "统一预发布验收（102节逐课/三端/登录四项）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_progress",
+      "dependencies": [
+        "OPS-100"
+      ],
+      "scope": "prerelease 真实环境验收：102 节逐课、录音/详情核查、三端、登录四项。验收任务无独立 PR，证据在 workspace/ops101/review-pack.md。productionApproved=false，不部署生产。",
+      "acceptance": [
+        "102 节真实逐课浏览器核查。",
+        "44 节录音与 33 节详情异常定性。",
+        "登录四项真实复测，BLOCKED/NOT_RUN 不计通过。"
+      ],
+      "evidence": {
+        "pr": null,
+        "verification": "2026-12-18 补充验收：102 节真实逐课 PASS 102/FAIL 0（仅页面/课堂打开范围，不表述为全部教学功能通过）；44 节为课堂族未接入教练朗读实际缺失、33 节为详情装配口径问题教案不缺（后由 OPS-102 整改）；三端截图齐；登录四项当时 BLOCKED，后于 2026-12-19 隔离账号复测大部 PASS（四处 0/102 与非零 1/102 一致、刷新持久；退出入口缺失与云同步未证，后由 OPS-103/105 处理）。结论 CONDITIONAL PASS。"
+      },
+      "notes": "验收补登记（OPS-106 收尾）。真实邮件投递未验证；productionApproved=false。"
+    },
+    {
+      "id": "OPS-102",
+      "title": "44节朗读接入/33节详情步骤/A0入口",
+      "priority": "P1",
+      "category": "OPS",
+      "status": "in_progress",
+      "dependencies": [
+        "OPS-100"
+      ],
+      "scope": "Scratch Golden/G3/Python/Classify 教练朗读接入，详情步骤装配，A0 入口。productionApproved=false。",
+      "acceptance": [
+        "44 节朗读按钮与播放验证。",
+        "33 节详情步骤非空。",
+        "A0 正常路径可进课堂。"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/670",
+        "verification": "667 段新增录音已生成并入 manifest/运行时索引：3870 条引用、3440 段 MP3、missingClips=0，原 3203 条/2773 段不变；--verify 覆盖文件 SHA-256/字节数/冻结清单/生成报告/manifest/索引一致性含负向测试；真实课堂数据覆盖测试派生恰 667 条；44 节逐课静态 MP3 播放 44/44（正式开放 43 节与 G2-U2-L02 内部预览 1 节分开统计）；33 节详情步骤逐项核对一致；A0 正常路径 PASS；生产预览变量防呆 env-check FAIL。完成回顾播放、Scratch 编辑器本体三端 NOT_RUN，登录四项 BLOCKED，合并后纳入统一预发布验收。"
+      },
+      "notes": "基线 main 53da2111。productionApproved=false，不自动合并/部署。G2-U2-L02 保持默认不开放、服务端门禁不变，内部预览验收不计入正式开放统计。待另行定向处理：A0 收音机错误分类可通过（教学判定问题，本轮不扩大整改）；D1-D5 P3 观察（P0 第1步标题/kindLabel、G2 详情顺序来源、P0-U1-L06 名片预览未入路线、本课作品徽标口径、A0 debug 任务数据与渲染不一致）；P3 Python 4 节朗读无录音 TTS 降级。"
+    },
+    {
+      "id": "OPS-103",
+      "title": "账号退出/云端进度同步/Python运行/390编辑器定向整改",
+      "priority": "P1",
+      "category": "OPS",
+      "status": "completed",
+      "dependencies": [
+        "OPS-102"
+      ],
+      "scope": "统一账户菜单与退出登录、监护人同意后统一进度云同步与跨设备恢复、账号隔离、P0 Python 运行超时根因、390px Scratch 分类栏、首载构成分析、G3 完成回顾抽验。productionApproved=false，不自动合并/部署，不扩大 102 开放范围，服务端门禁不变。",
+      "acceptance": [
+        "退出/刷新/重新登录/账号切换真实浏览器验证，数据不串读。",
+        "监护人同意后登录完成课程，本地与 DB 同步一致，新设备恢复。",
+        "P0 Python 真实运行判定通过。",
+        "390 分类栏可用，平板/PC 无回归。"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/672",
+        "mergeCommit": "d86a8dfd2497fb7b8226086f17e0e65eeaf7eacc",
+        "verification": "PR #672 固定 HEAD e978a0db CI 91 成功/5 跳过/0 失败，独立复审多轮反例关闭后 2026-12-20 duan 授权合并，main d86a8dfd，main CI 重跑 88 成功/1 跳过/0 失败。真实环境：OPS-104 实测注册/登录/退出/刷新/重登录 PASS 但云同步 FAIL（D1 迁移未应用/D2 同源 403）；OPS-105 整改后重验收授权三态/落库/跨设备/双账号云隔离/退出重登录全 PASS（workspace/ops105/reaccept-account-db.md）。OPS-106 收尾回填 mainCI 与 CHANGELOG，升 completed。",
+        "mainCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/50513208384",
+        "tests": [
+          "PR #672 CI 91成功/5跳过/0失败",
+          "main CI 88成功/1跳过/0失败",
+          "OPS-105重验收授权/落库/跨设备/隔离 PASS"
+        ]
+      },
+      "notes": "基线 main 5a7095fc，已合并 main d86a8dfd。productionApproved=false。"
+    },
+    {
+      "id": "OPS-104",
+      "title": "统一预发布真实环境验收（账号云进度/课堂/门禁）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_progress",
+      "dependencies": [
+        "OPS-103"
+      ],
+      "scope": "基线 main/prerelease d86a8dfd 真实环境验收，不新开发，PASS/FAIL/BLOCKED/NOT_RUN 分开。验收任务无独立 PR，证据在 workspace/ops104/acceptance-report.md。productionApproved=false，不部署生产。",
+      "acceptance": [
+        "账号云进度：授权/落库/跨设备/双账号/断网/并发/幂等真实核查。",
+        "课堂：P0 Python、Scratch 三端、录音完成回顾。",
+        "门禁：G2-U2-L02 四入口、舞蹈秀、102 口径。"
+      ],
+      "evidence": {
+        "pr": null,
+        "verification": "2026-12-20 总体 FAIL：注册/登录/退出/刷新/重登录、四处统计与启蒙12/102分离、P0 六节 Python 6/6、录音完成回顾 PASS；云同步不可用（D1 guardian_consents 表不存在、011/012 迁移未应用、同意/同步端点 503；D2 同源校验比对内部 host 真实 POST 403）；双账号云端隔离/并发/星星/幂等 NOT_RUN，新设备/断网恢复 FAIL，搜索漏封 G2-U2-L02、390 分类栏挤压、Scratch 新宿主未生效。全部阻断项后由 OPS-105 整改并重验收 PASS 关闭。"
+      },
+      "notes": "验收补登记（OPS-106 收尾）。真实邮件未验证；productionApproved=false。"
+    },
     {
       "id": "OPS-105",
       "title": "OPS-104阻断缺陷整改（迁移/同源/搜索门禁/SYS-125/提示录音）",
       "priority": "P0",
       "category": "OPS",
-      "status": "in_progress",
+      "status": "completed",
       "dependencies": [
         "OPS-103"
       ],
@@ -5438,9 +5545,40 @@
       ],
       "evidence": {
         "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/674",
-        "verification": "PR #674 HEAD e8f09307 CI 91成功/5跳过/0失败，同源/搜索/录音独立复审通过。收尾：readiness DATABASE_URL-only 实查全部必需列（information_schema），缺 guardian_consents.scope 等任意列 NOT READY 非零退出，逐列反例测试；deploy/promote-gate.sh 接入方案（DB 不就绪保留当前版不推广）。真实DB迁移与宿主部署未执行，等待授权。"
+        "mergeCommit": "4b7929868c6f5d7a1908db7b303df081195e99e2",
+        "verification": "PR #674 最终代码复审固定 HEAD 35436215 通过；manifest 探针修复后 HEAD f19788cc CI 91成功/5跳过/0失败，2026-12-20 合并 main 4b792986，main CI 88成功/1跳过/0失败。隔离 prerelease 环境整改 PASS：promote-gate 接线且缺 011/012 实测拒绝推广运行版不变；备份+恢复演练后 011 repair 登记、012 应用，版本 12/12，19 表 RLS 全开，/api/health/ready 200；SYS-125 新宿主部署生效。OPS-104 未通过项重验收 PASS（授权三态/落库/跨设备/双账号/断网/并发/幂等、Scratch 三端/390 分类/搜索门禁/Python 新提示录音），证据 workspace/ops105/final-acceptance-report.md。注记：真实邮件未验证、非零星星未实证、断网补发靠导航触发、宿主回滚执行与热传输量 NOT_RUN。OPS-106 收尾回填 mainCI 与 CHANGELOG，升 completed。",
+        "mainCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/50606892797",
+        "tests": [
+          "PR #674 CI 91成功/5跳过/0失败",
+          "main CI 88成功/1跳过/0失败",
+          "OPS-104未通过项重验收 PASS"
+        ]
       },
-      "notes": "基线 main d86a8dfd。productionApproved=false。"
+      "notes": "基线 main d86a8dfd，已合并 main/prerelease 4b792986。productionApproved=false，未部署生产，102 不变。"
+    },
+    {
+      "id": "OPS-106",
+      "title": "上线前最终收尾（邮件/星星/断网自动同步/011核对/宿主缓存/台账/发布清单）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [
+        "OPS-105"
+      ],
+      "scope": "真实邮件投递验收、非零星星云同步并发保持、断网恢复无需导航自动同步、011 repair与DB一致核对、Scratch宿主回滚与缓存传输量、OPS-103/104/105与SYS-125台账收尾、生产发布清单。不新增功能、不扩大102、不启动教学视频；productionApproved=false，不操作生产DB、不部署生产。",
+      "acceptance": [
+        "邮件验证码真实投递及登录，或明确 BLOCKED 与待定项。",
+        "非零星星云同步/并发后不变。",
+        "断网恢复不导航自动同步。",
+        "011 RLS/grants/answers清除与保留策略核对一致。",
+        "宿主回滚方案核对、热缓存传输量实测。",
+        "台账与发布清单交付，等发布裁定。"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/675",
+        "verification": "2026-12-20：邮件真实投递 BLOCKED（Auth SMTP 仍隔离 Mailpit 不外发，隔离发码/绑定/登录链路 PASS，待 duan 定服务商/DNS/预算，workspace/ops106/account-db.md）；非零星星保留 PASS（注入 stars=3 后重登录/3并发/刷新单行不变；发现访客完成不回写快照致 DB 星星恒0，已定向修复 guest 快照并集+完成回写，workspace/ops106/fix-sync.md，57项测试全过）；断网自动同步原 FAIL（课堂页未挂 hook、无重试），已修复全局挂载+退避重试，待部署后真实复验；宿主回滚核对+热传输约3KB PASS（workspace/ops106/host-cache.md）；台账收尾与发布清单 workspace/ops106/ledger-release.md、production-release-checklist.md。PR URL 为本台账 PR，chief 建 PR 后如编号不符须回填更正。"
+      },
+      "notes": "基线 main/prerelease 4b792986。productionApproved=false，未部署生产，等发布裁定。"
     }
   ]
 }

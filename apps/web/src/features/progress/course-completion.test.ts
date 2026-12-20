@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import {
   COMPLETION_EXCEPTION_IDS,
@@ -110,6 +110,30 @@ describe('OPS-082 unified course completion', () => {
     expect(recordCourseCompletion(null, 'G1-U1-L02')).toBe(false)
     expect(recordCourseCompletion('guest', 'G1-U1-L02')).toBe(false)
     expect(recordCourseCompletion(OWNER, 'G2-U1-L03-basic')).toBe(false)
+  })
+
+  // OPS-106: a guest formal-course completion writes back to the guest
+  // snapshot (completedLessonIds carries it) so bind-account can merge
+  // it with stars; a signed-in completion does not touch /api/guest.
+  it('guest completion writes back to guest snapshot; user completion does not', async () => {
+    const fetchImpl = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ synced: true }),
+    })
+    vi.stubGlobal('fetch', fetchImpl)
+    try {
+      expect(recordCourseCompletion(OWNER, 'G0-U1-L01')).toBe(true)
+      await vi.waitFor(() => expect(fetchImpl).toHaveBeenCalled())
+      expect(fetchImpl.mock.calls[0][0]).toBe('/api/guest')
+      const body = JSON.parse(fetchImpl.mock.calls[0][1].body)
+      expect(body.progress.completedLessonIds).toContain('G0-U1-L01')
+      fetchImpl.mockClear()
+      expect(recordCourseCompletion('user:account-123', 'G0-U1-L02')).toBe(true)
+      await new Promise((resolve) => setTimeout(resolve, 0))
+      expect(fetchImpl).not.toHaveBeenCalled()
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 
   it('summary unions launch + course completions, dedupes, drafts never count', () => {

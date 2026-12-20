@@ -48,4 +48,29 @@ describe('guest sync payload (TQ-013)', () => {
     )
     expect(parsed.ok).toBe(true)
   })
+
+  // OPS-106: formal-course guest completions (completedCourseIds) must
+  // reach the snapshot, else bind-account merges nothing and the row is
+  // later inserted with stars=0. Merged record keeps lesson stars.
+  it('unions formal-course completions into the snapshot with stars on merge', () => {
+    const body = toGuestSyncPayload({
+      onboarding,
+      progress: { ...progress, completedCourseIds: ['G0-U1-L01', 'G2-U2-L02'] },
+    })
+    expect(body.progress.completedLessonIds).toEqual([
+      'lesson-01-forest-hello',
+      'G0-U1-L01',
+    ])
+    const parsed = parseGuestSnapshotPayload(JSON.parse(JSON.stringify(body)))
+    expect(parsed.ok).toBe(true)
+    if (!parsed.ok) return
+    const merged = mergeGuestSnapshot({
+      snapshot: {
+        onboarding: { ageBand: 'age_6_8', recommendedLevel: 'starter' },
+        progress: parsed.payload.progress,
+      },
+    })
+    const record = merged.progressRecords.find((r) => r.lessonId === 'G0-U1-L01')
+    expect(record?.stars).toBeGreaterThan(0)
+  })
 })

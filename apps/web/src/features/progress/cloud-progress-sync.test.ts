@@ -399,4 +399,44 @@ describe('cloud progress sync (OPS-103 F-01/F-02)', () => {
     expect(await syncCloudProgress(OTHER, { force: true })).toBe(true)
     expect(fetchImpl).toHaveBeenCalledTimes(2)
   })
+
+  // OPS-106: offline completion syncs after recovery with no navigation:
+  // a failed run retries with backoff until it succeeds.
+  it('retries a failed sync with backoff until success', async () => {
+    vi.useFakeTimers()
+    try {
+      writeGuestProgress({ ...defaultGuestProgress, completedCourseIds: ['G0-U1-L01'] }, OWNER)
+      const fetchImpl = vi.fn()
+        .mockRejectedValueOnce(new Error('offline'))
+        .mockResolvedValueOnce(okJson({ owner: OWNER, completedCourseIds: [] }))
+        .mockResolvedValueOnce(okJson({ ok: true, owner: OWNER, completedCourseIds: ['G0-U1-L01'] }))
+      vi.stubGlobal('fetch', fetchImpl)
+      expect(await syncCloudProgress(OWNER, { force: true })).toBe(false)
+      expect(fetchImpl).toHaveBeenCalledTimes(1)
+      await vi.advanceTimersByTimeAsync(3_000)
+      expect(fetchImpl).toHaveBeenCalledTimes(3)
+      const pushBody = JSON.parse(fetchImpl.mock.calls[2][1].body)
+      expect(pushBody.completedCourseIds).toEqual(['G0-U1-L01'])
+      // Success stops the retry chain.
+      await vi.advanceTimersByTimeAsync(120_000)
+      expect(fetchImpl).toHaveBeenCalledTimes(3)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('identity change cancels a pending retry', async () => {
+    vi.useFakeTimers()
+    try {
+      writeGuestProgress({ ...defaultGuestProgress, completedCourseIds: ['G0-U1-L01'] }, OWNER)
+      const fetchImpl = vi.fn().mockRejectedValue(new Error('offline'))
+      vi.stubGlobal('fetch', fetchImpl)
+      expect(await syncCloudProgress(OWNER, { force: true })).toBe(false)
+      bindCloudSyncIdentity(null)
+      await vi.advanceTimersByTimeAsync(120_000)
+      expect(fetchImpl).toHaveBeenCalledTimes(1)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
 })
