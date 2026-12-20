@@ -5418,6 +5418,29 @@
               "acceptance": ["退出/刷新/重新登录/账号切换真实浏览器验证，数据不串读。", "监护人同意后登录完成课程，本地与 DB 同步一致，新设备恢复。", "P0 Python 真实运行判定通过。", "390 分类栏可用，平板/PC 无回归。"],
               "evidence": { "pr": null, "verification": "PR #672 HEAD 494e8f07 CI 91 成功/5 跳过/0 失败，上一轮三反例独立复审通过；身份生命周期收尾（A→B→退出旧回调零请求、sync 不自行绑定、退出失败恢复不覆盖新身份）本地单测通过，证据见 workspace/ops103/fix-f3.md。真实 Supabase 双账号验收待隔离预发布执行。" },
               "notes": "基线 main 5a7095fc。productionApproved=false。"
-            }
+            },
+    {
+      "id": "OPS-105",
+      "title": "OPS-104阻断缺陷整改（迁移/同源/搜索门禁/SYS-125/提示录音）",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_progress",
+      "dependencies": [
+        "OPS-103"
+      ],
+      "scope": "应用011/012迁移计划与部署前DB readiness检查；同源校验认服务端可信公开Origin；搜索接未开放门禁；SYS-125宿主版本/健康/390分类栏与部署回滚方案；Python引擎提示去jsDelivr并单条重录。productionApproved=false，不自动合并/部署，真实DB变更与宿主部署等待授权，102/舞蹈秀门禁不变。",
+      "acceptance": [
+        "迁移计划含备份/顺序/回滚，readiness缺表fail-closed。",
+        "同源正负测试全过，不信任转发头。",
+        "G2-U2-L02搜索三路不返回，已开放课不误隐藏。",
+        "390分类栏默认可见可操作，宿主可区分新旧版。",
+        "提示文案与录音索引manifest一致，verify bad=0。"
+      ],
+      "evidence": {
+        "pr": null,
+        "verification": "本地单测：同源/readiness 70项、搜索29项、宿主27项、录音verify bad=0。真实DB迁移与宿主部署未执行，等待授权。"
+      },
+      "notes": "基线 main d86a8dfd。productionApproved=false。"
+    }
   ]
 }

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 
 import { hasSupabaseEnv } from '@/lib/env'
+import { checkSameOrigin } from '@/lib/same-origin'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 
 // CLOUD-105 + OPS-103 F-02: guardian consent records for children's
@@ -50,12 +51,11 @@ export async function GET() {
 export async function POST(request: Request) {
   if (!hasSupabaseEnv()) return NextResponse.json({ error: 'cloud-sync-not-configured' }, { status: 503, headers: HEADERS })
   // Same-origin, authenticated mutation. No anonymous consent or user-supplied user ids.
-  if (request.headers.get('sec-fetch-site') === 'cross-site') {
-    return NextResponse.json({ error: 'cross-site-request' }, { status: 403, headers: HEADERS })
-  }
-  const origin = request.headers.get('origin')
-  if (origin && origin !== new URL(request.url).origin) {
-    return NextResponse.json({ error: 'cross-origin-request' }, { status: 403, headers: HEADERS })
+  // OPS-105: trusted public origin from NEXT_PUBLIC_APP_URL, never the
+  // internal proxied host or client forwarding headers.
+  const originRejection = checkSameOrigin(request)
+  if (originRejection) {
+    return NextResponse.json({ error: originRejection }, { status: 403, headers: HEADERS })
   }
   const client = await createServerSupabaseClient()
   const { data: { user }, error: authError } = await client.auth.getUser()

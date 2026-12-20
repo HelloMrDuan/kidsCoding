@@ -32,6 +32,13 @@ ENV SCRATCH_CREATE_GUI_URL=${SCRATCH_CREATE_GUI_URL}
 # deploy records. Server-side only (not NEXT_PUBLIC_*), not env-checked.
 ARG GIT_SHA
 ENV GIT_SHA=${GIT_SHA}
+# OPS-105: trusted public origin for same-origin checks on mutation
+# routes (src/lib/same-origin.ts). Must equal the build-time
+# NEXT_PUBLIC_APP_URL and the real public URL browsers use; behind the
+# tunnel/proxy the internal host is 0.0.0.0:3000 and must never be
+# compared against the browser Origin.
+ARG NEXT_PUBLIC_APP_URL
+ENV NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL}
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 RUN groupadd -r app && useradd -r -g app app
 COPY --from=build --chown=app:app /app/.next/standalone ./

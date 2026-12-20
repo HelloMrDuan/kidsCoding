@@ -5145,10 +5145,10 @@
     {
       "audioKey": "python-shared/error-hint-engine-3",
       "status": "skipped-existing",
-      "durationSeconds": 7.08,
-      "bytes": 42480,
-      "sha256": "93c2bba97f6f08c11f421b08f96d45d03d5bf592b44ca411ef0ec33642043ec9",
-      "meanVolumeDb": -19.6
+      "durationSeconds": 5.23,
+      "bytes": 31392,
+      "sha256": "06c1a3f0bae2547463366485737871542c3ead1c6b1352f44694fd7f85092da6",
+      "meanVolumeDb": -19.7
     },
     {
       "audioKey": "python-shared/error-hint-indentation-1",

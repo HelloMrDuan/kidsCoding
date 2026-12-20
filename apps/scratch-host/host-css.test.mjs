@@ -24,6 +24,18 @@ test('<=1023px：上下布局，舞台在上、编辑区整宽不被挤压', () 
   assert.match(css, /gui_stage-and-target-wrapper"\] \{ order: -1/)
 })
 
+test('<=450px：积木分类栏默认可见可操作，不被挤成边缘一条（OPS-105）', () => {
+  // 分类菜单原生 60px 宽被钉死，flex 布局不得把它压没；
+  // 收缩的是积木区 wrapper（min-width: 0），不是分类栏。
+  assert.match(css, /gui_blocks-wrapper"\] \{ min-width: 0; \}/)
+  assert.match(css, /\.blocklyToolbox, #scratch-root \.blocklyToolboxDiv \{ min-width: 60px; flex: 0 0 60px; \}/)
+  assert.match(css, /\.blocklyToolboxCategory \{ min-width: 60px; \}/)
+  assert.match(css, /\.blocklyToolboxCategoryLabel \{ white-space: nowrap; \}/)
+  // 分类栏规则必须在 <=450 媒体查询内（390 默认生效），不是桌面才生效。
+  const phoneBlock = css.slice(css.indexOf('@media (max-width: 450px)'))
+  assert.match(phoneBlock, /\.blocklyToolboxCategory \{ min-width: 60px/)
+})
+
 test('<=450px：编辑区缩放给脚本区留宽度，fit-phone 整宽', () => {
   assert.match(css, /@media \(max-width: 450px\)/)
   assert.match(css, /gui_editor-wrapper"\] \{ width: 125%;[^}]*zoom: \.8/)

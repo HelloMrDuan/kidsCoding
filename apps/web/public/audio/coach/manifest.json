@@ -3,7 +3,7 @@
   "generatorVersion": "ops-059-v1",
   "usage": "internal-acceptance-only",
   "productionApproved": false,
-  "generatedAt": "2026-12-18T06:16:59.704591Z",
+  "generatedAt": "2026-12-20T03:36:58.392796Z",
   "provider": {
     "id": "edge",
     "engine": "Microsoft Edge Read Aloud (edge-tts 7.3.1)"
@@ -49,8 +49,8 @@
     "uniqueClips": 3440,
     "availableClips": 3440,
     "missingClips": 0,
-    "totalBytes": 137601504,
-    "totalDurationSeconds": 22933.64
+    "totalBytes": 137590416,
+    "totalDurationSeconds": 22931.79
   },
   "lessons": [
     {
@@ -72107,15 +72107,15 @@
       "lessonTitle": "Python 共享错因提示",
       "category": "error",
       "speaker": "xiaoxiao",
-      "text": "动手修复：确认网络可以访问 jsDelivr，刷新页面后再点运行。",
+      "text": "动手修复：检查网络后刷新页面，再点运行。",
       "voice": "zh-CN-XiaoxiaoNeural",
       "rate": "-6%",
       "pitch": "-3Hz",
-      "hash": "a162b6486b31e028cbe1b68b8524f2f4acc99230731a773dcf933ee93d4f4efa",
-      "file": "/audio/coach/v1/a162b6486b31e028cbe1b68b.mp3",
+      "hash": "5d5e9d1c8b077ea3acfcd576aba2ba68ff89d78de33948064411db4a0a980ec5",
+      "file": "/audio/coach/v1/5d5e9d1c8b077ea3acfcd576.mp3",
       "available": true,
-      "bytes": 42480,
-      "durationSeconds": 7.08,
+      "bytes": 31392,
+      "durationSeconds": 5.23,
       "family": "ops-102"
     },
     {

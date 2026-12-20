@@ -163,4 +163,49 @@ describe('guardian consent API', () => {
     upsert.mockResolvedValueOnce({ error: { message: 'db-down' } })
     expect((await POST(new Request('http://localhost/api/guardian-consent', { method: 'POST', body: '{}' }))).status).toBe(503)
   })
+
+  // OPS-105: behind the proxy the internal host is 0.0.0.0:3000; the
+  // browser Origin is the public domain from NEXT_PUBLIC_APP_URL.
+  it('accepts the public origin, rejects forged forwarding headers and identity mismatch', async () => {
+    const prev = process.env.NEXT_PUBLIC_APP_URL
+    process.env.NEXT_PUBLIC_APP_URL = 'https://3000-example.instabox.tech'
+    try {
+      const ok = await POST(new Request('http://0.0.0.0:3000/api/guardian-consent', {
+        method: 'POST',
+        headers: { Origin: 'https://3000-example.instabox.tech', 'Sec-Fetch-Site': 'same-origin' },
+        body: JSON.stringify({ consentScopeVersion: 2, expectedOwner: 'user:account-123' }),
+      }))
+      expect(ok.status).toBe(200)
+      const forged = await POST(new Request('http://0.0.0.0:3000/api/guardian-consent', {
+        method: 'POST',
+        headers: {
+          Origin: 'https://evil.invalid',
+          Host: '3000-example.instabox.tech',
+          'X-Forwarded-Host': '3000-example.instabox.tech',
+          'X-Forwarded-Proto': 'https',
+        },
+        body: '{}',
+      }))
+      expect(forged.status).toBe(403)
+      expect((await forged.json()).error).toBe('cross-origin-request')
+      const crossSite = await POST(new Request('http://0.0.0.0:3000/api/guardian-consent', {
+        method: 'POST',
+        headers: { Origin: 'https://3000-example.instabox.tech', 'Sec-Fetch-Site': 'cross-site' },
+        body: '{}',
+      }))
+      expect(crossSite.status).toBe(403)
+      expect((await crossSite.json()).error).toBe('cross-site-request')
+      // Identity mismatch is still rejected after the origin passes.
+      const mismatch = await POST(new Request('http://0.0.0.0:3000/api/guardian-consent', {
+        method: 'POST',
+        headers: { Origin: 'https://3000-example.instabox.tech' },
+        body: JSON.stringify({ consentScopeVersion: 2, expectedOwner: 'user:other-user' }),
+      }))
+      expect(mismatch.status).toBe(409)
+      expect((await mismatch.json()).error).toBe('identity-mismatch')
+    } finally {
+      if (prev === undefined) delete process.env.NEXT_PUBLIC_APP_URL
+      else process.env.NEXT_PUBLIC_APP_URL = prev
+    }
+  })
 })

@@ -147,4 +147,31 @@ describe('authenticated Python practice cloud draft API', () => {
     expect(response.status).toBe(503)
     expect((await response.json()).error).toBe('cloud-draft-storage-unavailable')
   })
+
+  // OPS-105: same proxied-origin defect as guardian-consent.
+  it('accepts the public origin behind the proxy and rejects forged headers', async () => {
+    const prev = process.env.NEXT_PUBLIC_APP_URL
+    process.env.NEXT_PUBLIC_APP_URL = 'https://3000-example.instabox.tech'
+    try {
+      const ok = await PUT(new Request('http://0.0.0.0:3000/api/practice/drafts', {
+        method: 'PUT',
+        headers: { Origin: 'https://3000-example.instabox.tech' },
+        body: JSON.stringify({ lessonId: 'P0-U1-L02', source: 'print(1)' }),
+      }))
+      expect(ok.status).toBe(200)
+      const forged = await DELETE(new Request('http://0.0.0.0:3000/api/practice/drafts?lessonId=P0-U1-L02', {
+        method: 'DELETE',
+        headers: {
+          Origin: 'https://evil.invalid',
+          'X-Forwarded-Host': '3000-example.instabox.tech',
+          'X-Forwarded-Proto': 'https',
+        },
+      }))
+      expect(forged.status).toBe(403)
+      expect(deleteFn).not.toHaveBeenCalled()
+    } finally {
+      if (prev === undefined) delete process.env.NEXT_PUBLIC_APP_URL
+      else process.env.NEXT_PUBLIC_APP_URL = prev
+    }
+  })
 })

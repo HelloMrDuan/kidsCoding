@@ -1,0 +1,198 @@
+{
+  "comment": "OPS-105: single source of truth for the DB schema this build requires. Guarded against drift from supabase/migrations by scripts/supabase-migrations.test.ts. Update in the same PR as any new migration.",
+  "requiredMigrations": [
+    {
+      "name": "initial",
+      "version": "202603300001"
+    },
+    {
+      "name": "family_launch",
+      "version": "202603310002"
+    },
+    {
+      "name": "admin_curriculum_and_ai",
+      "version": "202603310003"
+    },
+    {
+      "name": "ai_runtime_settings",
+      "version": "202604020004"
+    },
+    {
+      "name": "admin_bootstrap_events",
+      "version": "202604020005"
+    },
+    {
+      "name": "cn_payment_hardening",
+      "version": "202604020006"
+    },
+    {
+      "name": "python_practice_drafts",
+      "version": "202610100007"
+    },
+    {
+      "name": "python_practice_lessons_04_05",
+      "version": "202610100008"
+    },
+    {
+      "name": "python_practice_capstone",
+      "version": "202610100009"
+    },
+    {
+      "name": "scratch_private_drafts",
+      "version": "202610100010"
+    },
+    {
+      "name": "child_privacy_rls",
+      "version": "202610220011"
+    },
+    {
+      "name": "guardian_consents",
+      "version": "202610280012"
+    }
+  ],
+  "requiredTables": [
+    {
+      "columns": [
+        "guest_id"
+      ],
+      "table": "guest_snapshots"
+    },
+    {
+      "columns": [
+        "user_id"
+      ],
+      "table": "child_profiles"
+    },
+    {
+      "columns": [
+        "user_id",
+        "lesson_id",
+        "status",
+        "stars"
+      ],
+      "table": "progress_records"
+    },
+    {
+      "columns": [
+        "user_id"
+      ],
+      "table": "badge_records"
+    },
+    {
+      "columns": [
+        "user_id"
+      ],
+      "table": "card_records"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "table": "lesson_configs"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "table": "remedial_lesson_configs"
+    },
+    {
+      "columns": [
+        "lesson_id"
+      ],
+      "table": "audio_asset_configs"
+    },
+    {
+      "columns": [
+        "owner_user_id"
+      ],
+      "table": "project_snapshots"
+    },
+    {
+      "columns": [
+        "user_id"
+      ],
+      "table": "orders"
+    },
+    {
+      "columns": [
+        "user_id"
+      ],
+      "table": "entitlements"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "table": "lesson_publications"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "table": "lesson_publication_backups"
+    },
+    {
+      "columns": [
+        "stage"
+      ],
+      "table": "launch_curriculum_skeletons"
+    },
+    {
+      "columns": [
+        "setting_key"
+      ],
+      "table": "ai_runtime_settings"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "table": "admin_bootstrap_events"
+    },
+    {
+      "columns": [
+        "user_id",
+        "lesson_id"
+      ],
+      "table": "python_practice_drafts"
+    },
+    {
+      "columns": [
+        "user_id",
+        "lesson_id"
+      ],
+      "table": "scratch_practice_drafts"
+    },
+    {
+      "columns": [
+        "user_id",
+        "scope",
+        "granted_at",
+        "created_at"
+      ],
+      "table": "guardian_consents"
+    }
+  ],
+  "rlsRequiredTables": [
+    "child_profiles",
+    "progress_records",
+    "badge_records",
+    "card_records",
+    "project_snapshots",
+    "orders",
+    "entitlements",
+    "guest_snapshots",
+    "lesson_configs",
+    "remedial_lesson_configs",
+    "audio_asset_configs",
+    "lesson_publications",
+    "lesson_publication_backups",
+    "launch_curriculum_skeletons",
+    "ai_runtime_settings",
+    "admin_bootstrap_events",
+    "python_practice_drafts",
+    "scratch_practice_drafts",
+    "guardian_consents"
+  ]
+}

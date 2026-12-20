@@ -303,4 +303,49 @@ describe('progress sync API (OPS-103 F-01/F-02/F-05)', () => {
     expect(rows.find((row) => row.lesson_id === 'G0-U1-L02')?.stars).toBe(1)
   })
 
+
+  // OPS-105: public Origin behind the proxy must pass; forged
+  // forwarding headers and identity mismatch must still be rejected.
+  it('accepts the public origin and still rejects forged headers / identity mismatch', async () => {
+    const prev = process.env.NEXT_PUBLIC_APP_URL
+    process.env.NEXT_PUBLIC_APP_URL = 'https://3000-example.instabox.tech'
+    const proxied = (headers: Record<string, string>, body: unknown) =>
+      POST(new Request('http://0.0.0.0:3000/api/progress-sync', {
+        method: 'POST', headers, body: JSON.stringify(body),
+      }))
+    try {
+      const ok = await proxied(
+        { Origin: 'https://3000-example.instabox.tech', 'Sec-Fetch-Site': 'same-origin' },
+        { expectedOwner: OWNER, completedCourseIds: ['G0-U1-L02'] },
+      )
+      expect(ok.status).toBe(200)
+      const forged = await proxied(
+        {
+          Origin: 'https://evil.invalid',
+          Host: '3000-example.instabox.tech',
+          'X-Forwarded-Host': '3000-example.instabox.tech',
+          'X-Forwarded-Proto': 'https',
+        },
+        { expectedOwner: OWNER, completedCourseIds: ['G0-U1-L03'] },
+      )
+      expect(forged.status).toBe(403)
+      expect((await forged.json()).error).toBe('cross-origin-request')
+      const crossSite = await proxied(
+        { Origin: 'https://3000-example.instabox.tech', 'Sec-Fetch-Site': 'cross-site' },
+        { expectedOwner: OWNER, completedCourseIds: ['G0-U1-L03'] },
+      )
+      expect(crossSite.status).toBe(403)
+      expect((await crossSite.json()).error).toBe('cross-site-request')
+      const mismatch = await proxied(
+        { Origin: 'https://3000-example.instabox.tech' },
+        { expectedOwner: 'user:other-user', completedCourseIds: ['G0-U1-L03'] },
+      )
+      expect(mismatch.status).toBe(409)
+      expect((await mismatch.json()).error).toBe('identity-mismatch')
+      expect(rows.some((row) => row.lesson_id === 'G0-U1-L03')).toBe(false)
+    } finally {
+      if (prev === undefined) delete process.env.NEXT_PUBLIC_APP_URL
+      else process.env.NEXT_PUBLIC_APP_URL = prev
+    }
+  })
 })

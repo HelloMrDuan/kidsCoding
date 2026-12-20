@@ -16,8 +16,12 @@ import { gzipSync } from 'node:zlib'
 //   - 扁平布局：顶层 /static、/chunks、/scratch-gui-standalone.js 直接命中
 //     site 根（flatten.mjs 铺平后的产物），同时保留 /dist/* 映射做兼容；
 //   - / 返回 bridge-host.html（生产入口名，NEXT_PUBLIC_SCRATCH_GUI_URL 指向它）；
-//   - 新增 /health（{status:'ok'}，容器 HEALTHCHECK 用）与 /version.json
-//     （读构建时生成的 version.json，另附请求时实时算出的 starterPresent）；
+//   - 新增 /health（容器 HEALTHCHECK 用；OPS-105 起除 status 外另带
+//     host 标识与 version.json 的 repoSha/contractVersion，一次探活即可
+//     区分新宿主与无此端点的旧 Python 静态宿主，version.json 缺失时
+//     字段为 null 但 status 仍 ok，不让健康检查因版本文件误报）与
+//     /version.json（读构建时生成的 version.json，另附请求时实时算出
+//     的 starterPresent）；
 //   - 绑定 SCRATCH_BIND（生产默认 0.0.0.0），端口 SCRATCH_PORT（生产默认 8602）。
 // host.js 桥接协议本身不动；SCRATCH_PARENT_ORIGIN 仍须是精确的 web origin。
 const siteDir = process.env.SCRATCH_SITE_DIR
@@ -84,9 +88,25 @@ createServer((request, response) => {
       return
     }
     if (isProd && pathname === '/health') {
+      // OPS-105 宿主版本标识：status 语义不变（HEALTHCHECK/deploy.sh
+      // 只看 200），附加字段让部署验收一次请求就能核对跑的是哪版新
+      // 宿主；旧 Python 宿主无 /health（404），不会混淆。
+      let repoSha = null
+      let contractVersion = null
+      try {
+        const version = JSON.parse(readFileSync(resolve(root, 'version.json'), 'utf-8'))
+        repoSha = typeof version.repoSha === 'string' ? version.repoSha : null
+        contractVersion = Number.isInteger(version.contractVersion) ? version.contractVersion : null
+      } catch { /* version.json 缺失/损坏不拖垮健康检查，字段保持 null */ }
       response.setHeader('Cache-Control', 'no-store')
       response.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' })
-        .end(request.method === 'HEAD' ? undefined : JSON.stringify({ status: 'ok' }))
+        .end(request.method === 'HEAD' ? undefined : JSON.stringify({
+          status: 'ok',
+          host: 'kidscoding-scratch-host',
+          repoSha,
+          contractVersion,
+          starterPresent: existsSync(resolve(root, 'dance-show-starter.sb3')),
+        }))
       return
     }
     if (isProd && pathname === '/version.json') {
