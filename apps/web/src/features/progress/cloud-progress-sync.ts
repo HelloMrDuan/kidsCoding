@@ -42,6 +42,37 @@ let inFlight: {
 } | null = null
 const lastSyncedSignature = new Map<string, string>()
 
+/**
+ * OPS-106: a failed sync (e.g. completion recorded while offline, or the
+ * `online` event firing before the network is actually usable) retries
+ * with backoff without needing navigation/refresh. Bounded: after the
+ * last delay it stops until the next external trigger (new completion,
+ * consent, online), which resets the attempt counter. Identity change
+ * cancels any pending retry.
+ */
+export const SYNC_RETRY_DELAYS_MS = [3_000, 10_000, 30_000, 60_000] as const
+let retryTimer: ReturnType<typeof setTimeout> | null = null
+let retryAttempts = 0
+
+function clearRetry() {
+  if (retryTimer !== null) clearTimeout(retryTimer)
+  retryTimer = null
+}
+
+function scheduleRetry(owner: string, epoch: number) {
+  if (!isCurrent(owner, epoch)) return
+  if (retryAttempts >= SYNC_RETRY_DELAYS_MS.length) return
+  const delay = SYNC_RETRY_DELAYS_MS[retryAttempts]
+  retryAttempts += 1
+  clearRetry()
+  retryTimer = setTimeout(() => {
+    retryTimer = null
+    if (isCurrent(owner, epoch)) {
+      void syncCloudProgress(owner, { force: true, retry: true })
+    }
+  }, delay)
+}
+
 function progressSignature(owner: string): string {
   return [...unifiedCompletedIds(readGuestProgress(owner))].sort().join('\n')
 }
@@ -60,6 +91,8 @@ export function bindCloudSyncIdentity(owner: string | null | undefined): void {
   if (next === activeOwner) return
   activeOwner = next
   identityEpoch += 1
+  clearRetry()
+  retryAttempts = 0
   if (inFlight && inFlight.owner !== next) {
     inFlight.controller.abort()
     inFlight = null
@@ -178,7 +211,7 @@ async function syncOnce(
 
 export async function syncCloudProgress(
   owner: string | null | undefined,
-  options?: { force?: boolean },
+  options?: { force?: boolean; retry?: boolean },
 ): Promise<boolean> {
   if (typeof window === 'undefined' || !owner || !owner.startsWith('user:')) {
     return false
@@ -192,6 +225,7 @@ export async function syncCloudProgress(
   if (activeOwner !== owner) return false
   const epoch = identityEpoch
   const force = options?.force === true
+  if (!options?.retry) retryAttempts = 0
 
   if (inFlight && inFlight.owner === owner && inFlight.epoch === epoch) {
     // Single-flight per owner+epoch; remember that another trigger fired
@@ -271,7 +305,15 @@ export async function syncCloudProgress(
     } finally {
       if (inFlight === state) inFlight = null
     }
-  })()
+  })().then((ok) => {
+    if (ok) {
+      clearRetry()
+      retryAttempts = 0
+    } else {
+      scheduleRetry(owner, epoch)
+    }
+    return ok
+  })
   inFlight = state
   return state.promise
 }
@@ -282,5 +324,7 @@ export function resetCloudProgressSyncForTests() {
   activeOwner = null
   inFlight?.controller.abort()
   inFlight = null
+  clearRetry()
+  retryAttempts = 0
   lastSyncedSignature.clear()
 }

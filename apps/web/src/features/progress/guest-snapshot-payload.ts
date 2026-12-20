@@ -156,6 +156,7 @@ export function toGuestSyncPayload({
   onboarding: { ageBand?: AgeBand | null; recommendedLevel?: StartLevel | null }
   progress: {
     completedLessonIds?: string[]
+    completedCourseIds?: string[]
     badgeIds?: string[]
     cardIds?: string[]
     projectSnapshots?: ProjectSnapshot[]
@@ -167,7 +168,16 @@ export function toGuestSyncPayload({
       recommendedLevel: onboarding.recommendedLevel ?? null,
     },
     progress: {
-      completedLessonIds: progress.completedLessonIds ?? [],
+      // OPS-106: formal-course completions live in completedCourseIds;
+      // union them into the snapshot or bind-account never sees them and
+      // the later cloud sync inserts the row with stars=0. The gated
+      // exception lesson is never registered as completed.
+      completedLessonIds: [
+        ...new Set([
+          ...(progress.completedLessonIds ?? []),
+          ...(progress.completedCourseIds ?? []),
+        ]),
+      ].filter((id) => id !== 'G2-U2-L02'),
       badgeIds: progress.badgeIds ?? [],
       cardIds: progress.cardIds ?? [],
       projectSnapshots: (progress.projectSnapshots ?? []).map((snapshot) => ({

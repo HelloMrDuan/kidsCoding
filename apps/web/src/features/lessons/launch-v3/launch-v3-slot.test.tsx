@@ -1,4 +1,9 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, configure, fireEvent, render, screen, waitFor } from '@testing-library/react'
+
+// The Blockly surface loads via next/dynamic, so findBy* must outlast a
+// cold dynamic import under CI load (default asyncUtilTimeout is 1s and
+// flaked on the duo step-4 resume DOM in PR #675). Assertions unchanged.
+configure({ asyncUtilTimeout: 5000 })
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { getMistakeStep, mistakeSteps } from '@/content/curriculum/mistake-steps'

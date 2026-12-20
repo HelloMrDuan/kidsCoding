@@ -26,21 +26,38 @@ export const GUEST_SYNC_TIMEOUT_MS = 10_000
 export async function syncGuestSnapshot({
   onboarding,
   progress,
+  expectedGuestOwner,
+  signal,
 }: {
   onboarding: OnboardingSession
   progress: GuestProgress
+  /**
+   * OPS-106: the guest identity this snapshot belongs to. The server
+   * verifies it against the httpOnly guest cookie and refuses (409)
+   * to write any other identity's snapshot, so a stale callback after
+   * an identity switch cannot land under the new guest.
+   */
+  expectedGuestOwner?: string
+  signal?: AbortSignal
 }): Promise<GuestSyncResult> {
   let response: Response
 
   const controller = new AbortController()
   const timeoutId = setTimeout(() => controller.abort(), GUEST_SYNC_TIMEOUT_MS)
+  if (signal) {
+    if (signal.aborted) controller.abort()
+    else signal.addEventListener('abort', () => controller.abort(), { once: true })
+  }
   try {
     response = await fetch('/api/guest', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       // TQ-013: only the minimal whitelist leaves the device; assessment answers,
       // stars, streak and other local-only fields are never uploaded.
-      body: JSON.stringify(toGuestSyncPayload({ onboarding, progress })),
+      body: JSON.stringify({
+        ...toGuestSyncPayload({ onboarding, progress }),
+        ...(expectedGuestOwner ? { expectedGuestOwner } : {}),
+      }),
       signal: controller.signal,
     })
   } catch {

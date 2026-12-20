@@ -119,4 +119,29 @@ describe('useResolvedDraftOwner (PR #573 review revalidation)', () => {
     })
     expect(result.current).toBe('guest:family-b')
   })
+
+  // OPS-106: identity re-confirmation that failed while offline must
+  // recover on `online` alone — no refresh, navigation or focus.
+  it('re-confirms identity automatically when connectivity returns', async () => {
+    const { result } = renderHook(() => useResolvedDraftOwner())
+    await settle()
+    expect(result.current).toBe('guest:family-a')
+
+    state.failNext = true
+    await act(async () => {
+      window.dispatchEvent(new Event('focus'))
+    })
+    expect(result.current).toBeNull()
+    await settle()
+    // Still unresolved: the failed re-check must not revive family-a.
+    expect(result.current).toBeNull()
+
+    state.failNext = false
+    state.nextOwner = 'user:account-123'
+    await act(async () => {
+      window.dispatchEvent(new Event('online'))
+    })
+    await settle()
+    expect(result.current).toBe('user:account-123')
+  })
 })

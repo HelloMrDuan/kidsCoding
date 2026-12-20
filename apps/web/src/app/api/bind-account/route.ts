@@ -18,6 +18,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'missing-session' }, { status: 400 })
   }
 
+  // OPS-106: when the client names the guest identity it confirmed
+  // before sign-in, it must still match the guest cookie; a switch in
+  // between must not merge another guest's snapshot into this account.
+  if (
+    body?.expectedGuestOwner !== undefined &&
+    body.expectedGuestOwner !== `guest:${guestId}`
+  ) {
+    return NextResponse.json({ error: 'owner-mismatch' }, { status: 409 })
+  }
+
   const { data: guestSnapshot } = await admin
     .from('guest_snapshots')
     .select('*')
@@ -46,12 +56,29 @@ export async function POST(request: Request) {
   })
 
   if (merged.progressRecords.length > 0) {
+    // OPS-106: repeat binding must never downgrade stars already on
+    // the account (e.g. a higher value from real play or a previous
+    // merge). Keep max(existing, merged) per lesson.
+    const { data: existingRecords } = await admin
+      .from('progress_records')
+      .select('lesson_id, stars')
+      .eq('user_id', user.id)
+      .in(
+        'lesson_id',
+        merged.progressRecords.map((record) => record.lessonId),
+      )
+    const existingStars = new Map(
+      (existingRecords ?? []).map((record) => [
+        record.lesson_id as string,
+        typeof record.stars === 'number' ? record.stars : 0,
+      ]),
+    )
     await admin.from('progress_records').upsert(
       merged.progressRecords.map((record) => ({
         user_id: user.id,
         lesson_id: record.lessonId,
         status: record.status,
-        stars: record.stars,
+        stars: Math.max(record.stars, existingStars.get(record.lessonId) ?? 0),
       })),
       {
         onConflict: 'user_id,lesson_id',
