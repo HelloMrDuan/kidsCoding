@@ -122,13 +122,13 @@
     },
     {
       "columns": [
-        "id"
+        "lesson_id"
       ],
       "table": "lesson_publications"
     },
     {
       "columns": [
-        "id"
+        "lesson_id"
       ],
       "table": "lesson_publication_backups"
     },
