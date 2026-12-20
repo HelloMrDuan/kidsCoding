@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => ({
   hasSupabaseEnv: vi.fn(),
@@ -20,7 +20,18 @@ describe('authenticated Python practice cloud draft API', () => {
   const deleteFn = vi.fn()
   const deleteEq = vi.fn()
 
+  // OPS-105: pin the trusted public origin to this suite's request origin.
+  // CI may export a real NEXT_PUBLIC_APP_URL; without pinning, the
+  // same-origin check correctly rejects Origin http://localhost as
+  // cross-origin. The proxy test below overrides it explicitly.
+  const prevAppUrl = process.env.NEXT_PUBLIC_APP_URL
+  afterAll(() => {
+    if (prevAppUrl === undefined) delete process.env.NEXT_PUBLIC_APP_URL
+    else process.env.NEXT_PUBLIC_APP_URL = prevAppUrl
+  })
+
   beforeEach(() => {
+    process.env.NEXT_PUBLIC_APP_URL = 'http://localhost'
     vi.clearAllMocks()
     mocks.hasSupabaseEnv.mockReturnValue(true)
     getUser.mockResolvedValue({ data: { user: {id:'account-123'} }, error:null })
