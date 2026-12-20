@@ -18,6 +18,7 @@ import { POST } from './route'
 
 const upsert = vi.fn()
 const from = vi.fn()
+const maybeSingle = vi.fn()
 
 function post(body: unknown, headers: Record<string, string> = {}) {
   const raw = typeof body === 'string' ? body : JSON.stringify(body)
@@ -66,7 +67,11 @@ beforeEach(() => {
   mocks.hasSupabaseEnv.mockReturnValue(true)
   mocks.cookieGet.mockReturnValue(undefined)
   upsert.mockResolvedValue({ error: null })
-  from.mockReturnValue({ upsert })
+  maybeSingle.mockResolvedValue({ data: null })
+  from.mockReturnValue({
+    upsert,
+    select: () => ({ eq: () => ({ maybeSingle }) }),
+  })
   mocks.createAdminClient.mockReturnValue({ from })
 })
 
@@ -127,6 +132,48 @@ describe('POST /api/guest (TQ-013)', () => {
     mocks.hasSupabaseEnv.mockReturnValue(true)
     upsert.mockResolvedValueOnce({ error: { message: 'rls' } })
     expect((await post(VALID)).status).toBe(502)
+  })
+
+  // OPS-106: expected guest owner must match the cookie; a stale
+  // callback after an identity switch writes nothing.
+  it('rejects expectedGuestOwner mismatch with 409 and writes nothing', async () => {
+    mocks.cookieGet.mockReturnValue({ value: 'guest-b' })
+    const response = await post({ ...VALID, expectedGuestOwner: 'guest:guest-a' })
+    expect(response.status).toBe(409)
+    expect(upsert).not.toHaveBeenCalled()
+
+    mocks.cookieGet.mockReturnValue(undefined)
+    const noCookie = await post({ ...VALID, expectedGuestOwner: 'guest:guest-a' })
+    expect(noCookie.status).toBe(409)
+    expect(upsert).not.toHaveBeenCalled()
+  })
+
+  // OPS-106: an out-of-order / delayed upload union-merges with the
+  // stored snapshot instead of shrinking the completed set.
+  it('union-merges with the stored snapshot so completions never shrink', async () => {
+    mocks.cookieGet.mockReturnValue({ value: 'guest-a' })
+    maybeSingle.mockResolvedValue({
+      data: {
+        onboarding: { ageBand: 'age_9_12', recommendedLevel: 'foundation' },
+        progress: {
+          completedLessonIds: ['G0-U1-L01', 'G0-U1-L02'],
+          badgeIds: ['badge-old'],
+          cardIds: [],
+          projectSnapshots: [],
+        },
+      },
+    })
+    const stale = {
+      onboarding: { ageBand: null, recommendedLevel: null },
+      progress: { completedLessonIds: ['G0-U1-L01'], badgeIds: [], cardIds: ['card-new'], projectSnapshots: [] },
+      expectedGuestOwner: 'guest:guest-a',
+    }
+    expect((await post(stale)).status).toBe(200)
+    const row = upsert.mock.calls[0][0]
+    expect(row.progress.completedLessonIds).toEqual(['G0-U1-L01', 'G0-U1-L02'])
+    expect(row.progress.badgeIds).toEqual(['badge-old'])
+    expect(row.progress.cardIds).toEqual(['card-new'])
+    expect(row.onboarding).toEqual({ ageBand: 'age_9_12', recommendedLevel: 'foundation' })
   })
 
   it('reuses the existing guest cookie and only sets it for new guests', async () => {

@@ -104,6 +104,9 @@ export default function AssessmentPage() {
             await syncGuestSnapshot({
               onboarding: nextSession,
               progress: readGuestProgress(draftOwner),
+              ...(draftOwner?.startsWith('guest:')
+                ? { expectedGuestOwner: draftOwner }
+                : {}),
             })
             router.push('/learn/map')
           }}

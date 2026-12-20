@@ -5,7 +5,6 @@ import { getEventV3Lesson } from '@/features/lessons/event-v3/event-v3-lessons'
 import { importLegacyGridDraft, isValidGridDraft } from '@/features/lessons/grid-v3/grid-v3-draft'
 import { getGridV3Lesson } from '@/features/lessons/grid-v3/grid-v3-lessons'
 import { isConcreteGuestOwner, isKnownOwner, legacyDeletedKey } from '@/features/lessons/legacy-draft-claim'
-import { readOnboardingSession } from '@/features/onboarding/onboarding-session'
 import { readOwnerScoped } from '@/features/lessons/owner-scoped-storage'
 import { isValidStoryDraft as isValidStoryL01Draft } from '@/features/lessons/story/g1-u1-l01-draft'
 import { isValidStoryDraft as isValidStoryL02Draft } from '@/features/lessons/story/g1-u1-l02-draft'
@@ -19,7 +18,7 @@ import {
   writeGuestProgress,
   type GuestProgress,
 } from './local-progress'
-import { syncGuestSnapshot } from './sync-guest-snapshot'
+import { queueGuestSnapshotSync } from './guest-snapshot-queue'
 
 /**
  * OPS-082 统一学习进度：四条路线（G0/G1/G2/G3）与启蒙主线的真实完成
@@ -144,17 +143,14 @@ export function recordCourseCompletion(owner: string | null | undefined, lessonI
   // OPS-106: guest completions must write back to the guest snapshot,
   // otherwise bind-account merges an empty completedLessonIds and the
   // row is later inserted by cloud sync with stars=0. Fire-and-forget
-  // (local save is the real fact); on failure retry once when back
-  // online. Already-recorded completions also re-sync so pre-fix
-  // guest progress backfills on replay/revisit. Idempotent server-side.
+  // (local save is the real fact) through the identity-bound
+  // single-flight queue: every attempt re-reads the latest progress,
+  // so a delayed retry can never overwrite a newer completion with a
+  // stale captured snapshot, and an identity change discards it.
+  // Already-recorded completions also re-sync so pre-fix guest
+  // progress backfills on replay/revisit. Idempotent server-side.
   if (isConcreteGuestOwner(owner)) {
-    const push = () =>
-      syncGuestSnapshot({ onboarding: readOnboardingSession(owner), progress: next })
-    void push().then((result) => {
-      if (!result.ok) {
-        window.addEventListener('online', () => void push(), { once: true })
-      }
-    }).catch(() => {})
+    void queueGuestSnapshotSync(owner)
   }
   return true
 }

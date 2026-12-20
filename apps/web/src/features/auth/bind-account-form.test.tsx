@@ -90,7 +90,7 @@ describe('BindAccountForm', () => {
       expect(fetchMock).toHaveBeenCalledWith('/api/bind-account', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ displayName: '小小创作者' }),
+        body: JSON.stringify({ displayName: '小小创作者', expectedGuestOwner: 'guest:11111111-1111-4111-8111-111111111111' }),
       })
     })
   })

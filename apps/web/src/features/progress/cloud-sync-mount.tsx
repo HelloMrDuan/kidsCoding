@@ -9,6 +9,7 @@ import {
   GUARDIAN_CONSENT_GRANTED_EVENT,
   syncCloudProgress,
 } from './cloud-progress-sync'
+import { bindGuestSnapshotIdentity } from './guest-snapshot-queue'
 import { subscribeGuestProgress } from './local-progress'
 
 /**
@@ -25,6 +26,11 @@ export function CloudSyncMount() {
 
   useEffect(() => {
     bindCloudSyncIdentity(owner)
+    // OPS-106: bind the guest snapshot lifecycle to the same confirmed
+    // identity. An unconfirmed (null) owner is transient revalidation,
+    // not an identity change, so it does not cancel a pending guest
+    // upload; a confirmed user or a different guest does.
+    if (owner) bindGuestSnapshotIdentity(owner)
     if (owner?.startsWith('user:')) {
       void syncCloudProgress(owner, { force: true })
     }

@@ -71,7 +71,15 @@ export function BindAccountForm({
       const response = await fetch('/api/bind-account', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ displayName: '小小创作者' }),
+        body: JSON.stringify({
+          displayName: '小小创作者',
+          // OPS-106: name the guest identity confirmed before sign-in
+          // so the server can refuse merging a different guest's
+          // snapshot if the identity switched in between.
+          ...(draftOwner?.startsWith('guest:')
+            ? { expectedGuestOwner: draftOwner }
+            : {}),
+        }),
       })
 
       if (!response.ok) {

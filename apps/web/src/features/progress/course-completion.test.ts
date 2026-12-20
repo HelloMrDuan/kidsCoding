@@ -12,6 +12,7 @@ import {
   launchProgressSummary,
   hasRecordedCompletion,
 } from './course-completion'
+import { resetGuestSnapshotQueueForTests } from './guest-snapshot-queue'
 import { readGuestProgress, writeGuestProgress, defaultGuestProgress } from './local-progress'
 import { saveDraftToLocal } from '@/features/lessons/workspace/workspace-draft'
 import { scopedLessonDraftKey } from '@/features/lessons/scoped-draft-key'
@@ -89,6 +90,7 @@ function completedL02Draft() {
 }
 
 beforeEach(async () => {
+  resetGuestSnapshotQueueForTests()
   window.localStorage.clear()
   await deleteGoldenDb()
 })

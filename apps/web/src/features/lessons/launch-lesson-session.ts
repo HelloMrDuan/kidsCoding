@@ -352,6 +352,9 @@ export function useLaunchLessonCompletion({
         syncResult = await syncGuestSnapshot({
           onboarding: readOnboardingSession(owner),
           progress: nextProgress,
+          ...(owner?.startsWith('guest:')
+            ? { expectedGuestOwner: owner }
+            : {}),
         })
       } catch {
         syncResult = { ok: false, synced: false }
@@ -405,9 +408,15 @@ export function useLaunchLessonCompletion({
 
     let syncResult: Awaited<ReturnType<typeof syncGuestSnapshot>>
     try {
+      // OPS-106: retry re-reads the owner's latest progress; the
+      // captured pending snapshot may predate a newer completion and
+      // must never overwrite it (server union-merge is the backstop).
       syncResult = await syncGuestSnapshot({
         onboarding: readOnboardingSession(owner),
-        progress: pending,
+        progress: readGuestProgress(owner),
+        ...(owner?.startsWith('guest:')
+          ? { expectedGuestOwner: owner }
+          : {}),
       })
     } catch {
       syncResult = { ok: false, synced: false }

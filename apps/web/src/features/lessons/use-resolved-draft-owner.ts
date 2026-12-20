@@ -17,7 +17,7 @@ import { LessonDraftOwnerContext } from './lesson-draft-boundary'
  * session). Until it resolves the owner is `null`, and every storage read or
  * write fails closed instead of touching another owner's data.
  *
- * Identity is re-checked on focus/pageshow/visibility/storage so an account
+ * Identity is re-checked on focus/pageshow/visibility/storage/online so an account
  * switch in another tab cannot keep writing under the previous owner. Every
  * re-check fails closed first: the previous owner is dropped immediately, and
  * the new owner is only adopted once the API confirms it. Without that window,
@@ -63,6 +63,11 @@ export function useResolvedDraftOwner(): string | null {
     window.addEventListener('focus', resync)
     window.addEventListener('pageshow', resync)
     window.addEventListener('storage', resync)
+    // OPS-106: a re-check that failed while offline leaves the owner
+    // unresolved (fail-closed). When connectivity returns, re-confirm
+    // automatically — no refresh or navigation required — so the
+    // confirmed identity re-binds and cloud sync resumes on its own.
+    window.addEventListener('online', resync)
     document.addEventListener('visibilitychange', visible)
     return () => {
       active = false
@@ -70,6 +75,7 @@ export function useResolvedDraftOwner(): string | null {
       window.removeEventListener('focus', resync)
       window.removeEventListener('pageshow', resync)
       window.removeEventListener('storage', resync)
+      window.removeEventListener('online', resync)
       document.removeEventListener('visibilitychange', visible)
     }
   }, [contextOwner])
