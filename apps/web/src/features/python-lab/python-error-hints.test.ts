@@ -36,6 +36,11 @@ describe('TQ-005 three-layer Python error hints', () => {
       expect(layers[2]).toMatch(/^动手修复：/)
     }
   })
+  it('engine fix line matches the self-hosted runtime, not an external CDN', () => {
+    const { layers } = pythonHintLayers('Python 引擎加载超时。请检查网络后重试。')
+    expect(layers[2]).toBe('动手修复：检查网络后刷新页面，再点运行。')
+    expect(layers.join('')).not.toMatch(/jsDelivr/i)
+  })
   it('never claims a location it cannot know', () => {
     const { layers } = pythonHintLayers('Something unexpected happened')
     expect(layers.join('')).not.toMatch(/第\d+行|已定位/)

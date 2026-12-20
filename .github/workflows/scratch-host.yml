@@ -70,7 +70,7 @@ jobs:
           node-version: 20
 
       - name: Run host tests (node:test)
-        run: node --test host.settle.test.mjs serve-prod.test.mjs flatten.test.mjs
+        run: node --test host.settle.test.mjs serve-prod.test.mjs flatten.test.mjs host-css.test.mjs
 
       # SYS-125 第 2、5 项回归测试：凭据头拆分、compare 方向判定。
       # 测试文件在仓库根 scripts/ 下，test job 的 working-directory 是
@@ -158,6 +158,12 @@ jobs:
           BRIDGE="$(curl -s http://127.0.0.1:8611/bridge-host.html)"
           echo "$BRIDGE" | grep -q './scratch-gui-standalone.js' || { echo "::error::bridge-host.html 未引用 ./scratch-gui-standalone.js"; exit 1; }
           echo "$BRIDGE" | grep -q './dist/' && { echo "::error::bridge-host.html 仍有 ./dist/ 残留"; exit 1; } || true
+          # OPS-105：生产入口必须引用 host.css（390 分类栏/窄屏布局），
+          # 且镜像内 /host.css 含分类栏规则——旧 Python 宿主无此文件，
+          # 这条断言保证新镜像产物与旧宿主可区分。
+          echo "$BRIDGE" | grep -q './host.css' || { echo "::error::bridge-host.html 未引用 ./host.css"; exit 1; }
+          curl -s http://127.0.0.1:8611/host.css | grep -q 'blocklyToolboxCategoryLabel' \
+            || { echo "::error::/host.css 缺分类栏规则（blocklyToolboxCategoryLabel）"; exit 1; }
           curl -s http://127.0.0.1:8611/config.js | grep -q "${{ env.HOST_PARENT_ORIGIN }}" \
             || { echo "::error::/config.js 父 origin 不对"; exit 1; }
           STATIC_FILE="$(docker exec scratch-host-smoke sh -c 'find site/static -type f | head -1' | sed 's|^site/||')"
@@ -233,6 +239,12 @@ jobs:
           BRIDGE="$(curl -s http://127.0.0.1:8611/bridge-host.html)"
           echo "$BRIDGE" | grep -q './scratch-gui-standalone.js' || { echo "::error::bridge-host.html 未引用 ./scratch-gui-standalone.js"; exit 1; }
           echo "$BRIDGE" | grep -q './dist/' && { echo "::error::bridge-host.html 仍有 ./dist/ 残留"; exit 1; } || true
+          # OPS-105：生产入口必须引用 host.css（390 分类栏/窄屏布局），
+          # 且镜像内 /host.css 含分类栏规则——旧 Python 宿主无此文件，
+          # 这条断言保证新镜像产物与旧宿主可区分。
+          echo "$BRIDGE" | grep -q './host.css' || { echo "::error::bridge-host.html 未引用 ./host.css"; exit 1; }
+          curl -s http://127.0.0.1:8611/host.css | grep -q 'blocklyToolboxCategoryLabel' \
+            || { echo "::error::/host.css 缺分类栏规则（blocklyToolboxCategoryLabel）"; exit 1; }
           curl -s http://127.0.0.1:8611/config.js | grep -q "${{ env.HOST_PARENT_ORIGIN }}" \
             || { echo "::error::/config.js 父 origin 不对"; exit 1; }
           STATIC_FILE="$(docker exec scratch-host-compat sh -c 'find site/static -type f | head -1' | sed 's|^site/||')"

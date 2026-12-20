@@ -16,7 +16,8 @@ v1 桥接的宿主服务。KidsCoding 课程页（父页面）把它嵌在 ifram
 | `Dockerfile` | 多阶段镜像：build 段 `npm pack` + `prepare.mjs` + `flatten.mjs`；run 段 `node:20-bookworm-slim`、非 root、`/health` HEALTHCHECK、8602 |
 | `contract.json` | 版本兼容契约：`{protocol:'kidscoding-scratch-bridge', version:1, requires:[...]}` |
 | `host.settle.test.mjs` | 首次 load-project 与 GUI 默认载入串行化回归（node:test） |
-| `serve-prod.test.mjs` | 生产模式回归：CORS、`/health`、`/version.json`、扁平布局、穿越防护、405、.sb3（node:test） |
+| `serve-prod.test.mjs` | 生产模式回归：CORS、`/health`（含 OPS-105 宿主标识/repoSha/contractVersion）、`/version.json`、扁平布局、穿越防护、405、.sb3（node:test） |
+| `host-css.test.mjs` | 窄屏布局回归：<=1023 上下布局、<=450 编辑区缩放与积木分类栏默认可见（OPS-103/105，node:test；OPS-105 起纳入 scratch-host.yml test job） |
 | `flatten.test.mjs` | 铺平回归：临时 fixture 验移动、改写、复制、`version.json`（node:test） |
 
 生产约束（全部保持，见任务审计结论）：
@@ -33,7 +34,7 @@ v1 桥接的宿主服务。KidsCoding 课程页（父页面）把它嵌在 ifram
 
 ```
 push/PR 改 apps/scratch-host/** → .github/workflows/scratch-host.yml
-  test:  node --test host.settle.test.mjs serve-prod.test.mjs flatten.test.mjs
+  test:  node --test host.settle.test.mjs serve-prod.test.mjs flatten.test.mjs host-css.test.mjs
   build: PR  只构建不推送 + 本地跑冒烟
          push 推送 GHCR ghcr.io/hellomrduan/kidscoding-scratch-host:<sha>
                及 channel-<分支 slug>（build-args GIT_SHA）

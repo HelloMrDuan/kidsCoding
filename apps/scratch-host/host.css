@@ -22,4 +22,19 @@ body { font-family: system-ui, sans-serif; overflow: hidden; }
   /* Keep room next to Scratch's native fixed-width flyout for the script. */
   #scratch-root [class*="gui_editor-wrapper"] { width: 125%; height: max(665px, 94dvh); zoom: .8; }
   #scratch-root[data-layout="fit-phone"] [class*="gui_editor-wrapper"] { width: 100%; }
+  /* OPS-105: at 390px the block category column must be visible and
+     tappable by default, never squeezed to an edge sliver (the old
+     Python host had no host.css, so stage+editor sat side by side and
+     pushed the categories off-screen). The live DOM (scratch-gui
+     15.3.0, verified locally) is .blocklyToolbox >
+     .blocklyToolboxCategory > .blocklyToolboxCategoryLabel; the
+     bundle's .scratchCategoryMenu rules are legacy and match nothing.
+     Pin the native 60px toolbox column so flex layout cannot shrink
+     it, and let the blocks wrapper shrink instead. Labels
+     (运动/外观/声音/事件/控制/侦测/运算/变量/自制积木) stay on one
+     line inside the 60px column. */
+  #scratch-root [class*="gui_blocks-wrapper"] { min-width: 0; }
+  #scratch-root .blocklyToolbox, #scratch-root .blocklyToolboxDiv { min-width: 60px; flex: 0 0 60px; }
+  #scratch-root .blocklyToolboxCategory { min-width: 60px; }
+  #scratch-root .blocklyToolboxCategoryLabel { white-space: nowrap; }
 }

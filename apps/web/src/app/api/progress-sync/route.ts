@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 
 import { COMPLETION_EXCEPTION_IDS, openCourseIds } from '@/features/progress/course-completion'
 import { hasSupabaseEnv } from '@/lib/env'
+import { checkSameOrigin } from '@/lib/same-origin'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 
@@ -114,12 +115,11 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  if (request.headers.get('sec-fetch-site') === 'cross-site') {
-    return NextResponse.json({ error: 'cross-site-request' }, { status: 403, headers: HEADERS })
-  }
-  const origin = request.headers.get('origin')
-  if (origin && origin !== new URL(request.url).origin) {
-    return NextResponse.json({ error: 'cross-origin-request' }, { status: 403, headers: HEADERS })
+  // OPS-105: trusted public origin from NEXT_PUBLIC_APP_URL, never the
+  // internal proxied host or client forwarding headers.
+  const originRejection = checkSameOrigin(request)
+  if (originRejection) {
+    return NextResponse.json({ error: originRejection }, { status: 403, headers: HEADERS })
   }
   const auth = await requireUser()
   if ('error' in auth) return auth.error

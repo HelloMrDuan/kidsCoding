@@ -15,7 +15,8 @@
     "lint": "eslint .",
     "test": "vitest",
     "test:run": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "db:check-readiness": "node ./scripts/check-db-readiness.mjs"
   },
   "dependencies": {
     "@blockly/keyboard-navigation": "^3.0.5",

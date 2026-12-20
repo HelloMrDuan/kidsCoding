@@ -1,6 +1,7 @@
 import {Buffer} from 'node:buffer'
 import {NextResponse} from 'next/server'
 import {hasSupabaseEnv} from '@/lib/env'
+import {checkSameOrigin} from '@/lib/same-origin'
 import {createServerSupabaseClient} from '@/lib/supabase/server'
 import {SCRATCH_DRAFT_LESSON_ID} from '@/features/scratch-vm/scratch-local-draft'
 import {MAX_SCRATCH_ARCHIVE_BYTES,MAX_SCRATCH_BASE64_LENGTH,MAX_SCRATCH_REQUEST_BYTES,inspectScratchArchive} from '@/features/scratch-vm/scratch-cloud-draft'
@@ -65,9 +66,10 @@ export async function GET() {
 
 export async function PUT(request:Request) {
   if(!hasSupabaseEnv())return NextResponse.json({error:'cloud-sync-not-configured'},{status:503,headers:HEADERS})
-  if(request.headers.get('sec-fetch-site')==='cross-site'||
-    (request.headers.get('origin')&&request.headers.get('origin')!==new URL(request.url).origin))
-    return NextResponse.json({error:'cross-origin-request'},{status:403,headers:HEADERS})
+  // OPS-105: trusted public origin, never internal host / forwarding headers.
+  const originRejection=checkSameOrigin(request)
+  if(originRejection)
+    return NextResponse.json({error:originRejection},{status:403,headers:HEADERS})
   const context=await authenticatedClient()
   if(!context?.user)return NextResponse.json({error:'authentication-required'},{status:401,headers:HEADERS})
   if(Number(request.headers.get('content-length')??'0')>MAX_SCRATCH_REQUEST_BYTES)
@@ -100,9 +102,10 @@ export async function PUT(request:Request) {
 // never from caller-supplied ids.
 export async function DELETE(request:Request) {
   if(!hasSupabaseEnv())return NextResponse.json({error:'cloud-sync-not-configured'},{status:503,headers:HEADERS})
-  if(request.headers.get('sec-fetch-site')==='cross-site'||
-    (request.headers.get('origin')&&request.headers.get('origin')!==new URL(request.url).origin))
-    return NextResponse.json({error:'cross-origin-request'},{status:403,headers:HEADERS})
+  // OPS-105: trusted public origin, never internal host / forwarding headers.
+  const originRejection=checkSameOrigin(request)
+  if(originRejection)
+    return NextResponse.json({error:originRejection},{status:403,headers:HEADERS})
   const context=await authenticatedClient()
   if(!context?.user)return NextResponse.json({error:'authentication-required'},{status:401,headers:HEADERS})
   const {error}=await context.client.from('scratch_practice_drafts').delete()

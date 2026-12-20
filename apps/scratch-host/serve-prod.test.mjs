@@ -8,7 +8,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, rmSync, unlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -82,7 +82,14 @@ test('生产模式：CORS、/health、/version.json、入口与扁平布局', as
 
   const health = await get(base, '/health')
   assert.equal(health.status, 200)
-  assert.deepEqual(JSON.parse(health.text), { status: 'ok' })
+  // OPS-105：/health 带宿主标识与版本，一次探活区分新旧宿主。
+  assert.deepEqual(JSON.parse(health.text), {
+    status: 'ok',
+    host: 'kidscoding-scratch-host',
+    repoSha: 'a'.repeat(40),
+    contractVersion: 1,
+    starterPresent: true,
+  })
   assert.equal(health.headers.get('access-control-allow-origin'), '*')
 
   const version = await get(base, '/version.json')
@@ -185,4 +192,24 @@ test('OPS-103 首载优化：gzip、缓存头与 ETag 再验证', async (t) => {
   const revalidated = await fetch(base + '/', { headers: { 'if-none-match': etag } })
   assert.equal(revalidated.status, 304)
   assert.equal(await revalidated.text(), '')
+})
+
+test('OPS-105：version.json 缺失时 /health 仍 ok 且版本字段为 null', async (t) => {
+  const site = makeSite({ withStarter: false })
+  unlinkSync(join(site, 'version.json'))
+  t.after(() => rmSync(site, { recursive: true, force: true }))
+  const { child, base } = await startServer(site, 18715, { SCRATCH_HOST_MODE: 'prod' })
+  t.after(() => stopServer(child))
+
+  const health = await get(base, '/health')
+  assert.equal(health.status, 200)
+  assert.deepEqual(JSON.parse(health.text), {
+    status: 'ok',
+    host: 'kidscoding-scratch-host',
+    repoSha: null,
+    contractVersion: null,
+    starterPresent: false,
+  })
+  // /version.json 本身缺失仍如实 404，不伪造版本。
+  assert.equal((await get(base, '/version.json')).status, 404)
 })

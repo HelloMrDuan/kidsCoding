@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T06:16:59.704591Z",
+  "generatedAt": "2026-12-20T03:36:58.392796Z",
   "entries": [
     {
       "audioKey": "G0-U1-L01/completion",
@@ -26921,8 +26921,8 @@
       "audioKey": "python-shared/error-hint-engine-3",
       "speaker": "xiaoxiao",
       "category": "error",
-      "text": "动手修复：确认网络可以访问 jsDelivr，刷新页面后再点运行。",
-      "file": "/audio/coach/v1/a162b6486b31e028cbe1b68b.mp3"
+      "text": "动手修复：检查网络后刷新页面，再点运行。",
+      "file": "/audio/coach/v1/5d5e9d1c8b077ea3acfcd576.mp3"
     },
     {
       "audioKey": "python-shared/error-hint-indentation-1",

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 
 import { hasSupabaseEnv } from '@/lib/env'
+import { checkSameOrigin } from '@/lib/same-origin'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { validatePythonDraftPayload } from '@/features/progress/cloud-python-drafts'
 
@@ -23,12 +24,10 @@ export async function GET() {
 export async function PUT(request: Request) {
   if (!hasSupabaseEnv()) return NextResponse.json({ error: 'cloud-sync-not-configured' }, { status: 503 })
   // Same-origin, authenticated mutation. No anonymous sync or user-supplied user ids.
-  if (request.headers.get('sec-fetch-site') === 'cross-site') {
-    return NextResponse.json({ error: 'cross-site-request' }, { status: 403 })
-  }
-  const origin = request.headers.get('origin')
-  if (origin && origin !== new URL(request.url).origin) {
-    return NextResponse.json({ error: 'cross-origin-request' }, { status: 403 })
+  // OPS-105: trusted public origin, never internal host / forwarding headers.
+  const originRejection = checkSameOrigin(request)
+  if (originRejection) {
+    return NextResponse.json({ error: originRejection }, { status: 403 })
   }
   const client = await createServerSupabaseClient()
   const { data: { user }, error: authError } = await client.auth.getUser()
@@ -68,12 +67,10 @@ export async function PUT(request: Request) {
 // nothing is deleted.
 export async function DELETE(request: Request) {
   if (!hasSupabaseEnv()) return NextResponse.json({ error: 'cloud-sync-not-configured' }, { status: 503 })
-  if (request.headers.get('sec-fetch-site') === 'cross-site') {
-    return NextResponse.json({ error: 'cross-site-request' }, { status: 403 })
-  }
-  const origin = request.headers.get('origin')
-  if (origin && origin !== new URL(request.url).origin) {
-    return NextResponse.json({ error: 'cross-origin-request' }, { status: 403 })
+  // OPS-105: trusted public origin, never internal host / forwarding headers.
+  const originRejection = checkSameOrigin(request)
+  if (originRejection) {
+    return NextResponse.json({ error: originRejection }, { status: 403 })
   }
   const client = await createServerSupabaseClient()
   const { data: { user }, error: authError } = await client.auth.getUser()
