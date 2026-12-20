@@ -5437,8 +5437,8 @@
         "提示文案与录音索引manifest一致，verify bad=0。"
       ],
       "evidence": {
-        "pr": null,
-        "verification": "本地单测：同源/readiness 70项、搜索29项、宿主27项、录音verify bad=0。真实DB迁移与宿主部署未执行，等待授权。"
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/674",
+        "verification": "PR #674 HEAD e8f09307 CI 91成功/5跳过/0失败，同源/搜索/录音独立复审通过。收尾：readiness DATABASE_URL-only 实查全部必需列（information_schema），缺 guardian_consents.scope 等任意列 NOT READY 非零退出，逐列反例测试；deploy/promote-gate.sh 接入方案（DB 不就绪保留当前版不推广）。真实DB迁移与宿主部署未执行，等待授权。"
       },
       "notes": "基线 main d86a8dfd。productionApproved=false。"
     }

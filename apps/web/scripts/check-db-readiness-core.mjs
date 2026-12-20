@@ -23,6 +23,15 @@ export function tablesWithoutRls(manifest, rlsEnabledTables) {
   return manifest.rlsRequiredTables.filter((table) => !enabled.has(table))
 }
 
+export function missingColumns(manifest, presentColumns) {
+  const present = new Set(presentColumns.map((c) => String(c).trim()))
+  const missing = []
+  for (const { table, columns } of manifest.requiredTables)
+    for (const column of columns)
+      if (!present.has(`${table}.${column}`)) missing.push(`${table}.${column}`)
+  return missing
+}
+
 /**
  * Overall verdict. Fail-closed: anything missing, or migration history
  * that could not be verified at all, is NOT ready.
@@ -33,6 +42,7 @@ export function tablesWithoutRls(manifest, rlsEnabledTables) {
  *   presentTables: string[],
  *   rlsEnabledTables: string[] | null,  // null = unverified
  *   probeFailures: { table, code }[],   // REST column probes
+ *   presentColumns: string[] | null,    // 'table.column'; null = unverified
  * }
  */
 export function evaluateReadiness(input) {
@@ -57,6 +67,12 @@ export function evaluateReadiness(input) {
     for (const table of tablesWithoutRls(input.manifest, input.rlsEnabledTables)) {
       problems.push(`rls-not-enabled: ${table}`)
     }
+  }
+  if (!input.presentColumns) {
+    problems.push('columns-unverified: required columns were not actually checked')
+  } else {
+    for (const column of missingColumns(input.manifest, input.presentColumns))
+      problems.push(`missing-column: ${column}`)
   }
   for (const failure of input.probeFailures ?? []) {
     problems.push(`table-probe-failed: ${failure.table} (${failure.code})`)

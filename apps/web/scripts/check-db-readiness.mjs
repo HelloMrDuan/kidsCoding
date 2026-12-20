@@ -12,7 +12,7 @@
 //   DATABASE_URL=postgres://... node scripts/check-db-readiness.mjs
 //     Full check via psql: migration versions
 //     (supabase_migrations.schema_migrations), tables, RLS state,
-//     plus REST column probes when Supabase env is also present.
+//     required columns via information_schema (no REST needed).
 //   NEXT_PUBLIC_SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... \
 //     node scripts/check-db-readiness.mjs
 //     REST table/column probes only. Migration versions and RLS
@@ -90,6 +90,7 @@ async function main() {
   let presentTables = []
   let rlsEnabledTables = null
   let probeFailures = []
+  let presentColumns = null
 
   if (databaseUrl) {
     try {
@@ -100,6 +101,10 @@ async function main() {
       presentTables = psql(
         databaseUrl,
         "select tablename from pg_tables where schemaname = 'public' order by tablename",
+      )
+      presentColumns = psql(
+        databaseUrl,
+        "select table_name || '.' || column_name from information_schema.columns where table_schema = 'public' order by 1",
       )
       rlsEnabledTables = psql(
         databaseUrl,
@@ -116,7 +121,13 @@ async function main() {
   if (supabaseUrl && serviceRoleKey) {
     const rest = await restProbeFailures(supabaseUrl, serviceRoleKey)
     probeFailures = rest.failures
-    if (!databaseUrl) presentTables = rest.presentTables
+    if (!databaseUrl) {
+      presentTables = rest.presentTables
+      const failed = new Set(rest.failures.map((f) => f.table))
+      presentColumns = manifest.requiredTables
+        .filter(({ table }) => !failed.has(table))
+        .flatMap(({ table, columns }) => columns.map((c) => `${table}.${c}`))
+    }
   }
 
   const { ready, problems } = evaluateReadiness({
@@ -125,6 +136,7 @@ async function main() {
     presentTables,
     rlsEnabledTables,
     probeFailures,
+    presentColumns,
   })
 
   const latest = manifest.requiredMigrations[manifest.requiredMigrations.length - 1]
