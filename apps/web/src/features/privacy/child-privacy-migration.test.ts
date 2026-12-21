@@ -47,6 +47,21 @@ describe('child privacy migration (TQ-013)', () => {
     expect(privacy).toContain("set onboarding = onboarding - 'answers'")
   })
 
+  it('ships an atomic guest merge that API roles cannot call (OPS-107)', () => {
+    const merge = readFileSync(
+      join(dir, '202610290013_guest_snapshot_atomic_merge.sql'),
+      'utf8',
+    ).toLowerCase()
+    expect(merge).toContain('create or replace function public.merge_guest_snapshot(')
+    expect(merge).toContain('for update')
+    expect(merge).toContain('on conflict (guest_id) do nothing')
+    expect(merge).toContain(
+      'revoke all on function public.merge_guest_snapshot(uuid, jsonb, jsonb)',
+    )
+    expect(merge).toContain('grant execute on function public.merge_guest_snapshot(uuid, jsonb, jsonb)')
+    expect(merge).toContain('to service_role')
+  })
+
   it('ships a retention purge that API roles cannot call', () => {
     expect(privacy).toContain('create or replace function public.purge_stale_guest_snapshots(retention_days integer default 30)')
     expect(privacy).toContain('revoke all on function public.purge_stale_guest_snapshots(integer) from public, anon, authenticated')

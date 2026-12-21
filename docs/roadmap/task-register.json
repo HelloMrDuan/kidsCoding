@@ -5579,6 +5579,28 @@
         "verification": "2026-12-20：邮件真实投递 BLOCKED（Auth SMTP 仍隔离 Mailpit 不外发，隔离发码/绑定/登录链路 PASS，待 duan 定服务商/DNS/预算，workspace/ops106/account-db.md）；非零星星保留 PASS（注入 stars=3 后重登录/3并发/刷新单行不变；发现访客完成不回写快照致 DB 星星恒0，已定向修复 guest 快照并集+完成回写，workspace/ops106/fix-sync.md，57项测试全过）；断网自动同步原 FAIL（课堂页未挂 hook、无重试），已修复全局挂载+退避重试，待部署后真实复验；宿主回滚核对+热传输约3KB PASS（workspace/ops106/host-cache.md）；台账收尾与发布清单 workspace/ops106/ledger-release.md、production-release-checklist.md。PR URL 为本台账 PR，chief 建 PR 后如编号不符须回填更正。"
       },
       "notes": "基线 main/prerelease 4b792986。productionApproved=false，未部署生产，等发布裁定。"
+    },
+    {
+      "id": "OPS-107",
+      "title": "访客快照并发原子合并与发布清单更新",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [
+        "OPS-106"
+      ],
+      "scope": "/api/guest 非原子 read-merge-upsert 并发丢课修复：迁移 202610290013 merge_guest_snapshot 数据库事务行锁合并，读取失败不以空快照覆盖，保留课程/徽章/卡片/作品合并语义与 owner 隔离；更新生产发布清单（OPS-106 通过项标完成、候选 16a1fd5c、真实邮件 BLOCKED、Edge TTS 许可待核实）。不扩大102、不改课堂/录音/门禁；productionApproved=false，不自动合并、不部署生产。",
+      "acceptance": [
+        "两个并发同身份请求分别提交不同课程，最终保留两节。",
+        "陈旧请求不缩减完成记录；DB 读取/合并失败不覆盖已存进度。",
+        "发布清单按实际证据更新，邮件 BLOCKED 与 Edge TTS 待核实如实标记。",
+        "CI 全绿后交独立复审；合并后隔离 prerelease 复验并发/陈旧/绑定/进度保留。"
+      ],
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/676",
+        "verification": "本地专项测试与构建见 workspace/ops107/fix-guest-atomic.md；发布清单 workspace/ops107/production-release-checklist.md。evidence.pr 暂填 #676，chief 建 PR 后如编号不符须回填更正。真实隔离 prerelease 并发复验待合并部署后执行，未冒充通过。"
+      },
+      "notes": "基线 main 16a1fd5cad1c7ed1f002667d55348b5415fcdbf1。productionApproved=false，未部署生产。"
     }
   ]
 }

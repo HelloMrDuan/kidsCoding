@@ -48,6 +48,10 @@
     {
       "name": "guardian_consents",
       "version": "202610280012"
+    },
+    {
+      "name": "guest_snapshot_atomic_merge",
+      "version": "202610290013"
     }
   ],
   "requiredTables": [
