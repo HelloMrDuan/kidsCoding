@@ -124,4 +124,68 @@ begin
     raise exception 'API roles may call purge';
   end if;
 end $$;
+-- OPS-107: atomic guest snapshot merge (migration 013). True
+-- two-session concurrency is verified on the isolated prerelease DB;
+-- here the merge semantics, row-lock function shape and privileges
+-- are checked against real PostgreSQL.
+do $$ begin
+  if not exists (select 1 from pg_roles where rolname = 'service_role') then
+    create role service_role nologin;
+  end if;
+end $$;
+\ir ../supabase/migrations/202610290013_guest_snapshot_atomic_merge.sql
+select public.merge_guest_snapshot(
+  '44444444-4444-4444-8444-444444444444',
+  '{"ageBand":"age_6_8","recommendedLevel":"starter"}',
+  '{"completedLessonIds":["G0-U1-L01"],"badgeIds":["badge-1"],"cardIds":[],
+    "projectSnapshots":[{"lessonId":"G0-U1-L01","updatedAt":"2026-12-21T00:00:00.000Z","blocks":[{"type":"when_start"}]}]}');
+-- Second upload with a different lesson unions instead of replacing.
+select public.merge_guest_snapshot(
+  '44444444-4444-4444-8444-444444444444',
+  '{"ageBand":null,"recommendedLevel":null}',
+  '{"completedLessonIds":["G0-U1-L02"],"badgeIds":[],"cardIds":["card-1"],
+    "projectSnapshots":[{"lessonId":"G0-U1-L01","updatedAt":"2026-12-20T00:00:00.000Z","blocks":[]}]}');
+-- Stale upload must not shrink completions or downgrade the snapshot.
+select public.merge_guest_snapshot(
+  '44444444-4444-4444-8444-444444444444',
+  '{"ageBand":null,"recommendedLevel":null}',
+  '{"completedLessonIds":["G0-U1-L01"],"badgeIds":[],"cardIds":[],"projectSnapshots":[]}');
+do $$
+declare row_progress jsonb; row_onboarding jsonb; blocked boolean := false;
+begin
+  select progress, onboarding into row_progress, row_onboarding
+    from guest_snapshots where guest_id = '44444444-4444-4444-8444-444444444444';
+  if row_progress -> 'completedLessonIds' <> '["G0-U1-L01","G0-U1-L02"]'::jsonb then
+    raise exception 'merge lost a completion: %', row_progress;
+  end if;
+  if row_progress -> 'badgeIds' <> '["badge-1"]'::jsonb
+     or row_progress -> 'cardIds' <> '["card-1"]'::jsonb then
+    raise exception 'merge lost badge/card: %', row_progress;
+  end if;
+  if row_progress #> '{projectSnapshots,0,blocks,0,type}' <> '"when_start"'::jsonb then
+    raise exception 'older project snapshot replaced newer: %', row_progress;
+  end if;
+  if row_onboarding <> '{"ageBand":"age_6_8","recommendedLevel":"starter"}'::jsonb then
+    raise exception 'null onboarding overwrote stored values: %', row_onboarding;
+  end if;
+  -- Invalid arguments abort and leave the row untouched.
+  begin
+    perform public.merge_guest_snapshot(
+      '44444444-4444-4444-8444-444444444444', 'null'::jsonb, '{}'::jsonb);
+  exception when others then blocked := true;
+  end;
+  if not blocked then raise exception 'invalid merge arguments accepted'; end if;
+  if (select progress -> 'completedLessonIds' from guest_snapshots
+       where guest_id = '44444444-4444-4444-8444-444444444444')
+     <> '["G0-U1-L01","G0-U1-L02"]'::jsonb then
+    raise exception 'failed merge overwrote stored progress';
+  end if;
+  if has_function_privilege('authenticated','public.merge_guest_snapshot(uuid,jsonb,jsonb)','EXECUTE')
+     or has_function_privilege('anon','public.merge_guest_snapshot(uuid,jsonb,jsonb)','EXECUTE') then
+    raise exception 'API roles may call merge_guest_snapshot';
+  end if;
+  if not has_function_privilege('service_role','public.merge_guest_snapshot(uuid,jsonb,jsonb)','EXECUTE') then
+    raise exception 'service_role cannot call merge_guest_snapshot';
+  end if;
+end $$;
 \echo 'child privacy RLS verified'

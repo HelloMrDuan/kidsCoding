@@ -34,13 +34,14 @@ describe('check-db-readiness core (OPS-105)', () => {
     ).toEqual({ ready: true, problems: [] })
   })
 
-  it('names the unapplied 011/012 migrations from OPS-104 D1', () => {
+  it('names the unapplied 011/012/013 migrations from OPS-104 D1 / OPS-107', () => {
     const appliedThrough010 = allVersions.filter(
       (v: string) => v <= '202610100010',
     )
     expect(missingMigrations(manifest, appliedThrough010)).toEqual([
       { version: '202610220011', name: 'child_privacy_rls' },
       { version: '202610280012', name: 'guardian_consents' },
+      { version: '202610290013', name: 'guest_snapshot_atomic_merge' },
     ])
     const verdict = evaluateReadiness({
       manifest,
@@ -53,6 +54,7 @@ describe('check-db-readiness core (OPS-105)', () => {
     expect(verdict.ready).toBe(false)
     expect(verdict.problems).toContain('missing-migration: 202610220011_child_privacy_rls')
     expect(verdict.problems).toContain('missing-migration: 202610280012_guardian_consents')
+    expect(verdict.problems).toContain('missing-migration: 202610290013_guest_snapshot_atomic_merge')
     expect(verdict.problems).toContain('missing-table: guardian_consents')
     expect(verdict.problems).toContain('rls-not-enabled: guardian_consents')
     expect(verdict.problems).toContain('table-probe-failed: guardian_consents (PGRST205)')

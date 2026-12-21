@@ -5,7 +5,6 @@ import {
   GUEST_PAYLOAD_MAX_BYTES,
   parseGuestSnapshotPayload,
 } from '@/features/progress/guest-snapshot-payload'
-import { normalizeProjectSnapshots } from '@/features/progress/project-snapshot'
 import { hasSupabaseEnv } from '@/lib/env'
 import { createAdminClient } from '@/lib/supabase/admin'
 
@@ -64,77 +63,18 @@ export async function POST(request: Request) {
 
   if (hasSupabaseEnv()) {
     const admin = createAdminClient()
-    // OPS-106: union-merge with the stored snapshot so a concurrent or
-    // out-of-order upload (another tab, a delayed retry) can never
-    // shrink the completed set. Completions/badges/cards only grow;
-    // project snapshots keep the newest per lesson; onboarding keeps
-    // the newest non-null values.
-    const { data: existing } = await admin
-      .from('guest_snapshots')
-      .select('onboarding, progress')
-      .eq('guest_id', guestId)
-      .maybeSingle()
-    const stored = (existing ?? {}) as {
-      onboarding?: { ageBand?: unknown; recommendedLevel?: unknown }
-      progress?: {
-        completedLessonIds?: unknown
-        badgeIds?: unknown
-        cardIds?: unknown
-        projectSnapshots?: unknown
-      }
-    }
-    const storedIds = (value: unknown): string[] =>
-      Array.isArray(value)
-        ? value.filter((id): id is string => typeof id === 'string')
-        : []
-    const union = (a: string[], b: string[]) => [...new Set([...a, ...b])]
-    const storedSnapshots = Array.isArray(stored.progress?.projectSnapshots)
-      ? (stored.progress.projectSnapshots as Array<{
-          lessonId: string
-          updatedAt: string
-          blocks: Array<{ type: string; line?: string }>
-        }>).filter(
-          (snap) =>
-            snap && typeof snap.lessonId === 'string' &&
-            typeof snap.updatedAt === 'string' && Array.isArray(snap.blocks),
-        )
-      : []
-    const onboarding = {
-      ageBand:
-        parsed.payload.onboarding.ageBand ??
-        (typeof stored.onboarding?.ageBand === 'string'
-          ? stored.onboarding.ageBand
-          : null),
-      recommendedLevel:
-        parsed.payload.onboarding.recommendedLevel ??
-        (typeof stored.onboarding?.recommendedLevel === 'string'
-          ? stored.onboarding.recommendedLevel
-          : null),
-    }
-    const progress = {
-      completedLessonIds: union(
-        storedIds(stored.progress?.completedLessonIds),
-        parsed.payload.progress.completedLessonIds,
-      ),
-      badgeIds: union(
-        storedIds(stored.progress?.badgeIds),
-        parsed.payload.progress.badgeIds,
-      ),
-      cardIds: union(
-        storedIds(stored.progress?.cardIds),
-        parsed.payload.progress.cardIds,
-      ),
-      projectSnapshots: normalizeProjectSnapshots([
-        ...storedSnapshots,
-        ...parsed.payload.progress.projectSnapshots,
-      ]),
-    }
-    const { error } = await admin.from('guest_snapshots').upsert({
-      guest_id: guestId,
-      onboarding,
-      progress,
-      // Retention clock (see migration 202610220011): refreshed on every sync.
-      updated_at: new Date().toISOString(),
+    // OPS-107: the read-merge-write is one database transaction
+    // (migration 202610290013). The RPC locks the guest row, so two
+    // concurrent same-guest uploads serialize and union-merge instead
+    // of the later upsert losing the other's completions; a database
+    // read failure aborts the transaction rather than merging against
+    // an empty snapshot. Completions/badges/cards only grow; project
+    // snapshots keep the newest per lesson; onboarding keeps the
+    // newest non-null values.
+    const { error } = await admin.rpc('merge_guest_snapshot', {
+      p_guest_id: guestId,
+      p_onboarding: parsed.payload.onboarding,
+      p_progress: parsed.payload.progress,
     })
     if (error) {
       return NextResponse.json({ error: 'sync-failed' }, { status: 502 })

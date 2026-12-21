@@ -21,10 +21,10 @@ function clientWith(failing: Record<string, string>): ReadinessProbeClient {
 }
 
 describe('checkDbReadiness (OPS-105)', () => {
-  it('requires migrations through guardian_consents and its table', () => {
+  it('requires migrations through guest_snapshot_atomic_merge and guardian_consents table', () => {
     expect(LATEST_REQUIRED_MIGRATION).toEqual({
-      version: '202610280012',
-      name: 'guardian_consents',
+      version: '202610290013',
+      name: 'guest_snapshot_atomic_merge',
     })
     expect(REQUIRED_MIGRATIONS.map((m) => m.version)).toContain('202610220011')
     const guardian = REQUIRED_TABLES.find((t) => t.table === 'guardian_consents')

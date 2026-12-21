@@ -16,9 +16,63 @@ import { GUEST_PAYLOAD_MAX_BYTES } from '@/features/progress/guest-snapshot-payl
 
 import { POST } from './route'
 
-const upsert = vi.fn()
 const from = vi.fn()
-const maybeSingle = vi.fn()
+const rpc = vi.fn()
+
+// OPS-107: in-memory stand-in for the merge_guest_snapshot RPC
+// (migration 202610290013). Each call applies the union merge as one
+// atomic step after an async tick, mirroring the database row lock:
+// concurrent calls serialize on the merge, never on a stale read.
+type StoredSnapshot = {
+  onboarding: { ageBand: string | null; recommendedLevel: string | null }
+  progress: {
+    completedLessonIds: string[]
+    badgeIds: string[]
+    cardIds: string[]
+    projectSnapshots: Array<{ lessonId: string; updatedAt: string; blocks: unknown[] }>
+  }
+}
+const store = new Map<string, StoredSnapshot>()
+let rpcError: { message: string } | null = null
+
+async function fakeMergeGuestSnapshot(
+  _name: string,
+  args: {
+    p_guest_id: string
+    p_onboarding: StoredSnapshot['onboarding']
+    p_progress: StoredSnapshot['progress']
+  },
+) {
+  await new Promise((resolve) => setTimeout(resolve, 5))
+  if (rpcError) return { error: rpcError }
+  const stored = store.get(args.p_guest_id)
+  const union = (a: string[] = [], b: string[] = []) => [...new Set([...a, ...b])]
+  const snapshots = new Map<string, StoredSnapshot['progress']['projectSnapshots'][number]>()
+  for (const snap of [
+    ...(stored?.progress.projectSnapshots ?? []),
+    ...args.p_progress.projectSnapshots,
+  ]) {
+    const existing = snapshots.get(snap.lessonId)
+    if (!existing || existing.updatedAt < snap.updatedAt) snapshots.set(snap.lessonId, snap)
+  }
+  store.set(args.p_guest_id, {
+    onboarding: {
+      ageBand: args.p_onboarding.ageBand ?? stored?.onboarding.ageBand ?? null,
+      recommendedLevel:
+        args.p_onboarding.recommendedLevel ?? stored?.onboarding.recommendedLevel ?? null,
+    },
+    progress: {
+      completedLessonIds: union(
+        stored?.progress.completedLessonIds,
+        args.p_progress.completedLessonIds,
+      ),
+      badgeIds: union(stored?.progress.badgeIds, args.p_progress.badgeIds),
+      cardIds: union(stored?.progress.cardIds, args.p_progress.cardIds),
+      projectSnapshots: [...snapshots.values()],
+    },
+  })
+  return { error: null }
+}
 
 function post(body: unknown, headers: Record<string, string> = {}) {
   const raw = typeof body === 'string' ? body : JSON.stringify(body)
@@ -64,15 +118,12 @@ const VALID = {
 
 beforeEach(() => {
   vi.clearAllMocks()
+  store.clear()
+  rpcError = null
   mocks.hasSupabaseEnv.mockReturnValue(true)
   mocks.cookieGet.mockReturnValue(undefined)
-  upsert.mockResolvedValue({ error: null })
-  maybeSingle.mockResolvedValue({ data: null })
-  from.mockReturnValue({
-    upsert,
-    select: () => ({ eq: () => ({ maybeSingle }) }),
-  })
-  mocks.createAdminClient.mockReturnValue({ from })
+  rpc.mockImplementation(fakeMergeGuestSnapshot)
+  mocks.createAdminClient.mockReturnValue({ from, rpc })
 })
 
 describe('POST /api/guest (TQ-013)', () => {
@@ -80,8 +131,10 @@ describe('POST /api/guest (TQ-013)', () => {
     const response = await post(VALID)
     expect(response.status).toBe(200)
     expect(await response.json()).toMatchObject({ synced: true })
-    expect(from).toHaveBeenCalledWith('guest_snapshots')
-    const row = upsert.mock.calls[0][0]
+    // OPS-107: one atomic RPC, no application-side read-merge-upsert.
+    expect(from).not.toHaveBeenCalled()
+    expect(rpc).toHaveBeenCalledWith('merge_guest_snapshot', expect.anything())
+    const row = store.get(rpc.mock.calls[0][1].p_guest_id)!
     expect(row.onboarding).toEqual({ ageBand: 'age_6_8', recommendedLevel: 'starter' })
     expect(row.progress).toEqual({
       completedLessonIds: ['lesson-01-forest-hello'],
@@ -97,7 +150,6 @@ describe('POST /api/guest (TQ-013)', () => {
       ],
     })
     expect(JSON.stringify(row)).not.toMatch(/answers|小明|free text|stars|streak/)
-    expect(typeof row.updated_at).toBe('string')
   })
 
   it('rejects an oversize body with 413 before touching the database', async () => {
@@ -106,7 +158,7 @@ describe('POST /api/guest (TQ-013)', () => {
     expect(
       (await post(VALID, { 'content-length': String(GUEST_PAYLOAD_MAX_BYTES + 1) })).status,
     ).toBe(413)
-    expect(from).not.toHaveBeenCalled()
+    expect(rpc).not.toHaveBeenCalled()
   })
 
   it.each([
@@ -120,7 +172,7 @@ describe('POST /api/guest (TQ-013)', () => {
     ['blocks not array', { ...VALID, progress: { projectSnapshots: [{ lessonId: 'l1', updatedAt: '2026-10-22T00:00:00.000Z', blocks: {} }] } }],
   ])('rejects invalid types with 400: %s', async (_name, body) => {
     expect((await post(body)).status).toBe(400)
-    expect(from).not.toHaveBeenCalled()
+    expect(rpc).not.toHaveBeenCalled()
   })
 
   it('reports synced:false without a cloud backend and never claims success on a DB error', async () => {
@@ -130,7 +182,7 @@ describe('POST /api/guest (TQ-013)', () => {
     expect(await local.json()).toMatchObject({ synced: false })
 
     mocks.hasSupabaseEnv.mockReturnValue(true)
-    upsert.mockResolvedValueOnce({ error: { message: 'rls' } })
+    rpcError = { message: 'rls' }
     expect((await post(VALID)).status).toBe(502)
   })
 
@@ -140,27 +192,25 @@ describe('POST /api/guest (TQ-013)', () => {
     mocks.cookieGet.mockReturnValue({ value: 'guest-b' })
     const response = await post({ ...VALID, expectedGuestOwner: 'guest:guest-a' })
     expect(response.status).toBe(409)
-    expect(upsert).not.toHaveBeenCalled()
+    expect(rpc).not.toHaveBeenCalled()
 
     mocks.cookieGet.mockReturnValue(undefined)
     const noCookie = await post({ ...VALID, expectedGuestOwner: 'guest:guest-a' })
     expect(noCookie.status).toBe(409)
-    expect(upsert).not.toHaveBeenCalled()
+    expect(rpc).not.toHaveBeenCalled()
   })
 
-  // OPS-106: an out-of-order / delayed upload union-merges with the
-  // stored snapshot instead of shrinking the completed set.
+  // OPS-106/107: an out-of-order / delayed upload union-merges with
+  // the stored snapshot instead of shrinking the completed set.
   it('union-merges with the stored snapshot so completions never shrink', async () => {
     mocks.cookieGet.mockReturnValue({ value: 'guest-a' })
-    maybeSingle.mockResolvedValue({
-      data: {
-        onboarding: { ageBand: 'age_9_12', recommendedLevel: 'foundation' },
-        progress: {
-          completedLessonIds: ['G0-U1-L01', 'G0-U1-L02'],
-          badgeIds: ['badge-old'],
-          cardIds: [],
-          projectSnapshots: [],
-        },
+    store.set('guest-a', {
+      onboarding: { ageBand: 'age_9_12', recommendedLevel: 'foundation' },
+      progress: {
+        completedLessonIds: ['G0-U1-L01', 'G0-U1-L02'],
+        badgeIds: ['badge-old'],
+        cardIds: [],
+        projectSnapshots: [],
       },
     })
     const stale = {
@@ -169,17 +219,69 @@ describe('POST /api/guest (TQ-013)', () => {
       expectedGuestOwner: 'guest:guest-a',
     }
     expect((await post(stale)).status).toBe(200)
-    const row = upsert.mock.calls[0][0]
+    const row = store.get('guest-a')!
     expect(row.progress.completedLessonIds).toEqual(['G0-U1-L01', 'G0-U1-L02'])
     expect(row.progress.badgeIds).toEqual(['badge-old'])
     expect(row.progress.cardIds).toEqual(['card-new'])
     expect(row.onboarding).toEqual({ ageBand: 'age_9_12', recommendedLevel: 'foundation' })
   })
 
+  // OPS-107 counterexample: two concurrent same-guest requests each
+  // submitting a different lesson must both survive. The old
+  // read-merge-upsert lost one while returning HTTP 200 for both.
+  it('keeps both lessons from two concurrent uploads for the same guest', async () => {
+    mocks.cookieGet.mockReturnValue({ value: 'guest-a' })
+    const upload = (lessonId: string) => ({
+      onboarding: { ageBand: null, recommendedLevel: null },
+      progress: {
+        completedLessonIds: [lessonId],
+        badgeIds: [`badge-${lessonId}`],
+        cardIds: [],
+        projectSnapshots: [],
+      },
+      expectedGuestOwner: 'guest:guest-a',
+    })
+    const [first, second] = await Promise.all([
+      post(upload('G0-U1-L01')),
+      post(upload('G0-U1-L02')),
+    ])
+    expect(first.status).toBe(200)
+    expect(second.status).toBe(200)
+    const row = store.get('guest-a')!
+    expect([...row.progress.completedLessonIds].sort()).toEqual(['G0-U1-L01', 'G0-U1-L02'])
+    expect([...row.progress.badgeIds].sort()).toEqual(['badge-G0-U1-L01', 'badge-G0-U1-L02'])
+  })
+
+  // OPS-107: a database failure must not fall back to writing an
+  // empty/stale snapshot over stored progress.
+  it('does not overwrite stored progress when the merge RPC fails', async () => {
+    mocks.cookieGet.mockReturnValue({ value: 'guest-a' })
+    store.set('guest-a', {
+      onboarding: { ageBand: 'age_9_12', recommendedLevel: 'foundation' },
+      progress: {
+        completedLessonIds: ['G0-U1-L01', 'G0-U1-L02'],
+        badgeIds: [],
+        cardIds: [],
+        projectSnapshots: [],
+      },
+    })
+    rpcError = { message: 'connection reset' }
+    const stale = {
+      onboarding: { ageBand: null, recommendedLevel: null },
+      progress: { completedLessonIds: ['G0-U1-L01'], badgeIds: [], cardIds: [], projectSnapshots: [] },
+      expectedGuestOwner: 'guest:guest-a',
+    }
+    expect((await post(stale)).status).toBe(502)
+    expect(store.get('guest-a')!.progress.completedLessonIds).toEqual([
+      'G0-U1-L01',
+      'G0-U1-L02',
+    ])
+  })
+
   it('reuses the existing guest cookie and only sets it for new guests', async () => {
     mocks.cookieGet.mockReturnValue({ value: '11111111-1111-4111-8111-111111111111' })
     const response = await post(VALID)
-    expect(upsert.mock.calls[0][0].guest_id).toBe('11111111-1111-4111-8111-111111111111')
+    expect(rpc.mock.calls[0][1].p_guest_id).toBe('11111111-1111-4111-8111-111111111111')
     expect(response.headers.get('set-cookie')).toBeNull()
   })
 })

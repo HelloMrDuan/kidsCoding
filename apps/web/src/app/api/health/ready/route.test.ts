@@ -24,7 +24,7 @@ describe('GET /api/health/ready (OPS-105)', () => {
     expect(response.status).toBe(200)
     const body = await response.json()
     expect(body.status).toBe('ready')
-    expect(body.requiredMigration).toBe('202610280012_guardian_consents')
+    expect(body.requiredMigration).toBe('202610290013_guest_snapshot_atomic_merge')
     expect(body.tablesChecked).toBeGreaterThan(0)
   })
 
