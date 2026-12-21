@@ -5585,7 +5585,7 @@
       "title": "访客快照并发原子合并与发布清单更新",
       "priority": "P0",
       "category": "OPS",
-      "status": "in_review",
+      "status": "completed",
       "dependencies": [
         "OPS-106"
       ],
@@ -5598,9 +5598,16 @@
       ],
       "evidence": {
         "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/676",
-        "verification": "本地专项测试与构建见 workspace/ops107/fix-guest-atomic.md；发布清单 workspace/ops107/production-release-checklist.md。evidence.pr 暂填 #676，chief 建 PR 后如编号不符须回填更正。真实隔离 prerelease 并发复验待合并部署后执行，未冒充通过。"
+        "verification": "ChatGPT 独立源码及 CI 复审通过；PR #676 HEAD 38ad8223 CI 87成功/3跳过/0失败，2026-12-21 合并 main 2e99b8d6，main CI 全绿。隔离 prerelease：暂停推广、备份+恢复演练后应用 013，迁移 13/13，merge_guest_snapshot 仅 service_role 可执行，promote-gate READY，health SHA=2e99b8d6、/api/health/ready 200。真实复验四项 PASS（workspace/ops107/reverify.md）：同一访客首次并发上传两节齐全、已有快照并发不丢、陈旧快照不缩减、绑定账号四行 completed|stars=3 并发同步不降级。真实邮件仍 BLOCKED，Edge TTS 公开分发许可待核实。",
+        "mergeCommit": "2e99b8d687e8fc5b5ba6d932b621d992388706ac",
+        "mainCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/50737594501",
+        "tests": [
+          "PR #676 CI 87成功/3跳过/0失败",
+          "main CI 全绿",
+          "隔离 prerelease 并发/陈旧/绑定复验四项 PASS"
+        ]
       },
-      "notes": "基线 main 16a1fd5cad1c7ed1f002667d55348b5415fcdbf1。productionApproved=false，未部署生产。"
+      "notes": "基线 main 16a1fd5c，已合并 main/prerelease 2e99b8d6 候选冻结。productionApproved=false，未部署生产，102 不变。"
     }
   ]
 }
