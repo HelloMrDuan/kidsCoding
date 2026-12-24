@@ -5624,11 +5624,10 @@
         "移除新机 nginx 临时绕过后复验仍通过。"
       ],
       "evidence": {
-        "pr": "#680",
-        "merge_sha": "cbc0a982798cc6fcaf1c869e32f953c94fcf1c9f",
-        "ci": "gate pass (86 checks latest round; flaky scratch/g3/a1 trials passed on rerun)",
-        "deploy": "http://1.95.85.122:3000 health sha cbc0a982, nginx bypass removed",
-        "acceptance": "fresh cookie jar owner guest:<uuid> stable across calls, home 200, classroom 200"
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/680",
+        "mergeCommit": "cbc0a982798cc6fcaf1c869e32f953c94fcf1c9f",
+        "mainCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/51555868029",
+        "tests": "PR #680 CI gate pass; fresh cookie jar on http://1.95.85.122:3000 owner stable guest:<uuid>, home 200, classroom 200, health sha cbc0a982; nginx bypass removed"
       },
       "notes": "completed 2026-12-24: PR #680 merged cbc0a982, deployed to Huawei new machine, nginx temporary bypass removed, fresh-visitor acceptance passed. Old image kept as kidscoding-web:backup-2e99b8d6."
     }
