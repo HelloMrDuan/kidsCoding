@@ -2,6 +2,12 @@ import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 
 import {
+  GUEST_COOKIE_NAME,
+  GUEST_COOKIE_OPTIONS,
+  guestCookieSecure,
+  isValidGuestId,
+} from '@/features/lessons/guest-cookie'
+import {
   GUEST_PAYLOAD_MAX_BYTES,
   parseGuestSnapshotPayload,
 } from '@/features/progress/guest-snapshot-payload'
@@ -38,7 +44,10 @@ export async function POST(request: Request) {
   }
 
   const cookieStore = await cookies()
-  const existingGuestId = cookieStore.get('kc_guest_id')?.value
+  const rawGuestId = cookieStore.get(GUEST_COOKIE_NAME)?.value
+  // OPS-108: a malformed guest cookie is not an identity; treat it as
+  // absent so a fresh valid id is minted and persisted below.
+  const existingGuestId = isValidGuestId(rawGuestId) ? rawGuestId : undefined
 
   // OPS-106: when the client names the guest identity its snapshot
   // belongs to, it must match the httpOnly guest cookie exactly. A
@@ -85,12 +94,11 @@ export async function POST(request: Request) {
   const response = NextResponse.json({ guestId, synced })
 
   if (!existingGuestId) {
-    response.cookies.set('kc_guest_id', guestId, {
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
-      path: '/',
-      maxAge: 60 * 60 * 24 * 30,
+    response.cookies.set(GUEST_COOKIE_NAME, guestId, {
+      ...GUEST_COOKIE_OPTIONS,
+      // OPS-108: Secure follows the actual protocol, not NODE_ENV;
+      // over plain http a Secure cookie is never sent back.
+      secure: guestCookieSecure(request),
     })
   }
 

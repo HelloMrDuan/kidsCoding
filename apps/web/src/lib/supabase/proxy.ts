@@ -5,6 +5,7 @@ import { createServerClient } from '@supabase/ssr'
 import {
   GUEST_COOKIE_NAME,
   GUEST_COOKIE_OPTIONS,
+  guestCookieSecure,
   shouldMintGuestCookie,
 } from '@/features/lessons/guest-cookie'
 import { getRequiredEnv, hasSupabaseEnv } from '@/lib/env'
@@ -27,11 +28,13 @@ function mintGuestId(request: NextRequest): string | null {
   return guestId
 }
 
-function persistGuestCookie(response: NextResponse, guestId: string | null) {
+function persistGuestCookie(request: NextRequest, response: NextResponse, guestId: string | null) {
   if (!guestId) return response
   response.cookies.set(GUEST_COOKIE_NAME, guestId, {
     ...GUEST_COOKIE_OPTIONS,
-    secure: process.env.NODE_ENV === 'production',
+    // OPS-108: Secure follows the actual protocol; a Secure cookie
+    // over plain http is never sent back by the browser.
+    secure: guestCookieSecure(request),
   })
   return response
 }
@@ -40,7 +43,7 @@ export async function updateSession(request: NextRequest) {
   const mintedGuestId = mintGuestId(request)
 
   if (!hasSupabaseEnv()) {
-    return persistGuestCookie(NextResponse.next({ request }), mintedGuestId)
+    return persistGuestCookie(request, NextResponse.next({ request }), mintedGuestId)
   }
 
   let response = NextResponse.next({
@@ -77,5 +80,5 @@ export async function updateSession(request: NextRequest) {
   // Signed-in accounts resolve as `user:<id>`; do not persist a guest cookie
   // for them. The injected request cookie is inert for this request because
   // both identity sources prefer the verified user.
-  return persistGuestCookie(response, data.user ? null : mintedGuestId)
+  return persistGuestCookie(request, response, data.user ? null : mintedGuestId)
 }

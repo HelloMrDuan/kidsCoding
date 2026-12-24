@@ -5624,7 +5624,7 @@
         "移除新机 nginx 临时绕过后复验仍通过。"
       ],
       "evidence": {},
-      "notes": "registered 2026-12-24，待 duan 排期实施；新机 http://1.95.85.122:3000 现靠 nginx 临时绕过，新访客实测首页 0.67s owner 正常。"
+      "notes": "registered 2026-12-24；duan 2026-12-24 15:38 指令实施。根治：/api/lesson-draft-owner 无身份且无登录 cookie 时主动铸游客身份并落 cookie（登录会话失败仍 fail-closed 不降级）；游客 cookie Secure 按实际协议（x-forwarded-proto/URL），http 不带 Secure；坏格式 cookie 换新。部署新机后移除 nginx 临时绕过复验。"
     }
   ]
 }

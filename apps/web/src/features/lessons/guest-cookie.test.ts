@@ -7,13 +7,19 @@ vi.mock('@/lib/env', () => ({
   hasSupabaseEnv: mocks.hasSupabaseEnv,
   getRequiredEnv: () => 'https://example.supabase.co',
 }))
-import { guestOwnerFromCookie, isValidGuestId, shouldMintGuestCookie } from './guest-cookie'
+import {
+  guestCookieSecure,
+  guestOwnerFromCookie,
+  hasSupabaseAuthCookie,
+  isValidGuestId,
+  shouldMintGuestCookie,
+} from './guest-cookie'
 import { updateSession } from '@/lib/supabase/proxy'
 
 const GUEST_ID = '123e4567-e89b-42d3-a456-426614174000'
 
-function documentRequest(cookie?: string) {
-  return new NextRequest('https://kids.example/learn/map', {
+function documentRequest(cookie?: string, url = 'https://kids.example/learn/map') {
+  return new NextRequest(url, {
     headers: {
       accept: 'text/html',
       'sec-fetch-dest': 'document',
@@ -77,5 +83,46 @@ describe('guest cookie identity', () => {
     const response = await updateSession(later)
     expect(later.cookies.get('kc_guest_id')?.value).toBe(winner)
     expect(response.headers.get('set-cookie') ?? '').not.toContain('kc_guest_id=')
+  })
+
+  // OPS-108: Secure follows the actual protocol. Over plain http the
+  // minted cookie must not be Secure or the browser never sends it
+  // back and the visitor can never be confirmed.
+  it('mints a non-Secure cookie over http and a Secure one over https', async () => {
+    mocks.hasSupabaseEnv.mockReturnValue(false)
+    const httpResponse = await updateSession(
+      documentRequest(undefined, 'http://1.95.85.122:3000/learn/map'),
+    )
+    const httpCookie = httpResponse.headers.get('set-cookie') ?? ''
+    expect(httpCookie).toContain('kc_guest_id=')
+    expect(httpCookie).not.toContain('Secure')
+
+    const httpsResponse = await updateSession(documentRequest())
+    expect(httpsResponse.headers.get('set-cookie') ?? '').toContain('Secure')
+  })
+
+  it('a malformed guest cookie is re-minted on the next document visit', async () => {
+    mocks.hasSupabaseEnv.mockReturnValue(false)
+    const request = documentRequest('kc_guest_id=not-a-uuid')
+    const response = await updateSession(request)
+    const injected = request.cookies.get('kc_guest_id')?.value
+    expect(isValidGuestId(injected)).toBe(true)
+    expect(response.headers.get('set-cookie') ?? '').toContain(`kc_guest_id=${injected}`)
+  })
+
+  it('guestCookieSecure honours x-forwarded-proto over the request URL', () => {
+    const proxied = new Headers({ 'x-forwarded-proto': 'https' })
+    expect(guestCookieSecure({ headers: proxied, url: 'http://internal:3000/' })).toBe(true)
+    const plain = new Headers({ 'x-forwarded-proto': 'http' })
+    expect(guestCookieSecure({ headers: plain, url: 'https://kids.example/' })).toBe(false)
+    expect(guestCookieSecure({ headers: new Headers(), url: 'http://kids.example/' })).toBe(false)
+    expect(guestCookieSecure({ headers: new Headers(), url: 'https://kids.example/' })).toBe(true)
+  })
+
+  it('detects Supabase auth cookies so a failing session is never downgraded to guest', () => {
+    expect(hasSupabaseAuthCookie(['kc_guest_id'])).toBe(false)
+    expect(hasSupabaseAuthCookie(['sb-abc-auth-token'])).toBe(true)
+    expect(hasSupabaseAuthCookie(['sb-abc-auth-token.0', 'other'])).toBe(true)
+    expect(hasSupabaseAuthCookie([])).toBe(false)
   })
 })

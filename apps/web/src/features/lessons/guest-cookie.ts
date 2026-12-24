@@ -29,6 +29,41 @@ export const GUEST_COOKIE_OPTIONS = {
 } as const
 
 /**
+ * OPS-108: `Secure` must follow the actual request protocol, not
+ * NODE_ENV. A production build served over plain http (IP-direct
+ * deployment) set a Secure guest cookie the browser never sent back,
+ * so the visitor's identity could never be confirmed. Behind a TLS
+ * terminator the forwarded proto wins; otherwise the request URL.
+ */
+export function guestCookieSecure(request: {
+  headers: Pick<Headers, 'get'>
+  url?: string
+}): boolean {
+  const forwarded = request.headers.get('x-forwarded-proto')?.split(',')[0]?.trim()
+  if (forwarded) return forwarded === 'https'
+  if (request.url) {
+    try {
+      return new URL(request.url).protocol === 'https:'
+    } catch {
+      return false
+    }
+  }
+  return false
+}
+
+/**
+ * OPS-108: a request carrying a Supabase auth cookie belongs to a
+ * (possibly failing) signed-in session. Identity resolution stays
+ * fail-closed for it — never downgrade it to a freshly minted guest.
+ */
+export function hasSupabaseAuthCookie(cookieNames: Iterable<string>): boolean {
+  for (const name of cookieNames) {
+    if (name.startsWith('sb-') && name.includes('-auth-token')) return true
+  }
+  return false
+}
+
+/**
  * Only document navigations mint a guest id. Minting on every subresource /
  * RSC / API request would let parallel first-load requests each invent a
  * different id, and the browser would keep whichever Set-Cookie landed last
