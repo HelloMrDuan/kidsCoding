@@ -32,7 +32,11 @@
 
 [固定源码探针](../../../examples/python/advanced/pygame-browser-probe.html) 在本地 Chrome 159.0.8154.110 真实运行。`pygame.display.set_mode` 创建 320×180 Emscripten 窗口，`pygame.draw.rect` 绘制像素 `[255,180,40,255]`。两个完整运行均收到 ArrowRight 的 KEYDOWN 和 KEYUP，图形从 x=40 移至 x=64，旧位置恢复背景 `[16,32,64,255]`。两次 Escape 都令 `pygame.quit()` 关闭显示，同页再次运行回到 x=40。自动探针分别观察到 12 帧和 6 帧，帧数由测试输入时机决定。复现时把探针与已有 Pyodide 的五个基础文件及校验过的 wheel 放在本地临时 HTTP 目录，从 loopback 打开后用 Run、方向右键和 Escape 操作。
 
-使用同一 wheel 在 Worker 验证了三种路径。SDL dummy 返回 `pygame.error: dummy not available`。默认显示驱动引用不存在的 `screen`。提供 `OffscreenCanvas` 和最小样式对象后仍引用不存在的 `document`。固定程序的退出与重启已经验证，学生代码不让出事件循环时从父页强制停止仍需验证。P1-U3/U4 保持未接入和未发布。后续可核对独立进程的浏览器隔离或具有 Worker 支持的运行构建。pygbag 可在浏览器运行 Pygame，拥有独立的 CPython/WASM 发行版，不能直接沿用本次验证的 Pyodide wheel；本轮只对照上游说明。 [Pyodide SDL 文档](https://pyodide.org/en/0.27.2/usage/sdl.html) [pygbag](https://pypi.org/project/pygbag/)
+使用同一 wheel 在 Worker 验证了三种路径。SDL dummy 返回 `pygame.error: dummy not available`。默认显示驱动引用不存在的 `screen`。提供 `OffscreenCanvas` 和最小样式对象后仍引用不存在的 `document`。另以两个 loopback 站点验证不带同源权限的 iframe。在现有 `wasm-unsafe-eval`、`connect-src 'none'` 策略下，Pyodide 能接收资产，但动态链接 wheel 时因 JavaScript 字符串求值被 CSP 拒绝，随后 `import pygame` 抛出 `ImportError`。自动权限检查拦截了放宽本地实验 iframe CSP 的编辑。本轮保留此限制。固定程序的退出与重启已经验证，学生代码不让出事件循环时从父页强制停止仍需验证。P1-U3/U4 保持未接入和未发布。后续可核对独立进程的浏览器隔离或具有 Worker 支持的运行构建。pygbag 可在浏览器运行 Pygame，拥有独立的 CPython/WASM 发行版，不能直接沿用本次验证的 Pyodide wheel；本轮只对照上游说明。 [Pyodide SDL 文档](https://pyodide.org/en/0.27.2/usage/sdl.html) [pygbag](https://pypi.org/project/pygbag/)
+
+## P1-U3/U4 待接入内容
+
+两组课程已储存在 `p1-u3-lessons.ts`、`p1-u4-lessons.ts`，覆盖 12 节课和两项单元项目。使用同一固定版本 Pygame 在独立 Chrome 页运行了全部 62 条修复后夹具并核对输出；U3 32 条、U4 30 条。28 个错误起点都出现至少一条失败。此证据是课程代码在真实浏览器引擎中的夹具运行，尚缺受控课堂的路由、学生代码停止与恢复、作品及三端验收。U3-L05 的击中奖励和失误音效还需要获授权的两个 WAV 并实际验证播放。正式课程和项目入口保持原有目录状态。U4 项目另在真实 Chrome 从菜单进入游戏，发送暂停、继续与重试键，最终在 60,177 ms 输出 `60-second session complete`。对应截图、停止重启与逐用例原始回执位于同级 `KidsCoding-P0-route-evidence`，分别为 `pygame-u4-project-duration.png`、`pygame-stop-restart.json`、`pygame-draft-fixtures.json`、`pygame-u4-project-duration.json`。
 
 ## 静态配音待补
 
