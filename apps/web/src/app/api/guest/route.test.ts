@@ -203,8 +203,8 @@ describe('POST /api/guest (TQ-013)', () => {
   // OPS-106/107: an out-of-order / delayed upload union-merges with
   // the stored snapshot instead of shrinking the completed set.
   it('union-merges with the stored snapshot so completions never shrink', async () => {
-    mocks.cookieGet.mockReturnValue({ value: 'guest-a' })
-    store.set('guest-a', {
+    mocks.cookieGet.mockReturnValue({ value: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' })
+    store.set('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', {
       onboarding: { ageBand: 'age_9_12', recommendedLevel: 'foundation' },
       progress: {
         completedLessonIds: ['G0-U1-L01', 'G0-U1-L02'],
@@ -216,10 +216,10 @@ describe('POST /api/guest (TQ-013)', () => {
     const stale = {
       onboarding: { ageBand: null, recommendedLevel: null },
       progress: { completedLessonIds: ['G0-U1-L01'], badgeIds: [], cardIds: ['card-new'], projectSnapshots: [] },
-      expectedGuestOwner: 'guest:guest-a',
+      expectedGuestOwner: 'guest:aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
     }
     expect((await post(stale)).status).toBe(200)
-    const row = store.get('guest-a')!
+    const row = store.get('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa')!
     expect(row.progress.completedLessonIds).toEqual(['G0-U1-L01', 'G0-U1-L02'])
     expect(row.progress.badgeIds).toEqual(['badge-old'])
     expect(row.progress.cardIds).toEqual(['card-new'])
@@ -230,7 +230,7 @@ describe('POST /api/guest (TQ-013)', () => {
   // submitting a different lesson must both survive. The old
   // read-merge-upsert lost one while returning HTTP 200 for both.
   it('keeps both lessons from two concurrent uploads for the same guest', async () => {
-    mocks.cookieGet.mockReturnValue({ value: 'guest-a' })
+    mocks.cookieGet.mockReturnValue({ value: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' })
     const upload = (lessonId: string) => ({
       onboarding: { ageBand: null, recommendedLevel: null },
       progress: {
@@ -239,7 +239,7 @@ describe('POST /api/guest (TQ-013)', () => {
         cardIds: [],
         projectSnapshots: [],
       },
-      expectedGuestOwner: 'guest:guest-a',
+      expectedGuestOwner: 'guest:aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
     })
     const [first, second] = await Promise.all([
       post(upload('G0-U1-L01')),
@@ -247,7 +247,7 @@ describe('POST /api/guest (TQ-013)', () => {
     ])
     expect(first.status).toBe(200)
     expect(second.status).toBe(200)
-    const row = store.get('guest-a')!
+    const row = store.get('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa')!
     expect([...row.progress.completedLessonIds].sort()).toEqual(['G0-U1-L01', 'G0-U1-L02'])
     expect([...row.progress.badgeIds].sort()).toEqual(['badge-G0-U1-L01', 'badge-G0-U1-L02'])
   })
@@ -255,8 +255,8 @@ describe('POST /api/guest (TQ-013)', () => {
   // OPS-107: a database failure must not fall back to writing an
   // empty/stale snapshot over stored progress.
   it('does not overwrite stored progress when the merge RPC fails', async () => {
-    mocks.cookieGet.mockReturnValue({ value: 'guest-a' })
-    store.set('guest-a', {
+    mocks.cookieGet.mockReturnValue({ value: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' })
+    store.set('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', {
       onboarding: { ageBand: 'age_9_12', recommendedLevel: 'foundation' },
       progress: {
         completedLessonIds: ['G0-U1-L01', 'G0-U1-L02'],
@@ -269,10 +269,10 @@ describe('POST /api/guest (TQ-013)', () => {
     const stale = {
       onboarding: { ageBand: null, recommendedLevel: null },
       progress: { completedLessonIds: ['G0-U1-L01'], badgeIds: [], cardIds: [], projectSnapshots: [] },
-      expectedGuestOwner: 'guest:guest-a',
+      expectedGuestOwner: 'guest:aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
     }
     expect((await post(stale)).status).toBe(502)
-    expect(store.get('guest-a')!.progress.completedLessonIds).toEqual([
+    expect(store.get('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa')!.progress.completedLessonIds).toEqual([
       'G0-U1-L01',
       'G0-U1-L02',
     ])
