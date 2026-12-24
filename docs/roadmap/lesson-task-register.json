@@ -2700,7 +2700,7 @@
       "unitId": "P0-U1",
       "focusConcept": "输入输出",
       "plannedLearningOutcome": "能使用输入输出解释并完成「运行第一行代码」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [],
@@ -2714,10 +2714,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（P0 目录审计和 U1 浏览器回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U1-L02",
@@ -2726,7 +2726,7 @@
       "unitId": "P0-U1",
       "focusConcept": "输入输出",
       "plannedLearningOutcome": "能使用输入输出解释并完成「让程序自我介绍」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2742,10 +2742,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（P0 目录审计和 U1 浏览器回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U1-L03",
@@ -2754,7 +2754,7 @@
       "unitId": "P0-U1",
       "focusConcept": "变量",
       "plannedLearningOutcome": "能使用变量解释并完成「文字拼接小助手」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2770,10 +2770,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（P0 目录审计和 U1 浏览器回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U1-L04",
@@ -2782,7 +2782,7 @@
       "unitId": "P0-U1",
       "focusConcept": "变量",
       "plannedLearningOutcome": "能使用变量解释并完成「数字和字符串」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2798,10 +2798,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（P0 目录审计和 U1 浏览器回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U1-L05",
@@ -2810,7 +2810,7 @@
       "unitId": "P0-U1",
       "focusConcept": "类型",
       "plannedLearningOutcome": "能使用类型解释并完成「输入你的名字」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2826,10 +2826,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（P0 目录审计和 U1 浏览器回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U1-L06",
@@ -2838,7 +2838,7 @@
       "unitId": "P0-U1",
       "focusConcept": "类型",
       "plannedLearningOutcome": "能使用类型解释并完成「制作个人名片生成器」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2854,10 +2854,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（P0 目录审计和 U1 浏览器回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U2-L01",
@@ -2866,7 +2866,7 @@
       "unitId": "P0-U2",
       "focusConcept": "if",
       "plannedLearningOutcome": "能使用if解释并完成「判断今天穿什么」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2882,10 +2882,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（U2 真实浏览器回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U2-L02",
@@ -2894,7 +2894,7 @@
       "unitId": "P0-U2",
       "focusConcept": "if",
       "plannedLearningOutcome": "能使用if解释并完成「猜数字小游戏」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2910,10 +2910,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（U2 真实浏览器回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U2-L03",
@@ -2922,7 +2922,7 @@
       "unitId": "P0-U2",
       "focusConcept": "for",
       "plannedLearningOutcome": "能使用for解释并完成「用循环画星星」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2938,10 +2938,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（U2 真实浏览器回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U2-L04",
@@ -2950,7 +2950,7 @@
       "unitId": "P0-U2",
       "focusConcept": "for",
       "plannedLearningOutcome": "能使用for解释并完成「计算累计积分」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2966,10 +2966,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（U2 真实浏览器回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U2-L05",
@@ -2978,7 +2978,7 @@
       "unitId": "P0-U2",
       "focusConcept": "while",
       "plannedLearningOutcome": "能使用while解释并完成「密码尝试规则」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -2994,10 +2994,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（U2 真实浏览器回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U2-L06",
@@ -3006,7 +3006,7 @@
       "unitId": "P0-U2",
       "focusConcept": "while",
       "plannedLearningOutcome": "能使用while解释并完成「制作幸运抽奖器」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3022,10 +3022,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（U2 真实浏览器回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U3-L01",
@@ -3034,7 +3034,7 @@
       "unitId": "P0-U3",
       "focusConcept": "字符串",
       "plannedLearningOutcome": "能使用字符串解释并完成「统计一句话的字数」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3050,10 +3050,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（U3 真实浏览器回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U3-L02",
@@ -3062,7 +3062,7 @@
       "unitId": "P0-U3",
       "focusConcept": "字符串",
       "plannedLearningOutcome": "能使用字符串解释并完成「整理旅行清单」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3078,10 +3078,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（U3 真实浏览器回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U3-L03",
@@ -3090,7 +3090,7 @@
       "unitId": "P0-U3",
       "focusConcept": "列表",
       "plannedLearningOutcome": "能使用列表解释并完成「查找常见单词」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3106,10 +3106,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（U3 真实浏览器回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U3-L04",
@@ -3118,7 +3118,7 @@
       "unitId": "P0-U3",
       "focusConcept": "列表",
       "plannedLearningOutcome": "能使用列表解释并完成「记录小组得分」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3134,10 +3134,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（U3 真实浏览器回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U3-L05",
@@ -3146,7 +3146,7 @@
       "unitId": "P0-U3",
       "focusConcept": "字典",
       "plannedLearningOutcome": "能使用字典解释并完成「字典制作词典」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3162,10 +3162,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（U3 真实浏览器回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U3-L06",
@@ -3174,7 +3174,7 @@
       "unitId": "P0-U3",
       "focusConcept": "字典",
       "plannedLearningOutcome": "能使用字典解释并完成「图书馆借阅助手」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3190,10 +3190,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（U3 真实浏览器回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U4-L01",
@@ -3202,7 +3202,7 @@
       "unitId": "P0-U4",
       "focusConcept": "函数",
       "plannedLearningOutcome": "能使用函数解释并完成「封装问候函数」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3218,10 +3218,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（U4 与 U1 项目回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U4-L02",
@@ -3230,7 +3230,7 @@
       "unitId": "P0-U4",
       "focusConcept": "函数",
       "plannedLearningOutcome": "能使用函数解释并完成「参数让程序更灵活」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3246,10 +3246,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（U4 与 U1 项目回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U4-L03",
@@ -3258,7 +3258,7 @@
       "unitId": "P0-U4",
       "focusConcept": "模块",
       "plannedLearningOutcome": "能使用模块解释并完成「随机数小游戏」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3274,10 +3274,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（U4 与 U1 项目回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U4-L04",
@@ -3286,7 +3286,7 @@
       "unitId": "P0-U4",
       "focusConcept": "模块",
       "plannedLearningOutcome": "能使用模块解释并完成「发现并处理输入错误」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3302,10 +3302,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（U4 与 U1 项目回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U4-L05",
@@ -3314,7 +3314,7 @@
       "unitId": "P0-U4",
       "focusConcept": "异常",
       "plannedLearningOutcome": "能使用异常解释并完成「拆分多文件工具」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3330,10 +3330,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（U4 与 U1 项目回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P0-U4-L06",
@@ -3342,7 +3342,7 @@
       "unitId": "P0-U4",
       "focusConcept": "异常",
       "plannedLearningOutcome": "能使用异常解释并完成「校园任务管理器」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3358,10 +3358,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（U4 与 U1 项目回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P1-U1-L01",
@@ -3370,7 +3370,7 @@
       "unitId": "P1-U1",
       "focusConcept": "坐标",
       "plannedLearningOutcome": "能使用坐标解释并完成「画一座彩色房子」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [],
@@ -3384,10 +3384,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（P1-U1 9/9 浏览器聚合回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P1-U1-L02",
@@ -3396,7 +3396,7 @@
       "unitId": "P1-U1",
       "focusConcept": "坐标",
       "plannedLearningOutcome": "能使用坐标解释并完成「多边形规律」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3412,10 +3412,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（P1-U1 9/9 浏览器聚合回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P1-U1-L03",
@@ -3424,7 +3424,7 @@
       "unitId": "P1-U1",
       "focusConcept": "循环",
       "plannedLearningOutcome": "能使用循环解释并完成「旋转花瓣图案」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3440,10 +3440,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（P1-U1 9/9 浏览器聚合回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P1-U1-L04",
@@ -3452,7 +3452,7 @@
       "unitId": "P1-U1",
       "focusConcept": "循环",
       "plannedLearningOutcome": "能使用循环解释并完成「随机星空」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3468,10 +3468,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（P1-U1 9/9 浏览器聚合回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P1-U1-L05",
@@ -3480,7 +3480,7 @@
       "unitId": "P1-U1",
       "focusConcept": "绘图",
       "plannedLearningOutcome": "能使用绘图解释并完成「递归雪花入门」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3496,10 +3496,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（P1-U1 9/9 浏览器聚合回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P1-U1-L06",
@@ -3508,7 +3508,7 @@
       "unitId": "P1-U1",
       "focusConcept": "绘图",
       "plannedLearningOutcome": "能使用绘图解释并完成「制作数学艺术画」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3524,10 +3524,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（P1-U1 9/9 浏览器聚合回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P1-U2-L01",
@@ -3536,7 +3536,7 @@
       "unitId": "P1-U2",
       "focusConcept": "流程",
       "plannedLearningOutcome": "能使用流程解释并完成「冒险故事选项」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3552,10 +3552,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（P1-U2 浏览器聚合回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P1-U2-L02",
@@ -3564,7 +3564,7 @@
       "unitId": "P1-U2",
       "focusConcept": "流程",
       "plannedLearningOutcome": "能使用流程解释并完成「背包道具收集」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3580,10 +3580,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（P1-U2 浏览器聚合回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P1-U2-L03",
@@ -3592,7 +3592,7 @@
       "unitId": "P1-U2",
       "focusConcept": "状态",
       "plannedLearningOutcome": "能使用状态解释并完成「战斗回合计数」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3608,10 +3608,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（P1-U2 浏览器聚合回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P1-U2-L04",
@@ -3620,7 +3620,7 @@
       "unitId": "P1-U2",
       "focusConcept": "状态",
       "plannedLearningOutcome": "能使用状态解释并完成「随机事件发生」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3636,10 +3636,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（P1-U2 浏览器聚合回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P1-U2-L05",
@@ -3648,7 +3648,7 @@
       "unitId": "P1-U2",
       "focusConcept": "输入",
       "plannedLearningOutcome": "能使用输入解释并完成「多结局剧情」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3664,10 +3664,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（P1-U2 浏览器聚合回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P1-U2-L06",
@@ -3676,7 +3676,7 @@
       "unitId": "P1-U2",
       "focusConcept": "输入",
       "plannedLearningOutcome": "能使用输入解释并完成「神秘洞穴冒险」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "in_progress",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3692,10 +3692,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "docs/roadmap/evidence/P0-P1-python-pilot.md（P1-U2 浏览器聚合回执；本地受控环境）",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "受控浏览器功能验收已通过。等待提交 PR、独立教研复核和 main CI；目录仍未正式开放。"
     },
     {
       "id": "P1-U3-L01",
@@ -3704,7 +3704,7 @@
       "unitId": "P1-U3",
       "focusConcept": "游戏循环",
       "plannedLearningOutcome": "能使用游戏循环解释并完成「创建游戏窗口」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "blocked",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3723,7 +3723,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。"
     },
     {
       "id": "P1-U3-L02",
@@ -3732,7 +3732,7 @@
       "unitId": "P1-U3",
       "focusConcept": "游戏循环",
       "plannedLearningOutcome": "能使用游戏循环解释并完成「让小球移动」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "blocked",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3751,7 +3751,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。"
     },
     {
       "id": "P1-U3-L03",
@@ -3760,7 +3760,7 @@
       "unitId": "P1-U3",
       "focusConcept": "事件",
       "plannedLearningOutcome": "能使用事件解释并完成「键盘操控飞船」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "blocked",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3779,7 +3779,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。"
     },
     {
       "id": "P1-U3-L04",
@@ -3788,7 +3788,7 @@
       "unitId": "P1-U3",
       "focusConcept": "事件",
       "plannedLearningOutcome": "能使用事件解释并完成「障碍物碰撞」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "blocked",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3807,7 +3807,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。"
     },
     {
       "id": "P1-U3-L05",
@@ -3816,7 +3816,7 @@
       "unitId": "P1-U3",
       "focusConcept": "碰撞",
       "plannedLearningOutcome": "能使用碰撞解释并完成「积分生命值与音效」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "blocked",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3835,7 +3835,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。"
     },
     {
       "id": "P1-U3-L06",
@@ -3844,7 +3844,7 @@
       "unitId": "P1-U3",
       "focusConcept": "碰撞",
       "plannedLearningOutcome": "能使用碰撞解释并完成「打砖块小游戏」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "blocked",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3863,7 +3863,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。"
     },
     {
       "id": "P1-U4-L01",
@@ -3872,7 +3872,7 @@
       "unitId": "P1-U4",
       "focusConcept": "模块",
       "plannedLearningOutcome": "能使用模块解释并完成「设计游戏菜单」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "blocked",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3891,7 +3891,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。"
     },
     {
       "id": "P1-U4-L02",
@@ -3900,7 +3900,7 @@
       "unitId": "P1-U4",
       "focusConcept": "模块",
       "plannedLearningOutcome": "能使用模块解释并完成「载入原创角色资源」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "blocked",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3919,7 +3919,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。"
     },
     {
       "id": "P1-U4-L03",
@@ -3928,7 +3928,7 @@
       "unitId": "P1-U4",
       "focusConcept": "资源",
       "plannedLearningOutcome": "能使用资源解释并完成「敌人生成与难度」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "blocked",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3947,7 +3947,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。"
     },
     {
       "id": "P1-U4-L04",
@@ -3956,7 +3956,7 @@
       "unitId": "P1-U4",
       "focusConcept": "资源",
       "plannedLearningOutcome": "能使用资源解释并完成「关卡保存与恢复」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "blocked",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -3975,7 +3975,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。"
     },
     {
       "id": "P1-U4-L05",
@@ -3984,7 +3984,7 @@
       "unitId": "P1-U4",
       "focusConcept": "调试",
       "plannedLearningOutcome": "能使用调试解释并完成「用户试玩数据」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "blocked",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -4003,7 +4003,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。"
     },
     {
       "id": "P1-U4-L06",
@@ -4012,7 +4012,7 @@
       "unitId": "P1-U4",
       "focusConcept": "调试",
       "plannedLearningOutcome": "能使用调试解释并完成「发布迷你太空游戏」中的关键操作，并展示可运行的结果或设计证据。",
-      "status": "todo",
+      "status": "blocked",
       "catalogStatus": "outline_not_playable",
       "detailAssetPresent": true,
       "prerequisiteLessonIds": [
@@ -4031,7 +4031,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。"
     },
     {
       "id": "P2-U1-L01",

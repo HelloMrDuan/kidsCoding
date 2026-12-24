@@ -7,6 +7,7 @@ import { defaultGuestProgress, readGuestProgress, subscribeGuestProgress, writeG
 import { buildPortfolioWorks, sourceLabels, type PortfolioWork, type WorkKind } from './portfolio-works'
 import { parseCloudPythonDraft, type CloudPythonDraft } from './cloud-python-drafts'
 import { collectLocalPractices, PRACTICE_STORAGE_PREFIX, type LocalPractice } from './local-practice'
+import { isMultiPythonLessonId } from '@/features/python-lab/python-multi-grade'
 import { buildScratchWork } from './scratch-portfolio'
 import { readScratchDraftMeta, removeScratchDraft } from '@/features/scratch-vm/scratch-local-draft'
 import { findUploadConflicts } from './cloud-upload-conflict'
@@ -20,7 +21,7 @@ import { removeOwnerScoped, writeOwnerScoped } from '@/features/lessons/owner-sc
 import { useDraftOwnerLock } from '@/features/lessons/use-draft-owner-lock'
 import { preclaimLegacyArchives } from '@/features/lessons/legacy-preclaim'
 
-export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | null } = {}) {
+export function LocalPracticePortfolio({ gridOwner, localOnly = false }: { gridOwner?: string | null; localOnly?: boolean } = {}) {
   const gridLocked = useDraftOwnerLock(gridOwner)
   // `gridOwner` is the server-resolved draft/progress owner; use it for the
   // progress envelope too so the works list and deletes never cross accounts.
@@ -74,7 +75,8 @@ export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | nul
   }
 
   useEffect(() => {
-    // Read-only peek at the child's own account drafts to label cloud copies; 401/missing table = local only.
+    // A classroom's local work link does not request cloud drafts.
+    if (localOnly) return
     let alive = true
     fetch('/api/practice/drafts', { cache: 'no-store' })
       .then(async (response) => {
@@ -86,7 +88,7 @@ export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | nul
       .catch(() => null)
       .then((drafts) => { if (alive) setCloudDrafts(drafts) })
     return () => { alive = false }
-  }, [])
+  }, [localOnly])
 
   useEffect(() => {
     // Exclusive legacy pre-claim settles before the first scan, so the
@@ -116,7 +118,9 @@ export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | nul
     setNeedsLogin(false)
     setCloudMessage('正在把本机代码保存到自己的账号……')
     try {
-      const drafts = collectLocalPractices(window.localStorage, progressOwner)
+      const drafts = collectLocalPractices(window.localStorage, progressOwner).filter(
+        (draft): draft is LocalPractice & Pick<CloudPythonDraft, 'lessonId'> => isMultiPythonLessonId(draft.lessonId),
+      )
       if (drafts.length === 0) {
         setCloudMessage('本机没有可上传的作品。')
         return
@@ -300,7 +304,7 @@ export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | nul
       </nav> : null}
     </section>
 
-    <section className="kc-v2h-panel kc-v2p-sync" aria-label="账号云端">
+    {!localOnly && <section className="kc-v2h-panel kc-v2p-sync" aria-label="账号云端">
       <div className="kc-v2p-sync-text">
         <b>Python 草稿 · 账号云端</b>
         <p data-testid="cloud-drafts-status" role="status">{cloudMessage}</p>
@@ -310,7 +314,7 @@ export function LocalPracticePortfolio({ gridOwner }: { gridOwner?: string | nul
         <button type="button" data-testid="cloud-upload-drafts" disabled={!loaded||cloudBusy} onClick={sendLocalToCloud} className="kc-v2h-btn kc-v2h-btn-sm">上传本机草稿到账号</button>
         <button type="button" data-testid="cloud-restore-drafts" disabled={!loaded||cloudBusy} onClick={restoreCloudToLocal} className="kc-v2h-btn kc-v2h-btn-sm kc-v2h-btn-outline">从账号恢复较新草稿</button>
       </div>
-    </section>
+    </section>}
   </div>
 }
 

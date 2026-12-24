@@ -3,7 +3,7 @@ export function usesPracticeWorkbench(lessonId: string): boolean {
 }
 
 export function isPracticeWorkbenchPath(pathname: string): boolean {
-  if (/^\/learn\/practice\/unit\/G[0-3]-U[1-4]\/?$/.test(pathname)) return true
+  if (/^\/learn\/practice\/unit\/(?:G[0-3]-U[1-4]|P0-U[1-4]|P1-U[12])\/?$/.test(pathname)) return true
   const lessonId = /^\/learn\/practice\/([^/]+)\/?$/.exec(pathname)?.[1]
   return lessonId !== undefined && usesPracticeWorkbench(lessonId)
 }

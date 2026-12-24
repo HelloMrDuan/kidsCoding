@@ -1,0 +1,42 @@
+.stage { margin: 0; display: grid; gap: 9px; padding: 14px; border: 1px solid var(--kc-line); border-radius: var(--kc-radius-pane); overflow-wrap: anywhere; }
+.stage[data-theme='guess'] { background: #eef6ff; }
+.stage[data-theme='stars'] { background: #192a4b; color: #ffe6a3; }
+.stage[data-theme='scores'] { background: #eaf6ef; }
+.stage[data-theme='lock'] { background: #f0edff; }
+.stage[data-theme='draw'] { background: #fff5e6; }
+.stage[data-theme='text'], .stage[data-theme='words'], .stage[data-theme='greeting'] { background: #eef6ff; }
+.stage[data-theme='packing'], .stage[data-theme='library'] { background: #fff5e6; }
+.stage[data-theme='team-scores'] { background: #eaf6ef; }
+.stage[data-theme='dictionary'] { background: #f0edff; }
+.stage h3 { font-weight: 750; margin: 0 0 6px; }
+.entries { display: grid; gap: 6px; margin: 0; }
+.entries div { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; background: #ffffffc9; border-radius: 8px; padding: 7px 9px; }
+.entries dt { font-weight: 700; }
+.entries dd { margin: 0; }
+.textReadings { display: grid; gap: 7px; }
+.textReadings div { display: grid; gap: 3px; background: #ffffffc9; border-radius: 8px; padding: 8px; }
+.textReadings span { font-size: 12px; color: var(--kc-text-muted); }
+.textReadings code, .textReadings output { white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.5 Consolas, monospace; }
+.stage[data-state='error'] { border-color: #eeb1a1; }
+.stage figcaption { font-weight: 800; font-size: 16px; }
+.stage[data-theme='geometry'] { background: #eef6ff; }
+.drawing { display: block; width: 100%; min-height: 150px; border-radius: 8px; border: 1px solid var(--kc-line); }
+.stage p, .stage pre { margin: 0; white-space: pre-wrap; }
+.guess { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.guess b { font-size: 30px; color: #1e54ac; }
+.guess strong, .resultHeadline { font-size: 19px; font-weight: 800; }
+.stars { display: grid; gap: 5px; list-style: none; padding: 0; margin: 0; }
+.stars li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.stars li span:first-child { font-size: clamp(14px, 2vw, 22px); overflow-wrap: anywhere; }
+.starCount { font-size: 12px; color: #eef3fd; }
+.tiles { list-style: none; padding: 0; margin: 0; display: flex; gap: 7px; flex-wrap: wrap; }
+.tiles li { display: grid; gap: 3px; min-width: 54px; text-align: center; background: #ffffffce; border: 1px solid #dfe8f3; border-radius: 9px; padding: 5px 8px; font-size: 12px; }
+.tiles b { font-size: 15px; }
+.inputs { min-width: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(112px,1fr)); gap: 7px; margin: 0; border: 0; padding: 0; }
+.inputs legend { font-weight: 750; margin-bottom: 5px; }
+.inputs label { display: grid; gap: 2px; min-width: 0; font-size: 12px; font-weight: 650; }
+.inputs input, .guessInput input { width: 100%; min-width: 0; min-height: 42px; padding: 6px; border-radius: 7px; border: 1px solid var(--kc-line); background: var(--kc-surface); }
+.guessInput { display: grid; gap: 3px; font-weight: 650; }
+.inputs button { grid-column: 1 / -1; }
+.caseLabel { font-size: 12px; margin: 0; }
+.list { padding-inline-start: 18px; margin: 0; list-style: disc; }

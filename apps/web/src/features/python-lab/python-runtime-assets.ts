@@ -24,12 +24,15 @@ const RUNTIME_NAMES = [
 ] as const
 
 export type PythonLabRunMessage = {
-  kind: 'RUN' | 'RUN_TESTS' | 'RUN_CUSTOM'
+  kind: 'RUN' | 'RUN_TESTS' | 'RUN_CUSTOM' | 'RUN_TEMPERATURES' | 'RUN_UNIT_CASES'
   id: number
   source: string
   tests?: unknown
   function?: string
   args?: string[]
+  temperatures?: readonly number[]
+  fixtures?: readonly import('./p0-u2-unit-model').UnitInputs[]
+  moduleSource?: string
 }
 
 const ASSET_FETCH_TIMEOUT_MS = 30_000
@@ -75,8 +78,10 @@ function loadRuntimeAssets(): Promise<Record<string, ArrayBuffer>> {
 export async function sendPythonLabRun(
   target: Window,
   message: PythonLabRunMessage,
+  signal?: AbortSignal,
 ): Promise<void> {
   const assets = await loadRuntimeAssets()
+  signal?.throwIfAborted()
   const copies = Object.fromEntries(
     Object.entries(assets).map(([name, bytes]) => [name, bytes.slice(0)]),
   )

@@ -13,7 +13,7 @@ import {recordCourseCompletion} from '@/features/progress/course-completion'
 import {ReadAloudButton} from '@/features/lessons/voice/read-aloud'
 
 const PREFIX='kids-python-local-practice-v1:'
-type RunMsg={kind:'FRAME_READY'|'LOADED'|'RESULT';id?:number;error?:string|null;cases?:unknown;output?:string;custom?:unknown}
+type RunMsg={kind:'FRAME_READY'|'LOADED'|'RESULT';id?:number;error?:string|null;cases?:unknown;raised?:unknown;output?:string;custom?:unknown}
 // 自选参数上限表：缺省每项 40 字；表里列出的（课节，参数序号）用表内上限。
 // 新增课节需要放宽时只加表项，不加 lessonId 串条件。
 const CUSTOM_ARG_DEFAULT_MAX_LEN=40
@@ -117,17 +117,14 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
         active.current=false;setBusy(false)
         const results=Array.isArray(event.data.cases)?event.data.cases:[]
         setObserved(results.filter((x):x is string=>typeof x==='string'))
-        const verdict=gradeMultiCases(lesson.cases,results,event.data.error??null)
+        const verdict=gradeMultiCases(lesson.cases,results,event.data.error??null,event.data.raised??[])
         setPassed(verdict.passed);setPassedCount(verdict.passedCount)
         // OPS-082 P1-04: 全部用例真实判定通过才登记；运行期间身份
         // 切换则不登记到新身份。非开放课节由登记表拒绝。
         if(verdict.passed&&runOwnerRef.current&&runOwnerRef.current===ownerRef.current)recordCourseCompletion(runOwnerRef.current,lessonId)
         setStatus(event.data.error?'程序报错：'+event.data.error:verdict.feedback)
-        const firstCaseError=results.find((x):x is string=>typeof x==='string'&&x.startsWith('ERROR:'))
-        if(event.data.error)setHintLayers(pythonHintLayers(event.data.error))
-        else if(firstCaseError)setHintLayers(pythonHintLayers(firstCaseError))
-        else if(!verdict.passed)setHintLayers(pythonHintLayers(null,true))
-        else setHintLayers(null)
+        const unexpectedError=results.find((x,index):x is string=>typeof x==='string'&&x.startsWith('ERROR:')&&x!==lesson.cases[index]?.expected)
+        setHintLayers(verdict.passed ? null : pythonHintLayers(event.data.error??unexpectedError??null,!event.data.error&&!unexpectedError))
       }
     }
     window.addEventListener('message',listener)
@@ -200,7 +197,7 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
         <section className="kc-panel p-6">
           <h2 className="text-xl font-black">2 · 真实 Python 测试反馈</h2>
           <p role="status" data-testid="python-multi-feedback" className="mt-4 rounded-[var(--kc-radius-pane)] border border-[var(--kc-line)] bg-[var(--kc-canvas)] p-4 text-sm leading-7">{status}</p>
-          <p className="mt-4 font-black">通过：<span data-testid="python-multi-count">{passedCount}/{lesson.cases.length}</span></p>
+          <p className="mt-4 font-black">通过：<span data-testid="python-multi-count">{observed.length || passedCount ? `${passedCount}/${lesson.cases.length}` : '待运行'}</span></p>
           <div className="mt-4 space-y-3">
             {lesson.cases.map((item,index)=>(
               <div key={index} className="rounded-xl border border-[var(--kc-line)] p-3 text-sm">
@@ -210,7 +207,7 @@ export function PythonMultiLab({lessonId}:{lessonId:MultiPythonLessonId}) {
               </div>
             ))}
           </div>
-          {passed?<p data-testid="python-multi-passed" className="mt-5 rounded-[var(--kc-radius-pane)] border border-[var(--kc-line)] bg-[var(--kc-canvas)] p-4 font-black text-[var(--kc-success)]">⭐ 全部{lesson.cases.length}组真实测试通过！这只是本机练习记录。</p>:null}
+          {passed?<p data-testid="python-multi-passed" className="mt-5 rounded-[var(--kc-radius-pane)] border border-[var(--kc-line)] bg-[var(--kc-canvas)] p-4 font-black text-[var(--kc-success)]">{observed.length ? `⭐ 全部${lesson.cases.length}组真实测试通过！这只是本机练习记录。` : '已恢复上一次通过的草稿。重新运行可查看本次结果。'}</p>:null}
           {lessonId === 'P0-U1-L06' && passed && observed[0] ? (
             <section data-testid="python-card-preview" aria-label="由真实 Python 结果生成的名片预览" className="mt-5 rounded-[var(--kc-radius-panel)] border border-[var(--kc-line)] bg-white p-5">
               <h3 className="font-black text-[var(--kc-text)]">作品预览 · 真实 Python 返回的示例名片</h3>

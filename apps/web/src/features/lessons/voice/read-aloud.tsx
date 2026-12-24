@@ -73,6 +73,9 @@ type PlayOptions = {
   text: string
   speaker?: CoachSpeakerId
   audioKey?: string
+  /** Permit fallback only through a voice the browser marks as local. */
+  localSpeechOnly?: boolean
+  staticOnly?: boolean
   owner?: symbol
   onEnd?: () => void
   onSource?: (source: 'static' | 'speech') => void
@@ -179,13 +182,22 @@ function playSpeech(options: PlayOptions): boolean {
     return false
   }
   const synth = window.speechSynthesis
+  const chineseVoices = synth.getVoices?.().filter((voice) => voice.lang?.toLowerCase().startsWith('zh')) ?? []
+  const roleName = options.speaker === 'xiaoyi' ? /\bxiaoyi(?:neural)?\b|晓伊/i : /\bxiaoxiao(?:neural)?\b|晓晓/i
+  const preferredVoice = chineseVoices.find((voice) => voice.localService && roleName.test(voice.name))
+  const fallbackVoice = options.localSpeechOnly
+    ? chineseVoices.find((voice) => voice.localService && voice.lang.toLowerCase() === 'zh-cn')
+    : chineseVoices[0]
+  const voice = preferredVoice ?? fallbackVoice
+  if (options.localSpeechOnly && !voice) {
+    options.onState?.('failed')
+    options.onError?.('no-source')
+    return false
+  }
   const utterance = new window.SpeechSynthesisUtterance(speakableText(options.text))
   utterance.lang = 'zh-CN'
   utterance.rate = 0.9
   utterance.pitch = 1.05
-  const chineseVoices = synth.getVoices?.().filter((voice) => voice.lang?.toLowerCase().startsWith('zh')) ?? []
-  const roleName = options.speaker === 'xiaoyi' ? /\bxiaoyi(?:neural)?\b|晓伊/i : /\bxiaoxiao(?:neural)?\b|晓晓/i
-  const voice = chineseVoices.find((item) => item.localService && roleName.test(item.name)) ?? chineseVoices[0]
   if (voice) utterance.voice = voice
 
   try {
@@ -238,13 +250,19 @@ function playSpeech(options: PlayOptions): boolean {
   }
 }
 
+function trySpeech(options: PlayOptions): boolean {
+  if (!options.staticOnly) return playSpeech(options)
+  options.onError?.('no-source')
+  return false
+}
+
 function playStatic(entry: { file: string }, options: PlayOptions): boolean {
-  if (typeof window === 'undefined' || typeof Audio !== 'function') return playSpeech(options)
+  if (typeof window === 'undefined' || typeof Audio !== 'function') return trySpeech(options)
   let audio: HTMLAudioElement
   try {
     audio = new Audio(entry.file)
   } catch {
-    return playSpeech(options)
+    return trySpeech(options)
   }
   audio.preload = 'auto'
   let watchdog: ReturnType<typeof setTimeout> | undefined
@@ -277,6 +295,12 @@ function playStatic(entry: { file: string }, options: PlayOptions): boolean {
     // voice is the only remaining path: if it cannot start either, the
     // failure is the missing/unplayable resource, not a generic no-source.
     // A speech error of its own is reported once, as itself.
+    if (options.staticOnly) {
+      session.emit('failed')
+      options.onError?.('static-failed')
+      options.onEnd?.()
+      return false
+    }
     let speechErrorReported = false
     const speechStarted = playSpeech({
       ...options,
@@ -338,7 +362,7 @@ export function playCoachAudio(options: PlayOptions): boolean {
     audioKey: options.audioKey,
   })
   if (entry) return playStatic(entry, options)
-  return playSpeech(options)
+  return trySpeech(options)
 }
 
 /** Backwards-compatible wrapper used by existing stage buttons. */
@@ -348,6 +372,8 @@ export function readAloud(
   options: {
     speaker?: CoachSpeakerId
     audioKey?: string
+    localSpeechOnly?: boolean
+    staticOnly?: boolean
     onError?: PlayOptions['onError']
     onState?: PlayOptions['onState']
   } = {},
@@ -357,6 +383,8 @@ export function readAloud(
     onEnd,
     speaker: options.speaker ?? 'xiaoxiao',
     audioKey: options.audioKey,
+    localSpeechOnly: options.localSpeechOnly,
+    staticOnly: options.staticOnly,
     onError: options.onError,
     onState: options.onState,
   })
@@ -373,12 +401,14 @@ type ReadAloudButtonProps = {
   label?: string
   speaker?: CoachSpeakerId
   audioKey?: string
+  localSpeechOnly?: boolean
+  staticOnly?: boolean
   className?: string
 }
 
 export function ReadAloudButton(props: ReadAloudButtonProps) {
-  const { audioKey, speaker = 'xiaoxiao', text } = props
-  return <ReadAloudClipButton key={JSON.stringify([audioKey, speaker, text])} {...props} />
+  const { audioKey, localSpeechOnly, staticOnly, speaker = 'xiaoxiao', text } = props
+  return <ReadAloudClipButton key={JSON.stringify([audioKey, localSpeechOnly, staticOnly, speaker, text])} {...props} />
 }
 
 function ReadAloudClipButton({
@@ -387,11 +417,13 @@ function ReadAloudClipButton({
   label = '听一听',
   speaker = 'xiaoxiao',
   audioKey,
+  localSpeechOnly,
+  staticOnly,
   className = '',
 }: ReadAloudButtonProps) {
   const supported = useSyncExternalStore(
     subscribeNoop,
-    () => !!text && coachAudioSourceFor({ text, speaker, audioKey }) !== null,
+    () => !!text && (staticOnly ? !!findCoachAudio({ text, speaker, audioKey }) : coachAudioSourceFor({ text, speaker, audioKey }) !== null),
     () => false,
   )
   const [playback, setPlayback] = useState<ReadAloudPlaybackState>('idle')
@@ -446,7 +478,7 @@ function ReadAloudClipButton({
           {`🔊 ${label}`}
         </button>{' '}
         <span data-testid={`${testId}-unavailable`} style={{ color: '#a15c00', fontSize: 13, fontWeight: 700 }}>
-          {readAloudFailureText('no-source')}
+          {staticOnly ? '这段录音还没准备好，可以先读文字。' : readAloudFailureText('no-source')}
         </span>
       </span>
     )
@@ -477,6 +509,8 @@ function ReadAloudClipButton({
             text,
             speaker,
             audioKey,
+            localSpeechOnly,
+            staticOnly,
             owner,
             onSource: setSource,
             onError: setFailure,

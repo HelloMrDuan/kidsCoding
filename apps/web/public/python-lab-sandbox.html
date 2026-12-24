@@ -81,17 +81,184 @@ self.onmessage = async (event) => {
         '__kc_ns = {"__builtins__": __builtins__}',
         'exec(compile(__kc_source, "<learner>", "exec"), __kc_ns)',
         '__kc_results = []',
+        '__kc_raised = []',
         'for __kc_case in json.loads(__kc_tests_json):',
         '    try:',
         '        __kc_value = __kc_ns[__kc_case["function"]](*__kc_case["args"])',
         '        __kc_results.append(str(__kc_value))',
+        '        __kc_raised.append(False)',
         '    except Exception as __kc_error:',
-        '        __kc_results.append("ERROR:" + type(__kc_error).__name__)'
+        '        __kc_results.append("ERROR:" + type(__kc_error).__name__)',
+        '        __kc_raised.append(True)'
       ].join('\n'));
       const proxy = python.globals.get('__kc_results');
       const cases = proxy.toJs();
       proxy.destroy();
-      self.postMessage({kind:'RESULT',output:output.slice(0,4000),cases,error:null});
+      const raisedProxy = python.globals.get('__kc_raised');
+      const raised = raisedProxy.toJs();
+      raisedProxy.destroy();
+      self.postMessage({kind:'RESULT',output:output.slice(0,4000),cases,raised,error:null});
+    } else if (event.data.kind === 'RUN_TEMPERATURES') {
+      const temperatures = event.data.temperatures;
+      if (!Array.isArray(temperatures) || temperatures.length < 1 || temperatures.length > 6 ||
+          temperatures.some(n => !Number.isInteger(n) || n < -40 || n > 60)) {
+        throw new Error('请选择 −40 到 60 之间的整数温度');
+      }
+      python.globals.set('__kc_source', source);
+      // Observe the actual condition evaluations in a single top-level if chain.
+      // Unsupported shapes still run normally; they simply have no path view.
+      python.runPython([
+        'import ast as __kc_ast, json as __kc_json, io as __kc_io, tokenize as __kc_tokens',
+        'def __kc_prepare(source):',
+        '    tree = __kc_ast.parse(source, "<learner>")',
+        '    chains = [n for n in tree.body if isinstance(n, __kc_ast.If)]',
+        '    if len(chains) != 1 or "__kc_observe_branch" in source:',
+        '        return compile(tree, "<learner>", "exec")',
+        '    else_lines = [t.start for t in __kc_tokens.generate_tokens(__kc_io.StringIO(source).readline)',
+        '                  if t.type == __kc_tokens.NAME and t.string == "else"]',
+        '    branch = chains[0]',
+        '    kind = "if"',
+        '    while True:',
+        '        test = branch.test',
+        '        args = [__kc_ast.Constant(kind), __kc_ast.Constant(branch.lineno),',
+        '                __kc_ast.Constant(__kc_ast.get_source_segment(source, test)[:160]), test]',
+        '        name = __kc_ast.Name(id="__kc_observe_branch", ctx=__kc_ast.Load())',
+        '        branch.test = __kc_ast.copy_location(__kc_ast.Call(func=name, args=args, keywords=[]), test)',
+        '        if len(branch.orelse) == 1 and isinstance(branch.orelse[0], __kc_ast.If) and branch.orelse[0].col_offset == branch.col_offset:',
+        '            branch = branch.orelse[0]',
+        '            kind = "elif"',
+        '            continue',
+        '        if branch.orelse:',
+        '            body_line = branch.orelse[0].lineno',
+        '            line = next((n for n, col in reversed(else_lines)',
+        '                         if col == branch.col_offset and branch.body[-1].end_lineno < n <= body_line), body_line)',
+        '            call = __kc_ast.Call(func=name, args=[__kc_ast.Constant("else"), __kc_ast.Constant(line),',
+        '                                                  __kc_ast.Constant(""), __kc_ast.Constant(True)], keywords=[])',
+        '            branch.orelse.insert(0, __kc_ast.copy_location(__kc_ast.Expr(value=call), branch.orelse[0]))',
+        '        break',
+        '    return compile(__kc_ast.fix_missing_locations(tree), "<learner>", "exec")',
+        'def __kc_runner(program, temp):',
+        '    trace = []',
+        '    def observe(kind, line, condition, value):',
+        '        result = bool(value)',
+        '        if len(trace) < 12:',
+        '            trace.append({"kind": kind, "line": line, "condition": condition, "value": result})',
+        '        return result',
+        '    exec(program, {"__builtins__": __builtins__, "temp": temp, "__kc_observe_branch": observe})',
+        '    return __kc_json.dumps(trace)',
+        '__kc_program = __kc_prepare(__kc_source)',
+      ].join('\n'));
+      const cases = [];
+      for (const temp of temperatures) {
+        const bytes = [];
+        let truncated = false;
+        let stderr = '';
+        let error = null;
+        python.setStdout({raw:byte => {
+          if (bytes.length < 4000) bytes.push(byte);
+          else truncated = true;
+        }});
+        python.setStderr({batched:line => { stderr = (stderr + line + '\n').slice(0,800); }});
+        python.globals.set('__kc_temp', temp);
+        let trace = [];
+        try {
+          trace = JSON.parse(python.runPython('__kc_runner(__kc_program, __kc_temp)'));
+        } catch (failure) {
+          error = String(failure).slice(0,800);
+        }
+        cases.push({output:new TextDecoder().decode(Uint8Array.from(bytes)),trace,
+          error:error || stderr || (truncated ? '输出超过限制' : null)});
+      }
+      self.postMessage({kind:'RESULT',cases,error:null});
+    } else if (event.data.kind === 'RUN_UNIT_CASES') {
+      const fixtures = event.data.fixtures;
+      const moduleSource = event.data.moduleSource;
+      if (moduleSource !== undefined && (typeof moduleSource !== 'string' || moduleSource.length > 5000)) {
+        throw new Error('logic.py 超出 5000 字符。');
+      }
+      if (moduleSource !== undefined) {
+        python.FS.mkdir('/lesson_modules');
+        python.FS.writeFile('/lesson_modules/logic.py', moduleSource);
+        python.runPython('import sys; sys.path.insert(0, "/lesson_modules"); sys.dont_write_bytecode = True');
+      }
+      const allowed = /^(?!__)[a-z][a-z_0-9]{0,23}$/;
+      const scalar = value => (typeof value === 'string' && value.length <= 160) ||
+        (Number.isSafeInteger(value) && Math.abs(value) <= 10000);
+      if (!Array.isArray(fixtures) || fixtures.length < 1 || fixtures.length > 8 || fixtures.some(f => {
+        if (!f || typeof f !== 'object' || Array.isArray(f)) return true;
+        const keys = Object.keys(f);
+        return !keys.length || keys.length > 8 || keys.some(key => !allowed.test(key) ||
+          !(scalar(f[key]) || (Array.isArray(f[key]) && f[key].length <= 12 && f[key].every(scalar))));
+      })) throw new Error('输入格式不正确，请检查实验卡。');
+      python.globals.set('__kc_source', source);
+      python.runPython([
+        'import io as __kc_io, json as __kc_json, sys as __kc_sys',
+        '__kc_program = compile(__kc_source, "<learner>", "exec")',
+        'def __kc_unit_run(program, fixture):',
+        '    tracked = ("total", "used", "tries", "remaining", "drawn", "pool", "cards", "opened", "cleaned",',
+        '               "packing", "items", "words", "normalized", "keyword", "scores", "dictionary", "book_status", "task_status",',
+        '               "route", "room", "ending", "backpack", "inventory", "history", "hp", "turns", "player_hp", "monster_hp", "rounds")',
+        '    states = []',
+        '    def observe(frame, event, arg):',
+        '        if frame.f_code.co_filename not in ("<learner>", "/lesson_modules/logic.py"):',
+        '            return None',
+        '        if event == "line" or event == "return":',
+        '            row = {}',
+        '            for key in tracked:',
+        '                value = frame.f_locals.get(key)',
+        '                if type(value) is bool or (type(value) is int and abs(value) <= 10**9):',
+        '                    row[key] = value',
+        '                elif type(value) is list and key in ("pool", "cards", "packing", "items", "words", "backpack", "inventory", "history") and all(type(x) is str for x in value[:12]):',
+        '                    row[key] = [x[:32] for x in value[:12]]',
+        '                elif key in ("cleaned", "normalized", "keyword", "route", "room", "ending") and type(value) is str:',
+        '                    row[key] = value[:160]',
+        '                elif key in ("scores", "dictionary", "book_status", "task_status") and type(value) is dict and len(value) <= 12:',
+        '                    row[key] = {k[:32]: v[:160] if type(v) is str else v for k, v in value.items()',
+        '                                if type(k) is str and (type(v) in (str, bool) or (type(v) is int and abs(v) <= 10**9))}',
+        '            if row and (not states or states[-1]["state"] != row):',
+        '                step = {"line": frame.f_lineno, "state": row}',
+        '                if len(states) < 48:',
+        '                    states.append(step)',
+        '                else:',
+        '                    states[-1] = step',
+        '        return observe',
+        '    inputs = __kc_json.loads(fixture)',
+        '    stdin = inputs.pop("stdin", None)',
+        '    original_stdin = __kc_sys.stdin',
+        '    __kc_sys.modules.pop("logic", None)',
+        '    if stdin is not None:',
+        '        lines = stdin if type(stdin) is list else [stdin]',
+        '        __kc_sys.stdin = __kc_io.StringIO("".join(str(line) + "\\n" for line in lines))',
+        '    __kc_sys.settrace(observe)',
+        '    try:',
+        '        exec(program, {"__builtins__": __builtins__, **inputs})',
+        '    finally:',
+        '        __kc_sys.settrace(None)',
+        '        __kc_sys.stdin = original_stdin',
+        '    return __kc_json.dumps(states)',
+      ].join('\n'));
+      const cases = [];
+      for (const fixture of fixtures) {
+        const bytes = [];
+        let truncated = false;
+        let stderr = '';
+        let error = null;
+        let states = [];
+        python.setStdout({raw:byte => {
+          if (bytes.length < 4000) bytes.push(byte);
+          else truncated = true;
+        }});
+        python.setStderr({batched:line => { stderr = (stderr + line + '\n').slice(0,800); }});
+        python.globals.set('__kc_fixture', JSON.stringify(fixture));
+        try {
+          states = JSON.parse(python.runPython('__kc_unit_run(__kc_program, __kc_fixture)'));
+        } catch (failure) {
+          error = String(failure).slice(0,800);
+        }
+        cases.push({output:new TextDecoder().decode(Uint8Array.from(bytes)),trace:[],states,
+          error:error || stderr || (truncated ? '输出超过限制' : null)});
+      }
+      self.postMessage({kind:'RESULT',cases,error:null});
     } else if (event.data.kind === 'RUN_CUSTOM') {
       // TQ-005 练习 B：用孩子自选的参数真实调用一次函数，只返回结果，不评分。
       const argCount = {introduce:2, weather_line:2, number_or_text:2, greet_name:2, make_profile:3, diary_entry:2, ledger_row:3, contact_card:2, line_chart:2};
@@ -149,7 +316,7 @@ self.onmessage = async (event) => {
       stop();
       return;
     }
-    if (!['RUN','RUN_TESTS','RUN_CUSTOM'].includes(data.kind) || !Number.isSafeInteger(data.id)) return;
+    if (!['RUN','RUN_TESTS','RUN_CUSTOM','RUN_TEMPERATURES','RUN_UNIT_CASES'].includes(data.kind) || !Number.isSafeInteger(data.id)) return;
     stop();
     const blob = new Blob([document.getElementById('worker-source').textContent], {type:'text/javascript'});
     const address = URL.createObjectURL(blob);
@@ -159,7 +326,7 @@ self.onmessage = async (event) => {
     activeWorker = worker;
     worker.onmessage = (message) => {
       if (worker !== activeWorker) return;
-      window.parent.postMessage({kind:message.data.kind, id:activeId, output:message.data.output, error:message.data.error, cases:message.data.cases, custom:message.data.custom}, '*');
+      window.parent.postMessage({kind:message.data.kind, id:activeId, output:message.data.output, error:message.data.error, cases:message.data.cases, raised:message.data.raised, custom:message.data.custom}, '*');
       if (message.data.kind === 'RESULT') stop();
     };
     worker.onerror = () => {
@@ -173,7 +340,7 @@ self.onmessage = async (event) => {
       stop();
       return;
     }
-    worker.postMessage({kind:data.kind,source:data.source,tests:data.tests,function:data.function,args:data.args,assets}, Object.values(assets));
+    worker.postMessage({kind:data.kind,source:data.source,tests:data.tests,function:data.function,args:data.args,temperatures:data.temperatures,fixtures:data.fixtures,moduleSource:data.moduleSource,assets}, Object.values(assets));
   });
 })();
 </script>

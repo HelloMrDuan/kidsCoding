@@ -4,6 +4,7 @@ import type { GuestProgress } from './local-progress'
 import type { LocalPractice } from './local-practice'
 import type { CloudPythonDraft } from './cloud-python-drafts'
 import { pythonPracticeLessons } from '@/features/python-lab/python-multi-grade'
+import { pythonUnitClassroomHref } from '@/features/python-lab/p0-u2-unit-catalog'
 
 /**
  * UX-301 作品中心: every card is a real saved work (Blockly launch project snapshot or
@@ -66,7 +67,7 @@ export function buildPortfolioWorks(input: {
     })
   }
 
-  const cloud = new Map((input.cloudDrafts ?? []).map((draft) => [draft.lessonId, draft]))
+  const cloud = new Map<string, CloudPythonDraft>((input.cloudDrafts ?? []).map((draft) => [draft.lessonId, draft]))
   for (const practice of input.practices) {
     const remote = cloud.get(practice.lessonId)
     cloud.delete(practice.lessonId)
@@ -78,7 +79,7 @@ export function buildPortfolioWorks(input: {
       meta: `Python 练习 · ${practice.lessonId}`,
       updatedAt: practice.savedAt,
       source: remote && remote.source === practice.source ? 'local+cloud' : 'local',
-      href: `/learn/python-lab/${practice.lessonId}`,
+      href: pythonUnitClassroomHref(practice.lessonId),
       cover: { type: 'code', lines: codeLines(practice.source) },
       localPassed: practice.passed,
     })

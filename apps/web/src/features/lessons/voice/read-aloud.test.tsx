@@ -158,6 +158,26 @@ describe('read aloud', () => {
     expect(speak).toHaveBeenCalledWith(expect.objectContaining({ voice: localRole }))
   })
 
+  it('selects a local Mandarin fallback when local-only playback has no local Xiaoxiao voice', () => {
+    const remote = { name: 'Microsoft Xiaoxiao', lang: 'zh-CN', localService: false }
+    const local = { name: 'Microsoft Huihui', lang: 'zh-CN', localService: true }
+    const speak = vi.fn()
+    stubSpeech(speak, [remote, local])
+    render(<ReadAloudButton text="这是一个没有录音的温度问题" localSpeechOnly testId="read-aloud" />)
+    fireEvent.click(screen.getByTestId('read-aloud'))
+    expect(speak).toHaveBeenCalledWith(expect.objectContaining({ voice: local }))
+  })
+
+  it('reports unavailable playback without sending text to a remote voice in local-only mode', () => {
+    const remote = { name: 'Microsoft Xiaoxiao', lang: 'zh-CN', localService: false }
+    const speak = vi.fn()
+    stubSpeech(speak, [remote])
+    render(<ReadAloudButton text="这是一个没有录音的温度问题" localSpeechOnly testId="read-aloud" />)
+    fireEvent.click(screen.getByTestId('read-aloud'))
+    expect(speak).not.toHaveBeenCalled()
+    expect(screen.getByTestId('read-aloud-failure')).toHaveTextContent('这台设备暂时不能朗读')
+  })
+
   it('stops the previous clip when another one starts', () => {
     if (!STATIC_ENTRY) throw new Error('run scripts/ops-059-generate-audio.mjs before this test')
     const instances = stubAudio()

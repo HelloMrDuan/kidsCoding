@@ -192,11 +192,14 @@ export function gradeMultiCases(
   cases: readonly PythonCase[],
   outputs: unknown,
   error: string | null,
+  raised?: unknown,
 ) {
-  if (error || !Array.isArray(outputs) || outputs.length !== cases.length) {
+  if (error || !Array.isArray(outputs) || outputs.length !== cases.length ||
+      (raised !== undefined && (!Array.isArray(raised) || raised.length !== cases.length || raised.some(value => typeof value !== 'boolean')))) {
     return {passed:false,passedCount:0,total:cases.length,feedback:'程序执行失败，请检查函数名、缩进和语法。'}
   }
-  const passedCount=cases.filter((test,index)=>typeof outputs[index]==='string' && outputs[index]===test.expected).length
+  const passedCount=cases.filter((test,index)=>outputs[index]===test.expected &&
+    (raised === undefined || raised[index]===test.expected.startsWith('ERROR:'))).length
   return {
     passed:passedCount===cases.length,
     passedCount,

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T03:36:58.392796Z",
+  "generatedAt": "2026-12-23T08:45:39.393Z",
   "entries": [
     {
       "audioKey": "G0-U1-L01/completion",
@@ -27091,6 +27091,20 @@
       "category": "error",
       "text": "动手修复：只改那一组涉及的变量或运算，改完再运行，看它先变对。",
       "file": "/audio/coach/v1/711845608f47596e431ca7e4.mp3"
+    },
+    {
+      "audioKey": "P0-U2-L01/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "听，晨跑马上开始了。九度和三十度，穿衣建议一样吗？先猜猜。",
+      "file": "/audio/coach/v1/cab890648b787f3dae9548d9.mp3"
+    },
+    {
+      "audioKey": "P0-U2-L01/task-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先做两条路。用整数温度来判断。低于十度，输出厚外套。其他温度，输出普通外套。改好后，选九度和十度各运行一次。",
+      "file": "/audio/coach/v1/2a02f595d12b36cc0062763e.mp3"
     }
   ]
 }

@@ -3,8 +3,16 @@ import { notFound } from 'next/navigation'
 import { currentLessonDraftOwner } from '@/features/lessons/draft-identity'
 import { getUnitPracticeProject } from '@/features/practice/practice-registry'
 import { UnitPracticeClient } from '@/features/practice/unit-practice-client'
+import { CourseNotOpen, isCourseReleased } from '@/features/curriculum/course-release-gate'
+import { getPythonUnitProject } from '@/features/python-lab/p0-u2-unit-catalog'
+import { PythonUnitClassroom } from '@/features/python-lab/python-unit-classroom'
 
 export const dynamic = 'force-dynamic'
+
+export async function generateMetadata({ params }: { params: Promise<{ unitId: string }> }) {
+  const project = getPythonUnitProject((await params).unitId)
+  return project ? { title: `${project.title} · KidsCoding`, icons: { icon: '/python-lab/p0-u2-l01/teacher.png' } } : {}
+}
 
 /**
  * 单元综合项目：/learn/practice/unit/<unitId>。
@@ -12,6 +20,8 @@ export const dynamic = 'force-dynamic'
  */
 export default async function UnitPracticePage({ params }: { params: Promise<{ unitId: string }> }) {
   const { unitId } = await params
+  const python = getPythonUnitProject(unitId)
+  if (python) return isCourseReleased(python.id) ? <PythonUnitClassroom lesson={python} /> : <CourseNotOpen lessonId={python.id} />
   const project = getUnitPracticeProject(decodeURIComponent(unitId))
   if (!project) notFound()
   if (project.engine === 'grid' && !project.level) notFound()

@@ -8,6 +8,7 @@ import { g0u3LoopLessons } from '@/content/curriculum/g0-u3-loop-lessons'
 import { EVENT_V3_ROUTE_PREFIX } from '@/features/lessons/event-v3/event-v3-lessons'
 import { getPracticeLevel, practiceRoute } from '@/features/practice/practice-registry'
 import { getCourseDetailView } from '@/features/curriculum/course-detail/course-detail-data'
+import { isCourseReleased } from '@/features/curriculum/course-release-gate'
 
 /**
  * OPS-083: the previous catalog detail page, kept verbatim while the new
@@ -23,6 +24,7 @@ export function LegacyCatalogLesson({ lessonId }: { lessonId: string }) {
   const trial = maturity.trialAvailable ? maturity.trialRoute : null
   const gridIntroduction = g0u3LoopLessons[lesson.id]?.trialIntroduction
   const practice = getPracticeLevel(lesson.id)
+  const successor = unit.lessons[unit.lessons.findIndex(item => item.id === lessonId) + 1]
   // OPS-102: P0/A0 detail steps from the real classroom data assembly.
   const detailSteps = getCourseDetailView(lesson.id)?.steps ?? []
   // OPS-053/OPS-054/OPS-055: G0-U2 event lessons, G0-U3-L04 and G0-U3-L06 open the V3 studio
@@ -54,6 +56,10 @@ export function LegacyCatalogLesson({ lessonId }: { lessonId: string }) {
           <p className="mt-2 leading-8 text-slate-700">{lesson.evidence}</p>
           <h3 className="mt-6 text-lg font-black">本单元最终挑战</h3>
           <p className="mt-2 leading-8 text-slate-700">{capstone?.title ?? unit.title}</p>
+          {unit.id === 'P0-U1' && capstone && isCourseReleased(capstone.id) && <Link href="/learn/practice/unit/P0-U1" className="mt-2 inline-block font-bold text-emerald-800" data-testid="p0-u1-project-entry">进入名片单元项目 →</Link>}
+          {unit.id === 'P0-U1' && <div className="mt-3">
+            {successor ? <Link href={`/learn/catalog/${successor.id}`} className="font-bold text-emerald-800">下一课：{successor.title} →</Link> : <Link href="/learn/catalog/P0-U2-L01" className="font-bold text-emerald-800">下一课：判断今天穿什么 →</Link>}
+          </div>}
         </section>
         {detailSteps.length ? (
           <section className="rounded-[2rem] bg-white p-7 shadow-sm" data-testid="course-detail-route">

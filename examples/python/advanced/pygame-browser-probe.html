@@ -1,0 +1,59 @@
+<!doctype html>
+<meta charset="utf-8"><title>Pygame stop and restart</title>
+<button type="button" id="start">Run</button>
+<canvas id="canvas" width="320" height="180" tabindex="0"></canvas>
+<pre id="log" aria-live="polite"></pre>
+<script src="./pyodide.js"></script>
+<script type="module">
+const canvas = document.querySelector('canvas');
+const start = document.querySelector('button');
+const log = document.querySelector('pre');
+start.disabled = true;
+try {
+  const python = await loadPyodide({indexURL:'./'});
+  python.setStdout({batched: line => {log.textContent += `${line}\n`;}});
+  python.canvas.setCanvas2D(canvas);
+  python._api._skip_unwind_fatal_error = true;
+  await python.loadPackage('pygame-ce');
+  start.disabled = false;
+  start.addEventListener('click', async () => {
+    log.textContent = '';
+    start.disabled = true;
+    canvas.focus();
+    try {
+      await python.runPythonAsync(`
+import asyncio
+import pygame
+pygame.display.init()
+surface = pygame.display.set_mode((320, 180))
+x = 40
+frames = 0
+print('START', pygame.version.ver, pygame.display.get_driver(), surface.get_size(), x)
+try:
+    running = True
+    while running:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_ESCAPE:
+                    running = False
+                elif event.key == pygame.K_RIGHT:
+                    x += 24
+                    print('KEYDOWN', x)
+            elif event.type == pygame.KEYUP and event.key == pygame.K_RIGHT:
+                print('KEYUP', x)
+        surface.fill((16, 32, 64))
+        pygame.draw.rect(surface, (255, 180, 40), (x, 60, 20, 30))
+        pygame.display.flip()
+        frames += 1
+        await asyncio.sleep(1 / 60)
+finally:
+    pygame.quit()
+    print('STOP', frames, pygame.display.get_init())
+`);
+    } catch (failure) { log.textContent += String(failure); }
+    finally { start.disabled = false; }
+  });
+} catch (failure) { log.textContent = String(failure); }
+</script>

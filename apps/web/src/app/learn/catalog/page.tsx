@@ -9,6 +9,8 @@ import {
 import { getLessonMaturity, summarizeMaturity, maturityLevels } from '@/features/curriculum/lesson-maturity'
 import { getLaunchLessonsForCatalogLesson } from '@/content/curriculum/launch-catalog-mapping'
 import { UnifiedCompletionChip } from '@/features/progress/unified-completion-chip'
+import { UNRELEASED_COURSE_IDS, isCourseReleased } from '@/features/curriculum/course-release-gate'
+import { getPythonUnitProject, pythonUnitClassroomHref } from '@/features/python-lab/p0-u2-unit-catalog'
 
 /**
  * UX-501 课程体系 = frozen V2 prototype #page-catalog, split into pages so a
@@ -76,6 +78,9 @@ function trackStatus(track: CatalogTrack): { label: string; tone: Tone } {
 }
 
 function lessonStatus(id: string): { label: string; tone: Tone } {
+  if (/^P[01]-/.test(id) && UNRELEASED_COURSE_IDS.has(id) && isCourseReleased(id)) {
+    return { label: '受控试玩', tone: 'amber' }
+  }
   const m = getLessonMaturity(id)
   const level = m?.level ?? 0
   return { label: `L${level} ${maturityLevels[level].label}`, tone: toneFor(level) }
@@ -193,6 +198,7 @@ function ListView({ groupParam, pageParam }: { groupParam?: string; pageParam?: 
 function RouteView({ track, unitParam }: { track: CatalogTrack; unitParam?: string }) {
   const unitIndex = Math.min(Math.max(toInt(unitParam, 1), 1), track.units.length) - 1
   const unit = track.units[unitIndex]
+  const project = getPythonUnitProject(unit.id)
   const status = trackStatus(track)
   const lessonsTotal = track.units.reduce((n, u) => n + u.lessons.length, 0)
 
@@ -249,7 +255,9 @@ function RouteView({ track, unitParam }: { track: CatalogTrack; unitParam?: stri
             })}
           </div>
           <div className="kc-v2c-unit-foot">
-            <span className="kc-v2c-capstone">🏆 单元作品：{unit.lessons.at(-1)?.title}</span>
+            {project && isCourseReleased(project.id) ? <Link className="kc-v2c-capstone" href={pythonUnitClassroomHref(project.id)} data-testid={`catalog-project-${project.id}`}>
+              🏆 单元作品：{project.title}
+            </Link> : <span className="kc-v2c-capstone">🏆 单元作品：{unit.lessons.at(-1)?.title}</span>}
             {unitIndex + 1 < track.units.length ? (
               <Link className="kc-v2h-btn kc-v2h-btn-sm kc-v2h-btn-outline" href={`/learn/catalog?track=${track.id}&unit=${unitIndex + 2}`}>
                 下一单元 →

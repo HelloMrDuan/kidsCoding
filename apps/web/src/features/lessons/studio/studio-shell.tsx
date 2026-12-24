@@ -13,11 +13,9 @@
  * exactly (flex height) and its own inner regions scroll — the main area
  * is never a second scroll region. The document itself never scrolls.
  *
- * The guidance drawer is a floating overlay (absolute inside the shell
- * root, below the 52px topbar), default closed. Its content comes only
- * from the StudioLesson contract. The editor subtree (`children`) is the
- * drawer's sibling and is always mounted — toggling the drawer only
- * changes overlay visibility and can never remount the editor.
+ * The legacy guidance drawer uses content from the StudioLesson contract.
+ * A workspace can supply a controlled guide in its place. Either guide
+ * sits beside the main area so opening or closing it keeps the editor mounted.
  *
  * The shell only renders, never computes: it shows the save state it is
  * given (nothing when absent — never a fabricated "已保存"), it shows
@@ -29,7 +27,7 @@
  * file actions are hidden, never rendered as dead buttons.
  */
 
-import { useMemo, useState, type ReactNode } from 'react'
+import { useId, useMemo, useState, type ReactNode } from 'react'
 
 import type { SaveState, ShellControl } from '../workspace/workspace-slots'
 import { validateStudioLesson, type StudioLesson } from './studio-lesson'
@@ -48,6 +46,8 @@ export type StudioShellProps = {
   backLabel?: string
   backTestId?: string
   toolbar?: ReactNode
+  /** Replace the contract drawer with a guide controlled by the workspace. */
+  guide?: { open: boolean; onToggle: () => void; panel: ReactNode }
 }
 
 function saveChipText(state: SaveState): string {
@@ -58,9 +58,12 @@ function saveChipText(state: SaveState): string {
 
 export function StudioShell({
   lesson, saveState, saveMessage, shellControl, children, layout,
-  backLabel = '返回', backTestId = 'studio-back', toolbar,
+  backLabel = '返回', backTestId = 'studio-back', toolbar, guide,
 }: StudioShellProps) {
-  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [legacyDrawerOpen, setDrawerOpen] = useState(false)
+  const guideId = useId()
+  const drawerOpen = guide?.open ?? legacyDrawerOpen
+  const toggleDrawer = guide?.onToggle ?? (() => setDrawerOpen((value) => !value))
   const [fileMenuOpen, setFileMenuOpen] = useState(false)
   const [revealedHints, setRevealedHints] = useState(0)
 
@@ -106,7 +109,12 @@ export function StudioShell({
       }))
 
   return (
-    <div className={`studio-shell${layout === 'blockly-v3' ? ' kc-v3-studio' : ''}`} data-testid="studio-shell">
+    <div className={`studio-shell${layout === 'blockly-v3' ? ' kc-v3-studio' : ''}`} data-testid="studio-shell"
+      onKeyDown={guide?.open ? (event) => {
+        if (event.key !== 'Escape' || event.defaultPrevented) return
+        event.stopPropagation()
+        guide.onToggle()
+      } : undefined}>
       <style>{`
         .studio-shell { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; position: relative; background: #f3f6fb; color: #18243a; font-family: "PingFang SC","Microsoft YaHei",sans-serif; box-sizing: border-box; }
         .studio-shell * { box-sizing: border-box; }
@@ -144,6 +152,7 @@ export function StudioShell({
            exactly (flex height, min-height 0); inner regions scroll. */
         .studio-main { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
         .studio-main > * { flex: 1 1 auto; min-height: 0; }
+        .studio-guide-slot { display: contents; }
         .studio-guide-drawer { position: absolute; left: 0; top: 52px; bottom: 0; width: min(360px, 92vw); background: #ffffff; border-right: 1px solid #e7edf5; z-index: 30; overflow-y: auto; box-shadow: 0 10px 32px rgba(30,57,96,.12); padding: 16px; }
         .studio-guide-drawer h2 { font-size: 15px; margin: 0 0 8px; }
         .studio-guide-drawer h3 { font-size: 14px; margin: 16px 0 6px; }
@@ -330,7 +339,13 @@ export function StudioShell({
             <button
               type="button"
               className="studio-btn-outline"
-              onClick={() => setDrawerOpen(true)}
+              onClick={() => {
+                if (guide) {
+                  if (!guide.open) guide.onToggle()
+                } else {
+                  setDrawerOpen(true)
+                }
+              }}
               data-testid="studio-help-button"
             >
               帮助
@@ -339,8 +354,9 @@ export function StudioShell({
           <button
             type="button"
             className="studio-btn"
-            onClick={() => setDrawerOpen((v) => !v)}
+            onClick={toggleDrawer}
             aria-expanded={drawerOpen}
+            aria-controls={guide?.open ? guideId : undefined}
             data-testid="studio-guide-button"
           >
             {drawerOpen ? '收起指引' : '指引'}
@@ -353,7 +369,8 @@ export function StudioShell({
         {children}
       </main>
 
-      {drawerOpen && (
+      {guide?.open && <div id={guideId} className="studio-guide-slot" data-testid="studio-guide-drawer">{guide.panel}</div>}
+      {!guide && drawerOpen && (
         <aside className="studio-guide-drawer" data-testid="studio-guide-drawer" aria-label="课程指引">
           <button
             type="button"

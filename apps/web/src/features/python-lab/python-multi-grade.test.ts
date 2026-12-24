@@ -79,6 +79,13 @@ describe('multi-case real Python practice grading contract', () => {
     expect(gradeMultiCases(cases,cases.map(item=>item.expected),null)).toMatchObject({passed:true,passedCount:6,total:6})
     expect(gradeMultiCases(cases,cases.map((item,index)=>index===5?'wrong':item.expected),null)).toMatchObject({passed:false,passedCount:5})
   })
+  it('distinguishes a caught ValueError from a returned error label', () => {
+    const cases = pythonPracticeLessons['P0-U1-L06'].cases
+    const values = cases.map(item => item.expected)
+    const raised = values.map(value => value.startsWith('ERROR:'))
+    expect(gradeMultiCases(cases, values, null, raised)).toMatchObject({passed:true,passedCount:6})
+    expect(gradeMultiCases(cases, values, null, values.map(() => false))).toMatchObject({passed:false,passedCount:3})
+  })
   it('requires every case output to match, rather than a single memorized input', () => {
     const cases=pythonPracticeLessons['P0-U1-L02'].cases
     expect(gradeMultiCases(cases,cases.map(x=>x.expected),null)).toMatchObject({passed:true,passedCount:3})

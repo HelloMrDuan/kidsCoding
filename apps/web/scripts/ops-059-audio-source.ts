@@ -22,8 +22,9 @@ import { getLaunchV3Lesson, LAUNCH_V3_LESSON_IDS } from '@/features/lessons/laun
 import { storyCompletionText } from '@/features/lessons/story/story-model'
 import { listStoryLessons } from '@/features/lessons/story/story-registry'
 import { coachOpeningText } from '@/features/lessons/voice/coach-opening'
+import { P0_U2_L01_VOICE } from '@/features/python-lab/p0-u2-l01-voice'
 
-import { createPlanBuilder, emitEventLesson, emitGridLesson, finishPlan, type AudioSourcePlan } from './ops-059-audio-source-core'
+import { createPlanBuilder, emitEventLesson, emitGridLesson, finishPlan, type AudioSourcePlan, type PlanBuilder } from './ops-059-audio-source-core'
 import { appendOps095Supplement } from './ops-059-audio-source-ops095'
 import ops095Recorded from './ops-059-audio-source-ops095-recorded.json'
 import { appendOps097WorkspaceHints } from './ops-059-audio-source-ops097'
@@ -45,7 +46,16 @@ export type AudioSourcePlanOptions = {
 /** audioKeys of the OPS-095 supplement occurrences whose recording is approved and on disk. */
 const OPS095_RECORDED_KEYS: ReadonlySet<string> = new Set(ops095Recorded.entries.map((entry) => entry.audioKey))
 
-/** Course opening: title plus the lesson's own story/goal, no invented teaching copy. */
+function appendP0U2L01Classroom({ add, lessons }: PlanBuilder) {
+  const lessonId = 'P0-U2-L01'
+  const title = '判断今天穿什么'
+  const { opening, tasks } = P0_U2_L01_VOICE
+  const { task } = tasks[0]
+
+  add(lessonId, title, 'opening', opening.speaker, opening.text, opening.audioKey.slice(lessonId.length + 1))
+  add(lessonId, title, 'task', task.speaker, task.text, task.audioKey.slice(lessonId.length + 1), 'task-1', 0)
+  lessons.push({ lessonId, title, steps: 1, counts: {} })
+}
 
 export function buildAudioSourcePlan(options: AudioSourcePlanOptions = {}): AudioSourcePlan {
   const builder = createPlanBuilder()
@@ -178,7 +188,10 @@ export function buildAudioSourcePlan(options: AudioSourcePlanOptions = {}): Audi
   appendOps102Lessons(builder)
   const pendingOps102 = options.include?.includes('ops-102')
     ? ops102All.filter((entry) => !ops102Keys.has(entry.audioKey)) : []
-  const entries = [...builder.entries.slice(0, baseEntries), ...recorded, ...followUp, ...dynamicRecorded, ...hintRecorded, ...ops102RecordedEntries, ...pending, ...pendingDynamic, ...pendingHints, ...pendingOps102]
+  const classroomStart = builder.entries.length
+  appendP0U2L01Classroom(builder)
+  const classroomEntries = builder.entries.slice(classroomStart)
+  const entries = [...builder.entries.slice(0, baseEntries), ...recorded, ...followUp, ...dynamicRecorded, ...hintRecorded, ...ops102RecordedEntries, ...classroomEntries, ...pending, ...pendingDynamic, ...pendingHints, ...pendingOps102]
   const planned = new Set(entries.map((entry) => entry.lessonId))
   const planLessons = builder.lessons
     .filter((lesson, index) => composed || index < baseLessons || planned.has(lesson.lessonId))

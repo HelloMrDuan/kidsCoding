@@ -3,7 +3,7 @@
   "generatorVersion": "ops-059-v1",
   "usage": "internal-acceptance-only",
   "productionApproved": false,
-  "generatedAt": "2026-12-20T03:36:58.392796Z",
+  "generatedAt": "2026-12-23T08:45:39.393Z",
   "provider": {
     "id": "edge",
     "engine": "Microsoft Edge Read Aloud (edge-tts 7.3.1)"
@@ -43,14 +43,14 @@
     }
   },
   "summary": {
-    "lessons": 300,
-    "steps": 477,
-    "occurrences": 3870,
-    "uniqueClips": 3440,
-    "availableClips": 3440,
+    "lessons": 301,
+    "steps": 478,
+    "occurrences": 3872,
+    "uniqueClips": 3442,
+    "availableClips": 3442,
     "missingClips": 0,
-    "totalBytes": 137590416,
-    "totalDurationSeconds": 22931.79
+    "totalBytes": 137716560,
+    "totalDurationSeconds": 22952.82
   },
   "lessons": [
     {
@@ -3346,6 +3346,15 @@
       "steps": 0,
       "counts": {
         "error": 27
+      }
+    },
+    {
+      "lessonId": "P0-U2-L01",
+      "title": "判断今天穿什么",
+      "steps": 1,
+      "counts": {
+        "opening": 1,
+        "task": 1
       }
     }
   ],
@@ -72525,6 +72534,40 @@
       "bytes": 44208,
       "durationSeconds": 7.37,
       "family": "ops-102"
+    },
+    {
+      "audioKey": "P0-U2-L01/opening",
+      "lessonId": "P0-U2-L01",
+      "lessonTitle": "判断今天穿什么",
+      "category": "opening",
+      "speaker": "xiaoxiao",
+      "text": "听，晨跑马上开始了。九度和三十度，穿衣建议一样吗？先猜猜。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "hash": "cab890648b787f3dae9548d95132a2596ec3c10222ca83f1c5e350261b807025",
+      "file": "/audio/coach/v1/cab890648b787f3dae9548d9.mp3",
+      "available": true,
+      "bytes": 42336,
+      "durationSeconds": 7.06
+    },
+    {
+      "audioKey": "P0-U2-L01/task-1/task",
+      "lessonId": "P0-U2-L01",
+      "lessonTitle": "判断今天穿什么",
+      "stepId": "task-1",
+      "stepIndex": 0,
+      "category": "task",
+      "speaker": "xiaoxiao",
+      "text": "先做两条路。用整数温度来判断。低于十度，输出厚外套。其他温度，输出普通外套。改好后，选九度和十度各运行一次。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "hash": "2a02f595d12b36cc0062763e19decc756aed3a2bc2e58834bb15ea656fa115f0",
+      "file": "/audio/coach/v1/2a02f595d12b36cc0062763e.mp3",
+      "available": true,
+      "bytes": 83808,
+      "durationSeconds": 13.97
     }
   ]
 }

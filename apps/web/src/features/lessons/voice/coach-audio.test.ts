@@ -84,6 +84,7 @@ describe('OPS-059 static coach audio', () => {
       ...ops097Recorded.entries.map((entry) => entry.audioKey.split('/')[0]),
       // OPS-102: 44 lessons + python-shared shared error hints, all recorded.
       ...ops102Frozen.entries.map((entry) => entry.lessonId),
+      'P0-U2-L01',
     ])
     const plannedIds = plan.lessons.map((lesson) => lesson.lessonId)
 

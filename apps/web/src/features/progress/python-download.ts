@@ -8,12 +8,12 @@ export function buildPythonFileName(lessonId: string, when: Date = new Date()): 
   return `KidsCoding-${lessonId}-${stamp}.py`
 }
 
-export function downloadPythonFile(source: string, lessonId: string): void {
+export function downloadPythonFile(source: string, lessonId: string, moduleFile?: 'main.py' | 'logic.py'): void {
   const blob = new Blob([source], { type: 'text/x-python;charset=utf-8' })
   const url = URL.createObjectURL(blob)
   const anchor = document.createElement('a')
   anchor.href = url
-  anchor.download = buildPythonFileName(lessonId)
+  anchor.download = moduleFile ?? buildPythonFileName(lessonId)
   document.body.appendChild(anchor)
   anchor.click()
   anchor.remove()
