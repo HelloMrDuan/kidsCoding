@@ -5614,7 +5614,7 @@
       "title": "全新游客身份卡死根治",
       "priority": "P1",
       "category": "OPS",
-      "status": "in_progress",
+      "status": "completed",
       "dependencies": [],
       "scope": "无 kc_guest_id cookie 的全新访客打开学习中心卡「加载中」、进度不显示，课堂页「当前账号无法确认，课堂草稿已锁定」。根因：前端只轮询 /api/lesson-draft-owner、从不主动创建游客身份，owner 永远 null；旧站全新游客实测同样 owner:null，老用户靠历史 cookie 掩盖。另 /api/guest cookie secure:NODE_ENV==='production' 在 http 下不回传。代码层根治：全新访客自动创建游客身份并落 cookie，http/https 均可用；新机 nginx 自动下发游客 cookie+去 Secure 为临时绕过，根治后移除。只登记不实施，实施等 duan 排期（2026-12-24 点头登记）。",
       "acceptance": [
@@ -5623,8 +5623,13 @@
         "http 与 https 均可；游客身份 cookie 正常下发与回传。",
         "移除新机 nginx 临时绕过后复验仍通过。"
       ],
-      "evidence": {},
-      "notes": "registered 2026-12-24；duan 2026-12-24 15:38 指令实施。根治：/api/lesson-draft-owner 无身份且无登录 cookie 时主动铸游客身份并落 cookie（登录会话失败仍 fail-closed 不降级）；游客 cookie Secure 按实际协议（x-forwarded-proto/URL），http 不带 Secure；坏格式 cookie 换新。部署新机后移除 nginx 临时绕过复验。"
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/680",
+        "mergeCommit": "cbc0a982798cc6fcaf1c869e32f953c94fcf1c9f",
+        "mainCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/51555868029",
+        "tests": "PR #680 CI gate pass; fresh cookie jar on http://1.95.85.122:3000 owner stable guest:<uuid>, home 200, classroom 200, health sha cbc0a982; nginx bypass removed"
+      },
+      "notes": "completed 2026-12-24: PR #680 merged cbc0a982, deployed to Huawei new machine, nginx temporary bypass removed, fresh-visitor acceptance passed. Old image kept as kidscoding-web:backup-2e99b8d6."
     }
   ]
 }
