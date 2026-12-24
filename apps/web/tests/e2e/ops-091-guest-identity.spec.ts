@@ -369,10 +369,17 @@ test.describe('OPS-091 访客身份隔离', () => {
   })
 
   test('Cookie 缺失/畸形/失效一律 fail-closed，绝不回退裸 guest', async ({ page, context, request }) => {
-    // 无 cookie 直查身份接口：owner 必须为 null，而不是共享裸 guest。
+    // OPS-108: 无 cookie 直查身份接口主动铸游客身份并落 cookie，
+    // owner 是 guest:<uuid>，绝不是共享裸 guest，也不再永远 null 卡死。
     const anonymous = await request.get('/api/lesson-draft-owner')
     expect(anonymous.ok()).toBe(true)
-    expect(await anonymous.json()).toEqual({ owner: null })
+    const anonymousBody = (await anonymous.json()) as { owner?: unknown }
+    expect(anonymousBody.owner).toMatch(
+      /^guest:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,
+    )
+    expect(anonymous.headers()['set-cookie'] ?? '').toContain(
+      `kc_guest_id=${String(anonymousBody.owner).slice('guest:'.length)}`,
+    )
 
     // 畸形 cookie 首访：proxy 重新 mint 合法 UUID，页面不锁定。
     await context.addCookies([
