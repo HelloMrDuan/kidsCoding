@@ -3779,7 +3779,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。 2026-12-25：新增按键失焦后停止与重新输入两条夹具；CPU 原生 pygame-ce 2.4.1/SDL 2.28.5 dummy 7/7，两个原错误起点失败，两个移除失焦清理的变异均失败、恢复均通过；复现 apps/web/scripts/p1-u3-l03-focus-fixtures.mjs。云端 Chrome 本体缺失、Playwright 下载403，未复验浏览器失焦；不替代真实课堂，仍 blocked。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。 2026-12-25：新增按键失焦后停止与重新输入两条夹具；CPU 原生 pygame-ce 2.4.1/SDL 2.28.5 dummy 7/7，两个原错误起点失败，两个移除失焦清理的变异均失败、恢复均通过；复现 apps/web/scripts/p1-u3-l03-focus-fixtures.mjs。后续官方 Chrome for Testing 145.0.7632.6 已复验 7/7 固定夹具及两条变异/恢复、真实 Canvas 按键元素失焦负例，明确清理事件后两次像素停止/新键恢复。诊断脚本与回执 docs/roadmap/evidence/P1-U3-L03/；CI 51739052779 成功（dev build，非部署）。未验证真实窗口切换、学生代码隔离/硬停止；不替代真实课堂，仍 blocked。"
     },
     {
       "id": "P1-U3-L04",

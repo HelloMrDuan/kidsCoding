@@ -1,0 +1,12 @@
+Chrome 145.0.7632.6 Pygame 2.4.1
+NEGATIVE starter 松开方向键后停下 4
+NEGATIVE starter 把整架飞船留在屏幕里 2
+NEGATIVE missing reset x 345 | steps 325,330,335,340,340,345
+RECOVERY x 325 | steps 325,330,330,330,325,325
+NEGATIVE missing reset x 310 | steps 325,325,325,320,315,315,310
+RECOVERY x 330 | steps 325,325,325,325,325,330,330
+PASS browser fixed fixtures 7
+{"enabled":false,"start":320,"moving":365,"focus":"outside","blurred":420,"blurred2":475,"clear":0,"returned":475,"returned2":475,"fresh":450,"stopped":"x 450 | steps -"}
+{"enabled":true,"start":320,"moving":370,"focus":"outside","blurred":370,"blurred2":370,"clear":1,"returned":370,"returned2":370,"fresh":345,"stopped":"x 345 | steps -"}
+{"enabled":true,"start":320,"moving":370,"focus":"outside","blurred":375,"blurred2":375,"clear":1,"returned":375,"returned2":375,"fresh":350,"stopped":"x 350 | steps -"}
+PASS: element-focus negative; explicit focus reset and fresh-key recovery twice. Fixed probe only; not isolated execution.
