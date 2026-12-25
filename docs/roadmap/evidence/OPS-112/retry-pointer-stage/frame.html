@@ -1,0 +1,70 @@
+<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script id="worker" type="text/plain">
+let mod,id=null,seq=0,pending=0,target=0,ready=false,active=false
+const emit=(kind,detail)=>postMessage({kind,id,detail})
+const err=error=>postMessage({kind:'ERROR',id,text:String(error)})
+function tick(){
+ if(!active)return
+ try{
+  const result=mod._live_tick()
+  if(result!==0)throw Error('Course ended before fixed pointer checkpoint')
+  const ptr=mod._retry_state(),state=ptr?JSON.parse(mod.UTF8ToString(ptr)):{}
+  if(state.frame>=target){
+   active=false
+   if(!ready){ready=true;postMessage({kind:'LOADED',id})}
+   emit('STATE',state)
+   const size=mod._live_capture();if(size!==921600)throw Error('Missing actual frame')
+   const p=mod._live_frame(),bytes=mod.HEAPU8.slice(p,p+size);pending=++seq
+   postMessage({kind:'FRAME',id,seq,width:640,height:360,buffer:bytes.buffer},[bytes.buffer])
+   return
+  }
+  setTimeout(tick,2)
+ }catch(e){err(e)}
+}
+self.onmessage=async({data:d})=>{
+ if(d.kind==='INIT'&&id===null){
+  id=d.id
+  try{
+   const scenario=['fixed-win','fixed-lose','fixed-play'].indexOf(d.source)
+   if(scenario<0)throw Error('Only fixed lessons')
+   const u=URL.createObjectURL(new Blob([d.js],{type:'text/javascript'}));try{importScripts(u)}finally{URL.revokeObjectURL(u)}
+   mod=await StaticPygame({wasmBinary:new Uint8Array(d.wasm),print:text=>postMessage({kind:'STDOUT',id,text}),printErr:text=>emit('STDERR',text)})
+   mod.FS.mkdirTree('/lib');mod.FS.writeFile('/lib/python313.zip',new Uint8Array(d.stdlib));mod.FS.writeFile('/pygame-pure.zip',new Uint8Array(d.pygame))
+   if(mod._bootstrap()!==0||mod._retry_start(scenario)!==0)throw Error('bootstrap failed')
+   target=[9,6,1][scenario];active=true;setTimeout(tick,0)
+  }catch(e){err(e)}
+  return
+ }
+ if(!mod||d.id!==id)return
+ if(d.kind==='FRAME_ACK'&&d.seq===pending){pending=0;return}
+ if(d.kind==='FOCUS'&&typeof d.focus==='boolean'){emit('FOCUS_STATE',mod._live_focus(Number(d.focus)));return}
+ if(d.kind==='POINTER_DOWN'&&Number.isInteger(d.x)&&Number.isInteger(d.y)&&d.x>=0&&d.x<640&&d.y>=0&&d.y<360&&!active&&!pending){
+  const result=mod._live_pointer(d.x,d.y);emit('POINTER_STATE',{x:d.x,y:d.y,result})
+  if(result!==0){err('SDL pointer rejected');return}
+  target++;active=true;setTimeout(tick,0)
+ }
+ if(d.kind==='KEY'&&d.code===21&&typeof d.down==='boolean'&&!active&&!pending){
+  mod._live_key(d.code,Number(d.down))
+  if(d.down){target++;active=true;setTimeout(tick,0)}
+ }
+}
+</script><script>
+let active=null,id=null
+window.addEventListener('message',e=>{
+ if(e.source!==parent||!e.data)return
+ const d=e.data
+ if(d.kind==='STOP'&&d.id===id){active?.terminate();active=null;id=null;parent.postMessage({kind:'STOPPED',id:d.id},'*');return}
+ if(['FRAME_ACK','FOCUS','POINTER_DOWN','KEY'].includes(d.kind)&&d.id===id){active?.postMessage(d);return}
+ if(d.kind!=='INIT'||!Number.isSafeInteger(d.id))return
+ active?.terminate();id=d.id
+ const u=URL.createObjectURL(new Blob([document.getElementById('worker').textContent],{type:'text/javascript'}));const w=new Worker(u);URL.revokeObjectURL(u);active=w
+ w.onmessage=e=>{
+  const m=e.data;if(active!==w||m.id!==id)return
+  if(m.kind==='FRAME'){if(m.width!==640||m.height!==360||!(m.buffer instanceof ArrayBuffer)||m.buffer.byteLength!==921600)return;parent.postMessage(m,'*',[m.buffer])}
+  else parent.postMessage(m,'*')
+ }
+ w.onerror=e=>parent.postMessage({kind:'ERROR',id,text:e.message},'*')
+ w.postMessage(d,[d.js,d.wasm,d.stdlib,d.pygame])
+})
+parent.postMessage({kind:'READY'},'*')
+</script>

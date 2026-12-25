@@ -101,3 +101,7 @@
 ### OPS-112 产品可信父页运行控制器第三步
 
 [源码 c9e7acf0](https://github.com/HelloMrDuan/kidsCoding/commit/c9e7acf03ec6e4a828aff1c451f92e6c843daea8) 组合协议与音频，fresh opaque iframe、取消/替换/过期回调隔离、硬Stop、资源与输入界限；本地27/27通过。[音频组件 CI](https://github.com/HelloMrDuan/kidsCoding/actions/runs/51781116898) 422文件4379通过2预期失败、Scratch13、Blockly83/7跳过、构建成功未部署。[实测回执](OPS-112/controller-stage/README.md)：旧INIT0、非协作实际Worker消亡、拒绝STOP强制销毁、三viewport真实640×360画面键盘与音频停止无残留，重启旧包拒绝。仍为固定课程验证，不等同统一学生执行器、正式课堂路由/真实移动硬件/账户独立验收。
+
+### OPS-112 P1-U3-L06 原 Retry 鼠标路径补齐
+
+[产品提交 b1a411a2](https://github.com/HelloMrDuan/kidsCoding/commit/b1a411a2b84dccd5d27c3175ac2c5f4d5ae79239) 修改控制器与测试，真实 primary pointer 内容坐标映射、28/28本地，通过[真实原课鼠标验证](OPS-112/retry-pointer-stage/README.md)。两实际 CSS 尺寸原 win/lose 按钮外不重置，内真实恢复8砖/0分/3命，play 不变、letterbox转发0，鼠标 KEY0，R对照仍通过。原源码/严格CSP不变；实际项目、移动触控和正式课堂仍待。
