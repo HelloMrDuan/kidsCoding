@@ -2,6 +2,7 @@
   "schemaVersion": "1.0",
   "policy": "public/ 下每个素材文件都必须登记来源和授权；只允许 original（本项目原创）或 authorized（有书面授权）。",
   "assets": [
+    {"path": "python-lab/p0-u2-l01/teacher.png", "license": "authorized", "source": "用户提供并批准的原创晓晓老师母版（approved-master.png）经逐像素核验为原图矩形 x=484,y=554,w=333,h=426 的无变换裁剪；PNG SHA-256 2f7f8abf7202ab1e564c22621e208582acaa2fac55a8380fe9aed3b6363b9b87，与 P0-U2 设计交付包 CHECKSUMS 一致。2026-12-25 13:41（UTC+8），项目权利人书面确认拥有这张画稿的公开分发权，并允许用于 KidsCoding 公开 GitHub 仓库。此前母版内部使用许可的公开分发限制由此次针对该 PNG 的明确授权补足；不涵盖其他素材、配音、第三方再授权或生产发布批准。"},
     { "path": "assets/map-terrain.svg", "license": "original", "source": "本项目手绘 SVG，UX-101（commit 1d82165）" },
     { "path": "scratch-samples/meteor-clones.sb3", "license": "original", "source": "本项目原创 Scratch 示例作品（commit bf72b97）" },
     { "path": "scratch-samples/g3-u1-l02-golden-starter.sb3", "license": "original", "source": "由 examples/scratch/g3/build_golden_project.py 使用本项目原创流星工程、meteor.svg 和 stage-stars.svg 生成" },

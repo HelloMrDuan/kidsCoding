@@ -5660,6 +5660,33 @@
         ]
       },
       "notes": "2026-12-25，基于已推送 OPS-109 分支 3185adda（不改原 Claude 分支）。本次未更改任何 MP3、生成脚本、产品开放状态或素材权利字段；SYS-105 teacher.png 仍缺授权来源登记，须核对来源后处理；不放松校验。原始录音的公开分发权利仍需独立确认。"
+    },
+    {
+      "id": "OPS-111",
+      "title": "晓晓老师 P0-U2-L01 画稿真实公开授权登记",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_progress",
+      "dependencies": [
+        "OPS-110"
+      ],
+      "scope": "仅 `python-lab/p0-u2-l01/teacher.png` 的 SYS-105 素材来源和公开 GitHub 分发授权登记；图片不改、权限不放宽、其他素材或录音授权不外推、课程开放范围和部署不变。",
+      "acceptance": [
+        "实际 PNG SHA256 与获批设计交付一致，验证与原创母版的裁剪关系。",
+        "项目权利人明确确认拥有该图公开分发权并允许此公开仓库保留；来源和范围登记为 authorized，不伪造 OSS 许可证。",
+        "SYS-105 正反校验以及相邻发布门禁/静态语音索引测试通过；独立复核、分支/main CI 待完成。"
+      ],
+      "evidence": {
+        "pr": null,
+        "mergeCommit": null,
+        "mainCI": null,
+        "tests": [
+          "PNG SHA256=2f7f8abf7202ab1e564c22621e208582acaa2fac55a8380fe9aed3b6363b9b87（181722 B），与 P0-U2 设计包同一文件，母版原始裁剪 333×426，RGB通道425574/425574相同。",
+          "2026-12-25 13:41 UTC+8 项目负责人书面回答「有，允许」，明确确认这张图的公开分发权和 KidsCoding 公开仓库使用授权。",
+          "本地 Vitest：lesson-schema、course-release-gate、OPS-095、OPS-097、coach-audio 共5文件42/42。前一分支CI 51720602016 浏览器门禁成功，另5个SYS-105失败均由未登记该图所致。"
+        ]
+      },
+      "notes": "基于 OPS-110 75f31633 堆叠；原 Claude/main 均不改。该次明确授权仅针对老师图，两个既有MP3的公开分发权仍独立待核；不主张第三方转授权或发布批准。CI及独立复核尚待，不标 completed。"
     }
   ]
 }
