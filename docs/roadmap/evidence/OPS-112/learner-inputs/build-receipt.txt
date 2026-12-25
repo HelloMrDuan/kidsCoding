@@ -1,0 +1,13 @@
+Setting up EMSDK environment (suppress these messages with EMSDK_QUIET=1)
+Adding directories to PATH:
+PATH += /tmp/kc-runtime-recovery/emsdk-4.0.9
+PATH += /tmp/kc-runtime-recovery/emsdk-4.0.9/upstream/emscripten
+
+Setting environment variables:
+PATH = /tmp/kc-runtime-recovery/emsdk-4.0.9:/tmp/kc-runtime-recovery/emsdk-4.0.9/upstream/emscripten:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback
+EMSDK = /tmp/kc-runtime-recovery/emsdk-4.0.9
+EMSDK_NODE = /tmp/kc-runtime-recovery/emsdk-4.0.9/node/20.18.0_64bit/bin/node
+Clearing existing environment variable: EMSDK_ROOT
+8e06ba7d62184fd95e82354d48b424bcb6c2cd1e8d3398ab0e375967f018f319  static-pygame.js
+e43120c2a0322fad74f3e516ff319b4622d3f58f4acec91b854b06dfb2225ad9  static-pygame.wasm
+091f2e2b4176d5cf7649f4644c0f69768e7c7ddd330d875bdb2eb2fa62f2704a  pygame-pure.zip
