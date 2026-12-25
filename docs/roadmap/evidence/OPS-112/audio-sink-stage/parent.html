@@ -1,0 +1,66 @@
+<!doctype html><meta charset="utf-8"><button id="run">Run</button><button id="stop">Stop</button><button id="enable">Enable Audio</button><iframe sandbox="allow-scripts" hidden></iframe>
+<script type="module">
+import {createPygameRunBoundary} from './pygame-runtime-protocol.js'
+import {PygameAudioSink} from './pygame-audio-sink.js'
+const f=document.querySelector('iframe')
+let ctx,monitor,run,id=0,boundary
+window.records=[];window.audioSamples=[];window.rejected=[];window.scheduled=[];window.mode=0;window.blocked=false;window.gesture=[];window.delayAssets=100
+const send=d=>f.contentWindow.postMessage(d,'*')
+const sink=new PygameAudioSink(()=>{
+ window.gesture.push({gesture:navigator.userActivation.isActive,t:performance.now(),blocked:window.blocked})
+ if(window.blocked)return null
+ // Only the diagnostic context factory routes gain outputs through a digital
+ // monitor. Product implementation uses native AudioBufferSourceNode -> gain -> destination.
+ ctx=new AudioContext(window.force48?{sampleRate:48000}:undefined)
+ monitor=ctx.createScriptProcessor(512,2,2)
+ const nativeCreateGain=ctx.createGain.bind(ctx)
+ ctx.createGain=()=>{const g=nativeCreateGain();const connect=g.connect.bind(g);g.connect=(dest,...args)=>connect(dest===ctx.destination?monitor:dest,...args);return g}
+ monitor.onaudioprocess=e=>{
+  let peak=0
+  for(let c=0;c<2;c++){const i=e.inputBuffer.getChannelData(c),o=e.outputBuffer.getChannelData(c);o.set(i);for(const v of i)peak=Math.max(peak,Math.abs(v))}
+  window.audioSamples.push({t:performance.now(),id:run?.id??null,peak})
+ }
+ monitor.connect(ctx.destination)
+ window.actualRate=ctx.sampleRate
+ return ctx
+})
+window.ready=new Promise(resolve=>window.addEventListener('message',e=>{
+ if(e.source!==f.contentWindow||e.origin!=='null')return
+ const m=e.data
+ if(m.kind==='READY'){resolve();return}
+ if(m.kind==='READY_AUDIO'){
+  if(!boundary?.receive({origin:e.origin,source:e.source,data:{kind:'LOADED',id:m.id}}))throw Error('Protocol rejected ready')
+ }
+ if(m.kind==='PCM'){
+  const admitted=boundary?.receive(e)
+  if(!admitted){window.rejected.push({id:m.id,seq:m.seq,t:performance.now()});return}
+  run.seq=m.seq;const pcm=new Int16Array(m.buffer);let peak=0;for(const v of pcm)peak=Math.max(peak,Math.abs(v))
+  if(peak){run.nonzero++;run.peak=Math.max(run.peak,peak)}
+  if(sink.play(admitted)){window.scheduled.push({id:m.id,t:performance.now()});run.maxNodes=Math.max(run.maxNodes,sink.liveNodes)}
+  else run.dropped++
+  const credit=boundary.acknowledge('PCM',m.seq)
+  if(credit)send({kind:'ACK',seq:credit.seq,id:credit.id})
+ }else{
+  if(m.kind==='DONE'||m.kind==='STOPPED'){
+   if(!boundary?.receive(e))throw Error('Protocol rejected terminal')
+   sink.stopRun(m.id)
+  }
+  window.records.push({...m,t:performance.now()})
+ }
+}))
+document.querySelector('#run').onclick=async()=>{
+ const n=++id;boundary=createPygameRunBoundary(f.contentWindow,n);run={id:n,seq:0,nonzero:0,peak:0,dropped:0,maxNodes:0}
+ sink.beginRunFromGesture(n) // Must precede any await, including asset fetch.
+ window.started=n;window.assetStart=performance.now()
+ await new Promise(r=>setTimeout(r,window.delayAssets))
+ const [js,wasm,stdlib,pygame,hit,miss]=await Promise.all(['static-pygame.js','static-pygame.wasm','python313.zip','pygame-pure.zip','hit.wav','miss.wav'].map(async x=>(await fetch(x)).arrayBuffer()))
+ if(id!==n||boundary.phase()!=='loading')return
+ send({kind:'INIT',id:n,mode:window.mode,js,wasm,stdlib,pygame,hit,miss})
+}
+document.querySelector('#enable').onclick=()=>sink.enableFromGesture()
+document.querySelector('#stop').onclick=()=>{if(!run)return;sink.stopRun(run.id);window.stoppedAt=performance.now();const msg=boundary.requestStop();if(msg)send(msg)}
+window.stats=()=>({...run,activeNodes:sink.liveNodes,audible:sink.audible,rate:window.actualRate})
+window.delayNext=()=>send({kind:'DELAY_NEXT',id:run.id})
+window.dispose=()=>sink.dispose()
+f.src='/frame.html'
+</script>

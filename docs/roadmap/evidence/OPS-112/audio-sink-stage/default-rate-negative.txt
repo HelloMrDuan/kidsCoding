@@ -1,0 +1,19 @@
+AUDIO {"name":"first-hit","id":1,"done":{"result":1,"blocks":25,"nonzero":9,"dropped":0,"clockSkip":0,"peak":8519,"opens":1,"closes":1,"pumps":25},"output":"play | score 10 | lives 3 | bricks 2 | vx 0 | vy 4 | events hit","host":{"id":1,"seq":25,"nonzero":9,"peak":8519,"dropped":0,"maxNodes":4,"activeNodes":0,"audible":false,"rate":44100},"monitorBlocks":10,"gesture":[{"gesture":true,"t":130,"blocked":false}],"assetStart":160.30000000074506}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+44100 !== 48000
+
+    at file:///tmp/kc-runtime-recovery/audio-sink-generated/run-audio.mjs:45:126 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 44100,
+  expected: 48000,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

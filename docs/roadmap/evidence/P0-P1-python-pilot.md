@@ -93,3 +93,7 @@
 ### OPS-112 真实产品源码协议第一步
 
 [干净开发分支 f765888c](https://github.com/HelloMrDuan/kidsCoding/commit/f765888c26eac42d618fa7fa36515d19b6429ceb)，仅新增两个独立 TS 文件，实际产品可信父页帧/PCM/Stop验证边界，Vitest 9/9；原 stack 上真实 Chrome 640×360/音频诊断使用这次编译 TS 模块重复通过，见 [真实证据](OPS-112/protocol-stage/README.md)。为避免额外发布未确认语音，干净组件基于最新 main 且无对应两 MP3，保留原 stack 及其全部成果、无公开运行二进制。正式集成尚待。
+
+### OPS-112 产品 WebAudio 生命周期第二步
+
+[源码提交 7307ec1d](https://github.com/HelloMrDuan/kidsCoding/commit/7307ec1dfd2341ead6951f6122f0e9780196e36b) 延续干净组件分支，新增真实宿主 AudioSink 与6项测试；合计15/15并独立严格 TS 成功。[协议上一提交 CI](https://github.com/HelloMrDuan/kidsCoding/actions/runs/51777763623) 421文件4373通过、2预期失败，Scratch13/13，Blockly83通过7跳过、build success、wake-machine skipped。[固定真实浏览器音频生命周期](OPS-112/audio-sink-stage/README.md)：首次Run手势先于资源await、默认44100和请求48000、真实数字音频、设备不可用同得分状态、Stop后零/迟到包拒绝/新run恢复均通过。尚不代表正式课堂产品路由、真实手机或独立验收；不部署、不发布运行二进制、不新增开放。
