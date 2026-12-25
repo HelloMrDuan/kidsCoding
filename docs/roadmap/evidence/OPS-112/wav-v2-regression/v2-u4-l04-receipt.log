@@ -1,0 +1,32 @@
+GATE_PHASE P1-U4-L04
+EDIT P1-U4-L04 0 import asyncio
+import pygame
+
+
+pygame.display.init()
+pygame.font.init()
+screen = pygame.display.set_
+RUN P1-U4-L04 0
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U4-L04 0 {"level": 3, "score": 120, "life": 2}
+
+EDIT P1-U4-L04 1 import asyncio
+import pygame
+
+
+pygame.display.init()
+pygame.font.init()
+screen = pygame.display.set_
+RUN P1-U4-L04 1
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U4-L04 1 Invalid JSON
+
+REAL_SAVE_DELETE_EMPTY_RESTORE original {"initial":{"state":"d266df3b","status":"41201931"},"saved":{"state":"d266df3b","status":"14145fb2"},"newGame":{"state":"9e4e9a83","status":"d9fbadf4"},"loaded":{"state":"d266df3b","status":"68f1628e"},"deleted":{"state":"d266df3b","status":"fbc5dee2"},"newAgain":{"state":"9e4e9a83","status":"d9fbadf4"},"empty":{"state":"9e4e9a83","status":"c669237a"},"bad":{"state":"9e4e9a83","status":"c2ba3c09"},"emptyAgain":{"state":"9e4e9a83","status":"c669237a"}}
+REAL_SAVE_DELETE_EMPTY_RESTORE draft {"initial":{"state":"d266df3b","status":"41201931"},"saved":{"state":"d266df3b","status":"14145fb2"},"newGame":{"state":"9e4e9a83","status":"d9fbadf4"},"loaded":{"state":"d266df3b","status":"68f1628e"},"deleted":{"state":"d266df3b","status":"fbc5dee2"},"newAgain":{"state":"9e4e9a83","status":"d9fbadf4"},"empty":{"state":"9e4e9a83","status":"c669237a"},"bad":{"state":"9e4e9a83","status":"c2ba3c09"},"emptyAgain":{"state":"9e4e9a83","status":"c669237a"}}
+DRAFT_REPLAY {"initial":{"state":"d266df3b","status":"41201931"},"newGame":{"state":"9e4e9a83","status":"d9fbadf4"},"empty":{"state":"9e4e9a83","status":"c669237a"}}
+NEGATIVE_DELETE_NOOP {"state":"d266df3b","status":"68f1628e"}
+NEGATIVE_EMPTY_MUTATES_STATE {"state":"61871f21","status":"c669237a"}
+REAL_SAVE_DELETE_EMPTY_RESTORE restored {"initial":{"state":"d266df3b","status":"41201931"},"saved":{"state":"d266df3b","status":"14145fb2"},"newGame":{"state":"9e4e9a83","status":"d9fbadf4"},"loaded":{"state":"d266df3b","status":"68f1628e"},"deleted":{"state":"d266df3b","status":"fbc5dee2"},"newAgain":{"state":"9e4e9a83","status":"d9fbadf4"},"empty":{"state":"9e4e9a83","status":"c669237a"},"bad":{"state":"9e4e9a83","status":"c2ba3c09"},"emptyAgain":{"state":"9e4e9a83","status":"c669237a"}}
+FRESH_SESSION_EMPTY {"state":"d266df3b","status":"c669237a"} REVIEW_REQUIRED

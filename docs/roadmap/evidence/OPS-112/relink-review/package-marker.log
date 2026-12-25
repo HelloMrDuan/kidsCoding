@@ -1,0 +1,34 @@
+application/runtime.o: OK
+application/worker-audio.o: OK
+port-archives/libSDL2.a: OK
+port-archives/libSDL2_image-bmp-gif-jpg-lbm-pcx-png-pnm-qoi-svg-tga-xcf-xpm-xv.a: OK
+port-archives/libSDL2_mixer.a: OK
+port-archives/libSDL2_ttf.a: OK
+port-archives/libbz2.a: OK
+port-archives/libfreetype.a: OK
+port-archives/libharfbuzz.a: OK
+port-archives/libjpeg.a: OK
+port-archives/libpng.a: OK
+port-archives/libsqlite3.a: OK
+port-archives/libz.a: OK
+pygame-objects/SDL_gfxPrimitives.o: OK
+pygame-objects/base.o: OK
+pygame-objects/bitmask.o: OK
+pygame-objects/cython-audio.o: OK
+pygame-objects/cython-mixer.o: OK
+pygame-objects/cython-sdl2.o: OK
+pygame-objects/cython-video.o: OK
+pygame-objects/rotozoom.o: OK
+python-archives/libHacl_Hash_SHA2.a: OK
+python-archives/libexpat.a: OK
+python-archives/libmpdec.a: OK
+python-archives/libpython3.13.a: OK
+sdl-dummy-objects/SDL_nullevents.o: OK
+sdl-dummy-objects/SDL_nullframebuffer.o: OK
+sdl-dummy-objects/SDL_nullvideo.o: OK
+sdl-dummy-objects/SDL_video.o: OK
+Setting up EMSDK environment (suppress these messages with EMSDK_QUIET=1)
+Setting environment variables:
+Clearing existing environment variable: EMSDK_ROOT
+bddff642f459b56d6ff39c1c8c07ec5f52544e9ab8b96eb70a052ce3fbcf3565  static-pygame.js
+d10e03f95448aac01c236364bd51d40dbc160fc4e84c260a6dc6f44b20388afa  static-pygame.wasm

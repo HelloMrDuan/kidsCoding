@@ -1,0 +1,217 @@
+GATE_PHASE P1-U4-L06
+EDIT P1-U4-L06 0             self.state, self.outcome = "game_over", "LOSE"
+        elif self.score >= 20:
+          
+RUN P1-U4-L06 0
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U4-L06 0 menu - 3 0 0
+
+EDIT P1-U4-L06 1             self.state, self.outcome = "game_over", "LOSE"
+        elif self.score >= 20:
+          
+RUN P1-U4-L06 1
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U4-L06 1 menu - 3 0 0
+
+NATURAL_WIN_DODGE {"ship":32,"enemies":[{"x":70,"top":273,"bottom":292,"center":282.5},{"x":155,"top":170,"bottom":189,"center":179.5},{"x":240,"top":66,"bottom":85,"center":75.5}],"title":"54bdb778","motion":"fb177a48"}
+LIVE_WIN {"ship":32,"enemies":[{"x":70,"top":104,"bottom":123,"center":113.5},{"x":155,"top":0,"bottom":15,"center":7.5},{"x":410,"top":320,"bottom":339,"center":329.5},{"x":495,"top":212,"bottom":231,"center":221.5}],"title":"d5c78ea7","motion":"fbd18938"} PLAY menu - 1 0 3 0 0
+PLAY playing - 1 0 3 0 0
+PLAY playing - 1 1 3 0 0
+PLAY paused - 1 1 3 0 0
+PLAY playing - 1 1 3 0 0
+PLAY playing - 1 2 3 0 0
+PLAY playing - 1 3 3 0 0
+PLAY playing - 2 4 3 0 0
+PLAY playing - 2 5 3 0 0
+PLAY playing - 2 6 3 0 0
+PLAY playing - 2 7 3 0 0
+PLAY playing - 3 8 3 0 0
+PLAY playing - 3 9 3 0 0
+PLAY playing - 3 10 3 0 0
+PLAY playing - 3 11 3 0 0
+PLAY playing - 4 12 3 0 0
+PLAY playing - 4 13 3 0 0
+PLAY playing - 4 14 3 0 0
+PLAY playing - 4 15 3 0 0
+PLAY playing - 5 16 3 0 0
+PLAY playing - 5 17 3 0 0
+PLAY playing - 5 18 3 0 0
+PLAY playing - 5 19 3 0 0
+PLAY game_over WIN 5 20 3 0 1
+
+NATURAL_COLLISION 0 {"ship":80,"enemies":[{"x":70,"top":243,"bottom":262,"center":252.5},{"x":155,"top":140,"bottom":159,"center":149.5},{"x":240,"top":36,"bottom":55,"center":45.5}],"title":"c7adc408","motion":"839c58d8"} PLAY menu - 1 0 3 0 0
+PLAY playing - 1 0 3 0 0
+PLAY playing - 1 1 3 0 0
+PLAY paused - 1 1 3 0 0
+PLAY playing - 1 1 3 0 0
+PLAY playing - 1 2 3 0 0
+PLAY playing - 1 3 3 0 0
+PLAY playing - 2 4 3 0 0
+PLAY playing - 2 5 3 0 0
+PLAY playing - 2 6 3 0 0
+PLAY playing - 2 7 3 0 0
+PLAY playing - 3 8 3 0 0
+PLAY playing - 3 9 3 0 0
+PLAY playing - 3 10 3 0 0
+PLAY playing - 3 11 3 0 0
+PLAY playing - 4 12 3 0 0
+PLAY playing - 4 13 3 0 0
+PLAY playing - 4 14 3 0 0
+PLAY playing - 4 15 3 0 0
+PLAY playing - 5 16 3 0 0
+PLAY playing - 5 17 3 0 0
+PLAY playing - 5 18 3 0 0
+PLAY playing - 5 19 3 0 0
+PLAY game_over WIN 5 20 3 0 1
+PLAY menu - 1 0 3 0 1
+PLAY playing - 1 0 3 0 1
+PLAY playing - 1 1 3 0 1
+PLAY playing - 1 2 3 0 1
+PLAY playing - 1 3 3 0 1
+PLAY playing - 1 3 2 1 1
+
+NATURAL_COLLISION 1 {"ship":152,"enemies":[{"x":155,"top":244,"bottom":263,"center":253.5},{"x":240,"top":141,"bottom":160,"center":150.5},{"x":325,"top":38,"bottom":57,"center":47.5}],"title":"b8f17f34","motion":"96029298"} PLAY menu - 1 0 3 0 0
+PLAY playing - 1 0 3 0 0
+PLAY playing - 1 1 3 0 0
+PLAY paused - 1 1 3 0 0
+PLAY playing - 1 1 3 0 0
+PLAY playing - 1 2 3 0 0
+PLAY playing - 1 3 3 0 0
+PLAY playing - 2 4 3 0 0
+PLAY playing - 2 5 3 0 0
+PLAY playing - 2 6 3 0 0
+PLAY playing - 2 7 3 0 0
+PLAY playing - 3 8 3 0 0
+PLAY playing - 3 9 3 0 0
+PLAY playing - 3 10 3 0 0
+PLAY playing - 3 11 3 0 0
+PLAY playing - 4 12 3 0 0
+PLAY playing - 4 13 3 0 0
+PLAY playing - 4 14 3 0 0
+PLAY playing - 4 15 3 0 0
+PLAY playing - 5 16 3 0 0
+PLAY playing - 5 17 3 0 0
+PLAY playing - 5 18 3 0 0
+PLAY playing - 5 19 3 0 0
+PLAY game_over WIN 5 20 3 0 1
+PLAY menu - 1 0 3 0 1
+PLAY playing - 1 0 3 0 1
+PLAY playing - 1 1 3 0 1
+PLAY playing - 1 2 3 0 1
+PLAY playing - 1 3 3 0 1
+PLAY playing - 1 3 2 1 1
+PLAY playing - 2 4 2 1 1
+PLAY playing - 2 4 1 2 1
+
+NATURAL_COLLISION 2 {"ship":232,"enemies":[{"x":240,"top":241,"bottom":260,"center":250.5},{"x":325,"top":138,"bottom":157,"center":147.5},{"x":410,"top":26,"bottom":45,"center":35.5}],"title":"c4050008","motion":"9700b18"} PLAY menu - 1 0 3 0 0
+PLAY playing - 1 0 3 0 0
+PLAY playing - 1 1 3 0 0
+PLAY paused - 1 1 3 0 0
+PLAY playing - 1 1 3 0 0
+PLAY playing - 1 2 3 0 0
+PLAY playing - 1 3 3 0 0
+PLAY playing - 2 4 3 0 0
+PLAY playing - 2 5 3 0 0
+PLAY playing - 2 6 3 0 0
+PLAY playing - 2 7 3 0 0
+PLAY playing - 3 8 3 0 0
+PLAY playing - 3 9 3 0 0
+PLAY playing - 3 10 3 0 0
+PLAY playing - 3 11 3 0 0
+PLAY playing - 4 12 3 0 0
+PLAY playing - 4 13 3 0 0
+PLAY playing - 4 14 3 0 0
+PLAY playing - 4 15 3 0 0
+PLAY playing - 5 16 3 0 0
+PLAY playing - 5 17 3 0 0
+PLAY playing - 5 18 3 0 0
+PLAY playing - 5 19 3 0 0
+PLAY game_over WIN 5 20 3 0 1
+PLAY menu - 1 0 3 0 1
+PLAY playing - 1 0 3 0 1
+PLAY playing - 1 1 3 0 1
+PLAY playing - 1 2 3 0 1
+PLAY playing - 1 3 3 0 1
+PLAY playing - 1 3 2 1 1
+PLAY playing - 2 4 2 1 1
+PLAY playing - 2 4 1 2 1
+PLAY playing - 2 5 1 2 1
+PLAY game_over LOSE 2 5 0 3 1
+
+LIVE_LOSE {"ship":232,"enemies":[{"x":325,"top":178,"bottom":197,"center":187.5},{"x":410,"top":66,"bottom":85,"center":75.5}],"title":"ab5a497a","motion":"38db2e98"} PLAY menu - 1 0 3 0 0
+PLAY playing - 1 0 3 0 0
+PLAY playing - 1 1 3 0 0
+PLAY paused - 1 1 3 0 0
+PLAY playing - 1 1 3 0 0
+PLAY playing - 1 2 3 0 0
+PLAY playing - 1 3 3 0 0
+PLAY playing - 2 4 3 0 0
+PLAY playing - 2 5 3 0 0
+PLAY playing - 2 6 3 0 0
+PLAY playing - 2 7 3 0 0
+PLAY playing - 3 8 3 0 0
+PLAY playing - 3 9 3 0 0
+PLAY playing - 3 10 3 0 0
+PLAY playing - 3 11 3 0 0
+PLAY playing - 4 12 3 0 0
+PLAY playing - 4 13 3 0 0
+PLAY playing - 4 14 3 0 0
+PLAY playing - 4 15 3 0 0
+PLAY playing - 5 16 3 0 0
+PLAY playing - 5 17 3 0 0
+PLAY playing - 5 18 3 0 0
+PLAY playing - 5 19 3 0 0
+PLAY game_over WIN 5 20 3 0 1
+PLAY menu - 1 0 3 0 1
+PLAY playing - 1 0 3 0 1
+PLAY playing - 1 1 3 0 1
+PLAY playing - 1 2 3 0 1
+PLAY playing - 1 3 3 0 1
+PLAY playing - 1 3 2 1 1
+PLAY playing - 2 4 2 1 1
+PLAY playing - 2 4 1 2 1
+PLAY playing - 2 5 1 2 1
+PLAY game_over LOSE 2 5 0 3 1
+
+NATURAL_60_SECOND_COMPLETION 61970 PLAY menu - 1 0 3 0 0
+PLAY playing - 1 0 3 0 0
+PLAY playing - 1 1 3 0 0
+PLAY paused - 1 1 3 0 0
+PLAY playing - 1 1 3 0 0
+PLAY playing - 1 2 3 0 0
+PLAY playing - 1 3 3 0 0
+PLAY playing - 2 4 3 0 0
+PLAY playing - 2 5 3 0 0
+PLAY playing - 2 6 3 0 0
+PLAY playing - 2 7 3 0 0
+PLAY playing - 3 8 3 0 0
+PLAY playing - 3 9 3 0 0
+PLAY playing - 3 10 3 0 0
+PLAY playing - 3 11 3 0 0
+PLAY playing - 4 12 3 0 0
+PLAY playing - 4 13 3 0 0
+PLAY playing - 4 14 3 0 0
+PLAY playing - 4 15 3 0 0
+PLAY playing - 5 16 3 0 0
+PLAY playing - 5 17 3 0 0
+PLAY playing - 5 18 3 0 0
+PLAY playing - 5 19 3 0 0
+PLAY game_over WIN 5 20 3 0 1
+PLAY menu - 1 0 3 0 1
+PLAY playing - 1 0 3 0 1
+PLAY playing - 1 1 3 0 1
+PLAY playing - 1 2 3 0 1
+PLAY playing - 1 3 3 0 1
+PLAY playing - 1 3 2 1 1
+PLAY playing - 2 4 2 1 1
+PLAY playing - 2 4 1 2 1
+PLAY playing - 2 5 1 2 1
+PLAY game_over LOSE 2 5 0 3 1
+60-second session complete
+
+DRAFT_REPLAY_MENU
+NEGATIVE_PAUSE_MOVES
+NEGATIVE_RETRY_STALE {"ship":320,"enemies":[{"x":70,"top":163,"bottom":182,"center":172.5},{"x":155,"top":60,"bottom":79,"center":69.5}],"title":"8d73fffd","motion":"a590cd58"}
+RESTORED_PAUSE_RETRY REVIEW_REQUIRED

@@ -1,0 +1,9 @@
+
+ RUN  v4.1.2 /workspace/scratch/a834919e6bbe/kidsCoding-restored/apps/web
+
+
+ Test Files  2 passed (2)
+      Tests  4 passed (4)
+   Start at  05:22:10
+   Duration  2.38s (transform 1.04s, setup 219ms, import 1.24s, tests 17ms, environment 1.96s)
+

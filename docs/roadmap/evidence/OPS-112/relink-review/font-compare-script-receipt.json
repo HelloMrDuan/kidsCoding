@@ -1,0 +1,23 @@
+{
+  "sourceSha256": "b6244d97aae82b6fb4eaaab00604c065f2b48bce3a44def5a23545607ac29dda",
+  "ttfSha256": "bf9251269f11e4b35582a99376096deee3d0c4973a459cbd97b0bebc01f440ad",
+  "sourceEncodedCharacters": 641,
+  "ttfEncodedCharacters": 641,
+  "missingInSource": [],
+  "extraInSource": [],
+  "widthMismatches": [],
+  "glyphNameMismatches": [
+    [
+      "0x2206",
+      "Delta",
+      "Delta.1"
+    ]
+  ],
+  "unitsPerEm": 1000,
+  "geometry": {
+    "encodedOutlineBoundsCompared": 641,
+    "emptyMismatch": [],
+    "within2FontUnits": 641,
+    "maximumDeltaFontUnits": 0.859369
+  }
+}

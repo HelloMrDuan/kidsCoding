@@ -1,0 +1,11 @@
+78d16670da770a777a1c3695d7dd177bd7ac5a79ff4ac9b8983f40c1a1f12ea9  emsdk-4.0.9/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libGL-getprocaddr.a
+3731d6ecf60e35b68573387cb9804c9bd3fa7594284245df4d8ef95933e927ba  emsdk-4.0.9/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libal.a
+3770f02b4685ef5cbcb6d04002d402b707a82dc746db9d098ca75cbb6b70e38e  emsdk-4.0.9/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libhtml5.a
+d1045d9c40fc37d3261f2140d5d2f985f79bfb80c86ef73fbc40ea9759b5d9fb  emsdk-4.0.9/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libstubs.a
+691f4f2cae6152bd3df0995f373a024726ead7e8730b967fbb18382e66b65774  emsdk-4.0.9/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libnoexit.a
+020722e313b6e71241534b837daf676d26eeab2318e1b8ef58c21268998b94ee  emsdk-4.0.9/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libc.a
+d6408b4b4dc5951f9315855286e6632ba4f404398820f99af479ab2e3cae0669  emsdk-4.0.9/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libdlmalloc.a
+f74e19f721f290fdf0db1523c97429d87005562c4f6235ecf7ccf22bc96fcc22  emsdk-4.0.9/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libcompiler_rt.a
+9bc9abad5e5de60d0f70a52589cd2a602bc7f9e8530635cd1bcc751ca449e73d  emsdk-4.0.9/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libc++-noexcept.a
+db681dbfc62bf03929110dcc571c83673a0c0c16fff06682b0fe13bb7317a245  emsdk-4.0.9/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libc++abi-noexcept.a
+7ee980ea0d4bb372639b63d2e54b6368b929f2c88379e499b4181fb43b48066a  emsdk-4.0.9/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libsockets.a

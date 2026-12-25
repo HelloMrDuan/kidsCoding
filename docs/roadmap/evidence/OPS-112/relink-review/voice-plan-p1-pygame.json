@@ -1,0 +1,3813 @@
+{
+  "schemaVersion": 1,
+  "status": "planning-only-not-approved-for-generation-or-index-publication",
+  "summary": {
+    "lessonIds": [
+      "P1-U3-L01",
+      "P1-U3-L02",
+      "P1-U3-L03",
+      "P1-U3-L04",
+      "P1-U3-L05",
+      "P1-U3-L06",
+      "P1-U3-PROJECT",
+      "P1-U4-L01",
+      "P1-U4-L02",
+      "P1-U4-L03",
+      "P1-U4-L04",
+      "P1-U4-L05",
+      "P1-U4-L06",
+      "P1-U4-PROJECT"
+    ],
+    "refs": 210,
+    "pendingRefs": 210,
+    "legacyProsodyUniqueJobs": 208,
+    "exactExisting": 0,
+    "existingIndexEntries": 3872,
+    "indexSHA256": "fc48e0c45709d092cf8c612fe03c68ad420b0bf4ef652313b539c129cc1250fa",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "providerProductionApproved": false,
+    "audioGenerated": 0
+  },
+  "entries": [
+    {
+      "lessonId": "P1-U3-L01",
+      "lessonTitle": "创建游戏窗口",
+      "audioKey": "P1-U3-L01/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "上一单元在循环中接收玩家指令。今天每一帧都读取事件，并把新画面送到屏幕上。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "e62ab6fdc0704841b8d0457ede92ce253db13fec1761c9f3bbbcb2e36e222f98",
+      "proposedFile": "/audio/coach/v1/e62ab6fdc0704841b8d0457e.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L01",
+      "lessonTitle": "创建游戏窗口",
+      "audioKey": "P1-U3-L01/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "一帧是一张画面。每轮先收集事件，然后清屏、画图、刷新并把控制权交还浏览器。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "73e360563993d650b366fa94f24800dc2ad40e7fae3cbf002dffc29d2a76bf3b",
+      "proposedFile": "/audio/coach/v1/73e360563993d650b366fa94.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L01",
+      "lessonTitle": "创建游戏窗口",
+      "audioKey": "P1-U3-L01/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "初始化 Pygame 并创建 640×360 窗口。。按清屏、绘制、flip 的顺序更新画面。。处理关闭事件并释放窗口。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "ee37086f746c6aabaccaef363a5b87a22c17bc2bbd2eef16fc56c1734f5415fb",
+      "proposedFile": "/audio/coach/v1/ee37086f746c6aabaccaef36.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L01",
+      "lessonTitle": "创建游戏窗口",
+      "audioKey": "P1-U3-L01/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "先给你的小游戏搭一个舞台。从屏幕左边跑过的小方块，会告诉你程序是不是还在画下一帧。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "8796aef489a53d6f038b757d80423582ecbd298d49fbb3d09c93c1718d8ccedf",
+      "proposedFile": "/audio/coach/v1/8796aef489a53d6f038b757d.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L01",
+      "lessonTitle": "创建游戏窗口",
+      "audioKey": "P1-U3-L01/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "起始窗口宽度写成了 600。修到 640×360 后，比较连续绘制 1 帧和 3 帧时的输出。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "15fb5180c469748413410c9471df5ffa9353517134909f555dfddd5e392a6b6d",
+      "proposedFile": "/audio/coach/v1/15fb5180c469748413410c94.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L01",
+      "lessonTitle": "创建游戏窗口",
+      "audioKey": "P1-U3-L01/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "观察输出开头的宽和高。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "b8405ccb8f9f4648e22b6d549822b691064847b611d3df6546cff947fa74569a",
+      "proposedFile": "/audio/coach/v1/b8405ccb8f9f4648e22b6d54.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L01",
+      "lessonTitle": "创建游戏窗口",
+      "audioKey": "P1-U3-L01/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "窗口尺寸来自 set_mode 的参数。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "f635dad57e4420cb72d138741c53a0f524ad0004264565c0599e13685c73544f",
+      "proposedFile": "/audio/coach/v1/f635dad57e4420cb72d13874.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L01",
+      "lessonTitle": "创建游戏窗口",
+      "audioKey": "P1-U3-L01/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "将 WIDTH, HEIGHT 设为 640, 360，保留每帧的 pygame.display.flip()。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "3fd61331e6b4916898b452b9f74ee9de245ab7a97990fd3d4d9ab9284499c71b",
+      "proposedFile": "/audio/coach/v1/3fd61331e6b4916898b452b9.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L01",
+      "lessonTitle": "创建游戏窗口",
+      "audioKey": "P1-U3-L01/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "在第二帧开始前放入 QUIT，错误程序还会画满 3 帧。修好以后，这个用例应只画 1 帧，无关闭事件的用例应画满 3 帧。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "dd54e8c59fc9e59862a036db39982dd700c636904bf2b88d65ac1a99339cd329",
+      "proposedFile": "/audio/coach/v1/dd54e8c59fc9e59862a036db.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L01",
+      "lessonTitle": "创建游戏窗口",
+      "audioKey": "P1-U3-L01/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "比较退出时的 reason。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "b8a81fb4d6f62aec2e75b1c90e3d26c81e7b2fb89d5df2ef74a2949bcb6002a3",
+      "proposedFile": "/audio/coach/v1/b8a81fb4d6f62aec2e75b1c9.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L01",
+      "lessonTitle": "创建游戏窗口",
+      "audioKey": "P1-U3-L01/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "pygame.event.get() 会取到 QUIT，处理后应在绘制前 break。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "596577e0b344f843d95da45df175612439f60d3fffdefbe152b2e67bc9f5970c",
+      "proposedFile": "/audio/coach/v1/596577e0b344f843d95da45d.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L01",
+      "lessonTitle": "创建游戏窗口",
+      "audioKey": "P1-U3-L01/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把 False 改回 event.type == pygame.QUIT，保留 Esc 条件。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "3c06b813a73d7f58733efcc29dd606fba8c30aa7d075a3a1d6f3d8cafc7ecf2e",
+      "proposedFile": "/audio/coach/v1/3c06b813a73d7f58733efcc2.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L01",
+      "lessonTitle": "创建游戏窗口",
+      "audioKey": "P1-U3-L01/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先选一组新的 RGB 背景色并核对左上角像素。再把方块改成圆形，让跑过的图形保持同一种颜色，停止重开后检查它仍从左边出发。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "107d76064fad1fed6f29e5a94162475f533c577a615866fffcce4c07c8c37ee2",
+      "proposedFile": "/audio/coach/v1/107d76064fad1fed6f29e5a9.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L01",
+      "lessonTitle": "创建游戏窗口",
+      "audioKey": "P1-U3-L01/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "运行 3 帧，核对尺寸、帧数和背景像素。再按 Esc 停止并重新运行，观察新一轮从左边画起。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "e50e3722379a6a49d419e36cddf68665e44abcfdc72bd394ed42dfcdac7dc9b8",
+      "proposedFile": "/audio/coach/v1/e50e3722379a6a49d419e36c.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L01",
+      "lessonTitle": "创建游戏窗口",
+      "audioKey": "P1-U3-L01/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，让小球移动。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "606e460bc11367db48032d8027d2861f6d3ff7127001fb6bb479aadd89a5c89f",
+      "proposedFile": "/audio/coach/v1/606e460bc11367db48032d80.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L02",
+      "lessonTitle": "让小球移动",
+      "audioKey": "P1-U3-L02/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "上一课用循环画出每一帧。现在让相邻两帧的小球有不同的横坐标。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "ec537e61ab5676437c4d32f57a155358e5c61637f5b272e45ca78b04c5188629",
+      "proposedFile": "/audio/coach/v1/ec537e61ab5676437c4d32f5.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L02",
+      "lessonTitle": "让小球移动",
+      "audioKey": "P1-U3-L02/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "把 dt 换算成秒后，每次横向位移是 vx × dt。触墙时把球心放回可见范围并使 vx 指向里面。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "9d18f3781f663ee1624b1debb591c11e4d244e09aada5d32ed4ad81e4b91907c",
+      "proposedFile": "/audio/coach/v1/9d18f3781f663ee1624b1deb.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L02",
+      "lessonTitle": "让小球移动",
+      "audioKey": "P1-U3-L02/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "用速度乘以经过的秒数更新位置。。按小球半径计算左右边界。。比较两个帧长下同样的运动时间。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "cdeaf42b08d93e03c18f11f0c979098acbd1e89065e6123b0c2803560618c7bd",
+      "proposedFile": "/audio/coach/v1/cdeaf42b08d93e03c18f11f0.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L02",
+      "lessonTitle": "让小球移动",
+      "audioKey": "P1-U3-L02/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "测试员发现同一个小球在不同屏幕上速度不同。修好计时，再让它到达墙边时折返。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "31f85ac52d7900bf1b4d68ac327a0a1247aad05e4f4a1656bfe9fc20a011c55f",
+      "proposedFile": "/audio/coach/v1/31f85ac52d7900bf1b4d68ac.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L02",
+      "lessonTitle": "让小球移动",
+      "audioKey": "P1-U3-L02/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "起始程序每帧直接加 vx。修复后，从 100 出发的球用 4 个 50 毫秒或 8 个 25 毫秒的帧，都应该到 140。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "5013c12b771243aedd0969f1ef7b1852f982451cf7ebe20a54579141089138c2",
+      "proposedFile": "/audio/coach/v1/5013c12b771243aedd0969f1.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L02",
+      "lessonTitle": "让小球移动",
+      "audioKey": "P1-U3-L02/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "每帧时间变短时，单帧走的距离也应变短。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "fc3d827df664a73754ff5f7a547e8ff401d4c4a95a637fff4ee087e96e01c44f",
+      "proposedFile": "/audio/coach/v1/fc3d827df664a73754ff5f7a.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L02",
+      "lessonTitle": "让小球移动",
+      "audioKey": "P1-U3-L02/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "vx 的单位是像素/秒，dt 的单位是秒。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "97b3c653878865aea7e19199cabf39f5b6861163e2ccf400c14f71e0ef0baa77",
+      "proposedFile": "/audio/coach/v1/97b3c653878865aea7e19199.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L02",
+      "lessonTitle": "让小球移动",
+      "audioKey": "P1-U3-L02/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用 x += vx * dt 更新横坐标。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "081e33d5da2eee0bf3bb1dc5745f73ceb263bf5a70a235b4dedb7d6dca721807",
+      "proposedFile": "/audio/coach/v1/081e33d5da2eee0bf3bb1dc5.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L02",
+      "lessonTitle": "让小球移动",
+      "audioKey": "P1-U3-L02/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "右墙反弹时把球心摆到了 640，小球露出屏幕。修复后分别从两侧墙边跑 10 帧。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "26d6415066d05e2727f7197c73000f43e5514b546b094bbece486e3f4aa02d87",
+      "proposedFile": "/audio/coach/v1/26d6415066d05e2727f7197c.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L02",
+      "lessonTitle": "让小球移动",
+      "audioKey": "P1-U3-L02/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "贴墙的是球的外缘。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "69a401a53c8f2813775392c524740528895a2dfc9333e1aa8f02fcc3b69b5c2b",
+      "proposedFile": "/audio/coach/v1/69a401a53c8f2813775392c5.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L02",
+      "lessonTitle": "让小球移动",
+      "audioKey": "P1-U3-L02/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "左边最小球心是 RADIUS，右边最大球心是 WIDTH - RADIUS。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "ad4266503df4a0bef0b11e98621ba51fc2f9085267f022fd6c519219569f2300",
+      "proposedFile": "/audio/coach/v1/ad4266503df4a0bef0b11e98.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L02",
+      "lessonTitle": "让小球移动",
+      "audioKey": "P1-U3-L02/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "右侧分支返回 WIDTH - RADIUS, -abs(vx)。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "e6016d95771b1e902d5c24d9fbfbcf007c0785db9683bc0e139c98652b75bd4d",
+      "proposedFile": "/audio/coach/v1/e6016d95771b1e902d5c24d9.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L02",
+      "lessonTitle": "让小球移动",
+      "audioKey": "P1-U3-L02/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先把横向速度改小，预测 10 帧走多远。再加一个 y 和竖直速度，让小球还能在上下两边反弹，分别检查四面墙。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "1b026e4c2e636fe967eb6ced37042ebbe5b116d1da75ca9ae2ba5ca61d69d4da",
+      "proposedFile": "/audio/coach/v1/1b026e4c2e636fe967eb6ced.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L02",
+      "lessonTitle": "让小球移动",
+      "audioKey": "P1-U3-L02/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "从任意一侧墙边附近试跑 10 帧，核对反弹前后的速度符号和球心范围 10–630。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "473d8f5c682c1e8d51e23824d861c017e40d5d23c52fb941fcca7b4ef0af17bf",
+      "proposedFile": "/audio/coach/v1/473d8f5c682c1e8d51e23824.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L02",
+      "lessonTitle": "让小球移动",
+      "audioKey": "P1-U3-L02/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，键盘操控飞船。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "f88dcfd63c0a4e96f66a0534a8918cbdb95bad4ab6d0d7769b4710ed53e13ff9",
+      "proposedFile": "/audio/coach/v1/f88dcfd63c0a4e96f66a0534.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L03",
+      "lessonTitle": "键盘操控飞船",
+      "audioKey": "P1-U3-L03/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "上一课用速度和边界控制小球。现在让玩家的方向键决定飞船速度。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "584f065af49b77e9579cf49504460ec03e19441e71bbab4ef3b1683b7ac69756",
+      "proposedFile": "/audio/coach/v1/584f065af49b77e9579cf495.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L03",
+      "lessonTitle": "键盘操控飞船",
+      "audioKey": "P1-U3-L03/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "按下时记录键，松开时移除键。每帧根据还按住的键算方向；左右同时按住时抵消。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "b0f2a4424b374aa54e63a3468e46945c00d55e188962be330a3b40dc200fb435",
+      "proposedFile": "/audio/coach/v1/b0f2a4424b374aa54e63a346.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L03",
+      "lessonTitle": "键盘操控飞船",
+      "audioKey": "P1-U3-L03/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "用 KEYDOWN 和 KEYUP 维护按键集合。。为相反方向定义同时按下时的行为。。用飞船的半宽限制中心坐标。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "5d2e0e30fcd9ffcbadf9ccd5c1b00bdd4adb5433308705867155a41d339974e9",
+      "proposedFile": "/audio/coach/v1/5d2e0e30fcd9ffcbadf9ccd5.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L03",
+      "lessonTitle": "键盘操控飞船",
+      "audioKey": "P1-U3-L03/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "飞船试飞时飞出了屏幕，有时松手也停不下来。请把按键和飞行区域都检查一遍。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "e06bc94982dabc690d483f7cbc97b18ba30bf741a84accb6521b7c800f274c28",
+      "proposedFile": "/audio/coach/v1/e06bc94982dabc690d483f7c.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L03",
+      "lessonTitle": "键盘操控飞船",
+      "audioKey": "P1-U3-L03/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "按右、等一帧、松开右键。错误程序松开后仍在移动。修好后也测试左右同时按住再松开其中一个。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "cc150197c613b2a3f512b9df39b2643ec1508a17c62a90294641b7872a8c0bde",
+      "proposedFile": "/audio/coach/v1/cc150197c613b2a3f512b9df.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L03",
+      "lessonTitle": "键盘操控飞船",
+      "audioKey": "P1-U3-L03/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "检查松手的那一帧，held 里还有哪个键？",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "5b887da1f9223aafac65765346f577bab2e42f1ba4c4eeb7d796b14d09a6d292",
+      "proposedFile": "/audio/coach/v1/5b887da1f9223aafac657653.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L03",
+      "lessonTitle": "键盘操控飞船",
+      "audioKey": "P1-U3-L03/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "KEYUP 需要移除相应的键。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "c4a167cc0b98cd9cb78ceb437a0bad19f0a44c62cdd1c31cb00e3f16a98ce2c8",
+      "proposedFile": "/audio/coach/v1/c4a167cc0b98cd9cb78ceb43.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L03",
+      "lessonTitle": "键盘操控飞船",
+      "audioKey": "P1-U3-L03/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在 KEYUP 分支调用 held.discard(event.key)。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "e9937c741c11d6843956f089f3fd3519384850cd0b0727dcc047df4d1cd1e4c7",
+      "proposedFile": "/audio/coach/v1/e9937c741c11d6843956f089.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L03",
+      "lessonTitle": "键盘操控飞船",
+      "audioKey": "P1-U3-L03/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "接近左边或右边时继续按键。修复中心范围，确保飞船两翼都看得见。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "3692f7f7c0f02255251d920fd889bdd3cf7b53a1857dbe3ebe472b3e3047ac05",
+      "proposedFile": "/audio/coach/v1/3692f7f7c0f02255251d920f.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L03",
+      "lessonTitle": "键盘操控飞船",
+      "audioKey": "P1-U3-L03/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "看中心点时，也数一数机翼到中心的距离。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "a949aaab82b64192aaec46c5f1e0cfa882f7a04edc7f0165eb98b877b153cb9d",
+      "proposedFile": "/audio/coach/v1/a949aaab82b64192aaec46c5.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L03",
+      "lessonTitle": "键盘操控飞船",
+      "audioKey": "P1-U3-L03/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "飞船的左右翼各伸出 18 像素。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "401e0a5bee58cbc5b1aef456700c02da9d63a516f9ef2dd3d6aec8feabaaf4f5",
+      "proposedFile": "/audio/coach/v1/401e0a5bee58cbc5b1aef456.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L03",
+      "lessonTitle": "键盘操控飞船",
+      "audioKey": "P1-U3-L03/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "返回 max(18, min(WIDTH - 18, x))。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "93398ddd82079e4e51a55dafea70854b39f1c043360f32745cb1b780241e4956",
+      "proposedFile": "/audio/coach/v1/93398ddd82079e4e51a55daf.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L03",
+      "lessonTitle": "键盘操控飞船",
+      "audioKey": "P1-U3-L03/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先把飞船速度改成自己的数值，试着预测按键两帧的位移。再加空格键发射，在 KEYDOWN 分支记下发射位置，每帧向上画出移动的一颗光点。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "dc076ff792ae17992894235defe2d911f312bbbed0e2842c473bbc437ff554d8",
+      "proposedFile": "/audio/coach/v1/dc076ff792ae17992894235d.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L03",
+      "lessonTitle": "键盘操控飞船",
+      "audioKey": "P1-U3-L03/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "展示按右、松开、再按左各会怎样，并说明为什么中心的边界要留出 18 像素。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "b2b78790e0f597fdd94e55110f7f304f8e842f95ed7ed0ba65e23be19278530d",
+      "proposedFile": "/audio/coach/v1/b2b78790e0f597fdd94e5511.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L03",
+      "lessonTitle": "键盘操控飞船",
+      "audioKey": "P1-U3-L03/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，障碍物碰撞。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "c63fca8acdcee75879798129831238dd60c18e31dc08d66f944e9cfb94ee76d2",
+      "proposedFile": "/audio/coach/v1/c63fca8acdcee75879798129.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L04",
+      "lessonTitle": "障碍物碰撞",
+      "audioKey": "P1-U3-L04/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "上一课让飞船停在边界内。现在让可以移动的挡板接住球，并用碰撞改变球的方向。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "51b2f2a6eccdb55ba67b4032052c1d77bb9dc4e29c689d87a6aeb67e2e54dafc",
+      "proposedFile": "/audio/coach/v1/51b2f2a6eccdb55ba67b4032.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L04",
+      "lessonTitle": "障碍物碰撞",
+      "audioKey": "P1-U3-L04/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先移动球再检测重叠。挡板只接下落的球；撞中砖块后从列表里删掉它。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "d22fbac4ad9592b2c0f281b176c9309db9de58ca493dd476036ea3ca75a3a8b8",
+      "proposedFile": "/audio/coach/v1/d22fbac4ad9592b2c0f281b1.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L04",
+      "lessonTitle": "障碍物碰撞",
+      "audioKey": "P1-U3-L04/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "区分撞墙时的横向反弹和击中挡板时的纵向反弹。。用 Pygame 的矩形检测识别相撞的物体。。移除击中的砖块并且只加一次分。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "b4e49b108ac1b6679a7ff7dc542dfffd797da59a2bd095a7c4be13ecf2d47e89",
+      "proposedFile": "/audio/coach/v1/b4e49b108ac1b6679a7ff7dc.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L04",
+      "lessonTitle": "障碍物碰撞",
+      "audioKey": "P1-U3-L04/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "用左右键移动挡板，再按空格发球。测试员发现有时球穿过挡板，有时一块砖会反复加分。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "9b1800f429aab8868ce2af88d1fd12656b4e8c57a2d6868336f828b6bae07b50",
+      "proposedFile": "/audio/coach/v1/9b1800f429aab8868ce2af88.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L04",
+      "lessonTitle": "障碍物碰撞",
+      "audioKey": "P1-U3-L04/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让球撞左墙、再单独让球下落到挡板。错误程序只会从墙弹开。修复挡板条件。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "bb1ca7bc559db81f828a7f5a129447e96b985751aec65145a081ef9c970320d1",
+      "proposedFile": "/audio/coach/v1/bb1ca7bc559db81f828a7f5a.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L04",
+      "lessonTitle": "障碍物碰撞",
+      "audioKey": "P1-U3-L04/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "Pygame 的 y 向下增加。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "cbb4506abf3cedf12e0495f482db0069fac9c3db063448f319a98242b8afaff8",
+      "proposedFile": "/audio/coach/v1/cbb4506abf3cedf12e0495f4.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L04",
+      "lessonTitle": "障碍物碰撞",
+      "audioKey": "P1-U3-L04/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "挡板应当只拦住 vy 为正的下落球。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "159337a341f39c35a37f58d7e6ae6b81b12f04c8b9a6b03d269e5b4939920a89",
+      "proposedFile": "/audio/coach/v1/159337a341f39c35a37f58d7.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L04",
+      "lessonTitle": "障碍物碰撞",
+      "audioKey": "P1-U3-L04/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "检查 vy > 0 and ball.colliderect(paddle)，再让球贴住挡板上沿并翻转 vy。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "3b3e76e5d89f48ab4fa24002cbba15f7a9f914ddab2da3324b833074ea17d6c7",
+      "proposedFile": "/audio/coach/v1/3b3e76e5d89f48ab4fa24002.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L04",
+      "lessonTitle": "障碍物碰撞",
+      "audioKey": "P1-U3-L04/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "让球击中一块砖，接着再画一帧，核对它被删除且只加 10 分。再分别命中两块砖。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "0d8cb8bb669f5c64e76f5fd03799704635bd184251e351533577016a3e05a6e1",
+      "proposedFile": "/audio/coach/v1/0d8cb8bb669f5c64e76f5fd0.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L04",
+      "lessonTitle": "障碍物碰撞",
+      "audioKey": "P1-U3-L04/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "积分增加之后，看看砖块列表少了几项。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "a040717b100a73a62295ebe92beb9a204725432840d8c880239efaa9343766cd",
+      "proposedFile": "/audio/coach/v1/a040717b100a73a62295ebe9.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L04",
+      "lessonTitle": "障碍物碰撞",
+      "audioKey": "P1-U3-L04/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "collidelist 返回被撞中砖块的下标，没撞到时是 -1。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "7f8b81cb10144e0107388adc26140f708c6f7b44ce383fea8d4f56243f325f9d",
+      "proposedFile": "/audio/coach/v1/7f8b81cb10144e0107388adc.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L04",
+      "lessonTitle": "障碍物碰撞",
+      "audioKey": "P1-U3-L04/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在 hit != -1 的分支调用 bricks.pop(hit)，再给分。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "9b48446856be4acdd84c3df206215d736d66b56eadf47a68ce4120d8036bf876",
+      "proposedFile": "/audio/coach/v1/9b48446856be4acdd84c3df2.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L04",
+      "lessonTitle": "障碍物碰撞",
+      "audioKey": "P1-U3-L04/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先修改砖块排列，试着只打掉边上的一块。再按碰撞点和挡板中心的距离调整 vx，比较击在左侧和右侧时的出球方向。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "7a83069fcd5b277d963c88571815422bb95926fa374412ea7004da14aaf38cb8",
+      "proposedFile": "/audio/coach/v1/7a83069fcd5b277d963c8857.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L04",
+      "lessonTitle": "障碍物碰撞",
+      "audioKey": "P1-U3-L04/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "分别重放一次撞墙、接球和击砖，用速度符号、砖块数和得分解释三种结果。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "03eb14180f58855ab938f21192cb08d277b02248308076f55dcfb5945487725f",
+      "proposedFile": "/audio/coach/v1/03eb14180f58855ab938f211.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L04",
+      "lessonTitle": "障碍物碰撞",
+      "audioKey": "P1-U3-L04/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，积分生命值与音效。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "954413e12fe2fd038d6178cdb8a231ec65d24f61b005981b8cde2ecb53c22d4f",
+      "proposedFile": "/audio/coach/v1/954413e12fe2fd038d6178cd.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L05",
+      "lessonTitle": "积分生命值与音效",
+      "audioKey": "P1-U3-L05/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "上一课移除砖块时加分。今天把命中和漏球分成两种事件，让它们分别改变积分与生命。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "6236c821809d72d98672ad0fab46691f84550ffe3502048c40d3889874e6b463",
+      "proposedFile": "/audio/coach/v1/6236c821809d72d98672ad0f.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L05",
+      "lessonTitle": "积分生命值与音效",
+      "audioKey": "P1-U3-L05/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "命中和漏球是一次性事件。漏球只有在下一次发球后才可能再次发生。如果运行器提供已授权的 hit.wav 和 miss.wav，feedback 会按事件名播放对应的音效。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "ef8be308cbb62762b14601169cd63af57b859a4b8e9521e6d39a8fb8140843ff",
+      "proposedFile": "/audio/coach/v1/ef8be308cbb62762b1460116.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L05",
+      "lessonTitle": "积分生命值与音效",
+      "audioKey": "P1-U3-L05/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "击砖加 10 分，球落底扣一条生命。。在球落底后等待发球，生命耗尽时停止更新。。把命中和漏球连接到各自的音效，缺少素材时仍可运行。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "4e5940001804936652d0a8fc3b7f54cd5bc9f1e8a12c26637091b54223206e55",
+      "proposedFile": "/audio/coach/v1/4e5940001804936652d0a8fc.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L05",
+      "lessonTitle": "积分生命值与音效",
+      "audioKey": "P1-U3-L05/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "记分牌终于装好了。现在要让玩家看得出自己刚刚打中了砖，还是漏掉了一颗球。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "65cb06859ca793996f622aefda9b88d6865a1ce8c73c0329420b8dedf7eea78a",
+      "proposedFile": "/audio/coach/v1/65cb06859ca793996f622aef.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L05",
+      "lessonTitle": "积分生命值与音效",
+      "audioKey": "P1-U3-L05/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "命中应该加 10 分并产生 hit；漏球只扣一条生命并产生 miss。修好两种反馈，再用混合序列核对。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "5056fc92f7366435b2be487d41e1e076ac810b21c3b848a82d6f74b88e3e0cf2",
+      "proposedFile": "/audio/coach/v1/5056fc92f7366435b2be487d.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L05",
+      "lessonTitle": "积分生命值与音效",
+      "audioKey": "P1-U3-L05/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "每种事件应该走哪条分支？",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "fb221eb9ba08bd661bc047dade724c2ac852e685334b2cacad7b25195d9ec6ff",
+      "proposedFile": "/audio/coach/v1/fb221eb9ba08bd661bc047da.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L05",
+      "lessonTitle": "积分生命值与音效",
+      "audioKey": "P1-U3-L05/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "击砖改变 score 并发出 hit，漏球改变 lives 并发出 miss。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "3fde997b0a188c8f4d3ad643071a44dd5b1dbfc3d34e4d777fbac84a7857028c",
+      "proposedFile": "/audio/coach/v1/3fde997b0a188c8f4d3ad643.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L05",
+      "lessonTitle": "积分生命值与音效",
+      "audioKey": "P1-U3-L05/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在命中分支用 score += 10 和 feedback(\"hit\")。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "613a868d7bcede8cb053496e1a242c4ffe94a0c9c42aa66acb21ccd4d3877ed8",
+      "proposedFile": "/audio/coach/v1/613a868d7bcede8cb053496e.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L05",
+      "lessonTitle": "积分生命值与音效",
+      "audioKey": "P1-U3-L05/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "漏球后多画两帧，观察错误程序继续扣命。修好后等待空格发球，并让第三次落底进入失败状态。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "f63b4455c4ab0fd247c6c9817d950145763a17f3b8c46996ace563377406d4bc",
+      "proposedFile": "/audio/coach/v1/f63b4455c4ab0fd247c6c981.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L05",
+      "lessonTitle": "积分生命值与音效",
+      "audioKey": "P1-U3-L05/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "同一个球为什么再次进入落底分支？",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "f4de7840fbbcc84241069934eb1903dca06ca367b2f7aebd15b3f326f8b7d679",
+      "proposedFile": "/audio/coach/v1/f4de7840fbbcc84241069934.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L05",
+      "lessonTitle": "积分生命值与音效",
+      "audioKey": "P1-U3-L05/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "重置球的位置，再把状态切到 ready。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "bf54c396a6983a2360d06e51a964260189560a151cbdfa8cfa62e08c67cd17b9",
+      "proposedFile": "/audio/coach/v1/bf54c396a6983a2360d06e51.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L05",
+      "lessonTitle": "积分生命值与音效",
+      "audioKey": "P1-U3-L05/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在 lives 大于 0 的分支重设 vx, vy = new_ball()，随后设 state = \"ready\"。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "d66e7faf8bfbdbe04fd596807f60c054272cd3954e3cd9ef55366a0a01efeff8",
+      "proposedFile": "/audio/coach/v1/d66e7faf8bfbdbe04fd59680.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L05",
+      "lessonTitle": "积分生命值与音效",
+      "audioKey": "P1-U3-L05/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先让积分牌在命中时换一种颜色。再给连续击砖加一个自己的连击提示，漏球时把连击清零，并分别重放两种场景。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "9aff01332b65b2b181f968109ae305b62cf46c171ee07bef1777c412cf3773ec",
+      "proposedFile": "/audio/coach/v1/9aff01332b65b2b181f96810.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L05",
+      "lessonTitle": "积分生命值与音效",
+      "audioKey": "P1-U3-L05/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "对比命中、一次漏球和最后一次漏球。请同伴检查积分、剩余生命、等待发球和失败状态。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "1eed19251e21d5708d100563f49480925f243878a92b38fe1a43b6ca676e83d2",
+      "proposedFile": "/audio/coach/v1/1eed19251e21d5708d100563.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L05",
+      "lessonTitle": "积分生命值与音效",
+      "audioKey": "P1-U3-L05/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，打砖块小游戏。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "8e4c308bee0466ff0892465d42e9a6f48de606ed63d01183d088d545c79a789e",
+      "proposedFile": "/audio/coach/v1/8e4c308bee0466ff0892465d.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L06",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-L06/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "已经有画面、操作、碰撞、得分和生命。今天把它们组织成可发球、可结束、可再玩的整局游戏。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "3eec414d8a59af34a25a75e567dc8f9fc1852ae2884336083908fc8ec1c84496",
+      "proposedFile": "/audio/coach/v1/3eec414d8a59af34a25a75e5.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L06",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-L06/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "只有 play 状态移动球与处理碰撞。重开时一起重建球和砖块，重置得分、生命和状态。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "0a6e8d70b551671f37e58cbdc07c62377229152b3083b8837e6c3a509b87e4bf",
+      "proposedFile": "/audio/coach/v1/0a6e8d70b551671f37e58cbd.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L06",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-L06/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "完成等待发球、游戏中、胜利和失败四种状态。。用最后一块砖和第三次漏球分别触发胜负。。通过 R 键或舞台上的 Retry 按钮重建一局。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "f2de480b38cba73ff62c45b891452221a270af68fe86b0c9b65ab917853df5d7",
+      "proposedFile": "/audio/coach/v1/f2de480b38cba73ff62c45b8.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L06",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-L06/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "试玩者清完了最后一块砖，也有人一次都没接到球。给两个人都一个清楚的结局和重玩的办法。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "a72b6dff73421c014bdbbc5efacfd883f3e197c101286864991a06beb6a79610",
+      "proposedFile": "/audio/coach/v1/a72b6dff73421c014bdbbc5e.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L06",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-L06/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误程序打完砖后还在继续。修好后用八次命中进入 win，尝试再漏球。用三次漏球进入 lose 后再按空格。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "c18988bf2775df3a3301eed3bfd86d2e976f8ee7d4aa9a01e4217e6602ad6ed3",
+      "proposedFile": "/audio/coach/v1/c18988bf2775df3a3301eed3.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L06",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-L06/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "胜利的条件能从砖块数量读出。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "21bb61e79adde4d63a3a9e2cdc143869b0fca2b0a1f91f4b8f75277da86a9750",
+      "proposedFile": "/audio/coach/v1/21bb61e79adde4d63a3a9e2c.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L06",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-L06/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "当砖块列表为空，后续帧应跳过 play 的更新。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "5fd674f13e5aeef7d66faa7d161852c13e344e176e4d605c23265bf9e172e186",
+      "proposedFile": "/audio/coach/v1/5fd674f13e5aeef7d66faa7d.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L06",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-L06/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "if not bricks 的分支用 state = \"win\"。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "db217b603fc24282ad334e8f796119297a4fa7c92133694b351cfbbe3f0591d5",
+      "proposedFile": "/audio/coach/v1/db217b603fc24282ad334e8f.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L06",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-L06/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误程序重开后仍保留上一局砖块和得分。修好键盘重试，再亲手试舞台上的 Retry。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "55e2c24077b59d38c51de8d8f723489df56e3980ad10b6fb7fa7123faac7e877",
+      "proposedFile": "/audio/coach/v1/55e2c24077b59d38c51de8d8.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L06",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-L06/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "重开后需要恢复哪些变量？",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "750f47338b23abc3cea518d0062cd22d8d160b6e29a963f2bcad6d7a464b6581",
+      "proposedFile": "/audio/coach/v1/750f47338b23abc3cea518d0.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L06",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-L06/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "鼠标重试分支已经调用 reset()，它给出了整局的新状态。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "e0bc3ddcdf131d9940da200992ac42d81a1ad111163514f0192ed175dd51d181",
+      "proposedFile": "/audio/coach/v1/e0bc3ddcdf131d9940da2009.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L06",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-L06/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "将 R 键分支也改成 bricks, vx, vy, score, lives, state = reset()。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "76ee8b60cb021b0b37345667b952140b24c973790166130da519f1c409cf790f",
+      "proposedFile": "/audio/coach/v1/76ee8b60cb021b0b37345667.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L06",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-L06/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先画出一套自己的砖阵，用实测记录清空砖块前后的差别。再设计第二套砖阵，试着在获胜后用一个键切换，复查新阵的胜负和重玩。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "4a5cff16d8be063cdd4ac91db0378d282b30df39fe12a1b0c11cdb237384ea1f",
+      "proposedFile": "/audio/coach/v1/4a5cff16d8be063cdd4ac91d.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L06",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-L06/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "分别演示胜利、失败和重玩。请同伴核对重开后原本的 8 块砖、0 分和 3 条生命都回来了。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "8439ff94972882522f338582812839a75cbd54abbf6f19a71a5f5db54c7fdf67",
+      "proposedFile": "/audio/coach/v1/8439ff94972882522f338582.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-L06",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-L06/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，打砖块小游戏。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "8e4c308bee0466ff0892465d42e9a6f48de606ed63d01183d088d545c79a789e",
+      "proposedFile": "/audio/coach/v1/8e4c308bee0466ff0892465d.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-PROJECT",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-PROJECT/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "你已经能从窗口、按键和碰撞构造一局打砖块。现在选择自己的规则，并请同伴试玩。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "b4f5d0243bbbdcb690823bd9045f9edac2010da409896fa480ba874f124ac88e",
+      "proposedFile": "/audio/coach/v1/b4f5d0243bbbdcb690823bd9.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-PROJECT",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-PROJECT/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "按输入、更新和绘制来拆解作品。先用小砖阵保证可以玩一局，再调整设计并重跑关键场景。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "e03dd9fe6fc4ca5875298365d30d5a6220e6d4ff8667191e248a4afd05534e06",
+      "proposedFile": "/audio/coach/v1/e03dd9fe6fc4ca5875298365.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-PROJECT",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-PROJECT/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "用自己的砖阵、颜色或挡板难度设计一局。。记录一次正常、一次无操作以及一次边界测试。。演示作品，解释两个设计决定和一项后续改进。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "c07fad85a8c6470e4a1768db4bcc668742756594228d96b17f26fbb21ec49a6a",
+      "proposedFile": "/audio/coach/v1/c07fad85a8c6470e4a1768db.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-PROJECT",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-PROJECT/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "为信标修理站设计一台小游戏。先画出信标砖阵，再决定玩家如何启动、获胜、失败和重试。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "61418291e0c991b258a742191e23c639dc586d35ca79ddebde4dba89c210f416",
+      "proposedFile": "/audio/coach/v1/61418291e0c991b258a74219.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-PROJECT",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-PROJECT/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "同伴打开作品但没有按键。错误程序直接发球。修好初始状态，再用空操作、空格发球和碰墙三种场景复查。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "e26279190c6a88c17bf5793608ca4d39a60c65b6e9f8b251be7a1e33353f6b15",
+      "proposedFile": "/audio/coach/v1/e26279190c6a88c17bf57936.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-PROJECT",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-PROJECT/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "等待发球的状态是 ready。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "faefa987c40382043e33c3d420749cf9c036bfb8e90a6d01af1010efd9654974",
+      "proposedFile": "/audio/coach/v1/faefa987c40382043e33c3d4.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-PROJECT",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-PROJECT/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "只有 KEYDOWN 收到空格时才应从 ready 进入 play。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "a2f3933bebcc35185fc46ae3f3b219843c421c5540a3f093a3b312b772de2e10",
+      "proposedFile": "/audio/coach/v1/a2f3933bebcc35185fc46ae3.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-PROJECT",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-PROJECT/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "让 reset() 返回的最后一项恢复为 \"ready\"。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "6b5a2e97349036e12fb0ede8d62574056c497a7b8f50c765b6295de9f87fa702",
+      "proposedFile": "/audio/coach/v1/6b5a2e97349036e12fb0ede8.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-PROJECT",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-PROJECT/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "样例信标有 8 块砖。先修好单块砖得分过高的问题，再打完并重开。改成自己的砖阵后，写下对应的砖数与满分。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "001c4c6990362258aacd7e9b3a4a0f38afe8e1db79660576d46abdf8580bc543",
+      "proposedFile": "/audio/coach/v1/001c4c6990362258aacd7e9b.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-PROJECT",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-PROJECT/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先只击中第一块砖，看分数增加了多少。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "a3ec93ce11e6f77abb05b809cea612b29aeab76bb26062ae9090166e4f2bc860",
+      "proposedFile": "/audio/coach/v1/a3ec93ce11e6f77abb05b809.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-PROJECT",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-PROJECT/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "参考验收中每块砖值 10 分，8 块砖总共 80 分。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "910034421d450375f457ca382ea42a923801e1dd6ccf7989db3cb6d1ae649b6f",
+      "proposedFile": "/audio/coach/v1/910034421d450375f457ca38.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-PROJECT",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-PROJECT/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把碰撞分支的 score += 20 改为 score += 10。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "2c267163361982335a1c1b8f3fb0f38cf01d6a968e9e046614adac64356df7aa",
+      "proposedFile": "/audio/coach/v1/2c267163361982335a1c1b8f.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-PROJECT",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-PROJECT/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先画自己的砖阵并把它写进 LAYOUT。再改挡板宽度或配色，请同伴试玩并记录一次失败与一次重开。展示时说明两处选择，并为第二种难度写一个新验收例子。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "e6177bdc1ce6c6b2f532b6aaecbdf1a6f0bce8c2c98ffbdacdf19fdd2fc11d0a",
+      "proposedFile": "/audio/coach/v1/e6177bdc1ce6c6b2f532b6aa.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-PROJECT",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-PROJECT/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "保存作品后重开，让同伴走一遍发球、过关和重试。用一条修改前后的记录说明你修过的问题。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "bac48b3bbbc853b95bf65e10cad31b4152751a10d6c157d8d93de2a14a3efe56",
+      "proposedFile": "/audio/coach/v1/bac48b3bbbc853b95bf65e10.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U3-PROJECT",
+      "lessonTitle": "打砖块小游戏",
+      "audioKey": "P1-U3-PROJECT/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，设计游戏菜单。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "4178ab828e05a86fa9cd694da2aca534b06982ab68c4d80a1a84796cd7a7a178",
+      "proposedFile": "/audio/coach/v1/4178ab828e05a86fa9cd694d.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L01",
+      "lessonTitle": "设计游戏菜单",
+      "audioKey": "P1-U4-L01/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "打砖块已经能处理键盘输入，现在给游戏加上开始和结束界面。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "12ff42c3fa37a6e982327b8554b64eb594b0fe8c381d27dabc404673200bf44f",
+      "proposedFile": "/audio/coach/v1/12ff42c3fa37a6e982327b85.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L01",
+      "lessonTitle": "设计游戏菜单",
+      "audioKey": "P1-U4-L01/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "把按键处理和画面绘制分开，按当前游戏状态决定能执行的动作。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "de1e7b8b88b6b9857d515300318a5701750959c8bc56c1dce39e970b99adb81e",
+      "proposedFile": "/audio/coach/v1/de1e7b8b88b6b9857d515300.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L01",
+      "lessonTitle": "设计游戏菜单",
+      "audioKey": "P1-U4-L01/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "画出 menu、playing、game_over 的转移图。让同一个按键只在合适的状态生效",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "185dcd5b847f6db3957b6a53f4623a7924097528570bad1955e75379f04ac939",
+      "proposedFile": "/audio/coach/v1/185dcd5b847f6db3957b6a53.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L01",
+      "lessonTitle": "设计游戏菜单",
+      "audioKey": "P1-U4-L01/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "星港的训练飞船需要先发出起飞信号，进入演练后才能开火。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "336e60edcbc819a341d456f05cc420d1ed3c56e2cebc4ce7211238be8c5234cf",
+      "proposedFile": "/audio/coach/v1/336e60edcbc819a341d456f0.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L01",
+      "lessonTitle": "设计游戏菜单",
+      "audioKey": "P1-U4-L01/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先在菜单按空格，观察 Shots 增长。修复后再验证 Enter 后可以开火。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "478704790bbb7e379bb75de6ab5297f9a3bd59f2de0e2cd82654b8bbb709b8d1",
+      "proposedFile": "/audio/coach/v1/478704790bbb7e379bb75de6.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L01",
+      "lessonTitle": "设计游戏菜单",
+      "audioKey": "P1-U4-L01/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "关注开火条件。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "1755bbecbfad77134ff6d9368b2e906c7fe3ca6dc7911075ba4bbe627cd67672",
+      "proposedFile": "/audio/coach/v1/1755bbecbfad77134ff6d936.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L01",
+      "lessonTitle": "设计游戏菜单",
+      "audioKey": "P1-U4-L01/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "状态与按键都要匹配。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "66aef3c85ad00a7186662ca71ff0301e03921daed6a4a32bdfec6f46d58116b4",
+      "proposedFile": "/audio/coach/v1/66aef3c85ad00a7186662ca7.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L01",
+      "lessonTitle": "设计游戏菜单",
+      "audioKey": "P1-U4-L01/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "让空格分支只在 playing 时运行。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "681a42809491750071b1f23101fb6f4764985f620d6708bfc1758193274b4e9f",
+      "proposedFile": "/audio/coach/v1/681a42809491750071b1f231.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L01",
+      "lessonTitle": "设计游戏菜单",
+      "audioKey": "P1-U4-L01/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先进入演练、开火并按 E 结束。恢复 R 回菜单时的初始计数。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "22f219fa8da22634a3dd8856bf44d05810cd153253f05e2f3ab4f7c3ab336d57",
+      "proposedFile": "/audio/coach/v1/22f219fa8da22634a3dd8856.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L01",
+      "lessonTitle": "设计游戏菜单",
+      "audioKey": "P1-U4-L01/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "重试后的画面正确，计数呢？",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "aa1e8c45c55e53b6bbfe870fa5cf3d072585e348e226beba9773682a3968f004",
+      "proposedFile": "/audio/coach/v1/aa1e8c45c55e53b6bbfe870f.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L01",
+      "lessonTitle": "设计游戏菜单",
+      "audioKey": "P1-U4-L01/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "转移状态时也要清理这一局的数据。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "783331c94404c4a3732d315bbe0df87f16d9fed872a98a1903dd814ef2016354",
+      "proposedFile": "/audio/coach/v1/783331c94404c4a3732d315b.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L01",
+      "lessonTitle": "设计游戏菜单",
+      "audioKey": "P1-U4-L01/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "重试分支同时设置 state 和 shots。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "e9050e6b3055609391bf4b1a9cdb16bd294151f89df0e1d741cabdeacbd90afd",
+      "proposedFile": "/audio/coach/v1/e9050e6b3055609391bf4b1a.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L01",
+      "lessonTitle": "设计游戏菜单",
+      "audioKey": "P1-U4-L01/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "独立设计操作说明。让菜单、演练、结束分别显示各自可用的键，再换一种主菜单装饰。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "bf160e2e608fc0fafa024324f38294d3ff06c0513d2f66922fdc02749028f76c",
+      "proposedFile": "/audio/coach/v1/bf160e2e608fc0fafa024324.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L01",
+      "lessonTitle": "设计游戏菜单",
+      "audioKey": "P1-U4-L01/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "动作既取决于按键，也取决于当前状态。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "c915bcc40aa059b3ff4065b6d439ba90d770f7c39640f70b4e01aa6a91415271",
+      "proposedFile": "/audio/coach/v1/c915bcc40aa059b3ff4065b6.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L01",
+      "lessonTitle": "设计游戏菜单",
+      "audioKey": "P1-U4-L01/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，载入原创角色资源。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "0318d679ff3342081c95223ad0ca7f6980c0d0a77548f07fe6372e00c07921e4",
+      "proposedFile": "/audio/coach/v1/0318d679ff3342081c95223a.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L02",
+      "lessonTitle": "载入原创角色资源",
+      "audioKey": "P1-U4-L02/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "上一课按状态绘制画面，这次把飞船绘制成可重复摆放的独立素材。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "c5914c92eb26ff52fe20f9c79c523c96eb297179055594b9ad5be91c2f8e8c0c",
+      "proposedFile": "/audio/coach/v1/c5914c92eb26ff52fe20f9c7.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L02",
+      "lessonTitle": "载入原创角色资源",
+      "audioKey": "P1-U4-L02/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "用原创几何形状生成 Surface，再用 blit 绘制到屏幕。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "542e6d5f0a709b7b11b78d2609139cfdad2a7ac0516db2990c991c5f53846b6f",
+      "proposedFile": "/audio/coach/v1/542e6d5f0a709b7b11b78d26.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L02",
+      "lessonTitle": "载入原创角色资源",
+      "audioKey": "P1-U4-L02/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "在带透明通道的画布上绘制三色飞船。用 blit 摆放飞船并验证透明边界",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "96e7c495c77ebb2f5741065ff5e55ce8c9069928aca427231e81942e2a28990f",
+      "proposedFile": "/audio/coach/v1/96e7c495c77ebb2f5741065f.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L02",
+      "lessonTitle": "载入原创角色资源",
+      "audioKey": "P1-U4-L02/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "星际探险家要为训练飞船制作自己的标志和推进器。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "67111d55223e0020b568637ad146be05759b17e693ae40d02fb3888fa5f84ba7",
+      "proposedFile": "/audio/coach/v1/67111d55223e0020b568637a.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L02",
+      "lessonTitle": "载入原创角色资源",
+      "audioKey": "P1-U4-L02/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "运行错误版本，留意背景线穿过飞船画布时的变化。恢复透明通道。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "e0ea032c7aeb68b56b85dd7b818560fb8cb96334bcc77e11673ee4a5fb3b4098",
+      "proposedFile": "/audio/coach/v1/e0ea032c7aeb68b56b85dd7b.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L02",
+      "lessonTitle": "载入原创角色资源",
+      "audioKey": "P1-U4-L02/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "检查角落像素。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "04d959988dd7678ab9f74d195e2c9848871f94c69c0ed5b42d95d64174093311",
+      "proposedFile": "/audio/coach/v1/04d959988dd7678ab9f74d19.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L02",
+      "lessonTitle": "载入原创角色资源",
+      "audioKey": "P1-U4-L02/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "alpha 为 0 的像素会露出背景。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "72d41c76a0ebb216d2f82f24b6158d6a950e7e7441b222ee1542eece6f3d6ae8",
+      "proposedFile": "/audio/coach/v1/72d41c76a0ebb216d2f82f24.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L02",
+      "lessonTitle": "载入原创角色资源",
+      "audioKey": "P1-U4-L02/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "构造 Surface 时传入 pygame.SRCALPHA。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "269d8244754f7041545ac883b51e74654be7134f90667ff952bde402375bed7b",
+      "proposedFile": "/audio/coach/v1/269d8244754f7041545ac883.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L02",
+      "lessonTitle": "载入原创角色资源",
+      "audioKey": "P1-U4-L02/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "假设原素材暂时不可用。用程序生成的飞船作为可见占位，并将它画到背景上。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "5468687eb0849fbda4ac180cd620d8b424436278e1eef74126147dd47c4ffc9c",
+      "proposedFile": "/audio/coach/v1/5468687eb0849fbda4ac180c.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L02",
+      "lessonTitle": "载入原创角色资源",
+      "audioKey": "P1-U4-L02/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "已有一张飞船 Surface。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "64a48f8e8333306fb36895d13977bc878f8d170e01568eede6413772eecd3a5f",
+      "proposedFile": "/audio/coach/v1/64a48f8e8333306fb36895d1.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L02",
+      "lessonTitle": "载入原创角色资源",
+      "audioKey": "P1-U4-L02/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "绘制目标是 screen。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "363eb4c9b9c96f806fa1c4b751dd55d2d567e5afc1841085db2f3d004f0730fd",
+      "proposedFile": "/audio/coach/v1/363eb4c9b9c96f806fa1c4b7.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L02",
+      "lessonTitle": "载入原创角色资源",
+      "audioKey": "P1-U4-L02/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "演示和像素检查都调用 screen.blit。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "b02ac63d851d17a6a71fa718e54b702115d38d2067871f63eb720b7fa8d69aca",
+      "proposedFile": "/audio/coach/v1/b02ac63d851d17a6a71fa718.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L02",
+      "lessonTitle": "载入原创角色资源",
+      "audioKey": "P1-U4-L02/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "独立改造三色飞船，再加一种推进器形状，用空格切换。核对角落依然透明。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "32fe015746bbb813195ecdf4897c55b843e582704575d4233588e14d8622e605",
+      "proposedFile": "/audio/coach/v1/32fe015746bbb813195ecdf4.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L02",
+      "lessonTitle": "载入原创角色资源",
+      "audioKey": "P1-U4-L02/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "透明边角会露出星空，飞船上的不透明像素会盖住背景。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "1fc11ff7ca05437d17e1702ef4c9085509ccf09221e4cf39d8683aa0fca0f543",
+      "proposedFile": "/audio/coach/v1/1fc11ff7ca05437d17e1702e.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L02",
+      "lessonTitle": "载入原创角色资源",
+      "audioKey": "P1-U4-L02/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，敌人生成与难度。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "a184a8ef3c2309653e5c889d355f64e75546484a92b3b44de348fcecd09c5b53",
+      "proposedFile": "/audio/coach/v1/a184a8ef3c2309653e5c889d.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L03",
+      "lessonTitle": "敌人生成与难度",
+      "audioKey": "P1-U4-L03/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "飞船已能在屏幕上移动。用同一套更新规则管理一列来袭目标。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "7c3ae763e59b6b121b1b2f684774f366155722d703ab4f77f93182515c4135e0",
+      "proposedFile": "/audio/coach/v1/7c3ae763e59b6b121b1b2f68.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L03",
+      "lessonTitle": "敌人生成与难度",
+      "audioKey": "P1-U4-L03/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "生成频率、速度与数量上限是三项独立的规则。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "5745e71b1cfd6bcb5e7e2f6d75d613bce845104e8599babc8b689510eb3953ef",
+      "proposedFile": "/audio/coach/v1/5745e71b1cfd6bcb5e7e2f6d.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L03",
+      "lessonTitle": "敌人生成与难度",
+      "audioKey": "P1-U4-L03/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "用 level 调整生成间隔和移动速度。限制活动敌人数并回收出界对象",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "2c22abe7778b5b10a5c152c7e72cc8b115005cbef4d290202f9a3036c61d5306",
+      "proposedFile": "/audio/coach/v1/2c22abe7778b5b10a5c152c7.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L03",
+      "lessonTitle": "敌人生成与难度",
+      "audioKey": "P1-U4-L03/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "训练区逐级加难，但同一个画面只能容纳有限的来袭目标。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "0657dac51b440dd2aa6ffedbca358729d4c8e56550ec29120e5d33deb54d9827",
+      "proposedFile": "/audio/coach/v1/0657dac51b440dd2aa6ffedb.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L03",
+      "lessonTitle": "敌人生成与难度",
+      "audioKey": "P1-U4-L03/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "比较 1、3、5 级。修复固定速度，保证超范围关卡最多按 5 级计算。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "7e5f5807b3a5f77b4ca944316a9264b4bbd94f0609430b61fe19c428bff12a55",
+      "proposedFile": "/audio/coach/v1/7e5f5807b3a5f77b4ca94431.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L03",
+      "lessonTitle": "敌人生成与难度",
+      "audioKey": "P1-U4-L03/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "屏幕显示速度。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "df51a169b1ce42f2988718169f2cb95398d09e3f41871eadebe59760af226497",
+      "proposedFile": "/audio/coach/v1/df51a169b1ce42f298871816.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L03",
+      "lessonTitle": "敌人生成与难度",
+      "audioKey": "P1-U4-L03/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "级别先限制在 1 到 5。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "3f5774a09f12c946aea4e035c3eadf51156a7a90d9268933dd2382ee85089080",
+      "proposedFile": "/audio/coach/v1/3f5774a09f12c946aea4e035.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L03",
+      "lessonTitle": "敌人生成与难度",
+      "audioKey": "P1-U4-L03/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "速度用 80 + 20 * level。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "5c62f488e1856a9da71ba2e87e407b234cffcf220c9a257d0a69b30d001cb7bc",
+      "proposedFile": "/audio/coach/v1/5c62f488e1856a9da71ba2e8.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L03",
+      "lessonTitle": "敌人生成与难度",
+      "audioKey": "P1-U4-L03/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "连续请求生成 20 次，观察无上限的列表。修复后验证对象越过屏幕底部会被回收。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "e63e5d251794e34eed76d05458f19bc2013f86936f98b2cd2f72af8967839dad",
+      "proposedFile": "/audio/coach/v1/e63e5d251794e34eed76d054.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L03",
+      "lessonTitle": "敌人生成与难度",
+      "audioKey": "P1-U4-L03/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "从 spawn 找生成入口。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "67478275c2f1fe628c87e53bedb57ca28eac83722f6fe3c2fb55b73e726c4f48",
+      "proposedFile": "/audio/coach/v1/67478275c2f1fe628c87e53b.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L03",
+      "lessonTitle": "敌人生成与难度",
+      "audioKey": "P1-U4-L03/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "满 5 个时跳过这次生成。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "826933eb545cc037e2756ebcccae9967bd862e6678858d4628a60e9b0a9be793",
+      "proposedFile": "/audio/coach/v1/826933eb545cc037e2756ebc.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L03",
+      "lessonTitle": "敌人生成与难度",
+      "audioKey": "P1-U4-L03/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用 len(enemies) < ENEMY_LIMIT 守住入口。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "3c31c049d066958c619ba6a67c59e2ff4ae4b6dcb1cbb08bc51f3c5c9666e05d",
+      "proposedFile": "/audio/coach/v1/3c31c049d066958c619ba6a6.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L03",
+      "lessonTitle": "敌人生成与难度",
+      "audioKey": "P1-U4-L03/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "独立设计大小两种敌人，并增加 2 级快捷键。运行三个级别比较速度，确认敌人数仍受同一个上限控制。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "344bb1e6ca859407a8790373c2b73f4cce4dbbf0d1956b69bec46bdd45b52669",
+      "proposedFile": "/audio/coach/v1/344bb1e6ca859407a8790373.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L03",
+      "lessonTitle": "敌人生成与难度",
+      "audioKey": "P1-U4-L03/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "提高难度时同时检查速度、间隔和活动数量。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "a5a0a3535fb6d3bf7079d6411f9c16908813a1422823ff7d5553b4e671bf6e25",
+      "proposedFile": "/audio/coach/v1/a5a0a3535fb6d3bf7079d641.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L03",
+      "lessonTitle": "敌人生成与难度",
+      "audioKey": "P1-U4-L03/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，关卡保存与恢复。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "c44df0755fe91cbe65f40d67ba84fe70b83effd4c02512a8f968baa515ad229a",
+      "proposedFile": "/audio/coach/v1/c44df0755fe91cbe65f40d67.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L04",
+      "lessonTitle": "关卡保存与恢复",
+      "audioKey": "P1-U4-L04/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "等级已有可调范围，这次将等级、分数、生命转成可以检验的存档。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "44ba638ca68e503ddc92721e20541c1b97aa334b6a52092816d13ec958bfa1f4",
+      "proposedFile": "/audio/coach/v1/44ba638ca68e503ddc92721e.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L04",
+      "lessonTitle": "关卡保存与恢复",
+      "audioKey": "P1-U4-L04/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "存档字段使用白名单。先完整验证，再替换当前状态。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "1bd730b6b5ae628abcdb41bad73c356de865ca941e967ba6f13301b074ad2699",
+      "proposedFile": "/audio/coach/v1/1bd730b6b5ae628abcdb41ba.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L04",
+      "lessonTitle": "关卡保存与恢复",
+      "audioKey": "P1-U4-L04/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "用 JSON 保存并恢复三项游戏状态。对非法 JSON 和越界数值显示错误",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "92b92ad36ecd427034b04109677a6ce9b5f05b08695c88ce6c2f76af27a1479a",
+      "proposedFile": "/audio/coach/v1/92b92ad36ecd427034b04109.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L04",
+      "lessonTitle": "关卡保存与恢复",
+      "audioKey": "P1-U4-L04/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "飞船换班时，把当前关卡和战况交给下一位试飞员。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "a64ca12e99622fd58e0f402c91ebe367ca9da47793e0f15840fbcc6d140bf41f",
+      "proposedFile": "/audio/coach/v1/a64ca12e99622fd58e0f402c.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L04",
+      "lessonTitle": "关卡保存与恢复",
+      "audioKey": "P1-U4-L04/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "按 S 保存、N 开新局、L 恢复。修复漏存的生命字段，让恢复结果与保存时一致。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "cee91d36172751bc3dfa209a55e98aae94ac7b195067d9b89031b13e9b3d512e",
+      "proposedFile": "/audio/coach/v1/cee91d36172751bc3dfa209a.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L04",
+      "lessonTitle": "关卡保存与恢复",
+      "audioKey": "P1-U4-L04/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "比较保存字段和恢复白名单。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "017cf106eb64e139e0631f8b20ba8b42154743cd0d1a3186386774a36b9f49d9",
+      "proposedFile": "/audio/coach/v1/017cf106eb64e139e0631f8b.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L04",
+      "lessonTitle": "关卡保存与恢复",
+      "audioKey": "P1-U4-L04/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "三项都必须出现。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "7ce244676d71df4296c261cdc1fc25c91ca6cf437649fad3c0857fba1e008c9b",
+      "proposedFile": "/audio/coach/v1/7ce244676d71df4296c261cd.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L04",
+      "lessonTitle": "关卡保存与恢复",
+      "audioKey": "P1-U4-L04/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把 life 写入 save_game 的字典。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "961360f4563a4f6eb00101c6591a4022bb80a7488b9e00d66875c6fddc0552ae",
+      "proposedFile": "/audio/coach/v1/961360f4563a4f6eb00101c6.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L04",
+      "lessonTitle": "关卡保存与恢复",
+      "audioKey": "P1-U4-L04/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先按 B 验证格式报错，再修复范围校验。确认坏数据不会替换当前状态。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "20e2f23b77d793bc7cfcc4ef165d56e03ceeebf89687cd29bb6fae76ab77bc0c",
+      "proposedFile": "/audio/coach/v1/20e2f23b77d793bc7cfcc4ef.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L04",
+      "lessonTitle": "关卡保存与恢复",
+      "audioKey": "P1-U4-L04/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "合法 JSON 也可能含非法分值。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "78e2ed7056a4d50057d6c04c1e4885c45064d31078c9aeca1c1acd6b78d3c92b",
+      "proposedFile": "/audio/coach/v1/78e2ed7056a4d50057d6c04c.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L04",
+      "lessonTitle": "关卡保存与恢复",
+      "audioKey": "P1-U4-L04/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先检查类型，再检查范围。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "39031d5873c9f52c5f21fd2b4904c7e33a19a5db2e4c4a71866e0e0f65fd69f4",
+      "proposedFile": "/audio/coach/v1/39031d5873c9f52c5f21fd2b.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L04",
+      "lessonTitle": "关卡保存与恢复",
+      "audioKey": "P1-U4-L04/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "给条件补上 not low <= data[key] <= high。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "2b1710d8e86b1a2c05f4d758a09c87ffe711325acf945f00ba32e64992f64a87",
+      "proposedFile": "/audio/coach/v1/2b1710d8e86b1a2c05f4d758.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L04",
+      "lessonTitle": "关卡保存与恢复",
+      "audioKey": "P1-U4-L04/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "独立增加 D 删除存档。删除后按 L，显示空存档提示，并确认舞台上的三项数值不变。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "15103ac01f48435c3cec23b75f85cd2bbd3a8bbb80cc141b87be506d9e5b1d09",
+      "proposedFile": "/audio/coach/v1/15103ac01f48435c3cec23b7.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L04",
+      "lessonTitle": "关卡保存与恢复",
+      "audioKey": "P1-U4-L04/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "本课的存档只在当前舞台会话中保留，保存范围是关卡、分数和生命。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "8de42d0e4d1b40fba33571d6460f91278e61fbe7ca7f0f4130415382bd54babf",
+      "proposedFile": "/audio/coach/v1/8de42d0e4d1b40fba33571d6.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L04",
+      "lessonTitle": "关卡保存与恢复",
+      "audioKey": "P1-U4-L04/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，用户试玩数据。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "d0983a92d99501d50ca540366dbd97e65098e5d3240740f6b33bb400d4c7abcd",
+      "proposedFile": "/audio/coach/v1/d0983a92d99501d50ca54036.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L05",
+      "lessonTitle": "用户试玩数据",
+      "audioKey": "P1-U4-L05/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "存档只保留必要的游戏字段。试玩记录也可以只留必要的事件类别。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "a648f286f85a579be1240a2f9fa46a1b51e71f64a949af078d92877136a18782",
+      "proposedFile": "/audio/coach/v1/a648f286f85a579be1240a2f.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L05",
+      "lessonTitle": "用户试玩数据",
+      "audioKey": "P1-U4-L05/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "明确事件白名单，让相同的匿名事件序列得到相同的计数。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "e0fd6a32967208802215155564ce0908b78b4b857b7398ac37a99ca695910328",
+      "proposedFile": "/audio/coach/v1/e0fd6a329672088022151555.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L05",
+      "lessonTitle": "用户试玩数据",
+      "audioKey": "P1-U4-L05/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "记录 start、hit、retry、win 四类匿名事件。复现同一组计数并清空记录",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "1c6950781dc7f72bd2bfd3b4118ada712eb5dd0b8f35bbe4487abbb6d9495aad",
+      "proposedFile": "/audio/coach/v1/1c6950781dc7f72bd2bfd3b4.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L05",
+      "lessonTitle": "用户试玩数据",
+      "audioKey": "P1-U4-L05/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "试飞员想知道哪段训练容易失误，只需查看撞击和重试的次数。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "2d0d8538b90f38272fe3b57c3e65035f9b04e67d3dafd1589d33f8110869e257",
+      "proposedFile": "/audio/coach/v1/2d0d8538b90f38272fe3b57c.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L05",
+      "lessonTitle": "用户试玩数据",
+      "audioKey": "P1-U4-L05/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误版本把每次输入都数作 hit。修复映射，白名单以外的合成测试标签应被跳过。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "7e70838418ef2f39970927302f41271f91358e5de96515a5b68077bb771b6ef2",
+      "proposedFile": "/audio/coach/v1/7e70838418ef2f3997092730.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L05",
+      "lessonTitle": "用户试玩数据",
+      "audioKey": "P1-U4-L05/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "同一种输入应该保留同一种事件名。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "80eae5478bf6f341f8de709dd7cb554e991d9011a11b32b56499f05cfcdcb054",
+      "proposedFile": "/audio/coach/v1/80eae5478bf6f341f8de709d.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L05",
+      "lessonTitle": "用户试玩数据",
+      "audioKey": "P1-U4-L05/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "未知标签不应追加。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "a9a222b21698bb99a1d24972966cfde82e03d724438a3fb76c243b2223dab0c7",
+      "proposedFile": "/audio/coach/v1/a9a222b21698bb99a1d24972.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L05",
+      "lessonTitle": "用户试玩数据",
+      "audioKey": "P1-U4-L05/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用 if kind in KINDS，再追加 kind。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "c2efc0e335c2bab2bdf153fedc227998bc2615faace32ff1510f9ea3ddd024f5",
+      "proposedFile": "/audio/coach/v1/c2efc0e335c2bab2bdf153fe.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L05",
+      "lessonTitle": "用户试玩数据",
+      "audioKey": "P1-U4-L05/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "按 1、2、2 后按 C，接着按 3。修复清空入口并重复同一序列。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "c3d3795d78acae11aef81575bd57fa4aa9b5a2b37df996d218432910ad390fae",
+      "proposedFile": "/audio/coach/v1/c3d3795d78acae11aef81575.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L05",
+      "lessonTitle": "用户试玩数据",
+      "audioKey": "P1-U4-L05/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "看 C 分支。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "871d848149f68a4d87d699a1ff35deb2f655a2179d8e149b4cd3ffa2376c5e8f",
+      "proposedFile": "/audio/coach/v1/871d848149f68a4d87d699a1.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L05",
+      "lessonTitle": "用户试玩数据",
+      "audioKey": "P1-U4-L05/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "计数读取的是 events 列表。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "962c6f9f5c482f879b99d11d7c30320ab339073f8d96205bf9887c54f2f03b94",
+      "proposedFile": "/audio/coach/v1/962c6f9f5c482f879b99d11d.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L05",
+      "lessonTitle": "用户试玩数据",
+      "audioKey": "P1-U4-L05/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "调用 events.clear()，同时修好测试中的 clear 分支。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "74780930d2195d41d8f944cd0d363f5fd70b5b9473be4cee91fce15bd573312b",
+      "proposedFile": "/audio/coach/v1/74780930d2195d41d8f944cd.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L05",
+      "lessonTitle": "用户试玩数据",
+      "audioKey": "P1-U4-L05/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "独立写两份匿名试飞序列并分别核对计数。增加一句关于撞击次数的总结，保留 C 清空。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "484fbd99106a2b12de84a1a3e8e2a710cb0efb6faff41d20d690f414e3296d91",
+      "proposedFile": "/audio/coach/v1/484fbd99106a2b12de84a1a3.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L05",
+      "lessonTitle": "用户试玩数据",
+      "audioKey": "P1-U4-L05/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "试玩统计在舞台会话中计数，记录内容只包含规定的事件类型。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "dff5aab436d42acdb767c8064f28dcf42bfe7693fc5446237468e4647a838fb8",
+      "proposedFile": "/audio/coach/v1/dff5aab436d42acdb767c806.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L05",
+      "lessonTitle": "用户试玩数据",
+      "audioKey": "P1-U4-L05/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，发布迷你太空游戏。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "681087b25607f4ab7f5e40d006f19085abaf319156deaeb467dba6c48a7c6a78",
+      "proposedFile": "/audio/coach/v1/681087b25607f4ab7f5e40d0.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L06",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-L06/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "本单元已完成菜单、资源、难度、存档和试玩计数，现在一起测试完整游戏。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "83c584631b7ac92ee83e33f6ca430be814623f1255283de9e4e54145931b4821",
+      "proposedFile": "/audio/coach/v1/83c584631b7ac92ee83e33f6.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L06",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-L06/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "集中重置一局的数据，每帧让出控制权，暂停时保留画面与事件处理。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "d45447256221eb4a062162eb2e874289f7ee0b14815588fb08f0409a3aeabd7d",
+      "proposedFile": "/audio/coach/v1/d45447256221eb4a062162eb.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L06",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-L06/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "验证启动、暂停、继续、结束和重试。在持续 60 秒的异步舞台会话中验证两个结局",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "7fc6b4d9daaed9bbf96efd38f8261e2e8a83cfb498687bc3722ec183b7893e06",
+      "proposedFile": "/audio/coach/v1/7fc6b4d9daaed9bbf96efd38.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L06",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-L06/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "训练场即将开放，请在发布演示前做一轮实际试飞。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "e201d5b86fc5e31fd3b4005360efe0214129d63edbf093e964b50ec555a20c19",
+      "proposedFile": "/audio/coach/v1/e201d5b86fc5e31fd3b40053.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L06",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-L06/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "在演练中按 P，观察敌人和分数是否还在变化。修复后重按 P 恢复，直到出现一种结局。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "3d2e9e7350b10b80cb5533970fa4bfa44341abb3932f2e274b41e69f22dee2dd",
+      "proposedFile": "/audio/coach/v1/3d2e9e7350b10b80cb553397.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L06",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-L06/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "检查 update 的入口。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "2f840123154bc1fc28af5d5de29907d99320b664b7b1eb1d8b0e2c2cd8ac4169",
+      "proposedFile": "/audio/coach/v1/2f840123154bc1fc28af5d5d.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L06",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-L06/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "paused 和 game_over 都应停止更新。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "599733b021f67a030d1ecfb48e71436fccea1b38952ad1abb46b3588ddb51a14",
+      "proposedFile": "/audio/coach/v1/599733b021f67a030d1ecfb4.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L06",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-L06/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "只在 self.state == \"playing\" 时执行更新。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "d290d5da750c9bcb2190bd143e157a76e202e44de7981b89b4e2921ee27050a8",
+      "proposedFile": "/audio/coach/v1/d290d5da750c9bcb2190bd14.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L06",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-L06/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "等到画面出现敌人后按 R。修复重新开始时仍残留旧对象的错误。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "bd87c1266232979d6fffaf6e2f605f6a362094f8ddbc037239457c5ccaf62b3d",
+      "proposedFile": "/audio/coach/v1/bd87c1266232979d6fffaf6e.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L06",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-L06/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "只切换标题还会保留旧列表。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "3d804212aa49a5aba32bf10125c8867329eda796855b19387726880499464a03",
+      "proposedFile": "/audio/coach/v1/3d804212aa49a5aba32bf101.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L06",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-L06/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "初始化和重试可以共用同一个函数。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "fc98f8ba09ec6d4b260bda3dd4bde981895307fb65c3c85e9522cc94bb74b89f",
+      "proposedFile": "/audio/coach/v1/fc98f8ba09ec6d4b260bda3d.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L06",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-L06/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在 R 分支调用 self.reset()。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "74ede69af3bb3f0c3b40e0aee330f351c4f2a2993b657051da6fe0ede126ac75",
+      "proposedFile": "/audio/coach/v1/74ede69af3bb3f0c3b40e0ae.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L06",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-L06/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "独立加入原创标题变化。保持舞台会话满 60 秒，期间分别测试暂停恢复和重试，记录一次 WIN 与一次 LOSE。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "00996ed8ea13995765e46ba81e9db5da7e3030169560a92b88398e5679b5aaca",
+      "proposedFile": "/audio/coach/v1/00996ed8ea13995765e46ba8.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L06",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-L06/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "修复重试错误以后，用成功、失败和暂停三条路径验证游戏。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "aac69a52aa3e49ce0be4ca0ec2a70b8f39f9be324fc36f37cc384c158200b7e1",
+      "proposedFile": "/audio/coach/v1/aac69a52aa3e49ce0be4ca0e.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-L06",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-L06/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，发布迷你太空游戏。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "681087b25607f4ab7f5e40d006f19085abaf319156deaeb467dba6c48a7c6a78",
+      "proposedFile": "/audio/coach/v1/681087b25607f4ab7f5e40d0.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-PROJECT",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-PROJECT/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "先画状态流程，再选出你要调整的一条规则，写下一组输入与预期结果。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "809dc0904cee953c66c533bfedaebcfd40810893f6e46008c37e7ae50ec44bb8",
+      "proposedFile": "/audio/coach/v1/809dc0904cee953c66c533bf.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-PROJECT",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-PROJECT/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "用模块拆分、原创资源和真实试玩证据交付自己的可玩作品。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "5726d7ac9881682cefc626973a08c1fee5f463d5cd305fa1bfcf817a4d3645bc",
+      "proposedFile": "/audio/coach/v1/5726d7ac9881682cefc62697.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-PROJECT",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-PROJECT/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "完成一次原创改造与同伴试玩。展示一次正常、一次空输入与一次边界测试。解释两项设计决定和一个修复",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "7ad871014ed43eaecf3b9e17685ccac1739440880fc459e2e5952b8aa108fb5e",
+      "proposedFile": "/audio/coach/v1/7ad871014ed43eaecf3b9e17.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-PROJECT",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-PROJECT/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "向同伴开放你的迷你训练场，让他们试飞后用匿名计数帮你改进。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "legacyGeneratorHash": "3555db36a8b5d8c2c1da7850f27708808f7db6e2c39d668d4a7d16f2da20cd58",
+      "proposedFile": "/audio/coach/v1/3555db36a8b5d8c2c1da7850.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-PROJECT",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-PROJECT/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "运行后先不按键，再按 Enter。修复键盘状态保护，走一条胜利路径和一条失败路径。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "a73e436d22f11f479fc5c73275f832a73739649dcf6ca001f872b30be729504b",
+      "proposedFile": "/audio/coach/v1/a73e436d22f11f479fc5c732.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-PROJECT",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-PROJECT/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "空输入时菜单应一直等待。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "0c2aac5acaa146fb3d896c21954f71758c731bfe1aed8f09aa4bf03ff1caf3a4",
+      "proposedFile": "/audio/coach/v1/0c2aac5acaa146fb3d896c21.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-PROJECT",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-PROJECT/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "时间只能在 playing 累积。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "bc15c17b629e207e1aaf051c7e2b46a1c4057831cd6466113e0a7af9c14da511",
+      "proposedFile": "/audio/coach/v1/bc15c17b629e207e1aaf051c.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-PROJECT",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-PROJECT/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "恢复 update 对 playing 状态的限制。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "ff03067849c891609d099bde730fc87691ceb40941d3a74b44a74f460a533f76",
+      "proposedFile": "/audio/coach/v1/ff03067849c891609d099bde.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-PROJECT",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-PROJECT/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "邀请同伴验证 S、L、P、R 和 C。先修复重试残留，再记录至少一项边界行为的前后变化。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "bbaa92029a6870a7184998609a3bdefc4de50ff4adc8488e839f3f54af654ae6",
+      "proposedFile": "/audio/coach/v1/bbaa92029a6870a718499860.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-PROJECT",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-PROJECT/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "新一局要重新建立生命、计时和活动对象。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "7f45ea74b6992b20aa9b1b2bf8b2e34efd46ddc949ab96f8efae4fb088a5fa4b",
+      "proposedFile": "/audio/coach/v1/7f45ea74b6992b20aa9b1b2b.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-PROJECT",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-PROJECT/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "会话存档和匿名计数有各自的操作键。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "acb30e72ac8af61a6ea2ead9ccb380d87b4ab9df83597ca43e642884412a565f",
+      "proposedFile": "/audio/coach/v1/acb30e72ac8af61a6ea2ead9.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-PROJECT",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-PROJECT/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "R 调用 reset 后验证无活动敌人。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "101ce4dfa941db9787fa0a7fa7fba63e71ae8159491afd5df13f819769ac3cac",
+      "proposedFile": "/audio/coach/v1/101ce4dfa941db9787fa0a7f.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-PROJECT",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-PROJECT/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "独立改出一种新玩法或结局，保留原创飞船、受控难度、存档与匿名计数。请同伴试用，改一处问题，再展示两个设计决定和一项后续改进。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "f04ed367320589742ce4e7028e93c5d15662122ba57215d0c99bb921b4e8247f",
+      "proposedFile": "/audio/coach/v1/f04ed367320589742ce4e702.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-PROJECT",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-PROJECT/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "展示作品、修改前后的验证结果，以及你希望下一版改进的内容。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "bd4fa9b2b0ba35152b0979efcb53b534b1f4cf914d74a822f261c7fb075dcd3e",
+      "proposedFile": "/audio/coach/v1/bd4fa9b2b0ba35152b0979ef.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    },
+    {
+      "lessonId": "P1-U4-PROJECT",
+      "lessonTitle": "发布迷你太空游戏",
+      "audioKey": "P1-U4-PROJECT/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，比较两种找书方法。",
+      "plannedProsody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "legacyGeneratorHash": "4fd607f1c719892e62ef0c769b532b313f28fc4675f752a377bea7850a4208c8",
+      "proposedFile": "/audio/coach/v1/4fd607f1c719892e62ef0c76.mp3",
+      "status": "pending-licensed-provider",
+      "existing": null
+    }
+  ]
+}

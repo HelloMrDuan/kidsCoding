@@ -1,0 +1,114 @@
+[
+  {
+    "path": "pygame/__briefcase/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "pygame/__briefcase/pygame_ce.py",
+    "sha256": "75b732f1439a3a56e1f6727c834f4c3469f9e7ccd0be25c5476a65319da1171e"
+  },
+  {
+    "path": "pygame/__init__.py",
+    "sha256": "38fbdbf37ac8b74ca5e312d8dbe2dea90ce988763159ce40ea62ab6465915683"
+  },
+  {
+    "path": "pygame/__pyinstaller/__init__.py",
+    "sha256": "f9ce19a3c9d018a026f3073f2c3b1cc4cb4aef3aff6216704670bd08caee5011"
+  },
+  {
+    "path": "pygame/__pyinstaller/hook-pygame.py",
+    "sha256": "fc6d345922aaed6ed94d3d76d4d15ae292e7dbd02d39e46ee9837f6f0e7b3cfc"
+  },
+  {
+    "path": "pygame/_camera_opencv.py",
+    "sha256": "6d54685f2d984663ddcfb959644111ec2ebc02af9e4d620a959ac036a4d8cb97"
+  },
+  {
+    "path": "pygame/_data_classes.py",
+    "sha256": "b22baa6467a93e9ef9f3240344ba5b0e040916e9e82f6eba7a811edf5483298b"
+  },
+  {
+    "path": "pygame/_debug.py",
+    "sha256": "d7ee137625bcf30e0fdbc772e3bb51f964e5a62d41b419bdb67341018c65d0d8"
+  },
+  {
+    "path": "pygame/_sdl2/__init__.py",
+    "sha256": "ed2e588254e0a497360174bfddc7162dfad653e8d9e524b26c6e976b17eeb5bb"
+  },
+  {
+    "path": "pygame/_sdl2/window.py",
+    "sha256": "a323507c8082c909bc73152ca790395cd700ad166dae2409590d15fdd74d0a6a"
+  },
+  {
+    "path": "pygame/_sprite.py",
+    "sha256": "fe76ba102a9e1dcbee16df8fc74d9e9b41afc17bcd192a118d67b438c9fe950b"
+  },
+  {
+    "path": "pygame/camera.py",
+    "sha256": "45d2afdbc6dc38f76a816512c0411ca52b6aabc9fffd26dfd3ebff068367f326"
+  },
+  {
+    "path": "pygame/colordict.py",
+    "sha256": "b7b6d494754b9705594408b5f7cf00c6bc25aca3e031ee07ca4eccf18f67f23a"
+  },
+  {
+    "path": "pygame/cursors.py",
+    "sha256": "a9a05a51142224c8219e1cc55715306e6fd949c5433c09f3920c354ef2f72172"
+  },
+  {
+    "path": "pygame/freesansbold.ttf",
+    "sha256": "bf9251269f11e4b35582a99376096deee3d0c4973a459cbd97b0bebc01f440ad"
+  },
+  {
+    "path": "pygame/freetype.py",
+    "sha256": "610ded61e1fefc32ea2a0de3c8331827924d8b724199dd2e73e1134983368091"
+  },
+  {
+    "path": "pygame/ftfont.py",
+    "sha256": "615ba7d2af4604dd5d5b7ae48acf565d9be6a5d0640d183a7a0946b1222728be"
+  },
+  {
+    "path": "pygame/locals.py",
+    "sha256": "7a6fc13d5522b5190e354971699f2a6c95feaa40e08cbf67923d06aa53abbc6b"
+  },
+  {
+    "path": "pygame/macosx.py",
+    "sha256": "3998f400df18a2b8d31a8e9ff92cf63366e38d78a4b8a3f9c9430a924e74688d"
+  },
+  {
+    "path": "pygame/midi.py",
+    "sha256": "e4debb6ea6d81605d4ffde7c6c83aee98a4b32e02dbd55528b04e5b2b2d3bdaf"
+  },
+  {
+    "path": "pygame/pkgdata.py",
+    "sha256": "8dde9384b55612b5daf46cd0ab989e1aa6237df0153e33e328ea0f485209e0a1"
+  },
+  {
+    "path": "pygame/pygame_icon.bmp",
+    "sha256": "4f09dbcbc9efe073211a46b8f67fb8ec23ec783bf0ad22d9d25d68f54d816f9b"
+  },
+  {
+    "path": "pygame/sndarray.py",
+    "sha256": "98f35febb2ea7446fca39ea9d7aeb650b51bc29fd2da389494a2630cb6df2659"
+  },
+  {
+    "path": "pygame/sprite.py",
+    "sha256": "d9f1c57158f764c4298fdb304154338341ec6c631053a18d32fe426014b071e9"
+  },
+  {
+    "path": "pygame/surfarray.py",
+    "sha256": "551ea897e7daccadddfafb126ccc4d4e8063b874d092a0ad890da362a39c5035"
+  },
+  {
+    "path": "pygame/sysfont.py",
+    "sha256": "568c2c0568a2b36cd92672c9056071745026d24cc41acabf4bf8fb53e534c7c2"
+  },
+  {
+    "path": "pygame/typing.py",
+    "sha256": "059967978377464d5ec7213e18670306eb4fefb035fbefbbbd9e96dcbc61732e"
+  },
+  {
+    "path": "pygame/version.py",
+    "sha256": "5db4786ea2b2ef7be70f97ef83c4de7d71a1413b3fe70b8095eee3569ed708b0"
+  }
+]

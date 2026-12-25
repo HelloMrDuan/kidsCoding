@@ -1,0 +1,26 @@
+Setting up EMSDK environment (suppress these messages with EMSDK_QUIET=1)
+Adding directories to PATH:
+PATH += /tmp/kc-runtime-recovery/emsdk-4.0.9
+PATH += /tmp/kc-runtime-recovery/emsdk-4.0.9/upstream/emscripten
+
+Setting environment variables:
+PATH = /tmp/kc-runtime-recovery/emsdk-4.0.9:/tmp/kc-runtime-recovery/emsdk-4.0.9/upstream/emscripten:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback
+EMSDK = /tmp/kc-runtime-recovery/emsdk-4.0.9
+EMSDK_NODE = /tmp/kc-runtime-recovery/emsdk-4.0.9/node/20.18.0_64bit/bin/node
+Clearing existing environment variable: EMSDK_ROOT
+performance hint: /tmp/kc-runtime-recovery/pygame_ce-2.5.6.dev2/src_c/cython/pygame/_sdl2/audio.pyx:71:0: Exception check on 'recording_cb' will always require the GIL to be acquired.
+Possible solutions:
+	1. Declare 'recording_cb' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+	2. Use an 'int' return type on 'recording_cb' to allow an error code to be returned.
+performance hint: /tmp/kc-runtime-recovery/pygame_ce-2.5.6.dev2/src_c/cython/pygame/_sdl2/mixer.pyx:17:0: Exception check on 'recording_cb' will always require the GIL to be acquired.
+Possible solutions:
+	1. Declare 'recording_cb' as 'noexcept' if you control the definition and you're sure you don't want the function to raise exceptions.
+	2. Use an 'int' return type on 'recording_cb' to allow an error code to be returned.
+f4d91c25c95770ac37e4ff678d6ef648a95b05e819c455dd196719a154969d38  objects/SDL_gfxPrimitives.o
+303db2775c697bef0334951bf8b32b1eadb291ebc72c62ea50884e7d3eee60c3  objects/base.o
+75cebf77053119ec7cef29bbcb4d6b35d39bc512f65b94742ff93d6b188b8876  objects/bitmask.o
+13ec70673909ad721588e1f66570a033aa2e499881975d34f8d9d6cda6ace23b  objects/cython-audio.o
+f7fa0d80b891f4b326ffb4d8e8980db21c91c143b30bd1ec7db7d53d93575cf1  objects/cython-mixer.o
+b92e6bb32a57ac98eb4d527ca76183e0eb9689d3b811a5293417a650c2d03c3e  objects/cython-sdl2.o
+4b08982af2c864c3874b8a50e198715d9b37eeeea74af2ca4933024b07c4d1e1  objects/cython-video.o
+b603262e0e1004026cf0ff30589cc8990341586101ff5f8f8ab62032e12e0bca  objects/rotozoom.o

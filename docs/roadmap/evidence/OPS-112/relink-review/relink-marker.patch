@@ -1,0 +1,13 @@
+--- a/src_c/base.c
++++ b/src_c/base.c
+@@ -2212,6 +2212,10 @@
+         goto error;
+     }
+ 
++    if (PyModule_AddIntConstant(module, "__kc_relink_probe__", 42)) {
++        goto error;
++    }
++
+     PyObject *version =
+         PyUnicode_FromFormat("%d.%d.%d%s", PG_MAJOR_VERSION, PG_MINOR_VERSION,
+                              PG_PATCH_VERSION, PG_VERSION_TAG);

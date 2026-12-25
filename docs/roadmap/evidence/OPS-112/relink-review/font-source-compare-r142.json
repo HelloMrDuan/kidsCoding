@@ -1,0 +1,27 @@
+{
+  "sourceUrl": "https://svn.savannah.gnu.org/svn/freefont/!svn/rvr/142/trunk/freefont/sfd/FreeSansBold.sfd",
+  "sourceSha256": "b6244d97aae82b6fb4eaaab00604c065f2b48bce3a44def5a23545607ac29dda",
+  "ttfSha256": "bf9251269f11e4b35582a99376096deee3d0c4973a459cbd97b0bebc01f440ad",
+  "sourceEncodedCharacters": 641,
+  "ttfEncodedCharacters": 641,
+  "missingInSource": [],
+  "extraInSource": [],
+  "widthMismatches": [],
+  "glyphNameMismatches": [
+    [
+      "0x2206",
+      "Delta",
+      "Delta.1"
+    ]
+  ],
+  "unitsPerEm": 1000,
+  "geometry": {
+    "encodedOutlineBoundsCompared": 641,
+    "emptyMismatch": [],
+    "within2FontUnits": 641,
+    "above2FontUnits": 0,
+    "maximumDeltaFontUnits": 0.859369,
+    "largestDifferences": [],
+    "method": "SFD foreground cubic/line contours and recursive Ref component transforms versus TTF glyph draw BoundsPen; geometric bounding boxes only, not full outline identity"
+  }
+}
