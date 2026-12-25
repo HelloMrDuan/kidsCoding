@@ -5714,7 +5714,7 @@
           "docs/roadmap/evidence/OPS-112/run-probes.mjs、receipt.txt、README.md；实际两组浏览器门禁、证据未修改产品。"
         ]
       },
-      "notes": "2026-12-25 阻塞：旧/新官方Pygame side module 动态求值不符合课堂 CSP，同时 SDL Worker 显示需要真实软件帧后台；当前 emcc/clang/wasm-ld 未发现。解锁：先核实官方ABI和源码/静态链接许可证及可复建工具链，再在不放宽原CSP的opaque Worker中验证自包含Pygame import→像素/键盘/字体/音频→独立停止重启；若需另种架构先裁定。普通Python帧/停止已真实通过，不等同Pygame；12节课程保持blocked。"
+      "notes": "2026-12-25 阻塞：旧/新官方Pygame side module 动态求值不符合课堂 CSP，同时 SDL Worker 显示需要真实软件帧后台；官方 emsdk 4.0.9 已装，复建两次 SHA 一致；真实SDL2 2.32.0 static DYNAMIC_EXECUTION=0 软件表面通过，默认emscripten video driver screen未定义，启用上游 dummy backend 后真SDL_CreateWindow/GetWindowSurface/UpdateWindowSurface与输入清理通过。解锁：已核对Pyodide 0.29.4/CPython3.13.2原始源码版本，下一步静态 Python 扩展初始化和 Pygame源码/静态链接许可，再在不放宽原CSP的opaque Worker中验证自包含Pygame import→像素/键盘/字体/音频→独立停止重启；若需另种架构先裁定。普通Python帧/停止及静态 SDL 真窗口软件帧均通过，不等同Pygame；新增构建脚本及回执 docs/roadmap/evidence/OPS-112/static-sdl/，12节课程保持blocked。"
     }
   ]
 }

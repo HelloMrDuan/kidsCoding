@@ -31,3 +31,7 @@
 ## 复现
 
 可信本地 checkout 和现有 `apps/web` Node/Playwright 依赖、Chrome。使用官方 Pyodide 0.29.4 完整发布目录所含 `pyodide.js`、`pyodide.asm.js`、`pyodide.asm.wasm`、`python_stdlib.zip`、`pyodide-lock.json`、上述精确 wheel；官方来源 https://cdn.jsdelivr.net/pyodide/v0.29.4/full/ 。本目录不分发运行二进制。设置 `PYODIDE_CANDIDATE_DIR` 为本地目录，可选 `CHROME_EXECUTABLE`，运行 `node docs/roadmap/evidence/OPS-112/run-probes.mjs`。脚本复用本仓库原 0.27.7 运行资产。只在 127.0.0.1 提供白名单静态资产，结束关闭。`receipt.txt` 是真实 exit 0 输出；升级候选失败是预期负例，普通 Python 帧/停止/重启为正例。
+
+## 4. 延续专项：静态 SDL 真窗口表面
+
+[静态 SDL 源码构建、实际 dummy 窗口 framebuffer 及浏览器回执](static-sdl/README.md)。官方 Emscripten 4.0.9 已安装并实际编译 SDL2 2.32.0，`DYNAMIC_EXECUTION=0` 同一 CSP 的 blob Worker 中，软件 RGBA surface 真实像素 x8→10→12；原默认 EM video driver `screen is not defined`。启用上游 dummy backend 后实际 `SDL_Init(SDL_INIT_VIDEO)`、`SDL_CreateWindow`、`SDL_GetWindowSurface`、`SDL_UpdateWindowSurface` 与帧呈现成功，真实按键/失焦/新键恢复通过。两次构建 SHA 完全一致。尚非 CPython/Pygame 导入，未将固定 C 诊断冒充学生课堂。后续 CPython 3.13.2 与 Pyodide 0.29.4 静态初始化路线已准备原始源码和工具链，继续实测。

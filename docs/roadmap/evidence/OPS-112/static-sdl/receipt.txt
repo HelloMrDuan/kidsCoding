@@ -1,0 +1,7 @@
+Chrome 145.0.7632.6
+INIT surface [{"kind":"VERSION","id":1,"detail":23200},{"kind":"DRIVERS","id":1,"detail":["emscripten"]},{"kind":"FRAME","id":1,"seq":1}]
+SDL pixels surface x8→10→12; blur 12→12; fresh left10; keyup10
+DEFAULT VIDEO NEGATIVE [{"kind":"VERSION","id":2,"detail":23200},{"kind":"DRIVERS","id":2,"detail":["emscripten"]},{"kind":"ERROR","id":2,"detail":{"stage":"video_init","message":"ReferenceError: screen is not defined"}},{"kind":"DONE","id":2,"detail":false}]
+INIT dummy [{"kind":"VERSION","id":1,"detail":23200},{"kind":"DRIVERS","id":1,"detail":["emscripten","dummy"]},{"kind":"CURRENT_DRIVER","id":1,"detail":"dummy"},{"kind":"FRAME","id":1,"seq":1}]
+SDL pixels dummy x8→10→12; blur 12→12; fresh left10; keyup10
+PASS static SDL software surface and configured upstream dummy window framebuffer in strict opaque worker. CPython/Pygame integration remains unverified.
