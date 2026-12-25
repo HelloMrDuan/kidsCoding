@@ -117,3 +117,7 @@
 ### OPS-112 P1 全64项真实通用源码课程回归
 
 [真实回执与复建](OPS-112/learner-inputs/README.md)，产品[输入组件747cd9ad](https://github.com/HelloMrDuan/kidsCoding/commit/747cd9ade7e412e0600f0a70a4fa9c2929ca29a5)，32/32本地、输入数据独立有界且不拼注源码。真正学生可编辑代码路径完成原P1 U3/U4 12课+2项目64/64正确、28/28教学错误组、128实际隔离执行，教师预期留在父端测试。参考实际117RGBA帧、25host非零PCM；尚未集成正式课堂、保存/账号、资源/许可与独立验收，保持12课 blocked。
+
+### OPS-112 可信资源验证及正式进度边界
+
+[源码 3eaf45e1](https://github.com/HelloMrDuan/kidsCoding/commit/3eaf45e17f6a6c403279a9def1b448daa53b8106) 真实同源资源loader，篡改拒绝、取消真实网络、恢复真画面及cache复用；[证据](OPS-112/asset-loader-stage/README.md) 钉住原102开放ID及两owner的拒绝预览完成。原输入组件CI 4396通过/2预期失败、Scratch13、Blockly83/7跳过、build通过。下一步private preview实际课堂/作品往返及真实两账号/三端，不加入trialIntegrations计数、不改变V2、未发布二进制。
