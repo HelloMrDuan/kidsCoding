@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script id="worker-code" type="text/plain">
+const indexURL='https://python-runtime.invalid/';
+const tell=(stage,detail)=>postMessage({stage,detail});
+self.onmessage=async({data:{assets,mode}})=>{
+  let stage='bootstrap';
+  try {
+    self.fetch=async(resource)=>{const url=typeof resource==='string'?resource:resource.url??resource.href;if(typeof url!=='string'||!url.startsWith(indexURL))throw Error('课堂沙箱禁止网络访问');const name=url.slice(indexURL.length);if(!Object.hasOwn(assets,name))throw Error('missing fixed asset: '+name);return new Response(assets[name],{headers:{'Content-Type':name.endsWith('.wasm')?'application/wasm':'application/octet-stream'}})};
+    for(const name of ['pyodide.js','pyodide.asm.js']){const u=URL.createObjectURL(new Blob([assets[name]],{type:'text/javascript'}));try{importScripts(u)}finally{URL.revokeObjectURL(u)}}
+    const Memory=WebAssembly.Memory;WebAssembly.Memory=new Proxy(Memory,{construct(target,[options]){return new target({...options,maximum:Math.min(options.maximum??4096,4096)})}});
+    let py;
+    try{py=await loadPyodide({indexURL,jsglobals:Object.create(null)})}finally{WebAssembly.Memory=Memory}
+    if(mode==='plain'){self.fetch=async()=>{throw Error('课堂沙箱禁止网络访问')};tell('plain',py.runPython('sum([2,3,4])'));tell('done',true);return}
+    stage='loadPackage';await py.loadPackage('pygame-ce');tell('package','loaded');
+    self.fetch=async()=>{throw Error('课堂沙箱禁止网络访问')};
+    stage='import';tell('pygame',py.runPython('import pygame; pygame.version.ver'));
+    stage='surface';tell('surface',py.runPython('s=pygame.Surface((32,32)); s.fill((7,123,45)); tuple(s.get_at((10,10)))').toJs());
+    stage='display';tell('display',py.runPython('pygame.display.init(); d=pygame.display.set_mode((32,32)); pygame.display.get_driver()'));
+    tell('done',true);
+  }catch(err){tell('error',{stage,message:String(err).slice(0,800)});tell('done',false)} finally{self.fetch=async()=>{throw Error('课堂沙箱禁止网络访问')}}
+};
+</script><script>
+let active=null;window.addEventListener('message',e=>{if(e.source!==parent||!e.data||e.data.kind!=='RUN')return;active?.terminate();const u=URL.createObjectURL(new Blob([document.getElementById('worker-code').textContent],{type:'text/javascript'}));const w=new Worker(u);URL.revokeObjectURL(u);active=w;w.onmessage=e=>{if(w!==active)return;parent.postMessage(e.data,'*');if(e.data.stage==='done'){w.terminate(); active=null}};w.onerror=e=>{parent.postMessage({stage:'worker-error',detail:e.message},'*');parent.postMessage({stage:'done',detail:false},'*');w.terminate();active=null};w.postMessage({assets:e.data.assets,mode:e.data.mode},Object.values(e.data.assets))});parent.postMessage({stage:'ready'},'*');
+</script>

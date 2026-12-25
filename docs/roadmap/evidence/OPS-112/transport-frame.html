@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script id="worker-code" type="text/plain">
+// Fixed diagnostic only: no source text is accepted from any message.
+const indexURL='https://python-runtime.invalid/'; let py,seq=0,activeId=null,x=8;
+function render(){
+  py.globals.set('ship_x',x);
+  const result=py.runPython(`
+frame=bytearray((13,23,47,255))*(32*32)
+for y in range(24,28):
+    for xx in range(ship_x-2,ship_x+3):
+        i=(y*32+xx)*4
+        frame[i:i+4]=bytes((92,211,255,255))
+bytes(frame)
+`);
+  try{const pixels=result.toJs();const buffer=pixels.buffer.slice(pixels.byteOffset,pixels.byteOffset+pixels.byteLength);self.postMessage({kind:'FRAME',id:activeId,seq:++seq,width:32,height:32,buffer},[buffer]);}finally{result.destroy()}
+}
+self.onmessage=async({data})=>{
+ if(data.kind==='STEP'&&py&&data.id===activeId&&[-1,0,1].includes(data.direction)){x=Math.max(2,Math.min(29,x+data.direction*2));render();return;}
+ if(data.kind!=='INIT'||activeId!==null)return;
+ const {assets,id,mode}=data;activeId=id;
+ try{
+  self.fetch=async(resource)=>{const url=typeof resource==='string'?resource:resource.url??resource.href;if(typeof url!=='string'||!url.startsWith(indexURL))throw Error('课堂沙箱禁止网络访问');const name=url.slice(indexURL.length);if(!Object.hasOwn(assets,name))throw Error('missing fixed runtime asset');return new Response(assets[name],{headers:{'Content-Type':name.endsWith('.wasm')?'application/wasm':'application/octet-stream'}})};
+  for(const name of ['pyodide.js','pyodide.asm.js']){const u=URL.createObjectURL(new Blob([assets[name]],{type:'text/javascript'}));try{importScripts(u)}finally{URL.revokeObjectURL(u)}}
+  const Memory=WebAssembly.Memory;WebAssembly.Memory=new Proxy(Memory,{construct(target,[options]){return new target({...options,maximum:Math.min(options.maximum??4096,4096)})}});
+  try{py=await loadPyodide({indexURL,jsglobals:Object.create(null)})}finally{WebAssembly.Memory=Memory;self.fetch=async()=>{throw Error('课堂沙箱禁止网络访问')}};
+  if(mode==='spin'){self.postMessage({kind:'RUNNING',id});py.runPython('while True:\n    pass');return;}
+  render();
+ }catch(error){self.postMessage({kind:'ERROR',id,detail:String(error).slice(0,500)})}
+};
+</script><script>
+let active=null,id=null;function stop(){active?.terminate();active=null;id=null;}
+window.addEventListener('message',e=>{if(e.source!==parent||!e.data)return;const d=e.data;
+ if(d.kind==='STOP'&&d.id===id){stop();parent.postMessage({kind:'STOPPED',id:d.id},'*');return}
+ if(d.kind==='STEP'&&d.id===id&&[-1,0,1].includes(d.direction)){active?.postMessage(d);return}
+ if(d.kind!=='INIT'||!Number.isSafeInteger(d.id)||!['pixel','spin'].includes(d.mode))return;
+ stop();id=d.id;const u=URL.createObjectURL(new Blob([document.getElementById('worker-code').textContent],{type:'text/javascript'}));const w=new Worker(u);URL.revokeObjectURL(u);active=w;
+ w.onmessage=e=>{if(active!==w||e.data.id!==id)return;const m=e.data;if(m.kind==='FRAME'){if(m.width!==32||m.height!==32||!(m.buffer instanceof ArrayBuffer)||m.buffer.byteLength!==32*32*4||!Number.isSafeInteger(m.seq))return;parent.postMessage(m,'*',[m.buffer]);}else if(m.kind==='RUNNING'||m.kind==='ERROR'){parent.postMessage(m,'*')}};
+ w.onerror=e=>{if(active===w)parent.postMessage({kind:'ERROR',id,detail:e.message},'*')};
+ w.postMessage(d,Object.values(d.assets));
+});parent.postMessage({kind:'READY'},'*');
+</script>

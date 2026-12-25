@@ -1,0 +1,3 @@
+<!doctype html><iframe sandbox="allow-scripts" src="/frame.html"></iframe><script>
+const f=document.querySelector('iframe');window.receipts=[];window.ready=new Promise(resolve=>window.addEventListener('message',e=>{if(e.source!==f.contentWindow)return;if(e.data.stage==='ready')resolve();else window.receipts.push(e.data)}));window.run=async mode=>{window.receipts=[];const names=['pyodide.js','pyodide.asm.js','pyodide.asm.wasm','python_stdlib.zip','pyodide-lock.json'];if(mode!=='plain')names.push('pygame_ce-2.5.6.dev2-cp313-cp313-pyemscripten_2025_0_wasm32.whl');const assets=Object.fromEntries(await Promise.all(names.map(async n=>[n,await(await fetch('/'+n)).arrayBuffer()])));f.contentWindow.postMessage({kind:'RUN',mode,assets},'*',Object.values(assets));};
+</script>

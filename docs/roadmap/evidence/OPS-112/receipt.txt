@@ -1,0 +1,10 @@
+Chrome 145.0.7632.6 candidate ABI {"abi_version":"2025_0","arch":"wasm32","platform":"emscripten_4_0_9","python":"3.13.2"}
+CANDIDATE plain [{"stage":"plain","detail":9},{"stage":"done","detail":true}]
+console warning The following error occurred while loading pygame-ce:
+console warning Failed to load dynamic library /lib/python3.13/site-packages/pygame/base.cpython-313-wasm32-emscripten.so: 'Could not load dynamic lib: /lib/python3.13/site-packages/pygame/base.cpython-313-wasm32-emscripten.so
+console warning EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:".
+CANDIDATE pygame [{"stage":"package","detail":"loaded"},{"stage":"error","detail":{"stage":"import","message":"PythonError: Traceback (most recent call last):\n  File \"/lib/python313.zip/_pyodide/_base.py\", line 523, in eval_code\n    .run(globals, locals)\n     ~~~^^^^^^^^^^^^^^^^^\n  File \"/lib/python313.zip/_pyodide/_base.py\", line 357, in run\n    coroutine = eval(self.code, globals, locals)\n  File \"<exec>\", line 1, in <module>\n  File \"/lib/python3.13/site-packages/pygame/__init__.py\", line 114, in <module>\n    import pygame.base as pygame_static\nImportError: dynamic module does not define module export function (PyInit_base)\n"}},{"stage":"done","detail":false}]
+console warning Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+CURRENT 0.27.7 fixed Python framebuffer pixels: 8→10→12; blur/refocus 12→12; fresh left 10; keyup stable
+CURRENT non-cooperative fixed Python stopped, host heartbeat delta 6 fresh frame x 8 ids 1 2 3
+PASS strict-CSP fixed Python frame/stop/restart. Official newer Pygame candidate blocked. No Pygame classroom readiness claim.

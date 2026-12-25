@@ -5688,6 +5688,33 @@
         ]
       },
       "notes": "基于 OPS-110 75f31633 堆叠；原 Claude/main 均不改。该次明确授权仅针对老师图，两个既有MP3的公开分发权仍独立待核；不主张第三方转授权或发布批准。分支 CI 已成功；独立复核、PR/main CI 尚待，不标 completed。最新 main 54ca0f0 与修复栈共同基线 8bc56758，main 独有10提交（OPS-108）；正式整合前须保留8个主线业务/测试文件及两本台账，不能以旧分支替换 main。"
+    },
+    {
+      "id": "OPS-112",
+      "title": "P1 Pygame 隔离课堂执行器候选与帧协议验收",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "blocked",
+      "dependencies": [
+        "OPS-103"
+      ],
+      "scope": "真实 Pygame import、软件图形帧与可信输入、音频/字体、独立停止重启；不放宽现有 opaque iframe/Worker CSP，不执行任意学生代码于主线程或主机，不改变正式开放或生产。",
+      "acceptance": [
+        "候选发行或源码构建在既有 CSP/隔离 Worker 中真实 import pygame，真实 SDL 图形/字体和音频执行。",
+        "真实键盘 down/up/失焦/旧实例隔离、严格像素帧协议、非协作程序可独立停止并干净重启。",
+        "真实课程工作台三端及作品身份/进度边界实测，独立审查及适用许可证据完整；未批准不得开放。"
+      ],
+      "evidence": {
+        "pr": null,
+        "mergeCommit": null,
+        "mainCI": null,
+        "tests": [
+          "Chrome 145 / Pyodide 0.29.4 / pygame-ce 2.5.6.dev2 严格 CSP opaque Worker：普通 Python 输出9，pygame动态模块因字符串eval被CSP拒绝，实际 import PyInit_base 失败；旧版和新版均不能直接采用。",
+          "原 Pyodide 0.27.7 CSP Worker 固定普通Python帧真实 Canvas x8→10→12，失焦回焦12保持，新左10、松键稳定；固定无限循环主页面心跳继续6次，Stop独立终止并重启新Worker x8；非Pygame。",
+          "docs/roadmap/evidence/OPS-112/run-probes.mjs、receipt.txt、README.md；实际两组浏览器门禁、证据未修改产品。"
+        ]
+      },
+      "notes": "2026-12-25 阻塞：旧/新官方Pygame side module 动态求值不符合课堂 CSP，同时 SDL Worker 显示需要真实软件帧后台；当前 emcc/clang/wasm-ld 未发现。解锁：先核实官方ABI和源码/静态链接许可证及可复建工具链，再在不放宽原CSP的opaque Worker中验证自包含Pygame import→像素/键盘/字体/音频→独立停止重启；若需另种架构先裁定。普通Python帧/停止已真实通过，不等同Pygame；12节课程保持blocked。"
     }
   ]
 }
