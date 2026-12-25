@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "taskId": "OPS-112",
+  "status": "offline-plan-no-synthesis",
+  "sourceCommit": "54ca0f001cbb3bb52801d3080f86e59ecda3f956",
+  "sourceIndex": "apps/web/src/features/lessons/voice/coach-audio-index.json",
+  "legacyProvider": "Microsoft Edge Read Aloud (edge-tts 7.3.1)",
+  "legacyGeneratorVersion": "ops-059-v1",
+  "candidateProvider": "Azure Speech paid-tier (subject to actual authorized subscription and terms)",
+  "candidateGeneratorVersion": "ops-059-azure-speech-pilot-v1",
+  "outputLocation": "private fresh directory outside public tree; no existing file reuse",
+  "productionApproved": false,
+  "jobs": [
+    {
+      "audioKey": "G0-U1-L01/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "欢迎来到《小狐狸认识按钮》。小狐狸住在树屋里，门口挂着两块指令牌：一块是黄色的“开始时”，一块画着向右的箭头。只有先有“开始时”，箭头才会动起来。",
+      "legacyFile": "/audio/coach/v1/b17f05695bcc958ef56c610e.mp3",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"zh-CN\"><voice name=\"zh-CN-XiaoxiaoNeural\"><prosody rate=\"+2%\" pitch=\"+2Hz\">欢迎来到《小狐狸认识按钮》。小狐狸住在树屋里，门口挂着两块指令牌：一块是黄色的“开始时”，一块画着向右的箭头。只有先有“开始时”，箭头才会动起来。</prosody></voice></speak>",
+      "generationReceipt": null
+    },
+    {
+      "audioKey": "G0-U1-L01/diagnosis/disconnected",
+      "speaker": "xiaoxiao",
+      "category": "error",
+      "text": "有一块箭头掉队了，没接在“开始时”下面，它不会运行。把它拖回去接好，或者清空后重新拼。",
+      "legacyFile": "/audio/coach/v1/45345fc4f675ec28a52373ef.mp3",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-6%",
+      "pitch": "-3Hz",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"zh-CN\"><voice name=\"zh-CN-XiaoxiaoNeural\"><prosody rate=\"-6%\" pitch=\"-3Hz\">有一块箭头掉队了，没接在“开始时”下面，它不会运行。把它拖回去接好，或者清空后重新拼。</prosody></voice></speak>",
+      "generationReceipt": null
+    },
+    {
+      "audioKey": "G0-U1-L01/completion",
+      "speaker": "xiaoyi",
+      "category": "completion",
+      "text": "小狐狸认识按钮：5 关全部真的跑通了！",
+      "legacyFile": "/audio/coach/v1/db3870598c859473b436a5a9.mp3",
+      "voice": "zh-CN-XiaoyiNeural",
+      "rate": "+6%",
+      "pitch": "+5Hz",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"zh-CN\"><voice name=\"zh-CN-XiaoyiNeural\"><prosody rate=\"+6%\" pitch=\"+5Hz\">小狐狸认识按钮：5 关全部真的跑通了！</prosody></voice></speak>",
+      "generationReceipt": null
+    },
+    {
+      "audioKey": "G0-U1-L01/fix-loose-block/question",
+      "speaker": "xiaoyi",
+      "category": "question",
+      "text": "先猜一猜：按原样运行后，小狐狸会动吗？哪些动作会出现？",
+      "legacyFile": "/audio/coach/v1/20a80f56254728ae17399bc6.mp3",
+      "voice": "zh-CN-XiaoyiNeural",
+      "rate": "+2%",
+      "pitch": "+3Hz",
+      "ssml": "<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"zh-CN\"><voice name=\"zh-CN-XiaoyiNeural\"><prosody rate=\"+2%\" pitch=\"+3Hz\">先猜一猜：按原样运行后，小狐狸会动吗？哪些动作会出现？</prosody></voice></speak>",
+      "generationReceipt": null
+    }
+  ]
+}
