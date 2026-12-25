@@ -1,0 +1,40 @@
+GATE_PHASE P1-U3-L02
+EDIT P1-U3-L02 0 import asyncio
+import os
+
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
+import pygame
+
+
+WIDTH, HEI
+RUN P1-U3-L02 0
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U3-L02 0 frames 4 | x 140.0 | vx 200
+
+EDIT P1-U3-L02 1 import asyncio
+import os
+
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
+import pygame
+
+
+WIDTH, HEI
+RUN P1-U3-L02 1
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U3-L02 1 frames 10 | x 540.0 | vx -200
+
+SCENARIO slower 10 frames {"center":{"x":150,"y":230,"count":308,"bounds":[140,220,159,239]},"output":"frames 10 | x 150.0 | vx 100 | y 230.0 | vy 100\n"}
+SCENARIO right {"center":{"x":625,"y":190,"count":308,"bounds":[615,180,634,199]},"output":"frames 2 | x 625.0 | vx -100 | y 190.0 | vy 100\n"}
+SCENARIO left {"center":{"x":15,"y":190,"count":308,"bounds":[5,180,24,199]},"output":"frames 2 | x 15.0 | vx 100 | y 190.0 | vy 100\n"}
+SCENARIO bottom {"center":{"x":280,"y":340,"count":308,"bounds":[270,330,289,349]},"output":"frames 36 | x 280.0 | vx 100 | y 340.0 | vy -100\n"}
+SCENARIO top after bottom {"center":{"x":620,"y":20,"count":308,"bounds":[610,10,629,29]},"output":"frames 104 | x 620.0 | vx 100 | y 20.0 | vy 100\n"}
+SCENARIO draft replay {"center":{"x":150,"y":230,"count":308,"bounds":[140,220,159,239]},"output":"frames 10 | x 150.0 | vx 100 | y 230.0 | vy 100\n"}
+NEGATIVE horizontal-only {"x":150,"y":180,"count":308,"bounds":[140,170,159,189]}
+NEGATIVE bottom reflection removed {"x":280,"y":355,"count":154,"bounds":[270,350,289,359]} frames 36 | x 280.0 | vx 100 | y 360.0 | vy 100
+
+SCENARIO restored {"center":{"x":280,"y":340,"count":308,"bounds":[270,330,289,349]},"output":"frames 36 | x 280.0 | vx 100 | y 340.0 | vy -100\n"}
+REVIEW_REQUIRED: no formal pass or portfolio work auto-created

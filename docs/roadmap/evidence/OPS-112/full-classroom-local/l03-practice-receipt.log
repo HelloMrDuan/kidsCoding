@@ -1,0 +1,39 @@
+GATE_PHASE P1-U3-L03
+EDIT P1-U3-L03 0 import asyncio
+import os
+
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
+import pygame
+
+
+WIDTH, HEI
+RUN P1-U3-L03 0
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U3-L03 0 x 330 | steps 325,330,330,330
+
+EDIT P1-U3-L03 1 import asyncio
+import os
+
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
+import pygame
+
+
+WIDTH, HEI
+RUN P1-U3-L03 1
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U3-L03 1 x 622 | steps 622,622
+
+SCENARIO original speed {"pixels":{"ship":{"x":330,"y":173,"n":685,"bounds":[312,154,348,190]},"shot":null},"output":"x 330 | steps 325,330\n"}
+SCENARIO student speed480 {"pixels":{"ship":{"x":336,"y":173,"n":685,"bounds":[318,154,354,190]},"shot":null},"output":"x 336 | steps 328,336\n"}
+SCENARIO space fire {"pixels":{"ship":{"x":336,"y":173,"n":685,"bounds":[318,154,354,190]},"shot":{"x":336,"y":148,"n":24,"bounds":[333,145,338,150]}},"output":"x 336 | steps 328,336,336,336\n"}
+SCENARIO light travels up {"pixels":{"ship":{"x":336,"y":173,"n":685,"bounds":[318,154,354,190]},"shot":{"x":336,"y":136,"n":24,"bounds":[333,133,338,138]}},"output":"x 336 | steps 328,336,336,336,336,336\n"}
+SCENARIO focus releases direction {"pixels":{"ship":{"x":328,"y":173,"n":685,"bounds":[310,154,346,190]},"shot":null},"output":"x 328 | steps 328,336,336,336,328,328\n"}
+SCENARIO saved draft fire replay {"pixels":{"ship":{"x":336,"y":173,"n":685,"bounds":[318,154,354,190]},"shot":{"x":336,"y":136,"n":24,"bounds":[333,133,338,138]}},"output":"x 336 | steps 328,336,336,336,336,336\n"}
+SCENARIO no firing negative {"pixels":{"ship":{"x":336,"y":173,"n":685,"bounds":[318,154,354,190]},"shot":null},"output":"x 336 | steps 328,336,336,336,336,336\n"}
+SCENARIO stationary shot negative {"pixels":{"ship":{"x":336,"y":174,"n":681,"bounds":[318,156,354,190]},"shot":{"x":336,"y":154,"n":24,"bounds":[333,151,338,156]}},"output":"x 336 | steps 328,336,336,336,336,336\n"}
+SCENARIO restored moving shot {"pixels":{"ship":{"x":336,"y":173,"n":685,"bounds":[318,154,354,190]},"shot":{"x":336,"y":136,"n":24,"bounds":[333,133,338,138]}},"output":"x 336 | steps 328,336,336,336,336,336\n"}
+REVIEW_REQUIRED no automatic grade
