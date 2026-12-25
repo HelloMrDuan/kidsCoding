@@ -1,0 +1,65 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><canvas width="640" height="360" tabindex="0" style="width:min(100%,640px);height:auto;display:block;image-rendering:pixelated"></canvas><button id="run">Run</button><button id="stop">Stop</button><button id="outside">Outside</button><div id="ports"></div>
+<script type="module">
+import {PygameRunController,openPygameOpaquePort} from './pygame-run-controller.js'
+import {PygameAudioSink} from './pygame-audio-sink.js'
+const canvas=document.querySelector('canvas'), draw=canvas.getContext('2d',{willReadFrequently:true})
+window.mode='live';window.delay=0;window.ignoreAbort=false
+window.states=[];window.views=[];window.raw=[];window.sent=[];window.destroyed=[];window.loads=[];window.stdout=[];window.audioSamples=[];window.gesture=[];window.heartbeat=0
+setInterval(()=>window.heartbeat++,25)
+let ctx,monitor,latestFrame,latestPCM
+const sink=new PygameAudioSink(()=>{
+ window.gesture.push({active:navigator.userActivation.isActive,t:performance.now()})
+ ctx=new AudioContext()
+ monitor=ctx.createScriptProcessor(512,2,2)
+ const nativeGain=ctx.createGain.bind(ctx)
+ ctx.createGain=()=>{const g=nativeGain(),connect=g.connect.bind(g);g.connect=(dest,...args)=>connect(dest===ctx.destination?monitor:dest,...args);return g}
+ monitor.onaudioprocess=e=>{let peak=0;for(let ch=0;ch<2;ch++){const i=e.inputBuffer.getChannelData(ch),o=e.outputBuffer.getChannelData(ch);o.set(i);for(const v of i)peak=Math.max(peak,Math.abs(v))}window.audioSamples.push({id:window.started,t:performance.now(),peak})}
+ monitor.connect(ctx.destination)
+ return ctx
+})
+const controller=new PygameRunController({
+ audio:sink,
+ openPort:id=>{
+  const path=window.mode==='audio'?'/frame-audio.html':'/frame-live.html'
+  const own=openPygameOpaquePort(document.querySelector('#ports'),path)
+  return {target:own.target,send(message,transfer){window.sent.push({id,kind:message.kind,seq:message.seq,t:performance.now()});own.send(message,transfer)},destroy(){window.destroyed.push({id,t:performance.now()});own.destroy()}}
+ },
+ loadAssets:async signal=>{
+  const mode=window.mode, delay=window.delay, ignoreAbort=window.ignoreAbort, entry={id:window.started??0,t:performance.now(),aborted:false,completed:false}
+  window.loads.push(entry);signal.addEventListener('abort',()=>entry.aborted=true,{once:true})
+  await new Promise(r=>setTimeout(r,delay))
+  const dir=mode==='audio'?'audio':'live'
+  const names=['js','wasm','stdlib','pygame',...(mode==='audio'?['hit','miss']:[])]
+  const urls=[dir+'/static-pygame.js',dir+'/static-pygame.wasm','python313.zip',dir+'/pygame-pure.zip',...(mode==='audio'?['hit.wav','miss.wav']:[])]
+  const entries=await Promise.all(urls.map(async (url,i)=>[names[i],await (await fetch(url,ignoreAbort?{}:{signal})).arrayBuffer()]))
+  entry.completed=true;return Object.fromEntries(entries)
+ },
+ onState:s=>{window.states.push({...s,t:performance.now()});if(s.phase==='loading')window.started=s.id},
+ onStdout:(text,id)=>window.stdout.push({id,text}),
+ onFrame:m=>{
+  draw.putImageData(new ImageData(new Uint8ClampedArray(m.buffer),640,360),0,0)
+  const pixels=draw.getImageData(0,0,640,360).data;let sx=0,n=0,ey=0,en=0
+  for(let y=0;y<360;y++)for(let x=0;x<640;x++){const i=(y*640+x)*4;if(pixels[i]===92&&pixels[i+1]===211&&pixels[i+2]===255){sx+=x;n++}if(pixels[i]===245&&pixels[i+1]===135&&pixels[i+2]===155){ey+=y;en++}}
+  window.views.push({id:m.id,seq:m.seq,t:performance.now(),x:n?Math.round(sx/n):null,enemyY:en?Math.round(ey/en):null,enemyPixels:en})
+ }
+})
+window.addEventListener('message',e=>{
+ const m=e.data
+ if(!m||e.origin!=='null')return
+ if(m.kind==='FRAME')latestFrame=e
+ if(m.kind==='PCM')latestPCM=e
+ const accepted=controller.receive(e)
+ if(m.kind!=='FRAME'&&m.kind!=='PCM')window.raw.push({kind:m.kind,id:m.id,detail:m.detail,accepted,t:performance.now()})
+})
+window.replayFrame=()=>latestFrame?controller.receive(latestFrame):null
+window.replayPCM=()=>latestPCM?controller.receive(latestPCM):null
+canvas.addEventListener('focus',()=>controller.setFocus(true))
+canvas.addEventListener('blur',()=>controller.setFocus(false))
+window.addEventListener('blur',()=>controller.setFocus(false))
+canvas.addEventListener('keydown',e=>{if(controller.key(e.code,true,e.repeat))e.preventDefault()})
+window.addEventListener('keyup',e=>controller.key(e.code,false))
+document.querySelector('#run').onclick=()=>{draw.clearRect(0,0,640,360);controller.runFromGesture(window.mode==='spin'?'fixed-spin':window.mode==='force'?'fixed-force':'fixed-original');canvas.focus()}
+document.querySelector('#stop').onclick=()=>{window.stopAt=performance.now();controller.stop()}
+window.dispose=()=>controller.dispose()
+window.ready=true
+</script>

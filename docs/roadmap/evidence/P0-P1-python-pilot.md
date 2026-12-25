@@ -97,3 +97,7 @@
 ### OPS-112 产品 WebAudio 生命周期第二步
 
 [源码提交 7307ec1d](https://github.com/HelloMrDuan/kidsCoding/commit/7307ec1dfd2341ead6951f6122f0e9780196e36b) 延续干净组件分支，新增真实宿主 AudioSink 与6项测试；合计15/15并独立严格 TS 成功。[协议上一提交 CI](https://github.com/HelloMrDuan/kidsCoding/actions/runs/51777763623) 421文件4373通过、2预期失败，Scratch13/13，Blockly83通过7跳过、build success、wake-machine skipped。[固定真实浏览器音频生命周期](OPS-112/audio-sink-stage/README.md)：首次Run手势先于资源await、默认44100和请求48000、真实数字音频、设备不可用同得分状态、Stop后零/迟到包拒绝/新run恢复均通过。尚不代表正式课堂产品路由、真实手机或独立验收；不部署、不发布运行二进制、不新增开放。
+
+### OPS-112 产品可信父页运行控制器第三步
+
+[源码 c9e7acf0](https://github.com/HelloMrDuan/kidsCoding/commit/c9e7acf03ec6e4a828aff1c451f92e6c843daea8) 组合协议与音频，fresh opaque iframe、取消/替换/过期回调隔离、硬Stop、资源与输入界限；本地27/27通过。[音频组件 CI](https://github.com/HelloMrDuan/kidsCoding/actions/runs/51781116898) 422文件4379通过2预期失败、Scratch13、Blockly83/7跳过、构建成功未部署。[实测回执](OPS-112/controller-stage/README.md)：旧INIT0、非协作实际Worker消亡、拒绝STOP强制销毁、三viewport真实640×360画面键盘与音频停止无残留，重启旧包拒绝。仍为固定课程验证，不等同统一学生执行器、正式课堂路由/真实移动硬件/账户独立验收。

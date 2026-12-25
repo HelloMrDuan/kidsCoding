@@ -1,0 +1,10 @@
+Chrome 145.0.7632.6
+COLD_STOP_REPLACE {"coldStopMs":0.8999999985098839,"loads":[{"id":1,"t":147.5,"aborted":true,"completed":true},{"id":2,"t":281,"aborted":true,"completed":true},{"id":3,"t":382.69999999925494,"aborted":false,"completed":true}],"oldInit":0,"newInit":1,"gesture":[{"active":true,"t":119.5}],"iframeCount":1}
+NONCOOPERATIVE {"heartbeatDelta":7,"stopMs":18.199999999254942,"workerBefore":1,"workerAfter":0}
+FORCED_STOP {"stopMs":251.19999999925494,"workerBefore":1,"workerAfter":0}
+LIVE {"name":"desktop","first":320,"moved":328,"held":360,"released":360,"blur":392,"left":368,"paused":10,"frames":55,"stopMs":15.100000001490116,"restartX":320,"staleReplayRejected":true}
+AUDIO_DONE {"output":"ready | score 10 | lives 2 | bricks 2 | vx 3 | vy -4 | events hit,miss","nonzero":20,"acks":25,"done":{"result":1,"blocks":25,"nonzero":20,"dropped":0,"clockSkip":0,"peak":8519,"opens":1,"closes":1,"pumps":25}}
+AUDIO_STOP {"stopMs":14.800000000745058,"blocks":22,"nonzero":0,"late":false}
+LIVE {"name":"tablet","first":320,"moved":328,"held":360,"released":368,"blur":400,"left":376,"paused":10,"frames":55,"stopMs":14.899999998509884,"restartX":320,"staleReplayRejected":true}
+LIVE {"name":"phone","first":320,"moved":328,"held":360,"released":368,"blur":400,"left":368,"paused":10,"frames":53,"stopMs":14.599999997764826,"restartX":320,"staleReplayRejected":true}
+PASS actual product controller: strict fresh opaque iframe real Pygame Worker, cold cancel/replacement, worker target hard stop, real Canvas/input and audio; fixed fixtures only.

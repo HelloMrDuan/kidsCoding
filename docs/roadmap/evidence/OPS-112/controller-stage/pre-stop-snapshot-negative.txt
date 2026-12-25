@@ -1,0 +1,22 @@
+Chrome 145.0.7632.6
+COLD_STOP_REPLACE {"coldStopMs":1.199999999254942,"loads":[{"id":1,"t":184.80000000074506,"aborted":true,"completed":true},{"id":2,"t":335.8999999985099,"aborted":true,"completed":true},{"id":3,"t":434.5,"aborted":false,"completed":true}],"oldInit":0,"newInit":1,"gesture":[{"active":true,"t":153}],"iframeCount":1}
+NONCOOPERATIVE {"heartbeatDelta":7,"stopMs":13.800000000745058,"workerBefore":1,"workerAfter":0}
+FORCED_STOP {"stopMs":255.5,"workerBefore":1,"workerAfter":0}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+56 !== 55
+
+    at file:///tmp/kc-runtime-recovery/controller-stage-generated/run-controller.mjs:74:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 56,
+  expected: 55,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
