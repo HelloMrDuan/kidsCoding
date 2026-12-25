@@ -135,6 +135,15 @@ export class PygameRunController {
 
   /** Call from the trusted Run click. Returns synchronously; no awaited audio. */
   runFromGesture(source: unknown, inputData?: unknown): number | undefined {
+    return this.start(source, inputData, true)
+  }
+
+  /** Automated bounded classroom fixtures never unlock or resume audio. */
+  runSilently(source: unknown, inputData?: unknown): number | undefined {
+    return this.start(source, inputData, false)
+  }
+
+  private start(source: unknown, inputData: unknown, fromGesture: boolean): number | undefined {
     if (this.disposed || !isPygameSource(source) || this.lastId >= Number.MAX_SAFE_INTEGER) return
     const inputs = copyPygameInputs(inputData)
     if (!inputs) return
@@ -143,7 +152,7 @@ export class PygameRunController {
     // A synchronous state observer may already have started a newer run.
     if (this.disposed || this.lastId !== previousId) return
     const id = ++this.lastId
-    try { this.audio.beginRunFromGesture(id) } catch { /* optional audio */ }
+    if (fromGesture) try { this.audio.beginRunFromGesture(id) } catch { /* optional audio */ }
     let port: PygameRunPort
     try { port = this.options.openPort(id) } catch {
       this.stopAudio(id)
