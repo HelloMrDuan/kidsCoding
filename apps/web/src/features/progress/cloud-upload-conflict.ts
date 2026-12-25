@@ -1,3 +1,4 @@
+import { isMultiPythonLessonId } from '@/features/python-lab/python-multi-grade'
 import type { CloudPythonDraft } from './cloud-python-drafts'
 import type { LocalPractice } from './local-practice'
 
@@ -20,6 +21,9 @@ export function findUploadConflicts(
   const cloudMap = new Map(cloud.map((draft) => [draft.lessonId, draft]))
   const conflicts: UploadConflict[] = []
   for (const item of local) {
+    // P0/P1 controlled pilot work is local-only. Do not expand the cloud
+    // allowlist just to compare the wider LocalPractice lesson ID union.
+    if (!isMultiPythonLessonId(item.lessonId)) continue
     const remote = cloudMap.get(item.lessonId)
     if (remote && Date.parse(remote.updatedAt) > Date.parse(item.savedAt)) {
       conflicts.push({

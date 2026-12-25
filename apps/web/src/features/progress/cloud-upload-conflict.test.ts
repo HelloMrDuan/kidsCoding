@@ -60,4 +60,21 @@ describe('UX-302 upload must not silently overwrite newer cloud drafts', () => {
     )
     expect(conflicts.map((item) => item.lessonId)).toEqual(['P0-U1-L02'])
   })
+
+  it('keeps pilot-only works out of cloud conflict matching', () => {
+    const localWorks = [
+      local('P1-U1-L01', '2026-10-27T08:00:00.000Z'),
+      local('P0-U2-L01', '2026-10-27T08:00:00.000Z'),
+      local('P0-U1-L02', '2026-10-27T08:00:00.000Z'),
+    ]
+    const before = JSON.stringify(localWorks)
+    expect(findUploadConflicts(localWorks, [
+      cloud('P0-U1-L02', '2026-10-27T09:00:00.000Z'),
+    ])).toEqual([{
+      lessonId: 'P0-U1-L02',
+      localSavedAt: '2026-10-27T08:00:00.000Z',
+      cloudUpdatedAt: '2026-10-27T09:00:00.000Z',
+    }])
+    expect(JSON.stringify(localWorks)).toBe(before)
+  })
 })

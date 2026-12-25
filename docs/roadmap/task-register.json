@@ -5608,6 +5608,32 @@
         ]
       },
       "notes": "基线 main 16a1fd5c，已合并 main/prerelease 2e99b8d6 候选冻结。productionApproved=false，未部署生产，102 不变。"
+    },
+    {
+      "id": "OPS-109",
+      "title": "P0/P1 受控试学分支 Python 云草稿冲突检查类型兼容",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_progress",
+      "dependencies": [],
+      "scope": "基于已同步 codex/p0-u2-l01-classroom 3c2b1507 的独立堆叠开发分支。修复 LocalPractice 含新增本机试学 ID 后 cloud-upload-conflict 的类型错误；维持原云草稿白名单、身份隔离、时间比较及同账号覆盖确认。不修改共享工作区、课程正式开放范围、云 API/RLS、配音或素材。后续独立处理音频索引和教师图授权。",
+      "acceptance": [
+        "原有允许上传的草稿严格按更新时间识别真实冲突",
+        "本机 P0/P1 试学草稿不进入云草稿匹配且不被修改",
+        "相邻云草稿验证和身份隔离测试通过",
+        "真实 Next 构建不再因 cloud-upload-conflict.ts 类型错误阻断，PR/main CI 与独立复核待后续认可"
+      ],
+      "evidence": {
+        "pr": null,
+        "mergeCommit": null,
+        "mainCI": null,
+        "tests": [
+          "3c2b1507 branch CI 51719134838 E2E job 159881530714: 编译失败 cloud-upload-conflict.ts:23，LocalPractice union 与 CloudPythonDraft key 不匹配。",
+          "本地 Vitest: cloud-upload-conflict / cloud-python-drafts / local-practice / local-progress-owner-isolation，4 files 21/21 pass；含新增试学作品排除及不修改断言。",
+          "本地 npm run build（Next 16.2.1 webpack）exit 0：编译成功，TypeScript 完成，55/55 静态页生成；未运行该分支真实 Chrome E2E。"
+        ]
+      },
+      "notes": "2026-12-25 用户指令接续 P1。最新 main 54ca0f00 与原 Claude 分支有10个独有提交，本分支为不改原分支的隔离堆叠修复；后续整合务必保留 main OPS-108 等台账。原 CI 另有10单测失败：OPS-095 配音默认冻结范围/补充清单与新增2条没对齐；SYS-105 teacher.png 缺授权登记。不要放宽授权门禁或伪造证据；尚未 PR/独立复审/生产部署。"
     }
   ]
 }
