@@ -77,3 +77,7 @@
 ### OPS-112 静态候选课程兼容性基线
 
 [课程固定源码兼容验收](OPS-112/course-compat/README.md)：实际 12 课 + 2 项目 64/64 原生参考输出通过，28/28 错误起点组检出。固定编译入口和同严格 CSP 浏览器诊断已准备，静态浏览器待实测，不能将原生当成浏览器验收。OPS-112 保持 in_progress；12 节正式课堂保持 blocked，不改产品开放、生产和素材。
+
+### OPS-112 真实静态浏览器课程兼容解锁
+
+[真实 Worker asyncio 调度回执](OPS-112/course-compat/worker-async/README.md)：原 CPython asyncio socketpair Errno138导致64条参考全失败；固定无FD I/O且 JS 分轮调度的真实 asyncio timer/Task loop 下，原课件未改、相同严格CSP，Chrome两次64/64、28/28教学错误组，真实 Worker PING 活跃响应。阶段性兼容通过，仍须实际 SDL 持续键、音频、课堂帧和账户三端/许可/独立审核。
