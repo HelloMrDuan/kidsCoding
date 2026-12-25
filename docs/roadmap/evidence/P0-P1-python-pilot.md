@@ -89,3 +89,7 @@
 ### OPS-112 真 SDL_mixer PCM 至 WebAudio
 
 [隔离 Worker 原 P1-U3-L05 音频链路三轮实测](OPS-112/audio-pcm/README.md)：原课程不改、真实 SDL_mixer callback 命中9/漏球18/混合20非零 S16LE stereo PCM，可信宿主块/峰值一致，WebAudio post-gain非零；删WAV0且逻辑相同、恢复20。真实 Stop 后输出归零，故意延迟原PCM序号被拒绝，旧run实际调度0、新run恢复。固定候选验证非物理试听或正式产品集成，不增音频发布。
+
+### OPS-112 真实产品源码协议第一步
+
+[干净开发分支 f765888c](https://github.com/HelloMrDuan/kidsCoding/commit/f765888c26eac42d618fa7fa36515d19b6429ceb)，仅新增两个独立 TS 文件，实际产品可信父页帧/PCM/Stop验证边界，Vitest 9/9；原 stack 上真实 Chrome 640×360/音频诊断使用这次编译 TS 模块重复通过，见 [真实证据](OPS-112/protocol-stage/README.md)。为避免额外发布未确认语音，干净组件基于最新 main 且无对应两 MP3，保留原 stack 及其全部成果、无公开运行二进制。正式集成尚待。
