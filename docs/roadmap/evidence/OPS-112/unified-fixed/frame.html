@@ -1,0 +1,102 @@
+<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script id="worker" type="text/plain">
+const keys=new Set([80,79,40,41,44,39,30,31,32,33,34,5,6,8,15,17,19,21,22])
+const period=512*1000/44100
+let mod,id=null,mode,frameSeq=0,framePending=0,pcmSeq=0,pcmPending=new Set(),nextPCM=0,lastFrame=0,ready=false,paused=false,target=0,clockSkip=0,pcmDropped=0,pcmNonzero=0,ticks=0
+const emit=(kind,detail)=>postMessage({kind,id,detail})
+const error=e=>postMessage({kind:'ERROR',id,text:String(e).slice(0,2048)})
+function capture(now,force=false){
+ if(framePending||(!force&&now-lastFrame<1000/30))return
+ const n=mod._runtime_capture()
+ if(n<0)throw Error('capture failed')
+ if(n!==921600)return
+ if(!ready){ready=true;postMessage({kind:'LOADED',id})}
+ lastFrame=now
+ const ptr=mod._runtime_frame(),b=mod.HEAPU8.slice(ptr,ptr+n)
+ framePending=++frameSeq;postMessage({kind:'FRAME',id,seq:frameSeq,width:640,height:360,buffer:b.buffer},[b.buffer])
+}
+function audio(now){
+ if(!nextPCM)nextPCM=now
+ let count=0
+ while(nextPCM<=now&&count++<2){
+  nextPCM+=period
+  const n=mod._pcm_pump();if(n<0)throw Error('Unsupported PCM')
+  if(n!==2048||!ready)continue
+  const p=mod._pcm_ptr(),b=mod.HEAPU8.slice(p,p+n),samples=new Int16Array(b.buffer)
+  if(samples.some(v=>v!==0))pcmNonzero++
+  if(pcmPending.size>=3){pcmDropped++;continue}
+  pcmPending.add(++pcmSeq)
+  postMessage({kind:'PCM',id,seq:pcmSeq,rate:44100,channels:2,frames:512,buffer:b.buffer},[b.buffer])
+ }
+ if(nextPCM<now){clockSkip++;nextPCM=now+period}
+}
+function tick(){
+ try{
+  const now=performance.now()
+  if(!paused){
+   const result=mod._runtime_tick();ticks++
+   if(result<0)throw Error('Python tick failed')
+   if(result>0){emit('DONE',{ticks,frameSeq,pcmSeq,pcmNonzero,pcmDropped,clockSkip,opens:mod._pcm_opens(),closes:mod._pcm_closes(),pumps:mod._pcm_pumps()});return}
+   if(mode>=3&&mode<=6){
+    const ptr=mod._runtime_state(),state=ptr?JSON.parse(mod.UTF8ToString(ptr)):{}
+    if(state.frame>=target&&!framePending){paused=true;emit('STATE',state);capture(now,true)}
+   }else capture(now)
+   if(mode===7&&ready){while(true)mod._runtime_tick()}
+  }
+  audio(now)
+  setTimeout(tick,2)
+ }catch(e){error(e)}
+}
+self.onmessage=async({data:d})=>{
+ if(d.kind==='INIT'&&id===null){
+  id=d.id
+  try{
+   mode=['fixed-live','fixed-audio','fixed-silent','fixed-win','fixed-lose','fixed-play','fixed-project','fixed-spin'].indexOf(d.source)
+   if(mode<0)throw Error('Only fixed developer fixtures')
+   const u=URL.createObjectURL(new Blob([d.js],{type:'text/javascript'}));try{importScripts(u)}finally{URL.revokeObjectURL(u)}
+   mod=await StaticPygame({wasmBinary:new Uint8Array(d.wasm),print:text=>postMessage({kind:'STDOUT',id,text:String(text).slice(0,2048)}),printErr:text=>emit('STDERR',text)})
+   mod.FS.mkdirTree('/lib');mod.FS.writeFile('/lib/python313.zip',new Uint8Array(d.stdlib));mod.FS.writeFile('/pygame-pure.zip',new Uint8Array(d.pygame))
+   if(mode===1){mod.FS.writeFile('/hit.wav',new Uint8Array(d.hit));mod.FS.writeFile('/miss.wav',new Uint8Array(d.miss))}
+   if(mod._bootstrap()!==0||mod._runtime_start(mode)!==0)throw Error('bootstrap failed')
+   target=mode===3||mode===6?9:mode===4?6:1
+   setTimeout(tick,0)
+  }catch(e){error(e)}
+  return
+ }
+ if(!mod||d.id!==id)return
+ if(d.kind==='FRAME_ACK'&&d.seq===framePending){framePending=0;return}
+ if(d.kind==='PCM_ACK'){pcmPending.delete(d.seq);return}
+ if(d.kind==='FOCUS'&&typeof d.focus==='boolean'){emit('FOCUS_STATE',mod._runtime_focus(Number(d.focus)));return}
+ if(d.kind==='KEY'&&keys.has(d.code)&&typeof d.down==='boolean'){
+  emit('KEY_STATE',{code:d.code,down:d.down,state:mod._runtime_key(d.code,Number(d.down))})
+  if(paused&&d.down){target++;paused=false}
+  return
+ }
+ if(d.kind==='POINTER_DOWN'&&Number.isInteger(d.x)&&Number.isInteger(d.y)&&d.x>=0&&d.x<640&&d.y>=0&&d.y<360){
+  const result=mod._runtime_pointer(d.x,d.y);emit('POINTER_STATE',{x:d.x,y:d.y,result})
+  if(result!==0){error('SDL pointer rejected');return}
+  if(paused){target++;paused=false}
+ }
+}
+</script><script>
+let active=null,id=null
+window.addEventListener('message',e=>{
+ if(e.source!==parent||!e.data)return
+ const d=e.data
+ if(d.kind==='STOP'&&d.id===id){active?.terminate();active=null;id=null;parent.postMessage({kind:'STOPPED',id:d.id},'*');return}
+ if(['FRAME_ACK','PCM_ACK','FOCUS','KEY','POINTER_DOWN'].includes(d.kind)&&d.id===id){active?.postMessage(d);return}
+ if(d.kind!=='INIT'||!Number.isSafeInteger(d.id))return
+ active?.terminate();id=d.id
+ const u=URL.createObjectURL(new Blob([document.getElementById('worker').textContent],{type:'text/javascript'}));const w=new Worker(u);URL.revokeObjectURL(u);active=w
+ w.onmessage=e=>{
+  const m=e.data;if(active!==w||m.id!==id)return
+  if((m.kind==='FRAME'&&m.width===640&&m.height===360&&m.buffer instanceof ArrayBuffer&&m.buffer.byteLength===921600)||
+     (m.kind==='PCM'&&m.rate===44100&&m.channels===2&&m.frames===512&&m.buffer instanceof ArrayBuffer&&m.buffer.byteLength===2048))
+    parent.postMessage(m,'*',[m.buffer])
+  else if(m.kind!=='FRAME'&&m.kind!=='PCM')parent.postMessage(m,'*')
+ }
+ w.onerror=e=>parent.postMessage({kind:'ERROR',id,text:e.message},'*')
+ w.postMessage(d,[d.js,d.wasm,d.stdlib,d.pygame,...(d.hit?[d.hit]:[]),...(d.miss?[d.miss]:[])])
+})
+parent.postMessage({kind:'READY'},'*')
+</script>

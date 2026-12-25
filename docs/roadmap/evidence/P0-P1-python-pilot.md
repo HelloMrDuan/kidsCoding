@@ -105,3 +105,7 @@
 ### OPS-112 P1-U3-L06 原 Retry 鼠标路径补齐
 
 [产品提交 b1a411a2](https://github.com/HelloMrDuan/kidsCoding/commit/b1a411a2b84dccd5d27c3175ac2c5f4d5ae79239) 修改控制器与测试，真实 primary pointer 内容坐标映射、28/28本地，通过[真实原课鼠标验证](OPS-112/retry-pointer-stage/README.md)。两实际 CSS 尺寸原 win/lose 按钮外不重置，内真实恢复8砖/0分/3命，play 不变、letterbox转发0，鼠标 KEY0，R对照仍通过。原源码/严格CSP不变；实际项目、移动触控和正式课堂仍待。
+
+### OPS-112 同一静态运行候选跨四项原课真实验证
+
+[实际源码与回执](OPS-112/unified-fixed/README.md)：同一JS/WASM同一严格Worker、实际控制器，真实U3-L05同时9帧9ACK与27PCM ACK/20真非零，去音效0且计分相同；U4-L06真实移动/暂停与原U3-L06、U3项目胜败/Retry鼠标恢复。一组非协作实际Worker Stop ACK14.5ms、CDP target消失约2036ms，区别UI ACK与资源清理；固定课程证明非通用学员执行器，实际教室路由、许可与资源门禁仍待。
