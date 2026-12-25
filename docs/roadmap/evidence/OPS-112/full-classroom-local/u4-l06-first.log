@@ -1,0 +1,27 @@
+GATE_PHASE P1-U4-L06
+EDIT P1-U4-L06 0             self.state, self.outcome = "game_over", "LOSE"
+        elif self.score >= 20:
+          
+RUN P1-U4-L06 0
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U4-L06 0 menu - 3 0 0
+
+EDIT P1-U4-L06 1             self.state, self.outcome = "game_over", "LOSE"
+        elif self.score >= 20:
+          
+RUN P1-U4-L06 1
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U4-L06 1 menu - 3 0 0
+
+FAILED TypeError: reference.index is not a function
+    at file:///tmp/kc-local-classroom-u4-l06.mjs:33:44
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+TypeError: reference.index is not a function
+    at file:///tmp/kc-local-classroom-u4-l06.mjs:33:44
+
+Node.js v24.24.0

@@ -8,3 +8,7 @@ Actual original V2 U4-L04 replay with exact candidate: original gates pass, real
 
 ## Local reproduction
 As prior rect-present candidate; exact original toolchain, build twice with same inputs and distinct OUT_DIR. Strict frame unchanged except D allowlist, native unchanged except D switch. Private route in this directory pins the new WASM checksum; copy candidate local exact binaries/frame only to loopback preview. Use clean source commit above for controller. Do not publish assets, route, or unapproved voice files. Independent acceptance and static-link redistribution license clearance, actual accounts/devices and open-list approval remain required.
+
+### Current candidate regression
+
+Actual Chrome145 isolated runtime: terminal frame order/partial update/current run/fresh recovery tests all pass (terminal-receipt.log); all 64 correct course fixtures and 28 wrong gate groups on both P1 U3 and U4 six lessons and projects pass with actual isolated executions, in-flight scope retirement, visual difference and recovery. Deliberate dropped terminal credit aborts genuine batch with transport error, only one case iframe opened, no learner error. Four exact registry/preview work tests passed. Original stage/owner checks from previous candidate remain as prior evidence; no actual signed-in production user claims.

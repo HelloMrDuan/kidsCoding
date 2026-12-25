@@ -1,0 +1,55 @@
+GATE_PHASE P1-U4-PROJECT
+EDIT P1-U4-PROJECT 0             self.state, self.outcome = "game_over", "LOSE"
+        elif self.score >= 20:
+          
+RUN P1-U4-PROJECT 0
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U4-PROJECT 0 menu - 3 0 0
+
+EDIT P1-U4-PROJECT 1             self.state, self.outcome = "game_over", "LOSE"
+        elif self.score >= 20:
+          
+RUN P1-U4-PROJECT 1
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U4-PROJECT 1 menu - 3 0 0
+
+REAL_SHIELD_ONCE_COLLISIONS {"menu":{"ring":0,"ship":320,"enemies":[],"title":"a3b9cd2","motion":"f16c1598"},"armed":{"ring":552,"ship":321,"enemies":[],"title":"a0461b8c","motion":"41ad5860"},"absorbed":{"ring":0,"ship":72,"enemies":[{"x":155,"top":176,"bottom":195,"center":185.5},{"x":240,"top":73,"bottom":92,"center":82.5}],"title":"52fdd2c7","motion":"76f62c18"},"afterSecond":{"ring":0,"ship":152,"enemies":[{"x":240,"top":177,"bottom":196,"center":186.5},{"x":325,"top":74,"bottom":93,"center":83.5}],"title":"5b7f2197","motion":"3b29af98"}} PLAY menu - 1 0 3 False False 0
+PLAY playing - 1 0 3 False False 0
+PLAY playing - 1 0 3 True True 0
+PLAY playing - 1 1 3 True True 0
+PLAY playing - 1 2 3 True True 0
+PLAY playing - 1 3 3 True True 0
+PLAY playing - 1 3 3 False True 1
+PLAY playing - 2 4 3 False True 1
+PLAY playing - 2 4 2 False True 2
+
+RESET_SAVE_LOAD_CLEAR {"stored":{"ring":0,"ship":152,"enemies":[{"x":240,"top":177,"bottom":196,"center":186.5},{"x":325,"top":74,"bottom":93,"center":83.5}],"title":"1ef097cc","motion":"3b29af98"},"reset":{"ring":0,"ship":320,"enemies":[],"title":"a3b9cd2","motion":"f16c1598"},"rearmed":{"ring":552,"ship":321,"enemies":[],"title":"a0461b8c","motion":"41ad5860"}} PLAY menu - 1 0 3 False False 0
+PLAY playing - 1 0 3 False False 0
+PLAY playing - 1 0 3 True True 0
+PLAY playing - 1 1 3 True True 0
+PLAY playing - 1 2 3 True True 0
+PLAY playing - 1 3 3 True True 0
+PLAY playing - 1 3 3 False True 1
+PLAY playing - 2 4 3 False True 1
+PLAY playing - 2 4 2 False True 2
+PLAY paused - 2 4 2 False True 2
+PLAY menu - 1 0 3 False False 2
+PLAY menu - 2 4 2 False False 2
+PLAY menu - 2 4 2 False False 0
+PLAY menu - 1 0 3 False False 0
+PLAY playing - 1 0 3 False False 0
+PLAY playing - 1 0 3 True True 0
+
+DRAFT_REPLAY_SHIELD
+NEGATIVE_UNLIMITED_SHIELD {"ring":552,"ship":73,"enemies":[{"x":155,"top":190,"bottom":209,"center":199.5},{"x":240,"top":86,"bottom":105,"center":95.5}],"title":"52fdd2c7","motion":"6d7f77e0"}
+NEGATIVE_SHIELD_STILL_HIT PLAY menu - 1 0 3 False False 0
+PLAY playing - 1 0 3 False False 0
+PLAY playing - 1 0 3 True True 0
+PLAY playing - 1 1 3 True True 0
+PLAY playing - 1 2 3 True True 0
+PLAY playing - 1 3 3 True True 0
+PLAY playing - 1 3 2 False True 1
+
+RESTORED_PROJECT_SHIELD REVIEW_REQUIRED_PEER_PLAY
