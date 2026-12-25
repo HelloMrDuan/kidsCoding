@@ -5634,6 +5634,32 @@
         ]
       },
       "notes": "2026-12-25 用户指令接续 P1。最新 main 54ca0f00 与原 Claude 分支有10个独有提交，本分支为不改原分支的隔离堆叠修复；后续整合务必保留 main OPS-108 等台账。原 CI 另有10单测失败：OPS-095 配音默认冻结范围/补充清单与新增2条没对齐；SYS-105 teacher.png 缺授权登记。不要放宽授权门禁或伪造证据；尚未 PR/独立复审/生产部署。"
+    },
+    {
+      "id": "OPS-110",
+      "title": "Python 试学新增两条静态配音与历史冻结门禁对齐",
+      "priority": "P0",
+      "category": "OPS",
+      "status": "in_progress",
+      "dependencies": [
+        "OPS-109"
+      ],
+      "scope": "只修正 OPS-095 历史冻结测试对于 P0-U2-L01 新增已有两条静态录音的归属区分；保留 1734 原计划与 1118 已记录旧补充的原有 digest、计数及唯一性。为两条记录单独钉死 key、文本声线分类、生成 hash、清单、运行时索引与实际 MP3 字节 SHA-256。未生成音频、不改旧录音、未批准发布。",
+      "acceptance": [
+        "原始冻层摘要和计数仍严格通过",
+        "新增两条录音各在默认/组合计划、manifest、运行时索引出现一次，角色文案和实际文件一致",
+        "相关真实 Vitest 通过；完整分支 CI/非作者复审待后续"
+      ],
+      "evidence": {
+        "pr": null,
+        "mergeCommit": null,
+        "mainCI": null,
+        "tests": [
+          "原分支 CI run 51719134838 job 159881530687 报 OPS-095 5项失败：默认计划多2条导致历史冻结计数及补充边界错位。",
+          "本地 scripts/ops-059-audio-source-ops095.test.ts、ops-059-audio-source-ops097.test.ts、coach-audio.test.ts 三文件25/25通过，含两条新增录音实际文件字节/sha256一致与旧冻结断言。"
+        ]
+      },
+      "notes": "2026-12-25，基于已推送 OPS-109 分支 3185adda（不改原 Claude 分支）。本次未更改任何 MP3、生成脚本、产品开放状态或素材权利字段；SYS-105 teacher.png 仍缺授权来源登记，须核对来源后处理；不放松校验。原始录音的公开分发权利仍需独立确认。"
     }
   ]
 }

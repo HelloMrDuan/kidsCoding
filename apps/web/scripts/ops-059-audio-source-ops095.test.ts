@@ -59,6 +59,14 @@ import ops098Recorded from './ops-059-audio-source-ops098-recorded.json'
 import ops099Recorded from './ops-059-audio-source-ops099-recorded.json'
 import ops102Recorded from './ops-059-audio-source-ops102-recorded.json'
 
+// The historical OPS-095 freeze predates this existing two-clip
+// pilot addition. Treat it as a separate recorded batch, not as OPS-059/095
+// material, and pin its exact keys + hashes and actual on-disk bytes below.
+const P0_WEATHER_RECORDED = [
+  { audioKey: 'P0-U2-L01/opening', category: 'opening', hash: 'cab890648b787f3dae9548d95132a2596ec3c10222ca83f1c5e350261b807025', file: '/audio/coach/v1/cab890648b787f3dae9548d9.mp3', bytes: 42336, fileSha256: 'af07eb5c1493f1a204e04ee7c36daf21841f6168f221899434b210ca290feb94' },
+  { audioKey: 'P0-U2-L01/task-1/task', category: 'task', hash: '2a02f595d12b36cc0062763e19decc756aed3a2bc2e58834bb15ea656fa115f0', file: '/audio/coach/v1/2a02f595d12b36cc0062763e.mp3', bytes: 83808, fileSha256: '267a9aba822f6910d3954066936817b6e363e662fc3873ba12e2ad9a29e7b303' },
+] as const
+const p0WeatherKeys = new Set<string>(P0_WEATHER_RECORDED.map((entry) => entry.audioKey))
 const followUpKeys = new Set([...ops097Recorded.entries, ...ops098Recorded.entries, ...ops099Recorded.entries, ...ops102Recorded.entries].map((entry) => entry.audioKey))
 const ops098Keys = new Set([...ops098Recorded.entries, ...ops099Recorded.entries, ...ops102Recorded.entries].map((entry) => entry.audioKey))
 const isWorkspaceHint = (entry: AudioSourceEntry) => entry.family?.startsWith('workspace-')
@@ -164,8 +172,8 @@ beforeAll(async () => {
   defaultPlan = buildAudioSourcePlan()
   composed = buildAudioSourcePlan({ include: ['ops-095'] })
   // Keep the historical baseline and family checks. The follow-up has its own coverage tests.
-  defaultPlan.entries = defaultPlan.entries.filter((entry) => !followUpKeys.has(entry.audioKey))
-  composed.entries = composed.entries.filter((entry) => !isWorkspaceHint(entry) && !ops098Keys.has(entry.audioKey))
+  defaultPlan.entries = defaultPlan.entries.filter((entry) => !followUpKeys.has(entry.audioKey) && !p0WeatherKeys.has(entry.audioKey))
+  composed.entries = composed.entries.filter((entry) => !isWorkspaceHint(entry) && !ops098Keys.has(entry.audioKey) && !p0WeatherKeys.has(entry.audioKey))
   supplement = composed.entries.slice(defaultPlan.entries.length)
   // Same speaker, normalized text, hash and file naming as ops-059-generate-audio.mjs.
   holder.entries.splice(0, holder.entries.length, ...composed.entries.map((entry) => {
@@ -178,6 +186,40 @@ beforeAll(async () => {
   findCoachAudio = (await import('@/features/lessons/voice/coach-audio')).findCoachAudio as typeof findCoachAudio
 }, 120_000)
 
+describe('P0-U2-L01 pilot static recordings stay exact and separate from the frozen batches', () => {
+  it('pins the two committed keys, manifests, runtime index, and existing file bytes', () => {
+    const planned = buildAudioSourcePlan().entries
+    const composedPlan = buildAudioSourcePlan({ include: ['ops-095'] }).entries
+    const manifest = JSON.parse(readFileSync(path.resolve(process.cwd(), 'public/audio/coach/manifest.json'), 'utf8')) as {
+      entries: Array<{ audioKey: string; speaker: string; category: string; text: string; file: string; hash: string; bytes: number; available: boolean }>
+    }
+    const runtimeIndex = JSON.parse(readFileSync(path.resolve(process.cwd(), 'src/features/lessons/voice/coach-audio-index.json'), 'utf8')) as {
+      entries: IndexEntry[]
+    }
+    const weather = planned.filter((entry) => entry.audioKey.startsWith('P0-U2-L01/'))
+    expect(weather.map((entry) => entry.audioKey)).toEqual(P0_WEATHER_RECORDED.map((entry) => entry.audioKey))
+    for (const { audioKey, category, hash, file, bytes, fileSha256 } of P0_WEATHER_RECORDED) {
+      expect(followUpKeys.has(audioKey)).toBe(false)
+      expect(recordedByKey.has(audioKey)).toBe(false)
+      const matches = weather.filter((entry) => entry.audioKey === audioKey)
+      expect(matches).toHaveLength(1)
+      const entry = matches[0]
+      expect(entry).toMatchObject({ speaker: 'xiaoxiao', category })
+      expect(generator.audioHash(entry, generator.voiceFor(entry.speaker, entry.category), GENERATOR_VERSION)).toBe(hash)
+      expect(composedPlan.filter((row) => row.audioKey === audioKey)).toEqual([entry])
+      const recordings = manifest.entries.filter((row) => row.audioKey === audioKey)
+      expect(recordings).toHaveLength(1)
+      expect(recordings[0]).toMatchObject({ speaker: 'xiaoxiao', category, text: entry.text, file, hash, bytes, available: true })
+      expect(runtimeIndex.entries.filter((row) => row.audioKey === audioKey)).toEqual([
+        { audioKey, speaker: 'xiaoxiao', category, text: entry.text, file },
+      ])
+      const audioBytes = readFileSync(path.resolve(process.cwd(), 'public', file.slice(1)))
+      expect(audioBytes.length).toBe(bytes)
+      expect(createHash('sha256').update(audioBytes).digest('hex')).toBe(fileSha256)
+    }
+  })
+})
+
 describe('OPS-095 default plan stays the committed OPS-059 plan', () => {
   it('matches manifest.json entry for entry (key, text, speaker, category, prosody, hash)', () => {
     const manifestPath = path.resolve(process.cwd(), 'public/audio/coach/manifest.json')
@@ -185,7 +227,7 @@ describe('OPS-095 default plan stays the committed OPS-059 plan', () => {
       entries: Array<{ audioKey: string; text: string; speaker: string; category: string; voice: string; rate: string; pitch: string; hash: string; family?: string }>
     }
     expect(defaultPlan.entries).toHaveLength(OPS059_ORIGINAL_ENTRIES + OPS095_RECORDED_OCCURRENCES)
-    expect(manifest.entries).toHaveLength(OPS059_ORIGINAL_ENTRIES + OPS095_RECORDED_OCCURRENCES + followUpKeys.size)
+    expect(manifest.entries).toHaveLength(OPS059_ORIGINAL_ENTRIES + OPS095_RECORDED_OCCURRENCES + followUpKeys.size + p0WeatherKeys.size)
     // Prefix: the frozen OPS-059 plan, field for field (pinned digest of the frozen manifest).
     const prefix = defaultPlan.entries.slice(0, OPS059_ORIGINAL_ENTRIES)
     const prefixRows = prefix.map((entry) => {
@@ -193,7 +235,7 @@ describe('OPS-095 default plan stays the committed OPS-059 plan', () => {
       return [entry.audioKey, entry.text, entry.speaker, entry.category, prosody.voice, prosody.rate, prosody.pitch, generator.audioHash(entry, prosody, GENERATOR_VERSION)]
     })
     expect(digest(prefixRows)).toBe(OPS059_PREFIX_DIGEST)
-    const manifestOriginal = manifest.entries.filter((entry) => !('family' in entry))
+    const manifestOriginal = manifest.entries.filter((entry) => !('family' in entry) && !p0WeatherKeys.has(entry.audioKey))
     expect(manifestOriginal).toHaveLength(OPS059_ORIGINAL_ENTRIES)
     expect(digest(manifestOriginal.map((entry) => [entry.audioKey, entry.text, entry.speaker, entry.category, entry.voice, entry.rate, entry.pitch, entry.hash]))).toBe(OPS059_PREFIX_DIGEST)
     // Recorded part: exactly the approved recordings (pinned digest of the b8 batch manifest).
