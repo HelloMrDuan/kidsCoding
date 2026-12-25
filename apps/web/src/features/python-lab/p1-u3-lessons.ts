@@ -116,6 +116,9 @@ async def run():
             if step:
                 kind, key = step
                 pygame.event.post(pygame.event.Event(kind, key=key))
+            elif keys is not None and keys[frame] == "focus-lost":
+                # A fixture can reproduce losing focus while a key is held.
+                pygame.event.post(pygame.event.Event(pygame.WINDOWFOCUSLOST))
             events = pygame.event.get()
             if any(${stopEvent} for event in events):
                 break
@@ -403,6 +406,8 @@ export const p1U3Lessons: PygameLesson[] = [
         cases: [
           { inputs: { start_x: 320, keys: ['right-down', 'none', 'right-up', 'none'] }, output: 'x 330 | steps 325,330,330,330' },
           { inputs: { start_x: 320, keys: ['right-down', 'left-down', 'right-up', 'left-up'] }, output: 'x 320 | steps 325,325,320,320' },
+          { inputs: { start_x: 320, keys: ['right-down', 'none', 'focus-lost', 'none', 'left-down', 'left-up'] }, output: 'x 325 | steps 325,330,330,330,325,325' },
+          { inputs: { start_x: 320, keys: ['right-down', 'left-down', 'focus-lost', 'right-up', 'none', 'right-down', 'right-up'] }, output: 'x 330 | steps 325,325,325,325,325,330,330' },
         ],
       },
       {
