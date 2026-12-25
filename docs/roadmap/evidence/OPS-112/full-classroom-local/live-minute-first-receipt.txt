@@ -1,0 +1,22 @@
+GATE 0 menu - 3 0 0
+
+GATE 1 menu - 3 0 0
+
+ACTUAL_KEYS {
+  initial: 320,
+  right: 424,
+  paused: 424,
+  frozen: 424,
+  resumed: 336,
+  retried: 320
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 80000ms exceeded.
+    at /tmp/kc-private-classroom-minute.mjs:38:12 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0

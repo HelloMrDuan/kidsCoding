@@ -1,0 +1,13 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> kids-coding-web@0.1.0 test:run
+> vitest run src/features/python-lab/pygame-local-preview-work.test.ts src/features/python-lab/pygame-preview-progress.test.ts
+
+
+ RUN  v4.1.2 /workspace/scratch/a834919e6bbe/kidsCoding-restored/apps/web
+
+
+ Test Files  2 passed (2)
+      Tests  4 passed (4)
+   Start at  00:19:00
+   Duration  1.92s (transform 1.00s, setup 178ms, import 1.15s, tests 18ms, environment 1.40s)
