@@ -73,6 +73,22 @@ describe('OPS-112 PygameRunController', () => {
     s.ctrl.dispose()
   })
 
+  it('passes bounded input data separately from unchanged source and snapshots it before await', async () => {
+    const s = setup()
+    const inputs = {frames: 10, keys: ['right-down', 'none']}
+    const source = 'x'.repeat(5000)
+    const id = s.ctrl.runFromGesture(source, inputs)!
+    expect(id).toBe(1)
+    inputs.frames = 3
+    inputs.keys.push('right-up')
+    s.receive({kind: 'READY'}); s.loads[0].resolve(assets()); await flush()
+    expect(s.ports[0].send.mock.calls[0][0]).toMatchObject({kind:'INIT',id,source,inputs:{frames:10,keys:['right-down','none']}})
+    expect(s.ctrl.runFromGesture('valid', {expected:'answer'})).toBeUndefined()
+    expect(s.ports).toHaveLength(1)
+    expect(s.ports[0].destroy).not.toHaveBeenCalled()
+    s.ctrl.dispose()
+  })
+
   it('cancels cold assets immediately and does not INIT when a loader ignores abort and resolves later', async () => {
     const s = setup(); const id = s.ctrl.runFromGesture('x')!
     s.receive({ kind: 'READY' })

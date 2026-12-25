@@ -3,6 +3,7 @@
  * The port must own a fresh opaque iframe (sandbox="allow-scripts") and
  * destroy it, including its dedicated Worker, even when it never replies.
  */
+import { copyPygameInputs, type PygameInputs } from './pygame-runtime-inputs'
 import { PygameAudioSink } from './pygame-audio-sink'
 import { createPygameRunBoundary, isPygameSource, type PygameMedia, PYGAME_FRAME_WIDTH, PYGAME_FRAME_HEIGHT } from './pygame-runtime-protocol'
 
@@ -10,7 +11,7 @@ const MiB = 1024 * 1024
 const ASSET_LIMITS = { js: 2 * MiB, wasm: 32 * MiB, stdlib: 8 * MiB, pygame: 2 * MiB } as const
 type AssetName = keyof typeof ASSET_LIMITS
 export type PygameAssets = Record<AssetName, ArrayBuffer> & { hit?: ArrayBuffer; miss?: ArrayBuffer }
-type PygameInit = { kind: 'INIT'; id: number; source: string } & PygameAssets
+type PygameInit = { kind: 'INIT'; id: number; source: string; inputs: PygameInputs } & PygameAssets
 type Outbound = PygameInit | { kind: 'STOP'; id: number } |
   { kind: 'FRAME_ACK' | 'PCM_ACK'; id: number; seq: number } |
   { kind: 'FOCUS'; id: number; focus: boolean } |
@@ -109,6 +110,7 @@ function copyAssets(assets: PygameAssets): PygameAssets {
 type Active = {
   id: number
   source: string
+  inputs: PygameInputs
   port: PygameRunPort
   boundary: ReturnType<typeof createPygameRunBoundary>
   abort: AbortController
@@ -132,8 +134,10 @@ export class PygameRunController {
   }
 
   /** Call from the trusted Run click. Returns synchronously; no awaited audio. */
-  runFromGesture(source: unknown): number | undefined {
+  runFromGesture(source: unknown, inputData?: unknown): number | undefined {
     if (this.disposed || !isPygameSource(source) || this.lastId >= Number.MAX_SAFE_INTEGER) return
+    const inputs = copyPygameInputs(inputData)
+    if (!inputs) return
     const previousId = this.lastId
     if (this.active) this.retire(this.active, 'stopped', 'replaced')
     // A synchronous state observer may already have started a newer run.
@@ -147,7 +151,7 @@ export class PygameRunController {
       return id
     }
     const run: Active = {
-      id, source, port, boundary: createPygameRunBoundary(port.target, id), abort: new AbortController(),
+      id, source, inputs, port, boundary: createPygameRunBoundary(port.target, id), abort: new AbortController(),
       phase: 'loading', ready: false, sent: false, focused: false, held: new Set(),
     }
     this.active = run
@@ -175,7 +179,7 @@ export class PygameRunController {
       const assets = copyAssets(run.assets)
       run.assets = undefined
       run.sent = true
-      run.port.send({ kind: 'INIT', id: run.id, source: run.source, ...assets }, Object.values(assets))
+      run.port.send({ kind: 'INIT', id: run.id, source: run.source, inputs: run.inputs, ...assets }, Object.values(assets))
     } catch {
       this.retire(run, 'error', 'assets', '游戏资源无效或无法传输，请重试。')
     }
