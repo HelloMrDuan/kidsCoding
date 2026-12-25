@@ -131,3 +131,4 @@
 - 随后[末帧候选](OPS-112/final-present-candidate/README.md) 静态SDL dummy呈现保存实际RGBA、终态单帧ACK等待后DONE，真实L02正例、两负例与恢复都通过；须继续完整回归、延迟/缺ACK和部分更新语义，不发布候选资产。
 - 01:22：新[局部呈现和终态门禁候选](OPS-112/rect-present-candidate/README.md) 捕获实际SDL指定区域、严格末帧ACK、transport故障不计错题，干净修复aa451ffb和28本地测试，CI51821094869；真实新64/64、28/28，4倍CPU模拟窄屏自然60秒1465帧，L05真实数字PCM有声/无声对照、L06鼠标诊断和非协作停止恢复。仍需完整原V2回归/真实登录实机与独立许可，未扩大正式开放。
 - 01:26：真实原V2最新候选 L02 全正反恢复及运行中双访客身份切换回归均通过。L03 暴露原有界练习输入并实际执行自定义速度/发射/上移/失焦/草稿重开、两负例和恢复；严格图像区分相同stdout的静止/不发射错误，原课仍人工review。见[真实课堂证据](OPS-112/full-classroom-local/README.md)。
+- 02:24：clean aa451ffb CI51821094869 全部成功（4412 passed/2 expected fail，Blockly83/7 skipped，build success、wake skipped）。实际原V2 L04–L06有界独立实践正反恢复、草稿重开均通过；真实碰撞角度与砖阵像素、积分连击与数字音效、两图胜败及重玩见[课堂证据](OPS-112/full-classroom-local/README.md)。保留原开放102，尚不是正式单元完成。

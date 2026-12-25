@@ -80,7 +80,7 @@ index 3a20f46..ea714b0 100644
    const pages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE))
    const current = Math.min(page, pages)
 diff --git a/apps/web/src/features/python-lab/python-unit-classroom.tsx b/apps/web/src/features/python-lab/python-unit-classroom.tsx
-index a82fd10..cb4f8ef 100644
+index a82fd10..44ed1d8 100644
 --- a/apps/web/src/features/python-lab/python-unit-classroom.tsx
 +++ b/apps/web/src/features/python-lab/python-unit-classroom.tsx
 @@ -1,6 +1,6 @@
@@ -172,7 +172,7 @@ index a82fd10..cb4f8ef 100644
    const moduleSource = lesson.module && (teaching ? lesson.module.demo : phase==='gate'
      ? draft.modules?.[gate] ?? lesson.module.gates[gate] : draft.practiceModule ?? lesson.module.practice)
 -  const fields = lesson.fields.filter(field=>Object.hasOwn(phase==='gate'?task.cases[0].inputs:lesson.demo.inputs,field.key))
-+  const boundedPractice = isGame&&phase==='practice'&&(id==='P1-U3-L01'||id==='P1-U3-L02'||id==='P1-U3-L03')
++  const boundedPractice = isGame&&phase==='practice'&&(id==='P1-U3-L01'||id==='P1-U3-L02'||id==='P1-U3-L03'||id==='P1-U3-L04'||id==='P1-U3-L05'||id==='P1-U3-L06')
 +  const fields = lesson.fields.filter(field=>Object.hasOwn(phase==='gate'||boundedPractice?task.cases[0].inputs:lesson.demo.inputs,field.key))
    const selected = observations[active]
    const gatePassed = phase==='gate'&&evaluated && observations.length===task.cases.length&&observations.every(item=>item.passed)

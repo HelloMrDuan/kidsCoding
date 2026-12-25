@@ -1,0 +1,24 @@
+GATE_PHASE P1-U3-L05
+EDIT P1-U3-L05 0             elif scene == "hit" and bricks:
+                ball.midtop = bricks[0].centerx, bricks[
+RUN P1-U3-L05 0
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U3-L05 0 play | score 10 | lives 3 | bricks 2 | vx 0 | vy 4 | events hit
+
+EDIT P1-U3-L05 1             elif scene == "hit" and bricks:
+                ball.midtop = bricks[0].centerx, bricks[
+RUN P1-U3-L05 1
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U3-L05 1 ready | score 0 | lives 2 | bricks 3 | vx 3 | vy -4 | events miss
+
+SCENARIO initial white combo zero {"pixels":{"hud":{"yellow":0,"white":741,"hash":"89363482"},"combo":{"yellow":0,"white":186,"hash":"eacca35"},"bricks":[2,3,4]},"output":"play | score 0 | lives 3 | bricks 3 | vx 3 | vy -4 | events - | combo 0\n","audio":{"pcm":6,"nonzeroPcm":0,"nonzeroDigital":0,"peak":0}}
+SCENARIO one hit {"pixels":{"hud":{"yellow":755,"white":0,"hash":"97bb44b2"},"combo":{"yellow":168,"white":0,"hash":"ee3b0a5d"},"bricks":[3,4]},"output":"play | score 10 | lives 3 | bricks 2 | vx 0 | vy 4 | events hit | combo 1\n","audio":{"pcm":15,"nonzeroPcm":9,"nonzeroDigital":9,"peak":0.1733657866716385}}
+SCENARIO two consecutive hits {"pixels":{"hud":{"yellow":770,"white":0,"hash":"c7c5fd31"},"combo":{"yellow":183,"white":0,"hash":"a536556e"},"bricks":[4]},"output":"play | score 20 | lives 3 | bricks 1 | vx 0 | vy 4 | events hit,hit | combo 2\n","audio":{"pcm":17,"nonzeroPcm":13,"nonzeroDigital":13,"peak":0.1733657866716385}}
+SCENARIO miss clears combo {"pixels":{"hud":{"yellow":0,"white":942,"hash":"889c1020"},"combo":{"yellow":0,"white":186,"hash":"eacca35"},"bricks":[4]},"output":"ready | score 20 | lives 2 | bricks 1 | vx 3 | vy -4 | events hit,hit,miss | combo 0\n","audio":{"pcm":17,"nonzeroPcm":15,"nonzeroDigital":13,"peak":0.1733657866716385}}
+SCENARIO saved draft replay combo2 {"pixels":{"hud":{"yellow":770,"white":0,"hash":"c7c5fd31"},"combo":{"yellow":183,"white":0,"hash":"a536556e"},"bricks":[4]},"output":"play | score 20 | lives 3 | bricks 1 | vx 0 | vy 4 | events hit,hit | combo 2\n","audio":{"pcm":17,"nonzeroPcm":13,"nonzeroDigital":14,"peak":0.1733657866716385}}
+SCENARIO negative miss not reset {"pixels":{"hud":{"yellow":0,"white":942,"hash":"889c1020"},"combo":{"yellow":183,"white":0,"hash":"a536556e"},"bricks":[4]},"output":"ready | score 20 | lives 2 | bricks 1 | vx 3 | vy -4 | events hit,hit,miss | combo 2\n","audio":{"pcm":17,"nonzeroPcm":15,"nonzeroDigital":13,"peak":0.1733657866716385}}
+SCENARIO negative score color unchanged {"pixels":{"hud":{"yellow":0,"white":755,"hash":"e5ee4fe3"},"combo":{"yellow":168,"white":0,"hash":"ee3b0a5d"},"bricks":[3,4]},"output":"play | score 10 | lives 3 | bricks 2 | vx 0 | vy 4 | events hit | combo 1\n","audio":{"pcm":15,"nonzeroPcm":9,"nonzeroDigital":9,"peak":0.1733657866716385}}
+SCENARIO restored miss clears combo {"pixels":{"hud":{"yellow":0,"white":942,"hash":"889c1020"},"combo":{"yellow":0,"white":186,"hash":"eacca35"},"bricks":[4]},"output":"ready | score 20 | lives 2 | bricks 1 | vx 3 | vy -4 | events hit,hit,miss | combo 0\n","audio":{"pcm":17,"nonzeroPcm":15,"nonzeroDigital":14,"peak":0.1733657866716385}}
+REVIEW_REQUIRED no automatic grade
