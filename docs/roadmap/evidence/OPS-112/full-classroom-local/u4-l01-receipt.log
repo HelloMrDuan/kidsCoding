@@ -1,0 +1,30 @@
+GATE_PHASE P1-U4-L01
+EDIT P1-U4-L01 0 import asyncio
+import pygame
+
+
+pygame.display.init()
+pygame.font.init()
+screen = pygame.display.set_
+RUN P1-U4-L01 0
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U4-L01 0 menu 0
+
+EDIT P1-U4-L01 1 import asyncio
+import pygame
+
+
+pygame.display.init()
+pygame.font.init()
+screen = pygame.display.set_
+RUN P1-U4-L01 1
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U4-L01 1 game_over 1
+
+ACTUAL_MENU_PLAY_END_RETRY {"menu":{"title":"9394a1f9","shots":"8273673a","deco":[255,180,60,255],"circle":[13,23,47,255],"whole":"f8e91cce"},"play":{"title":"415316b9","shots":"8273673a","deco":[13,23,47,255],"circle":[110,210,255,255],"whole":"8721a8b6"},"fired":{"title":"415316b9","shots":"d92f897d","deco":[13,23,47,255],"circle":[110,210,255,255],"whole":"14d56459"},"over":{"title":"acaf9cf6","shots":"d92f897d","deco":[13,23,47,255],"circle":[13,23,47,255],"whole":"2baa7faa"},"retry":{"title":"9394a1f9","shots":"8273673a","deco":[255,180,60,255],"circle":[13,23,47,255],"whole":"f8e91cce"}}
+REAL_DRAFT_REOPEN {"title":"9394a1f9","shots":"8273673a","deco":[255,180,60,255],"circle":[13,23,47,255],"whole":"f8e91cce"}
+NEGATIVE_MENU_FIRES {"bad1":{"title":"9394a1f9","shots":"8273673a","deco":[255,180,60,255],"circle":[13,23,47,255],"whole":"f8e91cce"},"badMenu":{"title":"9394a1f9","shots":"d92f897d","deco":[255,180,60,255],"circle":[13,23,47,255],"whole":"d071681"}}
+NEGATIVE_RETRY_SHOTS_STALE {"bad2":{"title":"9394a1f9","shots":"8273673a","deco":[255,180,60,255],"circle":[13,23,47,255],"whole":"f8e91cce"},"badRetry":{"title":"9394a1f9","shots":"d92f897d","deco":[255,180,60,255],"circle":[13,23,47,255],"whole":"d071681"}}
+REAL_RESTORE_MENU {"title":"9394a1f9","shots":"8273673a","deco":[255,180,60,255],"circle":[13,23,47,255],"whole":"f8e91cce"} REVIEW_REQUIRED

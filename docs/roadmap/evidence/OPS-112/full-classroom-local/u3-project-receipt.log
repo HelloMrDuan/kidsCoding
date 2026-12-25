@@ -1,0 +1,32 @@
+GATE_PHASE P1-U3-PROJECT
+EDIT P1-U3-PROJECT 0             elif scene == "wall":
+                ball.topleft = 1, 180
+                vx, vy = -4,
+RUN P1-U3-PROJECT 0
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U3-PROJECT 0 ready | score 0 | lives 3 | bricks 8 | vx 3 | vy -4 | events -
+
+EDIT P1-U3-PROJECT 1             elif scene == "wall":
+                ball.topleft = 1, 180
+                vx, vy = -4,
+RUN P1-U3-PROJECT 1
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U3-PROJECT 1 ready | score 10 | lives 2 | bricks 7 | vx 3 | vy -4 | events hit,miss
+
+student length 4882
+SCENARIO no-op wait {"pixels":{"bricks":["0:1","0:3","1:2"],"paddle":{"width":64,"left":288,"right":351},"retry":false,"ball":{"x":320,"y":316}},"output":"ready | score 0 | lives 3 | bricks 3 | vx 3 | vy -4 | events -\n"}
+SCENARIO serve hits wall {"pixels":{"bricks":["0:1","0:3","1:2"],"paddle":{"width":64,"left":288,"right":351},"retry":false,"ball":{"x":6,"y":186}},"output":"play | score 0 | lives 3 | bricks 3 | vx 4 | vy 0 | events -\n"}
+SCENARIO custom map full win {"pixels":{"bricks":[],"paddle":{"width":64,"left":288,"right":351},"retry":true,"ball":{"x":272,"y":103}},"output":"win | score 30 | lives 3 | bricks 0 | vx 0 | vy 4 | events hit,hit,hit\n"}
+SCENARIO custom map lose {"pixels":{"bricks":["0:1","0:3","1:2"],"paddle":{"width":64,"left":288,"right":351},"retry":true,"ball":null},"output":"lose | score 0 | lives 0 | bricks 3 | vx 0 | vy 4 | events miss,miss,miss\n"}
+SCENARIO retry after loss {"pixels":{"bricks":["0:1","0:3","1:2"],"paddle":{"width":64,"left":288,"right":351},"retry":false,"ball":{"x":320,"y":316}},"output":"ready | score 0 | lives 3 | bricks 3 | vx 3 | vy -4 | events miss,miss,miss\n"}
+SCENARIO easy edge catch {"pixels":{"bricks":["0:1","0:3","1:2"],"paddle":{"width":64,"left":288,"right":351},"retry":false,"ball":{"x":350,"y":314}},"output":"play | score 0 | lives 3 | bricks 3 | vx 0 | vy -4 | events -\n"}
+SCENARIO hard edge miss {"pixels":{"bricks":["0:1","0:3","1:2"],"paddle":{"width":48,"left":296,"right":343},"retry":false,"ball":{"x":350,"y":325}},"output":"play | score 0 | lives 3 | bricks 3 | vx 0 | vy 4 | events -\n"}
+SCENARIO hard retry {"pixels":{"bricks":["0:1","0:3","1:2"],"paddle":{"width":48,"left":296,"right":343},"retry":false,"ball":{"x":320,"y":316}},"output":"ready | score 0 | lives 3 | bricks 3 | vx 3 | vy -4 | events miss,miss,miss\n"}
+SCENARIO hard draft reopen {"pixels":{"bricks":["0:1","0:3","1:2"],"paddle":{"width":48,"left":296,"right":343},"retry":false,"ball":{"x":350,"y":325}},"output":"play | score 0 | lives 3 | bricks 3 | vx 0 | vy 4 | events -\n"}
+SCENARIO negative auto launch no input {"pixels":{"bricks":["0:1","0:3","1:2"],"paddle":{"width":48,"left":296,"right":343},"retry":false,"ball":{"x":326,"y":308}},"output":"play | score 0 | lives 3 | bricks 3 | vx 3 | vy -4 | events -\n"}
+SCENARIO negative inflated full score {"pixels":{"bricks":[],"paddle":{"width":48,"left":296,"right":343},"retry":true,"ball":{"x":272,"y":103}},"output":"win | score 60 | lives 3 | bricks 0 | vx 0 | vy 4 | events hit,hit,hit\n"}
+SCENARIO restored custom full win {"pixels":{"bricks":[],"paddle":{"width":64,"left":288,"right":351},"retry":true,"ball":{"x":272,"y":103}},"output":"win | score 30 | lives 3 | bricks 0 | vx 0 | vy 4 | events hit,hit,hit\n"}
+SCENARIO restored retry {"pixels":{"bricks":["0:1","0:3","1:2"],"paddle":{"width":64,"left":288,"right":351},"retry":false,"ball":{"x":320,"y":316}},"output":"ready | score 0 | lives 3 | bricks 3 | vx 3 | vy -4 | events miss,miss,miss\n"}
+REVIEW_REQUIRED local example tests, peer play and project submission not completed
