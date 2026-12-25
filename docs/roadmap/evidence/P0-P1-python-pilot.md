@@ -149,3 +149,5 @@
 - 05:29：本机整合全量首次唯一worker异常文件G3-U3隔离重跑18/18通过，仍注明原一次全量失败，不冒称单次完整CI。隔离真实Chrome旧试听开关开启时P1-U3/U4 12课/2项目/私有预览15路由均HTTP404无课堂，原P1-U1-L01试听200有原课堂。见local-integration-review/。
 
 - 06:31：[本机纯源码整合复验](OPS-112/local-integration-review/README.md)：精确原双树重建后隔离单worker一次全量430/430文件、4424通过/2预期失败、exit0；独立评审专用boundary另2/2。完整本机Next.js生产模式构建（编译、TypeScript、页面生成）exit0；无生产服务、无部署、无发布资源或登记私有路由。前次失败仍保存。正式102范围与12课blocked保持，仍需独立教研/账号实机/许可验收。
+
+- 07:28：[整合候选实机前验收清单](OPS-112/local-integration-review/independent-acceptance-checklist.md)：精确双树加私有资源原L01两独立服务端签发测试访客，A→B退役并隔离作品/A恢复，2虚构进度信封逐字节不变；原L03 375x812 hasTouch实际tap聚焦但船不动无发射、无触屏移动/发射控件，模拟外接键盘真实x360及Space光点，触摸Stop退役。确认纯触屏键盘交互缺口，建议最小V2舞台触屏按键，待负责人批准、不改UI。云机无Docker/CLI/psql，未执行数据库reset、不接生产。正式范围不变，账号、实机、独立教研和许可仍待。

@@ -1,0 +1,34 @@
+GATE_PHASE P1-U3-L03
+EDIT P1-U3-L03 0 import asyncio
+import os
+
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
+import pygame
+
+
+WIDTH, HEI
+RUN P1-U3-L03 0
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U3-L03 0 x 330 | steps 325,330,330,330
+
+EDIT P1-U3-L03 1 import asyncio
+import os
+
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
+import pygame
+
+
+WIDTH, HEI
+RUN P1-U3-L03 1
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U3-L03 1 x 622 | steps 622,622
+
+TOUCH_TAP_FOCUSES_BUT_DOES_NOT_PROVIDE_MOVEMENT_OR_FIRE {"ship":{"x":320,"y":173,"n":685,"bounds":[302,154,338,190]},"shot":null}
+VISIBLE_BUTTON_CAPTIONS ["指引","任务","代码","结果","停止运行","返回代码","保存作品并总结"]
+SIMULATED_EXTERNAL_KEYBOARD_REAL_PIXEL_MOVE_RELEASE {"ship":{"x":360,"y":173,"n":685,"bounds":[342,154,378,190]},"shot":null}
+SIMULATED_EXTERNAL_SPACE_REAL_PIXEL {"ship":{"x":360,"y":173,"n":685,"bounds":[342,154,378,190]},"shot":{"x":360,"y":148,"n":24,"bounds":[357,145,362,150]}}
+TOUCH_STOP_RETIRES_IFRAME 0

@@ -1,0 +1,45 @@
+TWO_INDEPENDENT_SERVER_MINTED_TEST_GUESTS
+SYNTHETIC_PROGRESS_SEEDED 2
+GATE_PHASE P1-U3-L01
+EDIT P1-U3-L01 0 import asyncio
+import os
+
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
+import pygame
+
+
+WIDTH, HEI
+RUN P1-U3-L01 0
+FEEDBACK Python 正在运行…
+GATE P1-U3-L01 0 640x360 | frames 1 | limit | rgb 16,32,64
+
+EDIT P1-U3-L01 1 import asyncio
+import os
+
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
+import pygame
+
+
+WIDTH, HEI
+RUN P1-U3-L01 1
+FEEDBACK Python 正在运行…
+GATE P1-U3-L01 1 640x360 | frames 1 | quit | rgb 16,32,64
+
+SAVED [ 98, 76, 54, 255 ]
+A_REOPENED
+LOOP_EDIT import asyncio
+import pygame
+pygame.init()
+screen = pygame.display.set_mode((640, 360))
+screen.fill((77, 88, 99))
+pygame.display.flip()
+await asyncio.sleep(0.25)
+while True:
+    pass
+LOOP_RUN
+A_RUNNING [ 77, 88, 99, 255 ]
+B_RETIRED_A [ 0, 0, 0, 0 ] 0
+B_CANNOT_SEE_A
+A_RECOVERED [ 98, 76, 54, 255 ] EXACT_SEEDED_PROGRESS_UNCHANGED 2

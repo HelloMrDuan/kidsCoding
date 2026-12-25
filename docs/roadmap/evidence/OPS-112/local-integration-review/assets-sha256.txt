@@ -1,0 +1,6 @@
+70d495591387a8fcdc45443fc4ff9e6da5587ff5a474aaf9d7d468c9feec6642  public/pygame-classroom-runtime/v1/static-pygame.js
+693f4097b879adcb49362caf0f39705444623fad83ca5b6e6f2183e3e014ccb4  public/pygame-classroom-runtime/v1/static-pygame.wasm
+091f2e2b4176d5cf7649f4644c0f69768e7c7ddd330d875bdb2eb2fa62f2704a  public/pygame-classroom-runtime/v1/pygame-pure.zip
+065fd0396232d8e2429ed7a8b75b657a2bc6aa644d822c04bed19a24570c6739  public/pygame-classroom-runtime/v1/python313.zip
+2103ae4fe87591b00423fe46763cfd1ad7b440551a08cbcc706840aefcc3ccfc  public/pygame-classroom-runtime/v1/hit.wav
+a15f024a6d4b14604d53c9e0237352ca40734b61b884d3005d8cab77001f3f56  public/pygame-classroom-runtime/v1/miss.wav
