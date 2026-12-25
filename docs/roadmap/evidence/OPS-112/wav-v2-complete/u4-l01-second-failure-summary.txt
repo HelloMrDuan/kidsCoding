@@ -1,0 +1,13 @@
+[pid=56][err] [1226/062404.749769:WARNING:content/browser/gpu/gpu_process_host.cc:1438] The GPU process has crashed 1 time(s)
+[pid=56][err] [1226/062404.777300:ERROR:content/browser/gpu/gpu_process_host.cc:996] GPU process exited unexpectedly: exit_code=9
+[pid=56][err] [1226/062404.777466:WARNING:content/browser/gpu/gpu_process_host.cc:1438] The GPU process has crashed 2 time(s)
+[pid=56][err] [1226/062404.807246:ERROR:content/browser/gpu/gpu_process_host.cc:996] GPU process exited unexpectedly: exit_code=9
+[pid=56][err] [1226/062404.807428:WARNING:content/browser/gpu/gpu_process_host.cc:1438] The GPU process has crashed 3 time(s)
+[pid=56][err] [1226/062404.825942:ERROR:content/browser/gpu/gpu_process_host.cc:996] GPU process exited unexpectedly: exit_code=9
+[pid=56][err] [1226/062404.826069:WARNING:content/browser/gpu/gpu_process_host.cc:1438] The GPU process has crashed 4 time(s)
+[pid=56][err] [1226/062404.841319:ERROR:content/browser/gpu/gpu_process_host.cc:996] GPU process exited unexpectedly: exit_code=9
+[pid=56][err] [1226/062404.841419:WARNING:content/browser/gpu/gpu_process_host.cc:1438] The GPU process has crashed 5 time(s)
+[pid=56][err] [1226/062404.853114:ERROR:content/browser/gpu/gpu_process_host.cc:996] GPU process exited unexpectedly: exit_code=9
+[pid=56][err] [1226/062404.853196:WARNING:content/browser/gpu/gpu_process_host.cc:1438] The GPU process has crashed 6 time(s)
+[pid=56][err] [1226/062404.853399:FATAL:content/browser/gpu/gpu_data_manager_impl_private.cc:416] GPU process isn't usable. Goodbye.
+Raw private harness log retained locally; not a passed test.

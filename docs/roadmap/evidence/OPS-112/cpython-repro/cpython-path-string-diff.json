@@ -1,0 +1,30 @@
+{
+  "libmpdec.a": {
+    "remainingAfterStrip": 4,
+    "identicalNormalizedPrintableStrings": 4,
+    "residualPrintableStringDiffs": []
+  },
+  "libexpat.a": {
+    "remainingAfterStrip": 0,
+    "identicalNormalizedPrintableStrings": 0,
+    "residualPrintableStringDiffs": []
+  },
+  "libpython3.13.a": {
+    "remainingAfterStrip": 35,
+    "identicalNormalizedPrintableStrings": 34,
+    "residualPrintableStringDiffs": [
+      {
+        "member": "dictobject.o",
+        "remainingLines": [
+          "-@D@ `",
+          "+@D@ "
+        ]
+      }
+    ]
+  },
+  "libHacl_Hash_SHA2.a": {
+    "remainingAfterStrip": 0,
+    "identicalNormalizedPrintableStrings": 0,
+    "residualPrintableStringDiffs": []
+  }
+}

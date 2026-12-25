@@ -1,0 +1,3 @@
+FAILED page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3037/learn/pygame-local-preview/P1-U4-L02
+page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3037/learn/pygame-local-preview/P1-U4-L02
+Raw private harness log retained locally; not a passed test.

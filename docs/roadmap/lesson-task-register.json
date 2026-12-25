@@ -3720,10 +3720,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本机原V2精简候选实测（不等于正式验收）：docs/roadmap/evidence/OPS-112/wav-v2-complete/v2-remaining-l01-full.log",
         "lessonReview": null
       },
-      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。 2026-12-26 05:27 更新：真圆600/方1120、背景44/72/96/真实Esc22帧、预览作品保存回开真像素；原V2实际隔离运行器、精简WAV候选本机正确/错误/恢复和草稿已取得证据 docs/roadmap/evidence/OPS-112/wav-v2-complete/v2-remaining-l01-full.log。历史SDL DOM/硬停止可行性问题已在本机候选解决；正式开放仍blocked，原因独立发行许可/真实登录、物理设备、教研与同伴项目验收未齐；不自判正式完成。"
     },
     {
       "id": "P1-U3-L02",
@@ -3748,10 +3748,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本机原V2精简候选实测（不等于正式验收）：docs/roadmap/evidence/OPS-112/wav-v2-complete/v2-remaining-l02-practice.log",
         "lessonReview": null
       },
-      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。 2026-12-26 05:27 更新：真圆308px，四墙/底(280,340)，横向-only/缺底反弹154px负例和恢复；原V2实际隔离运行器、精简WAV候选本机正确/错误/恢复和草稿已取得证据 docs/roadmap/evidence/OPS-112/wav-v2-complete/v2-remaining-l02-practice.log。历史SDL DOM/硬停止可行性问题已在本机候选解决；正式开放仍blocked，原因独立发行许可/真实登录、物理设备、教研与同伴项目验收未齐；不自判正式完成。"
     },
     {
       "id": "P1-U3-L03",
@@ -3776,10 +3776,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本机原V2精简候选实测（不等于正式验收）：docs/roadmap/evidence/OPS-112/wav-v2-complete/v2-remaining-l03-practice.log",
         "lessonReview": null
       },
-      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。 2026-12-25：新增按键失焦后停止与重新输入两条夹具；CPU 原生 pygame-ce 2.4.1/SDL 2.28.5 dummy 7/7，两个原错误起点失败，两个移除失焦清理的变异均失败、恢复均通过；复现 apps/web/scripts/p1-u3-l03-focus-fixtures.mjs。后续官方 Chrome for Testing 145.0.7632.6 已复验 7/7 固定夹具及两条变异/恢复、真实 Canvas 按键元素失焦负例，明确清理事件后两次像素停止/新键恢复。诊断脚本与回执 docs/roadmap/evidence/P1-U3-L03/；CI 51739052779 成功（dev build，非部署）。未验证真实窗口切换、学生代码隔离/硬停止；不替代真实课堂，仍 blocked。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。 2026-12-25：新增按键失焦后停止与重新输入两条夹具；CPU 原生 pygame-ce 2.4.1/SDL 2.28.5 dummy 7/7，两个原错误起点失败，两个移除失焦清理的变异均失败、恢复均通过；复现 apps/web/scripts/p1-u3-l03-focus-fixtures.mjs。后续官方 Chrome for Testing 145.0.7632.6 已复验 7/7 固定夹具及两条变异/恢复、真实 Canvas 按键元素失焦负例，明确清理事件后两次像素停止/新键恢复。诊断脚本与回执 docs/roadmap/evidence/P1-U3-L03/；CI 51739052779 成功（dev build，非部署）。未验证真实窗口切换、学生代码隔离/硬停止；不替代真实课堂，仍 blocked。 2026-12-26 05:27 更新：真实有界发射/速度/失焦负例恢复，另实际live浏览器x320→352/Space/失焦停止重开；原V2实际隔离运行器、精简WAV候选本机正确/错误/恢复和草稿已取得证据 docs/roadmap/evidence/OPS-112/wav-v2-complete/v2-remaining-l03-practice.log。历史SDL DOM/硬停止可行性问题已在本机候选解决；正式开放仍blocked，原因独立发行许可/真实登录、物理设备、教研与同伴项目验收未齐；不自判正式完成。"
     },
     {
       "id": "P1-U3-L04",
@@ -3804,10 +3804,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本机原V2精简候选实测（不等于正式验收）：docs/roadmap/evidence/OPS-112/wav-v2-complete/v2-remaining-l04-practice.log",
         "lessonReview": null
       },
-      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。 2026-12-26 05:27 更新：边砖真消失，分数10与两角度像素方向、两类错误及草稿恢复；原V2实际隔离运行器、精简WAV候选本机正确/错误/恢复和草稿已取得证据 docs/roadmap/evidence/OPS-112/wav-v2-complete/v2-remaining-l04-practice.log。历史SDL DOM/硬停止可行性问题已在本机候选解决；正式开放仍blocked，原因独立发行许可/真实登录、物理设备、教研与同伴项目验收未齐；不自判正式完成。"
     },
     {
       "id": "P1-U3-L05",
@@ -3832,10 +3832,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本机原V2精简候选实测（不等于正式验收）：docs/roadmap/evidence/OPS-112/wav-v2-regression/v2-l05-practice-receipt.log",
         "lessonReview": null
       },
-      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。 2026-12-25：原创噪声两份本地 WAV 候选（非音乐/无外部素材），原生 SDL mixer busy；Chrome 145 真实 WebAudio 非零 PCM：hit 9 缓冲、miss 18，四条固定夹具4/4，两个错误起点检出，缺文件无声音但规则不变，恢复后混合用例17非零缓冲。回执和生成器 docs/roadmap/evidence/P1-U3-L05/；无产品素材或正式开放更改，物理试听、隔离执行和三端仍待验收，保持 blocked。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。 2026-12-25：原创噪声两份本地 WAV 候选（非音乐/无外部素材），原生 SDL mixer busy；Chrome 145 真实 WebAudio 非零 PCM：hit 9 缓冲、miss 18，四条固定夹具4/4，两个错误起点检出，缺文件无声音但规则不变，恢复后混合用例17非零缓冲。回执和生成器 docs/roadmap/evidence/P1-U3-L05/；无产品素材或正式开放更改，物理试听、隔离执行和三端仍待验收，保持 blocked。 2026-12-26 05:27 更新：真实连击/计分颜色/错误清零对照、草稿及真实数字音效，非人耳；原V2实际隔离运行器、精简WAV候选本机正确/错误/恢复和草稿已取得证据 docs/roadmap/evidence/OPS-112/wav-v2-regression/v2-l05-practice-receipt.log。历史SDL DOM/硬停止可行性问题已在本机候选解决；正式开放仍blocked，原因独立发行许可/真实登录、物理设备、教研与同伴项目验收未齐；不自判正式完成。"
     },
     {
       "id": "P1-U3-L06",
@@ -3860,10 +3860,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本机原V2精简候选实测（不等于正式验收）：docs/roadmap/evidence/OPS-112/wav-v2-complete/v2-remaining-l06-practice.log",
         "lessonReview": null
       },
-      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。 2026-12-26 05:27 更新：实际自定义2/3砖图胜败与切图、重玩、错误切换/不重建负例及恢复；原V2实际隔离运行器、精简WAV候选本机正确/错误/恢复和草稿已取得证据 docs/roadmap/evidence/OPS-112/wav-v2-complete/v2-remaining-l06-practice.log。历史SDL DOM/硬停止可行性问题已在本机候选解决；正式开放仍blocked，原因独立发行许可/真实登录、物理设备、教研与同伴项目验收未齐；不自判正式完成。"
     },
     {
       "id": "P1-U4-L01",
@@ -3888,10 +3888,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本机原V2精简候选实测（不等于正式验收）：docs/roadmap/evidence/OPS-112/wav-v2-complete/v2-remaining-u4-l01.log",
         "lessonReview": null
       },
-      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。 2026-12-26 05:27 更新：真实菜单/演练/结束/重试键和像素、误开火/残计数负例恢复；原V2实际隔离运行器、精简WAV候选本机正确/错误/恢复和草稿已取得证据 docs/roadmap/evidence/OPS-112/wav-v2-complete/v2-remaining-u4-l01.log。历史SDL DOM/硬停止可行性问题已在本机候选解决；正式开放仍blocked，原因独立发行许可/真实登录、物理设备、教研与同伴项目验收未齐；不自判正式完成。"
     },
     {
       "id": "P1-U4-L02",
@@ -3916,10 +3916,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本机原V2精简候选实测（不等于正式验收）：docs/roadmap/evidence/OPS-112/wav-v2-complete/v2-remaining-u4-l02.log",
         "lessonReview": null
       },
-      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。 2026-12-26 05:27 更新：原创三色透明飞船，真实Square64/Circle104切换移动，黑角/未重画负例；原V2实际隔离运行器、精简WAV候选本机正确/错误/恢复和草稿已取得证据 docs/roadmap/evidence/OPS-112/wav-v2-complete/v2-remaining-u4-l02.log。历史SDL DOM/硬停止可行性问题已在本机候选解决；正式开放仍blocked，原因独立发行许可/真实登录、物理设备、教研与同伴项目验收未齐；不自判正式完成。"
     },
     {
       "id": "P1-U4-L03",
@@ -3944,10 +3944,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本机原V2精简候选实测（不等于正式验收）：docs/roadmap/evidence/OPS-112/wav-v2-complete/v2-remaining-u4-l03.log",
         "lessonReview": null
       },
-      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。 2026-12-26 05:27 更新：两敌人尺寸与三级实际速度5上限，固定速度/去上限真6负例及恢复；原V2实际隔离运行器、精简WAV候选本机正确/错误/恢复和草稿已取得证据 docs/roadmap/evidence/OPS-112/wav-v2-complete/v2-remaining-u4-l03.log。历史SDL DOM/硬停止可行性问题已在本机候选解决；正式开放仍blocked，原因独立发行许可/真实登录、物理设备、教研与同伴项目验收未齐；不自判正式完成。"
     },
     {
       "id": "P1-U4-L04",
@@ -3972,10 +3972,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本机原V2精简候选实测（不等于正式验收）：docs/roadmap/evidence/OPS-112/wav-v2-regression/v2-u4-l04-receipt.log",
         "lessonReview": null
       },
-      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。 2026-12-25：Chrome 145 实际固定课件6/6、追加边界8/8，两个错误起点被检出；S→N→B→L真实按键与Canvas状态像素验证3/120/2→1/0/3→不变→3/120/2，重开程序和新页面无旧快照，失败变异检出并恢复。脚本/回执/截图 docs/roadmap/evidence/P1-U4-L04/。只验证游戏会话状态，不代表账号作品或云存档；保持 blocked。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。 2026-12-25：Chrome 145 实际固定课件6/6、追加边界8/8，两个错误起点被检出；S→N→B→L真实按键与Canvas状态像素验证3/120/2→1/0/3→不变→3/120/2，重开程序和新页面无旧快照，失败变异检出并恢复。脚本/回执/截图 docs/roadmap/evidence/P1-U4-L04/。只验证游戏会话状态，不代表账号作品或云存档；保持 blocked。 2026-12-26 05:27 更新：实际D会话删除、三值不变、错误无删除/修改状态、恢复与草稿，非云存档；原V2实际隔离运行器、精简WAV候选本机正确/错误/恢复和草稿已取得证据 docs/roadmap/evidence/OPS-112/wav-v2-regression/v2-u4-l04-receipt.log。历史SDL DOM/硬停止可行性问题已在本机候选解决；正式开放仍blocked，原因独立发行许可/真实登录、物理设备、教研与同伴项目验收未齐；不自判正式完成。"
     },
     {
       "id": "P1-U4-L05",
@@ -4000,10 +4000,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本机原V2精简候选实测（不等于正式验收）：docs/roadmap/evidence/OPS-112/wav-v2-complete/v2-remaining-u4-l05.log",
         "lessonReview": null
       },
-      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。 2026-12-26 05:27 更新：两真实匿名事件序列/撞击汇总/C清空/未知键忽略，错误映射或清空负例恢复；原V2实际隔离运行器、精简WAV候选本机正确/错误/恢复和草稿已取得证据 docs/roadmap/evidence/OPS-112/wav-v2-complete/v2-remaining-u4-l05.log。历史SDL DOM/硬停止可行性问题已在本机候选解决；正式开放仍blocked，原因独立发行许可/真实登录、物理设备、教研与同伴项目验收未齐；不自判正式完成。"
     },
     {
       "id": "P1-U4-L06",
@@ -4028,10 +4028,10 @@
         "pr": null,
         "mergeCommit": null,
         "mainCI": null,
-        "realE2E": null,
+        "realE2E": "本机原V2精简候选实测（不等于正式验收）：docs/roadmap/evidence/OPS-112/wav-v2-regression/v2-u4-l06-receipt.log",
         "lessonReview": null
       },
-      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。 2026-12-25：Chrome 145 固定夹具5/5、两错误起点检出；真实按键320→360→416、松键424稳定、暂停全画面哈希相同、恢复敌人 y7→33、R新菜单清敌与L会话快照。实际元素失焦负例392→432；仅发失焦事件回焦472→504仍移动，保留 SDL实际按键轮询+允许键清理诊断变体两轮失焦/回焦/重复344→344，新左键320。脚本/回执/截图 docs/roadmap/evidence/P1-U4-L06/；固定探针非隔离课堂，保持 blocked。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。 2026-12-25：Chrome 145 固定夹具5/5、两错误起点检出；真实按键320→360→416、松键424稳定、暂停全画面哈希相同、恢复敌人 y7→33、R新菜单清敌与L会话快照。实际元素失焦负例392→432；仅发失焦事件回焦472→504仍移动，保留 SDL实际按键轮询+允许键清理诊断变体两轮失焦/回焦/重复344→344，新左键320。脚本/回执/截图 docs/roadmap/evidence/P1-U4-L06/；固定探针非隔离课堂，保持 blocked。 2026-12-26 05:27 更新：原创标题，真实自然WIN20分3命/LOSE5分0命，实际60秒终态/暂停/重试/草稿错误恢复；原V2实际隔离运行器、精简WAV候选本机正确/错误/恢复和草稿已取得证据 docs/roadmap/evidence/OPS-112/wav-v2-regression/v2-u4-l06-receipt.log。历史SDL DOM/硬停止可行性问题已在本机候选解决；正式开放仍blocked，原因独立发行许可/真实登录、物理设备、教研与同伴项目验收未齐；不自判正式完成。"
     },
     {
       "id": "P2-U1-L01",

@@ -1,0 +1,7 @@
+[vitest-pool]: Timeout terminating forks worker for test files /workspace/scratch/a834919e6bbe/kidsCoding-local-integration/apps/web/src/features/lessons/g3-u3/courses/courses.test.ts.
+Caused by: Error: Worker exited unexpectedly
+Test Files  430 passed (431)
+Tests  4416 passed | 2 expected fail (4428)
+Errors  1 error
+Duration  291.50s (transform 14.85s, setup 18.81s, import 62.73s, tests 148.84s, environment 226.72s)
+Local full test exit status 1; one worker exited, not a full pass. Raw log kept locally.

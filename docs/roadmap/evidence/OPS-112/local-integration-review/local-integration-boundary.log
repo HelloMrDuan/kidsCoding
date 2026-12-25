@@ -1,0 +1,9 @@
+
+ RUN  v4.1.2 /workspace/scratch/a834919e6bbe/kidsCoding-local-integration/apps/web
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  06:18:15
+   Duration  2.86s (transform 1.36s, setup 153ms, import 1.77s, tests 7ms, environment 776ms)
+

@@ -1,0 +1,31 @@
+GATE_PHASE P1-U3-L06
+EDIT P1-U3-L06 0             elif scene == "wall":
+                ball.topleft = 1, 180
+                vx, vy = -4,
+RUN P1-U3-L06 0
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U3-L06 0 win | score 80 | lives 3 | bricks 0 | vx 0 | vy 4 | events hit,hit,hit,hit,hit,hit,hit,hit
+
+EDIT P1-U3-L06 1             elif scene == "wall":
+                ball.topleft = 1, 180
+                vx, vy = -4,
+RUN P1-U3-L06 1
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U3-L06 1 ready | score 0 | lives 3 | bricks 8 | vx 3 | vy -4 | events hit,hit,hit,hit,hit,hit,hit,hit
+
+student source length 4997
+SCENARIO first custom map {"pixels":{"bricks":["0:0","0:2"],"retry":false},"output":"ready | score 0 | lives 3 | bricks 2 | vx 3 | vy -4 | events -\n"}
+SCENARIO next before win ignored {"pixels":{"bricks":["0:0","0:2"],"retry":false},"output":"ready | score 0 | lives 3 | bricks 2 | vx 3 | vy -4 | events -\n"}
+SCENARIO first win {"pixels":{"bricks":[],"retry":true},"output":"win | score 20 | lives 3 | bricks 0 | vx 0 | vy 4 | events hit,hit\n"}
+SCENARIO next after win {"pixels":{"bricks":["0:3","0:4","1:1"],"retry":false},"output":"ready | score 0 | lives 3 | bricks 3 | vx 3 | vy -4 | events hit,hit\n"}
+SCENARIO second map win {"pixels":{"bricks":[],"retry":true},"output":"win | score 30 | lives 3 | bricks 0 | vx 0 | vy 4 | events hit,hit,hit,hit,hit\n"}
+SCENARIO second win next returns first {"pixels":{"bricks":["0:0","0:2"],"retry":false},"output":"ready | score 0 | lives 3 | bricks 2 | vx 3 | vy -4 | events hit,hit,hit,hit,hit\n"}
+SCENARIO second map lose {"pixels":{"bricks":["0:3","0:4","1:1"],"retry":true},"output":"lose | score 0 | lives 0 | bricks 3 | vx 0 | vy 4 | events hit,hit,miss,miss,miss\n"}
+SCENARIO second lose retry preserves map {"pixels":{"bricks":["0:3","0:4","1:1"],"retry":false},"output":"ready | score 0 | lives 3 | bricks 3 | vx 3 | vy -4 | events hit,hit,miss,miss,miss\n"}
+SCENARIO draft map replay {"pixels":{"bricks":["0:3","0:4","1:1"],"retry":false},"output":"ready | score 0 | lives 3 | bricks 3 | vx 3 | vy -4 | events hit,hit\n"}
+SCENARIO negative early switch {"pixels":{"bricks":["0:3","0:4","1:1"],"retry":false},"output":"ready | score 0 | lives 3 | bricks 3 | vx 3 | vy -4 | events -\n"}
+SCENARIO negative no board rebuild {"pixels":{"bricks":[],"retry":false},"output":"ready | score 20 | lives 3 | bricks 0 | vx 3 | vy -4 | events hit,hit\n"}
+SCENARIO restored after win {"pixels":{"bricks":["0:3","0:4","1:1"],"retry":false},"output":"ready | score 0 | lives 3 | bricks 3 | vx 3 | vy -4 | events hit,hit\n"}
+REVIEW_REQUIRED no automatic grade

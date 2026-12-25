@@ -1,0 +1,41 @@
+application/runtime.o: OK
+application/worker-audio.o: OK
+port-archives/libSDL2.a: OK
+port-archives/libSDL2_image-bmp-gif-jpg-lbm-pcx-png-pnm-qoi-svg-tga-xcf-xpm-xv.a: OK
+port-archives/libSDL2_mixer.a: OK
+port-archives/libSDL2_ttf.a: OK
+port-archives/libbz2.a: OK
+port-archives/libfreetype.a: OK
+port-archives/libharfbuzz.a: OK
+port-archives/libjpeg.a: OK
+port-archives/libpng.a: OK
+port-archives/libsqlite3.a: OK
+port-archives/libz.a: OK
+pygame-objects/SDL_gfxPrimitives.o: OK
+pygame-objects/base.o: OK
+pygame-objects/bitmask.o: OK
+pygame-objects/cython-audio.o: OK
+pygame-objects/cython-mixer.o: OK
+pygame-objects/cython-sdl2.o: OK
+pygame-objects/cython-video.o: OK
+pygame-objects/rotozoom.o: OK
+python-archives/libHacl_Hash_SHA2.a: OK
+python-archives/libexpat.a: OK
+python-archives/libmpdec.a: OK
+python-archives/libpython3.13.a: OK
+sdl-dummy-objects/SDL_nullevents.o: OK
+sdl-dummy-objects/SDL_nullframebuffer.o: OK
+sdl-dummy-objects/SDL_nullvideo.o: OK
+sdl-dummy-objects/SDL_video.o: OK
+Setting up EMSDK environment (suppress these messages with EMSDK_QUIET=1)
+Adding directories to PATH:
+PATH += /tmp/kc-runtime-recovery/emsdk-4.0.9
+PATH += /tmp/kc-runtime-recovery/emsdk-4.0.9/upstream/emscripten
+
+Setting environment variables:
+PATH = /tmp/kc-runtime-recovery/emsdk-4.0.9:/tmp/kc-runtime-recovery/emsdk-4.0.9/upstream/emscripten:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback
+EMSDK = /tmp/kc-runtime-recovery/emsdk-4.0.9
+EMSDK_NODE = /tmp/kc-runtime-recovery/emsdk-4.0.9/node/20.18.0_64bit/bin/node
+Clearing existing environment variable: EMSDK_ROOT
+70d495591387a8fcdc45443fc4ff9e6da5587ff5a474aaf9d7d468c9feec6642  static-pygame.js
+693f4097b879adcb49362caf0f39705444623fad83ca5b6e6f2183e3e014ccb4  static-pygame.wasm

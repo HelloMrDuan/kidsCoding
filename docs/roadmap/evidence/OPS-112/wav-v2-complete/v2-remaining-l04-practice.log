@@ -1,0 +1,40 @@
+GATE_PHASE P1-U3-L04
+EDIT P1-U3-L04 0 import asyncio
+import os
+
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
+import pygame
+
+
+WIDTH, HEI
+RUN P1-U3-L04 0
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U3-L04 0 play | score 0 | lives 3 | bricks 2 | vx 4 | vy 0 | events -
+
+EDIT P1-U3-L04 1 import asyncio
+import os
+
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
+import pygame
+
+
+WIDTH, HEI
+RUN P1-U3-L04 1
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U3-L04 1 play | score 10 | lives 3 | bricks 1 | vx 0 | vy 4 | events hit
+
+SCENARIO custom layout {"pixels":{"bricks":[0,1,4],"ball":{"x":326,"y":308,"count":104,"bounds":[320,302,331,313]}},"output":"play | score 0 | lives 3 | bricks 3 | vx 3 | vy -4 | events -\n"}
+SCENARIO hit leftmost once {"pixels":{"bricks":[1,4],"ball":{"x":112,"y":79,"count":104,"bounds":[106,73,117,84]}},"output":"play | score 10 | lives 3 | bricks 2 | vx 0 | vy 4 | events hit\n"}
+SCENARIO left paddle collision {"pixels":{"bricks":[0,1,4],"ball":{"x":292,"y":314,"count":104,"bounds":[286,308,297,319]}},"output":"play | score 0 | lives 3 | bricks 3 | vx -4 | vy -4 | events -\n"}
+SCENARIO right paddle collision {"pixels":{"bricks":[0,1,4],"ball":{"x":348,"y":314,"count":104,"bounds":[342,308,353,319]}},"output":"play | score 0 | lives 3 | bricks 3 | vx 4 | vy -4 | events -\n"}
+SCENARIO draft replay right {"pixels":{"bricks":[0,1,4],"ball":{"x":348,"y":314,"count":104,"bounds":[342,308,353,319]}},"output":"play | score 0 | lives 3 | bricks 3 | vx 4 | vy -4 | events -\n"}
+SCENARIO negative brick not removed {"pixels":{"bricks":[0,1,4],"ball":{"x":112,"y":79,"count":104,"bounds":[106,73,117,84]}},"output":"play | score 10 | lives 3 | bricks 3 | vx 0 | vy 4 | events hit\n"}
+SCENARIO negative left angle {"pixels":{"bricks":[0,1,4],"ball":{"x":296,"y":314,"count":104,"bounds":[290,308,301,319]}},"output":"play | score 0 | lives 3 | bricks 3 | vx 0 | vy -4 | events -\n"}
+SCENARIO negative right angle {"pixels":{"bricks":[0,1,4],"ball":{"x":344,"y":314,"count":104,"bounds":[338,308,349,319]}},"output":"play | score 0 | lives 3 | bricks 3 | vx 0 | vy -4 | events -\n"}
+SCENARIO restored edge hit {"pixels":{"bricks":[1,4],"ball":{"x":112,"y":79,"count":104,"bounds":[106,73,117,84]}},"output":"play | score 10 | lives 3 | bricks 2 | vx 0 | vy 4 | events hit\n"}
+SCENARIO restored angled bounce {"pixels":{"bricks":[0,1,4],"ball":{"x":292,"y":314,"count":104,"bounds":[286,308,297,319]}},"output":"play | score 0 | lives 3 | bricks 3 | vx -4 | vy -4 | events -\n"}
+REVIEW_REQUIRED no automatic grade

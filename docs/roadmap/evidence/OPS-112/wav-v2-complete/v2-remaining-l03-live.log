@@ -1,0 +1,33 @@
+GATE_PHASE P1-U3-L03
+EDIT P1-U3-L03 0 import asyncio
+import os
+
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
+import pygame
+
+
+WIDTH, HEI
+RUN P1-U3-L03 0
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U3-L03 0 x 330 | steps 325,330,330,330
+
+EDIT P1-U3-L03 1 import asyncio
+import os
+
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
+import pygame
+
+
+WIDTH, HEI
+RUN P1-U3-L03 1
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U3-L03 1 x 622 | steps 622,622
+
+REAL_KEY_MOVE_RELEASE {"ship":{"x":352,"y":173,"n":685,"bounds":[334,154,370,190]},"shot":null}
+REAL_SPACE_MOVING_DOT {"first":{"ship":{"x":352,"y":173,"n":685,"bounds":[334,154,370,190]},"shot":{"x":352,"y":148,"n":24,"bounds":[349,145,354,150]}},"second":{"ship":{"x":352,"y":173,"n":685,"bounds":[334,154,370,190]},"shot":{"x":352,"y":118,"n":24,"bounds":[349,115,354,120]}}}
+REAL_ELEMENT_BLUR {"ship":{"x":304,"y":173,"n":685,"bounds":[286,154,322,190]},"shot":{"x":352,"y":22,"n":24,"bounds":[349,19,354,24]}}
+REAL_STOP_RESTART {"ship":{"x":320,"y":173,"n":685,"bounds":[302,154,338,190]},"shot":null}

@@ -1,0 +1,39 @@
+GATE_PHASE P1-U4-L03
+EDIT P1-U4-L03 0 import asyncio
+import pygame
+
+
+pygame.display.init()
+pygame.font.init()
+screen = pygame.display.set_
+RUN P1-U4-L03 0
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U4-L03 0 1.0 100
+
+EDIT P1-U4-L03 1 import asyncio
+import pygame
+
+
+pygame.display.init()
+pygame.font.init()
+screen = pygame.display.set_
+RUN P1-U4-L03 1
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U4-L03 1 5 0
+
+REAL_DIFFICULTY_SPEED {"level":1,"speed":100.73614877896122,"a":{"time":13304.5,"groups":[{"lane":0,"top":20,"bottom":29,"width":12,"height":10}]},"b":{"time":13820.70000000298,"groups":[{"lane":0,"top":72,"bottom":81,"width":12,"height":10}]},"sizes":{"time":14136.60000000149,"groups":[{"lane":0,"top":100,"bottom":109,"width":12,"height":10},{"lane":1,"top":0,"bottom":15,"width":24,"height":16}]}}
+REAL_DIFFICULTY_SPEED {"level":2,"speed":121.66859791320219,"a":{"time":17880.89999999851,"groups":[{"lane":0,"top":23,"bottom":32,"width":12,"height":10}]},"b":{"time":18398.70000000298,"groups":[{"lane":0,"top":86,"bottom":95,"width":12,"height":10}]},"sizes":{"time":18653.29999999702,"groups":[{"lane":0,"top":116,"bottom":125,"width":12,"height":10},{"lane":1,"top":3,"bottom":18,"width":24,"height":16}]}}
+REAL_DIFFICULTY_SPEED {"level":5,"speed":176.8867924538663,"a":{"time":21853.60000000149,"groups":[{"lane":0,"top":20,"bottom":29,"width":12,"height":10}]},"b":{"time":22362.39999999851,"groups":[{"lane":0,"top":110,"bottom":119,"width":12,"height":10},{"lane":1,"top":0,"bottom":15,"width":24,"height":16}]},"sizes":{"time":22382.89999999851,"groups":[{"lane":0,"top":118,"bottom":127,"width":12,"height":10},{"lane":1,"top":7,"bottom":22,"width":24,"height":16}]}}
+REAL_DIFFICULTY_SPEED {"level":2,"speed":119.50655358416685,"a":{"time":4278.5,"groups":[{"lane":0,"top":22,"bottom":31,"width":12,"height":10}]},"b":{"time":4797.30000000447,"groups":[{"lane":0,"top":84,"bottom":93,"width":12,"height":10}]},"sizes":{"time":5040.60000000149,"groups":[{"lane":0,"top":113,"bottom":122,"width":12,"height":10},{"lane":1,"top":3,"bottom":18,"width":24,"height":16}]}}
+DRAFT_REPLAY_LEVEL2 119.50655358416685
+REAL_STRESS_CAP {"level":1,"max":5,"peak":{"time":8426.70000000298,"groups":[{"lane":0,"top":78,"bottom":87,"width":12,"height":10},{"lane":1,"top":58,"bottom":73,"width":24,"height":16},{"lane":2,"top":37,"bottom":46,"width":12,"height":10},{"lane":3,"top":16,"bottom":31,"width":24,"height":16},{"lane":4,"top":0,"bottom":5,"width":12,"height":6}]}}
+REAL_STRESS_CAP {"level":2,"max":5,"peak":{"time":13146.30000000447,"groups":[{"lane":0,"top":93,"bottom":102,"width":12,"height":10},{"lane":1,"top":69,"bottom":84,"width":24,"height":16},{"lane":2,"top":44,"bottom":53,"width":12,"height":10},{"lane":3,"top":19,"bottom":34,"width":24,"height":16},{"lane":4,"top":0,"bottom":8,"width":12,"height":9}]}}
+REAL_STRESS_CAP {"level":5,"max":5,"peak":{"time":17900.40000000596,"groups":[{"lane":0,"top":155,"bottom":164,"width":12,"height":10},{"lane":1,"top":117,"bottom":132,"width":24,"height":16},{"lane":2,"top":80,"bottom":89,"width":12,"height":10},{"lane":3,"top":42,"bottom":57,"width":24,"height":16},{"lane":4,"top":5,"bottom":14,"width":12,"height":10}]}}
+REAL_DIFFICULTY_SPEED {"level":5,"speed":104.52961672443718,"a":{"time":22469.70000000298,"groups":[{"lane":0,"top":21,"bottom":30,"width":12,"height":10}]},"b":{"time":22986.30000000447,"groups":[{"lane":0,"top":75,"bottom":84,"width":12,"height":10},{"lane":1,"top":12,"bottom":27,"width":24,"height":16}]},"sizes":{"time":22990.60000000149,"groups":[{"lane":0,"top":75,"bottom":84,"width":12,"height":10},{"lane":1,"top":12,"bottom":27,"width":24,"height":16}]}}
+NEGATIVE_FIXED_SPEED 104.52961672443718
+NEGATIVE_LIMIT_REMOVED {"time":26585.5,"groups":[{"lane":0,"top":109,"bottom":118,"width":12,"height":10},{"lane":1,"top":85,"bottom":100,"width":24,"height":16},{"lane":2,"top":62,"bottom":71,"width":12,"height":10},{"lane":3,"top":37,"bottom":52,"width":24,"height":16},{"lane":4,"top":13,"bottom":22,"width":12,"height":10},{"lane":5,"top":0,"bottom":4,"width":24,"height":5}]}
+REAL_DIFFICULTY_SPEED {"level":5,"speed":176.44726407665132,"a":{"time":29606.90000000596,"groups":[{"lane":0,"top":22,"bottom":31,"width":12,"height":10}]},"b":{"time":30111.30000000447,"groups":[{"lane":0,"top":111,"bottom":120,"width":12,"height":10},{"lane":1,"top":0,"bottom":14,"width":24,"height":15}]},"sizes":{"time":30154.5,"groups":[{"lane":0,"top":118,"bottom":127,"width":12,"height":10},{"lane":1,"top":6,"bottom":21,"width":24,"height":16}]}}
+REAL_STRESS_CAP {"level":2,"max":5,"peak":{"time":33540,"groups":[{"lane":0,"top":100,"bottom":109,"width":12,"height":10},{"lane":1,"top":75,"bottom":90,"width":24,"height":16},{"lane":2,"top":50,"bottom":59,"width":12,"height":10},{"lane":3,"top":24,"bottom":39,"width":24,"height":16},{"lane":4,"top":0,"bottom":9,"width":12,"height":10}]}}
+REAL_RESTORED_ENEMIES REVIEW_REQUIRED

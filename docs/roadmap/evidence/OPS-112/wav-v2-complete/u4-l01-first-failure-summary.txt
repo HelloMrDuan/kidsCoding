@@ -1,0 +1,5 @@
+FAILED page.waitForFunction: Timeout 60000ms exceeded.
+  name: 'TimeoutError'
+page.waitForFunction: Timeout 60000ms exceeded.
+  name: 'TimeoutError'
+Raw private harness log retained locally; not a passed test.

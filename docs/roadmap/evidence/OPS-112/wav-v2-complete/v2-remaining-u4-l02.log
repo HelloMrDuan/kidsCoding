@@ -1,0 +1,30 @@
+GATE_PHASE P1-U4-L02
+EDIT P1-U4-L02 0 import asyncio
+import pygame
+
+
+pygame.display.init()
+pygame.font.init()
+screen = pygame.display.set_
+RUN P1-U4-L02 0
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U4-L02 0 0 255
+
+EDIT P1-U4-L02 1 import asyncio
+import pygame
+
+
+pygame.display.init()
+pygame.font.init()
+screen = pygame.display.set_
+RUN P1-U4-L02 1
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U4-L02 1 (13, 23, 47) (255, 230, 115)
+
+REAL_SHIP_THREE_COLORS_TRANSPARENT_BOOST {"first":{"hull":{"n":949,"bounds":[293,151,347,203]},"cockpit":{"n":188,"bounds":[312,171,327,186]},"boost":{"n":64,"bounds":[316,195,323,202]},"x":288,"corner":[13,23,47,255],"lineThroughTransparent":[58,92,135,255]},"circle":{"hull":{"n":944,"bounds":[293,151,347,203]},"cockpit":{"n":188,"bounds":[312,171,327,186]},"boost":{"n":104,"bounds":[314,193,325,204]},"x":288,"corner":[13,23,47,255],"lineThroughTransparent":[58,92,135,255]},"moved":{"hull":{"n":944,"bounds":[309,151,363,203]},"cockpit":{"n":188,"bounds":[328,171,343,186]},"boost":{"n":104,"bounds":[330,193,341,204]},"x":304,"corner":[13,23,47,255],"lineThroughTransparent":[58,92,135,255]},"square":{"hull":{"n":949,"bounds":[309,151,363,203]},"cockpit":{"n":188,"bounds":[328,171,343,186]},"boost":{"n":64,"bounds":[332,195,339,202]},"x":304,"corner":[13,23,47,255],"lineThroughTransparent":[58,92,135,255]}}
+DRAFT_REPLAY {"hull":{"n":944,"bounds":[293,151,347,203]},"cockpit":{"n":188,"bounds":[312,171,327,186]},"boost":{"n":104,"bounds":[314,193,325,204]},"x":288,"corner":[13,23,47,255],"lineThroughTransparent":[58,92,135,255]}
+NEGATIVE_OPAQUE {"hull":{"n":949,"bounds":[293,151,347,203]},"cockpit":{"n":188,"bounds":[312,171,327,186]},"boost":{"n":64,"bounds":[316,195,323,202]},"x":288,"corner":[0,0,0,255],"lineThroughTransparent":[0,0,0,255]}
+NEGATIVE_TOGGLE_NOT_REDRAWN {"hull":{"n":949,"bounds":[293,151,347,203]},"cockpit":{"n":188,"bounds":[312,171,327,186]},"boost":{"n":64,"bounds":[316,195,323,202]},"x":288,"corner":[13,23,47,255],"lineThroughTransparent":[58,92,135,255]}
+REAL_RESTORED_SHIP REVIEW_REQUIRED

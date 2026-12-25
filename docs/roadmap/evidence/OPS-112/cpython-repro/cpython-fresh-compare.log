@@ -1,0 +1,12 @@
+cc92ffc5243a6c03f3524e8462680daca6e6253c795552ac89c8ad6c05270649  libpython3.13.a
+94ef1dd5ef914199c06dd296b120bf4498389dd4c8eba3878464f4bb48856944  /tmp/kc-runtime-recovery/Python-3.13.2/builddir/strict-browser/libpython3.13.a
+DIFFERENT libpython3.13.a
+ed2bcceba004878872e962eaad54b4ee82f7eecefdd1bae44dd51e6d132f25d3  Modules/_hacl/libHacl_Hash_SHA2.a
+59335af0cb07e128dc306df1e3c77940aff75a26ee83dea9cbb4725383c84def  /tmp/kc-runtime-recovery/Python-3.13.2/builddir/strict-browser/Modules/_hacl/libHacl_Hash_SHA2.a
+DIFFERENT Modules/_hacl/libHacl_Hash_SHA2.a
+d8c40a9669560abfd0cd4570f73eb32f195708f23cbb043ab7b5d909fe3fc3af  Modules/_decimal/libmpdec/libmpdec.a
+3b46b47efd0eff431f2b1d0a29309a1f8f209235ec59c244c238f825394f39c7  /tmp/kc-runtime-recovery/Python-3.13.2/builddir/strict-browser/Modules/_decimal/libmpdec/libmpdec.a
+DIFFERENT Modules/_decimal/libmpdec/libmpdec.a
+b373be2243538d30bb62288364e96f329684699db2ca723ccbc5df466a0b2a67  Modules/expat/libexpat.a
+e3a373cda8d79cb82379def72008be0b39c1d89303875f6344e2c612061eb631  /tmp/kc-runtime-recovery/Python-3.13.2/builddir/strict-browser/Modules/expat/libexpat.a
+DIFFERENT Modules/expat/libexpat.a
