@@ -1,0 +1,62 @@
+<!doctype html><meta charset="utf-8"><button id="unlock">Enable test audio</button><button id="stop">Stop</button><iframe sandbox="allow-scripts" src="/frame.html" hidden></iframe><script>
+const f=document.querySelector('iframe')
+let ctx,monitor,run=null,id=0
+window.records=[];window.audioSamples=[];window.staleRejected=0;window.rejected=[];window.scheduled=[]
+const send=d=>f.contentWindow.postMessage(d,'*')
+const reject=m=>{window.staleRejected++;window.rejected.push({id:m.id,seq:m.seq,t:performance.now()})}
+document.querySelector('#unlock').onclick=async()=>{
+ if(!ctx){
+  ctx=new AudioContext({sampleRate:44100})
+  monitor=ctx.createScriptProcessor(512,2,2)
+  monitor.onaudioprocess=e=>{
+   let peak=0,energy=0
+   for(let c=0;c<2;c++){const input=e.inputBuffer.getChannelData(c),output=e.outputBuffer.getChannelData(c);output.set(input);for(const v of input){peak=Math.max(peak,Math.abs(v));energy+=v*v}}
+   window.audioSamples.push({t:performance.now(),id:run?.id??null,peak,energy})
+  }
+  monitor.connect(ctx.destination)
+ }
+ await ctx.resume()
+ window.contextReady=ctx.state==='running';window.actualRate=ctx.sampleRate
+}
+function shut(){
+ if(!run)return
+ run.accept=false;run.gain.gain.setValueAtTime(0,ctx.currentTime)
+ for(const source of run.nodes){try{source.stop()}catch{}source.disconnect()}
+ run.nodes.clear();run.gain.disconnect()
+}
+window.ready=new Promise(resolve=>window.addEventListener('message',e=>{
+ if(e.source!==f.contentWindow)return
+ const m=e.data
+ if(m.kind==='READY'){resolve();return}
+ if(!run||m.id!==run.id){if(m.kind==='PCM')reject(m);return}
+ if(m.kind==='PCM'){
+  if(!run.accept||m.seq!==run.seq+1||m.channels!==2||m.rate!==44100||m.frames!==512||m.buffer.byteLength!==2048){reject(m);return}
+  run.seq=m.seq
+  const pcm=new Int16Array(m.buffer)
+  let peak=0
+  for(const v of pcm)peak=Math.max(peak,Math.abs(v))
+  if(peak){run.nonzero++;run.peak=Math.max(run.peak,peak)}
+  // Schedule only a bounded amount of this run. Never interpret data as code.
+  const now=ctx.currentTime
+  if(run.next<now)run.next=now+0.04
+  if(run.next-now<=0.12&&run.nodes.size<16){
+   const b=ctx.createBuffer(2,512,44100)
+   for(let c=0;c<2;c++){const a=b.getChannelData(c);for(let i=0;i<512;i++)a[i]=pcm[i*2+c]/32768}
+   const source=ctx.createBufferSource();source.buffer=b;source.connect(run.gain);run.nodes.add(source)
+   const own=run;source.onended=()=>{own.nodes.delete(source);source.disconnect()}
+   source.start(run.next);window.scheduled.push({id:run.id,t:performance.now()});run.next+=512/44100;run.maxAhead=Math.max(run.maxAhead,run.next-now);run.maxNodes=Math.max(run.maxNodes,run.nodes.size)
+  }else run.dropped++
+  send({kind:'ACK',seq:m.seq,id:m.id})
+ }else window.records.push({...m,t:performance.now()})
+}))
+window.start=async mode=>{
+ if(!window.contextReady)throw Error('Audio needs gesture')
+ shut();const gain=ctx.createGain();gain.gain.value=1;gain.connect(monitor)
+ run={id:++id,accept:true,seq:0,nonzero:0,peak:0,dropped:0,maxAhead:0,maxNodes:0,nodes:new Set(),gain,next:0}
+ const [js,wasm,stdlib,pygame,hit,miss]=await Promise.all(['static-pygame.js','static-pygame.wasm','python313.zip','pygame-pure.zip','hit.wav','miss.wav'].map(async n=>(await fetch(n)).arrayBuffer()))
+ send({kind:'INIT',id,mode,js,wasm,stdlib,pygame,hit,miss});return id
+}
+window.delayNext=()=>send({kind:'DELAY_NEXT',id:run.id})
+window.stats=()=>{const {id,seq,nonzero,peak,dropped,maxAhead,maxNodes,nodes}=run;return {id,seq,nonzero,peak,dropped,maxAhead,maxNodes,activeNodes:nodes.size}}
+document.querySelector('#stop').onclick=()=>{if(!run)return;shut();window.stoppedAt=performance.now();send({kind:'STOP',id:run.id})}
+</script>

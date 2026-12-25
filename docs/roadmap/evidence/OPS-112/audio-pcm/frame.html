@@ -1,0 +1,68 @@
+<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script id="worker" type="text/plain">
+let mod,id=null,seq=0,pending=new Set(),deadline=0,blocks=0,nonzero=0,dropped=0,clockSkip=0,peak=0
+const period=512*1000/44100
+const emit=(kind,detail)=>postMessage({kind,id,detail})
+function tick(){
+ try{
+  const result=mod._course_audio_tick()
+  if(result!==0){emit('DONE',{result,blocks,nonzero,dropped,clockSkip,peak,opens:mod._pcm_opens(),closes:mod._pcm_closes(),pumps:mod._pcm_pumps()});return}
+  const now=performance.now()
+  if(!deadline)deadline=now
+  let count=0
+  while(deadline<=now&&count++<2){
+   deadline+=period
+   const n=mod._pcm_pump()
+   if(n<0)throw Error('unsupported actual SDL callback format')
+   if(n!==2048)continue
+   blocks++
+   const start=mod._pcm_ptr(),samples=new Int16Array(mod.HEAPU8.buffer,start,1024)
+   let p=0
+   for(const v of samples)p=Math.max(p,Math.abs(v))
+   if(p){nonzero++;peak=Math.max(peak,p)}
+   if(pending.size>=3){dropped++;continue}
+   const bytes=mod.HEAPU8.slice(start,start+n)
+   pending.add(++seq);postMessage({kind:'PCM',id,seq,channels:2,frames:512,rate:44100,buffer:bytes.buffer},[bytes.buffer])
+  }
+  if(deadline<now){clockSkip++;deadline=now+period;}
+  setTimeout(tick,2)
+ }catch(e){emit('ERROR',String(e))}
+}
+self.onmessage=async({data:d})=>{
+ if(d.kind==='ACK'&&id===d.id){pending.delete(d.seq);return}
+ if(d.kind!=='INIT'||id!==null)return
+ id=d.id
+ try{
+  const u=URL.createObjectURL(new Blob([d.js],{type:'text/javascript'}));try{importScripts(u)}finally{URL.revokeObjectURL(u)}
+  mod=await StaticPygame({wasmBinary:new Uint8Array(d.wasm),print:line=>emit('STDOUT',line),printErr:line=>emit('STDERR',line)})
+  mod.FS.mkdirTree('/lib');mod.FS.writeFile('/lib/python313.zip',new Uint8Array(d.stdlib));mod.FS.writeFile('/pygame-pure.zip',new Uint8Array(d.pygame))
+  if(d.mode!==3){mod.FS.writeFile('/hit.wav',new Uint8Array(d.hit));mod.FS.writeFile('/miss.wav',new Uint8Array(d.miss))}
+  if(mod._bootstrap()!==0||mod._course_audio_start(d.mode)!==0)throw Error('bootstrap failed')
+  emit('READY_AUDIO',true);setTimeout(tick,0)
+ }catch(e){emit('ERROR',String(e))}
+}
+</script><script>
+let active=null,id=null,expected=0,delayNext=false
+window.addEventListener('message',e=>{
+ if(e.source!==parent||!e.data)return
+ const d=e.data
+ if(d.kind==='STOP'&&d.id===id){active?.terminate();active=null;id=null;parent.postMessage({kind:'STOPPED',id:d.id},'*');return}
+ if(d.kind==='DELAY_NEXT'&&d.id===id){delayNext=true;return}
+ if(d.kind==='ACK'&&d.id===id){active?.postMessage(d);return}
+ if(d.kind!=='INIT'||!Number.isSafeInteger(d.id)||![0,1,2,3].includes(d.mode))return
+ active?.terminate();id=d.id;expected=0;delayNext=false
+ const u=URL.createObjectURL(new Blob([document.getElementById('worker').textContent],{type:'text/javascript'}));const w=new Worker(u);URL.revokeObjectURL(u);active=w
+ w.onmessage=e=>{
+  const m=e.data;if(active!==w||m.id!==id)return
+  if(m.kind==='PCM'){
+   if(m.seq!==expected+1||m.rate!==44100||m.channels!==2||m.frames!==512||!(m.buffer instanceof ArrayBuffer)||m.buffer.byteLength!==2048)return
+   expected=m.seq;
+   // Diagnostic fault injection: delay one actual PCM packet beyond Stop. The parent must reject it.
+   if(delayNext){delayNext=false;parent.postMessage({kind:'HELD_PCM',id:m.id,detail:m.seq},'*');setTimeout(()=>parent.postMessage(m,'*',[m.buffer]),250)}
+   else parent.postMessage(m,'*',[m.buffer])
+  }else parent.postMessage(m,'*')
+ }
+ w.onerror=e=>parent.postMessage({kind:'ERROR',id,detail:e.message},'*')
+ w.postMessage(d,[d.js,d.wasm,d.stdlib,d.pygame,d.hit,d.miss])
+});parent.postMessage({kind:'READY'},'*')
+</script>

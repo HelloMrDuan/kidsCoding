@@ -85,3 +85,7 @@
 ### OPS-112 原综合游戏真实 640×360 运行及输入
 
 [真实全尺寸 P1-U4-L06 隔离 Worker 回执](OPS-112/live-u4/README.md)，原课程源码不改，真实 SDL hardware key state down1/up0、失焦真实清除，持续移动与暂停恢复、单在途921600字节帧、刻意慢ACK仍继续原模拟与真实移动、按键42–45ms/正常28fps/Stop11–13ms/重启x320及旧帧0。三尺寸 Chrome viewport，不等同真实移动设备或产品课堂验收；仍待 PCM、课堂集成/账户、许可证据与独立审查。
+
+### OPS-112 真 SDL_mixer PCM 至 WebAudio
+
+[隔离 Worker 原 P1-U3-L05 音频链路三轮实测](OPS-112/audio-pcm/README.md)：原课程不改、真实 SDL_mixer callback 命中9/漏球18/混合20非零 S16LE stereo PCM，可信宿主块/峰值一致，WebAudio post-gain非零；删WAV0且逻辑相同、恢复20。真实 Stop 后输出归零，故意延迟原PCM序号被拒绝，旧run实际调度0、新run恢复。固定候选验证非物理试听或正式产品集成，不增音频发布。
