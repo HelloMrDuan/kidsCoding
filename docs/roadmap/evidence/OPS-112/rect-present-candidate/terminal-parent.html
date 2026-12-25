@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><canvas width="640" height="360" tabindex="0"></canvas><button id="run">Run</button><button id="stop">Stop</button><div id="ports"></div>
+<script type="module">
+import {PygameRunController,openPygameOpaquePort} from './pygame-run-controller.js'
+import {createPygameAssetLoader} from './pygame-runtime-assets.js'
+const loader=createPygameAssetLoader(/* TEST_TRUSTED_MANIFEST */),canvas=document.querySelector('canvas'),draw=canvas.getContext('2d',{willReadFrequently:true})
+window.trace=[];window.hold=false;let held=null,lastFrame=null
+function event(kind,more={}){window.trace.push({kind,t:performance.now(),...more})}
+const controller=new PygameRunController({
+  loadAssets:loader,
+  openPort:id=>{
+    const own=openPygameOpaquePort(document.querySelector('#ports'),'/frame.html')
+    return {target:own.target,send(m,transfer){
+      if(m.kind==='FRAME_ACK'&&window.hold){held={own,m};event('held',{id,seq:m.seq});return}
+      event('sent',{id,what:m.kind,seq:m.seq});own.send(m,transfer)
+    },destroy(){event('destroy',{id});own.destroy()}}
+  },
+  onState:s=>event('state',{...s}),
+  onStdout:(text,id)=>event('stdout',{text,id}),
+  onFrame:m=>{draw.putImageData(new ImageData(new Uint8ClampedArray(m.buffer),640,360),0,0);event('frame',{id:m.id,seq:m.seq,a:Array.from(draw.getImageData(1,1,1,1).data),b:Array.from(draw.getImageData(100,100,1,1).data),c:Array.from(draw.getImageData(639,359,1,1).data)})}
+})
+window.addEventListener('message',e=>{const m=e.data;if(e.origin!=='null'||!m)return;if(m.kind==='FRAME')lastFrame=e;const accepted=controller.receive(e);if(m.kind==='DONE'||m.kind==='ERROR'||m.kind==='STOPPED')event('raw',{what:m.kind,id:m.id,accepted,text:m.text})})
+window.ack=kind=>{if(!held)throw Error('no held ack');const {m,own}=held;if(kind==='right')held=null;const seq=kind==='right'?m.seq:kind==='older'?m.seq-1:m.seq+100;event('testAck',{id:m.id,seq,which:kind});own.send({...m,seq})}
+window.replay=()=>controller.receive(lastFrame)
+document.querySelector('#run').onclick=()=>{draw.clearRect(0,0,640,360);held=null;controller.runFromGesture(window.source,{})}
+document.querySelector('#stop').onclick=()=>controller.stop()
+canvas.onfocus=()=>controller.setFocus(true);canvas.onblur=()=>controller.setFocus(false)
+window.ready=true
+</script>

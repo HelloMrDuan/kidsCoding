@@ -1,0 +1,9 @@
+
+ RUN  v4.1.2 /workspace/scratch/a834919e6bbe/kidsCoding-ops112-clean/apps/web
+
+
+ Test Files  3 passed (3)
+      Tests  28 passed (28)
+   Start at  02:18:17
+   Duration  1.55s (transform 387ms, setup 318ms, import 364ms, tests 177ms, environment 2.86s)
+

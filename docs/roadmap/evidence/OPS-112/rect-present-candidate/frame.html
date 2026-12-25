@@ -1,0 +1,195 @@
+<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script id="worker" type="text/plain">
+const integerKeys = new Set(['frames', 'start_x', 'speed', 'step_ms']);
+const textKeys = new Set(['command', 'scenario']);
+const listKeys = new Set(['keys', 'scenes']);
+/** Matches the existing UnitField size/type contract. Returns an independent
+ * snapshot of known fields only. Null, extra keys, sparse arrays, mixed types,
+ * and non-finite/out-of-range values fail closed before resource loading.
+ */
+function copyPygameInputs(value) {
+    if (value === undefined)
+        return {};
+    if (value === null || typeof value !== 'object' || Array.isArray(value))
+        return;
+    try {
+        const proto = Object.getPrototypeOf(value);
+        if (proto !== null && proto !== Object.prototype)
+            return;
+        const keys = Reflect.ownKeys(value);
+        if (keys.length > 8)
+            return;
+        const result = {};
+        for (const key of keys) {
+            if (typeof key !== 'string')
+                return;
+            const property = Object.getOwnPropertyDescriptor(value, key);
+            if (!property || !('value' in property) || !property.enumerable)
+                return;
+            const data = property.value;
+            if (integerKeys.has(key)) {
+                if (typeof data !== 'number' || !Number.isSafeInteger(data) || Math.abs(data) > 10_000)
+                    return;
+                result[key] = data;
+            }
+            else if (textKeys.has(key)) {
+                if (typeof data !== 'string' || data.length > 160)
+                    return;
+                result[key] = data;
+            }
+            else if (listKeys.has(key)) {
+                if (!Array.isArray(data) || data.length > 12 || Reflect.ownKeys(data).length !== data.length + 1)
+                    return;
+                const list = [];
+                for (let i = 0; i < data.length; i++) {
+                    const entry = Object.getOwnPropertyDescriptor(data, String(i));
+                    if (!entry || !('value' in entry) || typeof entry.value !== 'string' || entry.value.length === 0 || entry.value.length > 32)
+                        return;
+                    list.push(entry.value);
+                }
+                result[key] = list;
+            }
+            else
+                return;
+        }
+        return result;
+    }
+    catch {
+        return undefined;
+    }
+}
+
+
+const keys=new Set([80,79,40,41,44,39,30,31,32,33,34,5,6,8,15,17,19,21,22])
+const period=512*1000/44100
+let mod,id=null,frameSeq=0,framePending=0,pcmSeq=0,pcmPending=new Set(),nextPCM=0,lastFrame=0,loaded=false,finished=false,wantedFocus=false,focusApplied=false,ending=false,terminalTimer=0
+const error=(e,reason)=>{if(finished)return;clearTimeout(terminalTimer);finished=true;postMessage({kind:'ERROR',id,text:String(e).slice(0,2048),...(reason==='transport'?{reason}:{})})}
+let outputBytes=0,outputMessages=0,limited=false,buffer=[]
+const decoder=new TextDecoder()
+function flush(){
+ if(!buffer.length)return
+ const text=decoder.decode(Uint8Array.from(buffer),{stream:true});buffer=[]
+ if(loaded&&text&&outputMessages<128){outputMessages++;postMessage({kind:'STDOUT',id,text})}
+}
+function byteOutput(value){
+ if(!loaded)return // no internal boot logs
+ if(value===null){flush();return}
+ if(outputBytes>=16000||outputMessages>=128){limited=true;return}
+ outputBytes++;buffer.push(value)
+ if(value===10||buffer.length>=512)flush()
+}
+function readonlyFS(fs){
+ // No student file write requirement for current P1 game courses. Bootstrap
+ // and asset installation have already completed. This is defense in depth;
+ // the actual outer isolation is opaque Worker with no network or host mount.
+ const denied=()=>{throw new fs.ErrnoError(69)}
+ const open=fs.open.bind(fs),write=fs.write.bind(fs),stdout=fs.getStream(1),stderr=fs.getStream(2)
+ fs.MAX_OPEN_FDS=64
+ fs.open=(path,flags,...rest)=>{
+  if(typeof flags==='string'?flags!=='r':(flags&(3|64|512|1024))!==0)return denied()
+  return open(path,flags,...rest)
+ }
+ fs.write=(stream,...args)=>{
+  if(stream!==stdout&&stream!==stderr)return denied()
+  return write(stream,...args)
+ }
+ for(const name of ['writeFile','truncate','ftruncate','allocate','msync','mkdir','mkdirTree','mkdir','mknod','mkdev','create','createDataFile','createLazyFile','createPreloadedFile','symlink','link','unlink','rmdir','rename','chmod','fchmod','chown','fchown','lchown','utime','mount','unmount','syncfs']){
+  if(typeof fs[name]==='function')fs[name]=denied
+ }
+}
+function capture(now,final=false){
+ if(framePending||(!final&&now-lastFrame<1000/30))return false
+ const n=mod._runtime_capture()
+ if(n<0)throw Error('画面超限或无法读取')
+ if(n!==921600)return false
+ if(wantedFocus&&!focusApplied)focusApplied=mod._runtime_focus(1)===0
+ lastFrame=now
+ const ptr=mod._runtime_frame(),b=mod.HEAPU8.slice(ptr,ptr+n)
+ framePending=++frameSeq;postMessage({kind:'FRAME',id,seq:frameSeq,width:640,height:360,buffer:b.buffer},[b.buffer]);return true
+}
+function finishTerminal(){
+ if(finished||!ending||framePending)return
+ try{if(capture(performance.now(),true))return;clearTimeout(terminalTimer);finished=true;postMessage({kind:'DONE',id})}catch(e){error(e)}
+}
+function audio(now){
+ if(!nextPCM)nextPCM=now
+ let count=0
+ while(nextPCM<=now&&count++<2){
+  nextPCM+=period
+  const n=mod._pcm_pump();if(n<0)throw Error('不支持的音频格式')
+  if(n!==2048||pcmPending.size>=3)continue
+  const p=mod._pcm_ptr(),b=mod.HEAPU8.slice(p,p+n)
+  pcmPending.add(++pcmSeq)
+  postMessage({kind:'PCM',id,seq:pcmSeq,rate:44100,channels:2,frames:512,buffer:b.buffer},[b.buffer])
+ }
+ if(nextPCM<now)nextPCM=now+period
+}
+function tick(){
+ if(finished)return
+ try{
+  const result=mod._runtime_tick()
+  if(limited){flush();error('输出超出本次运行限制');return}
+  if(result<0){flush();error('Python 程序运行错误');return}
+  if(result>0){flush();ending=true;terminalTimer=setTimeout(()=>error('最终画面确认超时','transport'),1000);finishTerminal();return}
+  const now=performance.now();capture(now);audio(now)
+  setTimeout(tick,2)
+ }catch(e){flush();error(e)}
+}
+self.onmessage=async({data:d})=>{
+ if(d.kind==='INIT'&&id===null){
+  id=d.id
+  try{
+   if(typeof d.source!=='string'||d.source.length>5000)throw Error('代码长度超过5000字符')
+   const inputs=copyPygameInputs(d.inputs)
+   if(!inputs)throw Error("课程输入无效")
+   const inputBytes=new TextEncoder().encode(JSON.stringify(inputs))
+   if(inputBytes.byteLength>8192)throw Error("课程输入字节数超限")
+   const source=new TextEncoder().encode(d.source)
+   if(source.byteLength>20000)throw Error('代码字节数超限')
+   for(const [name,cap] of [['js',2097152],['wasm',33554432],['stdlib',8388608],['pygame',2097152]])if(!(d[name] instanceof ArrayBuffer)||!d[name].byteLength||d[name].byteLength>cap)throw Error('运行资源无效')
+   for(const name of ['hit','miss'])if(d[name]!==undefined&&(!(d[name] instanceof ArrayBuffer)||!d[name].byteLength||d[name].byteLength>262144))throw Error('音效资源无效')
+   const u=URL.createObjectURL(new Blob([d.js],{type:'text/javascript'}));try{importScripts(u)}finally{URL.revokeObjectURL(u)}
+   mod=await StaticPygame({wasmBinary:new Uint8Array(d.wasm),stdout:byteOutput,stderr:byteOutput,stdin:()=>null})
+   mod.FS.mkdirTree('/lib');mod.FS.writeFile('/lib/python313.zip',new Uint8Array(d.stdlib));mod.FS.writeFile('/pygame-pure.zip',new Uint8Array(d.pygame))
+   if(d.hit)mod.FS.writeFile('/hit.wav',new Uint8Array(d.hit))
+   if(d.miss)mod.FS.writeFile('/miss.wav',new Uint8Array(d.miss))
+   mod.FS.writeFile('/learner.py',source)
+   mod.FS.writeFile('/learner-inputs.json',inputBytes)
+   if(mod._bootstrap()!==0)throw Error('游戏引擎初始化失败')
+   readonlyFS(mod.FS)
+   loaded=true;postMessage({kind:'LOADED',id})
+   if(mod._runtime_start()!==0){flush();error('Python 代码无法启动');return}
+   setTimeout(tick,0)
+  }catch(e){flush();error(e)}
+  return
+ }
+ if(!mod||finished||d.id!==id)return
+ if(d.kind==='FRAME_ACK'&&d.seq===framePending){framePending=0;if(ending)finishTerminal();return}
+ if(ending)return
+ if(d.kind==='PCM_ACK'){pcmPending.delete(d.seq);return}
+ if(d.kind==='FOCUS'&&typeof d.focus==='boolean'){wantedFocus=d.focus;focusApplied=d.focus&&mod._runtime_focus(1)===0;if(!d.focus)mod._runtime_focus(0);return}
+ if(d.kind==='KEY'&&keys.has(d.code)&&typeof d.down==='boolean'){mod._runtime_key(d.code,Number(d.down));return}
+ if(d.kind==='POINTER_DOWN'&&Number.isInteger(d.x)&&Number.isInteger(d.y)&&d.x>=0&&d.x<640&&d.y>=0&&d.y<360){mod._runtime_pointer(d.x,d.y)}
+}
+</script><script>
+let active=null,id=null
+window.addEventListener('message',e=>{
+ if(e.source!==parent||!e.data)return
+ const d=e.data
+ if(d.kind==='STOP'&&d.id===id){active?.terminate();active=null;id=null;parent.postMessage({kind:'STOPPED',id:d.id},'*');return}
+ if(['FRAME_ACK','PCM_ACK','FOCUS','KEY','POINTER_DOWN'].includes(d.kind)&&d.id===id){active?.postMessage(d);return}
+ if(d.kind!=='INIT'||!Number.isSafeInteger(d.id))return
+ active?.terminate();id=d.id
+ const u=URL.createObjectURL(new Blob([document.getElementById('worker').textContent],{type:'text/javascript'}));const w=new Worker(u);URL.revokeObjectURL(u);active=w
+ w.onmessage=e=>{
+  const m=e.data;if(active!==w||m.id!==id)return
+  if((m.kind==='FRAME'&&m.width===640&&m.height===360&&m.buffer instanceof ArrayBuffer&&m.buffer.byteLength===921600)||
+     (m.kind==='PCM'&&m.rate===44100&&m.channels===2&&m.frames===512&&m.buffer instanceof ArrayBuffer&&m.buffer.byteLength===2048))
+    parent.postMessage(m,'*',[m.buffer])
+  else if(['LOADED','DONE','ERROR','STDOUT'].includes(m.kind))parent.postMessage(m,'*')
+ }
+ w.onerror=e=>parent.postMessage({kind:'ERROR',id,text:String(e.message).slice(0,2048),reason:'transport'},'*')
+ w.postMessage(d,[d.js,d.wasm,d.stdlib,d.pygame,...(d.hit?[d.hit]:[]),...(d.miss?[d.miss]:[])])
+})
+parent.postMessage({kind:'READY'},'*')
+</script>
