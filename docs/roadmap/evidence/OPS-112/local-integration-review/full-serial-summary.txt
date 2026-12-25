@@ -1,0 +1,6 @@
+Command: npm run test:run -- --maxWorkers=1
+Test Files 430 passed (430)
+Tests 4424 passed | 2 expected fail (4426)
+Duration 547.25s
+TEST_EXIT=0
+Separate review-only boundary test: 1 file, 2/2 passed, duration 2.50s.
