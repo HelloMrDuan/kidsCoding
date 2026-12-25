@@ -84,7 +84,7 @@ export type PygameControllerOptions = {
 const SCANCODES: Readonly<Record<string, number>> = Object.freeze({
   ArrowLeft: 80, ArrowRight: 79, Enter: 40, Escape: 41, Space: 44,
   Digit0: 39, Digit1: 30, Digit2: 31, Digit3: 32, Digit4: 33, Digit5: 34,
-  KeyB: 5, KeyC: 6, KeyE: 8, KeyL: 15, KeyN: 17, KeyP: 19, KeyR: 21, KeyS: 22,
+  KeyB: 5, KeyC: 6, KeyD: 7, KeyE: 8, KeyL: 15, KeyN: 17, KeyP: 19, KeyR: 21, KeyS: 22,
 })
 
 const deadline = (value: number | undefined, cap: number) =>
