@@ -1,0 +1,48 @@
+<!doctype html><meta charset="utf-8"><canvas width="640" height="360" tabindex="0"></canvas><textarea id="source"></textarea><button id="run">Run</button><button id="stop">Stop</button><button id="outside">Outside</button><div id="ports"></div>
+<script type="module">
+import {PygameRunController,openPygameOpaquePort} from './pygame-run-controller.js'
+import {PygameAudioSink} from './pygame-audio-sink.js'
+const c=document.querySelector('canvas'),draw=c.getContext('2d',{willReadFrequently:true})
+window.states=[];window.frames=[];window.stdout=[];window.messages=[];window.heartbeat=0;window.assetAudio=false;window.audioSamples=[]
+setInterval(()=>window.heartbeat++,25)
+let ctx,monitor,latestFrame,latestPCM
+const sink=new PygameAudioSink(()=>{
+ ctx=new AudioContext();monitor=ctx.createScriptProcessor(512,2,2)
+ const nativeGain=ctx.createGain.bind(ctx)
+ ctx.createGain=()=>{const g=nativeGain(),connect=g.connect.bind(g);g.connect=(dest,...args)=>connect(dest===ctx.destination?monitor:dest,...args);return g}
+ monitor.onaudioprocess=e=>{let peak=0;for(let ch=0;ch<2;ch++){const i=e.inputBuffer.getChannelData(ch),o=e.outputBuffer.getChannelData(ch);o.set(i);for(const v of i)peak=Math.max(peak,Math.abs(v))}window.audioSamples.push({id:window.started,t:performance.now(),peak})}
+ monitor.connect(ctx.destination);return ctx
+})
+const ctrl=new PygameRunController({
+ audio:sink,
+ openPort:()=>openPygameOpaquePort(document.querySelector('#ports'),'/frame.html'),
+ loadAssets:async signal=>{
+  const names=['js','wasm','stdlib','pygame',...(window.assetAudio?['hit','miss']:[])],urls=['static-pygame.js','static-pygame.wasm','python313.zip','pygame-pure.zip',...(window.assetAudio?['hit.wav','miss.wav']:[])]
+  return Object.fromEntries(await Promise.all(urls.map(async (url,i)=>[names[i],await (await fetch(url,{signal})).arrayBuffer()])))
+ },
+ onState:s=>{window.states.push({...s,t:performance.now()});if(s.phase==='loading')window.started=s.id},
+ onStdout:(text,id)=>window.stdout.push({id,text}),
+ onFrame:m=>{
+  draw.putImageData(new ImageData(new Uint8ClampedArray(m.buffer),640,360),0,0)
+  const pix=draw.getImageData(0,0,640,360).data;let sx=0,n=0,ey=0,en=0
+  for(let y=0;y<360;y++)for(let x=0;x<640;x++){const i=(y*640+x)*4;if(pix[i]===92&&pix[i+1]===211&&pix[i+2]===255){sx+=x;n++}if(pix[i]===245&&pix[i+1]===135&&pix[i+2]===155){ey+=y;en++}}
+  window.frames.push({id:m.id,seq:m.seq,t:performance.now(),x:n?Math.round(sx/n):null,enemyY:en?Math.round(ey/en):null,pixel:Array.from(pix.slice(0,4))})
+ }
+})
+window.addEventListener('message',e=>{
+ const m=e.data;if(!m||e.origin!=='null')return
+ if(m.kind==='FRAME')latestFrame=e
+ if(m.kind==='PCM')latestPCM=e
+ const accepted=ctrl.receive(e)
+ if(accepted&&m.kind!=='FRAME'&&m.kind!=='PCM')window.messages.push({kind:m.kind,id:m.id,text:m.text})
+})
+window.replayFrame=()=>latestFrame?ctrl.receive(latestFrame):null
+window.replayPCM=()=>latestPCM?ctrl.receive(latestPCM):null
+c.addEventListener('focus',()=>ctrl.setFocus(true));c.addEventListener('blur',()=>ctrl.setFocus(false));window.addEventListener('blur',()=>ctrl.setFocus(false))
+c.addEventListener('pointerdown',e=>{c.focus();ctrl.primaryPointerDown(e.clientX,e.clientY,c.getBoundingClientRect(),e.isPrimary,e.button)})
+c.addEventListener('keydown',e=>{if(ctrl.key(e.code,true,e.repeat))e.preventDefault()})
+window.addEventListener('keyup',e=>ctrl.key(e.code,false))
+document.querySelector('#run').onclick=()=>{draw.clearRect(0,0,640,360);ctrl.runFromGesture(document.querySelector('#source').value);c.focus()}
+document.querySelector('#stop').onclick=()=>{window.stopAt=performance.now();ctrl.stop()}
+window.dispose=()=>ctrl.dispose();window.ready=true
+</script>

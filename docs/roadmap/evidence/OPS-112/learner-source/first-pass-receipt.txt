@@ -1,0 +1,9 @@
+Chrome 145.0.7632.6
+ORIGINAL_LEARNER_SOURCE {"id":1,"initialX":320,"moved":336,"parked":336,"stopMs":13.300000000745058}
+EDITED_PIXELS {"id":2,"pixel":[12,34,56,255],"output":"edited source\n"}
+EDITED_PIXELS {"id":3,"pixel":[98,76,54,255],"output":"edited source\n"}
+SYNTAX {"phase":"error","output":"Traceback (most recent call last):\n  File \"<string>\", line 24, in <module>\n  File \"<learner>\", line 1\n    if True print(\"broken\")\n            ^^^^^\nSyntaxError: invalid syntax\n"}
+PRIVATE_FS {"phase":"done","output":"read only\n"}
+OUTPUT_LIMIT {"phase":"error","characters":16000,"text":"输出超出本次运行限制"}
+NONCOOPERATIVE_STOP {"delta":7,"stopMs":14.200000002980232,"retiredMs":210,"freshOutput":"fresh session\n"}
+PASS learner source is real data compiled only in isolated Worker; original source+edited source+error+readonly FS+output limit+hard stop/recovery. Development candidate, not production approval.

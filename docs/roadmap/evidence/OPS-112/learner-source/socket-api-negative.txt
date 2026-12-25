@@ -1,0 +1,26 @@
+Chrome 145.0.7632.6
+ORIGINAL_LEARNER_SOURCE {"id":1,"initialX":320,"moved":336,"parked":336,"stopMs":12.799999997019768}
+EDITED_PIXELS {"id":2,"pixel":[12,34,56,255],"output":"edited source\n"}
+EDITED_PIXELS {"id":3,"pixel":[98,76,54,255],"output":"edited source\n"}
+SYNTAX {"phase":"error","output":"Traceback (most recent call last):\n  File \"<string>\", line 24, in <module>\n  File \"<learner>\", line 1\n    if True print(\"broken\")\n            ^^^^^\nSyntaxError: invalid syntax\n"}
+PRIVATE_FS {"phase":"done","output":"read only\n"}
+OUTPUT_LIMIT {"phase":"error","characters":16000,"text":"输出超出本次运行限制"}
+MEMORY_LIMIT {"phase":"error","output":"","text":"RuntimeError: Aborted(OOM). Build with -sASSERTIONS for more info."}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(net.phase==='error'||/network unavailable/.test(netOutput))
+
+    at file:///tmp/kc-runtime-recovery/learner-source-candidate/run-learner.mjs:56:9 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

@@ -1,0 +1,20 @@
+Chrome 145.0.7632.6
+ORIGINAL_LEARNER_SOURCE {"id":1,"initialX":320,"moved":336,"parked":336,"stopMs":12.899999998509884}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /edited source/. Input:
+
+''
+
+    at file:///tmp/kc-runtime-recovery/learner-source-candidate/run-learner.mjs:36:152 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '',
+  expected: /edited source/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
