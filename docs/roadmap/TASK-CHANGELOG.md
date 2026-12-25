@@ -490,3 +490,4 @@
 | 2026-12-25 | P1-U4-L06 | Chrome 5/5夹具、两错误起点，真实持续按键/松键/暂停冻结/恢复/重试；失焦原始负例、单纯失焦事件负例、保留轮询的允许键诊断两轮稳定与恢复，归档脚本/回执截图 | 未开 PR | 未合并 | NOT_RUN | blocked；固定主线程探针，不替代隔离课堂、真实窗口切换/三端/独立审核；产品开放不变 |
 | 2026-12-25 | OPS-112 | 新版官方 Pyodide 0.29.4/Pygame dev2 严格CSP普通Python通过而真实import失败；原0.27.7严格Worker固定普通Python帧、真实按键/失焦、非协作循环独立停止及新Worker重启通过；新增回执与任务门禁 | 未开 PR | 未合并 | NOT_RUN | blocked；非Pygame课堂，待自包含SDK/ABI和显示/音频/许可证据；不放宽CSP/正式开放 |
 | 2026-12-25 | OPS-112 | 官方4.0.9工具链、SDL2.32 static DYNAMIC_EXECUTION=0，两次构建SHA一致；默认video Worker负例screen未定义，启用上游dummy后真SDL窗口软件帧/输入/失焦恢复成功；源码、构建脚本、截图回执归档 | 未开 PR | 未合并 | NOT_RUN | blocked；待静态CPython/Pygame导入、输入/字体音频整合及完整隔离课堂；没有产品/公开镜像改动 |
+| 2026-12-25 | OPS-112 | stock CPython3.13.2实际交叉编译，pygame-ce2.5.6.dev2原始单体C/Cython模块静态链接至严格DOM-free Worker，真 import/display/draw/font/event/实际帧/宿主焦点与非协作硬停重启成功；两级构建与复验脚本回执归档 | 未开 PR | 未合并 | NOT_RUN | in_progress；候选导入突破而非课堂验收；学生运行器、async/SDL held/audio/三端/许可仍待，不公开二进制或改变开放范围 |

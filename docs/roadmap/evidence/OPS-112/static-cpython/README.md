@@ -1,0 +1,7 @@
+# OPS-112 独立 CPython 3.13.2 内建 SDL 模块诊断
+
+2026-12-25；官方 CPython 3.13.2 tar `https://www.python.org/ftp/python/3.13.2/Python-3.13.2.tgz` SHA-256 `b8d79530e3b7c96a5cb2d40d431ddb512af4a563e863728d8713039aa50203f9`（匹配 Pyodide 0.29.4 Makefile.envs），本次为 stock CPython 源，不是完整 patched Pyodide 发行。使用本地 Python 3.13.5 和 Emscripten 4.0.9，原版 CPython 的 `Tools/wasm/config.site-wasm32-emscripten`、configure browser target、`--disable-shared`、`--without-ensurepip`、`--without-pymalloc`、`--disable-ipv6` 和 `--enable-big-digits=30`，`emmake make -j4 libpython3.13.a` 实际构建出40MB静态库。`embedded.c` 通过 `PyImport_AppendInittab` 添加自己固定的 `_kc_sdlproof` 内建模块，并链接已验证 dummy SDL window backend；`DYNAMIC_EXECUTION=0`、Worker 环境、64MiB 固定内存。产物约7.6MB wasm，未上传任何二进制。
+
+真实 Chrome 145.0.7632.6，原 CSP/opaque iframe，固定 Python `import _kc_sdlproof`、真实 SDL dummy window 创建及绘制、Canvas 实际像素 x8→10→12；失焦/回焦12→12，松后新左键10，松键稳定。`receipt.txt` 与[真实画面](cpython-sdl.png)；这证明静态 CPython 内建扩展架构与 SDL 互操作，模块 **不是 Pygame**。实际完整 Pygame 的另项实验见 `../static-pygame/README.md`。
+
+复现使用本地已核实 CPython archive/extracted source、SDK、`../static-sdl` 的 dummy objects。设置 `EMSDK_ROOT`、`CPYTHON_ARCHIVE`、`CPYTHON_SOURCE`、`SDL_BUILD_DIR`、`OUT_DIR`，`bash build-cpython-sdl.sh`（脚本记录实际开发阶段的 configure/make/link 命令；此前分阶段完成构建）。设置 `OUT_DIR`、可选 `CHROME_EXECUTABLE`、`PROBE_RECEIPT_DIR`，`node run-static-cpython.mjs`。所有路径限临时开发目录，无学生程序输入；只提供所需固定资产，结束关闭浏览器与服务；不变更产品、安全策略或发布。`build-receipt.txt` 是实际产物 SHA，仅供识别本地生成；不承诺跨构建环境 bit-identical。

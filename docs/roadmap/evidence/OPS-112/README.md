@@ -35,3 +35,7 @@
 ## 4. 延续专项：静态 SDL 真窗口表面
 
 [静态 SDL 源码构建、实际 dummy 窗口 framebuffer 及浏览器回执](static-sdl/README.md)。官方 Emscripten 4.0.9 已安装并实际编译 SDL2 2.32.0，`DYNAMIC_EXECUTION=0` 同一 CSP 的 blob Worker 中，软件 RGBA surface 真实像素 x8→10→12；原默认 EM video driver `screen is not defined`。启用上游 dummy backend 后实际 `SDL_Init(SDL_INIT_VIDEO)`、`SDL_CreateWindow`、`SDL_GetWindowSurface`、`SDL_UpdateWindowSurface` 与帧呈现成功，真实按键/失焦/新键恢复通过。两次构建 SHA 完全一致。尚非 CPython/Pygame 导入，未将固定 C 诊断冒充学生课堂。后续 CPython 3.13.2 与 Pyodide 0.29.4 静态初始化路线已准备原始源码和工具链，继续实测。
+
+## 5. 真实静态 Pygame 技术路线突破（2026-12-25）
+
+[独立 stock CPython + SDL 内建模块](static-cpython/README.md) 与 [实际 pygame-ce 2.5.6.dev2 单体静态链接、浏览器真实导入/图形/字体/事件及非协作硬停止重启](static-pygame/README.md) 均验证成功。完全相同 opaque Worker CSP、Emscripten 4.0.9 `DYNAMIC_EXECUTION=0`，无需运行时字符串求值；Pygame 实际显示为 SDL dummy 软件窗口，RGBA4096真实绘图、字体 (12,9)、事件队列、宿主按键/失焦、非协作固定 Python Stop/重新导入首帧x8 通过。OPS-112 由 blocked 转为 in_progress（关键候选导入门禁有真实可行路线；课程仍blocked）。下一步验证实际课程 `asyncio` /顶层 await、真实 SDL held-key 输入、音频 PCM、资源与错误恢复，始终保留权限安全；产品接入、三端/账户隔离及独立审查和静态链接发布许可仍待完成。无产品二进制、录音、公开镜像或生产变更。

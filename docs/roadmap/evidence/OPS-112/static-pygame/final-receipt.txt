@@ -1,0 +1,5 @@
+Chrome 145.0.7632.6
+INIT [{"kind":"STDOUT","id":1,"detail":"PACKAGE_PATH ['/lib/python313.zip', '/site'] ['pygame']"},{"kind":"STDOUT","id":1,"detail":"pygame-ce 2.5.6.dev2 (SDL 2.32.0, Python 3.13.2)"},{"kind":"STDOUT","id":1,"detail":"PYGAME_IMPORT 2.5.6.dev2"},{"kind":"STDOUT","id":1,"detail":"DISPLAY_DRIVER dummy"},{"kind":"STDOUT","id":1,"detail":"FONT_SIZE (12, 9)"},{"kind":"STDOUT","id":1,"detail":"EVENT_QUEUE_OK 512"},{"kind":"STDOUT","id":1,"detail":"PYGAME_FRAME_OK 4096"},{"kind":"BOOTSTRAP","id":1,"detail":0},{"kind":"FRAME","id":1,"seq":1}]
+ACTUAL pygame.draw and font frame x8→10→12, blur/refocus12→12, fresh left10, keyup10
+Actual pygame-imported runtime non-cooperative Python stopped; heartbeat delta 6 fresh runtime x 8 worker ids 1 2 3
+PASS static upstream Pygame core import, true SDL draw/font/event and non-cooperative independent stop/restart under unchanged CSP Worker. Fixed diagnostic only.

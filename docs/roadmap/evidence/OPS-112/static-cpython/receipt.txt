@@ -1,0 +1,4 @@
+Chrome 145.0.7632.6
+INIT [{"kind":"STDOUT","id":1,"detail":"CPython static built-in SDL import/dummy window OK"},{"kind":"BOOTSTRAP","id":1,"detail":0},{"kind":"FRAME","id":1,"seq":1}]
+Actual statically embedded CPython executes SDL built-in module x8→10→12, blur/refocus12→12, fresh left10, keyup10
+PASS stock CPython static built-in + SDL true frame in strict opaque Worker; _kc_sdlproof is not pygame.
