@@ -73,3 +73,7 @@
 ### OPS-112 隔离执行候选实测（2026-12-25）
 
 [候选升级门禁、真实帧协议和硬停止回执](OPS-112/README.md)。官方 Pyodide 0.29.4 / pygame-ce 2.5.6.dev2 在相同 opaque Worker CSP 中普通 Python 9 通过，动态 .so 仍因 JavaScript eval 被拒导致 import 失败；升级不是解法。现有 0.27.7 在相同 CSP 下固定普通 Python 实际帧 x8→10→12，失焦/回焦不动、重新按键恢复，执行非协作固定 Python 循环时宿主心跳继续，Stop 硬终止并启动新 Worker x8 通过。此处不是 Pygame，真实 Pygame 自包含构建、SDL Worker显示/键盘/音频与完整隔离课堂仍待验证。新增 OPS-112 台账 blocked，12节课程保持 blocked；不放宽安全策略、不触发公开产品镜像。
+
+### OPS-112 静态候选课程兼容性基线
+
+[课程固定源码兼容验收](OPS-112/course-compat/README.md)：实际 12 课 + 2 项目 64/64 原生参考输出通过，28/28 错误起点组检出。固定编译入口和同严格 CSP 浏览器诊断已准备，静态浏览器待实测，不能将原生当成浏览器验收。OPS-112 保持 in_progress；12 节正式课堂保持 blocked，不改产品开放、生产和素材。
