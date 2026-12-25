@@ -1,0 +1,66 @@
+REAL_DEMO 线性：索引 1 | 探查 2 次
+二分：索引 1 | 探查 3 次
+二分访问索引：[2, 0, 1]
+
+REAL_STARTER_FAIL 1 线性：索引 3 | 探查 3 次
+二分：索引 1 | 探查 3 次
+二分访问索引：[2, 0, 1]
+ 4
+REAL_GATE 1 6 passed
+REAL_STARTER_FAIL 2 线性：索引 1 | 探查 2 次
+二分：索引 2 | 探查 1 次
+二分访问索引：[2]
+ 3
+REAL_GATE 2 7 passed
+REAL_PRACTICE {"labels":["ant","bee","bee","cat","dog"],"clue":"bee","mode":"words"} 请选择 number 或 words
+
+REAL_PRACTICE {"labels":["2","5","5","5","9","12"],"clue":"5","mode":"number"} 我的线索搜寻任务
+线性：索引 1 | 探查 2 次
+二分：索引 1 | 探查 3 次
+二分访问索引：[2, 0, 1]
+
+REAL_PRACTICE {"labels":["2","5","5","5","9","12"],"clue":"6","mode":"number"} 我的线索搜寻任务
+线性：索引 -1 | 探查 6 次
+二分：索引 -1 | 探查 3 次
+二分访问索引：[2, 4, 3]
+
+REAL_PRACTICE {"labels":["ant","bee","bee","cat","dog"],"clue":"bee","mode":"words"} 我的线索搜寻任务
+线性：索引 1 | 探查 2 次
+二分：索引 1 | 探查 3 次
+二分访问索引：[2, 0, 1]
+
+REAL_PRACTICE {"labels":["ant","bee","bee","cat","dog"],"clue":"fox","mode":"words"} 我的线索搜寻任务
+线性：索引 -1 | 探查 5 次
+二分：索引 -1 | 探查 3 次
+二分访问索引：[2, 3, 4]
+
+REAL_PRACTICE {"labels":["ant","cat","bee"],"clue":"bee","mode":"words"} 我的线索搜寻任务
+线性：索引 2 | 探查 3 次
+二分：先按同一规则升序排列，再查找
+
+REAL_PRACTICE {"labels":[],"clue":"2","mode":"number"} 我的线索搜寻任务
+线性：索引 -1 | 探查 0 次
+二分：索引 -1 | 探查 0 次
+二分访问索引：[]
+
+REAL_PRACTICE {"labels":["1","oops"],"clue":"2","mode":"number"} 我的线索搜寻任务
+编号必须是整数
+
+REAL_PRACTICE {"labels":["ant","bee","bee","cat","dog"],"clue":"bee","mode":"words"} 我的线索搜寻任务
+线性：索引 1 | 探查 2 次
+二分：索引 1 | 探查 3 次
+二分访问索引：[2, 0, 1]
+
+REAL_PRACTICE {"labels":["ant","bee","bee","cat","dog"],"clue":"bee","mode":"words"} 我的线索搜寻任务
+线性：索引 1 | 探查 2 次
+二分：索引 1 | 探查 3 次
+二分访问索引：[2, 0, 1]
+
+REAL_DRAFT_REOPEN 我的线索搜寻任务
+线性：索引 1 | 探查 2 次
+二分：索引 1 | 探查 3 次
+二分访问索引：[2, 0, 1]
+
+VIEWPORT 768 1024 {"width":768,"scroll":768}
+VIEWPORT 375 812 {"width":375,"scroll":375}
+REAL_DRAFT_REOPEN; local early preview only; no formal grade, no portfolio submission

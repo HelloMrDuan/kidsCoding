@@ -4085,7 +4085,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 私有早期样例（非正式认领，P2-U1-L01先修门禁未解除）：真实CPython 13/13、错误起点4+3、1008组数字/词典序首索引及边界，原V2 Pyodide两关6/7、七个独立练习与草稿刷新、三视口截图；证据 docs/roadmap/evidence/P2-U1-L02/private-prototype/。仍待课件/录音、独立教研、实机账号和正式PR/CI，不登记开放。"
     },
     {
       "id": "P2-U1-L03",
