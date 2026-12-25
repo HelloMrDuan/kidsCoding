@@ -1,0 +1,86 @@
+GATE 0 menu - 3 0 0
+
+GATE 1 menu - 3 0 0
+
+ACTUAL_KEYS {
+  initial: 320,
+  right: 416,
+  paused: 424,
+  frozen: 424,
+  resumed: 336,
+  retried: 320
+}
+MINUTE_TICK 7333 {
+  phase: 'practice',
+  feedback: 'Python 正在运行…',
+  output: '等待运行',
+  iframe: 1
+}
+MINUTE_TICK 12338 {
+  phase: 'practice',
+  feedback: 'Python 正在运行…',
+  output: '等待运行',
+  iframe: 1
+}
+MINUTE_TICK 17349 {
+  phase: 'practice',
+  feedback: 'Python 正在运行…',
+  output: '等待运行',
+  iframe: 1
+}
+MINUTE_TICK 22360 {
+  phase: 'practice',
+  feedback: 'Python 正在运行…',
+  output: '等待运行',
+  iframe: 1
+}
+MINUTE_TICK 27368 {
+  phase: 'practice',
+  feedback: 'Python 正在运行…',
+  output: '等待运行',
+  iframe: 1
+}
+MINUTE_TICK 32370 {
+  phase: 'practice',
+  feedback: 'Python 正在运行…',
+  output: '等待运行',
+  iframe: 1
+}
+MINUTE_TICK 37374 {
+  phase: 'practice',
+  feedback: 'Python 正在运行…',
+  output: '等待运行',
+  iframe: 1
+}
+MINUTE_TICK 42387 {
+  phase: 'practice',
+  feedback: 'Python 正在运行…',
+  output: '等待运行',
+  iframe: 1
+}
+MINUTE_TICK 47401 {
+  phase: 'practice',
+  feedback: 'Python 正在运行…',
+  output: '等待运行',
+  iframe: 1
+}
+MINUTE_TICK 52405 {
+  phase: 'practice',
+  feedback: 'Python 正在运行…',
+  output: '等待运行',
+  iframe: 1
+}
+MINUTE_TICK 57422 {
+  phase: 'practice',
+  feedback: 'Python 正在运行…',
+  output: '等待运行',
+  iframe: 1
+}
+MINUTE_TICK 62433 {
+  phase: 'practice',
+  feedback: '换一种规则，用一个能看出变化的输入验证。',
+  output: '60-second session complete\n',
+  iframe: 0
+}
+NATURAL_COMPLETE { elapsed: 62434, output: '60-second session complete\n', iframe: 0 }
+FRESH_RUN_STOP 320 iframe0
