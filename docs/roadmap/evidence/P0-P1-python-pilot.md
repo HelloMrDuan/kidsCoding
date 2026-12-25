@@ -121,3 +121,10 @@
 ### OPS-112 可信资源验证及正式进度边界
 
 [源码 3eaf45e1](https://github.com/HelloMrDuan/kidsCoding/commit/3eaf45e17f6a6c403279a9def1b448daa53b8106) 真实同源资源loader，篡改拒绝、取消真实网络、恢复真画面及cache复用；[证据](OPS-112/asset-loader-stage/README.md) 钉住原102开放ID及两owner的拒绝预览完成。原输入组件CI 4396通过/2预期失败、Scratch13、Blockly83/7跳过、build通过。下一步private preview实际课堂/作品往返及真实两账号/三端，不加入trialIntegrations计数、不改变V2、未发布二进制。
+
+### OPS-112 本地原课堂接续（2026-12-26 00:22 CST）
+
+- 干净产品组件 [95333184](https://github.com/HelloMrDuan/kidsCoding/commit/953331847f4a1c256eed112db6388ee192a2a1fa)，确切 CI 51798735943 成功：428文件、4410通过/2预期失败；Scratch13、Blockly83通过/7跳过、build success、wake skipped。仍与原 Claude 栈的本机课堂候选分开。
+- [原V2课堂真实本机证据与复建](OPS-112/full-classroom-local/README.md)：L01原两关、真实改色及本机预览作品往返，两独立本机访客分离；U4-L06原两关及交互自然60秒结束复测。追加真实运行中身份切换：旧画面77/88/99和非协作运行退役，B清空舞台/无A作品，A回开原作品98/76/54；两个预置正式进度信封逐字节一致。绝非已签入用户或跨设备验收，首次等待失败保留。
+- 维持正式开放102个ID、P1-U3/U4 12课 blocked、OPS-112 in_progress。不自动合并或部署；未许可配音及静态链接资源未公开。后续分课独立练习、真实用户账户、物理终端、资源/许可证及独立评审见证据目录。对于非确定性原创教学作品，不以任意源码或输出变化冒充教研验收。
+- L02 已接原4项有界实验输入；实测一次减速/四墙反弹/草稿保存回开均正确。重复实测发现末帧间歇性落后：真实输出(280,340)，画面(275,345)；保留失败，仍本地候选。下一优先修复最后实际呈现帧与 DONE 顺序，保持单帧credit及其余隔离，不将文本当图像证据。

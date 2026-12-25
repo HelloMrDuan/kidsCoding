@@ -1,0 +1,34 @@
+GATE_PHASE P1-U3-L02
+EDIT P1-U3-L02 0 import asyncio
+import os
+
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
+import pygame
+
+
+WIDTH, HEI
+RUN P1-U3-L02 0
+FEEDBACK Python 正在运行…
+FAILED locator.waitFor: Timeout 60000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('p0-unit-feedback').filter({ hasText: '本关通过' }) to be visible[22m
+
+    at checkGates (/tmp/kc-local-classroom-l02-practice.mjs:24:71)
+    at async file:///tmp/kc-local-classroom-l02-practice.mjs:44:1 {
+  name: 'TimeoutError'
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 60000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('p0-unit-feedback').filter({ hasText: '本关通过' }) to be visible[22m
+
+    at checkGates (/tmp/kc-local-classroom-l02-practice.mjs:24:71)
+    at async file:///tmp/kc-local-classroom-l02-practice.mjs:44:1 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0

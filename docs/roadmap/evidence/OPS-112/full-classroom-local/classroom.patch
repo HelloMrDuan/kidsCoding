@@ -80,7 +80,7 @@ index 3a20f46..ea714b0 100644
    const pages = Math.max(1, Math.ceil(shown.length / PAGE_SIZE))
    const current = Math.min(page, pages)
 diff --git a/apps/web/src/features/python-lab/python-unit-classroom.tsx b/apps/web/src/features/python-lab/python-unit-classroom.tsx
-index a82fd10..9b56219 100644
+index a82fd10..22e7e11 100644
 --- a/apps/web/src/features/python-lab/python-unit-classroom.tsx
 +++ b/apps/web/src/features/python-lab/python-unit-classroom.tsx
 @@ -1,6 +1,6 @@
@@ -167,16 +167,17 @@ index a82fd10..9b56219 100644
    const { id,title,gates,objectives } = lesson
    const { phase,gate } = draft
    const task = gates[gate]
-@@ -94,7 +119,7 @@ function UnitWorkspace({ lesson, owner }: { lesson: PythonUnitLesson; owner: str
+@@ -94,7 +119,8 @@ function UnitWorkspace({ lesson, owner }: { lesson: PythonUnitLesson; owner: str
    const code = teaching ? lesson.demo.source : phase==='gate' ? draft.codes[gate] : draft.practice
    const moduleSource = lesson.module && (teaching ? lesson.module.demo : phase==='gate'
      ? draft.modules?.[gate] ?? lesson.module.gates[gate] : draft.practiceModule ?? lesson.module.practice)
 -  const fields = lesson.fields.filter(field=>Object.hasOwn(phase==='gate'?task.cases[0].inputs:lesson.demo.inputs,field.key))
-+  const fields = lesson.fields.filter(field=>Object.hasOwn(phase==='gate'?task.cases[0].inputs:isGame&&phase==='practice'&&id==='P1-U3-L01'?task.cases[0].inputs:lesson.demo.inputs,field.key))
++  const boundedPractice = isGame&&phase==='practice'&&(id==='P1-U3-L01'||id==='P1-U3-L02')
++  const fields = lesson.fields.filter(field=>Object.hasOwn(phase==='gate'||boundedPractice?task.cases[0].inputs:lesson.demo.inputs,field.key))
    const selected = observations[active]
    const gatePassed = phase==='gate'&&evaluated && observations.length===task.cases.length&&observations.every(item=>item.passed)
    const practiceReady = phase==='practice'&&changed && !!selected && !selected.error
-@@ -141,7 +166,36 @@ function UnitWorkspace({ lesson, owner }: { lesson: PythonUnitLesson; owner: str
+@@ -141,7 +167,36 @@ function UnitWorkspace({ lesson, owner }: { lesson: PythonUnitLesson; owner: str
    function save() {
      setSaveState(writeOwnerScoped(owner,keyFor(id),JSON.stringify({...draft,savedAt:new Date().toISOString()}))?'saved':'failed')
    }
@@ -186,7 +187,7 @@ index a82fd10..9b56219 100644
 +    clearRun();setPane('result');setGamePending(true)
 +    try {
 +      const testing = phase==='gate'&&check
-+      const practiceFixture = phase==='practice'&&id==='P1-U3-L01'&&bounded
++      const practiceFixture = boundedPractice&&bounded
 +      const fixtures = testing?task.cases.map(item=>item.inputs):[practiceFixture || (bounded&&phase==='gate')?readUnitInputs(fields,draft.fields):{}]
 +      const result = await game.runFromGesture(code,fixtures,testing?'check':'interactive')
 +      if(!mounted.current)return
@@ -197,7 +198,7 @@ index a82fd10..9b56219 100644
 +      })
 +      // Only this authored deterministic visual exercise has a verified
 +      // same-input baseline gate. Other live practices stay review-gated.
-+      if(practiceFixture&&!results[0].error&&code.trim()!==lesson.practice.starter.trim()) {
++      if(practiceFixture&&id==='P1-U3-L01'&&!results[0].error&&code.trim()!==lesson.practice.starter.trim()) {
 +        const baseline=await game.runFromGesture(lesson.practice.starter,fixtures,'check')
 +        if(!mounted.current)return
 +        if(baseline.kind!=='done'){setProblem(baseline.kind==='error'?baseline.text:'已停止');return}
@@ -214,7 +215,7 @@ index a82fd10..9b56219 100644
      if(busy||!ready||phase==='summary')return
      clearRun();setPane('result')
      try {
-@@ -175,6 +229,10 @@ function UnitWorkspace({ lesson, owner }: { lesson: PythonUnitLesson; owner: str
+@@ -175,6 +230,10 @@ function UnitWorkspace({ lesson, owner }: { lesson: PythonUnitLesson; owner: str
    }
    function finish() {
      if(!practiceReady||busy||!selected)return
@@ -225,7 +226,7 @@ index a82fd10..9b56219 100644
      const source=exportUnitSource(selected.inputs,draft.practice)
      if(!writeOwnerScoped(owner,PRACTICE_STORAGE_PREFIX+id,JSON.stringify({source,passed:true,savedAt:new Date().toISOString()}))) {
        setProblem('无法保存到本机。请检查浏览器存储后重试。');return
-@@ -182,7 +240,7 @@ function UnitWorkspace({ lesson, owner }: { lesson: PythonUnitLesson; owner: str
+@@ -182,7 +241,7 @@ function UnitWorkspace({ lesson, owner }: { lesson: PythonUnitLesson; owner: str
      move('summary')
    }
    function download() {
@@ -234,7 +235,7 @@ index a82fd10..9b56219 100644
      catch(e) {setProblem(e instanceof Error?e.message:'请检查输入。')}
    }
    const alertText = busy?'Python 正在运行…':error?(problem||'程序报错，代码仍保留。'):gatePassed?'本关通过！说说哪一组输入最容易出错。':
-@@ -199,7 +257,7 @@ function UnitWorkspace({ lesson, owner }: { lesson: PythonUnitLesson; owner: str
+@@ -199,7 +258,7 @@ function UnitWorkspace({ lesson, owner }: { lesson: PythonUnitLesson; owner: str
        hints={hintClips} hintsOpen={hintsOpen} visibleHintCount={hints} onRevealHint={reveal} onToggleHints={()=>setHintsOpen(!hintsOpen)} onClose={()=>setGuideOpen(false)} />}}
      shellControl={{run:()=>void run(), stop:()=>stop(), save, running:busy, saveState, judgment:null, topbar:{showGoal:false,showHelp:false}}}>
      <div className={weather.body} ref={screen} data-testid="p0-unit-classroom" data-phase={phase} data-lesson={id}>
@@ -243,7 +244,7 @@ index a82fd10..9b56219 100644
        <div className={weather.lessonProgress}><span>{teaching?'先观察':phase==='gate'?`第 ${gate+1} / ${gates.length} 关`:phase==='practice'?'独立练习':'课程总结'}</span><strong>{headline}</strong>
          <progress aria-label="关卡完成进度" max={gates.length} value={progress}/></div>
        <nav className={weather.tabs} aria-label="课堂分区">{tabs.map(([value,label])=><button type="button" key={value} onClick={()=>setPane(value)} aria-pressed={pane===value} data-testid={`p0-unit-tab-${value}`}>{label}</button>)}</nav>
-@@ -223,7 +281,7 @@ function UnitWorkspace({ lesson, owner }: { lesson: PythonUnitLesson; owner: str
+@@ -223,7 +282,7 @@ function UnitWorkspace({ lesson, owner }: { lesson: PythonUnitLesson; owner: str
              <Link className={weather.secondary} href={isPythonUnitProject(lesson.next.id) ? pythonUnitClassroomHref(lesson.next.id) : pythonUnitDetailHref(lesson.next.id)}>看看下一步</Link>
              <button type="button" className={weather.secondary} onClick={download}>{lesson.module?'下载 main.py':'下载我的程序'}</button>
              {moduleSource!==undefined && <button type="button" className={weather.secondary} onClick={()=>downloadPythonFile(moduleSource,id,'logic.py')}>下载 logic.py</button>}
@@ -252,7 +253,7 @@ index a82fd10..9b56219 100644
              <button type="button" className={weather.secondary} onClick={()=>move('practice')}>继续修改</button>
            </>:<>
              <p>{currentAudio}</p><ReadAloudButton {...pythonUnitVoice(id,phase==='gate'?`gate-${gate+1}/task`:'practice',currentAudio)} label="听任务" testId="p0-unit-task-audio"/>
-@@ -244,7 +302,7 @@ function UnitWorkspace({ lesson, owner }: { lesson: PythonUnitLesson; owner: str
+@@ -244,7 +303,7 @@ function UnitWorkspace({ lesson, owner }: { lesson: PythonUnitLesson; owner: str
            <PythonCodeEditor key={`${teaching?'teacher':phase}-${gate}-${epoch}-${file}`} initial={file==='logic'?moduleSource??'':code} editorRef={editor} onChange={updateCode} syncInitial={false} readOnly={!work||busy}/>
            <div className={weather.controls}>
              {phase!=='summary'&&(busy?<button type="button" className={weather.secondary} onClick={()=>stop()}>停止运行</button>:
@@ -261,7 +262,7 @@ index a82fd10..9b56219 100644
              {work&&<><button type="button" className={weather.secondary} onClick={save}>保存草稿</button>
                <button type="button" className={weather.secondary} disabled={busy} onClick={()=>{updateCode(file==='logic' && lesson.module ? (phase==='gate'?lesson.module.gates[gate]:lesson.module.practice) : (phase==='gate'?task.starter:lesson.practice.starter));setEpoch(value=>value+1)}}>恢复初始代码</button></>}
            </div>
-@@ -252,13 +310,13 @@ function UnitWorkspace({ lesson, owner }: { lesson: PythonUnitLesson; owner: str
+@@ -252,13 +311,13 @@ function UnitWorkspace({ lesson, owner }: { lesson: PythonUnitLesson; owner: str
          <section className={weather.card} data-pane-region="result" aria-label="实验与运行结果">
            <div className={weather.bar}><h2>实验舞台</h2>{gatePassed&&<span className={weather.passed}>本关通过</span>}</div>
            <div className={weather.results} ref={stage}>

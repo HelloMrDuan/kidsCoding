@@ -1,0 +1,77 @@
+GATE_PHASE P1-U3-L02
+EDIT P1-U3-L02 0 import asyncio
+import os
+
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
+import pygame
+
+
+WIDTH, HEI
+RUN P1-U3-L02 0
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U3-L02 0 frames 4 | x 140.0 | vx 200
+
+EDIT P1-U3-L02 1 import asyncio
+import os
+
+
+os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
+import pygame
+
+
+WIDTH, HEI
+RUN P1-U3-L02 1
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U3-L02 1 frames 10 | x 540.0 | vx -200
+
+SCENARIO slower 10 frames {"center":{"x":150,"y":230,"count":308,"bounds":[140,220,159,239]},"output":"frames 10 | x 150.0 | vx 100 | y 230.0 | vy 100\n"}
+SCENARIO right {"center":{"x":625,"y":190,"count":308,"bounds":[615,180,634,199]},"output":"frames 2 | x 625.0 | vx -100 | y 190.0 | vy 100\n"}
+SCENARIO left {"center":{"x":15,"y":190,"count":308,"bounds":[5,180,24,199]},"output":"frames 2 | x 15.0 | vx 100 | y 190.0 | vy 100\n"}
+SCENARIO bottom {"center":{"x":275,"y":345,"count":308,"bounds":[265,335,284,354]},"output":"frames 36 | x 280.0 | vx 100 | y 340.0 | vy -100\n"}
+FAILED AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   275,
++   345
+-   280,
+-   340
+  ]
+
+    at scenario (file:///tmp/kc-local-classroom-l02-practice.mjs:67:9)
+    at async file:///tmp/kc-local-classroom-l02-practice.mjs:75:1 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [Array],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   275,
++   345
+-   280,
+-   340
+  ]
+
+    at scenario (file:///tmp/kc-local-classroom-l02-practice.mjs:67:9)
+    at async file:///tmp/kc-local-classroom-l02-practice.mjs:75:1 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 275, 345 ],
+  expected: [ 280, 340 ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
