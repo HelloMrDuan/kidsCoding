@@ -1,0 +1,32 @@
+GATE_PHASE P1-U4-L05
+EDIT P1-U4-L05 0 import asyncio
+import pygame
+
+
+pygame.display.init()
+pygame.font.init()
+screen = pygame.display.set_
+RUN P1-U4-L05 0
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U4-L05 0 start 1 | hit 3 | retry 1 | win 1
+
+EDIT P1-U4-L05 1 import asyncio
+import pygame
+
+
+pygame.display.init()
+pygame.font.init()
+screen = pygame.display.set_
+RUN P1-U4-L05 1
+FEEDBACK Python 正在运行…
+TERMINAL_GATE 本关通过！说说哪一组输入最容易出错。
+GATE P1-U4-L05 1 start 0 | hit 0 | retry 1 | win 0
+
+REAL_ANONYMOUS_SEQUENCES_CLEAR original {"empty":{"count":"eb20f8cf","summary":"1edc2f12"},"first":[{"count":"671a421c","summary":"1edc2f12"},{"count":"b1b5bea7","summary":"18a4d831"},{"count":"289ef5c1","summary":"649227b3"},{"count":"2f598a96","summary":"649227b3"},{"count":"4821cc15","summary":"649227b3"}],"ignored":{"count":"4821cc15","summary":"649227b3"},"second":[{"count":"671a421c","summary":"1edc2f12"},{"count":"b1b5bea7","summary":"18a4d831"},{"count":"9d584dd8","summary":"18a4d831"},{"count":"157ce92e","summary":"18a4d831"}]}
+REAL_ANONYMOUS_SEQUENCES_CLEAR draft {"empty":{"count":"eb20f8cf","summary":"1edc2f12"},"first":[{"count":"671a421c","summary":"1edc2f12"},{"count":"b1b5bea7","summary":"18a4d831"},{"count":"289ef5c1","summary":"649227b3"},{"count":"2f598a96","summary":"649227b3"},{"count":"4821cc15","summary":"649227b3"}],"ignored":{"count":"4821cc15","summary":"649227b3"},"second":[{"count":"671a421c","summary":"1edc2f12"},{"count":"b1b5bea7","summary":"18a4d831"},{"count":"9d584dd8","summary":"18a4d831"},{"count":"157ce92e","summary":"18a4d831"}]}
+DRAFT_REPLAY
+NEGATIVE_HIT_MAPPING {"count":"67da73b8","summary":"1edc2f12"}
+NEGATIVE_CLEAR {"count":"4821cc15","summary":"649227b3"}
+REAL_ANONYMOUS_SEQUENCES_CLEAR restored {"empty":{"count":"eb20f8cf","summary":"1edc2f12"},"first":[{"count":"671a421c","summary":"1edc2f12"},{"count":"b1b5bea7","summary":"18a4d831"},{"count":"289ef5c1","summary":"649227b3"},{"count":"2f598a96","summary":"649227b3"},{"count":"4821cc15","summary":"649227b3"}],"ignored":{"count":"4821cc15","summary":"649227b3"},"second":[{"count":"671a421c","summary":"1edc2f12"},{"count":"b1b5bea7","summary":"18a4d831"},{"count":"9d584dd8","summary":"18a4d831"},{"count":"157ce92e","summary":"18a4d831"}]}
+FRESH_SESSION_ZERO REVIEW_REQUIRED

@@ -134,3 +134,4 @@
 - 02:24：clean aa451ffb CI51821094869 全部成功（4412 passed/2 expected fail，Blockly83/7 skipped，build success、wake skipped）。实际原V2 L04–L06有界独立实践正反恢复、草稿重开均通过；真实碰撞角度与砖阵像素、积分连击与数字音效、两图胜败及重玩见[课堂证据](OPS-112/full-classroom-local/README.md)。保留原开放102，尚不是正式单元完成。
 - 02:30：U3六课+项目本机实际样例均已证据覆盖：项目自定义砖阵与64/48挡板真实边界差异、草稿复跑；L03真实浏览器Space发射及Stop重开、L01完整圆/背景/实际Esc/作品中心重开；U4-L01实际菜单/演练/结束说明、状态键和错误恢复通过。仍待同伴项目试玩、正式独立验收、真实登录实机/许可，不标官方单元完成。见[原V2课堂](OPS-112/full-classroom-local/README.md)。
 - 02:31：U4-L02原课堂实际三色飞船、空格切换方/圆推进器、移动透明角/背景线、草稿重开与无alpha/未重画负例恢复均通过；4/4正式开放/作品隔离回归。仅本机候选。
+- 03:20：U4-L03 原课堂实际两种敌人、1/2/5难度速度比较与短间隔5对象上限、两负例与草稿恢复；L04 真实D不生效暴露三层漏映射，已修 [120cc750](https://github.com/HelloMrDuan/kidsCoding/commit/120cc750287af5ce81e29aa4e49ee517bb76ac0d)，28/28本机、CI51835505917进行中，私有新WASM复建一致；真实删除后空存档且HUD三值不变、两负例恢复。L05 两种匿名试玩序列真实HUD与汇总、C清空/未知键/草稿/负例恢复通过。见[真实课堂](OPS-112/full-classroom-local/README.md)和[D键候选](OPS-112/delete-key-candidate/README.md)。正式开放102不变、未发布候选资源或自动合并部署。
