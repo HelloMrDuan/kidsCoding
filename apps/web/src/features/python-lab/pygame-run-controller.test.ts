@@ -257,6 +257,8 @@ describe('OPS-112 PygameRunController', () => {
     expect(s.onState).toHaveBeenLastCalledWith({ id, phase: 'done' })
     id = await s.running(); s.receive({ kind: 'ERROR', id, text: 'safe text' })
     expect(s.onState).toHaveBeenLastCalledWith({ id, phase: 'error', reason: 'runtime', text: 'safe text' })
+    id = await s.running(); s.receive({ kind: 'ERROR', id, text: 'final ACK missing', reason: 'transport' })
+    expect(s.onState).toHaveBeenLastCalledWith({ id, phase: 'error', reason: 'transport', text: 'final ACK missing' })
     id = await s.running(); s.ctrl.dispose(); s.ctrl.dispose()
     expect(s.onState).toHaveBeenLastCalledWith({ id, phase: 'stopped', reason: 'disposed' })
     expect(s.ports.every(p => p.destroy.mock.calls.length === 1)).toBe(true)

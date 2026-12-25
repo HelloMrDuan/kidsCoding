@@ -105,6 +105,19 @@ describe('OPS-112 classroom batch lifecycle', () => {
     expect(broken.busy).toBe(false)
   })
 
+  it('aborts a loaded batch on final-frame transport failure instead of counting a learner mistake', async () => {
+    const s = setup()
+    const failed = s.session.runFromGesture('pass', [{},{}], 'check')
+    await s.loaded(1); s.frame(1, 88)
+    s.receive({kind:'STDOUT',id:1,text:'correct output'})
+    expect(s.receive({kind:'ERROR',id:1,text:'最终画面确认超时',reason:'transport'})).toBe(true)
+    expect(await failed).toEqual({kind:'error',text:'最终画面确认超时'})
+    await Promise.resolve()
+    expect(s.ports).toHaveLength(1)
+    expect(s.ports[0].destroy).toHaveBeenCalledOnce()
+    expect(s.session.busy).toBe(false)
+  })
+
   it('refuses unexpected fixture data and invalid batch without opening anything', async () => {
     const s = setup()
     for (const fixtures of [[],[{expected:'foo'}],Array(13).fill({}),[undefined]]) {

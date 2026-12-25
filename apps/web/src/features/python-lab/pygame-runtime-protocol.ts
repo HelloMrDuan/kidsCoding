@@ -22,7 +22,8 @@ export type PygameMedia =
 export type PygameMessage =
   | PygameMedia
   | { kind: 'LOADED' | 'DONE' | 'STOPPED'; id: number }
-  | { kind: 'STDOUT' | 'ERROR'; id: number; text: string }
+  | { kind: 'STDOUT'; id: number; text: string }
+  | { kind: 'ERROR'; id: number; text: string; reason?: 'transport' }
 export type PygameCredit = { kind: 'FRAME_ACK' | 'PCM_ACK'; id: number; seq: number }
 type Envelope = Pick<MessageEvent, 'origin' | 'source' | 'data'>
 type RunPhase = 'loading' | 'running' | 'stopping' | 'finished'
@@ -82,12 +83,14 @@ export function createPygameRunBoundary(target: Window, id: number) {
         phase = 'running'
         return { kind: 'LOADED', id }
       case 'ERROR':
-        if (typeof m.text !== 'string' || m.text.length > MAX_ERROR_CHARS) return
+        if (typeof m.text !== 'string' || m.text.length > MAX_ERROR_CHARS ||
+          (m.reason !== undefined && m.reason !== 'transport')) return
         phase = 'finished'
         closeMedia()
-        return { kind: 'ERROR', id, text: m.text }
+        return { kind: 'ERROR', id, text: m.text, ...(m.reason === 'transport' ? { reason: 'transport' as const } : {}) }
       case 'DONE':
-        if (phase !== 'running') return
+        // A successful terminal event must not abandon unacknowledged pixels.
+        if (phase !== 'running' || framePending !== undefined) return
         phase = 'finished'
         closeMedia()
         return { kind: 'DONE', id }

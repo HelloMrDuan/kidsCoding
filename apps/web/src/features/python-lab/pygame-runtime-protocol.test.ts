@@ -85,6 +85,21 @@ describe('OPS-112 trusted Pygame run boundary', () => {
     expect(failed.receive(event({ kind: 'LOADED', id: 2 }))).toBeUndefined()
   })
 
+  it('requires last frame credit before DONE and admits only explicit transport errors from the owned runtime', () => {
+    const b = running()
+    expect(b.receive(event(frame()))?.kind).toBe('FRAME')
+    expect(b.receive(event({ kind: 'DONE', id: 1 }))).toBeUndefined()
+    expect(b.phase()).toBe('running')
+    expect(b.acknowledge('FRAME', 1)).toEqual({ kind: 'FRAME_ACK', id: 1, seq: 1 })
+    expect(b.receive(event({ kind: 'DONE', id: 1 }))).toEqual({ kind: 'DONE', id: 1 })
+    const c = running(2)
+    const error = { kind: 'ERROR', id: 2, text: 'final frame missing ACK', reason: 'transport' }
+    expect(c.receive(event(error, other))).toBeUndefined()
+    expect(c.receive(event({ ...error, reason: 'other' }))).toBeUndefined()
+    expect(c.receive(event(error))).toEqual(error)
+    expect(c.phase()).toBe('finished')
+  })
+
   it('bounds source, cumulative stdout and error text; non-string or non-record rejected', () => {
     const b = running()
     expect(isPygameSource('x'.repeat(5000))).toBe(true)

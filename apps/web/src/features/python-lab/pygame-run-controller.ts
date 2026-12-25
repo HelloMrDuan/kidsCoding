@@ -233,7 +233,7 @@ export class PygameRunController {
         try { this.options.onStdout?.(m.text, m.id) } catch { /* observer */ }
         break
       case 'DONE': this.retire(run, 'done'); break
-      case 'ERROR': this.retire(run, 'error', 'runtime', m.text); break
+      case 'ERROR': this.retire(run, 'error', m.reason ?? 'runtime', m.text); break
       case 'STOPPED': this.retire(run, 'stopped', 'ack'); break
     }
     return true
