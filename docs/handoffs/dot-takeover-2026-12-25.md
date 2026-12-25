@@ -1,4 +1,18 @@
 # KidsCoding 接管基线与 P1 首课交接
+
+## 2026-12-25 13:26（UTC+8）接管更新：以下原快照的执行指令已被取代
+
+**本分支只保留历史参考，不是当前开发基线。** 以下原始快照继续保留以便审计；其中“GitHub 未连接”“Claude 分支缺失”“P1-U1-L01 唯一当前任务”等描述只适用于首次接管当时，不应再作为执行指令。
+
+- Windows GitHub 连接已修复；Claude 原始开发分支 `codex/p0-u2-l01-classroom` 已按原 SHA 同步至 [`3c2b1507`](https://github.com/HelloMrDuan/kidsCoding/commit/3c2b1507b90adc2770200c3a863387ee3f11307e)。其 [P0/P1 受控课堂实测记录](https://github.com/HelloMrDuan/kidsCoding/blob/3c2b1507/docs/roadmap/evidence/P0-P1-python-pilot.md) 已含 P0 全路线上课入口及 P1-U1/U2 实测；不要重新实现这些已经存在的课堂，也不将试学等同正式发布。旧 Turtle 参考仅供可选教学证据，不覆盖正式 P1 实现或台账。
+- 当前修复栈：[`3185adda` OPS-109](https://github.com/HelloMrDuan/kidsCoding/tree/dot/ops-109-python-cloud-draft-compat) → [`75f31633` OPS-110](https://github.com/HelloMrDuan/kidsCoding/tree/dot/ops-110-python-voice-index)，均为开发分支，未合并。[OPS-110 CI](https://github.com/HelloMrDuan/kidsCoding/actions/runs/51720602016)：配置与真实 Blockly 浏览器门禁通过；4364 项单测通过、2 项预期失败，余 5 项系 SYS-105 素材授权校验；构建发布及唤醒步骤未运行。修复栈基于旧共同祖先 `8bc56758`，后续需核验最新 main，并保留 main 此后新增十笔提交、OPS-108 等台账与发布行为。不要覆盖或强推他人的分支。
+- P1-U3/U4 已有 12 节课及 2 项单元项目实现和 62 条真实浏览器探针验证；待攻克的是可信图形运行器。优先验证候选在现有隔离与权限约束不变的条件下能运行并渲染，独立停止非主动让出的运行并可靠重启。验收覆盖 U3-L03 键盘释放及失焦清理、U4 的持续键状态与字体；区分游戏会话存档和课堂按所有者保存作品。不重复主线程固定探针，不用模拟输出冒充正式课堂，不因测试而扩大开放范围。
+- 素材权利独立跟踪：晓晓老师 `teacher.png` 的原始母版已有内部使用许可，公开分发待真实权利确认；两段新增 MP3 的公开分发权也需分别核验。不得杜撰许可证、关闭素材校验或自动公开分发。严格遵循单 Task-ID、非作者审核、真实环境证据、原设计与账号隔离，不自动合并 main、不部署生产、不扩大正式开放。
+
+---
+
+## 初次接管历史快照（保留，不作为当前执行指令）
+
 日期：2026-12-25。事实基线：main `54ca0f001cbb3bb52801d3080f86e59ecda3f956`（#681）。下列状态是原始 main 的快照，当前开发分支仅包含首课参考实现和本记录，不是已部署/已合并成果。
 
 ## 接入与分支检查
