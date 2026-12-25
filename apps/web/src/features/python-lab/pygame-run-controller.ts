@@ -4,7 +4,7 @@
  * destroy it, including its dedicated Worker, even when it never replies.
  */
 import { PygameAudioSink } from './pygame-audio-sink'
-import { createPygameRunBoundary, isPygameSource, type PygameMedia } from './pygame-runtime-protocol'
+import { createPygameRunBoundary, isPygameSource, type PygameMedia, PYGAME_FRAME_WIDTH, PYGAME_FRAME_HEIGHT } from './pygame-runtime-protocol'
 
 const MiB = 1024 * 1024
 const ASSET_LIMITS = { js: 2 * MiB, wasm: 32 * MiB, stdlib: 8 * MiB, pygame: 2 * MiB } as const
@@ -14,7 +14,8 @@ type PygameInit = { kind: 'INIT'; id: number; source: string } & PygameAssets
 type Outbound = PygameInit | { kind: 'STOP'; id: number } |
   { kind: 'FRAME_ACK' | 'PCM_ACK'; id: number; seq: number } |
   { kind: 'FOCUS'; id: number; focus: boolean } |
-  { kind: 'KEY'; id: number; code: number; down: boolean }
+  { kind: 'KEY'; id: number; code: number; down: boolean } |
+  { kind: 'POINTER_DOWN'; id: number; x: number; y: number }
 
 export type PygameRunPort = {
   target: Window
@@ -250,6 +251,27 @@ export class PygameRunController {
       run.held.add(scan)
     } else if (!run.held.delete(scan)) return false
     return this.send(run, { kind: 'KEY', id: run.id, code: scan, down })
+  }
+
+  /** Trusted primary pointerdown from the displayed game image only.
+   * The caller passes its actual content rectangle (no CSS border/letterbox),
+   * not an enclosing stage wrapper. Touch/pen/mouse share this primary press.
+   * The Worker must deliver a real SDL left-button down/up pair; never map to R.
+   */
+  primaryPointerDown(
+    clientX: number, clientY: number,
+    imageRect: { left: number; top: number; width: number; height: number },
+    isPrimary: boolean, button: number,
+  ): boolean {
+    const run = this.active
+    if (!run || run.phase !== 'running' || !run.focused || isPrimary !== true || button !== 0) return false
+    const { left, top, width, height } = imageRect
+    if (![clientX, clientY, left, top, width, height].every(Number.isFinite) || width <= 0 || height <= 0) return false
+    const dx = clientX - left, dy = clientY - top
+    if (dx < 0 || dy < 0 || dx >= width || dy >= height) return false
+    const x = Math.min(PYGAME_FRAME_WIDTH - 1, Math.floor(dx / width * PYGAME_FRAME_WIDTH))
+    const y = Math.min(PYGAME_FRAME_HEIGHT - 1, Math.floor(dy / height * PYGAME_FRAME_HEIGHT))
+    return this.send(run, { kind: 'POINTER_DOWN', id: run.id, x, y })
   }
 
   setMuted(muted: boolean): void { try { this.audio.setMuted(muted) } catch { /* optional audio */ } }

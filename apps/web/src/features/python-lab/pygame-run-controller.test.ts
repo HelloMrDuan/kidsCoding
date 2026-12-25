@@ -203,6 +203,31 @@ describe('OPS-112 PygameRunController', () => {
     s.ctrl.dispose()
   })
 
+  it('maps only primary stage presses to bounded logical image coordinates, not an R key', async () => {
+    const s = setup(), id = await s.running()
+    const send = s.ports[0].send
+    const rect = { left: 100, top: 50, width: 320, height: 180 }
+    expect(s.ctrl.primaryPointerDown(260, 177.5, rect, true, 0)).toBe(false)
+    s.ctrl.setFocus(true)
+    send.mockClear()
+    expect(s.ctrl.primaryPointerDown(260, 177.5, rect, true, 0)).toBe(true)
+    expect(send).toHaveBeenLastCalledWith({ kind: 'POINTER_DOWN', id, x: 320, y: 255 })
+    for (const [x, y] of [[99, 100], [420, 100], [200, 230], [200, 49], [Infinity, 55], [NaN, 55]]) {
+      expect(s.ctrl.primaryPointerDown(x, y, rect, true, 0)).toBe(false)
+    }
+    expect(s.ctrl.primaryPointerDown(260, 177.5, rect, false, 0)).toBe(false)
+    expect(s.ctrl.primaryPointerDown(260, 177.5, rect, true, 2)).toBe(false)
+    expect(s.ctrl.primaryPointerDown(260, 177.5, { ...rect, width: 0 }, true, 0)).toBe(false)
+    expect(send).toHaveBeenCalledOnce()
+    expect(s.ctrl.primaryPointerDown(419.999, 229.999, rect, true, 0)).toBe(true)
+    expect(send).toHaveBeenLastCalledWith({ kind: 'POINTER_DOWN', id, x: 639, y: 359 })
+    s.ctrl.setFocus(false)
+    expect(s.ctrl.primaryPointerDown(260, 177.5, rect, true, 0)).toBe(false)
+    s.ctrl.stop()
+    expect(s.ctrl.primaryPointerDown(260, 177.5, rect, true, 0)).toBe(false)
+    s.ctrl.dispose()
+  })
+
   it('terminal, renderer failure, transport failure, and disposal retire the owned frame', async () => {
     const s = setup(); let id = await s.running()
     s.onFrame.mockImplementationOnce(() => { throw Error('canvas') })
