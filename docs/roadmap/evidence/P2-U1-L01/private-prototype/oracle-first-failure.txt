@@ -1,0 +1,1 @@
+Native first comparison exposed 8-book average 21/8=2.625: Python format .2f -> 2.62 (ties-to-even), JS toFixed -> 2.63. Course algorithm correct; independent oracle formatting corrected with explicit rational half-even. No expected count change.
