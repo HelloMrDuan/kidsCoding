@@ -3835,7 +3835,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。"
+      "notes": "固定程序的真实 Pygame 浏览器探针已通过。现有 Worker 的 SDL 显示依赖 DOM，须完成可强制停止的隔离执行后再验收课堂。 2026-12-25：原创噪声两份本地 WAV 候选（非音乐/无外部素材），原生 SDL mixer busy；Chrome 145 真实 WebAudio 非零 PCM：hit 9 缓冲、miss 18，四条固定夹具4/4，两个错误起点检出，缺文件无声音但规则不变，恢复后混合用例17非零缓冲。回执和生成器 docs/roadmap/evidence/P1-U3-L05/；无产品素材或正式开放更改，物理试听、隔离执行和三端仍待验收，保持 blocked。"
     },
     {
       "id": "P1-U3-L06",

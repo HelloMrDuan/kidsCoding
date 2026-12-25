@@ -1,0 +1,19 @@
+Chrome 145.0.7632.6
+pygame-ce 2.4.1 (SDL 2.28.4, Python 3.12.7)
+mixer (44100, -16, 2)
+SDL_AUDIODRIVER None
+SDL playback devices ['System audio output device']
+hit 0.1 True True
+miss 0.2 True True callbacks 96 nonzero buffers 27 peak 0.25994873046875 state [ 'running' ]
+FIXTURE {"scenes":["serve","hit"]} play | score 10 | lives 3 | bricks 2 | vx 0 | vy 4 | events hit
+FIXTURE {"scenes":["serve","hit","miss"]} ready | score 10 | lives 2 | bricks 2 | vx 3 | vy -4 | events hit,miss
+NEGATIVE starter 分开记分与漏球的反馈 2
+FIXTURE {"scenes":["serve","miss","idle","idle"]} ready | score 0 | lives 2 | bricks 3 | vx 3 | vy -4 | events miss
+FIXTURE {"scenes":["serve","miss","serve","miss","serve","miss","idle","idle"]} lose | score 0 | lives 0 | bricks 3 | vx 0 | vy 4 | events miss,miss,miss
+NEGATIVE starter 每次漏球只减一条命 1
+ISOLATED EVENT hit play | score 10 | lives 3 | bricks 2 | vx 0 | vy 4 | events hit nonzero WebAudio buffers 9 peak 0.2599
+ISOLATED EVENT miss ready | score 0 | lives 2 | bricks 3 | vx 3 | vy -4 | events miss nonzero WebAudio buffers 18 peak 0.21
+COURSE mixed fixture ready | score 10 | lives 2 | bricks 2 | vx 3 | vy -4 | events hit,miss nonzero WebAudio buffers 17 peak 0.2599
+MISSING WAV ready | score 10 | lives 2 | bricks 2 | vx 3 | vy -4 | events hit,miss nonzero buffers 0
+RECOVERY ready | score 10 | lives 2 | bricks 2 | vx 3 | vy -4 | events hit,miss nonzero buffers 17
+PASS Chrome actual WebAudio PCM, missing-file safe fallback, restore. Fixed source only; no physical speaker playback assertion.

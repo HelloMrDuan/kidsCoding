@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><canvas id="canvas"></canvas><button id="load">Run fixed sound probe</button><pre id="status"></pre><script src="./pyodide.js"></script><script type="module">
+window.audioReceipt=[];window.audioContexts=[]; const OriginalContext=window.AudioContext; window.AudioContext=new Proxy(OriginalContext,{construct(target,args){const ctx=Reflect.construct(target,args);window.audioContexts.push(ctx);return ctx;}});const scriptCreate=OriginalContext.prototype.createScriptProcessor;window.scriptProcessors=0;if(scriptCreate)OriginalContext.prototype.createScriptProcessor=function(...args){window.scriptProcessors++;return scriptCreate.apply(this,args)};
+const descriptor=Object.getOwnPropertyDescriptor(ScriptProcessorNode.prototype,'onaudioprocess');
+window.scriptCallbacks=0;
+function measure(buffer,context){let peak=0,energy=0,n=0;for(let c=0;c<buffer.numberOfChannels;c++){for(const v of buffer.getChannelData(c)){peak=Math.max(peak,Math.abs(v));energy+=v*v;n++;}}window.audioReceipt.push({peak,rms:Math.sqrt(energy/n),duration:buffer.duration,state:context.state});}
+if(descriptor?.set)Object.defineProperty(ScriptProcessorNode.prototype,'onaudioprocess',{...descriptor,set(fn){return descriptor.set.call(this,typeof fn==='function'?function(e){const result=fn.call(this,e);window.scriptCallbacks++;measure(e.outputBuffer,this.context);return result}:fn)}});
+const original=AudioBufferSourceNode.prototype.start;
+AudioBufferSourceNode.prototype.start=function(...args){if(this.buffer){let peak=0, energy=0,n=0;for(let c=0;c<this.buffer.numberOfChannels;c++){for(const v of this.buffer.getChannelData(c)){peak=Math.max(peak,Math.abs(v));energy+=v*v;n++;}}window.audioReceipt.push({peak,rms:Math.sqrt(energy/n),duration:this.buffer.duration,state:this.context.state});}return original.apply(this,args)};
+window.ready=(async()=>{const python=await loadPyodide({indexURL:'./'});python.canvas.setCanvas2D(document.querySelector('canvas'));python._api._skip_unwind_fatal_error=true;await python.loadPackage('pygame-ce'); for(const name of ['hit','miss'])python.FS.writeFile(name+'.wav',new Uint8Array(await(await fetch(name+'.wav')).arrayBuffer()));
+ window.runFixed=async(source,inputs={})=>{let log=[];python.setStdout({batched:line=>log.push(line)});const g=python.toPy(inputs);try{await python.runPythonAsync(source,{globals:g});return log.join('\n')}finally{g.destroy()}};
+ window.assetPresent=async yes=>{for(const name of ['hit','miss']){const path=name+'.wav';if(yes)python.FS.writeFile(path,new Uint8Array(await(await fetch(path)).arrayBuffer()));else if(python.FS.analyzePath(path).exists)python.FS.unlink(path);}};
+ document.querySelector('button').addEventListener('click',()=>{window.probe=window.runFixed(`
+import asyncio, pygame
+pygame.init()
+print('mixer',pygame.mixer.get_init())
+print('SDL_AUDIODRIVER',__import__('os').environ.get('SDL_AUDIODRIVER'))
+try:
+    from pygame._sdl2 import audio
+    print('SDL playback devices', audio.get_audio_device_names(False))
+except Exception as exc:
+    print('Device enumeration unavailable:',type(exc).__name__,str(exc))
+assert pygame.mixer.get_init()
+for name in ('hit','miss'):
+    sound=pygame.mixer.Sound(name+'.wav')
+    channel=sound.play()
+    print(name, round(sound.get_length(),3), channel is not None, channel.get_busy())
+    await asyncio.sleep(0.55)
+pygame.quit()
+`);});return 'ready';})();
+</script>
