@@ -1,0 +1,23 @@
+Chrome 145.0.7632.6
+desktop COLD {"id":1,"seq":1,"t":1925.699999999255,"sinceStart":1864,"transport":0.60009765625,"paintRead":0.8999999985098839,"x":320,"enemyPixels":0,"enemyY":null,"skipped":0,"ticks":1} CSS {"x":8,"y":8,"width":640,"height":360}
+desktop KEY_TO_PIXEL_MS 79 first x 328
+desktop KEYS {"first":328,"held":368,"released":368,"blur":400,"left":376,"states":[{"code":40,"down":true,"state":1},{"code":40,"down":false,"state":0},{"code":79,"down":true,"state":1},{"code":79,"down":false,"state":0},{"code":79,"down":true,"state":1},{"code":80,"down":true,"state":1},{"code":80,"down":false,"state":0}]}
+desktop PAUSE 23 23 43
+desktop STEADY {"frameBytes":921600,"frames":57,"interval":{"count":56,"min":29.3,"median":36,"p95":38.4,"max":42},"transport":{"count":57,"min":0.1,"median":0.2,"p95":1.1,"max":3.7},"canvasDrawRead":{"count":57,"min":0.5,"median":0.7,"p95":2.3,"max":3.1},"fps":28}
+desktop BACKPRESSURE {"skipBefore":0,"skipDuring":10,"seqDelta":4,"tickDelta":114}
+desktop STOP_RESTART {"stopMs":11.800000000745058,"oldSeq":65,"newSeq":4,"newX":320,"restartFirstMs":1734.7000000029802,"stale":0}
+tablet-viewport COLD {"id":1,"seq":1,"t":1643,"sinceStart":1605.699999999255,"transport":0.5,"paintRead":0.6999999992549419,"x":320,"enemyPixels":0,"enemyY":null,"skipped":0,"ticks":1} CSS {"x":8,"y":8,"width":640,"height":360}
+tablet-viewport KEY_TO_PIXEL_MS 43 first x 328
+tablet-viewport KEYS {"first":328,"held":368,"released":368,"blur":400,"left":368,"states":[{"code":40,"down":true,"state":1},{"code":40,"down":false,"state":0},{"code":79,"down":true,"state":1},{"code":79,"down":false,"state":0},{"code":79,"down":true,"state":1},{"code":80,"down":true,"state":1},{"code":80,"down":false,"state":0}]}
+tablet-viewport PAUSE 23 23 43
+tablet-viewport STEADY {"frameBytes":921600,"frames":56,"interval":{"count":55,"min":32.6,"median":35.4,"p95":38,"max":38.2},"transport":{"count":56,"min":0.1,"median":0.2,"p95":0.8,"max":1.3},"canvasDrawRead":{"count":56,"min":0.3,"median":0.6,"p95":0.9,"max":1.5},"fps":28.2}
+tablet-viewport BACKPRESSURE {"skipBefore":0,"skipDuring":10,"seqDelta":3,"tickDelta":104}
+tablet-viewport STOP_RESTART {"stopMs":13.300000000745058,"oldSeq":64,"newSeq":4,"newX":320,"restartFirstMs":1627.8999999985099,"stale":0}
+phone-viewport COLD {"id":1,"seq":1,"t":1592.6000000014901,"sinceStart":1559.300000000745,"transport":0.599853515625,"paintRead":1.2000000029802322,"x":320,"enemyPixels":0,"enemyY":null,"skipped":0,"ticks":1} CSS {"x":8,"y":8,"width":374,"height":210.375}
+phone-viewport KEY_TO_PIXEL_MS 38 first x 328
+phone-viewport KEYS {"first":328,"held":368,"released":368,"blur":392,"left":360,"states":[{"code":40,"down":true,"state":1},{"code":40,"down":false,"state":0},{"code":79,"down":true,"state":1},{"code":79,"down":false,"state":0},{"code":79,"down":true,"state":1},{"code":80,"down":true,"state":1},{"code":80,"down":false,"state":0}]}
+phone-viewport PAUSE 23 23 43
+phone-viewport STEADY {"frameBytes":921600,"frames":56,"interval":{"count":55,"min":32.6,"median":35.3,"p95":36.9,"max":38.2},"transport":{"count":56,"min":0.1,"median":0.3,"p95":0.4,"max":1},"canvasDrawRead":{"count":56,"min":0.3,"median":0.6,"p95":0.7,"max":0.8},"fps":28.3}
+phone-viewport BACKPRESSURE {"skipBefore":0,"skipDuring":15,"seqDelta":4,"tickDelta":155}
+phone-viewport STOP_RESTART {"stopMs":12.899999998509884,"oldSeq":63,"newSeq":4,"newX":320,"restartFirstMs":1623.3999999985099,"stale":0}
+PASS real 640x360 unmodified P1-U4-L06, SDL held keys, bounded frames, blur, pause, stop/restart; tablet/phone viewport only, not devices.

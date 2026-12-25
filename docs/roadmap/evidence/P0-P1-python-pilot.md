@@ -81,3 +81,7 @@
 ### OPS-112 真实静态浏览器课程兼容解锁
 
 [真实 Worker asyncio 调度回执](OPS-112/course-compat/worker-async/README.md)：原 CPython asyncio socketpair Errno138导致64条参考全失败；固定无FD I/O且 JS 分轮调度的真实 asyncio timer/Task loop 下，原课件未改、相同严格CSP，Chrome两次64/64、28/28教学错误组，真实 Worker PING 活跃响应。阶段性兼容通过，仍须实际 SDL 持续键、音频、课堂帧和账户三端/许可/独立审核。
+
+### OPS-112 原综合游戏真实 640×360 运行及输入
+
+[真实全尺寸 P1-U4-L06 隔离 Worker 回执](OPS-112/live-u4/README.md)，原课程源码不改，真实 SDL hardware key state down1/up0、失焦真实清除，持续移动与暂停恢复、单在途921600字节帧、刻意慢ACK仍继续原模拟与真实移动、按键42–45ms/正常28fps/Stop11–13ms/重启x320及旧帧0。三尺寸 Chrome viewport，不等同真实移动设备或产品课堂验收；仍待 PCM、课堂集成/账户、许可证据与独立审查。

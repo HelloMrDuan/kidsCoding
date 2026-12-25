@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><canvas width="640" height="360" tabindex="0" style="width:min(100%,640px);height:auto;display:block;image-rendering:pixelated"></canvas><button id="outside">Outside</button><button id="stop">Stop</button><iframe sandbox="allow-scripts" src="/frame.html" hidden></iframe><script>
+const f=document.querySelector('iframe'),c=document.querySelector('canvas'),ctx=c.getContext('2d',{willReadFrequently:true})
+const mappings={ArrowLeft:80,ArrowRight:79,Enter:40,KeyP:19,KeyR:21,KeyS:22,KeyL:15,KeyC:6,Escape:41}
+let id=0,seq=0,active=false,held=new Set(),started=0,stopAt=0
+window.ackDelay=0;window.records=[];window.views=[];window.heartbeat=0;window.events=[];window.stale=0
+setInterval(()=>window.heartbeat++,25)
+const send=d=>f.contentWindow.postMessage({...d,id},'*')
+function reset(){held.clear();if(active)send({kind:'FOCUS',focus:false})}
+c.addEventListener('blur',reset);window.addEventListener('blur',reset);document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()})
+c.addEventListener('focus',()=>{if(active)send({kind:'FOCUS',focus:true})})
+c.addEventListener('keydown',e=>{const code=mappings[e.code];if(!active||!code)return;e.preventDefault();if(!e.repeat&&!held.has(code)){held.add(code);window.events.push({down:true,code,t:performance.now()});send({kind:'KEY',code,down:true})}})
+window.addEventListener('keyup',e=>{const code=mappings[e.code];if(active&&held.delete(code)){window.events.push({down:false,code,t:performance.now()});send({kind:'KEY',code,down:false})}})
+function view(data){
+ const b=data.data;let sx=0,n=0,ey=0,en=0
+ for(let y=0;y<360;y++)for(let x=0;x<640;x++){const i=(y*640+x)*4;if(b[i]===92&&b[i+1]===211&&b[i+2]===255){sx+=x;n++}if(b[i]===245&&b[i+1]===135&&b[i+2]===155){ey+=y;en++}}
+ return {x:n?Math.round(sx/n):null,enemyPixels:en,enemyY:en?Math.round(ey/en):null}
+}
+window.ready=new Promise(resolve=>window.addEventListener('message',e=>{
+ if(e.source!==f.contentWindow)return
+ const m=e.data
+ if(m.kind==='READY'){resolve();return}
+ if(m.id!==id){if(m.kind==='FRAME')window.stale++;return}
+ if(m.kind==='FRAME'){
+  if(!active||m.seq!==seq+1||m.width!==640||m.height!==360||m.buffer.byteLength!==921600){window.stale++;return}
+  seq=m.seq;const before=performance.now()
+  const data=new ImageData(new Uint8ClampedArray(m.buffer),640,360);ctx.putImageData(data,0,0)
+  // Measure displayed Canvas pixels, then acknowledge; only one frame can be in flight.
+  const pixels=ctx.getImageData(0,0,640,360)
+  const now=performance.now();window.views.push({id,seq,t:now,sinceStart:now-started,transport:performance.timeOrigin+before-m.stamp,paintRead:now-before,...view(pixels),skipped:m.skipped,ticks:m.ticks})
+  const ack={kind:'ACK',seq:m.seq,id:m.id};if(window.ackDelay)setTimeout(()=>f.contentWindow.postMessage(ack,'*'),window.ackDelay);else f.contentWindow.postMessage(ack,'*')
+ }else{window.records.push({...m,t:performance.now(),stopMs:m.kind==='STOPPED'?performance.now()-stopAt:null})}
+}))
+window.start=async()=>{
+ id++;seq=0;held.clear();active=true;started=performance.now();ctx.clearRect(0,0,640,360)
+ const [js,wasm,stdlib,pygame]=await Promise.all(['static-pygame.js','static-pygame.wasm','python313.zip','pygame-pure.zip'].map(async n=>(await fetch(n)).arrayBuffer()))
+ f.contentWindow.postMessage({kind:'INIT',id,js,wasm,stdlib,pygame},'*',[js,wasm,stdlib,pygame]);return id
+}
+document.querySelector('#stop').addEventListener('click',()=>{active=false;held.clear();stopAt=performance.now();send({kind:'STOP'})})
+</script>

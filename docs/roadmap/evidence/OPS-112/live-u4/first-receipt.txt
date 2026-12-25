@@ -1,0 +1,16 @@
+Chrome 145.0.7632.6
+desktop COLD {"id":1,"seq":1,"t":2076.10000000149,"sinceStart":2007.7000000029802,"transport":0.800048828125,"paintRead":2.2000000029802322,"x":320,"enemyPixels":0,"enemyY":null,"skipped":0,"ticks":1} CSS {"x":8,"y":8,"width":640,"height":360}
+desktop KEY_TO_PIXEL_MS 55 first x 328
+desktop KEYS {"first":328,"held":360,"released":368,"blur":400,"left":368,"states":[{"code":40,"down":true,"state":1},{"code":40,"down":false,"state":0},{"code":79,"down":true,"state":1},{"code":79,"down":false,"state":0},{"code":79,"down":true,"state":1},{"code":80,"down":true,"state":1},{"code":80,"down":false,"state":0}]}
+desktop PAUSE 10 10 26
+desktop STEADY {"frameBytes":921600,"frames":54,"interval":{"count":53,"min":29.6,"median":35.4,"p95":38.5,"max":41.6},"transport":{"count":54,"min":0.2,"median":0.3,"p95":0.4,"max":2.2},"canvasDrawRead":{"count":54,"min":0.3,"median":0.7,"p95":2.8,"max":3.9},"fps":28.3}
+desktop BACKPRESSURE {"skipBefore":0,"skipDuring":15,"seqDelta":4,"tickDelta":154}
+desktop STOP_RESTART {"stopMs":10.399999998509884,"oldSeq":61,"newSeq":5,"newX":320,"restartMs":1942.800000000745,"stale":0}
+phone-viewport COLD {"id":1,"seq":1,"t":1693.199999999255,"sinceStart":1643.7999999970198,"transport":0.699951171875,"paintRead":1.7999999970197678,"x":320,"enemyPixels":0,"enemyY":null,"skipped":0,"ticks":1} CSS {"x":8,"y":8,"width":374,"height":210.375}
+phone-viewport KEY_TO_PIXEL_MS 51 first x 328
+phone-viewport KEYS {"first":328,"held":368,"released":368,"blur":400,"left":368,"states":[{"code":40,"down":true,"state":1},{"code":40,"down":false,"state":0},{"code":79,"down":true,"state":1},{"code":79,"down":false,"state":0},{"code":79,"down":true,"state":1},{"code":80,"down":true,"state":1},{"code":80,"down":false,"state":0}]}
+phone-viewport PAUSE 13 13 33
+phone-viewport STEADY {"frameBytes":921600,"frames":53,"interval":{"count":52,"min":31.4,"median":36,"p95":37.4,"max":39.6},"transport":{"count":53,"min":0.2,"median":0.3,"p95":0.5,"max":1.9},"canvasDrawRead":{"count":53,"min":0.4,"median":0.9,"p95":1.3,"max":2.9},"fps":27.9}
+phone-viewport BACKPRESSURE {"skipBefore":0,"skipDuring":15,"seqDelta":4,"tickDelta":152}
+phone-viewport STOP_RESTART {"stopMs":12.199999999254942,"oldSeq":60,"newSeq":4,"newX":320,"restartMs":1831.4000000022352,"stale":0}
+PASS real 640x360 unmodified P1-U4-L06, SDL held keys, bounded frames, blur, pause, stop/restart; mobile-size viewport only.

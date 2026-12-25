@@ -1,0 +1,4 @@
+b9485593f5cb1d0d5bec9fa9316d0c5fc8f601218f410ecc06b91c60757ab4de  static-pygame.js
+cb60e8c2ba6de6918e68dc0a3afbb9fac070ab70e2f93e907ae497ab448de6ff  static-pygame.wasm
+091f2e2b4176d5cf7649f4644c0f69768e7c7ddd330d875bdb2eb2fa62f2704a  pygame-pure.zip
+1924355685601736fcaed9361fcdf9b55d0c3ff0a83e38068ee6e7558588678b  exact-course.py
