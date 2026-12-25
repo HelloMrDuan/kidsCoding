@@ -5674,7 +5674,7 @@
       "acceptance": [
         "实际 PNG SHA256 与获批设计交付一致，验证与原创母版的裁剪关系。",
         "项目权利人明确确认拥有该图公开分发权并允许此公开仓库保留；来源和范围登记为 authorized，不伪造 OSS 许可证。",
-        "SYS-105 正反校验以及相邻发布门禁/静态语音索引测试通过；独立复核、分支/main CI 待完成。"
+        "SYS-105 正反校验以及相邻发布门禁/静态语音索引测试通过；分支 CI 已通过，独立复核/PR/main CI 待完成。"
       ],
       "evidence": {
         "pr": null,
@@ -5683,10 +5683,11 @@
         "tests": [
           "PNG SHA256=2f7f8abf7202ab1e564c22621e208582acaa2fac55a8380fe9aed3b6363b9b87（181722 B），与 P0-U2 设计包同一文件，母版原始裁剪 333×426，RGB通道425574/425574相同。",
           "2026-12-25 13:41 UTC+8 项目负责人书面回答「有，允许」，明确确认这张图的公开分发权和 KidsCoding 公开仓库使用授权。",
-          "本地 Vitest：lesson-schema、course-release-gate、OPS-095、OPS-097、coach-audio 共5文件42/42。前一分支CI 51720602016 浏览器门禁成功，另5个SYS-105失败均由未登记该图所致。"
+          "本地 Vitest：lesson-schema、course-release-gate、OPS-095、OPS-097、coach-audio 共5文件42/42。前一分支CI 51720602016 浏览器门禁成功，另5个SYS-105失败均由未登记该图所致。",
+          "远端 d56e8a8daa284d003a4b22b9bc81f8fa4eaad6ef 分支 CI https://github.com/HelloMrDuan/kidsCoding/actions/runs/51733983641 成功：420文件、4369 passed、2 expected fail；Scratch 13/13；Blockly mobile/desktop 43+40 passed、2+5 skipped；config/build success，wake-machine skipped（非部署）。"
         ]
       },
-      "notes": "基于 OPS-110 75f31633 堆叠；原 Claude/main 均不改。该次明确授权仅针对老师图，两个既有MP3的公开分发权仍独立待核；不主张第三方转授权或发布批准。CI及独立复核尚待，不标 completed。"
+      "notes": "基于 OPS-110 75f31633 堆叠；原 Claude/main 均不改。该次明确授权仅针对老师图，两个既有MP3的公开分发权仍独立待核；不主张第三方转授权或发布批准。分支 CI 已成功；独立复核、PR/main CI 尚待，不标 completed。最新 main 54ca0f0 与修复栈共同基线 8bc56758，main 独有10提交（OPS-108）；正式整合前须保留8个主线业务/测试文件及两本台账，不能以旧分支替换 main。"
     }
   ]
 }

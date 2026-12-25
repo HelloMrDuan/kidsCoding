@@ -41,3 +41,11 @@
 ## 静态配音待补
 
 549 个待补或待复用键经过历史索引中的角色及完整文案精确匹配和生成哈希去重。本批有 547 个实际合成作业，P0 为 339，P1-U1/U2 为 208。两条 P1 下一课提示复用同批新增文件，另有 27 条共享错因沿用历史文件。549 个键都沿用当前课堂的晓晓配置，原有晓伊配置仍保留。现有 OPS-059 批量计划干跑通过。运行 Edge TTS 的出站调用被自动权限检查拦截，新增 MP3 为零。
+
+## 2026-12-25 Dot 接续复核（OPS-111）
+
+- Claude 原始提交 `deee572f472c1617bc2d1ed0d42cccb1a2f80c82`、`3c2b1507b90adc2770200c3a863387ee3f11307e` 已同步至 `codex/p0-u2-l01-classroom`，保留原提交。修复依次为 OPS-109 `3185adda978e8813390afce376af6d130faf49ff`（云草稿类型/边界）、OPS-110 `75f316339e5b5176dda226586c891931edfe044b`（历史音频索引一致性）、OPS-111 `d56e8a8daa284d003a4b22b9bc81f8fa4eaad6ef`（老师图的精确公开分发授权）。
+- [OPS-111 分支完整 CI](https://github.com/HelloMrDuan/kidsCoding/actions/runs/51733983641)：config-check、test、e2e-blockly、build 全部 success；Vitest 420/420 文件，4369 passed、2 expected fail，Scratch 13/13，Blockly 两设备 43+40 passed、2+5 skipped；wake-machine skipped。构建镜像不等同部署；未合并 main、未部署生产、未扩大正式开放范围。此结果不替代 Pygame 课堂实测，也不代表独立复核或 main CI。
+- 13:58 UTC+8 复核主线 `54ca0f001cbb3bb52801d3080f86e59ecda3f956`，共同祖先 `8bc56758c3a70ede461b57f1f96967a4187821df`；main 独有 10 提交，修复栈独有 5 提交，两边变更路径分别 10、75，交集仅 `docs/roadmap/task-register.json` 和 `docs/roadmap/TASK-CHANGELOG.md`。主线另含 OPS-108 guest/owner route、guest-cookie、Supabase proxy 及相关测试共8个文件。后续独立审核整合必须保留已生效的 OPS-108 业务和台账，不可覆盖 main 或把分支 CI 当主线 CI。
+- 公开发行权：本次授权仅覆盖精确 teacher.png；两个既有 MP3 未获额外确认，不新增、不外推。微软 [Azure Product Terms](https://www.microsoft.com/licensing/terms/en-US/product/MicrosoftAzure/MCA) 的 TTS 输出商业使用条款针对付费服务客户，并非 Edge Read Aloud 输出授权。若有正式付费 Speech 资源及适用条款，可另行评估保留晓晓/晓伊声线的方案；已有 Edge 录音不自动获得该许可。当前没有新增合成或购买。
+- Pygame 技术复核（上游资料，不是新增运行结果）：[SDL worker 支持 #11264](https://github.com/libsdl-org/SDL/issues/11264) 与 [pygame-ce #3187](https://github.com/pygame-community/pygame-ce/issues/3187) 仍显示 open；[Pyodide stable SDL 文档](https://pyodide.org/en/stable/usage/sdl.html) 仍要求 HTMLCanvasElement/协作式让出浏览器事件循环。尚未找到可在当前课堂隔离约束下直接采用的已验证 Worker 发行包。下一候选只有同时通过真实导入、可见像素、真实按键按下/松开与失焦清理、独立硬停止、干净重启，才可接入；不放宽 CSP，不以固定探针通过代替学生代码执行，不以其他图形库伪称 Pygame。`p1-u3-lessons.ts`、`p1-u4-lessons.ts` 仍未登记到课堂/项目路由，P1-U3/U4 保持 blocked，已有 62 个真实夹具证据保留，不重复开发。
