@@ -1,0 +1,31 @@
+Chrome 145.0.7632.6 pygame 2.4.1
+FIXTURE {"scenario":"save"} {"level": 3, "score": 120, "life": 2}
+FIXTURE {"scenario":"roundtrip"} 3 120 2
+NEGATIVE starter 补回生命字段 2
+FIXTURE {"scenario":"{broken"} Invalid JSON
+FIXTURE {"scenario":"{\"level\": 3, \"score\": 120}"} Expected level, score, life
+FIXTURE {"scenario":"{\"level\": 6, \"score\": 120, \"life\": 2}"} Invalid level
+FIXTURE {"scenario":"{\"level\": 3, \"score\": 120, \"life\": true}"} Invalid life
+NEGATIVE starter 拒绝坏存档 1
+BOUNDARY {"level":1,"score":0,"life":0} 1 0 0
+BOUNDARY {"level":5,"score":9999,"life":3} 5 9999 3
+BOUNDARY {"level":3,"score":10000,"life":2} Invalid score
+BOUNDARY {"level":3,"score":-1,"life":2} Invalid score
+BOUNDARY {"level":3,"score":0,"life":-1} Invalid life
+BOUNDARY {"level":3,"score":1.5,"life":2} Invalid score
+BOUNDARY {"level":3,"score":120,"life":2,"name":"extra"} Expected level, score, life
+BOUNDARY [3,120,2] Expected level, score, life
+VIEW initial {"state":"e2196b133652af6274a6b8a1fda59ec11510f46cd3d27c04efb0e2ea960163c8","status":"cdac9a48a6c01c6a24ee2688fb82d027ca93177403899c7f41b747c8ebc2ac86"}
+VIEW saved {"state":"e2196b133652af6274a6b8a1fda59ec11510f46cd3d27c04efb0e2ea960163c8","status":"7805cf118653ac82d60713655125f5ab9d38932650500128bb2f8bdc4a256875"}
+VIEW new-game {"state":"f36236e2001acb22fbfb173b7950b4b33c27ed8c1c79e2cc1be7b4453a0240b3","status":"34900d5d457594ea31a98581719de98970f9e74deda59cebac394ba5c72abab6"}
+VIEW invalid-preserves-new-game {"state":"f36236e2001acb22fbfb173b7950b4b33c27ed8c1c79e2cc1be7b4453a0240b3","status":"d679accb8a8db183e748a79c3b5a789083c1ce52fcb7031463192ec526c94741"}
+VIEW restored {"state":"e2196b133652af6274a6b8a1fda59ec11510f46cd3d27c04efb0e2ea960163c8","status":"9605e2679253bf08f0306bd20718e8576963a94caa68026a689ee738d8d9e1ac"}
+VIEW restart-initial {"state":"e2196b133652af6274a6b8a1fda59ec11510f46cd3d27c04efb0e2ea960163c8","status":"cdac9a48a6c01c6a24ee2688fb82d027ca93177403899c7f41b747c8ebc2ac86"}
+VIEW restart-empty {"state":"e2196b133652af6274a6b8a1fda59ec11510f46cd3d27c04efb0e2ea960163c8","status":"d679accb8a8db183e748a79c3b5a789083c1ce52fcb7031463192ec526c94741"}
+VIEW reopened-initial {"state":"e2196b133652af6274a6b8a1fda59ec11510f46cd3d27c04efb0e2ea960163c8","status":"cdac9a48a6c01c6a24ee2688fb82d027ca93177403899c7f41b747c8ebc2ac86"}
+VIEW reopened-empty {"state":"e2196b133652af6274a6b8a1fda59ec11510f46cd3d27c04efb0e2ea960163c8","status":"d679accb8a8db183e748a79c3b5a789083c1ce52fcb7031463192ec526c94741"}
+VIEW before-mutation {"state":"f36236e2001acb22fbfb173b7950b4b33c27ed8c1c79e2cc1be7b4453a0240b3","status":"34900d5d457594ea31a98581719de98970f9e74deda59cebac394ba5c72abab6"}
+VIEW mutation-changed-state {"state":"7d48cac0bd98929090275f48215be62835215e6f4cbdb3c3a9fe2dfa50319cf1","status":"d679accb8a8db183e748a79c3b5a789083c1ce52fcb7031463192ec526c94741"}
+VIEW before-recovery {"state":"f36236e2001acb22fbfb173b7950b4b33c27ed8c1c79e2cc1be7b4453a0240b3","status":"34900d5d457594ea31a98581719de98970f9e74deda59cebac394ba5c72abab6"}
+VIEW recovery-preserves-state {"state":"f36236e2001acb22fbfb173b7950b4b33c27ed8c1c79e2cc1be7b4453a0240b3","status":"d679accb8a8db183e748a79c3b5a789083c1ce52fcb7031463192ec526c94741"}
+PASS 6 course cases; 8 additional bounds; both starter negatives; real S/N/B/L, same-program restart, new-page reopen, mutation and recovery. Session state only.
