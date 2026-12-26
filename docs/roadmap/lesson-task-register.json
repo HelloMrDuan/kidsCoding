@@ -4057,7 +4057,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 05:31：P1仍优先且待独立验收时已准备本机先期样例；原详案目标同书架线性/二分平均最坏，真native+原V2 Pyodide 10/10，两错误起点4/2错例，7组自定义20/200实验及倒序保护、保存草稿刷新真实复跑。证据 docs/roadmap/evidence/P2-U1-L01/private-prototype/。先期原型不等于正式认领/PR/课程开放，保持 todo、原目录范围，无正式作品/同伴审核。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 05:31：P1仍优先且待独立验收时已准备本机先期样例；原详案目标同书架线性/二分平均最坏，真native+原V2 Pyodide 10/10，两错误起点4/2错例，7组自定义20/200实验及倒序保护、保存草稿刷新真实复跑。证据 docs/roadmap/evidence/P2-U1-L01/private-prototype/。先期原型不等于正式认领/PR/课程开放，保持 todo、原目录范围，无正式作品/同伴审核。 10:49 此单元六课+综合项目当前先期文本原晓晓免费私有静态录音15/15每课，合计105位置/104真实MP3，原App resolver105/105和7课堂35次真实播放通过；参见 docs/roadmap/evidence/P2-U1-PROJECT/private-voice/。先期文本非正式教研定稿，发行/真人听审仍待；未登记开放、原index恢复。"
     },
     {
       "id": "P2-U1-L02",
@@ -4085,7 +4085,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 私有早期样例（非正式认领，P2-U1-L01先修门禁未解除）：真实CPython 13/13、错误起点4+3、1008组数字/词典序首索引及边界，原V2 Pyodide两关6/7、七个独立练习与草稿刷新、三视口截图；证据 docs/roadmap/evidence/P2-U1-L02/private-prototype/。仍待课件/录音、独立教研、实机账号和正式PR/CI，不登记开放。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 私有早期样例（非正式认领，P2-U1-L01先修门禁未解除）：真实CPython 13/13、错误起点4+3、1008组数字/词典序首索引及边界，原V2 Pyodide两关6/7、七个独立练习与草稿刷新、三视口截图；证据 docs/roadmap/evidence/P2-U1-L02/private-prototype/。仍待课件/录音、独立教研、实机账号和正式PR/CI，不登记开放。 10:49 此单元六课+综合项目当前先期文本原晓晓免费私有静态录音15/15每课，合计105位置/104真实MP3，原App resolver105/105和7课堂35次真实播放通过；参见 docs/roadmap/evidence/P2-U1-PROJECT/private-voice/。先期文本非正式教研定稿，发行/真人听审仍待；未登记开放、原index恢复。"
     },
     {
       "id": "P2-U1-L03",
@@ -4113,7 +4113,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 私有早期样例，非正式认领且P2-U1-L02先修未解除：CPython 12/12与错误5+4、1093数组排序/原列表/相邻变换核对；原V2 Pyodide两关6/6、10独立练习、真实手动比较帧柱形/圆点、交换统计/草稿刷新与三视口验证。证据 docs/roadmap/evidence/P2-U1-L03/private-prototype/。自动动画、独立教研/素材/正式PR/CI/实机账号待审，不登记开放。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 私有早期样例，非正式认领且P2-U1-L02先修未解除：CPython 12/12与错误5+4、1093数组排序/原列表/相邻变换核对；原V2 Pyodide两关6/6、10独立练习、真实手动比较帧柱形/圆点、交换统计/草稿刷新与三视口验证。证据 docs/roadmap/evidence/P2-U1-L03/private-prototype/。自动动画、独立教研/素材/正式PR/CI/实机账号待审，不登记开放。 10:49 此单元六课+综合项目当前先期文本原晓晓免费私有静态录音15/15每课，合计105位置/104真实MP3，原App resolver105/105和7课堂35次真实播放通过；参见 docs/roadmap/evidence/P2-U1-PROJECT/private-voice/。先期文本非正式教研定稿，发行/真人听审仍待；未登记开放、原index恢复。"
     },
     {
       "id": "P2-U1-L04",
@@ -4141,7 +4141,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 私有先期原型（非正式认领，P2-U1-L03先修未验收）：实际CPython 12/12、错误4+4、1093数组（518选择排序不稳定）双算法排序/长度/多重集/原始/帧顺序及插入稳定；原V2 Pyodide两关6/6、10实际自定义实验、双排手动逐趟图/标签/草稿刷新，三视口检查及关闭preview与原课堂404通过。证据 docs/roadmap/evidence/P2-U1-L04/private-prototype/。独立课件、原声线静态录音、教研与实机账户、正式PR/CI待审，不登记开放."
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 私有先期原型（非正式认领，P2-U1-L03先修未验收）：实际CPython 12/12、错误4+4、1093数组（518选择排序不稳定）双算法排序/长度/多重集/原始/帧顺序及插入稳定；原V2 Pyodide两关6/6、10实际自定义实验、双排手动逐趟图/标签/草稿刷新，三视口检查及关闭preview与原课堂404通过。证据 docs/roadmap/evidence/P2-U1-L04/private-prototype/。独立课件、原声线静态录音、教研与实机账户、正式PR/CI待审，不登记开放. 10:49 此单元六课+综合项目当前先期文本原晓晓免费私有静态录音15/15每课，合计105位置/104真实MP3，原App resolver105/105和7课堂35次真实播放通过；参见 docs/roadmap/evidence/P2-U1-PROJECT/private-voice/。先期文本非正式教研定稿，发行/真人听审仍待；未登记开放、原index恢复。"
     },
     {
       "id": "P2-U1-L05",
@@ -4169,7 +4169,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 私有先期原型（非正式认领，P2-U1-L04先修未验收）：固定种子公平数据副本、冒泡/插入真实计数/perf_counter三次中位数，native 12/12错6+6、1093数组/9练习。原V2初版基础规模50触发真实6秒运行上限，保留失败，私有模型限5–20重测原Pyodide两关6+6、9练习、27真实耗时行/54中位数校验、实际次数图/草稿刷新、三视口和关闭preview/普通课404通过。证据 docs/roadmap/evidence/P2-U1-L05/private-prototype/。课件原声线录音/独立教研/实机账号/正式PR CI待审，不登记开放。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 私有先期原型（非正式认领，P2-U1-L04先修未验收）：固定种子公平数据副本、冒泡/插入真实计数/perf_counter三次中位数，native 12/12错6+6、1093数组/9练习。原V2初版基础规模50触发真实6秒运行上限，保留失败，私有模型限5–20重测原Pyodide两关6+6、9练习、27真实耗时行/54中位数校验、实际次数图/草稿刷新、三视口和关闭preview/普通课404通过。证据 docs/roadmap/evidence/P2-U1-L05/private-prototype/。课件原声线录音/独立教研/实机账号/正式PR CI待审，不登记开放。 10:49 此单元六课+综合项目当前先期文本原晓晓免费私有静态录音15/15每课，合计105位置/104真实MP3，原App resolver105/105和7课堂35次真实播放通过；参见 docs/roadmap/evidence/P2-U1-PROJECT/private-voice/。先期文本非正式教研定稿，发行/真人听审仍待；未登记开放、原index恢复。"
     },
     {
       "id": "P2-U1-L06",
@@ -4197,7 +4197,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 私有先期原型（非正式认领，P2-U1-L05先修未验收）：匿名独立标签记录，稳定分数降序/代号升序、竞赛排名1/2/2/4，原始/多重集不丢。CPython 12/12错3+3、9331匿名列表，原V2 Pyodide两关6+6、10实际练习（前十条/全体平均/并列/重复代号/空/非法）、双排原图形/草稿刷新、三视口及关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U1-L06/private-prototype/。全单元六课先期证据具备但任务仍todo，综合项目、课件录音、独立教研与实机账号/正式PR CI待审，不登记开放。 10:38 综合项目先期原型另见 docs/roadmap/evidence/P2-U1-PROJECT/private-prototype/：12/12 native、9331匿名记录/37324实际查询、错4+3、原V2两关6+6/10练习，草稿重开/三视口和普通项目/关闭preview404；蓝图project_blueprint_not_playable，六先修未正式验收，独立同伴/教研仍待。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 私有先期原型（非正式认领，P2-U1-L05先修未验收）：匿名独立标签记录，稳定分数降序/代号升序、竞赛排名1/2/2/4，原始/多重集不丢。CPython 12/12错3+3、9331匿名列表，原V2 Pyodide两关6+6、10实际练习（前十条/全体平均/并列/重复代号/空/非法）、双排原图形/草稿刷新、三视口及关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U1-L06/private-prototype/。全单元六课先期证据具备但任务仍todo，综合项目、课件录音、独立教研与实机账号/正式PR CI待审，不登记开放。 10:38 综合项目先期原型另见 docs/roadmap/evidence/P2-U1-PROJECT/private-prototype/：12/12 native、9331匿名记录/37324实际查询、错4+3、原V2两关6+6/10练习，草稿重开/三视口和普通项目/关闭preview404；蓝图project_blueprint_not_playable，六先修未正式验收，独立同伴/教研仍待。 10:49 此单元六课+综合项目当前先期文本原晓晓免费私有静态录音15/15每课，合计105位置/104真实MP3，原App resolver105/105和7课堂35次真实播放通过；参见 docs/roadmap/evidence/P2-U1-PROJECT/private-voice/。先期文本非正式教研定稿，发行/真人听审仍待；未登记开放、原index恢复。"
     },
     {
       "id": "P2-U2-L01",

@@ -1,0 +1,3156 @@
+{
+  "schemaVersion": 1,
+  "generatorVersion": "ops-059-v1",
+  "productionApproved": false,
+  "prototypeOnly": true,
+  "summary": {
+    "models": 7,
+    "refs": 105,
+    "reused": 0,
+    "newRefs": 105,
+    "missingUniqueJobs": 104
+  },
+  "entries": [
+    {
+      "lessonId": "P2-U1-L01",
+      "audioKey": "P2-U1-L01/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "把名单存在列表里，已经可以用循环逐项检查。今天不改书号，只比较找到同一本书要查看多少本。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "76c1e5c6711a4550d3eaba91132f11d29ed33bbf56a1cf0376374d6c8a0567d2",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L01",
+      "audioKey": "P2-U1-L01/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "每查看一个书目就记一次，不把 Python 运算符次数或耗时混在一起。逐本查从左端开始，二分每次查看当前范围中间的书；只有书号按升序排列才能决定丢掉哪一半。排队整理和检查顺序也需要工作，本实验只统计整理完成后的查找探查次数。目标是第一本时线性可能更快；比较所有命中目标的平均和最坏情况，而不是断言每一次都更快。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "9453118a40b02ea6394b9b345467d0a10cce2b4faeb3805a684d1589115c24f2",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L01",
+      "audioKey": "P2-U1-L01/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "用同一个有序书架和目标比较逐本查找与二分查找。。区分一次查找的检查数、所有目标的平均检查数和最坏检查数。。遇到无序书架先检查排序前提，再用自己选择的书架规模做实验。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "8a7cd8d87dc3683eb7d5586738a079941db6cc22d8d07e21026a073e278cb376",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L01",
+      "audioKey": "P2-U1-L01/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "图书管理员要在200本书中快速找一册编号书。请你帮助管理员用同一份书架做公平的策略实验。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "bd5530d8bf844cdc7dbca68c9850ab158c369e8c38d7799972bdd5e122264543",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L01",
+      "audioKey": "P2-U1-L01/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "二分程序把范围缩到只剩一本时，循环过早停了。先找最后一本，再找第一本和不存在的书，修改循环边界。观察目标第一本时两种检查次数，再看平均和最多次数。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "98146dab7a02ce966cb909b1842f9a230c4cc909215dcbdb728a3f802f6bb547",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L01",
+      "audioKey": "P2-U1-L01/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "当 lo 和 hi 指向同一本书，范围是空的吗？",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "f069dc334dbd3a6d6cf15e7bb473a2772e5514dfd5c192ecbf39287933681015",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L01",
+      "audioKey": "P2-U1-L01/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "范围含左右端点，lo 等于 hi 时仍需要检查一次。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "f8730d34a91e12c048b791ea688015c759a12b62b28b6e051711ef1b113335de",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L01",
+      "audioKey": "P2-U1-L01/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把循环条件 while lo < hi 改为 while lo <= hi，保持每次检查计数不变。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "887c0ce05a3f181ba29c5362930dc510ead888a2569cdd024d1e69ecd6bcd895",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L01",
+      "audioKey": "P2-U1-L01/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "把书架改为 reverse 并查找同一本书。错误版本仍执行二分，即使结果偶然正确也不能信任。修复前提检查：倒序时保留真实线性结果，但不要输出二分结果，整理升序后再比较。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "23ebac792992d00bcf5a33d54b8f962fb49cef21e26885fc8a320a72e863362d",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L01",
+      "audioKey": "P2-U1-L01/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "看 ordered 变量，它检查相邻书号是否按升序排列。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "e4b6818a7a94bc707be1b31d72bb8bd2bb562df5b34e8bc005b0083325387f90",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L01",
+      "audioKey": "P2-U1-L01/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "如果 ordered 为 False，就输出整理提示并结束本次二分。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "a406019b8ad91c83880eef5c9d08d00cbac28a0ef54e4433cec9d3a069f3c3ce",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L01",
+      "audioKey": "P2-U1-L01/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "将 if False and not ordered 改成 if not ordered，保留检查顺序本身的独立成本。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "48f597e1732f59935f732cb4ee82998c6709d9381b6f7a29f028f583c7ab3ab8",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L01",
+      "audioKey": "P2-U1-L01/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "选择两种不同规模（例如20本和200本），分别查第一本、最后一本以及一个不存在的编号。修改程序给实验加上自定名称或统计说明，记录平均和最坏检查次数，并解释为什么不能说二分每次都更快。再把书架倒序，确认提示先整理、线性仍能找到。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "1df31a3c0eafaf2cf59ad05c337e1569823fa9091ccc4a802addc4a565df8e16",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L01",
+      "audioKey": "P2-U1-L01/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "用相同书架和目标比较探查次数。有序前提不满足时先整理，不用错误的二分结果。平均和最坏次数描述多次实验，不等于每一个目标；整理本身也需要成本。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "c603570283e5d552978ae0f886352cf8d44164b0ed7a24a5bfd0d0589931379c",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L01",
+      "audioKey": "P2-U1-L01/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，线性与二分查找。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "2258a0c5c1627a7198bd3e79f88382bfbd23c0b7b46764a8ae43fd27ea523c3e",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L02",
+      "audioKey": "P2-U1-L02/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "上节用同一书架比较探查次数。这次侦探遇到重复编号，必须交回最靠左的匹配索引，而不只是随便找到一个。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "8936f3db10fc4189a0380649bbb6e86c0ecab343ccfeaf8cc0f5759e0bb849ec",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L02",
+      "audioKey": "P2-U1-L02/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "索引从0开始，-1代表没有找到。线性从左到右，第一次命中即可返回；二分每步缩小范围，命中后先记下位置，再继续查左半段。探查次数只统计读取的候选箱子，不含检查升序的成本，后者仍要线性扫描；已排序前提下二分最坏探查次数为 O(log n)，线性最坏 O(n)。词典序用 Python 字符串的字典顺序，和整数大小不是同一排序规则。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "2257b9e7856d0c0201b581dcb373bce2fb5e07764f20a2db5a9da1ce39ee1f92",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L02",
+      "audioKey": "P2-U1-L02/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "编写 linear_search 与 binary_search，返回从0开始的第一个匹配索引，找不到返回 -1。。通过重复编号和空列表找出提前返回的错误，命中后继续向左收缩。。观察访问索引和探查次数，解释线性最坏 O(n)、二分最坏 O(log n)，并尝试同一规则的词典序查找。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "0064c231de5a510c6f6a38530941e9b3a4b92710772287598860287f53832aaf",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L02",
+      "audioKey": "P2-U1-L02/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "侦探在按编号排好的箱子里找线索。编号相同的箱子可能有多个，必须记录最先出现的那个位置。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "302ecdcaaccec6afc3f439888f4f7b72467cdcf5fba220844d9b5d616a4077ac",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L02",
+      "audioKey": "P2-U1-L02/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误版本从右向左找箱子，重复编号会返回后面的索引。改成从左向右，不修改列表；试试重复值、空列表、首尾和不存在的线索。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "5ce1f6353011c0d0a0f0d1347ceca655501dfef66a101fef28aab23cfe623a86",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L02",
+      "audioKey": "P2-U1-L02/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "索引0代表最左边的箱子。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "90013c9ab84c5f12d5b095c55ae6e468a4da059a0a6c99fed9ff90e8699ceee6",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L02",
+      "audioKey": "P2-U1-L02/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "需要第一次出现的索引，不是最后一次。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "e4dc38acc45fecfc58b128c965d11a1d773f0cefe3a7c2521ff7808ac04321f6",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L02",
+      "audioKey": "P2-U1-L02/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "使用 for i, item in enumerate(items)，删除反向循环里的 item = items[i]。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "6dfc3cc00c9a89dac0dd24a51e05199bf99b437c0cdaf7cd9138b768681807a0",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L02",
+      "audioKey": "P2-U1-L02/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "即使命中中间箱子，也不能提前返回。修复后观察访问索引，验证全部相同、无目标、未排序以及不同比较规则的列表。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "f6bba77d6e771ec731935f856e16118d6406683adc9f76db08fb9c370cf00eb5",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L02",
+      "audioKey": "P2-U1-L02/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "命中的 mid 可能不是最左匹配。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "c651be7d942a7d10cd8cb22286b7b51ba38bfe88a615bd17e3a1ec870253955b",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L02",
+      "audioKey": "P2-U1-L02/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先把 mid 记在 first，再继续搜索更小索引。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "6c38aeb95d27f3c6b7ccfea3023d72a3e46c767090a64352c83a3d18542e75ee",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L02",
+      "audioKey": "P2-U1-L02/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "将 return mid 替换为 first = mid 和 hi = mid - 1；循环结束返回 first。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "c3746696b132f4d6ee73245bcefbd0c266d789b7ad9f9f75643b43b0f2119f6a",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L02",
+      "audioKey": "P2-U1-L02/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "自定一个侦探任务名称，添加词典序模式（修复 todo-words 标签）。设计含重复编号和不存在的编号两个不同目标，再设计含重复单词的升序列表，并尝试不符合词典序的顺序。记录两个函数返回的索引和查找探查次数，解释为什么第一次命中不一定是第一个索引。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "224fb08f0abe399621b6c1b55518f4bb010286e7fb4befa393da82fa95b1e3bd",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L02",
+      "audioKey": "P2-U1-L02/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "重复编号也要返回最左索引；二分命中后继续向左，找不到为-1。有序是二分前提，比较次数是查找阶段的数量，不代表包括排序检查在内的总时间。词典序同样遵守一致的比较规则。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "d4b6c0487669e94ed549e606c3fe7d20672dbb4d83dc06b02286b948f9834616",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L02",
+      "audioKey": "P2-U1-L02/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，冒泡排序动画。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "82b85570151f0f1546f78b634973e68bb53b844e5062076400f016eea2848f09",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L03",
+      "audioKey": "P2-U1-L03/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "上两节从有序列表中查找线索。现在排序机器人先把任意的数字整理成从小到大的顺序，原始列表必须留下。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "56cade43ceb8ee9367d0b74d5539ab3ade20dec434f8af8a0a7972474b7c8d1c",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L03",
+      "audioKey": "P2-U1-L03/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "每趟相邻比较会把本趟最大的元素推到未排序区的右边，下一趟只检查剩余区。完整基础版本最多 n−1 趟；大小相同不用交换。先复制输入，结果和原始是两份列表。每次比较后记录一份快照，不管是否交换；逐帧选择就能看到真实中间状态。柱高依原始最小最大数统一缩放，相等时同高，圆点标记当前比较位置，柱色不是数字的身份。这里逐帧运行由孩子手动选择，不声称自动动画。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "5a552ef943d1febb7baf83cda6166c75525a112279e0948a063a6b7bda0fa88c",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L03",
+      "audioKey": "P2-U1-L03/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "把排序任务拆成复制、每趟相邻比较、必要时交换、记录变化与输出。。让 [3,1,2] 排为 [1,2,3]，保留原始列表，识别只做一趟的错误。。选择帧号观察真实柱形变化，自选数据统计交换次数并解释哪一趟不再需要交换。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "625db969dfe9663971aa7bad9377f6995d4af17f7b18c90176d28062f53ba82b",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L03",
+      "audioKey": "P2-U1-L03/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "排序机器人只会比较相邻两个数字，较大的往右移动。让机器人一趟一趟检查，并保留工作前的原始数字。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "d90e9456e8f7ff099c9c65287a3b36ed52fc2c0e8efb176eb00d076382ab62a8",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L03",
+      "audioKey": "P2-U1-L03/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误版本只执行一趟，在 [3,2,1] 中仍有两个数字顺序相反。改为完整的 n−1 趟，选0、1、2或最后一帧看真实变化。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "d7d15d7fe357febb06f654355c5f1d925a2c6af3debfc07c9ada358998a1fe67",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L03",
+      "audioKey": "P2-U1-L03/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "第一趟把本趟最大数推到右端。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "6702a279c725b645358e36ab442c3952c93616cb20ca2bc058207a0f5855cecd",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L03",
+      "audioKey": "P2-U1-L03/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "只完成一趟时，左边还可能乱序。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "eb0d89d5d50184b3d1670664a24c234fde9c06fb55732916826e02e6f6afe327",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L03",
+      "audioKey": "P2-U1-L03/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "将 range(min(1, len(a) - 1)) 改为 range(len(a) - 1)，内层保持缩短范围。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "a45e7734fe28878408ceb7c4be7bbf3d28b718208233616fc3bc4e17f5c27ca1",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L03",
+      "audioKey": "P2-U1-L03/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误版本让排序工作列表和原始列表指向同一份数据。修复复制，让原始顺序保持，检查重复、负数、零、单个和超出帧号。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "b4dce4599817bd1eea62b749cb323c2cb4c38ce9d6272b8f0d35380630259a11",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L03",
+      "audioKey": "P2-U1-L03/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "a = values 不是复制，而是引用同一个列表。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "f7e23bb2f2c2cfc7d87a5dbdfab55866489d5578069d44ff5999216588241470",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L03",
+      "audioKey": "P2-U1-L03/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "需要新列表，交换时才能保护旧输入。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "41ba33a92d55a8f4b9daf43d0c7664fa6591924bf3e757ae0e22cfb5030efc42",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L03",
+      "audioKey": "P2-U1-L03/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "改为 a = values.copy()，保留每次记录的 a.copy()。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "fb55f57d49375109e921bfd2aa54cfeaed6ad86e9f810d65ef027f465bfa9b8d",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L03",
+      "audioKey": "P2-U1-L03/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "给排序机器人取自定任务名，修复 total = 0 使总交换次数来自各趟记录。选择逆序与已排序两组数字比较交换次数，再选含重复或负数的列表，逐次查看比较帧0和后续帧，记录相邻交换、原始列表和最后结果。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "40e659c3e7abba5bc1ea819534733229c9214024c7b72aa14a9ab05b282dcc84",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L03",
+      "audioKey": "P2-U1-L03/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "拆成多趟和相邻比较，让大数逐步向右。用副本排序，记录每趟真实交换和每次比较后的状态；交换总数是各趟记录之和。结果与原始列表都要检查。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "ad912f9edbb2553686f7d56597f27ba3869748f131eceec8f55ca20d0921eb0e",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L03",
+      "audioKey": "P2-U1-L03/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，选择与插入排序。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "5da7c262b9b005347d52f44c7e4745c19fe2b678438584bc5066cc7006673a2b",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L04",
+      "audioKey": "P2-U1-L04/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "上一课的冒泡排序每趟相邻交换。选拔赛要用同一份匿名分数比较另外两种排序方法；同分选手不能丢，也不能改写原始数据。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "ad5768ab0b112c782e76181cd16e01c54febfb0bea7dbe139bba209dba005338",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L04",
+      "audioKey": "P2-U1-L04/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "选择排序在未排序区找最小项放到当前前端，每趟固定一个位置；插入排序从第二项开始，把当前分数插入左边已经排好的区间。复制数据给两种算法。频数和标签都保留才能说明没有丢元素。标签表示输入顺序；选择交换可能改变同分顺序，插入只移动严格更大的值时保持同分顺序。图上排为选择，下排为插入；同尺度柱高表示分数，序号只在输出中显示。每次运行手动选择一趟后的真实状态。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "f53db667bc4d7a2c4e75c94899fd0212d2373aaf259c8f8597998b9b5d5f08aa",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L04",
+      "audioKey": "P2-U1-L04/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "把任务分解为保留原始数据、选择最小项、插入合适位置和检查结果。。让两种排序都与 sorted 一致，并用元素频数与原始标签检查重复分数没有丢失。。逐帧比较两种真实中间状态；同分时观察标签顺序为何可能不同。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "92875ddd8503cc02093b65590c8c9933710ef584a0214d1f587f65179f3176bc",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L04",
+      "audioKey": "P2-U1-L04/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "选拔赛有 5、2、5、1、4、2 六个匿名分数。先给每个分数贴上原来的序号，再比较选择排序和插入排序，不用任何真实学生信息。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "21ff465580e993d587155d49bb420f71ad281dcbd49e67fd505e18b6956195ad",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L04",
+      "audioKey": "P2-U1-L04/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "选择排序错误地用分数作字典键，把同分选手覆盖了。修复工作列表的复制，让选择与插入两种结果和 sorted 一致，统计频数、长度和标签。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "de649956aa5c8f2f33dbbcc0be2dacbda1767862d52d9a15f75bf66de16c32f2",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L04",
+      "audioKey": "P2-U1-L04/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "两名选手同为 5 分，仍然是两项。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "ed7bce74f0a8bca4da43ea2a615352ca0f34d8a3a7bd8c136c53707c3f8c1ba3",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L04",
+      "audioKey": "P2-U1-L04/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "字典中同一个键只保留一个值；不能用分数键去重。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "dfb66b379fd4977fff3e79149505da8b2fdfdef357f1a0af6bfef2ac61759217",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L04",
+      "audioKey": "P2-U1-L04/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把 selection_sort 中错误的字典转换改为 a = items.copy()，依然保留每项的原标签。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "67b486e10a82816cd51a43737d148919a7a3cc31cfcf970c3f46d1bd8d35c26d",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L04",
+      "audioKey": "P2-U1-L04/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "第二个错误只检查索引大于0的位置，可能把最小分数留在第二位。修复边界并保持严格大于条件；检查逆序、同分、负数和非重复列表。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "5b6b0a3bedfdf5c9077cb1c05c2fac5b716346741cb4a546881401a050f8b89b",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L04",
+      "audioKey": "P2-U1-L04/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "左边已排序区包含索引 0。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "bb2ebd93547b4dc9461ae7cd086f6942a3f1435549386710739e492f20c6a56e",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L04",
+      "audioKey": "P2-U1-L04/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "j 等于 0 时仍需要比较；j 等于 -1 才表示已移到最左端。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "ec688e6fd0d20cd85e2d6f2602ade1b8866aa64f92266ccbe11d98b18a2d7716",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L04",
+      "audioKey": "P2-U1-L04/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "将 while j > 0 改为 while j >= 0，并保留 a[j][0] > item[0]。相等时不移动，才能保持同分顺序。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "449e836b163c810d6007ea7a519a0cf4fa7ec4f21b44db8c29122528b68be739",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L04",
+      "audioKey": "P2-U1-L04/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "给匿名成绩分析作品取自定名称，修复 stable_insert = False 使稳定性来自真实标签。用 [2,2,1] 和已排序的 [1,2,2] 两组数据比较两种方法的标签顺序，再自选含重复的分数和有效帧号观察实际变化，说明为什么选择交换可能打乱同分标签、插入严格大于不会。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "90fc75245da2350d528bac4e3ccc814d52c4b663992f86a256479b1a6e62f0b6",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L04",
+      "audioKey": "P2-U1-L04/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "两种方法都把排序拆成若干小步骤。选择找最小值再交换，插入向左移动较大值再放入当前项。核对最终顺序、长度、频数和原始标签；稳定性只关心相同分数的相对顺序。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "57a3b3a7dc8210f84266080d8fa87511e604ab9fe320a875b6f744b246f3a608",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L04",
+      "audioKey": "P2-U1-L04/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，算法耗时实验。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "f682b62af680dacae72551e4973c4c5299a4f2553864ba806bd846f4183f55fa",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L05",
+      "audioKey": "P2-U1-L05/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "上一课比较选择与插入排序，发现同一份数据才能公平比较。本节用固定随机种子，比较冒泡与插入在三种规模上的工作量与真实测量时间。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "30aa460fdcce7f23d022cf272c79595c6744a0593b320b782477875e3c4f6901",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L05",
+      "audioKey": "P2-U1-L05/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先生成固定种子数据并保留原始，再把副本分别传给冒泡和插入，每次都重新复制。只在排序前后用 perf_counter 计时，三次取中位数；不把生成和复制时间算在排序内。基础规模 n、2n、4n；无提前停止的冒泡比较 n(n−1)/2 次，插入次数依输入顺序变化。实测秒数含课堂逐行跟踪开销，会因设备和计时精度波动，可能显示零，不能单次断言更快。为遵守现有课堂运行预算，基础规模限制为5至20。图从左到右为三组规模，每组左冒泡右插入，柱高是实际比较次数，不是耗时。关卡用可重复的次数和公平性验收，实测时钟不做固定秒数判题。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "0732bf0437dda40fc1017a79d1518f43c954c192fec166ba716c09d7b25a2b4b",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L05",
+      "audioKey": "P2-U1-L05/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "用相同随机种子生成三组规模，分别复制同一份数据给两种排序。。统计实际比较次数，使用 perf_counter 重复测三次并取中位数，而不是用一次时间下结论。。比较随机和已有序输入的次数，理解小规模的测量波动；用自己设计的实验解释结果。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "32e3991515e21c94959e79916a48ce7b3885a35278a3a34c7c8aca2385942a17",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L05",
+      "audioKey": "P2-U1-L05/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "科学小组准备三只不同大小的数字箱，每只箱用固定种子生成匿名数字。让两个排序程序拿相同的副本，比较实际工作量和耗时。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "71afd54cab0a75df313c82cb9bef678fbec22733be193e0778d1084951d6a4c7",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L05",
+      "audioKey": "P2-U1-L05/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误版给插入排序重新随机生成了不同规模和种子的数字。修复为同一份输入的副本，检查三种规模的输入长度、同一输入、结果和比较次数。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "00052b4a74b4d5b4b1ebabe4a20ed91d9c0a0d840d2c1e7576223efacd37b73b",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L05",
+      "audioKey": "P2-U1-L05/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "不同箱子大小和初始数字会改变比较次数。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "3c9334a24a0a8f4924c45915ea6b11df8d688cc757ea13749d5070bfd28df544",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L05",
+      "audioKey": "P2-U1-L05/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "每个规模只需要一份原始输入。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "0c616d13b25102233c4d38eb9d90a1549e40bf786ef8780cc063b8719179930c",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L05",
+      "audioKey": "P2-U1-L05/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "将 second = make_data(n + 1, seed + 1, ordered) 改为 second = original.copy()；每次 trial 内仍复制。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "7a7676b75221e84840a71e758744033cdee1f78142b06e58ed60c22a284d0012",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L05",
+      "audioKey": "P2-U1-L05/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误版每种算法只运行一次。改为三次独立排序，保留中位数计算。关卡比较确定的重复次数和比较次数，不要求时间等于固定数。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "19e4c22c30df3c91b0c2fa9480d747da288597c2dd3c08f3a05a2357b303c0e0",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L05",
+      "audioKey": "P2-U1-L05/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "时钟和设备状态会让一次测量偏离通常情况。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "ba046dbf2e49e3e70b8966a827abd660101f69ec7b97298aeb0ea05c9c756755",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L05",
+      "audioKey": "P2-U1-L05/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "每次都应从未排序的独立副本开始。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "7fc463ea4e5adaf2e58e841a76c6d12dd28d378db6368eda08ba6ee43be71e10",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L05",
+      "audioKey": "P2-U1-L05/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "将 repeats = 1 改为 repeats = 3；保留 trial 中的 perf_counter 和 median(timings)。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "d12bec133ac7d551e28259541794c52ddd3f5d8342a78becdff7ee4070a0733c",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L05",
+      "audioKey": "P2-U1-L05/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "给科学实验取名，修复 if False，使显示开关能输出每组算法三次实际耗时和中位数。固定同一随机种子，先测随机数据，再改已有序为1，观察三组规模的比较次数和计时波动；自选一个基础规模再比较。不承诺哪种算法一定更快。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "a44e40362efb03b12dbbe54f6cc0a0fa567fd54b40de84a8925b19a187ccc895",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L05",
+      "audioKey": "P2-U1-L05/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "先控制输入，再重复测量；比较次数可重现，秒数会波动。用同一份数据的独立副本，多次取中位数，观察规模翻倍和已有序数据的差异，而不把单次耗时当绝对结论。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "4849d5a81e796d5fe0a009f6989551c4b63c4bfdd0abf3761cb5935f748f1bf4",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L05",
+      "audioKey": "P2-U1-L05/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，整理全班成绩。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "b3daf284e23b82dbcc38abd477ad1a58c19dc49ebbb7ce100cc785b8be521223",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L06",
+      "audioKey": "P2-U1-L06/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "上一课用真实比较次数和重复计时研究排序。现在用匿名代号和虚拟分数整理排名，一位选手对应一条记录，即便同分也不能丢失。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "e369f54a511aad891058949b5821190b180603b4b5bf5393bdf8e1bebe3a800b",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L06",
+      "audioKey": "P2-U1-L06/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "先把代号、分数和输入序号合成记录，再用 (-分数, 代号) 作为排序键。分数降序，同分按代号字符串升序；两个键完全相同，Python 稳定排序保持输入顺序。名次等于分数严格高于当前记录的人数加1，例如100、90、90、80的名次1、2、2、4。图上排原始分数，下排排名，前十以记录数为口径，平均分来自全部有效记录，无记录时没有平均分。仅使用匿名测试数据。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "c6a44cae54a571fe829ebfc24d06eb32d1eb8315f8acf94d39b545420518e21d",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L06",
+      "audioKey": "P2-U1-L06/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "将同分的匿名成绩按分数降序、代号字符串升序稳定排序，保留全部记录与输入序号。。使用竞赛排名口径，同分同名次、下一名次按人数顺延，并验证缺少二级排序和错误名次的结果。。独立输出前十条记录与平均分，展示前后数据图和至少一个并列边界。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "cf117ff5cb3d82c25f082fadc837975f04d0149813dd6b8a7029928d66d4a038",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L06",
+      "audioKey": "P2-U1-L06/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "班级模拟竞赛成绩包含并列。用 A、B 等匿名代号替代真实姓名，给每条记录原始序号，再整理一张可解释、可检查的排行榜。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "979bcdf79a64e15b57b596db4814c278decb3adf84fe627f16cb813bdab034c6",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L06",
+      "audioKey": "P2-U1-L06/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误程序只按分数降序，同分代号顺序取决于输入。补上代号升序键，保留全部相同代号与相同分数的原序号。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "834d7f73adc381b14e85fb7026fd19c49f27161a7d682cca71ce69aa214dbeda",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L06",
+      "audioKey": "P2-U1-L06/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "同分的 B、A 应按 A、B 展示，名次相同。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "a0e6abf66e80d9d046a5f79373f123fe004ee478115d8b9df9ecbaefad7bb455",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L06",
+      "audioKey": "P2-U1-L06/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "一个排序键可以是包含两项的元组。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "b540b8d3818ee3336d9bd179cbb44de49cd0fd9d430ab06d9ed1e3e17fd5e889",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L06",
+      "audioKey": "P2-U1-L06/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "将 key=lambda row: -row[1] 改为 key=lambda row: (-row[1], row[0])；Python 稳定排序保留完全相同键的输入顺序。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "7f32565ae8b3d2d74a512f54fd105c71b0c804e377e3dd9b1d1285405ddd7952",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L06",
+      "audioKey": "P2-U1-L06/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误程序每条记录直接使用当前位置作为不同名次，并列时会产生错误。只在分数变化时更新名次；检查重复、缺少记录和越界。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "b9137c8f4eba6c268289eb188636a75ae894ab0c9ab806eee87147fd57946211",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L06",
+      "audioKey": "P2-U1-L06/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "100、90、90、80应为1、2、2、4。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "109d73954a541876051b253037efa56d21e571c501b28190074d3e9d4ccac59e",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L06",
+      "audioKey": "P2-U1-L06/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "同分时沿用上一条名次，分数改变才更新。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "ff90f5deb7bf056fddad8807d56bccf3969106b70cb3d88964449850ce7b3f9e",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L06",
+      "audioKey": "P2-U1-L06/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "恢复 if score != previous: rank = position。保留输入数量及0–100范围检查。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "5b93c5ba8e5d33a0041b934f371d01147b88beaf304ad594ed1424eb72c85bcf",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L06",
+      "audioKey": "P2-U1-L06/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "给匿名排行榜取自定标题，修复前十条和平均分两处。用12条虚拟记录检查只显示前十条但平均分覆盖所有记录，再用并列及相同代号、空列表、不匹配数量和非法分数复查。解释同分名次和稳定排序，不输入真实学生姓名或分数。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "1336ee12f3541ad4c1c76aef7a8d1e81ad5d5dee0a0dcf3bc3d9ef934c5976d3",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L06",
+      "audioKey": "P2-U1-L06/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "完整记录、确定的二级规则、同分名次口径一起保证结果可复现。先排名，再取前十条记录和计算全体平均；检查同分、空列表、数量不一致和越界分数。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "eecc93e038b82074a3c9e5063cd1ff023222411379473432105a29255d7e030e",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-L06",
+      "audioKey": "P2-U1-L06/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，用栈撤销操作。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "5589d92a0e84ab7a03850acc2224b7e5d60492ab1d1c8988c4bc5008490670fb",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-PROJECT",
+      "audioKey": "P2-U1-PROJECT/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "本单元比较线性与二分查找、三种排序、算法复杂度和并列名次规则。把这些组合成匿名排行榜作品。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "8ea72e351dafa884dd113282cd94f4e6d5b3e060b9b050ccba0777c55493530f",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-PROJECT",
+      "audioKey": "P2-U1-PROJECT/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "同一份原始记录复制出两个不同的排序视图：排名按分数降序和代号升序稳定排列；检索索引单独按代号升序，不能直接在分数排序的数据上二分查找。同代号时线性和二分都返回索引第一条；二分命中后继续向左。探测次数是实际查看的条目数，不保证二分在每个目标上更少。空列表、找不到目标、相同代号和非法分数都需验证。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "21b60a745f1d3d0aacd97930b0e7d8572bc7575ac2069933f9b6b60a9bf37ee9",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-PROJECT",
+      "audioKey": "P2-U1-PROJECT/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "拆成输入检查、成绩排名、独立检索索引和输出四步，两份视图都要保存完整记录。。按代号升序后比较线性与二分的首次匹配和探测次数，验证空输入、缺失目标、同代号。。选择自己的展示条数和匿名测试，写下目标、边界预期、两个设计决定及一个改进。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "47e301969b3338d53faf421a2af3108a3babf48a5b8ccebac5de1522c9e42842",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-PROJECT",
+      "audioKey": "P2-U1-PROJECT/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "给模拟竞赛小组做匿名成绩工具：既要按分数看排名，也要用代号找到一条记录；同伴将拿匿名示例检查两种查询是否一致。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "335227746cea76c3da9bbb1284c6a2280cd4009461ccfee400b66e5cfb051ee8",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-PROJECT",
+      "audioKey": "P2-U1-PROJECT/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误索引按照分数排序，二分查找代号可能找错。修复索引为代号升序，同时保持原排行榜次序与原始数据。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "46e51b160100b4d059658cd47ce5e2097eeab6f0f894b0e2bd7d6e2e313080a9",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-PROJECT",
+      "audioKey": "P2-U1-PROJECT/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "排名表和查找表不是同一个次序。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "b336a0bfbae9378344fa4f485c4cfe2863dff5e679dfb0476f0c5dce3ddb54c9",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-PROJECT",
+      "audioKey": "P2-U1-PROJECT/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "二分查找要在用相同规则排序的索引中执行。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "a8b8058aa49c60d5b8ebffd97c15578a61cbd92b5831dd69c7379dbf20db08a7",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-PROJECT",
+      "audioKey": "P2-U1-PROJECT/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "只改 name_index 的 key 为 lambda row: row[0]；不要改变 rank_scores。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "452e36b950c1ecaf1f42082f61720bd419ffd8423f061125a9287717a4626367",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-PROJECT",
+      "audioKey": "P2-U1-PROJECT/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "二分查找错误地一命中就返回，会返回较后重复代号。修复后和线性首个索引比较，并验证空目标、没有匹配、数量不一致与越界分数。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "0fd2531adfe367573d2ae37ec3745097cf668c14df8177bd87393af6c4ad8def",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-PROJECT",
+      "audioKey": "P2-U1-PROJECT/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "命中重复代号后，左侧可能还有更早的同代号。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "2e8b83c6bea36a50f9bec7084d4bd52b2c9ae82fb714c5db324699bda3380957",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-PROJECT",
+      "audioKey": "P2-U1-PROJECT/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先记录当前命中位置，再只在左半区继续。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "c6cd301db179fdf84aede746a7ca310530f4961bb8b1fa9d0e2abece8dfa9585",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-PROJECT",
+      "audioKey": "P2-U1-PROJECT/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "恢复 found = middle 和 high = middle - 1，不在命中时直接 return；循环结束后返回 found。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "b3a7ea87627cb7deffd3371d09b33e83c37310a80303a8af30119913af6c76f6",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-PROJECT",
+      "audioKey": "P2-U1-PROJECT/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "为匿名排行榜取自定标题，修复固定前三条为自行设置的展示条数。写清楚目标与拆分草图，选择正常、空输入、重复代号或找不到目标三组实验，比较实际索引、探测次数与排名。记录一条错误修复和两个设计决定；之后邀请同伴用匿名数据复查。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "bcd8291360c20da6ff4bf4400ef7e9e07ba428fb9d837061ac5194b7139cc718",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-PROJECT",
+      "audioKey": "P2-U1-PROJECT/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "排序决定可见次序，二分依赖正确的检索次序，分解让两个视图互不改写。检查三类输入和每条记录身份，解释并列排名、首次命中及一次边界修复。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "426b593c15198d81c772c1b4cf132ae08918cc2f4ad4876b4a71cb231291728b",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U1-PROJECT",
+      "audioKey": "P2-U1-PROJECT/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，用栈撤销操作。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "5589d92a0e84ab7a03850acc2224b7e5d60492ab1d1c8988c4bc5008490670fb",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    }
+  ],
+  "missingQueue": [
+    {
+      "id": "76c1e5c6711a4550d3eaba91132f11d29ed33bbf56a1cf0376374d6c8a0567d2",
+      "audioKeys": [
+        "P2-U1-L01/recap"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "把名单存在列表里，已经可以用循环逐项检查。今天不改书号，只比较找到同一本书要查看多少本。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "76c1e5c6711a4550d3eaba91.mp3",
+      "receipt": null
+    },
+    {
+      "id": "9453118a40b02ea6394b9b345467d0a10cce2b4faeb3805a684d1589115c24f2",
+      "audioKeys": [
+        "P2-U1-L01/demo"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "每查看一个书目就记一次，不把 Python 运算符次数或耗时混在一起。逐本查从左端开始，二分每次查看当前范围中间的书；只有书号按升序排列才能决定丢掉哪一半。排队整理和检查顺序也需要工作，本实验只统计整理完成后的查找探查次数。目标是第一本时线性可能更快；比较所有命中目标的平均和最坏情况，而不是断言每一次都更快。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "9453118a40b02ea6394b9b34.mp3",
+      "receipt": null
+    },
+    {
+      "id": "8a7cd8d87dc3683eb7d5586738a079941db6cc22d8d07e21026a073e278cb376",
+      "audioKeys": [
+        "P2-U1-L01/objectives"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "用同一个有序书架和目标比较逐本查找与二分查找。。区分一次查找的检查数、所有目标的平均检查数和最坏检查数。。遇到无序书架先检查排序前提，再用自己选择的书架规模做实验。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "8a7cd8d87dc3683eb7d55867.mp3",
+      "receipt": null
+    },
+    {
+      "id": "bd5530d8bf844cdc7dbca68c9850ab158c369e8c38d7799972bdd5e122264543",
+      "audioKeys": [
+        "P2-U1-L01/opening"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "图书管理员要在200本书中快速找一册编号书。请你帮助管理员用同一份书架做公平的策略实验。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "bd5530d8bf844cdc7dbca68c.mp3",
+      "receipt": null
+    },
+    {
+      "id": "98146dab7a02ce966cb909b1842f9a230c4cc909215dcbdb728a3f802f6bb547",
+      "audioKeys": [
+        "P2-U1-L01/gate-1/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "二分程序把范围缩到只剩一本时，循环过早停了。先找最后一本，再找第一本和不存在的书，修改循环边界。观察目标第一本时两种检查次数，再看平均和最多次数。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "98146dab7a02ce966cb909b1.mp3",
+      "receipt": null
+    },
+    {
+      "id": "f069dc334dbd3a6d6cf15e7bb473a2772e5514dfd5c192ecbf39287933681015",
+      "audioKeys": [
+        "P2-U1-L01/gate-1/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "当 lo 和 hi 指向同一本书，范围是空的吗？",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "f069dc334dbd3a6d6cf15e7b.mp3",
+      "receipt": null
+    },
+    {
+      "id": "f8730d34a91e12c048b791ea688015c759a12b62b28b6e051711ef1b113335de",
+      "audioKeys": [
+        "P2-U1-L01/gate-1/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "范围含左右端点，lo 等于 hi 时仍需要检查一次。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "f8730d34a91e12c048b791ea.mp3",
+      "receipt": null
+    },
+    {
+      "id": "887c0ce05a3f181ba29c5362930dc510ead888a2569cdd024d1e69ecd6bcd895",
+      "audioKeys": [
+        "P2-U1-L01/gate-1/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "把循环条件 while lo < hi 改为 while lo <= hi，保持每次检查计数不变。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "887c0ce05a3f181ba29c5362.mp3",
+      "receipt": null
+    },
+    {
+      "id": "23ebac792992d00bcf5a33d54b8f962fb49cef21e26885fc8a320a72e863362d",
+      "audioKeys": [
+        "P2-U1-L01/gate-2/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "把书架改为 reverse 并查找同一本书。错误版本仍执行二分，即使结果偶然正确也不能信任。修复前提检查：倒序时保留真实线性结果，但不要输出二分结果，整理升序后再比较。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "23ebac792992d00bcf5a33d5.mp3",
+      "receipt": null
+    },
+    {
+      "id": "e4b6818a7a94bc707be1b31d72bb8bd2bb562df5b34e8bc005b0083325387f90",
+      "audioKeys": [
+        "P2-U1-L01/gate-2/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "看 ordered 变量，它检查相邻书号是否按升序排列。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "e4b6818a7a94bc707be1b31d.mp3",
+      "receipt": null
+    },
+    {
+      "id": "a406019b8ad91c83880eef5c9d08d00cbac28a0ef54e4433cec9d3a069f3c3ce",
+      "audioKeys": [
+        "P2-U1-L01/gate-2/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "如果 ordered 为 False，就输出整理提示并结束本次二分。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "a406019b8ad91c83880eef5c.mp3",
+      "receipt": null
+    },
+    {
+      "id": "48f597e1732f59935f732cb4ee82998c6709d9381b6f7a29f028f583c7ab3ab8",
+      "audioKeys": [
+        "P2-U1-L01/gate-2/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "将 if False and not ordered 改成 if not ordered，保留检查顺序本身的独立成本。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "48f597e1732f59935f732cb4.mp3",
+      "receipt": null
+    },
+    {
+      "id": "1df31a3c0eafaf2cf59ad05c337e1569823fa9091ccc4a802addc4a565df8e16",
+      "audioKeys": [
+        "P2-U1-L01/practice"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "选择两种不同规模（例如20本和200本），分别查第一本、最后一本以及一个不存在的编号。修改程序给实验加上自定名称或统计说明，记录平均和最坏检查次数，并解释为什么不能说二分每次都更快。再把书架倒序，确认提示先整理、线性仍能找到。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "1df31a3c0eafaf2cf59ad05c.mp3",
+      "receipt": null
+    },
+    {
+      "id": "c603570283e5d552978ae0f886352cf8d44164b0ed7a24a5bfd0d0589931379c",
+      "audioKeys": [
+        "P2-U1-L01/completion"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "用相同书架和目标比较探查次数。有序前提不满足时先整理，不用错误的二分结果。平均和最坏次数描述多次实验，不等于每一个目标；整理本身也需要成本。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "c603570283e5d552978ae0f8.mp3",
+      "receipt": null
+    },
+    {
+      "id": "2258a0c5c1627a7198bd3e79f88382bfbd23c0b7b46764a8ae43fd27ea523c3e",
+      "audioKeys": [
+        "P2-U1-L01/next"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "接下来，线性与二分查找。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "2258a0c5c1627a7198bd3e79.mp3",
+      "receipt": null
+    },
+    {
+      "id": "8936f3db10fc4189a0380649bbb6e86c0ecab343ccfeaf8cc0f5759e0bb849ec",
+      "audioKeys": [
+        "P2-U1-L02/recap"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "上节用同一书架比较探查次数。这次侦探遇到重复编号，必须交回最靠左的匹配索引，而不只是随便找到一个。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "8936f3db10fc4189a0380649.mp3",
+      "receipt": null
+    },
+    {
+      "id": "2257b9e7856d0c0201b581dcb373bce2fb5e07764f20a2db5a9da1ce39ee1f92",
+      "audioKeys": [
+        "P2-U1-L02/demo"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "索引从0开始，-1代表没有找到。线性从左到右，第一次命中即可返回；二分每步缩小范围，命中后先记下位置，再继续查左半段。探查次数只统计读取的候选箱子，不含检查升序的成本，后者仍要线性扫描；已排序前提下二分最坏探查次数为 O(log n)，线性最坏 O(n)。词典序用 Python 字符串的字典顺序，和整数大小不是同一排序规则。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "2257b9e7856d0c0201b581dc.mp3",
+      "receipt": null
+    },
+    {
+      "id": "0064c231de5a510c6f6a38530941e9b3a4b92710772287598860287f53832aaf",
+      "audioKeys": [
+        "P2-U1-L02/objectives"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "编写 linear_search 与 binary_search，返回从0开始的第一个匹配索引，找不到返回 -1。。通过重复编号和空列表找出提前返回的错误，命中后继续向左收缩。。观察访问索引和探查次数，解释线性最坏 O(n)、二分最坏 O(log n)，并尝试同一规则的词典序查找。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "0064c231de5a510c6f6a3853.mp3",
+      "receipt": null
+    },
+    {
+      "id": "302ecdcaaccec6afc3f439888f4f7b72467cdcf5fba220844d9b5d616a4077ac",
+      "audioKeys": [
+        "P2-U1-L02/opening"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "侦探在按编号排好的箱子里找线索。编号相同的箱子可能有多个，必须记录最先出现的那个位置。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "302ecdcaaccec6afc3f43988.mp3",
+      "receipt": null
+    },
+    {
+      "id": "5ce1f6353011c0d0a0f0d1347ceca655501dfef66a101fef28aab23cfe623a86",
+      "audioKeys": [
+        "P2-U1-L02/gate-1/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误版本从右向左找箱子，重复编号会返回后面的索引。改成从左向右，不修改列表；试试重复值、空列表、首尾和不存在的线索。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "5ce1f6353011c0d0a0f0d134.mp3",
+      "receipt": null
+    },
+    {
+      "id": "90013c9ab84c5f12d5b095c55ae6e468a4da059a0a6c99fed9ff90e8699ceee6",
+      "audioKeys": [
+        "P2-U1-L02/gate-1/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "索引0代表最左边的箱子。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "90013c9ab84c5f12d5b095c5.mp3",
+      "receipt": null
+    },
+    {
+      "id": "e4dc38acc45fecfc58b128c965d11a1d773f0cefe3a7c2521ff7808ac04321f6",
+      "audioKeys": [
+        "P2-U1-L02/gate-1/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "需要第一次出现的索引，不是最后一次。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "e4dc38acc45fecfc58b128c9.mp3",
+      "receipt": null
+    },
+    {
+      "id": "6dfc3cc00c9a89dac0dd24a51e05199bf99b437c0cdaf7cd9138b768681807a0",
+      "audioKeys": [
+        "P2-U1-L02/gate-1/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "使用 for i, item in enumerate(items)，删除反向循环里的 item = items[i]。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "6dfc3cc00c9a89dac0dd24a5.mp3",
+      "receipt": null
+    },
+    {
+      "id": "f6bba77d6e771ec731935f856e16118d6406683adc9f76db08fb9c370cf00eb5",
+      "audioKeys": [
+        "P2-U1-L02/gate-2/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "即使命中中间箱子，也不能提前返回。修复后观察访问索引，验证全部相同、无目标、未排序以及不同比较规则的列表。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "f6bba77d6e771ec731935f85.mp3",
+      "receipt": null
+    },
+    {
+      "id": "c651be7d942a7d10cd8cb22286b7b51ba38bfe88a615bd17e3a1ec870253955b",
+      "audioKeys": [
+        "P2-U1-L02/gate-2/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "命中的 mid 可能不是最左匹配。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "c651be7d942a7d10cd8cb222.mp3",
+      "receipt": null
+    },
+    {
+      "id": "6c38aeb95d27f3c6b7ccfea3023d72a3e46c767090a64352c83a3d18542e75ee",
+      "audioKeys": [
+        "P2-U1-L02/gate-2/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "先把 mid 记在 first，再继续搜索更小索引。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "6c38aeb95d27f3c6b7ccfea3.mp3",
+      "receipt": null
+    },
+    {
+      "id": "c3746696b132f4d6ee73245bcefbd0c266d789b7ad9f9f75643b43b0f2119f6a",
+      "audioKeys": [
+        "P2-U1-L02/gate-2/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "将 return mid 替换为 first = mid 和 hi = mid - 1；循环结束返回 first。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "c3746696b132f4d6ee73245b.mp3",
+      "receipt": null
+    },
+    {
+      "id": "224fb08f0abe399621b6c1b55518f4bb010286e7fb4befa393da82fa95b1e3bd",
+      "audioKeys": [
+        "P2-U1-L02/practice"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "自定一个侦探任务名称，添加词典序模式（修复 todo-words 标签）。设计含重复编号和不存在的编号两个不同目标，再设计含重复单词的升序列表，并尝试不符合词典序的顺序。记录两个函数返回的索引和查找探查次数，解释为什么第一次命中不一定是第一个索引。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "224fb08f0abe399621b6c1b5.mp3",
+      "receipt": null
+    },
+    {
+      "id": "d4b6c0487669e94ed549e606c3fe7d20672dbb4d83dc06b02286b948f9834616",
+      "audioKeys": [
+        "P2-U1-L02/completion"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "重复编号也要返回最左索引；二分命中后继续向左，找不到为-1。有序是二分前提，比较次数是查找阶段的数量，不代表包括排序检查在内的总时间。词典序同样遵守一致的比较规则。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "d4b6c0487669e94ed549e606.mp3",
+      "receipt": null
+    },
+    {
+      "id": "82b85570151f0f1546f78b634973e68bb53b844e5062076400f016eea2848f09",
+      "audioKeys": [
+        "P2-U1-L02/next"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "接下来，冒泡排序动画。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "82b85570151f0f1546f78b63.mp3",
+      "receipt": null
+    },
+    {
+      "id": "56cade43ceb8ee9367d0b74d5539ab3ade20dec434f8af8a0a7972474b7c8d1c",
+      "audioKeys": [
+        "P2-U1-L03/recap"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "上两节从有序列表中查找线索。现在排序机器人先把任意的数字整理成从小到大的顺序，原始列表必须留下。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "56cade43ceb8ee9367d0b74d.mp3",
+      "receipt": null
+    },
+    {
+      "id": "5a552ef943d1febb7baf83cda6166c75525a112279e0948a063a6b7bda0fa88c",
+      "audioKeys": [
+        "P2-U1-L03/demo"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "每趟相邻比较会把本趟最大的元素推到未排序区的右边，下一趟只检查剩余区。完整基础版本最多 n−1 趟；大小相同不用交换。先复制输入，结果和原始是两份列表。每次比较后记录一份快照，不管是否交换；逐帧选择就能看到真实中间状态。柱高依原始最小最大数统一缩放，相等时同高，圆点标记当前比较位置，柱色不是数字的身份。这里逐帧运行由孩子手动选择，不声称自动动画。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "5a552ef943d1febb7baf83cd.mp3",
+      "receipt": null
+    },
+    {
+      "id": "625db969dfe9663971aa7bad9377f6995d4af17f7b18c90176d28062f53ba82b",
+      "audioKeys": [
+        "P2-U1-L03/objectives"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "把排序任务拆成复制、每趟相邻比较、必要时交换、记录变化与输出。。让 [3,1,2] 排为 [1,2,3]，保留原始列表，识别只做一趟的错误。。选择帧号观察真实柱形变化，自选数据统计交换次数并解释哪一趟不再需要交换。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "625db969dfe9663971aa7bad.mp3",
+      "receipt": null
+    },
+    {
+      "id": "d90e9456e8f7ff099c9c65287a3b36ed52fc2c0e8efb176eb00d076382ab62a8",
+      "audioKeys": [
+        "P2-U1-L03/opening"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "排序机器人只会比较相邻两个数字，较大的往右移动。让机器人一趟一趟检查，并保留工作前的原始数字。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "d90e9456e8f7ff099c9c6528.mp3",
+      "receipt": null
+    },
+    {
+      "id": "d7d15d7fe357febb06f654355c5f1d925a2c6af3debfc07c9ada358998a1fe67",
+      "audioKeys": [
+        "P2-U1-L03/gate-1/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误版本只执行一趟，在 [3,2,1] 中仍有两个数字顺序相反。改为完整的 n−1 趟，选0、1、2或最后一帧看真实变化。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "d7d15d7fe357febb06f65435.mp3",
+      "receipt": null
+    },
+    {
+      "id": "6702a279c725b645358e36ab442c3952c93616cb20ca2bc058207a0f5855cecd",
+      "audioKeys": [
+        "P2-U1-L03/gate-1/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "第一趟把本趟最大数推到右端。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "6702a279c725b645358e36ab.mp3",
+      "receipt": null
+    },
+    {
+      "id": "eb0d89d5d50184b3d1670664a24c234fde9c06fb55732916826e02e6f6afe327",
+      "audioKeys": [
+        "P2-U1-L03/gate-1/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "只完成一趟时，左边还可能乱序。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "eb0d89d5d50184b3d1670664.mp3",
+      "receipt": null
+    },
+    {
+      "id": "a45e7734fe28878408ceb7c4be7bbf3d28b718208233616fc3bc4e17f5c27ca1",
+      "audioKeys": [
+        "P2-U1-L03/gate-1/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "将 range(min(1, len(a) - 1)) 改为 range(len(a) - 1)，内层保持缩短范围。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "a45e7734fe28878408ceb7c4.mp3",
+      "receipt": null
+    },
+    {
+      "id": "b4dce4599817bd1eea62b749cb323c2cb4c38ce9d6272b8f0d35380630259a11",
+      "audioKeys": [
+        "P2-U1-L03/gate-2/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误版本让排序工作列表和原始列表指向同一份数据。修复复制，让原始顺序保持，检查重复、负数、零、单个和超出帧号。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "b4dce4599817bd1eea62b749.mp3",
+      "receipt": null
+    },
+    {
+      "id": "f7e23bb2f2c2cfc7d87a5dbdfab55866489d5578069d44ff5999216588241470",
+      "audioKeys": [
+        "P2-U1-L03/gate-2/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "a = values 不是复制，而是引用同一个列表。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "f7e23bb2f2c2cfc7d87a5dbd.mp3",
+      "receipt": null
+    },
+    {
+      "id": "41ba33a92d55a8f4b9daf43d0c7664fa6591924bf3e757ae0e22cfb5030efc42",
+      "audioKeys": [
+        "P2-U1-L03/gate-2/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "需要新列表，交换时才能保护旧输入。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "41ba33a92d55a8f4b9daf43d.mp3",
+      "receipt": null
+    },
+    {
+      "id": "fb55f57d49375109e921bfd2aa54cfeaed6ad86e9f810d65ef027f465bfa9b8d",
+      "audioKeys": [
+        "P2-U1-L03/gate-2/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "改为 a = values.copy()，保留每次记录的 a.copy()。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "fb55f57d49375109e921bfd2.mp3",
+      "receipt": null
+    },
+    {
+      "id": "40e659c3e7abba5bc1ea819534733229c9214024c7b72aa14a9ab05b282dcc84",
+      "audioKeys": [
+        "P2-U1-L03/practice"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "给排序机器人取自定任务名，修复 total = 0 使总交换次数来自各趟记录。选择逆序与已排序两组数字比较交换次数，再选含重复或负数的列表，逐次查看比较帧0和后续帧，记录相邻交换、原始列表和最后结果。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "40e659c3e7abba5bc1ea8195.mp3",
+      "receipt": null
+    },
+    {
+      "id": "ad912f9edbb2553686f7d56597f27ba3869748f131eceec8f55ca20d0921eb0e",
+      "audioKeys": [
+        "P2-U1-L03/completion"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "拆成多趟和相邻比较，让大数逐步向右。用副本排序，记录每趟真实交换和每次比较后的状态；交换总数是各趟记录之和。结果与原始列表都要检查。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "ad912f9edbb2553686f7d565.mp3",
+      "receipt": null
+    },
+    {
+      "id": "5da7c262b9b005347d52f44c7e4745c19fe2b678438584bc5066cc7006673a2b",
+      "audioKeys": [
+        "P2-U1-L03/next"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "接下来，选择与插入排序。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "5da7c262b9b005347d52f44c.mp3",
+      "receipt": null
+    },
+    {
+      "id": "ad5768ab0b112c782e76181cd16e01c54febfb0bea7dbe139bba209dba005338",
+      "audioKeys": [
+        "P2-U1-L04/recap"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "上一课的冒泡排序每趟相邻交换。选拔赛要用同一份匿名分数比较另外两种排序方法；同分选手不能丢，也不能改写原始数据。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "ad5768ab0b112c782e76181c.mp3",
+      "receipt": null
+    },
+    {
+      "id": "f53db667bc4d7a2c4e75c94899fd0212d2373aaf259c8f8597998b9b5d5f08aa",
+      "audioKeys": [
+        "P2-U1-L04/demo"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "选择排序在未排序区找最小项放到当前前端，每趟固定一个位置；插入排序从第二项开始，把当前分数插入左边已经排好的区间。复制数据给两种算法。频数和标签都保留才能说明没有丢元素。标签表示输入顺序；选择交换可能改变同分顺序，插入只移动严格更大的值时保持同分顺序。图上排为选择，下排为插入；同尺度柱高表示分数，序号只在输出中显示。每次运行手动选择一趟后的真实状态。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "f53db667bc4d7a2c4e75c948.mp3",
+      "receipt": null
+    },
+    {
+      "id": "92875ddd8503cc02093b65590c8c9933710ef584a0214d1f587f65179f3176bc",
+      "audioKeys": [
+        "P2-U1-L04/objectives"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "把任务分解为保留原始数据、选择最小项、插入合适位置和检查结果。。让两种排序都与 sorted 一致，并用元素频数与原始标签检查重复分数没有丢失。。逐帧比较两种真实中间状态；同分时观察标签顺序为何可能不同。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "92875ddd8503cc02093b6559.mp3",
+      "receipt": null
+    },
+    {
+      "id": "21ff465580e993d587155d49bb420f71ad281dcbd49e67fd505e18b6956195ad",
+      "audioKeys": [
+        "P2-U1-L04/opening"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "选拔赛有 5、2、5、1、4、2 六个匿名分数。先给每个分数贴上原来的序号，再比较选择排序和插入排序，不用任何真实学生信息。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "21ff465580e993d587155d49.mp3",
+      "receipt": null
+    },
+    {
+      "id": "de649956aa5c8f2f33dbbcc0be2dacbda1767862d52d9a15f75bf66de16c32f2",
+      "audioKeys": [
+        "P2-U1-L04/gate-1/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "选择排序错误地用分数作字典键，把同分选手覆盖了。修复工作列表的复制，让选择与插入两种结果和 sorted 一致，统计频数、长度和标签。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "de649956aa5c8f2f33dbbcc0.mp3",
+      "receipt": null
+    },
+    {
+      "id": "ed7bce74f0a8bca4da43ea2a615352ca0f34d8a3a7bd8c136c53707c3f8c1ba3",
+      "audioKeys": [
+        "P2-U1-L04/gate-1/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "两名选手同为 5 分，仍然是两项。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "ed7bce74f0a8bca4da43ea2a.mp3",
+      "receipt": null
+    },
+    {
+      "id": "dfb66b379fd4977fff3e79149505da8b2fdfdef357f1a0af6bfef2ac61759217",
+      "audioKeys": [
+        "P2-U1-L04/gate-1/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "字典中同一个键只保留一个值；不能用分数键去重。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "dfb66b379fd4977fff3e7914.mp3",
+      "receipt": null
+    },
+    {
+      "id": "67b486e10a82816cd51a43737d148919a7a3cc31cfcf970c3f46d1bd8d35c26d",
+      "audioKeys": [
+        "P2-U1-L04/gate-1/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "把 selection_sort 中错误的字典转换改为 a = items.copy()，依然保留每项的原标签。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "67b486e10a82816cd51a4373.mp3",
+      "receipt": null
+    },
+    {
+      "id": "5b6b0a3bedfdf5c9077cb1c05c2fac5b716346741cb4a546881401a050f8b89b",
+      "audioKeys": [
+        "P2-U1-L04/gate-2/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "第二个错误只检查索引大于0的位置，可能把最小分数留在第二位。修复边界并保持严格大于条件；检查逆序、同分、负数和非重复列表。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "5b6b0a3bedfdf5c9077cb1c0.mp3",
+      "receipt": null
+    },
+    {
+      "id": "bb2ebd93547b4dc9461ae7cd086f6942a3f1435549386710739e492f20c6a56e",
+      "audioKeys": [
+        "P2-U1-L04/gate-2/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "左边已排序区包含索引 0。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "bb2ebd93547b4dc9461ae7cd.mp3",
+      "receipt": null
+    },
+    {
+      "id": "ec688e6fd0d20cd85e2d6f2602ade1b8866aa64f92266ccbe11d98b18a2d7716",
+      "audioKeys": [
+        "P2-U1-L04/gate-2/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "j 等于 0 时仍需要比较；j 等于 -1 才表示已移到最左端。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "ec688e6fd0d20cd85e2d6f26.mp3",
+      "receipt": null
+    },
+    {
+      "id": "449e836b163c810d6007ea7a519a0cf4fa7ec4f21b44db8c29122528b68be739",
+      "audioKeys": [
+        "P2-U1-L04/gate-2/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "将 while j > 0 改为 while j >= 0，并保留 a[j][0] > item[0]。相等时不移动，才能保持同分顺序。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "449e836b163c810d6007ea7a.mp3",
+      "receipt": null
+    },
+    {
+      "id": "90fc75245da2350d528bac4e3ccc814d52c4b663992f86a256479b1a6e62f0b6",
+      "audioKeys": [
+        "P2-U1-L04/practice"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "给匿名成绩分析作品取自定名称，修复 stable_insert = False 使稳定性来自真实标签。用 [2,2,1] 和已排序的 [1,2,2] 两组数据比较两种方法的标签顺序，再自选含重复的分数和有效帧号观察实际变化，说明为什么选择交换可能打乱同分标签、插入严格大于不会。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "90fc75245da2350d528bac4e.mp3",
+      "receipt": null
+    },
+    {
+      "id": "57a3b3a7dc8210f84266080d8fa87511e604ab9fe320a875b6f744b246f3a608",
+      "audioKeys": [
+        "P2-U1-L04/completion"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "两种方法都把排序拆成若干小步骤。选择找最小值再交换，插入向左移动较大值再放入当前项。核对最终顺序、长度、频数和原始标签；稳定性只关心相同分数的相对顺序。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "57a3b3a7dc8210f84266080d.mp3",
+      "receipt": null
+    },
+    {
+      "id": "f682b62af680dacae72551e4973c4c5299a4f2553864ba806bd846f4183f55fa",
+      "audioKeys": [
+        "P2-U1-L04/next"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "接下来，算法耗时实验。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "f682b62af680dacae72551e4.mp3",
+      "receipt": null
+    },
+    {
+      "id": "30aa460fdcce7f23d022cf272c79595c6744a0593b320b782477875e3c4f6901",
+      "audioKeys": [
+        "P2-U1-L05/recap"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "上一课比较选择与插入排序，发现同一份数据才能公平比较。本节用固定随机种子，比较冒泡与插入在三种规模上的工作量与真实测量时间。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "30aa460fdcce7f23d022cf27.mp3",
+      "receipt": null
+    },
+    {
+      "id": "0732bf0437dda40fc1017a79d1518f43c954c192fec166ba716c09d7b25a2b4b",
+      "audioKeys": [
+        "P2-U1-L05/demo"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "先生成固定种子数据并保留原始，再把副本分别传给冒泡和插入，每次都重新复制。只在排序前后用 perf_counter 计时，三次取中位数；不把生成和复制时间算在排序内。基础规模 n、2n、4n；无提前停止的冒泡比较 n(n−1)/2 次，插入次数依输入顺序变化。实测秒数含课堂逐行跟踪开销，会因设备和计时精度波动，可能显示零，不能单次断言更快。为遵守现有课堂运行预算，基础规模限制为5至20。图从左到右为三组规模，每组左冒泡右插入，柱高是实际比较次数，不是耗时。关卡用可重复的次数和公平性验收，实测时钟不做固定秒数判题。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "0732bf0437dda40fc1017a79.mp3",
+      "receipt": null
+    },
+    {
+      "id": "32e3991515e21c94959e79916a48ce7b3885a35278a3a34c7c8aca2385942a17",
+      "audioKeys": [
+        "P2-U1-L05/objectives"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "用相同随机种子生成三组规模，分别复制同一份数据给两种排序。。统计实际比较次数，使用 perf_counter 重复测三次并取中位数，而不是用一次时间下结论。。比较随机和已有序输入的次数，理解小规模的测量波动；用自己设计的实验解释结果。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "32e3991515e21c94959e7991.mp3",
+      "receipt": null
+    },
+    {
+      "id": "71afd54cab0a75df313c82cb9bef678fbec22733be193e0778d1084951d6a4c7",
+      "audioKeys": [
+        "P2-U1-L05/opening"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "科学小组准备三只不同大小的数字箱，每只箱用固定种子生成匿名数字。让两个排序程序拿相同的副本，比较实际工作量和耗时。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "71afd54cab0a75df313c82cb.mp3",
+      "receipt": null
+    },
+    {
+      "id": "00052b4a74b4d5b4b1ebabe4a20ed91d9c0a0d840d2c1e7576223efacd37b73b",
+      "audioKeys": [
+        "P2-U1-L05/gate-1/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误版给插入排序重新随机生成了不同规模和种子的数字。修复为同一份输入的副本，检查三种规模的输入长度、同一输入、结果和比较次数。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "00052b4a74b4d5b4b1ebabe4.mp3",
+      "receipt": null
+    },
+    {
+      "id": "3c9334a24a0a8f4924c45915ea6b11df8d688cc757ea13749d5070bfd28df544",
+      "audioKeys": [
+        "P2-U1-L05/gate-1/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "不同箱子大小和初始数字会改变比较次数。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "3c9334a24a0a8f4924c45915.mp3",
+      "receipt": null
+    },
+    {
+      "id": "0c616d13b25102233c4d38eb9d90a1549e40bf786ef8780cc063b8719179930c",
+      "audioKeys": [
+        "P2-U1-L05/gate-1/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "每个规模只需要一份原始输入。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "0c616d13b25102233c4d38eb.mp3",
+      "receipt": null
+    },
+    {
+      "id": "7a7676b75221e84840a71e758744033cdee1f78142b06e58ed60c22a284d0012",
+      "audioKeys": [
+        "P2-U1-L05/gate-1/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "将 second = make_data(n + 1, seed + 1, ordered) 改为 second = original.copy()；每次 trial 内仍复制。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "7a7676b75221e84840a71e75.mp3",
+      "receipt": null
+    },
+    {
+      "id": "19e4c22c30df3c91b0c2fa9480d747da288597c2dd3c08f3a05a2357b303c0e0",
+      "audioKeys": [
+        "P2-U1-L05/gate-2/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误版每种算法只运行一次。改为三次独立排序，保留中位数计算。关卡比较确定的重复次数和比较次数，不要求时间等于固定数。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "19e4c22c30df3c91b0c2fa94.mp3",
+      "receipt": null
+    },
+    {
+      "id": "ba046dbf2e49e3e70b8966a827abd660101f69ec7b97298aeb0ea05c9c756755",
+      "audioKeys": [
+        "P2-U1-L05/gate-2/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "时钟和设备状态会让一次测量偏离通常情况。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "ba046dbf2e49e3e70b8966a8.mp3",
+      "receipt": null
+    },
+    {
+      "id": "7fc463ea4e5adaf2e58e841a76c6d12dd28d378db6368eda08ba6ee43be71e10",
+      "audioKeys": [
+        "P2-U1-L05/gate-2/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "每次都应从未排序的独立副本开始。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "7fc463ea4e5adaf2e58e841a.mp3",
+      "receipt": null
+    },
+    {
+      "id": "d12bec133ac7d551e28259541794c52ddd3f5d8342a78becdff7ee4070a0733c",
+      "audioKeys": [
+        "P2-U1-L05/gate-2/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "将 repeats = 1 改为 repeats = 3；保留 trial 中的 perf_counter 和 median(timings)。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "d12bec133ac7d551e2825954.mp3",
+      "receipt": null
+    },
+    {
+      "id": "a44e40362efb03b12dbbe54f6cc0a0fa567fd54b40de84a8925b19a187ccc895",
+      "audioKeys": [
+        "P2-U1-L05/practice"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "给科学实验取名，修复 if False，使显示开关能输出每组算法三次实际耗时和中位数。固定同一随机种子，先测随机数据，再改已有序为1，观察三组规模的比较次数和计时波动；自选一个基础规模再比较。不承诺哪种算法一定更快。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "a44e40362efb03b12dbbe54f.mp3",
+      "receipt": null
+    },
+    {
+      "id": "4849d5a81e796d5fe0a009f6989551c4b63c4bfdd0abf3761cb5935f748f1bf4",
+      "audioKeys": [
+        "P2-U1-L05/completion"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "先控制输入，再重复测量；比较次数可重现，秒数会波动。用同一份数据的独立副本，多次取中位数，观察规模翻倍和已有序数据的差异，而不把单次耗时当绝对结论。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "4849d5a81e796d5fe0a009f6.mp3",
+      "receipt": null
+    },
+    {
+      "id": "b3daf284e23b82dbcc38abd477ad1a58c19dc49ebbb7ce100cc785b8be521223",
+      "audioKeys": [
+        "P2-U1-L05/next"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "接下来，整理全班成绩。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "b3daf284e23b82dbcc38abd4.mp3",
+      "receipt": null
+    },
+    {
+      "id": "e369f54a511aad891058949b5821190b180603b4b5bf5393bdf8e1bebe3a800b",
+      "audioKeys": [
+        "P2-U1-L06/recap"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "上一课用真实比较次数和重复计时研究排序。现在用匿名代号和虚拟分数整理排名，一位选手对应一条记录，即便同分也不能丢失。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "e369f54a511aad891058949b.mp3",
+      "receipt": null
+    },
+    {
+      "id": "c6a44cae54a571fe829ebfc24d06eb32d1eb8315f8acf94d39b545420518e21d",
+      "audioKeys": [
+        "P2-U1-L06/demo"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "先把代号、分数和输入序号合成记录，再用 (-分数, 代号) 作为排序键。分数降序，同分按代号字符串升序；两个键完全相同，Python 稳定排序保持输入顺序。名次等于分数严格高于当前记录的人数加1，例如100、90、90、80的名次1、2、2、4。图上排原始分数，下排排名，前十以记录数为口径，平均分来自全部有效记录，无记录时没有平均分。仅使用匿名测试数据。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "c6a44cae54a571fe829ebfc2.mp3",
+      "receipt": null
+    },
+    {
+      "id": "cf117ff5cb3d82c25f082fadc837975f04d0149813dd6b8a7029928d66d4a038",
+      "audioKeys": [
+        "P2-U1-L06/objectives"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "将同分的匿名成绩按分数降序、代号字符串升序稳定排序，保留全部记录与输入序号。。使用竞赛排名口径，同分同名次、下一名次按人数顺延，并验证缺少二级排序和错误名次的结果。。独立输出前十条记录与平均分，展示前后数据图和至少一个并列边界。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "cf117ff5cb3d82c25f082fad.mp3",
+      "receipt": null
+    },
+    {
+      "id": "979bcdf79a64e15b57b596db4814c278decb3adf84fe627f16cb813bdab034c6",
+      "audioKeys": [
+        "P2-U1-L06/opening"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "班级模拟竞赛成绩包含并列。用 A、B 等匿名代号替代真实姓名，给每条记录原始序号，再整理一张可解释、可检查的排行榜。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "979bcdf79a64e15b57b596db.mp3",
+      "receipt": null
+    },
+    {
+      "id": "834d7f73adc381b14e85fb7026fd19c49f27161a7d682cca71ce69aa214dbeda",
+      "audioKeys": [
+        "P2-U1-L06/gate-1/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误程序只按分数降序，同分代号顺序取决于输入。补上代号升序键，保留全部相同代号与相同分数的原序号。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "834d7f73adc381b14e85fb70.mp3",
+      "receipt": null
+    },
+    {
+      "id": "a0e6abf66e80d9d046a5f79373f123fe004ee478115d8b9df9ecbaefad7bb455",
+      "audioKeys": [
+        "P2-U1-L06/gate-1/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "同分的 B、A 应按 A、B 展示，名次相同。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "a0e6abf66e80d9d046a5f793.mp3",
+      "receipt": null
+    },
+    {
+      "id": "b540b8d3818ee3336d9bd179cbb44de49cd0fd9d430ab06d9ed1e3e17fd5e889",
+      "audioKeys": [
+        "P2-U1-L06/gate-1/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "一个排序键可以是包含两项的元组。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "b540b8d3818ee3336d9bd179.mp3",
+      "receipt": null
+    },
+    {
+      "id": "7f32565ae8b3d2d74a512f54fd105c71b0c804e377e3dd9b1d1285405ddd7952",
+      "audioKeys": [
+        "P2-U1-L06/gate-1/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "将 key=lambda row: -row[1] 改为 key=lambda row: (-row[1], row[0])；Python 稳定排序保留完全相同键的输入顺序。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "7f32565ae8b3d2d74a512f54.mp3",
+      "receipt": null
+    },
+    {
+      "id": "b9137c8f4eba6c268289eb188636a75ae894ab0c9ab806eee87147fd57946211",
+      "audioKeys": [
+        "P2-U1-L06/gate-2/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误程序每条记录直接使用当前位置作为不同名次，并列时会产生错误。只在分数变化时更新名次；检查重复、缺少记录和越界。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "b9137c8f4eba6c268289eb18.mp3",
+      "receipt": null
+    },
+    {
+      "id": "109d73954a541876051b253037efa56d21e571c501b28190074d3e9d4ccac59e",
+      "audioKeys": [
+        "P2-U1-L06/gate-2/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "100、90、90、80应为1、2、2、4。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "109d73954a541876051b2530.mp3",
+      "receipt": null
+    },
+    {
+      "id": "ff90f5deb7bf056fddad8807d56bccf3969106b70cb3d88964449850ce7b3f9e",
+      "audioKeys": [
+        "P2-U1-L06/gate-2/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "同分时沿用上一条名次，分数改变才更新。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "ff90f5deb7bf056fddad8807.mp3",
+      "receipt": null
+    },
+    {
+      "id": "5b93c5ba8e5d33a0041b934f371d01147b88beaf304ad594ed1424eb72c85bcf",
+      "audioKeys": [
+        "P2-U1-L06/gate-2/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "恢复 if score != previous: rank = position。保留输入数量及0–100范围检查。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "5b93c5ba8e5d33a0041b934f.mp3",
+      "receipt": null
+    },
+    {
+      "id": "1336ee12f3541ad4c1c76aef7a8d1e81ad5d5dee0a0dcf3bc3d9ef934c5976d3",
+      "audioKeys": [
+        "P2-U1-L06/practice"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "给匿名排行榜取自定标题，修复前十条和平均分两处。用12条虚拟记录检查只显示前十条但平均分覆盖所有记录，再用并列及相同代号、空列表、不匹配数量和非法分数复查。解释同分名次和稳定排序，不输入真实学生姓名或分数。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "1336ee12f3541ad4c1c76aef.mp3",
+      "receipt": null
+    },
+    {
+      "id": "eecc93e038b82074a3c9e5063cd1ff023222411379473432105a29255d7e030e",
+      "audioKeys": [
+        "P2-U1-L06/completion"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "完整记录、确定的二级规则、同分名次口径一起保证结果可复现。先排名，再取前十条记录和计算全体平均；检查同分、空列表、数量不一致和越界分数。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "eecc93e038b82074a3c9e506.mp3",
+      "receipt": null
+    },
+    {
+      "id": "5589d92a0e84ab7a03850acc2224b7e5d60492ab1d1c8988c4bc5008490670fb",
+      "audioKeys": [
+        "P2-U1-L06/next",
+        "P2-U1-PROJECT/next"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "接下来，用栈撤销操作。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "5589d92a0e84ab7a03850acc.mp3",
+      "receipt": null
+    },
+    {
+      "id": "8ea72e351dafa884dd113282cd94f4e6d5b3e060b9b050ccba0777c55493530f",
+      "audioKeys": [
+        "P2-U1-PROJECT/recap"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "本单元比较线性与二分查找、三种排序、算法复杂度和并列名次规则。把这些组合成匿名排行榜作品。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "8ea72e351dafa884dd113282.mp3",
+      "receipt": null
+    },
+    {
+      "id": "21b60a745f1d3d0aacd97930b0e7d8572bc7575ac2069933f9b6b60a9bf37ee9",
+      "audioKeys": [
+        "P2-U1-PROJECT/demo"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "同一份原始记录复制出两个不同的排序视图：排名按分数降序和代号升序稳定排列；检索索引单独按代号升序，不能直接在分数排序的数据上二分查找。同代号时线性和二分都返回索引第一条；二分命中后继续向左。探测次数是实际查看的条目数，不保证二分在每个目标上更少。空列表、找不到目标、相同代号和非法分数都需验证。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "21b60a745f1d3d0aacd97930.mp3",
+      "receipt": null
+    },
+    {
+      "id": "47e301969b3338d53faf421a2af3108a3babf48a5b8ccebac5de1522c9e42842",
+      "audioKeys": [
+        "P2-U1-PROJECT/objectives"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "拆成输入检查、成绩排名、独立检索索引和输出四步，两份视图都要保存完整记录。。按代号升序后比较线性与二分的首次匹配和探测次数，验证空输入、缺失目标、同代号。。选择自己的展示条数和匿名测试，写下目标、边界预期、两个设计决定及一个改进。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "47e301969b3338d53faf421a.mp3",
+      "receipt": null
+    },
+    {
+      "id": "335227746cea76c3da9bbb1284c6a2280cd4009461ccfee400b66e5cfb051ee8",
+      "audioKeys": [
+        "P2-U1-PROJECT/opening"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "给模拟竞赛小组做匿名成绩工具：既要按分数看排名，也要用代号找到一条记录；同伴将拿匿名示例检查两种查询是否一致。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "335227746cea76c3da9bbb12.mp3",
+      "receipt": null
+    },
+    {
+      "id": "46e51b160100b4d059658cd47ce5e2097eeab6f0f894b0e2bd7d6e2e313080a9",
+      "audioKeys": [
+        "P2-U1-PROJECT/gate-1/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误索引按照分数排序，二分查找代号可能找错。修复索引为代号升序，同时保持原排行榜次序与原始数据。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "46e51b160100b4d059658cd4.mp3",
+      "receipt": null
+    },
+    {
+      "id": "b336a0bfbae9378344fa4f485c4cfe2863dff5e679dfb0476f0c5dce3ddb54c9",
+      "audioKeys": [
+        "P2-U1-PROJECT/gate-1/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "排名表和查找表不是同一个次序。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "b336a0bfbae9378344fa4f48.mp3",
+      "receipt": null
+    },
+    {
+      "id": "a8b8058aa49c60d5b8ebffd97c15578a61cbd92b5831dd69c7379dbf20db08a7",
+      "audioKeys": [
+        "P2-U1-PROJECT/gate-1/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "二分查找要在用相同规则排序的索引中执行。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "a8b8058aa49c60d5b8ebffd9.mp3",
+      "receipt": null
+    },
+    {
+      "id": "452e36b950c1ecaf1f42082f61720bd419ffd8423f061125a9287717a4626367",
+      "audioKeys": [
+        "P2-U1-PROJECT/gate-1/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "只改 name_index 的 key 为 lambda row: row[0]；不要改变 rank_scores。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "452e36b950c1ecaf1f42082f.mp3",
+      "receipt": null
+    },
+    {
+      "id": "0fd2531adfe367573d2ae37ec3745097cf668c14df8177bd87393af6c4ad8def",
+      "audioKeys": [
+        "P2-U1-PROJECT/gate-2/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "二分查找错误地一命中就返回，会返回较后重复代号。修复后和线性首个索引比较，并验证空目标、没有匹配、数量不一致与越界分数。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "0fd2531adfe367573d2ae37e.mp3",
+      "receipt": null
+    },
+    {
+      "id": "2e8b83c6bea36a50f9bec7084d4bd52b2c9ae82fb714c5db324699bda3380957",
+      "audioKeys": [
+        "P2-U1-PROJECT/gate-2/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "命中重复代号后，左侧可能还有更早的同代号。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "2e8b83c6bea36a50f9bec708.mp3",
+      "receipt": null
+    },
+    {
+      "id": "c6cd301db179fdf84aede746a7ca310530f4961bb8b1fa9d0e2abece8dfa9585",
+      "audioKeys": [
+        "P2-U1-PROJECT/gate-2/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "先记录当前命中位置，再只在左半区继续。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "c6cd301db179fdf84aede746.mp3",
+      "receipt": null
+    },
+    {
+      "id": "b3a7ea87627cb7deffd3371d09b33e83c37310a80303a8af30119913af6c76f6",
+      "audioKeys": [
+        "P2-U1-PROJECT/gate-2/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "恢复 found = middle 和 high = middle - 1，不在命中时直接 return；循环结束后返回 found。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "b3a7ea87627cb7deffd3371d.mp3",
+      "receipt": null
+    },
+    {
+      "id": "bcd8291360c20da6ff4bf4400ef7e9e07ba428fb9d837061ac5194b7139cc718",
+      "audioKeys": [
+        "P2-U1-PROJECT/practice"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "为匿名排行榜取自定标题，修复固定前三条为自行设置的展示条数。写清楚目标与拆分草图，选择正常、空输入、重复代号或找不到目标三组实验，比较实际索引、探测次数与排名。记录一条错误修复和两个设计决定；之后邀请同伴用匿名数据复查。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "bcd8291360c20da6ff4bf440.mp3",
+      "receipt": null
+    },
+    {
+      "id": "426b593c15198d81c772c1b4cf132ae08918cc2f4ad4876b4a71cb231291728b",
+      "audioKeys": [
+        "P2-U1-PROJECT/completion"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "排序决定可见次序，二分依赖正确的检索次序，分解让两个视图互不改写。检查三类输入和每条记录身份，解释并列排名、首次命中及一次边界修复。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "426b593c15198d81c772c1b4.mp3",
+      "receipt": null
+    }
+  ],
+  "reuse": []
+}
