@@ -1,0 +1,157 @@
+{
+  "reference": "from statistics import median\ntry:\n    import tracemalloc\nexcept ImportError:\n    tracemalloc=None\n\ndef list_sum(n):\n    return sum([x*x for x in range(n)])\n\ndef stream_sum(n):\n    return sum(x*x for x in range(n))\n\ndef measure(fn,n):\n    if tracemalloc.is_tracing():\n        raise RuntimeError(\"内存跟踪已开启，无法建立独立测量窗口。\")\n    tracemalloc.start()\n    try:\n        value=fn(n)\n        current,peak=tracemalloc.get_traced_memory()\n        return value,peak\n    finally:\n        tracemalloc.stop()\n\ndef trials(n,repeats):\n    records={\"list\":[],\"stream\":[]}\n    other_n=n\n    for i in range(repeats):\n        order=[\"list\",\"stream\"] if i%2==0 else [\"stream\",\"list\"]\n        for name in order:\n            fn=list_sum if name==\"list\" else stream_sum\n            size=n if name==\"list\" else other_n\n            value,peak=measure(fn,size)\n            records[name].append((size,value,peak))\n    return records\n\ndef draw_peaks(points):\n    if not points:return\n    scale=max(max(x) for x in points) or 1\n    print(\"LINE 20 285 460 285\")\n    for j in (0,1):\n        coords=[(70+i*170,285-(18+210*pair[j]//scale)) for i,pair in enumerate(points)]\n        for (x,y),(nx,ny) in zip(coords,coords[1:]):\n            print(f\"LINE {x} {y} {nx} {ny}\")\n        for x,y in coords:\n            print(f\"DOT {x} {y} {5 if j==0 else 9}\")\n\ndef experiment(base,show):\n    if not 5<=base<=40 or show not in (0,1):\n        print(\"基础规模请输入5至40，显示实测请输入0或1。\")\n        return\n    if tracemalloc is None:\n        print(\"本运行环境不支持 tracemalloc，不能提供实际峰值。\")\n        return\n    repeats=3\n    points=[]\n    try:\n        for n in (base,2*base,4*base):\n            records=trials(n,repeats)\n            a,b=records[\"list\"],records[\"stream\"]\n            expected=n*(n-1)*(2*n-1)//6\n            same_size=all(size==n for size,v,p in a+b)\n            same_result=len({v for size,v,p in a+b})==1\n            correct=all(v==expected for size,v,p in a+b)\n            nonnegative=all(p>=0 for size,v,p in a+b)\n            print(f\"规模 {n} | 列表和 {a[0][1]} | 流式和 {b[0][1]} | 同规模：{'是' if same_size else '否'}\")\n            print(f\"结果相同：{'是' if same_result else '否'} | 结果正确：{'是' if correct else '否'} | 重复：{len(a)}/{len(b)} | 峰值非负：{'是' if nonnegative else '否'}\")\n            la=[p for size,v,p in a];lb=[p for size,v,p in b]\n            ma,mb=int(median(la)),int(median(lb))\n            points.append((ma,mb))\n            if show:\n                print(f\"实测字节：列表 {la} 中位数 {ma}；流式 {lb} 中位数 {mb}\")\n        if show:\n            print(\"折线为本次Python跟踪峰值中位数，小圆列表，大圆流式。\")\n            draw_peaks(points)\n    except RuntimeError as error:\n        print(\"测量未完成：\"+str(error))\n    print(\"同规模、分别跟踪、重复测量；一次峰值不是数学证明。\")\n\nexperiment(base,show)",
+  "lesson": {
+    "id": "P2-U4-L05",
+    "title": "比较内存耗用",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "上节用实际测试证明不同排序正确。优化也要先确认两种实现结果一致，再在相同条件下测量成本。",
+    "objectives": [
+      "用tracemalloc在独立窗口测量同样规模的列表与生成器平方和。",
+      "比较真实非负峰值字节，交替顺序重复3次取中位数，不把一次大小当成绝对证明。",
+      "展示三种输入规模实际峰值折线，并先核对两实现平方和相同。"
+    ],
+    "story": "社团要计算一串数字的平方和。列表会先保存所有平方值，生成器按需产生平方；让实际Python内存跟踪工具帮我们观察成本。",
+    "concept": "tracemalloc.start()在每种实现开始前单独开启，get_traced_memory()获得本次跟踪峰值，finally stop()避免前次污染。每次相同输入量，列表和流式结果先校验相同；交替顺序多次取中位数。峰值是当前Python分配跟踪量，不是整个浏览器或设备内存，受运行环境影响，不能当成永久固定字节数。若运行器不支持真实tracemalloc，必须明确提示而不是编造。左到右三组规模n、2n、4n，折线小圆列表、大圆流式。",
+    "summary": "优化实验先验证相同结果，再控制输入与测量窗口，重复观察而不是用一次绝对峰值。报告真实非负字节与环境，不夸大趋势。",
+    "next": {
+      "id": "P2-U4-L06",
+      "title": "智能班级排课原型"
+    },
+    "fields": [
+      {
+        "key": "base",
+        "label": "基础规模（5至40，本课n/2n/4n）",
+        "kind": "number",
+        "initial": "10"
+      },
+      {
+        "key": "show",
+        "label": "显示实测字节与折线（0关1开）",
+        "kind": "number",
+        "initial": "1"
+      }
+    ],
+    "demo": {
+      "source": "from statistics import median\ntry:\n    import tracemalloc\nexcept ImportError:\n    tracemalloc=None\n\ndef list_sum(n):\n    return sum([x*x for x in range(n)])\n\ndef stream_sum(n):\n    return sum(x*x for x in range(n))\n\ndef measure(fn,n):\n    if tracemalloc.is_tracing():\n        raise RuntimeError(\"内存跟踪已开启，无法建立独立测量窗口。\")\n    tracemalloc.start()\n    try:\n        value=fn(n)\n        current,peak=tracemalloc.get_traced_memory()\n        return value,peak\n    finally:\n        tracemalloc.stop()\n\ndef trials(n,repeats):\n    records={\"list\":[],\"stream\":[]}\n    other_n=n\n    for i in range(repeats):\n        order=[\"list\",\"stream\"] if i%2==0 else [\"stream\",\"list\"]\n        for name in order:\n            fn=list_sum if name==\"list\" else stream_sum\n            size=n if name==\"list\" else other_n\n            value,peak=measure(fn,size)\n            records[name].append((size,value,peak))\n    return records\n\ndef draw_peaks(points):\n    if not points:return\n    scale=max(max(x) for x in points) or 1\n    print(\"LINE 20 285 460 285\")\n    for j in (0,1):\n        coords=[(70+i*170,285-(18+210*pair[j]//scale)) for i,pair in enumerate(points)]\n        for (x,y),(nx,ny) in zip(coords,coords[1:]):\n            print(f\"LINE {x} {y} {nx} {ny}\")\n        for x,y in coords:\n            print(f\"DOT {x} {y} {5 if j==0 else 9}\")\n\ndef experiment(base,show):\n    if not 5<=base<=40 or show not in (0,1):\n        print(\"基础规模请输入5至40，显示实测请输入0或1。\")\n        return\n    if tracemalloc is None:\n        print(\"本运行环境不支持 tracemalloc，不能提供实际峰值。\")\n        return\n    repeats=3\n    points=[]\n    try:\n        for n in (base,2*base,4*base):\n            records=trials(n,repeats)\n            a,b=records[\"list\"],records[\"stream\"]\n            expected=n*(n-1)*(2*n-1)//6\n            same_size=all(size==n for size,v,p in a+b)\n            same_result=len({v for size,v,p in a+b})==1\n            correct=all(v==expected for size,v,p in a+b)\n            nonnegative=all(p>=0 for size,v,p in a+b)\n            print(f\"规模 {n} | 列表和 {a[0][1]} | 流式和 {b[0][1]} | 同规模：{'是' if same_size else '否'}\")\n            print(f\"结果相同：{'是' if same_result else '否'} | 结果正确：{'是' if correct else '否'} | 重复：{len(a)}/{len(b)} | 峰值非负：{'是' if nonnegative else '否'}\")\n            la=[p for size,v,p in a];lb=[p for size,v,p in b]\n            ma,mb=int(median(la)),int(median(lb))\n            points.append((ma,mb))\n            if show:\n                print(f\"实测字节：列表 {la} 中位数 {ma}；流式 {lb} 中位数 {mb}\")\n        if show:\n            print(\"折线为本次Python跟踪峰值中位数，小圆列表，大圆流式。\")\n            draw_peaks(points)\n    except RuntimeError as error:\n        print(\"测量未完成：\"+str(error))\n    print(\"同规模、分别跟踪、重复测量；一次峰值不是数学证明。\")\n\nexperiment(base,show)",
+      "inputs": {
+        "base": 10,
+        "show": 1
+      }
+    },
+    "gates": [
+      {
+        "title": "一次峰值不能证明全部",
+        "prompt": "错误程序只测一次。修复为三次独立窗口，交替顺序并取中位数。关卡校验实际重复次数，不要求测得固定字节。",
+        "starter": "from statistics import median\ntry:\n    import tracemalloc\nexcept ImportError:\n    tracemalloc=None\n\ndef list_sum(n):\n    return sum([x*x for x in range(n)])\n\ndef stream_sum(n):\n    return sum(x*x for x in range(n))\n\ndef measure(fn,n):\n    if tracemalloc.is_tracing():\n        raise RuntimeError(\"内存跟踪已开启，无法建立独立测量窗口。\")\n    tracemalloc.start()\n    try:\n        value=fn(n)\n        current,peak=tracemalloc.get_traced_memory()\n        return value,peak\n    finally:\n        tracemalloc.stop()\n\ndef trials(n,repeats):\n    records={\"list\":[],\"stream\":[]}\n    other_n=n\n    for i in range(repeats):\n        order=[\"list\",\"stream\"] if i%2==0 else [\"stream\",\"list\"]\n        for name in order:\n            fn=list_sum if name==\"list\" else stream_sum\n            size=n if name==\"list\" else other_n\n            value,peak=measure(fn,size)\n            records[name].append((size,value,peak))\n    return records\n\ndef draw_peaks(points):\n    if not points:return\n    scale=max(max(x) for x in points) or 1\n    print(\"LINE 20 285 460 285\")\n    for j in (0,1):\n        coords=[(70+i*170,285-(18+210*pair[j]//scale)) for i,pair in enumerate(points)]\n        for (x,y),(nx,ny) in zip(coords,coords[1:]):\n            print(f\"LINE {x} {y} {nx} {ny}\")\n        for x,y in coords:\n            print(f\"DOT {x} {y} {5 if j==0 else 9}\")\n\ndef experiment(base,show):\n    if not 5<=base<=40 or show not in (0,1):\n        print(\"基础规模请输入5至40，显示实测请输入0或1。\")\n        return\n    if tracemalloc is None:\n        print(\"本运行环境不支持 tracemalloc，不能提供实际峰值。\")\n        return\n    repeats=1\n    points=[]\n    try:\n        for n in (base,2*base,4*base):\n            records=trials(n,repeats)\n            a,b=records[\"list\"],records[\"stream\"]\n            expected=n*(n-1)*(2*n-1)//6\n            same_size=all(size==n for size,v,p in a+b)\n            same_result=len({v for size,v,p in a+b})==1\n            correct=all(v==expected for size,v,p in a+b)\n            nonnegative=all(p>=0 for size,v,p in a+b)\n            print(f\"规模 {n} | 列表和 {a[0][1]} | 流式和 {b[0][1]} | 同规模：{'是' if same_size else '否'}\")\n            print(f\"结果相同：{'是' if same_result else '否'} | 结果正确：{'是' if correct else '否'} | 重复：{len(a)}/{len(b)} | 峰值非负：{'是' if nonnegative else '否'}\")\n            la=[p for size,v,p in a];lb=[p for size,v,p in b]\n            ma,mb=int(median(la)),int(median(lb))\n            points.append((ma,mb))\n            if show:\n                print(f\"实测字节：列表 {la} 中位数 {ma}；流式 {lb} 中位数 {mb}\")\n        if show:\n            print(\"折线为本次Python跟踪峰值中位数，小圆列表，大圆流式。\")\n            draw_peaks(points)\n    except RuntimeError as error:\n        print(\"测量未完成：\"+str(error))\n    print(\"同规模、分别跟踪、重复测量；一次峰值不是数学证明。\")\n\nexperiment(base,show)",
+        "hints": [
+          "Python分配、缓存与平台状态会波动。",
+          "先关闭一次跟踪再开始下一次。",
+          "将 repeats=1 恢复为 repeats=3，保留 measure 的 start/stop 和 median。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "base": 5,
+              "show": 0
+            },
+            "output": "规模 5 | 列表和 30 | 流式和 30 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 10 | 列表和 285 | 流式和 285 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 20 | 列表和 2470 | 流式和 2470 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n同规模、分别跟踪、重复测量；一次峰值不是数学证明。"
+          },
+          {
+            "inputs": {
+              "base": 6,
+              "show": 0
+            },
+            "output": "规模 6 | 列表和 55 | 流式和 55 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 12 | 列表和 506 | 流式和 506 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 24 | 列表和 4324 | 流式和 4324 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n同规模、分别跟踪、重复测量；一次峰值不是数学证明。"
+          },
+          {
+            "inputs": {
+              "base": 8,
+              "show": 0
+            },
+            "output": "规模 8 | 列表和 140 | 流式和 140 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 16 | 列表和 1240 | 流式和 1240 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 32 | 列表和 10416 | 流式和 10416 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n同规模、分别跟踪、重复测量；一次峰值不是数学证明。"
+          },
+          {
+            "inputs": {
+              "base": 10,
+              "show": 0
+            },
+            "output": "规模 10 | 列表和 285 | 流式和 285 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 20 | 列表和 2470 | 流式和 2470 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 40 | 列表和 20540 | 流式和 20540 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n同规模、分别跟踪、重复测量；一次峰值不是数学证明。"
+          },
+          {
+            "inputs": {
+              "base": 12,
+              "show": 0
+            },
+            "output": "规模 12 | 列表和 506 | 流式和 506 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 24 | 列表和 4324 | 流式和 4324 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 48 | 列表和 35720 | 流式和 35720 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n同规模、分别跟踪、重复测量；一次峰值不是数学证明。"
+          },
+          {
+            "inputs": {
+              "base": 15,
+              "show": 0
+            },
+            "output": "规模 15 | 列表和 1015 | 流式和 1015 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 30 | 列表和 8555 | 流式和 8555 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 60 | 列表和 70210 | 流式和 70210 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n同规模、分别跟踪、重复测量；一次峰值不是数学证明。"
+          }
+        ]
+      },
+      {
+        "title": "两种算法必须处理同规模",
+        "prompt": "错误程序让流式实现多处理一个数，结果和内存不公平。修复同规模，检查两份平方和均正确且真实峰值非负。",
+        "starter": "from statistics import median\ntry:\n    import tracemalloc\nexcept ImportError:\n    tracemalloc=None\n\ndef list_sum(n):\n    return sum([x*x for x in range(n)])\n\ndef stream_sum(n):\n    return sum(x*x for x in range(n))\n\ndef measure(fn,n):\n    if tracemalloc.is_tracing():\n        raise RuntimeError(\"内存跟踪已开启，无法建立独立测量窗口。\")\n    tracemalloc.start()\n    try:\n        value=fn(n)\n        current,peak=tracemalloc.get_traced_memory()\n        return value,peak\n    finally:\n        tracemalloc.stop()\n\ndef trials(n,repeats):\n    records={\"list\":[],\"stream\":[]}\n    other_n=n+1\n    for i in range(repeats):\n        order=[\"list\",\"stream\"] if i%2==0 else [\"stream\",\"list\"]\n        for name in order:\n            fn=list_sum if name==\"list\" else stream_sum\n            size=n if name==\"list\" else other_n\n            value,peak=measure(fn,size)\n            records[name].append((size,value,peak))\n    return records\n\ndef draw_peaks(points):\n    if not points:return\n    scale=max(max(x) for x in points) or 1\n    print(\"LINE 20 285 460 285\")\n    for j in (0,1):\n        coords=[(70+i*170,285-(18+210*pair[j]//scale)) for i,pair in enumerate(points)]\n        for (x,y),(nx,ny) in zip(coords,coords[1:]):\n            print(f\"LINE {x} {y} {nx} {ny}\")\n        for x,y in coords:\n            print(f\"DOT {x} {y} {5 if j==0 else 9}\")\n\ndef experiment(base,show):\n    if not 5<=base<=40 or show not in (0,1):\n        print(\"基础规模请输入5至40，显示实测请输入0或1。\")\n        return\n    if tracemalloc is None:\n        print(\"本运行环境不支持 tracemalloc，不能提供实际峰值。\")\n        return\n    repeats=3\n    points=[]\n    try:\n        for n in (base,2*base,4*base):\n            records=trials(n,repeats)\n            a,b=records[\"list\"],records[\"stream\"]\n            expected=n*(n-1)*(2*n-1)//6\n            same_size=all(size==n for size,v,p in a+b)\n            same_result=len({v for size,v,p in a+b})==1\n            correct=all(v==expected for size,v,p in a+b)\n            nonnegative=all(p>=0 for size,v,p in a+b)\n            print(f\"规模 {n} | 列表和 {a[0][1]} | 流式和 {b[0][1]} | 同规模：{'是' if same_size else '否'}\")\n            print(f\"结果相同：{'是' if same_result else '否'} | 结果正确：{'是' if correct else '否'} | 重复：{len(a)}/{len(b)} | 峰值非负：{'是' if nonnegative else '否'}\")\n            la=[p for size,v,p in a];lb=[p for size,v,p in b]\n            ma,mb=int(median(la)),int(median(lb))\n            points.append((ma,mb))\n            if show:\n                print(f\"实测字节：列表 {la} 中位数 {ma}；流式 {lb} 中位数 {mb}\")\n        if show:\n            print(\"折线为本次Python跟踪峰值中位数，小圆列表，大圆流式。\")\n            draw_peaks(points)\n    except RuntimeError as error:\n        print(\"测量未完成：\"+str(error))\n    print(\"同规模、分别跟踪、重复测量；一次峰值不是数学证明。\")\n\nexperiment(base,show)",
+        "hints": [
+          "规模n对应0到n-1。",
+          "不能给流式多一个元素。",
+          "将 other_n=n+1 改为 other_n=n，保留相同结果与规模校验。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "base": 5,
+              "show": 0
+            },
+            "output": "规模 5 | 列表和 30 | 流式和 30 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 10 | 列表和 285 | 流式和 285 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 20 | 列表和 2470 | 流式和 2470 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n同规模、分别跟踪、重复测量；一次峰值不是数学证明。"
+          },
+          {
+            "inputs": {
+              "base": 7,
+              "show": 0
+            },
+            "output": "规模 7 | 列表和 91 | 流式和 91 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 14 | 列表和 819 | 流式和 819 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 28 | 列表和 6930 | 流式和 6930 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n同规模、分别跟踪、重复测量；一次峰值不是数学证明。"
+          },
+          {
+            "inputs": {
+              "base": 9,
+              "show": 0
+            },
+            "output": "规模 9 | 列表和 204 | 流式和 204 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 18 | 列表和 1785 | 流式和 1785 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 36 | 列表和 14910 | 流式和 14910 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n同规模、分别跟踪、重复测量；一次峰值不是数学证明。"
+          },
+          {
+            "inputs": {
+              "base": 11,
+              "show": 0
+            },
+            "output": "规模 11 | 列表和 385 | 流式和 385 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 22 | 列表和 3311 | 流式和 3311 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 44 | 列表和 27434 | 流式和 27434 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n同规模、分别跟踪、重复测量；一次峰值不是数学证明。"
+          },
+          {
+            "inputs": {
+              "base": 13,
+              "show": 0
+            },
+            "output": "规模 13 | 列表和 650 | 流式和 650 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 26 | 列表和 5525 | 流式和 5525 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 52 | 列表和 45526 | 流式和 45526 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n同规模、分别跟踪、重复测量；一次峰值不是数学证明。"
+          },
+          {
+            "inputs": {
+              "base": 16,
+              "show": 0
+            },
+            "output": "规模 16 | 列表和 1240 | 流式和 1240 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 32 | 列表和 10416 | 流式和 10416 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n规模 64 | 列表和 85344 | 流式和 85344 | 同规模：是\n结果相同：是 | 结果正确：是 | 重复：3/3 | 峰值非负：是\n同规模、分别跟踪、重复测量；一次峰值不是数学证明。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给内存实验取名，修复不输出真实样本的问题。用基础规模5、10、20运行，观察每种三次峰值、其中位数和实际折线；比较同样平方和，说明本机测量并非数学证明。",
+      "starter": "from statistics import median\ntry:\n    import tracemalloc\nexcept ImportError:\n    tracemalloc=None\n\ndef list_sum(n):\n    return sum([x*x for x in range(n)])\n\ndef stream_sum(n):\n    return sum(x*x for x in range(n))\n\ndef measure(fn,n):\n    if tracemalloc.is_tracing():\n        raise RuntimeError(\"内存跟踪已开启，无法建立独立测量窗口。\")\n    tracemalloc.start()\n    try:\n        value=fn(n)\n        current,peak=tracemalloc.get_traced_memory()\n        return value,peak\n    finally:\n        tracemalloc.stop()\n\ndef trials(n,repeats):\n    records={\"list\":[],\"stream\":[]}\n    other_n=n\n    for i in range(repeats):\n        order=[\"list\",\"stream\"] if i%2==0 else [\"stream\",\"list\"]\n        for name in order:\n            fn=list_sum if name==\"list\" else stream_sum\n            size=n if name==\"list\" else other_n\n            value,peak=measure(fn,size)\n            records[name].append((size,value,peak))\n    return records\n\ndef draw_peaks(points):\n    if not points:return\n    scale=max(max(x) for x in points) or 1\n    print(\"LINE 20 285 460 285\")\n    for j in (0,1):\n        coords=[(70+i*170,285-(18+210*pair[j]//scale)) for i,pair in enumerate(points)]\n        for (x,y),(nx,ny) in zip(coords,coords[1:]):\n            print(f\"LINE {x} {y} {nx} {ny}\")\n        for x,y in coords:\n            print(f\"DOT {x} {y} {5 if j==0 else 9}\")\n\ndef experiment(base,show):\n    if not 5<=base<=40 or show not in (0,1):\n        print(\"基础规模请输入5至40，显示实测请输入0或1。\")\n        return\n    if tracemalloc is None:\n        print(\"本运行环境不支持 tracemalloc，不能提供实际峰值。\")\n        return\n    repeats=3\n    show=0  # TODO: 使用实际显示开关\n    points=[]\n    try:\n        for n in (base,2*base,4*base):\n            records=trials(n,repeats)\n            a,b=records[\"list\"],records[\"stream\"]\n            expected=n*(n-1)*(2*n-1)//6\n            same_size=all(size==n for size,v,p in a+b)\n            same_result=len({v for size,v,p in a+b})==1\n            correct=all(v==expected for size,v,p in a+b)\n            nonnegative=all(p>=0 for size,v,p in a+b)\n            print(f\"规模 {n} | 列表和 {a[0][1]} | 流式和 {b[0][1]} | 同规模：{'是' if same_size else '否'}\")\n            print(f\"结果相同：{'是' if same_result else '否'} | 结果正确：{'是' if correct else '否'} | 重复：{len(a)}/{len(b)} | 峰值非负：{'是' if nonnegative else '否'}\")\n            la=[p for size,v,p in a];lb=[p for size,v,p in b]\n            ma,mb=int(median(la)),int(median(lb))\n            points.append((ma,mb))\n            if show:\n                print(f\"实测字节：列表 {la} 中位数 {ma}；流式 {lb} 中位数 {mb}\")\n        if show:\n            print(\"折线为本次Python跟踪峰值中位数，小圆列表，大圆流式。\")\n            draw_peaks(points)\n    except RuntimeError as error:\n        print(\"测量未完成：\"+str(error))\n    print(\"同规模、分别跟踪、重复测量；一次峰值不是数学证明。\")\n\nexperiment(base,show)"
+    }
+  }
+}

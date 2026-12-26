@@ -1,0 +1,157 @@
+{
+  "reference": "import csv,io\nfrom collections import deque\n\ndef read_tasks(text):\n    reader=csv.reader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    rows=list(reader)\n    if not rows or rows[0]!=[\"id\",\"duration\",\"room\",\"deps\"]:\n        return None,\"表头须为id,duration,room,deps。\"\n    if len(rows)>13:return None,\"最多12项任务。\"\n    tasks={}\n    for row in rows[1:]:\n        if len(row)!=4:return None,\"每行须有4个字段。\"\n        t,d,r,parents=row\n        if len(t)!=1 or t not in \"ABCDEFGHIJKL\" or t in tasks:\n            return None,\"任务代号必须为不重复的A至L。\"\n        if not d.isascii() or not d.isdigit() or not 1<=int(d)<=9 or r not in (\"X\",\"Y\"):\n            return None,\"工期1至9，房间X或Y。\"\n        ps=parents.split(\"+\") if parents else []\n        if len(set(ps))!=len(ps):return None,\"前驱不能重复。\"\n        tasks[t]=(int(d),r,ps)\n    if any(p not in tasks for _,_,ps in tasks.values() for p in ps):\n        return None,\"依赖引用未知任务。\"\n    return tasks,\"\"\n\ndef topo(tasks):\n    degree={t:len(ps) for t,(_,_,ps) in tasks.items()}\n    nexts={t:[] for t in tasks}\n    for t,(_,_,ps) in tasks.items():\n        for p in ps:nexts[p].append(t)\n    ready=deque(sorted(t for t in tasks if degree[t]==0))\n    order=[]\n    while ready:\n        t=ready.popleft();order.append(t)\n        for n in sorted(nexts[t]):\n            degree[n]-=1\n            if degree[n]==0:ready.append(n)\n    return order if len(order)==len(tasks) else None\n\ndef schedule(tasks,order,parallel):\n    ends={};rooms={\"X\":0,\"Y\":0};result=[]\n    for t in order:\n        d,r,ps=tasks[t]\n        room=r if parallel else \"X\"\n        parent_end=max((ends[p] for p in ps),default=0)\n        start=max(rooms[room],parent_end)\n        end=start+d\n        ends[t]=end;rooms[room]=end\n        result.append((t,room,start,end))\n    return result\n\ndef verify(tasks,result,parallel):\n    if len(result)!=len(tasks) or {t for t,_,_,_ in result}!=set(tasks):return False\n    times={t:(r,a,b) for t,r,a,b in result}\n    for t,r,a,b in result:\n        d,room,ps=tasks[t]\n        if a<0 or b-a!=d or r!=(room if parallel else \"X\"):return False\n        if any(times[p][2]>a for p in ps):return False\n        if any(u!=t and q==r and a<y and x<b for u,q,x,y in result):return False\n    return True\n\ndef experiment(text,parallel):\n    if parallel not in (0,1):print(\"模式请输入0或1。\");return\n    tasks,error=read_tasks(text)\n    if error:print(error);return\n    if not tasks:print(\"没有任务，无需排课。\");return\n    order=topo(tasks)\n    if order is None:print(\"检测到循环依赖，未生成日程。\");return\n    result=schedule(tasks,order,parallel)\n    if not verify(tasks,result,parallel):\n        print(\"日程校验失败：覆盖、依赖、工期或房间冲突。\");return\n    total=max(b for _,_,_,b in result)\n    serial=sum(d for d,_,_ in tasks.values())\n    print(\"拓扑顺序：[\"+\", \".join(order)+\"]\")\n    print(\"模式：\"+(\"双房间\" if parallel else \"单房间\"))\n    for t,r,a,b in result:print(f\"{t} | 房间 {r} | 开始 {a} | 结束 {b}\")\n    print(\"独立校验：覆盖、工期、依赖与房间冲突全部通过。\")\n    print(f\"实际总工期：{total}，串行基线：{serial}，节省：{serial-total}\")\n    print(\"可行调度不保证全局最优；图为实际时间区间。\")\n    print(\"LINE 20 20 460 20\")\n    for i,(t,r,a,b) in enumerate(result):\n        x1=30+420*a//total;x2=30+420*b//total;y=35+25*i\n        print(f\"POLYGON {x1},{y} {x2},{y} {x2},{y+18} {x1},{y+18}\")\n\nexperiment(text,parallel)",
+  "lesson": {
+    "id": "P2-U4-PROJECT",
+    "title": "智能班级排课原型",
+    "minutes": 45,
+    "theme": "geometry",
+    "recap": "本单元通过函数测试、异常输入、匿名CSV、算法正确性、内存实验和拓扑排序学习工程化。本项目把六项虚构活动排入两个房间，观察总工期。",
+    "objectives": [
+      "用匿名CSV拆分输入、验证、依赖图、调度、校验与可视化。",
+      "对同一任务和工期比较单房间与双房间，独立检查覆盖、先后和资源冲突。",
+      "构造正常、空、边界与循环反例，完成个人化试验、设计决定和同伴前后验证。"
+    ],
+    "story": "虚构学校活动有两个房间X和Y。每项任务有代号、工期、房间和前驱。设计一张可行日程，让能并行的活动同时进行，并用同一任务做串行参考。",
+    "concept": "CSV每行四列id,duration,room,deps，竖线分行，多前驱用+。用Kahn队列检测环；每项任务要等待所有前驱结束与房间空闲，开始为两者最大值。独立校验每项仅出现一次、工期、依赖和同房间不重叠。比较总工期与同任务串行基线，不宣称全局最优。真实任务规模小，不能把工期当Python内存或运行时间。",
+    "summary": "把任务数据、依赖与资源约束分开，再通过独立自动校验确认日程可行。单房间与双房间按同一任务比较，保存个人输入和真实结果，不拿一张图替代验证。",
+    "next": {
+      "id": "P3-U1-L01",
+      "title": "读写日记文本"
+    },
+    "fields": [
+      {
+        "key": "text",
+        "label": "匿名CSV（竖线分行，前驱用+）",
+        "kind": "text",
+        "initial": "id,duration,room,deps|A,2,X,|B,3,Y,|C,1,Y,|D,4,X,A+B|E,2,Y,D|F,1,X,C"
+      },
+      {
+        "key": "parallel",
+        "label": "0单房间，1双房间",
+        "kind": "number",
+        "initial": "1"
+      }
+    ],
+    "demo": {
+      "source": "import csv,io\nfrom collections import deque\n\ndef read_tasks(text):\n    reader=csv.reader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    rows=list(reader)\n    if not rows or rows[0]!=[\"id\",\"duration\",\"room\",\"deps\"]:\n        return None,\"表头须为id,duration,room,deps。\"\n    if len(rows)>13:return None,\"最多12项任务。\"\n    tasks={}\n    for row in rows[1:]:\n        if len(row)!=4:return None,\"每行须有4个字段。\"\n        t,d,r,parents=row\n        if len(t)!=1 or t not in \"ABCDEFGHIJKL\" or t in tasks:\n            return None,\"任务代号必须为不重复的A至L。\"\n        if not d.isascii() or not d.isdigit() or not 1<=int(d)<=9 or r not in (\"X\",\"Y\"):\n            return None,\"工期1至9，房间X或Y。\"\n        ps=parents.split(\"+\") if parents else []\n        if len(set(ps))!=len(ps):return None,\"前驱不能重复。\"\n        tasks[t]=(int(d),r,ps)\n    if any(p not in tasks for _,_,ps in tasks.values() for p in ps):\n        return None,\"依赖引用未知任务。\"\n    return tasks,\"\"\n\ndef topo(tasks):\n    degree={t:len(ps) for t,(_,_,ps) in tasks.items()}\n    nexts={t:[] for t in tasks}\n    for t,(_,_,ps) in tasks.items():\n        for p in ps:nexts[p].append(t)\n    ready=deque(sorted(t for t in tasks if degree[t]==0))\n    order=[]\n    while ready:\n        t=ready.popleft();order.append(t)\n        for n in sorted(nexts[t]):\n            degree[n]-=1\n            if degree[n]==0:ready.append(n)\n    return order if len(order)==len(tasks) else None\n\ndef schedule(tasks,order,parallel):\n    ends={};rooms={\"X\":0,\"Y\":0};result=[]\n    for t in order:\n        d,r,ps=tasks[t]\n        room=r if parallel else \"X\"\n        parent_end=max((ends[p] for p in ps),default=0)\n        start=max(rooms[room],parent_end)\n        end=start+d\n        ends[t]=end;rooms[room]=end\n        result.append((t,room,start,end))\n    return result\n\ndef verify(tasks,result,parallel):\n    if len(result)!=len(tasks) or {t for t,_,_,_ in result}!=set(tasks):return False\n    times={t:(r,a,b) for t,r,a,b in result}\n    for t,r,a,b in result:\n        d,room,ps=tasks[t]\n        if a<0 or b-a!=d or r!=(room if parallel else \"X\"):return False\n        if any(times[p][2]>a for p in ps):return False\n        if any(u!=t and q==r and a<y and x<b for u,q,x,y in result):return False\n    return True\n\ndef experiment(text,parallel):\n    if parallel not in (0,1):print(\"模式请输入0或1。\");return\n    tasks,error=read_tasks(text)\n    if error:print(error);return\n    if not tasks:print(\"没有任务，无需排课。\");return\n    order=topo(tasks)\n    if order is None:print(\"检测到循环依赖，未生成日程。\");return\n    result=schedule(tasks,order,parallel)\n    if not verify(tasks,result,parallel):\n        print(\"日程校验失败：覆盖、依赖、工期或房间冲突。\");return\n    total=max(b for _,_,_,b in result)\n    serial=sum(d for d,_,_ in tasks.values())\n    print(\"拓扑顺序：[\"+\", \".join(order)+\"]\")\n    print(\"模式：\"+(\"双房间\" if parallel else \"单房间\"))\n    for t,r,a,b in result:print(f\"{t} | 房间 {r} | 开始 {a} | 结束 {b}\")\n    print(\"独立校验：覆盖、工期、依赖与房间冲突全部通过。\")\n    print(f\"实际总工期：{total}，串行基线：{serial}，节省：{serial-total}\")\n    print(\"可行调度不保证全局最优；图为实际时间区间。\")\n    print(\"LINE 20 20 460 20\")\n    for i,(t,r,a,b) in enumerate(result):\n        x1=30+420*a//total;x2=30+420*b//total;y=35+25*i\n        print(f\"POLYGON {x1},{y} {x2},{y} {x2},{y+18} {x1},{y+18}\")\n\nexperiment(text,parallel)",
+      "inputs": {
+        "text": "id,duration,room,deps|A,2,X,|B,3,Y,|C,1,Y,|D,4,X,A+B|E,2,Y,D|F,1,X,C",
+        "parallel": 1
+      }
+    },
+    "gates": [
+      {
+        "title": "不能把循环后的部分日程算成功",
+        "prompt": "错误版返回部分拓扑顺序，修复环检测。测试自环、两节点环及有独立节点的混合环。",
+        "starter": "import csv,io\nfrom collections import deque\n\ndef read_tasks(text):\n    reader=csv.reader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    rows=list(reader)\n    if not rows or rows[0]!=[\"id\",\"duration\",\"room\",\"deps\"]:\n        return None,\"表头须为id,duration,room,deps。\"\n    if len(rows)>13:return None,\"最多12项任务。\"\n    tasks={}\n    for row in rows[1:]:\n        if len(row)!=4:return None,\"每行须有4个字段。\"\n        t,d,r,parents=row\n        if len(t)!=1 or t not in \"ABCDEFGHIJKL\" or t in tasks:\n            return None,\"任务代号必须为不重复的A至L。\"\n        if not d.isascii() or not d.isdigit() or not 1<=int(d)<=9 or r not in (\"X\",\"Y\"):\n            return None,\"工期1至9，房间X或Y。\"\n        ps=parents.split(\"+\") if parents else []\n        if len(set(ps))!=len(ps):return None,\"前驱不能重复。\"\n        tasks[t]=(int(d),r,ps)\n    if any(p not in tasks for _,_,ps in tasks.values() for p in ps):\n        return None,\"依赖引用未知任务。\"\n    return tasks,\"\"\n\ndef topo(tasks):\n    degree={t:len(ps) for t,(_,_,ps) in tasks.items()}\n    nexts={t:[] for t in tasks}\n    for t,(_,_,ps) in tasks.items():\n        for p in ps:nexts[p].append(t)\n    ready=deque(sorted(t for t in tasks if degree[t]==0))\n    order=[]\n    while ready:\n        t=ready.popleft();order.append(t)\n        for n in sorted(nexts[t]):\n            degree[n]-=1\n            if degree[n]==0:ready.append(n)\n    return order\n\ndef schedule(tasks,order,parallel):\n    ends={};rooms={\"X\":0,\"Y\":0};result=[]\n    for t in order:\n        d,r,ps=tasks[t]\n        room=r if parallel else \"X\"\n        parent_end=max((ends[p] for p in ps),default=0)\n        start=max(rooms[room],parent_end)\n        end=start+d\n        ends[t]=end;rooms[room]=end\n        result.append((t,room,start,end))\n    return result\n\ndef verify(tasks,result,parallel):\n    if len(result)!=len(tasks) or {t for t,_,_,_ in result}!=set(tasks):return False\n    times={t:(r,a,b) for t,r,a,b in result}\n    for t,r,a,b in result:\n        d,room,ps=tasks[t]\n        if a<0 or b-a!=d or r!=(room if parallel else \"X\"):return False\n        if any(times[p][2]>a for p in ps):return False\n        if any(u!=t and q==r and a<y and x<b for u,q,x,y in result):return False\n    return True\n\ndef experiment(text,parallel):\n    if parallel not in (0,1):print(\"模式请输入0或1。\");return\n    tasks,error=read_tasks(text)\n    if error:print(error);return\n    if not tasks:print(\"没有任务，无需排课。\");return\n    order=topo(tasks)\n    if order is None:print(\"检测到循环依赖，未生成日程。\");return\n    result=schedule(tasks,order,parallel)\n    if not verify(tasks,result,parallel):\n        print(\"日程校验失败：覆盖、依赖、工期或房间冲突。\");return\n    total=max(b for _,_,_,b in result)\n    serial=sum(d for d,_,_ in tasks.values())\n    print(\"拓扑顺序：[\"+\", \".join(order)+\"]\")\n    print(\"模式：\"+(\"双房间\" if parallel else \"单房间\"))\n    for t,r,a,b in result:print(f\"{t} | 房间 {r} | 开始 {a} | 结束 {b}\")\n    print(\"独立校验：覆盖、工期、依赖与房间冲突全部通过。\")\n    print(f\"实际总工期：{total}，串行基线：{serial}，节省：{serial-total}\")\n    print(\"可行调度不保证全局最优；图为实际时间区间。\")\n    print(\"LINE 20 20 460 20\")\n    for i,(t,r,a,b) in enumerate(result):\n        x1=30+420*a//total;x2=30+420*b//total;y=35+25*i\n        print(f\"POLYGON {x1},{y} {x2},{y} {x2},{y+18} {x1},{y+18}\")\n\nexperiment(text,parallel)",
+        "hints": [
+          "箭头表示前驱必须结束。",
+          "队列空且任务未全部安排，说明存在环。",
+          "len(order)==len(tasks)才返回order，否则None。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "id,duration,room,deps|A,1,X,B|B,2,Y,A",
+              "parallel": 1
+            },
+            "output": "检测到循环依赖，未生成日程。"
+          },
+          {
+            "inputs": {
+              "text": "id,duration,room,deps|A,1,X,A",
+              "parallel": 1
+            },
+            "output": "检测到循环依赖，未生成日程。"
+          },
+          {
+            "inputs": {
+              "text": "id,duration,room,deps|A,1,X,B|B,1,Y,A|C,1,X,",
+              "parallel": 1
+            },
+            "output": "检测到循环依赖，未生成日程。"
+          },
+          {
+            "inputs": {
+              "text": "id,duration,room,deps|A,2,X,|B,3,Y,|C,1,Y,|D,4,X,A+B|E,2,Y,D|F,1,X,C",
+              "parallel": 1
+            },
+            "output": "拓扑顺序：[A, B, C, D, F, E]\n模式：双房间\nA | 房间 X | 开始 0 | 结束 2\nB | 房间 Y | 开始 0 | 结束 3\nC | 房间 Y | 开始 3 | 结束 4\nD | 房间 X | 开始 3 | 结束 7\nF | 房间 X | 开始 7 | 结束 8\nE | 房间 Y | 开始 7 | 结束 9\n独立校验：覆盖、工期、依赖与房间冲突全部通过。\n实际总工期：9，串行基线：13，节省：4\n可行调度不保证全局最优；图为实际时间区间。\nLINE 20 20 460 20\nPOLYGON 30,35 123,35 123,53 30,53\nPOLYGON 30,60 170,60 170,78 30,78\nPOLYGON 170,85 216,85 216,103 170,103\nPOLYGON 170,110 356,110 356,128 170,128\nPOLYGON 356,135 403,135 403,153 356,153\nPOLYGON 356,160 450,160 450,178 356,178"
+          },
+          {
+            "inputs": {
+              "text": "id,duration,room,deps",
+              "parallel": 1
+            },
+            "output": "没有任务，无需排课。"
+          },
+          {
+            "inputs": {
+              "text": "id,duration,room,deps|A,1,X,Z",
+              "parallel": 1
+            },
+            "output": "依赖引用未知任务。"
+          }
+        ]
+      },
+      {
+        "title": "同房间的任务不可同时执行",
+        "prompt": "错误版只等前驱，不等房间空闲。修复最大值，再独立检查同房间不冲突。",
+        "starter": "import csv,io\nfrom collections import deque\n\ndef read_tasks(text):\n    reader=csv.reader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    rows=list(reader)\n    if not rows or rows[0]!=[\"id\",\"duration\",\"room\",\"deps\"]:\n        return None,\"表头须为id,duration,room,deps。\"\n    if len(rows)>13:return None,\"最多12项任务。\"\n    tasks={}\n    for row in rows[1:]:\n        if len(row)!=4:return None,\"每行须有4个字段。\"\n        t,d,r,parents=row\n        if len(t)!=1 or t not in \"ABCDEFGHIJKL\" or t in tasks:\n            return None,\"任务代号必须为不重复的A至L。\"\n        if not d.isascii() or not d.isdigit() or not 1<=int(d)<=9 or r not in (\"X\",\"Y\"):\n            return None,\"工期1至9，房间X或Y。\"\n        ps=parents.split(\"+\") if parents else []\n        if len(set(ps))!=len(ps):return None,\"前驱不能重复。\"\n        tasks[t]=(int(d),r,ps)\n    if any(p not in tasks for _,_,ps in tasks.values() for p in ps):\n        return None,\"依赖引用未知任务。\"\n    return tasks,\"\"\n\ndef topo(tasks):\n    degree={t:len(ps) for t,(_,_,ps) in tasks.items()}\n    nexts={t:[] for t in tasks}\n    for t,(_,_,ps) in tasks.items():\n        for p in ps:nexts[p].append(t)\n    ready=deque(sorted(t for t in tasks if degree[t]==0))\n    order=[]\n    while ready:\n        t=ready.popleft();order.append(t)\n        for n in sorted(nexts[t]):\n            degree[n]-=1\n            if degree[n]==0:ready.append(n)\n    return order if len(order)==len(tasks) else None\n\ndef schedule(tasks,order,parallel):\n    ends={};rooms={\"X\":0,\"Y\":0};result=[]\n    for t in order:\n        d,r,ps=tasks[t]\n        room=r if parallel else \"X\"\n        parent_end=max((ends[p] for p in ps),default=0)\n        start=parent_end\n        end=start+d\n        ends[t]=end;rooms[room]=end\n        result.append((t,room,start,end))\n    return result\n\ndef verify(tasks,result,parallel):\n    if len(result)!=len(tasks) or {t for t,_,_,_ in result}!=set(tasks):return False\n    times={t:(r,a,b) for t,r,a,b in result}\n    for t,r,a,b in result:\n        d,room,ps=tasks[t]\n        if a<0 or b-a!=d or r!=(room if parallel else \"X\"):return False\n        if any(times[p][2]>a for p in ps):return False\n        if any(u!=t and q==r and a<y and x<b for u,q,x,y in result):return False\n    return True\n\ndef experiment(text,parallel):\n    if parallel not in (0,1):print(\"模式请输入0或1。\");return\n    tasks,error=read_tasks(text)\n    if error:print(error);return\n    if not tasks:print(\"没有任务，无需排课。\");return\n    order=topo(tasks)\n    if order is None:print(\"检测到循环依赖，未生成日程。\");return\n    result=schedule(tasks,order,parallel)\n    if not verify(tasks,result,parallel):\n        print(\"日程校验失败：覆盖、依赖、工期或房间冲突。\");return\n    total=max(b for _,_,_,b in result)\n    serial=sum(d for d,_,_ in tasks.values())\n    print(\"拓扑顺序：[\"+\", \".join(order)+\"]\")\n    print(\"模式：\"+(\"双房间\" if parallel else \"单房间\"))\n    for t,r,a,b in result:print(f\"{t} | 房间 {r} | 开始 {a} | 结束 {b}\")\n    print(\"独立校验：覆盖、工期、依赖与房间冲突全部通过。\")\n    print(f\"实际总工期：{total}，串行基线：{serial}，节省：{serial-total}\")\n    print(\"可行调度不保证全局最优；图为实际时间区间。\")\n    print(\"LINE 20 20 460 20\")\n    for i,(t,r,a,b) in enumerate(result):\n        x1=30+420*a//total;x2=30+420*b//total;y=35+25*i\n        print(f\"POLYGON {x1},{y} {x2},{y} {x2},{y+18} {x1},{y+18}\")\n\nexperiment(text,parallel)",
+        "hints": [
+          "不同房间可以重叠，但相同房间不能。",
+          "任务最早开始取前驱结束与本房间空闲的最大值。",
+          "start=max(rooms[room],parent_end)，保留verify。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "id,duration,room,deps|A,2,X,|B,3,Y,|C,1,Y,|D,4,X,A+B|E,2,Y,D|F,1,X,C",
+              "parallel": 1
+            },
+            "output": "拓扑顺序：[A, B, C, D, F, E]\n模式：双房间\nA | 房间 X | 开始 0 | 结束 2\nB | 房间 Y | 开始 0 | 结束 3\nC | 房间 Y | 开始 3 | 结束 4\nD | 房间 X | 开始 3 | 结束 7\nF | 房间 X | 开始 7 | 结束 8\nE | 房间 Y | 开始 7 | 结束 9\n独立校验：覆盖、工期、依赖与房间冲突全部通过。\n实际总工期：9，串行基线：13，节省：4\n可行调度不保证全局最优；图为实际时间区间。\nLINE 20 20 460 20\nPOLYGON 30,35 123,35 123,53 30,53\nPOLYGON 30,60 170,60 170,78 30,78\nPOLYGON 170,85 216,85 216,103 170,103\nPOLYGON 170,110 356,110 356,128 170,128\nPOLYGON 356,135 403,135 403,153 356,153\nPOLYGON 356,160 450,160 450,178 356,178"
+          },
+          {
+            "inputs": {
+              "text": "id,duration,room,deps|A,2,X,|B,3,X,",
+              "parallel": 1
+            },
+            "output": "拓扑顺序：[A, B]\n模式：双房间\nA | 房间 X | 开始 0 | 结束 2\nB | 房间 X | 开始 2 | 结束 5\n独立校验：覆盖、工期、依赖与房间冲突全部通过。\n实际总工期：5，串行基线：5，节省：0\n可行调度不保证全局最优；图为实际时间区间。\nLINE 20 20 460 20\nPOLYGON 30,35 198,35 198,53 30,53\nPOLYGON 198,60 450,60 450,78 198,78"
+          },
+          {
+            "inputs": {
+              "text": "id,duration,room,deps|A,2,X,|B,3,Y,",
+              "parallel": 1
+            },
+            "output": "拓扑顺序：[A, B]\n模式：双房间\nA | 房间 X | 开始 0 | 结束 2\nB | 房间 Y | 开始 0 | 结束 3\n独立校验：覆盖、工期、依赖与房间冲突全部通过。\n实际总工期：3，串行基线：5，节省：2\n可行调度不保证全局最优；图为实际时间区间。\nLINE 20 20 460 20\nPOLYGON 30,35 310,35 310,53 30,53\nPOLYGON 30,60 450,60 450,78 30,78"
+          },
+          {
+            "inputs": {
+              "text": "id,duration,room,deps|A,2,X,|B,3,Y,",
+              "parallel": 0
+            },
+            "output": "拓扑顺序：[A, B]\n模式：单房间\nA | 房间 X | 开始 0 | 结束 2\nB | 房间 X | 开始 2 | 结束 5\n独立校验：覆盖、工期、依赖与房间冲突全部通过。\n实际总工期：5，串行基线：5，节省：0\n可行调度不保证全局最优；图为实际时间区间。\nLINE 20 20 460 20\nPOLYGON 30,35 198,35 198,53 30,53\nPOLYGON 198,60 450,60 450,78 198,78"
+          },
+          {
+            "inputs": {
+              "text": "id,duration,room,deps|A,2,X,|B,3,Y,A",
+              "parallel": 1
+            },
+            "output": "拓扑顺序：[A, B]\n模式：双房间\nA | 房间 X | 开始 0 | 结束 2\nB | 房间 Y | 开始 2 | 结束 5\n独立校验：覆盖、工期、依赖与房间冲突全部通过。\n实际总工期：5，串行基线：5，节省：0\n可行调度不保证全局最优；图为实际时间区间。\nLINE 20 20 460 20\nPOLYGON 30,35 198,35 198,53 30,53\nPOLYGON 198,60 450,60 450,78 198,78"
+          },
+          {
+            "inputs": {
+              "text": "id,duration,room,deps|A,0,X,",
+              "parallel": 1
+            },
+            "output": "工期1至9，房间X或Y。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给作品取名，修复双房间选择；画输入到输出草图。用同样的六项任务分别跑0与1，改变工期/房间/依赖；测试空输入、环和非法数据。记录两项设计决定、一次真实修复和同伴验证前后记录。",
+      "starter": "import csv,io\nfrom collections import deque\n\ndef read_tasks(text):\n    reader=csv.reader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    rows=list(reader)\n    if not rows or rows[0]!=[\"id\",\"duration\",\"room\",\"deps\"]:\n        return None,\"表头须为id,duration,room,deps。\"\n    if len(rows)>13:return None,\"最多12项任务。\"\n    tasks={}\n    for row in rows[1:]:\n        if len(row)!=4:return None,\"每行须有4个字段。\"\n        t,d,r,parents=row\n        if len(t)!=1 or t not in \"ABCDEFGHIJKL\" or t in tasks:\n            return None,\"任务代号必须为不重复的A至L。\"\n        if not d.isascii() or not d.isdigit() or not 1<=int(d)<=9 or r not in (\"X\",\"Y\"):\n            return None,\"工期1至9，房间X或Y。\"\n        ps=parents.split(\"+\") if parents else []\n        if len(set(ps))!=len(ps):return None,\"前驱不能重复。\"\n        tasks[t]=(int(d),r,ps)\n    if any(p not in tasks for _,_,ps in tasks.values() for p in ps):\n        return None,\"依赖引用未知任务。\"\n    return tasks,\"\"\n\ndef topo(tasks):\n    degree={t:len(ps) for t,(_,_,ps) in tasks.items()}\n    nexts={t:[] for t in tasks}\n    for t,(_,_,ps) in tasks.items():\n        for p in ps:nexts[p].append(t)\n    ready=deque(sorted(t for t in tasks if degree[t]==0))\n    order=[]\n    while ready:\n        t=ready.popleft();order.append(t)\n        for n in sorted(nexts[t]):\n            degree[n]-=1\n            if degree[n]==0:ready.append(n)\n    return order if len(order)==len(tasks) else None\n\ndef schedule(tasks,order,parallel):\n    ends={};rooms={\"X\":0,\"Y\":0};result=[]\n    for t in order:\n        d,r,ps=tasks[t]\n        room=\"X\"  # TODO: 使用双房间选择\n        parent_end=max((ends[p] for p in ps),default=0)\n        start=max(rooms[room],parent_end)\n        end=start+d\n        ends[t]=end;rooms[room]=end\n        result.append((t,room,start,end))\n    return result\n\ndef verify(tasks,result,parallel):\n    if len(result)!=len(tasks) or {t for t,_,_,_ in result}!=set(tasks):return False\n    times={t:(r,a,b) for t,r,a,b in result}\n    for t,r,a,b in result:\n        d,room,ps=tasks[t]\n        if a<0 or b-a!=d or r!=(room if parallel else \"X\"):return False\n        if any(times[p][2]>a for p in ps):return False\n        if any(u!=t and q==r and a<y and x<b for u,q,x,y in result):return False\n    return True\n\ndef experiment(text,parallel):\n    if parallel not in (0,1):print(\"模式请输入0或1。\");return\n    tasks,error=read_tasks(text)\n    if error:print(error);return\n    if not tasks:print(\"没有任务，无需排课。\");return\n    order=topo(tasks)\n    if order is None:print(\"检测到循环依赖，未生成日程。\");return\n    result=schedule(tasks,order,parallel)\n    if not verify(tasks,result,parallel):\n        print(\"日程校验失败：覆盖、依赖、工期或房间冲突。\");return\n    total=max(b for _,_,_,b in result)\n    serial=sum(d for d,_,_ in tasks.values())\n    print(\"拓扑顺序：[\"+\", \".join(order)+\"]\")\n    print(\"模式：\"+(\"双房间\" if parallel else \"单房间\"))\n    for t,r,a,b in result:print(f\"{t} | 房间 {r} | 开始 {a} | 结束 {b}\")\n    print(\"独立校验：覆盖、工期、依赖与房间冲突全部通过。\")\n    print(f\"实际总工期：{total}，串行基线：{serial}，节省：{serial-total}\")\n    print(\"可行调度不保证全局最优；图为实际时间区间。\")\n    print(\"LINE 20 20 460 20\")\n    for i,(t,r,a,b) in enumerate(result):\n        x1=30+420*a//total;x2=30+420*b//total;y=35+25*i\n        print(f\"POLYGON {x1},{y} {x2},{y} {x2},{y+18} {x1},{y+18}\")\n\nexperiment(text,parallel)"
+    }
+  }
+}

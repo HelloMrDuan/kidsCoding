@@ -1,0 +1,22 @@
+REAL_DEMO {"bars":["30,35 94,35 94,53 30,53","94,60 191,60 191,78 94,78","191,85 223,85 223,103 191,103","223,110 353,110 353,128 223,128","353,135 385,135 385,153 353,153","385,160 450,160 450,178 385,178"],"dots":[]}
+REAL_STARTER_FAIL 1 4
+REAL_GATE 1 6 passed
+REAL_STARTER_FAIL 2 3
+REAL_GATE 2 6 passed
+REAL_PRACTICE {"tasks":["A","B","C","D","E","F"],"edges":["A>D","B>D","D>E","C>F"],"durations":[2,3,1,4,2,1]}  {"bars":["30,35 100,35 100,53 30,53","100,60 170,60 170,78 100,78","170,85 240,85 240,103 170,103","240,110 310,110 310,128 240,128","310,135 380,135 380,153 310,153","380,160 450,160 450,178 380,178"],"dots":[]}
+REAL_PRACTICE {"tasks":["A","B","C","D","E","F"],"edges":["A>D","B>D","D>E","C>F"],"durations":[2,3,1,4,2,1]}  {"bars":["30,35 94,35 94,53 30,53","94,60 191,60 191,78 94,78","191,85 223,85 223,103 191,103","223,110 353,110 353,128 223,128","353,135 385,135 385,153 353,153","385,160 450,160 450,178 385,178"],"dots":[]}
+REAL_PRACTICE {"tasks":["A","B","C","D","E","F"],"edges":["A>D","B>D","D>E","C>F","A>C"],"durations":[4,3,1,4,2,1]}  {"bars":["30,35 142,35 142,53 30,53","142,60 226,60 226,78 142,78","226,85 254,85 254,103 226,103","254,110 366,110 366,128 254,128","366,135 394,135 394,153 366,153","394,160 450,160 450,178 394,178"],"dots":[]}
+REAL_PRACTICE {"tasks":["A","B","C"],"edges":[],"durations":[2,3,4]}  {"bars":["30,35 123,35 123,53 30,53","123,60 263,60 263,78 123,78","263,85 450,85 450,103 263,103"],"dots":[]}
+REAL_PRACTICE {"tasks":[],"edges":[],"durations":[]}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"tasks":["A","B","C"],"edges":["A>B","B>A"],"durations":[1,2,3]}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"tasks":["A"],"edges":["A>A"],"durations":[1]}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"tasks":["A","B"],"edges":["A>Z"],"durations":[1,2]}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"tasks":["A","B"],"edges":["A>B","A>B"],"durations":[1,2]}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"tasks":["A","B"],"edges":["A>B"],"durations":[0,2]}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"tasks":["A","B"],"edges":["A>B"],"durations":[1]}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"tasks":["A","B","C","D","E","F"],"edges":["A>D","B>D","D>E","C>F"],"durations":[2,3,1,4,2,1]}  {"bars":["30,35 94,35 94,53 30,53","94,60 191,60 191,78 94,78","191,85 223,85 223,103 191,103","223,110 353,110 353,128 223,128","353,135 385,135 385,153 353,153","385,160 450,160 450,178 385,178"],"dots":[]}
+REAL_PRACTICE {"tasks":["A","B","C","D","E","F"],"edges":["A>D","B>D","D>E","C>F"],"durations":[2,3,1,4,2,1]}  {"bars":["30,35 94,35 94,53 30,53","94,60 191,60 191,78 94,78","191,85 223,85 223,103 191,103","223,110 353,110 353,128 223,128","353,135 385,135 385,153 353,153","385,160 450,160 450,178 385,178"],"dots":[]}
+REAL_DRAFT_REOPEN
+VIEWPORT 768 1024 {"width":768,"scroll":768}
+VIEWPORT 375 812 {"width":375,"scroll":375}
+REAL_DRAFT_REOPEN; actual queue, cycle detection, and serial schedule, local early preview, no formal grade or portfolio submission

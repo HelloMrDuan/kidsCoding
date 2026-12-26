@@ -1,0 +1,220 @@
+{
+  "reference": "from collections import Counter\nfrom random import Random\n\ndef sort_values(values):\n    a=values.copy()\n    for end in range(len(a)-1,0,-1):\n        for j in range(end):\n            if a[j]>a[j+1]:\n                a[j],a[j+1]=a[j+1],a[j]\n    return a\n\ndef one_pass(values):\n    a=values.copy()\n    for j in range(len(a)-1):\n        if a[j]>a[j+1]:\n            a[j],a[j+1]=a[j+1],a[j]\n    return a\n\ndef lose_duplicates(values):\n    return sorted(set(values))\n\ndef build_cases(values,seed,extra):\n    cases=[(\"空\",[]),(\"单项\",[5]),(\"重复\",[3,1,3,2]),(\"逆序\",[4,3,2,1]),(\"自定义\",values)]\n    if extra:\n        rng=Random(seed)\n        for i in range(8):\n            case=[rng.randrange(-3,4) for _ in range(rng.randrange(0,7))]\n            cases.append((f\"随机{i+1}\",case))\n    return cases\n\ndef run_suite(fn,cases):\n    failed=[]\n    for name,values in cases:\n        original=values.copy()\n        working=values.copy()\n        actual=fn(working)\n        try:\n            assert actual==sorted(original) and Counter(actual)==Counter(original)\n            assert working==original\n        except AssertionError:\n            failed.append(name)\n    return len(cases),failed\n\ndef show(items):\n    return \"[\"+\", \".join(items)+\"]\"\n\ndef draw(results):\n    scale=max(r[0] for r in results) or 1\n    print(\"LINE 20 280 460 280\")\n    for i,(total,failed) in enumerate(results):\n        for j,value in enumerate([total-len(failed),len(failed)]):\n            x=40+i*145+j*58;h=20+180*value//scale\n            print(f\"POLYGON {x},280 {x},{280-h} {x+48},{280-h} {x+48},280\")\n\ndef experiment(values,seed,extra):\n    if extra not in (0,1):\n        print(\"随机测试开关请输入0或1。\");return\n    cases=build_cases(values,seed,extra)\n    good=run_suite(sort_values,cases)\n    first=run_suite(one_pass,cases)\n    second=run_suite(lose_duplicates,cases)\n    names=[name for name,v in cases]\n    print(f\"用例：{show(names)}\")\n    print(f\"四类确定用例齐全：{'是' if all(k in names for k in ['空','单项','重复','逆序']) else '否'}\")\n    print(f\"正确排序：{good[0]-len(good[1])}/{good[0]}，失败 {show(good[1])}\")\n    print(f\"只做一趟：{first[0]-len(first[1])}/{first[0]}，失败 {show(first[1])}\")\n    print(f\"错误去重：{second[0]-len(second[1])}/{second[0]}，失败 {show(second[1])}\")\n    print(f\"检测两种错误：{'是' if first[1] and second[1] else '否'}\")\n    print(f\"实际随机用例数：{sum(name.startswith('随机') for name in names)}\")\n    print(\"左/中/右三组为正确、只一趟、错误去重；每组左通过右失败。\")\n    draw([good,first,second])\n\nexperiment(values,seed,extra)",
+  "lesson": {
+    "id": "P2-U4-L04",
+    "title": "验证算法正确性",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "为加法写测试、构造异常输入和清洗CSV后，本节用真实断言检查排序函数，不能只选已经排好的样例。",
+    "objectives": [
+      "为空数组、单项、重复、逆序四类输入设计断言，还要检查原始排列不丢元素。",
+      "让正确排序全部通过，并检测只做一趟和错误去重两种实际错误。",
+      "添加固定随机种子的自动测试，理解随机通过不等于证明所有输入。"
+    ],
+    "story": "算法设计师准备检查排序机器人。第一个坏机器人只做一趟，第二个把重复数删除；如果只看[1,2,3]，两种错误都可能隐藏。",
+    "concept": "每次复制原始列表，实际排序后用 sorted 比较顺序、Counter 比较多重集，再核对原始没有被改写。测试用例覆盖空、单项、重复、逆序，再加自己选择的数据；用固定随机种子生成最多8组小数组，便于复现。图左/中/右显示真实通过和失败数，不是算法耗时。仅检查actual等于sorted(actual)不保证原始数据不丢失。",
+    "summary": "排序正确必须有结果、元素和输入保留的依据。确定性边界加随机测试能发现实际错误，故意错误实现的失败证明测试有用，但有限测试不是数学证明。",
+    "next": {
+      "id": "P2-U4-L05",
+      "title": "比较内存耗用"
+    },
+    "fields": [
+      {
+        "key": "values",
+        "label": "自定义匿名数组（最多12项）",
+        "kind": "numbers",
+        "initial": "3,2,3,1"
+      },
+      {
+        "key": "seed",
+        "label": "随机测试种子",
+        "kind": "number",
+        "initial": "42"
+      },
+      {
+        "key": "extra",
+        "label": "随机开关（0关1开）",
+        "kind": "number",
+        "initial": "0"
+      }
+    ],
+    "demo": {
+      "source": "from collections import Counter\nfrom random import Random\n\ndef sort_values(values):\n    a=values.copy()\n    for end in range(len(a)-1,0,-1):\n        for j in range(end):\n            if a[j]>a[j+1]:\n                a[j],a[j+1]=a[j+1],a[j]\n    return a\n\ndef one_pass(values):\n    a=values.copy()\n    for j in range(len(a)-1):\n        if a[j]>a[j+1]:\n            a[j],a[j+1]=a[j+1],a[j]\n    return a\n\ndef lose_duplicates(values):\n    return sorted(set(values))\n\ndef build_cases(values,seed,extra):\n    cases=[(\"空\",[]),(\"单项\",[5]),(\"重复\",[3,1,3,2]),(\"逆序\",[4,3,2,1]),(\"自定义\",values)]\n    if extra:\n        rng=Random(seed)\n        for i in range(8):\n            case=[rng.randrange(-3,4) for _ in range(rng.randrange(0,7))]\n            cases.append((f\"随机{i+1}\",case))\n    return cases\n\ndef run_suite(fn,cases):\n    failed=[]\n    for name,values in cases:\n        original=values.copy()\n        working=values.copy()\n        actual=fn(working)\n        try:\n            assert actual==sorted(original) and Counter(actual)==Counter(original)\n            assert working==original\n        except AssertionError:\n            failed.append(name)\n    return len(cases),failed\n\ndef show(items):\n    return \"[\"+\", \".join(items)+\"]\"\n\ndef draw(results):\n    scale=max(r[0] for r in results) or 1\n    print(\"LINE 20 280 460 280\")\n    for i,(total,failed) in enumerate(results):\n        for j,value in enumerate([total-len(failed),len(failed)]):\n            x=40+i*145+j*58;h=20+180*value//scale\n            print(f\"POLYGON {x},280 {x},{280-h} {x+48},{280-h} {x+48},280\")\n\ndef experiment(values,seed,extra):\n    if extra not in (0,1):\n        print(\"随机测试开关请输入0或1。\");return\n    cases=build_cases(values,seed,extra)\n    good=run_suite(sort_values,cases)\n    first=run_suite(one_pass,cases)\n    second=run_suite(lose_duplicates,cases)\n    names=[name for name,v in cases]\n    print(f\"用例：{show(names)}\")\n    print(f\"四类确定用例齐全：{'是' if all(k in names for k in ['空','单项','重复','逆序']) else '否'}\")\n    print(f\"正确排序：{good[0]-len(good[1])}/{good[0]}，失败 {show(good[1])}\")\n    print(f\"只做一趟：{first[0]-len(first[1])}/{first[0]}，失败 {show(first[1])}\")\n    print(f\"错误去重：{second[0]-len(second[1])}/{second[0]}，失败 {show(second[1])}\")\n    print(f\"检测两种错误：{'是' if first[1] and second[1] else '否'}\")\n    print(f\"实际随机用例数：{sum(name.startswith('随机') for name in names)}\")\n    print(\"左/中/右三组为正确、只一趟、错误去重；每组左通过右失败。\")\n    draw([good,first,second])\n\nexperiment(values,seed,extra)",
+      "inputs": {
+        "values": [
+          3,
+          2,
+          3,
+          1
+        ],
+        "seed": 42,
+        "extra": 0
+      }
+    },
+    "gates": [
+      {
+        "title": "只有已排序样例不够",
+        "prompt": "错误测试只用[1,2,3]，导致两个坏实现都可能通过。补上空、单项、重复和逆序，再加入自定义数组。",
+        "starter": "from collections import Counter\nfrom random import Random\n\ndef sort_values(values):\n    a=values.copy()\n    for end in range(len(a)-1,0,-1):\n        for j in range(end):\n            if a[j]>a[j+1]:\n                a[j],a[j+1]=a[j+1],a[j]\n    return a\n\ndef one_pass(values):\n    a=values.copy()\n    for j in range(len(a)-1):\n        if a[j]>a[j+1]:\n            a[j],a[j+1]=a[j+1],a[j]\n    return a\n\ndef lose_duplicates(values):\n    return sorted(set(values))\n\ndef build_cases(values,seed,extra):\n    cases=[(\"已排序\",[1,2,3])]\n    if extra:\n        rng=Random(seed)\n        for i in range(8):\n            case=[rng.randrange(-3,4) for _ in range(rng.randrange(0,7))]\n            cases.append((f\"随机{i+1}\",case))\n    return cases\n\ndef run_suite(fn,cases):\n    failed=[]\n    for name,values in cases:\n        original=values.copy()\n        working=values.copy()\n        actual=fn(working)\n        try:\n            assert actual==sorted(original) and Counter(actual)==Counter(original)\n            assert working==original\n        except AssertionError:\n            failed.append(name)\n    return len(cases),failed\n\ndef show(items):\n    return \"[\"+\", \".join(items)+\"]\"\n\ndef draw(results):\n    scale=max(r[0] for r in results) or 1\n    print(\"LINE 20 280 460 280\")\n    for i,(total,failed) in enumerate(results):\n        for j,value in enumerate([total-len(failed),len(failed)]):\n            x=40+i*145+j*58;h=20+180*value//scale\n            print(f\"POLYGON {x},280 {x},{280-h} {x+48},{280-h} {x+48},280\")\n\ndef experiment(values,seed,extra):\n    if extra not in (0,1):\n        print(\"随机测试开关请输入0或1。\");return\n    cases=build_cases(values,seed,extra)\n    good=run_suite(sort_values,cases)\n    first=run_suite(one_pass,cases)\n    second=run_suite(lose_duplicates,cases)\n    names=[name for name,v in cases]\n    print(f\"用例：{show(names)}\")\n    print(f\"四类确定用例齐全：{'是' if all(k in names for k in ['空','单项','重复','逆序']) else '否'}\")\n    print(f\"正确排序：{good[0]-len(good[1])}/{good[0]}，失败 {show(good[1])}\")\n    print(f\"只做一趟：{first[0]-len(first[1])}/{first[0]}，失败 {show(first[1])}\")\n    print(f\"错误去重：{second[0]-len(second[1])}/{second[0]}，失败 {show(second[1])}\")\n    print(f\"检测两种错误：{'是' if first[1] and second[1] else '否'}\")\n    print(f\"实际随机用例数：{sum(name.startswith('随机') for name in names)}\")\n    print(\"左/中/右三组为正确、只一趟、错误去重；每组左通过右失败。\")\n    draw([good,first,second])\n\nexperiment(values,seed,extra)",
+        "hints": [
+          "一趟错误在已排序列表里看不出来。",
+          "丢重错误在没有重复的列表里也看不出来。",
+          "恢复空[]、单项[5]、重复[3,1,3,2]、逆序[4,3,2,1]和自定义用例。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "values": [
+                3,
+                2,
+                3,
+                1
+              ],
+              "seed": 42,
+              "extra": 0
+            },
+            "output": "用例：[空, 单项, 重复, 逆序, 自定义]\n四类确定用例齐全：是\n正确排序：5/5，失败 []\n只做一趟：2/5，失败 [重复, 逆序, 自定义]\n错误去重：3/5，失败 [重复, 自定义]\n检测两种错误：是\n实际随机用例数：0\n左/中/右三组为正确、只一趟、错误去重；每组左通过右失败。\nLINE 20 280 460 280\nPOLYGON 40,280 40,80 88,80 88,280\nPOLYGON 98,280 98,260 146,260 146,280\nPOLYGON 185,280 185,188 233,188 233,280\nPOLYGON 243,280 243,152 291,152 291,280\nPOLYGON 330,280 330,152 378,152 378,280\nPOLYGON 388,280 388,188 436,188 436,280"
+          },
+          {
+            "inputs": {
+              "values": [],
+              "seed": 42,
+              "extra": 0
+            },
+            "output": "用例：[空, 单项, 重复, 逆序, 自定义]\n四类确定用例齐全：是\n正确排序：5/5，失败 []\n只做一趟：3/5，失败 [重复, 逆序]\n错误去重：4/5，失败 [重复]\n检测两种错误：是\n实际随机用例数：0\n左/中/右三组为正确、只一趟、错误去重；每组左通过右失败。\nLINE 20 280 460 280\nPOLYGON 40,280 40,80 88,80 88,280\nPOLYGON 98,280 98,260 146,260 146,280\nPOLYGON 185,280 185,152 233,152 233,280\nPOLYGON 243,280 243,188 291,188 291,280\nPOLYGON 330,280 330,116 378,116 378,280\nPOLYGON 388,280 388,224 436,224 436,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                5
+              ],
+              "seed": 42,
+              "extra": 0
+            },
+            "output": "用例：[空, 单项, 重复, 逆序, 自定义]\n四类确定用例齐全：是\n正确排序：5/5，失败 []\n只做一趟：3/5，失败 [重复, 逆序]\n错误去重：4/5，失败 [重复]\n检测两种错误：是\n实际随机用例数：0\n左/中/右三组为正确、只一趟、错误去重；每组左通过右失败。\nLINE 20 280 460 280\nPOLYGON 40,280 40,80 88,80 88,280\nPOLYGON 98,280 98,260 146,260 146,280\nPOLYGON 185,280 185,152 233,152 233,280\nPOLYGON 243,280 243,188 291,188 291,280\nPOLYGON 330,280 330,116 378,116 378,280\nPOLYGON 388,280 388,224 436,224 436,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                3,
+                3
+              ],
+              "seed": 42,
+              "extra": 0
+            },
+            "output": "用例：[空, 单项, 重复, 逆序, 自定义]\n四类确定用例齐全：是\n正确排序：5/5，失败 []\n只做一趟：3/5，失败 [重复, 逆序]\n错误去重：3/5，失败 [重复, 自定义]\n检测两种错误：是\n实际随机用例数：0\n左/中/右三组为正确、只一趟、错误去重；每组左通过右失败。\nLINE 20 280 460 280\nPOLYGON 40,280 40,80 88,80 88,280\nPOLYGON 98,280 98,260 146,260 146,280\nPOLYGON 185,280 185,152 233,152 233,280\nPOLYGON 243,280 243,188 291,188 291,280\nPOLYGON 330,280 330,152 378,152 378,280\nPOLYGON 388,280 388,188 436,188 436,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                1,
+                2,
+                3
+              ],
+              "seed": 42,
+              "extra": 0
+            },
+            "output": "用例：[空, 单项, 重复, 逆序, 自定义]\n四类确定用例齐全：是\n正确排序：5/5，失败 []\n只做一趟：3/5，失败 [重复, 逆序]\n错误去重：4/5，失败 [重复]\n检测两种错误：是\n实际随机用例数：0\n左/中/右三组为正确、只一趟、错误去重；每组左通过右失败。\nLINE 20 280 460 280\nPOLYGON 40,280 40,80 88,80 88,280\nPOLYGON 98,280 98,260 146,260 146,280\nPOLYGON 185,280 185,152 233,152 233,280\nPOLYGON 243,280 243,188 291,188 291,280\nPOLYGON 330,280 330,116 378,116 378,280\nPOLYGON 388,280 388,224 436,224 436,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                -3,
+                -1,
+                -2
+              ],
+              "seed": 42,
+              "extra": 0
+            },
+            "output": "用例：[空, 单项, 重复, 逆序, 自定义]\n四类确定用例齐全：是\n正确排序：5/5，失败 []\n只做一趟：3/5，失败 [重复, 逆序]\n错误去重：4/5，失败 [重复]\n检测两种错误：是\n实际随机用例数：0\n左/中/右三组为正确、只一趟、错误去重；每组左通过右失败。\nLINE 20 280 460 280\nPOLYGON 40,280 40,80 88,80 88,280\nPOLYGON 98,280 98,260 146,260 146,280\nPOLYGON 185,280 185,152 233,152 233,280\nPOLYGON 243,280 243,188 291,188 291,280\nPOLYGON 330,280 330,116 378,116 378,280\nPOLYGON 388,280 388,224 436,224 436,280"
+          }
+        ]
+      },
+      {
+        "title": "有序还不够，元素也要完整",
+        "prompt": "弱断言只验证输出已经有序，删掉重复元素也会通过。修复比较原始sorted结果和多重集。",
+        "starter": "from collections import Counter\nfrom random import Random\n\ndef sort_values(values):\n    a=values.copy()\n    for end in range(len(a)-1,0,-1):\n        for j in range(end):\n            if a[j]>a[j+1]:\n                a[j],a[j+1]=a[j+1],a[j]\n    return a\n\ndef one_pass(values):\n    a=values.copy()\n    for j in range(len(a)-1):\n        if a[j]>a[j+1]:\n            a[j],a[j+1]=a[j+1],a[j]\n    return a\n\ndef lose_duplicates(values):\n    return sorted(set(values))\n\ndef build_cases(values,seed,extra):\n    cases=[(\"空\",[]),(\"单项\",[5]),(\"重复\",[3,1,3,2]),(\"逆序\",[4,3,2,1]),(\"自定义\",values)]\n    if extra:\n        rng=Random(seed)\n        for i in range(8):\n            case=[rng.randrange(-3,4) for _ in range(rng.randrange(0,7))]\n            cases.append((f\"随机{i+1}\",case))\n    return cases\n\ndef run_suite(fn,cases):\n    failed=[]\n    for name,values in cases:\n        original=values.copy()\n        working=values.copy()\n        actual=fn(working)\n        try:\n            assert actual==sorted(actual)\n            assert working==original\n        except AssertionError:\n            failed.append(name)\n    return len(cases),failed\n\ndef show(items):\n    return \"[\"+\", \".join(items)+\"]\"\n\ndef draw(results):\n    scale=max(r[0] for r in results) or 1\n    print(\"LINE 20 280 460 280\")\n    for i,(total,failed) in enumerate(results):\n        for j,value in enumerate([total-len(failed),len(failed)]):\n            x=40+i*145+j*58;h=20+180*value//scale\n            print(f\"POLYGON {x},280 {x},{280-h} {x+48},{280-h} {x+48},280\")\n\ndef experiment(values,seed,extra):\n    if extra not in (0,1):\n        print(\"随机测试开关请输入0或1。\");return\n    cases=build_cases(values,seed,extra)\n    good=run_suite(sort_values,cases)\n    first=run_suite(one_pass,cases)\n    second=run_suite(lose_duplicates,cases)\n    names=[name for name,v in cases]\n    print(f\"用例：{show(names)}\")\n    print(f\"四类确定用例齐全：{'是' if all(k in names for k in ['空','单项','重复','逆序']) else '否'}\")\n    print(f\"正确排序：{good[0]-len(good[1])}/{good[0]}，失败 {show(good[1])}\")\n    print(f\"只做一趟：{first[0]-len(first[1])}/{first[0]}，失败 {show(first[1])}\")\n    print(f\"错误去重：{second[0]-len(second[1])}/{second[0]}，失败 {show(second[1])}\")\n    print(f\"检测两种错误：{'是' if first[1] and second[1] else '否'}\")\n    print(f\"实际随机用例数：{sum(name.startswith('随机') for name in names)}\")\n    print(\"左/中/右三组为正确、只一趟、错误去重；每组左通过右失败。\")\n    draw([good,first,second])\n\nexperiment(values,seed,extra)",
+        "hints": [
+          "[1,2]是有序的，但若原始为[1,1,2]就丢了一项。",
+          "核对排序结果和原始元素出现次数。",
+          "恢复 assert actual==sorted(original) and Counter(actual)==Counter(original)，保留输入不变检查。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "values": [
+                3,
+                1,
+                3
+              ],
+              "seed": 42,
+              "extra": 0
+            },
+            "output": "用例：[空, 单项, 重复, 逆序, 自定义]\n四类确定用例齐全：是\n正确排序：5/5，失败 []\n只做一趟：3/5，失败 [重复, 逆序]\n错误去重：3/5，失败 [重复, 自定义]\n检测两种错误：是\n实际随机用例数：0\n左/中/右三组为正确、只一趟、错误去重；每组左通过右失败。\nLINE 20 280 460 280\nPOLYGON 40,280 40,80 88,80 88,280\nPOLYGON 98,280 98,260 146,260 146,280\nPOLYGON 185,280 185,152 233,152 233,280\nPOLYGON 243,280 243,188 291,188 291,280\nPOLYGON 330,280 330,152 378,152 378,280\nPOLYGON 388,280 388,188 436,188 436,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                -5,
+                -2,
+                -5,
+                0
+              ],
+              "seed": 42,
+              "extra": 0
+            },
+            "output": "用例：[空, 单项, 重复, 逆序, 自定义]\n四类确定用例齐全：是\n正确排序：5/5，失败 []\n只做一趟：3/5，失败 [重复, 逆序]\n错误去重：3/5，失败 [重复, 自定义]\n检测两种错误：是\n实际随机用例数：0\n左/中/右三组为正确、只一趟、错误去重；每组左通过右失败。\nLINE 20 280 460 280\nPOLYGON 40,280 40,80 88,80 88,280\nPOLYGON 98,280 98,260 146,260 146,280\nPOLYGON 185,280 185,152 233,152 233,280\nPOLYGON 243,280 243,188 291,188 291,280\nPOLYGON 330,280 330,152 378,152 378,280\nPOLYGON 388,280 388,188 436,188 436,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                4,
+                3,
+                2,
+                1
+              ],
+              "seed": 42,
+              "extra": 0
+            },
+            "output": "用例：[空, 单项, 重复, 逆序, 自定义]\n四类确定用例齐全：是\n正确排序：5/5，失败 []\n只做一趟：2/5，失败 [重复, 逆序, 自定义]\n错误去重：4/5，失败 [重复]\n检测两种错误：是\n实际随机用例数：0\n左/中/右三组为正确、只一趟、错误去重；每组左通过右失败。\nLINE 20 280 460 280\nPOLYGON 40,280 40,80 88,80 88,280\nPOLYGON 98,280 98,260 146,260 146,280\nPOLYGON 185,280 185,188 233,188 233,280\nPOLYGON 243,280 243,152 291,152 291,280\nPOLYGON 330,280 330,116 378,116 378,280\nPOLYGON 388,280 388,224 436,224 436,280"
+          },
+          {
+            "inputs": {
+              "values": [],
+              "seed": 42,
+              "extra": 0
+            },
+            "output": "用例：[空, 单项, 重复, 逆序, 自定义]\n四类确定用例齐全：是\n正确排序：5/5，失败 []\n只做一趟：3/5，失败 [重复, 逆序]\n错误去重：4/5，失败 [重复]\n检测两种错误：是\n实际随机用例数：0\n左/中/右三组为正确、只一趟、错误去重；每组左通过右失败。\nLINE 20 280 460 280\nPOLYGON 40,280 40,80 88,80 88,280\nPOLYGON 98,280 98,260 146,260 146,280\nPOLYGON 185,280 185,152 233,152 233,280\nPOLYGON 243,280 243,188 291,188 291,280\nPOLYGON 330,280 330,116 378,116 378,280\nPOLYGON 388,280 388,224 436,224 436,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                1,
+                1,
+                1
+              ],
+              "seed": 42,
+              "extra": 0
+            },
+            "output": "用例：[空, 单项, 重复, 逆序, 自定义]\n四类确定用例齐全：是\n正确排序：5/5，失败 []\n只做一趟：3/5，失败 [重复, 逆序]\n错误去重：3/5，失败 [重复, 自定义]\n检测两种错误：是\n实际随机用例数：0\n左/中/右三组为正确、只一趟、错误去重；每组左通过右失败。\nLINE 20 280 460 280\nPOLYGON 40,280 40,80 88,80 88,280\nPOLYGON 98,280 98,260 146,260 146,280\nPOLYGON 185,280 185,152 233,152 233,280\nPOLYGON 243,280 243,188 291,188 291,280\nPOLYGON 330,280 330,152 378,152 378,280\nPOLYGON 388,280 388,188 436,188 436,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                1,
+                2
+              ],
+              "seed": 42,
+              "extra": 0
+            },
+            "output": "用例：[空, 单项, 重复, 逆序, 自定义]\n四类确定用例齐全：是\n正确排序：5/5，失败 []\n只做一趟：3/5，失败 [重复, 逆序]\n错误去重：4/5，失败 [重复]\n检测两种错误：是\n实际随机用例数：0\n左/中/右三组为正确、只一趟、错误去重；每组左通过右失败。\nLINE 20 280 460 280\nPOLYGON 40,280 40,80 88,80 88,280\nPOLYGON 98,280 98,260 146,260 146,280\nPOLYGON 185,280 185,152 233,152 233,280\nPOLYGON 243,280 243,188 291,188 291,280\nPOLYGON 330,280 330,116 378,116 378,280\nPOLYGON 388,280 388,224 436,224 436,280"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给排序测试报告取名，修复不加入随机用例的问题。使用相同种子两次，比较实际用例及失败名单，再改种子和自定义数组；解释为什么必须保留确定的重复与逆序用例。",
+      "starter": "from collections import Counter\nfrom random import Random\n\ndef sort_values(values):\n    a=values.copy()\n    for end in range(len(a)-1,0,-1):\n        for j in range(end):\n            if a[j]>a[j+1]:\n                a[j],a[j+1]=a[j+1],a[j]\n    return a\n\ndef one_pass(values):\n    a=values.copy()\n    for j in range(len(a)-1):\n        if a[j]>a[j+1]:\n            a[j],a[j+1]=a[j+1],a[j]\n    return a\n\ndef lose_duplicates(values):\n    return sorted(set(values))\n\ndef build_cases(values,seed,extra):\n    cases=[(\"空\",[]),(\"单项\",[5]),(\"重复\",[3,1,3,2]),(\"逆序\",[4,3,2,1]),(\"自定义\",values)]\n    if False:  # TODO: 启用固定种子随机用例\n        rng=Random(seed)\n        for i in range(8):\n            case=[rng.randrange(-3,4) for _ in range(rng.randrange(0,7))]\n            cases.append((f\"随机{i+1}\",case))\n    return cases\n\ndef run_suite(fn,cases):\n    failed=[]\n    for name,values in cases:\n        original=values.copy()\n        working=values.copy()\n        actual=fn(working)\n        try:\n            assert actual==sorted(original) and Counter(actual)==Counter(original)\n            assert working==original\n        except AssertionError:\n            failed.append(name)\n    return len(cases),failed\n\ndef show(items):\n    return \"[\"+\", \".join(items)+\"]\"\n\ndef draw(results):\n    scale=max(r[0] for r in results) or 1\n    print(\"LINE 20 280 460 280\")\n    for i,(total,failed) in enumerate(results):\n        for j,value in enumerate([total-len(failed),len(failed)]):\n            x=40+i*145+j*58;h=20+180*value//scale\n            print(f\"POLYGON {x},280 {x},{280-h} {x+48},{280-h} {x+48},280\")\n\ndef experiment(values,seed,extra):\n    if extra not in (0,1):\n        print(\"随机测试开关请输入0或1。\");return\n    cases=build_cases(values,seed,extra)\n    good=run_suite(sort_values,cases)\n    first=run_suite(one_pass,cases)\n    second=run_suite(lose_duplicates,cases)\n    names=[name for name,v in cases]\n    print(f\"用例：{show(names)}\")\n    print(f\"四类确定用例齐全：{'是' if all(k in names for k in ['空','单项','重复','逆序']) else '否'}\")\n    print(f\"正确排序：{good[0]-len(good[1])}/{good[0]}，失败 {show(good[1])}\")\n    print(f\"只做一趟：{first[0]-len(first[1])}/{first[0]}，失败 {show(first[1])}\")\n    print(f\"错误去重：{second[0]-len(second[1])}/{second[0]}，失败 {show(second[1])}\")\n    print(f\"检测两种错误：{'是' if first[1] and second[1] else '否'}\")\n    print(f\"实际随机用例数：{sum(name.startswith('随机') for name in names)}\")\n    print(\"左/中/右三组为正确、只一趟、错误去重；每组左通过右失败。\")\n    draw([good,first,second])\n\nexperiment(values,seed,extra)"
+    }
+  }
+}

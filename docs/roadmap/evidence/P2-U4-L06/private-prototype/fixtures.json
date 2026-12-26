@@ -1,0 +1,318 @@
+{
+  "reference": "from collections import deque\nimport re\n\ndef build(tasks,edges,durations):\n    if len(tasks)!=len(durations) or len(tasks)>12 or len(set(tasks))!=len(tasks) or any(not re.fullmatch(r\"[A-L]\",t) for t in tasks):\n        return None,None,\"任务需为不重复的A至L，并有对应工期。\"\n    if any(not 1<=d<=9 for d in durations):\n        return None,None,\"工期必须在1至9之间。\"\n    deps=set()\n    for text in edges:\n        match=re.fullmatch(r\"([A-L])>([A-L])\",text)\n        if not match:\n            return None,None,\"依赖格式须为A>B。\"\n        a,b=match.groups()\n        if a not in tasks or b not in tasks:\n            return None,None,\"依赖引用未知任务。\"\n        if (a,b) in deps:\n            return None,None,\"依赖不能重复。\"\n        deps.add((a,b))\n    return sorted(deps),dict(zip(tasks,durations)),\"\"\n\ndef topo(tasks,deps):\n    successors={t:[] for t in tasks}\n    indegree={t:0 for t in tasks}\n    for a,b in deps:\n        successors[a].append(b);indegree[b]+=1\n    ready=deque(sorted(t for t in tasks if indegree[t]==0))\n    order=[]\n    while ready:\n        task=ready.popleft()\n        order.append(task)\n        for nb in sorted(successors[task]):\n            indegree[nb]-=1\n            if indegree[nb]==0:\n                ready.append(nb)\n    blocked=sorted(t for t in tasks if t not in order)\n    if len(order)!=len(tasks):\n        return None,blocked\n    return order,blocked\n\ndef valid(tasks,deps,order):\n    return len(order)==len(tasks) and set(order)==set(tasks) and all(order.index(a)<order.index(b) for a,b in deps)\n\ndef schedule(order,durations):\n    result=[];time=0\n    for task in order:\n        finish=time+durations[task]\n        result.append((task,time,finish))\n        time=finish\n    return result,time\n\ndef draw(schedule,total):\n    if not schedule:return\n    print(\"LINE 20 20 460 20\")\n    for i,(task,start,end) in enumerate(schedule):\n        x1=30+420*start//total;x2=30+420*end//total\n        y=35+i*25\n        print(f\"POLYGON {x1},{y} {x2},{y} {x2},{y+18} {x1},{y+18}\")\n\ndef experiment(tasks,edges,durations):\n    deps,duration,error=build(tasks,edges,durations)\n    if error:print(error);return\n    if not tasks:print(\"没有任务，无需生成日程。\");return\n    order,blocked=topo(tasks,deps)\n    print(\"依赖：\"+(\", \".join(f\"{a}>{b}\" for a,b in deps) if deps else \"无\"))\n    if order is None:\n        print(\"检测到循环依赖，未生成日程。\")\n        print(\"未安排任务：[\"+\", \".join(blocked)+\"]\")\n        return\n    if not valid(tasks,deps,order):\n        print(\"日程无效：未覆盖所有任务或违反先后关系。\")\n        return\n    print(\"拓扑顺序：[\"+\", \".join(order)+\"]\")\n    print(\"每项仅一次且先后约束满足：是\")\n    result,total=schedule(order,duration)\n    print(\"单资源串行日程：\")\n    for task,start,end in result:\n        print(f\"{task} | 开始 {start} | 结束 {end} | 工期 {end-start}\")\n    print(f\"总工期：{total}\")\n    print(\"按拓扑顺序每次只安排一项，图为实际时间区间；不声称多资源最优。\")\n    draw(result,total)\n\nexperiment(tasks,edges,durations)",
+  "lesson": {
+    "id": "P2-U4-L06",
+    "title": "智能班级排课原型",
+    "minutes": 40,
+    "theme": "geometry",
+    "recap": "测试、数据清洗和真实测量帮助我们验证程序。现在安排六项虚构校园活动，部分任务必须先于另一些完成。",
+    "objectives": [
+      "构建有向依赖图和每项入度，使用入度为0的队列逐项安排。",
+      "检查每项任务只出现一次，A>B意味着A在B前；发现环时明确失败，不把不完整顺序当日程。",
+      "加入任务工期，用单资源串行方式生成真实开始/结束区间，区分可行日程和最优日程。"
+    ],
+    "story": "模拟活动安排六个匿名任务 A 到 F，有些任务必须先完成才能开始后续任务。用图和队列排出可行顺序，检测循环依赖；不使用真实班级或学生资料。",
+    "concept": "有向边 A>B 代表A必须先完成，入度是未安排的前驱数量。先将入度0的任务按代号排序入队，取队首后释放后继，后继入度变0时按代号依次追加。若还有未安排任务但队列空，存在环，不能输出部分日程为成功。拓扑顺序可能有多种，本例明确用FIFO和代号稳定决策。扩展一个资源，一次安排一个任务，根据各自工期算开始结束；可行不代表多资源最优。",
+    "summary": "入度0的队列将依赖图转为可行拓扑顺序，循环检测要检查每个任务恰好安排一次。真实工期可以计算单资源串行时间区间，但不宣称所有排课都达到全局最优。",
+    "next": {
+      "id": "P2-U4-PROJECT",
+      "title": "智能班级排课原型（综合项目）"
+    },
+    "fields": [
+      {
+        "key": "tasks",
+        "label": "任务代号A至L（逗号分隔）",
+        "kind": "texts",
+        "initial": "A,B,C,D,E,F"
+      },
+      {
+        "key": "edges",
+        "label": "先后依赖（A>B，逗号分隔）",
+        "kind": "texts",
+        "initial": "A>D,B>D,D>E,C>F"
+      },
+      {
+        "key": "durations",
+        "label": "对应工期（1至9）",
+        "kind": "numbers",
+        "initial": "2,3,1,4,2,1"
+      }
+    ],
+    "demo": {
+      "source": "from collections import deque\nimport re\n\ndef build(tasks,edges,durations):\n    if len(tasks)!=len(durations) or len(tasks)>12 or len(set(tasks))!=len(tasks) or any(not re.fullmatch(r\"[A-L]\",t) for t in tasks):\n        return None,None,\"任务需为不重复的A至L，并有对应工期。\"\n    if any(not 1<=d<=9 for d in durations):\n        return None,None,\"工期必须在1至9之间。\"\n    deps=set()\n    for text in edges:\n        match=re.fullmatch(r\"([A-L])>([A-L])\",text)\n        if not match:\n            return None,None,\"依赖格式须为A>B。\"\n        a,b=match.groups()\n        if a not in tasks or b not in tasks:\n            return None,None,\"依赖引用未知任务。\"\n        if (a,b) in deps:\n            return None,None,\"依赖不能重复。\"\n        deps.add((a,b))\n    return sorted(deps),dict(zip(tasks,durations)),\"\"\n\ndef topo(tasks,deps):\n    successors={t:[] for t in tasks}\n    indegree={t:0 for t in tasks}\n    for a,b in deps:\n        successors[a].append(b);indegree[b]+=1\n    ready=deque(sorted(t for t in tasks if indegree[t]==0))\n    order=[]\n    while ready:\n        task=ready.popleft()\n        order.append(task)\n        for nb in sorted(successors[task]):\n            indegree[nb]-=1\n            if indegree[nb]==0:\n                ready.append(nb)\n    blocked=sorted(t for t in tasks if t not in order)\n    if len(order)!=len(tasks):\n        return None,blocked\n    return order,blocked\n\ndef valid(tasks,deps,order):\n    return len(order)==len(tasks) and set(order)==set(tasks) and all(order.index(a)<order.index(b) for a,b in deps)\n\ndef schedule(order,durations):\n    result=[];time=0\n    for task in order:\n        finish=time+durations[task]\n        result.append((task,time,finish))\n        time=finish\n    return result,time\n\ndef draw(schedule,total):\n    if not schedule:return\n    print(\"LINE 20 20 460 20\")\n    for i,(task,start,end) in enumerate(schedule):\n        x1=30+420*start//total;x2=30+420*end//total\n        y=35+i*25\n        print(f\"POLYGON {x1},{y} {x2},{y} {x2},{y+18} {x1},{y+18}\")\n\ndef experiment(tasks,edges,durations):\n    deps,duration,error=build(tasks,edges,durations)\n    if error:print(error);return\n    if not tasks:print(\"没有任务，无需生成日程。\");return\n    order,blocked=topo(tasks,deps)\n    print(\"依赖：\"+(\", \".join(f\"{a}>{b}\" for a,b in deps) if deps else \"无\"))\n    if order is None:\n        print(\"检测到循环依赖，未生成日程。\")\n        print(\"未安排任务：[\"+\", \".join(blocked)+\"]\")\n        return\n    if not valid(tasks,deps,order):\n        print(\"日程无效：未覆盖所有任务或违反先后关系。\")\n        return\n    print(\"拓扑顺序：[\"+\", \".join(order)+\"]\")\n    print(\"每项仅一次且先后约束满足：是\")\n    result,total=schedule(order,duration)\n    print(\"单资源串行日程：\")\n    for task,start,end in result:\n        print(f\"{task} | 开始 {start} | 结束 {end} | 工期 {end-start}\")\n    print(f\"总工期：{total}\")\n    print(\"按拓扑顺序每次只安排一项，图为实际时间区间；不声称多资源最优。\")\n    draw(result,total)\n\nexperiment(tasks,edges,durations)",
+      "inputs": {
+        "tasks": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "edges": [
+          "A>D",
+          "B>D",
+          "D>E",
+          "C>F"
+        ],
+        "durations": [
+          2,
+          3,
+          1,
+          4,
+          2,
+          1
+        ]
+      }
+    },
+    "gates": [
+      {
+        "title": "循环依赖不能当成功日程",
+        "prompt": "错误版在还有未安排节点时仍返回部分顺序。恢复明确环检测，用A>D、D>E、E>A触发循环，再修复依赖。",
+        "starter": "from collections import deque\nimport re\n\ndef build(tasks,edges,durations):\n    if len(tasks)!=len(durations) or len(tasks)>12 or len(set(tasks))!=len(tasks) or any(not re.fullmatch(r\"[A-L]\",t) for t in tasks):\n        return None,None,\"任务需为不重复的A至L，并有对应工期。\"\n    if any(not 1<=d<=9 for d in durations):\n        return None,None,\"工期必须在1至9之间。\"\n    deps=set()\n    for text in edges:\n        match=re.fullmatch(r\"([A-L])>([A-L])\",text)\n        if not match:\n            return None,None,\"依赖格式须为A>B。\"\n        a,b=match.groups()\n        if a not in tasks or b not in tasks:\n            return None,None,\"依赖引用未知任务。\"\n        if (a,b) in deps:\n            return None,None,\"依赖不能重复。\"\n        deps.add((a,b))\n    return sorted(deps),dict(zip(tasks,durations)),\"\"\n\ndef topo(tasks,deps):\n    successors={t:[] for t in tasks}\n    indegree={t:0 for t in tasks}\n    for a,b in deps:\n        successors[a].append(b);indegree[b]+=1\n    ready=deque(sorted(t for t in tasks if indegree[t]==0))\n    order=[]\n    while ready:\n        task=ready.popleft()\n        order.append(task)\n        for nb in sorted(successors[task]):\n            indegree[nb]-=1\n            if indegree[nb]==0:\n                ready.append(nb)\n    blocked=sorted(t for t in tasks if t not in order)\n    if len(order)!=len(tasks):\n        return order,blocked\n    return order,blocked\n\ndef valid(tasks,deps,order):\n    return len(order)==len(tasks) and set(order)==set(tasks) and all(order.index(a)<order.index(b) for a,b in deps)\n\ndef schedule(order,durations):\n    result=[];time=0\n    for task in order:\n        finish=time+durations[task]\n        result.append((task,time,finish))\n        time=finish\n    return result,time\n\ndef draw(schedule,total):\n    if not schedule:return\n    print(\"LINE 20 20 460 20\")\n    for i,(task,start,end) in enumerate(schedule):\n        x1=30+420*start//total;x2=30+420*end//total\n        y=35+i*25\n        print(f\"POLYGON {x1},{y} {x2},{y} {x2},{y+18} {x1},{y+18}\")\n\ndef experiment(tasks,edges,durations):\n    deps,duration,error=build(tasks,edges,durations)\n    if error:print(error);return\n    if not tasks:print(\"没有任务，无需生成日程。\");return\n    order,blocked=topo(tasks,deps)\n    print(\"依赖：\"+(\", \".join(f\"{a}>{b}\" for a,b in deps) if deps else \"无\"))\n    if order is None:\n        print(\"检测到循环依赖，未生成日程。\")\n        print(\"未安排任务：[\"+\", \".join(blocked)+\"]\")\n        return\n    if not valid(tasks,deps,order):\n        print(\"日程无效：未覆盖所有任务或违反先后关系。\")\n        return\n    print(\"拓扑顺序：[\"+\", \".join(order)+\"]\")\n    print(\"每项仅一次且先后约束满足：是\")\n    result,total=schedule(order,duration)\n    print(\"单资源串行日程：\")\n    for task,start,end in result:\n        print(f\"{task} | 开始 {start} | 结束 {end} | 工期 {end-start}\")\n    print(f\"总工期：{total}\")\n    print(\"按拓扑顺序每次只安排一项，图为实际时间区间；不声称多资源最优。\")\n    draw(result,total)\n\nexperiment(tasks,edges,durations)",
+        "hints": [
+          "入度0队列耗尽不等于所有任务都安排完。",
+          "如果已安排数少于任务数，图中存在环。",
+          "恢复 if len(order)!=len(tasks): return None,blocked；不输出部分日程为有效。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "tasks": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ],
+              "edges": [
+                "A>D",
+                "B>D",
+                "D>E",
+                "C>F",
+                "E>A"
+              ],
+              "durations": [
+                2,
+                3,
+                1,
+                4,
+                2,
+                1
+              ]
+            },
+            "output": "依赖：A>D, B>D, C>F, D>E, E>A\n检测到循环依赖，未生成日程。\n未安排任务：[A, D, E]"
+          },
+          {
+            "inputs": {
+              "tasks": [
+                "A",
+                "B"
+              ],
+              "edges": [
+                "A>B",
+                "B>A"
+              ],
+              "durations": [
+                1,
+                1
+              ]
+            },
+            "output": "依赖：A>B, B>A\n检测到循环依赖，未生成日程。\n未安排任务：[A, B]"
+          },
+          {
+            "inputs": {
+              "tasks": [
+                "A"
+              ],
+              "edges": [
+                "A>A"
+              ],
+              "durations": [
+                1
+              ]
+            },
+            "output": "依赖：A>A\n检测到循环依赖，未生成日程。\n未安排任务：[A]"
+          },
+          {
+            "inputs": {
+              "tasks": [
+                "A",
+                "B",
+                "C"
+              ],
+              "edges": [
+                "A>B",
+                "B>A"
+              ],
+              "durations": [
+                1,
+                1,
+                1
+              ]
+            },
+            "output": "依赖：A>B, B>A\n检测到循环依赖，未生成日程。\n未安排任务：[A, B]"
+          },
+          {
+            "inputs": {
+              "tasks": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ],
+              "edges": [
+                "A>D",
+                "B>D",
+                "D>E",
+                "C>F"
+              ],
+              "durations": [
+                2,
+                3,
+                1,
+                4,
+                2,
+                1
+              ]
+            },
+            "output": "依赖：A>D, B>D, C>F, D>E\n拓扑顺序：[A, B, C, D, F, E]\n每项仅一次且先后约束满足：是\n单资源串行日程：\nA | 开始 0 | 结束 2 | 工期 2\nB | 开始 2 | 结束 5 | 工期 3\nC | 开始 5 | 结束 6 | 工期 1\nD | 开始 6 | 结束 10 | 工期 4\nF | 开始 10 | 结束 11 | 工期 1\nE | 开始 11 | 结束 13 | 工期 2\n总工期：13\n按拓扑顺序每次只安排一项，图为实际时间区间；不声称多资源最优。\nLINE 20 20 460 20\nPOLYGON 30,35 94,35 94,53 30,53\nPOLYGON 94,60 191,60 191,78 94,78\nPOLYGON 191,85 223,85 223,103 191,103\nPOLYGON 223,110 353,110 353,128 223,128\nPOLYGON 353,135 385,135 385,153 353,153\nPOLYGON 385,160 450,160 450,178 385,178"
+          },
+          {
+            "inputs": {
+              "tasks": [],
+              "edges": [],
+              "durations": []
+            },
+            "output": "没有任务，无需生成日程。"
+          }
+        ]
+      },
+      {
+        "title": "入度变0要加入等待队列",
+        "prompt": "错误版减少入度后从不安排新就绪的任务，正常DAG也被误判无日程。修复入队条件，检查独立任务和未知依赖。",
+        "starter": "from collections import deque\nimport re\n\ndef build(tasks,edges,durations):\n    if len(tasks)!=len(durations) or len(tasks)>12 or len(set(tasks))!=len(tasks) or any(not re.fullmatch(r\"[A-L]\",t) for t in tasks):\n        return None,None,\"任务需为不重复的A至L，并有对应工期。\"\n    if any(not 1<=d<=9 for d in durations):\n        return None,None,\"工期必须在1至9之间。\"\n    deps=set()\n    for text in edges:\n        match=re.fullmatch(r\"([A-L])>([A-L])\",text)\n        if not match:\n            return None,None,\"依赖格式须为A>B。\"\n        a,b=match.groups()\n        if a not in tasks or b not in tasks:\n            return None,None,\"依赖引用未知任务。\"\n        if (a,b) in deps:\n            return None,None,\"依赖不能重复。\"\n        deps.add((a,b))\n    return sorted(deps),dict(zip(tasks,durations)),\"\"\n\ndef topo(tasks,deps):\n    successors={t:[] for t in tasks}\n    indegree={t:0 for t in tasks}\n    for a,b in deps:\n        successors[a].append(b);indegree[b]+=1\n    ready=deque(sorted(t for t in tasks if indegree[t]==0))\n    order=[]\n    while ready:\n        task=ready.popleft()\n        order.append(task)\n        for nb in sorted(successors[task]):\n            indegree[nb]-=1\n            if False:\n                ready.append(nb)\n    blocked=sorted(t for t in tasks if t not in order)\n    if len(order)!=len(tasks):\n        return None,blocked\n    return order,blocked\n\ndef valid(tasks,deps,order):\n    return len(order)==len(tasks) and set(order)==set(tasks) and all(order.index(a)<order.index(b) for a,b in deps)\n\ndef schedule(order,durations):\n    result=[];time=0\n    for task in order:\n        finish=time+durations[task]\n        result.append((task,time,finish))\n        time=finish\n    return result,time\n\ndef draw(schedule,total):\n    if not schedule:return\n    print(\"LINE 20 20 460 20\")\n    for i,(task,start,end) in enumerate(schedule):\n        x1=30+420*start//total;x2=30+420*end//total\n        y=35+i*25\n        print(f\"POLYGON {x1},{y} {x2},{y} {x2},{y+18} {x1},{y+18}\")\n\ndef experiment(tasks,edges,durations):\n    deps,duration,error=build(tasks,edges,durations)\n    if error:print(error);return\n    if not tasks:print(\"没有任务，无需生成日程。\");return\n    order,blocked=topo(tasks,deps)\n    print(\"依赖：\"+(\", \".join(f\"{a}>{b}\" for a,b in deps) if deps else \"无\"))\n    if order is None:\n        print(\"检测到循环依赖，未生成日程。\")\n        print(\"未安排任务：[\"+\", \".join(blocked)+\"]\")\n        return\n    if not valid(tasks,deps,order):\n        print(\"日程无效：未覆盖所有任务或违反先后关系。\")\n        return\n    print(\"拓扑顺序：[\"+\", \".join(order)+\"]\")\n    print(\"每项仅一次且先后约束满足：是\")\n    result,total=schedule(order,duration)\n    print(\"单资源串行日程：\")\n    for task,start,end in result:\n        print(f\"{task} | 开始 {start} | 结束 {end} | 工期 {end-start}\")\n    print(f\"总工期：{total}\")\n    print(\"按拓扑顺序每次只安排一项，图为实际时间区间；不声称多资源最优。\")\n    draw(result,total)\n\nexperiment(tasks,edges,durations)",
+        "hints": [
+          "只有所有前驱已安排，后继才能就绪。",
+          "入度减到0时将任务追加到FIFO队尾。",
+          "恢复 if indegree[nb]==0: ready.append(nb)，保持完整覆盖与环检测。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "tasks": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ],
+              "edges": [
+                "A>D",
+                "B>D",
+                "D>E",
+                "C>F"
+              ],
+              "durations": [
+                2,
+                3,
+                1,
+                4,
+                2,
+                1
+              ]
+            },
+            "output": "依赖：A>D, B>D, C>F, D>E\n拓扑顺序：[A, B, C, D, F, E]\n每项仅一次且先后约束满足：是\n单资源串行日程：\nA | 开始 0 | 结束 2 | 工期 2\nB | 开始 2 | 结束 5 | 工期 3\nC | 开始 5 | 结束 6 | 工期 1\nD | 开始 6 | 结束 10 | 工期 4\nF | 开始 10 | 结束 11 | 工期 1\nE | 开始 11 | 结束 13 | 工期 2\n总工期：13\n按拓扑顺序每次只安排一项，图为实际时间区间；不声称多资源最优。\nLINE 20 20 460 20\nPOLYGON 30,35 94,35 94,53 30,53\nPOLYGON 94,60 191,60 191,78 94,78\nPOLYGON 191,85 223,85 223,103 191,103\nPOLYGON 223,110 353,110 353,128 223,128\nPOLYGON 353,135 385,135 385,153 353,153\nPOLYGON 385,160 450,160 450,178 385,178"
+          },
+          {
+            "inputs": {
+              "tasks": [
+                "A",
+                "B"
+              ],
+              "edges": [
+                "A>B"
+              ],
+              "durations": [
+                1,
+                3
+              ]
+            },
+            "output": "依赖：A>B\n拓扑顺序：[A, B]\n每项仅一次且先后约束满足：是\n单资源串行日程：\nA | 开始 0 | 结束 1 | 工期 1\nB | 开始 1 | 结束 4 | 工期 3\n总工期：4\n按拓扑顺序每次只安排一项，图为实际时间区间；不声称多资源最优。\nLINE 20 20 460 20\nPOLYGON 30,35 135,35 135,53 30,53\nPOLYGON 135,60 450,60 450,78 135,78"
+          },
+          {
+            "inputs": {
+              "tasks": [
+                "A",
+                "B",
+                "C"
+              ],
+              "edges": [
+                "A>C"
+              ],
+              "durations": [
+                1,
+                1,
+                1
+              ]
+            },
+            "output": "依赖：A>C\n拓扑顺序：[A, B, C]\n每项仅一次且先后约束满足：是\n单资源串行日程：\nA | 开始 0 | 结束 1 | 工期 1\nB | 开始 1 | 结束 2 | 工期 1\nC | 开始 2 | 结束 3 | 工期 1\n总工期：3\n按拓扑顺序每次只安排一项，图为实际时间区间；不声称多资源最优。\nLINE 20 20 460 20\nPOLYGON 30,35 170,35 170,53 30,53\nPOLYGON 170,60 310,60 310,78 170,78\nPOLYGON 310,85 450,85 450,103 310,103"
+          },
+          {
+            "inputs": {
+              "tasks": [
+                "A",
+                "B"
+              ],
+              "edges": [],
+              "durations": [
+                1,
+                1
+              ]
+            },
+            "output": "依赖：无\n拓扑顺序：[A, B]\n每项仅一次且先后约束满足：是\n单资源串行日程：\nA | 开始 0 | 结束 1 | 工期 1\nB | 开始 1 | 结束 2 | 工期 1\n总工期：2\n按拓扑顺序每次只安排一项，图为实际时间区间；不声称多资源最优。\nLINE 20 20 460 20\nPOLYGON 30,35 240,35 240,53 30,53\nPOLYGON 240,60 450,60 450,78 240,78"
+          },
+          {
+            "inputs": {
+              "tasks": [
+                "A"
+              ],
+              "edges": [
+                "A>Z"
+              ],
+              "durations": [
+                1
+              ]
+            },
+            "output": "依赖格式须为A>B。"
+          },
+          {
+            "inputs": {
+              "tasks": [
+                "A",
+                "B"
+              ],
+              "edges": [
+                "A>B",
+                "B>A"
+              ],
+              "durations": [
+                1,
+                1
+              ]
+            },
+            "output": "依赖：A>B, B>A\n检测到循环依赖，未生成日程。\n未安排任务：[A, B]"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给虚构活动日程取名，修复工期固定为1的问题，使用各任务实际工期。先做六项DAG，再改变工期或新增一条有效依赖，比较总工期；测试独立节点、空任务、循环和非法工期。解释单资源串行可行与最优的区别。",
+      "starter": "from collections import deque\nimport re\n\ndef build(tasks,edges,durations):\n    if len(tasks)!=len(durations) or len(tasks)>12 or len(set(tasks))!=len(tasks) or any(not re.fullmatch(r\"[A-L]\",t) for t in tasks):\n        return None,None,\"任务需为不重复的A至L，并有对应工期。\"\n    if any(not 1<=d<=9 for d in durations):\n        return None,None,\"工期必须在1至9之间。\"\n    deps=set()\n    for text in edges:\n        match=re.fullmatch(r\"([A-L])>([A-L])\",text)\n        if not match:\n            return None,None,\"依赖格式须为A>B。\"\n        a,b=match.groups()\n        if a not in tasks or b not in tasks:\n            return None,None,\"依赖引用未知任务。\"\n        if (a,b) in deps:\n            return None,None,\"依赖不能重复。\"\n        deps.add((a,b))\n    return sorted(deps),dict(zip(tasks,durations)),\"\"\n\ndef topo(tasks,deps):\n    successors={t:[] for t in tasks}\n    indegree={t:0 for t in tasks}\n    for a,b in deps:\n        successors[a].append(b);indegree[b]+=1\n    ready=deque(sorted(t for t in tasks if indegree[t]==0))\n    order=[]\n    while ready:\n        task=ready.popleft()\n        order.append(task)\n        for nb in sorted(successors[task]):\n            indegree[nb]-=1\n            if indegree[nb]==0:\n                ready.append(nb)\n    blocked=sorted(t for t in tasks if t not in order)\n    if len(order)!=len(tasks):\n        return None,blocked\n    return order,blocked\n\ndef valid(tasks,deps,order):\n    return len(order)==len(tasks) and set(order)==set(tasks) and all(order.index(a)<order.index(b) for a,b in deps)\n\ndef schedule(order,durations):\n    result=[];time=0\n    for task in order:\n        finish=time+1  # TODO: 使用该任务实际工期\n        result.append((task,time,finish))\n        time=finish\n    return result,time\n\ndef draw(schedule,total):\n    if not schedule:return\n    print(\"LINE 20 20 460 20\")\n    for i,(task,start,end) in enumerate(schedule):\n        x1=30+420*start//total;x2=30+420*end//total\n        y=35+i*25\n        print(f\"POLYGON {x1},{y} {x2},{y} {x2},{y+18} {x1},{y+18}\")\n\ndef experiment(tasks,edges,durations):\n    deps,duration,error=build(tasks,edges,durations)\n    if error:print(error);return\n    if not tasks:print(\"没有任务，无需生成日程。\");return\n    order,blocked=topo(tasks,deps)\n    print(\"依赖：\"+(\", \".join(f\"{a}>{b}\" for a,b in deps) if deps else \"无\"))\n    if order is None:\n        print(\"检测到循环依赖，未生成日程。\")\n        print(\"未安排任务：[\"+\", \".join(blocked)+\"]\")\n        return\n    if not valid(tasks,deps,order):\n        print(\"日程无效：未覆盖所有任务或违反先后关系。\")\n        return\n    print(\"拓扑顺序：[\"+\", \".join(order)+\"]\")\n    print(\"每项仅一次且先后约束满足：是\")\n    result,total=schedule(order,duration)\n    print(\"单资源串行日程：\")\n    for task,start,end in result:\n        print(f\"{task} | 开始 {start} | 结束 {end} | 工期 {end-start}\")\n    print(f\"总工期：{total}\")\n    print(\"按拓扑顺序每次只安排一项，图为实际时间区间；不声称多资源最优。\")\n    draw(result,total)\n\nexperiment(tasks,edges,durations)"
+    }
+  }
+}

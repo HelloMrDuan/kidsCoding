@@ -4645,7 +4645,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:50 私有先期原型（先修仍todo）：真实Python排序与断言，故意一趟排序和丢重复项；native 12/12，错误6+6，1093组数组穷举中一趟失败778、丢重复失败1077；10练习，固定种子可复现。原V2真实两关6+6、10练习、图形、草稿刷新及三视口。 关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U4-L04/private-prototype/。原录音、正式课件、人工教研/儿童实机账号、PR CI仍待审，不登记开放。"
     },
     {
       "id": "P2-U4-L05",
@@ -4673,7 +4673,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:50 私有先期原型（先修仍todo）：真实tracemalloc独立窗口，交替列表/生成器顺序、相同平方和、3次测中位数；native 12/12、错误6+6、600独立窗口、10练习。实际Pyodide双关6+6、10练习、27实测峰值行及54中位数核对、真实图形和草稿重开三视口。最大规模160时本次实际浏览器列表中位数3148B、生成器472B，仅本次Python分配峰值，不等于整个浏览器内存、不保证其他环境。 关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U4-L05/private-prototype/。原录音、正式课件、人工教研/儿童实机账号、PR CI仍待审，不登记开放。"
     },
     {
       "id": "P2-U4-L06",
@@ -4701,7 +4701,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:50 私有先期原型（先修仍todo）：真实Kahn入度队列、循环拒绝、独立顺序验证与单房间工期区间；native 12/12、错4+3，4166图独立排列对照（3593有环/573无环），10练习；实际原V2双关6+6、10练习、真实日程图、草稿重开及三视口。 关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U4-L06/private-prototype/。原录音、正式课件、人工教研/儿童实机账号、PR CI仍待审，不登记开放。 独立综合项目：真实匿名CSV、Kahn入度队列、房间X/Y、工期和前驱依赖、max(同房间空闲,前驱结束)。独立验证覆盖、工期、前驱及同房间无冲突；同一任务比较串行基线与双房间可行日程，非全局最优。native 12/12错3+3，4165图（3593环）、17804实际资源调度的独立排列/区间/占用网格验证、10练习；实际原V2双关6+6、10练习、真实日程图、草稿重开三视口。与L06分别保存不同ID；个人草图、同伴测试和正式教研仍待。 关闭preview/普通项目404，证据 docs/roadmap/evidence/P2-U4-PROJECT/private-prototype/。六先修仍todo，project_blueprint_not_playable。"
     },
     {
       "id": "P3-U1-L01",
