@@ -1,0 +1,10 @@
+REAL_STATIC_AUDIO_PLAYING recap
+REAL_NATURAL_END recap
+REAL_STATIC_AUDIO_PLAYING opening
+REAL_STATIC_AUDIO_PLAYING objectives
+REAL_NEW_CLIP_STOPS_PREVIOUS_AND_TOGGLE_STOPS
+REAL_STATIC_AUDIO_PLAYING demo
+REAL_STATIC_AUDIO_PLAYING gate-1/task
+REAL_STATIC_AUDIO_PLAYING gate-1/hint-1
+REAL_STATIC_FILES_HTTP [["/audio/coach/private-edge-acceptance/426afb62454749b93ca6a2e3.mp3",206],["/audio/coach/private-edge-acceptance/fd696ffa1177079cd4e6bcc7.mp3",206],["/audio/coach/private-edge-acceptance/c0c80bc42ace3d8095c609b6.mp3",206],["/audio/coach/private-edge-acceptance/6d7deb355dea093da4dc0c98.mp3",206],["/audio/coach/private-edge-acceptance/fc4efd48878d07c7da5cd4b7.mp3",206],["/audio/coach/private-edge-acceptance/f515fb7931dc086e689bcbd6.mp3",206]]
+REAL_CLASSROOM_AUDIO_LIFECYCLE; browser decode/play status, not physical listening or production release

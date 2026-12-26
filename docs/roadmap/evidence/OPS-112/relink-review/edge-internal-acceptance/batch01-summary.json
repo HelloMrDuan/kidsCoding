@@ -1,0 +1,33 @@
+{
+  "generatedJobs": 51,
+  "coveredRefs": 51,
+  "totalMissingJobs": 757,
+  "P1MissingJobs": 416,
+  "completeLessonClipSets": [
+    {
+      "lesson": "P1-U1-L01",
+      "refs": 15
+    },
+    {
+      "lesson": "P1-U1-L02",
+      "refs": 15
+    },
+    {
+      "lesson": "P1-U1-L03",
+      "refs": 15
+    }
+  ],
+  "partialSets": [
+    {
+      "lesson": "P1-U1-L04",
+      "refs": 15,
+      "covered": 6
+    }
+  ],
+  "bytes": 3566448,
+  "durationSeconds": 594.408,
+  "allMp3Nonzero": true,
+  "productionApproved": false,
+  "repositoryAudioIndexAndManifestChanged": false,
+  "temporaryLocalIndexPlaybackTestRestored": true
+}

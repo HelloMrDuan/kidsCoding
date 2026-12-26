@@ -1,0 +1,107 @@
+[
+  {
+    "audioKey": "P1-U1-L01/recap",
+    "speaker": "xiaoxiao",
+    "category": "opening",
+    "text": "以前用 print 把计算结果送到屏幕。这次用它把点和线的指令送到画布。每个点都有两个数，x 越大越靠右，y 越大越靠下。",
+    "file": "/audio/coach/private-edge-acceptance/426afb62454749b93ca6a2e3.mp3"
+  },
+  {
+    "audioKey": "P1-U1-L01/completion",
+    "speaker": "xiaoxiao",
+    "category": "completion",
+    "text": "闭合的四条线围成墙，屋顶的两个底角和墙的两个上角共用坐标。桌面 Python 也可以用 turtle 的 goto 按相同的点序作图。下一课让程序用同一个循环画出不同边数的图形。",
+    "file": "/audio/coach/private-edge-acceptance/8e4bd398229de1ad00cc208d.mp3"
+  },
+  {
+    "audioKey": "P1-U1-L01/demo",
+    "speaker": "xiaoxiao",
+    "category": "task",
+    "text": "先找墙的左上角，向右 160 得到右边，向下 100 得到底边。屋顶的尖顶在墙的正中上方。示范由 Python 输出坐标指令，网页画布连线并填色。先预测左上角从 (160, 170) 改成 (90, 210) 后，屋顶会往哪边移动。",
+    "file": "/audio/coach/private-edge-acceptance/6d7deb355dea093da4dc0c98.mp3"
+  },
+  {
+    "audioKey": "P1-U1-L01/gate-1/hint-1",
+    "speaker": "xiaoxiao",
+    "category": "hint",
+    "text": "给四个墙角标上坐标。最后一条线应该沿着哪一边往上走？",
+    "file": "/audio/coach/private-edge-acceptance/f515fb7931dc086e689bcbd6.mp3"
+  },
+  {
+    "audioKey": "P1-U1-L01/gate-1/hint-2",
+    "speaker": "xiaoxiao",
+    "category": "hint",
+    "text": "左下角和左上角共用 x 坐标 left，左墙的终点 y 是 top。",
+    "file": "/audio/coach/private-edge-acceptance/29b7ee1334997c5d94c354cc.mp3"
+  },
+  {
+    "audioKey": "P1-U1-L01/gate-1/hint-3",
+    "speaker": "xiaoxiao",
+    "category": "hint",
+    "text": "把最后一行改为 print(\"LINE\", left, bottom, left, top)。",
+    "file": "/audio/coach/private-edge-acceptance/61f452d2cc5646e7397d0961.mp3"
+  },
+  {
+    "audioKey": "P1-U1-L01/gate-1/task",
+    "speaker": "xiaoxiao",
+    "category": "task",
+    "text": "运行后观察最后一条墙边。它从左下角出发，却跑到了右上角。让它回到第一条边的起点，保留四条 LINE 指令。移动左上角再试，墙应该仍然闭合。",
+    "file": "/audio/coach/private-edge-acceptance/fc4efd48878d07c7da5cd4b7.mp3"
+  },
+  {
+    "audioKey": "P1-U1-L01/gate-2/hint-1",
+    "speaker": "xiaoxiao",
+    "category": "hint",
+    "text": "在纸上标出墙体两个上角，再看屋顶两个底角分别落在哪里。",
+    "file": "/audio/coach/private-edge-acceptance/14698398e64f8fb1658b5849.mp3"
+  },
+  {
+    "audioKey": "P1-U1-L01/gate-2/hint-2",
+    "speaker": "xiaoxiao",
+    "category": "hint",
+    "text": "屋顶底边的高度应等于墙体上沿的高度，也就是 top。",
+    "file": "/audio/coach/private-edge-acceptance/82bc99144a121930757b4cf6.mp3"
+  },
+  {
+    "audioKey": "P1-U1-L01/gate-2/hint-3",
+    "speaker": "xiaoxiao",
+    "category": "hint",
+    "text": "把 roof_base_y = top - 18 改为 roof_base_y = top，保留第二条 POLYGON 的三个点。",
+    "file": "/audio/coach/private-edge-acceptance/f4dce5cba20ce6e90d004f07.mp3"
+  },
+  {
+    "audioKey": "P1-U1-L01/gate-2/task",
+    "speaker": "xiaoxiao",
+    "category": "task",
+    "text": "两条 POLYGON 指令已经给墙和屋顶填色。屋顶底边却漂在墙上方。修正 roof_base_y，保留尖顶的位置和两条填色指令。试试移动整座房子，确认屋顶仍贴着墙。",
+    "file": "/audio/coach/private-edge-acceptance/6c72e5ea9d7e94e074481f44.mp3"
+  },
+  {
+    "audioKey": "P1-U1-L01/next",
+    "speaker": "xiaoxiao",
+    "category": "completion",
+    "text": "接下来，多边形规律。",
+    "file": "/audio/coach/private-edge-acceptance/80273be80254cf9b86b4ae3a.mp3"
+  },
+  {
+    "audioKey": "P1-U1-L01/objectives",
+    "speaker": "xiaoxiao",
+    "category": "task",
+    "text": "用四条首尾相接的线围成矩形墙体。。让三角屋顶的两端贴合墙体上沿，两条斜边在同一个顶点相接。。用多边形指令填出彩色房子，再用坐标添一个烟囱。",
+    "file": "/audio/coach/private-edge-acceptance/c0c80bc42ace3d8095c609b6.mp3"
+  },
+  {
+    "audioKey": "P1-U1-L01/opening",
+    "speaker": "xiaoxiao",
+    "category": "opening",
+    "text": "美术馆要给村庄展区挂上第一幅彩色小房子。策展人还想试试不同摆放位置，移动墙体时，屋顶也要跟着移动。",
+    "file": "/audio/coach/private-edge-acceptance/fd696ffa1177079cd4e6bcc7.mp3"
+  },
+  {
+    "audioKey": "P1-U1-L01/practice",
+    "speaker": "xiaoxiao",
+    "category": "task",
+    "text": "给美术馆做一座自己的房子。在屋顶一侧添一个四角烟囱，用第三条 POLYGON 填色。烟囱的点也用 left、top 或 peak_y 计算。保存前换一组墙角坐标，检查烟囱能跟着房子走。",
+    "file": "/audio/coach/private-edge-acceptance/a76621345a6c4ac749318568.mp3"
+  }
+]

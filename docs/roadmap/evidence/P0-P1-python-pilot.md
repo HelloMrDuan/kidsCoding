@@ -153,3 +153,5 @@
 - 07:28：[整合候选实机前验收清单](OPS-112/local-integration-review/independent-acceptance-checklist.md)：精确双树加私有资源原L01两独立服务端签发测试访客，A→B退役并隔离作品/A恢复，2虚构进度信封逐字节不变；原L03 375x812 hasTouch实际tap聚焦但船不动无发射、无触屏移动/发射控件，模拟外接键盘真实x360及Space光点，触摸Stop退役。确认纯触屏键盘交互缺口，建议最小V2舞台触屏按键，待负责人批准、不改UI。云机无Docker/CLI/psql，未执行数据库reset、不接生产。正式范围不变，账号、实机、独立教研和许可仍待。
 
 - 08:17：[配音来源与发行输入盘点](OPS-112/relink-review/README.md)：确切main旧目录3440个音频逐一Git SHA/内容SHA256，137590416字节，3870索引/manifest全对应，0缺失/孤立/大小差异；Edge Read Aloud目录标为internal-only且未批准生产。真实Docker续阶段复制全public，不只开放课程；正式发行审查须覆盖旧录音。Azure原晓晓/晓伊四同文对比SSML私有计划0合成，实际授权资源待核，未改音频/部署/扩大范围。
+
+- 09:04：[原免费配音真实补录](OPS-112/relink-review/edge-internal-acceptance/README.md)：用户纠正从未付费，停止Azure开户，未创建收费资源。原edge-tts7.3.1首次TLS失败保留，加载运行环境已配置可信CA仍强制证书/域名验证后原课文真实生成。首批51条真MP3（P1前三课各15/15，第四课6/15），全部实际内容SHA/24kHz单声道/解码非零PCM。原V2首课真实静态6播放/自然结束/切换退役/停止全部通过，临时本机索引恢复，MP3不公开，原声线/正式开放不变。
