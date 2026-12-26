@@ -1,0 +1,195 @@
+{
+  "reference": "from random import Random\nfrom time import perf_counter\nfrom statistics import median\n\ndef make_data(n, seed, ordered):\n    rng = Random(seed)\n    values = [rng.randrange(-1000, 1001) for _ in range(n)]\n    if ordered:\n        values.sort()\n    return values\n\ndef bubble_sort(a):\n    comparisons = 0\n    for end in range(len(a) - 1, 0, -1):\n        for j in range(end):\n            comparisons += 1\n            if a[j] > a[j + 1]:\n                a[j], a[j + 1] = a[j + 1], a[j]\n    return comparisons\n\ndef insertion_sort(a):\n    comparisons = 0\n    for i in range(1, len(a)):\n        item = a[i]\n        j = i - 1\n        while j >= 0:\n            comparisons += 1\n            if a[j] <= item:\n                break\n            a[j + 1] = a[j]\n            j -= 1\n        a[j + 1] = item\n    return comparisons\n\ndef trial(algorithm, original, repeats):\n    expected = sorted(original)\n    counts, timings, outputs = [], [], []\n    for _ in range(repeats):\n        copy = original.copy()\n        start = perf_counter()\n        count = algorithm(copy)\n        elapsed = perf_counter() - start\n        counts.append(count)\n        timings.append(elapsed)\n        outputs.append(copy == expected)\n    return counts, timings, all(outputs), median(timings)\n\ndef elapsed_text(samples):\n    return \"[\" + \", \".join(f\"{t:.6f}\" for t in samples) + \"]\"\n\ndef draw_counts(groups):\n    scale = max(max(pair) for pair in groups) or 1\n    print(\"LINE 20 285 460 285\")\n    for j, (bubble, insertion) in enumerate(groups):\n        for k, count in enumerate([bubble, insertion]):\n            x = 45 + j * 140 + k * 56\n            h = 12 + 210 * count // scale\n            y = 285 - h\n            print(f\"POLYGON {x},285 {x},{y} {x+44},{y} {x+44},285\")\n\ndef experiment(base, seed, ordered, show_time):\n    if not 5 <= base <= 100 or ordered not in (0, 1) or show_time not in (0, 1):\n        print(\"基础规模请输入5到100，已有序和显示实测时间请输入0或1。\")\n        return\n    groups = []\n    for n in (base, 2 * base, 4 * base):\n        original = make_data(n, seed, ordered)\n        untouched = original.copy()\n        second = original.copy()\n        second_before = second.copy()\n        repeats = 3\n        bc, bt, ok_b, bm = trial(bubble_sort, original, repeats)\n        ic, it, ok_i, im = trial(insertion_sort, second, repeats)\n        correct = ok_b and ok_i and len(set(bc)) == len(set(ic)) == 1\n        preserved = original == untouched and second == second_before\n        same = original == second\n        groups.append((bc[0], ic[0]))\n        print(f\"规模 {n} | 冒泡输入 {len(original)} | 插入输入 {len(second)} | 同一输入：{'是' if same else '否'}\")\n        print(f\"比较次数：冒泡 {bc[0]} | 插入 {ic[0]} | 重复：{len(bt)}/{len(it)} | 结果正确：{'是' if correct else '否'} | 原始保留：{'是' if preserved else '否'}\")\n        if show_time:\n            print(f\"实测秒：冒泡 {elapsed_text(bt)} 中位数 {bm:.6f}；插入 {elapsed_text(it)} 中位数 {im:.6f}\")\n    draw_counts(groups)\n\nexperiment(base, seed, ordered, show_time)",
+  "lesson": {
+    "id": "P2-U1-L05",
+    "title": "算法耗时实验",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "上一课比较选择与插入排序，发现同一份数据才能公平比较。本节用固定随机种子，比较冒泡与插入在三种规模上的工作量与真实测量时间。",
+    "objectives": [
+      "用相同随机种子生成三组规模，分别复制同一份数据给两种排序。",
+      "统计实际比较次数，使用 perf_counter 重复测三次并取中位数，而不是用一次时间下结论。",
+      "比较随机和已有序输入的次数，理解小规模的测量波动；用自己设计的实验解释结果。"
+    ],
+    "story": "科学小组准备三只不同大小的数字箱，每只箱用固定种子生成匿名数字。让两个排序程序拿相同的副本，比较实际工作量和耗时。",
+    "concept": "先生成固定种子数据并保留原始，再把副本分别传给冒泡和插入，每次都重新复制。只在排序前后用 perf_counter 计时，三次取中位数；不把生成和复制时间算在排序内。基础规模 n、2n、4n；无提前停止的冒泡比较 n(n−1)/2 次，插入次数依输入顺序变化。实测秒数会因设备和计时精度波动，可能显示零，不能单次断言更快。图从左到右为三组规模，每组左冒泡右插入，柱高是实际比较次数，不是耗时。关卡用可重复的次数和公平性验收，实测时钟不做固定秒数判题。",
+    "summary": "先控制输入，再重复测量；比较次数可重现，秒数会波动。用同一份数据的独立副本，多次取中位数，观察规模翻倍和已有序数据的差异，而不把单次耗时当绝对结论。",
+    "next": {
+      "id": "P2-U1-L06",
+      "title": "整理全班成绩"
+    },
+    "fields": [
+      {
+        "key": "base",
+        "label": "基础规模（5–100，实验 n/2n/4n）",
+        "kind": "number",
+        "initial": "50"
+      },
+      {
+        "key": "seed",
+        "label": "随机种子",
+        "kind": "number",
+        "initial": "42"
+      },
+      {
+        "key": "ordered",
+        "label": "已有序数据（0随机，1有序）",
+        "kind": "number",
+        "initial": "0"
+      },
+      {
+        "key": "show_time",
+        "label": "显示实测时间（0关，1开）",
+        "kind": "number",
+        "initial": "1"
+      }
+    ],
+    "demo": {
+      "source": "from random import Random\nfrom time import perf_counter\nfrom statistics import median\n\ndef make_data(n, seed, ordered):\n    rng = Random(seed)\n    values = [rng.randrange(-1000, 1001) for _ in range(n)]\n    if ordered:\n        values.sort()\n    return values\n\ndef bubble_sort(a):\n    comparisons = 0\n    for end in range(len(a) - 1, 0, -1):\n        for j in range(end):\n            comparisons += 1\n            if a[j] > a[j + 1]:\n                a[j], a[j + 1] = a[j + 1], a[j]\n    return comparisons\n\ndef insertion_sort(a):\n    comparisons = 0\n    for i in range(1, len(a)):\n        item = a[i]\n        j = i - 1\n        while j >= 0:\n            comparisons += 1\n            if a[j] <= item:\n                break\n            a[j + 1] = a[j]\n            j -= 1\n        a[j + 1] = item\n    return comparisons\n\ndef trial(algorithm, original, repeats):\n    expected = sorted(original)\n    counts, timings, outputs = [], [], []\n    for _ in range(repeats):\n        copy = original.copy()\n        start = perf_counter()\n        count = algorithm(copy)\n        elapsed = perf_counter() - start\n        counts.append(count)\n        timings.append(elapsed)\n        outputs.append(copy == expected)\n    return counts, timings, all(outputs), median(timings)\n\ndef elapsed_text(samples):\n    return \"[\" + \", \".join(f\"{t:.6f}\" for t in samples) + \"]\"\n\ndef draw_counts(groups):\n    scale = max(max(pair) for pair in groups) or 1\n    print(\"LINE 20 285 460 285\")\n    for j, (bubble, insertion) in enumerate(groups):\n        for k, count in enumerate([bubble, insertion]):\n            x = 45 + j * 140 + k * 56\n            h = 12 + 210 * count // scale\n            y = 285 - h\n            print(f\"POLYGON {x},285 {x},{y} {x+44},{y} {x+44},285\")\n\ndef experiment(base, seed, ordered, show_time):\n    if not 5 <= base <= 100 or ordered not in (0, 1) or show_time not in (0, 1):\n        print(\"基础规模请输入5到100，已有序和显示实测时间请输入0或1。\")\n        return\n    groups = []\n    for n in (base, 2 * base, 4 * base):\n        original = make_data(n, seed, ordered)\n        untouched = original.copy()\n        second = original.copy()\n        second_before = second.copy()\n        repeats = 3\n        bc, bt, ok_b, bm = trial(bubble_sort, original, repeats)\n        ic, it, ok_i, im = trial(insertion_sort, second, repeats)\n        correct = ok_b and ok_i and len(set(bc)) == len(set(ic)) == 1\n        preserved = original == untouched and second == second_before\n        same = original == second\n        groups.append((bc[0], ic[0]))\n        print(f\"规模 {n} | 冒泡输入 {len(original)} | 插入输入 {len(second)} | 同一输入：{'是' if same else '否'}\")\n        print(f\"比较次数：冒泡 {bc[0]} | 插入 {ic[0]} | 重复：{len(bt)}/{len(it)} | 结果正确：{'是' if correct else '否'} | 原始保留：{'是' if preserved else '否'}\")\n        if show_time:\n            print(f\"实测秒：冒泡 {elapsed_text(bt)} 中位数 {bm:.6f}；插入 {elapsed_text(it)} 中位数 {im:.6f}\")\n    draw_counts(groups)\n\nexperiment(base, seed, ordered, show_time)",
+      "inputs": {
+        "base": 50,
+        "seed": 42,
+        "ordered": 0,
+        "show_time": 1
+      }
+    },
+    "gates": [
+      {
+        "title": "两组算法要拿同一份数据",
+        "prompt": "错误版给插入排序重新随机生成了不同规模和种子的数字。修复为同一份输入的副本，检查三种规模的输入长度、同一输入、结果和比较次数。",
+        "starter": "from random import Random\nfrom time import perf_counter\nfrom statistics import median\n\ndef make_data(n, seed, ordered):\n    rng = Random(seed)\n    values = [rng.randrange(-1000, 1001) for _ in range(n)]\n    if ordered:\n        values.sort()\n    return values\n\ndef bubble_sort(a):\n    comparisons = 0\n    for end in range(len(a) - 1, 0, -1):\n        for j in range(end):\n            comparisons += 1\n            if a[j] > a[j + 1]:\n                a[j], a[j + 1] = a[j + 1], a[j]\n    return comparisons\n\ndef insertion_sort(a):\n    comparisons = 0\n    for i in range(1, len(a)):\n        item = a[i]\n        j = i - 1\n        while j >= 0:\n            comparisons += 1\n            if a[j] <= item:\n                break\n            a[j + 1] = a[j]\n            j -= 1\n        a[j + 1] = item\n    return comparisons\n\ndef trial(algorithm, original, repeats):\n    expected = sorted(original)\n    counts, timings, outputs = [], [], []\n    for _ in range(repeats):\n        copy = original.copy()\n        start = perf_counter()\n        count = algorithm(copy)\n        elapsed = perf_counter() - start\n        counts.append(count)\n        timings.append(elapsed)\n        outputs.append(copy == expected)\n    return counts, timings, all(outputs), median(timings)\n\ndef elapsed_text(samples):\n    return \"[\" + \", \".join(f\"{t:.6f}\" for t in samples) + \"]\"\n\ndef draw_counts(groups):\n    scale = max(max(pair) for pair in groups) or 1\n    print(\"LINE 20 285 460 285\")\n    for j, (bubble, insertion) in enumerate(groups):\n        for k, count in enumerate([bubble, insertion]):\n            x = 45 + j * 140 + k * 56\n            h = 12 + 210 * count // scale\n            y = 285 - h\n            print(f\"POLYGON {x},285 {x},{y} {x+44},{y} {x+44},285\")\n\ndef experiment(base, seed, ordered, show_time):\n    if not 5 <= base <= 100 or ordered not in (0, 1) or show_time not in (0, 1):\n        print(\"基础规模请输入5到100，已有序和显示实测时间请输入0或1。\")\n        return\n    groups = []\n    for n in (base, 2 * base, 4 * base):\n        original = make_data(n, seed, ordered)\n        untouched = original.copy()\n        second = make_data(n + 1, seed + 1, ordered)\n        second_before = second.copy()\n        repeats = 3\n        bc, bt, ok_b, bm = trial(bubble_sort, original, repeats)\n        ic, it, ok_i, im = trial(insertion_sort, second, repeats)\n        correct = ok_b and ok_i and len(set(bc)) == len(set(ic)) == 1\n        preserved = original == untouched and second == second_before\n        same = original == second\n        groups.append((bc[0], ic[0]))\n        print(f\"规模 {n} | 冒泡输入 {len(original)} | 插入输入 {len(second)} | 同一输入：{'是' if same else '否'}\")\n        print(f\"比较次数：冒泡 {bc[0]} | 插入 {ic[0]} | 重复：{len(bt)}/{len(it)} | 结果正确：{'是' if correct else '否'} | 原始保留：{'是' if preserved else '否'}\")\n        if show_time:\n            print(f\"实测秒：冒泡 {elapsed_text(bt)} 中位数 {bm:.6f}；插入 {elapsed_text(it)} 中位数 {im:.6f}\")\n    draw_counts(groups)\n\nexperiment(base, seed, ordered, show_time)",
+        "hints": [
+          "不同箱子大小和初始数字会改变比较次数。",
+          "每个规模只需要一份原始输入。",
+          "将 second = make_data(n + 1, seed + 1, ordered) 改为 second = original.copy()；每次 trial 内仍复制。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "base": 5,
+              "seed": 42,
+              "ordered": 0,
+              "show_time": 0
+            },
+            "output": "规模 5 | 冒泡输入 5 | 插入输入 5 | 同一输入：是\n比较次数：冒泡 10 | 插入 7 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 10 | 冒泡输入 10 | 插入输入 10 | 同一输入：是\n比较次数：冒泡 45 | 插入 33 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 20 | 冒泡输入 20 | 插入输入 20 | 同一输入：是\n比较次数：冒泡 190 | 插入 127 | 重复：3/3 | 结果正确：是 | 原始保留：是\nLINE 20 285 460 285\nPOLYGON 45,285 45,262 89,262 89,285\nPOLYGON 101,285 101,266 145,266 145,285\nPOLYGON 185,285 185,224 229,224 229,285\nPOLYGON 241,285 241,237 285,237 285,285\nPOLYGON 325,285 325,63 369,63 369,285\nPOLYGON 381,285 381,133 425,133 425,285"
+          },
+          {
+            "inputs": {
+              "base": 10,
+              "seed": 7,
+              "ordered": 0,
+              "show_time": 0
+            },
+            "output": "规模 10 | 冒泡输入 10 | 插入输入 10 | 同一输入：是\n比较次数：冒泡 45 | 插入 32 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 20 | 冒泡输入 20 | 插入输入 20 | 同一输入：是\n比较次数：冒泡 190 | 插入 121 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 40 | 冒泡输入 40 | 插入输入 40 | 同一输入：是\n比较次数：冒泡 780 | 插入 398 | 重复：3/3 | 结果正确：是 | 原始保留：是\nLINE 20 285 460 285\nPOLYGON 45,285 45,261 89,261 89,285\nPOLYGON 101,285 101,265 145,265 145,285\nPOLYGON 185,285 185,222 229,222 229,285\nPOLYGON 241,285 241,241 285,241 285,285\nPOLYGON 325,285 325,63 369,63 369,285\nPOLYGON 381,285 381,166 425,166 425,285"
+          },
+          {
+            "inputs": {
+              "base": 20,
+              "seed": -3,
+              "ordered": 0,
+              "show_time": 0
+            },
+            "output": "规模 20 | 冒泡输入 20 | 插入输入 20 | 同一输入：是\n比较次数：冒泡 190 | 插入 120 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 40 | 冒泡输入 40 | 插入输入 40 | 同一输入：是\n比较次数：冒泡 780 | 插入 404 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 80 | 冒泡输入 80 | 插入输入 80 | 同一输入：是\n比较次数：冒泡 3160 | 插入 1564 | 重复：3/3 | 结果正确：是 | 原始保留：是\nLINE 20 285 460 285\nPOLYGON 45,285 45,261 89,261 89,285\nPOLYGON 101,285 101,266 145,266 145,285\nPOLYGON 185,285 185,222 229,222 229,285\nPOLYGON 241,285 241,247 285,247 285,285\nPOLYGON 325,285 325,63 369,63 369,285\nPOLYGON 381,285 381,170 425,170 425,285"
+          },
+          {
+            "inputs": {
+              "base": 100,
+              "seed": 42,
+              "ordered": 0,
+              "show_time": 0
+            },
+            "output": "规模 100 | 冒泡输入 100 | 插入输入 100 | 同一输入：是\n比较次数：冒泡 4950 | 插入 2394 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 200 | 冒泡输入 200 | 插入输入 200 | 同一输入：是\n比较次数：冒泡 19900 | 插入 9485 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 400 | 冒泡输入 400 | 插入输入 400 | 同一输入：是\n比较次数：冒泡 79800 | 插入 39648 | 重复：3/3 | 结果正确：是 | 原始保留：是\nLINE 20 285 460 285\nPOLYGON 45,285 45,260 89,260 89,285\nPOLYGON 101,285 101,267 145,267 145,285\nPOLYGON 185,285 185,221 229,221 229,285\nPOLYGON 241,285 241,249 285,249 285,285\nPOLYGON 325,285 325,63 369,63 369,285\nPOLYGON 381,285 381,169 425,169 425,285"
+          },
+          {
+            "inputs": {
+              "base": 5,
+              "seed": 0,
+              "ordered": 1,
+              "show_time": 0
+            },
+            "output": "规模 5 | 冒泡输入 5 | 插入输入 5 | 同一输入：是\n比较次数：冒泡 10 | 插入 4 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 10 | 冒泡输入 10 | 插入输入 10 | 同一输入：是\n比较次数：冒泡 45 | 插入 9 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 20 | 冒泡输入 20 | 插入输入 20 | 同一输入：是\n比较次数：冒泡 190 | 插入 19 | 重复：3/3 | 结果正确：是 | 原始保留：是\nLINE 20 285 460 285\nPOLYGON 45,285 45,262 89,262 89,285\nPOLYGON 101,285 101,269 145,269 145,285\nPOLYGON 185,285 185,224 229,224 229,285\nPOLYGON 241,285 241,264 285,264 285,285\nPOLYGON 325,285 325,63 369,63 369,285\nPOLYGON 381,285 381,252 425,252 425,285"
+          },
+          {
+            "inputs": {
+              "base": 25,
+              "seed": 23,
+              "ordered": 1,
+              "show_time": 0
+            },
+            "output": "规模 25 | 冒泡输入 25 | 插入输入 25 | 同一输入：是\n比较次数：冒泡 300 | 插入 24 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 50 | 冒泡输入 50 | 插入输入 50 | 同一输入：是\n比较次数：冒泡 1225 | 插入 49 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 100 | 冒泡输入 100 | 插入输入 100 | 同一输入：是\n比较次数：冒泡 4950 | 插入 99 | 重复：3/3 | 结果正确：是 | 原始保留：是\nLINE 20 285 460 285\nPOLYGON 45,285 45,261 89,261 89,285\nPOLYGON 101,285 101,272 145,272 145,285\nPOLYGON 185,285 185,222 229,222 229,285\nPOLYGON 241,285 241,271 285,271 285,285\nPOLYGON 325,285 325,63 369,63 369,285\nPOLYGON 381,285 381,269 425,269 425,285"
+          }
+        ]
+      },
+      {
+        "title": "一次计时不能代表实验",
+        "prompt": "错误版每种算法只运行一次。改为三次独立排序，保留中位数计算。关卡比较确定的重复次数和比较次数，不要求时间等于固定数。",
+        "starter": "from random import Random\nfrom time import perf_counter\nfrom statistics import median\n\ndef make_data(n, seed, ordered):\n    rng = Random(seed)\n    values = [rng.randrange(-1000, 1001) for _ in range(n)]\n    if ordered:\n        values.sort()\n    return values\n\ndef bubble_sort(a):\n    comparisons = 0\n    for end in range(len(a) - 1, 0, -1):\n        for j in range(end):\n            comparisons += 1\n            if a[j] > a[j + 1]:\n                a[j], a[j + 1] = a[j + 1], a[j]\n    return comparisons\n\ndef insertion_sort(a):\n    comparisons = 0\n    for i in range(1, len(a)):\n        item = a[i]\n        j = i - 1\n        while j >= 0:\n            comparisons += 1\n            if a[j] <= item:\n                break\n            a[j + 1] = a[j]\n            j -= 1\n        a[j + 1] = item\n    return comparisons\n\ndef trial(algorithm, original, repeats):\n    expected = sorted(original)\n    counts, timings, outputs = [], [], []\n    for _ in range(repeats):\n        copy = original.copy()\n        start = perf_counter()\n        count = algorithm(copy)\n        elapsed = perf_counter() - start\n        counts.append(count)\n        timings.append(elapsed)\n        outputs.append(copy == expected)\n    return counts, timings, all(outputs), median(timings)\n\ndef elapsed_text(samples):\n    return \"[\" + \", \".join(f\"{t:.6f}\" for t in samples) + \"]\"\n\ndef draw_counts(groups):\n    scale = max(max(pair) for pair in groups) or 1\n    print(\"LINE 20 285 460 285\")\n    for j, (bubble, insertion) in enumerate(groups):\n        for k, count in enumerate([bubble, insertion]):\n            x = 45 + j * 140 + k * 56\n            h = 12 + 210 * count // scale\n            y = 285 - h\n            print(f\"POLYGON {x},285 {x},{y} {x+44},{y} {x+44},285\")\n\ndef experiment(base, seed, ordered, show_time):\n    if not 5 <= base <= 100 or ordered not in (0, 1) or show_time not in (0, 1):\n        print(\"基础规模请输入5到100，已有序和显示实测时间请输入0或1。\")\n        return\n    groups = []\n    for n in (base, 2 * base, 4 * base):\n        original = make_data(n, seed, ordered)\n        untouched = original.copy()\n        second = original.copy()\n        second_before = second.copy()\n        repeats = 1\n        bc, bt, ok_b, bm = trial(bubble_sort, original, repeats)\n        ic, it, ok_i, im = trial(insertion_sort, second, repeats)\n        correct = ok_b and ok_i and len(set(bc)) == len(set(ic)) == 1\n        preserved = original == untouched and second == second_before\n        same = original == second\n        groups.append((bc[0], ic[0]))\n        print(f\"规模 {n} | 冒泡输入 {len(original)} | 插入输入 {len(second)} | 同一输入：{'是' if same else '否'}\")\n        print(f\"比较次数：冒泡 {bc[0]} | 插入 {ic[0]} | 重复：{len(bt)}/{len(it)} | 结果正确：{'是' if correct else '否'} | 原始保留：{'是' if preserved else '否'}\")\n        if show_time:\n            print(f\"实测秒：冒泡 {elapsed_text(bt)} 中位数 {bm:.6f}；插入 {elapsed_text(it)} 中位数 {im:.6f}\")\n    draw_counts(groups)\n\nexperiment(base, seed, ordered, show_time)",
+        "hints": [
+          "时钟和设备状态会让一次测量偏离通常情况。",
+          "每次都应从未排序的独立副本开始。",
+          "将 repeats = 1 改为 repeats = 3；保留 trial 中的 perf_counter 和 median(timings)。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "base": 5,
+              "seed": 42,
+              "ordered": 0,
+              "show_time": 0
+            },
+            "output": "规模 5 | 冒泡输入 5 | 插入输入 5 | 同一输入：是\n比较次数：冒泡 10 | 插入 7 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 10 | 冒泡输入 10 | 插入输入 10 | 同一输入：是\n比较次数：冒泡 45 | 插入 33 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 20 | 冒泡输入 20 | 插入输入 20 | 同一输入：是\n比较次数：冒泡 190 | 插入 127 | 重复：3/3 | 结果正确：是 | 原始保留：是\nLINE 20 285 460 285\nPOLYGON 45,285 45,262 89,262 89,285\nPOLYGON 101,285 101,266 145,266 145,285\nPOLYGON 185,285 185,224 229,224 229,285\nPOLYGON 241,285 241,237 285,237 285,285\nPOLYGON 325,285 325,63 369,63 369,285\nPOLYGON 381,285 381,133 425,133 425,285"
+          },
+          {
+            "inputs": {
+              "base": 10,
+              "seed": 42,
+              "ordered": 1,
+              "show_time": 0
+            },
+            "output": "规模 10 | 冒泡输入 10 | 插入输入 10 | 同一输入：是\n比较次数：冒泡 45 | 插入 9 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 20 | 冒泡输入 20 | 插入输入 20 | 同一输入：是\n比较次数：冒泡 190 | 插入 19 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 40 | 冒泡输入 40 | 插入输入 40 | 同一输入：是\n比较次数：冒泡 780 | 插入 39 | 重复：3/3 | 结果正确：是 | 原始保留：是\nLINE 20 285 460 285\nPOLYGON 45,285 45,261 89,261 89,285\nPOLYGON 101,285 101,271 145,271 145,285\nPOLYGON 185,285 185,222 229,222 229,285\nPOLYGON 241,285 241,268 285,268 285,285\nPOLYGON 325,285 325,63 369,63 369,285\nPOLYGON 381,285 381,263 425,263 425,285"
+          },
+          {
+            "inputs": {
+              "base": 20,
+              "seed": 8,
+              "ordered": 0,
+              "show_time": 0
+            },
+            "output": "规模 20 | 冒泡输入 20 | 插入输入 20 | 同一输入：是\n比较次数：冒泡 190 | 插入 102 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 40 | 冒泡输入 40 | 插入输入 40 | 同一输入：是\n比较次数：冒泡 780 | 插入 350 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 80 | 冒泡输入 80 | 插入输入 80 | 同一输入：是\n比较次数：冒泡 3160 | 插入 1484 | 重复：3/3 | 结果正确：是 | 原始保留：是\nLINE 20 285 460 285\nPOLYGON 45,285 45,261 89,261 89,285\nPOLYGON 101,285 101,267 145,267 145,285\nPOLYGON 185,285 185,222 229,222 229,285\nPOLYGON 241,285 241,250 285,250 285,285\nPOLYGON 325,285 325,63 369,63 369,285\nPOLYGON 381,285 381,175 425,175 425,285"
+          },
+          {
+            "inputs": {
+              "base": 50,
+              "seed": 12,
+              "ordered": 0,
+              "show_time": 0
+            },
+            "output": "规模 50 | 冒泡输入 50 | 插入输入 50 | 同一输入：是\n比较次数：冒泡 1225 | 插入 594 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 100 | 冒泡输入 100 | 插入输入 100 | 同一输入：是\n比较次数：冒泡 4950 | 插入 2345 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 200 | 冒泡输入 200 | 插入输入 200 | 同一输入：是\n比较次数：冒泡 19900 | 插入 10292 | 重复：3/3 | 结果正确：是 | 原始保留：是\nLINE 20 285 460 285\nPOLYGON 45,285 45,261 89,261 89,285\nPOLYGON 101,285 101,267 145,267 145,285\nPOLYGON 185,285 185,221 229,221 229,285\nPOLYGON 241,285 241,249 285,249 285,285\nPOLYGON 325,285 325,63 369,63 369,285\nPOLYGON 381,285 381,165 425,165 425,285"
+          },
+          {
+            "inputs": {
+              "base": 100,
+              "seed": 42,
+              "ordered": 1,
+              "show_time": 0
+            },
+            "output": "规模 100 | 冒泡输入 100 | 插入输入 100 | 同一输入：是\n比较次数：冒泡 4950 | 插入 99 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 200 | 冒泡输入 200 | 插入输入 200 | 同一输入：是\n比较次数：冒泡 19900 | 插入 199 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 400 | 冒泡输入 400 | 插入输入 400 | 同一输入：是\n比较次数：冒泡 79800 | 插入 399 | 重复：3/3 | 结果正确：是 | 原始保留：是\nLINE 20 285 460 285\nPOLYGON 45,285 45,260 89,260 89,285\nPOLYGON 101,285 101,273 145,273 145,285\nPOLYGON 185,285 185,221 229,221 229,285\nPOLYGON 241,285 241,273 285,273 285,285\nPOLYGON 325,285 325,63 369,63 369,285\nPOLYGON 381,285 381,272 425,272 425,285"
+          },
+          {
+            "inputs": {
+              "base": 5,
+              "seed": -5,
+              "ordered": 0,
+              "show_time": 0
+            },
+            "output": "规模 5 | 冒泡输入 5 | 插入输入 5 | 同一输入：是\n比较次数：冒泡 10 | 插入 6 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 10 | 冒泡输入 10 | 插入输入 10 | 同一输入：是\n比较次数：冒泡 45 | 插入 24 | 重复：3/3 | 结果正确：是 | 原始保留：是\n规模 20 | 冒泡输入 20 | 插入输入 20 | 同一输入：是\n比较次数：冒泡 190 | 插入 119 | 重复：3/3 | 结果正确：是 | 原始保留：是\nLINE 20 285 460 285\nPOLYGON 45,285 45,262 89,262 89,285\nPOLYGON 101,285 101,267 145,267 145,285\nPOLYGON 185,285 185,224 229,224 229,285\nPOLYGON 241,285 241,247 285,247 285,285\nPOLYGON 325,285 325,63 369,63 369,285\nPOLYGON 381,285 381,142 425,142 425,285"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给科学实验取名，修复 if False，使显示开关能输出每组算法三次实际耗时和中位数。固定同一随机种子，先测随机数据，再改已有序为1，观察三组规模的比较次数和计时波动；自选一个基础规模再比较。不承诺哪种算法一定更快。",
+      "starter": "from random import Random\nfrom time import perf_counter\nfrom statistics import median\n\ndef make_data(n, seed, ordered):\n    rng = Random(seed)\n    values = [rng.randrange(-1000, 1001) for _ in range(n)]\n    if ordered:\n        values.sort()\n    return values\n\ndef bubble_sort(a):\n    comparisons = 0\n    for end in range(len(a) - 1, 0, -1):\n        for j in range(end):\n            comparisons += 1\n            if a[j] > a[j + 1]:\n                a[j], a[j + 1] = a[j + 1], a[j]\n    return comparisons\n\ndef insertion_sort(a):\n    comparisons = 0\n    for i in range(1, len(a)):\n        item = a[i]\n        j = i - 1\n        while j >= 0:\n            comparisons += 1\n            if a[j] <= item:\n                break\n            a[j + 1] = a[j]\n            j -= 1\n        a[j + 1] = item\n    return comparisons\n\ndef trial(algorithm, original, repeats):\n    expected = sorted(original)\n    counts, timings, outputs = [], [], []\n    for _ in range(repeats):\n        copy = original.copy()\n        start = perf_counter()\n        count = algorithm(copy)\n        elapsed = perf_counter() - start\n        counts.append(count)\n        timings.append(elapsed)\n        outputs.append(copy == expected)\n    return counts, timings, all(outputs), median(timings)\n\ndef elapsed_text(samples):\n    return \"[\" + \", \".join(f\"{t:.6f}\" for t in samples) + \"]\"\n\ndef draw_counts(groups):\n    scale = max(max(pair) for pair in groups) or 1\n    print(\"LINE 20 285 460 285\")\n    for j, (bubble, insertion) in enumerate(groups):\n        for k, count in enumerate([bubble, insertion]):\n            x = 45 + j * 140 + k * 56\n            h = 12 + 210 * count // scale\n            y = 285 - h\n            print(f\"POLYGON {x},285 {x},{y} {x+44},{y} {x+44},285\")\n\ndef experiment(base, seed, ordered, show_time):\n    if not 5 <= base <= 100 or ordered not in (0, 1) or show_time not in (0, 1):\n        print(\"基础规模请输入5到100，已有序和显示实测时间请输入0或1。\")\n        return\n    groups = []\n    for n in (base, 2 * base, 4 * base):\n        original = make_data(n, seed, ordered)\n        untouched = original.copy()\n        second = original.copy()\n        second_before = second.copy()\n        repeats = 3\n        bc, bt, ok_b, bm = trial(bubble_sort, original, repeats)\n        ic, it, ok_i, im = trial(insertion_sort, second, repeats)\n        correct = ok_b and ok_i and len(set(bc)) == len(set(ic)) == 1\n        preserved = original == untouched and second == second_before\n        same = original == second\n        groups.append((bc[0], ic[0]))\n        print(f\"规模 {n} | 冒泡输入 {len(original)} | 插入输入 {len(second)} | 同一输入：{'是' if same else '否'}\")\n        print(f\"比较次数：冒泡 {bc[0]} | 插入 {ic[0]} | 重复：{len(bt)}/{len(it)} | 结果正确：{'是' if correct else '否'} | 原始保留：{'是' if preserved else '否'}\")\n        if False:  # TODO: 根据显示实测时间开关输出真实样本\n            print(f\"实测秒：冒泡 {elapsed_text(bt)} 中位数 {bm:.6f}；插入 {elapsed_text(it)} 中位数 {im:.6f}\")\n    draw_counts(groups)\n\nexperiment(base, seed, ordered, show_time)"
+    }
+  }
+}
