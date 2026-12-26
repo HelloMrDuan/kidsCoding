@@ -1,0 +1,44 @@
+{
+  "scope": "fixed fictional original references only; no actual model or student data",
+  "units": [
+    {
+      "unit": "A0-U1",
+      "positive": 180,
+      "negative": 180,
+      "browserCases": 360,
+      "externalRequests": 0
+    },
+    {
+      "unit": "A0-U2",
+      "positive": 210,
+      "negative": 210,
+      "browserCases": 420,
+      "externalRequests": 0
+    },
+    {
+      "unit": "A0-U3",
+      "positive": 210,
+      "negative": 210,
+      "browserCases": 420,
+      "externalRequests": 0
+    },
+    {
+      "unit": "A0-U4",
+      "positive": 210,
+      "negative": 210,
+      "browserCases": 420,
+      "externalRequests": 0
+    }
+  ],
+  "totals": {
+    "positive": 810,
+    "negative": 810,
+    "browserCases": 1620,
+    "externalRequests": 0,
+    "originalL01UnitTestsPassed": 8,
+    "actualTrustedPythonPrograms": 10
+  },
+  "formalCatalogChanged": false,
+  "productionApproved": false,
+  "recordingAuthorized": false
+}
