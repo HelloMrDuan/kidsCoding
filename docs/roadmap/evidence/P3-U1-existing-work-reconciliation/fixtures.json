@@ -1,0 +1,306 @@
+{
+  "main": {
+    "P3-U1-L01": {
+      "title": "第1课 · 读写日记文本",
+      "prompt": "编写 diary_entry(csv_text, date) 函数。先用 csv.DictReader 读出表头为日期、心情、日记的 CSV，找到指定日期的一行，再用 csv.DictWriter 把表头和这一行写回成新的 CSV 文本并返回。找不到日期或 CSV 为空时抛出 ValueError。日记里含英文逗号时，csv 必须自动加引号，手工拼字符串不算通过。数据全部是虚构示例，不含真实个人信息。",
+      "argLabels": [
+        "日记 CSV 文本",
+        "日期"
+      ],
+      "startCode": "import csv\nimport io\n\ndef diary_entry(csv_text, date):\n    # 先用 csv.DictReader 读，再用 csv.DictWriter 写回表头和找到的一行\n    return \"待完成\"",
+      "cases": [
+        {
+          "function": "diary_entry",
+          "args": [
+            "日期,心情,日记\n2026-10-01,开心,今天学会了CSV\n2026-10-02,平静,\"复习了昨天的笔记, 还画了图\"\n",
+            "2026-10-01"
+          ],
+          "expected": "日期,心情,日记\n2026-10-01,开心,今天学会了CSV\n"
+        },
+        {
+          "function": "diary_entry",
+          "args": [
+            "日期,心情,日记\n2026-10-01,开心,今天学会了CSV\n2026-10-02,平静,\"复习了昨天的笔记, 还画了图\"\n",
+            "2026-10-02"
+          ],
+          "expected": "日期,心情,日记\n2026-10-02,平静,\"复习了昨天的笔记, 还画了图\"\n"
+        },
+        {
+          "function": "diary_entry",
+          "args": [
+            "日期,心情,日记\n2026-10-01,开心,今天学会了CSV\n",
+            "2026-10-03"
+          ],
+          "expected": "ERROR:ValueError"
+        },
+        {
+          "function": "diary_entry",
+          "args": [
+            "",
+            "2026-10-01"
+          ],
+          "expected": "ERROR:ValueError"
+        },
+        {
+          "function": "diary_entry",
+          "args": [
+            "日期,心情,日记\n",
+            "2026-10-01"
+          ],
+          "expected": "ERROR:ValueError"
+        }
+      ],
+      "hint": "提示：用 csv.DictReader(io.StringIO(csv_text)) 读行，日期相等就用 csv.DictWriter 写回表头和这一行，找不到就 raise ValueError(\"没有找到这一天的日记\")。"
+    },
+    "P3-U1-L02": {
+      "title": "第2课 · 制作CSV记账表",
+      "prompt": "编写 ledger_row(item, amount, category) 函数。用 csv.writer 生成一行记账表：项目、金额、类别。先去除项目和类别首尾空格，空值时抛出 ValueError；金额必须能转成数字，否则抛出 ValueError，输出统一保留两位小数。项目含英文逗号时，csv.writer 必须自动加引号，手工拼逗号不算通过。写完一行后要能读回验证：用 csv.reader 读这一行，字段数必须是 3，金额字段必须是两位小数。数据全部是虚构示例，不含真实个人信息。",
+      "argLabels": [
+        "项目",
+        "金额",
+        "类别"
+      ],
+      "startCode": "import csv\nimport io\n\ndef ledger_row(item, amount, category):\n    # 先 strip 去空格、校验空值和金额，再用 csv.writer 写一行\n    return \"待完成\"",
+      "cases": [
+        {
+          "function": "ledger_row",
+          "args": [
+            "早餐",
+            "12.5",
+            "饮食"
+          ],
+          "expected": "早餐,12.50,饮食"
+        },
+        {
+          "function": "ledger_row",
+          "args": [
+            "书,笔记本",
+            "30",
+            "学习"
+          ],
+          "expected": "\"书,笔记本\",30.00,学习"
+        },
+        {
+          "function": "ledger_row",
+          "args": [
+            "",
+            "10",
+            "饮食"
+          ],
+          "expected": "ERROR:ValueError"
+        },
+        {
+          "function": "ledger_row",
+          "args": [
+            "午餐",
+            "abc",
+            "饮食"
+          ],
+          "expected": "ERROR:ValueError"
+        }
+      ],
+      "hint": "提示：item = item.strip()，category = category.strip()；空值或 float(amount) 失败就 raise ValueError；用 csv.writer 写 [item, f\"{float(amount):.2f}\", category]，含逗号的项目会自动加引号。"
+    },
+    "P3-U1-L03": {
+      "title": "第3课 · JSON通讯录",
+      "prompt": "编写 contact_card(json_text, name) 函数。用 json.loads 解析通讯录 JSON 文本（联系人列表，每项含姓名、电话），找到姓名相同的一项，返回“姓名：…；电话：…”。姓名去空格后为空、JSON 解析失败、通讯录不是列表、找不到姓名时都抛出 ValueError。请只用虚构联系人和分机号，不填真实姓名、电话或住址。",
+      "argLabels": [
+        "通讯录 JSON 文本",
+        "姓名"
+      ],
+      "startCode": "import json\n\ndef contact_card(json_text, name):\n    # 先 strip 姓名、json.loads 解析，再按姓名查找\n    return \"待完成\"",
+      "cases": [
+        {
+          "function": "contact_card",
+          "args": [
+            "[{\"姓名\": \"小雨\", \"电话\": \"分机101\"}, {\"姓名\": \"乐乐\", \"电话\": \"分机102\"}]",
+            "小雨"
+          ],
+          "expected": "姓名：小雨；电话：分机101"
+        },
+        {
+          "function": "contact_card",
+          "args": [
+            "[{\"姓名\": \"小雨\", \"电话\": \"分机101\"}, {\"姓名\": \"乐乐\", \"电话\": \"分机102\"}]",
+            "乐乐"
+          ],
+          "expected": "姓名：乐乐；电话：分机102"
+        },
+        {
+          "function": "contact_card",
+          "args": [
+            "[{\"姓名\": \"小雨\", \"电话\": \"分机101\"}]",
+            "阿星"
+          ],
+          "expected": "ERROR:ValueError"
+        },
+        {
+          "function": "contact_card",
+          "args": [
+            "不是 JSON",
+            "小雨"
+          ],
+          "expected": "ERROR:ValueError"
+        }
+      ],
+      "hint": "提示：name = name.strip()，空值先 raise ValueError；try 用 json.loads 解析，失败转 ValueError；列表里按 person.get(\"姓名\") == name 查找，找到就返回 f\"姓名：{name}；电话：{person.get(\"电话\", \"\")}\"，找不到 raise ValueError。"
+    },
+    "P3-U2-L02": {
+      "title": "第2课 · 天气数据折线图",
+      "prompt": "编写 line_chart(csv_text, height) 函数。先用 csv.DictReader 读出天气记录表（表头 日期,温度），再把温度归一化到折线图上：温度最低的点在最底行，最高的点在最顶行，中间按比例四舍五入到最近行；每行从左到右按日期顺序画点，有点的列画 *，无点的列留空格，每行去掉尾部空格后按从顶到底拼接成文本折线图并返回。height 是图的高度（行数，字符串，如 \"5\"）。记录少于 2 条、温度为空或不是数字、height 不是大于 1 的整数、所有温度相同时都抛出 ValueError。数据全部是虚构示例。",
+      "argLabels": [
+        "天气记录 CSV 文本",
+        "图的高度（行数）"
+      ],
+      "startCode": "import csv\nimport io\n\ndef line_chart(csv_text, height):\n    # 先 DictReader 读表，再归一化温度画文本折线图\n    return \"待完成\"",
+      "cases": [
+        {
+          "function": "line_chart",
+          "args": [
+            "日期,温度\n2026-10-01,20\n2026-10-02,23\n2026-10-03,26\n2026-10-04,29\n2026-10-05,32\n",
+            "5"
+          ],
+          "expected": "    *\n   *\n  *\n *\n*"
+        },
+        {
+          "function": "line_chart",
+          "args": [
+            "日期,温度\n2026-10-01,30\n2026-10-02,28\n2026-10-03,26\n",
+            "3"
+          ],
+          "expected": "*\n *\n  *"
+        },
+        {
+          "function": "line_chart",
+          "args": [
+            "日期,温度\n2026-10-01,20\n2026-10-02,\n",
+            "5"
+          ],
+          "expected": "ERROR:ValueError"
+        },
+        {
+          "function": "line_chart",
+          "args": [
+            "日期,温度\n2026-10-01,20\n2026-10-02,abc\n",
+            "5"
+          ],
+          "expected": "ERROR:ValueError"
+        },
+        {
+          "function": "line_chart",
+          "args": [
+            "日期,温度\n2026-10-01,20\n2026-10-02,23\n",
+            "1"
+          ],
+          "expected": "ERROR:ValueError"
+        }
+      ],
+      "hint": "提示：h = int(height)，小于 2 就 raise ValueError；temps 用 float() 转换，失败或为空就 raise ValueError；记录少于 2 条或最高等于最低就 raise ValueError；每点行号 round((t - 最低) / (最高 - 最低) * (h - 1))，从顶行到底行画 *，每行 rstrip() 后用换行拼接。"
+    }
+  },
+  "l04": {
+    "title": "第4课 · 文件名批量整理",
+    "prompt": "编写 clean_filenames(json_text, sep) 函数。先用 json.loads 解析一个文件名的 JSON 列表（接上节 JSON 解析），再批量清理每一个文件名：去除首尾空格、把空格换成 sep（如下划线或短横线）、删除 / \\ : * ? \" < > | 等非法字符；sep 为空、清理后为空的文件名、JSON 解析失败、输入不是列表时都抛出 ValueError。最后用 json.dumps（ensure_ascii=False）把清理后的文件名列表写回成 JSON 文本并返回。数据全部是虚构示例。",
+    "argLabels": [
+      "文件名 JSON 列表",
+      "空格替换符"
+    ],
+    "startCode": "import json\nimport re\n\ndef clean_filenames(json_text, sep):\n    # 先 json.loads 解析列表，再逐个清理，最后 json.dumps 写回\n    return \"待完成\"",
+    "cases": [
+      {
+        "function": "clean_filenames",
+        "args": [
+          "[\"我的 日记.txt\", \"报告 2026 v1.md\", \"a/b:c*.txt\"]",
+          "_"
+        ],
+        "expected": "[\"我的_日记.txt\", \"报告_2026_v1.md\", \"abc.txt\"]"
+      },
+      {
+        "function": "clean_filenames",
+        "args": [
+          "[\"照片 1.png\", \"笔记:草稿.md\"]",
+          "-"
+        ],
+        "expected": "[\"照片-1.png\", \"笔记草稿.md\"]"
+      },
+      {
+        "function": "clean_filenames",
+        "args": [
+          "[\"///\"]",
+          "_"
+        ],
+        "expected": "ERROR:ValueError"
+      },
+      {
+        "function": "clean_filenames",
+        "args": [
+          "不是 JSON",
+          "_"
+        ],
+        "expected": "ERROR:ValueError"
+      },
+      {
+        "function": "clean_filenames",
+        "args": [
+          "[\"文件.txt\"]",
+          ""
+        ],
+        "expected": "ERROR:ValueError"
+      },
+      {
+        "function": "clean_filenames",
+        "args": [
+          "{\"文件\": \"a.txt\"}",
+          "_"
+        ],
+        "expected": "ERROR:ValueError"
+      }
+    ],
+    "hint": "提示：sep 为空先 raise ValueError；names = json.loads(json_text)，不是列表就 raise ValueError；每个名字 strip() 后把空格换成 sep，再用 re.sub 删除非法字符，清理后为空就 raise ValueError；最后 return json.dumps(cleaned, ensure_ascii=False)。"
+  },
+  "l05": {
+    "title": "第5课 · 数据清洗缺失值",
+    "prompt": "编写 clean_table(csv_text, fill_value) 函数。先用 csv.DictReader 读出一张 CSV 表格，再逐行、逐列清洗：把空值（空字符串或只有空格）换成 fill_value，其他值去空格后原样保留；最后用 csv.DictWriter 把同一表头、同一行数、同一顺序的表格写回成 CSV 文本并返回。CSV 为空、没有表头、fill_value 为空时都抛出 ValueError。注意：只替换单个值不算表格清洗，必须整张表读入、清洗、写回，并验证行数不变。数据全部是虚构示例。",
+    "argLabels": [
+      "CSV 表格文本",
+      "填充值"
+    ],
+    "startCode": "import csv\nimport io\n\ndef clean_table(csv_text, fill_value):\n    # 先 DictReader 读表，再逐格清洗，最后 DictWriter 写回\n    return \"待完成\"",
+    "cases": [
+      {
+        "function": "clean_table",
+        "args": [
+          "姓名,分数\n小雨,90\n乐乐,\n阿星,85\n",
+          "0"
+        ],
+        "expected": "姓名,分数\n小雨,90\n乐乐,0\n阿星,85\n"
+      },
+      {
+        "function": "clean_table",
+        "args": [
+          "姓名,城市,分数\n小雨,,90\n乐乐,北京,\n",
+          "未知"
+        ],
+        "expected": "姓名,城市,分数\n小雨,未知,90\n乐乐,北京,未知\n"
+      },
+      {
+        "function": "clean_table",
+        "args": [
+          "",
+          "未知"
+        ],
+        "expected": "ERROR:ValueError"
+      },
+      {
+        "function": "clean_table",
+        "args": [
+          "姓名,分数\n小雨,90\n",
+          ""
+        ],
+        "expected": "ERROR:ValueError"
+      }
+    ],
+    "hint": "提示：fill = fill_value.strip()，为空先 raise ValueError；reader = csv.DictReader(io.StringIO(csv_text))，没有 fieldnames 就 raise ValueError；每行把 strip() 后为空的格子换成 fill；用 csv.DictWriter 写回同一 fieldnames，lineterminator=\"\\n\"，行数必须和输入一致。"
+  },
+  "l04OriginalE2ESolution": "import json\nimport re\n\ndef clean_filenames(json_text, sep):\n    if not sep:\n        raise ValueError(\"分隔符为空\")\n    try:\n        names = json.loads(json_text)\n    except Exception:\n        raise ValueError(\"JSON 解析失败\")\n    if not isinstance(names, list):\n        raise ValueError(\"输入不是列表\")\n    cleaned = []\n    for name in names:\n        if not isinstance(name, str):\n            raise ValueError(\"文件名不是字符串\")\n        s = name.strip().replace(' ', sep)\n        s = re.sub(r'[/\\\\:*?\"<>|]', '', s)\n        if not s:\n            raise ValueError(\"清理后为空\")\n        cleaned.append(s)\n    return json.dumps(cleaned, ensure_ascii=False)"
+}

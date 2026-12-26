@@ -1,0 +1,22 @@
+REAL_DEMO {"bars":["60,280 60,114 130,114 130,280","190,280 190,80 260,80 260,280","320,280 320,180 390,180 390,280"],"dots":[]}
+REAL_STARTER_FAIL 1 3
+REAL_GATE 1 6 passed
+REAL_STARTER_FAIL 2 3
+REAL_GATE 2 6 passed
+REAL_PRACTICE {"log_text":"day,subject,minutes|D1,Math,20|D1,Read,15|D2,Math,10|D2,Code,25|D3,Read,abc","selected":"ALL","label":"我的 周报"}  {"bars":["60,280 60,114 130,114 130,280","190,280 190,80 260,80 260,280","320,280 320,180 390,180 390,280"],"dots":[]}
+REAL_PRACTICE {"log_text":"day,subject,minutes|D1,Math,20|D1,Read,15|D2,Math,10|D2,Code,25|D3,Read,abc","selected":"ALL","label":"我的 周报"}  {"bars":["60,280 60,114 130,114 130,280","190,280 190,80 260,80 260,280","320,280 320,180 390,180 390,280"],"dots":[]}
+REAL_PRACTICE {"log_text":"day,subject,minutes|D1,Math,20|D1,Read,15|D2,Math,10|D2,Code,25|D3,Read,abc","selected":"D1","label":"我的 周报"}  {"bars":["60,280 60,80 130,80 130,280","190,280 190,130 260,130 260,280"],"dots":[]}
+REAL_PRACTICE {"log_text":"day,subject,minutes|D1,Math,20|D1,Read,15|D2,Math,10|D2,Code,25|D3,Read,abc","selected":"D2","label":"我的 周报"}  {"bars":["60,280 60,80 130,80 130,280","190,280 190,200 260,200 260,280"],"dots":[]}
+REAL_PRACTICE {"log_text":"day,subject,minutes|D1,Math,20|D1,Read,15|D2,Math,10|D2,Code,25|D3,Read,abc","selected":"D7","label":"我的 周报"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"log_text":"day,subject,minutes","selected":"ALL","label":"我的 周报"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"log_text":"day,subject,minutes|D1,Math,20|D1,Read,15|D2,Math,10|D2,Code,25|D3,Read,abc","selected":"D0","label":"我的 周报"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"log_text":"day,subject,minutes|D1,Math,20|D1,Read,15|D2,Math,10|D2,Code,25|D3,Read,abc","selected":"ALL","label":"///"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"log_text":"day,subject,minutes|D1,Math,1|D1,Math,180","selected":"D1","label":"我的 周报"}  {"bars":["60,280 60,80 130,80 130,280"],"dots":[]}
+REAL_PRACTICE {"log_text":"day,subject,minutes|D2,Read,|D3,Code,10|D8,Code,33","selected":"ALL","label":"我的 周报"}  {"bars":["60,280 60,80 130,80 130,280"],"dots":[]}
+REAL_PRACTICE {"log_text":"x,y|D1,Math,20","selected":"ALL","label":"我的报告"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"log_text":"day,subject,minutes|D1,Math,20|D1,Read,15|D2,Math,10|D2,Code,25|D3,Read,abc","selected":"ALL","label":"我的 周报"}  {"bars":["60,280 60,114 130,114 130,280","190,280 190,80 260,80 260,280","320,280 320,180 390,180 390,280"],"dots":[]}
+REAL_PRACTICE {"log_text":"day,subject,minutes|D1,Math,20|D1,Read,15|D2,Math,10|D2,Code,25|D3,Read,abc","selected":"ALL","label":"我的 周报"}  {"bars":["60,280 60,114 130,114 130,280","190,280 190,80 260,80 260,280","320,280 320,180 390,180 390,280"],"dots":[]}
+REAL_DRAFT_REOPEN
+VIEWPORT 768 1024 {"width":768,"scroll":768}
+VIEWPORT 375 812 {"width":375,"scroll":375}
+REAL_DRAFT_REOPEN; actual temporary CSV and JSON file I/O, aggregation and independent file roundtrip, local early preview, no formal grade or portfolio submission

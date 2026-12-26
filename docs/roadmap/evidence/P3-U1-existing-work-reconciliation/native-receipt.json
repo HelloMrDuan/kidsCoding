@@ -1,0 +1,115 @@
+{
+  "results": [
+    {
+      "lesson": "l04",
+      "input": [
+        "[\"我的 日记.txt\", \"报告 2026 v1.md\", \"a/b:c*.txt\"]",
+        "_"
+      ],
+      "actual": "[\"我的_日记.txt\", \"报告_2026_v1.md\", \"abc.txt\"]",
+      "expected": "[\"我的_日记.txt\", \"报告_2026_v1.md\", \"abc.txt\"]",
+      "starterOutput": "待完成",
+      "source": "exact original E2E"
+    },
+    {
+      "lesson": "l04",
+      "input": [
+        "[\"照片 1.png\", \"笔记:草稿.md\"]",
+        "-"
+      ],
+      "actual": "[\"照片-1.png\", \"笔记草稿.md\"]",
+      "expected": "[\"照片-1.png\", \"笔记草稿.md\"]",
+      "starterOutput": "待完成",
+      "source": "exact original E2E"
+    },
+    {
+      "lesson": "l04",
+      "input": [
+        "[\"///\"]",
+        "_"
+      ],
+      "actual": "ERROR:ValueError",
+      "expected": "ERROR:ValueError",
+      "starterOutput": "待完成",
+      "source": "exact original E2E"
+    },
+    {
+      "lesson": "l04",
+      "input": [
+        "不是 JSON",
+        "_"
+      ],
+      "actual": "ERROR:ValueError",
+      "expected": "ERROR:ValueError",
+      "starterOutput": "待完成",
+      "source": "exact original E2E"
+    },
+    {
+      "lesson": "l04",
+      "input": [
+        "[\"文件.txt\"]",
+        ""
+      ],
+      "actual": "ERROR:ValueError",
+      "expected": "ERROR:ValueError",
+      "starterOutput": "待完成",
+      "source": "exact original E2E"
+    },
+    {
+      "lesson": "l04",
+      "input": [
+        "{\"文件\": \"a.txt\"}",
+        "_"
+      ],
+      "actual": "ERROR:ValueError",
+      "expected": "ERROR:ValueError",
+      "starterOutput": "待完成",
+      "source": "exact original E2E"
+    },
+    {
+      "lesson": "l05",
+      "input": [
+        "姓名,分数\n小雨,90\n乐乐,\n阿星,85\n",
+        "0"
+      ],
+      "actual": "姓名,分数\n小雨,90\n乐乐,0\n阿星,85\n",
+      "expected": "姓名,分数\n小雨,90\n乐乐,0\n阿星,85\n",
+      "starterOutput": "待完成",
+      "source": "independent reference against PR fixture"
+    },
+    {
+      "lesson": "l05",
+      "input": [
+        "姓名,城市,分数\n小雨,,90\n乐乐,北京,\n",
+        "未知"
+      ],
+      "actual": "姓名,城市,分数\n小雨,未知,90\n乐乐,北京,未知\n",
+      "expected": "姓名,城市,分数\n小雨,未知,90\n乐乐,北京,未知\n",
+      "starterOutput": "待完成",
+      "source": "independent reference against PR fixture"
+    },
+    {
+      "lesson": "l05",
+      "input": [
+        "",
+        "未知"
+      ],
+      "actual": "ERROR:ValueError",
+      "expected": "ERROR:ValueError",
+      "starterOutput": "待完成",
+      "source": "independent reference against PR fixture"
+    },
+    {
+      "lesson": "l05",
+      "input": [
+        "姓名,分数\n小雨,90\n",
+        ""
+      ],
+      "actual": "ERROR:ValueError",
+      "expected": "ERROR:ValueError",
+      "starterOutput": "待完成",
+      "source": "independent reference against PR fixture"
+    }
+  ],
+  "pythonVersion": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]"
+}

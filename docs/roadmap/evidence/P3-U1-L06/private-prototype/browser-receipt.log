@@ -1,0 +1,22 @@
+REAL_DEMO {"bars":["60,280 60,114 130,114 130,280","190,280 190,80 260,80 260,280","320,280 320,180 390,180 390,280"],"dots":[]}
+REAL_STARTER_FAIL 1 4
+REAL_GATE 1 6 passed
+REAL_STARTER_FAIL 2 3
+REAL_GATE 2 6 passed
+REAL_PRACTICE {"log_text":"subject,minutes|Code,30|Math,20|Code,10"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"log_text":"subject,minutes|Code,30|Math,20|Code,10"}  {"bars":["60,280 60,80 130,80 130,280","190,280 190,180 260,180 260,280"],"dots":[]}
+REAL_PRACTICE {"log_text":"subject,minutes|Math,180|Math,1"}  {"bars":["60,280 60,80 130,80 130,280"],"dots":[]}
+REAL_PRACTICE {"log_text":"subject,minutes|Read,0|Code,181|Math,20"}  {"bars":["60,280 60,80 130,80 130,280"],"dots":[]}
+REAL_PRACTICE {"log_text":"subject,minutes"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"log_text":"x,y|Math,10"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"log_text":""}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"log_text":"subject,minutes|Read,abc|Wrong,10"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"log_text":"subject,minutes|Read,20"}  {"bars":["60,280 60,80 130,80 130,280"],"dots":[]}
+REAL_PRACTICE {"log_text":"subject,minutes|Math,007|Code,1"}  {"bars":["60,280 60,252 130,252 130,280","190,280 190,80 260,80 260,280"],"dots":[]}
+REAL_PRACTICE {"log_text":"subject,minutes|Math,10,extra"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"log_text":"subject,minutes|Code,30|Math,20|Code,10"}  {"bars":["60,280 60,80 130,80 130,280","190,280 190,180 260,180 260,280"],"dots":[]}
+REAL_PRACTICE {"log_text":"subject,minutes|Code,30|Math,20|Code,10"}  {"bars":["60,280 60,80 130,80 130,280","190,280 190,180 260,180 260,280"],"dots":[]}
+REAL_DRAFT_REOPEN
+VIEWPORT 768 1024 {"width":768,"scroll":768}
+VIEWPORT 375 812 {"width":375,"scroll":375}
+REAL_DRAFT_REOPEN; actual temporary CSV and JSON file I/O, aggregation and independent file roundtrip, local early preview, no formal grade or portfolio submission

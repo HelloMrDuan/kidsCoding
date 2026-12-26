@@ -1,0 +1,138 @@
+{
+  "reference": "import csv,json,re,tempfile\nfrom pathlib import Path\n\ndef summarize(path):\n    totals={};valid=0;invalid=0\n    with path.open(\"r\",encoding=\"utf-8\",newline=\"\") as f:\n        reader=csv.DictReader(f)\n        if reader.fieldnames!=[\"subject\",\"minutes\"]:\n            return None,\"表头须为subject,minutes。\"\n        for row in reader:\n            subject=(row.get(\"subject\") or \"\").strip()\n            raw=(row.get(\"minutes\") or \"\").strip()\n            if None in row or subject not in (\"Math\",\"Read\",\"Code\") or not re.fullmatch(r\"[0-9]{1,3}\",raw) or not 1<=int(raw)<=180:\n                invalid+=1\n                continue\n            minutes=int(raw)\n            totals[subject]=totals.get(subject,0)+minutes\n            valid+=1\n    return {\"totals\":totals,\"valid\":valid,\"invalid\":invalid,\"minutes\":sum(totals.values())},\"\"\n\ndef save_report(path,summary):\n    with path.open(\"w\",encoding=\"utf-8\") as out:\n        json.dump(summary,out,ensure_ascii=False,sort_keys=True)\n\ndef load_report(path):\n    with path.open(\"r\",encoding=\"utf-8\") as report:\n        return json.load(report)\n\ndef draw(totals):\n    if not totals:return\n    print(\"LINE 20 280 460 280\")\n    scale=max(totals.values())\n    for i,(subject,minutes) in enumerate(sorted(totals.items())):\n        x=60+i*130;y=280-200*minutes//scale\n        print(f\"POLYGON {x},280 {x},{y} {x+70},{y} {x+70},280\")\n\ndef experiment(log_text):\n    with tempfile.TemporaryDirectory(prefix=\"kc-study-\") as folder:\n        input_file=Path(folder)/\"study.csv\"\n        report_file=Path(folder)/\"report.json\"\n        input_file.write_text(log_text.replace(\"|\",\"\\n\"),encoding=\"utf-8\")\n        summary,error=summarize(input_file)\n        if error:print(error);return\n        save_report(report_file,summary)\n        try:\n            recovered=load_report(report_file)\n        except (ValueError,OSError):\n            print(\"报告文件无法回读为JSON。\");return\n        if recovered!=summary:\n            print(\"报告回读与统计不一致。\");return\n        print(\"真实CSV读取与JSON文件回读一致：是\")\n        print(f\"有效记录：{recovered['valid']}，错误记录：{recovered['invalid']}\")\n        print(f\"总学习分钟：{recovered['minutes']}\")\n        for subject,minutes in sorted(recovered[\"totals\"].items()):\n            print(f\"{subject}：{minutes} 分钟\")\n        print(\"科目按代号排序，柱高来自文件回读的实际统计。\")\n        draw(recovered[\"totals\"])\n\nexperiment(log_text)",
+  "lesson": {
+    "id": "P3-U1-L06",
+    "title": "个人学习统计器",
+    "minutes": 40,
+    "theme": "geometry",
+    "recap": "前五课练习CSV、JSON、文件名整理和缺失值清洗。本课把虚构学习记录写成真实临时CSV文件，再读入、统计、写出JSON报告并回读。先修未正式完成，本课仅为先期验证。",
+    "objectives": [
+      "在隔离Python运行器真实写入和读取两个临时文件，使用with确保文件关闭。",
+      "按科目累计学习分钟，明确标记无效记录，不仅保留最后一条。",
+      "将结果写为JSON文件并回读校验，检查空文件、非法字段和重复科目。"
+    ],
+    "story": "虚构学习记录仅使用Math、Read、Code三种代号和1至180分钟。创建临时学习表，统计每天的总分钟，输出一个机器可读的报告。不会读取个人文件，不包含姓名或账号。临时目录自动清理。",
+    "concept": "文件输入到输出是三个步骤：write_text把给定CSV文本写入临时文件，DictReader从实际文件对象读内容，按同科目累计。json.dump把整个报告写入另一文件，json.load回读校验；不能用Python字典的str替代JSON。每条分数无效时计错不累加。临时目录自动删除，不使用用户设备路径、不声称永久作品文件。",
+    "summary": "使用真实临时文件和CSV、JSON标准库完成可重复的读写闭环，先验证字段与数据，再累计，最后回读报告。文件保存机制与课堂作品草稿保存不同。",
+    "next": {
+      "id": "P3-U1-PROJECT",
+      "title": "个人学习统计器（综合项目）"
+    },
+    "fields": [
+      {
+        "key": "log_text",
+        "label": "虚构CSV（竖线表示换行）",
+        "kind": "text",
+        "initial": "subject,minutes|Math,20|Read,15|Math,10|Code,25|Read,abc"
+      }
+    ],
+    "demo": {
+      "source": "import csv,json,re,tempfile\nfrom pathlib import Path\n\ndef summarize(path):\n    totals={};valid=0;invalid=0\n    with path.open(\"r\",encoding=\"utf-8\",newline=\"\") as f:\n        reader=csv.DictReader(f)\n        if reader.fieldnames!=[\"subject\",\"minutes\"]:\n            return None,\"表头须为subject,minutes。\"\n        for row in reader:\n            subject=(row.get(\"subject\") or \"\").strip()\n            raw=(row.get(\"minutes\") or \"\").strip()\n            if None in row or subject not in (\"Math\",\"Read\",\"Code\") or not re.fullmatch(r\"[0-9]{1,3}\",raw) or not 1<=int(raw)<=180:\n                invalid+=1\n                continue\n            minutes=int(raw)\n            totals[subject]=totals.get(subject,0)+minutes\n            valid+=1\n    return {\"totals\":totals,\"valid\":valid,\"invalid\":invalid,\"minutes\":sum(totals.values())},\"\"\n\ndef save_report(path,summary):\n    with path.open(\"w\",encoding=\"utf-8\") as out:\n        json.dump(summary,out,ensure_ascii=False,sort_keys=True)\n\ndef load_report(path):\n    with path.open(\"r\",encoding=\"utf-8\") as report:\n        return json.load(report)\n\ndef draw(totals):\n    if not totals:return\n    print(\"LINE 20 280 460 280\")\n    scale=max(totals.values())\n    for i,(subject,minutes) in enumerate(sorted(totals.items())):\n        x=60+i*130;y=280-200*minutes//scale\n        print(f\"POLYGON {x},280 {x},{y} {x+70},{y} {x+70},280\")\n\ndef experiment(log_text):\n    with tempfile.TemporaryDirectory(prefix=\"kc-study-\") as folder:\n        input_file=Path(folder)/\"study.csv\"\n        report_file=Path(folder)/\"report.json\"\n        input_file.write_text(log_text.replace(\"|\",\"\\n\"),encoding=\"utf-8\")\n        summary,error=summarize(input_file)\n        if error:print(error);return\n        save_report(report_file,summary)\n        try:\n            recovered=load_report(report_file)\n        except (ValueError,OSError):\n            print(\"报告文件无法回读为JSON。\");return\n        if recovered!=summary:\n            print(\"报告回读与统计不一致。\");return\n        print(\"真实CSV读取与JSON文件回读一致：是\")\n        print(f\"有效记录：{recovered['valid']}，错误记录：{recovered['invalid']}\")\n        print(f\"总学习分钟：{recovered['minutes']}\")\n        for subject,minutes in sorted(recovered[\"totals\"].items()):\n            print(f\"{subject}：{minutes} 分钟\")\n        print(\"科目按代号排序，柱高来自文件回读的实际统计。\")\n        draw(recovered[\"totals\"])\n\nexperiment(log_text)",
+      "inputs": {
+        "log_text": "subject,minutes|Math,20|Read,15|Math,10|Code,25|Read,abc"
+      }
+    },
+    "gates": [
+      {
+        "title": "报告必须是有效JSON文件",
+        "prompt": "错误程序把Python字典的str直接写进真实文件。使用json.dump修复，再读取有效CSV、仅表头和错误输入。",
+        "starter": "import csv,json,re,tempfile\nfrom pathlib import Path\n\ndef summarize(path):\n    totals={};valid=0;invalid=0\n    with path.open(\"r\",encoding=\"utf-8\",newline=\"\") as f:\n        reader=csv.DictReader(f)\n        if reader.fieldnames!=[\"subject\",\"minutes\"]:\n            return None,\"表头须为subject,minutes。\"\n        for row in reader:\n            subject=(row.get(\"subject\") or \"\").strip()\n            raw=(row.get(\"minutes\") or \"\").strip()\n            if None in row or subject not in (\"Math\",\"Read\",\"Code\") or not re.fullmatch(r\"[0-9]{1,3}\",raw) or not 1<=int(raw)<=180:\n                invalid+=1\n                continue\n            minutes=int(raw)\n            totals[subject]=totals.get(subject,0)+minutes\n            valid+=1\n    return {\"totals\":totals,\"valid\":valid,\"invalid\":invalid,\"minutes\":sum(totals.values())},\"\"\n\ndef save_report(path,summary):\n    with path.open(\"w\",encoding=\"utf-8\") as out:\n        out.write(str(summary))\n\ndef load_report(path):\n    with path.open(\"r\",encoding=\"utf-8\") as report:\n        return json.load(report)\n\ndef draw(totals):\n    if not totals:return\n    print(\"LINE 20 280 460 280\")\n    scale=max(totals.values())\n    for i,(subject,minutes) in enumerate(sorted(totals.items())):\n        x=60+i*130;y=280-200*minutes//scale\n        print(f\"POLYGON {x},280 {x},{y} {x+70},{y} {x+70},280\")\n\ndef experiment(log_text):\n    with tempfile.TemporaryDirectory(prefix=\"kc-study-\") as folder:\n        input_file=Path(folder)/\"study.csv\"\n        report_file=Path(folder)/\"report.json\"\n        input_file.write_text(log_text.replace(\"|\",\"\\n\"),encoding=\"utf-8\")\n        summary,error=summarize(input_file)\n        if error:print(error);return\n        save_report(report_file,summary)\n        try:\n            recovered=load_report(report_file)\n        except (ValueError,OSError):\n            print(\"报告文件无法回读为JSON。\");return\n        if recovered!=summary:\n            print(\"报告回读与统计不一致。\");return\n        print(\"真实CSV读取与JSON文件回读一致：是\")\n        print(f\"有效记录：{recovered['valid']}，错误记录：{recovered['invalid']}\")\n        print(f\"总学习分钟：{recovered['minutes']}\")\n        for subject,minutes in sorted(recovered[\"totals\"].items()):\n            print(f\"{subject}：{minutes} 分钟\")\n        print(\"科目按代号排序，柱高来自文件回读的实际统计。\")\n        draw(recovered[\"totals\"])\n\nexperiment(log_text)",
+        "hints": [
+          "Python字典显示与标准JSON文本不同。",
+          "json.dump把结构化数据写入文件，json.load从文件读取。",
+          "保留with文件对象，恢复json.dump(summary,out,ensure_ascii=False,sort_keys=True)。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "log_text": "subject,minutes|Math,20|Read,15|Math,10|Code,25|Read,abc"
+            },
+            "output": "真实CSV读取与JSON文件回读一致：是\n有效记录：4，错误记录：1\n总学习分钟：70\nCode：25 分钟\nMath：30 分钟\nRead：15 分钟\n科目按代号排序，柱高来自文件回读的实际统计。\nLINE 20 280 460 280\nPOLYGON 60,280 60,114 130,114 130,280\nPOLYGON 190,280 190,80 260,80 260,280\nPOLYGON 320,280 320,180 390,180 390,280"
+          },
+          {
+            "inputs": {
+              "log_text": "subject,minutes|Read,1"
+            },
+            "output": "真实CSV读取与JSON文件回读一致：是\n有效记录：1，错误记录：0\n总学习分钟：1\nRead：1 分钟\n科目按代号排序，柱高来自文件回读的实际统计。\nLINE 20 280 460 280\nPOLYGON 60,280 60,80 130,80 130,280"
+          },
+          {
+            "inputs": {
+              "log_text": "subject,minutes"
+            },
+            "output": "真实CSV读取与JSON文件回读一致：是\n有效记录：0，错误记录：0\n总学习分钟：0\n科目按代号排序，柱高来自文件回读的实际统计。"
+          },
+          {
+            "inputs": {
+              "log_text": "subject,minutes|Code,0"
+            },
+            "output": "真实CSV读取与JSON文件回读一致：是\n有效记录：0，错误记录：1\n总学习分钟：0\n科目按代号排序，柱高来自文件回读的实际统计。"
+          },
+          {
+            "inputs": {
+              "log_text": "x,y|Math,20"
+            },
+            "output": "表头须为subject,minutes。"
+          },
+          {
+            "inputs": {
+              "log_text": ""
+            },
+            "output": "表头须为subject,minutes。"
+          }
+        ]
+      },
+      {
+        "title": "累计同科目，不覆盖旧记录",
+        "prompt": "错误统计每次覆盖同科目旧分钟。修复字典累计，验证重复科目、三个科目、非法分钟、空表。",
+        "starter": "import csv,json,re,tempfile\nfrom pathlib import Path\n\ndef summarize(path):\n    totals={};valid=0;invalid=0\n    with path.open(\"r\",encoding=\"utf-8\",newline=\"\") as f:\n        reader=csv.DictReader(f)\n        if reader.fieldnames!=[\"subject\",\"minutes\"]:\n            return None,\"表头须为subject,minutes。\"\n        for row in reader:\n            subject=(row.get(\"subject\") or \"\").strip()\n            raw=(row.get(\"minutes\") or \"\").strip()\n            if None in row or subject not in (\"Math\",\"Read\",\"Code\") or not re.fullmatch(r\"[0-9]{1,3}\",raw) or not 1<=int(raw)<=180:\n                invalid+=1\n                continue\n            minutes=int(raw)\n            totals[subject]=minutes\n            valid+=1\n    return {\"totals\":totals,\"valid\":valid,\"invalid\":invalid,\"minutes\":sum(totals.values())},\"\"\n\ndef save_report(path,summary):\n    with path.open(\"w\",encoding=\"utf-8\") as out:\n        json.dump(summary,out,ensure_ascii=False,sort_keys=True)\n\ndef load_report(path):\n    with path.open(\"r\",encoding=\"utf-8\") as report:\n        return json.load(report)\n\ndef draw(totals):\n    if not totals:return\n    print(\"LINE 20 280 460 280\")\n    scale=max(totals.values())\n    for i,(subject,minutes) in enumerate(sorted(totals.items())):\n        x=60+i*130;y=280-200*minutes//scale\n        print(f\"POLYGON {x},280 {x},{y} {x+70},{y} {x+70},280\")\n\ndef experiment(log_text):\n    with tempfile.TemporaryDirectory(prefix=\"kc-study-\") as folder:\n        input_file=Path(folder)/\"study.csv\"\n        report_file=Path(folder)/\"report.json\"\n        input_file.write_text(log_text.replace(\"|\",\"\\n\"),encoding=\"utf-8\")\n        summary,error=summarize(input_file)\n        if error:print(error);return\n        save_report(report_file,summary)\n        try:\n            recovered=load_report(report_file)\n        except (ValueError,OSError):\n            print(\"报告文件无法回读为JSON。\");return\n        if recovered!=summary:\n            print(\"报告回读与统计不一致。\");return\n        print(\"真实CSV读取与JSON文件回读一致：是\")\n        print(f\"有效记录：{recovered['valid']}，错误记录：{recovered['invalid']}\")\n        print(f\"总学习分钟：{recovered['minutes']}\")\n        for subject,minutes in sorted(recovered[\"totals\"].items()):\n            print(f\"{subject}：{minutes} 分钟\")\n        print(\"科目按代号排序，柱高来自文件回读的实际统计。\")\n        draw(recovered[\"totals\"])\n\nexperiment(log_text)",
+        "hints": [
+          "同一科目可能出现多次。",
+          "get(subject,0)读取已有累计值，没有则取0。",
+          "恢复totals[subject]=totals.get(subject,0)+minutes。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "log_text": "subject,minutes|Math,20|Read,15|Math,10|Code,25|Read,abc"
+            },
+            "output": "真实CSV读取与JSON文件回读一致：是\n有效记录：4，错误记录：1\n总学习分钟：70\nCode：25 分钟\nMath：30 分钟\nRead：15 分钟\n科目按代号排序，柱高来自文件回读的实际统计。\nLINE 20 280 460 280\nPOLYGON 60,280 60,114 130,114 130,280\nPOLYGON 190,280 190,80 260,80 260,280\nPOLYGON 320,280 320,180 390,180 390,280"
+          },
+          {
+            "inputs": {
+              "log_text": "subject,minutes|Math,1|Math,180"
+            },
+            "output": "真实CSV读取与JSON文件回读一致：是\n有效记录：2，错误记录：0\n总学习分钟：181\nMath：181 分钟\n科目按代号排序，柱高来自文件回读的实际统计。\nLINE 20 280 460 280\nPOLYGON 60,280 60,80 130,80 130,280"
+          },
+          {
+            "inputs": {
+              "log_text": "subject,minutes|Code,3|Read,8|Code,2"
+            },
+            "output": "真实CSV读取与JSON文件回读一致：是\n有效记录：3，错误记录：0\n总学习分钟：13\nCode：5 分钟\nRead：8 分钟\n科目按代号排序，柱高来自文件回读的实际统计。\nLINE 20 280 460 280\nPOLYGON 60,280 60,155 130,155 130,280\nPOLYGON 190,280 190,80 260,80 260,280"
+          },
+          {
+            "inputs": {
+              "log_text": "subject,minutes|Read,0|Code,181|Math,10"
+            },
+            "output": "真实CSV读取与JSON文件回读一致：是\n有效记录：1，错误记录：2\n总学习分钟：10\nMath：10 分钟\n科目按代号排序，柱高来自文件回读的实际统计。\nLINE 20 280 460 280\nPOLYGON 60,280 60,80 130,80 130,280"
+          },
+          {
+            "inputs": {
+              "log_text": "subject,minutes"
+            },
+            "output": "真实CSV读取与JSON文件回读一致：是\n有效记录：0，错误记录：0\n总学习分钟：0\n科目按代号排序，柱高来自文件回读的实际统计。"
+          },
+          {
+            "inputs": {
+              "log_text": "subject,minutes|Read,2"
+            },
+            "output": "真实CSV读取与JSON文件回读一致：是\n有效记录：1，错误记录：0\n总学习分钟：2\nRead：2 分钟\n科目按代号排序，柱高来自文件回读的实际统计。\nLINE 20 280 460 280\nPOLYGON 60,280 60,80 130,80 130,280"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给虚构学习统计器取名，修复图形输出。自己设计至少三条同科目重复记录，用真实文件阅读与回读验证；修改另一份数据，测试空表、非法表头、错误分钟，说明草稿保存与临时文件不一样。",
+      "starter": "import csv,json,re,tempfile\nfrom pathlib import Path\n\ndef summarize(path):\n    totals={};valid=0;invalid=0\n    with path.open(\"r\",encoding=\"utf-8\",newline=\"\") as f:\n        reader=csv.DictReader(f)\n        if reader.fieldnames!=[\"subject\",\"minutes\"]:\n            return None,\"表头须为subject,minutes。\"\n        for row in reader:\n            subject=(row.get(\"subject\") or \"\").strip()\n            raw=(row.get(\"minutes\") or \"\").strip()\n            if None in row or subject not in (\"Math\",\"Read\",\"Code\") or not re.fullmatch(r\"[0-9]{1,3}\",raw) or not 1<=int(raw)<=180:\n                invalid+=1\n                continue\n            minutes=int(raw)\n            totals[subject]=totals.get(subject,0)+minutes\n            valid+=1\n    return {\"totals\":totals,\"valid\":valid,\"invalid\":invalid,\"minutes\":sum(totals.values())},\"\"\n\ndef save_report(path,summary):\n    with path.open(\"w\",encoding=\"utf-8\") as out:\n        json.dump(summary,out,ensure_ascii=False,sort_keys=True)\n\ndef load_report(path):\n    with path.open(\"r\",encoding=\"utf-8\") as report:\n        return json.load(report)\n\ndef draw(totals):\n    if not totals:return\n    print(\"LINE 20 280 460 280\")\n    scale=max(totals.values())\n    for i,(subject,minutes) in enumerate(sorted(totals.items())):\n        x=60+i*130;y=280-200*minutes//scale\n        print(f\"POLYGON {x},280 {x},{y} {x+70},{y} {x+70},280\")\n\ndef experiment(log_text):\n    with tempfile.TemporaryDirectory(prefix=\"kc-study-\") as folder:\n        input_file=Path(folder)/\"study.csv\"\n        report_file=Path(folder)/\"report.json\"\n        input_file.write_text(log_text.replace(\"|\",\"\\n\"),encoding=\"utf-8\")\n        summary,error=summarize(input_file)\n        if error:print(error);return\n        save_report(report_file,summary)\n        try:\n            recovered=load_report(report_file)\n        except (ValueError,OSError):\n            print(\"报告文件无法回读为JSON。\");return\n        if recovered!=summary:\n            print(\"报告回读与统计不一致。\");return\n        print(\"真实CSV读取与JSON文件回读一致：是\")\n        print(f\"有效记录：{recovered['valid']}，错误记录：{recovered['invalid']}\")\n        print(f\"总学习分钟：{recovered['minutes']}\")\n        for subject,minutes in sorted(recovered[\"totals\"].items()):\n            print(f\"{subject}：{minutes} 分钟\")\n        print(\"科目按代号排序，柱高来自文件回读的实际统计。\")\n        pass  # TODO: 绘制回读统计\n\nexperiment(log_text)"
+    }
+  }
+}

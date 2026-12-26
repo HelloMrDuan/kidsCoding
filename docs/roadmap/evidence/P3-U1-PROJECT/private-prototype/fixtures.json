@@ -1,0 +1,176 @@
+{
+  "reference": "import csv,json,re,tempfile\nfrom pathlib import Path\n\ndef clean_label(label):\n    value=re.sub(r'[/\\\\:*?\"<>|]','',label.strip().replace(\" \",\"_\"))\n    if not value or value in (\".\",\"..\"):\n        return None\n    return value\n\ndef read_log(path,selected):\n    totals={};valid=invalid=other=0\n    with path.open(\"r\",encoding=\"utf-8\",newline=\"\") as file:\n        reader=csv.DictReader(file)\n        if reader.fieldnames!=[\"day\",\"subject\",\"minutes\"]:\n            return None,\"表头须为day,subject,minutes。\"\n        for row in reader:\n            day=(row.get(\"day\") or \"\").strip()\n            subject=(row.get(\"subject\") or \"\").strip()\n            raw=(row.get(\"minutes\") or \"\").strip()\n            if None in row or not re.fullmatch(r\"D[1-7]\",day) or subject not in (\"Math\",\"Read\",\"Code\") or not re.fullmatch(r\"[0-9]{1,3}\",raw) or not 1<=int(raw)<=180:\n                invalid+=1\n                continue\n            if selected!=\"ALL\" and day!=selected:\n                other+=1\n                continue\n            valid+=1\n            totals[subject]=totals.get(subject,0)+int(raw)\n    return {\"totals\":totals,\"valid\":valid,\"invalid\":invalid,\"other\":other,\"minutes\":sum(totals.values())},\"\"\n\ndef save_reports(csv_path,json_path,summary):\n    with csv_path.open(\"w\",encoding=\"utf-8\",newline=\"\") as f:\n        writer=csv.writer(f,lineterminator=\"\\n\")\n        writer.writerow([\"subject\",\"minutes\"])\n        writer.writerows(sorted(summary[\"totals\"].items()))\n    with json_path.open(\"w\",encoding=\"utf-8\") as f:\n        json.dump(summary,f,ensure_ascii=False,sort_keys=True)\n\ndef read_reports(csv_path,json_path):\n    with csv_path.open(\"r\",encoding=\"utf-8\",newline=\"\") as f:\n        data={row[\"subject\"]:int(row[\"minutes\"]) for row in csv.DictReader(f)}\n    with json_path.open(\"r\",encoding=\"utf-8\") as f:\n        summary=json.load(f)\n    return data,summary\n\ndef experiment(log_text,selected,label):\n    if selected!=\"ALL\" and not re.fullmatch(r\"D[1-7]\",selected):\n        print(\"范围须为ALL或D1至D7。\");return\n    name=clean_label(label)\n    if name is None:print(\"报告名称清理后不能为空。\");return\n    with tempfile.TemporaryDirectory(prefix=\"kc-week-\") as folder:\n        root=Path(folder);inp=root/\"study.csv\";out_csv=root/\"totals.csv\";out_json=root/\"summary.json\"\n        inp.write_text(log_text.replace(\"|\",\"\\n\"),encoding=\"utf-8\")\n        summary,error=read_log(inp,selected)\n        if error:print(error);return\n        save_reports(out_csv,out_json,summary)\n        table,recovered=read_reports(out_csv,out_json)\n        if table!=recovered[\"totals\"] or recovered!=summary:\n            print(\"CSV与JSON报告回读不一致。\");return\n        print(\"报告显示名称：\"+name)\n        print(\"范围：\"+selected)\n        print(f\"有效记录：{recovered['valid']}，错误记录：{recovered['invalid']}，范围外有效记录：{recovered['other']}\")\n        print(f\"合计：{recovered['minutes']} 分钟\")\n        for subject,minutes in sorted(table.items()):print(f\"{subject}：{minutes} 分钟\")\n        print(\"真实CSV与JSON文件回读一致：是\")\n        if table:\n            print(\"LINE 20 280 460 280\")\n            scale=max(table.values())\n            for i,(subject,minutes) in enumerate(sorted(table.items())):\n                x=60+i*130;y=280-200*minutes//scale\n                print(f\"POLYGON {x},280 {x},{y} {x+70},{y} {x+70},280\")\n\nexperiment(log_text,selected,label)",
+  "lesson": {
+    "id": "P3-U1-PROJECT",
+    "title": "个人学习统计器",
+    "minutes": 45,
+    "theme": "geometry",
+    "recap": "用虚构记录设计每周学习统计器：输入CSV、日期范围、清理显示名称，分别创建真实CSV与JSON报告并交叉校验。",
+    "objectives": [
+      "拆分CSV输入、清洗、范围筛选、累计和双格式报告回读。",
+      "用同一批虚构数据比较全周与某日，记录无效和范围外有效项目。",
+      "自己设计报告名称和数据、正常/空/错误测试、解释两项选择和同伴修改记录。"
+    ],
+    "story": "每个匿名学习记录仅有D1至D7、科目和分钟数。学生制作自己的统计器，可选择某一天或整周。报告名只用于展示，实际文件固定保存在隔离临时目录，无用户文件路径。",
+    "concept": "先读取CSV真实文件与校验字段；分钟缺失或非法计为错误，不静默修正；日期合法但不在选择范围内单独计数。总分钟按科目累加，写出CSV明细与JSON结构化摘要，再分别回读检查一致。清理展示名称不是直接使用路径，临时文件自动删除。",
+    "summary": "用真实文件/CSV/JSON完成输入、清洗、筛选、统计、双格式输出和交叉校验；单日和整周可比较。保存原课堂草稿用于重开，正式作品及独立同伴验收仍需完成。",
+    "next": {
+      "id": "P3-U2-L01",
+      "title": "计算平均与中位数"
+    },
+    "fields": [
+      {
+        "key": "log_text",
+        "label": "虚构CSV（竖线分行）",
+        "kind": "text",
+        "initial": "day,subject,minutes|D1,Math,20|D1,Read,15|D2,Math,10|D2,Code,25|D3,Read,abc"
+      },
+      {
+        "key": "selected",
+        "label": "ALL或D1至D7",
+        "kind": "text",
+        "initial": "ALL"
+      },
+      {
+        "key": "label",
+        "label": "展示名称（非路径）",
+        "kind": "text",
+        "initial": "本周 学习"
+      }
+    ],
+    "demo": {
+      "source": "import csv,json,re,tempfile\nfrom pathlib import Path\n\ndef clean_label(label):\n    value=re.sub(r'[/\\\\:*?\"<>|]','',label.strip().replace(\" \",\"_\"))\n    if not value or value in (\".\",\"..\"):\n        return None\n    return value\n\ndef read_log(path,selected):\n    totals={};valid=invalid=other=0\n    with path.open(\"r\",encoding=\"utf-8\",newline=\"\") as file:\n        reader=csv.DictReader(file)\n        if reader.fieldnames!=[\"day\",\"subject\",\"minutes\"]:\n            return None,\"表头须为day,subject,minutes。\"\n        for row in reader:\n            day=(row.get(\"day\") or \"\").strip()\n            subject=(row.get(\"subject\") or \"\").strip()\n            raw=(row.get(\"minutes\") or \"\").strip()\n            if None in row or not re.fullmatch(r\"D[1-7]\",day) or subject not in (\"Math\",\"Read\",\"Code\") or not re.fullmatch(r\"[0-9]{1,3}\",raw) or not 1<=int(raw)<=180:\n                invalid+=1\n                continue\n            if selected!=\"ALL\" and day!=selected:\n                other+=1\n                continue\n            valid+=1\n            totals[subject]=totals.get(subject,0)+int(raw)\n    return {\"totals\":totals,\"valid\":valid,\"invalid\":invalid,\"other\":other,\"minutes\":sum(totals.values())},\"\"\n\ndef save_reports(csv_path,json_path,summary):\n    with csv_path.open(\"w\",encoding=\"utf-8\",newline=\"\") as f:\n        writer=csv.writer(f,lineterminator=\"\\n\")\n        writer.writerow([\"subject\",\"minutes\"])\n        writer.writerows(sorted(summary[\"totals\"].items()))\n    with json_path.open(\"w\",encoding=\"utf-8\") as f:\n        json.dump(summary,f,ensure_ascii=False,sort_keys=True)\n\ndef read_reports(csv_path,json_path):\n    with csv_path.open(\"r\",encoding=\"utf-8\",newline=\"\") as f:\n        data={row[\"subject\"]:int(row[\"minutes\"]) for row in csv.DictReader(f)}\n    with json_path.open(\"r\",encoding=\"utf-8\") as f:\n        summary=json.load(f)\n    return data,summary\n\ndef experiment(log_text,selected,label):\n    if selected!=\"ALL\" and not re.fullmatch(r\"D[1-7]\",selected):\n        print(\"范围须为ALL或D1至D7。\");return\n    name=clean_label(label)\n    if name is None:print(\"报告名称清理后不能为空。\");return\n    with tempfile.TemporaryDirectory(prefix=\"kc-week-\") as folder:\n        root=Path(folder);inp=root/\"study.csv\";out_csv=root/\"totals.csv\";out_json=root/\"summary.json\"\n        inp.write_text(log_text.replace(\"|\",\"\\n\"),encoding=\"utf-8\")\n        summary,error=read_log(inp,selected)\n        if error:print(error);return\n        save_reports(out_csv,out_json,summary)\n        table,recovered=read_reports(out_csv,out_json)\n        if table!=recovered[\"totals\"] or recovered!=summary:\n            print(\"CSV与JSON报告回读不一致。\");return\n        print(\"报告显示名称：\"+name)\n        print(\"范围：\"+selected)\n        print(f\"有效记录：{recovered['valid']}，错误记录：{recovered['invalid']}，范围外有效记录：{recovered['other']}\")\n        print(f\"合计：{recovered['minutes']} 分钟\")\n        for subject,minutes in sorted(table.items()):print(f\"{subject}：{minutes} 分钟\")\n        print(\"真实CSV与JSON文件回读一致：是\")\n        if table:\n            print(\"LINE 20 280 460 280\")\n            scale=max(table.values())\n            for i,(subject,minutes) in enumerate(sorted(table.items())):\n                x=60+i*130;y=280-200*minutes//scale\n                print(f\"POLYGON {x},280 {x},{y} {x+70},{y} {x+70},280\")\n\nexperiment(log_text,selected,label)",
+      "inputs": {
+        "log_text": "day,subject,minutes|D1,Math,20|D1,Read,15|D2,Math,10|D2,Code,25|D3,Read,abc",
+        "selected": "ALL",
+        "label": "本周 学习"
+      }
+    },
+    "gates": [
+      {
+        "title": "筛选范围不是忽略其他记录",
+        "prompt": "错误程序不筛选日期。修复选择D1/D2的范围判断，保持无效记录计数与范围外有效记录区分。",
+        "starter": "import csv,json,re,tempfile\nfrom pathlib import Path\n\ndef clean_label(label):\n    value=re.sub(r'[/\\\\:*?\"<>|]','',label.strip().replace(\" \",\"_\"))\n    if not value or value in (\".\",\"..\"):\n        return None\n    return value\n\ndef read_log(path,selected):\n    totals={};valid=invalid=other=0\n    with path.open(\"r\",encoding=\"utf-8\",newline=\"\") as file:\n        reader=csv.DictReader(file)\n        if reader.fieldnames!=[\"day\",\"subject\",\"minutes\"]:\n            return None,\"表头须为day,subject,minutes。\"\n        for row in reader:\n            day=(row.get(\"day\") or \"\").strip()\n            subject=(row.get(\"subject\") or \"\").strip()\n            raw=(row.get(\"minutes\") or \"\").strip()\n            if None in row or not re.fullmatch(r\"D[1-7]\",day) or subject not in (\"Math\",\"Read\",\"Code\") or not re.fullmatch(r\"[0-9]{1,3}\",raw) or not 1<=int(raw)<=180:\n                invalid+=1\n                continue\n            if False:\n                other+=1\n                continue\n            valid+=1\n            totals[subject]=totals.get(subject,0)+int(raw)\n    return {\"totals\":totals,\"valid\":valid,\"invalid\":invalid,\"other\":other,\"minutes\":sum(totals.values())},\"\"\n\ndef save_reports(csv_path,json_path,summary):\n    with csv_path.open(\"w\",encoding=\"utf-8\",newline=\"\") as f:\n        writer=csv.writer(f,lineterminator=\"\\n\")\n        writer.writerow([\"subject\",\"minutes\"])\n        writer.writerows(sorted(summary[\"totals\"].items()))\n    with json_path.open(\"w\",encoding=\"utf-8\") as f:\n        json.dump(summary,f,ensure_ascii=False,sort_keys=True)\n\ndef read_reports(csv_path,json_path):\n    with csv_path.open(\"r\",encoding=\"utf-8\",newline=\"\") as f:\n        data={row[\"subject\"]:int(row[\"minutes\"]) for row in csv.DictReader(f)}\n    with json_path.open(\"r\",encoding=\"utf-8\") as f:\n        summary=json.load(f)\n    return data,summary\n\ndef experiment(log_text,selected,label):\n    if selected!=\"ALL\" and not re.fullmatch(r\"D[1-7]\",selected):\n        print(\"范围须为ALL或D1至D7。\");return\n    name=clean_label(label)\n    if name is None:print(\"报告名称清理后不能为空。\");return\n    with tempfile.TemporaryDirectory(prefix=\"kc-week-\") as folder:\n        root=Path(folder);inp=root/\"study.csv\";out_csv=root/\"totals.csv\";out_json=root/\"summary.json\"\n        inp.write_text(log_text.replace(\"|\",\"\\n\"),encoding=\"utf-8\")\n        summary,error=read_log(inp,selected)\n        if error:print(error);return\n        save_reports(out_csv,out_json,summary)\n        table,recovered=read_reports(out_csv,out_json)\n        if table!=recovered[\"totals\"] or recovered!=summary:\n            print(\"CSV与JSON报告回读不一致。\");return\n        print(\"报告显示名称：\"+name)\n        print(\"范围：\"+selected)\n        print(f\"有效记录：{recovered['valid']}，错误记录：{recovered['invalid']}，范围外有效记录：{recovered['other']}\")\n        print(f\"合计：{recovered['minutes']} 分钟\")\n        for subject,minutes in sorted(table.items()):print(f\"{subject}：{minutes} 分钟\")\n        print(\"真实CSV与JSON文件回读一致：是\")\n        if table:\n            print(\"LINE 20 280 460 280\")\n            scale=max(table.values())\n            for i,(subject,minutes) in enumerate(sorted(table.items())):\n                x=60+i*130;y=280-200*minutes//scale\n                print(f\"POLYGON {x},280 {x},{y} {x+70},{y} {x+70},280\")\n\nexperiment(log_text,selected,label)",
+        "hints": [
+          "缺失记录和日期在范围外不是一回事。",
+          "ALL不筛选；其他范围只统计相同的day。",
+          "恢复 if selected!=\"ALL\" and day!=selected: other+=1; continue。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "log_text": "day,subject,minutes|D1,Math,20|D1,Read,15|D2,Math,10|D2,Code,25|D3,Read,abc",
+              "selected": "D1",
+              "label": "本周 学习"
+            },
+            "output": "报告显示名称：本周_学习\n范围：D1\n有效记录：2，错误记录：1，范围外有效记录：2\n合计：35 分钟\nMath：20 分钟\nRead：15 分钟\n真实CSV与JSON文件回读一致：是\nLINE 20 280 460 280\nPOLYGON 60,280 60,80 130,80 130,280\nPOLYGON 190,280 190,130 260,130 260,280"
+          },
+          {
+            "inputs": {
+              "log_text": "day,subject,minutes|D1,Math,20|D1,Read,15|D2,Math,10|D2,Code,25|D3,Read,abc",
+              "selected": "D2",
+              "label": "本周 学习"
+            },
+            "output": "报告显示名称：本周_学习\n范围：D2\n有效记录：2，错误记录：1，范围外有效记录：2\n合计：35 分钟\nCode：25 分钟\nMath：10 分钟\n真实CSV与JSON文件回读一致：是\nLINE 20 280 460 280\nPOLYGON 60,280 60,80 130,80 130,280\nPOLYGON 190,280 190,200 260,200 260,280"
+          },
+          {
+            "inputs": {
+              "log_text": "day,subject,minutes|D1,Math,20|D1,Read,15|D2,Math,10|D2,Code,25|D3,Read,abc",
+              "selected": "D7",
+              "label": "本周 学习"
+            },
+            "output": "报告显示名称：本周_学习\n范围：D7\n有效记录：0，错误记录：1，范围外有效记录：4\n合计：0 分钟\n真实CSV与JSON文件回读一致：是"
+          },
+          {
+            "inputs": {
+              "log_text": "day,subject,minutes|D1,Math,20|D1,Read,15|D2,Math,10|D2,Code,25|D3,Read,abc",
+              "selected": "ALL",
+              "label": "本周 学习"
+            },
+            "output": "报告显示名称：本周_学习\n范围：ALL\n有效记录：4，错误记录：1，范围外有效记录：0\n合计：70 分钟\nCode：25 分钟\nMath：30 分钟\nRead：15 分钟\n真实CSV与JSON文件回读一致：是\nLINE 20 280 460 280\nPOLYGON 60,280 60,114 130,114 130,280\nPOLYGON 190,280 190,80 260,80 260,280\nPOLYGON 320,280 320,180 390,180 390,280"
+          },
+          {
+            "inputs": {
+              "log_text": "day,subject,minutes",
+              "selected": "D1",
+              "label": "本周 学习"
+            },
+            "output": "报告显示名称：本周_学习\n范围：D1\n有效记录：0，错误记录：0，范围外有效记录：0\n合计：0 分钟\n真实CSV与JSON文件回读一致：是"
+          },
+          {
+            "inputs": {
+              "log_text": "day,subject,minutes|D1,Math,20|D1,Read,15|D2,Math,10|D2,Code,25|D3,Read,abc",
+              "selected": "D0",
+              "label": "本周 学习"
+            },
+            "output": "范围须为ALL或D1至D7。"
+          }
+        ]
+      },
+      {
+        "title": "两份报告必须一致",
+        "prompt": "错误程序写CSV时多加1分钟。修复实际CSV写入，保留JSON回读和双格式一致性校验。",
+        "starter": "import csv,json,re,tempfile\nfrom pathlib import Path\n\ndef clean_label(label):\n    value=re.sub(r'[/\\\\:*?\"<>|]','',label.strip().replace(\" \",\"_\"))\n    if not value or value in (\".\",\"..\"):\n        return None\n    return value\n\ndef read_log(path,selected):\n    totals={};valid=invalid=other=0\n    with path.open(\"r\",encoding=\"utf-8\",newline=\"\") as file:\n        reader=csv.DictReader(file)\n        if reader.fieldnames!=[\"day\",\"subject\",\"minutes\"]:\n            return None,\"表头须为day,subject,minutes。\"\n        for row in reader:\n            day=(row.get(\"day\") or \"\").strip()\n            subject=(row.get(\"subject\") or \"\").strip()\n            raw=(row.get(\"minutes\") or \"\").strip()\n            if None in row or not re.fullmatch(r\"D[1-7]\",day) or subject not in (\"Math\",\"Read\",\"Code\") or not re.fullmatch(r\"[0-9]{1,3}\",raw) or not 1<=int(raw)<=180:\n                invalid+=1\n                continue\n            if selected!=\"ALL\" and day!=selected:\n                other+=1\n                continue\n            valid+=1\n            totals[subject]=totals.get(subject,0)+int(raw)\n    return {\"totals\":totals,\"valid\":valid,\"invalid\":invalid,\"other\":other,\"minutes\":sum(totals.values())},\"\"\n\ndef save_reports(csv_path,json_path,summary):\n    with csv_path.open(\"w\",encoding=\"utf-8\",newline=\"\") as f:\n        writer=csv.writer(f,lineterminator=\"\\n\")\n        writer.writerow([\"subject\",\"minutes\"])\n        writer.writerows((subject,minutes+1) for subject,minutes in sorted(summary[\"totals\"].items()))\n    with json_path.open(\"w\",encoding=\"utf-8\") as f:\n        json.dump(summary,f,ensure_ascii=False,sort_keys=True)\n\ndef read_reports(csv_path,json_path):\n    with csv_path.open(\"r\",encoding=\"utf-8\",newline=\"\") as f:\n        data={row[\"subject\"]:int(row[\"minutes\"]) for row in csv.DictReader(f)}\n    with json_path.open(\"r\",encoding=\"utf-8\") as f:\n        summary=json.load(f)\n    return data,summary\n\ndef experiment(log_text,selected,label):\n    if selected!=\"ALL\" and not re.fullmatch(r\"D[1-7]\",selected):\n        print(\"范围须为ALL或D1至D7。\");return\n    name=clean_label(label)\n    if name is None:print(\"报告名称清理后不能为空。\");return\n    with tempfile.TemporaryDirectory(prefix=\"kc-week-\") as folder:\n        root=Path(folder);inp=root/\"study.csv\";out_csv=root/\"totals.csv\";out_json=root/\"summary.json\"\n        inp.write_text(log_text.replace(\"|\",\"\\n\"),encoding=\"utf-8\")\n        summary,error=read_log(inp,selected)\n        if error:print(error);return\n        save_reports(out_csv,out_json,summary)\n        table,recovered=read_reports(out_csv,out_json)\n        if table!=recovered[\"totals\"] or recovered!=summary:\n            print(\"CSV与JSON报告回读不一致。\");return\n        print(\"报告显示名称：\"+name)\n        print(\"范围：\"+selected)\n        print(f\"有效记录：{recovered['valid']}，错误记录：{recovered['invalid']}，范围外有效记录：{recovered['other']}\")\n        print(f\"合计：{recovered['minutes']} 分钟\")\n        for subject,minutes in sorted(table.items()):print(f\"{subject}：{minutes} 分钟\")\n        print(\"真实CSV与JSON文件回读一致：是\")\n        if table:\n            print(\"LINE 20 280 460 280\")\n            scale=max(table.values())\n            for i,(subject,minutes) in enumerate(sorted(table.items())):\n                x=60+i*130;y=280-200*minutes//scale\n                print(f\"POLYGON {x},280 {x},{y} {x+70},{y} {x+70},280\")\n\nexperiment(log_text,selected,label)",
+        "hints": [
+          "CSV和JSON从同一份统计产生。",
+          "独立回读能验证文件输出真实准确。",
+          "writer.writerows(sorted(summary[\"totals\"].items()))，不要改分钟。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "log_text": "day,subject,minutes|D1,Math,20|D1,Read,15|D2,Math,10|D2,Code,25|D3,Read,abc",
+              "selected": "ALL",
+              "label": "本周 学习"
+            },
+            "output": "报告显示名称：本周_学习\n范围：ALL\n有效记录：4，错误记录：1，范围外有效记录：0\n合计：70 分钟\nCode：25 分钟\nMath：30 分钟\nRead：15 分钟\n真实CSV与JSON文件回读一致：是\nLINE 20 280 460 280\nPOLYGON 60,280 60,114 130,114 130,280\nPOLYGON 190,280 190,80 260,80 260,280\nPOLYGON 320,280 320,180 390,180 390,280"
+          },
+          {
+            "inputs": {
+              "log_text": "day,subject,minutes|D1,Math,20|D1,Read,15|D2,Math,10|D2,Code,25|D3,Read,abc",
+              "selected": "D1",
+              "label": "本周 学习"
+            },
+            "output": "报告显示名称：本周_学习\n范围：D1\n有效记录：2，错误记录：1，范围外有效记录：2\n合计：35 分钟\nMath：20 分钟\nRead：15 分钟\n真实CSV与JSON文件回读一致：是\nLINE 20 280 460 280\nPOLYGON 60,280 60,80 130,80 130,280\nPOLYGON 190,280 190,130 260,130 260,280"
+          },
+          {
+            "inputs": {
+              "log_text": "day,subject,minutes|D7,Code,180",
+              "selected": "D7",
+              "label": "本周 学习"
+            },
+            "output": "报告显示名称：本周_学习\n范围：D7\n有效记录：1，错误记录：0，范围外有效记录：0\n合计：180 分钟\nCode：180 分钟\n真实CSV与JSON文件回读一致：是\nLINE 20 280 460 280\nPOLYGON 60,280 60,80 130,80 130,280"
+          },
+          {
+            "inputs": {
+              "log_text": "day,subject,minutes",
+              "selected": "ALL",
+              "label": "本周 学习"
+            },
+            "output": "报告显示名称：本周_学习\n范围：ALL\n有效记录：0，错误记录：0，范围外有效记录：0\n合计：0 分钟\n真实CSV与JSON文件回读一致：是"
+          },
+          {
+            "inputs": {
+              "log_text": "day,subject,minutes|D1,Math,0",
+              "selected": "ALL",
+              "label": "本周 学习"
+            },
+            "output": "报告显示名称：本周_学习\n范围：ALL\n有效记录：0，错误记录：1，范围外有效记录：0\n合计：0 分钟\n真实CSV与JSON文件回读一致：是"
+          },
+          {
+            "inputs": {
+              "log_text": "day,subject,minutes|D1,Math,20|D1,Read,15|D2,Math,10|D2,Code,25|D3,Read,abc",
+              "selected": "ALL",
+              "label": "///"
+            },
+            "output": "报告名称清理后不能为空。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给自己的统计器取一个展示名称，修复默认名称覆盖。设计至少三天记录，比较ALL与单日，测试空表、非法输入及空名称。写输入/处理/输出草图、两项技术选择和一次修复，请同伴使用匿名数据试验并保留前后记录。",
+      "starter": "import csv,json,re,tempfile\nfrom pathlib import Path\n\ndef clean_label(label):\n    value=re.sub(r'[/\\\\:*?\"<>|]','',label.strip().replace(\" \",\"_\"))\n    if not value or value in (\".\",\"..\"):\n        return None\n    return value\n\ndef read_log(path,selected):\n    totals={};valid=invalid=other=0\n    with path.open(\"r\",encoding=\"utf-8\",newline=\"\") as file:\n        reader=csv.DictReader(file)\n        if reader.fieldnames!=[\"day\",\"subject\",\"minutes\"]:\n            return None,\"表头须为day,subject,minutes。\"\n        for row in reader:\n            day=(row.get(\"day\") or \"\").strip()\n            subject=(row.get(\"subject\") or \"\").strip()\n            raw=(row.get(\"minutes\") or \"\").strip()\n            if None in row or not re.fullmatch(r\"D[1-7]\",day) or subject not in (\"Math\",\"Read\",\"Code\") or not re.fullmatch(r\"[0-9]{1,3}\",raw) or not 1<=int(raw)<=180:\n                invalid+=1\n                continue\n            if selected!=\"ALL\" and day!=selected:\n                other+=1\n                continue\n            valid+=1\n            totals[subject]=totals.get(subject,0)+int(raw)\n    return {\"totals\":totals,\"valid\":valid,\"invalid\":invalid,\"other\":other,\"minutes\":sum(totals.values())},\"\"\n\ndef save_reports(csv_path,json_path,summary):\n    with csv_path.open(\"w\",encoding=\"utf-8\",newline=\"\") as f:\n        writer=csv.writer(f,lineterminator=\"\\n\")\n        writer.writerow([\"subject\",\"minutes\"])\n        writer.writerows(sorted(summary[\"totals\"].items()))\n    with json_path.open(\"w\",encoding=\"utf-8\") as f:\n        json.dump(summary,f,ensure_ascii=False,sort_keys=True)\n\ndef read_reports(csv_path,json_path):\n    with csv_path.open(\"r\",encoding=\"utf-8\",newline=\"\") as f:\n        data={row[\"subject\"]:int(row[\"minutes\"]) for row in csv.DictReader(f)}\n    with json_path.open(\"r\",encoding=\"utf-8\") as f:\n        summary=json.load(f)\n    return data,summary\n\ndef experiment(log_text,selected,label):\n    if selected!=\"ALL\" and not re.fullmatch(r\"D[1-7]\",selected):\n        print(\"范围须为ALL或D1至D7。\");return\n    name=clean_label(\"默认报告\")  # TODO: 使用自己的展示名称\n    if name is None:print(\"报告名称清理后不能为空。\");return\n    with tempfile.TemporaryDirectory(prefix=\"kc-week-\") as folder:\n        root=Path(folder);inp=root/\"study.csv\";out_csv=root/\"totals.csv\";out_json=root/\"summary.json\"\n        inp.write_text(log_text.replace(\"|\",\"\\n\"),encoding=\"utf-8\")\n        summary,error=read_log(inp,selected)\n        if error:print(error);return\n        save_reports(out_csv,out_json,summary)\n        table,recovered=read_reports(out_csv,out_json)\n        if table!=recovered[\"totals\"] or recovered!=summary:\n            print(\"CSV与JSON报告回读不一致。\");return\n        print(\"报告显示名称：\"+name)\n        print(\"范围：\"+selected)\n        print(f\"有效记录：{recovered['valid']}，错误记录：{recovered['invalid']}，范围外有效记录：{recovered['other']}\")\n        print(f\"合计：{recovered['minutes']} 分钟\")\n        for subject,minutes in sorted(table.items()):print(f\"{subject}：{minutes} 分钟\")\n        print(\"真实CSV与JSON文件回读一致：是\")\n        if table:\n            print(\"LINE 20 280 460 280\")\n            scale=max(table.values())\n            for i,(subject,minutes) in enumerate(sorted(table.items())):\n                x=60+i*130;y=280-200*minutes//scale\n                print(f\"POLYGON {x},280 {x},{y} {x+70},{y} {x+70},280\")\n\nexperiment(log_text,selected,label)"
+    }
+  }
+}
