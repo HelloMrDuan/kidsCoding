@@ -1,0 +1,1 @@
+Initial Playwright launch failed: default chromium_headless_shell-1208 executable absent (browserType.launch). No install or download attempted. Re-ran with existing pinned headless Chromium already used in C0/C1 tests. See browser.log and browser-receipt.json for successful observed results.
