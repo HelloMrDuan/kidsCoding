@@ -1,0 +1,55 @@
+test_correct_growth (test_plant_executor.TestD0U2L01.test_correct_growth) ... ok
+test_extension_fruit_passes (test_plant_executor.TestD0U2L01.test_extension_fruit_passes) ... ok
+test_missing_start_fails (test_plant_executor.TestD0U2L01.test_missing_start_fails) ... ok
+test_out_of_order_fails (test_plant_executor.TestD0U2L01.test_out_of_order_fails) ... ok
+test_practice_b_faster (test_plant_executor.TestD0U2L01.test_practice_b_faster) ... ok
+test_save_reopen_reruns_identically (test_plant_executor.TestD0U2L01.test_save_reopen_reruns_identically) ... ok
+test_wrong_total_fails (test_plant_executor.TestD0U2L01.test_wrong_total_fails) ... ok
+test_zero_days_fails (test_plant_executor.TestD0U2L01.test_zero_days_fails) ... ok
+test_correct_cycle (test_moon_executor.TestD0U2L02.test_correct_cycle) ... ok
+test_extension_second_cycle_passes (test_moon_executor.TestD0U2L02.test_extension_second_cycle_passes) ... ok
+test_missing_start_fails (test_moon_executor.TestD0U2L02.test_missing_start_fails) ... ok
+test_out_of_order_fails (test_moon_executor.TestD0U2L02.test_out_of_order_fails) ... ok
+test_practice_b_coarse (test_moon_executor.TestD0U2L02.test_practice_b_coarse) ... ok
+test_save_reopen_reruns_identically (test_moon_executor.TestD0U2L02.test_save_reopen_reruns_identically) ... ok
+test_wrong_total_fails (test_moon_executor.TestD0U2L02.test_wrong_total_fails) ... ok
+test_zero_days_fails (test_moon_executor.TestD0U2L02.test_zero_days_fails) ... ok
+test_correct_sorting (test_sort_executor.TestD0U2L03.test_correct_sorting) ... ok
+test_extension_second_recyclable_passes (test_sort_executor.TestD0U2L03.test_extension_second_recyclable_passes) ... ok
+test_missing_start_fails (test_sort_executor.TestD0U2L03.test_missing_start_fails) ... ok
+test_practice_b_three_items (test_sort_executor.TestD0U2L03.test_practice_b_three_items) ... ok
+test_save_reopen_reruns_identically (test_sort_executor.TestD0U2L03.test_save_reopen_reruns_identically) ... ok
+test_too_few_items_fails (test_sort_executor.TestD0U2L03.test_too_few_items_fails) ... ok
+test_unknown_item_fails (test_sort_executor.TestD0U2L03.test_unknown_item_fails) ... ok
+test_wrong_bin_fails (test_sort_executor.TestD0U2L03.test_wrong_bin_fails) ... ok
+test_carnivore_too_many_fails (test_balance_executor.TestD0U2L04.test_carnivore_too_many_fails) ... ok
+test_correct_balance (test_balance_executor.TestD0U2L04.test_correct_balance) ... ok
+test_extension_more_producers_passes (test_balance_executor.TestD0U2L04.test_extension_more_producers_passes) ... ok
+test_missing_level_fails (test_balance_executor.TestD0U2L04.test_missing_level_fails) ... ok
+test_missing_start_fails (test_balance_executor.TestD0U2L04.test_missing_start_fails) ... ok
+test_practice_b_different_chain (test_balance_executor.TestD0U2L04.test_practice_b_different_chain) ... ok
+test_save_reopen_reruns_identically (test_balance_executor.TestD0U2L04.test_save_reopen_reruns_identically) ... ok
+test_zero_level_fails (test_balance_executor.TestD0U2L04.test_zero_level_fails) ... ok
+test_correct_stats (test_energy_executor.TestD0U2L05.test_correct_stats) ... ok
+test_extension_second_household_passes (test_energy_executor.TestD0U2L05.test_extension_second_household_passes) ... ok
+test_missing_source_fails (test_energy_executor.TestD0U2L05.test_missing_source_fails) ... ok
+test_missing_start_fails (test_energy_executor.TestD0U2L05.test_missing_start_fails) ... ok
+test_negative_usage_fails (test_energy_executor.TestD0U2L05.test_negative_usage_fails) ... ok
+test_practice_b_lower_renewable (test_energy_executor.TestD0U2L05.test_practice_b_lower_renewable) ... ok
+test_save_reopen_reruns_identically (test_energy_executor.TestD0U2L05.test_save_reopen_reruns_identically) ... ok
+test_wrong_total_fails (test_energy_executor.TestD0U2L05.test_wrong_total_fails) ... ok
+test_correct_expo (test_expo_executor.TestD0U2L06.test_correct_expo) ... ok
+test_extension_fourth_passes (test_expo_executor.TestD0U2L06.test_extension_fourth_passes) ... ok
+test_missing_start_fails (test_expo_executor.TestD0U2L06.test_missing_start_fails) ... ok
+test_practice_b_different_order (test_expo_executor.TestD0U2L06.test_practice_b_different_order) ... ok
+test_save_reopen_reruns_identically (test_expo_executor.TestD0U2L06.test_save_reopen_reruns_identically) ... ok
+test_too_few_exhibits_fails (test_expo_executor.TestD0U2L06.test_too_few_exhibits_fails) ... ok
+test_wrong_answer_fails (test_expo_executor.TestD0U2L06.test_wrong_answer_fails) ... ok
+test_wrong_fact_fails (test_expo_executor.TestD0U2L06.test_wrong_fact_fails) ... ok
+test_day_count_is_integer_not_boolean (test_u2_fixture_boundary.U2FixtureBoundary.test_day_count_is_integer_not_boolean) ... ok
+test_duplicate_energy_category_rejected (test_u2_fixture_boundary.U2FixtureBoundary.test_duplicate_energy_category_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 0.002s
+
+OK

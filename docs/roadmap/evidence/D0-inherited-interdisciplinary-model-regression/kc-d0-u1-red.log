@@ -1,0 +1,35 @@
+test_beat_is_symbolic_only (test_u1_silent_boundary.U1SilentBoundary.test_beat_is_symbolic_only) ... ERROR
+test_card_is_silent_and_not_published (test_u1_silent_boundary.U1SilentBoundary.test_card_is_silent_and_not_published) ... ERROR
+test_unknown_beat_symbol_rejected (test_u1_silent_boundary.U1SilentBoundary.test_unknown_beat_symbol_rejected) ... FAIL
+
+======================================================================
+ERROR: test_beat_is_symbolic_only (test_u1_silent_boundary.U1SilentBoundary.test_beat_is_symbolic_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/d0/test_u1_silent_boundary.py", line 8, in test_beat_is_symbolic_only
+    self.assertIs(beat.run_program(beat.correct_program())["silent_model"],True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'silent_model'
+
+======================================================================
+ERROR: test_card_is_silent_and_not_published (test_u1_silent_boundary.U1SilentBoundary.test_card_is_silent_and_not_published)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/d0/test_u1_silent_boundary.py", line 17, in test_card_is_silent_and_not_published
+    self.assertIs(r["silent_model"],True)
+                  ~^^^^^^^^^^^^^^^^
+KeyError: 'silent_model'
+
+======================================================================
+FAIL: test_unknown_beat_symbol_rejected (test_u1_silent_boundary.U1SilentBoundary.test_unknown_beat_symbol_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/d0/test_u1_silent_boundary.py", line 13, in test_unknown_beat_symbol_rejected
+    with self.assertRaises(beat.BeatError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BeatError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=1, errors=2)

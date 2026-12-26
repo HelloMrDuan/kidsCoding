@@ -1,0 +1,56 @@
+test_correct_rainbow (test_rainbow_executor.TestD0U1L01.test_correct_rainbow) ... ok
+test_duplicate_colour_fails (test_rainbow_executor.TestD0U1L01.test_duplicate_colour_fails) ... ok
+test_extension_clouds_pass (test_rainbow_executor.TestD0U1L01.test_extension_clouds_pass) ... ok
+test_missing_band_fails (test_rainbow_executor.TestD0U1L01.test_missing_band_fails) ... ok
+test_missing_start_fails (test_rainbow_executor.TestD0U1L01.test_missing_start_fails) ... ok
+test_practice_b_different_start (test_rainbow_executor.TestD0U1L01.test_practice_b_different_start) ... ok
+test_save_reopen_reruns_identically (test_rainbow_executor.TestD0U1L01.test_save_reopen_reruns_identically) ... ok
+test_wrong_order_fails (test_rainbow_executor.TestD0U1L01.test_wrong_order_fails) ... ok
+test_adjacent_same_fails (test_palette_executor.TestD0U1L02.test_adjacent_same_fails) ... ok
+test_correct_palette (test_palette_executor.TestD0U1L02.test_correct_palette) ... ok
+test_extension_tail_passes (test_palette_executor.TestD0U1L02.test_extension_tail_passes) ... ok
+test_missing_part_fails (test_palette_executor.TestD0U1L02.test_missing_part_fails) ... ok
+test_missing_start_fails (test_palette_executor.TestD0U1L02.test_missing_start_fails) ... ok
+test_practice_b_rabbit (test_palette_executor.TestD0U1L02.test_practice_b_rabbit) ... ok
+test_save_reopen_reruns_identically (test_palette_executor.TestD0U1L02.test_save_reopen_reruns_identically) ... ok
+test_too_few_colours_fails (test_palette_executor.TestD0U1L02.test_too_few_colours_fails) ... ok
+test_correct_loop (test_beat_executor.TestD0U1L03.test_correct_loop) ... ok
+test_extension_longer_pattern_passes (test_beat_executor.TestD0U1L03.test_extension_longer_pattern_passes) ... ok
+test_missing_start_fails (test_beat_executor.TestD0U1L03.test_missing_start_fails) ... ok
+test_no_pattern_fails (test_beat_executor.TestD0U1L03.test_no_pattern_fails) ... ok
+test_practice_b_short_pattern (test_beat_executor.TestD0U1L03.test_practice_b_short_pattern) ... ok
+test_save_reopen_reruns_identically (test_beat_executor.TestD0U1L03.test_save_reopen_reruns_identically) ... ok
+test_single_beat_pattern_fails (test_beat_executor.TestD0U1L03.test_single_beat_pattern_fails) ... ok
+test_wrong_repeat_fails (test_beat_executor.TestD0U1L03.test_wrong_repeat_fails) ... ok
+test_correct_dance (test_dance_executor.TestD0U1L04.test_correct_dance) ... ok
+test_extension_spin_passes (test_dance_executor.TestD0U1L04.test_extension_spin_passes) ... ok
+test_jump_on_rest_fails (test_dance_executor.TestD0U1L04.test_jump_on_rest_fails) ... ok
+test_missing_move_fails (test_dance_executor.TestD0U1L04.test_missing_move_fails) ... ok
+test_missing_start_fails (test_dance_executor.TestD0U1L04.test_missing_start_fails) ... ok
+test_practice_b_longer_loop (test_dance_executor.TestD0U1L04.test_practice_b_longer_loop) ... ok
+test_save_reopen_reruns_identically (test_dance_executor.TestD0U1L04.test_save_reopen_reruns_identically) ... ok
+test_too_short_fails (test_dance_executor.TestD0U1L04.test_too_short_fails) ... ok
+test_correct_pattern (test_pattern_executor.TestD0U1L05.test_correct_pattern) ... ok
+test_extension_fourth_passes (test_pattern_executor.TestD0U1L05.test_extension_fourth_passes) ... ok
+test_missing_start_fails (test_pattern_executor.TestD0U1L05.test_missing_start_fails) ... ok
+test_practice_b_colour_first (test_pattern_executor.TestD0U1L05.test_practice_b_colour_first) ... ok
+test_save_reopen_reruns_identically (test_pattern_executor.TestD0U1L05.test_save_reopen_reruns_identically) ... ok
+test_shape_never_changes_fails (test_pattern_executor.TestD0U1L05.test_shape_never_changes_fails) ... ok
+test_static_fails (test_pattern_executor.TestD0U1L05.test_static_fails) ... ok
+test_too_few_frames_fails (test_pattern_executor.TestD0U1L05.test_too_few_frames_fails) ... ok
+test_correct_card (test_card_executor.TestD0U1L06.test_correct_card) ... ok
+test_extension_signature_passes (test_card_executor.TestD0U1L06.test_extension_signature_passes) ... ok
+test_missing_start_fails (test_card_executor.TestD0U1L06.test_missing_start_fails) ... ok
+test_no_greeting_fails (test_card_executor.TestD0U1L06.test_no_greeting_fails) ... ok
+test_practice_b_different_card (test_card_executor.TestD0U1L06.test_practice_b_different_card) ... ok
+test_save_reopen_reruns_identically (test_card_executor.TestD0U1L06.test_save_reopen_reruns_identically) ... ok
+test_single_beat_repeat_fails (test_card_executor.TestD0U1L06.test_single_beat_repeat_fails) ... ok
+test_static_pattern_fails (test_card_executor.TestD0U1L06.test_static_pattern_fails) ... ok
+test_beat_is_symbolic_only (test_u1_silent_boundary.U1SilentBoundary.test_beat_is_symbolic_only) ... ok
+test_card_is_silent_and_not_published (test_u1_silent_boundary.U1SilentBoundary.test_card_is_silent_and_not_published) ... ok
+test_unknown_beat_symbol_rejected (test_u1_silent_boundary.U1SilentBoundary.test_unknown_beat_symbol_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 0.001s
+
+OK

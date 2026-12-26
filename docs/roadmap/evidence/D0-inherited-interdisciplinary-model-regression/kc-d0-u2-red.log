@@ -1,0 +1,25 @@
+test_day_count_is_integer_not_boolean (test_u2_fixture_boundary.U2FixtureBoundary.test_day_count_is_integer_not_boolean) ... FAIL
+test_duplicate_energy_category_rejected (test_u2_fixture_boundary.U2FixtureBoundary.test_duplicate_energy_category_rejected) ... FAIL
+
+======================================================================
+FAIL: test_day_count_is_integer_not_boolean (test_u2_fixture_boundary.U2FixtureBoundary.test_day_count_is_integer_not_boolean)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/d0/test_u2_fixture_boundary.py", line 11, in test_day_count_is_integer_not_boolean
+    with self.assertRaises(plant.PlantError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: PlantError not raised
+
+======================================================================
+FAIL: test_duplicate_energy_category_rejected (test_u2_fixture_boundary.U2FixtureBoundary.test_duplicate_energy_category_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/d0/test_u2_fixture_boundary.py", line 16, in test_duplicate_energy_category_rejected
+    with self.assertRaises(energy.EnergyError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: EnergyError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+FAILED (failures=2)

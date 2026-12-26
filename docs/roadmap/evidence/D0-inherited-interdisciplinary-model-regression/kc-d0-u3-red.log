@@ -1,0 +1,36 @@
+test_safety_related_models_are_labelled_simulation_only (test_u3_fixture_boundary.U3FixtureBoundary.test_safety_related_models_are_labelled_simulation_only) ... 
+  test_safety_related_models_are_labelled_simulation_only (test_u3_fixture_boundary.U3FixtureBoundary.test_safety_related_models_are_labelled_simulation_only) (module='bridge_executor') ... ERROR
+  test_safety_related_models_are_labelled_simulation_only (test_u3_fixture_boundary.U3FixtureBoundary.test_safety_related_models_are_labelled_simulation_only) (module='alarm_executor') ... ERROR
+  test_safety_related_models_are_labelled_simulation_only (test_u3_fixture_boundary.U3FixtureBoundary.test_safety_related_models_are_labelled_simulation_only) (module='signal_executor') ... ERROR
+
+======================================================================
+ERROR: test_safety_related_models_are_labelled_simulation_only (test_u3_fixture_boundary.U3FixtureBoundary.test_safety_related_models_are_labelled_simulation_only) (module='bridge_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/d0/test_u3_fixture_boundary.py", line 10, in test_safety_related_models_are_labelled_simulation_only
+    self.assertIs(mod.run_program(mod.correct_program())["simulation_only"],True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+KeyError: 'simulation_only'
+
+======================================================================
+ERROR: test_safety_related_models_are_labelled_simulation_only (test_u3_fixture_boundary.U3FixtureBoundary.test_safety_related_models_are_labelled_simulation_only) (module='alarm_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/d0/test_u3_fixture_boundary.py", line 10, in test_safety_related_models_are_labelled_simulation_only
+    self.assertIs(mod.run_program(mod.correct_program())["simulation_only"],True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+KeyError: 'simulation_only'
+
+======================================================================
+ERROR: test_safety_related_models_are_labelled_simulation_only (test_u3_fixture_boundary.U3FixtureBoundary.test_safety_related_models_are_labelled_simulation_only) (module='signal_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/d0/test_u3_fixture_boundary.py", line 10, in test_safety_related_models_are_labelled_simulation_only
+    self.assertIs(mod.run_program(mod.correct_program())["simulation_only"],True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+KeyError: 'simulation_only'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=3)

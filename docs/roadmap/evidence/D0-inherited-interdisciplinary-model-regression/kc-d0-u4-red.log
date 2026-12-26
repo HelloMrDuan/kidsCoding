@@ -1,0 +1,35 @@
+test_empty_feedback_is_not_a_revision (test_u4_fixture_boundary.U4FixtureBoundary.test_empty_feedback_is_not_a_revision) ... FAIL
+test_unknown_content_kind_is_rejected (test_u4_fixture_boundary.U4FixtureBoundary.test_unknown_content_kind_is_rejected) ... FAIL
+test_whitespace_alt_text_does_not_pass (test_u4_fixture_boundary.U4FixtureBoundary.test_whitespace_alt_text_does_not_pass) ... FAIL
+
+======================================================================
+FAIL: test_empty_feedback_is_not_a_revision (test_u4_fixture_boundary.U4FixtureBoundary.test_empty_feedback_is_not_a_revision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/d0/test_u4_fixture_boundary.py", line 19, in test_empty_feedback_is_not_a_revision
+    with self.assertRaises(iteration.IterationError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: IterationError not raised
+
+======================================================================
+FAIL: test_unknown_content_kind_is_rejected (test_u4_fixture_boundary.U4FixtureBoundary.test_unknown_content_kind_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/d0/test_u4_fixture_boundary.py", line 14, in test_unknown_content_kind_is_rejected
+    with self.assertRaises(access.AccessError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AccessError not raised
+
+======================================================================
+FAIL: test_whitespace_alt_text_does_not_pass (test_u4_fixture_boundary.U4FixtureBoundary.test_whitespace_alt_text_does_not_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/d0/test_u4_fixture_boundary.py", line 9, in test_whitespace_alt_text_does_not_pass
+    with self.assertRaises(access.AccessError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AccessError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+FAILED (failures=3)

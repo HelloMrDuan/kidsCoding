@@ -1,0 +1,268 @@
+{
+  "unit": 3,
+  "scope": "fixed silent fictional interdisciplinary models only; no audio, real physical control, data collection, publication, arbitrary student source, real classroom or release",
+  "browser": "145.0.7632.6",
+  "pyodide": "0.27.7",
+  "unitTests": {
+    "run": 49,
+    "failures": 0,
+    "errors": 0,
+    "log": "test_correct_alarm (test_alarm_executor.TestD0U3L02.test_correct_alarm) ... ok\ntest_extension_extreme_passes (test_alarm_executor.TestD0U3L02.test_extension_extreme_passes) ... ok\ntest_missing_start_fails (test_alarm_executor.TestD0U3L02.test_missing_start_fails) ... ok\ntest_never_triggered_fails (test_alarm_executor.TestD0U3L02.test_never_triggered_fails) ... ok\ntest_practice_b_no_danger (test_alarm_executor.TestD0U3L02.test_practice_b_no_danger) ... ok\ntest_save_reopen_reruns_identically (test_alarm_executor.TestD0U3L02.test_save_reopen_reruns_identically) ... ok\ntest_too_few_readings_fails (test_alarm_executor.TestD0U3L02.test_too_few_readings_fails) ... ok\ntest_wrong_state_fails (test_alarm_executor.TestD0U3L02.test_wrong_state_fails) ... ok\ntest_correct_bridge (test_bridge_executor.TestD0U3L01.test_correct_bridge) ... ok\ntest_extension_stronger_passes (test_bridge_executor.TestD0U3L01.test_extension_stronger_passes) ... ok\ntest_missing_start_fails (test_bridge_executor.TestD0U3L01.test_missing_start_fails) ... ok\ntest_missing_supports_fails (test_bridge_executor.TestD0U3L01.test_missing_supports_fails) ... ok\ntest_overload_fails (test_bridge_executor.TestD0U3L01.test_overload_fails) ... ok\ntest_practice_b_exact_capacity (test_bridge_executor.TestD0U3L01.test_practice_b_exact_capacity) ... ok\ntest_save_reopen_reruns_identically (test_bridge_executor.TestD0U3L01.test_save_reopen_reruns_identically) ... ok\ntest_wrong_capacity_fails (test_bridge_executor.TestD0U3L01.test_wrong_capacity_fails) ... ok\ntest_correct_feedback (test_feedback_executor.TestD0U3L05.test_correct_feedback) ... ok\ntest_extension_retest_passes (test_feedback_executor.TestD0U3L05.test_extension_retest_passes) ... ok\ntest_like_only_fails (test_feedback_executor.TestD0U3L05.test_like_only_fails) ... ok\ntest_missing_start_fails (test_feedback_executor.TestD0U3L05.test_missing_start_fails) ... ok\ntest_practice_b_signal (test_feedback_executor.TestD0U3L05.test_practice_b_signal) ... ok\ntest_save_reopen_reruns_identically (test_feedback_executor.TestD0U3L05.test_save_reopen_reruns_identically) ... ok\ntest_too_few_fails (test_feedback_executor.TestD0U3L05.test_too_few_fails) ... ok\ntest_unknown_fix_fails (test_feedback_executor.TestD0U3L05.test_unknown_fix_fails) ... ok\ntest_correct_guide (test_guide_executor.TestD0U3L04.test_correct_guide) ... ok\ntest_extension_fourth_passes (test_guide_executor.TestD0U3L04.test_extension_fourth_passes) ... ok\ntest_missing_intro_fails (test_guide_executor.TestD0U3L04.test_missing_intro_fails) ... ok\ntest_missing_start_fails (test_guide_executor.TestD0U3L04.test_missing_start_fails) ... ok\ntest_practice_b_reversed_route (test_guide_executor.TestD0U3L04.test_practice_b_reversed_route) ... ok\ntest_save_reopen_reruns_identically (test_guide_executor.TestD0U3L04.test_save_reopen_reruns_identically) ... ok\ntest_skipped_stop_fails (test_guide_executor.TestD0U3L04.test_skipped_stop_fails) ... ok\ntest_too_few_stops_fails (test_guide_executor.TestD0U3L04.test_too_few_stops_fails) ... ok\ntest_correct_showcase (test_showcase_executor.TestD0U3L06.test_correct_showcase) ... ok\ntest_extension_fourth_passes (test_showcase_executor.TestD0U3L06.test_extension_fourth_passes) ... ok\ntest_missing_start_fails (test_showcase_executor.TestD0U3L06.test_missing_start_fails) ... ok\ntest_missing_test_fails (test_showcase_executor.TestD0U3L06.test_missing_test_fails) ... ok\ntest_no_iteration_fails (test_showcase_executor.TestD0U3L06.test_no_iteration_fails) ... ok\ntest_practice_b_with_fix (test_showcase_executor.TestD0U3L06.test_practice_b_with_fix) ... ok\ntest_save_reopen_reruns_identically (test_showcase_executor.TestD0U3L06.test_save_reopen_reruns_identically) ... ok\ntest_too_few_projects_fails (test_showcase_executor.TestD0U3L06.test_too_few_projects_fails) ... ok\ntest_correct_signal (test_signal_executor.TestD0U3L03.test_correct_signal) ... ok\ntest_extension_second_cycle_passes (test_signal_executor.TestD0U3L03.test_extension_second_cycle_passes) ... ok\ntest_missing_start_fails (test_signal_executor.TestD0U3L03.test_missing_start_fails) ... ok\ntest_out_of_order_fails (test_signal_executor.TestD0U3L03.test_out_of_order_fails) ... ok\ntest_practice_b_shorter (test_signal_executor.TestD0U3L03.test_practice_b_shorter) ... ok\ntest_save_reopen_reruns_identically (test_signal_executor.TestD0U3L03.test_save_reopen_reruns_identically) ... ok\ntest_too_short_phase_fails (test_signal_executor.TestD0U3L03.test_too_short_phase_fails) ... ok\ntest_yellow_longer_fails (test_signal_executor.TestD0U3L03.test_yellow_longer_fails) ... ok\ntest_safety_related_models_are_labelled_simulation_only (test_u3_fixture_boundary.U3FixtureBoundary.test_safety_related_models_are_labelled_simulation_only) ... ok\n\n----------------------------------------------------------------------\nRan 49 tests in 0.004s\n\nOK\n"
+  },
+  "rows": [
+    {
+      "name": "bridge",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "bridge",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "alarm",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "alarm",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "signal",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "signal",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "guide",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "guide",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "feedback",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "feedback",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "showcase",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "showcase",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "bridge",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "bridge",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "alarm",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "alarm",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "signal",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "signal",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "guide",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "guide",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "feedback",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "feedback",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "showcase",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "showcase",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "bridge",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "bridge",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "alarm",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "alarm",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "signal",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "signal",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "guide",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "guide",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "feedback",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "feedback",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "showcase",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "showcase",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    }
+  ],
+  "externalRequests": [],
+  "localRequests": 6
+}

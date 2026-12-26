@@ -1,0 +1,268 @@
+{
+  "unit": 4,
+  "scope": "fixed silent fictional interdisciplinary models only; no audio, real physical control, data collection, publication, arbitrary student source, real classroom or release",
+  "browser": "145.0.7632.6",
+  "pyodide": "0.27.7",
+  "unitTests": {
+    "run": 55,
+    "failures": 0,
+    "errors": 0,
+    "log": "test_correct_check (test_access_executor.TestD0U4L04.test_correct_check) ... ok\ntest_extension_fourth_passes (test_access_executor.TestD0U4L04.test_extension_fourth_passes) ... ok\ntest_image_no_alt_unfixed_fails (test_access_executor.TestD0U4L04.test_image_no_alt_unfixed_fails) ... ok\ntest_missing_start_fails (test_access_executor.TestD0U4L04.test_missing_start_fails) ... ok\ntest_no_fix_fails (test_access_executor.TestD0U4L04.test_no_fix_fails) ... ok\ntest_practice_b_small_text_fixed (test_access_executor.TestD0U4L04.test_practice_b_small_text_fixed) ... ok\ntest_save_reopen_reruns_identically (test_access_executor.TestD0U4L04.test_save_reopen_reruns_identically) ... ok\ntest_too_few_items_fails (test_access_executor.TestD0U4L04.test_too_few_items_fails) ... ok\ntest_video_no_caption_fails (test_access_executor.TestD0U4L04.test_video_no_caption_fails) ... ok\ntest_correct_animation (test_data_anim_executor.TestD0U4L02.test_correct_animation) ... ok\ntest_extension_fourth_passes (test_data_anim_executor.TestD0U4L02.test_extension_fourth_passes) ... ok\ntest_missing_start_fails (test_data_anim_executor.TestD0U4L02.test_missing_start_fails) ... ok\ntest_practice_b_tied_largest (test_data_anim_executor.TestD0U4L02.test_practice_b_tied_largest) ... ok\ntest_save_reopen_reruns_identically (test_data_anim_executor.TestD0U4L02.test_save_reopen_reruns_identically) ... ok\ntest_too_few_values_fails (test_data_anim_executor.TestD0U4L02.test_too_few_values_fails) ... ok\ntest_wrong_frame_fails (test_data_anim_executor.TestD0U4L02.test_wrong_frame_fails) ... ok\ntest_wrong_largest_fails (test_data_anim_executor.TestD0U4L02.test_wrong_largest_fails) ... ok\ntest_correct_fair (test_fair_executor.TestD0U4L06.test_correct_fair) ... ok\ntest_extension_fourth_project_passes (test_fair_executor.TestD0U4L06.test_extension_fourth_project_passes) ... ok\ntest_missing_start_fails (test_fair_executor.TestD0U4L06.test_missing_start_fails) ... ok\ntest_no_title_fails (test_fair_executor.TestD0U4L06.test_no_title_fails) ... ok\ntest_only_two_projects_fails (test_fair_executor.TestD0U4L06.test_only_two_projects_fails) ... ok\ntest_practice_b_different_projects (test_fair_executor.TestD0U4L06.test_practice_b_different_projects) ... ok\ntest_project_without_feedback_fails (test_fair_executor.TestD0U4L06.test_project_without_feedback_fails) ... ok\ntest_save_reopen_reruns_identically (test_fair_executor.TestD0U4L06.test_save_reopen_reruns_identically) ... ok\ntest_single_collaborator_fails (test_fair_executor.TestD0U4L06.test_single_collaborator_fails) ... ok\ntest_correct_three_rounds (test_iteration_executor.TestD0U4L05.test_correct_three_rounds) ... ok\ntest_extension_fourth_round_passes (test_iteration_executor.TestD0U4L05.test_extension_fourth_round_passes) ... ok\ntest_feedback_without_revise_fails (test_iteration_executor.TestD0U4L05.test_feedback_without_revise_fails) ... ok\ntest_final_round_not_approved_fails (test_iteration_executor.TestD0U4L05.test_final_round_not_approved_fails) ... ok\ntest_missing_start_fails (test_iteration_executor.TestD0U4L05.test_missing_start_fails) ... ok\ntest_only_two_rounds_fails (test_iteration_executor.TestD0U4L05.test_only_two_rounds_fails) ... ok\ntest_practice_b_different_reviewers (test_iteration_executor.TestD0U4L05.test_practice_b_different_reviewers) ... ok\ntest_round_without_feedback_fails (test_iteration_executor.TestD0U4L05.test_round_without_feedback_fails) ... ok\ntest_save_reopen_reruns_identically (test_iteration_executor.TestD0U4L05.test_save_reopen_reruns_identically) ... ok\ntest_single_reviewer_fails (test_iteration_executor.TestD0U4L05.test_single_reviewer_fails) ... ok\ntest_correct_guide (test_museum_executor.TestD0U4L03.test_correct_guide) ... ok\ntest_extension_fourth_passes (test_museum_executor.TestD0U4L03.test_extension_fourth_passes) ... ok\ntest_missing_fact_fails (test_museum_executor.TestD0U4L03.test_missing_fact_fails) ... ok\ntest_missing_start_fails (test_museum_executor.TestD0U4L03.test_missing_start_fails) ... ok\ntest_out_of_order_fails (test_museum_executor.TestD0U4L03.test_out_of_order_fails) ... ok\ntest_practice_b_other_exhibits (test_museum_executor.TestD0U4L03.test_practice_b_other_exhibits) ... ok\ntest_save_reopen_reruns_identically (test_museum_executor.TestD0U4L03.test_save_reopen_reruns_identically) ... ok\ntest_wrong_oldest_fails (test_museum_executor.TestD0U4L03.test_wrong_oldest_fails) ... ok\ntest_correct_story (test_story_executor.TestD0U4L01.test_correct_story) ... ok\ntest_duplicate_fact_fails (test_story_executor.TestD0U4L01.test_duplicate_fact_fails) ... ok\ntest_extension_application_passes (test_story_executor.TestD0U4L01.test_extension_application_passes) ... ok\ntest_missing_fact_fails (test_story_executor.TestD0U4L01.test_missing_fact_fails) ... ok\ntest_missing_start_fails (test_story_executor.TestD0U4L01.test_missing_start_fails) ... ok\ntest_no_conclusion_fails (test_story_executor.TestD0U4L01.test_no_conclusion_fails) ... ok\ntest_practice_b_leaves (test_story_executor.TestD0U4L01.test_practice_b_leaves) ... ok\ntest_save_reopen_reruns_identically (test_story_executor.TestD0U4L01.test_save_reopen_reruns_identically) ... ok\ntest_empty_feedback_is_not_a_revision (test_u4_fixture_boundary.U4FixtureBoundary.test_empty_feedback_is_not_a_revision) ... ok\ntest_unknown_content_kind_is_rejected (test_u4_fixture_boundary.U4FixtureBoundary.test_unknown_content_kind_is_rejected) ... ok\ntest_whitespace_alt_text_does_not_pass (test_u4_fixture_boundary.U4FixtureBoundary.test_whitespace_alt_text_does_not_pass) ... ok\n\n----------------------------------------------------------------------\nRan 55 tests in 0.004s\n\nOK\n"
+  },
+  "rows": [
+    {
+      "name": "story",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "story",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "data_anim",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "data_anim",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "museum",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "museum",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "access",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "access",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "iteration",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "iteration",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "fair",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "fair",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "story",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "story",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "data_anim",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "data_anim",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "museum",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "museum",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "access",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "access",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "iteration",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "iteration",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "fair",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "fair",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "story",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "story",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "data_anim",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "data_anim",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "museum",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "museum",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "access",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "access",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "iteration",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "iteration",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "fair",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "fair",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    }
+  ],
+  "externalRequests": [],
+  "localRequests": 6
+}
