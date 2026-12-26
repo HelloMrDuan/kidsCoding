@@ -1,0 +1,39 @@
+{
+  "totalVerifiedJobs": 151,
+  "newJobs": 100,
+  "coveredRefs": 152,
+  "totalMissingJobs": 757,
+  "p1MissingJobs": 416,
+  "byUnit": {
+    "P1-U1": {
+      "coveredRefs": 105,
+      "totalRefs": 105
+    },
+    "P1-U2": {
+      "coveredRefs": 47,
+      "totalRefs": 105
+    },
+    "P1-U3": {
+      "coveredRefs": 0,
+      "totalRefs": 105
+    },
+    "P1-U4": {
+      "coveredRefs": 0,
+      "totalRefs": 105
+    }
+  },
+  "totalBytes": 11158128,
+  "nonzeroPcmAndHashVerified": true,
+  "u1PrivatePackage": {
+    "refs": 105,
+    "files": 104,
+    "durationSeconds": 1253.856,
+    "mp3Bytes": 7523136,
+    "zipBytes": 7027093,
+    "zipSha256": "44908195e53d8456d5c03b1a6637105373cfa435a974383bc4555fb3beba20ff"
+  },
+  "u1ActualResolver": 105,
+  "u1RealLessonAudioPlayStop": 6,
+  "u1ProjectPageCrashAttempts": 2,
+  "productionApproved": false
+}
