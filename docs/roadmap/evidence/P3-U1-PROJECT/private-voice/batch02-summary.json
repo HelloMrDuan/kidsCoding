@@ -1,0 +1,53 @@
+{
+  "totalVerifiedJobs": 105,
+  "newJobs": 5,
+  "coveredRefs": 105,
+  "totalMissingJobs": 105,
+  "byLesson": {
+    "P3-U1-L01": {
+      "coveredRefs": 15,
+      "totalRefs": 15
+    },
+    "P3-U1-L02": {
+      "coveredRefs": 15,
+      "totalRefs": 15
+    },
+    "P3-U1-L03": {
+      "coveredRefs": 15,
+      "totalRefs": 15
+    },
+    "P3-U1-L04": {
+      "coveredRefs": 15,
+      "totalRefs": 15
+    },
+    "P3-U1-L05": {
+      "coveredRefs": 15,
+      "totalRefs": 15
+    },
+    "P3-U1-L06": {
+      "coveredRefs": 15,
+      "totalRefs": 15
+    },
+    "P3-U1-PROJECT": {
+      "coveredRefs": 15,
+      "totalRefs": 15
+    }
+  },
+  "totalBytes": 6199200,
+  "durationSeconds": 1033.2,
+  "nonzeroPcmReceiptAndActualHashVerified": true,
+  "productionApproved": false,
+  "prototypeOnly": true,
+  "unitPackage": {
+    "unit": "P3-U1",
+    "provider": "Microsoft Edge Read Aloud (edge-tts 7.3.1)",
+    "usage": "internal-acceptance-only",
+    "productionApproved": false,
+    "coveredAudioKeys": 105,
+    "uniqueAudioFiles": 105,
+    "durationSeconds": 1033.2,
+    "bytes": 6199200,
+    "zipBytes": 5806396,
+    "zipSha256": "6dd349a4a5546a040abfd4a2b7281fb4a75139cf95326c0c6fd25dba1e538d32"
+  }
+}

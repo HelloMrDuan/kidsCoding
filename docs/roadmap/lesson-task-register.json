@@ -4728,7 +4728,7 @@
         "lessonReview": null,
         "mainTaskCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/43361592309"
       },
-      "notes": "Muse-C：/learn/python-lab/P3-U1-L01 CSV 读加写 Draft PR #243，头 c5b1cad1（2026-11-12 变基到主线 8005a829，含已合并 #517 V2 与 #515；原头 0b867f6f 已备份）。以下为修改前 HEAD（c5b1cad1）的验证结果：diary_entry 本地 Python 精确核对 5/5、本地 vitest 16/16（含 cloud-python-drafts）、本课 tsc 0、ESLint 0 错、生产构建通过；本机真实浏览器三端加载/编辑/布局实测无横向溢出（1440x900、768x1024、375x812），主运行 5/5，练习 B 正常 CSV 与缺失日期错误例均真实返回，刷新后草稿含 DictWriter 且保存文案正常，截图 resync-*（桌面/平板/手机 3 张）在本地证据目录；新头 CI 52 项 49 success + 3 skipped，0 失败（python-browser-trial 19 passed，含 5 个 L01 用例）。教学合同 AI 自评 83/100（非独立参考）；主 Muse 已给工程及 V2 视觉初步 PASS（最终复核待定）；独立人工教研与儿童试学尚未完成。保持 in_review，未合并，未发布，全量目录仍为 outline_not_playable。本次仅修正 notes 文字，不改代码；新头 CI 须重新验证。 12:06 实际GitHub核验PR已历史merge，上述merge SHA的content/task CI成功；独立人工/儿童试学、当前主线最终验收未完成，保持非completed，catalogStatus仍outline_not_playable。不新合并，不开放。 13:06 保留原已merge/旧draft，新增私有统一V2课堂：继承已merged #243 5旧fixture，真实虚构CSV读取、指定日期行DictWriter及引用回读，native12/12错3+2/25实际引用组合/10，真实V2双关6+6/10/选中图/草稿重开三视口。 证据 docs/roadmap/evidence/P3-U1-L01/private-visual-extension/。不替换原实验、不开新正式课程。P3配音授权已取得，本课尚未录制，正式状态保持。"
+      "notes": "Muse-C：/learn/python-lab/P3-U1-L01 CSV 读加写 Draft PR #243，头 c5b1cad1（2026-11-12 变基到主线 8005a829，含已合并 #517 V2 与 #515；原头 0b867f6f 已备份）。以下为修改前 HEAD（c5b1cad1）的验证结果：diary_entry 本地 Python 精确核对 5/5、本地 vitest 16/16（含 cloud-python-drafts）、本课 tsc 0、ESLint 0 错、生产构建通过；本机真实浏览器三端加载/编辑/布局实测无横向溢出（1440x900、768x1024、375x812），主运行 5/5，练习 B 正常 CSV 与缺失日期错误例均真实返回，刷新后草稿含 DictWriter 且保存文案正常，截图 resync-*（桌面/平板/手机 3 张）在本地证据目录；新头 CI 52 项 49 success + 3 skipped，0 失败（python-browser-trial 19 passed，含 5 个 L01 用例）。教学合同 AI 自评 83/100（非独立参考）；主 Muse 已给工程及 V2 视觉初步 PASS（最终复核待定）；独立人工教研与儿童试学尚未完成。保持 in_review，未合并，未发布，全量目录仍为 outline_not_playable。本次仅修正 notes 文字，不改代码；新头 CI 须重新验证。 12:06 实际GitHub核验PR已历史merge，上述merge SHA的content/task CI成功；独立人工/儿童试学、当前主线最终验收未完成，保持非completed，catalogStatus仍outline_not_playable。不新合并，不开放。 13:06 保留原已merge/旧draft，新增私有统一V2课堂：继承已merged #243 5旧fixture，真实虚构CSV读取、指定日期行DictWriter及引用回读，native12/12错3+2/25实际引用组合/10，真实V2双关6+6/10/选中图/草稿重开三视口。 证据 docs/roadmap/evidence/P3-U1-L01/private-visual-extension/。不替换原实验、不开新正式课程。P3配音授权已取得，本课尚未录制，正式状态保持。 13:25 私有V2原声线静态录音15/15真实引用，整单元105 MP3/105 refs、原课堂35静态实际播放及实际L06 Pyodide运行通过、内验包已交负责人；证据 docs/roadmap/evidence/P3-U1-PROJECT/private-voice/。不替换历史原实验、正式状态不变，独立审查/授权发布待。"
     },
     {
       "id": "P3-U1-L02",
@@ -4757,7 +4757,7 @@
         "realE2E": "2026-12-26 恢复stack+两历史稿私有additive集成实际12/12原Playwright spec回归（本课包含在内）；docs/roadmap/evidence/P3-U1-existing-work-reconciliation/legacy-browser-receipt.log。非主线最新部署实机验收。",
         "lessonReview": null
       },
-      "notes": "Muse-C：P3-U1-L02 已合并（Merge PR #270，合并提交 9db97453，分支头 e1dbe82）；主线 CI 成功：curriculum content checks 41277333982、mandatory task accountability 41277334012；独立人工教研复核、真实 E2E 与发布证据仍未完成，保持 merged_waiting_ci，未发布，catalogStatus 仍为 outline_not_playable。 12:06 实际GitHub核验PR已历史merge，上述merge SHA的content/task CI成功；独立人工/儿童试学、当前主线最终验收未完成，保持非completed，catalogStatus仍outline_not_playable。不新合并，不开放。 13:06 保留原已merge/旧draft，新增私有统一V2课堂：继承已merged #270 4旧fixture，真实Decimal两位金额与csv.writer引用回读三字段，native12/12错3+4/96实际回读/10，原V2双关6+6/10/实际字段图草稿三视口。 证据 docs/roadmap/evidence/P3-U1-L02/private-visual-extension/。不替换原实验、不开新正式课程。P3配音授权已取得，本课尚未录制，正式状态保持。"
+      "notes": "Muse-C：P3-U1-L02 已合并（Merge PR #270，合并提交 9db97453，分支头 e1dbe82）；主线 CI 成功：curriculum content checks 41277333982、mandatory task accountability 41277334012；独立人工教研复核、真实 E2E 与发布证据仍未完成，保持 merged_waiting_ci，未发布，catalogStatus 仍为 outline_not_playable。 12:06 实际GitHub核验PR已历史merge，上述merge SHA的content/task CI成功；独立人工/儿童试学、当前主线最终验收未完成，保持非completed，catalogStatus仍outline_not_playable。不新合并，不开放。 13:06 保留原已merge/旧draft，新增私有统一V2课堂：继承已merged #270 4旧fixture，真实Decimal两位金额与csv.writer引用回读三字段，native12/12错3+4/96实际回读/10，原V2双关6+6/10/实际字段图草稿三视口。 证据 docs/roadmap/evidence/P3-U1-L02/private-visual-extension/。不替换原实验、不开新正式课程。P3配音授权已取得，本课尚未录制，正式状态保持。 13:25 私有V2原声线静态录音15/15真实引用，整单元105 MP3/105 refs、原课堂35静态实际播放及实际L06 Pyodide运行通过、内验包已交负责人；证据 docs/roadmap/evidence/P3-U1-PROJECT/private-voice/。不替换历史原实验、正式状态不变，独立审查/授权发布待。"
     },
     {
       "id": "P3-U1-L03",
@@ -4786,7 +4786,7 @@
         "realE2E": "2026-12-26 恢复stack+两历史稿私有additive集成实际12/12原Playwright spec回归（本课包含在内）；docs/roadmap/evidence/P3-U1-existing-work-reconciliation/legacy-browser-receipt.log。非主线最新部署实机验收。",
         "lessonReview": null
       },
-      "notes": "Muse-C：/learn/python-lab/P3-U1-L03 JSON 通讯录 Draft PR #274，头 d7ce522，本地 Python 参考实现 4/4、本地 vitest 7/7；本机真实浏览器 E2E 尚未执行，V2 视觉对齐未宣称通过、独立人工教研复核未完成，保持 in_review，未合并，未发布，catalogStatus 仍为 outline_not_playable。已合并事实：合并 52e8e333、头 b712c757；主线 curriculum（41283261482）与 task（41283261466）均成功。 12:06 实际GitHub核验PR已历史merge，上述merge SHA的content/task CI成功；独立人工/儿童试学、当前主线最终验收未完成，保持非completed，catalogStatus仍outline_not_playable。不新合并，不开放。 13:06 保留原已merge/旧draft，新增私有统一V2课堂：继承已merged #274 4旧fixture，严格虚构昵称和示例分机格式、真实JSON查询、非法非分机阻止，native12/12错3+2/426独立查询/10，原V2双关6+6/10/选中图草稿三视口。 证据 docs/roadmap/evidence/P3-U1-L03/private-visual-extension/。不替换原实验、不开新正式课程。P3配音授权已取得，本课尚未录制，正式状态保持。"
+      "notes": "Muse-C：/learn/python-lab/P3-U1-L03 JSON 通讯录 Draft PR #274，头 d7ce522，本地 Python 参考实现 4/4、本地 vitest 7/7；本机真实浏览器 E2E 尚未执行，V2 视觉对齐未宣称通过、独立人工教研复核未完成，保持 in_review，未合并，未发布，catalogStatus 仍为 outline_not_playable。已合并事实：合并 52e8e333、头 b712c757；主线 curriculum（41283261482）与 task（41283261466）均成功。 12:06 实际GitHub核验PR已历史merge，上述merge SHA的content/task CI成功；独立人工/儿童试学、当前主线最终验收未完成，保持非completed，catalogStatus仍outline_not_playable。不新合并，不开放。 13:06 保留原已merge/旧draft，新增私有统一V2课堂：继承已merged #274 4旧fixture，严格虚构昵称和示例分机格式、真实JSON查询、非法非分机阻止，native12/12错3+2/426独立查询/10，原V2双关6+6/10/选中图草稿三视口。 证据 docs/roadmap/evidence/P3-U1-L03/private-visual-extension/。不替换原实验、不开新正式课程。P3配音授权已取得，本课尚未录制，正式状态保持。 13:25 私有V2原声线静态录音15/15真实引用，整单元105 MP3/105 refs、原课堂35静态实际播放及实际L06 Pyodide运行通过、内验包已交负责人；证据 docs/roadmap/evidence/P3-U1-PROJECT/private-voice/。不替换历史原实验、正式状态不变，独立审查/授权发布待。"
     },
     {
       "id": "P3-U1-L04",
@@ -4814,7 +4814,7 @@
         "realE2E": "私有additive集成本机真实原Pyodide (L04 6/6, L05 4/4)，假ERROR字符串0、独立正常/异常练习、草稿重开及三视口通过；禁私有flag404；docs/roadmap/evidence/P3-U1-existing-work-reconciliation/browser-receipt.log。",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:06 核验旧作者Draft PR确存在、未merge且mergeable=false；历史content/python-browser CI成功，实际私有additive测试通过，保留原代码/先修与严格raised判定，不改历史分支。新头正式PR、独立人工/儿童与实机账号验收仍待；不扩大正式范围。 13:06 保留原已merge/旧draft，新增私有统一V2课堂：继承旧Draft #529 6fixture，虚构标签文本清理、去符号替换空格、保留数量顺序、不执行实际rename，native12/12错3+3/798独立标签组合/10，原V2双关6+6/10/变化标记、草稿三视口。 证据 docs/roadmap/evidence/P3-U1-L04/private-visual-extension/。不替换原实验、不开新正式课程。P3配音授权已取得，本课尚未录制，正式状态保持。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:06 核验旧作者Draft PR确存在、未merge且mergeable=false；历史content/python-browser CI成功，实际私有additive测试通过，保留原代码/先修与严格raised判定，不改历史分支。新头正式PR、独立人工/儿童与实机账号验收仍待；不扩大正式范围。 13:06 保留原已merge/旧draft，新增私有统一V2课堂：继承旧Draft #529 6fixture，虚构标签文本清理、去符号替换空格、保留数量顺序、不执行实际rename，native12/12错3+3/798独立标签组合/10，原V2双关6+6/10/变化标记、草稿三视口。 证据 docs/roadmap/evidence/P3-U1-L04/private-visual-extension/。不替换原实验、不开新正式课程。P3配音授权已取得，本课尚未录制，正式状态保持。 13:25 私有V2原声线静态录音15/15真实引用，整单元105 MP3/105 refs、原课堂35静态实际播放及实际L06 Pyodide运行通过、内验包已交负责人；证据 docs/roadmap/evidence/P3-U1-PROJECT/private-voice/。不替换历史原实验、正式状态不变，独立审查/授权发布待。"
     },
     {
       "id": "P3-U1-L05",
@@ -4842,7 +4842,7 @@
         "realE2E": "私有additive集成本机真实原Pyodide (L04 6/6, L05 4/4)，假ERROR字符串0、独立正常/异常练习、草稿重开及三视口通过；禁私有flag404；docs/roadmap/evidence/P3-U1-existing-work-reconciliation/browser-receipt.log。",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:06 核验旧作者Draft PR确存在、未merge且mergeable=false；历史content/python-browser CI成功，实际私有additive测试通过，保留原代码/先修与严格raised判定，不改历史分支。新头正式PR、独立人工/儿童与实机账号验收仍待；不扩大正式范围。 13:06 保留原已merge/旧draft，新增私有统一V2课堂：继承旧Draft #280 4fixture，真实整表CSV清洗和回读、行数不变、引号、填空值、保留其他字符串，native12/12错3+3/32550整表回读/10，原V2实际双关6+6/10/变化标记、草稿重开三视口。 证据 docs/roadmap/evidence/P3-U1-L05/private-visual-extension/。不替换原实验、不开新正式课程。P3配音授权已取得，本课尚未录制，正式状态保持。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:06 核验旧作者Draft PR确存在、未merge且mergeable=false；历史content/python-browser CI成功，实际私有additive测试通过，保留原代码/先修与严格raised判定，不改历史分支。新头正式PR、独立人工/儿童与实机账号验收仍待；不扩大正式范围。 13:06 保留原已merge/旧draft，新增私有统一V2课堂：继承旧Draft #280 4fixture，真实整表CSV清洗和回读、行数不变、引号、填空值、保留其他字符串，native12/12错3+3/32550整表回读/10，原V2实际双关6+6/10/变化标记、草稿重开三视口。 证据 docs/roadmap/evidence/P3-U1-L05/private-visual-extension/。不替换原实验、不开新正式课程。P3配音授权已取得，本课尚未录制，正式状态保持。 13:25 私有V2原声线静态录音15/15真实引用，整单元105 MP3/105 refs、原课堂35静态实际播放及实际L06 Pyodide运行通过、内验包已交负责人；证据 docs/roadmap/evidence/P3-U1-PROJECT/private-voice/。不替换历史原实验、正式状态不变，独立审查/授权发布待。"
     },
     {
       "id": "P3-U1-L06",
@@ -4870,7 +4870,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:59 私有先期课堂（正式先修待审）：真实临时CSV文件读取、JSON文件写出且回读、匿名Math/Read/Code学习记录、合计与真实图。native12/12错误4+3、820组真实临时目录/文件roundtrip与清理、10练习；原V2 Pyodide实际两关6+6、十练习、真实图形、草稿保存重开与三视口。 关闭preview/普通入口404；证据 docs/roadmap/evidence/P3-U1-L06/private-prototype/；不登记开放。 11:59 私有先期综合项目（正式先修待审）：真实匿名周学习CSV，ALL/D1..D7筛选，缺失/非法与范围外区分，真实CSV和JSON两份报告写出并独立回读交叉校验，报告显示名称清理但不用于路径。native12/12错3+3、3280组真实双格式文件回读与清理、10练习；原V2实际两关6+6、10练习、图形和草稿重开三视口。 关闭preview/普通入口404；证据 docs/roadmap/evidence/P3-U1-PROJECT/private-prototype/；不登记开放。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:59 私有先期课堂（正式先修待审）：真实临时CSV文件读取、JSON文件写出且回读、匿名Math/Read/Code学习记录、合计与真实图。native12/12错误4+3、820组真实临时目录/文件roundtrip与清理、10练习；原V2 Pyodide实际两关6+6、十练习、真实图形、草稿保存重开与三视口。 关闭preview/普通入口404；证据 docs/roadmap/evidence/P3-U1-L06/private-prototype/；不登记开放。 11:59 私有先期综合项目（正式先修待审）：真实匿名周学习CSV，ALL/D1..D7筛选，缺失/非法与范围外区分，真实CSV和JSON两份报告写出并独立回读交叉校验，报告显示名称清理但不用于路径。native12/12错3+3、3280组真实双格式文件回读与清理、10练习；原V2实际两关6+6、10练习、图形和草稿重开三视口。 关闭preview/普通入口404；证据 docs/roadmap/evidence/P3-U1-PROJECT/private-prototype/；不登记开放。 13:25 私有V2原声线静态录音15/15真实引用，整单元105 MP3/105 refs、原课堂35静态实际播放及实际L06 Pyodide运行通过、内验包已交负责人；证据 docs/roadmap/evidence/P3-U1-PROJECT/private-voice/。不替换历史原实验、正式状态不变，独立审查/授权发布待。"
     },
     {
       "id": "P3-U2-L01",
