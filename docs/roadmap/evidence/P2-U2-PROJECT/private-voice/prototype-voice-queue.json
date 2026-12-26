@@ -1,0 +1,3156 @@
+{
+  "schemaVersion": 1,
+  "generatorVersion": "ops-059-v1",
+  "productionApproved": false,
+  "prototypeOnly": true,
+  "summary": {
+    "models": 7,
+    "refs": 105,
+    "reused": 0,
+    "newRefs": 105,
+    "missingUniqueJobs": 104
+  },
+  "entries": [
+    {
+      "lessonId": "P2-U2-L01",
+      "audioKey": "P2-U2-L01/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "之前把输入拆成不同排序和查找规则。今天画板里最后画的图形要最先撤销，这个后进先出的结构叫栈。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "20fcae60a3c625f8e995e750f8a2895217a2febe31cd34e3b1c74dc2ded526aa",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L01",
+      "audioKey": "P2-U2-L01/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "Python 列表末尾是栈顶。append 把新动作推入栈顶，pop() 取走最后一项，pop(0) 反而取走最早的动作。弹出前先检查列表非空。撤销的动作进入另一份重做栈，REDO 从其栈顶恢复；如果先画了新图形，旧的重做路径要清空。图形由当前保存的真实动作重画，不是预先做好的画。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "e43e69f79c98f1ad789a852febcfeab0c35c194191c8b7108eb5c58a56993022",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L01",
+      "audioKey": "P2-U2-L01/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "把绘画拆成动作入栈、撤销弹栈和根据现存动作重画三个部分。。执行 A、B、C 再 UNDO 得到 A、B，空栈撤销安全无报错。。探索 REDO 重做和新绘画清除旧重做动作，编排原创图形序列。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "c736a6e03cee0020f1ba58684b96c3cd0b159880eda21799f5666f359c19b512",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L01",
+      "audioKey": "P2-U2-L01/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "画板上 A 画三角形，B 画方块，C 画圆点，D 画斜线。每个动作入栈；画错时撤销最近的一笔，而不是最早的一笔。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "5cc1cf1397b506939df2a91b0934891cc0f864ba5a64bb137fec9d7bdd7c3956",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L01",
+      "audioKey": "P2-U2-L01/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误代码用了 pop(0)，撤销的是第一笔。改为从栈顶弹出，并观察 A、B、C 撤销后仍是 A、B；再次撤销或重做也要符合后进先出。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "d9aa840685b64cc768ca9a14137f3638673e7cb7d3a961eaa0f6b05157c259c6",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L01",
+      "audioKey": "P2-U2-L01/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "第一笔在列表下标0；最后一笔在末尾。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "97ed9da97974c5770df5cdff7f13a94a6cf6aed1ad8f0c953dd8883125c2eb70",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L01",
+      "audioKey": "P2-U2-L01/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "pop(0) 取走最早一项。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "27c26e9930e758fcf3cd5e20276cf65e75dafcf5b81c5487b2fa7a5b403fb89e",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L01",
+      "audioKey": "P2-U2-L01/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用 history.pop()，把弹出的实际栈顶存进 undone 重做栈。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "17d4ae7cf027e502df289e3ae1b174e9382b85765b924bb5fb5e20349ae2e19b",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L01",
+      "audioKey": "P2-U2-L01/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误版本只有至少两笔时才撤销，最后一笔一直留在画板。修复条件为非空即可，连续撤销到空画板并再撤销一次，确保无报错和新动作可重做。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "135d6356ab7ac4fb7a10fa1cf2fda3fded5cfe66320505895c6af0e25c10a164",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L01",
+      "audioKey": "P2-U2-L01/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "只有一笔时仍然有栈顶。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "279339ac695c38f91b7ee832a78770234d0143c0a00489fe6a2ac9432f69869d",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L01",
+      "audioKey": "P2-U2-L01/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "检查条件是有没有元素，不是有几笔。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "c3b3381db3f080e1095671d1c84f2982bc3b1701786c501f8166894502cd5dad",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L01",
+      "audioKey": "P2-U2-L01/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "使用 if history:，空栈时进入提示分支，不执行 pop()。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "f72312be682bdd420d4355dccebfa538bf7a05c0d5b126449a383afb0df0c007",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L01",
+      "audioKey": "P2-U2-L01/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "给自己的画板取名。修复新绘画后没有清空重做栈的问题，比较 A,B,UNDO,REDO 和 A,B,UNDO,C,REDO 两条路径，自己用 A/B/C/D 编排图形及撤销重做流程。试空列表和未知命令，说明为什么新动作后不能恢复旧路径。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "9baca58417e2cddc1adfec85411a4e075f4851fb73d9c6d5ceffac9692f33f93",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L01",
+      "audioKey": "P2-U2-L01/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "栈是后进先出。撤销和重做都先检查是否有元素，重做栈只记录可恢复的路径；新动作会切断原路径。用真实动作列表解释画板的所有变化。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "f2db61988b8e05dffad02940a9f1a8caf948282e684e9a9881460315f695422a",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L01",
+      "audioKey": "P2-U2-L01/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，排队取号系统。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "84f177a06026f43d23023326d08142bd227a58ec63750da3c7e4acde9f4665fb",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L02",
+      "audioKey": "P2-U2-L02/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "上一课撤销用后进先出的栈。游乐园取号恰好相反，先到的人应先被叫号，这叫先进先出的队列。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "6d09c64c9e00562952a382c8dbe4b0224519f04e7ab23c29a30e04cf42c1fb57",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L02",
+      "audioKey": "P2-U2-L02/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "deque 的右端 append 入队，左端 popleft 出队，pop 从右端取走最新，和队列规则相反。服务前检查队列非空。扩展用两条队列：本例优先队先服务，但普通队内部原先到达顺序不变，每个入队动作获得唯一序号。本模型只演示优先策略，不宣称消除长期等待。上排普通、下排优先，左边是队首。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "bf3a0664e7b8964e95bef97f6fdbe0d3d12dfb4df97261c6a3032b2170e3bae2",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L02",
+      "audioKey": "P2-U2-L02/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "用 collections.deque 保存普通取号，append 入队、popleft 出队。。A、B、C依次取号后依次服务A、B、C，最后一位和空队列也正确。。独立加入优先通道，保持两个通道各自先后顺序和每张票号不丢失。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "6d41607d49483e24f5ae9959e9d02caf9eaf8fc6c4a7c5fb2635be2cec26d1ff",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L02",
+      "audioKey": "P2-U2-L02/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "游乐园窗口给到达的虚拟游客 A、B、C、D 发连续票号。输入 SERVE 叫下一位；P-A 等是虚拟优先票，不使用真实身份。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "e190160aa807f7ee96c49f5fb7de08b24e9b6a21ec7af3c1668804c510e3e39d",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L02",
+      "audioKey": "P2-U2-L02/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误程序用 pop 从队尾取出最近票，形成插队。改为从队首 popleft，复查A、B、C及交错到达与服务。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "0975633e1f4ded47c8c2a170217ed2a1596839f89b7ec56d7be1bbfb02a7e891",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L02",
+      "audioKey": "P2-U2-L02/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "append把票加到右端队尾。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "70ea116ebb1f99a2f6c96a345a350fca180504e2649381ca2c2cb29de66bb1a1",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L02",
+      "audioKey": "P2-U2-L02/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "pop() 从右端取出，最后来到的反而先走。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "d055f8e14ed5a9eb5275072abfc2436419a547f0efc496dd29d218731837a931",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L02",
+      "audioKey": "P2-U2-L02/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "用 normal.popleft() 从左端取出最早到达的普通票。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "2ec270597183ce6330ecdb8b012922e330b810996a261a479e8041d3231a994b",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L02",
+      "audioKey": "P2-U2-L02/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误程序要求普通队至少有两张票，导致最后一位永远得不到服务。修复非空条件，叫完最后一位后再服务一次应该提示等待，不能报错。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "92de07c15315a5a1bee4c41e7af51141f311b689478b6d85f0c0f7862edf47ea",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L02",
+      "audioKey": "P2-U2-L02/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "队列只剩一张票，仍然可以出队。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "4473f4111d5bf288bb6d681e0602a59782c8d2028b84eac439c02c7a56a9f003",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L02",
+      "audioKey": "P2-U2-L02/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "只有长度为0时才不能 popleft。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "71cec4f3eb48b4e6e337293d13a07691100c9371acd5f91afb0534d8665f5dac",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L02",
+      "audioKey": "P2-U2-L02/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "使用 elif normal:，空队列落入等待提示分支。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "4ede7ea8a960e9250d38147b96baba56815523179257b7b6fec411b338e75bec",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L02",
+      "audioKey": "P2-U2-L02/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "给游乐园窗口取名，修复优先队只有普通队为空才服务的错误。用 A,B,P-A,P-B,SERVE,SERVE,SERVE,SERVE 验证优先通道顺序和普通通道顺序，再自选一组交错入队、空服务与重复代号，检查每张票的唯一序号和原队列次序。说明本例优先策略的限制。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "83f6f55aebe7778329763010c891f0017193f6c1a48729cac11743f4368a6169",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L02",
+      "audioKey": "P2-U2-L02/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "队列先进先出，用 append 和 popleft。区分栈的 pop 与队列的 popleft，核对最后一位、空队列和两通道内部顺序。优先策略不应破坏普通队列的相对次序。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "9b408b08ae63bdcdc0238738ac32ea5c38c0f0f81baed7abe27a30223b7772ab",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L02",
+      "audioKey": "P2-U2-L02/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，集合去重。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "633a0a03f0d39702d58e63c69f1896e4fc7ffbceca9612f8a88084dce6f84c09",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L03",
+      "audioKey": "P2-U2-L03/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "队列让每张票按到达顺序服务。报名系统有另一个需求：重复项目只显示一次，不必保留插入顺序。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "6a8f1532810c37413491cc2e1bcd04a0820f29baa3beb5b45218c86dc82f1fb1",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L03",
+      "audioKey": "P2-U2-L03/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "集合保证成员唯一，不保证展示顺序。先 set(items)，再 sorted(...) 返回有序列表，原始报名明细仍保留。相同字母严格区分大小写。展示前应检查有序列表类型；即使某次集合遍历恰好看起来有序，也不能依赖它。统计每个项目的出现次数需要从原列表累加，而不是在去重后的列表上计数。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "fa84bec7b1b8bcf0b7ac4d90f5d05440604179d51c092e9d0600dcaba31b22fa",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L03",
+      "audioKey": "P2-U2-L03/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "用 set 让重复项目只保留一个成员。。用 sorted 明确生成稳定有序列表，不依赖集合遍历顺序；保持原始报名记录。。统计实际出现次数，比较总报名数和不同项目数，并验证空列表。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "671690131000749d67d67c3d8820299928a6809fb4bd7279cf9ab613173dc205",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L03",
+      "audioKey": "P2-U2-L03/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "社团模拟报名出现 A、B、A 多条项目名。报名次数有3次，项目只有A、B两种，整理一张稳定的列表和匿名频数图。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "f18c8598d04f3a3350b6ac1c8de9ecf05d3ee37e3fb807e779763b7aa69f2cb3",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L03",
+      "audioKey": "P2-U2-L03/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误程序直接返回 set。即使某次看起来顺序正确，集合也没有保证；修复为排序后的有序列表。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "842d822c100bc486f0f300b9d87d0c9550739d76a1baecbb11fff9f90a006181",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L03",
+      "audioKey": "P2-U2-L03/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "集合只有唯一成员规则。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "d92342c8fab9fbe77de28e9eb8ca6a750ef03543f3ff75efb3279d80b67a2cf6",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L03",
+      "audioKey": "P2-U2-L03/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "展示需要一个确定顺序的列表。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "8c68ebb693412fcf2268957b38639081604c5ed4b703fefdc7c19d55244cc613",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L03",
+      "audioKey": "P2-U2-L03/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "将 return set(items) 改为 return sorted(set(items))。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "f6ef95d67144b79ba6e2e010e3589daa5c1e7cf61308ec9d24564f0e13b5b9fc",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L03",
+      "audioKey": "P2-U2-L03/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误程序只调用 sorted，所以 A、B、A 排完后仍有两个 A。补 set 去重并且保留原始三条报名，以便统计频数。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "9ad7788a6037e304c5b1b99ed1acb6ad15e5ec25f5ea5aad3ab6f2ab6bb80435",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L03",
+      "audioKey": "P2-U2-L03/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "排序会改变顺序，不会减少元素。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "bac9608bdc5e904a930ef6aa287ef75fbab1ab02c06a1a2af19836c095e9f198",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L03",
+      "audioKey": "P2-U2-L03/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "集合才负责去掉相同成员。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "1531539a1cd9dce66f9fa8a1045c0be28039df51cc2caa7d975cf5508888f53d",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L03",
+      "audioKey": "P2-U2-L03/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "调用 sorted(set(items))，原始 items 不要被覆盖。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "41309f775f798cbfbfbbf82cee21d3075a88c5f198008bbb34c7bbc2f09aa432",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L03",
+      "audioKey": "P2-U2-L03/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "给匿名社团作品取名，修复每项次数始终为1的错误，让次数来自原始记录的逐次累加。自选重复项目、大小写不同、全部相等、空报名和另一种输入顺序，比较去重结果与实际频数。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "146b7b600be8c93c262fc285b4ab1c090f498ae5cd4f243492de76c76d49061b",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L03",
+      "audioKey": "P2-U2-L03/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "唯一成员和稳定展示是两个不同任务，set 去重、sorted 排序。原始报名保留用于统计，总次数与不同项目数不是同一个数。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "2e9b0adf12ca085c6267de7b5cb164b59c61a3083d822ad0116e2d00a950365d",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L03",
+      "audioKey": "P2-U2-L03/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，词频字典。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "c86593014fb777a23c1e231f97a6a08babfb708b1db541397b6099c95670a983",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L04",
+      "audioKey": "P2-U2-L04/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "上一课用集合保留唯一项目、用字典记录次数。本课把一段匿名词语拆成词项，再用 Counter 计算词频。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "9bc458671ffe400cc28b873ee5fd29f343e3d25f7c498dbe1b64c117c3fe8306",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L04",
+      "audioKey": "P2-U2-L04/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "split() 拆分空格、换行等空白；lower() 统一大小写，strip 指定前后标点；中间的连字符不随意删除。Counter 的键是词项、值是出现频数，展示时按次数降序再按词项排序。普通空格方案把 Apple! 和 apple 变成同一词。中文可先人为标注空格的词边界；对纯汉字段落也可以选择逐汉字计数，结果是字符频率，不等于词义或自动分词。为保留课堂运行与图形预算，最多24词项。柱高是实际词频。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "e92ce81516b05d606a595be22936dd93383bd081b6d0326561f4bd6bf16eb0c5",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L04",
+      "audioKey": "P2-U2-L04/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "按空格拆分词项，用 lower 统一大小写和 strip 去除前后标点，去掉空词项。。使用 Counter 计算出现次数，按频数降序、词项升序稳定显示，验证 apple apple orange。。比较人工空格标词和按汉字字符计数的差异，理解字符计数不是完整中文自然分词。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "f1409022daa446871672f379348d0b71c61f583e4eb1f079b26d85a8d79b7bf9",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L04",
+      "audioKey": "P2-U2-L04/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "老师想看看一段自己编的练习短文里哪些词出现最多。我们只用苹果、橙子等虚构文本，不分析真实学生记录。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "2f2b4dafe248955d99467ca2f63deba39dd46bea3de4300840f6d302de31051d",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L04",
+      "audioKey": "P2-U2-L04/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误程序没有 lower，Apple 和 apple 分开。修复规范化，然后比较混合大小写、前后标点、空文本和相同频数。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "a7e2e6476367bb23ccd50caf5679131a64dbab647ab0d3b1dc6c0c2d2b2042a2",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L04",
+      "audioKey": "P2-U2-L04/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "Apple 和 apple 在本课应算作同一个词。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "83884b7f19c782fd44cc05153e509c45e42cd5e75f329fc354b9cf843f17229b",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L04",
+      "audioKey": "P2-U2-L04/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "先 lower 再 strip 前后标点。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "e79fecc843fc68eb6c718f371d28c27286bd8caecf257583648133044bab50d1",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L04",
+      "audioKey": "P2-U2-L04/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在 normalize 中恢复 return word.lower().strip(PUNCT)。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "3621e653c9aab871955bb68806ea5ff13f77a92e55763c1d4c3435f645dc49d5",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L04",
+      "audioKey": "P2-U2-L04/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误程序只 lower 但没 strip，apple! 和 apple 被分开，纯标点也成了词。修复并保留词中间的连字符；检验空文本和中文预分词。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "2047afdf0c022c9b4420abc6689ee9af27dbd172d0a0d4b753600cfe3c270dd3",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L04",
+      "audioKey": "P2-U2-L04/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "观察 apple! 与 apple 的尾端标点。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "1a669f20f097c89ae5889ff147809cff6f6dad290bea99dcfc3891ce326076f1",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L04",
+      "audioKey": "P2-U2-L04/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "strip(PUNCT) 只去两端，不删除词中间连字符。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "6723ab7c8633118d004dfc79017f4b173545e06a1ae877a3292923b67b099fde",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L04",
+      "audioKey": "P2-U2-L04/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "把 return word.lower() 改为 return word.lower().strip(PUNCT)，保留 tokenize 中的空词过滤。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "6ced1ee70801ea072c8873c872e18af0dc4dee4f0980e667c8abcb45ad8f3a1b",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L04",
+      "audioKey": "P2-U2-L04/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "给匿名词频工具取名，修复按汉字模式被禁用的问题。用“苹果 苹果 橙子”分别以 space 与 char 运行，比较人工词边界和汉字计数；再试含大小写、标点和空文本的英文短句，解释频数和为什么不同切分不能直接混比。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "b0562ad52885aee12c7e1acba4f5311d64121b3e9cbc809387d4ee8b2b933acf",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L04",
+      "audioKey": "P2-U2-L04/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "先规范化再计数，排序让结果清楚可重现。比较词项总数和频数之和；中文的不同切分规则会产生不同统计结果，不能混为一种词频。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "eb2c095d615e4ef2c875e41d2dfab8f5d9655d1d155f25f63151572ea04a676c",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L04",
+      "audioKey": "P2-U2-L04/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，二维地图数组。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "2e681208ec15bb9e837c32be8e681632ba5211d9b0a31c9fec63bbc0f006a5bc",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L05",
+      "audioKey": "P2-U2-L05/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "前几节用列表、队列、集合和字典组织信息。机器人地图需要同时用行和列定位格子，每格保存0可走或1障碍。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "314094dd13b29d41f619efefe46558921467f6620e401d23401268b9386d0b37",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L05",
+      "audioKey": "P2-U2-L05/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "grid[row][col] 先行再列，坐标从0开始。Python 负索引会取末尾元素，不代表合法地图坐标；必须先检查 0 <= row < 高度 且 0 <= col < 宽度，再判断格子是0。四方向是上下左右；八方向再加入四个斜角，本课只枚举相邻空格，不定义路径绕障碍或斜穿角规则。输出按行列排序，地图必须矩形。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "03e1268885d5d5047b4cf10317d8d1317fbd123fe234d55df5f1abd5f235431b",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L05",
+      "audioKey": "P2-U2-L05/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "把等宽0/1字符串转换为真实二维列表，用行列坐标访问格子。。先做行列上下界检查，再过滤障碍，左上角不会负索引绕到地图末端。。比较四方向与八方向相邻格，手动设计地图和起点并记录边界结果。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "3af9cd8ac9bf0038e5b63882ad1e08f8aa48c7dc4276071940fdfa5910ddbfd1",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L05",
+      "audioKey": "P2-U2-L05/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "机器人站在网格地图上，0是可走格，1是障碍。输入行列坐标和方向数，程序列出实际可走的相邻格；画面叉号是障碍，大圆是机器人，小圆是可达邻居。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "b0371fd77b6aa29388b58ae3adf8ec2654a0551dcea34ab4b1995f2ae3432076",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L05",
+      "audioKey": "P2-U2-L05/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误程序只检查上界，左上角往上或左会变成负索引并绕到末端。修复行列两组下界，测试角落、边缘、单格和矩形。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "8d4ecfffad68040aac41cde1da7b4648d18fbadd29ce716d6ade6c49426a8e15",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L05",
+      "audioKey": "P2-U2-L05/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "Python 的 -1 是最后一个元素，不是地图外。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "d8c459ab4c1cb3c2ebaac76ebe6f4e1c9b3e6e4ae9977e5e750436d9f49caa10",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L05",
+      "audioKey": "P2-U2-L05/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "行和列都需要下界0和各自上界。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "e9f03ecf980228dc831ba276d4842bc7dbde1ca26708984a5c0a57064b668e06",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L05",
+      "audioKey": "P2-U2-L05/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "恢复 0 <= nr < len(grid) and 0 <= nc < len(grid[0])，再读取 grid[nr][nc]。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "976236c8085d5becc10b3b8b275bb0b58b99613daf999b80b8808f91b521b848",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L05",
+      "audioKey": "P2-U2-L05/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误程序只检查坐标合法，仍把1的障碍当可走。修复过滤条件，同时检查起点障碍、畸形地图和错误方向数。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "f6c9d219016da913dd7ad3f809af457e2848e06ccec54cb669451b1dee09c9b7",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L05",
+      "audioKey": "P2-U2-L05/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "落在范围内只说明数组可以访问。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "3ebf35f3d6029eb691a5cbb1c2b0d8864688820e79a32b44279f227871b21757",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L05",
+      "audioKey": "P2-U2-L05/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "障碍用1表示，不能走。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "897b97b437092e104a2ae590a65edb26ccbb3fb6ac0611dd56ee83515136399e",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L05",
+      "audioKey": "P2-U2-L05/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "在合法行列后接 and grid[nr][nc] == 0；先入界再访问。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "511c72679afd25df799ae69e87a097a90f75b40d7d8820e82fc8268a472500ac",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L05",
+      "audioKey": "P2-U2-L05/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "给机器人地图取名，修复八方向条件。先在左上角用4方向、8方向比较，再自设计一张矩形地图，含障碍并测试中心、边缘、单格、越界和错误地图。说明为什么不能把负索引当成地图绕回。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "eebd49829baaadb14bfcf3ce714645a1387d76c5ba1849a2afb0e8f41b122b22",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L05",
+      "audioKey": "P2-U2-L05/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "二维数组的行列有各自的范围。先校验矩形、起点和方向，再筛选合法坐标和可走格。四方向、八方向的区别来自枚举偏移量，不靠负索引或地图绕回。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "f1222df0a52389329c2215284d0f8c02eae34fc7e069d666005c1714f741af0f",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L05",
+      "audioKey": "P2-U2-L05/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，设计简易消息中心。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "bcd4ca67501cbc6464530c8f6da34941759134ada446b21bfb8229bc2efd8c1f",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L06",
+      "audioKey": "P2-U2-L06/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "用栈撤销、队列排号、集合去重、字典计数和二维地图组织数据。现在设计一个本机模拟消息中心，让先到的消息先处理且各编号不会重复完成。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "b4dc19a976ddc6d4f5fe9409bdba9e5337064087bdf53b10ddd5ab6823a0b68c",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L06",
+      "audioKey": "P2-U2-L06/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "每次入队都发唯一编号，即使内容相同也是两条记录。处理时从队首 popleft 移除，不能只查看 queue[0]。在有限重试上限内尝试当前消息，然后归入完成或失败记录；同一编号恰有一处状态。DRAIN 只循环当前队列长度，不会被错误代码拖成无限循环。图上排等待，中排完成，下排叉号失败。所有发送与失败均是本机模拟。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "1e8abcbee905bd2c30c4cee1a90653a4d211650a465a1375e9283ca77ab4f27b",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L06",
+      "audioKey": "P2-U2-L06/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "用 deque 接收匿名模拟消息，popleft 取出队首并记录唯一编号。。正常三条消息各处理一次，空队列、相同内容但不同编号都正确。。对模拟失败加入0至3次重试上限，失败单独记录，不无限循环或重复完成。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "ea8cb9d085162a4cb0040338ffb7e539ecdc402e79baf9d24c221f473306100a",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L06",
+      "audioKey": "P2-U2-L06/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "模拟社区消息中心收到 A、B、C 三条虚构消息。PROCESS处理一条，DRAIN处理当前所有等待项。F-A 表示第一次模拟失败后可成功，X-A表示总失败；这不联系真实人员或网络。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "5f17b51ba1a033ae71dfc3e8ed8bf0fd0913f831a5e217a17dff8bb8d62438c3",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L06",
+      "audioKey": "P2-U2-L06/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误程序只看 queue[0] 而不出队，重复处理同一编号。修复为 popleft，让三条正常消息顺序完成一次，并验证空队列和内容相同的多条消息。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "3ba0a974913db2fa7465b2aef77fb0f7b718a787c482a930c6931bd05e4b5993",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L06",
+      "audioKey": "P2-U2-L06/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "读取 queue[0] 不会移除消息。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "b1f48fb57a1feedabf99e80fdec36885c6dcd1e901bf2bd0f1da3d12f54782a1",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L06",
+      "audioKey": "P2-U2-L06/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "每次 PROCESS 只能消费当前队首一次。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "0753490434630dd7b0967434ce02f73b83298974d292968e9fe6d87044ec08fc",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L06",
+      "audioKey": "P2-U2-L06/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "将 msg, number = queue[0] 改为 msg, number = queue.popleft()，用唯一编号检查不重不丢。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "c2732d8c1adb6f57c50c1cace28fbb2d653f7aade77b7e105033738411085ff5",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L06",
+      "audioKey": "P2-U2-L06/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误程序多尝试一次，使永久失败超出上限。修复重试循环，第一次尝试之外最多再试 retries 次；核对失败状态和后续正常消息仍能处理。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "92e36414b75dc3f6612b8b68d47ddf2331637380a2351f723d4ac7334a764873",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L06",
+      "audioKey": "P2-U2-L06/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "重试0次仍有第一次尝试。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "eb0d7dc79d1177e49b17e3578f09cb8ce98eaada8df39236aa3123ee8681d84e",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L06",
+      "audioKey": "P2-U2-L06/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "重试上限1次意味着总共最多2次。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "c3b9982b5acde02c80b54fe6a0e1b391ea8b0edc6803365a75ec66f231af0e33",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L06",
+      "audioKey": "P2-U2-L06/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "将 range(retries + 2) 改为 range(retries + 1)，成功时 break，耗尽后记录失败。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "44b8d5fe2a8dbef92cf75742492b70e3ac95cadc30841d4c7844650e57e907ef",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L06",
+      "audioKey": "P2-U2-L06/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "给本机匿名消息中心取名，修复程序忽略用户重试上限的问题。用正常三条、第一次失败可恢复、永久失败、内容相同的不同编号，以及空队列和非法上限测试。记录一处修改前后结果，说明为什么失败尝试不能重复加入完成列表。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "24fa2b62770f14661a5f435360d495c31563ffa7ca1325f1cf6cadfd86e2040f",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L06",
+      "audioKey": "P2-U2-L06/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "FIFO、唯一编号、完成/失败状态组成可验证的小系统。对空队列安全，重试有上限，不能把失败尝试当重复成功。输入序号让相同内容的消息仍各自独立。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "f484dabd0f8a9316b1427f54b5edf1c4edcf1021cc56a8f4a88855f2708b3224",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-L06",
+      "audioKey": "P2-U2-L06/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，树枝递归绘图。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "8782f5d494762e30d29f9efaf96b400991cc52004c16ce09bf750d4c7de769d6",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-PROJECT",
+      "audioKey": "P2-U2-PROJECT/recap",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "本单元学习栈撤销、队列FIFO、集合去重、词频字典和二维地图边界。现在把它们组合为只在本机运行的匿名模拟消息中心。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "7228540326379a757591bb450a772f7f1c7ac273ea497cc367dfb6ac6bb0c7ad",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-PROJECT",
+      "audioKey": "P2-U2-PROJECT/demo",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "queue 用于先来先服务，history 用栈记录接收顺序，只撤销最新且仍等待的编号。seen 集合防止重复编号，即使取消也不自动接受旧编号。states 字典记录等待、完成、取消三种状态；Counter 汇总已完成类别。PROCESS 处理一条，DRAIN 处理当前队列，UNDO 不撤销已完成消息。筛选仅影响显示，不改处理结果。三行图显示真实状态，编号只出现一处。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "d976209d77f0ba21f32fed2c0c2c62ff7739347d7f1057e2b1c34d171bfbd3c0",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-PROJECT",
+      "audioKey": "P2-U2-PROJECT/objectives",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "用队列记录等待消息，用栈撤销最新仍等待的编号，用集合识别重复编号。。用字典维护每个编号的状态和消息类别，按规则消费、取消与筛选，检查状态不重复。。设计正常、空输入、重复/撤销后到达等验证，解释两个数据结构选择，记录一次边界修复。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "7fd21081c78ad928a703944b0c56d53133d9a923a8eb10694da57938facfc675",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-PROJECT",
+      "audioKey": "P2-U2-PROJECT/opening",
+      "speaker": "xiaoxiao",
+      "category": "opening",
+      "text": "模拟社区中心只接受 A、B、C、D 这四种虚拟消息编号，类别分别为公告、问答、公告、提醒。收到编号后排队，处理或撤销，最后查看类别统计。整个实验不联网、不发真实消息。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "+2%",
+        "pitch": "+2Hz"
+      },
+      "newGeneratorHash": "2206d42a88e6a0d5a098d508b63cbebfe0c19f2d4ccb1d21ee22fec340834387",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-PROJECT",
+      "audioKey": "P2-U2-PROJECT/gate-1/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误程序不检查 seen 集合，同一编号可以进入队列多次，状态统计不一致。修复编号去重，允许不同编号同类别。测试重复、取消后再来和空输入。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "74c52a05724ff185f640793c59edd85d9ed980e9cda6ae8c444c056656dbd9e7",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-PROJECT",
+      "audioKey": "P2-U2-PROJECT/gate-1/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "集合记录所有已经接收过的编号。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "48ea503cbd2ec30fe596bbe8908673a4b4b924a8fe294d8f2cebda9cf0114581",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-PROJECT",
+      "audioKey": "P2-U2-PROJECT/gate-1/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "同类别不等于同编号，A和C都可以接收。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "cac8db834c2c88c3f6194dac6282bfa6e7e349d23fc0e5803be8b3aee637d3f5",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-PROJECT",
+      "audioKey": "P2-U2-PROJECT/gate-1/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "恢复 if action in seen: 的重复提示分支；取消过的编号也保留在 seen。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "fd2c619a03e0d9f7d56b1d2dd0b41c30f41f766c94d48b00773b29c3c7f330e4",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-PROJECT",
+      "audioKey": "P2-U2-PROJECT/gate-2/task",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "错误程序撤销队列最早等待项，而不是最后接收的等待项。修复栈顶选择，并核对已完成不能撤销、排队顺序与类别筛选。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "6fdaaa4d75130c2a73bf28b5580897d7c3dede3d91d8f330b2f093aab2a8842d",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-PROJECT",
+      "audioKey": "P2-U2-PROJECT/gate-2/hint-1",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "处理队首与撤销最新是两个不同操作。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "44fdf9eff99c0c11c4791e24c21cab928d1b96a06b8c25d96cef1c6e65f4986e",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-PROJECT",
+      "audioKey": "P2-U2-PROJECT/gate-2/hint-2",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "history 记录接收顺序，先移开已非等待的栈顶。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "8c01ca7221785b72a966d03396b94705801e906f0cb44f080fe9a598ce8842c5",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-PROJECT",
+      "audioKey": "P2-U2-PROJECT/gate-2/hint-3",
+      "speaker": "xiaoxiao",
+      "category": "hint",
+      "text": "恢复 candidate = history.pop()，再从 queue 移除该编号。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "903d109a467773d8fe1eccbed8ef7bdd3be361c6ee21e4f5899c0b673dd2e372",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-PROJECT",
+      "audioKey": "P2-U2-PROJECT/practice",
+      "speaker": "xiaoxiao",
+      "category": "task",
+      "text": "给模拟消息中心取名，修复类别筛选永远显示全部的错误。设计普通处理、空队列、重复编号或多个撤销场景，再用不同类别筛选比较结果。写下目标草图、一次边界修复以及队列与栈两项设计决定，之后邀请同伴用匿名数据验收。不要发送真实消息。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "90ff93ac8838296b5409860c2d2a03c0d2a1dfbd2a2727114d49c445b1962be9",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-PROJECT",
+      "audioKey": "P2-U2-PROJECT/completion",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "数据结构服务于不同任务：队列保顺序，栈保最新撤销，集合保证唯一，字典追踪状态和次数。验证状态分区、空输入、重复编号和撤销后再来，保留可解释的修改记录。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "30a8ffeca3ac9248e5cfadd27d9bc3012862789db9384e4edbc1986e6f439add",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    },
+    {
+      "lessonId": "P2-U2-PROJECT",
+      "audioKey": "P2-U2-PROJECT/next",
+      "speaker": "xiaoxiao",
+      "category": "completion",
+      "text": "接下来，树枝递归绘图。",
+      "prosody": {
+        "voice": "zh-CN-XiaoxiaoNeural",
+        "label": "晓晓",
+        "rate": "-4%",
+        "pitch": "-2Hz"
+      },
+      "newGeneratorHash": "8782f5d494762e30d29f9efaf96b400991cc52004c16ce09bf750d4c7de769d6",
+      "legacyExistingFile": null,
+      "existingPrivateRecipe": null,
+      "status": "missing-recording"
+    }
+  ],
+  "missingQueue": [
+    {
+      "id": "20fcae60a3c625f8e995e750f8a2895217a2febe31cd34e3b1c74dc2ded526aa",
+      "audioKeys": [
+        "P2-U2-L01/recap"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "之前把输入拆成不同排序和查找规则。今天画板里最后画的图形要最先撤销，这个后进先出的结构叫栈。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "20fcae60a3c625f8e995e750.mp3",
+      "receipt": null
+    },
+    {
+      "id": "e43e69f79c98f1ad789a852febcfeab0c35c194191c8b7108eb5c58a56993022",
+      "audioKeys": [
+        "P2-U2-L01/demo"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "Python 列表末尾是栈顶。append 把新动作推入栈顶，pop() 取走最后一项，pop(0) 反而取走最早的动作。弹出前先检查列表非空。撤销的动作进入另一份重做栈，REDO 从其栈顶恢复；如果先画了新图形，旧的重做路径要清空。图形由当前保存的真实动作重画，不是预先做好的画。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "e43e69f79c98f1ad789a852f.mp3",
+      "receipt": null
+    },
+    {
+      "id": "c736a6e03cee0020f1ba58684b96c3cd0b159880eda21799f5666f359c19b512",
+      "audioKeys": [
+        "P2-U2-L01/objectives"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "把绘画拆成动作入栈、撤销弹栈和根据现存动作重画三个部分。。执行 A、B、C 再 UNDO 得到 A、B，空栈撤销安全无报错。。探索 REDO 重做和新绘画清除旧重做动作，编排原创图形序列。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "c736a6e03cee0020f1ba5868.mp3",
+      "receipt": null
+    },
+    {
+      "id": "5cc1cf1397b506939df2a91b0934891cc0f864ba5a64bb137fec9d7bdd7c3956",
+      "audioKeys": [
+        "P2-U2-L01/opening"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "画板上 A 画三角形，B 画方块，C 画圆点，D 画斜线。每个动作入栈；画错时撤销最近的一笔，而不是最早的一笔。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "5cc1cf1397b506939df2a91b.mp3",
+      "receipt": null
+    },
+    {
+      "id": "d9aa840685b64cc768ca9a14137f3638673e7cb7d3a961eaa0f6b05157c259c6",
+      "audioKeys": [
+        "P2-U2-L01/gate-1/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误代码用了 pop(0)，撤销的是第一笔。改为从栈顶弹出，并观察 A、B、C 撤销后仍是 A、B；再次撤销或重做也要符合后进先出。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "d9aa840685b64cc768ca9a14.mp3",
+      "receipt": null
+    },
+    {
+      "id": "97ed9da97974c5770df5cdff7f13a94a6cf6aed1ad8f0c953dd8883125c2eb70",
+      "audioKeys": [
+        "P2-U2-L01/gate-1/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "第一笔在列表下标0；最后一笔在末尾。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "97ed9da97974c5770df5cdff.mp3",
+      "receipt": null
+    },
+    {
+      "id": "27c26e9930e758fcf3cd5e20276cf65e75dafcf5b81c5487b2fa7a5b403fb89e",
+      "audioKeys": [
+        "P2-U2-L01/gate-1/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "pop(0) 取走最早一项。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "27c26e9930e758fcf3cd5e20.mp3",
+      "receipt": null
+    },
+    {
+      "id": "17d4ae7cf027e502df289e3ae1b174e9382b85765b924bb5fb5e20349ae2e19b",
+      "audioKeys": [
+        "P2-U2-L01/gate-1/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "用 history.pop()，把弹出的实际栈顶存进 undone 重做栈。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "17d4ae7cf027e502df289e3a.mp3",
+      "receipt": null
+    },
+    {
+      "id": "135d6356ab7ac4fb7a10fa1cf2fda3fded5cfe66320505895c6af0e25c10a164",
+      "audioKeys": [
+        "P2-U2-L01/gate-2/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误版本只有至少两笔时才撤销，最后一笔一直留在画板。修复条件为非空即可，连续撤销到空画板并再撤销一次，确保无报错和新动作可重做。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "135d6356ab7ac4fb7a10fa1c.mp3",
+      "receipt": null
+    },
+    {
+      "id": "279339ac695c38f91b7ee832a78770234d0143c0a00489fe6a2ac9432f69869d",
+      "audioKeys": [
+        "P2-U2-L01/gate-2/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "只有一笔时仍然有栈顶。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "279339ac695c38f91b7ee832.mp3",
+      "receipt": null
+    },
+    {
+      "id": "c3b3381db3f080e1095671d1c84f2982bc3b1701786c501f8166894502cd5dad",
+      "audioKeys": [
+        "P2-U2-L01/gate-2/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "检查条件是有没有元素，不是有几笔。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "c3b3381db3f080e1095671d1.mp3",
+      "receipt": null
+    },
+    {
+      "id": "f72312be682bdd420d4355dccebfa538bf7a05c0d5b126449a383afb0df0c007",
+      "audioKeys": [
+        "P2-U2-L01/gate-2/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "使用 if history:，空栈时进入提示分支，不执行 pop()。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "f72312be682bdd420d4355dc.mp3",
+      "receipt": null
+    },
+    {
+      "id": "9baca58417e2cddc1adfec85411a4e075f4851fb73d9c6d5ceffac9692f33f93",
+      "audioKeys": [
+        "P2-U2-L01/practice"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "给自己的画板取名。修复新绘画后没有清空重做栈的问题，比较 A,B,UNDO,REDO 和 A,B,UNDO,C,REDO 两条路径，自己用 A/B/C/D 编排图形及撤销重做流程。试空列表和未知命令，说明为什么新动作后不能恢复旧路径。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "9baca58417e2cddc1adfec85.mp3",
+      "receipt": null
+    },
+    {
+      "id": "f2db61988b8e05dffad02940a9f1a8caf948282e684e9a9881460315f695422a",
+      "audioKeys": [
+        "P2-U2-L01/completion"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "栈是后进先出。撤销和重做都先检查是否有元素，重做栈只记录可恢复的路径；新动作会切断原路径。用真实动作列表解释画板的所有变化。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "f2db61988b8e05dffad02940.mp3",
+      "receipt": null
+    },
+    {
+      "id": "84f177a06026f43d23023326d08142bd227a58ec63750da3c7e4acde9f4665fb",
+      "audioKeys": [
+        "P2-U2-L01/next"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "接下来，排队取号系统。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "84f177a06026f43d23023326.mp3",
+      "receipt": null
+    },
+    {
+      "id": "6d09c64c9e00562952a382c8dbe4b0224519f04e7ab23c29a30e04cf42c1fb57",
+      "audioKeys": [
+        "P2-U2-L02/recap"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "上一课撤销用后进先出的栈。游乐园取号恰好相反，先到的人应先被叫号，这叫先进先出的队列。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "6d09c64c9e00562952a382c8.mp3",
+      "receipt": null
+    },
+    {
+      "id": "bf3a0664e7b8964e95bef97f6fdbe0d3d12dfb4df97261c6a3032b2170e3bae2",
+      "audioKeys": [
+        "P2-U2-L02/demo"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "deque 的右端 append 入队，左端 popleft 出队，pop 从右端取走最新，和队列规则相反。服务前检查队列非空。扩展用两条队列：本例优先队先服务，但普通队内部原先到达顺序不变，每个入队动作获得唯一序号。本模型只演示优先策略，不宣称消除长期等待。上排普通、下排优先，左边是队首。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "bf3a0664e7b8964e95bef97f.mp3",
+      "receipt": null
+    },
+    {
+      "id": "6d41607d49483e24f5ae9959e9d02caf9eaf8fc6c4a7c5fb2635be2cec26d1ff",
+      "audioKeys": [
+        "P2-U2-L02/objectives"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "用 collections.deque 保存普通取号，append 入队、popleft 出队。。A、B、C依次取号后依次服务A、B、C，最后一位和空队列也正确。。独立加入优先通道，保持两个通道各自先后顺序和每张票号不丢失。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "6d41607d49483e24f5ae9959.mp3",
+      "receipt": null
+    },
+    {
+      "id": "e190160aa807f7ee96c49f5fb7de08b24e9b6a21ec7af3c1668804c510e3e39d",
+      "audioKeys": [
+        "P2-U2-L02/opening"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "游乐园窗口给到达的虚拟游客 A、B、C、D 发连续票号。输入 SERVE 叫下一位；P-A 等是虚拟优先票，不使用真实身份。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "e190160aa807f7ee96c49f5f.mp3",
+      "receipt": null
+    },
+    {
+      "id": "0975633e1f4ded47c8c2a170217ed2a1596839f89b7ec56d7be1bbfb02a7e891",
+      "audioKeys": [
+        "P2-U2-L02/gate-1/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误程序用 pop 从队尾取出最近票，形成插队。改为从队首 popleft，复查A、B、C及交错到达与服务。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "0975633e1f4ded47c8c2a170.mp3",
+      "receipt": null
+    },
+    {
+      "id": "70ea116ebb1f99a2f6c96a345a350fca180504e2649381ca2c2cb29de66bb1a1",
+      "audioKeys": [
+        "P2-U2-L02/gate-1/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "append把票加到右端队尾。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "70ea116ebb1f99a2f6c96a34.mp3",
+      "receipt": null
+    },
+    {
+      "id": "d055f8e14ed5a9eb5275072abfc2436419a547f0efc496dd29d218731837a931",
+      "audioKeys": [
+        "P2-U2-L02/gate-1/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "pop() 从右端取出，最后来到的反而先走。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "d055f8e14ed5a9eb5275072a.mp3",
+      "receipt": null
+    },
+    {
+      "id": "2ec270597183ce6330ecdb8b012922e330b810996a261a479e8041d3231a994b",
+      "audioKeys": [
+        "P2-U2-L02/gate-1/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "用 normal.popleft() 从左端取出最早到达的普通票。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "2ec270597183ce6330ecdb8b.mp3",
+      "receipt": null
+    },
+    {
+      "id": "92de07c15315a5a1bee4c41e7af51141f311b689478b6d85f0c0f7862edf47ea",
+      "audioKeys": [
+        "P2-U2-L02/gate-2/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误程序要求普通队至少有两张票，导致最后一位永远得不到服务。修复非空条件，叫完最后一位后再服务一次应该提示等待，不能报错。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "92de07c15315a5a1bee4c41e.mp3",
+      "receipt": null
+    },
+    {
+      "id": "4473f4111d5bf288bb6d681e0602a59782c8d2028b84eac439c02c7a56a9f003",
+      "audioKeys": [
+        "P2-U2-L02/gate-2/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "队列只剩一张票，仍然可以出队。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "4473f4111d5bf288bb6d681e.mp3",
+      "receipt": null
+    },
+    {
+      "id": "71cec4f3eb48b4e6e337293d13a07691100c9371acd5f91afb0534d8665f5dac",
+      "audioKeys": [
+        "P2-U2-L02/gate-2/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "只有长度为0时才不能 popleft。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "71cec4f3eb48b4e6e337293d.mp3",
+      "receipt": null
+    },
+    {
+      "id": "4ede7ea8a960e9250d38147b96baba56815523179257b7b6fec411b338e75bec",
+      "audioKeys": [
+        "P2-U2-L02/gate-2/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "使用 elif normal:，空队列落入等待提示分支。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "4ede7ea8a960e9250d38147b.mp3",
+      "receipt": null
+    },
+    {
+      "id": "83f6f55aebe7778329763010c891f0017193f6c1a48729cac11743f4368a6169",
+      "audioKeys": [
+        "P2-U2-L02/practice"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "给游乐园窗口取名，修复优先队只有普通队为空才服务的错误。用 A,B,P-A,P-B,SERVE,SERVE,SERVE,SERVE 验证优先通道顺序和普通通道顺序，再自选一组交错入队、空服务与重复代号，检查每张票的唯一序号和原队列次序。说明本例优先策略的限制。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "83f6f55aebe7778329763010.mp3",
+      "receipt": null
+    },
+    {
+      "id": "9b408b08ae63bdcdc0238738ac32ea5c38c0f0f81baed7abe27a30223b7772ab",
+      "audioKeys": [
+        "P2-U2-L02/completion"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "队列先进先出，用 append 和 popleft。区分栈的 pop 与队列的 popleft，核对最后一位、空队列和两通道内部顺序。优先策略不应破坏普通队列的相对次序。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "9b408b08ae63bdcdc0238738.mp3",
+      "receipt": null
+    },
+    {
+      "id": "633a0a03f0d39702d58e63c69f1896e4fc7ffbceca9612f8a88084dce6f84c09",
+      "audioKeys": [
+        "P2-U2-L02/next"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "接下来，集合去重。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "633a0a03f0d39702d58e63c6.mp3",
+      "receipt": null
+    },
+    {
+      "id": "6a8f1532810c37413491cc2e1bcd04a0820f29baa3beb5b45218c86dc82f1fb1",
+      "audioKeys": [
+        "P2-U2-L03/recap"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "队列让每张票按到达顺序服务。报名系统有另一个需求：重复项目只显示一次，不必保留插入顺序。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "6a8f1532810c37413491cc2e.mp3",
+      "receipt": null
+    },
+    {
+      "id": "fa84bec7b1b8bcf0b7ac4d90f5d05440604179d51c092e9d0600dcaba31b22fa",
+      "audioKeys": [
+        "P2-U2-L03/demo"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "集合保证成员唯一，不保证展示顺序。先 set(items)，再 sorted(...) 返回有序列表，原始报名明细仍保留。相同字母严格区分大小写。展示前应检查有序列表类型；即使某次集合遍历恰好看起来有序，也不能依赖它。统计每个项目的出现次数需要从原列表累加，而不是在去重后的列表上计数。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "fa84bec7b1b8bcf0b7ac4d90.mp3",
+      "receipt": null
+    },
+    {
+      "id": "671690131000749d67d67c3d8820299928a6809fb4bd7279cf9ab613173dc205",
+      "audioKeys": [
+        "P2-U2-L03/objectives"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "用 set 让重复项目只保留一个成员。。用 sorted 明确生成稳定有序列表，不依赖集合遍历顺序；保持原始报名记录。。统计实际出现次数，比较总报名数和不同项目数，并验证空列表。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "671690131000749d67d67c3d.mp3",
+      "receipt": null
+    },
+    {
+      "id": "f18c8598d04f3a3350b6ac1c8de9ecf05d3ee37e3fb807e779763b7aa69f2cb3",
+      "audioKeys": [
+        "P2-U2-L03/opening"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "社团模拟报名出现 A、B、A 多条项目名。报名次数有3次，项目只有A、B两种，整理一张稳定的列表和匿名频数图。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "f18c8598d04f3a3350b6ac1c.mp3",
+      "receipt": null
+    },
+    {
+      "id": "842d822c100bc486f0f300b9d87d0c9550739d76a1baecbb11fff9f90a006181",
+      "audioKeys": [
+        "P2-U2-L03/gate-1/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误程序直接返回 set。即使某次看起来顺序正确，集合也没有保证；修复为排序后的有序列表。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "842d822c100bc486f0f300b9.mp3",
+      "receipt": null
+    },
+    {
+      "id": "d92342c8fab9fbe77de28e9eb8ca6a750ef03543f3ff75efb3279d80b67a2cf6",
+      "audioKeys": [
+        "P2-U2-L03/gate-1/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "集合只有唯一成员规则。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "d92342c8fab9fbe77de28e9e.mp3",
+      "receipt": null
+    },
+    {
+      "id": "8c68ebb693412fcf2268957b38639081604c5ed4b703fefdc7c19d55244cc613",
+      "audioKeys": [
+        "P2-U2-L03/gate-1/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "展示需要一个确定顺序的列表。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "8c68ebb693412fcf2268957b.mp3",
+      "receipt": null
+    },
+    {
+      "id": "f6ef95d67144b79ba6e2e010e3589daa5c1e7cf61308ec9d24564f0e13b5b9fc",
+      "audioKeys": [
+        "P2-U2-L03/gate-1/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "将 return set(items) 改为 return sorted(set(items))。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "f6ef95d67144b79ba6e2e010.mp3",
+      "receipt": null
+    },
+    {
+      "id": "9ad7788a6037e304c5b1b99ed1acb6ad15e5ec25f5ea5aad3ab6f2ab6bb80435",
+      "audioKeys": [
+        "P2-U2-L03/gate-2/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误程序只调用 sorted，所以 A、B、A 排完后仍有两个 A。补 set 去重并且保留原始三条报名，以便统计频数。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "9ad7788a6037e304c5b1b99e.mp3",
+      "receipt": null
+    },
+    {
+      "id": "bac9608bdc5e904a930ef6aa287ef75fbab1ab02c06a1a2af19836c095e9f198",
+      "audioKeys": [
+        "P2-U2-L03/gate-2/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "排序会改变顺序，不会减少元素。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "bac9608bdc5e904a930ef6aa.mp3",
+      "receipt": null
+    },
+    {
+      "id": "1531539a1cd9dce66f9fa8a1045c0be28039df51cc2caa7d975cf5508888f53d",
+      "audioKeys": [
+        "P2-U2-L03/gate-2/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "集合才负责去掉相同成员。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "1531539a1cd9dce66f9fa8a1.mp3",
+      "receipt": null
+    },
+    {
+      "id": "41309f775f798cbfbfbbf82cee21d3075a88c5f198008bbb34c7bbc2f09aa432",
+      "audioKeys": [
+        "P2-U2-L03/gate-2/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "调用 sorted(set(items))，原始 items 不要被覆盖。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "41309f775f798cbfbfbbf82c.mp3",
+      "receipt": null
+    },
+    {
+      "id": "146b7b600be8c93c262fc285b4ab1c090f498ae5cd4f243492de76c76d49061b",
+      "audioKeys": [
+        "P2-U2-L03/practice"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "给匿名社团作品取名，修复每项次数始终为1的错误，让次数来自原始记录的逐次累加。自选重复项目、大小写不同、全部相等、空报名和另一种输入顺序，比较去重结果与实际频数。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "146b7b600be8c93c262fc285.mp3",
+      "receipt": null
+    },
+    {
+      "id": "2e9b0adf12ca085c6267de7b5cb164b59c61a3083d822ad0116e2d00a950365d",
+      "audioKeys": [
+        "P2-U2-L03/completion"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "唯一成员和稳定展示是两个不同任务，set 去重、sorted 排序。原始报名保留用于统计，总次数与不同项目数不是同一个数。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "2e9b0adf12ca085c6267de7b.mp3",
+      "receipt": null
+    },
+    {
+      "id": "c86593014fb777a23c1e231f97a6a08babfb708b1db541397b6099c95670a983",
+      "audioKeys": [
+        "P2-U2-L03/next"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "接下来，词频字典。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "c86593014fb777a23c1e231f.mp3",
+      "receipt": null
+    },
+    {
+      "id": "9bc458671ffe400cc28b873ee5fd29f343e3d25f7c498dbe1b64c117c3fe8306",
+      "audioKeys": [
+        "P2-U2-L04/recap"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "上一课用集合保留唯一项目、用字典记录次数。本课把一段匿名词语拆成词项，再用 Counter 计算词频。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "9bc458671ffe400cc28b873e.mp3",
+      "receipt": null
+    },
+    {
+      "id": "e92ce81516b05d606a595be22936dd93383bd081b6d0326561f4bd6bf16eb0c5",
+      "audioKeys": [
+        "P2-U2-L04/demo"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "split() 拆分空格、换行等空白；lower() 统一大小写，strip 指定前后标点；中间的连字符不随意删除。Counter 的键是词项、值是出现频数，展示时按次数降序再按词项排序。普通空格方案把 Apple! 和 apple 变成同一词。中文可先人为标注空格的词边界；对纯汉字段落也可以选择逐汉字计数，结果是字符频率，不等于词义或自动分词。为保留课堂运行与图形预算，最多24词项。柱高是实际词频。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "e92ce81516b05d606a595be2.mp3",
+      "receipt": null
+    },
+    {
+      "id": "f1409022daa446871672f379348d0b71c61f583e4eb1f079b26d85a8d79b7bf9",
+      "audioKeys": [
+        "P2-U2-L04/objectives"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "按空格拆分词项，用 lower 统一大小写和 strip 去除前后标点，去掉空词项。。使用 Counter 计算出现次数，按频数降序、词项升序稳定显示，验证 apple apple orange。。比较人工空格标词和按汉字字符计数的差异，理解字符计数不是完整中文自然分词。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "f1409022daa446871672f379.mp3",
+      "receipt": null
+    },
+    {
+      "id": "2f2b4dafe248955d99467ca2f63deba39dd46bea3de4300840f6d302de31051d",
+      "audioKeys": [
+        "P2-U2-L04/opening"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "老师想看看一段自己编的练习短文里哪些词出现最多。我们只用苹果、橙子等虚构文本，不分析真实学生记录。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "2f2b4dafe248955d99467ca2.mp3",
+      "receipt": null
+    },
+    {
+      "id": "a7e2e6476367bb23ccd50caf5679131a64dbab647ab0d3b1dc6c0c2d2b2042a2",
+      "audioKeys": [
+        "P2-U2-L04/gate-1/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误程序没有 lower，Apple 和 apple 分开。修复规范化，然后比较混合大小写、前后标点、空文本和相同频数。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "a7e2e6476367bb23ccd50caf.mp3",
+      "receipt": null
+    },
+    {
+      "id": "83884b7f19c782fd44cc05153e509c45e42cd5e75f329fc354b9cf843f17229b",
+      "audioKeys": [
+        "P2-U2-L04/gate-1/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "Apple 和 apple 在本课应算作同一个词。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "83884b7f19c782fd44cc0515.mp3",
+      "receipt": null
+    },
+    {
+      "id": "e79fecc843fc68eb6c718f371d28c27286bd8caecf257583648133044bab50d1",
+      "audioKeys": [
+        "P2-U2-L04/gate-1/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "先 lower 再 strip 前后标点。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "e79fecc843fc68eb6c718f37.mp3",
+      "receipt": null
+    },
+    {
+      "id": "3621e653c9aab871955bb68806ea5ff13f77a92e55763c1d4c3435f645dc49d5",
+      "audioKeys": [
+        "P2-U2-L04/gate-1/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "在 normalize 中恢复 return word.lower().strip(PUNCT)。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "3621e653c9aab871955bb688.mp3",
+      "receipt": null
+    },
+    {
+      "id": "2047afdf0c022c9b4420abc6689ee9af27dbd172d0a0d4b753600cfe3c270dd3",
+      "audioKeys": [
+        "P2-U2-L04/gate-2/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误程序只 lower 但没 strip，apple! 和 apple 被分开，纯标点也成了词。修复并保留词中间的连字符；检验空文本和中文预分词。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "2047afdf0c022c9b4420abc6.mp3",
+      "receipt": null
+    },
+    {
+      "id": "1a669f20f097c89ae5889ff147809cff6f6dad290bea99dcfc3891ce326076f1",
+      "audioKeys": [
+        "P2-U2-L04/gate-2/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "观察 apple! 与 apple 的尾端标点。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "1a669f20f097c89ae5889ff1.mp3",
+      "receipt": null
+    },
+    {
+      "id": "6723ab7c8633118d004dfc79017f4b173545e06a1ae877a3292923b67b099fde",
+      "audioKeys": [
+        "P2-U2-L04/gate-2/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "strip(PUNCT) 只去两端，不删除词中间连字符。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "6723ab7c8633118d004dfc79.mp3",
+      "receipt": null
+    },
+    {
+      "id": "6ced1ee70801ea072c8873c872e18af0dc4dee4f0980e667c8abcb45ad8f3a1b",
+      "audioKeys": [
+        "P2-U2-L04/gate-2/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "把 return word.lower() 改为 return word.lower().strip(PUNCT)，保留 tokenize 中的空词过滤。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "6ced1ee70801ea072c8873c8.mp3",
+      "receipt": null
+    },
+    {
+      "id": "b0562ad52885aee12c7e1acba4f5311d64121b3e9cbc809387d4ee8b2b933acf",
+      "audioKeys": [
+        "P2-U2-L04/practice"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "给匿名词频工具取名，修复按汉字模式被禁用的问题。用“苹果 苹果 橙子”分别以 space 与 char 运行，比较人工词边界和汉字计数；再试含大小写、标点和空文本的英文短句，解释频数和为什么不同切分不能直接混比。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "b0562ad52885aee12c7e1acb.mp3",
+      "receipt": null
+    },
+    {
+      "id": "eb2c095d615e4ef2c875e41d2dfab8f5d9655d1d155f25f63151572ea04a676c",
+      "audioKeys": [
+        "P2-U2-L04/completion"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "先规范化再计数，排序让结果清楚可重现。比较词项总数和频数之和；中文的不同切分规则会产生不同统计结果，不能混为一种词频。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "eb2c095d615e4ef2c875e41d.mp3",
+      "receipt": null
+    },
+    {
+      "id": "2e681208ec15bb9e837c32be8e681632ba5211d9b0a31c9fec63bbc0f006a5bc",
+      "audioKeys": [
+        "P2-U2-L04/next"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "接下来，二维地图数组。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "2e681208ec15bb9e837c32be.mp3",
+      "receipt": null
+    },
+    {
+      "id": "314094dd13b29d41f619efefe46558921467f6620e401d23401268b9386d0b37",
+      "audioKeys": [
+        "P2-U2-L05/recap"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "前几节用列表、队列、集合和字典组织信息。机器人地图需要同时用行和列定位格子，每格保存0可走或1障碍。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "314094dd13b29d41f619efef.mp3",
+      "receipt": null
+    },
+    {
+      "id": "03e1268885d5d5047b4cf10317d8d1317fbd123fe234d55df5f1abd5f235431b",
+      "audioKeys": [
+        "P2-U2-L05/demo"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "grid[row][col] 先行再列，坐标从0开始。Python 负索引会取末尾元素，不代表合法地图坐标；必须先检查 0 <= row < 高度 且 0 <= col < 宽度，再判断格子是0。四方向是上下左右；八方向再加入四个斜角，本课只枚举相邻空格，不定义路径绕障碍或斜穿角规则。输出按行列排序，地图必须矩形。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "03e1268885d5d5047b4cf103.mp3",
+      "receipt": null
+    },
+    {
+      "id": "3af9cd8ac9bf0038e5b63882ad1e08f8aa48c7dc4276071940fdfa5910ddbfd1",
+      "audioKeys": [
+        "P2-U2-L05/objectives"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "把等宽0/1字符串转换为真实二维列表，用行列坐标访问格子。。先做行列上下界检查，再过滤障碍，左上角不会负索引绕到地图末端。。比较四方向与八方向相邻格，手动设计地图和起点并记录边界结果。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "3af9cd8ac9bf0038e5b63882.mp3",
+      "receipt": null
+    },
+    {
+      "id": "b0371fd77b6aa29388b58ae3adf8ec2654a0551dcea34ab4b1995f2ae3432076",
+      "audioKeys": [
+        "P2-U2-L05/opening"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "机器人站在网格地图上，0是可走格，1是障碍。输入行列坐标和方向数，程序列出实际可走的相邻格；画面叉号是障碍，大圆是机器人，小圆是可达邻居。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "b0371fd77b6aa29388b58ae3.mp3",
+      "receipt": null
+    },
+    {
+      "id": "8d4ecfffad68040aac41cde1da7b4648d18fbadd29ce716d6ade6c49426a8e15",
+      "audioKeys": [
+        "P2-U2-L05/gate-1/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误程序只检查上界，左上角往上或左会变成负索引并绕到末端。修复行列两组下界，测试角落、边缘、单格和矩形。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "8d4ecfffad68040aac41cde1.mp3",
+      "receipt": null
+    },
+    {
+      "id": "d8c459ab4c1cb3c2ebaac76ebe6f4e1c9b3e6e4ae9977e5e750436d9f49caa10",
+      "audioKeys": [
+        "P2-U2-L05/gate-1/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "Python 的 -1 是最后一个元素，不是地图外。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "d8c459ab4c1cb3c2ebaac76e.mp3",
+      "receipt": null
+    },
+    {
+      "id": "e9f03ecf980228dc831ba276d4842bc7dbde1ca26708984a5c0a57064b668e06",
+      "audioKeys": [
+        "P2-U2-L05/gate-1/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "行和列都需要下界0和各自上界。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "e9f03ecf980228dc831ba276.mp3",
+      "receipt": null
+    },
+    {
+      "id": "976236c8085d5becc10b3b8b275bb0b58b99613daf999b80b8808f91b521b848",
+      "audioKeys": [
+        "P2-U2-L05/gate-1/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "恢复 0 <= nr < len(grid) and 0 <= nc < len(grid[0])，再读取 grid[nr][nc]。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "976236c8085d5becc10b3b8b.mp3",
+      "receipt": null
+    },
+    {
+      "id": "f6c9d219016da913dd7ad3f809af457e2848e06ccec54cb669451b1dee09c9b7",
+      "audioKeys": [
+        "P2-U2-L05/gate-2/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误程序只检查坐标合法，仍把1的障碍当可走。修复过滤条件，同时检查起点障碍、畸形地图和错误方向数。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "f6c9d219016da913dd7ad3f8.mp3",
+      "receipt": null
+    },
+    {
+      "id": "3ebf35f3d6029eb691a5cbb1c2b0d8864688820e79a32b44279f227871b21757",
+      "audioKeys": [
+        "P2-U2-L05/gate-2/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "落在范围内只说明数组可以访问。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "3ebf35f3d6029eb691a5cbb1.mp3",
+      "receipt": null
+    },
+    {
+      "id": "897b97b437092e104a2ae590a65edb26ccbb3fb6ac0611dd56ee83515136399e",
+      "audioKeys": [
+        "P2-U2-L05/gate-2/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "障碍用1表示，不能走。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "897b97b437092e104a2ae590.mp3",
+      "receipt": null
+    },
+    {
+      "id": "511c72679afd25df799ae69e87a097a90f75b40d7d8820e82fc8268a472500ac",
+      "audioKeys": [
+        "P2-U2-L05/gate-2/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "在合法行列后接 and grid[nr][nc] == 0；先入界再访问。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "511c72679afd25df799ae69e.mp3",
+      "receipt": null
+    },
+    {
+      "id": "eebd49829baaadb14bfcf3ce714645a1387d76c5ba1849a2afb0e8f41b122b22",
+      "audioKeys": [
+        "P2-U2-L05/practice"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "给机器人地图取名，修复八方向条件。先在左上角用4方向、8方向比较，再自设计一张矩形地图，含障碍并测试中心、边缘、单格、越界和错误地图。说明为什么不能把负索引当成地图绕回。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "eebd49829baaadb14bfcf3ce.mp3",
+      "receipt": null
+    },
+    {
+      "id": "f1222df0a52389329c2215284d0f8c02eae34fc7e069d666005c1714f741af0f",
+      "audioKeys": [
+        "P2-U2-L05/completion"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "二维数组的行列有各自的范围。先校验矩形、起点和方向，再筛选合法坐标和可走格。四方向、八方向的区别来自枚举偏移量，不靠负索引或地图绕回。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "f1222df0a52389329c221528.mp3",
+      "receipt": null
+    },
+    {
+      "id": "bcd4ca67501cbc6464530c8f6da34941759134ada446b21bfb8229bc2efd8c1f",
+      "audioKeys": [
+        "P2-U2-L05/next"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "接下来，设计简易消息中心。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "bcd4ca67501cbc6464530c8f.mp3",
+      "receipt": null
+    },
+    {
+      "id": "b4dc19a976ddc6d4f5fe9409bdba9e5337064087bdf53b10ddd5ab6823a0b68c",
+      "audioKeys": [
+        "P2-U2-L06/recap"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "用栈撤销、队列排号、集合去重、字典计数和二维地图组织数据。现在设计一个本机模拟消息中心，让先到的消息先处理且各编号不会重复完成。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "b4dc19a976ddc6d4f5fe9409.mp3",
+      "receipt": null
+    },
+    {
+      "id": "1e8abcbee905bd2c30c4cee1a90653a4d211650a465a1375e9283ca77ab4f27b",
+      "audioKeys": [
+        "P2-U2-L06/demo"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "每次入队都发唯一编号，即使内容相同也是两条记录。处理时从队首 popleft 移除，不能只查看 queue[0]。在有限重试上限内尝试当前消息，然后归入完成或失败记录；同一编号恰有一处状态。DRAIN 只循环当前队列长度，不会被错误代码拖成无限循环。图上排等待，中排完成，下排叉号失败。所有发送与失败均是本机模拟。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "1e8abcbee905bd2c30c4cee1.mp3",
+      "receipt": null
+    },
+    {
+      "id": "ea8cb9d085162a4cb0040338ffb7e539ecdc402e79baf9d24c221f473306100a",
+      "audioKeys": [
+        "P2-U2-L06/objectives"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "用 deque 接收匿名模拟消息，popleft 取出队首并记录唯一编号。。正常三条消息各处理一次，空队列、相同内容但不同编号都正确。。对模拟失败加入0至3次重试上限，失败单独记录，不无限循环或重复完成。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "ea8cb9d085162a4cb0040338.mp3",
+      "receipt": null
+    },
+    {
+      "id": "5f17b51ba1a033ae71dfc3e8ed8bf0fd0913f831a5e217a17dff8bb8d62438c3",
+      "audioKeys": [
+        "P2-U2-L06/opening"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "模拟社区消息中心收到 A、B、C 三条虚构消息。PROCESS处理一条，DRAIN处理当前所有等待项。F-A 表示第一次模拟失败后可成功，X-A表示总失败；这不联系真实人员或网络。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "5f17b51ba1a033ae71dfc3e8.mp3",
+      "receipt": null
+    },
+    {
+      "id": "3ba0a974913db2fa7465b2aef77fb0f7b718a787c482a930c6931bd05e4b5993",
+      "audioKeys": [
+        "P2-U2-L06/gate-1/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误程序只看 queue[0] 而不出队，重复处理同一编号。修复为 popleft，让三条正常消息顺序完成一次，并验证空队列和内容相同的多条消息。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "3ba0a974913db2fa7465b2ae.mp3",
+      "receipt": null
+    },
+    {
+      "id": "b1f48fb57a1feedabf99e80fdec36885c6dcd1e901bf2bd0f1da3d12f54782a1",
+      "audioKeys": [
+        "P2-U2-L06/gate-1/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "读取 queue[0] 不会移除消息。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "b1f48fb57a1feedabf99e80f.mp3",
+      "receipt": null
+    },
+    {
+      "id": "0753490434630dd7b0967434ce02f73b83298974d292968e9fe6d87044ec08fc",
+      "audioKeys": [
+        "P2-U2-L06/gate-1/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "每次 PROCESS 只能消费当前队首一次。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "0753490434630dd7b0967434.mp3",
+      "receipt": null
+    },
+    {
+      "id": "c2732d8c1adb6f57c50c1cace28fbb2d653f7aade77b7e105033738411085ff5",
+      "audioKeys": [
+        "P2-U2-L06/gate-1/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "将 msg, number = queue[0] 改为 msg, number = queue.popleft()，用唯一编号检查不重不丢。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "c2732d8c1adb6f57c50c1cac.mp3",
+      "receipt": null
+    },
+    {
+      "id": "92e36414b75dc3f6612b8b68d47ddf2331637380a2351f723d4ac7334a764873",
+      "audioKeys": [
+        "P2-U2-L06/gate-2/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误程序多尝试一次，使永久失败超出上限。修复重试循环，第一次尝试之外最多再试 retries 次；核对失败状态和后续正常消息仍能处理。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "92e36414b75dc3f6612b8b68.mp3",
+      "receipt": null
+    },
+    {
+      "id": "eb0d7dc79d1177e49b17e3578f09cb8ce98eaada8df39236aa3123ee8681d84e",
+      "audioKeys": [
+        "P2-U2-L06/gate-2/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "重试0次仍有第一次尝试。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "eb0d7dc79d1177e49b17e357.mp3",
+      "receipt": null
+    },
+    {
+      "id": "c3b9982b5acde02c80b54fe6a0e1b391ea8b0edc6803365a75ec66f231af0e33",
+      "audioKeys": [
+        "P2-U2-L06/gate-2/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "重试上限1次意味着总共最多2次。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "c3b9982b5acde02c80b54fe6.mp3",
+      "receipt": null
+    },
+    {
+      "id": "44b8d5fe2a8dbef92cf75742492b70e3ac95cadc30841d4c7844650e57e907ef",
+      "audioKeys": [
+        "P2-U2-L06/gate-2/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "将 range(retries + 2) 改为 range(retries + 1)，成功时 break，耗尽后记录失败。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "44b8d5fe2a8dbef92cf75742.mp3",
+      "receipt": null
+    },
+    {
+      "id": "24fa2b62770f14661a5f435360d495c31563ffa7ca1325f1cf6cadfd86e2040f",
+      "audioKeys": [
+        "P2-U2-L06/practice"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "给本机匿名消息中心取名，修复程序忽略用户重试上限的问题。用正常三条、第一次失败可恢复、永久失败、内容相同的不同编号，以及空队列和非法上限测试。记录一处修改前后结果，说明为什么失败尝试不能重复加入完成列表。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "24fa2b62770f14661a5f4353.mp3",
+      "receipt": null
+    },
+    {
+      "id": "f484dabd0f8a9316b1427f54b5edf1c4edcf1021cc56a8f4a88855f2708b3224",
+      "audioKeys": [
+        "P2-U2-L06/completion"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "FIFO、唯一编号、完成/失败状态组成可验证的小系统。对空队列安全，重试有上限，不能把失败尝试当重复成功。输入序号让相同内容的消息仍各自独立。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "f484dabd0f8a9316b1427f54.mp3",
+      "receipt": null
+    },
+    {
+      "id": "8782f5d494762e30d29f9efaf96b400991cc52004c16ce09bf750d4c7de769d6",
+      "audioKeys": [
+        "P2-U2-L06/next",
+        "P2-U2-PROJECT/next"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "接下来，树枝递归绘图。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "8782f5d494762e30d29f9efa.mp3",
+      "receipt": null
+    },
+    {
+      "id": "7228540326379a757591bb450a772f7f1c7ac273ea497cc367dfb6ac6bb0c7ad",
+      "audioKeys": [
+        "P2-U2-PROJECT/recap"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "本单元学习栈撤销、队列FIFO、集合去重、词频字典和二维地图边界。现在把它们组合为只在本机运行的匿名模拟消息中心。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "7228540326379a757591bb45.mp3",
+      "receipt": null
+    },
+    {
+      "id": "d976209d77f0ba21f32fed2c0c2c62ff7739347d7f1057e2b1c34d171bfbd3c0",
+      "audioKeys": [
+        "P2-U2-PROJECT/demo"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "queue 用于先来先服务，history 用栈记录接收顺序，只撤销最新且仍等待的编号。seen 集合防止重复编号，即使取消也不自动接受旧编号。states 字典记录等待、完成、取消三种状态；Counter 汇总已完成类别。PROCESS 处理一条，DRAIN 处理当前队列，UNDO 不撤销已完成消息。筛选仅影响显示，不改处理结果。三行图显示真实状态，编号只出现一处。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "d976209d77f0ba21f32fed2c.mp3",
+      "receipt": null
+    },
+    {
+      "id": "7fd21081c78ad928a703944b0c56d53133d9a923a8eb10694da57938facfc675",
+      "audioKeys": [
+        "P2-U2-PROJECT/objectives"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "用队列记录等待消息，用栈撤销最新仍等待的编号，用集合识别重复编号。。用字典维护每个编号的状态和消息类别，按规则消费、取消与筛选，检查状态不重复。。设计正常、空输入、重复/撤销后到达等验证，解释两个数据结构选择，记录一次边界修复。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "7fd21081c78ad928a703944b.mp3",
+      "receipt": null
+    },
+    {
+      "id": "2206d42a88e6a0d5a098d508b63cbebfe0c19f2d4ccb1d21ee22fec340834387",
+      "audioKeys": [
+        "P2-U2-PROJECT/opening"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "模拟社区中心只接受 A、B、C、D 这四种虚拟消息编号，类别分别为公告、问答、公告、提醒。收到编号后排队，处理或撤销，最后查看类别统计。整个实验不联网、不发真实消息。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "privateFilename": "2206d42a88e6a0d5a098d508.mp3",
+      "receipt": null
+    },
+    {
+      "id": "74c52a05724ff185f640793c59edd85d9ed980e9cda6ae8c444c056656dbd9e7",
+      "audioKeys": [
+        "P2-U2-PROJECT/gate-1/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误程序不检查 seen 集合，同一编号可以进入队列多次，状态统计不一致。修复编号去重，允许不同编号同类别。测试重复、取消后再来和空输入。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "74c52a05724ff185f640793c.mp3",
+      "receipt": null
+    },
+    {
+      "id": "48ea503cbd2ec30fe596bbe8908673a4b4b924a8fe294d8f2cebda9cf0114581",
+      "audioKeys": [
+        "P2-U2-PROJECT/gate-1/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "集合记录所有已经接收过的编号。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "48ea503cbd2ec30fe596bbe8.mp3",
+      "receipt": null
+    },
+    {
+      "id": "cac8db834c2c88c3f6194dac6282bfa6e7e349d23fc0e5803be8b3aee637d3f5",
+      "audioKeys": [
+        "P2-U2-PROJECT/gate-1/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "同类别不等于同编号，A和C都可以接收。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "cac8db834c2c88c3f6194dac.mp3",
+      "receipt": null
+    },
+    {
+      "id": "fd2c619a03e0d9f7d56b1d2dd0b41c30f41f766c94d48b00773b29c3c7f330e4",
+      "audioKeys": [
+        "P2-U2-PROJECT/gate-1/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "恢复 if action in seen: 的重复提示分支；取消过的编号也保留在 seen。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "fd2c619a03e0d9f7d56b1d2d.mp3",
+      "receipt": null
+    },
+    {
+      "id": "6fdaaa4d75130c2a73bf28b5580897d7c3dede3d91d8f330b2f093aab2a8842d",
+      "audioKeys": [
+        "P2-U2-PROJECT/gate-2/task"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "错误程序撤销队列最早等待项，而不是最后接收的等待项。修复栈顶选择，并核对已完成不能撤销、排队顺序与类别筛选。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "6fdaaa4d75130c2a73bf28b5.mp3",
+      "receipt": null
+    },
+    {
+      "id": "44fdf9eff99c0c11c4791e24c21cab928d1b96a06b8c25d96cef1c6e65f4986e",
+      "audioKeys": [
+        "P2-U2-PROJECT/gate-2/hint-1"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "处理队首与撤销最新是两个不同操作。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "44fdf9eff99c0c11c4791e24.mp3",
+      "receipt": null
+    },
+    {
+      "id": "8c01ca7221785b72a966d03396b94705801e906f0cb44f080fe9a598ce8842c5",
+      "audioKeys": [
+        "P2-U2-PROJECT/gate-2/hint-2"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "history 记录接收顺序，先移开已非等待的栈顶。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "8c01ca7221785b72a966d033.mp3",
+      "receipt": null
+    },
+    {
+      "id": "903d109a467773d8fe1eccbed8ef7bdd3be361c6ee21e4f5899c0b673dd2e372",
+      "audioKeys": [
+        "P2-U2-PROJECT/gate-2/hint-3"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "恢复 candidate = history.pop()，再从 queue 移除该编号。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "903d109a467773d8fe1eccbe.mp3",
+      "receipt": null
+    },
+    {
+      "id": "90ff93ac8838296b5409860c2d2a03c0d2a1dfbd2a2727114d49c445b1962be9",
+      "audioKeys": [
+        "P2-U2-PROJECT/practice"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "给模拟消息中心取名，修复类别筛选永远显示全部的错误。设计普通处理、空队列、重复编号或多个撤销场景，再用不同类别筛选比较结果。写下目标草图、一次边界修复以及队列与栈两项设计决定，之后邀请同伴用匿名数据验收。不要发送真实消息。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "90ff93ac8838296b5409860c.mp3",
+      "receipt": null
+    },
+    {
+      "id": "30a8ffeca3ac9248e5cfadd27d9bc3012862789db9384e4edbc1986e6f439add",
+      "audioKeys": [
+        "P2-U2-PROJECT/completion"
+      ],
+      "speaker": "xiaoxiao",
+      "text": "数据结构服务于不同任务：队列保顺序，栈保最新撤销，集合保证唯一，字典追踪状态和次数。验证状态分区、空输入、重复编号和撤销后再来，保留可解释的修改记录。",
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "privateFilename": "30a8ffeca3ac9248e5cfadd2.mp3",
+      "receipt": null
+    }
+  ],
+  "reuse": []
+}
