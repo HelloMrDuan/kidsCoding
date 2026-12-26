@@ -1,0 +1,157 @@
+{
+  "reference": "def hanoi(n,source,target,spare):\n    if n == 0:\n        return []\n    return hanoi(n-1,source,spare,target) + [(n,source,target)] + hanoi(n-1,spare,target,source)\n\ndef validate(n,moves):\n    pegs = {\"A\":list(range(n,0,-1)),\"B\":[],\"C\":[]}\n    frames = [{name:stack.copy() for name,stack in pegs.items()}]\n    for step,(disk,source,target) in enumerate(moves,1):\n        if source == target or not pegs[source] or pegs[source][-1] != disk:\n            return False,frames,f\"第{step}步非法：只能移动源柱顶部盘子。\"\n        if pegs[target] and pegs[target][-1] < disk:\n            return False,frames,f\"第{step}步非法：大盘不能压小盘。\"\n        pegs[source].pop()\n        pegs[target].append(disk)\n        frames.append({name:stack.copy() for name,stack in pegs.items()})\n    complete = pegs[\"A\"] == [] and pegs[\"B\"] == [] and pegs[\"C\"] == list(range(n,0,-1))\n    return complete,frames,\"\" if complete else \"尚未把所有盘子移到C柱。\"\n\ndef draw(pegs):\n    print(\"LINE 20 285 460 285\")\n    for x,name in [(80,\"A\"),(240,\"B\"),(400,\"C\")]:\n        print(f\"LINE {x} 105 {x} 285\")\n        for level,disk in enumerate(pegs[name]):\n            half=10+10*disk\n            top=285-(level+1)*24\n            bottom=top+20\n            print(f\"POLYGON {x-half},{bottom} {x-half},{top} {x+half},{top} {x+half},{bottom}\")\n\ndef experiment(n,frame):\n    if not 0 <= n <= 5:\n        print(\"盘子数须在0至5之间。\")\n        return\n    moves=hanoi(n,\"A\",\"C\",\"B\")\n    valid,frames,reason=validate(n,moves)\n    print(f\"盘子数：{n}\")\n    print(f\"计划步数：{len(moves)}\")\n    for i,(disk,source,target) in enumerate(moves,1):\n        print(f\"第{i}步：盘{disk} {source}→{target}\")\n    print(f\"步骤合法且全部到达C柱：{'是' if valid else '否'}\")\n    if not valid:\n        print(reason)\n        return\n    if not 0 <= frame < len(frames):\n        print(f\"帧号范围：0 到 {len(frames)-1}\")\n        return\n    chosen=frame\n    pegs=frames[chosen]\n    print(f\"帧 {chosen}/{len(frames)-1} | A {pegs['A']} | B {pegs['B']} | C {pegs['C']}\")\n    print(\"左A、中B、右C；柱底到顶部依次显示。\")\n    draw(pegs)\n\nexperiment(n,frame)",
+  "lesson": {
+    "id": "P2-U3-L02",
+    "title": "汉诺塔实验",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "树枝递归用深度减一生成两个小分支。汉诺塔也把大任务拆成两个更小的移动任务，中间再移动最大的盘。",
+    "objectives": [
+      "用递归生成从A柱到C柱的移动，理解 n=0 的出口。",
+      "逐步检查只移动柱顶且大盘不压小盘，n=3恰好7步到达C。",
+      "比较n=3与4的步数，手动选择真实移动帧观察不同柱状态。"
+    ],
+    "story": "古塔管理员要将小盘叠在大盘上的三层盘子从A柱移到C柱，B柱作为临时位置。每次只能动一块顶部盘。",
+    "concept": "先把 n-1 个小盘从源柱移到辅助柱，再把盘n从源柱移到目标柱，最后把小盘从辅助柱移到目标柱。n=0无需移动。先生成移动列表，再用三个栈独立检查每一步顶部与大小；非法时停止，不能用错误动画假装成功。合法最少步数为2的n次方减1，深度上限5，手动帧号展示真实验证记录。左A、中B、右C。",
+    "summary": "Hanoi 是递归拆解与栈验证结合。先让小盘让路，再移动大盘，最后恢复小盘；两次规模减1加中间一动。用真实移动检查合法性，n=3为7步，n=4为15步。",
+    "next": {
+      "id": "P2-U3-L03",
+      "title": "走迷宫回溯"
+    },
+    "fields": [
+      {
+        "key": "n",
+        "label": "盘子数（0至5）",
+        "kind": "number",
+        "initial": "3"
+      },
+      {
+        "key": "frame",
+        "label": "移动后帧号（0为起点）",
+        "kind": "number",
+        "initial": "4"
+      }
+    ],
+    "demo": {
+      "source": "def hanoi(n,source,target,spare):\n    if n == 0:\n        return []\n    return hanoi(n-1,source,spare,target) + [(n,source,target)] + hanoi(n-1,spare,target,source)\n\ndef validate(n,moves):\n    pegs = {\"A\":list(range(n,0,-1)),\"B\":[],\"C\":[]}\n    frames = [{name:stack.copy() for name,stack in pegs.items()}]\n    for step,(disk,source,target) in enumerate(moves,1):\n        if source == target or not pegs[source] or pegs[source][-1] != disk:\n            return False,frames,f\"第{step}步非法：只能移动源柱顶部盘子。\"\n        if pegs[target] and pegs[target][-1] < disk:\n            return False,frames,f\"第{step}步非法：大盘不能压小盘。\"\n        pegs[source].pop()\n        pegs[target].append(disk)\n        frames.append({name:stack.copy() for name,stack in pegs.items()})\n    complete = pegs[\"A\"] == [] and pegs[\"B\"] == [] and pegs[\"C\"] == list(range(n,0,-1))\n    return complete,frames,\"\" if complete else \"尚未把所有盘子移到C柱。\"\n\ndef draw(pegs):\n    print(\"LINE 20 285 460 285\")\n    for x,name in [(80,\"A\"),(240,\"B\"),(400,\"C\")]:\n        print(f\"LINE {x} 105 {x} 285\")\n        for level,disk in enumerate(pegs[name]):\n            half=10+10*disk\n            top=285-(level+1)*24\n            bottom=top+20\n            print(f\"POLYGON {x-half},{bottom} {x-half},{top} {x+half},{top} {x+half},{bottom}\")\n\ndef experiment(n,frame):\n    if not 0 <= n <= 5:\n        print(\"盘子数须在0至5之间。\")\n        return\n    moves=hanoi(n,\"A\",\"C\",\"B\")\n    valid,frames,reason=validate(n,moves)\n    print(f\"盘子数：{n}\")\n    print(f\"计划步数：{len(moves)}\")\n    for i,(disk,source,target) in enumerate(moves,1):\n        print(f\"第{i}步：盘{disk} {source}→{target}\")\n    print(f\"步骤合法且全部到达C柱：{'是' if valid else '否'}\")\n    if not valid:\n        print(reason)\n        return\n    if not 0 <= frame < len(frames):\n        print(f\"帧号范围：0 到 {len(frames)-1}\")\n        return\n    chosen=frame\n    pegs=frames[chosen]\n    print(f\"帧 {chosen}/{len(frames)-1} | A {pegs['A']} | B {pegs['B']} | C {pegs['C']}\")\n    print(\"左A、中B、右C；柱底到顶部依次显示。\")\n    draw(pegs)\n\nexperiment(n,frame)",
+      "inputs": {
+        "n": 3,
+        "frame": 4
+      }
+    },
+    "gates": [
+      {
+        "title": "先移动上面的小盘",
+        "prompt": "错误程序直接移动盘n，三盘时底层不是顶部。修复递归生成步骤，每步必须经三个栈的验证。",
+        "starter": "def hanoi(n,source,target,spare):\n    if n == 0:\n        return []\n    return [(n,source,target)]\n\ndef validate(n,moves):\n    pegs = {\"A\":list(range(n,0,-1)),\"B\":[],\"C\":[]}\n    frames = [{name:stack.copy() for name,stack in pegs.items()}]\n    for step,(disk,source,target) in enumerate(moves,1):\n        if source == target or not pegs[source] or pegs[source][-1] != disk:\n            return False,frames,f\"第{step}步非法：只能移动源柱顶部盘子。\"\n        if pegs[target] and pegs[target][-1] < disk:\n            return False,frames,f\"第{step}步非法：大盘不能压小盘。\"\n        pegs[source].pop()\n        pegs[target].append(disk)\n        frames.append({name:stack.copy() for name,stack in pegs.items()})\n    complete = pegs[\"A\"] == [] and pegs[\"B\"] == [] and pegs[\"C\"] == list(range(n,0,-1))\n    return complete,frames,\"\" if complete else \"尚未把所有盘子移到C柱。\"\n\ndef draw(pegs):\n    print(\"LINE 20 285 460 285\")\n    for x,name in [(80,\"A\"),(240,\"B\"),(400,\"C\")]:\n        print(f\"LINE {x} 105 {x} 285\")\n        for level,disk in enumerate(pegs[name]):\n            half=10+10*disk\n            top=285-(level+1)*24\n            bottom=top+20\n            print(f\"POLYGON {x-half},{bottom} {x-half},{top} {x+half},{top} {x+half},{bottom}\")\n\ndef experiment(n,frame):\n    if not 0 <= n <= 5:\n        print(\"盘子数须在0至5之间。\")\n        return\n    moves=hanoi(n,\"A\",\"C\",\"B\")\n    valid,frames,reason=validate(n,moves)\n    print(f\"盘子数：{n}\")\n    print(f\"计划步数：{len(moves)}\")\n    for i,(disk,source,target) in enumerate(moves,1):\n        print(f\"第{i}步：盘{disk} {source}→{target}\")\n    print(f\"步骤合法且全部到达C柱：{'是' if valid else '否'}\")\n    if not valid:\n        print(reason)\n        return\n    if not 0 <= frame < len(frames):\n        print(f\"帧号范围：0 到 {len(frames)-1}\")\n        return\n    chosen=frame\n    pegs=frames[chosen]\n    print(f\"帧 {chosen}/{len(frames)-1} | A {pegs['A']} | B {pegs['B']} | C {pegs['C']}\")\n    print(\"左A、中B、右C；柱底到顶部依次显示。\")\n    draw(pegs)\n\nexperiment(n,frame)",
+        "hints": [
+          "最大的盘上面还有小盘。",
+          "先把 n-1 个盘移到辅助柱。",
+          "恢复两次 hanoi(n-1,...) 和中间 [(n,source,target)] 的组合；n=0返回空列表。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "n": 3,
+              "frame": 7
+            },
+            "output": "盘子数：3\n计划步数：7\n第1步：盘1 A→C\n第2步：盘2 A→B\n第3步：盘1 C→B\n第4步：盘3 A→C\n第5步：盘1 B→A\n第6步：盘2 B→C\n第7步：盘1 A→C\n步骤合法且全部到达C柱：是\n帧 7/7 | A [] | B [] | C [3, 2, 1]\n左A、中B、右C；柱底到顶部依次显示。\nLINE 20 285 460 285\nLINE 80 105 80 285\nLINE 240 105 240 285\nLINE 400 105 400 285\nPOLYGON 360,281 360,261 440,261 440,281\nPOLYGON 370,257 370,237 430,237 430,257\nPOLYGON 380,233 380,213 420,213 420,233"
+          },
+          {
+            "inputs": {
+              "n": 2,
+              "frame": 3
+            },
+            "output": "盘子数：2\n计划步数：3\n第1步：盘1 A→B\n第2步：盘2 A→C\n第3步：盘1 B→C\n步骤合法且全部到达C柱：是\n帧 3/3 | A [] | B [] | C [2, 1]\n左A、中B、右C；柱底到顶部依次显示。\nLINE 20 285 460 285\nLINE 80 105 80 285\nLINE 240 105 240 285\nLINE 400 105 400 285\nPOLYGON 370,281 370,261 430,261 430,281\nPOLYGON 380,257 380,237 420,237 420,257"
+          },
+          {
+            "inputs": {
+              "n": 4,
+              "frame": 8
+            },
+            "output": "盘子数：4\n计划步数：15\n第1步：盘1 A→B\n第2步：盘2 A→C\n第3步：盘1 B→C\n第4步：盘3 A→B\n第5步：盘1 C→A\n第6步：盘2 C→B\n第7步：盘1 A→B\n第8步：盘4 A→C\n第9步：盘1 B→C\n第10步：盘2 B→A\n第11步：盘1 C→A\n第12步：盘3 B→C\n第13步：盘1 A→B\n第14步：盘2 A→C\n第15步：盘1 B→C\n步骤合法且全部到达C柱：是\n帧 8/15 | A [] | B [3, 2, 1] | C [4]\n左A、中B、右C；柱底到顶部依次显示。\nLINE 20 285 460 285\nLINE 80 105 80 285\nLINE 240 105 240 285\nPOLYGON 200,281 200,261 280,261 280,281\nPOLYGON 210,257 210,237 270,237 270,257\nPOLYGON 220,233 220,213 260,213 260,233\nLINE 400 105 400 285\nPOLYGON 350,281 350,261 450,261 450,281"
+          },
+          {
+            "inputs": {
+              "n": 1,
+              "frame": 1
+            },
+            "output": "盘子数：1\n计划步数：1\n第1步：盘1 A→C\n步骤合法且全部到达C柱：是\n帧 1/1 | A [] | B [] | C [1]\n左A、中B、右C；柱底到顶部依次显示。\nLINE 20 285 460 285\nLINE 80 105 80 285\nLINE 240 105 240 285\nLINE 400 105 400 285\nPOLYGON 380,281 380,261 420,261 420,281"
+          },
+          {
+            "inputs": {
+              "n": 0,
+              "frame": 0
+            },
+            "output": "盘子数：0\n计划步数：0\n步骤合法且全部到达C柱：是\n帧 0/0 | A [] | B [] | C []\n左A、中B、右C；柱底到顶部依次显示。\nLINE 20 285 460 285\nLINE 80 105 80 285\nLINE 240 105 240 285\nLINE 400 105 400 285"
+          },
+          {
+            "inputs": {
+              "n": 5,
+              "frame": 31
+            },
+            "output": "盘子数：5\n计划步数：31\n第1步：盘1 A→C\n第2步：盘2 A→B\n第3步：盘1 C→B\n第4步：盘3 A→C\n第5步：盘1 B→A\n第6步：盘2 B→C\n第7步：盘1 A→C\n第8步：盘4 A→B\n第9步：盘1 C→B\n第10步：盘2 C→A\n第11步：盘1 B→A\n第12步：盘3 C→B\n第13步：盘1 A→C\n第14步：盘2 A→B\n第15步：盘1 C→B\n第16步：盘5 A→C\n第17步：盘1 B→A\n第18步：盘2 B→C\n第19步：盘1 A→C\n第20步：盘3 B→A\n第21步：盘1 C→B\n第22步：盘2 C→A\n第23步：盘1 B→A\n第24步：盘4 B→C\n第25步：盘1 A→C\n第26步：盘2 A→B\n第27步：盘1 C→B\n第28步：盘3 A→C\n第29步：盘1 B→A\n第30步：盘2 B→C\n第31步：盘1 A→C\n步骤合法且全部到达C柱：是\n帧 31/31 | A [] | B [] | C [5, 4, 3, 2, 1]\n左A、中B、右C；柱底到顶部依次显示。\nLINE 20 285 460 285\nLINE 80 105 80 285\nLINE 240 105 240 285\nLINE 400 105 400 285\nPOLYGON 340,281 340,261 460,261 460,281\nPOLYGON 350,257 350,237 450,237 450,257\nPOLYGON 360,233 360,213 440,213 440,233\nPOLYGON 370,209 370,189 430,189 430,209\nPOLYGON 380,185 380,165 420,165 420,185"
+          }
+        ]
+      },
+      {
+        "title": "第二次递归从辅助柱开始",
+        "prompt": "错误版最后一次递归又从源柱移动小盘，导致源柱空或顶部不对。修复为从辅助柱移到目标柱，核对 n=1、多个盘与越界帧。",
+        "starter": "def hanoi(n,source,target,spare):\n    if n == 0:\n        return []\n    return hanoi(n-1,source,spare,target) + [(n,source,target)] + hanoi(n-1,source,target,spare)\n\ndef validate(n,moves):\n    pegs = {\"A\":list(range(n,0,-1)),\"B\":[],\"C\":[]}\n    frames = [{name:stack.copy() for name,stack in pegs.items()}]\n    for step,(disk,source,target) in enumerate(moves,1):\n        if source == target or not pegs[source] or pegs[source][-1] != disk:\n            return False,frames,f\"第{step}步非法：只能移动源柱顶部盘子。\"\n        if pegs[target] and pegs[target][-1] < disk:\n            return False,frames,f\"第{step}步非法：大盘不能压小盘。\"\n        pegs[source].pop()\n        pegs[target].append(disk)\n        frames.append({name:stack.copy() for name,stack in pegs.items()})\n    complete = pegs[\"A\"] == [] and pegs[\"B\"] == [] and pegs[\"C\"] == list(range(n,0,-1))\n    return complete,frames,\"\" if complete else \"尚未把所有盘子移到C柱。\"\n\ndef draw(pegs):\n    print(\"LINE 20 285 460 285\")\n    for x,name in [(80,\"A\"),(240,\"B\"),(400,\"C\")]:\n        print(f\"LINE {x} 105 {x} 285\")\n        for level,disk in enumerate(pegs[name]):\n            half=10+10*disk\n            top=285-(level+1)*24\n            bottom=top+20\n            print(f\"POLYGON {x-half},{bottom} {x-half},{top} {x+half},{top} {x+half},{bottom}\")\n\ndef experiment(n,frame):\n    if not 0 <= n <= 5:\n        print(\"盘子数须在0至5之间。\")\n        return\n    moves=hanoi(n,\"A\",\"C\",\"B\")\n    valid,frames,reason=validate(n,moves)\n    print(f\"盘子数：{n}\")\n    print(f\"计划步数：{len(moves)}\")\n    for i,(disk,source,target) in enumerate(moves,1):\n        print(f\"第{i}步：盘{disk} {source}→{target}\")\n    print(f\"步骤合法且全部到达C柱：{'是' if valid else '否'}\")\n    if not valid:\n        print(reason)\n        return\n    if not 0 <= frame < len(frames):\n        print(f\"帧号范围：0 到 {len(frames)-1}\")\n        return\n    chosen=frame\n    pegs=frames[chosen]\n    print(f\"帧 {chosen}/{len(frames)-1} | A {pegs['A']} | B {pegs['B']} | C {pegs['C']}\")\n    print(\"左A、中B、右C；柱底到顶部依次显示。\")\n    draw(pegs)\n\nexperiment(n,frame)",
+        "hints": [
+          "大盘已经移到目标柱。",
+          "小盘现在位于辅助柱，不在原来的源柱。",
+          "最后一次调用应为 hanoi(n-1,spare,target,source)。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "n": 3,
+              "frame": 4
+            },
+            "output": "盘子数：3\n计划步数：7\n第1步：盘1 A→C\n第2步：盘2 A→B\n第3步：盘1 C→B\n第4步：盘3 A→C\n第5步：盘1 B→A\n第6步：盘2 B→C\n第7步：盘1 A→C\n步骤合法且全部到达C柱：是\n帧 4/7 | A [] | B [2, 1] | C [3]\n左A、中B、右C；柱底到顶部依次显示。\nLINE 20 285 460 285\nLINE 80 105 80 285\nLINE 240 105 240 285\nPOLYGON 210,281 210,261 270,261 270,281\nPOLYGON 220,257 220,237 260,237 260,257\nLINE 400 105 400 285\nPOLYGON 360,281 360,261 440,261 440,281"
+          },
+          {
+            "inputs": {
+              "n": 4,
+              "frame": 15
+            },
+            "output": "盘子数：4\n计划步数：15\n第1步：盘1 A→B\n第2步：盘2 A→C\n第3步：盘1 B→C\n第4步：盘3 A→B\n第5步：盘1 C→A\n第6步：盘2 C→B\n第7步：盘1 A→B\n第8步：盘4 A→C\n第9步：盘1 B→C\n第10步：盘2 B→A\n第11步：盘1 C→A\n第12步：盘3 B→C\n第13步：盘1 A→B\n第14步：盘2 A→C\n第15步：盘1 B→C\n步骤合法且全部到达C柱：是\n帧 15/15 | A [] | B [] | C [4, 3, 2, 1]\n左A、中B、右C；柱底到顶部依次显示。\nLINE 20 285 460 285\nLINE 80 105 80 285\nLINE 240 105 240 285\nLINE 400 105 400 285\nPOLYGON 350,281 350,261 450,261 450,281\nPOLYGON 360,257 360,237 440,237 440,257\nPOLYGON 370,233 370,213 430,213 430,233\nPOLYGON 380,209 380,189 420,189 420,209"
+          },
+          {
+            "inputs": {
+              "n": 2,
+              "frame": 1
+            },
+            "output": "盘子数：2\n计划步数：3\n第1步：盘1 A→B\n第2步：盘2 A→C\n第3步：盘1 B→C\n步骤合法且全部到达C柱：是\n帧 1/3 | A [2] | B [1] | C []\n左A、中B、右C；柱底到顶部依次显示。\nLINE 20 285 460 285\nLINE 80 105 80 285\nPOLYGON 50,281 50,261 110,261 110,281\nLINE 240 105 240 285\nPOLYGON 220,281 220,261 260,261 260,281\nLINE 400 105 400 285"
+          },
+          {
+            "inputs": {
+              "n": 1,
+              "frame": 0
+            },
+            "output": "盘子数：1\n计划步数：1\n第1步：盘1 A→C\n步骤合法且全部到达C柱：是\n帧 0/1 | A [1] | B [] | C []\n左A、中B、右C；柱底到顶部依次显示。\nLINE 20 285 460 285\nLINE 80 105 80 285\nPOLYGON 60,281 60,261 100,261 100,281\nLINE 240 105 240 285\nLINE 400 105 400 285"
+          },
+          {
+            "inputs": {
+              "n": 0,
+              "frame": 0
+            },
+            "output": "盘子数：0\n计划步数：0\n步骤合法且全部到达C柱：是\n帧 0/0 | A [] | B [] | C []\n左A、中B、右C；柱底到顶部依次显示。\nLINE 20 285 460 285\nLINE 80 105 80 285\nLINE 240 105 240 285\nLINE 400 105 400 285"
+          },
+          {
+            "inputs": {
+              "n": 3,
+              "frame": 8
+            },
+            "output": "盘子数：3\n计划步数：7\n第1步：盘1 A→C\n第2步：盘2 A→B\n第3步：盘1 C→B\n第4步：盘3 A→C\n第5步：盘1 B→A\n第6步：盘2 B→C\n第7步：盘1 A→C\n步骤合法且全部到达C柱：是\n帧号范围：0 到 7"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给自己的汉诺塔作品取名，修复帧号固定为0的问题。比较3盘7步和4盘15步，观察第0、1、中间与最后一帧，确认盘子实际移动且合法；自行试5盘和超出帧号/盘数的情况。",
+      "starter": "def hanoi(n,source,target,spare):\n    if n == 0:\n        return []\n    return hanoi(n-1,source,spare,target) + [(n,source,target)] + hanoi(n-1,spare,target,source)\n\ndef validate(n,moves):\n    pegs = {\"A\":list(range(n,0,-1)),\"B\":[],\"C\":[]}\n    frames = [{name:stack.copy() for name,stack in pegs.items()}]\n    for step,(disk,source,target) in enumerate(moves,1):\n        if source == target or not pegs[source] or pegs[source][-1] != disk:\n            return False,frames,f\"第{step}步非法：只能移动源柱顶部盘子。\"\n        if pegs[target] and pegs[target][-1] < disk:\n            return False,frames,f\"第{step}步非法：大盘不能压小盘。\"\n        pegs[source].pop()\n        pegs[target].append(disk)\n        frames.append({name:stack.copy() for name,stack in pegs.items()})\n    complete = pegs[\"A\"] == [] and pegs[\"B\"] == [] and pegs[\"C\"] == list(range(n,0,-1))\n    return complete,frames,\"\" if complete else \"尚未把所有盘子移到C柱。\"\n\ndef draw(pegs):\n    print(\"LINE 20 285 460 285\")\n    for x,name in [(80,\"A\"),(240,\"B\"),(400,\"C\")]:\n        print(f\"LINE {x} 105 {x} 285\")\n        for level,disk in enumerate(pegs[name]):\n            half=10+10*disk\n            top=285-(level+1)*24\n            bottom=top+20\n            print(f\"POLYGON {x-half},{bottom} {x-half},{top} {x+half},{top} {x+half},{bottom}\")\n\ndef experiment(n,frame):\n    if not 0 <= n <= 5:\n        print(\"盘子数须在0至5之间。\")\n        return\n    moves=hanoi(n,\"A\",\"C\",\"B\")\n    valid,frames,reason=validate(n,moves)\n    print(f\"盘子数：{n}\")\n    print(f\"计划步数：{len(moves)}\")\n    for i,(disk,source,target) in enumerate(moves,1):\n        print(f\"第{i}步：盘{disk} {source}→{target}\")\n    print(f\"步骤合法且全部到达C柱：{'是' if valid else '否'}\")\n    if not valid:\n        print(reason)\n        return\n    if not 0 <= frame < len(frames):\n        print(f\"帧号范围：0 到 {len(frames)-1}\")\n        return\n    chosen=0  # TODO: 使用实际选择的帧号\n    pegs=frames[chosen]\n    print(f\"帧 {chosen}/{len(frames)-1} | A {pegs['A']} | B {pegs['B']} | C {pegs['C']}\")\n    print(\"左A、中B、右C；柱底到顶部依次显示。\")\n    draw(pegs)\n\nexperiment(n,frame)"
+    }
+  }
+}

@@ -4393,7 +4393,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:17 私有早期原型（P2-U2-L06先修未验收）：真实递归枝段depth3=15，0=1，负深度有安全预算，native12/12错6+2/336深角组合/10练习；原V2 Pyodide两关6+6与10实际绘图、草稿刷新、三视口和关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U3-L01/private-prototype/。 原正式课件录音/独立教研实机账号/PR CI待、仍todo不登记开放。"
     },
     {
       "id": "P2-U3-L02",
@@ -4421,7 +4421,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:17 私有先期原型（L01未验收）：真实递归汉诺塔3盘7步4盘15步、栈验证只动顶部大不压小，native12/12错4+4/342合法移动及63实际帧/10练习；原V2两关6+6与10真实帧、草稿刷新三视口及关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U3-L02/private-prototype/。 原正式课件录音/独立教研实机账号/PR CI待、仍todo不登记开放。"
     },
     {
       "id": "P2-U3-L03",
@@ -4449,7 +4449,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:17 私有先期原型（L02未验收）：真实DFS visited、无解None、安全预算捕获环缺陷，native12/12错3+3、682网格13005独立BFS/合法路径验证、10练习；原V2 Pyodide两关6+6真实原图形/草稿刷新三视口、关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U3-L03/private-prototype/。 原正式课件录音/独立教研实机账号/PR CI待、仍todo不登记开放。"
     },
     {
       "id": "P2-U3-L04",

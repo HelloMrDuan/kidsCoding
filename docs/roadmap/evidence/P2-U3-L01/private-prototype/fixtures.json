@@ -1,0 +1,157 @@
+{
+  "reference": "from math import sin, cos, radians, floor\n\ndef pixel(value):\n    return floor(value + 0.500000001)\n\ndef branches(depth,length,x,y,heading,angle,fuel=8):\n    if fuel <= 0:\n        raise ValueError(\"递归层数预算停止：检查入口和出口。\")\n    theta = radians(heading)\n    nx = pixel(x + length*cos(theta))\n    ny = pixel(y + length*sin(theta))\n    segment = (length,x,y,nx,ny)\n    if depth == 0:\n        return [segment]\n    child = max(1,length*2//3)\n    left = branches(depth-1,child,nx,ny,heading-angle,angle,fuel-1)\n    right = branches(depth-1,child,nx,ny,heading+angle,angle,fuel-1)\n    return [segment] + left + right\n\ndef experiment(depth,angle):\n    if not 0 <= depth <= 5:\n        print(\"深度须在0至5之间；负深度不递归。\")\n        return\n    if not 10 <= angle <= 65:\n        print(\"分枝角须在10至65度之间。\")\n        return\n    spread = angle\n    try:\n        tree = branches(depth,80,240,300,-90,spread)\n    except ValueError as error:\n        print(str(error))\n        return\n    print(f\"深度：{depth}，分枝角：{spread}度\")\n    print(f\"树枝数：{len(tree)}\")\n    print(f\"长度列表：{[length for length,x,y,nx,ny in tree]}\")\n    print(\"每个父枝末端连接两根较短子枝，深度0只画当前枝。\")\n    for length,x,y,nx,ny in tree:\n        print(f\"LINE {x} {y} {nx} {ny}\")\n\nexperiment(depth,angle)",
+  "lesson": {
+    "id": "P2-U3-L01",
+    "title": "树枝递归绘图",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "上一单元用数据结构把模拟消息处理拆成小步骤。现在用递归让每根树枝分出两根更短的子枝；每次调用必须离出口更近。",
+    "objectives": [
+      "把树枝拆成画当前枝、判断深度0、递归画左右子枝。",
+      "深度0只有主干，深度3有15段，负深度在入口拒绝。",
+      "用角度参数调节实际分枝方向，并用深度、数量和长度列表验证自己的图形。"
+    ],
+    "story": "分形树枝总是从父枝末端长出两根较短的枝。你只写一次规则，程序在每层重复规则，直到深度0就不再分枝。",
+    "concept": "递归函数先画自己的线段。深度等于0就返回当前线段列表，不再调用自己；否则用 depth-1 和较短长度递归产生左右两棵子树。深度0、1、2、3对应1、3、7、15段。负深度入口拒绝，额外有限递归预算用于发现错误程序并停止，不修改课堂共享超时。角度决定左右方向，坐标由本机Python三角函数计算，长度列表与图形来自真实递归。",
+    "summary": "递归有入口、出口和逐渐缩小的子问题。深度0只一枝，每次把深度减1。用段数和长度列表验证结构，再用角度参数设计不同分形。",
+    "next": {
+      "id": "P2-U3-L02",
+      "title": "汉诺塔实验"
+    },
+    "fields": [
+      {
+        "key": "depth",
+        "label": "深度（0至5）",
+        "kind": "number",
+        "initial": "3"
+      },
+      {
+        "key": "angle",
+        "label": "分枝角（10至65度）",
+        "kind": "number",
+        "initial": "30"
+      }
+    ],
+    "demo": {
+      "source": "from math import sin, cos, radians, floor\n\ndef pixel(value):\n    return floor(value + 0.500000001)\n\ndef branches(depth,length,x,y,heading,angle,fuel=8):\n    if fuel <= 0:\n        raise ValueError(\"递归层数预算停止：检查入口和出口。\")\n    theta = radians(heading)\n    nx = pixel(x + length*cos(theta))\n    ny = pixel(y + length*sin(theta))\n    segment = (length,x,y,nx,ny)\n    if depth == 0:\n        return [segment]\n    child = max(1,length*2//3)\n    left = branches(depth-1,child,nx,ny,heading-angle,angle,fuel-1)\n    right = branches(depth-1,child,nx,ny,heading+angle,angle,fuel-1)\n    return [segment] + left + right\n\ndef experiment(depth,angle):\n    if not 0 <= depth <= 5:\n        print(\"深度须在0至5之间；负深度不递归。\")\n        return\n    if not 10 <= angle <= 65:\n        print(\"分枝角须在10至65度之间。\")\n        return\n    spread = angle\n    try:\n        tree = branches(depth,80,240,300,-90,spread)\n    except ValueError as error:\n        print(str(error))\n        return\n    print(f\"深度：{depth}，分枝角：{spread}度\")\n    print(f\"树枝数：{len(tree)}\")\n    print(f\"长度列表：{[length for length,x,y,nx,ny in tree]}\")\n    print(\"每个父枝末端连接两根较短子枝，深度0只画当前枝。\")\n    for length,x,y,nx,ny in tree:\n        print(f\"LINE {x} {y} {nx} {ny}\")\n\nexperiment(depth,angle)",
+      "inputs": {
+        "depth": 3,
+        "angle": 30
+      }
+    },
+    "gates": [
+      {
+        "title": "深度0是出口",
+        "prompt": "错误递归在深度小于0才停，所以深度0还生成子枝。修复出口为 depth == 0，检查深度0,1,2,3及最大5。",
+        "starter": "from math import sin, cos, radians, floor\n\ndef pixel(value):\n    return floor(value + 0.500000001)\n\ndef branches(depth,length,x,y,heading,angle,fuel=8):\n    if fuel <= 0:\n        raise ValueError(\"递归层数预算停止：检查入口和出口。\")\n    theta = radians(heading)\n    nx = pixel(x + length*cos(theta))\n    ny = pixel(y + length*sin(theta))\n    segment = (length,x,y,nx,ny)\n    if depth < 0:\n        return [segment]\n    child = max(1,length*2//3)\n    left = branches(depth-1,child,nx,ny,heading-angle,angle,fuel-1)\n    right = branches(depth-1,child,nx,ny,heading+angle,angle,fuel-1)\n    return [segment] + left + right\n\ndef experiment(depth,angle):\n    if not 0 <= depth <= 5:\n        print(\"深度须在0至5之间；负深度不递归。\")\n        return\n    if not 10 <= angle <= 65:\n        print(\"分枝角须在10至65度之间。\")\n        return\n    spread = angle\n    try:\n        tree = branches(depth,80,240,300,-90,spread)\n    except ValueError as error:\n        print(str(error))\n        return\n    print(f\"深度：{depth}，分枝角：{spread}度\")\n    print(f\"树枝数：{len(tree)}\")\n    print(f\"长度列表：{[length for length,x,y,nx,ny in tree]}\")\n    print(\"每个父枝末端连接两根较短子枝，深度0只画当前枝。\")\n    for length,x,y,nx,ny in tree:\n        print(f\"LINE {x} {y} {nx} {ny}\")\n\nexperiment(depth,angle)",
+        "hints": [
+          "画当前枝，不代表还要生成子枝。",
+          "深度0应该直接返回当前这一段。",
+          "将 if depth < 0: 改为 if depth == 0:，继续保留 depth-1。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "depth": 0,
+              "angle": 30
+            },
+            "output": "深度：0，分枝角：30度\n树枝数：1\n长度列表：[80]\n每个父枝末端连接两根较短子枝，深度0只画当前枝。\nLINE 240 300 240 220"
+          },
+          {
+            "inputs": {
+              "depth": 1,
+              "angle": 30
+            },
+            "output": "深度：1，分枝角：30度\n树枝数：3\n长度列表：[80, 53, 53]\n每个父枝末端连接两根较短子枝，深度0只画当前枝。\nLINE 240 300 240 220\nLINE 240 220 214 174\nLINE 240 220 267 174"
+          },
+          {
+            "inputs": {
+              "depth": 2,
+              "angle": 30
+            },
+            "output": "深度：2，分枝角：30度\n树枝数：7\n长度列表：[80, 53, 35, 35, 53, 35, 35]\n每个父枝末端连接两根较短子枝，深度0只画当前枝。\nLINE 240 300 240 220\nLINE 240 220 214 174\nLINE 214 174 184 157\nLINE 214 174 214 139\nLINE 240 220 267 174\nLINE 267 174 267 139\nLINE 267 174 297 157"
+          },
+          {
+            "inputs": {
+              "depth": 3,
+              "angle": 30
+            },
+            "output": "深度：3，分枝角：30度\n树枝数：15\n长度列表：[80, 53, 35, 23, 23, 35, 23, 23, 53, 35, 23, 23, 35, 23, 23]\n每个父枝末端连接两根较短子枝，深度0只画当前枝。\nLINE 240 300 240 220\nLINE 240 220 214 174\nLINE 214 174 184 157\nLINE 184 157 161 157\nLINE 184 157 173 137\nLINE 214 174 214 139\nLINE 214 139 203 119\nLINE 214 139 226 119\nLINE 240 220 267 174\nLINE 267 174 267 139\nLINE 267 139 256 119\nLINE 267 139 279 119\nLINE 267 174 297 157\nLINE 297 157 309 137\nLINE 297 157 320 157"
+          },
+          {
+            "inputs": {
+              "depth": 4,
+              "angle": 45
+            },
+            "output": "深度：4，分枝角：45度\n树枝数：31\n长度列表：[80, 53, 35, 23, 15, 15, 23, 15, 15, 35, 23, 15, 15, 23, 15, 15, 53, 35, 23, 15, 15, 23, 15, 15, 35, 23, 15, 15, 23, 15, 15]\n每个父枝末端连接两根较短子枝，深度0只画当前枝。\nLINE 240 300 240 220\nLINE 240 220 203 183\nLINE 203 183 168 183\nLINE 168 183 152 199\nLINE 152 199 152 214\nLINE 152 199 137 199\nLINE 168 183 152 167\nLINE 152 167 137 167\nLINE 152 167 152 152\nLINE 203 183 203 148\nLINE 203 148 187 132\nLINE 187 132 172 132\nLINE 187 132 187 117\nLINE 203 148 219 132\nLINE 219 132 219 117\nLINE 219 132 234 132\nLINE 240 220 277 183\nLINE 277 183 277 148\nLINE 277 148 261 132\nLINE 261 132 246 132\nLINE 261 132 261 117\nLINE 277 148 293 132\nLINE 293 132 293 117\nLINE 293 132 308 132\nLINE 277 183 312 183\nLINE 312 183 328 167\nLINE 328 167 328 152\nLINE 328 167 343 167\nLINE 312 183 328 199\nLINE 328 199 343 199\nLINE 328 199 328 214"
+          },
+          {
+            "inputs": {
+              "depth": 5,
+              "angle": 20
+            },
+            "output": "深度：5，分枝角：20度\n树枝数：63\n长度列表：[80, 53, 35, 23, 15, 10, 10, 15, 10, 10, 23, 15, 10, 10, 15, 10, 10, 35, 23, 15, 10, 10, 15, 10, 10, 23, 15, 10, 10, 15, 10, 10, 53, 35, 23, 15, 10, 10, 15, 10, 10, 23, 15, 10, 10, 15, 10, 10, 35, 23, 15, 10, 10, 15, 10, 10, 23, 15, 10, 10, 15, 10, 10]\n每个父枝末端连接两根较短子枝，深度0只画当前枝。\nLINE 240 300 240 220\nLINE 240 220 222 170\nLINE 222 170 200 143\nLINE 200 143 180 132\nLINE 180 132 165 129\nLINE 165 129 155 131\nLINE 165 129 156 124\nLINE 180 132 170 121\nLINE 170 121 161 116\nLINE 170 121 167 112\nLINE 200 143 192 121\nLINE 192 121 182 110\nLINE 182 110 173 105\nLINE 182 110 179 101\nLINE 192 121 192 106\nLINE 192 106 189 97\nLINE 192 106 195 97\nLINE 222 170 222 135\nLINE 222 135 214 113\nLINE 214 113 204 102\nLINE 204 102 195 97\nLINE 204 102 201 93\nLINE 214 113 214 98\nLINE 214 98 211 89\nLINE 214 98 217 89\nLINE 222 135 230 113\nLINE 230 113 230 98\nLINE 230 98 227 89\nLINE 230 98 233 89\nLINE 230 113 240 102\nLINE 240 102 243 93\nLINE 240 102 249 97\nLINE 240 220 258 170\nLINE 258 170 258 135\nLINE 258 135 250 113\nLINE 250 113 240 102\nLINE 240 102 231 97\nLINE 240 102 237 93\nLINE 250 113 250 98\nLINE 250 98 247 89\nLINE 250 98 253 89\nLINE 258 135 266 113\nLINE 266 113 266 98\nLINE 266 98 263 89\nLINE 266 98 269 89\nLINE 266 113 276 102\nLINE 276 102 279 93\nLINE 276 102 285 97\nLINE 258 170 280 143\nLINE 280 143 288 121\nLINE 288 121 288 106\nLINE 288 106 285 97\nLINE 288 106 291 97\nLINE 288 121 298 110\nLINE 298 110 301 101\nLINE 298 110 307 105\nLINE 280 143 300 132\nLINE 300 132 310 121\nLINE 310 121 313 112\nLINE 310 121 319 116\nLINE 300 132 315 129\nLINE 315 129 324 124\nLINE 315 129 325 131"
+          }
+        ]
+      },
+      {
+        "title": "入口拒绝负深度",
+        "prompt": "错误版只拒绝太大深度，负数每次减1永远到不了0。额外预算会安全停止以示错误。修复入口，测试-1、-3、6和有效深度。",
+        "starter": "from math import sin, cos, radians, floor\n\ndef pixel(value):\n    return floor(value + 0.500000001)\n\ndef branches(depth,length,x,y,heading,angle,fuel=8):\n    if fuel <= 0:\n        raise ValueError(\"递归层数预算停止：检查入口和出口。\")\n    theta = radians(heading)\n    nx = pixel(x + length*cos(theta))\n    ny = pixel(y + length*sin(theta))\n    segment = (length,x,y,nx,ny)\n    if depth == 0:\n        return [segment]\n    child = max(1,length*2//3)\n    left = branches(depth-1,child,nx,ny,heading-angle,angle,fuel-1)\n    right = branches(depth-1,child,nx,ny,heading+angle,angle,fuel-1)\n    return [segment] + left + right\n\ndef experiment(depth,angle):\n    if depth > 5:\n        print(\"深度须在0至5之间；负深度不递归。\")\n        return\n    if not 10 <= angle <= 65:\n        print(\"分枝角须在10至65度之间。\")\n        return\n    spread = angle\n    try:\n        tree = branches(depth,80,240,300,-90,spread)\n    except ValueError as error:\n        print(str(error))\n        return\n    print(f\"深度：{depth}，分枝角：{spread}度\")\n    print(f\"树枝数：{len(tree)}\")\n    print(f\"长度列表：{[length for length,x,y,nx,ny in tree]}\")\n    print(\"每个父枝末端连接两根较短子枝，深度0只画当前枝。\")\n    for length,x,y,nx,ny in tree:\n        print(f\"LINE {x} {y} {nx} {ny}\")\n\nexperiment(depth,angle)",
+        "hints": [
+          "深度-1再减1是-2，不会到达0。",
+          "开始之前必须检查深度上下界。",
+          "恢复 if not 0 <= depth <= 5:，负深度直接说明错误，不运行递归。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "depth": -1,
+              "angle": 30
+            },
+            "output": "深度须在0至5之间；负深度不递归。"
+          },
+          {
+            "inputs": {
+              "depth": -3,
+              "angle": 40
+            },
+            "output": "深度须在0至5之间；负深度不递归。"
+          },
+          {
+            "inputs": {
+              "depth": 6,
+              "angle": 30
+            },
+            "output": "深度须在0至5之间；负深度不递归。"
+          },
+          {
+            "inputs": {
+              "depth": 0,
+              "angle": 45
+            },
+            "output": "深度：0，分枝角：45度\n树枝数：1\n长度列表：[80]\n每个父枝末端连接两根较短子枝，深度0只画当前枝。\nLINE 240 300 240 220"
+          },
+          {
+            "inputs": {
+              "depth": 3,
+              "angle": 30
+            },
+            "output": "深度：3，分枝角：30度\n树枝数：15\n长度列表：[80, 53, 35, 23, 23, 35, 23, 23, 53, 35, 23, 23, 35, 23, 23]\n每个父枝末端连接两根较短子枝，深度0只画当前枝。\nLINE 240 300 240 220\nLINE 240 220 214 174\nLINE 214 174 184 157\nLINE 184 157 161 157\nLINE 184 157 173 137\nLINE 214 174 214 139\nLINE 214 139 203 119\nLINE 214 139 226 119\nLINE 240 220 267 174\nLINE 267 174 267 139\nLINE 267 139 256 119\nLINE 267 139 279 119\nLINE 267 174 297 157\nLINE 297 157 309 137\nLINE 297 157 320 157"
+          },
+          {
+            "inputs": {
+              "depth": 2,
+              "angle": 5
+            },
+            "output": "分枝角须在10至65度之间。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "为递归树作品加自己的标题，修复分枝角固定为30的问题，使输入参数实际影响绘图。比较深度0与3，固定深度比较20、45和60度，确认段数和长度相同、实际方向不同；再测试负深度与不合法角度。",
+      "starter": "from math import sin, cos, radians, floor\n\ndef pixel(value):\n    return floor(value + 0.500000001)\n\ndef branches(depth,length,x,y,heading,angle,fuel=8):\n    if fuel <= 0:\n        raise ValueError(\"递归层数预算停止：检查入口和出口。\")\n    theta = radians(heading)\n    nx = pixel(x + length*cos(theta))\n    ny = pixel(y + length*sin(theta))\n    segment = (length,x,y,nx,ny)\n    if depth == 0:\n        return [segment]\n    child = max(1,length*2//3)\n    left = branches(depth-1,child,nx,ny,heading-angle,angle,fuel-1)\n    right = branches(depth-1,child,nx,ny,heading+angle,angle,fuel-1)\n    return [segment] + left + right\n\ndef experiment(depth,angle):\n    if not 0 <= depth <= 5:\n        print(\"深度须在0至5之间；负深度不递归。\")\n        return\n    if not 10 <= angle <= 65:\n        print(\"分枝角须在10至65度之间。\")\n        return\n    spread = 30  # TODO: 同一个递归参数读取用户选择的分枝角\n    try:\n        tree = branches(depth,80,240,300,-90,spread)\n    except ValueError as error:\n        print(str(error))\n        return\n    print(f\"深度：{depth}，分枝角：{spread}度\")\n    print(f\"树枝数：{len(tree)}\")\n    print(f\"长度列表：{[length for length,x,y,nx,ny in tree]}\")\n    print(\"每个父枝末端连接两根较短子枝，深度0只画当前枝。\")\n    for length,x,y,nx,ny in tree:\n        print(f\"LINE {x} {y} {nx} {ny}\")\n\nexperiment(depth,angle)"
+    }
+  }
+}
