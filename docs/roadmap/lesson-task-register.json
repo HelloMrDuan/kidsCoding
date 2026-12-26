@@ -8081,7 +8081,7 @@
         "realE2E": "apps/web/tests/e2e/classify-a0-u1.spec.ts",
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 保留原classify阶段2及详细教案；L01原8项单测再验通过（未重跑旧E2E）。L02–L06与独立项目合成固定参考真实Canvas像素/近邻分类/样本差异/训练测试隔离/低置信转人工三视口360正反例通过、0外部请求；云端工作区重置后已重跑收据，见 docs/roadmap/evidence/A0-U1-trusted-synthetic-classifier-spike/。没有调用真实AI、学生信息、真实分类建议、新录音或正式开启，状态不改。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 保留原classify阶段2及详细教案；L01原8项单测再验通过（未重跑旧E2E）。L02–L06与独立项目合成固定参考真实Canvas像素/近邻分类/样本差异/训练测试隔离/低置信转人工三视口360正反例通过、0外部请求；云端工作区重置后已重跑收据，见 docs/roadmap/evidence/A0-U1-trusted-synthetic-classifier-spike/。没有调用真实AI、学生信息、真实分类建议、新录音或正式开启，状态不改。 后续15:29真实原Classify trial本地Next+Chromium三视口5项×3=15/15、访客草稿重开和独立context隔离，L02未注册404，零外部请求。证据 original-classify-trial-regression/，非正式复审或真实账号测试。"
     },
     {
       "id": "A0-U1-L02",

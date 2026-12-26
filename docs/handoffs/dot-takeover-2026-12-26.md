@@ -52,3 +52,6 @@ A0-U2六课+独立项目10虚构主题、三视口420真实正反例，10固定�
 
 ### A0四单元可信虚构参考
 U3固定预置转写、文本歧义不确定、规则机器人和多轮清空、敏感占位阻断与来源卡，U4颜色样本偏差、虚构授权关系、抽象来源时间渠道、低分转人工、模拟署名、公约情境，各420三视口真实正反例。A0四单元总1620固定浏览器正反例，原L01 8测试及U2十固定程序实际Pyodide通过；聚合 docs/roadmap/evidence/A0-trusted-reference-route-acceptance/summary.json。深度伪造只做抽象来源核验，不真实人脸或合成视频，原教研年龄门禁不擅改。0外部请求，无真实AI、真实个人、外部语音、设备操作/发布。正式课程不开放。
+
+### 原A0-U1-L01课堂恢复复验
+重新拉取干净开发分支后，原历史Classify trial实际Next本地服务+Chromium三视口5项×3=15实测（6题有理由/少理由/收音机反例/自创无理由/访客草稿重开与独立context空白），原L01 200，未注册L02 404、0外部请求。见 docs/roadmap/evidence/A0-U1-trusted-synthetic-classifier-spike/original-classify-trial-regression/。没有修改原课堂代码或正式范围，没有真实学生登录或正式复审。

@@ -1,0 +1,86 @@
+{
+  "scope": "existing A0-U1-L01 trial local regression only; no actual accounts, formal opening or app changes",
+  "browser": "145.0.7632.6",
+  "results": [
+    {
+      "width": 375,
+      "name": "all-six",
+      "result": "通过：6/6 项分类有依据"
+    },
+    {
+      "width": 375,
+      "name": "missing-reasons",
+      "result": "未通过：4/6 项分类有依据，至少需要 5 项"
+    },
+    {
+      "width": 375,
+      "name": "counterexample",
+      "result": "未通过：会发声不等于 AI：请用是否从数据中识别模式重新判断"
+    },
+    {
+      "width": 375,
+      "name": "creative",
+      "result": "自创例子未通过：需要写出理由"
+    },
+    {
+      "width": 375,
+      "name": "draft-reopen",
+      "reopened": true,
+      "independentContextBlank": true
+    },
+    {
+      "width": 768,
+      "name": "all-six",
+      "result": "通过：6/6 项分类有依据"
+    },
+    {
+      "width": 768,
+      "name": "missing-reasons",
+      "result": "未通过：4/6 项分类有依据，至少需要 5 项"
+    },
+    {
+      "width": 768,
+      "name": "counterexample",
+      "result": "未通过：会发声不等于 AI：请用是否从数据中识别模式重新判断"
+    },
+    {
+      "width": 768,
+      "name": "creative",
+      "result": "自创例子未通过：需要写出理由"
+    },
+    {
+      "width": 768,
+      "name": "draft-reopen",
+      "reopened": true,
+      "independentContextBlank": true
+    },
+    {
+      "width": 1280,
+      "name": "all-six",
+      "result": "通过：6/6 项分类有依据"
+    },
+    {
+      "width": 1280,
+      "name": "missing-reasons",
+      "result": "未通过：4/6 项分类有依据，至少需要 5 项"
+    },
+    {
+      "width": 1280,
+      "name": "counterexample",
+      "result": "未通过：会发声不等于 AI：请用是否从数据中识别模式重新判断"
+    },
+    {
+      "width": 1280,
+      "name": "creative",
+      "result": "自创例子未通过：需要写出理由"
+    },
+    {
+      "width": 1280,
+      "name": "draft-reopen",
+      "reopened": true,
+      "independentContextBlank": true
+    }
+  ],
+  "externalRequests": [],
+  "unregisteredL02Status": 404
+}
