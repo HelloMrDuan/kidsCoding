@@ -1,0 +1,204 @@
+{
+  "reference": "def bubble_sort(values):\n    a = values.copy()\n    passes = []\n    frames = [(0, -1, -1, False, a.copy())]\n    for p in range(len(a) - 1):\n        exchanged = []\n        for j in range(len(a) - 1 - p):\n            swapped = a[j] > a[j + 1]\n            if swapped:\n                a[j], a[j + 1] = a[j + 1], a[j]\n                exchanged.append([j, j + 1])\n            frames.append((p + 1, j, j + 1, swapped, a.copy()))\n        passes.append(exchanged)\n    return a, passes, frames\n\ndef draw_frame(items, lo, hi, left, right):\n    print(\"LINE 20 280 460 280\")\n    step = 420 // max(1, len(items))\n    bar = max(12, min(84, step - 10))\n    for i, value in enumerate(items):\n        x = 30 + step * i + (step - bar) // 2\n        h = 40 + (160 * (value - lo) // (hi - lo) if hi > lo else 80)\n        y = 280 - h\n        print(f\"POLYGON {x},280 {x},{y} {x+bar},{y} {x+bar},280\")\n        if i in (left, right):\n            print(f\"DOT {x+bar//2} {y-12} 5\")\n\ndef experiment(values, frame):\n    result, passes, frames = bubble_sort(values)\n    print(f\"原始：{values}\")\n    print(f\"结果：{result}\")\n    for p, pairs in enumerate(passes, 1):\n        print(f\"第 {p} 趟交换：{pairs}\")\n    total = sum(len(pairs) for pairs in passes)\n    print(f\"总交换次数：{total}\")\n    if not 0 <= frame < len(frames):\n        print(f\"帧号范围：0 到 {len(frames)-1}\")\n        return\n    p, left, right, swapped, items = frames[frame]\n    label = \"起点\" if p == 0 else (\"交换\" if swapped else \"不交换\")\n    print(f\"帧 {frame}/{len(frames)-1} | 第 {p} 趟 | {label} | {items}\")\n    draw_frame(items, min(values, default=0), max(values, default=0), left, right)\n\nexperiment(values, frame)",
+  "lesson": {
+    "id": "P2-U1-L03",
+    "title": "冒泡排序动画",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "上两节从有序列表中查找线索。现在排序机器人先把任意的数字整理成从小到大的顺序，原始列表必须留下。",
+    "objectives": [
+      "把排序任务拆成复制、每趟相邻比较、必要时交换、记录变化与输出。",
+      "让 [3,1,2] 排为 [1,2,3]，保留原始列表，识别只做一趟的错误。",
+      "选择帧号观察真实柱形变化，自选数据统计交换次数并解释哪一趟不再需要交换。"
+    ],
+    "story": "排序机器人只会比较相邻两个数字，较大的往右移动。让机器人一趟一趟检查，并保留工作前的原始数字。",
+    "concept": "每趟相邻比较会把本趟最大的元素推到未排序区的右边，下一趟只检查剩余区。完整基础版本最多 n−1 趟；大小相同不用交换。先复制输入，结果和原始是两份列表。每次比较后记录一份快照，不管是否交换；逐帧选择就能看到真实中间状态。柱高依原始最小最大数统一缩放，相等时同高，圆点标记当前比较位置，柱色不是数字的身份。这里逐帧运行由孩子手动选择，不声称自动动画。",
+    "summary": "拆成多趟和相邻比较，让大数逐步向右。用副本排序，记录每趟真实交换和每次比较后的状态；交换总数是各趟记录之和。结果与原始列表都要检查。",
+    "next": {
+      "id": "P2-U1-L04",
+      "title": "选择与插入排序"
+    },
+    "fields": [
+      {
+        "key": "values",
+        "label": "原始数字（逗号分隔，最多12项）",
+        "kind": "numbers",
+        "initial": "3,1,2"
+      },
+      {
+        "key": "frame",
+        "label": "比较后帧号（0为起点）",
+        "kind": "number",
+        "initial": "1"
+      }
+    ],
+    "demo": {
+      "source": "def bubble_sort(values):\n    a = values.copy()\n    passes = []\n    frames = [(0, -1, -1, False, a.copy())]\n    for p in range(len(a) - 1):\n        exchanged = []\n        for j in range(len(a) - 1 - p):\n            swapped = a[j] > a[j + 1]\n            if swapped:\n                a[j], a[j + 1] = a[j + 1], a[j]\n                exchanged.append([j, j + 1])\n            frames.append((p + 1, j, j + 1, swapped, a.copy()))\n        passes.append(exchanged)\n    return a, passes, frames\n\ndef draw_frame(items, lo, hi, left, right):\n    print(\"LINE 20 280 460 280\")\n    step = 420 // max(1, len(items))\n    bar = max(12, min(84, step - 10))\n    for i, value in enumerate(items):\n        x = 30 + step * i + (step - bar) // 2\n        h = 40 + (160 * (value - lo) // (hi - lo) if hi > lo else 80)\n        y = 280 - h\n        print(f\"POLYGON {x},280 {x},{y} {x+bar},{y} {x+bar},280\")\n        if i in (left, right):\n            print(f\"DOT {x+bar//2} {y-12} 5\")\n\ndef experiment(values, frame):\n    result, passes, frames = bubble_sort(values)\n    print(f\"原始：{values}\")\n    print(f\"结果：{result}\")\n    for p, pairs in enumerate(passes, 1):\n        print(f\"第 {p} 趟交换：{pairs}\")\n    total = sum(len(pairs) for pairs in passes)\n    print(f\"总交换次数：{total}\")\n    if not 0 <= frame < len(frames):\n        print(f\"帧号范围：0 到 {len(frames)-1}\")\n        return\n    p, left, right, swapped, items = frames[frame]\n    label = \"起点\" if p == 0 else (\"交换\" if swapped else \"不交换\")\n    print(f\"帧 {frame}/{len(frames)-1} | 第 {p} 趟 | {label} | {items}\")\n    draw_frame(items, min(values, default=0), max(values, default=0), left, right)\n\nexperiment(values, frame)",
+      "inputs": {
+        "values": [
+          3,
+          1,
+          2
+        ],
+        "frame": 1
+      }
+    },
+    "gates": [
+      {
+        "title": "一趟不一定够",
+        "prompt": "错误版本只执行一趟，在 [3,2,1] 中仍有两个数字顺序相反。改为完整的 n−1 趟，选0、1、2或最后一帧看真实变化。",
+        "starter": "def bubble_sort(values):\n    a = values.copy()\n    passes = []\n    frames = [(0, -1, -1, False, a.copy())]\n    for p in range(min(1, len(a) - 1)):\n        exchanged = []\n        for j in range(len(a) - 1 - p):\n            swapped = a[j] > a[j + 1]\n            if swapped:\n                a[j], a[j + 1] = a[j + 1], a[j]\n                exchanged.append([j, j + 1])\n            frames.append((p + 1, j, j + 1, swapped, a.copy()))\n        passes.append(exchanged)\n    return a, passes, frames\n\ndef draw_frame(items, lo, hi, left, right):\n    print(\"LINE 20 280 460 280\")\n    step = 420 // max(1, len(items))\n    bar = max(12, min(84, step - 10))\n    for i, value in enumerate(items):\n        x = 30 + step * i + (step - bar) // 2\n        h = 40 + (160 * (value - lo) // (hi - lo) if hi > lo else 80)\n        y = 280 - h\n        print(f\"POLYGON {x},280 {x},{y} {x+bar},{y} {x+bar},280\")\n        if i in (left, right):\n            print(f\"DOT {x+bar//2} {y-12} 5\")\n\ndef experiment(values, frame):\n    result, passes, frames = bubble_sort(values)\n    print(f\"原始：{values}\")\n    print(f\"结果：{result}\")\n    for p, pairs in enumerate(passes, 1):\n        print(f\"第 {p} 趟交换：{pairs}\")\n    total = sum(len(pairs) for pairs in passes)\n    print(f\"总交换次数：{total}\")\n    if not 0 <= frame < len(frames):\n        print(f\"帧号范围：0 到 {len(frames)-1}\")\n        return\n    p, left, right, swapped, items = frames[frame]\n    label = \"起点\" if p == 0 else (\"交换\" if swapped else \"不交换\")\n    print(f\"帧 {frame}/{len(frames)-1} | 第 {p} 趟 | {label} | {items}\")\n    draw_frame(items, min(values, default=0), max(values, default=0), left, right)\n\nexperiment(values, frame)",
+        "hints": [
+          "第一趟把本趟最大数推到右端。",
+          "只完成一趟时，左边还可能乱序。",
+          "将 range(min(1, len(a) - 1)) 改为 range(len(a) - 1)，内层保持缩短范围。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "values": [
+                3,
+                1,
+                2
+              ],
+              "frame": 3
+            },
+            "output": "原始：[3, 1, 2]\n结果：[1, 2, 3]\n第 1 趟交换：[[0, 1], [1, 2]]\n第 2 趟交换：[]\n总交换次数：2\n帧 3/3 | 第 2 趟 | 不交换 | [1, 2, 3]\nLINE 20 280 460 280\nPOLYGON 58,280 58,240 142,240 142,280\nDOT 100 228 5\nPOLYGON 198,280 198,160 282,160 282,280\nDOT 240 148 5\nPOLYGON 338,280 338,80 422,80 422,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                3,
+                2,
+                1
+              ],
+              "frame": 3
+            },
+            "output": "原始：[3, 2, 1]\n结果：[1, 2, 3]\n第 1 趟交换：[[0, 1], [1, 2]]\n第 2 趟交换：[[0, 1]]\n总交换次数：3\n帧 3/3 | 第 2 趟 | 交换 | [1, 2, 3]\nLINE 20 280 460 280\nPOLYGON 58,280 58,240 142,240 142,280\nDOT 100 228 5\nPOLYGON 198,280 198,160 282,160 282,280\nDOT 240 148 5\nPOLYGON 338,280 338,80 422,80 422,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                4,
+                3,
+                2,
+                1
+              ],
+              "frame": 6
+            },
+            "output": "原始：[4, 3, 2, 1]\n结果：[1, 2, 3, 4]\n第 1 趟交换：[[0, 1], [1, 2], [2, 3]]\n第 2 趟交换：[[0, 1], [1, 2]]\n第 3 趟交换：[[0, 1]]\n总交换次数：6\n帧 6/6 | 第 3 趟 | 交换 | [1, 2, 3, 4]\nLINE 20 280 460 280\nPOLYGON 40,280 40,240 124,240 124,280\nDOT 82 228 5\nPOLYGON 145,280 145,187 229,187 229,280\nDOT 187 175 5\nPOLYGON 250,280 250,134 334,134 334,280\nPOLYGON 355,280 355,80 439,80 439,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                2,
+                2,
+                1
+              ],
+              "frame": 1
+            },
+            "output": "原始：[2, 2, 1]\n结果：[1, 2, 2]\n第 1 趟交换：[[1, 2]]\n第 2 趟交换：[[0, 1]]\n总交换次数：2\n帧 1/3 | 第 1 趟 | 不交换 | [2, 2, 1]\nLINE 20 280 460 280\nPOLYGON 58,280 58,80 142,80 142,280\nDOT 100 68 5\nPOLYGON 198,280 198,80 282,80 282,280\nDOT 240 68 5\nPOLYGON 338,280 338,240 422,240 422,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                1,
+                2,
+                3
+              ],
+              "frame": 0
+            },
+            "output": "原始：[1, 2, 3]\n结果：[1, 2, 3]\n第 1 趟交换：[]\n第 2 趟交换：[]\n总交换次数：0\n帧 0/3 | 第 0 趟 | 起点 | [1, 2, 3]\nLINE 20 280 460 280\nPOLYGON 58,280 58,240 142,240 142,280\nPOLYGON 198,280 198,160 282,160 282,280\nPOLYGON 338,280 338,80 422,80 422,280"
+          },
+          {
+            "inputs": {
+              "values": [],
+              "frame": 0
+            },
+            "output": "原始：[]\n结果：[]\n总交换次数：0\n帧 0/0 | 第 0 趟 | 起点 | []\nLINE 20 280 460 280"
+          }
+        ]
+      },
+      {
+        "title": "原始列表不能被改写",
+        "prompt": "错误版本让排序工作列表和原始列表指向同一份数据。修复复制，让原始顺序保持，检查重复、负数、零、单个和超出帧号。",
+        "starter": "def bubble_sort(values):\n    a = values\n    passes = []\n    frames = [(0, -1, -1, False, a.copy())]\n    for p in range(len(a) - 1):\n        exchanged = []\n        for j in range(len(a) - 1 - p):\n            swapped = a[j] > a[j + 1]\n            if swapped:\n                a[j], a[j + 1] = a[j + 1], a[j]\n                exchanged.append([j, j + 1])\n            frames.append((p + 1, j, j + 1, swapped, a.copy()))\n        passes.append(exchanged)\n    return a, passes, frames\n\ndef draw_frame(items, lo, hi, left, right):\n    print(\"LINE 20 280 460 280\")\n    step = 420 // max(1, len(items))\n    bar = max(12, min(84, step - 10))\n    for i, value in enumerate(items):\n        x = 30 + step * i + (step - bar) // 2\n        h = 40 + (160 * (value - lo) // (hi - lo) if hi > lo else 80)\n        y = 280 - h\n        print(f\"POLYGON {x},280 {x},{y} {x+bar},{y} {x+bar},280\")\n        if i in (left, right):\n            print(f\"DOT {x+bar//2} {y-12} 5\")\n\ndef experiment(values, frame):\n    result, passes, frames = bubble_sort(values)\n    print(f\"原始：{values}\")\n    print(f\"结果：{result}\")\n    for p, pairs in enumerate(passes, 1):\n        print(f\"第 {p} 趟交换：{pairs}\")\n    total = sum(len(pairs) for pairs in passes)\n    print(f\"总交换次数：{total}\")\n    if not 0 <= frame < len(frames):\n        print(f\"帧号范围：0 到 {len(frames)-1}\")\n        return\n    p, left, right, swapped, items = frames[frame]\n    label = \"起点\" if p == 0 else (\"交换\" if swapped else \"不交换\")\n    print(f\"帧 {frame}/{len(frames)-1} | 第 {p} 趟 | {label} | {items}\")\n    draw_frame(items, min(values, default=0), max(values, default=0), left, right)\n\nexperiment(values, frame)",
+        "hints": [
+          "a = values 不是复制，而是引用同一个列表。",
+          "需要新列表，交换时才能保护旧输入。",
+          "改为 a = values.copy()，保留每次记录的 a.copy()。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "values": [
+                3,
+                1,
+                2
+              ],
+              "frame": 0
+            },
+            "output": "原始：[3, 1, 2]\n结果：[1, 2, 3]\n第 1 趟交换：[[0, 1], [1, 2]]\n第 2 趟交换：[]\n总交换次数：2\n帧 0/3 | 第 0 趟 | 起点 | [3, 1, 2]\nLINE 20 280 460 280\nPOLYGON 58,280 58,80 142,80 142,280\nPOLYGON 198,280 198,240 282,240 282,280\nPOLYGON 338,280 338,160 422,160 422,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                3,
+                1,
+                2
+              ],
+              "frame": 2
+            },
+            "output": "原始：[3, 1, 2]\n结果：[1, 2, 3]\n第 1 趟交换：[[0, 1], [1, 2]]\n第 2 趟交换：[]\n总交换次数：2\n帧 2/3 | 第 1 趟 | 交换 | [1, 2, 3]\nLINE 20 280 460 280\nPOLYGON 58,280 58,240 142,240 142,280\nPOLYGON 198,280 198,160 282,160 282,280\nDOT 240 148 5\nPOLYGON 338,280 338,80 422,80 422,280\nDOT 380 68 5"
+          },
+          {
+            "inputs": {
+              "values": [
+                -2,
+                4,
+                -2,
+                0
+              ],
+              "frame": 4
+            },
+            "output": "原始：[-2, 4, -2, 0]\n结果：[-2, -2, 0, 4]\n第 1 趟交换：[[1, 2], [2, 3]]\n第 2 趟交换：[]\n第 3 趟交换：[]\n总交换次数：2\n帧 4/6 | 第 2 趟 | 不交换 | [-2, -2, 0, 4]\nLINE 20 280 460 280\nPOLYGON 40,280 40,240 124,240 124,280\nDOT 82 228 5\nPOLYGON 145,280 145,240 229,240 229,280\nDOT 187 228 5\nPOLYGON 250,280 250,187 334,187 334,280\nPOLYGON 355,280 355,80 439,80 439,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                5,
+                5,
+                5
+              ],
+              "frame": 3
+            },
+            "output": "原始：[5, 5, 5]\n结果：[5, 5, 5]\n第 1 趟交换：[]\n第 2 趟交换：[]\n总交换次数：0\n帧 3/3 | 第 2 趟 | 不交换 | [5, 5, 5]\nLINE 20 280 460 280\nPOLYGON 58,280 58,160 142,160 142,280\nDOT 100 148 5\nPOLYGON 198,280 198,160 282,160 282,280\nDOT 240 148 5\nPOLYGON 338,280 338,160 422,160 422,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                7
+              ],
+              "frame": 0
+            },
+            "output": "原始：[7]\n结果：[7]\n总交换次数：0\n帧 0/0 | 第 0 趟 | 起点 | [7]\nLINE 20 280 460 280\nPOLYGON 198,280 198,160 282,160 282,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                2,
+                1
+              ],
+              "frame": 2
+            },
+            "output": "原始：[2, 1]\n结果：[1, 2]\n第 1 趟交换：[[0, 1]]\n总交换次数：1\n帧号范围：0 到 1"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给排序机器人取自定任务名，修复 total = 0 使总交换次数来自各趟记录。选择逆序与已排序两组数字比较交换次数，再选含重复或负数的列表，逐次查看比较帧0和后续帧，记录相邻交换、原始列表和最后结果。",
+      "starter": "def bubble_sort(values):\n    a = values.copy()\n    passes = []\n    frames = [(0, -1, -1, False, a.copy())]\n    for p in range(len(a) - 1):\n        exchanged = []\n        for j in range(len(a) - 1 - p):\n            swapped = a[j] > a[j + 1]\n            if swapped:\n                a[j], a[j + 1] = a[j + 1], a[j]\n                exchanged.append([j, j + 1])\n            frames.append((p + 1, j, j + 1, swapped, a.copy()))\n        passes.append(exchanged)\n    return a, passes, frames\n\ndef draw_frame(items, lo, hi, left, right):\n    print(\"LINE 20 280 460 280\")\n    step = 420 // max(1, len(items))\n    bar = max(12, min(84, step - 10))\n    for i, value in enumerate(items):\n        x = 30 + step * i + (step - bar) // 2\n        h = 40 + (160 * (value - lo) // (hi - lo) if hi > lo else 80)\n        y = 280 - h\n        print(f\"POLYGON {x},280 {x},{y} {x+bar},{y} {x+bar},280\")\n        if i in (left, right):\n            print(f\"DOT {x+bar//2} {y-12} 5\")\n\ndef experiment(values, frame):\n    result, passes, frames = bubble_sort(values)\n    print(f\"原始：{values}\")\n    print(f\"结果：{result}\")\n    for p, pairs in enumerate(passes, 1):\n        print(f\"第 {p} 趟交换：{pairs}\")\n    total = 0  # TODO: 从各趟交换记录累计次数\n    print(f\"总交换次数：{total}\")\n    if not 0 <= frame < len(frames):\n        print(f\"帧号范围：0 到 {len(frames)-1}\")\n        return\n    p, left, right, swapped, items = frames[frame]\n    label = \"起点\" if p == 0 else (\"交换\" if swapped else \"不交换\")\n    print(f\"帧 {frame}/{len(frames)-1} | 第 {p} 趟 | {label} | {items}\")\n    draw_frame(items, min(values, default=0), max(values, default=0), left, right)\n\nexperiment(values, frame)"
+    }
+  }
+}
