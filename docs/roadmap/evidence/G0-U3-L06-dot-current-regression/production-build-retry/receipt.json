@@ -1,0 +1,86 @@
+{
+  "source_remote": "ab056314ad1d4144eb0c7a933e7b493b29664649",
+  "source_local": "354dcb3f9beb3dff8a9682da2c36ec439e87b877",
+  "source_tree": "09e5abf9fe9aa7ca164bb3f55a4b9abc0bf6040a",
+  "original_spec_blob": "1bc6832f05a5647b9ebd2e408c1a7c5c3b8f66b2",
+  "build": "exit0; compiled, TypeScript passed, 55/55 static pages",
+  "browser_results": {
+    "desktop": {
+      "startTime": "2026-12-26T09:22:15.292Z",
+      "duration": 110026.16,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "mobile": {
+      "startTime": "2026-12-26T09:24:29.495Z",
+      "duration": 110075.14199999999,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "blocked_external_lines": {
+    "desktop": 0,
+    "mobile": 0
+  },
+  "screenshots_local_hashes_only": {
+    "ops-055-desktop-1440x900-L06-error-lab.png": {
+      "bytes": 196154,
+      "sha256": "883ed62c4f431ac593753abf9c49c8e4531c17378f3146aab55a3fd26b80f271",
+      "width": 1440,
+      "height": 900
+    },
+    "ops-055-desktop-L06-free-play.png": {
+      "bytes": 183332,
+      "sha256": "6012bf2755f018ee05b6fbfa19252e6ee6d537b077511d8b8a3a2aa79aa70038",
+      "width": 1280,
+      "height": 720
+    },
+    "ops-055-desktop-L06-project-replay.png": {
+      "bytes": 187311,
+      "sha256": "c59087bbfc04fdcbee87a790216c4120d8cd1fb55d7f735798709f4f77be2f4d",
+      "width": 1280,
+      "height": 720
+    },
+    "ops-055-desktop-L06-run-check.png": {
+      "bytes": 191259,
+      "sha256": "da785f09644f6dc65dd21568dcdead826aa1344785cd3994c77f423756333b28",
+      "width": 1280,
+      "height": 720
+    },
+    "ops-055-mobile-L06-free-play.png": {
+      "bytes": 213555,
+      "sha256": "1de77657d4ecf2491e84ac33d8cc40e3b1a157d8cab2a29a297a197dcd2c7c70",
+      "width": 1082,
+      "height": 2202
+    },
+    "ops-055-mobile-L06-project-replay.png": {
+      "bytes": 265206,
+      "sha256": "07311e80aab247776fd7118b71076e27cafbd7a1829352567897952a478cf349",
+      "width": 1082,
+      "height": 2202
+    },
+    "ops-055-mobile-L06-run-check.png": {
+      "bytes": 228187,
+      "sha256": "f62950b32d8f900a2236f660f2b4f65feaa2149b0d4c8111b0d9324ecd5ae434",
+      "width": 1082,
+      "height": 2202
+    },
+    "ops-055-phone-375x812-L06-error-lab.png": {
+      "bytes": 70919,
+      "sha256": "6fdd7dcdfab52426cd569635f971e6702546a9c70441889479f6a5e0d0722dd5",
+      "width": 375,
+      "height": 812
+    },
+    "ops-055-tablet-768x1024-L06-error-lab.png": {
+      "bytes": 113597,
+      "sha256": "91966de54fad6ceca518d337fdcefb5db5ff6a13bab74177c8467b0d962df946",
+      "width": 768,
+      "height": 1024
+    }
+  },
+  "scope": "local production-mode build only; desktop Chrome + Pixel 7 emulation, muted original local drum, no external speech/music, no production deployment, no actual registered account or physical mobile"
+}

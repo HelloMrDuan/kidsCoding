@@ -501,10 +501,10 @@
         "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/580",
         "mergeCommit": "a58b15b82d2f414de1ae3087bde04d086237198a",
         "mainCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/46112663073",
-        "realE2E": "历史 #580/#589 已合并且主CI课程30作业和追踪成功；2026-12-26 新复验：74原单测、原三断点测试及独立首关A/B/A访客草稿重开通过；原五关长用例首次反馈 idle、随后重试至完整创意作品回放/保存后刷新浏览器崩溃，完整保存重开未通过。见 docs/roadmap/evidence/G0-U3-L06-dot-current-regression/。",
+        "realE2E": "历史 #580/#589 已合并、主CI课程30作业与追踪成功；2026-12-26 原74单测、三断点、独立首关A/B/A草稿通过。前轮原长测首次反馈idle/重试刷新崩溃留存；随后本地正式构建exit0、55/55静态页，原完整五关 desktop及Pixel 7触控模拟独立各1/1通过（真实作品回放、保存刷新重开与访客A/B/A隔离）。证据 docs/roadmap/evidence/G0-U3-L06-dot-current-regression/production-build-retry/。",
         "lessonReview": null
       },
-      "notes": "纠正旧todo漏记：实际原OPS-055已关账且课程代码存在，保留 in_review（非completed）。历史音频管线及浏览器证据不代表当前独立耳听/真实账号/真机验收；当前五关长用例复跑仍待全量通过、独立教研与儿童试学未完成。catalogStatus及102正式开放范围、发布证据均不改变。"
+      "notes": "纠正旧todo漏记；真实OPS-055已有实现。原长流程现已通过本地正式构建 desktop/Pixel 7模拟，in_review非completed；独立耳听、真实设备、注册账号、教研及儿童试学仍待验。catalogStatus、102范围与release-evidence均不改。"
     },
     {
       "id": "G0-U4-L01",

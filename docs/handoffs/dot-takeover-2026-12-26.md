@@ -82,3 +82,6 @@ U3固定预置转写、文本歧义不确定、规则机器人和多轮清空、
 
 ### G0-U3-L06 历史实现与旧逐课台账纠正
 PR #580实现与 #589关账均已合并，主课程30个job+追踪1 success真实查询；OPS-055 completed但逐课遗漏todo。当前74原单测、原三断点、首关短A/B/A访客新页重开8鼓与B空初始0鼓通过；原五关第一次Practice B idle后服务断连，补本地Blockly媒体后独立重试已运行至完整保存后刷新崩溃，完整E2E仍待，不虚报。逐课状态仅 in_review +历史真实evidence，不改release-evidence或catalogStatus，102不变。见 docs/roadmap/evidence/G0-U3-L06-dot-current-regression/。无新音频、真实注册账号或正式生产操作，真机/人工耳听/独立教研/儿童试学未完成。
+
+### G0-U3-L06 完整原五关独立生产构建复验、桌面本机复核
+本机重新连接后只读检查 Claude 工作区：HEAD 3c2b1507b90adc2770200c3a863387ee3f11307e 与 GitHub同一提交；现有未提交仅 next-env 类型产物及3个未跟踪类型检查日志/缓存，未改本机。G1 OPS-099旧本机 f85b7e17942093331e7979d71eb8b00bbc597521 六段现有静态录音及source manifest：逐一用Git blob SHA核对，六MP3+记录JSON与当前main/开发分支7/7一致（无需补推或重新录音，未读音频内容、未上传）。主线另一工作 #683 已合并 acfdd78865b8ffce7204bf3d0be7052f154691d9，原先e79a17c后3 commits，涉及Scratch宿主、多父origin与客户端就绪；主课程 CI51921100753 cancelled（返回30 jobs success，不能替代整轮），创建空间/宿主/台账绿，另一方官方主线wake-machine成功（不是Dot部署、未核验现行生产版本）；开发支不自动合并main。后续Scratch相关测试须针对最新实际main源/必要时开发分支有序接续。G0原五关经过完整本地正式build 55/55静态页后，两次独立本地生产模式Chrome原E2E desktop及Pixel7模拟各1/1真实通过（20鼓作品回放、保存刷新及A/B/A恢复皆通过）；不改原断言，旧失败保留，0外部、muted旧鼓点，无新音频；证据 docs/roadmap/evidence/G0-U3-L06-dot-current-regression/production-build-retry/。真实设备/注册用户/人工耳听/独立教研仍需独立审核，不改正式102范围。
