@@ -1,0 +1,157 @@
+{
+  "reference": "import csv,io\n\ndef read_table(text):\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    fields=reader.fieldnames\n    if not fields or len(fields)>5 or len(set(fields))!=len(fields) or any(not k.strip() for k in fields):return None,None\n    rows=list(reader)\n    if not 1<=len(rows)<=6:return None,None\n    if any(None in row or any(row.get(k) is None for k in fields) for row in rows):return None,None\n    return fields,rows\n\ndef clean(rows,fields,fill):\n    return [{k:row[k].strip() or fill for k in fields} for row in rows]\n\ndef write(fields,rows):\n    target=io.StringIO()\n    writer=csv.DictWriter(target,fieldnames=fields,lineterminator=\"\\n\")\n    writer.writeheader();writer.writerows(rows)\n    return target.getvalue()\n\ndef experiment(text,fill):\n    fill=fill.strip();fields,rows=read_table(text)\n    if not fill or rows is None:\n        print(\"虚构表格输入错误：完整表头和1至6条记录，最多5列，填充值非空。\");return\n    cleaned=clean(rows,fields,fill)\n    result=write(fields,cleaned)\n    reader=csv.DictReader(io.StringIO(result));back=list(reader)\n    if reader.fieldnames!=fields or len(back)!=len(rows) or back!=cleaned:\n        print(\"整表回读失败：记录数或字段不一致。\");return\n    print(\"虚构CSV清洗（本地文本，不访问真实文件）\")\n    print(\"旧CSV结果：\")\n    print(result,end=\"\")\n    changed=sum(a[k]!=b[k] for a,b in zip(rows,cleaned) for k in fields)\n    print(f\"清洗前{len(rows)}行；回读{len(back)}行；实际改变格数{changed}\")\n    print(\"左侧原行，右侧清洗后行；圆标记有变化的行。\")\n    for i,(a,b) in enumerate(zip(rows,cleaned)):\n        y=28+49*i\n        print(f\"POLYGON 30,{y} 190,{y} 190,{y+30} 30,{y+30}\")\n        print(f\"LINE 190 {y+15} 290 {y+15}\")\n        print(f\"POLYGON 290,{y} 450,{y} 450,{y+30} 290,{y+30}\")\n        if a!=b:print(f\"DOT 240 {y+15} 8\")\n\nexperiment(text,fill)",
+  "lesson": {
+    "id": "P3-U1-L05",
+    "title": "数据清洗缺失值",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "上一课清理整个虚构标签列表，本课沿用旧稿的完整CSV表格清洗，把缺失格填为示例值、其余去首尾空格，再实际回读。",
+    "objectives": [
+      "读取整张虚构CSV表，检查表头和行结构。",
+      "逐行逐列替换空字符串或空格，不只清洗一个值；保留其他字段及行顺序。",
+      "写回真实CSV文本，回读检查行数和标签，并用图形标记发生变化的行。"
+    ],
+    "story": "虚构数据表中有空格或缺失分数，统一按明确的课堂填充规则处理；不编辑真实报表或个人成绩。",
+    "concept": "字段存在但为空可以按约定填充，记录缺字段则数据结构错误；清洗其他值仅去首尾空格。使用DictReader/Writer处理整表，回读验证数量、格式和顺序。",
+    "summary": "批量清洗要保证整表结构及每条输入都有对应输出。记录实际改变格数，清洗不等于随意改真实数据。",
+    "next": {
+      "id": "P3-U1-L06",
+      "title": "个人学习统计器"
+    },
+    "fields": [
+      {
+        "key": "text",
+        "label": "虚构CSV表（竖线换行）",
+        "kind": "text",
+        "initial": "姓名,分数|小雨,90|乐乐,|阿星,85"
+      },
+      {
+        "key": "fill",
+        "label": "缺失格填充值",
+        "kind": "text",
+        "initial": "0"
+      }
+    ],
+    "demo": {
+      "source": "import csv,io\n\ndef read_table(text):\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    fields=reader.fieldnames\n    if not fields or len(fields)>5 or len(set(fields))!=len(fields) or any(not k.strip() for k in fields):return None,None\n    rows=list(reader)\n    if not 1<=len(rows)<=6:return None,None\n    if any(None in row or any(row.get(k) is None for k in fields) for row in rows):return None,None\n    return fields,rows\n\ndef clean(rows,fields,fill):\n    return [{k:row[k].strip() or fill for k in fields} for row in rows]\n\ndef write(fields,rows):\n    target=io.StringIO()\n    writer=csv.DictWriter(target,fieldnames=fields,lineterminator=\"\\n\")\n    writer.writeheader();writer.writerows(rows)\n    return target.getvalue()\n\ndef experiment(text,fill):\n    fill=fill.strip();fields,rows=read_table(text)\n    if not fill or rows is None:\n        print(\"虚构表格输入错误：完整表头和1至6条记录，最多5列，填充值非空。\");return\n    cleaned=clean(rows,fields,fill)\n    result=write(fields,cleaned)\n    reader=csv.DictReader(io.StringIO(result));back=list(reader)\n    if reader.fieldnames!=fields or len(back)!=len(rows) or back!=cleaned:\n        print(\"整表回读失败：记录数或字段不一致。\");return\n    print(\"虚构CSV清洗（本地文本，不访问真实文件）\")\n    print(\"旧CSV结果：\")\n    print(result,end=\"\")\n    changed=sum(a[k]!=b[k] for a,b in zip(rows,cleaned) for k in fields)\n    print(f\"清洗前{len(rows)}行；回读{len(back)}行；实际改变格数{changed}\")\n    print(\"左侧原行，右侧清洗后行；圆标记有变化的行。\")\n    for i,(a,b) in enumerate(zip(rows,cleaned)):\n        y=28+49*i\n        print(f\"POLYGON 30,{y} 190,{y} 190,{y+30} 30,{y+30}\")\n        print(f\"LINE 190 {y+15} 290 {y+15}\")\n        print(f\"POLYGON 290,{y} 450,{y} 450,{y+30} 290,{y+30}\")\n        if a!=b:print(f\"DOT 240 {y+15} 8\")\n\nexperiment(text,fill)",
+      "inputs": {
+        "text": "姓名,分数|小雨,90|乐乐,|阿星,85",
+        "fill": "0"
+      }
+    },
+    "gates": [
+      {
+        "title": "空格和空字符串都需填充",
+        "prompt": "错误版只去空格而不填缺失，修复整表清洗；测试空格、空字符串、正常值及错误填充值。",
+        "starter": "import csv,io\n\ndef read_table(text):\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    fields=reader.fieldnames\n    if not fields or len(fields)>5 or len(set(fields))!=len(fields) or any(not k.strip() for k in fields):return None,None\n    rows=list(reader)\n    if not 1<=len(rows)<=6:return None,None\n    if any(None in row or any(row.get(k) is None for k in fields) for row in rows):return None,None\n    return fields,rows\n\ndef clean(rows,fields,fill):\n    return [{k:row[k].strip() for k in fields} for row in rows]\n\ndef write(fields,rows):\n    target=io.StringIO()\n    writer=csv.DictWriter(target,fieldnames=fields,lineterminator=\"\\n\")\n    writer.writeheader();writer.writerows(rows)\n    return target.getvalue()\n\ndef experiment(text,fill):\n    fill=fill.strip();fields,rows=read_table(text)\n    if not fill or rows is None:\n        print(\"虚构表格输入错误：完整表头和1至6条记录，最多5列，填充值非空。\");return\n    cleaned=clean(rows,fields,fill)\n    result=write(fields,cleaned)\n    reader=csv.DictReader(io.StringIO(result));back=list(reader)\n    if reader.fieldnames!=fields or len(back)!=len(rows) or back!=cleaned:\n        print(\"整表回读失败：记录数或字段不一致。\");return\n    print(\"虚构CSV清洗（本地文本，不访问真实文件）\")\n    print(\"旧CSV结果：\")\n    print(result,end=\"\")\n    changed=sum(a[k]!=b[k] for a,b in zip(rows,cleaned) for k in fields)\n    print(f\"清洗前{len(rows)}行；回读{len(back)}行；实际改变格数{changed}\")\n    print(\"左侧原行，右侧清洗后行；圆标记有变化的行。\")\n    for i,(a,b) in enumerate(zip(rows,cleaned)):\n        y=28+49*i\n        print(f\"POLYGON 30,{y} 190,{y} 190,{y+30} 30,{y+30}\")\n        print(f\"LINE 190 {y+15} 290 {y+15}\")\n        print(f\"POLYGON 290,{y} 450,{y} 450,{y+30} 290,{y+30}\")\n        if a!=b:print(f\"DOT 240 {y+15} 8\")\n\nexperiment(text,fill)",
+        "hints": [
+          "去空格后的空值应填指定值。",
+          "每格都需要处理。",
+          "恢复 row[k].strip() or fill。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "姓名,分数|小雨,90|乐乐,|阿星,85",
+              "fill": "0"
+            },
+            "output": "虚构CSV清洗（本地文本，不访问真实文件）\n旧CSV结果：\n姓名,分数\n小雨,90\n乐乐,0\n阿星,85\n清洗前3行；回读3行；实际改变格数1\n左侧原行，右侧清洗后行；圆标记有变化的行。\nPOLYGON 30,28 190,28 190,58 30,58\nLINE 190 43 290 43\nPOLYGON 290,28 450,28 450,58 290,58\nPOLYGON 30,77 190,77 190,107 30,107\nLINE 190 92 290 92\nPOLYGON 290,77 450,77 450,107 290,107\nDOT 240 92 8\nPOLYGON 30,126 190,126 190,156 30,156\nLINE 190 141 290 141\nPOLYGON 290,126 450,126 450,156 290,156"
+          },
+          {
+            "inputs": {
+              "text": "姓名,城市,分数|小雨,,90|乐乐,北京,",
+              "fill": "未知"
+            },
+            "output": "虚构CSV清洗（本地文本，不访问真实文件）\n旧CSV结果：\n姓名,城市,分数\n小雨,未知,90\n乐乐,北京,未知\n清洗前2行；回读2行；实际改变格数2\n左侧原行，右侧清洗后行；圆标记有变化的行。\nPOLYGON 30,28 190,28 190,58 30,58\nLINE 190 43 290 43\nPOLYGON 290,28 450,28 450,58 290,58\nDOT 240 43 8\nPOLYGON 30,77 190,77 190,107 30,107\nLINE 190 92 290 92\nPOLYGON 290,77 450,77 450,107 290,107\nDOT 240 92 8"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,  ",
+              "fill": "0"
+            },
+            "output": "虚构CSV清洗（本地文本，不访问真实文件）\n旧CSV结果：\n项目,数值\nA,0\n清洗前1行；回读1行；实际改变格数1\n左侧原行，右侧清洗后行；圆标记有变化的行。\nPOLYGON 30,28 190,28 190,58 30,58\nLINE 190 43 290 43\nPOLYGON 290,28 450,28 450,58 290,58\nDOT 240 43 8"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,10",
+              "fill": "0"
+            },
+            "output": "虚构CSV清洗（本地文本，不访问真实文件）\n旧CSV结果：\n项目,数值\nA,10\n清洗前1行；回读1行；实际改变格数0\n左侧原行，右侧清洗后行；圆标记有变化的行。\nPOLYGON 30,28 190,28 190,58 30,58\nLINE 190 43 290 43\nPOLYGON 290,28 450,28 450,58 290,58"
+          },
+          {
+            "inputs": {
+              "text": "",
+              "fill": "0"
+            },
+            "output": "虚构表格输入错误：完整表头和1至6条记录，最多5列，填充值非空。"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,10",
+              "fill": ""
+            },
+            "output": "虚构表格输入错误：完整表头和1至6条记录，最多5列，填充值非空。"
+          }
+        ]
+      },
+      {
+        "title": "整表处理不能只清洗第一行",
+        "prompt": "错误版只处理了第一行，回读记录数不一致。恢复全表遍历，验证不同记录数量和缺字段。",
+        "starter": "import csv,io\n\ndef read_table(text):\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    fields=reader.fieldnames\n    if not fields or len(fields)>5 or len(set(fields))!=len(fields) or any(not k.strip() for k in fields):return None,None\n    rows=list(reader)\n    if not 1<=len(rows)<=6:return None,None\n    if any(None in row or any(row.get(k) is None for k in fields) for row in rows):return None,None\n    return fields,rows\n\ndef clean(rows,fields,fill):\n    return [{k:row[k].strip() or fill for k in fields} for row in rows[:1]]\n\ndef write(fields,rows):\n    target=io.StringIO()\n    writer=csv.DictWriter(target,fieldnames=fields,lineterminator=\"\\n\")\n    writer.writeheader();writer.writerows(rows)\n    return target.getvalue()\n\ndef experiment(text,fill):\n    fill=fill.strip();fields,rows=read_table(text)\n    if not fill or rows is None:\n        print(\"虚构表格输入错误：完整表头和1至6条记录，最多5列，填充值非空。\");return\n    cleaned=clean(rows,fields,fill)\n    result=write(fields,cleaned)\n    reader=csv.DictReader(io.StringIO(result));back=list(reader)\n    if reader.fieldnames!=fields or len(back)!=len(rows) or back!=cleaned:\n        print(\"整表回读失败：记录数或字段不一致。\");return\n    print(\"虚构CSV清洗（本地文本，不访问真实文件）\")\n    print(\"旧CSV结果：\")\n    print(result,end=\"\")\n    changed=sum(a[k]!=b[k] for a,b in zip(rows,cleaned) for k in fields)\n    print(f\"清洗前{len(rows)}行；回读{len(back)}行；实际改变格数{changed}\")\n    print(\"左侧原行，右侧清洗后行；圆标记有变化的行。\")\n    for i,(a,b) in enumerate(zip(rows,cleaned)):\n        y=28+49*i\n        print(f\"POLYGON 30,{y} 190,{y} 190,{y+30} 30,{y+30}\")\n        print(f\"LINE 190 {y+15} 290 {y+15}\")\n        print(f\"POLYGON 290,{y} 450,{y} 450,{y+30} 290,{y+30}\")\n        if a!=b:print(f\"DOT 240 {y+15} 8\")\n\nexperiment(text,fill)",
+        "hints": [
+          "任务要求整表清洗。",
+          "每个行字典都要参与。",
+          "恢复 for row in rows，无切片限制。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "姓名,分数|小雨,90|乐乐,|阿星,85",
+              "fill": "0"
+            },
+            "output": "虚构CSV清洗（本地文本，不访问真实文件）\n旧CSV结果：\n姓名,分数\n小雨,90\n乐乐,0\n阿星,85\n清洗前3行；回读3行；实际改变格数1\n左侧原行，右侧清洗后行；圆标记有变化的行。\nPOLYGON 30,28 190,28 190,58 30,58\nLINE 190 43 290 43\nPOLYGON 290,28 450,28 450,58 290,58\nPOLYGON 30,77 190,77 190,107 30,107\nLINE 190 92 290 92\nPOLYGON 290,77 450,77 450,107 290,107\nDOT 240 92 8\nPOLYGON 30,126 190,126 190,156 30,156\nLINE 190 141 290 141\nPOLYGON 290,126 450,126 450,156 290,156"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,|B,2",
+              "fill": "0"
+            },
+            "output": "虚构CSV清洗（本地文本，不访问真实文件）\n旧CSV结果：\n项目,数值\nA,0\nB,2\n清洗前2行；回读2行；实际改变格数1\n左侧原行，右侧清洗后行；圆标记有变化的行。\nPOLYGON 30,28 190,28 190,58 30,58\nLINE 190 43 290 43\nPOLYGON 290,28 450,28 450,58 290,58\nDOT 240 43 8\nPOLYGON 30,77 190,77 190,107 30,107\nLINE 190 92 290 92\nPOLYGON 290,77 450,77 450,107 290,107"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,1|B,2|C,3",
+              "fill": "0"
+            },
+            "output": "虚构CSV清洗（本地文本，不访问真实文件）\n旧CSV结果：\n项目,数值\nA,1\nB,2\nC,3\n清洗前3行；回读3行；实际改变格数0\n左侧原行，右侧清洗后行；圆标记有变化的行。\nPOLYGON 30,28 190,28 190,58 30,58\nLINE 190 43 290 43\nPOLYGON 290,28 450,28 450,58 290,58\nPOLYGON 30,77 190,77 190,107 30,107\nLINE 190 92 290 92\nPOLYGON 290,77 450,77 450,107 290,107\nPOLYGON 30,126 190,126 190,156 30,156\nLINE 190 141 290 141\nPOLYGON 290,126 450,126 450,156 290,156"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,1",
+              "fill": "0"
+            },
+            "output": "虚构CSV清洗（本地文本，不访问真实文件）\n旧CSV结果：\n项目,数值\nA,1\n清洗前1行；回读1行；实际改变格数0\n左侧原行，右侧清洗后行；圆标记有变化的行。\nPOLYGON 30,28 190,28 190,58 30,58\nLINE 190 43 290 43\nPOLYGON 290,28 450,28 450,58 290,58"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A",
+              "fill": "0"
+            },
+            "output": "虚构表格输入错误：完整表头和1至6条记录，最多5列，填充值非空。"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值",
+              "fill": "0"
+            },
+            "output": "虚构表格输入错误：完整表头和1至6条记录，最多5列，填充值非空。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "为虚构整表清洗器取名，修复改变行的标记。尝试空格、空字符串、多条数据、含逗号引号及空填充值；检查行数不变、正常值仅去首尾空格。不要输入真实个人成绩或报表。",
+      "starter": "import csv,io\n\ndef read_table(text):\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    fields=reader.fieldnames\n    if not fields or len(fields)>5 or len(set(fields))!=len(fields) or any(not k.strip() for k in fields):return None,None\n    rows=list(reader)\n    if not 1<=len(rows)<=6:return None,None\n    if any(None in row or any(row.get(k) is None for k in fields) for row in rows):return None,None\n    return fields,rows\n\ndef clean(rows,fields,fill):\n    return [{k:row[k].strip() or fill for k in fields} for row in rows]\n\ndef write(fields,rows):\n    target=io.StringIO()\n    writer=csv.DictWriter(target,fieldnames=fields,lineterminator=\"\\n\")\n    writer.writeheader();writer.writerows(rows)\n    return target.getvalue()\n\ndef experiment(text,fill):\n    fill=fill.strip();fields,rows=read_table(text)\n    if not fill or rows is None:\n        print(\"虚构表格输入错误：完整表头和1至6条记录，最多5列，填充值非空。\");return\n    cleaned=clean(rows,fields,fill)\n    result=write(fields,cleaned)\n    reader=csv.DictReader(io.StringIO(result));back=list(reader)\n    if reader.fieldnames!=fields or len(back)!=len(rows) or back!=cleaned:\n        print(\"整表回读失败：记录数或字段不一致。\");return\n    print(\"虚构CSV清洗（本地文本，不访问真实文件）\")\n    print(\"旧CSV结果：\")\n    print(result,end=\"\")\n    changed=sum(a[k]!=b[k] for a,b in zip(rows,cleaned) for k in fields)\n    print(f\"清洗前{len(rows)}行；回读{len(back)}行；实际改变格数{changed}\")\n    print(\"左侧原行，右侧清洗后行；圆标记有变化的行。\")\n    for i,(a,b) in enumerate(zip(rows,cleaned)):\n        y=28+49*i\n        print(f\"POLYGON 30,{y} 190,{y} 190,{y+30} 30,{y+30}\")\n        print(f\"LINE 190 {y+15} 290 {y+15}\")\n        print(f\"POLYGON 290,{y} 450,{y} 450,{y+30} 290,{y+30}\")\n        pass  # TODO: 标记变化行\n\nexperiment(text,fill)"
+    }
+  }
+}

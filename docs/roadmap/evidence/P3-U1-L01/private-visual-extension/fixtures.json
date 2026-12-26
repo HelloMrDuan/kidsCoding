@@ -1,0 +1,157 @@
+{
+  "reference": "import csv,io,re\n\nFIELDS=[\"日期\",\"心情\",\"日记\"]\n\ndef read_diary(text):\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=FIELDS:return None\n    rows=list(reader)\n    if not 1<=len(rows)<=5:return None\n    seen=set()\n    for row in rows:\n        if None in row or any(row.get(k) is None for k in FIELDS) or not re.fullmatch(r\"[0-9]{4}-[0-9]{2}-[0-9]{2}\",row[\"日期\"]) or row[\"日期\"] in seen:return None\n        seen.add(row[\"日期\"])\n    return rows\n\ndef select(rows,date):\n    return next(((i,row) for i,row in enumerate(rows) if row[\"日期\"]==date),None)\n\ndef write_diary(row):\n    target=io.StringIO()\n    writer=csv.DictWriter(target,fieldnames=FIELDS,lineterminator=\"\\n\")\n    writer.writeheader();writer.writerow(row)\n    return target.getvalue()\n\ndef experiment(text,date):\n    rows=read_diary(text)\n    if rows is None or not date.strip():\n        print(\"虚构日记CSV错误：需要表头日期,心情,日记，1至5条完整记录。\");return\n    chosen=select(rows,date.strip())\n    if chosen is None:\n        print(\"虚构记录中找不到日期。\");return\n    idx,row=chosen\n    result=write_diary(row)\n    reader=csv.DictReader(io.StringIO(result));back=list(reader)\n    if reader.fieldnames!=FIELDS or back!=[row]:\n        print(\"CSV回读失败：字段或文本未保持。\");return\n    print(\"虚构日记文本（仅示例，不使用真实个人日记）\")\n    print(\"旧CSV结果：\")\n    print(result,end=\"\")\n    print(\"CSV回读一致，原记录数：\"+str(len(rows)))\n    print(\"左边原记录、右边选中记录，大圆标记行。\")\n    for i,r in enumerate(rows):\n        y=35+57*i\n        print(f\"POLYGON 30,{y} 210,{y} 210,{y+35} 30,{y+35}\")\n        if i==idx:print(f\"DOT 15 {y+17} 10\");print(f\"LINE 210 {y+17} 290 180\")\n    print(\"POLYGON 290,155 450,155 450,205 290,205\")\n\nexperiment(text,date)",
+  "lesson": {
+    "id": "P3-U1-L01",
+    "title": "读写日记文本",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "本课继承原来已通过真实测试的CSV日记练习，增加原V2故事、实际选中记录图与回读核对。仅使用虚构例子，不写个人真实日记。",
+    "objectives": [
+      "用DictReader读取日期、心情、日记列的虚构CSV，按日期查找。",
+      "用DictWriter写出指定行，正确处理含逗号和引号的字段；回读确保没有丢列。",
+      "通过实际标记图看见被选中记录，验证找不到日期和空表。"
+    ],
+    "story": "虚构学习日记有两天，第二天的内容含英文逗号。学生选择想查看的示例日期，程序输出准确的单条CSV。",
+    "concept": "第一行是字段名，后面是记录。DictReader从CSV文本读取字典，选择日期相同的一条。DictWriter负责规范转义逗号和引号，不手工拼接；回读比较原始记录。课堂处理内存CSV文本，不打开真实个人文件。",
+    "summary": "从CSV按日期找记录，再写出CSV并回读。正确引用格式比手工拼逗号可靠；找不到日期时应明确停止。",
+    "next": {
+      "id": "P3-U1-L02",
+      "title": "制作CSV记账表"
+    },
+    "fields": [
+      {
+        "key": "text",
+        "label": "虚构日记CSV（竖线分行，勿填真实日记）",
+        "kind": "text",
+        "initial": "日期,心情,日记|2026-10-01,开心,今天学会了CSV|2026-10-02,平静,\"复习了昨天的笔记, 还画了图\""
+      },
+      {
+        "key": "date",
+        "label": "示例日期",
+        "kind": "text",
+        "initial": "2026-10-02"
+      }
+    ],
+    "demo": {
+      "source": "import csv,io,re\n\nFIELDS=[\"日期\",\"心情\",\"日记\"]\n\ndef read_diary(text):\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=FIELDS:return None\n    rows=list(reader)\n    if not 1<=len(rows)<=5:return None\n    seen=set()\n    for row in rows:\n        if None in row or any(row.get(k) is None for k in FIELDS) or not re.fullmatch(r\"[0-9]{4}-[0-9]{2}-[0-9]{2}\",row[\"日期\"]) or row[\"日期\"] in seen:return None\n        seen.add(row[\"日期\"])\n    return rows\n\ndef select(rows,date):\n    return next(((i,row) for i,row in enumerate(rows) if row[\"日期\"]==date),None)\n\ndef write_diary(row):\n    target=io.StringIO()\n    writer=csv.DictWriter(target,fieldnames=FIELDS,lineterminator=\"\\n\")\n    writer.writeheader();writer.writerow(row)\n    return target.getvalue()\n\ndef experiment(text,date):\n    rows=read_diary(text)\n    if rows is None or not date.strip():\n        print(\"虚构日记CSV错误：需要表头日期,心情,日记，1至5条完整记录。\");return\n    chosen=select(rows,date.strip())\n    if chosen is None:\n        print(\"虚构记录中找不到日期。\");return\n    idx,row=chosen\n    result=write_diary(row)\n    reader=csv.DictReader(io.StringIO(result));back=list(reader)\n    if reader.fieldnames!=FIELDS or back!=[row]:\n        print(\"CSV回读失败：字段或文本未保持。\");return\n    print(\"虚构日记文本（仅示例，不使用真实个人日记）\")\n    print(\"旧CSV结果：\")\n    print(result,end=\"\")\n    print(\"CSV回读一致，原记录数：\"+str(len(rows)))\n    print(\"左边原记录、右边选中记录，大圆标记行。\")\n    for i,r in enumerate(rows):\n        y=35+57*i\n        print(f\"POLYGON 30,{y} 210,{y} 210,{y+35} 30,{y+35}\")\n        if i==idx:print(f\"DOT 15 {y+17} 10\");print(f\"LINE 210 {y+17} 290 180\")\n    print(\"POLYGON 290,155 450,155 450,205 290,205\")\n\nexperiment(text,date)",
+      "inputs": {
+        "text": "日期,心情,日记|2026-10-01,开心,今天学会了CSV|2026-10-02,平静,\"复习了昨天的笔记, 还画了图\"",
+        "date": "2026-10-02"
+      }
+    },
+    "gates": [
+      {
+        "title": "按日期选中记录",
+        "prompt": "错误程序总返回第一条，修复匹配日期。检查第二天、找不到和空表。",
+        "starter": "import csv,io,re\n\nFIELDS=[\"日期\",\"心情\",\"日记\"]\n\ndef read_diary(text):\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=FIELDS:return None\n    rows=list(reader)\n    if not 1<=len(rows)<=5:return None\n    seen=set()\n    for row in rows:\n        if None in row or any(row.get(k) is None for k in FIELDS) or not re.fullmatch(r\"[0-9]{4}-[0-9]{2}-[0-9]{2}\",row[\"日期\"]) or row[\"日期\"] in seen:return None\n        seen.add(row[\"日期\"])\n    return rows\n\ndef select(rows,date):\n    return (0,rows[0])\n\ndef write_diary(row):\n    target=io.StringIO()\n    writer=csv.DictWriter(target,fieldnames=FIELDS,lineterminator=\"\\n\")\n    writer.writeheader();writer.writerow(row)\n    return target.getvalue()\n\ndef experiment(text,date):\n    rows=read_diary(text)\n    if rows is None or not date.strip():\n        print(\"虚构日记CSV错误：需要表头日期,心情,日记，1至5条完整记录。\");return\n    chosen=select(rows,date.strip())\n    if chosen is None:\n        print(\"虚构记录中找不到日期。\");return\n    idx,row=chosen\n    result=write_diary(row)\n    reader=csv.DictReader(io.StringIO(result));back=list(reader)\n    if reader.fieldnames!=FIELDS or back!=[row]:\n        print(\"CSV回读失败：字段或文本未保持。\");return\n    print(\"虚构日记文本（仅示例，不使用真实个人日记）\")\n    print(\"旧CSV结果：\")\n    print(result,end=\"\")\n    print(\"CSV回读一致，原记录数：\"+str(len(rows)))\n    print(\"左边原记录、右边选中记录，大圆标记行。\")\n    for i,r in enumerate(rows):\n        y=35+57*i\n        print(f\"POLYGON 30,{y} 210,{y} 210,{y+35} 30,{y+35}\")\n        if i==idx:print(f\"DOT 15 {y+17} 10\");print(f\"LINE 210 {y+17} 290 180\")\n    print(\"POLYGON 290,155 450,155 450,205 290,205\")\n\nexperiment(text,date)",
+        "hints": [
+          "每条记录包含自己的日期。",
+          "只选择日期与输入相同的项。",
+          "使用next查找，找不到时返回None。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "日期,心情,日记|2026-10-01,开心,今天学会了CSV|2026-10-02,平静,\"复习了昨天的笔记, 还画了图\"",
+              "date": "2026-10-02"
+            },
+            "output": "虚构日记文本（仅示例，不使用真实个人日记）\n旧CSV结果：\n日期,心情,日记\n2026-10-02,平静,\"复习了昨天的笔记, 还画了图\"\nCSV回读一致，原记录数：2\n左边原记录、右边选中记录，大圆标记行。\nPOLYGON 30,35 210,35 210,70 30,70\nPOLYGON 30,92 210,92 210,127 30,127\nDOT 15 109 10\nLINE 210 109 290 180\nPOLYGON 290,155 450,155 450,205 290,205"
+          },
+          {
+            "inputs": {
+              "text": "日期,心情,日记|2026-10-01,开心,今天学会了CSV|2026-10-02,平静,\"复习了昨天的笔记, 还画了图\"",
+              "date": "2026-10-03"
+            },
+            "output": "虚构记录中找不到日期。"
+          },
+          {
+            "inputs": {
+              "text": "日期,心情,日记|2026-10-01,开心,今天学会了CSV|2026-10-02,平静,\"复习了昨天的笔记, 还画了图\"",
+              "date": "2026-10-01"
+            },
+            "output": "虚构日记文本（仅示例，不使用真实个人日记）\n旧CSV结果：\n日期,心情,日记\n2026-10-01,开心,今天学会了CSV\nCSV回读一致，原记录数：2\n左边原记录、右边选中记录，大圆标记行。\nPOLYGON 30,35 210,35 210,70 30,70\nDOT 15 52 10\nLINE 210 52 290 180\nPOLYGON 30,92 210,92 210,127 30,127\nPOLYGON 290,155 450,155 450,205 290,205"
+          },
+          {
+            "inputs": {
+              "text": "日期,心情,日记|2026-10-01,开心,示例",
+              "date": "2026-10-02"
+            },
+            "output": "虚构记录中找不到日期。"
+          },
+          {
+            "inputs": {
+              "text": "",
+              "date": "2026-10-01"
+            },
+            "output": "虚构日记CSV错误：需要表头日期,心情,日记，1至5条完整记录。"
+          },
+          {
+            "inputs": {
+              "text": "日期,心情,日记",
+              "date": "2026-10-01"
+            },
+            "output": "虚构日记CSV错误：需要表头日期,心情,日记，1至5条完整记录。"
+          }
+        ]
+      },
+      {
+        "title": "逗号与引号需要标准CSV写入",
+        "prompt": "错误程序手工拼逗号，含逗号的日记会多出字段。恢复DictWriter的实际输出，再回读验证。",
+        "starter": "import csv,io,re\n\nFIELDS=[\"日期\",\"心情\",\"日记\"]\n\ndef read_diary(text):\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=FIELDS:return None\n    rows=list(reader)\n    if not 1<=len(rows)<=5:return None\n    seen=set()\n    for row in rows:\n        if None in row or any(row.get(k) is None for k in FIELDS) or not re.fullmatch(r\"[0-9]{4}-[0-9]{2}-[0-9]{2}\",row[\"日期\"]) or row[\"日期\"] in seen:return None\n        seen.add(row[\"日期\"])\n    return rows\n\ndef select(rows,date):\n    return next(((i,row) for i,row in enumerate(rows) if row[\"日期\"]==date),None)\n\ndef write_diary(row):\n    target=io.StringIO()\n    writer=csv.DictWriter(target,fieldnames=FIELDS,lineterminator=\"\\n\")\n    writer.writeheader();writer.writerow(row)\n    return \",\".join(FIELDS)+\"\\n\"+\",\".join(row[k] for k in FIELDS)+\"\\n\"\n\ndef experiment(text,date):\n    rows=read_diary(text)\n    if rows is None or not date.strip():\n        print(\"虚构日记CSV错误：需要表头日期,心情,日记，1至5条完整记录。\");return\n    chosen=select(rows,date.strip())\n    if chosen is None:\n        print(\"虚构记录中找不到日期。\");return\n    idx,row=chosen\n    result=write_diary(row)\n    reader=csv.DictReader(io.StringIO(result));back=list(reader)\n    if reader.fieldnames!=FIELDS or back!=[row]:\n        print(\"CSV回读失败：字段或文本未保持。\");return\n    print(\"虚构日记文本（仅示例，不使用真实个人日记）\")\n    print(\"旧CSV结果：\")\n    print(result,end=\"\")\n    print(\"CSV回读一致，原记录数：\"+str(len(rows)))\n    print(\"左边原记录、右边选中记录，大圆标记行。\")\n    for i,r in enumerate(rows):\n        y=35+57*i\n        print(f\"POLYGON 30,{y} 210,{y} 210,{y+35} 30,{y+35}\")\n        if i==idx:print(f\"DOT 15 {y+17} 10\");print(f\"LINE 210 {y+17} 290 180\")\n    print(\"POLYGON 290,155 450,155 450,205 290,205\")\n\nexperiment(text,date)",
+        "hints": [
+          "CSV字段里的英文逗号需要引号。",
+          "DictWriter自动处理规范引号。",
+          "返回target.getvalue()，保留回读检查。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "日期,心情,日记|2026-10-01,开心,今天学会了CSV|2026-10-02,平静,\"复习了昨天的笔记, 还画了图\"",
+              "date": "2026-10-02"
+            },
+            "output": "虚构日记文本（仅示例，不使用真实个人日记）\n旧CSV结果：\n日期,心情,日记\n2026-10-02,平静,\"复习了昨天的笔记, 还画了图\"\nCSV回读一致，原记录数：2\n左边原记录、右边选中记录，大圆标记行。\nPOLYGON 30,35 210,35 210,70 30,70\nPOLYGON 30,92 210,92 210,127 30,127\nDOT 15 109 10\nLINE 210 109 290 180\nPOLYGON 290,155 450,155 450,205 290,205"
+          },
+          {
+            "inputs": {
+              "text": "日期,心情,日记|2026-10-01,平静,\"示例\"\"引号\"\"\"",
+              "date": "2026-10-01"
+            },
+            "output": "虚构日记文本（仅示例，不使用真实个人日记）\n旧CSV结果：\n日期,心情,日记\n2026-10-01,平静,\"示例\"\"引号\"\"\"\nCSV回读一致，原记录数：1\n左边原记录、右边选中记录，大圆标记行。\nPOLYGON 30,35 210,35 210,70 30,70\nDOT 15 52 10\nLINE 210 52 290 180\nPOLYGON 290,155 450,155 450,205 290,205"
+          },
+          {
+            "inputs": {
+              "text": "日期,心情,日记|2026-10-01,开心,今天学会了CSV|2026-10-02,平静,\"复习了昨天的笔记, 还画了图\"",
+              "date": "2026-10-01"
+            },
+            "output": "虚构日记文本（仅示例，不使用真实个人日记）\n旧CSV结果：\n日期,心情,日记\n2026-10-01,开心,今天学会了CSV\nCSV回读一致，原记录数：2\n左边原记录、右边选中记录，大圆标记行。\nPOLYGON 30,35 210,35 210,70 30,70\nDOT 15 52 10\nLINE 210 52 290 180\nPOLYGON 30,92 210,92 210,127 30,127\nPOLYGON 290,155 450,155 450,205 290,205"
+          },
+          {
+            "inputs": {
+              "text": "日期,心情,日记|2026-10-01,平静,普通文字",
+              "date": "2026-10-01"
+            },
+            "output": "虚构日记文本（仅示例，不使用真实个人日记）\n旧CSV结果：\n日期,心情,日记\n2026-10-01,平静,普通文字\nCSV回读一致，原记录数：1\n左边原记录、右边选中记录，大圆标记行。\nPOLYGON 30,35 210,35 210,70 30,70\nDOT 15 52 10\nLINE 210 52 290 180\nPOLYGON 290,155 450,155 450,205 290,205"
+          },
+          {
+            "inputs": {
+              "text": "日期,心情,日记",
+              "date": "2026-10-01"
+            },
+            "output": "虚构日记CSV错误：需要表头日期,心情,日记，1至5条完整记录。"
+          },
+          {
+            "inputs": {
+              "text": "日期,心情,日记|2026-10-01,开心,今天学会了CSV|2026-10-02,平静,\"复习了昨天的笔记, 还画了图\"",
+              "date": "2026-10-08"
+            },
+            "output": "虚构记录中找不到日期。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给虚构日记观察器取名，修复选中连接图。修改示例日期与逗号/引号字段、测试不存在日期和空表；确保CSV回读一致，不使用真实个人日记。",
+      "starter": "import csv,io,re\n\nFIELDS=[\"日期\",\"心情\",\"日记\"]\n\ndef read_diary(text):\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=FIELDS:return None\n    rows=list(reader)\n    if not 1<=len(rows)<=5:return None\n    seen=set()\n    for row in rows:\n        if None in row or any(row.get(k) is None for k in FIELDS) or not re.fullmatch(r\"[0-9]{4}-[0-9]{2}-[0-9]{2}\",row[\"日期\"]) or row[\"日期\"] in seen:return None\n        seen.add(row[\"日期\"])\n    return rows\n\ndef select(rows,date):\n    return next(((i,row) for i,row in enumerate(rows) if row[\"日期\"]==date),None)\n\ndef write_diary(row):\n    target=io.StringIO()\n    writer=csv.DictWriter(target,fieldnames=FIELDS,lineterminator=\"\\n\")\n    writer.writeheader();writer.writerow(row)\n    return target.getvalue()\n\ndef experiment(text,date):\n    rows=read_diary(text)\n    if rows is None or not date.strip():\n        print(\"虚构日记CSV错误：需要表头日期,心情,日记，1至5条完整记录。\");return\n    chosen=select(rows,date.strip())\n    if chosen is None:\n        print(\"虚构记录中找不到日期。\");return\n    idx,row=chosen\n    result=write_diary(row)\n    reader=csv.DictReader(io.StringIO(result));back=list(reader)\n    if reader.fieldnames!=FIELDS or back!=[row]:\n        print(\"CSV回读失败：字段或文本未保持。\");return\n    print(\"虚构日记文本（仅示例，不使用真实个人日记）\")\n    print(\"旧CSV结果：\")\n    print(result,end=\"\")\n    print(\"CSV回读一致，原记录数：\"+str(len(rows)))\n    print(\"左边原记录、右边选中记录，大圆标记行。\")\n    for i,r in enumerate(rows):\n        y=35+57*i\n        print(f\"POLYGON 30,{y} 210,{y} 210,{y+35} 30,{y+35}\")\n        pass  # TODO: 连接选中日期\n    print(\"POLYGON 290,155 450,155 450,205 290,205\")\n\nexperiment(text,date)"
+    }
+  }
+}

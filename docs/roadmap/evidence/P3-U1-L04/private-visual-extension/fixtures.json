@@ -1,0 +1,157 @@
+{
+  "reference": "import json,re\n\ndef parse(text,sep):\n    if sep not in (\"_\",\"-\"):return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or not 1<=len(rows)<=6 or any(not isinstance(v,str) for v in rows):return None\n    return rows\n\ndef clean_filenames(names,sep):\n    result=[]\n    for name in names:\n        cleaned=name.strip().replace(\" \",sep)\n        cleaned=re.sub(r'[/\\\\:*?\"<>|]',\"\",cleaned)\n        if not cleaned or cleaned in (\".\",\"..\"):return None\n        result.append(cleaned)\n    return result\n\ndef experiment(text,sep):\n    rows=parse(text,sep)\n    if rows is None:\n        print(\"虚构文件名输入错误：1至6项JSON字符串列表，分隔符_或-。\");return\n    result=clean_filenames(rows,sep)\n    if result is None or len(result)!=len(rows):\n        print(\"清理失败：空名称或符号占满，不得丢弃记录。\");return\n    print(\"虚构文件名清理（仅文本，不访问或重命名任何实际文件）\")\n    print(\"旧JSON结果：\")\n    print(json.dumps(result,ensure_ascii=False))\n    changed=sum(a!=b for a,b in zip(rows,result))\n    print(f\"清理前{len(rows)}项；清理后{len(result)}项；修改{changed}项\")\n    print(\"左原标签、右清理标签，圆表示该项改变。\")\n    for i,(a,b) in enumerate(zip(rows,result)):\n        y=30+49*i\n        print(f\"POLYGON 30,{y} 190,{y} 190,{y+30} 30,{y+30}\")\n        print(f\"LINE 190 {y+15} 290 {y+15}\")\n        print(f\"POLYGON 290,{y} 450,{y} 450,{y+30} 290,{y+30}\")\n        if a!=b:print(f\"DOT 240 {y+15} 8\")\n\nexperiment(text,sep)",
+  "lesson": {
+    "id": "P3-U1-L04",
+    "title": "文件名批量整理",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "从JSON通讯录进到JSON驱动的批量整理。本课沿用旧稿的字符串清理和列表回写，不动任何真实文件。",
+    "objectives": [
+      "用json.loads读取虚构文件名列表，验证列表和分隔符。",
+      "移除不合规则字符、替换空格、处理空名称，保持数量与顺序。",
+      "用真实Python输出的JSON和改变标记核对批量转换，不执行实际文件改名。"
+    ],
+    "story": "一组虚构文件标签有空格和特殊字符，先生成一份整理候选清单供比较，而不是直接更改设备文件。",
+    "concept": "JSON列表解析后逐项清理，裁掉首尾空格、把空格换作_或-并去掉示例非法字符。清理后空名称或点名称应提示，不默默丢记录或替换。这里只改文本标签，未验证真实系统的全部命名限制，不执行rename。",
+    "summary": "批量转换保持原数量和顺序，始终要检查错误记录；真实文件操作另需明确授权，不在课堂执行。",
+    "next": {
+      "id": "P3-U1-L05",
+      "title": "数据清洗缺失值"
+    },
+    "fields": [
+      {
+        "key": "text",
+        "label": "虚构文件名JSON（不是实际路径）",
+        "kind": "text",
+        "initial": "[\"我的 日记.txt\",\"报告 2026 v1.md\",\"a/b:c*.txt\"]"
+      },
+      {
+        "key": "sep",
+        "label": "分隔符_或-",
+        "kind": "text",
+        "initial": "_"
+      }
+    ],
+    "demo": {
+      "source": "import json,re\n\ndef parse(text,sep):\n    if sep not in (\"_\",\"-\"):return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or not 1<=len(rows)<=6 or any(not isinstance(v,str) for v in rows):return None\n    return rows\n\ndef clean_filenames(names,sep):\n    result=[]\n    for name in names:\n        cleaned=name.strip().replace(\" \",sep)\n        cleaned=re.sub(r'[/\\\\:*?\"<>|]',\"\",cleaned)\n        if not cleaned or cleaned in (\".\",\"..\"):return None\n        result.append(cleaned)\n    return result\n\ndef experiment(text,sep):\n    rows=parse(text,sep)\n    if rows is None:\n        print(\"虚构文件名输入错误：1至6项JSON字符串列表，分隔符_或-。\");return\n    result=clean_filenames(rows,sep)\n    if result is None or len(result)!=len(rows):\n        print(\"清理失败：空名称或符号占满，不得丢弃记录。\");return\n    print(\"虚构文件名清理（仅文本，不访问或重命名任何实际文件）\")\n    print(\"旧JSON结果：\")\n    print(json.dumps(result,ensure_ascii=False))\n    changed=sum(a!=b for a,b in zip(rows,result))\n    print(f\"清理前{len(rows)}项；清理后{len(result)}项；修改{changed}项\")\n    print(\"左原标签、右清理标签，圆表示该项改变。\")\n    for i,(a,b) in enumerate(zip(rows,result)):\n        y=30+49*i\n        print(f\"POLYGON 30,{y} 190,{y} 190,{y+30} 30,{y+30}\")\n        print(f\"LINE 190 {y+15} 290 {y+15}\")\n        print(f\"POLYGON 290,{y} 450,{y} 450,{y+30} 290,{y+30}\")\n        if a!=b:print(f\"DOT 240 {y+15} 8\")\n\nexperiment(text,sep)",
+      "inputs": {
+        "text": "[\"我的 日记.txt\",\"报告 2026 v1.md\",\"a/b:c*.txt\"]",
+        "sep": "_"
+      }
+    },
+    "gates": [
+      {
+        "title": "移除示例特殊字符",
+        "prompt": "错误版只处理空格，未去非法字符。恢复文本过滤，验证多项名单和错误输入。",
+        "starter": "import json,re\n\ndef parse(text,sep):\n    if sep not in (\"_\",\"-\"):return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or not 1<=len(rows)<=6 or any(not isinstance(v,str) for v in rows):return None\n    return rows\n\ndef clean_filenames(names,sep):\n    result=[]\n    for name in names:\n        cleaned=name.strip().replace(\" \",sep)\n        cleaned=cleaned\n        if not cleaned or cleaned in (\".\",\"..\"):return None\n        result.append(cleaned)\n    return result\n\ndef experiment(text,sep):\n    rows=parse(text,sep)\n    if rows is None:\n        print(\"虚构文件名输入错误：1至6项JSON字符串列表，分隔符_或-。\");return\n    result=clean_filenames(rows,sep)\n    if result is None or len(result)!=len(rows):\n        print(\"清理失败：空名称或符号占满，不得丢弃记录。\");return\n    print(\"虚构文件名清理（仅文本，不访问或重命名任何实际文件）\")\n    print(\"旧JSON结果：\")\n    print(json.dumps(result,ensure_ascii=False))\n    changed=sum(a!=b for a,b in zip(rows,result))\n    print(f\"清理前{len(rows)}项；清理后{len(result)}项；修改{changed}项\")\n    print(\"左原标签、右清理标签，圆表示该项改变。\")\n    for i,(a,b) in enumerate(zip(rows,result)):\n        y=30+49*i\n        print(f\"POLYGON 30,{y} 190,{y} 190,{y+30} 30,{y+30}\")\n        print(f\"LINE 190 {y+15} 290 {y+15}\")\n        print(f\"POLYGON 290,{y} 450,{y} 450,{y+30} 290,{y+30}\")\n        if a!=b:print(f\"DOT 240 {y+15} 8\")\n\nexperiment(text,sep)",
+        "hints": [
+          "空格替换与非法字符清理是不同步骤。",
+          "去掉课内给定的特殊字符。",
+          "恢复 re.sub 的过滤行，不执行文件改名。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "[\"我的 日记.txt\",\"报告 2026 v1.md\",\"a/b:c*.txt\"]",
+              "sep": "_"
+            },
+            "output": "虚构文件名清理（仅文本，不访问或重命名任何实际文件）\n旧JSON结果：\n[\"我的_日记.txt\", \"报告_2026_v1.md\", \"abc.txt\"]\n清理前3项；清理后3项；修改3项\n左原标签、右清理标签，圆表示该项改变。\nPOLYGON 30,30 190,30 190,60 30,60\nLINE 190 45 290 45\nPOLYGON 290,30 450,30 450,60 290,60\nDOT 240 45 8\nPOLYGON 30,79 190,79 190,109 30,109\nLINE 190 94 290 94\nPOLYGON 290,79 450,79 450,109 290,109\nDOT 240 94 8\nPOLYGON 30,128 190,128 190,158 30,158\nLINE 190 143 290 143\nPOLYGON 290,128 450,128 450,158 290,158\nDOT 240 143 8"
+          },
+          {
+            "inputs": {
+              "text": "[\"照片 1.png\",\"笔记:草稿.md\"]",
+              "sep": "-"
+            },
+            "output": "虚构文件名清理（仅文本，不访问或重命名任何实际文件）\n旧JSON结果：\n[\"照片-1.png\", \"笔记草稿.md\"]\n清理前2项；清理后2项；修改2项\n左原标签、右清理标签，圆表示该项改变。\nPOLYGON 30,30 190,30 190,60 30,60\nLINE 190 45 290 45\nPOLYGON 290,30 450,30 450,60 290,60\nDOT 240 45 8\nPOLYGON 30,79 190,79 190,109 30,109\nLINE 190 94 290 94\nPOLYGON 290,79 450,79 450,109 290,109\nDOT 240 94 8"
+          },
+          {
+            "inputs": {
+              "text": "[\"///\"]",
+              "sep": "_"
+            },
+            "output": "清理失败：空名称或符号占满，不得丢弃记录。"
+          },
+          {
+            "inputs": {
+              "text": "[\"文件.txt\"]",
+              "sep": "_"
+            },
+            "output": "虚构文件名清理（仅文本，不访问或重命名任何实际文件）\n旧JSON结果：\n[\"文件.txt\"]\n清理前1项；清理后1项；修改0项\n左原标签、右清理标签，圆表示该项改变。\nPOLYGON 30,30 190,30 190,60 30,60\nLINE 190 45 290 45\nPOLYGON 290,30 450,30 450,60 290,60"
+          },
+          {
+            "inputs": {
+              "text": "不是 JSON",
+              "sep": "_"
+            },
+            "output": "虚构文件名输入错误：1至6项JSON字符串列表，分隔符_或-。"
+          },
+          {
+            "inputs": {
+              "text": "{\"文件\":\"a.txt\"}",
+              "sep": "_"
+            },
+            "output": "虚构文件名输入错误：1至6项JSON字符串列表，分隔符_或-。"
+          }
+        ]
+      },
+      {
+        "title": "空名称必须报告错误",
+        "prompt": "错误程序擅自把清理后空的名称改成未命名，可能掩盖错误。恢复明确提示，验证空项与合法项。",
+        "starter": "import json,re\n\ndef parse(text,sep):\n    if sep not in (\"_\",\"-\"):return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or not 1<=len(rows)<=6 or any(not isinstance(v,str) for v in rows):return None\n    return rows\n\ndef clean_filenames(names,sep):\n    result=[]\n    for name in names:\n        cleaned=name.strip().replace(\" \",sep)\n        cleaned=re.sub(r'[/\\\\:*?\"<>|]',\"\",cleaned)\n        if not cleaned or cleaned in (\".\",\"..\"):cleaned=\"未命名\"\n        result.append(cleaned)\n    return result\n\ndef experiment(text,sep):\n    rows=parse(text,sep)\n    if rows is None:\n        print(\"虚构文件名输入错误：1至6项JSON字符串列表，分隔符_或-。\");return\n    result=clean_filenames(rows,sep)\n    if result is None or len(result)!=len(rows):\n        print(\"清理失败：空名称或符号占满，不得丢弃记录。\");return\n    print(\"虚构文件名清理（仅文本，不访问或重命名任何实际文件）\")\n    print(\"旧JSON结果：\")\n    print(json.dumps(result,ensure_ascii=False))\n    changed=sum(a!=b for a,b in zip(rows,result))\n    print(f\"清理前{len(rows)}项；清理后{len(result)}项；修改{changed}项\")\n    print(\"左原标签、右清理标签，圆表示该项改变。\")\n    for i,(a,b) in enumerate(zip(rows,result)):\n        y=30+49*i\n        print(f\"POLYGON 30,{y} 190,{y} 190,{y+30} 30,{y+30}\")\n        print(f\"LINE 190 {y+15} 290 {y+15}\")\n        print(f\"POLYGON 290,{y} 450,{y} 450,{y+30} 290,{y+30}\")\n        if a!=b:print(f\"DOT 240 {y+15} 8\")\n\nexperiment(text,sep)",
+        "hints": [
+          "改名建议应可解释。",
+          "清理结果为空或点名称时停止。",
+          "恢复 if not cleaned or cleaned in (\".\",\"..\"):return None。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "[\"///\"]",
+              "sep": "_"
+            },
+            "output": "清理失败：空名称或符号占满，不得丢弃记录。"
+          },
+          {
+            "inputs": {
+              "text": "[\" \"]",
+              "sep": "_"
+            },
+            "output": "清理失败：空名称或符号占满，不得丢弃记录。"
+          },
+          {
+            "inputs": {
+              "text": "[\".\"]",
+              "sep": "_"
+            },
+            "output": "清理失败：空名称或符号占满，不得丢弃记录。"
+          },
+          {
+            "inputs": {
+              "text": "[\"照片 1.png\"]",
+              "sep": "-"
+            },
+            "output": "虚构文件名清理（仅文本，不访问或重命名任何实际文件）\n旧JSON结果：\n[\"照片-1.png\"]\n清理前1项；清理后1项；修改1项\n左原标签、右清理标签，圆表示该项改变。\nPOLYGON 30,30 190,30 190,60 30,60\nLINE 190 45 290 45\nPOLYGON 290,30 450,30 450,60 290,60\nDOT 240 45 8"
+          },
+          {
+            "inputs": {
+              "text": "[\"文件.txt\"]",
+              "sep": ""
+            },
+            "output": "虚构文件名输入错误：1至6项JSON字符串列表，分隔符_或-。"
+          },
+          {
+            "inputs": {
+              "text": "[\"a/b:c*.txt\"]",
+              "sep": "_"
+            },
+            "output": "虚构文件名清理（仅文本，不访问或重命名任何实际文件）\n旧JSON结果：\n[\"abc.txt\"]\n清理前1项；清理后1项；修改1项\n左原标签、右清理标签，圆表示该项改变。\nPOLYGON 30,30 190,30 190,60 30,60\nLINE 190 45 290 45\nPOLYGON 290,30 450,30 450,60 290,60\nDOT 240 45 8"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给虚构文件标签整理工具取名，修复改动标记。设计包含空格、冒号、引号的虚构标签，比较_和-、验证数量及顺序不变；测试空或纯符号名称，不选择真正文件或实际路径。",
+      "starter": "import json,re\n\ndef parse(text,sep):\n    if sep not in (\"_\",\"-\"):return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or not 1<=len(rows)<=6 or any(not isinstance(v,str) for v in rows):return None\n    return rows\n\ndef clean_filenames(names,sep):\n    result=[]\n    for name in names:\n        cleaned=name.strip().replace(\" \",sep)\n        cleaned=re.sub(r'[/\\\\:*?\"<>|]',\"\",cleaned)\n        if not cleaned or cleaned in (\".\",\"..\"):return None\n        result.append(cleaned)\n    return result\n\ndef experiment(text,sep):\n    rows=parse(text,sep)\n    if rows is None:\n        print(\"虚构文件名输入错误：1至6项JSON字符串列表，分隔符_或-。\");return\n    result=clean_filenames(rows,sep)\n    if result is None or len(result)!=len(rows):\n        print(\"清理失败：空名称或符号占满，不得丢弃记录。\");return\n    print(\"虚构文件名清理（仅文本，不访问或重命名任何实际文件）\")\n    print(\"旧JSON结果：\")\n    print(json.dumps(result,ensure_ascii=False))\n    changed=sum(a!=b for a,b in zip(rows,result))\n    print(f\"清理前{len(rows)}项；清理后{len(result)}项；修改{changed}项\")\n    print(\"左原标签、右清理标签，圆表示该项改变。\")\n    for i,(a,b) in enumerate(zip(rows,result)):\n        y=30+49*i\n        print(f\"POLYGON 30,{y} 190,{y} 190,{y+30} 30,{y+30}\")\n        print(f\"LINE 190 {y+15} 290 {y+15}\")\n        print(f\"POLYGON 290,{y} 450,{y} 450,{y+30} 290,{y+30}\")\n        pass  # TODO: 标记改变\n\nexperiment(text,sep)"
+    }
+  }
+}
