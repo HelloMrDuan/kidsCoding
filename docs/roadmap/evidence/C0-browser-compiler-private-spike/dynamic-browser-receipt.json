@@ -1,0 +1,729 @@
+{
+  "scope": "seven trusted fixed private compiler cases only; not student source or approved production",
+  "browser": "145.0.7632.6",
+  "package": "browsercc 0.1.1",
+  "loopbackRequests": [
+    "/",
+    "/compiler-worker.mjs",
+    "/package/dist/index.js",
+    "/package/dist/clang.js",
+    "/package/dist/lld.js",
+    "/package/dist/clang.wasm",
+    "/package/dist/lld.wasm",
+    "/package/dist/sysroot.tar",
+    "/package/dist/clang.wasm",
+    "/runtime-worker.js",
+    "/compiler-worker.mjs",
+    "/package/dist/index.js",
+    "/package/dist/clang.js",
+    "/package/dist/lld.js",
+    "/package/dist/clang.wasm",
+    "/package/dist/lld.wasm",
+    "/package/dist/sysroot.tar",
+    "/package/dist/clang.wasm",
+    "/runtime-worker.js",
+    "/compiler-worker.mjs",
+    "/package/dist/index.js",
+    "/package/dist/clang.js",
+    "/package/dist/lld.js",
+    "/package/dist/clang.wasm",
+    "/package/dist/lld.wasm",
+    "/package/dist/sysroot.tar",
+    "/package/dist/clang.wasm",
+    "/compiler-worker.mjs",
+    "/package/dist/index.js",
+    "/package/dist/clang.js",
+    "/package/dist/lld.js",
+    "/package/dist/clang.wasm",
+    "/package/dist/lld.wasm",
+    "/package/dist/sysroot.tar",
+    "/compiler-worker.mjs",
+    "/package/dist/index.js",
+    "/package/dist/clang.js",
+    "/package/dist/lld.js",
+    "/package/dist/clang.wasm",
+    "/package/dist/lld.wasm",
+    "/package/dist/sysroot.tar",
+    "/package/dist/clang.wasm",
+    "/runtime-worker.js",
+    "/compiler-worker.mjs",
+    "/package/dist/index.js",
+    "/package/dist/clang.js",
+    "/package/dist/lld.js",
+    "/package/dist/clang.wasm",
+    "/package/dist/lld.wasm",
+    "/package/dist/sysroot.tar",
+    "/package/dist/clang.wasm",
+    "/runtime-worker.js",
+    "/compiler-worker.mjs",
+    "/package/dist/index.js",
+    "/package/dist/clang.js",
+    "/package/dist/lld.js",
+    "/package/dist/clang.wasm",
+    "/package/dist/lld.wasm",
+    "/package/dist/sysroot.tar",
+    "/package/dist/clang.wasm",
+    "/runtime-worker.js"
+  ],
+  "external": [],
+  "rejected": [],
+  "rows": [
+    {
+      "name": "original",
+      "sourceSha256": "031734453ea968476e524e4cc3b60ad61c9073dc478e86a2b79ca87fc8264bd3",
+      "result": {
+        "compiled": true,
+        "diagnostics": "",
+        "elapsedMs": 3384.1000000089407,
+        "imports": [
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_sizes_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_close",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_fdstat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_dir_name",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_read",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_seek",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_write",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "proc_exit",
+            "kind": "function"
+          }
+        ],
+        "execution": {
+          "results": [
+            {
+              "stdin": "晓晓示例\n",
+              "expected": "Hello, 晓晓示例!\n",
+              "actual": "Hello, 晓晓示例!\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "Ada\n",
+              "expected": "Hello, Ada!\n",
+              "actual": "Hello, Ada!\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "\n",
+              "expected": "输入错误\n",
+              "actual": "输入错误\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            }
+          ],
+          "imports": [
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_sizes_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_close",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_fdstat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_dir_name",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_read",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_seek",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_write",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "proc_exit",
+              "kind": "function"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "edited",
+      "sourceSha256": "790d94e432f07a93b66c0849cac6440a936bf4945d6a5a0d1167f1491e02d237",
+      "result": {
+        "compiled": true,
+        "diagnostics": "",
+        "elapsedMs": 3185.2999999970198,
+        "imports": [
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_sizes_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_close",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_fdstat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_dir_name",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_read",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_seek",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_write",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "proc_exit",
+            "kind": "function"
+          }
+        ],
+        "execution": {
+          "results": [
+            {
+              "stdin": "晓晓示例\n",
+              "expected": "欢迎，晓晓示例!\n",
+              "actual": "欢迎，晓晓示例!\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            }
+          ],
+          "imports": [
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_sizes_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_close",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_fdstat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_dir_name",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_read",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_seek",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_write",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "proc_exit",
+              "kind": "function"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "syntax",
+      "sourceSha256": "798d398d8872519476d826fb48d987933a4ce8978894ec911cab59525071aedd",
+      "result": {
+        "compiled": false,
+        "diagnostics": "fixture.cpp:7:17: error: expected ';' after return statement\n    7 |         return 0\n      |                 ^\n      |                 ;\n1 error generated.\n",
+        "elapsedMs": 2397
+      }
+    },
+    {
+      "name": "stop-before-result",
+      "sourceSha256": "031734453ea968476e524e4cc3b60ad61c9073dc478e86a2b79ca87fc8264bd3",
+      "result": {
+        "stopped": true
+      }
+    },
+    {
+      "name": "rerun",
+      "sourceSha256": "031734453ea968476e524e4cc3b60ad61c9073dc478e86a2b79ca87fc8264bd3",
+      "result": {
+        "compiled": true,
+        "diagnostics": "",
+        "elapsedMs": 2995.0999999940395,
+        "imports": [
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_sizes_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_close",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_fdstat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_dir_name",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_read",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_seek",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_write",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "proc_exit",
+            "kind": "function"
+          }
+        ],
+        "execution": {
+          "results": [
+            {
+              "stdin": "再试\n",
+              "expected": "Hello, 再试!\n",
+              "actual": "Hello, 再试!\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            }
+          ],
+          "imports": [
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_sizes_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_close",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_fdstat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_dir_name",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_read",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_seek",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_write",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "proc_exit",
+              "kind": "function"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "split-utf8",
+      "sourceSha256": "842493331d490c44da7397e5d6e407f3220b77b2f6033aabf3da3419bfb6cd98",
+      "result": {
+        "compiled": true,
+        "diagnostics": "",
+        "elapsedMs": 3455.699999988079,
+        "imports": [
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_sizes_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_close",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_fdstat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_dir_name",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_read",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_seek",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_write",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "proc_exit",
+            "kind": "function"
+          }
+        ],
+        "execution": {
+          "results": [
+            {
+              "stdin": "",
+              "expected": "中\n",
+              "actual": "中\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            }
+          ],
+          "imports": [
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_sizes_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_close",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_fdstat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_dir_name",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_read",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_seek",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_write",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "proc_exit",
+              "kind": "function"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "64-bit-long-long",
+      "sourceSha256": "c8efbad86ccaa36b5cda5c6600b7545e3e16ca05121dd8734d70252a9add01ee",
+      "result": {
+        "compiled": true,
+        "diagnostics": "",
+        "elapsedMs": 3062.9000000059605,
+        "imports": [
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_sizes_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_close",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_fdstat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_dir_name",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_read",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_seek",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_write",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "proc_exit",
+            "kind": "function"
+          }
+        ],
+        "execution": {
+          "results": [
+            {
+              "stdin": "4294967296\n",
+              "expected": "4294967297\n",
+              "actual": "4294967297\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            }
+          ],
+          "imports": [
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_sizes_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_close",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_fdstat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_dir_name",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_read",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_seek",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_write",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "proc_exit",
+              "kind": "function"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

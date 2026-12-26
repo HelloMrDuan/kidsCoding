@@ -5790,10 +5790,11 @@
           "g++ 14.2.0 (Debian 14.2.0-19)实际编译C++17七份固定可信自写样例，39/39真实参考输入输出，14故意错误检出，缺分号真实编译exit1；不代表任意学习者代码隔离。",
           "bubblewrap 0.12.0 普通权限隔离探测exit1: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted；未绕过、未提升权限、未运行不可信学生代码。",
           "docs/roadmap/evidence/C0-U1-native-engine-spike/ 原生可信测试源和实际收据。",
-          "2026-12-26 13:28 官方免费wasi-sdk33.0精确SHA256查验，Clang22.1.0将28个固定可信C++17教学样例编译为真实WASM；实际Chromium145.0.7632.6 Worker 182/182精确输入输出、0网络请求；见 docs/roadmap/evidence/C0-wasi-fixed-browser-spike/。仅可信预编译静态样例，不代表动态编译安全。"
+          "2026-12-26 13:28 官方免费wasi-sdk33.0精确SHA256查验，Clang22.1.0将28个固定可信C++17教学样例编译为真实WASM；实际Chromium145.0.7632.6 Worker 182/182精确输入输出、0网络请求；见 docs/roadmap/evidence/C0-wasi-fixed-browser-spike/。仅可信预编译静态样例，不代表动态编译安全。",
+          "2026-12-26 13:33 pinned browsercc0.1.1 SHA512 verified; actual Chromium private browser compiler Worker all28 trusted C++17 source dynamic compile /182 exact outputs; 7 extended checks include real source edit, UTF8 split, 64bit, semicolon diagnostic, stop/rerun; external requests0. docs/roadmap/evidence/C0-browser-compiler-private-spike/. 不验证任意学习者安全。"
         ]
       },
-      "notes": "本轮实际项目C0/C1尚无可用受控浏览器执行器；本机可信固定g++夹具可验证教材算法，但隔离探测失败。恢复路径：选择独立、可信、经过安全评估的编译与运行环境，满足离线/资源/文件/身份边界验收；无可信环境前保持C0正式todo。依据08-CURRICULUM-QUALITY-AND-432-ROADMAP.md第19、93行；不创建静态假执行器或自动部署。 本轮固定WASM运行可行性通过，但学生动态编译边界、独立安全审查与真实原V2课堂集成仍阻塞；不把宿主编译器开放给任意输入。"
+      "notes": "本轮实际项目C0/C1尚无可用受控浏览器执行器；本机可信固定g++夹具可验证教材算法，但隔离探测失败。恢复路径：选择独立、可信、经过安全评估的编译与运行环境，满足离线/资源/文件/身份边界验收；无可信环境前保持C0正式todo。依据08-CURRICULUM-QUALITY-AND-432-ROADMAP.md第19、93行；不创建静态假执行器或自动部署。 本轮固定WASM运行可行性通过，但学生动态编译边界、独立安全审查与真实原V2课堂集成仍阻塞；不把宿主编译器开放给任意输入。 动态浏览器编译固定源码可行（非静态答案）；第三方二进制审查、编译内存/超时及全部不可信输入边界、真实课堂、设备性能和许可证仍为独立发布门禁。"
     }
   ]
 }
