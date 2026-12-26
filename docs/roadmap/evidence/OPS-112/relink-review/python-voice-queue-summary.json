@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "generatorVersion": "ops-059-azure-speech-pilot-v1",
+  "productionApproved": false,
+  "summary": {
+    "modelCount": 49,
+    "lessonAndProjectCount": 56,
+    "pythonAudioOccurrences": 800,
+    "existingLegacyRefs": 39,
+    "missingRefs": 761,
+    "missingUniqueJobs": 757,
+    "byRoute": {
+      "P0": {
+        "refs": 341,
+        "uniqueJobs": 341
+      },
+      "P1": {
+        "refs": 420,
+        "uniqueJobs": 416
+      },
+      "shared": {
+        "refs": 0,
+        "uniqueJobs": 0
+      }
+    },
+    "historicalRefs": 3870,
+    "historicalReplacementJobs": 3440,
+    "combinedReplacementJobs": 4197,
+    "missingTextCharacters": 36606,
+    "combinedTextCharacters": 140673,
+    "generated": 0
+  },
+  "queueSHA256": "0333f4a59300e37a9393112b64269e0e708cf9f7503c6fed86692d71dfa8843f",
+  "missingQueueSHA256": "94531f84f79bd609cee6653e8fc867df4e2b28c4b26b82478a0605bc10f28153"
+}
