@@ -5647,6 +5647,23 @@
       "evidence": {
         "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/682"
       }
+    },
+    {
+      "id": "OPS-110",
+      "title": "Scratch 宿主多父 origin 与就绪预检",
+      "priority": "P1",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "宿主 CSP frame-ancestors 与 host.js 只认 kc 单父 origin，裸 IP 入口 iframe 被浏览器拦截，load-project 超时空白。SCRATCH_PARENT_ORIGINS 多值白名单+CSP 全列+回复只发已校验父 origin；客户端 waitForHost 就绪预检 90 秒覆盖冷加载。",
+      "acceptance": [
+        "kc 与裸 IP 两入口 Scratch 自由创作均可加载编辑器。",
+        "非白名单父 origin 仍被拒绝。"
+      ],
+      "notes": "2026-12-26 duan 手机截图报告；本地 serve-prod 6/6、host.settle 13/13、gui-bridge 39/39。",
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/683"
+      }
     }
   ]
 }

@@ -71,7 +71,7 @@ export function ScratchCreateEditor({ id, guiAddress, owner }: { id: string; gui
       setDirty(true)
     }
     window.addEventListener('message', onEdit)
-    void bridge.loadProject({ format: 'sb3', data }).then((targets) => {
+    void bridge.waitForHost().then(() => bridge.loadProject({ format: 'sb3', data })).then((targets) => {
       if (!alive) return
       if (targets.length === 0) throw new Error('没有在编辑器中找到可恢复的舞台。')
       acceptsEdits = true

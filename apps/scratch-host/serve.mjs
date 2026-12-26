@@ -29,10 +29,21 @@ const siteDir = process.env.SCRATCH_SITE_DIR
   : fileURLToPath(new URL('./site/', import.meta.url))
 const root = siteDir
 const isProd = process.env.SCRATCH_HOST_MODE === 'prod'
-const allowed = new URL(process.env.SCRATCH_PARENT_ORIGIN ?? 'http://127.0.0.1:3110')
-if (allowed.href !== allowed.origin + '/' || !['http:', 'https:'].includes(allowed.protocol)) {
-  throw new Error('SCRATCH_PARENT_ORIGIN must be an exact web origin')
-}
+// OPS-110：父页面可有多个入口 origin（kc 域名 + 裸 IP 回滚入口）。
+// SCRATCH_PARENT_ORIGINS 逗号分隔优先，旧单值 SCRATCH_PARENT_ORIGIN 兼容。
+// 此前 CSP frame-ancestors 只认单 origin，裸 IP 入口 iframe 被浏览器整页
+// 拦截（空白 + 桥接 load-project 超时）。每个仍须是精确 web origin。
+const parentOriginList = (process.env.SCRATCH_PARENT_ORIGINS ?? process.env.SCRATCH_PARENT_ORIGIN ?? 'http://127.0.0.1:3110')
+  .split(',').map((v) => v.trim()).filter(Boolean)
+if (parentOriginList.length === 0) throw new Error('SCRATCH_PARENT_ORIGINS must not be empty')
+const allowedList = parentOriginList.map((value) => {
+  const url = new URL(value)
+  if (url.href !== url.origin + '/' || !['http:', 'https:'].includes(url.protocol)) {
+    throw new Error('SCRATCH_PARENT_ORIGIN(S) must be exact web origins')
+  }
+  return url
+})
+const allowed = allowedList[0]
 const port = Number(process.env.SCRATCH_PORT ?? (isProd ? '8602' : '8610'))
 const bind = process.env.SCRATCH_BIND ?? (isProd ? '0.0.0.0' : '127.0.0.1')
 const types = {
@@ -72,7 +83,7 @@ function gzipped(file, stats) {
 }
 
 createServer((request, response) => {
-  response.setHeader('Content-Security-Policy', 'frame-ancestors ' + allowed.origin)
+  response.setHeader('Content-Security-Policy', 'frame-ancestors ' + allowedList.map((u) => u.origin).join(' '))
   response.setHeader('X-Content-Type-Options', 'nosniff')
   if (isProd) response.setHeader('Access-Control-Allow-Origin', '*')
   if (request.method !== 'GET' && request.method !== 'HEAD') {
@@ -84,7 +95,7 @@ createServer((request, response) => {
     if (pathname === '/config.js') {
       response.setHeader('Cache-Control', 'no-store')
       response.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' })
-        .end(request.method === 'HEAD' ? undefined : 'window.KC_SCRATCH_PARENT = ' + JSON.stringify(allowed.origin))
+        .end(request.method === 'HEAD' ? undefined : 'window.KC_SCRATCH_PARENT = ' + JSON.stringify(allowed.origin) + ';window.KC_SCRATCH_PARENTS = ' + JSON.stringify(allowedList.map((u) => u.origin)))
       return
     }
     if (isProd && pathname === '/health') {

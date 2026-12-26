@@ -213,3 +213,18 @@ test('OPS-105：version.json 缺失时 /health 仍 ok 且版本字段为 null', 
   // /version.json 本身缺失仍如实 404，不伪造版本。
   assert.equal((await get(base, '/version.json')).status, 404)
 })
+
+test('OPS-110 多父 origin：CSP frame-ancestors 与 config.js 含全部入口', async (t) => {
+  const site = makeSite()
+  t.after(() => rmSync(site, { recursive: true, force: true }))
+  const { child, base } = await startServer(site, 18714, {
+    SCRATCH_HOST_MODE: 'prod',
+    SCRATCH_PARENT_ORIGINS: 'https://kc.example.org,http://203.0.113.10:3000',
+  })
+  t.after(() => stopServer(child))
+  const index = await get(base, '/')
+  assert.equal(index.headers.get('content-security-policy'),
+    'frame-ancestors https://kc.example.org http://203.0.113.10:3000')
+  const config = await get(base, '/config.js')
+  assert.match(config.text, /KC_SCRATCH_PARENTS = \["https:\/\/kc\.example\.org","http:\/\/203\.0\.113\.10:3000"\]/)
+})
