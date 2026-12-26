@@ -1,0 +1,19 @@
+
+Running 10 tests using 1 worker
+
+(node:47) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:47) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › tests/e2e/kc-dot-g0-u1-prod.spec.ts:568:5 › G0-U1-L01 formal course: error lab, two practices, creative remake, review, saved and reopened (27.3s)
+  ✓   2 [desktop] › tests/e2e/kc-dot-g0-u1-prod.spec.ts:695:5 › G0-U1-L02 formal course: wrong-way error lab, two practices, pick a friend, review, saved and reopened (30.5s)
+  ✓   3 [desktop] › tests/e2e/kc-dot-g0-u1-prod.spec.ts:801:5 › G0-U1-L03 formal course: one-short error lab, two practices, place the house either side, review, saved and reopened (29.5s)
+  ✓   4 [desktop] › tests/e2e/kc-dot-g0-u1-prod.spec.ts:890:5 › G0-U1-L04 formal course: turn-in-place error lab, two practices, detour to a friend, review, saved and reopened (44.3s)
+  ✓   5 [desktop] › tests/e2e/kc-dot-g0-u1-prod.spec.ts:981:5 › G0-U1-L05 formal course: locked-door error lab, two practices, a friend behind the door, review, saved and reopened (53.6s)
+  ✓   6 [desktop] › tests/e2e/kc-dot-g0-u1-prod.spec.ts:1072:5 › G0-U1-L06 unit project formal course: wrong-order error lab, two practices, own forest card for a new friend, review, saved and reopened (1.1m)
+  ✓   7 [desktop] › tests/e2e/kc-dot-g0-u1-prod.spec.ts:2485:5 › OPS-052 entry matrix: all six G0-U1 lessons open the one V3 workspace; other lessons keep their own page (4.8s)
+  ✓   8 [desktop] › tests/e2e/kc-dot-g0-u1-prod.spec.ts:2525:5 › OPS-052 real Blockly editing on the V3 studio: connect, drag, delete, run and advance (3.7s)
+  ✓   9 [desktop] › tests/e2e/kc-dot-g0-u1-prod.spec.ts:2590:5 › OPS-052 save, refresh and restore are owner-scoped: guest A’s draft never leaks to guest B (6.2s)
+  ✓  10 [desktop] › tests/e2e/kc-dot-g0-u1-prod.spec.ts:2644:5 › OPS-052 three breakpoints: the six entries and a real L05 run work at 1440×900, 768×1024 and 375×812 (10.5s)
+
+  10 passed (4.7m)

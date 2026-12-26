@@ -1,0 +1,31 @@
+{
+  "source_remote": "19a1b00fe5f0a2bdb949dce9080abda4c9c8be7e",
+  "build_source_remote": "ab056314ad1d4144eb0c7a933e7b493b29664649",
+  "original_spec_blob": "1bc6832f05a5647b9ebd2e408c1a7c5c3b8f66b2",
+  "unchanged_application_source_since_build": true,
+  "targeted_unit_files": 8,
+  "targeted_unit_pass": 143,
+  "browser_results": {
+    "desktop": {
+      "startTime": "2026-12-26T09:29:39.739Z",
+      "duration": 279922.391,
+      "expected": 10,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "mobile": {
+      "startTime": "2026-12-26T09:34:47.101Z",
+      "duration": 260873.61200000002,
+      "expected": 6,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "blocked_external_lines": {
+    "desktop": 0,
+    "mobile": 0
+  },
+  "scope": "actual original private production-mode local classroom tests; Chromium desktop and Pixel 7 touch emulation; simulated guest, no new audio or production deployment; not real account/physical phone/teaching review"
+}

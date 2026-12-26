@@ -1,0 +1,15 @@
+
+Running 6 tests using 1 worker
+
+(node:46) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:46) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [mobile] › tests/e2e/kc-dot-g0-u1-prod.spec.ts:568:5 › G0-U1-L01 formal course: error lab, two practices, creative remake, review, saved and reopened (27.8s)
+  ✓  2 [mobile] › tests/e2e/kc-dot-g0-u1-prod.spec.ts:695:5 › G0-U1-L02 formal course: wrong-way error lab, two practices, pick a friend, review, saved and reopened (31.9s)
+  ✓  3 [mobile] › tests/e2e/kc-dot-g0-u1-prod.spec.ts:801:5 › G0-U1-L03 formal course: one-short error lab, two practices, place the house either side, review, saved and reopened (31.0s)
+  ✓  4 [mobile] › tests/e2e/kc-dot-g0-u1-prod.spec.ts:890:5 › G0-U1-L04 formal course: turn-in-place error lab, two practices, detour to a friend, review, saved and reopened (45.5s)
+  ✓  5 [mobile] › tests/e2e/kc-dot-g0-u1-prod.spec.ts:981:5 › G0-U1-L05 formal course: locked-door error lab, two practices, a friend behind the door, review, saved and reopened (54.4s)
+  ✓  6 [mobile] › tests/e2e/kc-dot-g0-u1-prod.spec.ts:1072:5 › G0-U1-L06 unit project formal course: wrong-order error lab, two practices, own forest card for a new friend, review, saved and reopened (1.1m)
+
+  6 passed (4.3m)
