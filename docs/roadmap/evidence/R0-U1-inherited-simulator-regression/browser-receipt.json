@@ -1,0 +1,267 @@
+{
+  "scope": "fixed inherited virtual models only; no hardware, sound, arbitrary student source, real classroom or release",
+  "browser": "145.0.7632.6",
+  "pyodide": "0.27.7",
+  "unitTests": {
+    "run": 69,
+    "failures": 0,
+    "errors": 0,
+    "log": "test_correct_board (test_board_executor.TestR0U1L01.test_correct_board) ... ok\ntest_extension_second_sensor_passes (test_board_executor.TestR0U1L01.test_extension_second_sensor_passes) ... ok\ntest_missing_part_fails (test_board_executor.TestR0U1L01.test_missing_part_fails) ... ok\ntest_missing_start_fails (test_board_executor.TestR0U1L01.test_missing_start_fails) ... ok\ntest_no_power_fails (test_board_executor.TestR0U1L01.test_no_power_fails) ... ok\ntest_out_of_range_reading_fails (test_board_executor.TestR0U1L01.test_out_of_range_reading_fails) ... ok\ntest_practice_b_different_reading (test_board_executor.TestR0U1L01.test_practice_b_different_reading) ... ok\ntest_save_reopen_reruns_identically (test_board_executor.TestR0U1L01.test_save_reopen_reruns_identically) ... ok\ntest_correct_button_control (test_button_executor.TestR0U1L03.test_correct_button_control) ... ok\ntest_double_press_fails (test_button_executor.TestR0U1L03.test_double_press_fails) ... ok\ntest_extension_three_pairs_pass (test_button_executor.TestR0U1L03.test_extension_three_pairs_pass) ... ok\ntest_missing_start_fails (test_button_executor.TestR0U1L03.test_missing_start_fails) ... ok\ntest_practice_b_two_pairs (test_button_executor.TestR0U1L03.test_practice_b_two_pairs) ... ok\ntest_press_before_setup_fails (test_button_executor.TestR0U1L03.test_press_before_setup_fails) ... ok\ntest_press_without_release_fails (test_button_executor.TestR0U1L03.test_press_without_release_fails) ... ok\ntest_release_without_press_fails (test_button_executor.TestR0U1L03.test_release_without_press_fails) ... ok\ntest_save_reopen_reruns_identically (test_button_executor.TestR0U1L03.test_save_reopen_reruns_identically) ... ok\ntest_wrong_button_pin_fails (test_button_executor.TestR0U1L03.test_wrong_button_pin_fails) ... ok\ntest_wrong_voltage_fails (test_button_executor.TestR0U1L03.test_wrong_voltage_fails) ... ok\ntest_correct_melody (test_buzzer_executor.TestR0U1L04.test_correct_melody) ... ok\ntest_extension_six_notes_pass (test_buzzer_executor.TestR0U1L04.test_extension_six_notes_pass) ... ok\ntest_missing_play_fails (test_buzzer_executor.TestR0U1L04.test_missing_play_fails) ... ok\ntest_missing_start_fails (test_buzzer_executor.TestR0U1L04.test_missing_start_fails) ... ok\ntest_note_after_play_fails (test_buzzer_executor.TestR0U1L04.test_note_after_play_fails) ... ok\ntest_practice_b_different_melody (test_buzzer_executor.TestR0U1L04.test_practice_b_different_melody) ... ok\ntest_save_reopen_reruns_identically (test_buzzer_executor.TestR0U1L04.test_save_reopen_reruns_identically) ... ok\ntest_too_few_notes_fails (test_buzzer_executor.TestR0U1L04.test_too_few_notes_fails) ... ok\ntest_wrong_note_fails (test_buzzer_executor.TestR0U1L04.test_wrong_note_fails) ... ok\ntest_wrong_pin_fails (test_buzzer_executor.TestR0U1L04.test_wrong_pin_fails) ... ok\ntest_zero_beats_fails (test_buzzer_executor.TestR0U1L04.test_zero_beats_fails) ... ok\ntest_correct_led (test_led_executor.TestR0U1L02.test_correct_led) ... ok\ntest_extension_two_leds_pass (test_led_executor.TestR0U1L02.test_extension_two_leds_pass) ... ok\ntest_high_voltage_fails (test_led_executor.TestR0U1L02.test_high_voltage_fails) ... ok\ntest_low_voltage_fails (test_led_executor.TestR0U1L02.test_low_voltage_fails) ... ok\ntest_missing_power_fails (test_led_executor.TestR0U1L02.test_missing_power_fails) ... ok\ntest_missing_start_fails (test_led_executor.TestR0U1L02.test_missing_start_fails) ... ok\ntest_practice_b_green_led (test_led_executor.TestR0U1L02.test_practice_b_green_led) ... ok\ntest_save_reopen_reruns_identically (test_led_executor.TestR0U1L02.test_save_reopen_reruns_identically) ... ok\ntest_sensor_not_rising_fails (test_led_executor.TestR0U1L02.test_sensor_not_rising_fails) ... ok\ntest_sensor_out_of_range_fails (test_led_executor.TestR0U1L02.test_sensor_out_of_range_fails) ... ok\ntest_wrong_pin_fails (test_led_executor.TestR0U1L02.test_wrong_pin_fails) ... ok\ntest_correct_checklist (test_safety_executor.TestR0U1L05.test_correct_checklist) ... ok\ntest_duplicate_item_fails (test_safety_executor.TestR0U1L05.test_duplicate_item_fails) ... ok\ntest_extension_extra_item_passes (test_safety_executor.TestR0U1L05.test_extension_extra_item_passes) ... ok\ntest_missing_go_fails (test_safety_executor.TestR0U1L05.test_missing_go_fails) ... ok\ntest_missing_item_fails (test_safety_executor.TestR0U1L05.test_missing_item_fails) ... ok\ntest_missing_start_fails (test_safety_executor.TestR0U1L05.test_missing_start_fails) ... ok\ntest_one_item_fails (test_safety_executor.TestR0U1L05.test_one_item_fails) ... ok\ntest_practice_b_different_order (test_safety_executor.TestR0U1L05.test_practice_b_different_order) ... ok\ntest_save_reopen_reruns_identically (test_safety_executor.TestR0U1L05.test_save_reopen_reruns_identically) ... ok\ntest_unknown_item_fails (test_safety_executor.TestR0U1L05.test_unknown_item_fails) ... ok\ntest_correct_sign (test_sign_executor.TestR0U1L06.test_correct_sign) ... ok\ntest_extension_two_leds_pass (test_sign_executor.TestR0U1L06.test_extension_two_leds_pass) ... ok\ntest_missing_safety_item_fails (test_sign_executor.TestR0U1L06.test_missing_safety_item_fails) ... ok\ntest_missing_start_fails (test_sign_executor.TestR0U1L06.test_missing_start_fails) ... ok\ntest_missing_title_fails (test_sign_executor.TestR0U1L06.test_missing_title_fails) ... ok\ntest_practice_b_different_sign (test_sign_executor.TestR0U1L06.test_practice_b_different_sign) ... ok\ntest_press_before_setup_fails (test_sign_executor.TestR0U1L06.test_press_before_setup_fails) ... ok\ntest_safety_item_fails (test_sign_executor.TestR0U1L06.test_safety_item_fails) ... ok\ntest_save_reopen_reruns_identically (test_sign_executor.TestR0U1L06.test_save_reopen_reruns_identically) ... ok\ntest_show_without_press_fails (test_sign_executor.TestR0U1L06.test_show_without_press_fails) ... ok\ntest_too_few_notes_fails (test_sign_executor.TestR0U1L06.test_too_few_notes_fails) ... ok\ntest_after_safety_record_no_additional_checks (test_simulation_order.SimulationOrderTests.test_after_safety_record_no_additional_checks) ... ok\ntest_no_new_component_after_press (test_simulation_order.SimulationOrderTests.test_no_new_component_after_press) ... ok\ntest_nonfinite_virtual_duration_is_invalid (test_simulation_order.SimulationOrderTests.test_nonfinite_virtual_duration_is_invalid) ... ok\ntest_read_before_virtual_power_is_invalid (test_simulation_order.SimulationOrderTests.test_read_before_virtual_power_is_invalid) ... ok\ntest_safety_record_requires_prior_complete_checks (test_simulation_order.SimulationOrderTests.test_safety_record_requires_prior_complete_checks) ... ok\ntest_sensor_must_be_integer_not_boolean (test_simulation_order.SimulationOrderTests.test_sensor_must_be_integer_not_boolean) ... ok\ntest_sign_requires_complete_model_before_press (test_simulation_order.SimulationOrderTests.test_sign_requires_complete_model_before_press) ... ok\n\n----------------------------------------------------------------------\nRan 69 tests in 0.028s\n\nOK\n"
+  },
+  "rows": [
+    {
+      "name": "board",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "board",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "led",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "led",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "button",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "button",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "buzzer",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "buzzer",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "safety",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "safety",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "sign",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "sign",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "board",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "board",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "led",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "led",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "button",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "button",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "buzzer",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "buzzer",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "safety",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "safety",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "sign",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "sign",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "board",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "board",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "led",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "led",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "button",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "button",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "buzzer",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "buzzer",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "safety",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "safety",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "sign",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "sign",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    }
+  ],
+  "externalRequests": [],
+  "localRequests": 6
+}

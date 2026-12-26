@@ -1,0 +1,121 @@
+test_after_safety_record_no_additional_checks (test_simulation_order.SimulationOrderTests.test_after_safety_record_no_additional_checks) ... FAIL
+test_no_new_component_after_press (test_simulation_order.SimulationOrderTests.test_no_new_component_after_press) ... FAIL
+test_nonfinite_virtual_duration_is_invalid (test_simulation_order.SimulationOrderTests.test_nonfinite_virtual_duration_is_invalid) ... 
+  test_nonfinite_virtual_duration_is_invalid (test_simulation_order.SimulationOrderTests.test_nonfinite_virtual_duration_is_invalid) (v=inf) ... FAIL
+  test_nonfinite_virtual_duration_is_invalid (test_simulation_order.SimulationOrderTests.test_nonfinite_virtual_duration_is_invalid) (v=nan) ... FAIL
+test_read_before_virtual_power_is_invalid (test_simulation_order.SimulationOrderTests.test_read_before_virtual_power_is_invalid) ... FAIL
+test_safety_record_requires_prior_complete_checks (test_simulation_order.SimulationOrderTests.test_safety_record_requires_prior_complete_checks) ... FAIL
+test_sensor_must_be_integer_not_boolean (test_simulation_order.SimulationOrderTests.test_sensor_must_be_integer_not_boolean) ... 
+  test_sensor_must_be_integer_not_boolean (test_simulation_order.SimulationOrderTests.test_sensor_must_be_integer_not_boolean) (invalid=True) ... FAIL
+  test_sensor_must_be_integer_not_boolean (test_simulation_order.SimulationOrderTests.test_sensor_must_be_integer_not_boolean) (invalid=1.5) ... FAIL
+  test_sensor_must_be_integer_not_boolean (test_simulation_order.SimulationOrderTests.test_sensor_must_be_integer_not_boolean) (invalid=None) ... ERROR
+  test_sensor_must_be_integer_not_boolean (test_simulation_order.SimulationOrderTests.test_sensor_must_be_integer_not_boolean) (invalid='512') ... ERROR
+test_sign_requires_complete_model_before_press (test_simulation_order.SimulationOrderTests.test_sign_requires_complete_model_before_press) ... FAIL
+
+======================================================================
+ERROR: test_sensor_must_be_integer_not_boolean (test_simulation_order.SimulationOrderTests.test_sensor_must_be_integer_not_boolean) (invalid=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/test_simulation_order.py", line 21, in test_sensor_must_be_integer_not_boolean
+    board.run_program(p)
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/board_executor.py", line 54, in run_program
+    if not (0 <= v <= 1023):
+            ^^^^^^^^^^^^^^
+TypeError: '<=' not supported between instances of 'int' and 'NoneType'
+
+======================================================================
+ERROR: test_sensor_must_be_integer_not_boolean (test_simulation_order.SimulationOrderTests.test_sensor_must_be_integer_not_boolean) (invalid='512')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/test_simulation_order.py", line 21, in test_sensor_must_be_integer_not_boolean
+    board.run_program(p)
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/board_executor.py", line 54, in run_program
+    if not (0 <= v <= 1023):
+            ^^^^^^^^^^^^^^
+TypeError: '<=' not supported between instances of 'int' and 'str'
+
+======================================================================
+FAIL: test_after_safety_record_no_additional_checks (test_simulation_order.SimulationOrderTests.test_after_safety_record_no_additional_checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/test_simulation_order.py", line 32, in test_after_safety_record_no_additional_checks
+    with self.assertRaises(safety.SafetyError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SafetyError not raised
+
+======================================================================
+FAIL: test_no_new_component_after_press (test_simulation_order.SimulationOrderTests.test_no_new_component_after_press)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/test_simulation_order.py", line 45, in test_no_new_component_after_press
+    with self.assertRaises(sign.SignError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SignError not raised
+
+======================================================================
+FAIL: test_nonfinite_virtual_duration_is_invalid (test_simulation_order.SimulationOrderTests.test_nonfinite_virtual_duration_is_invalid) (v=inf)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/test_simulation_order.py", line 53, in test_nonfinite_virtual_duration_is_invalid
+    with self.assertRaises(buzzer.BuzzerError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BuzzerError not raised
+
+======================================================================
+FAIL: test_nonfinite_virtual_duration_is_invalid (test_simulation_order.SimulationOrderTests.test_nonfinite_virtual_duration_is_invalid) (v=nan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/test_simulation_order.py", line 53, in test_nonfinite_virtual_duration_is_invalid
+    with self.assertRaises(buzzer.BuzzerError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BuzzerError not raised
+
+======================================================================
+FAIL: test_read_before_virtual_power_is_invalid (test_simulation_order.SimulationOrderTests.test_read_before_virtual_power_is_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/test_simulation_order.py", line 12, in test_read_before_virtual_power_is_invalid
+    with self.assertRaises(board.BoardError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BoardError not raised
+
+======================================================================
+FAIL: test_safety_record_requires_prior_complete_checks (test_simulation_order.SimulationOrderTests.test_safety_record_requires_prior_complete_checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/test_simulation_order.py", line 26, in test_safety_record_requires_prior_complete_checks
+    with self.assertRaises(safety.SafetyError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SafetyError not raised
+
+======================================================================
+FAIL: test_sensor_must_be_integer_not_boolean (test_simulation_order.SimulationOrderTests.test_sensor_must_be_integer_not_boolean) (invalid=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/test_simulation_order.py", line 20, in test_sensor_must_be_integer_not_boolean
+    with self.assertRaises(board.BoardError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BoardError not raised
+
+======================================================================
+FAIL: test_sensor_must_be_integer_not_boolean (test_simulation_order.SimulationOrderTests.test_sensor_must_be_integer_not_boolean) (invalid=1.5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/test_simulation_order.py", line 20, in test_sensor_must_be_integer_not_boolean
+    with self.assertRaises(board.BoardError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BoardError not raised
+
+======================================================================
+FAIL: test_sign_requires_complete_model_before_press (test_simulation_order.SimulationOrderTests.test_sign_requires_complete_model_before_press)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/test_simulation_order.py", line 39, in test_sign_requires_complete_model_before_press
+    with self.assertRaises(sign.SignError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SignError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+FAILED (failures=9, errors=2)
