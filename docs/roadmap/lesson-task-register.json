@@ -5067,7 +5067,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:49 私有离线课堂:继承#321 6原fixture真实匹配；本地虚构HTTP响应解析、大小写头查询、多行正文、真正状态/头/正文查询位置图。native12/12错2+2，108独立响应组合及10练习；原V2实际双关6+6/10、真实图、草稿、三视口。 关闭preview及普通入口404。证据 docs/roadmap/evidence/P3-U3-L01/private-visual-extension/。原旧稿未合并、无正式注册或录音，仍todo。"
     },
     {
       "id": "P3-U3-L02",
@@ -5095,7 +5095,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:49 私有离线课堂:继承#325 5原fixture真实匹配；模拟天气JSON日期查询、严格整数排除bool、无网络真实温度柱和选中标记。native12/12错3+2、1252独立查询、10练习；原V2双关6+6/10/真实图/草稿三视口。 关闭preview及普通入口404。证据 docs/roadmap/evidence/P3-U3-L02/private-visual-extension/。原旧稿未合并、无正式注册或录音，仍todo。"
     },
     {
       "id": "P3-U3-L03",
@@ -5123,7 +5123,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:49 私有离线课堂:继承#328 5旧fixture，真实离线虚拟尝试/确定性时限、停止及TimeoutError，实际虚拟时轴，没有真实等待/网络。native12/12错2+3，30144独立虚拟传输组合，10练习；真实双关6+6/10/草稿及三视口。 关闭preview及普通入口404。证据 docs/roadmap/evidence/P3-U3-L03/private-visual-extension/。原旧稿未合并、无正式注册或录音，仍todo。"
     },
     {
       "id": "P3-U3-L04",
@@ -5151,7 +5151,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:49 私有离线课堂:继承#332 5旧虚构fixture，固定假数据编号与示例名称、不读取实际环境、不提供密钥输入、不输出原值；错误raw/短值掩码由独立guard阻止。native12/12错3+2、36独立假值掩码、10练习，无raw假值显示；原V2实际双关6+6/10/图及草稿三视口。 关闭preview及普通入口404。证据 docs/roadmap/evidence/P3-U3-L04/private-visual-extension/。原旧稿未合并、无正式注册或录音，仍todo。"
     },
     {
       "id": "P3-U3-L05",
@@ -5179,7 +5179,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:49 私有离线课堂:继承#335 5原fixture，仅简化本地示例分组规则，不访问真实网站，明确允许不等于授权。native12/12错2+3、3885独立规则判断、10练习。初版练习注释导致IndentationError保留初始模型/fixtures，修正后实际原V2双关6+6/10、真实规则匹配标记及草稿三视口。 关闭preview及普通入口404。证据 docs/roadmap/evidence/P3-U3-L05/private-visual-extension/。原旧稿未合并、无正式注册或录音，仍todo。"
     },
     {
       "id": "P3-U3-L06",
@@ -5207,7 +5207,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:49 私有离线课堂:继承#339 6原fixture，离线规则→固定假配置→虚构天气JSON→提醒，禁止立即停止、不读取后续模拟输入，不访问网络或真实密钥。native12/12错3+2、504独立安全流程、10练习；原V2实际6+6/10、真实流程标记、草稿和三视口。 关闭preview及普通入口404。证据 docs/roadmap/evidence/P3-U3-L06/private-visual-extension/。原旧稿未合并、无正式注册或录音，仍todo。 12:49 私有离线课堂:与L06不同：虚构规则→固定假配置→真实Python确定性虚拟传输/有界重试→提醒，禁止和缺配置均0模拟尝试，无实际网络、sleep或真实密钥。native12/12错3+2、30144独立虚拟比较、10练习；初次浏览器脚本替换错误实际超时日志保留，修正测试替换后原V2双关6+6/10/真实时轴、草稿重开、三视口通过。 关闭preview及普通入口404。证据 docs/roadmap/evidence/P3-U3-PROJECT/private-visual-extension/。原旧稿未合并、无正式注册或录音，仍todo。"
     },
     {
       "id": "P3-U4-L01",

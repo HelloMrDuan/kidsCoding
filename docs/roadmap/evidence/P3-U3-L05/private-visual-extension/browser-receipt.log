@@ -1,0 +1,22 @@
+REAL_DEMO {"bars":["40,180 40,108 70,108 70,180","88,180 88,52 118,52 118,180"],"dots":[["103","35","10"]]}
+REAL_STARTER_FAIL 1 2
+REAL_GATE 1 6 passed
+REAL_STARTER_FAIL 2 3
+REAL_GATE 2 6 passed
+REAL_PRACTICE {"text":"User-agent: *|Disallow: /private/|Allow: /private/public/","path":"/private/public/page","agent":"*"}  {"bars":["40,180 40,108 70,108 70,180","88,180 88,52 118,52 118,180"],"dots":[]}
+REAL_PRACTICE {"text":"User-agent: *|Disallow: /private/|Allow: /private/public/","path":"/private/public/page","agent":"*"}  {"bars":["40,180 40,108 70,108 70,180","88,180 88,52 118,52 118,180"],"dots":[["103","35","10"]]}
+REAL_PRACTICE {"text":"User-agent: *|Disallow: /private/|Allow: /private/public/","path":"/private/data","agent":"*"}  {"bars":["40,180 40,108 70,108 70,180"],"dots":[["55","35","10"]]}
+REAL_PRACTICE {"text":"User-agent: *|Disallow: /private/|Allow: /private/public/","path":"/public/page","agent":"*"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"User-agent: 小爬虫|Disallow: /a/||User-agent: *|Disallow: /b/","path":"/b/page","agent":"小爬虫"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"User-agent: 小爬虫|Disallow: /a/||User-agent: *|Disallow: /b/","path":"/a/page","agent":"小爬虫"}  {"bars":["40,180 40,156 70,156 70,180"],"dots":[["55","35","10"]]}
+REAL_PRACTICE {"text":"User-agent: 小爬虫|Disallow: /a/||User-agent: *|Disallow: /b/","path":"/b/page","agent":"其他"}  {"bars":["40,180 40,156 70,156 70,180"],"dots":[["55","35","10"]]}
+REAL_PRACTICE {"text":"User-agent: *|Allow: /a/|Disallow: /a/deep/","path":"/a/deep/x","agent":"*"}  {"bars":["40,180 40,156 70,156 70,180","88,180 88,116 118,116 118,180"],"dots":[["103","35","10"]]}
+REAL_PRACTICE {"text":"User-agent: *|Allow: /a/|Disallow: /a/","path":"/a/x","agent":"*"}  {"bars":["40,180 40,156 70,156 70,180","88,180 88,156 118,156 118,180"],"dots":[["55","35","10"]]}
+REAL_PRACTICE {"text":"User-agent: *|Disallow:","path":"/a","agent":"*"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"User-agent: *|Disallow: /private/|Allow: /private/public/","path":"private/data","agent":"*"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"User-agent: *|Disallow: /private/|Allow: /private/public/","path":"/private/public/page","agent":"*"}  {"bars":["40,180 40,108 70,108 70,180","88,180 88,52 118,52 118,180"],"dots":[["103","35","10"]]}
+REAL_PRACTICE {"text":"User-agent: *|Disallow: /private/|Allow: /private/public/","path":"/private/public/page","agent":"*"}  {"bars":["40,180 40,108 70,108 70,180","88,180 88,52 118,52 118,180"],"dots":[["103","35","10"]]}
+REAL_DRAFT_REOPEN
+VIEWPORT 768 1024 {"width":768,"scroll":768}
+VIEWPORT 375 812 {"width":375,"scroll":375}
+REAL_DRAFT_REOPEN; actual simplified local rule matching, no access, local early preview, no formal grade or portfolio submission

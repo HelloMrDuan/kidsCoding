@@ -1,0 +1,157 @@
+{
+  "reference": "import json,re\n\ndef read_weather(text):\n    try:data=json.loads(text)\n    except ValueError:return None\n    if not isinstance(data,dict) or not isinstance(data.get(\"天气\"),list):return None\n    records=data[\"天气\"]\n    if not 1<=len(records)<=6:return None\n    days=set()\n    for row in records:\n        if not isinstance(row,dict):return None\n        if not isinstance(row.get(\"日期\"),str) or not re.fullmatch(r\"[0-9]{4}-[0-9]{2}-[0-9]{2}\",row[\"日期\"]) or row[\"日期\"] in days:return None\n        if type(row.get(\"温度\")) is not int or not -50<=row[\"温度\"]<=60:return None\n        if row.get(\"状况\") not in (\"晴\",\"雨\",\"阴\",\"雪\",\"多云\"):return None\n        days.add(row[\"日期\"])\n    return records\n\ndef select(records,date):\n    return next(((i,row) for i,row in enumerate(records) if row[\"日期\"]==date),None)\n\ndef experiment(text,date):\n    records=read_weather(text)\n    if records is None or not date.strip():\n        print(\"模拟JSON输入错误：检查天气列表、日期、整数温度及状况。\");return\n    selected=select(records,date.strip())\n    if selected is None:\n        print(\"模拟数据中未找到该日期。\");return\n    idx,row=selected\n    print(\"本地模拟接口返回（不联网，不代表实时天气）\")\n    print(f\"有效记录数：{len(records)}\")\n    print(f\"{row['日期']}：{row['状况']}，{row['温度']}度\")\n    print(\"柱为虚构温度值，顶部大圆标记查询记录；零温用小圆。\")\n    print(\"LINE 20 180 460 180\")\n    for i,r in enumerate(records):\n        x=40+i*65;temp=r[\"温度\"];y=180-2*temp\n        if temp:print(f\"POLYGON {x},180 {x},{y} {x+38},{y} {x+38},180\")\n        else:print(f\"DOT {x+19} 180 4\")\n    print(f\"DOT {59+65*idx} 35 12\")\n\nexperiment(text,date)",
+  "lesson": {
+    "id": "P3-U3-L02",
+    "title": "读取公共天气接口",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "上一节解析虚构HTTP响应。本课读给定的模拟天气JSON，按日期查询；真实Python在隔离运行器执行，但没有连接公共接口，也不提供实时天气。",
+    "objectives": [
+      "从模拟接口JSON读取对象与天气列表，校验日期、温度整数和状况。",
+      "按日期找记录并处理查无数据，布尔值不能冒充温度。",
+      "用真实数据柱和选中标记观察查询结果，理解模拟响应与实时API证明的区别。"
+    ],
+    "story": "虚构天气接口准备了一张JSON响应卡片。学生查询某个日期的天气，观察原始列表各温度与选中的记录。",
+    "concept": "接口常用JSON传输结构化数据。先确认整个对象和记录字段；温度类型必须严格为整数，因为在Python布尔值通常算int的子类，不能用它表示温度。查询指定日期，找不到要明确提示。本课禁止实际联网，不输入真实网址或密钥。",
+    "summary": "真正的JSON解析与日期查找在Python离线运行，结果只来自指定模拟数据；不能把它当实时天气接口。",
+    "next": {
+      "id": "P3-U3-L03",
+      "title": "处理网络超时"
+    },
+    "fields": [
+      {
+        "key": "text",
+        "label": "模拟天气JSON（仅虚构示例）",
+        "kind": "text",
+        "initial": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":20,\"状况\":\"晴\"},{\"日期\":\"2026-10-02\",\"温度\":18,\"状况\":\"雨\"},{\"日期\":\"2026-10-03\",\"温度\":-5,\"状况\":\"雪\"}]}"
+      },
+      {
+        "key": "date",
+        "label": "日期（如2026-10-02）",
+        "kind": "text",
+        "initial": "2026-10-02"
+      }
+    ],
+    "demo": {
+      "source": "import json,re\n\ndef read_weather(text):\n    try:data=json.loads(text)\n    except ValueError:return None\n    if not isinstance(data,dict) or not isinstance(data.get(\"天气\"),list):return None\n    records=data[\"天气\"]\n    if not 1<=len(records)<=6:return None\n    days=set()\n    for row in records:\n        if not isinstance(row,dict):return None\n        if not isinstance(row.get(\"日期\"),str) or not re.fullmatch(r\"[0-9]{4}-[0-9]{2}-[0-9]{2}\",row[\"日期\"]) or row[\"日期\"] in days:return None\n        if type(row.get(\"温度\")) is not int or not -50<=row[\"温度\"]<=60:return None\n        if row.get(\"状况\") not in (\"晴\",\"雨\",\"阴\",\"雪\",\"多云\"):return None\n        days.add(row[\"日期\"])\n    return records\n\ndef select(records,date):\n    return next(((i,row) for i,row in enumerate(records) if row[\"日期\"]==date),None)\n\ndef experiment(text,date):\n    records=read_weather(text)\n    if records is None or not date.strip():\n        print(\"模拟JSON输入错误：检查天气列表、日期、整数温度及状况。\");return\n    selected=select(records,date.strip())\n    if selected is None:\n        print(\"模拟数据中未找到该日期。\");return\n    idx,row=selected\n    print(\"本地模拟接口返回（不联网，不代表实时天气）\")\n    print(f\"有效记录数：{len(records)}\")\n    print(f\"{row['日期']}：{row['状况']}，{row['温度']}度\")\n    print(\"柱为虚构温度值，顶部大圆标记查询记录；零温用小圆。\")\n    print(\"LINE 20 180 460 180\")\n    for i,r in enumerate(records):\n        x=40+i*65;temp=r[\"温度\"];y=180-2*temp\n        if temp:print(f\"POLYGON {x},180 {x},{y} {x+38},{y} {x+38},180\")\n        else:print(f\"DOT {x+19} 180 4\")\n    print(f\"DOT {59+65*idx} 35 12\")\n\nexperiment(text,date)",
+      "inputs": {
+        "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":20,\"状况\":\"晴\"},{\"日期\":\"2026-10-02\",\"温度\":18,\"状况\":\"雨\"},{\"日期\":\"2026-10-03\",\"温度\":-5,\"状况\":\"雪\"}]}",
+        "date": "2026-10-02"
+      }
+    },
+    "gates": [
+      {
+        "title": "按指定日期查找",
+        "prompt": "错误版总返回第一天。修复日期查询，验证第二天、第三天、找不到日期和错误JSON。",
+        "starter": "import json,re\n\ndef read_weather(text):\n    try:data=json.loads(text)\n    except ValueError:return None\n    if not isinstance(data,dict) or not isinstance(data.get(\"天气\"),list):return None\n    records=data[\"天气\"]\n    if not 1<=len(records)<=6:return None\n    days=set()\n    for row in records:\n        if not isinstance(row,dict):return None\n        if not isinstance(row.get(\"日期\"),str) or not re.fullmatch(r\"[0-9]{4}-[0-9]{2}-[0-9]{2}\",row[\"日期\"]) or row[\"日期\"] in days:return None\n        if type(row.get(\"温度\")) is not int or not -50<=row[\"温度\"]<=60:return None\n        if row.get(\"状况\") not in (\"晴\",\"雨\",\"阴\",\"雪\",\"多云\"):return None\n        days.add(row[\"日期\"])\n    return records\n\ndef select(records,date):\n    return (0,records[0])\n\ndef experiment(text,date):\n    records=read_weather(text)\n    if records is None or not date.strip():\n        print(\"模拟JSON输入错误：检查天气列表、日期、整数温度及状况。\");return\n    selected=select(records,date.strip())\n    if selected is None:\n        print(\"模拟数据中未找到该日期。\");return\n    idx,row=selected\n    print(\"本地模拟接口返回（不联网，不代表实时天气）\")\n    print(f\"有效记录数：{len(records)}\")\n    print(f\"{row['日期']}：{row['状况']}，{row['温度']}度\")\n    print(\"柱为虚构温度值，顶部大圆标记查询记录；零温用小圆。\")\n    print(\"LINE 20 180 460 180\")\n    for i,r in enumerate(records):\n        x=40+i*65;temp=r[\"温度\"];y=180-2*temp\n        if temp:print(f\"POLYGON {x},180 {x},{y} {x+38},{y} {x+38},180\")\n        else:print(f\"DOT {x+19} 180 4\")\n    print(f\"DOT {59+65*idx} 35 12\")\n\nexperiment(text,date)",
+        "hints": [
+          "数据列表中每项有独立日期。",
+          "查询日期必须与记录日期一致。",
+          "使用next查找匹配项，找不到返回None。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":20,\"状况\":\"晴\"},{\"日期\":\"2026-10-02\",\"温度\":18,\"状况\":\"雨\"}]}",
+              "date": "2026-10-02"
+            },
+            "output": "本地模拟接口返回（不联网，不代表实时天气）\n有效记录数：2\n2026-10-02：雨，18度\n柱为虚构温度值，顶部大圆标记查询记录；零温用小圆。\nLINE 20 180 460 180\nPOLYGON 40,180 40,140 78,140 78,180\nPOLYGON 105,180 105,144 143,144 143,180\nDOT 124 35 12"
+          },
+          {
+            "inputs": {
+              "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":20,\"状况\":\"晴\"},{\"日期\":\"2026-10-02\",\"温度\":18,\"状况\":\"雨\"},{\"日期\":\"2026-10-03\",\"温度\":-5,\"状况\":\"雪\"}]}",
+              "date": "2026-10-03"
+            },
+            "output": "本地模拟接口返回（不联网，不代表实时天气）\n有效记录数：3\n2026-10-03：雪，-5度\n柱为虚构温度值，顶部大圆标记查询记录；零温用小圆。\nLINE 20 180 460 180\nPOLYGON 40,180 40,140 78,140 78,180\nPOLYGON 105,180 105,144 143,144 143,180\nPOLYGON 170,180 170,190 208,190 208,180\nDOT 189 35 12"
+          },
+          {
+            "inputs": {
+              "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":20,\"状况\":\"晴\"}]}",
+              "date": "2026-10-09"
+            },
+            "output": "模拟数据中未找到该日期。"
+          },
+          {
+            "inputs": {
+              "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":20,\"状况\":\"晴\"}]}",
+              "date": "2026-10-01"
+            },
+            "output": "本地模拟接口返回（不联网，不代表实时天气）\n有效记录数：1\n2026-10-01：晴，20度\n柱为虚构温度值，顶部大圆标记查询记录；零温用小圆。\nLINE 20 180 460 180\nPOLYGON 40,180 40,140 78,140 78,180\nDOT 59 35 12"
+          },
+          {
+            "inputs": {
+              "text": "不是 JSON",
+              "date": "2026-10-01"
+            },
+            "output": "模拟JSON输入错误：检查天气列表、日期、整数温度及状况。"
+          },
+          {
+            "inputs": {
+              "text": "{\"城市\":\"虚构\"}",
+              "date": "2026-10-01"
+            },
+            "output": "模拟JSON输入错误：检查天气列表、日期、整数温度及状况。"
+          }
+        ]
+      },
+      {
+        "title": "布尔值不是温度",
+        "prompt": "错误版用isinstance(int)允许true和false。恢复严格整数类型，检查非法值、空字段和正常零温。",
+        "starter": "import json,re\n\ndef read_weather(text):\n    try:data=json.loads(text)\n    except ValueError:return None\n    if not isinstance(data,dict) or not isinstance(data.get(\"天气\"),list):return None\n    records=data[\"天气\"]\n    if not 1<=len(records)<=6:return None\n    days=set()\n    for row in records:\n        if not isinstance(row,dict):return None\n        if not isinstance(row.get(\"日期\"),str) or not re.fullmatch(r\"[0-9]{4}-[0-9]{2}-[0-9]{2}\",row[\"日期\"]) or row[\"日期\"] in days:return None\n        if not isinstance(row.get(\"温度\"),int) or not -50<=row[\"温度\"]<=60:return None\n        if row.get(\"状况\") not in (\"晴\",\"雨\",\"阴\",\"雪\",\"多云\"):return None\n        days.add(row[\"日期\"])\n    return records\n\ndef select(records,date):\n    return next(((i,row) for i,row in enumerate(records) if row[\"日期\"]==date),None)\n\ndef experiment(text,date):\n    records=read_weather(text)\n    if records is None or not date.strip():\n        print(\"模拟JSON输入错误：检查天气列表、日期、整数温度及状况。\");return\n    selected=select(records,date.strip())\n    if selected is None:\n        print(\"模拟数据中未找到该日期。\");return\n    idx,row=selected\n    print(\"本地模拟接口返回（不联网，不代表实时天气）\")\n    print(f\"有效记录数：{len(records)}\")\n    print(f\"{row['日期']}：{row['状况']}，{row['温度']}度\")\n    print(\"柱为虚构温度值，顶部大圆标记查询记录；零温用小圆。\")\n    print(\"LINE 20 180 460 180\")\n    for i,r in enumerate(records):\n        x=40+i*65;temp=r[\"温度\"];y=180-2*temp\n        if temp:print(f\"POLYGON {x},180 {x},{y} {x+38},{y} {x+38},180\")\n        else:print(f\"DOT {x+19} 180 4\")\n    print(f\"DOT {59+65*idx} 35 12\")\n\nexperiment(text,date)",
+        "hints": [
+          "Python bool是int的子类。",
+          "JSON true不是气温。",
+          "使用 type(row.get(\"温度\")) is not int 来拒绝。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":true,\"状况\":\"晴\"}]}",
+              "date": "2026-10-01"
+            },
+            "output": "模拟JSON输入错误：检查天气列表、日期、整数温度及状况。"
+          },
+          {
+            "inputs": {
+              "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":false,\"状况\":\"晴\"}]}",
+              "date": "2026-10-01"
+            },
+            "output": "模拟JSON输入错误：检查天气列表、日期、整数温度及状况。"
+          },
+          {
+            "inputs": {
+              "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":0,\"状况\":\"雪\"}]}",
+              "date": "2026-10-01"
+            },
+            "output": "本地模拟接口返回（不联网，不代表实时天气）\n有效记录数：1\n2026-10-01：雪，0度\n柱为虚构温度值，顶部大圆标记查询记录；零温用小圆。\nLINE 20 180 460 180\nDOT 59 180 4\nDOT 59 35 12"
+          },
+          {
+            "inputs": {
+              "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":\"20\",\"状况\":\"晴\"}]}",
+              "date": "2026-10-01"
+            },
+            "output": "模拟JSON输入错误：检查天气列表、日期、整数温度及状况。"
+          },
+          {
+            "inputs": {
+              "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":20,\"状况\":\"晴\"},{\"日期\":\"2026-10-02\",\"温度\":18,\"状况\":\"雨\"}]}",
+              "date": "2026-10-02"
+            },
+            "output": "本地模拟接口返回（不联网，不代表实时天气）\n有效记录数：2\n2026-10-02：雨，18度\n柱为虚构温度值，顶部大圆标记查询记录；零温用小圆。\nLINE 20 180 460 180\nPOLYGON 40,180 40,140 78,140 78,180\nPOLYGON 105,180 105,144 143,144 143,180\nDOT 124 35 12"
+          },
+          {
+            "inputs": {
+              "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":20,\"状况\":\"晴\"},{\"日期\":\"2026-10-01\",\"温度\":20,\"状况\":\"晴\"}]}",
+              "date": "2026-10-01"
+            },
+            "output": "模拟JSON输入错误：检查天气列表、日期、整数温度及状况。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给天气查询器取名，修复始终标记第一项的问题。使用虚构JSON换日期、加入零温、负温和非法记录；检查结果与图标一致，说明不是实时天气服务。",
+      "starter": "import json,re\n\ndef read_weather(text):\n    try:data=json.loads(text)\n    except ValueError:return None\n    if not isinstance(data,dict) or not isinstance(data.get(\"天气\"),list):return None\n    records=data[\"天气\"]\n    if not 1<=len(records)<=6:return None\n    days=set()\n    for row in records:\n        if not isinstance(row,dict):return None\n        if not isinstance(row.get(\"日期\"),str) or not re.fullmatch(r\"[0-9]{4}-[0-9]{2}-[0-9]{2}\",row[\"日期\"]) or row[\"日期\"] in days:return None\n        if type(row.get(\"温度\")) is not int or not -50<=row[\"温度\"]<=60:return None\n        if row.get(\"状况\") not in (\"晴\",\"雨\",\"阴\",\"雪\",\"多云\"):return None\n        days.add(row[\"日期\"])\n    return records\n\ndef select(records,date):\n    return next(((i,row) for i,row in enumerate(records) if row[\"日期\"]==date),None)\n\ndef experiment(text,date):\n    records=read_weather(text)\n    if records is None or not date.strip():\n        print(\"模拟JSON输入错误：检查天气列表、日期、整数温度及状况。\");return\n    selected=select(records,date.strip())\n    if selected is None:\n        print(\"模拟数据中未找到该日期。\");return\n    idx,row=selected\n    print(\"本地模拟接口返回（不联网，不代表实时天气）\")\n    print(f\"有效记录数：{len(records)}\")\n    print(f\"{row['日期']}：{row['状况']}，{row['温度']}度\")\n    print(\"柱为虚构温度值，顶部大圆标记查询记录；零温用小圆。\")\n    print(\"LINE 20 180 460 180\")\n    for i,r in enumerate(records):\n        x=40+i*65;temp=r[\"温度\"];y=180-2*temp\n        if temp:print(f\"POLYGON {x},180 {x},{y} {x+38},{y} {x+38},180\")\n        else:print(f\"DOT {x+19} 180 4\")\n    print(\"DOT 59 35 12\")  # TODO: 查询位置\n\nexperiment(text,date)"
+    }
+  }
+}

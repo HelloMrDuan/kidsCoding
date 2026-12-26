@@ -1,0 +1,22 @@
+REAL_DEMO {"bars":["30,100 140,100 140,210 30,210","175,100 285,100 285,210 175,210","320,100 430,100 430,210 320,210"],"dots":[["85","80","12"]]}
+REAL_STARTER_FAIL 1 2
+REAL_GATE 1 6 passed
+REAL_STARTER_FAIL 2 2
+REAL_GATE 2 6 passed
+REAL_PRACTICE {"raw":"HTTP/1.1 200 OK|Content-Type: application/json||{\"天气\": \"晴\"}","query":"正文"}  {"bars":["30,100 140,100 140,210 30,210","175,100 285,100 285,210 175,210","320,100 430,100 430,210 320,210"],"dots":[["85","80","12"]]}
+REAL_PRACTICE {"raw":"HTTP/1.1 200 OK|Content-Type: application/json||{\"天气\": \"晴\"}","query":"正文"}  {"bars":["30,100 140,100 140,210 30,210","175,100 285,100 285,210 175,210","320,100 430,100 430,210 320,210"],"dots":[["375","80","12"]]}
+REAL_PRACTICE {"raw":"HTTP/1.1 200 OK|Content-Type: application/json||{\"天气\": \"晴\"}","query":"Content-Type"}  {"bars":["30,100 140,100 140,210 30,210","175,100 285,100 285,210 175,210","320,100 430,100 430,210 320,210"],"dots":[["230","80","12"]]}
+REAL_PRACTICE {"raw":"HTTP/1.1 200 OK|Content-Type: application/json||{\"天气\": \"晴\"}","query":"状态码"}  {"bars":["30,100 140,100 140,210 30,210","175,100 285,100 285,210 175,210","320,100 430,100 430,210 320,210"],"dots":[["85","80","12"]]}
+REAL_PRACTICE {"raw":"HTTP/1.1 404 Not Found||找不到","query":"状态文本"}  {"bars":["30,100 140,100 140,210 30,210","175,100 285,100 285,210 175,210","320,100 430,100 430,210 320,210"],"dots":[["85","80","12"]]}
+REAL_PRACTICE {"raw":"HTTP/1.1 204 No Content||","query":"正文"}  {"bars":["30,100 140,100 140,210 30,210","175,100 285,100 285,210 175,210","320,100 430,100 430,210 320,210"],"dots":[["375","80","12"]]}
+REAL_PRACTICE {"raw":"HTTP/1.1 200 OK||第一行|第二行","query":"正文"} 第一行 | 第二行 {"bars":["30,100 140,100 140,210 30,210","175,100 285,100 285,210 175,210","320,100 430,100 430,210 320,210"],"dots":[["375","80","12"]]}
+REAL_PRACTICE {"raw":"HTTP/1.1 200 OK|Content-Type: application/json||{\"天气\": \"晴\"}","query":"X-Missing"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"raw":"不是 HTTP","query":"状态码"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"raw":"HTTP/1.1 200 OK|bad||X","query":"正文"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"raw":"HTTP/1.1 200 OK|Content-Type: application/json||{\"天气\": \"晴\"}","query":""}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"raw":"HTTP/1.1 200 OK|Content-Type: application/json||{\"天气\": \"晴\"}","query":"正文"}  {"bars":["30,100 140,100 140,210 30,210","175,100 285,100 285,210 175,210","320,100 430,100 430,210 320,210"],"dots":[["375","80","12"]]}
+REAL_PRACTICE {"raw":"HTTP/1.1 200 OK|Content-Type: application/json||{\"天气\": \"晴\"}","query":"正文"}  {"bars":["30,100 140,100 140,210 30,210","175,100 285,100 285,210 175,210","320,100 430,100 430,210 320,210"],"dots":[["375","80","12"]]}
+REAL_DRAFT_REOPEN
+VIEWPORT 768 1024 {"width":768,"scroll":768}
+VIEWPORT 375 812 {"width":375,"scroll":375}
+REAL_DRAFT_REOPEN; actual fictional HTTP response parsing, no networking, local early preview, no formal grade or portfolio submission

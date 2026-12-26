@@ -1,0 +1,214 @@
+{
+  "reference": "import json,re\n\nDUMMY={1:{\"WEATHER_KEY\":\"example-only\"},2:{\"OTHER_KEY\":\"example-only\"},3:{\"WEATHER_KEY\":\"\"},4:None}\n\ndef policy(text,agent):\n    groups={};key=None\n    for line in text.replace(\"|\",\"\\n\").splitlines():\n        line=line.strip()\n        if not line:key=None;continue\n        a,sep,b=line.partition(\":\")\n        if not sep:return None\n        a=a.strip().lower();b=b.strip()\n        if a==\"user-agent\" and b:\n            key=b.lower();groups.setdefault(key,[])\n        elif a in (\"allow\",\"disallow\") and key is not None:\n            if b and (not re.fullmatch(r\"/[A-Za-z0-9/_-]*\",b) or \"//\" in b):return None\n            if b:groups[key].append((a,b))\n        else:return None\n    if not agent.strip():return None\n    rules=groups.get(agent.lower(),groups.get(\"*\",[]))\n    matches=[(r,p) for r,p in rules if \"/weather\".startswith(p)]\n    best=max(matches,key=lambda x:(len(x[1]),x[0]==\"allow\")) if matches else None\n    return best is None or best[0]==\"allow\"\n\ndef weather(text,date):\n    try:data=json.loads(text)\n    except ValueError:return None\n    if not isinstance(data,dict) or not isinstance(data.get(\"天气\"),list):return None\n    records=data[\"天气\"]\n    if not 1<=len(records)<=6:return None\n    seen=set();selected=None\n    for r in records:\n        if not isinstance(r,dict) or not isinstance(r.get(\"日期\"),str) or not re.fullmatch(r\"[0-9]{4}-[0-9]{2}-[0-9]{2}\",r[\"日期\"]) or r[\"日期\"] in seen or type(r.get(\"温度\")) is not int or not -50<=r[\"温度\"]<=60 or r.get(\"状况\") not in (\"晴\",\"雨\",\"阴\",\"雪\",\"多云\"):return None\n        seen.add(r[\"日期\"])\n        if r[\"日期\"]==date:selected=r\n    return selected\n\ndef alert(text,date,rules,agent,scenario):\n    allowed=policy(rules,agent.strip())\n    if allowed is None:return \"模拟规则输入错误。\",0\n    if not allowed:return \"禁止访问：请遵守网站访问规则\",0\n    dummy=DUMMY.get(scenario)\n    key=dummy.get(\"WEATHER_KEY\") if isinstance(dummy,dict) else None\n    if not isinstance(key,str) or not key:return \"模拟配置缺失或无效。\",1\n    r=weather(text,date.strip())\n    if r is None:return \"模拟天气数据无效或找不到日期。\",2\n    t=r[\"温度\"];condition=r[\"状况\"];day=r[\"日期\"]\n    if \"雨\" in condition:return f\"{day}：有雨，记得带伞\",3\n    if t>=30:return f\"{day}：高温{t}度，注意防暑\",3\n    if t<=0:return f\"{day}：低温{t}度，注意保暖\",3\n    return f\"{day}：{condition}，{t}度，天气正常\",3\n\ndef experiment(text,date,rules,agent,scenario):\n    if scenario not in DUMMY:\n        print(\"只选择固定虚构配置1至4。\");return\n    result,passed=alert(text,date,rules,agent,scenario)\n    print(\"虚构天气提醒（离线模拟，不是实时天气）\")\n    print(\"检查顺序：本地规则→固定假配置→模拟JSON→提醒。\")\n    print(result)\n    print(f\"已通过步骤：{passed}/3；禁止时停止，不读取后续模拟数据。\")\n    for i in range(3):\n        x=25+i*150\n        print(f\"POLYGON {x},100 {x+115},100 {x+115},205 {x},205\")\n        if i<passed:print(f\"DOT {x+57} 75 9\")\n    print(\"LINE 140 150 175 150\")\n    print(\"LINE 290 150 325 150\")\n    if passed<3:print(f\"DOT {82+150*passed} 228 12\")\n\nexperiment(text,date,rules,agent,scenario)",
+  "lesson": {
+    "id": "P3-U3-L06",
+    "title": "制作天气提醒助手",
+    "minutes": 45,
+    "theme": "geometry",
+    "recap": "整合虚构HTTP/JSON、模拟配置和网站规则。旧稿在数据已就绪后生成提醒，本课保持这一边界：不实际请求、不使用真实密钥、不冒充实时信息。",
+    "objectives": [
+      "先检查本地模拟规则，禁止立即停止；再检查固定假配置，最后解析模拟天气JSON。",
+      "按旧教案顺序生成雨、高温、低温、正常提醒，缺数据需明确提示。",
+      "用实际流程图显示成功或在哪一步停止，并解释这不是真实天气服务。"
+    ],
+    "story": "虚构天气提醒工具只收到预制模拟数据。必须先通过规则和配置检查，才能用给定JSON生成一条提醒。",
+    "concept": "顺序是权限规则→配置有效性→数据有效性→提示，禁止时不读取后面的模拟数据。配置使用固定假值，不读取或显示真实密钥。雨提醒优先于温度，其后高温≥30、低温≤0、正常。模拟重试是上一层任务，本课不联网、不发送真实请求。",
+    "summary": "使用真实Python验证本地流程和安全停止条件，不把允许规则或模拟天气当成真实访问许可或实时服务。",
+    "next": {
+      "id": "P3-U3-PROJECT",
+      "title": "制作天气提醒助手（综合项目）"
+    },
+    "fields": [
+      {
+        "key": "text",
+        "label": "模拟天气JSON（仅虚构）",
+        "kind": "text",
+        "initial": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":20,\"状况\":\"晴\"}]}"
+      },
+      {
+        "key": "date",
+        "label": "示例日期",
+        "kind": "text",
+        "initial": "2026-10-01"
+      },
+      {
+        "key": "rules",
+        "label": "本地示例规则（竖线分行）",
+        "kind": "text",
+        "initial": "User-agent: *|Disallow: /admin/"
+      },
+      {
+        "key": "agent",
+        "label": "虚构分组",
+        "kind": "text",
+        "initial": "*"
+      },
+      {
+        "key": "scenario",
+        "label": "固定假配置号（1至4）",
+        "kind": "number",
+        "initial": "1"
+      }
+    ],
+    "demo": {
+      "source": "import json,re\n\nDUMMY={1:{\"WEATHER_KEY\":\"example-only\"},2:{\"OTHER_KEY\":\"example-only\"},3:{\"WEATHER_KEY\":\"\"},4:None}\n\ndef policy(text,agent):\n    groups={};key=None\n    for line in text.replace(\"|\",\"\\n\").splitlines():\n        line=line.strip()\n        if not line:key=None;continue\n        a,sep,b=line.partition(\":\")\n        if not sep:return None\n        a=a.strip().lower();b=b.strip()\n        if a==\"user-agent\" and b:\n            key=b.lower();groups.setdefault(key,[])\n        elif a in (\"allow\",\"disallow\") and key is not None:\n            if b and (not re.fullmatch(r\"/[A-Za-z0-9/_-]*\",b) or \"//\" in b):return None\n            if b:groups[key].append((a,b))\n        else:return None\n    if not agent.strip():return None\n    rules=groups.get(agent.lower(),groups.get(\"*\",[]))\n    matches=[(r,p) for r,p in rules if \"/weather\".startswith(p)]\n    best=max(matches,key=lambda x:(len(x[1]),x[0]==\"allow\")) if matches else None\n    return best is None or best[0]==\"allow\"\n\ndef weather(text,date):\n    try:data=json.loads(text)\n    except ValueError:return None\n    if not isinstance(data,dict) or not isinstance(data.get(\"天气\"),list):return None\n    records=data[\"天气\"]\n    if not 1<=len(records)<=6:return None\n    seen=set();selected=None\n    for r in records:\n        if not isinstance(r,dict) or not isinstance(r.get(\"日期\"),str) or not re.fullmatch(r\"[0-9]{4}-[0-9]{2}-[0-9]{2}\",r[\"日期\"]) or r[\"日期\"] in seen or type(r.get(\"温度\")) is not int or not -50<=r[\"温度\"]<=60 or r.get(\"状况\") not in (\"晴\",\"雨\",\"阴\",\"雪\",\"多云\"):return None\n        seen.add(r[\"日期\"])\n        if r[\"日期\"]==date:selected=r\n    return selected\n\ndef alert(text,date,rules,agent,scenario):\n    allowed=policy(rules,agent.strip())\n    if allowed is None:return \"模拟规则输入错误。\",0\n    if not allowed:return \"禁止访问：请遵守网站访问规则\",0\n    dummy=DUMMY.get(scenario)\n    key=dummy.get(\"WEATHER_KEY\") if isinstance(dummy,dict) else None\n    if not isinstance(key,str) or not key:return \"模拟配置缺失或无效。\",1\n    r=weather(text,date.strip())\n    if r is None:return \"模拟天气数据无效或找不到日期。\",2\n    t=r[\"温度\"];condition=r[\"状况\"];day=r[\"日期\"]\n    if \"雨\" in condition:return f\"{day}：有雨，记得带伞\",3\n    if t>=30:return f\"{day}：高温{t}度，注意防暑\",3\n    if t<=0:return f\"{day}：低温{t}度，注意保暖\",3\n    return f\"{day}：{condition}，{t}度，天气正常\",3\n\ndef experiment(text,date,rules,agent,scenario):\n    if scenario not in DUMMY:\n        print(\"只选择固定虚构配置1至4。\");return\n    result,passed=alert(text,date,rules,agent,scenario)\n    print(\"虚构天气提醒（离线模拟，不是实时天气）\")\n    print(\"检查顺序：本地规则→固定假配置→模拟JSON→提醒。\")\n    print(result)\n    print(f\"已通过步骤：{passed}/3；禁止时停止，不读取后续模拟数据。\")\n    for i in range(3):\n        x=25+i*150\n        print(f\"POLYGON {x},100 {x+115},100 {x+115},205 {x},205\")\n        if i<passed:print(f\"DOT {x+57} 75 9\")\n    print(\"LINE 140 150 175 150\")\n    print(\"LINE 290 150 325 150\")\n    if passed<3:print(f\"DOT {82+150*passed} 228 12\")\n\nexperiment(text,date,rules,agent,scenario)",
+      "inputs": {
+        "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":20,\"状况\":\"晴\"}]}",
+        "date": "2026-10-01",
+        "rules": "User-agent: *|Disallow: /admin/",
+        "agent": "*",
+        "scenario": 1
+      }
+    },
+    "gates": [
+      {
+        "title": "禁止时立即停止",
+        "prompt": "错误版忽略禁止规则。恢复本地规则判断，验证禁止优先于错误假配置及模拟数据错误；绝不产生真实请求。",
+        "starter": "import json,re\n\nDUMMY={1:{\"WEATHER_KEY\":\"example-only\"},2:{\"OTHER_KEY\":\"example-only\"},3:{\"WEATHER_KEY\":\"\"},4:None}\n\ndef policy(text,agent):\n    groups={};key=None\n    for line in text.replace(\"|\",\"\\n\").splitlines():\n        line=line.strip()\n        if not line:key=None;continue\n        a,sep,b=line.partition(\":\")\n        if not sep:return None\n        a=a.strip().lower();b=b.strip()\n        if a==\"user-agent\" and b:\n            key=b.lower();groups.setdefault(key,[])\n        elif a in (\"allow\",\"disallow\") and key is not None:\n            if b and (not re.fullmatch(r\"/[A-Za-z0-9/_-]*\",b) or \"//\" in b):return None\n            if b:groups[key].append((a,b))\n        else:return None\n    if not agent.strip():return None\n    rules=groups.get(agent.lower(),groups.get(\"*\",[]))\n    matches=[(r,p) for r,p in rules if \"/weather\".startswith(p)]\n    best=max(matches,key=lambda x:(len(x[1]),x[0]==\"allow\")) if matches else None\n    return best is None or best[0]==\"allow\"\n\ndef weather(text,date):\n    try:data=json.loads(text)\n    except ValueError:return None\n    if not isinstance(data,dict) or not isinstance(data.get(\"天气\"),list):return None\n    records=data[\"天气\"]\n    if not 1<=len(records)<=6:return None\n    seen=set();selected=None\n    for r in records:\n        if not isinstance(r,dict) or not isinstance(r.get(\"日期\"),str) or not re.fullmatch(r\"[0-9]{4}-[0-9]{2}-[0-9]{2}\",r[\"日期\"]) or r[\"日期\"] in seen or type(r.get(\"温度\")) is not int or not -50<=r[\"温度\"]<=60 or r.get(\"状况\") not in (\"晴\",\"雨\",\"阴\",\"雪\",\"多云\"):return None\n        seen.add(r[\"日期\"])\n        if r[\"日期\"]==date:selected=r\n    return selected\n\ndef alert(text,date,rules,agent,scenario):\n    allowed=policy(rules,agent.strip())\n    if allowed is None:return \"模拟规则输入错误。\",0\n    if False:return \"禁止访问：请遵守网站访问规则\",0\n    dummy=DUMMY.get(scenario)\n    key=dummy.get(\"WEATHER_KEY\") if isinstance(dummy,dict) else None\n    if not isinstance(key,str) or not key:return \"模拟配置缺失或无效。\",1\n    r=weather(text,date.strip())\n    if r is None:return \"模拟天气数据无效或找不到日期。\",2\n    t=r[\"温度\"];condition=r[\"状况\"];day=r[\"日期\"]\n    if \"雨\" in condition:return f\"{day}：有雨，记得带伞\",3\n    if t>=30:return f\"{day}：高温{t}度，注意防暑\",3\n    if t<=0:return f\"{day}：低温{t}度，注意保暖\",3\n    return f\"{day}：{condition}，{t}度，天气正常\",3\n\ndef experiment(text,date,rules,agent,scenario):\n    if scenario not in DUMMY:\n        print(\"只选择固定虚构配置1至4。\");return\n    result,passed=alert(text,date,rules,agent,scenario)\n    print(\"虚构天气提醒（离线模拟，不是实时天气）\")\n    print(\"检查顺序：本地规则→固定假配置→模拟JSON→提醒。\")\n    print(result)\n    print(f\"已通过步骤：{passed}/3；禁止时停止，不读取后续模拟数据。\")\n    for i in range(3):\n        x=25+i*150\n        print(f\"POLYGON {x},100 {x+115},100 {x+115},205 {x},205\")\n        if i<passed:print(f\"DOT {x+57} 75 9\")\n    print(\"LINE 140 150 175 150\")\n    print(\"LINE 290 150 325 150\")\n    if passed<3:print(f\"DOT {82+150*passed} 228 12\")\n\nexperiment(text,date,rules,agent,scenario)",
+        "hints": [
+          "检查顺序第一步为规则。",
+          "禁止时不读取后续模拟配置和天气。",
+          "恢复 if not allowed:return 禁止文案,0。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":20,\"状况\":\"晴\"}]}",
+              "date": "2026-10-01",
+              "rules": "User-agent: *|Disallow: /weather",
+              "agent": "*",
+              "scenario": 1
+            },
+            "output": "虚构天气提醒（离线模拟，不是实时天气）\n检查顺序：本地规则→固定假配置→模拟JSON→提醒。\n禁止访问：请遵守网站访问规则\n已通过步骤：0/3；禁止时停止，不读取后续模拟数据。\nPOLYGON 25,100 140,100 140,205 25,205\nPOLYGON 175,100 290,100 290,205 175,205\nPOLYGON 325,100 440,100 440,205 325,205\nLINE 140 150 175 150\nLINE 290 150 325 150\nDOT 82 228 12"
+          },
+          {
+            "inputs": {
+              "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":20,\"状况\":\"晴\"}]}",
+              "date": "2026-10-01",
+              "rules": "User-agent: *|Disallow: /weather",
+              "agent": "*",
+              "scenario": 2
+            },
+            "output": "虚构天气提醒（离线模拟，不是实时天气）\n检查顺序：本地规则→固定假配置→模拟JSON→提醒。\n禁止访问：请遵守网站访问规则\n已通过步骤：0/3；禁止时停止，不读取后续模拟数据。\nPOLYGON 25,100 140,100 140,205 25,205\nPOLYGON 175,100 290,100 290,205 175,205\nPOLYGON 325,100 440,100 440,205 325,205\nLINE 140 150 175 150\nLINE 290 150 325 150\nDOT 82 228 12"
+          },
+          {
+            "inputs": {
+              "text": "不是JSON",
+              "date": "2026-10-01",
+              "rules": "User-agent: *|Disallow: /weather",
+              "agent": "*",
+              "scenario": 1
+            },
+            "output": "虚构天气提醒（离线模拟，不是实时天气）\n检查顺序：本地规则→固定假配置→模拟JSON→提醒。\n禁止访问：请遵守网站访问规则\n已通过步骤：0/3；禁止时停止，不读取后续模拟数据。\nPOLYGON 25,100 140,100 140,205 25,205\nPOLYGON 175,100 290,100 290,205 175,205\nPOLYGON 325,100 440,100 440,205 325,205\nLINE 140 150 175 150\nLINE 290 150 325 150\nDOT 82 228 12"
+          },
+          {
+            "inputs": {
+              "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":20,\"状况\":\"晴\"}]}",
+              "date": "2026-10-01",
+              "rules": "User-agent: *|Disallow: /admin/",
+              "agent": "*",
+              "scenario": 1
+            },
+            "output": "虚构天气提醒（离线模拟，不是实时天气）\n检查顺序：本地规则→固定假配置→模拟JSON→提醒。\n2026-10-01：晴，20度，天气正常\n已通过步骤：3/3；禁止时停止，不读取后续模拟数据。\nPOLYGON 25,100 140,100 140,205 25,205\nDOT 82 75 9\nPOLYGON 175,100 290,100 290,205 175,205\nDOT 232 75 9\nPOLYGON 325,100 440,100 440,205 325,205\nDOT 382 75 9\nLINE 140 150 175 150\nLINE 290 150 325 150"
+          },
+          {
+            "inputs": {
+              "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":20,\"状况\":\"晴\"}]}",
+              "date": "2026-10-01",
+              "rules": "User-agent: *|Disallow: /admin/",
+              "agent": "*",
+              "scenario": 2
+            },
+            "output": "虚构天气提醒（离线模拟，不是实时天气）\n检查顺序：本地规则→固定假配置→模拟JSON→提醒。\n模拟配置缺失或无效。\n已通过步骤：1/3；禁止时停止，不读取后续模拟数据。\nPOLYGON 25,100 140,100 140,205 25,205\nDOT 82 75 9\nPOLYGON 175,100 290,100 290,205 175,205\nPOLYGON 325,100 440,100 440,205 325,205\nLINE 140 150 175 150\nLINE 290 150 325 150\nDOT 232 228 12"
+          },
+          {
+            "inputs": {
+              "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":20,\"状况\":\"晴\"}]}",
+              "date": "2026-10-09",
+              "rules": "User-agent: *|Disallow: /admin/",
+              "agent": "*",
+              "scenario": 1
+            },
+            "output": "虚构天气提醒（离线模拟，不是实时天气）\n检查顺序：本地规则→固定假配置→模拟JSON→提醒。\n模拟天气数据无效或找不到日期。\n已通过步骤：2/3；禁止时停止，不读取后续模拟数据。\nPOLYGON 25,100 140,100 140,205 25,205\nDOT 82 75 9\nPOLYGON 175,100 290,100 290,205 175,205\nDOT 232 75 9\nPOLYGON 325,100 440,100 440,205 325,205\nLINE 140 150 175 150\nLINE 290 150 325 150\nDOT 382 228 12"
+          }
+        ]
+      },
+      {
+        "title": "雨提醒优先，温度其次",
+        "prompt": "错误版高温优先于雨，和旧任务提醒规则不一致。恢复雨优先顺序，验证高温雨、普通雨、高低温及正常。",
+        "starter": "import json,re\n\nDUMMY={1:{\"WEATHER_KEY\":\"example-only\"},2:{\"OTHER_KEY\":\"example-only\"},3:{\"WEATHER_KEY\":\"\"},4:None}\n\ndef policy(text,agent):\n    groups={};key=None\n    for line in text.replace(\"|\",\"\\n\").splitlines():\n        line=line.strip()\n        if not line:key=None;continue\n        a,sep,b=line.partition(\":\")\n        if not sep:return None\n        a=a.strip().lower();b=b.strip()\n        if a==\"user-agent\" and b:\n            key=b.lower();groups.setdefault(key,[])\n        elif a in (\"allow\",\"disallow\") and key is not None:\n            if b and (not re.fullmatch(r\"/[A-Za-z0-9/_-]*\",b) or \"//\" in b):return None\n            if b:groups[key].append((a,b))\n        else:return None\n    if not agent.strip():return None\n    rules=groups.get(agent.lower(),groups.get(\"*\",[]))\n    matches=[(r,p) for r,p in rules if \"/weather\".startswith(p)]\n    best=max(matches,key=lambda x:(len(x[1]),x[0]==\"allow\")) if matches else None\n    return best is None or best[0]==\"allow\"\n\ndef weather(text,date):\n    try:data=json.loads(text)\n    except ValueError:return None\n    if not isinstance(data,dict) or not isinstance(data.get(\"天气\"),list):return None\n    records=data[\"天气\"]\n    if not 1<=len(records)<=6:return None\n    seen=set();selected=None\n    for r in records:\n        if not isinstance(r,dict) or not isinstance(r.get(\"日期\"),str) or not re.fullmatch(r\"[0-9]{4}-[0-9]{2}-[0-9]{2}\",r[\"日期\"]) or r[\"日期\"] in seen or type(r.get(\"温度\")) is not int or not -50<=r[\"温度\"]<=60 or r.get(\"状况\") not in (\"晴\",\"雨\",\"阴\",\"雪\",\"多云\"):return None\n        seen.add(r[\"日期\"])\n        if r[\"日期\"]==date:selected=r\n    return selected\n\ndef alert(text,date,rules,agent,scenario):\n    allowed=policy(rules,agent.strip())\n    if allowed is None:return \"模拟规则输入错误。\",0\n    if not allowed:return \"禁止访问：请遵守网站访问规则\",0\n    dummy=DUMMY.get(scenario)\n    key=dummy.get(\"WEATHER_KEY\") if isinstance(dummy,dict) else None\n    if not isinstance(key,str) or not key:return \"模拟配置缺失或无效。\",1\n    r=weather(text,date.strip())\n    if r is None:return \"模拟天气数据无效或找不到日期。\",2\n    t=r[\"温度\"];condition=r[\"状况\"];day=r[\"日期\"]\n    if t>=30:return f\"{day}：高温{t}度，注意防暑\",3\n    if \"雨\" in condition:return f\"{day}：有雨，记得带伞\",3\n    if t<=0:return f\"{day}：低温{t}度，注意保暖\",3\n    return f\"{day}：{condition}，{t}度，天气正常\",3\n\ndef experiment(text,date,rules,agent,scenario):\n    if scenario not in DUMMY:\n        print(\"只选择固定虚构配置1至4。\");return\n    result,passed=alert(text,date,rules,agent,scenario)\n    print(\"虚构天气提醒（离线模拟，不是实时天气）\")\n    print(\"检查顺序：本地规则→固定假配置→模拟JSON→提醒。\")\n    print(result)\n    print(f\"已通过步骤：{passed}/3；禁止时停止，不读取后续模拟数据。\")\n    for i in range(3):\n        x=25+i*150\n        print(f\"POLYGON {x},100 {x+115},100 {x+115},205 {x},205\")\n        if i<passed:print(f\"DOT {x+57} 75 9\")\n    print(\"LINE 140 150 175 150\")\n    print(\"LINE 290 150 325 150\")\n    if passed<3:print(f\"DOT {82+150*passed} 228 12\")\n\nexperiment(text,date,rules,agent,scenario)",
+        "hints": [
+          "条件顺序决定同时满足时的结果。",
+          "雨第一，其次高温、低温、正常。",
+          "将 if \"雨\" in condition 放在 t>=30 前。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":32,\"状况\":\"雨\"}]}",
+              "date": "2026-10-01",
+              "rules": "User-agent: *|Disallow: /admin/",
+              "agent": "*",
+              "scenario": 1
+            },
+            "output": "虚构天气提醒（离线模拟，不是实时天气）\n检查顺序：本地规则→固定假配置→模拟JSON→提醒。\n2026-10-01：有雨，记得带伞\n已通过步骤：3/3；禁止时停止，不读取后续模拟数据。\nPOLYGON 25,100 140,100 140,205 25,205\nDOT 82 75 9\nPOLYGON 175,100 290,100 290,205 175,205\nDOT 232 75 9\nPOLYGON 325,100 440,100 440,205 325,205\nDOT 382 75 9\nLINE 140 150 175 150\nLINE 290 150 325 150"
+          },
+          {
+            "inputs": {
+              "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":30,\"状况\":\"雨\"}]}",
+              "date": "2026-10-01",
+              "rules": "User-agent: *|Disallow: /admin/",
+              "agent": "*",
+              "scenario": 1
+            },
+            "output": "虚构天气提醒（离线模拟，不是实时天气）\n检查顺序：本地规则→固定假配置→模拟JSON→提醒。\n2026-10-01：有雨，记得带伞\n已通过步骤：3/3；禁止时停止，不读取后续模拟数据。\nPOLYGON 25,100 140,100 140,205 25,205\nDOT 82 75 9\nPOLYGON 175,100 290,100 290,205 175,205\nDOT 232 75 9\nPOLYGON 325,100 440,100 440,205 325,205\nDOT 382 75 9\nLINE 140 150 175 150\nLINE 290 150 325 150"
+          },
+          {
+            "inputs": {
+              "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":18,\"状况\":\"雨\"}]}",
+              "date": "2026-10-01",
+              "rules": "User-agent: *|Disallow: /admin/",
+              "agent": "*",
+              "scenario": 1
+            },
+            "output": "虚构天气提醒（离线模拟，不是实时天气）\n检查顺序：本地规则→固定假配置→模拟JSON→提醒。\n2026-10-01：有雨，记得带伞\n已通过步骤：3/3；禁止时停止，不读取后续模拟数据。\nPOLYGON 25,100 140,100 140,205 25,205\nDOT 82 75 9\nPOLYGON 175,100 290,100 290,205 175,205\nDOT 232 75 9\nPOLYGON 325,100 440,100 440,205 325,205\nDOT 382 75 9\nLINE 140 150 175 150\nLINE 290 150 325 150"
+          },
+          {
+            "inputs": {
+              "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":32,\"状况\":\"晴\"}]}",
+              "date": "2026-10-01",
+              "rules": "User-agent: *|Disallow: /admin/",
+              "agent": "*",
+              "scenario": 1
+            },
+            "output": "虚构天气提醒（离线模拟，不是实时天气）\n检查顺序：本地规则→固定假配置→模拟JSON→提醒。\n2026-10-01：高温32度，注意防暑\n已通过步骤：3/3；禁止时停止，不读取后续模拟数据。\nPOLYGON 25,100 140,100 140,205 25,205\nDOT 82 75 9\nPOLYGON 175,100 290,100 290,205 175,205\nDOT 232 75 9\nPOLYGON 325,100 440,100 440,205 325,205\nDOT 382 75 9\nLINE 140 150 175 150\nLINE 290 150 325 150"
+          },
+          {
+            "inputs": {
+              "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":-5,\"状况\":\"雪\"}]}",
+              "date": "2026-10-01",
+              "rules": "User-agent: *|Disallow: /admin/",
+              "agent": "*",
+              "scenario": 1
+            },
+            "output": "虚构天气提醒（离线模拟，不是实时天气）\n检查顺序：本地规则→固定假配置→模拟JSON→提醒。\n2026-10-01：低温-5度，注意保暖\n已通过步骤：3/3；禁止时停止，不读取后续模拟数据。\nPOLYGON 25,100 140,100 140,205 25,205\nDOT 82 75 9\nPOLYGON 175,100 290,100 290,205 175,205\nDOT 232 75 9\nPOLYGON 325,100 440,100 440,205 325,205\nDOT 382 75 9\nLINE 140 150 175 150\nLINE 290 150 325 150"
+          },
+          {
+            "inputs": {
+              "text": "{\"天气\":[{\"日期\":\"2026-10-01\",\"温度\":20,\"状况\":\"晴\"}]}",
+              "date": "2026-10-01",
+              "rules": "User-agent: *|Disallow: /admin/",
+              "agent": "*",
+              "scenario": 1
+            },
+            "output": "虚构天气提醒（离线模拟，不是实时天气）\n检查顺序：本地规则→固定假配置→模拟JSON→提醒。\n2026-10-01：晴，20度，天气正常\n已通过步骤：3/3；禁止时停止，不读取后续模拟数据。\nPOLYGON 25,100 140,100 140,205 25,205\nDOT 82 75 9\nPOLYGON 175,100 290,100 290,205 175,205\nDOT 232 75 9\nPOLYGON 325,100 440,100 440,205 325,205\nDOT 382 75 9\nLINE 140 150 175 150\nLINE 290 150 325 150"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给虚构天气提醒助手取名，修复流程标记。用固定假配置和模拟JSON验证允许/禁止、缺配置、无天气、雨及高低温。说明任一安全检查失败应停止，不输入真实网址或真实密钥。",
+      "starter": "import json,re\n\nDUMMY={1:{\"WEATHER_KEY\":\"example-only\"},2:{\"OTHER_KEY\":\"example-only\"},3:{\"WEATHER_KEY\":\"\"},4:None}\n\ndef policy(text,agent):\n    groups={};key=None\n    for line in text.replace(\"|\",\"\\n\").splitlines():\n        line=line.strip()\n        if not line:key=None;continue\n        a,sep,b=line.partition(\":\")\n        if not sep:return None\n        a=a.strip().lower();b=b.strip()\n        if a==\"user-agent\" and b:\n            key=b.lower();groups.setdefault(key,[])\n        elif a in (\"allow\",\"disallow\") and key is not None:\n            if b and (not re.fullmatch(r\"/[A-Za-z0-9/_-]*\",b) or \"//\" in b):return None\n            if b:groups[key].append((a,b))\n        else:return None\n    if not agent.strip():return None\n    rules=groups.get(agent.lower(),groups.get(\"*\",[]))\n    matches=[(r,p) for r,p in rules if \"/weather\".startswith(p)]\n    best=max(matches,key=lambda x:(len(x[1]),x[0]==\"allow\")) if matches else None\n    return best is None or best[0]==\"allow\"\n\ndef weather(text,date):\n    try:data=json.loads(text)\n    except ValueError:return None\n    if not isinstance(data,dict) or not isinstance(data.get(\"天气\"),list):return None\n    records=data[\"天气\"]\n    if not 1<=len(records)<=6:return None\n    seen=set();selected=None\n    for r in records:\n        if not isinstance(r,dict) or not isinstance(r.get(\"日期\"),str) or not re.fullmatch(r\"[0-9]{4}-[0-9]{2}-[0-9]{2}\",r[\"日期\"]) or r[\"日期\"] in seen or type(r.get(\"温度\")) is not int or not -50<=r[\"温度\"]<=60 or r.get(\"状况\") not in (\"晴\",\"雨\",\"阴\",\"雪\",\"多云\"):return None\n        seen.add(r[\"日期\"])\n        if r[\"日期\"]==date:selected=r\n    return selected\n\ndef alert(text,date,rules,agent,scenario):\n    allowed=policy(rules,agent.strip())\n    if allowed is None:return \"模拟规则输入错误。\",0\n    if not allowed:return \"禁止访问：请遵守网站访问规则\",0\n    dummy=DUMMY.get(scenario)\n    key=dummy.get(\"WEATHER_KEY\") if isinstance(dummy,dict) else None\n    if not isinstance(key,str) or not key:return \"模拟配置缺失或无效。\",1\n    r=weather(text,date.strip())\n    if r is None:return \"模拟天气数据无效或找不到日期。\",2\n    t=r[\"温度\"];condition=r[\"状况\"];day=r[\"日期\"]\n    if \"雨\" in condition:return f\"{day}：有雨，记得带伞\",3\n    if t>=30:return f\"{day}：高温{t}度，注意防暑\",3\n    if t<=0:return f\"{day}：低温{t}度，注意保暖\",3\n    return f\"{day}：{condition}，{t}度，天气正常\",3\n\ndef experiment(text,date,rules,agent,scenario):\n    if scenario not in DUMMY:\n        print(\"只选择固定虚构配置1至4。\");return\n    result,passed=alert(text,date,rules,agent,scenario)\n    print(\"虚构天气提醒（离线模拟，不是实时天气）\")\n    print(\"检查顺序：本地规则→固定假配置→模拟JSON→提醒。\")\n    print(result)\n    print(f\"已通过步骤：{passed}/3；禁止时停止，不读取后续模拟数据。\")\n    for i in range(3):\n        x=25+i*150\n        print(f\"POLYGON {x},100 {x+115},100 {x+115},205 {x},205\")\n        pass  # TODO: 标记已实际通过步骤\n    print(\"LINE 140 150 175 150\")\n    print(\"LINE 290 150 325 150\")\n    if passed<3:print(f\"DOT {82+150*passed} 228 12\")\n\nexperiment(text,date,rules,agent,scenario)"
+    }
+  }
+}

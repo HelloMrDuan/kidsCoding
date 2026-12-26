@@ -1,0 +1,176 @@
+{
+  "reference": "import re\n\ndef path_ok(path):\n    return bool(re.fullmatch(r\"/[A-Za-z0-9/_-]*\",path)) and \"//\" not in path\n\ndef read_groups(text):\n    groups={};agent=None\n    for line in text.replace(\"|\",\"\\n\").splitlines():\n        line=line.strip()\n        if not line:agent=None;continue\n        key,sep,value=line.partition(\":\")\n        if not sep:return None\n        key=key.strip().lower();value=value.strip()\n        if key==\"user-agent\":\n            if not value:return None\n            agent=value.lower();groups.setdefault(agent,[])\n        elif key in (\"allow\",\"disallow\") and agent is not None:\n            if not value:continue\n            if not path_ok(value):return None\n            groups[agent].append((key,value))\n        else:return None\n    return groups\n\ndef decide(groups,path,agent):\n    key=agent.lower() if agent.lower() in groups else \"*\" if \"*\" in groups else None\n    rules=groups.get(key,[])\n    matches=[(rule,p) for rule,p in rules if path.startswith(p)]\n    chosen=max(matches,key=lambda x:(len(x[1]),x[0]==\"allow\")) if matches else None\n    allowed=chosen is None or chosen[0]==\"allow\"\n    return key,matches,chosen,allowed\n\ndef experiment(text,path,agent):\n    groups=read_groups(text)\n    if groups is None or not path_ok(path) or not agent.strip():\n        print(\"模拟规则输入错误：仅本地示例规则和斜杠开头的简化路径，不输入真实网址。\");return\n    group,matches,chosen,allowed=decide(groups,path,agent.strip())\n    print(\"离线示例规则判断（没有网站请求）\")\n    print(\"使用分组：\"+(group if group else \"无\"))\n    print(f\"匹配规则数量：{len(matches)}\")\n    for rule,p in matches:print(f\"{rule} {p}\")\n    print(\"生效规则：\"+(chosen[0]+\" \"+chosen[1] if chosen else \"无\"))\n    print(\"结果：\"+(\"允许\" if allowed else \"禁止\"))\n    print(\"允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\")\n    print(\"LINE 20 180 460 180\")\n    for i,(rule,p) in enumerate(matches[:8]):\n        x=40+i*48;y=180-min(130,8*len(p))\n        print(f\"POLYGON {x},180 {x},{y} {x+30},{y} {x+30},180\")\n        if chosen==(rule,p):print(f\"DOT {x+15} 35 10\")\n\nexperiment(text,path,agent)",
+  "lesson": {
+    "id": "P3-U3-L05",
+    "title": "遵守网站访问规则",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "上一课保护自己的虚构密钥；本课学习尊重网站规则。用固定格式的虚构规则和本地路径示例，绝不访问真实网站。",
+    "objectives": [
+      "识别简化的User-agent、Allow、Disallow文本，先选择对应分组。",
+      "判断本地示例路径的最长匹配规则，同长时Allow优先，空规则不禁止。",
+      "理解即使规则示例允许，也不意味着取得真实访问授权；课堂不执行网站请求。"
+    ],
+    "story": "一张虚构网站规则卡片标明允许和禁止区域。学生判断一个本地示例路径并解释理由，而不会实际访问它。",
+    "concept": "简化教学规则：先找指定agent组，否则使用星号组；匹配的是路径前缀，最长匹配生效，同长Allow优先；空Disallow不禁止。实际robots标准还包含其他语法，本课程不是爬虫、也不提供访问操作或绕过限制。",
+    "summary": "先看规则，尊重禁止；使用本地假数据验证判断逻辑。规则允许不是授权，真实访问另需遵守网站许可、频率限制和法规。",
+    "next": {
+      "id": "P3-U3-L06",
+      "title": "制作天气提醒助手"
+    },
+    "fields": [
+      {
+        "key": "text",
+        "label": "本地虚构规则（竖线分行）",
+        "kind": "text",
+        "initial": "User-agent: *|Disallow: /private/|Allow: /private/public/"
+      },
+      {
+        "key": "path",
+        "label": "本地示例路径（不是网址）",
+        "kind": "text",
+        "initial": "/private/public/page"
+      },
+      {
+        "key": "agent",
+        "label": "虚构分组名称",
+        "kind": "text",
+        "initial": "*"
+      }
+    ],
+    "demo": {
+      "source": "import re\n\ndef path_ok(path):\n    return bool(re.fullmatch(r\"/[A-Za-z0-9/_-]*\",path)) and \"//\" not in path\n\ndef read_groups(text):\n    groups={};agent=None\n    for line in text.replace(\"|\",\"\\n\").splitlines():\n        line=line.strip()\n        if not line:agent=None;continue\n        key,sep,value=line.partition(\":\")\n        if not sep:return None\n        key=key.strip().lower();value=value.strip()\n        if key==\"user-agent\":\n            if not value:return None\n            agent=value.lower();groups.setdefault(agent,[])\n        elif key in (\"allow\",\"disallow\") and agent is not None:\n            if not value:continue\n            if not path_ok(value):return None\n            groups[agent].append((key,value))\n        else:return None\n    return groups\n\ndef decide(groups,path,agent):\n    key=agent.lower() if agent.lower() in groups else \"*\" if \"*\" in groups else None\n    rules=groups.get(key,[])\n    matches=[(rule,p) for rule,p in rules if path.startswith(p)]\n    chosen=max(matches,key=lambda x:(len(x[1]),x[0]==\"allow\")) if matches else None\n    allowed=chosen is None or chosen[0]==\"allow\"\n    return key,matches,chosen,allowed\n\ndef experiment(text,path,agent):\n    groups=read_groups(text)\n    if groups is None or not path_ok(path) or not agent.strip():\n        print(\"模拟规则输入错误：仅本地示例规则和斜杠开头的简化路径，不输入真实网址。\");return\n    group,matches,chosen,allowed=decide(groups,path,agent.strip())\n    print(\"离线示例规则判断（没有网站请求）\")\n    print(\"使用分组：\"+(group if group else \"无\"))\n    print(f\"匹配规则数量：{len(matches)}\")\n    for rule,p in matches:print(f\"{rule} {p}\")\n    print(\"生效规则：\"+(chosen[0]+\" \"+chosen[1] if chosen else \"无\"))\n    print(\"结果：\"+(\"允许\" if allowed else \"禁止\"))\n    print(\"允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\")\n    print(\"LINE 20 180 460 180\")\n    for i,(rule,p) in enumerate(matches[:8]):\n        x=40+i*48;y=180-min(130,8*len(p))\n        print(f\"POLYGON {x},180 {x},{y} {x+30},{y} {x+30},180\")\n        if chosen==(rule,p):print(f\"DOT {x+15} 35 10\")\n\nexperiment(text,path,agent)",
+      "inputs": {
+        "text": "User-agent: *|Disallow: /private/|Allow: /private/public/",
+        "path": "/private/public/page",
+        "agent": "*"
+      }
+    },
+    "gates": [
+      {
+        "title": "优先使用指定分组",
+        "prompt": "错误版总选择星号组。按示例规则恢复指定分组优先，并验证未匹配的分组、星号规则和无效路径。",
+        "starter": "import re\n\ndef path_ok(path):\n    return bool(re.fullmatch(r\"/[A-Za-z0-9/_-]*\",path)) and \"//\" not in path\n\ndef read_groups(text):\n    groups={};agent=None\n    for line in text.replace(\"|\",\"\\n\").splitlines():\n        line=line.strip()\n        if not line:agent=None;continue\n        key,sep,value=line.partition(\":\")\n        if not sep:return None\n        key=key.strip().lower();value=value.strip()\n        if key==\"user-agent\":\n            if not value:return None\n            agent=value.lower();groups.setdefault(agent,[])\n        elif key in (\"allow\",\"disallow\") and agent is not None:\n            if not value:continue\n            if not path_ok(value):return None\n            groups[agent].append((key,value))\n        else:return None\n    return groups\n\ndef decide(groups,path,agent):\n    key=\"*\" if \"*\" in groups else agent.lower() if agent.lower() in groups else None\n    rules=groups.get(key,[])\n    matches=[(rule,p) for rule,p in rules if path.startswith(p)]\n    chosen=max(matches,key=lambda x:(len(x[1]),x[0]==\"allow\")) if matches else None\n    allowed=chosen is None or chosen[0]==\"allow\"\n    return key,matches,chosen,allowed\n\ndef experiment(text,path,agent):\n    groups=read_groups(text)\n    if groups is None or not path_ok(path) or not agent.strip():\n        print(\"模拟规则输入错误：仅本地示例规则和斜杠开头的简化路径，不输入真实网址。\");return\n    group,matches,chosen,allowed=decide(groups,path,agent.strip())\n    print(\"离线示例规则判断（没有网站请求）\")\n    print(\"使用分组：\"+(group if group else \"无\"))\n    print(f\"匹配规则数量：{len(matches)}\")\n    for rule,p in matches:print(f\"{rule} {p}\")\n    print(\"生效规则：\"+(chosen[0]+\" \"+chosen[1] if chosen else \"无\"))\n    print(\"结果：\"+(\"允许\" if allowed else \"禁止\"))\n    print(\"允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\")\n    print(\"LINE 20 180 460 180\")\n    for i,(rule,p) in enumerate(matches[:8]):\n        x=40+i*48;y=180-min(130,8*len(p))\n        print(f\"POLYGON {x},180 {x},{y} {x+30},{y} {x+30},180\")\n        if chosen==(rule,p):print(f\"DOT {x+15} 35 10\")\n\nexperiment(text,path,agent)",
+        "hints": [
+          "每组规则对应其名称。",
+          "已存在指定组时不用通配组。",
+          "恢复先查 agent.lower() 是否在groups，再查星号。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "User-agent: 小爬虫|Disallow: /a/||User-agent: *|Disallow: /b/",
+              "path": "/b/page",
+              "agent": "小爬虫"
+            },
+            "output": "离线示例规则判断（没有网站请求）\n使用分组：小爬虫\n匹配规则数量：0\n生效规则：无\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180"
+          },
+          {
+            "inputs": {
+              "text": "User-agent: 小爬虫|Disallow: /a/||User-agent: *|Disallow: /b/",
+              "path": "/a/page",
+              "agent": "小爬虫"
+            },
+            "output": "离线示例规则判断（没有网站请求）\n使用分组：小爬虫\n匹配规则数量：1\ndisallow /a/\n生效规则：disallow /a/\n结果：禁止\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,156 70,156 70,180\nDOT 55 35 10"
+          },
+          {
+            "inputs": {
+              "text": "User-agent: 小爬虫|Disallow: /a/||User-agent: *|Disallow: /b/",
+              "path": "/b/page",
+              "agent": "其他"
+            },
+            "output": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：1\ndisallow /b/\n生效规则：disallow /b/\n结果：禁止\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,156 70,156 70,180\nDOT 55 35 10"
+          },
+          {
+            "inputs": {
+              "text": "User-agent: *|Disallow: /private/|Allow: /private/public/",
+              "path": "/private/data",
+              "agent": "*"
+            },
+            "output": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：1\ndisallow /private/\n生效规则：disallow /private/\n结果：禁止\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,108 70,108 70,180\nDOT 55 35 10"
+          },
+          {
+            "inputs": {
+              "text": "User-agent: *|Disallow: /private/|Allow: /private/public/",
+              "path": "/public/page",
+              "agent": "*"
+            },
+            "output": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：0\n生效规则：无\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180"
+          },
+          {
+            "inputs": {
+              "text": "User-agent: *|Disallow: /private/|Allow: /private/public/",
+              "path": "private/data",
+              "agent": "*"
+            },
+            "output": "模拟规则输入错误：仅本地示例规则和斜杠开头的简化路径，不输入真实网址。"
+          }
+        ]
+      },
+      {
+        "title": "最长匹配规则说了算",
+        "prompt": "错误版使用最短路径规则，可能误判明确禁止或允许。修复最长匹配与同长Allow优先；所有行为只在虚构文本中验证。",
+        "starter": "import re\n\ndef path_ok(path):\n    return bool(re.fullmatch(r\"/[A-Za-z0-9/_-]*\",path)) and \"//\" not in path\n\ndef read_groups(text):\n    groups={};agent=None\n    for line in text.replace(\"|\",\"\\n\").splitlines():\n        line=line.strip()\n        if not line:agent=None;continue\n        key,sep,value=line.partition(\":\")\n        if not sep:return None\n        key=key.strip().lower();value=value.strip()\n        if key==\"user-agent\":\n            if not value:return None\n            agent=value.lower();groups.setdefault(agent,[])\n        elif key in (\"allow\",\"disallow\") and agent is not None:\n            if not value:continue\n            if not path_ok(value):return None\n            groups[agent].append((key,value))\n        else:return None\n    return groups\n\ndef decide(groups,path,agent):\n    key=agent.lower() if agent.lower() in groups else \"*\" if \"*\" in groups else None\n    rules=groups.get(key,[])\n    matches=[(rule,p) for rule,p in rules if path.startswith(p)]\n    chosen=min(matches,key=lambda x:(len(x[1]),x[0]==\"allow\")) if matches else None\n    allowed=chosen is None or chosen[0]==\"allow\"\n    return key,matches,chosen,allowed\n\ndef experiment(text,path,agent):\n    groups=read_groups(text)\n    if groups is None or not path_ok(path) or not agent.strip():\n        print(\"模拟规则输入错误：仅本地示例规则和斜杠开头的简化路径，不输入真实网址。\");return\n    group,matches,chosen,allowed=decide(groups,path,agent.strip())\n    print(\"离线示例规则判断（没有网站请求）\")\n    print(\"使用分组：\"+(group if group else \"无\"))\n    print(f\"匹配规则数量：{len(matches)}\")\n    for rule,p in matches:print(f\"{rule} {p}\")\n    print(\"生效规则：\"+(chosen[0]+\" \"+chosen[1] if chosen else \"无\"))\n    print(\"结果：\"+(\"允许\" if allowed else \"禁止\"))\n    print(\"允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\")\n    print(\"LINE 20 180 460 180\")\n    for i,(rule,p) in enumerate(matches[:8]):\n        x=40+i*48;y=180-min(130,8*len(p))\n        print(f\"POLYGON {x},180 {x},{y} {x+30},{y} {x+30},180\")\n        if chosen==(rule,p):print(f\"DOT {x+15} 35 10\")\n\nexperiment(text,path,agent)",
+        "hints": [
+          "同时匹配多个前缀时，较长的路径更具体。",
+          "同样长的规则按课内约定Allow优先。",
+          "恢复 max(matches,key=lambda x:(len(x[1]),x[0]==\"allow\"))。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "User-agent: *|Disallow: /private/|Allow: /private/public/",
+              "path": "/private/public/page",
+              "agent": "*"
+            },
+            "output": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：2\ndisallow /private/\nallow /private/public/\n生效规则：allow /private/public/\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,108 70,108 70,180\nPOLYGON 88,180 88,52 118,52 118,180\nDOT 103 35 10"
+          },
+          {
+            "inputs": {
+              "text": "User-agent: *|Allow: /a/|Disallow: /a/hidden/",
+              "path": "/a/hidden/item",
+              "agent": "*"
+            },
+            "output": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：2\nallow /a/\ndisallow /a/hidden/\n生效规则：disallow /a/hidden/\n结果：禁止\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,156 70,156 70,180\nPOLYGON 88,180 88,100 118,100 118,180\nDOT 103 35 10"
+          },
+          {
+            "inputs": {
+              "text": "User-agent: *|Disallow: /a/|Allow: /a/",
+              "path": "/a/x",
+              "agent": "*"
+            },
+            "output": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：2\ndisallow /a/\nallow /a/\n生效规则：allow /a/\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,156 70,156 70,180\nPOLYGON 88,180 88,156 118,156 118,180\nDOT 103 35 10"
+          },
+          {
+            "inputs": {
+              "text": "User-agent: *|Disallow: /private/|Allow: /private/public/",
+              "path": "/private/data",
+              "agent": "*"
+            },
+            "output": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：1\ndisallow /private/\n生效规则：disallow /private/\n结果：禁止\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,108 70,108 70,180\nDOT 55 35 10"
+          },
+          {
+            "inputs": {
+              "text": "User-agent: *|Disallow:",
+              "path": "/a",
+              "agent": "*"
+            },
+            "output": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：0\n生效规则：无\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180"
+          },
+          {
+            "inputs": {
+              "text": "User-agent: *|Disallow: /private/|Allow: /private/public/",
+              "path": "/public/page",
+              "agent": "*"
+            },
+            "output": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：0\n生效规则：无\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给规则观察器取名，修复生效规则标记。仅使用虚构文本，比较指定组、星号、最长前缀、同长、空规则和无效路径；解释禁止时应停止，允许也不代表真实访问授权。",
+      "starter": "import re\n\ndef path_ok(path):\n    return bool(re.fullmatch(r\"/[A-Za-z0-9/_-]*\",path)) and \"//\" not in path\n\ndef read_groups(text):\n    groups={};agent=None\n    for line in text.replace(\"|\",\"\\n\").splitlines():\n        line=line.strip()\n        if not line:agent=None;continue\n        key,sep,value=line.partition(\":\")\n        if not sep:return None\n        key=key.strip().lower();value=value.strip()\n        if key==\"user-agent\":\n            if not value:return None\n            agent=value.lower();groups.setdefault(agent,[])\n        elif key in (\"allow\",\"disallow\") and agent is not None:\n            if not value:continue\n            if not path_ok(value):return None\n            groups[agent].append((key,value))\n        else:return None\n    return groups\n\ndef decide(groups,path,agent):\n    key=agent.lower() if agent.lower() in groups else \"*\" if \"*\" in groups else None\n    rules=groups.get(key,[])\n    matches=[(rule,p) for rule,p in rules if path.startswith(p)]\n    chosen=max(matches,key=lambda x:(len(x[1]),x[0]==\"allow\")) if matches else None\n    allowed=chosen is None or chosen[0]==\"allow\"\n    return key,matches,chosen,allowed\n\ndef experiment(text,path,agent):\n    groups=read_groups(text)\n    if groups is None or not path_ok(path) or not agent.strip():\n        print(\"模拟规则输入错误：仅本地示例规则和斜杠开头的简化路径，不输入真实网址。\");return\n    group,matches,chosen,allowed=decide(groups,path,agent.strip())\n    print(\"离线示例规则判断（没有网站请求）\")\n    print(\"使用分组：\"+(group if group else \"无\"))\n    print(f\"匹配规则数量：{len(matches)}\")\n    for rule,p in matches:print(f\"{rule} {p}\")\n    print(\"生效规则：\"+(chosen[0]+\" \"+chosen[1] if chosen else \"无\"))\n    print(\"结果：\"+(\"允许\" if allowed else \"禁止\"))\n    print(\"允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\")\n    print(\"LINE 20 180 460 180\")\n    for i,(rule,p) in enumerate(matches[:8]):\n        x=40+i*48;y=180-min(130,8*len(p))\n        print(f\"POLYGON {x},180 {x},{y} {x+30},{y} {x+30},180\")\n        if False:  # TODO: 标记生效规则print(f\"DOT {x+15} 35 10\")\n\nexperiment(text,path,agent)"
+    }
+  }
+}

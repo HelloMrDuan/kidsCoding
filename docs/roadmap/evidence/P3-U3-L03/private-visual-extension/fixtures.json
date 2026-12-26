@@ -1,0 +1,176 @@
+{
+  "reference": "import json\n\ndef parse(text,timeout,limit):\n    if not 1<=timeout<=10 or not 1<=limit<=5:return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or not 1<=len(rows)<=5:return None\n    for r in rows:\n        if not isinstance(r,dict) or type(r.get(\"耗时\")) is not int or not 0<=r[\"耗时\"]<=30 or r.get(\"状态\") not in (\"成功\",\"超时\",\"错误\"):return None\n        if r[\"状态\"]==\"成功\" and not isinstance(r.get(\"数据\"),str):return None\n    return rows\n\ndef simulate(rows,timeout,limit):\n    trace=[];elapsed=0\n    for i,r in enumerate(rows[:limit],1):\n        start=elapsed;used=min(r[\"耗时\"],timeout);elapsed+=used\n        state=\"超时\" if r[\"耗时\"]>timeout else r[\"状态\"]\n        trace.append((i,start,elapsed,state))\n        if state==\"成功\":return r[\"数据\"],trace\n    raise TimeoutError(trace)\n\ndef experiment(text,timeout,limit):\n    rows=parse(text,timeout,limit)\n    if rows is None:\n        print(\"模拟输入错误：1至5次尝试，耗时0至30整数秒，超时1至10，次数1至5。\");return\n    try:\n        result,trace=simulate(rows,timeout,limit)\n        final=result\n    except TimeoutError as exc:\n        trace=exc.args[0];final=\"ERROR:TimeoutError\"\n    print(\"离线模拟传输（虚拟秒，不等待，不联网）\")\n    for i,a,b,state in trace:print(f\"尝试{i}：{state}，虚拟区间 {a}–{b} 秒\")\n    print(f\"实际尝试次数：{len(trace)}；虚拟总秒：{trace[-1][2]}\")\n    print(\"最终：\"+final)\n    print(\"柱为各次虚拟耗时，小圆表示成功，其他状态见文字。\")\n    print(\"LINE 20 20 460 20\")\n    scale=max(1,trace[-1][2])\n    for i,a,b,state in trace:\n        x=30+400*a//scale;y=35+58*(i-1);end=30+400*b//scale\n        if a==b:print(f\"DOT {x} {y+12} 4\")\n        else:print(f\"POLYGON {x},{y} {end},{y} {end},{y+24} {x},{y+24}\")\n        if state==\"成功\":print(f\"DOT {end} {y+12} 8\")\n\nexperiment(text,timeout,limit)",
+  "lesson": {
+    "id": "P3-U3-L03",
+    "title": "处理网络超时",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "读取模拟响应后，我们还要处理设定的超时与错误。本课只使用虚构的尝试记录及虚拟时间，不访问真实网络，也不真实等待。",
+    "objectives": [
+      "解析模拟尝试列表，验证耗时、返回状态及成功数据。",
+      "设置超时时长和最大次数，过时即拒收成功，失败后有限重试，耗尽抛出TimeoutError。",
+      "用真实Python决策生成虚拟时间轴，比较失败、成功和停止条件。"
+    ],
+    "story": "虚构天气任务预设几次尝试结果。给每次设虚拟时限和最多尝试次数，避免无限重试。",
+    "concept": "每次模拟耗时超过超时时间，就算超时并最多计入设定虚拟时长，不能把晚到结果当作成功。错误或超时继续下一次，在次数上限内成功才返回，否则抛出TimeoutError。这里完全本地模拟，不代表真实网络速度或重试行为。",
+    "summary": "超时阈值与最大次数是两个不同约束，必须同时遵守。通过虚拟输入和真实逻辑验证边界，不向网络发送请求。",
+    "next": {
+      "id": "P3-U3-L04",
+      "title": "使用环境变量保管密钥"
+    },
+    "fields": [
+      {
+        "key": "text",
+        "label": "模拟尝试JSON（仅虚构数据）",
+        "kind": "text",
+        "initial": "[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"成功\",\"数据\":\"雨\"}]"
+      },
+      {
+        "key": "timeout",
+        "label": "虚拟超时秒（1至10）",
+        "kind": "number",
+        "initial": "3"
+      },
+      {
+        "key": "limit",
+        "label": "最多尝试（1至5）",
+        "kind": "number",
+        "initial": "3"
+      }
+    ],
+    "demo": {
+      "source": "import json\n\ndef parse(text,timeout,limit):\n    if not 1<=timeout<=10 or not 1<=limit<=5:return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or not 1<=len(rows)<=5:return None\n    for r in rows:\n        if not isinstance(r,dict) or type(r.get(\"耗时\")) is not int or not 0<=r[\"耗时\"]<=30 or r.get(\"状态\") not in (\"成功\",\"超时\",\"错误\"):return None\n        if r[\"状态\"]==\"成功\" and not isinstance(r.get(\"数据\"),str):return None\n    return rows\n\ndef simulate(rows,timeout,limit):\n    trace=[];elapsed=0\n    for i,r in enumerate(rows[:limit],1):\n        start=elapsed;used=min(r[\"耗时\"],timeout);elapsed+=used\n        state=\"超时\" if r[\"耗时\"]>timeout else r[\"状态\"]\n        trace.append((i,start,elapsed,state))\n        if state==\"成功\":return r[\"数据\"],trace\n    raise TimeoutError(trace)\n\ndef experiment(text,timeout,limit):\n    rows=parse(text,timeout,limit)\n    if rows is None:\n        print(\"模拟输入错误：1至5次尝试，耗时0至30整数秒，超时1至10，次数1至5。\");return\n    try:\n        result,trace=simulate(rows,timeout,limit)\n        final=result\n    except TimeoutError as exc:\n        trace=exc.args[0];final=\"ERROR:TimeoutError\"\n    print(\"离线模拟传输（虚拟秒，不等待，不联网）\")\n    for i,a,b,state in trace:print(f\"尝试{i}：{state}，虚拟区间 {a}–{b} 秒\")\n    print(f\"实际尝试次数：{len(trace)}；虚拟总秒：{trace[-1][2]}\")\n    print(\"最终：\"+final)\n    print(\"柱为各次虚拟耗时，小圆表示成功，其他状态见文字。\")\n    print(\"LINE 20 20 460 20\")\n    scale=max(1,trace[-1][2])\n    for i,a,b,state in trace:\n        x=30+400*a//scale;y=35+58*(i-1);end=30+400*b//scale\n        if a==b:print(f\"DOT {x} {y+12} 4\")\n        else:print(f\"POLYGON {x},{y} {end},{y} {end},{y+24} {x},{y+24}\")\n        if state==\"成功\":print(f\"DOT {end} {y+12} 8\")\n\nexperiment(text,timeout,limit)",
+      "inputs": {
+        "text": "[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"成功\",\"数据\":\"雨\"}]",
+        "timeout": 3,
+        "limit": 3
+      }
+    },
+    "gates": [
+      {
+        "title": "晚到的成功也算超时",
+        "prompt": "错误版只看状态，没有比较耗时与时限。恢复超时判定，包含刚好时限和所有失败。",
+        "starter": "import json\n\ndef parse(text,timeout,limit):\n    if not 1<=timeout<=10 or not 1<=limit<=5:return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or not 1<=len(rows)<=5:return None\n    for r in rows:\n        if not isinstance(r,dict) or type(r.get(\"耗时\")) is not int or not 0<=r[\"耗时\"]<=30 or r.get(\"状态\") not in (\"成功\",\"超时\",\"错误\"):return None\n        if r[\"状态\"]==\"成功\" and not isinstance(r.get(\"数据\"),str):return None\n    return rows\n\ndef simulate(rows,timeout,limit):\n    trace=[];elapsed=0\n    for i,r in enumerate(rows[:limit],1):\n        start=elapsed;used=min(r[\"耗时\"],timeout);elapsed+=used\n        state=r[\"状态\"]\n        trace.append((i,start,elapsed,state))\n        if state==\"成功\":return r[\"数据\"],trace\n    raise TimeoutError(trace)\n\ndef experiment(text,timeout,limit):\n    rows=parse(text,timeout,limit)\n    if rows is None:\n        print(\"模拟输入错误：1至5次尝试，耗时0至30整数秒，超时1至10，次数1至5。\");return\n    try:\n        result,trace=simulate(rows,timeout,limit)\n        final=result\n    except TimeoutError as exc:\n        trace=exc.args[0];final=\"ERROR:TimeoutError\"\n    print(\"离线模拟传输（虚拟秒，不等待，不联网）\")\n    for i,a,b,state in trace:print(f\"尝试{i}：{state}，虚拟区间 {a}–{b} 秒\")\n    print(f\"实际尝试次数：{len(trace)}；虚拟总秒：{trace[-1][2]}\")\n    print(\"最终：\"+final)\n    print(\"柱为各次虚拟耗时，小圆表示成功，其他状态见文字。\")\n    print(\"LINE 20 20 460 20\")\n    scale=max(1,trace[-1][2])\n    for i,a,b,state in trace:\n        x=30+400*a//scale;y=35+58*(i-1);end=30+400*b//scale\n        if a==b:print(f\"DOT {x} {y+12} 4\")\n        else:print(f\"POLYGON {x},{y} {end},{y} {end},{y+24} {x},{y+24}\")\n        if state==\"成功\":print(f\"DOT {end} {y+12} 8\")\n\nexperiment(text,timeout,limit)",
+        "hints": [
+          "耗时如果超过限制，不接受它的结果。",
+          "刚好等于时限仍允许成功。",
+          "state=\"超时\" if r[\"耗时\"]>timeout else r[\"状态\"]。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "[{\"耗时\":7,\"状态\":\"成功\",\"数据\":\"晚到\"},{\"耗时\":2,\"状态\":\"成功\",\"数据\":\"雨\"}]",
+              "timeout": 3,
+              "limit": 3
+            },
+            "output": "离线模拟传输（虚拟秒，不等待，不联网）\n尝试1：超时，虚拟区间 0–3 秒\n尝试2：成功，虚拟区间 3–5 秒\n实际尝试次数：2；虚拟总秒：5\n最终：雨\n柱为各次虚拟耗时，小圆表示成功，其他状态见文字。\nLINE 20 20 460 20\nPOLYGON 30,35 270,35 270,59 30,59\nPOLYGON 270,93 430,93 430,117 270,117\nDOT 430 105 8"
+          },
+          {
+            "inputs": {
+              "text": "[{\"耗时\":7,\"状态\":\"成功\",\"数据\":\"晚到\"}]",
+              "timeout": 3,
+              "limit": 3
+            },
+            "output": "离线模拟传输（虚拟秒，不等待，不联网）\n尝试1：超时，虚拟区间 0–3 秒\n实际尝试次数：1；虚拟总秒：3\n最终：ERROR:TimeoutError\n柱为各次虚拟耗时，小圆表示成功，其他状态见文字。\nLINE 20 20 460 20\nPOLYGON 30,35 430,35 430,59 30,59"
+          },
+          {
+            "inputs": {
+              "text": "[{\"耗时\":3,\"状态\":\"成功\",\"数据\":\"边界\"}]",
+              "timeout": 3,
+              "limit": 3
+            },
+            "output": "离线模拟传输（虚拟秒，不等待，不联网）\n尝试1：成功，虚拟区间 0–3 秒\n实际尝试次数：1；虚拟总秒：3\n最终：边界\n柱为各次虚拟耗时，小圆表示成功，其他状态见文字。\nLINE 20 20 460 20\nPOLYGON 30,35 430,35 430,59 30,59\nDOT 430 47 8"
+          },
+          {
+            "inputs": {
+              "text": "[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"成功\",\"数据\":\"雨\"}]",
+              "timeout": 3,
+              "limit": 3
+            },
+            "output": "离线模拟传输（虚拟秒，不等待，不联网）\n尝试1：超时，虚拟区间 0–3 秒\n尝试2：成功，虚拟区间 3–5 秒\n实际尝试次数：2；虚拟总秒：5\n最终：雨\n柱为各次虚拟耗时，小圆表示成功，其他状态见文字。\nLINE 20 20 460 20\nPOLYGON 30,35 270,35 270,59 30,59\nPOLYGON 270,93 430,93 430,117 270,117\nDOT 430 105 8"
+          },
+          {
+            "inputs": {
+              "text": "[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"错误\"}]",
+              "timeout": 3,
+              "limit": 3
+            },
+            "output": "离线模拟传输（虚拟秒，不等待，不联网）\n尝试1：超时，虚拟区间 0–3 秒\n尝试2：错误，虚拟区间 3–5 秒\n实际尝试次数：2；虚拟总秒：5\n最终：ERROR:TimeoutError\n柱为各次虚拟耗时，小圆表示成功，其他状态见文字。\nLINE 20 20 460 20\nPOLYGON 30,35 270,35 270,59 30,59\nPOLYGON 270,93 430,93 430,117 270,117"
+          },
+          {
+            "inputs": {
+              "text": "[{\"耗时\":2,\"状态\":\"成功\",\"数据\":\"雨\"}]",
+              "timeout": 0,
+              "limit": 3
+            },
+            "output": "模拟输入错误：1至5次尝试，耗时0至30整数秒，超时1至10，次数1至5。"
+          }
+        ]
+      },
+      {
+        "title": "最大尝试次数必须有上限",
+        "prompt": "错误版处理所有记录，超过上限仍继续。恢复切片，检查恰好上限成功与耗尽失败。",
+        "starter": "import json\n\ndef parse(text,timeout,limit):\n    if not 1<=timeout<=10 or not 1<=limit<=5:return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or not 1<=len(rows)<=5:return None\n    for r in rows:\n        if not isinstance(r,dict) or type(r.get(\"耗时\")) is not int or not 0<=r[\"耗时\"]<=30 or r.get(\"状态\") not in (\"成功\",\"超时\",\"错误\"):return None\n        if r[\"状态\"]==\"成功\" and not isinstance(r.get(\"数据\"),str):return None\n    return rows\n\ndef simulate(rows,timeout,limit):\n    trace=[];elapsed=0\n    for i,r in enumerate(rows,1):\n        start=elapsed;used=min(r[\"耗时\"],timeout);elapsed+=used\n        state=\"超时\" if r[\"耗时\"]>timeout else r[\"状态\"]\n        trace.append((i,start,elapsed,state))\n        if state==\"成功\":return r[\"数据\"],trace\n    raise TimeoutError(trace)\n\ndef experiment(text,timeout,limit):\n    rows=parse(text,timeout,limit)\n    if rows is None:\n        print(\"模拟输入错误：1至5次尝试，耗时0至30整数秒，超时1至10，次数1至5。\");return\n    try:\n        result,trace=simulate(rows,timeout,limit)\n        final=result\n    except TimeoutError as exc:\n        trace=exc.args[0];final=\"ERROR:TimeoutError\"\n    print(\"离线模拟传输（虚拟秒，不等待，不联网）\")\n    for i,a,b,state in trace:print(f\"尝试{i}：{state}，虚拟区间 {a}–{b} 秒\")\n    print(f\"实际尝试次数：{len(trace)}；虚拟总秒：{trace[-1][2]}\")\n    print(\"最终：\"+final)\n    print(\"柱为各次虚拟耗时，小圆表示成功，其他状态见文字。\")\n    print(\"LINE 20 20 460 20\")\n    scale=max(1,trace[-1][2])\n    for i,a,b,state in trace:\n        x=30+400*a//scale;y=35+58*(i-1);end=30+400*b//scale\n        if a==b:print(f\"DOT {x} {y+12} 4\")\n        else:print(f\"POLYGON {x},{y} {end},{y} {end},{y+24} {x},{y+24}\")\n        if state==\"成功\":print(f\"DOT {end} {y+12} 8\")\n\nexperiment(text,timeout,limit)",
+        "hints": [
+          "最大次数不是无限重试。",
+          "只读取尝试列表前limit项。",
+          "恢复 enumerate(rows[:limit],1)。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"成功\",\"数据\":\"雨\"}]",
+              "timeout": 3,
+              "limit": 1
+            },
+            "output": "离线模拟传输（虚拟秒，不等待，不联网）\n尝试1：超时，虚拟区间 0–3 秒\n实际尝试次数：1；虚拟总秒：3\n最终：ERROR:TimeoutError\n柱为各次虚拟耗时，小圆表示成功，其他状态见文字。\nLINE 20 20 460 20\nPOLYGON 30,35 430,35 430,59 30,59"
+          },
+          {
+            "inputs": {
+              "text": "[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"错误\"},{\"耗时\":2,\"状态\":\"成功\",\"数据\":\"雨\"}]",
+              "timeout": 3,
+              "limit": 2
+            },
+            "output": "离线模拟传输（虚拟秒，不等待，不联网）\n尝试1：超时，虚拟区间 0–3 秒\n尝试2：错误，虚拟区间 3–5 秒\n实际尝试次数：2；虚拟总秒：5\n最终：ERROR:TimeoutError\n柱为各次虚拟耗时，小圆表示成功，其他状态见文字。\nLINE 20 20 460 20\nPOLYGON 30,35 270,35 270,59 30,59\nPOLYGON 270,93 430,93 430,117 270,117"
+          },
+          {
+            "inputs": {
+              "text": "[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"错误\"},{\"耗时\":2,\"状态\":\"成功\",\"数据\":\"雨\"}]",
+              "timeout": 3,
+              "limit": 3
+            },
+            "output": "离线模拟传输（虚拟秒，不等待，不联网）\n尝试1：超时，虚拟区间 0–3 秒\n尝试2：错误，虚拟区间 3–5 秒\n尝试3：成功，虚拟区间 5–7 秒\n实际尝试次数：3；虚拟总秒：7\n最终：雨\n柱为各次虚拟耗时，小圆表示成功，其他状态见文字。\nLINE 20 20 460 20\nPOLYGON 30,35 201,35 201,59 30,59\nPOLYGON 201,93 315,93 315,117 201,117\nPOLYGON 315,151 430,151 430,175 315,175\nDOT 430 163 8"
+          },
+          {
+            "inputs": {
+              "text": "[{\"耗时\":2,\"状态\":\"成功\",\"数据\":\"雨\"}]",
+              "timeout": 3,
+              "limit": 1
+            },
+            "output": "离线模拟传输（虚拟秒，不等待，不联网）\n尝试1：成功，虚拟区间 0–2 秒\n实际尝试次数：1；虚拟总秒：2\n最终：雨\n柱为各次虚拟耗时，小圆表示成功，其他状态见文字。\nLINE 20 20 460 20\nPOLYGON 30,35 430,35 430,59 30,59\nDOT 430 47 8"
+          },
+          {
+            "inputs": {
+              "text": "[{\"耗时\":2,\"状态\":\"错误\"},{\"耗时\":2,\"状态\":\"错误\"}]",
+              "timeout": 3,
+              "limit": 1
+            },
+            "output": "离线模拟传输（虚拟秒，不等待，不联网）\n尝试1：错误，虚拟区间 0–2 秒\n实际尝试次数：1；虚拟总秒：2\n最终：ERROR:TimeoutError\n柱为各次虚拟耗时，小圆表示成功，其他状态见文字。\nLINE 20 20 460 20\nPOLYGON 30,35 430,35 430,59 30,59"
+          },
+          {
+            "inputs": {
+              "text": "[]",
+              "timeout": 3,
+              "limit": 1
+            },
+            "output": "模拟输入错误：1至5次尝试，耗时0至30整数秒，超时1至10，次数1至5。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给虚拟重试观察器取名，修复时间轴固定宽度。调节阈值、次数、晚到成功及零虚拟耗时，观察真实决策；全部失败时明确显示TimeoutError，不使用真实地址或联网。",
+      "starter": "import json\n\ndef parse(text,timeout,limit):\n    if not 1<=timeout<=10 or not 1<=limit<=5:return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or not 1<=len(rows)<=5:return None\n    for r in rows:\n        if not isinstance(r,dict) or type(r.get(\"耗时\")) is not int or not 0<=r[\"耗时\"]<=30 or r.get(\"状态\") not in (\"成功\",\"超时\",\"错误\"):return None\n        if r[\"状态\"]==\"成功\" and not isinstance(r.get(\"数据\"),str):return None\n    return rows\n\ndef simulate(rows,timeout,limit):\n    trace=[];elapsed=0\n    for i,r in enumerate(rows[:limit],1):\n        start=elapsed;used=min(r[\"耗时\"],timeout);elapsed+=used\n        state=\"超时\" if r[\"耗时\"]>timeout else r[\"状态\"]\n        trace.append((i,start,elapsed,state))\n        if state==\"成功\":return r[\"数据\"],trace\n    raise TimeoutError(trace)\n\ndef experiment(text,timeout,limit):\n    rows=parse(text,timeout,limit)\n    if rows is None:\n        print(\"模拟输入错误：1至5次尝试，耗时0至30整数秒，超时1至10，次数1至5。\");return\n    try:\n        result,trace=simulate(rows,timeout,limit)\n        final=result\n    except TimeoutError as exc:\n        trace=exc.args[0];final=\"ERROR:TimeoutError\"\n    print(\"离线模拟传输（虚拟秒，不等待，不联网）\")\n    for i,a,b,state in trace:print(f\"尝试{i}：{state}，虚拟区间 {a}–{b} 秒\")\n    print(f\"实际尝试次数：{len(trace)}；虚拟总秒：{trace[-1][2]}\")\n    print(\"最终：\"+final)\n    print(\"柱为各次虚拟耗时，小圆表示成功，其他状态见文字。\")\n    print(\"LINE 20 20 460 20\")\n    scale=max(1,trace[-1][2])\n    for i,a,b,state in trace:\n        x=30+400*a//scale;y=35+58*(i-1);end=x+25  # TODO: 使用虚拟结束时刻\n        if a==b:print(f\"DOT {x} {y+12} 4\")\n        else:print(f\"POLYGON {x},{y} {end},{y} {end},{y+24} {x},{y+24}\")\n        if state==\"成功\":print(f\"DOT {end} {y+12} 8\")\n\nexperiment(text,timeout,limit)"
+    }
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "pythonVersion": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "cases": [
+    {
+      "gate": 1,
+      "inputs": {
+        "text": "User-agent: 小爬虫|Disallow: /a/||User-agent: *|Disallow: /b/",
+        "path": "/b/page",
+        "agent": "小爬虫"
+      },
+      "actual": "离线示例规则判断（没有网站请求）\n使用分组：小爬虫\n匹配规则数量：0\n生效规则：无\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180",
+      "wrongStarter": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：1\ndisallow /b/\n生效规则：disallow /b/\n结果：禁止\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,156 70,156 70,180\nDOT 55 35 10",
+      "negativeDetected": true
+    },
+    {
+      "gate": 1,
+      "inputs": {
+        "text": "User-agent: 小爬虫|Disallow: /a/||User-agent: *|Disallow: /b/",
+        "path": "/a/page",
+        "agent": "小爬虫"
+      },
+      "actual": "离线示例规则判断（没有网站请求）\n使用分组：小爬虫\n匹配规则数量：1\ndisallow /a/\n生效规则：disallow /a/\n结果：禁止\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,156 70,156 70,180\nDOT 55 35 10",
+      "wrongStarter": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：0\n生效规则：无\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180",
+      "negativeDetected": true
+    },
+    {
+      "gate": 1,
+      "inputs": {
+        "text": "User-agent: 小爬虫|Disallow: /a/||User-agent: *|Disallow: /b/",
+        "path": "/b/page",
+        "agent": "其他"
+      },
+      "actual": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：1\ndisallow /b/\n生效规则：disallow /b/\n结果：禁止\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,156 70,156 70,180\nDOT 55 35 10",
+      "wrongStarter": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：1\ndisallow /b/\n生效规则：disallow /b/\n结果：禁止\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,156 70,156 70,180\nDOT 55 35 10",
+      "negativeDetected": false
+    },
+    {
+      "gate": 1,
+      "inputs": {
+        "text": "User-agent: *|Disallow: /private/|Allow: /private/public/",
+        "path": "/private/data",
+        "agent": "*"
+      },
+      "actual": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：1\ndisallow /private/\n生效规则：disallow /private/\n结果：禁止\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,108 70,108 70,180\nDOT 55 35 10",
+      "wrongStarter": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：1\ndisallow /private/\n生效规则：disallow /private/\n结果：禁止\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,108 70,108 70,180\nDOT 55 35 10",
+      "negativeDetected": false
+    },
+    {
+      "gate": 1,
+      "inputs": {
+        "text": "User-agent: *|Disallow: /private/|Allow: /private/public/",
+        "path": "/public/page",
+        "agent": "*"
+      },
+      "actual": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：0\n生效规则：无\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180",
+      "wrongStarter": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：0\n生效规则：无\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180",
+      "negativeDetected": false
+    },
+    {
+      "gate": 1,
+      "inputs": {
+        "text": "User-agent: *|Disallow: /private/|Allow: /private/public/",
+        "path": "private/data",
+        "agent": "*"
+      },
+      "actual": "模拟规则输入错误：仅本地示例规则和斜杠开头的简化路径，不输入真实网址。",
+      "wrongStarter": "模拟规则输入错误：仅本地示例规则和斜杠开头的简化路径，不输入真实网址。",
+      "negativeDetected": false
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "text": "User-agent: *|Disallow: /private/|Allow: /private/public/",
+        "path": "/private/public/page",
+        "agent": "*"
+      },
+      "actual": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：2\ndisallow /private/\nallow /private/public/\n生效规则：allow /private/public/\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,108 70,108 70,180\nPOLYGON 88,180 88,52 118,52 118,180\nDOT 103 35 10",
+      "wrongStarter": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：2\ndisallow /private/\nallow /private/public/\n生效规则：disallow /private/\n结果：禁止\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,108 70,108 70,180\nDOT 55 35 10\nPOLYGON 88,180 88,52 118,52 118,180",
+      "negativeDetected": true
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "text": "User-agent: *|Allow: /a/|Disallow: /a/hidden/",
+        "path": "/a/hidden/item",
+        "agent": "*"
+      },
+      "actual": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：2\nallow /a/\ndisallow /a/hidden/\n生效规则：disallow /a/hidden/\n结果：禁止\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,156 70,156 70,180\nPOLYGON 88,180 88,100 118,100 118,180\nDOT 103 35 10",
+      "wrongStarter": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：2\nallow /a/\ndisallow /a/hidden/\n生效规则：allow /a/\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,156 70,156 70,180\nDOT 55 35 10\nPOLYGON 88,180 88,100 118,100 118,180",
+      "negativeDetected": true
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "text": "User-agent: *|Disallow: /a/|Allow: /a/",
+        "path": "/a/x",
+        "agent": "*"
+      },
+      "actual": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：2\ndisallow /a/\nallow /a/\n生效规则：allow /a/\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,156 70,156 70,180\nPOLYGON 88,180 88,156 118,156 118,180\nDOT 103 35 10",
+      "wrongStarter": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：2\ndisallow /a/\nallow /a/\n生效规则：disallow /a/\n结果：禁止\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,156 70,156 70,180\nDOT 55 35 10\nPOLYGON 88,180 88,156 118,156 118,180",
+      "negativeDetected": true
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "text": "User-agent: *|Disallow: /private/|Allow: /private/public/",
+        "path": "/private/data",
+        "agent": "*"
+      },
+      "actual": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：1\ndisallow /private/\n生效规则：disallow /private/\n结果：禁止\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,108 70,108 70,180\nDOT 55 35 10",
+      "wrongStarter": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：1\ndisallow /private/\n生效规则：disallow /private/\n结果：禁止\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,108 70,108 70,180\nDOT 55 35 10",
+      "negativeDetected": false
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "text": "User-agent: *|Disallow:",
+        "path": "/a",
+        "agent": "*"
+      },
+      "actual": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：0\n生效规则：无\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180",
+      "wrongStarter": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：0\n生效规则：无\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180",
+      "negativeDetected": false
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "text": "User-agent: *|Disallow: /private/|Allow: /private/public/",
+        "path": "/public/page",
+        "agent": "*"
+      },
+      "actual": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：0\n生效规则：无\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180",
+      "wrongStarter": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：0\n生效规则：无\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180",
+      "negativeDetected": false
+    }
+  ],
+  "ruleChecks": 3885,
+  "legacyFixtures": 5,
+  "practice": [
+    {
+      "inputs": {
+        "text": "User-agent: *|Disallow: /private/|Allow: /private/public/",
+        "path": "/private/public/page",
+        "agent": "*"
+      },
+      "actual": "我的本地规则观察器\n离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：2\ndisallow /private/\nallow /private/public/\n生效规则：allow /private/public/\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,108 70,108 70,180\nPOLYGON 88,180 88,52 118,52 118,180\nDOT 103 35 10"
+    },
+    {
+      "inputs": {
+        "text": "User-agent: *|Disallow: /private/|Allow: /private/public/",
+        "path": "/private/data",
+        "agent": "*"
+      },
+      "actual": "我的本地规则观察器\n离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：1\ndisallow /private/\n生效规则：disallow /private/\n结果：禁止\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,108 70,108 70,180\nDOT 55 35 10"
+    },
+    {
+      "inputs": {
+        "text": "User-agent: *|Disallow: /private/|Allow: /private/public/",
+        "path": "/public/page",
+        "agent": "*"
+      },
+      "actual": "我的本地规则观察器\n离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：0\n生效规则：无\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180"
+    },
+    {
+      "inputs": {
+        "text": "User-agent: 小爬虫|Disallow: /a/||User-agent: *|Disallow: /b/",
+        "path": "/b/page",
+        "agent": "小爬虫"
+      },
+      "actual": "我的本地规则观察器\n离线示例规则判断（没有网站请求）\n使用分组：小爬虫\n匹配规则数量：0\n生效规则：无\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180"
+    },
+    {
+      "inputs": {
+        "text": "User-agent: 小爬虫|Disallow: /a/||User-agent: *|Disallow: /b/",
+        "path": "/a/page",
+        "agent": "小爬虫"
+      },
+      "actual": "我的本地规则观察器\n离线示例规则判断（没有网站请求）\n使用分组：小爬虫\n匹配规则数量：1\ndisallow /a/\n生效规则：disallow /a/\n结果：禁止\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,156 70,156 70,180\nDOT 55 35 10"
+    },
+    {
+      "inputs": {
+        "text": "User-agent: 小爬虫|Disallow: /a/||User-agent: *|Disallow: /b/",
+        "path": "/b/page",
+        "agent": "其他"
+      },
+      "actual": "我的本地规则观察器\n离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：1\ndisallow /b/\n生效规则：disallow /b/\n结果：禁止\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,156 70,156 70,180\nDOT 55 35 10"
+    },
+    {
+      "inputs": {
+        "text": "User-agent: *|Allow: /a/|Disallow: /a/deep/",
+        "path": "/a/deep/x",
+        "agent": "*"
+      },
+      "actual": "我的本地规则观察器\n离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：2\nallow /a/\ndisallow /a/deep/\n生效规则：disallow /a/deep/\n结果：禁止\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,156 70,156 70,180\nPOLYGON 88,180 88,116 118,116 118,180\nDOT 103 35 10"
+    },
+    {
+      "inputs": {
+        "text": "User-agent: *|Allow: /a/|Disallow: /a/",
+        "path": "/a/x",
+        "agent": "*"
+      },
+      "actual": "我的本地规则观察器\n离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：2\nallow /a/\ndisallow /a/\n生效规则：allow /a/\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,156 70,156 70,180\nDOT 55 35 10\nPOLYGON 88,180 88,156 118,156 118,180"
+    },
+    {
+      "inputs": {
+        "text": "User-agent: *|Disallow:",
+        "path": "/a",
+        "agent": "*"
+      },
+      "actual": "我的本地规则观察器\n离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：0\n生效规则：无\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180"
+    },
+    {
+      "inputs": {
+        "text": "User-agent: *|Disallow: /private/|Allow: /private/public/",
+        "path": "private/data",
+        "agent": "*"
+      },
+      "actual": "我的本地规则观察器\n模拟规则输入错误：仅本地示例规则和斜杠开头的简化路径，不输入真实网址。"
+    }
+  ],
+  "practiceUnrepaired": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：2\ndisallow /private/\nallow /private/public/\n生效规则：allow /private/public/\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,108 70,108 70,180\nPOLYGON 88,180 88,52 118,52 118,180",
+  "demoActual": "离线示例规则判断（没有网站请求）\n使用分组：*\n匹配规则数量：2\ndisallow /private/\nallow /private/public/\n生效规则：allow /private/public/\n结果：允许\n允许不等于获得真实访问授权；实际访问还需网站许可与规则，课堂不执行。\nLINE 20 180 460 180\nPOLYGON 40,180 40,108 70,108 70,180\nPOLYGON 88,180 88,52 118,52 118,180\nDOT 103 35 10"
+}

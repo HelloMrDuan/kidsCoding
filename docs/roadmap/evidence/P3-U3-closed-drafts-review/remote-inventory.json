@@ -1,0 +1,188 @@
+[
+  {
+    "n": 321,
+    "state": "closed",
+    "merged": false,
+    "draft": true,
+    "head": "2516dd84d3d4960eae4570f78853a23e73d3955a",
+    "base": "4f4f7aa07be40b1ec2f45f1900c8b365a21c434a",
+    "title": "P3-U3-L01: 理解请求与响应，HTTP响应文本解析",
+    "comments": 0,
+    "sha": "0d92df403e0fb1ed39d3ec2ddfef7b05291efd29",
+    "runs": [
+      {
+        "id": 41037178112,
+        "name": "deploy-pipeline",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037178301,
+        "name": "KidsCoding curriculum content checks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037178349,
+        "name": "KidsCoding mandatory task accountability",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "n": 325,
+    "state": "closed",
+    "merged": false,
+    "draft": true,
+    "head": "2020b5b7eaf167a10bbe7d841cea52df38df7e3d",
+    "base": "4f4f7aa07be40b1ec2f45f1900c8b365a21c434a",
+    "title": "P3-U3-L02: 读取公共天气接口，模拟JSON按日期查找",
+    "comments": 0,
+    "sha": "84941bf8bf116a4807ca0803d54ee39e544d1f7d",
+    "runs": [
+      {
+        "id": 41037185041,
+        "name": "deploy-pipeline",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037185073,
+        "name": "KidsCoding curriculum content checks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037185126,
+        "name": "KidsCoding mandatory task accountability",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "n": 328,
+    "state": "closed",
+    "merged": false,
+    "draft": true,
+    "head": "ae9270a39a880d940f52c906aa8ec0ba761e3b38",
+    "base": "2d91ec39fca011f8568de08129e3aeddbdefc6bf",
+    "title": "P3-U3-L03: 处理网络超时，模拟尝试重试与超时判定",
+    "comments": 0,
+    "sha": "6cae94f8ea1b68d98e0f405ac94951279688da27",
+    "runs": [
+      {
+        "id": 41037183754,
+        "name": "deploy-pipeline",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037183741,
+        "name": "KidsCoding curriculum content checks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037183629,
+        "name": "KidsCoding mandatory task accountability",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "n": 332,
+    "state": "closed",
+    "merged": false,
+    "draft": true,
+    "head": "6659a448392e3d3c8af585c44eb4f9d9d57b6ba6",
+    "base": "2d91ec39fca011f8568de08129e3aeddbdefc6bf",
+    "title": "P3-U3-L04: 使用环境变量保管密钥，模拟环境变量脱敏读取",
+    "comments": 0,
+    "sha": "14eeec50ad8b72dacb3ca9209237aa4ef14383cc",
+    "runs": [
+      {
+        "id": 41037191240,
+        "name": "deploy-pipeline",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037191184,
+        "name": "KidsCoding mandatory task accountability",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037191101,
+        "name": "KidsCoding curriculum content checks",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "n": 335,
+    "state": "closed",
+    "merged": false,
+    "draft": true,
+    "head": "af6b403961265726002ef873e874414762e332b6",
+    "base": "2d91ec39fca011f8568de08129e3aeddbdefc6bf",
+    "title": "P3-U3-L05: 遵守网站访问规则，robots.txt最长前缀匹配",
+    "comments": 0,
+    "sha": "6d4b4d83f91ec399c734cfd2fdbe076277c84e2a",
+    "runs": [
+      {
+        "id": 41037196872,
+        "name": "KidsCoding curriculum content checks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037196854,
+        "name": "deploy-pipeline",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037196902,
+        "name": "KidsCoding mandatory task accountability",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "n": 339,
+    "state": "closed",
+    "merged": false,
+    "draft": true,
+    "head": "aa026589dc7a6cbfb7a5fd612757bfd62b8bd894",
+    "base": "2d91ec39fca011f8568de08129e3aeddbdefc6bf",
+    "title": "P3-U3-L06: 制作天气提醒助手，robots密钥天气整合",
+    "comments": 0,
+    "sha": "91d119f7cfc7e381edb2e18751e3f169ce9196f7",
+    "runs": [
+      {
+        "id": 41156894946,
+        "name": "KidsCoding curriculum content checks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41156895045,
+        "name": "deploy-pipeline",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41156895078,
+        "name": "KidsCoding mandatory task accountability",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  }
+]

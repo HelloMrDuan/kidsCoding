@@ -1,0 +1,22 @@
+REAL_DEMO {"bars":["30,40 270,40 270,65 30,65","270,105 430,105 430,130 270,130"],"dots":[["430","117","8"]]}
+REAL_STARTER_FAIL 1 3
+REAL_GATE 1 6 passed
+REAL_STARTER_FAIL 2 2
+REAL_GATE 2 6 passed
+REAL_PRACTICE {"rules":"User-agent: *|Disallow: /admin/","scenario":1,"text":"[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]","timeout":3,"cap":3} 第1次：超时；虚拟 0–3 秒 | 第2次：成功；虚拟 3–5 秒 {"bars":["30,40 55,40 55,65 30,65","270,105 295,105 295,130 270,130"],"dots":[["295","117","8"]]}
+REAL_PRACTICE {"rules":"User-agent: *|Disallow: /admin/","scenario":1,"text":"[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]","timeout":3,"cap":3} 第1次：超时；虚拟 0–3 秒 | 第2次：成功；虚拟 3–5 秒 {"bars":["30,40 270,40 270,65 30,65","270,105 430,105 430,130 270,130"],"dots":[["430","117","8"]]}
+REAL_PRACTICE {"rules":"User-agent: *|Disallow: /admin/","scenario":1,"text":"[{\"耗时\":7,\"状态\":\"成功\",\"温度\":32,\"状况\":\"晴\"},{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]","timeout":3,"cap":3} 第1次：超时；虚拟 0–3 秒 | 第2次：成功；虚拟 3–5 秒 {"bars":["30,40 270,40 270,65 30,65","270,105 430,105 430,130 270,130"],"dots":[["430","117","8"]]}
+REAL_PRACTICE {"rules":"User-agent: *|Disallow: /admin/","scenario":1,"text":"[{\"耗时\":7,\"状态\":\"成功\",\"温度\":32,\"状况\":\"晴\"}]","timeout":3,"cap":3} 第1次：超时；虚拟 0–3 秒 {"bars":["30,40 430,40 430,65 30,65"],"dots":[]}
+REAL_PRACTICE {"rules":"User-agent: *|Disallow: /admin/","scenario":1,"text":"[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]","timeout":3,"cap":1} 第1次：超时；虚拟 0–3 秒 {"bars":["30,40 430,40 430,65 30,65"],"dots":[]}
+REAL_PRACTICE {"rules":"User-agent: *|Disallow: /weather","scenario":1,"text":"[{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]","timeout":3,"cap":3}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"rules":"User-agent: *|Disallow: /admin/","scenario":2,"text":"[{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]","timeout":3,"cap":3}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"rules":"User-agent: *|Disallow: /admin/","scenario":1,"text":"[{\"耗时\":0,\"状态\":\"成功\",\"温度\":-5,\"状况\":\"雪\"}]","timeout":3,"cap":3} 第1次：成功；虚拟 0–0 秒 {"bars":[],"dots":[["30","52","4"],["30","52","8"]]}
+REAL_PRACTICE {"rules":"User-agent: *|Disallow: /admin/","scenario":1,"text":"[{\"耗时\":2,\"状态\":\"成功\",\"温度\":35,\"状况\":\"晴\"}]","timeout":3,"cap":3} 第1次：成功；虚拟 0–2 秒 {"bars":["30,40 430,40 430,65 30,65"],"dots":[["430","52","8"]]}
+REAL_PRACTICE {"rules":"bad","scenario":1,"text":"[{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]","timeout":3,"cap":3}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"rules":"User-agent: *|Disallow: /admin/","scenario":1,"text":"[]","timeout":3,"cap":3}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"rules":"User-agent: *|Disallow: /admin/","scenario":1,"text":"[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]","timeout":3,"cap":3} 第1次：超时；虚拟 0–3 秒 | 第2次：成功；虚拟 3–5 秒 {"bars":["30,40 270,40 270,65 30,65","270,105 430,105 430,130 270,130"],"dots":[["430","117","8"]]}
+REAL_PRACTICE {"rules":"User-agent: *|Disallow: /admin/","scenario":1,"text":"[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]","timeout":3,"cap":3} 第1次：超时；虚拟 0–3 秒 | 第2次：成功；虚拟 3–5 秒 {"bars":["30,40 270,40 270,65 30,65","270,105 430,105 430,130 270,130"],"dots":[["430","117","8"]]}
+REAL_DRAFT_REOPEN
+VIEWPORT 768 1024 {"width":768,"scroll":768}
+VIEWPORT 375 812 {"width":375,"scroll":375}
+REAL_DRAFT_REOPEN; actual synthetic policy, dummy config, virtual acquisition and reminder, no networking or real sleep, local early preview, no formal grade or portfolio submission

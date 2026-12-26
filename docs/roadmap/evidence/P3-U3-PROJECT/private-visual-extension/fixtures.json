@@ -1,0 +1,214 @@
+{
+  "reference": "import json,re\n\ndef local_rule(text):\n    rules=[];group=False\n    for line in text.replace(\"|\",\"\\n\").splitlines():\n        line=line.strip()\n        if not line:group=False;continue\n        a,sep,b=line.partition(\":\");a=a.strip().lower();b=b.strip()\n        if not sep:return None\n        if a==\"user-agent\" and b==\"*\":group=True\n        elif group and a in (\"allow\",\"disallow\"):\n            if b and (not re.fullmatch(r\"/[A-Za-z0-9/_-]*\",b) or \"//\" in b):return None\n            if b:rules.append((a,b))\n        else:return None\n    matches=[(a,b) for a,b in rules if \"/weather\".startswith(b)]\n    best=max(matches,key=lambda x:(len(x[1]),x[0]==\"allow\")) if matches else None\n    return best is None or best[0]==\"allow\"\n\ndef parse_attempts(text):\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or not 1<=len(rows)<=4:return None\n    for r in rows:\n        if not isinstance(r,dict) or type(r.get(\"耗时\")) is not int or not 0<=r[\"耗时\"]<=30 or r.get(\"状态\") not in (\"成功\",\"超时\",\"错误\"):return None\n        if r[\"状态\"]==\"成功\":\n            if type(r.get(\"温度\")) is not int or not -50<=r[\"温度\"]<=60 or r.get(\"状况\") not in (\"晴\",\"雨\",\"阴\",\"雪\",\"多云\"):return None\n    return rows\n\ndef get_weather(rows,timeout,cap):\n    trace=[];elapsed=0\n    for i,r in enumerate(rows[:cap],1):\n        start=elapsed;elapsed+=min(r[\"耗时\"],timeout)\n        state=\"超时\" if r[\"耗时\"]>timeout else r[\"状态\"]\n        trace.append((i,start,elapsed,state))\n        if state==\"成功\":return r,trace\n    return None,trace\n\ndef experiment(rules,scenario,text,timeout,cap):\n    print(\"离线天气提醒项目：固定虚构规则与数据，未联网。\")\n    if scenario not in (1,2,3) or not 1<=timeout<=10 or not 1<=cap<=4:\n        print(\"限制输入无效。\");return\n    allowed=local_rule(rules)\n    if allowed is None:print(\"虚构规则格式错误；停止。\");return\n    if not allowed:print(\"禁止：未执行任何模拟尝试。\");return\n    print(\"本地规则检查通过；不代表真实访问授权。\")\n    # Only an internal dummy config flag: never access real environment.\n    if scenario!=1:print(\"假配置缺失或无效；未执行模拟尝试。\");return\n    print(\"固定假配置检查通过。\")\n    rows=parse_attempts(text)\n    if rows is None:print(\"虚构尝试输入无效；停止。\");return\n    response,trace=get_weather(rows,timeout,cap)\n    for i,a,b,state in trace:print(f\"第{i}次：{state}；虚拟 {a}–{b} 秒\")\n    print(f\"尝试次数：{len(trace)}；虚拟总秒：{trace[-1][2]}\")\n    if response is None:\n        print(\"提醒未生成：模拟TimeoutError。\")\n    else:\n        t=response[\"温度\"];cond=response[\"状况\"]\n        if cond==\"雨\":msg=\"有雨，记得带伞\"\n        elif t>=30:msg=f\"高温{t}度，注意防暑\"\n        elif t<=0:msg=f\"低温{t}度，注意保暖\"\n        else:msg=f\"{cond}，{t}度，天气正常\"\n        print(\"模拟提醒：\"+msg)\n    print(\"虚拟耗时轴；小圆代表成功，不做真实等待。\")\n    print(\"LINE 20 20 460 20\")\n    scale=max(1,trace[-1][2])\n    for i,a,b,state in trace:\n        x=30+400*a//scale;y=40+65*(i-1);end=30+400*b//scale\n        if a==b:print(f\"DOT {x} {y+12} 4\")\n        else:print(f\"POLYGON {x},{y} {end},{y} {end},{y+25} {x},{y+25}\")\n        if state==\"成功\":print(f\"DOT {end} {y+12} 8\")\n\nexperiment(rules,scenario,text,timeout,cap)",
+  "lesson": {
+    "id": "P3-U3-PROJECT",
+    "title": "制作天气提醒助手",
+    "minutes": 45,
+    "theme": "geometry",
+    "recap": "综合项目与L06数据已经就绪的提醒不同：加入L03离线虚拟获取流程，并先遵守模拟规则与固定假配置。",
+    "objectives": [
+      "自己设计虚构尝试数据，拆分模拟规则、配置、获取与提醒。",
+      "先安全停止检查，再有限虚拟重试，过时拒绝，失败不生成天气。",
+      "对比虚拟时轴及结果，保留正常和异常、自定义边界和同伴试验。"
+    ],
+    "story": "不访问真实天气接口。在受控实验里给虚构任务预设传输结果，模拟成功、超时和错误，验证限制条件和提醒。",
+    "concept": "先判断本地虚构规则和固定假配置，失败时零尝试。只用合成记录虚拟获得天气数据，耗时超过时限拒收，最多cap次，失败停止。成功后仅显示虚构天气提示。整个作品不读取真实环境变量、不真实等待、不联网，不能作为实时提醒服务。",
+    "summary": "安全停止、确定性虚拟重试和真实Python判断是三个不同层次。验证的是本地程序行为，不是假装联网。",
+    "next": {
+      "id": "P3-U4-L01",
+      "title": "每周任务清单"
+    },
+    "fields": [
+      {
+        "key": "rules",
+        "label": "虚构本地规则（仅星号组，竖线分行）",
+        "kind": "text",
+        "initial": "User-agent: *|Disallow: /admin/"
+      },
+      {
+        "key": "scenario",
+        "label": "固定假配置号1至3",
+        "kind": "number",
+        "initial": "1"
+      },
+      {
+        "key": "text",
+        "label": "模拟尝试JSON（虚构数据）",
+        "kind": "text",
+        "initial": "[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]"
+      },
+      {
+        "key": "timeout",
+        "label": "虚拟超时秒1至10",
+        "kind": "number",
+        "initial": "3"
+      },
+      {
+        "key": "cap",
+        "label": "模拟最大次数1至4",
+        "kind": "number",
+        "initial": "3"
+      }
+    ],
+    "demo": {
+      "source": "import json,re\n\ndef local_rule(text):\n    rules=[];group=False\n    for line in text.replace(\"|\",\"\\n\").splitlines():\n        line=line.strip()\n        if not line:group=False;continue\n        a,sep,b=line.partition(\":\");a=a.strip().lower();b=b.strip()\n        if not sep:return None\n        if a==\"user-agent\" and b==\"*\":group=True\n        elif group and a in (\"allow\",\"disallow\"):\n            if b and (not re.fullmatch(r\"/[A-Za-z0-9/_-]*\",b) or \"//\" in b):return None\n            if b:rules.append((a,b))\n        else:return None\n    matches=[(a,b) for a,b in rules if \"/weather\".startswith(b)]\n    best=max(matches,key=lambda x:(len(x[1]),x[0]==\"allow\")) if matches else None\n    return best is None or best[0]==\"allow\"\n\ndef parse_attempts(text):\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or not 1<=len(rows)<=4:return None\n    for r in rows:\n        if not isinstance(r,dict) or type(r.get(\"耗时\")) is not int or not 0<=r[\"耗时\"]<=30 or r.get(\"状态\") not in (\"成功\",\"超时\",\"错误\"):return None\n        if r[\"状态\"]==\"成功\":\n            if type(r.get(\"温度\")) is not int or not -50<=r[\"温度\"]<=60 or r.get(\"状况\") not in (\"晴\",\"雨\",\"阴\",\"雪\",\"多云\"):return None\n    return rows\n\ndef get_weather(rows,timeout,cap):\n    trace=[];elapsed=0\n    for i,r in enumerate(rows[:cap],1):\n        start=elapsed;elapsed+=min(r[\"耗时\"],timeout)\n        state=\"超时\" if r[\"耗时\"]>timeout else r[\"状态\"]\n        trace.append((i,start,elapsed,state))\n        if state==\"成功\":return r,trace\n    return None,trace\n\ndef experiment(rules,scenario,text,timeout,cap):\n    print(\"离线天气提醒项目：固定虚构规则与数据，未联网。\")\n    if scenario not in (1,2,3) or not 1<=timeout<=10 or not 1<=cap<=4:\n        print(\"限制输入无效。\");return\n    allowed=local_rule(rules)\n    if allowed is None:print(\"虚构规则格式错误；停止。\");return\n    if not allowed:print(\"禁止：未执行任何模拟尝试。\");return\n    print(\"本地规则检查通过；不代表真实访问授权。\")\n    # Only an internal dummy config flag: never access real environment.\n    if scenario!=1:print(\"假配置缺失或无效；未执行模拟尝试。\");return\n    print(\"固定假配置检查通过。\")\n    rows=parse_attempts(text)\n    if rows is None:print(\"虚构尝试输入无效；停止。\");return\n    response,trace=get_weather(rows,timeout,cap)\n    for i,a,b,state in trace:print(f\"第{i}次：{state}；虚拟 {a}–{b} 秒\")\n    print(f\"尝试次数：{len(trace)}；虚拟总秒：{trace[-1][2]}\")\n    if response is None:\n        print(\"提醒未生成：模拟TimeoutError。\")\n    else:\n        t=response[\"温度\"];cond=response[\"状况\"]\n        if cond==\"雨\":msg=\"有雨，记得带伞\"\n        elif t>=30:msg=f\"高温{t}度，注意防暑\"\n        elif t<=0:msg=f\"低温{t}度，注意保暖\"\n        else:msg=f\"{cond}，{t}度，天气正常\"\n        print(\"模拟提醒：\"+msg)\n    print(\"虚拟耗时轴；小圆代表成功，不做真实等待。\")\n    print(\"LINE 20 20 460 20\")\n    scale=max(1,trace[-1][2])\n    for i,a,b,state in trace:\n        x=30+400*a//scale;y=40+65*(i-1);end=30+400*b//scale\n        if a==b:print(f\"DOT {x} {y+12} 4\")\n        else:print(f\"POLYGON {x},{y} {end},{y} {end},{y+25} {x},{y+25}\")\n        if state==\"成功\":print(f\"DOT {end} {y+12} 8\")\n\nexperiment(rules,scenario,text,timeout,cap)",
+      "inputs": {
+        "rules": "User-agent: *|Disallow: /admin/",
+        "scenario": 1,
+        "text": "[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]",
+        "timeout": 3,
+        "cap": 3
+      }
+    },
+    "gates": [
+      {
+        "title": "虚构规则禁止时零尝试",
+        "prompt": "错误版忽略禁止规则。恢复本地检查，确认先停止且不读后续配置或模拟传输数据。",
+        "starter": "import json,re\n\ndef local_rule(text):\n    rules=[];group=False\n    for line in text.replace(\"|\",\"\\n\").splitlines():\n        line=line.strip()\n        if not line:group=False;continue\n        a,sep,b=line.partition(\":\");a=a.strip().lower();b=b.strip()\n        if not sep:return None\n        if a==\"user-agent\" and b==\"*\":group=True\n        elif group and a in (\"allow\",\"disallow\"):\n            if b and (not re.fullmatch(r\"/[A-Za-z0-9/_-]*\",b) or \"//\" in b):return None\n            if b:rules.append((a,b))\n        else:return None\n    matches=[(a,b) for a,b in rules if \"/weather\".startswith(b)]\n    best=max(matches,key=lambda x:(len(x[1]),x[0]==\"allow\")) if matches else None\n    return best is None or best[0]==\"allow\"\n\ndef parse_attempts(text):\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or not 1<=len(rows)<=4:return None\n    for r in rows:\n        if not isinstance(r,dict) or type(r.get(\"耗时\")) is not int or not 0<=r[\"耗时\"]<=30 or r.get(\"状态\") not in (\"成功\",\"超时\",\"错误\"):return None\n        if r[\"状态\"]==\"成功\":\n            if type(r.get(\"温度\")) is not int or not -50<=r[\"温度\"]<=60 or r.get(\"状况\") not in (\"晴\",\"雨\",\"阴\",\"雪\",\"多云\"):return None\n    return rows\n\ndef get_weather(rows,timeout,cap):\n    trace=[];elapsed=0\n    for i,r in enumerate(rows[:cap],1):\n        start=elapsed;elapsed+=min(r[\"耗时\"],timeout)\n        state=\"超时\" if r[\"耗时\"]>timeout else r[\"状态\"]\n        trace.append((i,start,elapsed,state))\n        if state==\"成功\":return r,trace\n    return None,trace\n\ndef experiment(rules,scenario,text,timeout,cap):\n    print(\"离线天气提醒项目：固定虚构规则与数据，未联网。\")\n    if scenario not in (1,2,3) or not 1<=timeout<=10 or not 1<=cap<=4:\n        print(\"限制输入无效。\");return\n    allowed=local_rule(rules)\n    if allowed is None:print(\"虚构规则格式错误；停止。\");return\n    if False:print(\"禁止：未执行任何模拟尝试。\");return\n    print(\"本地规则检查通过；不代表真实访问授权。\")\n    # Only an internal dummy config flag: never access real environment.\n    if scenario!=1:print(\"假配置缺失或无效；未执行模拟尝试。\");return\n    print(\"固定假配置检查通过。\")\n    rows=parse_attempts(text)\n    if rows is None:print(\"虚构尝试输入无效；停止。\");return\n    response,trace=get_weather(rows,timeout,cap)\n    for i,a,b,state in trace:print(f\"第{i}次：{state}；虚拟 {a}–{b} 秒\")\n    print(f\"尝试次数：{len(trace)}；虚拟总秒：{trace[-1][2]}\")\n    if response is None:\n        print(\"提醒未生成：模拟TimeoutError。\")\n    else:\n        t=response[\"温度\"];cond=response[\"状况\"]\n        if cond==\"雨\":msg=\"有雨，记得带伞\"\n        elif t>=30:msg=f\"高温{t}度，注意防暑\"\n        elif t<=0:msg=f\"低温{t}度，注意保暖\"\n        else:msg=f\"{cond}，{t}度，天气正常\"\n        print(\"模拟提醒：\"+msg)\n    print(\"虚拟耗时轴；小圆代表成功，不做真实等待。\")\n    print(\"LINE 20 20 460 20\")\n    scale=max(1,trace[-1][2])\n    for i,a,b,state in trace:\n        x=30+400*a//scale;y=40+65*(i-1);end=30+400*b//scale\n        if a==b:print(f\"DOT {x} {y+12} 4\")\n        else:print(f\"POLYGON {x},{y} {end},{y} {end},{y+25} {x},{y+25}\")\n        if state==\"成功\":print(f\"DOT {end} {y+12} 8\")\n\nexperiment(rules,scenario,text,timeout,cap)",
+        "hints": [
+          "先判断本地规则。",
+          "禁止时应返回停止，不进入模拟获取。",
+          "恢复 if not allowed:...;return。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "rules": "User-agent: *|Disallow: /weather",
+              "scenario": 1,
+              "text": "[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]",
+              "timeout": 3,
+              "cap": 3
+            },
+            "output": "离线天气提醒项目：固定虚构规则与数据，未联网。\n禁止：未执行任何模拟尝试。"
+          },
+          {
+            "inputs": {
+              "rules": "User-agent: *|Disallow: /weather",
+              "scenario": 2,
+              "text": "[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]",
+              "timeout": 3,
+              "cap": 3
+            },
+            "output": "离线天气提醒项目：固定虚构规则与数据，未联网。\n禁止：未执行任何模拟尝试。"
+          },
+          {
+            "inputs": {
+              "rules": "User-agent: *|Disallow: /weather",
+              "scenario": 1,
+              "text": "[{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]",
+              "timeout": 3,
+              "cap": 3
+            },
+            "output": "离线天气提醒项目：固定虚构规则与数据，未联网。\n禁止：未执行任何模拟尝试。"
+          },
+          {
+            "inputs": {
+              "rules": "User-agent: *|Disallow: /admin/",
+              "scenario": 1,
+              "text": "[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]",
+              "timeout": 3,
+              "cap": 3
+            },
+            "output": "离线天气提醒项目：固定虚构规则与数据，未联网。\n本地规则检查通过；不代表真实访问授权。\n固定假配置检查通过。\n第1次：超时；虚拟 0–3 秒\n第2次：成功；虚拟 3–5 秒\n尝试次数：2；虚拟总秒：5\n模拟提醒：有雨，记得带伞\n虚拟耗时轴；小圆代表成功，不做真实等待。\nLINE 20 20 460 20\nPOLYGON 30,40 270,40 270,65 30,65\nPOLYGON 270,105 430,105 430,130 270,130\nDOT 430 117 8"
+          },
+          {
+            "inputs": {
+              "rules": "User-agent: *|Disallow: /admin/",
+              "scenario": 2,
+              "text": "[{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]",
+              "timeout": 3,
+              "cap": 3
+            },
+            "output": "离线天气提醒项目：固定虚构规则与数据，未联网。\n本地规则检查通过；不代表真实访问授权。\n假配置缺失或无效；未执行模拟尝试。"
+          },
+          {
+            "inputs": {
+              "rules": "bad",
+              "scenario": 1,
+              "text": "[{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]",
+              "timeout": 3,
+              "cap": 3
+            },
+            "output": "离线天气提醒项目：固定虚构规则与数据，未联网。\n虚构规则格式错误；停止。"
+          }
+        ]
+      },
+      {
+        "title": "虚拟重试次数有限",
+        "prompt": "错误版遍历全部记录，超出最大次数仍生成提醒。恢复限制，测试晚到成功和恰好上限。",
+        "starter": "import json,re\n\ndef local_rule(text):\n    rules=[];group=False\n    for line in text.replace(\"|\",\"\\n\").splitlines():\n        line=line.strip()\n        if not line:group=False;continue\n        a,sep,b=line.partition(\":\");a=a.strip().lower();b=b.strip()\n        if not sep:return None\n        if a==\"user-agent\" and b==\"*\":group=True\n        elif group and a in (\"allow\",\"disallow\"):\n            if b and (not re.fullmatch(r\"/[A-Za-z0-9/_-]*\",b) or \"//\" in b):return None\n            if b:rules.append((a,b))\n        else:return None\n    matches=[(a,b) for a,b in rules if \"/weather\".startswith(b)]\n    best=max(matches,key=lambda x:(len(x[1]),x[0]==\"allow\")) if matches else None\n    return best is None or best[0]==\"allow\"\n\ndef parse_attempts(text):\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or not 1<=len(rows)<=4:return None\n    for r in rows:\n        if not isinstance(r,dict) or type(r.get(\"耗时\")) is not int or not 0<=r[\"耗时\"]<=30 or r.get(\"状态\") not in (\"成功\",\"超时\",\"错误\"):return None\n        if r[\"状态\"]==\"成功\":\n            if type(r.get(\"温度\")) is not int or not -50<=r[\"温度\"]<=60 or r.get(\"状况\") not in (\"晴\",\"雨\",\"阴\",\"雪\",\"多云\"):return None\n    return rows\n\ndef get_weather(rows,timeout,cap):\n    trace=[];elapsed=0\n    for i,r in enumerate(rows,1):\n        start=elapsed;elapsed+=min(r[\"耗时\"],timeout)\n        state=\"超时\" if r[\"耗时\"]>timeout else r[\"状态\"]\n        trace.append((i,start,elapsed,state))\n        if state==\"成功\":return r,trace\n    return None,trace\n\ndef experiment(rules,scenario,text,timeout,cap):\n    print(\"离线天气提醒项目：固定虚构规则与数据，未联网。\")\n    if scenario not in (1,2,3) or not 1<=timeout<=10 or not 1<=cap<=4:\n        print(\"限制输入无效。\");return\n    allowed=local_rule(rules)\n    if allowed is None:print(\"虚构规则格式错误；停止。\");return\n    if not allowed:print(\"禁止：未执行任何模拟尝试。\");return\n    print(\"本地规则检查通过；不代表真实访问授权。\")\n    # Only an internal dummy config flag: never access real environment.\n    if scenario!=1:print(\"假配置缺失或无效；未执行模拟尝试。\");return\n    print(\"固定假配置检查通过。\")\n    rows=parse_attempts(text)\n    if rows is None:print(\"虚构尝试输入无效；停止。\");return\n    response,trace=get_weather(rows,timeout,cap)\n    for i,a,b,state in trace:print(f\"第{i}次：{state}；虚拟 {a}–{b} 秒\")\n    print(f\"尝试次数：{len(trace)}；虚拟总秒：{trace[-1][2]}\")\n    if response is None:\n        print(\"提醒未生成：模拟TimeoutError。\")\n    else:\n        t=response[\"温度\"];cond=response[\"状况\"]\n        if cond==\"雨\":msg=\"有雨，记得带伞\"\n        elif t>=30:msg=f\"高温{t}度，注意防暑\"\n        elif t<=0:msg=f\"低温{t}度，注意保暖\"\n        else:msg=f\"{cond}，{t}度，天气正常\"\n        print(\"模拟提醒：\"+msg)\n    print(\"虚拟耗时轴；小圆代表成功，不做真实等待。\")\n    print(\"LINE 20 20 460 20\")\n    scale=max(1,trace[-1][2])\n    for i,a,b,state in trace:\n        x=30+400*a//scale;y=40+65*(i-1);end=30+400*b//scale\n        if a==b:print(f\"DOT {x} {y+12} 4\")\n        else:print(f\"POLYGON {x},{y} {end},{y} {end},{y+25} {x},{y+25}\")\n        if state==\"成功\":print(f\"DOT {end} {y+12} 8\")\n\nexperiment(rules,scenario,text,timeout,cap)",
+        "hints": [
+          "先检查安全前置。",
+          "次数限制cap，超过不尝试。",
+          "恢复 enumerate(rows[:cap],1)。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "rules": "User-agent: *|Disallow: /admin/",
+              "scenario": 1,
+              "text": "[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]",
+              "timeout": 3,
+              "cap": 1
+            },
+            "output": "离线天气提醒项目：固定虚构规则与数据，未联网。\n本地规则检查通过；不代表真实访问授权。\n固定假配置检查通过。\n第1次：超时；虚拟 0–3 秒\n尝试次数：1；虚拟总秒：3\n提醒未生成：模拟TimeoutError。\n虚拟耗时轴；小圆代表成功，不做真实等待。\nLINE 20 20 460 20\nPOLYGON 30,40 430,40 430,65 30,65"
+          },
+          {
+            "inputs": {
+              "rules": "User-agent: *|Disallow: /admin/",
+              "scenario": 1,
+              "text": "[{\"耗时\":7,\"状态\":\"成功\",\"温度\":32,\"状况\":\"晴\"},{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]",
+              "timeout": 3,
+              "cap": 1
+            },
+            "output": "离线天气提醒项目：固定虚构规则与数据，未联网。\n本地规则检查通过；不代表真实访问授权。\n固定假配置检查通过。\n第1次：超时；虚拟 0–3 秒\n尝试次数：1；虚拟总秒：3\n提醒未生成：模拟TimeoutError。\n虚拟耗时轴；小圆代表成功，不做真实等待。\nLINE 20 20 460 20\nPOLYGON 30,40 430,40 430,65 30,65"
+          },
+          {
+            "inputs": {
+              "rules": "User-agent: *|Disallow: /admin/",
+              "scenario": 1,
+              "text": "[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]",
+              "timeout": 3,
+              "cap": 2
+            },
+            "output": "离线天气提醒项目：固定虚构规则与数据，未联网。\n本地规则检查通过；不代表真实访问授权。\n固定假配置检查通过。\n第1次：超时；虚拟 0–3 秒\n第2次：成功；虚拟 3–5 秒\n尝试次数：2；虚拟总秒：5\n模拟提醒：有雨，记得带伞\n虚拟耗时轴；小圆代表成功，不做真实等待。\nLINE 20 20 460 20\nPOLYGON 30,40 270,40 270,65 30,65\nPOLYGON 270,105 430,105 430,130 270,130\nDOT 430 117 8"
+          },
+          {
+            "inputs": {
+              "rules": "User-agent: *|Disallow: /admin/",
+              "scenario": 1,
+              "text": "[{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]",
+              "timeout": 3,
+              "cap": 1
+            },
+            "output": "离线天气提醒项目：固定虚构规则与数据，未联网。\n本地规则检查通过；不代表真实访问授权。\n固定假配置检查通过。\n第1次：成功；虚拟 0–2 秒\n尝试次数：1；虚拟总秒：2\n模拟提醒：有雨，记得带伞\n虚拟耗时轴；小圆代表成功，不做真实等待。\nLINE 20 20 460 20\nPOLYGON 30,40 430,40 430,65 30,65\nDOT 430 52 8"
+          },
+          {
+            "inputs": {
+              "rules": "User-agent: *|Disallow: /admin/",
+              "scenario": 1,
+              "text": "[{\"耗时\":7,\"状态\":\"成功\",\"温度\":32,\"状况\":\"晴\"}]",
+              "timeout": 3,
+              "cap": 1
+            },
+            "output": "离线天气提醒项目：固定虚构规则与数据，未联网。\n本地规则检查通过；不代表真实访问授权。\n固定假配置检查通过。\n第1次：超时；虚拟 0–3 秒\n尝试次数：1；虚拟总秒：3\n提醒未生成：模拟TimeoutError。\n虚拟耗时轴；小圆代表成功，不做真实等待。\nLINE 20 20 460 20\nPOLYGON 30,40 430,40 430,65 30,65"
+          },
+          {
+            "inputs": {
+              "rules": "User-agent: *|Disallow: /admin/",
+              "scenario": 1,
+              "text": "[{\"耗时\":2,\"状态\":\"成功\",\"温度\":18,\"状况\":\"雨\"}]",
+              "timeout": 0,
+              "cap": 1
+            },
+            "output": "离线天气提醒项目：固定虚构规则与数据，未联网。\n限制输入无效。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给虚拟提醒项目取名，修复固定时间轴。设计安全禁止、失效假配置、晚到成功、次数耗尽、雨与高温的虚构场景，说明哪一步停止，记录前后修改及同伴验证。禁止输入真实密钥、真实网址或真实个人数据。",
+      "starter": "import json,re\n\ndef local_rule(text):\n    rules=[];group=False\n    for line in text.replace(\"|\",\"\\n\").splitlines():\n        line=line.strip()\n        if not line:group=False;continue\n        a,sep,b=line.partition(\":\");a=a.strip().lower();b=b.strip()\n        if not sep:return None\n        if a==\"user-agent\" and b==\"*\":group=True\n        elif group and a in (\"allow\",\"disallow\"):\n            if b and (not re.fullmatch(r\"/[A-Za-z0-9/_-]*\",b) or \"//\" in b):return None\n            if b:rules.append((a,b))\n        else:return None\n    matches=[(a,b) for a,b in rules if \"/weather\".startswith(b)]\n    best=max(matches,key=lambda x:(len(x[1]),x[0]==\"allow\")) if matches else None\n    return best is None or best[0]==\"allow\"\n\ndef parse_attempts(text):\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or not 1<=len(rows)<=4:return None\n    for r in rows:\n        if not isinstance(r,dict) or type(r.get(\"耗时\")) is not int or not 0<=r[\"耗时\"]<=30 or r.get(\"状态\") not in (\"成功\",\"超时\",\"错误\"):return None\n        if r[\"状态\"]==\"成功\":\n            if type(r.get(\"温度\")) is not int or not -50<=r[\"温度\"]<=60 or r.get(\"状况\") not in (\"晴\",\"雨\",\"阴\",\"雪\",\"多云\"):return None\n    return rows\n\ndef get_weather(rows,timeout,cap):\n    trace=[];elapsed=0\n    for i,r in enumerate(rows[:cap],1):\n        start=elapsed;elapsed+=min(r[\"耗时\"],timeout)\n        state=\"超时\" if r[\"耗时\"]>timeout else r[\"状态\"]\n        trace.append((i,start,elapsed,state))\n        if state==\"成功\":return r,trace\n    return None,trace\n\ndef experiment(rules,scenario,text,timeout,cap):\n    print(\"离线天气提醒项目：固定虚构规则与数据，未联网。\")\n    if scenario not in (1,2,3) or not 1<=timeout<=10 or not 1<=cap<=4:\n        print(\"限制输入无效。\");return\n    allowed=local_rule(rules)\n    if allowed is None:print(\"虚构规则格式错误；停止。\");return\n    if not allowed:print(\"禁止：未执行任何模拟尝试。\");return\n    print(\"本地规则检查通过；不代表真实访问授权。\")\n    # Only an internal dummy config flag: never access real environment.\n    if scenario!=1:print(\"假配置缺失或无效；未执行模拟尝试。\");return\n    print(\"固定假配置检查通过。\")\n    rows=parse_attempts(text)\n    if rows is None:print(\"虚构尝试输入无效；停止。\");return\n    response,trace=get_weather(rows,timeout,cap)\n    for i,a,b,state in trace:print(f\"第{i}次：{state}；虚拟 {a}–{b} 秒\")\n    print(f\"尝试次数：{len(trace)}；虚拟总秒：{trace[-1][2]}\")\n    if response is None:\n        print(\"提醒未生成：模拟TimeoutError。\")\n    else:\n        t=response[\"温度\"];cond=response[\"状况\"]\n        if cond==\"雨\":msg=\"有雨，记得带伞\"\n        elif t>=30:msg=f\"高温{t}度，注意防暑\"\n        elif t<=0:msg=f\"低温{t}度，注意保暖\"\n        else:msg=f\"{cond}，{t}度，天气正常\"\n        print(\"模拟提醒：\"+msg)\n    print(\"虚拟耗时轴；小圆代表成功，不做真实等待。\")\n    print(\"LINE 20 20 460 20\")\n    scale=max(1,trace[-1][2])\n    for i,a,b,state in trace:\n        x=30+400*a//scale;y=40+65*(i-1);end=x+25  # TODO: 使用真实虚拟时刻\n        if a==b:print(f\"DOT {x} {y+12} 4\")\n        else:print(f\"POLYGON {x},{y} {end},{y} {end},{y+25} {x},{y+25}\")\n        if state==\"成功\":print(f\"DOT {end} {y+12} 8\")\n\nexperiment(rules,scenario,text,timeout,cap)"
+    }
+  }
+}

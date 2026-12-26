@@ -1,0 +1,22 @@
+REAL_DEMO {"bars":["30,35 270,35 270,59 30,59","270,93 430,93 430,117 270,117"],"dots":[["430","105","8"]]}
+REAL_STARTER_FAIL 1 2
+REAL_GATE 1 6 passed
+REAL_STARTER_FAIL 2 3
+REAL_GATE 2 6 passed
+REAL_PRACTICE {"text":"[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"成功\",\"数据\":\"雨\"}]","timeout":3,"limit":3}  {"bars":["30,35 55,35 55,59 30,59","270,93 295,93 295,117 270,117"],"dots":[["295","105","8"]]}
+REAL_PRACTICE {"text":"[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"成功\",\"数据\":\"雨\"}]","timeout":3,"limit":3}  {"bars":["30,35 270,35 270,59 30,59","270,93 430,93 430,117 270,117"],"dots":[["430","105","8"]]}
+REAL_PRACTICE {"text":"[{\"耗时\":7,\"状态\":\"成功\",\"数据\":\"晚到\"},{\"耗时\":3,\"状态\":\"成功\",\"数据\":\"边界\"}]","timeout":3,"limit":3}  {"bars":["30,35 230,35 230,59 30,59","230,93 430,93 430,117 230,117"],"dots":[["430","105","8"]]}
+REAL_PRACTICE {"text":"[{\"耗时\":7,\"状态\":\"成功\",\"数据\":\"晚到\"}]","timeout":3,"limit":3}  {"bars":["30,35 430,35 430,59 30,59"],"dots":[]}
+REAL_PRACTICE {"text":"[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":1,\"状态\":\"成功\",\"数据\":\"晴\"}]","timeout":3,"limit":1}  {"bars":["30,35 430,35 430,59 30,59"],"dots":[]}
+REAL_PRACTICE {"text":"[{\"耗时\":0,\"状态\":\"成功\",\"数据\":\"零秒\"}]","timeout":3,"limit":3}  {"bars":[],"dots":[["30","47","4"],["30","47","8"]]}
+REAL_PRACTICE {"text":"[{\"耗时\":0,\"状态\":\"错误\"},{\"耗时\":0,\"状态\":\"超时\"}]","timeout":3,"limit":3}  {"bars":[],"dots":[["30","47","4"],["30","105","4"]]}
+REAL_PRACTICE {"text":"[{\"耗时\":2,\"状态\":\"成功\",\"数据\":\"晴\"}]","timeout":0,"limit":3}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"[]","timeout":3,"limit":3}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"不是 JSON","timeout":3,"limit":3}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"[{\"耗时\":-1,\"状态\":\"成功\",\"数据\":\"无效\"}]","timeout":3,"limit":3}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"成功\",\"数据\":\"雨\"}]","timeout":3,"limit":3}  {"bars":["30,35 270,35 270,59 30,59","270,93 430,93 430,117 270,117"],"dots":[["430","105","8"]]}
+REAL_PRACTICE {"text":"[{\"耗时\":5,\"状态\":\"超时\"},{\"耗时\":2,\"状态\":\"成功\",\"数据\":\"雨\"}]","timeout":3,"limit":3}  {"bars":["30,35 270,35 270,59 30,59","270,93 430,93 430,117 270,117"],"dots":[["430","105","8"]]}
+REAL_DRAFT_REOPEN
+VIEWPORT 768 1024 {"width":768,"scroll":768}
+VIEWPORT 375 812 {"width":375,"scroll":375}
+REAL_DRAFT_REOPEN; actual deterministic virtual timeout and retry, no networking or real sleep, local early preview, no formal grade or portfolio submission
