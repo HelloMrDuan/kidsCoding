@@ -34,3 +34,6 @@ C1 U3地图/堆/并查集/树/Dijkstra/路径规划和U4建模/测试/边界/空
 
 ### W0-U1固定网页参考
 原#442阶段一L01保留且10项原测试通过。6课+独立项目、10个虚构主题，实际浏览器三视口210正确/210故意错误验证，零外部请求；包含真实h1/p显示、原始data SVG/alt、语义导航/片段跳转、虚构选择表单标签/required validity，无提交和真实个人数据。见 docs/roadmap/evidence/W0-U1-trusted-fixed-browser-spike/。固定参考证据不是正式课堂或任意学员HTML安全审核，状态不变。
+
+### W0-U2固定CSS参考
+六课及独立项目对应盒模型、配色与字体、导航卡片、Flex、Grid、自适应展板，10虚构主题及三视口420真实浏览器验证（210正确/210反例），含实际尺寸、文字对比度、内部导航、布局与无溢出，零外部请求。见 docs/roadmap/evidence/W0-U2-trusted-fixed-browser-spike/。不声称真实课堂、学员任意CSS/HTML安全或独立设备/教研批准。
