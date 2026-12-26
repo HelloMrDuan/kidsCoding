@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kc-c0-wasi-spike/compile-fixed.py", line 15, in <module>
+    assert r.returncode==0,(f,r.stderr)
+           ^^^^^^^^^^^^^^^
+AssertionError: (PosixPath('/workspace/scratch/a834919e6bbe/kidsCoding-restored/docs/roadmap/evidence/C0-U1-native-engine-spike/l01-hello.cpp'), 'wasm-ld: error: /tmp/l01-hello-8dc359.o: undefined symbol: __cxa_allocate_exception\nwasm-ld: error: /tmp/l01-hello-8dc359.o: undefined symbol: __cxa_throw\nwasm-ld: error: /tmp/l01-hello-8dc359.o: undefined symbol: __cxa_allocate_exception\nwasm-ld: error: /tmp/l01-hello-8dc359.o: undefined symbol: __cxa_throw\nclang++: error: linker command failed with exit code 1 (use -v to see invocation)\n')
