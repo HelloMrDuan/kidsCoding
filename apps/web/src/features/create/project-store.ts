@@ -412,9 +412,27 @@ function workName(name: string) {
   return clean
 }
 
+/**
+ * crypto.randomUUID only exists in secure contexts (https / localhost);
+ * on a plain-http origin (e.g. a bare-IP entry) or an old browser it is
+ * undefined and creating a work throws. getRandomValues has no such
+ * restriction, so fall back to building an RFC 4122 version-4 UUID from it.
+ */
+export function newWorkId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID()
+  }
+  const bytes = new Uint8Array(16)
+  crypto.getRandomValues(bytes)
+  bytes[6] = (bytes[6] & 0x0f) | 0x40
+  bytes[8] = (bytes[8] & 0x3f) | 0x80
+  const hex = [...bytes].map((byte) => byte.toString(16).padStart(2, '0')).join('')
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
+}
+
 function newWork(owner: string, name: string, data: WorkData): StoredWork {
   const now = Date.now()
-  return { ...data, owner, id: crypto.randomUUID(), name, createdAt: now, updatedAt: now, revision: 0 }
+  return { ...data, owner, id: newWorkId(), name, createdAt: now, updatedAt: now, revision: 0 }
 }
 
 export function validateData(data: WorkData) {

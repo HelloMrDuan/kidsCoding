@@ -5630,6 +5630,23 @@
         "tests": "PR #680 CI gate pass; fresh cookie jar on http://1.95.85.122:3000 owner stable guest:<uuid>, home 200, classroom 200, health sha cbc0a982; nginx bypass removed"
       },
       "notes": "completed 2026-12-24: PR #680 merged cbc0a982, deployed to Huawei new machine, nginx temporary bypass removed, fresh-visitor acceptance passed. Old image kept as kidscoding-web:backup-2e99b8d6."
+    },
+    {
+      "id": "OPS-109",
+      "title": "创作中心 randomUUID 非安全上下文兼容",
+      "priority": "P1",
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "创作中心新建/复制作品在 http 裸 IP 等非安全上下文下 crypto.randomUUID 不存在，抛错显示在我的作品区。newWorkId 有 randomUUID 用之，否则 getRandomValues 生成 UUIDv4。",
+      "acceptance": [
+        "非安全上下文新建/复制作品不报错，ID 为合法 UUIDv4。",
+        "https 下行为不变。"
+      ],
+      "notes": "2026-12-26 duan 截图报告，本地 vitest 7/7 通过。",
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/682"
+      }
     }
   ]
 }
