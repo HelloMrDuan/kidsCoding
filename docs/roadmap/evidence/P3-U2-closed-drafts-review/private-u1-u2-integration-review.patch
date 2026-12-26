@@ -1,0 +1,199 @@
+--- a/apps/web/src/features/python-lab/python-multi-grade.ts
++++ b/apps/web/src/features/python-lab/python-multi-grade.ts
+@@ -1,4 +1,4 @@
+-export type PythonCase = { function: 'introduce' | 'weather_line' | 'number_or_text' | 'greet_name' | 'make_profile' | 'diary_entry' | 'ledger_row' | 'contact_card' | 'line_chart'; args: readonly [string, string] | readonly [string, string, string]; expected: string }
++export type PythonCase = { function: 'introduce' | 'weather_line' | 'number_or_text' | 'greet_name' | 'make_profile' | 'diary_entry' | 'ledger_row' | 'contact_card' | 'line_chart' | 'clean_filenames' | 'clean_table' | 'avg_median' | 'bar_chart' | 'pie_share' | 'find_outliers' | 'campus_report'; args: readonly [string, string] | readonly [string, string, string]; expected: string }
+ 
+ export const pythonPracticeLessons = {
+   'P0-U1-L02': {
+@@ -153,6 +153,48 @@
+     ],
+     hint: '提示：name = name.strip()，空值先 raise ValueError；try 用 json.loads 解析，失败转 ValueError；列表里按 person.get("姓名") == name 查找，找到就返回 f"姓名：{name}；电话：{person.get(\"电话\", \"\")}"，找不到 raise ValueError。',
+   },
++  'P3-U1-L04': {
++    title: '第4课 · 文件名批量整理',
++    prompt: '编写 clean_filenames(json_text, sep) 函数。先用 json.loads 解析一个文件名的 JSON 列表（接上节 JSON 解析），再批量清理每一个文件名：去除首尾空格、把空格换成 sep（如下划线或短横线）、删除 / \\ : * ? " < > | 等非法字符；sep 为空、清理后为空的文件名、JSON 解析失败、输入不是列表时都抛出 ValueError。最后用 json.dumps（ensure_ascii=False）把清理后的文件名列表写回成 JSON 文本并返回。数据全部是虚构示例。',
++    argLabels: ['文件名 JSON 列表', '空格替换符'],
++    startCode: 'import json\nimport re\n\ndef clean_filenames(json_text, sep):\n    # 先 json.loads 解析列表，再逐个清理，最后 json.dumps 写回\n    return "待完成"',
++    cases: [
++      { function: 'clean_filenames', args: ['["我的 日记.txt", "报告 2026 v1.md", "a/b:c*.txt"]', '_'], expected: '["我的_日记.txt", "报告_2026_v1.md", "abc.txt"]' },
++      { function: 'clean_filenames', args: ['["照片 1.png", "笔记:草稿.md"]', '-'], expected: '["照片-1.png", "笔记草稿.md"]' },
++      { function: 'clean_filenames', args: ['["///"]', '_'], expected: 'ERROR:ValueError' },
++      { function: 'clean_filenames', args: ['不是 JSON', '_'], expected: 'ERROR:ValueError' },
++      { function: 'clean_filenames', args: ['["文件.txt"]', ''], expected: 'ERROR:ValueError' },
++      { function: 'clean_filenames', args: ['{"文件": "a.txt"}', '_'], expected: 'ERROR:ValueError' },
++    ],
++    hint: '提示：sep 为空先 raise ValueError；names = json.loads(json_text)，不是列表就 raise ValueError；每个名字 strip() 后把空格换成 sep，再用 re.sub 删除非法字符，清理后为空就 raise ValueError；最后 return json.dumps(cleaned, ensure_ascii=False)。',
++  },
++  'P3-U1-L05': {
++    title: '第5课 · 数据清洗缺失值',
++    prompt: '编写 clean_table(csv_text, fill_value) 函数。先用 csv.DictReader 读出一张 CSV 表格，再逐行、逐列清洗：把空值（空字符串或只有空格）换成 fill_value，其他值去空格后原样保留；最后用 csv.DictWriter 把同一表头、同一行数、同一顺序的表格写回成 CSV 文本并返回。CSV 为空、没有表头、fill_value 为空时都抛出 ValueError。注意：只替换单个值不算表格清洗，必须整张表读入、清洗、写回，并验证行数不变。数据全部是虚构示例。',
++    argLabels: ['CSV 表格文本', '填充值'],
++    startCode: 'import csv\nimport io\n\ndef clean_table(csv_text, fill_value):\n    # 先 DictReader 读表，再逐格清洗，最后 DictWriter 写回\n    return "待完成"',
++    cases: [
++      { function: 'clean_table', args: ['姓名,分数\n小雨,90\n乐乐,\n阿星,85\n', '0'], expected: '姓名,分数\n小雨,90\n乐乐,0\n阿星,85\n' },
++      { function: 'clean_table', args: ['姓名,城市,分数\n小雨,,90\n乐乐,北京,\n', '未知'], expected: '姓名,城市,分数\n小雨,未知,90\n乐乐,北京,未知\n' },
++      { function: 'clean_table', args: ['', '未知'], expected: 'ERROR:ValueError' },
++      { function: 'clean_table', args: ['姓名,分数\n小雨,90\n', ''], expected: 'ERROR:ValueError' },
++    ],
++    hint: '提示：fill = fill_value.strip()，为空先 raise ValueError；reader = csv.DictReader(io.StringIO(csv_text))，没有 fieldnames 就 raise ValueError；每行把 strip() 后为空的格子换成 fill；用 csv.DictWriter 写回同一 fieldnames，lineterminator="\\n"，行数必须和输入一致。',
++  },
++  'P3-U2-L01': {
++    title: '第1课 · 计算平均与中位数',
++    prompt: '编写 avg_median(json_text, digits) 函数。先用 json.loads 解析一个数字列表，再计算平均数和中位数：平均数是全部数字之和除以个数，中位数是排序后中间的数（偶数个取中间两个的平均）。digits 是保留的小数位数（字符串，如 "1"），结果格式为“平均：X；中位数：Y”，按 digits 保留小数。列表为空、含非数字、JSON 解析失败、digits 不是非负整数时都抛出 ValueError。数据全部是虚构示例。',
++    argLabels: ['数字 JSON 列表', '保留小数位数'],
++    startCode: 'import json\n\ndef avg_median(json_text, digits):\n    # 先 json.loads 解析，再排序求平均和中位数\n    return "待完成"',
++    cases: [
++      { function: 'avg_median', args: ['[10, 20, 30]', '1'], expected: '平均：20.0；中位数：20.0' },
++      { function: 'avg_median', args: ['[10, 20]', '1'], expected: '平均：15.0；中位数：15.0' },
++      { function: 'avg_median', args: ['[5, 1, 9, 3]', '1'], expected: '平均：4.5；中位数：4.0' },
++      { function: 'avg_median', args: ['[]', '1'], expected: 'ERROR:ValueError' },
++      { function: 'avg_median', args: ['[10, "a"]', '1'], expected: 'ERROR:ValueError' },
++    ],
++    hint: '提示：nums = json.loads(json_text)，不是列表、为空、含非数字就 raise ValueError；d = int(digits)，失败或小于 0 就 raise ValueError；排序后，奇数取中间，偶数取中间两个平均；用 f"平均：{avg:.{d}f}；中位数：{med:.{d}f}" 返回。',
++  },
+   'P3-U2-L02': {
+     title: '第2课 · 天气数据折线图',
+     prompt: '编写 line_chart(csv_text, height) 函数。先用 csv.DictReader 读出天气记录表（表头 日期,温度），再把温度归一化到折线图上：温度最低的点在最底行，最高的点在最顶行，中间按比例四舍五入到最近行；每行从左到右按日期顺序画点，有点的列画 *，无点的列留空格，每行去掉尾部空格后按从顶到底拼接成文本折线图并返回。height 是图的高度（行数，字符串，如 "5"）。记录少于 2 条、温度为空或不是数字、height 不是大于 1 的整数、所有温度相同时都抛出 ValueError。数据全部是虚构示例。',
+@@ -167,6 +209,62 @@
+     ],
+     hint: '提示：h = int(height)，小于 2 就 raise ValueError；temps 用 float() 转换，失败或为空就 raise ValueError；记录少于 2 条或最高等于最低就 raise ValueError；每点行号 round((t - 最低) / (最高 - 最低) * (h - 1))，从顶行到底行画 *，每行 rstrip() 后用换行拼接。',
+ 
++  },
++  'P3-U2-L03': {
++    title: '第3课 · 班级运动柱状图',
++    prompt: '编写 bar_chart(csv_text, max_width) 函数。先用 csv.DictReader 读出运动统计表（表头 项目,人数），再按人数比例画文本柱状图：人数最多的项目画满 max_width 个 #，其他项目按人数除以最高人数乘以 max_width 四舍五入（人数大于 0 时至少 1 个 #，人数为 0 时不画 #），每行格式为“项目：### (人数)”，按原顺序拼接返回。max_width 是最长柱子的字符数（字符串，如 "20"）。记录少于 2 条、人数为空、不是数字或为负数、max_width 不是 5 到 40 之间的整数时都抛出 ValueError。数据全部是虚构示例。',
++    argLabels: ['运动统计 CSV 文本', '最长柱子字符数'],
++    startCode: 'import csv\nimport io\n\ndef bar_chart(csv_text, max_width):\n    # 先 DictReader 读表，再按比例画 # 柱状图\n    return "待完成"',
++    cases: [
++      { function: 'bar_chart', args: ['项目,人数\n跑步,30\n跳绳,20\n游泳,10\n', '20'], expected: '跑步：#################### (30)\n跳绳：############# (20)\n游泳：####### (10)' },
++      { function: 'bar_chart', args: ['项目,人数\n篮球,5\n足球,15\n', '10'], expected: '篮球：### (5)\n足球：########## (15)' },
++      { function: 'bar_chart', args: ['项目,人数\n跑步,30\n跳绳,\n', '20'], expected: 'ERROR:ValueError' },
++      { function: 'bar_chart', args: ['项目,人数\n跑步,30\n跳绳,abc\n', '20'], expected: 'ERROR:ValueError' },
++      { function: 'bar_chart', args: ['项目,人数\n跑步,30\n跳绳,20\n', '2'], expected: 'ERROR:ValueError' },
++    ],
++    hint: '提示：w = int(max_width)，不在 5 到 40 之间就 raise ValueError；人数用 int() 转换，失败、为空或为负就 raise ValueError；最高人数记为 mx，长度 round(n / mx * w)，人数大于 0 时至少 1；每行用项目、井号串和人数拼成“项目：井号串 (人数)”。',
++  },
++  'P3-U2-L04': {
++    title: '第4课 · 预算组成饼图',
++    prompt: '编写 pie_share(csv_text, digits) 函数。先用 csv.DictReader 读出预算表（表头 项目,金额），再算每个项目占总预算的百分比：百分比等于金额除以总金额乘以 100，按 digits 保留小数；四舍五入后如果合计不是 100，就把差额加到金额最大的第一项上（差额也按 digits 取整），保证合计恰好是 100。返回每行“项目：金额 (百分比%)”，按原顺序拼接。digits 是保留小数位数（字符串，只能是 0、1、2）。记录少于 2 条、金额为空、不是数字、为负数、总金额为 0、digits 不合法时都抛出 ValueError。数据全部是虚构示例。',
++    argLabels: ['预算 CSV 文本', '保留小数位数'],
++    startCode: 'import csv\nimport io\n\ndef pie_share(csv_text, digits):\n    # 先 DictReader 读表求总金额，再算百分比并补齐合计\n    return "待完成"',
++    cases: [
++      { function: 'pie_share', args: ['项目,金额\n餐饮,300\n交通,200\n学习,500\n', '1'], expected: '餐饮：300 (30.0%)\n交通：200 (20.0%)\n学习：500 (50.0%)' },
++      { function: 'pie_share', args: ['项目,金额\n零食,1\n文具,1\n交通,1\n', '1'], expected: '零食：1 (33.4%)\n文具：1 (33.3%)\n交通：1 (33.3%)' },
++      { function: 'pie_share', args: ['项目,金额\n餐饮,300\n交通,\n', '1'], expected: 'ERROR:ValueError' },
++      { function: 'pie_share', args: ['项目,金额\n餐饮,300\n交通,-50\n', '1'], expected: 'ERROR:ValueError' },
++      { function: 'pie_share', args: ['项目,金额\n餐饮,0\n交通,0\n', '1'], expected: 'ERROR:ValueError' },
++    ],
++    hint: '提示：d = int(digits)，不在 0、1、2 之间就 raise ValueError；金额用 int() 转换，失败、为空或为负就 raise ValueError；总金额为 0 就 raise ValueError；百分比 round(金额 / 总金额 * 100, d)，合计差额加到金额最大的第一项；用 f 串按 digits 格式化百分比。',
++  },
++  'P3-U2-L05': {
++    title: '第5课 · 识别异常数据',
++    prompt: '编写 find_outliers(csv_text, threshold) 函数。先用 csv.DictReader 读出数据表（表头 项目,数值），再算平均数和总体标准差：偏离平均数的绝对值大于 threshold 倍标准差的项目就是异常数据。threshold 是倍数（字符串，如 "1" 或 "2"）。返回异常项目，每行“项目：数值”，按原顺序拼接；没有异常时返回“无异常”。记录少于 3 条、数值为空、不是数字、threshold 不是大于 0 的数字、标准差为 0 时都抛出 ValueError。数据全部是虚构示例。',
++    argLabels: ['数据 CSV 文本', '异常倍数'],
++    startCode: 'import csv\nimport io\nimport math\n\ndef find_outliers(csv_text, threshold):\n    # 先 DictReader 读表，再算平均和标准差找异常\n    return "待完成"',
++    cases: [
++      { function: 'find_outliers', args: ['项目,数值\nA,10\nB,11\nC,10\nD,12\nE,100\n', '1'], expected: 'E：100' },
++      { function: 'find_outliers', args: ['项目,数值\nA,10\nB,11\nC,12\nD,13\n', '2'], expected: '无异常' },
++      { function: 'find_outliers', args: ['项目,数值\nA,10\nB,abc\nC,12\n', '1'], expected: 'ERROR:ValueError' },
++      { function: 'find_outliers', args: ['项目,数值\nA,10\nB,\nC,12\n', '1'], expected: 'ERROR:ValueError' },
++      { function: 'find_outliers', args: ['项目,数值\nA,10\nB,11\nC,12\n', 'abc'], expected: 'ERROR:ValueError' },
++    ],
++    hint: '提示：k = float(threshold)，小于等于 0 就 raise ValueError；数值用 float() 转换，失败或为空就 raise ValueError；记录少于 3 条就 raise ValueError；平均等于数值之和除以个数，标准差等于方差开平方，方差等于每个数与平均差的平方和除以个数；标准差为 0 就 raise ValueError；偏离大于 k 倍标准差的记为异常，没有异常返回无异常；输出用原始数值文本，不要转成浮点再输出，以免 100 变成 100.0。',
++  },
++  'P3-U2-L06': {
++    title: '第6课 · 生成校园数据报告',
++    prompt: '单元作品：编写 campus_report(csv_text, threshold, digits) 函数，把本单元 L01-L05 连起来。先用 csv.DictReader 读出数据表（表头 项目,数值），再依次做四件事：按 L01 算平均和中位数；按 L04 算每个项目占总和的百分比（四舍五入后合计不是 100 时，把差额补到数值最大的第一项）；按 L03 的比例缩放画井号柱状图（最大数值画满 20 个井号，其他按比例四舍五入，大于 0 至少 1 个）；按 L05 用平均和总体标准差找异常（偏离大于 threshold 倍标准差）。返回报告文本，顺序固定为：第一行“平均：X；中位数：Y”，接着“占比：”和每行“项目：数值 (百分比%)”，接着“柱状：”和每行“项目：井号串 (数值)”，接着“异常：”和异常行（没有异常时写“无异常”）。digits 是保留小数位数（字符串，只能是 0、1、2）。记录少于 3 条、数值为空、不是数字、为负数、总和为 0、标准差为 0、threshold 不是大于 0 的数字、digits 不合法时都抛出 ValueError。数据全部是虚构示例。',
++    argLabels: ['数据 CSV 文本', '异常倍数', '保留小数位数'],
++    startCode: 'import csv\nimport io\nimport math\n\ndef campus_report(csv_text, threshold, digits):\n    # 读表、算平均中位数、算占比、画柱状、找异常，拼成报告\n    return "待完成"',
++    cases: [
++      { function: 'campus_report', args: ['项目,数值\n跑步,30\n跳绳,20\n游泳,10\n', '1', '1'], expected: '平均：20.0；中位数：20.0\n占比：\n跑步：30 (50.0%)\n跳绳：20 (33.3%)\n游泳：10 (16.7%)\n柱状：\n跑步：#################### (30)\n跳绳：############# (20)\n游泳：####### (10)\n异常：\n跑步：30\n游泳：10' },
++      { function: 'campus_report', args: ['项目,数值\nA,10\nB,11\nC,12\nD,13\n', '2', '1'], expected: '平均：11.5；中位数：11.5\n占比：\nA：10 (21.7%)\nB：11 (23.9%)\nC：12 (26.1%)\nD：13 (28.3%)\n柱状：\nA：############### (10)\nB：################# (11)\nC：################## (12)\nD：#################### (13)\n异常：\n无异常' },
++      { function: 'campus_report', args: ['项目,数值\nA,10\nB,abc\nC,12\n', '1', '1'], expected: 'ERROR:ValueError' },
++      { function: 'campus_report', args: ['项目,数值\nA,10\nB,\nC,12\n', '1', '1'], expected: 'ERROR:ValueError' },
++      { function: 'campus_report', args: ['项目,数值\nA,10\nB,11\nC,12\n', 'abc', '1'], expected: 'ERROR:ValueError' },
++    ],
++    hint: '提示：先校验 threshold 大于 0、digits 在 0、1、2 之间；数值用 float() 转换，失败、为空或为负就 raise ValueError；记录少于 3 条、总和为 0、标准差为 0 就 raise ValueError；平均中位数按排序求；百分比四舍五入后差额补到最大项；柱状最大数值画满 20 个井号；异常偏离大于 threshold 倍标准差；输出数值用原始文本。',
+   },
+ } as const satisfies Record<string, {title:string; prompt:string; argLabels: readonly string[]; startCode:string; cases: readonly PythonCase[]; hint:string}>
+ 
+--- a/apps/web/src/features/python-lab/python-multi-lab.tsx
++++ b/apps/web/src/features/python-lab/python-multi-lab.tsx
+@@ -20,12 +20,26 @@
+ const CUSTOM_ARG_MAX_LEN: Partial<Record<MultiPythonLessonId, readonly number[]>> = {
+   'P3-U1-L01': [1000],
+   'P3-U1-L03': [200],
++  'P3-U1-L04': [200],
++  'P3-U1-L05': [1000],
++  'P3-U2-L01': [200],
++  'P3-U2-L03': [1000],
++  'P3-U2-L04': [1000],
++  'P3-U2-L05': [1000],
++  'P3-U2-L06': [1000],
+   'P3-U2-L02': [1000],
+ }
+ // 自选参数多行输入表：表里列出的（课节，参数序号）渲染为 textarea，其余为 input。
+ const CUSTOM_ARG_TEXTAREA: Partial<Record<MultiPythonLessonId, readonly number[]>> = {
+   'P3-U1-L01': [0],
+   'P3-U1-L03': [0],
++  'P3-U1-L04': [0],
++  'P3-U1-L05': [0],
++  'P3-U2-L01': [0],
++  'P3-U2-L03': [0],
++  'P3-U2-L04': [0],
++  'P3-U2-L05': [0],
++  'P3-U2-L06': [0],
+   'P3-U2-L02': [0],
+ }
+ 
+@@ -152,7 +166,7 @@
+   function runCustom(){
+     if(customBusy||!ready||!frame.current?.contentWindow)return
+     if(source.length>5000){setCustomResult('代码超过5000字符，无法运行。');return}
+-    if(customArgs.some((a,index)=>a.length>(CUSTOM_ARG_MAX_LEN[lessonId]?.[index]??CUSTOM_ARG_DEFAULT_MAX_LEN))){setCustomResult('自选参数每项最多40字，日记 CSV 文本最多1000字，通讯录 JSON 文本最多200字，天气 CSV 文本最多1000字。');return}
++    if(customArgs.some((a,index)=>a.length>(CUSTOM_ARG_MAX_LEN[lessonId]?.[index]??CUSTOM_ARG_DEFAULT_MAX_LEN))){setCustomResult('自选参数每项最多40字，日记 CSV 文本最多1000字，通讯录 JSON 文本最多200字，天气 CSV 文本最多1000字，文件名 JSON 最多200字、清洗表 CSV 最多1000字。');return}
+     customId.current+=1
+     customActive.current=true
+     customArgsRef.current=[...customArgs]
+--- a/apps/web/public/python-lab-sandbox.html
++++ b/apps/web/public/python-lab-sandbox.html
+@@ -67,11 +67,11 @@
+     // These tests are *local practice*, not a trustworthy exam or server grade.
+     if (event.data.kind === 'RUN_TESTS') {
+       const tests = event.data.tests;
+-      const argCount = {introduce:2, weather_line:2, number_or_text:2, greet_name:2, make_profile:3, diary_entry:2, ledger_row:3, contact_card:2, line_chart:2};
++      const argCount = {introduce:2, weather_line:2, number_or_text:2, greet_name:2, make_profile:3, diary_entry:2, ledger_row:3, contact_card:2, line_chart:2, clean_filenames:2, clean_table:2, avg_median:2, bar_chart:2, pie_share:2, find_outliers:2, campus_report:3};
+       if (!Array.isArray(tests) || tests.length < 2 || tests.length > 6 ||
+           tests.some(t => !t || !Object.prototype.hasOwnProperty.call(argCount, t.function) ||
+                      !Array.isArray(t.args) || t.args.length !== argCount[t.function] ||
+-                     t.args.some((a, i) => typeof a !== 'string' || a.length > (t.function === 'diary_entry' && i === 0 ? 1000 : t.function === 'contact_card' && i === 0 ? 200 : t.function === 'line_chart' && i === 0 ? 1000 : 40)))) {
++                     t.args.some((a, i) => typeof a !== 'string' || a.length > (t.function === 'diary_entry' && i === 0 ? 1000 : t.function === 'contact_card' && i === 0 ? 200 : t.function === 'line_chart' && i === 0 ? 1000 : t.function === 'clean_filenames' && i === 0 ? 200 : t.function === 'clean_table' && i === 0 ? 1000 : t.function === 'avg_median' && i === 0 ? 200 : t.function === 'bar_chart' && i === 0 ? 1000 : t.function === 'pie_share' && i === 0 ? 1000 : t.function === 'find_outliers' && i === 0 ? 1000 : t.function === 'campus_report' && i === 0 ? 1000 : 40)))) {
+         throw new Error('非法练习测试配置');
+       }
+       python.globals.set('__kc_source', source);
+@@ -261,12 +261,12 @@
+       self.postMessage({kind:'RESULT',cases,error:null});
+     } else if (event.data.kind === 'RUN_CUSTOM') {
+       // TQ-005 练习 B：用孩子自选的参数真实调用一次函数，只返回结果，不评分。
+-      const argCount = {introduce:2, weather_line:2, number_or_text:2, greet_name:2, make_profile:3, diary_entry:2, ledger_row:3, contact_card:2, line_chart:2};
++      const argCount = {introduce:2, weather_line:2, number_or_text:2, greet_name:2, make_profile:3, diary_entry:2, ledger_row:3, contact_card:2, line_chart:2, clean_filenames:2, clean_table:2, avg_median:2, bar_chart:2, pie_share:2, find_outliers:2, campus_report:3};
+       const fn = event.data.function;
+       const args = event.data.args;
+       if (!fn || !Object.prototype.hasOwnProperty.call(argCount, fn) ||
+           !Array.isArray(args) || args.length !== argCount[fn] ||
+-          args.some((a, i) => typeof a !== 'string' || a.length > (fn === 'diary_entry' && i === 0 ? 1000 : fn === 'contact_card' && i === 0 ? 200 : fn === 'line_chart' && i === 0 ? 1000 : 40))) {
++          args.some((a, i) => typeof a !== 'string' || a.length > (fn === 'diary_entry' && i === 0 ? 1000 : fn === 'contact_card' && i === 0 ? 200 : fn === 'line_chart' && i === 0 ? 1000 : fn === 'clean_filenames' && i === 0 ? 200 : fn === 'clean_table' && i === 0 ? 1000 : fn === 'avg_median' && i === 0 ? 200 : fn === 'bar_chart' && i === 0 ? 1000 : fn === 'pie_share' && i === 0 ? 1000 : fn === 'find_outliers' && i === 0 ? 1000 : fn === 'campus_report' && i === 0 ? 1000 : 40))) {
+         throw new Error('非法自选输入');
+       }
+       python.globals.set('__kc_source', source);
+--- a/apps/web/src/app/learn/python-lab/[lessonId]/page.tsx
++++ b/apps/web/src/app/learn/python-lab/[lessonId]/page.tsx
+@@ -26,6 +26,7 @@
+     return isCourseReleased(lessonId) ? <PythonUnitClassroom lesson={unitLesson} /> : <CourseNotOpen lessonId={lessonId} />
+   }
+   if (lessonId === PYTHON_TRIAL_LESSON_ID) return <PythonTrialLab />
++  if (['P3-U1-L04','P3-U1-L05','P3-U2-L01','P3-U2-L03','P3-U2-L04','P3-U2-L05','P3-U2-L06'].includes(lessonId) && process.env.KC_LOCAL_P3_INHERITED_PREVIEW!=='1') notFound()
+   if (isMultiPythonLessonId(lessonId)) return <PythonMultiLab lessonId={lessonId} />
+   notFound()
+ }
