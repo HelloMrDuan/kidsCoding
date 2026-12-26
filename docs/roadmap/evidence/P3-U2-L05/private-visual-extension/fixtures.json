@@ -1,0 +1,157 @@
+{
+  "reference": "import csv,io,re\nfrom fractions import Fraction\n\ndef parse(text,threshold):\n    if not re.fullmatch(r\"[0-9](?:\\.[0-9]{1,2})?\",threshold):return None,None\n    t=Fraction(threshold)\n    if not Fraction(1,10)<=t<=5:return None,None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"数值\"]:return None,None\n    rows=[]\n    for row in reader:\n        name=(row.get(\"项目\") or \"\").strip()\n        raw=(row.get(\"数值\") or \"\").strip()\n        if None in row or not name or any(k==name for k,v in rows) or not re.fullmatch(r\"-?[0-9]{1,4}\",raw) or abs(int(raw))>1000:return None,None\n        rows.append((name,int(raw)))\n    if not 3<=len(rows)<=8 or len({v for k,v in rows})==1:return None,None\n    return rows,t\n\ndef detect(rows,t):\n    values=[v for k,v in rows]\n    avg=Fraction(sum(values),len(values))\n    var=sum((v-avg)**2 for v in values)/len(values)\n    flags=[(v-avg)**2>t*t*var for v in values]\n    return avg,var,flags\n\ndef experiment(text,threshold):\n    rows,t=parse(text,threshold)\n    if rows is None:\n        print(\"需3至8项不同名称、-1000至1000整数且非全部相同；阈值0.1至5。\");return\n    avg,var,flags=detect(rows,t)\n    print(\"旧异常结果：\")\n    out=[f\"{k}：{v}\" for (k,v),flag in zip(rows,flags) if flag]\n    print(\"\\n\".join(out) if out else \"无异常\")\n    print(\"平均精确值：\"+str(avg)+\"；总体方差：\"+str(var))\n    print(\"阈值：\"+str(t)+\" 倍总体标准差；只有严格大于阈值的偏离才标记。\")\n    print(\"横线为平均值，大圆表示异常，小圆表示正常；横轴按原项目顺序。\")\n    lo=min(v for k,v in rows);hi=max(v for k,v in rows)\n    y=lambda v:300-round(Fraction(240)*(v-lo)/(hi-lo))\n    print(f\"LINE 20 {y(avg)} 460 {y(avg)}\")\n    for i,((name,v),flag) in enumerate(zip(rows,flags)):\n        x=40+round(Fraction(400*i,len(rows)-1))\n        print(f\"DOT {x} {y(v)} {12 if flag else 6}\")\n\nexperiment(text,threshold)",
+  "lesson": {
+    "id": "P3-U2-L05",
+    "title": "识别异常数据",
+    "minutes": 40,
+    "theme": "geometry",
+    "recap": "前面做过数值聚合和图表。本课继承旧稿统计标准差的真实规则，用点图显示相对平均值偏离的项目。",
+    "objectives": [
+      "读取虚构测量数据，计算平均、总体方差和总体标准差的意义。",
+      "检测两侧异常：绝对偏离严格大于阈值倍总体标准差；用平方比较避免边界误差。",
+      "实际图形显示平均横线和异常大圆，修改阈值观察哪些点被标记。"
+    ],
+    "story": "虚构观察记录中有几项离正常范围较远。找出这些点，保留原值而不是静默删除，使用可解释的统计规则。",
+    "concept": "总体方差是每个数和平均值差的平方的平均，总体标准差为其平方根。若阈值t为正，绝对偏离>t×标准差等价于偏离平方>t²×方差，用精确分数比较。高端和低端都可能异常；恰好等于阈值不标。全部相等没有非零标准差，本课明确拒绝。",
+    "summary": "异常标记依赖数据分布和阈值，既不是删除数据，也不是给真实个人定性。真实图形和实际原数值/阈值一起解释。",
+    "next": {
+      "id": "P3-U2-L06",
+      "title": "生成校园数据报告"
+    },
+    "fields": [
+      {
+        "key": "text",
+        "label": "虚构测量CSV（竖线分行）",
+        "kind": "text",
+        "initial": "项目,数值|A,10|B,11|C,10|D,12|E,100"
+      },
+      {
+        "key": "threshold",
+        "label": "标准差倍数（0.1至5）",
+        "kind": "text",
+        "initial": "1"
+      }
+    ],
+    "demo": {
+      "source": "import csv,io,re\nfrom fractions import Fraction\n\ndef parse(text,threshold):\n    if not re.fullmatch(r\"[0-9](?:\\.[0-9]{1,2})?\",threshold):return None,None\n    t=Fraction(threshold)\n    if not Fraction(1,10)<=t<=5:return None,None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"数值\"]:return None,None\n    rows=[]\n    for row in reader:\n        name=(row.get(\"项目\") or \"\").strip()\n        raw=(row.get(\"数值\") or \"\").strip()\n        if None in row or not name or any(k==name for k,v in rows) or not re.fullmatch(r\"-?[0-9]{1,4}\",raw) or abs(int(raw))>1000:return None,None\n        rows.append((name,int(raw)))\n    if not 3<=len(rows)<=8 or len({v for k,v in rows})==1:return None,None\n    return rows,t\n\ndef detect(rows,t):\n    values=[v for k,v in rows]\n    avg=Fraction(sum(values),len(values))\n    var=sum((v-avg)**2 for v in values)/len(values)\n    flags=[(v-avg)**2>t*t*var for v in values]\n    return avg,var,flags\n\ndef experiment(text,threshold):\n    rows,t=parse(text,threshold)\n    if rows is None:\n        print(\"需3至8项不同名称、-1000至1000整数且非全部相同；阈值0.1至5。\");return\n    avg,var,flags=detect(rows,t)\n    print(\"旧异常结果：\")\n    out=[f\"{k}：{v}\" for (k,v),flag in zip(rows,flags) if flag]\n    print(\"\\n\".join(out) if out else \"无异常\")\n    print(\"平均精确值：\"+str(avg)+\"；总体方差：\"+str(var))\n    print(\"阈值：\"+str(t)+\" 倍总体标准差；只有严格大于阈值的偏离才标记。\")\n    print(\"横线为平均值，大圆表示异常，小圆表示正常；横轴按原项目顺序。\")\n    lo=min(v for k,v in rows);hi=max(v for k,v in rows)\n    y=lambda v:300-round(Fraction(240)*(v-lo)/(hi-lo))\n    print(f\"LINE 20 {y(avg)} 460 {y(avg)}\")\n    for i,((name,v),flag) in enumerate(zip(rows,flags)):\n        x=40+round(Fraction(400*i,len(rows)-1))\n        print(f\"DOT {x} {y(v)} {12 if flag else 6}\")\n\nexperiment(text,threshold)",
+      "inputs": {
+        "text": "项目,数值|A,10|B,11|C,10|D,12|E,100",
+        "threshold": "1"
+      }
+    },
+    "gates": [
+      {
+        "title": "低端偏离也是异常",
+        "prompt": "错误程序只检测高于平均的数据。恢复双侧偏离判断，用高端和低端异常、正常以及非法输入检验。",
+        "starter": "import csv,io,re\nfrom fractions import Fraction\n\ndef parse(text,threshold):\n    if not re.fullmatch(r\"[0-9](?:\\.[0-9]{1,2})?\",threshold):return None,None\n    t=Fraction(threshold)\n    if not Fraction(1,10)<=t<=5:return None,None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"数值\"]:return None,None\n    rows=[]\n    for row in reader:\n        name=(row.get(\"项目\") or \"\").strip()\n        raw=(row.get(\"数值\") or \"\").strip()\n        if None in row or not name or any(k==name for k,v in rows) or not re.fullmatch(r\"-?[0-9]{1,4}\",raw) or abs(int(raw))>1000:return None,None\n        rows.append((name,int(raw)))\n    if not 3<=len(rows)<=8 or len({v for k,v in rows})==1:return None,None\n    return rows,t\n\ndef detect(rows,t):\n    values=[v for k,v in rows]\n    avg=Fraction(sum(values),len(values))\n    var=sum((v-avg)**2 for v in values)/len(values)\n    flags=[v>=avg and (v-avg)**2>t*t*var for v in values]\n    return avg,var,flags\n\ndef experiment(text,threshold):\n    rows,t=parse(text,threshold)\n    if rows is None:\n        print(\"需3至8项不同名称、-1000至1000整数且非全部相同；阈值0.1至5。\");return\n    avg,var,flags=detect(rows,t)\n    print(\"旧异常结果：\")\n    out=[f\"{k}：{v}\" for (k,v),flag in zip(rows,flags) if flag]\n    print(\"\\n\".join(out) if out else \"无异常\")\n    print(\"平均精确值：\"+str(avg)+\"；总体方差：\"+str(var))\n    print(\"阈值：\"+str(t)+\" 倍总体标准差；只有严格大于阈值的偏离才标记。\")\n    print(\"横线为平均值，大圆表示异常，小圆表示正常；横轴按原项目顺序。\")\n    lo=min(v for k,v in rows);hi=max(v for k,v in rows)\n    y=lambda v:300-round(Fraction(240)*(v-lo)/(hi-lo))\n    print(f\"LINE 20 {y(avg)} 460 {y(avg)}\")\n    for i,((name,v),flag) in enumerate(zip(rows,flags)):\n        x=40+round(Fraction(400*i,len(rows)-1))\n        print(f\"DOT {x} {y(v)} {12 if flag else 6}\")\n\nexperiment(text,threshold)",
+        "hints": [
+          "偏离大小看绝对值。",
+          "平方会消除正负号，低端高端同样检测。",
+          "恢复 (v-avg)**2>t*t*var。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "项目,数值|A,-100|B,10|C,11|D,12",
+              "threshold": "1"
+            },
+            "output": "旧异常结果：\nA：-100\n平均精确值：-67/4；总体方差：36971/16\n阈值：1 倍总体标准差；只有严格大于阈值的偏离才标记。\n横线为平均值，大圆表示异常，小圆表示正常；横轴按原项目顺序。\nLINE 20 122 460 122\nDOT 40 300 12\nDOT 173 64 6\nDOT 307 62 6\nDOT 440 60 6"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,1|B,10|C,12|D,100",
+              "threshold": "1"
+            },
+            "output": "旧异常结果：\nD：100\n平均精确值：123/4；总体方差：25851/16\n阈值：1 倍总体标准差；只有严格大于阈值的偏离才标记。\n横线为平均值，大圆表示异常，小圆表示正常；横轴按原项目顺序。\nLINE 20 228 460 228\nDOT 40 300 6\nDOT 173 278 6\nDOT 307 273 6\nDOT 440 60 12"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,10|B,11|C,10|D,12|E,100",
+              "threshold": "1"
+            },
+            "output": "旧异常结果：\nE：100\n平均精确值：143/5；总体方差：31876/25\n阈值：1 倍总体标准差；只有严格大于阈值的偏离才标记。\n横线为平均值，大圆表示异常，小圆表示正常；横轴按原项目顺序。\nLINE 20 250 460 250\nDOT 40 300 6\nDOT 140 297 6\nDOT 240 300 6\nDOT 340 295 6\nDOT 440 60 12"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,-5|B,5|C,-5|D,5",
+              "threshold": "0.9"
+            },
+            "output": "旧异常结果：\nA：-5\nB：5\nC：-5\nD：5\n平均精确值：0；总体方差：25\n阈值：9/10 倍总体标准差；只有严格大于阈值的偏离才标记。\n横线为平均值，大圆表示异常，小圆表示正常；横轴按原项目顺序。\nLINE 20 180 460 180\nDOT 40 300 12\nDOT 173 60 12\nDOT 307 300 12\nDOT 440 60 12"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,10|B,abc|C,12",
+              "threshold": "1"
+            },
+            "output": "需3至8项不同名称、-1000至1000整数且非全部相同；阈值0.1至5。"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,1|B,1|C,1",
+              "threshold": "1"
+            },
+            "output": "需3至8项不同名称、-1000至1000整数且非全部相同；阈值0.1至5。"
+          }
+        ]
+      },
+      {
+        "title": "恰好等于阈值不属于异常",
+        "prompt": "错误程序使用>=，和旧教案的严格大于不一致。恢复严格条件，测试正反边界。",
+        "starter": "import csv,io,re\nfrom fractions import Fraction\n\ndef parse(text,threshold):\n    if not re.fullmatch(r\"[0-9](?:\\.[0-9]{1,2})?\",threshold):return None,None\n    t=Fraction(threshold)\n    if not Fraction(1,10)<=t<=5:return None,None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"数值\"]:return None,None\n    rows=[]\n    for row in reader:\n        name=(row.get(\"项目\") or \"\").strip()\n        raw=(row.get(\"数值\") or \"\").strip()\n        if None in row or not name or any(k==name for k,v in rows) or not re.fullmatch(r\"-?[0-9]{1,4}\",raw) or abs(int(raw))>1000:return None,None\n        rows.append((name,int(raw)))\n    if not 3<=len(rows)<=8 or len({v for k,v in rows})==1:return None,None\n    return rows,t\n\ndef detect(rows,t):\n    values=[v for k,v in rows]\n    avg=Fraction(sum(values),len(values))\n    var=sum((v-avg)**2 for v in values)/len(values)\n    flags=[(v-avg)**2>=t*t*var for v in values]\n    return avg,var,flags\n\ndef experiment(text,threshold):\n    rows,t=parse(text,threshold)\n    if rows is None:\n        print(\"需3至8项不同名称、-1000至1000整数且非全部相同；阈值0.1至5。\");return\n    avg,var,flags=detect(rows,t)\n    print(\"旧异常结果：\")\n    out=[f\"{k}：{v}\" for (k,v),flag in zip(rows,flags) if flag]\n    print(\"\\n\".join(out) if out else \"无异常\")\n    print(\"平均精确值：\"+str(avg)+\"；总体方差：\"+str(var))\n    print(\"阈值：\"+str(t)+\" 倍总体标准差；只有严格大于阈值的偏离才标记。\")\n    print(\"横线为平均值，大圆表示异常，小圆表示正常；横轴按原项目顺序。\")\n    lo=min(v for k,v in rows);hi=max(v for k,v in rows)\n    y=lambda v:300-round(Fraction(240)*(v-lo)/(hi-lo))\n    print(f\"LINE 20 {y(avg)} 460 {y(avg)}\")\n    for i,((name,v),flag) in enumerate(zip(rows,flags)):\n        x=40+round(Fraction(400*i,len(rows)-1))\n        print(f\"DOT {x} {y(v)} {12 if flag else 6}\")\n\nexperiment(text,threshold)",
+        "hints": [
+          "阈值是严格大于，不是大于等于。",
+          "当[1,1,3,3]平均2、方差1、阈值1，所有偏离刚好1。",
+          "恢复 > 而不是 >=，保留精确分数。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "项目,数值|A,1|B,1|C,3|D,3",
+              "threshold": "1"
+            },
+            "output": "旧异常结果：\n无异常\n平均精确值：2；总体方差：1\n阈值：1 倍总体标准差；只有严格大于阈值的偏离才标记。\n横线为平均值，大圆表示异常，小圆表示正常；横轴按原项目顺序。\nLINE 20 180 460 180\nDOT 40 300 6\nDOT 173 300 6\nDOT 307 60 6\nDOT 440 60 6"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,-1|B,1|C,-1|D,1",
+              "threshold": "1"
+            },
+            "output": "旧异常结果：\n无异常\n平均精确值：0；总体方差：1\n阈值：1 倍总体标准差；只有严格大于阈值的偏离才标记。\n横线为平均值，大圆表示异常，小圆表示正常；横轴按原项目顺序。\nLINE 20 180 460 180\nDOT 40 300 6\nDOT 173 60 6\nDOT 307 300 6\nDOT 440 60 6"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,0|B,0|C,2|D,2",
+              "threshold": "0.5"
+            },
+            "output": "旧异常结果：\nA：0\nB：0\nC：2\nD：2\n平均精确值：1；总体方差：1\n阈值：1/2 倍总体标准差；只有严格大于阈值的偏离才标记。\n横线为平均值，大圆表示异常，小圆表示正常；横轴按原项目顺序。\nLINE 20 180 460 180\nDOT 40 300 12\nDOT 173 300 12\nDOT 307 60 12\nDOT 440 60 12"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,10|B,11|C,10|D,12|E,100",
+              "threshold": "1"
+            },
+            "output": "旧异常结果：\nE：100\n平均精确值：143/5；总体方差：31876/25\n阈值：1 倍总体标准差；只有严格大于阈值的偏离才标记。\n横线为平均值，大圆表示异常，小圆表示正常；横轴按原项目顺序。\nLINE 20 250 460 250\nDOT 40 300 6\nDOT 140 297 6\nDOT 240 300 6\nDOT 340 295 6\nDOT 440 60 12"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,10|B,11|C,12|D,13",
+              "threshold": "2"
+            },
+            "output": "旧异常结果：\n无异常\n平均精确值：23/2；总体方差：5/4\n阈值：2 倍总体标准差；只有严格大于阈值的偏离才标记。\n横线为平均值，大圆表示异常，小圆表示正常；横轴按原项目顺序。\nLINE 20 180 460 180\nDOT 40 300 6\nDOT 173 220 6\nDOT 307 140 6\nDOT 440 60 6"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,10|B,11|C,10|D,12|E,100",
+              "threshold": "abc"
+            },
+            "output": "需3至8项不同名称、-1000至1000整数且非全部相同；阈值0.1至5。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给自己的异常点图取名，修复所有点同样大小的问题。设计高端和低端异常，变化阈值0.5、1、2；测试恰好等于阈值、零方差、非法数据，解释为什么标记不等于自动删除。",
+      "starter": "import csv,io,re\nfrom fractions import Fraction\n\ndef parse(text,threshold):\n    if not re.fullmatch(r\"[0-9](?:\\.[0-9]{1,2})?\",threshold):return None,None\n    t=Fraction(threshold)\n    if not Fraction(1,10)<=t<=5:return None,None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"数值\"]:return None,None\n    rows=[]\n    for row in reader:\n        name=(row.get(\"项目\") or \"\").strip()\n        raw=(row.get(\"数值\") or \"\").strip()\n        if None in row or not name or any(k==name for k,v in rows) or not re.fullmatch(r\"-?[0-9]{1,4}\",raw) or abs(int(raw))>1000:return None,None\n        rows.append((name,int(raw)))\n    if not 3<=len(rows)<=8 or len({v for k,v in rows})==1:return None,None\n    return rows,t\n\ndef detect(rows,t):\n    values=[v for k,v in rows]\n    avg=Fraction(sum(values),len(values))\n    var=sum((v-avg)**2 for v in values)/len(values)\n    flags=[(v-avg)**2>t*t*var for v in values]\n    return avg,var,flags\n\ndef experiment(text,threshold):\n    rows,t=parse(text,threshold)\n    if rows is None:\n        print(\"需3至8项不同名称、-1000至1000整数且非全部相同；阈值0.1至5。\");return\n    avg,var,flags=detect(rows,t)\n    print(\"旧异常结果：\")\n    out=[f\"{k}：{v}\" for (k,v),flag in zip(rows,flags) if flag]\n    print(\"\\n\".join(out) if out else \"无异常\")\n    print(\"平均精确值：\"+str(avg)+\"；总体方差：\"+str(var))\n    print(\"阈值：\"+str(t)+\" 倍总体标准差；只有严格大于阈值的偏离才标记。\")\n    print(\"横线为平均值，大圆表示异常，小圆表示正常；横轴按原项目顺序。\")\n    lo=min(v for k,v in rows);hi=max(v for k,v in rows)\n    y=lambda v:300-round(Fraction(240)*(v-lo)/(hi-lo))\n    print(f\"LINE 20 {y(avg)} 460 {y(avg)}\")\n    for i,((name,v),flag) in enumerate(zip(rows,flags)):\n        x=40+round(Fraction(400*i,len(rows)-1))\n        print(f\"DOT {x} {y(v)} 6\")  # TODO: 异常点使用大圆\n\nexperiment(text,threshold)"
+    }
+  }
+}

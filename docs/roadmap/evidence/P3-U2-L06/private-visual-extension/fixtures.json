@@ -1,0 +1,176 @@
+{
+  "reference": "import csv,io,re,math\nfrom fractions import Fraction\n\ndef parse(text,threshold,digits):\n    if digits not in (0,1,2) or not re.fullmatch(r\"[0-9](?:\\.[0-9]{1,2})?\",threshold):return None,None\n    t=Fraction(threshold)\n    if not Fraction(1,10)<=t<=5:return None,None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"数值\"]:return None,None\n    rows=[]\n    for row in reader:\n        k=(row.get(\"项目\") or \"\").strip();raw=(row.get(\"数值\") or \"\").strip()\n        if None in row or not k or any(a==k for a,b in rows) or not re.fullmatch(r\"[0-9]{1,4}\",raw) or int(raw)>1000:return None,None\n        rows.append((k,int(raw)))\n    if not 3<=len(rows)<=6 or not sum(v for k,v in rows) or len({v for k,v in rows})==1:return None,None\n    return rows,t\n\ndef calculate(rows,t,digits):\n    values=[v for k,v in rows];ordered=sorted(values);n=len(values);total=sum(values)\n    avg=Fraction(total,n);med=Fraction(ordered[n//2]) if n%2 else Fraction(ordered[n//2-1]+ordered[n//2],2)\n    var=sum((v-avg)**2 for v in values)/n\n    flags=[(v-avg)**2>t*t*var for v in values]\n    whole=100*10**digits\n    units=[round(Fraction(v*whole,total)) for v in values]\n    best=values.index(max(values))\n    units[best]+=whole-sum(units)\n    bars=[max(1,round(Fraction(v*20,max(values)))) if v else 0 for v in values]\n    return avg,med,units,bars,flags\n\ndef fmt(v,digits):\n    k=10**digits;x=round(v*k)\n    return str(x//k)+(f\".{x%k:0{digits}d}\" if digits else \"\")\n\ndef draw(rows,avg,units,bars,flags,digits):\n    print(\"LINE 20 20 20 230\")\n    for i,b in enumerate(bars):\n        y=30+i*32\n        if not b:print(f\"DOT 20 {y+9} 4\")\n        else:\n            x=20+10*b\n            print(f\"POLYGON 20,{y} {x},{y} {x},{y+20} 20,{y+20}\")\n    whole=100*10**digits;pos=0\n    for size in units:\n        if not size:continue\n        steps=max(1,math.ceil(size*30/whole));points=[\"355,120\"]\n        for j in range(steps+1):\n            a=-math.pi/2+2*math.pi*(pos+size*j/steps)/whole\n            points.append(f\"{math.floor(355+90*math.cos(a)+0.5)},{math.floor(120+90*math.sin(a)+0.5)}\")\n        print(\"POLYGON \"+\" \".join(points));pos+=size\n    values=[v for k,v in rows];lo=min(values);hi=max(values)\n    y=lambda v:330-round(Fraction(70)*(v-lo)/(hi-lo))\n    print(f\"LINE 20 {y(avg)} 460 {y(avg)}\")\n    for i,(v,flag) in enumerate(zip(values,flags)):\n        x=40+round(Fraction(400*i,len(values)-1))\n        print(f\"DOT {x} {y(v)} {12 if flag else 6}\")\n\ndef experiment(text,threshold,digits):\n    rows,t=parse(text,threshold,digits)\n    if rows is None:\n        print(\"需3至6项不同项目，数值0至1000整数且有差异、总额大于0；阈值0.1至5、小数位0至2。\");return\n    avg,med,units,bars,flags=calculate(rows,t,digits)\n    print(f\"平均：{fmt(avg,digits)}；中位数：{fmt(med,digits)}\")\n    print(\"占比：\")\n    for (name,v),u in zip(rows,units):print(f\"{name}：{v} ({fmt(Fraction(u,10**digits),digits)}%)\")\n    print(\"柱状：\")\n    for (name,v),b in zip(rows,bars):print(f\"{name}：{'#'*b} ({v})\")\n    print(\"异常：\")\n    selected=[f\"{k}：{v}\" for (k,v),flag in zip(rows,flags) if flag]\n    print(\"\\n\".join(selected) if selected else \"无异常\")\n    print(\"占比合计：\"+fmt(Fraction(sum(units),10**digits),digits)+\"%\")\n    print(\"左为柱形、右为饼形、下方横线和圆为异常图；全部来自同一数据。\")\n    draw(rows,avg,units,bars,flags,digits)\n\nexperiment(text,threshold,digits)",
+  "lesson": {
+    "id": "P3-U2-L06",
+    "title": "生成校园数据报告",
+    "minutes": 45,
+    "theme": "geometry",
+    "recap": "本单元旧整合教案已有平均与中位、占比、柱状和异常文本报告。现在保留原结果，把三种图形由同一份虚构数据实时生成。",
+    "objectives": [
+      "从一份虚构CSV数据计算原教案四项真实统计结果。",
+      "用实际数值比例绘制柱形、饼形及异常点图，检查占比总和和阈值。",
+      "修改输入和阈值，比对不同图形的用途，保留验证证据。"
+    ],
+    "story": "虚构校园活动数据可用多种图说明不同的问题。将真实统计结果整合为一个报告，避免每张图用不同输入。",
+    "concept": "柱图比较大小，饼图展示部分占整体，异常图比较偏离平均。占比舍入差额补到最大项；异常使用严格大于总体标准差倍数。每种图形直接来自同一份实际计算，不把文本图误认作交互图。",
+    "summary": "用同一份输入计算平均、中位数、占比、柱形和异常标记。真实图形帮助理解，但仍需读具体数值和边界。",
+    "next": {
+      "id": "P3-U2-PROJECT",
+      "title": "生成校园数据报告（综合项目）"
+    },
+    "fields": [
+      {
+        "key": "text",
+        "label": "虚构校园CSV（竖线分行）",
+        "kind": "text",
+        "initial": "项目,数值|跑步,30|跳绳,20|游泳,10"
+      },
+      {
+        "key": "threshold",
+        "label": "异常阈值（0.1至5）",
+        "kind": "text",
+        "initial": "1"
+      },
+      {
+        "key": "digits",
+        "label": "小数位（0至2）",
+        "kind": "number",
+        "initial": "1"
+      }
+    ],
+    "demo": {
+      "source": "import csv,io,re,math\nfrom fractions import Fraction\n\ndef parse(text,threshold,digits):\n    if digits not in (0,1,2) or not re.fullmatch(r\"[0-9](?:\\.[0-9]{1,2})?\",threshold):return None,None\n    t=Fraction(threshold)\n    if not Fraction(1,10)<=t<=5:return None,None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"数值\"]:return None,None\n    rows=[]\n    for row in reader:\n        k=(row.get(\"项目\") or \"\").strip();raw=(row.get(\"数值\") or \"\").strip()\n        if None in row or not k or any(a==k for a,b in rows) or not re.fullmatch(r\"[0-9]{1,4}\",raw) or int(raw)>1000:return None,None\n        rows.append((k,int(raw)))\n    if not 3<=len(rows)<=6 or not sum(v for k,v in rows) or len({v for k,v in rows})==1:return None,None\n    return rows,t\n\ndef calculate(rows,t,digits):\n    values=[v for k,v in rows];ordered=sorted(values);n=len(values);total=sum(values)\n    avg=Fraction(total,n);med=Fraction(ordered[n//2]) if n%2 else Fraction(ordered[n//2-1]+ordered[n//2],2)\n    var=sum((v-avg)**2 for v in values)/n\n    flags=[(v-avg)**2>t*t*var for v in values]\n    whole=100*10**digits\n    units=[round(Fraction(v*whole,total)) for v in values]\n    best=values.index(max(values))\n    units[best]+=whole-sum(units)\n    bars=[max(1,round(Fraction(v*20,max(values)))) if v else 0 for v in values]\n    return avg,med,units,bars,flags\n\ndef fmt(v,digits):\n    k=10**digits;x=round(v*k)\n    return str(x//k)+(f\".{x%k:0{digits}d}\" if digits else \"\")\n\ndef draw(rows,avg,units,bars,flags,digits):\n    print(\"LINE 20 20 20 230\")\n    for i,b in enumerate(bars):\n        y=30+i*32\n        if not b:print(f\"DOT 20 {y+9} 4\")\n        else:\n            x=20+10*b\n            print(f\"POLYGON 20,{y} {x},{y} {x},{y+20} 20,{y+20}\")\n    whole=100*10**digits;pos=0\n    for size in units:\n        if not size:continue\n        steps=max(1,math.ceil(size*30/whole));points=[\"355,120\"]\n        for j in range(steps+1):\n            a=-math.pi/2+2*math.pi*(pos+size*j/steps)/whole\n            points.append(f\"{math.floor(355+90*math.cos(a)+0.5)},{math.floor(120+90*math.sin(a)+0.5)}\")\n        print(\"POLYGON \"+\" \".join(points));pos+=size\n    values=[v for k,v in rows];lo=min(values);hi=max(values)\n    y=lambda v:330-round(Fraction(70)*(v-lo)/(hi-lo))\n    print(f\"LINE 20 {y(avg)} 460 {y(avg)}\")\n    for i,(v,flag) in enumerate(zip(values,flags)):\n        x=40+round(Fraction(400*i,len(values)-1))\n        print(f\"DOT {x} {y(v)} {12 if flag else 6}\")\n\ndef experiment(text,threshold,digits):\n    rows,t=parse(text,threshold,digits)\n    if rows is None:\n        print(\"需3至6项不同项目，数值0至1000整数且有差异、总额大于0；阈值0.1至5、小数位0至2。\");return\n    avg,med,units,bars,flags=calculate(rows,t,digits)\n    print(f\"平均：{fmt(avg,digits)}；中位数：{fmt(med,digits)}\")\n    print(\"占比：\")\n    for (name,v),u in zip(rows,units):print(f\"{name}：{v} ({fmt(Fraction(u,10**digits),digits)}%)\")\n    print(\"柱状：\")\n    for (name,v),b in zip(rows,bars):print(f\"{name}：{'#'*b} ({v})\")\n    print(\"异常：\")\n    selected=[f\"{k}：{v}\" for (k,v),flag in zip(rows,flags) if flag]\n    print(\"\\n\".join(selected) if selected else \"无异常\")\n    print(\"占比合计：\"+fmt(Fraction(sum(units),10**digits),digits)+\"%\")\n    print(\"左为柱形、右为饼形、下方横线和圆为异常图；全部来自同一数据。\")\n    draw(rows,avg,units,bars,flags,digits)\n\nexperiment(text,threshold,digits)",
+      "inputs": {
+        "text": "项目,数值|跑步,30|跳绳,20|游泳,10",
+        "threshold": "1",
+        "digits": 1
+      }
+    },
+    "gates": [
+      {
+        "title": "占比必须合计100%",
+        "prompt": "错误程序遗漏舍入差额。恢复最大项补齐，核对不同数据、精度和非法输入。",
+        "starter": "import csv,io,re,math\nfrom fractions import Fraction\n\ndef parse(text,threshold,digits):\n    if digits not in (0,1,2) or not re.fullmatch(r\"[0-9](?:\\.[0-9]{1,2})?\",threshold):return None,None\n    t=Fraction(threshold)\n    if not Fraction(1,10)<=t<=5:return None,None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"数值\"]:return None,None\n    rows=[]\n    for row in reader:\n        k=(row.get(\"项目\") or \"\").strip();raw=(row.get(\"数值\") or \"\").strip()\n        if None in row or not k or any(a==k for a,b in rows) or not re.fullmatch(r\"[0-9]{1,4}\",raw) or int(raw)>1000:return None,None\n        rows.append((k,int(raw)))\n    if not 3<=len(rows)<=6 or not sum(v for k,v in rows) or len({v for k,v in rows})==1:return None,None\n    return rows,t\n\ndef calculate(rows,t,digits):\n    values=[v for k,v in rows];ordered=sorted(values);n=len(values);total=sum(values)\n    avg=Fraction(total,n);med=Fraction(ordered[n//2]) if n%2 else Fraction(ordered[n//2-1]+ordered[n//2],2)\n    var=sum((v-avg)**2 for v in values)/n\n    flags=[(v-avg)**2>t*t*var for v in values]\n    whole=100*10**digits\n    units=[round(Fraction(v*whole,total)) for v in values]\n    best=values.index(max(values))\n    pass\n    bars=[max(1,round(Fraction(v*20,max(values)))) if v else 0 for v in values]\n    return avg,med,units,bars,flags\n\ndef fmt(v,digits):\n    k=10**digits;x=round(v*k)\n    return str(x//k)+(f\".{x%k:0{digits}d}\" if digits else \"\")\n\ndef draw(rows,avg,units,bars,flags,digits):\n    print(\"LINE 20 20 20 230\")\n    for i,b in enumerate(bars):\n        y=30+i*32\n        if not b:print(f\"DOT 20 {y+9} 4\")\n        else:\n            x=20+10*b\n            print(f\"POLYGON 20,{y} {x},{y} {x},{y+20} 20,{y+20}\")\n    whole=100*10**digits;pos=0\n    for size in units:\n        if not size:continue\n        steps=max(1,math.ceil(size*30/whole));points=[\"355,120\"]\n        for j in range(steps+1):\n            a=-math.pi/2+2*math.pi*(pos+size*j/steps)/whole\n            points.append(f\"{math.floor(355+90*math.cos(a)+0.5)},{math.floor(120+90*math.sin(a)+0.5)}\")\n        print(\"POLYGON \"+\" \".join(points));pos+=size\n    values=[v for k,v in rows];lo=min(values);hi=max(values)\n    y=lambda v:330-round(Fraction(70)*(v-lo)/(hi-lo))\n    print(f\"LINE 20 {y(avg)} 460 {y(avg)}\")\n    for i,(v,flag) in enumerate(zip(values,flags)):\n        x=40+round(Fraction(400*i,len(values)-1))\n        print(f\"DOT {x} {y(v)} {12 if flag else 6}\")\n\ndef experiment(text,threshold,digits):\n    rows,t=parse(text,threshold,digits)\n    if rows is None:\n        print(\"需3至6项不同项目，数值0至1000整数且有差异、总额大于0；阈值0.1至5、小数位0至2。\");return\n    avg,med,units,bars,flags=calculate(rows,t,digits)\n    print(f\"平均：{fmt(avg,digits)}；中位数：{fmt(med,digits)}\")\n    print(\"占比：\")\n    for (name,v),u in zip(rows,units):print(f\"{name}：{v} ({fmt(Fraction(u,10**digits),digits)}%)\")\n    print(\"柱状：\")\n    for (name,v),b in zip(rows,bars):print(f\"{name}：{'#'*b} ({v})\")\n    print(\"异常：\")\n    selected=[f\"{k}：{v}\" for (k,v),flag in zip(rows,flags) if flag]\n    print(\"\\n\".join(selected) if selected else \"无异常\")\n    print(\"占比合计：\"+fmt(Fraction(sum(units),10**digits),digits)+\"%\")\n    print(\"左为柱形、右为饼形、下方横线和圆为异常图；全部来自同一数据。\")\n    draw(rows,avg,units,bars,flags,digits)\n\nexperiment(text,threshold,digits)",
+        "hints": [
+          "舍入后合计不一定100%。",
+          "取合计差额修正最大项。",
+          "恢复units[best]+=whole-sum(units)。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "项目,数值|A,1|B,1|C,4",
+              "threshold": "1",
+              "digits": 1
+            },
+            "output": "平均：2.0；中位数：1.0\n占比：\nA：1 (16.7%)\nB：1 (16.7%)\nC：4 (66.6%)\n柱状：\nA：##### (1)\nB：##### (1)\nC：#################### (4)\n异常：\nC：4\n占比合计：100.0%\n左为柱形、右为饼形、下方横线和圆为异常图；全部来自同一数据。\nLINE 20 20 20 230\nPOLYGON 20,30 70,30 70,50 20,50\nPOLYGON 20,62 70,62 70,82 20,82\nPOLYGON 20,94 220,94 220,114 20,114\nPOLYGON 355,120 355,30 371,31 386,35 400,42 413,51 424,62 433,75\nPOLYGON 355,120 433,75 440,89 444,105 445,120 444,136 439,151 433,165\nPOLYGON 355,120 433,165 422,180 408,193 391,202 373,208 355,210 336,208 318,202 302,193 288,180 277,165 269,148 265,129 266,110 269,92 277,75 288,60 302,47 318,38 336,32 355,30\nLINE 20 307 460 307\nDOT 40 330 6\nDOT 240 330 6\nDOT 440 260 12"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,2|B,2|C,3",
+              "threshold": "1",
+              "digits": 1
+            },
+            "output": "平均：2.3；中位数：2.0\n占比：\nA：2 (28.6%)\nB：2 (28.6%)\nC：3 (42.8%)\n柱状：\nA：############# (2)\nB：############# (2)\nC：#################### (3)\n异常：\nC：3\n占比合计：100.0%\n左为柱形、右为饼形、下方横线和圆为异常图；全部来自同一数据。\nLINE 20 20 20 230\nPOLYGON 20,30 150,30 150,50 20,50\nPOLYGON 20,62 150,62 150,82 20,82\nPOLYGON 20,94 220,94 220,114 20,114\nPOLYGON 355,120 355,30 373,32 390,37 406,46 419,57 431,71 439,87 444,104 445,122 443,140\nPOLYGON 355,120 443,140 437,157 428,173 416,186 402,197 386,205 368,209 350,210 332,207 316,201\nPOLYGON 355,120 316,201 300,191 286,178 276,163 269,146 265,128 266,109 270,91 278,74 289,59 303,47 319,38 337,32 355,30\nLINE 20 307 460 307\nDOT 40 330 6\nDOT 240 330 6\nDOT 440 260 12"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,1|B,1|C,4",
+              "threshold": "1",
+              "digits": 0
+            },
+            "output": "平均：2；中位数：1\n占比：\nA：1 (17%)\nB：1 (17%)\nC：4 (66%)\n柱状：\nA：##### (1)\nB：##### (1)\nC：#################### (4)\n异常：\nC：4\n占比合计：100%\n左为柱形、右为饼形、下方横线和圆为异常图；全部来自同一数据。\nLINE 20 20 20 230\nPOLYGON 20,30 70,30 70,50 20,50\nPOLYGON 20,62 70,62 70,82 20,82\nPOLYGON 20,94 220,94 220,114 20,114\nPOLYGON 355,120 355,30 371,31 386,36 401,43 414,52 425,63 434,77\nPOLYGON 355,120 434,77 440,91 444,107 445,123 443,139 438,154 431,168\nPOLYGON 355,120 431,168 419,183 405,195 389,203 371,209 352,210 334,207 316,201 300,191 287,179 276,163 269,146 265,128 266,109 270,91 278,74 289,59 303,47 319,38 336,32 355,30\nLINE 20 307 460 307\nDOT 40 330 6\nDOT 240 330 6\nDOT 440 260 12"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|跑步,30|跳绳,20|游泳,10",
+              "threshold": "1",
+              "digits": 1
+            },
+            "output": "平均：20.0；中位数：20.0\n占比：\n跑步：30 (50.0%)\n跳绳：20 (33.3%)\n游泳：10 (16.7%)\n柱状：\n跑步：#################### (30)\n跳绳：############# (20)\n游泳：####### (10)\n异常：\n跑步：30\n游泳：10\n占比合计：100.0%\n左为柱形、右为饼形、下方横线和圆为异常图；全部来自同一数据。\nLINE 20 20 20 230\nPOLYGON 20,30 220,30 220,50 20,50\nPOLYGON 20,62 150,62 150,82 20,82\nPOLYGON 20,94 90,94 90,114 20,114\nPOLYGON 355,120 355,30 374,32 392,38 408,47 422,60 433,75 441,92 445,111 445,129 441,148 433,165 422,180 408,193 392,202 374,208 355,210\nPOLYGON 355,120 355,210 336,208 318,202 302,193 288,180 277,165 269,148 266,130 265,111 269,92 277,75\nPOLYGON 355,120 277,75 286,62 297,51 310,42 324,35 339,31 355,30\nLINE 20 295 460 295\nDOT 40 260 12\nDOT 240 295 6\nDOT 440 330 12"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,10|B,abc|C,12",
+              "threshold": "1",
+              "digits": 1
+            },
+            "output": "需3至6项不同项目，数值0至1000整数且有差异、总额大于0；阈值0.1至5、小数位0至2。"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,1|B,1|C,1",
+              "threshold": "1",
+              "digits": 1
+            },
+            "output": "需3至6项不同项目，数值0至1000整数且有差异、总额大于0；阈值0.1至5、小数位0至2。"
+          }
+        ]
+      },
+      {
+        "title": "异常是严格超过阈值",
+        "prompt": "错误程序把刚好等于阈值的点也判成异常。恢复严格大于，用边界与正常/异常数据检验。",
+        "starter": "import csv,io,re,math\nfrom fractions import Fraction\n\ndef parse(text,threshold,digits):\n    if digits not in (0,1,2) or not re.fullmatch(r\"[0-9](?:\\.[0-9]{1,2})?\",threshold):return None,None\n    t=Fraction(threshold)\n    if not Fraction(1,10)<=t<=5:return None,None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"数值\"]:return None,None\n    rows=[]\n    for row in reader:\n        k=(row.get(\"项目\") or \"\").strip();raw=(row.get(\"数值\") or \"\").strip()\n        if None in row or not k or any(a==k for a,b in rows) or not re.fullmatch(r\"[0-9]{1,4}\",raw) or int(raw)>1000:return None,None\n        rows.append((k,int(raw)))\n    if not 3<=len(rows)<=6 or not sum(v for k,v in rows) or len({v for k,v in rows})==1:return None,None\n    return rows,t\n\ndef calculate(rows,t,digits):\n    values=[v for k,v in rows];ordered=sorted(values);n=len(values);total=sum(values)\n    avg=Fraction(total,n);med=Fraction(ordered[n//2]) if n%2 else Fraction(ordered[n//2-1]+ordered[n//2],2)\n    var=sum((v-avg)**2 for v in values)/n\n    flags=[(v-avg)**2>=t*t*var for v in values]\n    whole=100*10**digits\n    units=[round(Fraction(v*whole,total)) for v in values]\n    best=values.index(max(values))\n    units[best]+=whole-sum(units)\n    bars=[max(1,round(Fraction(v*20,max(values)))) if v else 0 for v in values]\n    return avg,med,units,bars,flags\n\ndef fmt(v,digits):\n    k=10**digits;x=round(v*k)\n    return str(x//k)+(f\".{x%k:0{digits}d}\" if digits else \"\")\n\ndef draw(rows,avg,units,bars,flags,digits):\n    print(\"LINE 20 20 20 230\")\n    for i,b in enumerate(bars):\n        y=30+i*32\n        if not b:print(f\"DOT 20 {y+9} 4\")\n        else:\n            x=20+10*b\n            print(f\"POLYGON 20,{y} {x},{y} {x},{y+20} 20,{y+20}\")\n    whole=100*10**digits;pos=0\n    for size in units:\n        if not size:continue\n        steps=max(1,math.ceil(size*30/whole));points=[\"355,120\"]\n        for j in range(steps+1):\n            a=-math.pi/2+2*math.pi*(pos+size*j/steps)/whole\n            points.append(f\"{math.floor(355+90*math.cos(a)+0.5)},{math.floor(120+90*math.sin(a)+0.5)}\")\n        print(\"POLYGON \"+\" \".join(points));pos+=size\n    values=[v for k,v in rows];lo=min(values);hi=max(values)\n    y=lambda v:330-round(Fraction(70)*(v-lo)/(hi-lo))\n    print(f\"LINE 20 {y(avg)} 460 {y(avg)}\")\n    for i,(v,flag) in enumerate(zip(values,flags)):\n        x=40+round(Fraction(400*i,len(values)-1))\n        print(f\"DOT {x} {y(v)} {12 if flag else 6}\")\n\ndef experiment(text,threshold,digits):\n    rows,t=parse(text,threshold,digits)\n    if rows is None:\n        print(\"需3至6项不同项目，数值0至1000整数且有差异、总额大于0；阈值0.1至5、小数位0至2。\");return\n    avg,med,units,bars,flags=calculate(rows,t,digits)\n    print(f\"平均：{fmt(avg,digits)}；中位数：{fmt(med,digits)}\")\n    print(\"占比：\")\n    for (name,v),u in zip(rows,units):print(f\"{name}：{v} ({fmt(Fraction(u,10**digits),digits)}%)\")\n    print(\"柱状：\")\n    for (name,v),b in zip(rows,bars):print(f\"{name}：{'#'*b} ({v})\")\n    print(\"异常：\")\n    selected=[f\"{k}：{v}\" for (k,v),flag in zip(rows,flags) if flag]\n    print(\"\\n\".join(selected) if selected else \"无异常\")\n    print(\"占比合计：\"+fmt(Fraction(sum(units),10**digits),digits)+\"%\")\n    print(\"左为柱形、右为饼形、下方横线和圆为异常图；全部来自同一数据。\")\n    draw(rows,avg,units,bars,flags,digits)\n\nexperiment(text,threshold,digits)",
+        "hints": [
+          "规则是超过，而不是达到。",
+          "精确比较平方和总体方差倍数。",
+          "恢复(v-avg)**2>t*t*var，保留真实圆大小。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "项目,数值|A,1|B,1|C,3|D,3",
+              "threshold": "1",
+              "digits": 1
+            },
+            "output": "平均：2.0；中位数：2.0\n占比：\nA：1 (12.5%)\nB：1 (12.5%)\nC：3 (37.5%)\nD：3 (37.5%)\n柱状：\nA：####### (1)\nB：####### (1)\nC：#################### (3)\nD：#################### (3)\n异常：\n无异常\n占比合计：100.0%\n左为柱形、右为饼形、下方横线和圆为异常图；全部来自同一数据。\nLINE 20 20 20 230\nPOLYGON 20,30 90,30 90,50 20,50\nPOLYGON 20,62 90,62 90,82 20,82\nPOLYGON 20,94 220,94 220,114 20,114\nPOLYGON 20,126 220,126 220,146 20,146\nPOLYGON 355,120 355,30 373,32 389,37 405,45 419,56\nPOLYGON 355,120 419,56 430,70 438,86 443,102 445,120\nPOLYGON 355,120 445,120 443,138 438,154 430,170 419,184 405,195 389,203 373,208 355,210 337,208 321,203 305,195 291,184\nPOLYGON 355,120 291,184 280,170 272,154 267,138 265,120 267,102 272,86 280,70 291,56 305,45 321,37 337,32 355,30\nLINE 20 295 460 295\nDOT 40 330 6\nDOT 173 330 6\nDOT 307 260 6\nDOT 440 260 6"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,2|B,4|C,2|D,4",
+              "threshold": "1",
+              "digits": 1
+            },
+            "output": "平均：3.0；中位数：3.0\n占比：\nA：2 (16.7%)\nB：4 (33.3%)\nC：2 (16.7%)\nD：4 (33.3%)\n柱状：\nA：########## (2)\nB：#################### (4)\nC：########## (2)\nD：#################### (4)\n异常：\n无异常\n占比合计：100.0%\n左为柱形、右为饼形、下方横线和圆为异常图；全部来自同一数据。\nLINE 20 20 20 230\nPOLYGON 20,30 120,30 120,50 20,50\nPOLYGON 20,62 220,62 220,82 20,82\nPOLYGON 20,94 120,94 120,114 20,114\nPOLYGON 20,126 220,126 220,146 20,146\nPOLYGON 355,120 355,30 371,31 386,35 400,42 413,51 424,62 433,75\nPOLYGON 355,120 433,75 441,92 445,111 444,130 441,148 433,165 422,180 408,193 392,202 374,208 355,210\nPOLYGON 355,120 355,210 339,209 324,205 310,198 297,189 286,178 277,165\nPOLYGON 355,120 277,165 269,148 265,129 266,110 269,92 277,75 288,60 302,47 318,38 336,32 355,30\nLINE 20 295 460 295\nDOT 40 330 6\nDOT 173 260 6\nDOT 307 330 6\nDOT 440 260 6"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|跑步,30|跳绳,20|游泳,10",
+              "threshold": "1",
+              "digits": 1
+            },
+            "output": "平均：20.0；中位数：20.0\n占比：\n跑步：30 (50.0%)\n跳绳：20 (33.3%)\n游泳：10 (16.7%)\n柱状：\n跑步：#################### (30)\n跳绳：############# (20)\n游泳：####### (10)\n异常：\n跑步：30\n游泳：10\n占比合计：100.0%\n左为柱形、右为饼形、下方横线和圆为异常图；全部来自同一数据。\nLINE 20 20 20 230\nPOLYGON 20,30 220,30 220,50 20,50\nPOLYGON 20,62 150,62 150,82 20,82\nPOLYGON 20,94 90,94 90,114 20,114\nPOLYGON 355,120 355,30 374,32 392,38 408,47 422,60 433,75 441,92 445,111 445,129 441,148 433,165 422,180 408,193 392,202 374,208 355,210\nPOLYGON 355,120 355,210 336,208 318,202 302,193 288,180 277,165 269,148 266,130 265,111 269,92 277,75\nPOLYGON 355,120 277,75 286,62 297,51 310,42 324,35 339,31 355,30\nLINE 20 295 460 295\nDOT 40 260 12\nDOT 240 295 6\nDOT 440 330 12"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,10|B,11|C,12|D,13",
+              "threshold": "2",
+              "digits": 1
+            },
+            "output": "平均：11.5；中位数：11.5\n占比：\nA：10 (21.7%)\nB：11 (23.9%)\nC：12 (26.1%)\nD：13 (28.3%)\n柱状：\nA：############### (10)\nB：################# (11)\nC：################## (12)\nD：#################### (13)\n异常：\n无异常\n占比合计：100.0%\n左为柱形、右为饼形、下方横线和圆为异常图；全部来自同一数据。\nLINE 20 20 20 230\nPOLYGON 20,30 170,30 170,50 20,50\nPOLYGON 20,62 190,62 190,82 20,82\nPOLYGON 20,94 200,94 200,114 20,114\nPOLYGON 20,126 220,126 220,146 20,146\nPOLYGON 355,120 355,30 372,32 389,37 405,45 418,56 429,69 438,85 443,101\nPOLYGON 355,120 443,101 445,118 444,135 439,151 432,167 422,180 410,192 395,200 380,207\nPOLYGON 355,120 380,207 361,210 343,209 325,205 308,197 294,186 282,172 273,156 267,139\nPOLYGON 355,120 267,139 265,121 267,103 272,86 280,70 291,57 305,45 320,37 337,32 355,30\nLINE 20 295 460 295\nDOT 40 330 6\nDOT 173 307 6\nDOT 307 283 6\nDOT 440 260 6"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|A,10|B,|C,12",
+              "threshold": "1",
+              "digits": 1
+            },
+            "output": "需3至6项不同项目，数值0至1000整数且有差异、总额大于0；阈值0.1至5、小数位0至2。"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|跑步,30|跳绳,20|游泳,10",
+              "threshold": "abc",
+              "digits": 1
+            },
+            "output": "需3至6项不同项目，数值0至1000整数且有差异、总额大于0；阈值0.1至5、小数位0至2。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给校园数据报告取名，修复三图显示。修改同一份虚构数据，观察左柱、右饼、下方异常点；比较阈值和小数位，验证零值、无变化、非法值，写出两项图表选择理由。",
+      "starter": "import csv,io,re,math\nfrom fractions import Fraction\n\ndef parse(text,threshold,digits):\n    if digits not in (0,1,2) or not re.fullmatch(r\"[0-9](?:\\.[0-9]{1,2})?\",threshold):return None,None\n    t=Fraction(threshold)\n    if not Fraction(1,10)<=t<=5:return None,None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"数值\"]:return None,None\n    rows=[]\n    for row in reader:\n        k=(row.get(\"项目\") or \"\").strip();raw=(row.get(\"数值\") or \"\").strip()\n        if None in row or not k or any(a==k for a,b in rows) or not re.fullmatch(r\"[0-9]{1,4}\",raw) or int(raw)>1000:return None,None\n        rows.append((k,int(raw)))\n    if not 3<=len(rows)<=6 or not sum(v for k,v in rows) or len({v for k,v in rows})==1:return None,None\n    return rows,t\n\ndef calculate(rows,t,digits):\n    values=[v for k,v in rows];ordered=sorted(values);n=len(values);total=sum(values)\n    avg=Fraction(total,n);med=Fraction(ordered[n//2]) if n%2 else Fraction(ordered[n//2-1]+ordered[n//2],2)\n    var=sum((v-avg)**2 for v in values)/n\n    flags=[(v-avg)**2>t*t*var for v in values]\n    whole=100*10**digits\n    units=[round(Fraction(v*whole,total)) for v in values]\n    best=values.index(max(values))\n    units[best]+=whole-sum(units)\n    bars=[max(1,round(Fraction(v*20,max(values)))) if v else 0 for v in values]\n    return avg,med,units,bars,flags\n\ndef fmt(v,digits):\n    k=10**digits;x=round(v*k)\n    return str(x//k)+(f\".{x%k:0{digits}d}\" if digits else \"\")\n\ndef draw(rows,avg,units,bars,flags,digits):\n    print(\"LINE 20 20 20 230\")\n    for i,b in enumerate(bars):\n        y=30+i*32\n        if not b:print(f\"DOT 20 {y+9} 4\")\n        else:\n            x=20+10*b\n            print(f\"POLYGON 20,{y} {x},{y} {x},{y+20} 20,{y+20}\")\n    whole=100*10**digits;pos=0\n    for size in units:\n        if not size:continue\n        steps=max(1,math.ceil(size*30/whole));points=[\"355,120\"]\n        for j in range(steps+1):\n            a=-math.pi/2+2*math.pi*(pos+size*j/steps)/whole\n            points.append(f\"{math.floor(355+90*math.cos(a)+0.5)},{math.floor(120+90*math.sin(a)+0.5)}\")\n        print(\"POLYGON \"+\" \".join(points));pos+=size\n    values=[v for k,v in rows];lo=min(values);hi=max(values)\n    y=lambda v:330-round(Fraction(70)*(v-lo)/(hi-lo))\n    print(f\"LINE 20 {y(avg)} 460 {y(avg)}\")\n    for i,(v,flag) in enumerate(zip(values,flags)):\n        x=40+round(Fraction(400*i,len(values)-1))\n        print(f\"DOT {x} {y(v)} {12 if flag else 6}\")\n\ndef experiment(text,threshold,digits):\n    rows,t=parse(text,threshold,digits)\n    if rows is None:\n        print(\"需3至6项不同项目，数值0至1000整数且有差异、总额大于0；阈值0.1至5、小数位0至2。\");return\n    avg,med,units,bars,flags=calculate(rows,t,digits)\n    print(f\"平均：{fmt(avg,digits)}；中位数：{fmt(med,digits)}\")\n    print(\"占比：\")\n    for (name,v),u in zip(rows,units):print(f\"{name}：{v} ({fmt(Fraction(u,10**digits),digits)}%)\")\n    print(\"柱状：\")\n    for (name,v),b in zip(rows,bars):print(f\"{name}：{'#'*b} ({v})\")\n    print(\"异常：\")\n    selected=[f\"{k}：{v}\" for (k,v),flag in zip(rows,flags) if flag]\n    print(\"\\n\".join(selected) if selected else \"无异常\")\n    print(\"占比合计：\"+fmt(Fraction(sum(units),10**digits),digits)+\"%\")\n    print(\"左为柱形、右为饼形、下方横线和圆为异常图；全部来自同一数据。\")\n    pass  # TODO: 绘制三份实际图形\n\nexperiment(text,threshold,digits)"
+    }
+  }
+}

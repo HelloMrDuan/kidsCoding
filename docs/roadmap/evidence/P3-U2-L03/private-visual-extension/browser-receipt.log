@@ -1,0 +1,22 @@
+REAL_DEMO {"bars":["40,35 440,35 440,57 40,57","40,74 300,74 300,96 40,96","40,113 180,113 180,135 40,135"],"dots":[]}
+REAL_STARTER_FAIL 1 3
+REAL_GATE 1 6 passed
+REAL_STARTER_FAIL 2 3
+REAL_GATE 2 6 passed
+REAL_PRACTICE {"text":"项目,人数|跑步,30|跳绳,20|游泳,10","width":20}  {"bars":["40,35 80,35 80,57 40,57","40,74 80,74 80,96 40,96","40,113 80,113 80,135 40,135"],"dots":[]}
+REAL_PRACTICE {"text":"项目,人数|跑步,30|跳绳,20|游泳,10","width":20}  {"bars":["40,35 440,35 440,57 40,57","40,74 300,74 300,96 40,96","40,113 180,113 180,135 40,135"],"dots":[]}
+REAL_PRACTICE {"text":"项目,人数|跑步,30|跳绳,20|游泳,10","width":10}  {"bars":["40,35 440,35 440,57 40,57","40,74 320,74 320,96 40,96","40,113 160,113 160,135 40,135"],"dots":[]}
+REAL_PRACTICE {"text":"项目,人数|A,5|B,15","width":7}  {"bars":["40,35 154,35 154,57 40,57","40,74 440,74 440,96 40,96"],"dots":[]}
+REAL_PRACTICE {"text":"项目,人数|A,0|B,20|C,1","width":20}  {"bars":["40,74 440,74 440,96 40,96","40,113 60,113 60,135 40,135"],"dots":[["40","45","4"]]}
+REAL_PRACTICE {"text":"项目,人数|A,0|B,0","width":20}  {"bars":[],"dots":[["40","45","4"],["40","84","4"]]}
+REAL_PRACTICE {"text":"项目,人数|A,5|B,5","width":20}  {"bars":["40,35 440,35 440,57 40,57","40,74 440,74 440,96 40,96"],"dots":[]}
+REAL_PRACTICE {"text":"项目,人数|A,abc|B,2","width":20}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"项目,人数|A,3|A,5","width":20}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"项目,人数|A,1|B,2","width":2}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"项目,人数","width":20}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"项目,人数|跑步,30|跳绳,20|游泳,10","width":20}  {"bars":["40,35 440,35 440,57 40,57","40,74 300,74 300,96 40,96","40,113 180,113 180,135 40,135"],"dots":[]}
+REAL_PRACTICE {"text":"项目,人数|跑步,30|跳绳,20|游泳,10","width":20}  {"bars":["40,35 440,35 440,57 40,57","40,74 300,74 300,96 40,96","40,113 180,113 180,135 40,135"],"dots":[]}
+REAL_DRAFT_REOPEN
+VIEWPORT 768 1024 {"width":768,"scroll":768}
+VIEWPORT 375 812 {"width":375,"scroll":375}
+REAL_DRAFT_REOPEN; actual proportional bars and old text result, local early preview, no formal grade or portfolio submission

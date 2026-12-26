@@ -1,0 +1,22 @@
+REAL_DEMO {"bars":[],"dots":[["40","300","7"],["140","240","7"],["240","180","7"],["340","120","7"],["440","60","7"]]}
+REAL_STARTER_FAIL 1 3
+REAL_GATE 1 6 passed
+REAL_STARTER_FAIL 2 3
+REAL_GATE 2 6 passed
+REAL_PRACTICE {"text":"日期,温度|D1,20|D2,35|D3,22","height":5}  {"bars":[],"dots":[["40","300","7"],["240","60","7"],["440","240","7"]]}
+REAL_PRACTICE {"text":"日期,温度|D1,20|D2,35|D3,22","height":5}  {"bars":[],"dots":[["40","300","7"],["240","60","7"],["440","240","7"]]}
+REAL_PRACTICE {"text":"日期,温度|D1,20|D2,22|D3,35","height":5}  {"bars":[],"dots":[["40","300","7"],["240","240","7"],["440","60","7"]]}
+REAL_PRACTICE {"text":"日期,温度|D1,10|D2,-20|D3,3","height":8}  {"bars":[],"dots":[["40","60","7"],["240","300","7"],["440","129","7"]]}
+REAL_PRACTICE {"text":"日期,温度|D1,30|D2,29|D3,28","height":2}  {"bars":[],"dots":[["40","60","7"],["240","300","7"],["440","300","7"]]}
+REAL_PRACTICE {"text":"日期,温度|D1,1|D2,1","height":5}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"日期,温度|D1,20|D2,","height":5}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"日期,温度|D1,20|D1,30","height":5}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"日期,温度|D1,20|D2,abc","height":5}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"日期,温度|D1,20|D2,23","height":1}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"日期,温度","height":5}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"日期,温度|D1,20|D2,35|D3,22","height":5}  {"bars":[],"dots":[["40","300","7"],["240","60","7"],["440","240","7"]]}
+REAL_PRACTICE {"text":"日期,温度|D1,20|D2,35|D3,22","height":5}  {"bars":[],"dots":[["40","300","7"],["240","60","7"],["440","240","7"]]}
+REAL_DRAFT_REOPEN
+VIEWPORT 768 1024 {"width":768,"scroll":768}
+VIEWPORT 375 812 {"width":375,"scroll":375}
+REAL_DRAFT_REOPEN; actual normalized weather text and linked data points, local early preview, no formal grade or portfolio submission

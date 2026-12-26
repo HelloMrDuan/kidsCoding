@@ -1,0 +1,157 @@
+{
+  "reference": "import csv,io,re,math\nfrom fractions import Fraction\n\ndef read_budget(text,digits):\n    if digits not in (0,1,2):return None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"金额\"]:return None\n    rows=[]\n    for row in reader:\n        name=(row.get(\"项目\") or \"\").strip()\n        raw=(row.get(\"金额\") or \"\").strip()\n        if None in row or not name or any(k==name for k,v in rows) or not re.fullmatch(r\"[0-9]{1,5}\",raw) or int(raw)>10000:return None\n        rows.append((name,int(raw)))\n    if not 2<=len(rows)<=8 or not sum(v for k,v in rows):return None\n    return rows\n\ndef shares(rows,digits):\n    scale=10**digits\n    total=sum(v for k,v in rows)\n    units=[round(Fraction(v*100*scale,total)) for k,v in rows]\n    best=max(range(len(rows)),key=lambda i:rows[i][1])\n    units[best]+=100*scale-sum(units)\n    return units\n\ndef decimal(units,d):\n    scale=10**d\n    return str(units//scale)+((\".\" +str(units%scale).zfill(d)) if d else \"\")\n\ndef draw(units,total_units):\n    pos=0\n    for value in units:\n        size=value\n        if not size:continue\n        steps=max(1,math.ceil(size*36/total_units))\n        points=[\"240,180\"]\n        for j in range(steps+1):\n            angle=-math.pi/2+2*math.pi*(pos+size*j/steps)/total_units\n            x=math.floor(240+120*math.cos(angle)+0.5)\n            y=math.floor(180+120*math.sin(angle)+0.5)\n            points.append(f\"{x},{y}\")\n        print(\"POLYGON \"+\" \".join(points))\n        pos+=size\n\ndef experiment(text,digits):\n    rows=read_budget(text,digits)\n    if rows is None:\n        print(\"需2至8项不同的虚构预算，金额0至10000整数且总额大于0，小数位0至2。\");return\n    units=shares(rows,digits)\n    print(\"旧占比结果：\")\n    for (name,value),p in zip(rows,units):print(f\"{name}：{value} ({decimal(p,digits)}%)\")\n    print(f\"合计：{decimal(sum(units),digits)}%\")\n    print(\"从顶部顺时针按占比绘制，零份额无扇区；很小角度可能低于像素分辨率。\")\n    draw(units,100*10**digits)\n\nexperiment(text,digits)",
+  "lesson": {
+    "id": "P3-U2-L04",
+    "title": "预算组成饼图",
+    "minutes": 40,
+    "theme": "geometry",
+    "recap": "旧教案会计算预算的百分比，并把四舍五入差额补到最大项。本课保留原结果，用真实百分比计算圆的扇区，看到部分与整体的关系。",
+    "objectives": [
+      "读入虚构预算CSV，计算每项占比与总额。",
+      "按指定小数位舍入，差额补给最大金额的第一项，合计100%。",
+      "从真实百分比生成实际扇区坐标；改变金额、精度和零项观察占比。"
+    ],
+    "story": "虚构小组把预算分给学习、餐饮和交通。用饼图显示全部金额的组成，比较不同支出的部分。",
+    "concept": "份额等于金额/总额×100；四舍五入后合计未必100%，将差额补到最大金额的第一项（相同最大取最先出现），使显示占比合计100%。圆的各扇区按修正后的实际占比，从顶端顺时针计算角度；零份额不画，微小份额可能像素不可见。",
+    "summary": "饼图将百分比变成圆的角度，所有显示份额合计100%。调整舍入差额不改变实际金额，解释修正规则和量化限制。",
+    "next": {
+      "id": "P3-U2-L05",
+      "title": "识别异常数据"
+    },
+    "fields": [
+      {
+        "key": "text",
+        "label": "虚构预算CSV（竖线分行）",
+        "kind": "text",
+        "initial": "项目,金额|餐饮,300|交通,200|学习,500"
+      },
+      {
+        "key": "digits",
+        "label": "百分比小数位（0至2）",
+        "kind": "number",
+        "initial": "1"
+      }
+    ],
+    "demo": {
+      "source": "import csv,io,re,math\nfrom fractions import Fraction\n\ndef read_budget(text,digits):\n    if digits not in (0,1,2):return None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"金额\"]:return None\n    rows=[]\n    for row in reader:\n        name=(row.get(\"项目\") or \"\").strip()\n        raw=(row.get(\"金额\") or \"\").strip()\n        if None in row or not name or any(k==name for k,v in rows) or not re.fullmatch(r\"[0-9]{1,5}\",raw) or int(raw)>10000:return None\n        rows.append((name,int(raw)))\n    if not 2<=len(rows)<=8 or not sum(v for k,v in rows):return None\n    return rows\n\ndef shares(rows,digits):\n    scale=10**digits\n    total=sum(v for k,v in rows)\n    units=[round(Fraction(v*100*scale,total)) for k,v in rows]\n    best=max(range(len(rows)),key=lambda i:rows[i][1])\n    units[best]+=100*scale-sum(units)\n    return units\n\ndef decimal(units,d):\n    scale=10**d\n    return str(units//scale)+((\".\" +str(units%scale).zfill(d)) if d else \"\")\n\ndef draw(units,total_units):\n    pos=0\n    for value in units:\n        size=value\n        if not size:continue\n        steps=max(1,math.ceil(size*36/total_units))\n        points=[\"240,180\"]\n        for j in range(steps+1):\n            angle=-math.pi/2+2*math.pi*(pos+size*j/steps)/total_units\n            x=math.floor(240+120*math.cos(angle)+0.5)\n            y=math.floor(180+120*math.sin(angle)+0.5)\n            points.append(f\"{x},{y}\")\n        print(\"POLYGON \"+\" \".join(points))\n        pos+=size\n\ndef experiment(text,digits):\n    rows=read_budget(text,digits)\n    if rows is None:\n        print(\"需2至8项不同的虚构预算，金额0至10000整数且总额大于0，小数位0至2。\");return\n    units=shares(rows,digits)\n    print(\"旧占比结果：\")\n    for (name,value),p in zip(rows,units):print(f\"{name}：{value} ({decimal(p,digits)}%)\")\n    print(f\"合计：{decimal(sum(units),digits)}%\")\n    print(\"从顶部顺时针按占比绘制，零份额无扇区；很小角度可能低于像素分辨率。\")\n    draw(units,100*10**digits)\n\nexperiment(text,digits)",
+      "inputs": {
+        "text": "项目,金额|餐饮,300|交通,200|学习,500",
+        "digits": 1
+      }
+    },
+    "gates": [
+      {
+        "title": "舍入后仍需合计100%",
+        "prompt": "错误程序只做四舍五入，没有补齐差额。修复旧教案三等份、不同份额及错误边界。",
+        "starter": "import csv,io,re,math\nfrom fractions import Fraction\n\ndef read_budget(text,digits):\n    if digits not in (0,1,2):return None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"金额\"]:return None\n    rows=[]\n    for row in reader:\n        name=(row.get(\"项目\") or \"\").strip()\n        raw=(row.get(\"金额\") or \"\").strip()\n        if None in row or not name or any(k==name for k,v in rows) or not re.fullmatch(r\"[0-9]{1,5}\",raw) or int(raw)>10000:return None\n        rows.append((name,int(raw)))\n    if not 2<=len(rows)<=8 or not sum(v for k,v in rows):return None\n    return rows\n\ndef shares(rows,digits):\n    scale=10**digits\n    total=sum(v for k,v in rows)\n    units=[round(Fraction(v*100*scale,total)) for k,v in rows]\n    best=max(range(len(rows)),key=lambda i:rows[i][1])\n    pass\n    return units\n\ndef decimal(units,d):\n    scale=10**d\n    return str(units//scale)+((\".\" +str(units%scale).zfill(d)) if d else \"\")\n\ndef draw(units,total_units):\n    pos=0\n    for value in units:\n        size=value\n        if not size:continue\n        steps=max(1,math.ceil(size*36/total_units))\n        points=[\"240,180\"]\n        for j in range(steps+1):\n            angle=-math.pi/2+2*math.pi*(pos+size*j/steps)/total_units\n            x=math.floor(240+120*math.cos(angle)+0.5)\n            y=math.floor(180+120*math.sin(angle)+0.5)\n            points.append(f\"{x},{y}\")\n        print(\"POLYGON \"+\" \".join(points))\n        pos+=size\n\ndef experiment(text,digits):\n    rows=read_budget(text,digits)\n    if rows is None:\n        print(\"需2至8项不同的虚构预算，金额0至10000整数且总额大于0，小数位0至2。\");return\n    units=shares(rows,digits)\n    print(\"旧占比结果：\")\n    for (name,value),p in zip(rows,units):print(f\"{name}：{value} ({decimal(p,digits)}%)\")\n    print(f\"合计：{decimal(sum(units),digits)}%\")\n    print(\"从顶部顺时针按占比绘制，零份额无扇区；很小角度可能低于像素分辨率。\")\n    draw(units,100*10**digits)\n\nexperiment(text,digits)",
+        "hints": [
+          "单份舍入可能导致总和99.9或100.1。",
+          "计算100%-各份额合计的差额。",
+          "恢复 units[best]+=100*scale-sum(units)。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "项目,金额|零食,1|文具,1|交通,1",
+              "digits": 1
+            },
+            "output": "旧占比结果：\n零食：1 (33.4%)\n文具：1 (33.3%)\n交通：1 (33.3%)\n合计：100.0%\n从顶部顺时针按占比绘制，零份额无扇区；很小角度可能低于像素分辨率。\nPOLYGON 240,180 240,60 259,62 278,66 296,74 312,84 327,97 339,112 349,129 355,147 359,166 360,185 357,204 352,223 344,240\nPOLYGON 240,180 344,240 332,258 317,272 300,284 281,293 260,298 240,300 219,298 199,293 180,284 163,272 148,257 136,240\nPOLYGON 240,180 136,240 127,221 122,201 120,180 122,159 127,139 136,120 148,103 163,88 180,76 199,67 219,62 240,60"
+          },
+          {
+            "inputs": {
+              "text": "项目,金额|A,1|B,1|C,4",
+              "digits": 1
+            },
+            "output": "旧占比结果：\nA：1 (16.7%)\nB：1 (16.7%)\nC：4 (66.6%)\n合计：100.0%\n从顶部顺时针按占比绘制，零份额无扇区；很小角度可能低于像素分辨率。\nPOLYGON 240,180 240,60 258,61 275,65 292,72 308,81 322,92 334,105 344,120\nPOLYGON 240,180 344,120 352,136 357,154 360,171 360,189 357,207 352,224 344,240\nPOLYGON 240,180 344,240 332,258 317,272 300,284 281,293 260,298 240,300 219,298 199,293 180,284 163,272 148,257 136,240 127,221 122,201 120,180 122,159 127,139 136,120 148,103 163,88 180,76 199,67 219,62 240,60"
+          },
+          {
+            "inputs": {
+              "text": "项目,金额|A,2|B,2|C,3",
+              "digits": 1
+            },
+            "output": "旧占比结果：\nA：2 (28.6%)\nB：2 (28.6%)\nC：3 (42.8%)\n合计：100.0%\n从顶部顺时针按占比绘制，零份额无扇区；很小角度可能低于像素分辨率。\nPOLYGON 240,180 240,60 260,62 279,66 296,74 313,85 327,98 340,113 349,130 356,149 359,168 360,188 357,207\nPOLYGON 240,180 357,207 351,226 342,243 331,259 316,272 300,284 283,292 264,298 245,300 225,299 206,295 188,288\nPOLYGON 240,180 188,288 170,278 155,265 142,249 132,232 125,213 121,193 120,173 123,153 129,134 138,116 151,100 165,86 182,75 200,67 220,62 240,60"
+          },
+          {
+            "inputs": {
+              "text": "项目,金额|餐饮,300|交通,200|学习,500",
+              "digits": 1
+            },
+            "output": "旧占比结果：\n餐饮：300 (30.0%)\n交通：200 (20.0%)\n学习：500 (50.0%)\n合计：100.0%\n从顶部顺时针按占比绘制，零份额无扇区；很小角度可能低于像素分辨率。\nPOLYGON 240,180 240,60 260,62 280,67 299,76 316,87 331,101 343,118 352,136 358,156 360,177 359,197 354,217\nPOLYGON 240,180 354,217 347,234 337,251 325,265 311,277 294,287 277,294 259,299 240,300\nPOLYGON 240,180 240,300 219,298 199,293 180,284 163,272 148,257 136,240 127,221 122,201 120,180 122,159 127,139 136,120 148,103 163,88 180,76 199,67 219,62 240,60"
+          },
+          {
+            "inputs": {
+              "text": "项目,金额|A,0|B,0",
+              "digits": 1
+            },
+            "output": "需2至8项不同的虚构预算，金额0至10000整数且总额大于0，小数位0至2。"
+          },
+          {
+            "inputs": {
+              "text": "项目,金额|A,10|B,",
+              "digits": 1
+            },
+            "output": "需2至8项不同的虚构预算，金额0至10000整数且总额大于0，小数位0至2。"
+          }
+        ]
+      },
+      {
+        "title": "差额补给最大金额的第一项",
+        "prompt": "错误程序总把差额补第一项，即使它不是最大金额。恢复最大项规则，比较不同排序。",
+        "starter": "import csv,io,re,math\nfrom fractions import Fraction\n\ndef read_budget(text,digits):\n    if digits not in (0,1,2):return None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"金额\"]:return None\n    rows=[]\n    for row in reader:\n        name=(row.get(\"项目\") or \"\").strip()\n        raw=(row.get(\"金额\") or \"\").strip()\n        if None in row or not name or any(k==name for k,v in rows) or not re.fullmatch(r\"[0-9]{1,5}\",raw) or int(raw)>10000:return None\n        rows.append((name,int(raw)))\n    if not 2<=len(rows)<=8 or not sum(v for k,v in rows):return None\n    return rows\n\ndef shares(rows,digits):\n    scale=10**digits\n    total=sum(v for k,v in rows)\n    units=[round(Fraction(v*100*scale,total)) for k,v in rows]\n    best=max(range(len(rows)),key=lambda i:rows[i][1])\n    units[0]+=100*scale-sum(units)\n    return units\n\ndef decimal(units,d):\n    scale=10**d\n    return str(units//scale)+((\".\" +str(units%scale).zfill(d)) if d else \"\")\n\ndef draw(units,total_units):\n    pos=0\n    for value in units:\n        size=value\n        if not size:continue\n        steps=max(1,math.ceil(size*36/total_units))\n        points=[\"240,180\"]\n        for j in range(steps+1):\n            angle=-math.pi/2+2*math.pi*(pos+size*j/steps)/total_units\n            x=math.floor(240+120*math.cos(angle)+0.5)\n            y=math.floor(180+120*math.sin(angle)+0.5)\n            points.append(f\"{x},{y}\")\n        print(\"POLYGON \"+\" \".join(points))\n        pos+=size\n\ndef experiment(text,digits):\n    rows=read_budget(text,digits)\n    if rows is None:\n        print(\"需2至8项不同的虚构预算，金额0至10000整数且总额大于0，小数位0至2。\");return\n    units=shares(rows,digits)\n    print(\"旧占比结果：\")\n    for (name,value),p in zip(rows,units):print(f\"{name}：{value} ({decimal(p,digits)}%)\")\n    print(f\"合计：{decimal(sum(units),digits)}%\")\n    print(\"从顶部顺时针按占比绘制，零份额无扇区；很小角度可能低于像素分辨率。\")\n    draw(units,100*10**digits)\n\nexperiment(text,digits)",
+        "hints": [
+          "第一项并不一定金额最大。",
+          "max对相同最大值取最先出现的索引。",
+          "恢复 units[best] 的补齐索引，而非固定0。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "项目,金额|A,1|B,1|C,4",
+              "digits": 1
+            },
+            "output": "旧占比结果：\nA：1 (16.7%)\nB：1 (16.7%)\nC：4 (66.6%)\n合计：100.0%\n从顶部顺时针按占比绘制，零份额无扇区；很小角度可能低于像素分辨率。\nPOLYGON 240,180 240,60 258,61 275,65 292,72 308,81 322,92 334,105 344,120\nPOLYGON 240,180 344,120 352,136 357,154 360,171 360,189 357,207 352,224 344,240\nPOLYGON 240,180 344,240 332,258 317,272 300,284 281,293 260,298 240,300 219,298 199,293 180,284 163,272 148,257 136,240 127,221 122,201 120,180 122,159 127,139 136,120 148,103 163,88 180,76 199,67 219,62 240,60"
+          },
+          {
+            "inputs": {
+              "text": "项目,金额|A,2|B,2|C,3",
+              "digits": 1
+            },
+            "output": "旧占比结果：\nA：2 (28.6%)\nB：2 (28.6%)\nC：3 (42.8%)\n合计：100.0%\n从顶部顺时针按占比绘制，零份额无扇区；很小角度可能低于像素分辨率。\nPOLYGON 240,180 240,60 260,62 279,66 296,74 313,85 327,98 340,113 349,130 356,149 359,168 360,188 357,207\nPOLYGON 240,180 357,207 351,226 342,243 331,259 316,272 300,284 283,292 264,298 245,300 225,299 206,295 188,288\nPOLYGON 240,180 188,288 170,278 155,265 142,249 132,232 125,213 121,193 120,173 123,153 129,134 138,116 151,100 165,86 182,75 200,67 220,62 240,60"
+          },
+          {
+            "inputs": {
+              "text": "项目,金额|A,1|B,4|C,1",
+              "digits": 1
+            },
+            "output": "旧占比结果：\nA：1 (16.7%)\nB：4 (66.6%)\nC：1 (16.7%)\n合计：100.0%\n从顶部顺时针按占比绘制，零份额无扇区；很小角度可能低于像素分辨率。\nPOLYGON 240,180 240,60 258,61 275,65 292,72 308,81 322,92 334,105 344,120\nPOLYGON 240,180 344,120 353,139 358,159 360,180 358,201 353,221 344,240 332,257 317,272 300,284 281,293 261,298 240,300 219,298 199,293 180,284 163,272 148,257 136,240 127,221 122,201 120,180 122,159 127,139 136,120\nPOLYGON 240,180 136,120 146,105 158,92 172,81 188,72 205,65 222,61 240,60"
+          },
+          {
+            "inputs": {
+              "text": "项目,金额|A,1|B,1|C,1",
+              "digits": 1
+            },
+            "output": "旧占比结果：\nA：1 (33.4%)\nB：1 (33.3%)\nC：1 (33.3%)\n合计：100.0%\n从顶部顺时针按占比绘制，零份额无扇区；很小角度可能低于像素分辨率。\nPOLYGON 240,180 240,60 259,62 278,66 296,74 312,84 327,97 339,112 349,129 355,147 359,166 360,185 357,204 352,223 344,240\nPOLYGON 240,180 344,240 332,258 317,272 300,284 281,293 260,298 240,300 219,298 199,293 180,284 163,272 148,257 136,240\nPOLYGON 240,180 136,240 127,221 122,201 120,180 122,159 127,139 136,120 148,103 163,88 180,76 199,67 219,62 240,60"
+          },
+          {
+            "inputs": {
+              "text": "项目,金额|A,0|B,100",
+              "digits": 1
+            },
+            "output": "旧占比结果：\nA：0 (0.0%)\nB：100 (100.0%)\n合计：100.0%\n从顶部顺时针按占比绘制，零份额无扇区；很小角度可能低于像素分辨率。\nPOLYGON 240,180 240,60 261,62 281,67 300,76 317,88 332,103 344,120 353,139 358,159 360,180 358,201 353,221 344,240 332,257 317,272 300,284 281,293 261,298 240,300 219,298 199,293 180,284 163,272 148,257 136,240 127,221 122,201 120,180 122,159 127,139 136,120 148,103 163,88 180,76 199,67 219,62 240,60"
+          },
+          {
+            "inputs": {
+              "text": "项目,金额|餐饮,300|交通,200|学习,500",
+              "digits": 1
+            },
+            "output": "旧占比结果：\n餐饮：300 (30.0%)\n交通：200 (20.0%)\n学习：500 (50.0%)\n合计：100.0%\n从顶部顺时针按占比绘制，零份额无扇区；很小角度可能低于像素分辨率。\nPOLYGON 240,180 240,60 260,62 280,67 299,76 316,87 331,101 343,118 352,136 358,156 360,177 359,197 354,217\nPOLYGON 240,180 354,217 347,234 337,251 325,265 311,277 294,287 277,294 259,299 240,300\nPOLYGON 240,180 240,300 219,298 199,293 180,284 163,272 148,257 136,240 127,221 122,201 120,180 122,159 127,139 136,120 148,103 163,88 180,76 199,67 219,62 240,60"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给你的预算饼图取名，修复固定等分扇区。分别运行300/200/500、三个1、带零值及金额变化；切换0/1/2位，检查百分比是否合计100%、角度与实际占比一致。",
+      "starter": "import csv,io,re,math\nfrom fractions import Fraction\n\ndef read_budget(text,digits):\n    if digits not in (0,1,2):return None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"金额\"]:return None\n    rows=[]\n    for row in reader:\n        name=(row.get(\"项目\") or \"\").strip()\n        raw=(row.get(\"金额\") or \"\").strip()\n        if None in row or not name or any(k==name for k,v in rows) or not re.fullmatch(r\"[0-9]{1,5}\",raw) or int(raw)>10000:return None\n        rows.append((name,int(raw)))\n    if not 2<=len(rows)<=8 or not sum(v for k,v in rows):return None\n    return rows\n\ndef shares(rows,digits):\n    scale=10**digits\n    total=sum(v for k,v in rows)\n    units=[round(Fraction(v*100*scale,total)) for k,v in rows]\n    best=max(range(len(rows)),key=lambda i:rows[i][1])\n    units[best]+=100*scale-sum(units)\n    return units\n\ndef decimal(units,d):\n    scale=10**d\n    return str(units//scale)+((\".\" +str(units%scale).zfill(d)) if d else \"\")\n\ndef draw(units,total_units):\n    pos=0\n    for value in units:\n        size=total_units//len(units)  # TODO: 真实份额\n        if not size:continue\n        steps=max(1,math.ceil(size*36/total_units))\n        points=[\"240,180\"]\n        for j in range(steps+1):\n            angle=-math.pi/2+2*math.pi*(pos+size*j/steps)/total_units\n            x=math.floor(240+120*math.cos(angle)+0.5)\n            y=math.floor(180+120*math.sin(angle)+0.5)\n            points.append(f\"{x},{y}\")\n        print(\"POLYGON \"+\" \".join(points))\n        pos+=size\n\ndef experiment(text,digits):\n    rows=read_budget(text,digits)\n    if rows is None:\n        print(\"需2至8项不同的虚构预算，金额0至10000整数且总额大于0，小数位0至2。\");return\n    units=shares(rows,digits)\n    print(\"旧占比结果：\")\n    for (name,value),p in zip(rows,units):print(f\"{name}：{value} ({decimal(p,digits)}%)\")\n    print(f\"合计：{decimal(sum(units),digits)}%\")\n    print(\"从顶部顺时针按占比绘制，零份额无扇区；很小角度可能低于像素分辨率。\")\n    draw(units,100*10**digits)\n\nexperiment(text,digits)"
+    }
+  }
+}

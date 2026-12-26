@@ -1,0 +1,157 @@
+{
+  "reference": "import json\nfrom fractions import Fraction\n\ndef parse(text,digits):\n    try:\n        values=json.loads(text)\n    except (ValueError,TypeError):\n        return None\n    if digits not in (0,1,2) or not isinstance(values,list) or not 1<=len(values)<=12:\n        return None\n    if any(type(v) is not int or abs(v)>1000 for v in values):\n        return None\n    return values\n\ndef avg_median(values):\n    ordered=sorted(values)\n    n=len(values)\n    avg=Fraction(sum(values),n)\n    if n%2:\n        med=Fraction(ordered[n//2])\n    else:\n        med=Fraction(ordered[n//2-1]+ordered[n//2],2)\n    return avg,med,ordered\n\ndef decimal(value,d):\n    scale=10**d\n    rounded=round(value*scale)\n    sign=\"-\" if rounded<0 else \"\"\n    n=abs(rounded)\n    return sign+str(n//scale)+(f\".{n%scale:0{d}d}\" if d else \"\")\n\ndef draw(ordered,avg,med):\n    scale=max(1,max(abs(v) for v in ordered))\n    y=lambda x:180-round(Fraction(130)*x/scale)\n    print(\"LINE 20 180 460 180\")\n    for i,v in enumerate(ordered):\n        x=30+i*33;end=y(v)\n        # Zero has a dot rather than a degenerate polygon.\n        if v==0:print(f\"DOT {x+10} 180 4\")\n        else:print(f\"POLYGON {x},180 {x},{end} {x+20},{end} {x+20},180\")\n    print(f\"DOT 440 {y(avg)} 6\")\n    print(f\"DOT 460 {y(med)} 10\")\n\ndef experiment(text,digits):\n    values=parse(text,digits)\n    if values is None:\n        print(\"输入须为1至12个-1000至1000整数的JSON列表，小数位0至2。\");return\n    avg,med,ordered=avg_median(values)\n    print(\"排序：\"+\", \".join(map(str,ordered)))\n    print(f\"样本数：{len(values)}，总和：{sum(values)}\")\n    print(\"平均：\"+decimal(avg,digits)+\"；中位数：\"+decimal(med,digits))\n    print(\"平均精确值：\"+str(avg)+\"；中位数精确值：\"+str(med))\n    print(\"柱按排序显示，小圆(右侧440)为平均，大圆(右侧460)为中位数。\")\n    draw(ordered,avg,med)\n\nexperiment(text,digits)",
+  "lesson": {
+    "id": "P3-U2-L01",
+    "title": "计算平均与中位数",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "上一单元从虚构学习记录统计总分钟。本课继承旧教案的JSON列表聚合练习，比较平均数与中位数，并让真实柱形和标记随输入变化。",
+    "objectives": [
+      "用JSON解析有界整数列表，验证空值、非数字与小数位。",
+      "理解平均数为总和除以个数，中位数先排序，再取中间一个或两个平均。",
+      "在真实排序柱形上比较平均与中位数；观察极端值对两者的影响，并用精确分数核对。"
+    ],
+    "story": "用虚构活动数据比较典型数值。输入可以有负数与0，添加一个特别大的数后观察平均和中位数各怎样变化。",
+    "concept": "平均数需要除法，不能直接用整除；中位数先排序，奇数个取正中间，偶数个平均中间两个。用Fraction保持真实精确值，按选定0至2位四舍五入（遇正好一半取偶数，和Python规则一致）。柱形依据排序数值绘制，右侧两个不同大小圆分别标平均和中位数。",
+    "summary": "平均数反映总和和样本数，中位数反映排序位置。对同一个数组先验空输入和无效数字，再比较真实结果和图形。",
+    "next": {
+      "id": "P3-U2-L02",
+      "title": "天气数据折线图"
+    },
+    "fields": [
+      {
+        "key": "text",
+        "label": "JSON整数列表（最多12个）",
+        "kind": "text",
+        "initial": "[5, 1, 9, 3]"
+      },
+      {
+        "key": "digits",
+        "label": "保留小数位（0至2）",
+        "kind": "number",
+        "initial": "1"
+      }
+    ],
+    "demo": {
+      "source": "import json\nfrom fractions import Fraction\n\ndef parse(text,digits):\n    try:\n        values=json.loads(text)\n    except (ValueError,TypeError):\n        return None\n    if digits not in (0,1,2) or not isinstance(values,list) or not 1<=len(values)<=12:\n        return None\n    if any(type(v) is not int or abs(v)>1000 for v in values):\n        return None\n    return values\n\ndef avg_median(values):\n    ordered=sorted(values)\n    n=len(values)\n    avg=Fraction(sum(values),n)\n    if n%2:\n        med=Fraction(ordered[n//2])\n    else:\n        med=Fraction(ordered[n//2-1]+ordered[n//2],2)\n    return avg,med,ordered\n\ndef decimal(value,d):\n    scale=10**d\n    rounded=round(value*scale)\n    sign=\"-\" if rounded<0 else \"\"\n    n=abs(rounded)\n    return sign+str(n//scale)+(f\".{n%scale:0{d}d}\" if d else \"\")\n\ndef draw(ordered,avg,med):\n    scale=max(1,max(abs(v) for v in ordered))\n    y=lambda x:180-round(Fraction(130)*x/scale)\n    print(\"LINE 20 180 460 180\")\n    for i,v in enumerate(ordered):\n        x=30+i*33;end=y(v)\n        # Zero has a dot rather than a degenerate polygon.\n        if v==0:print(f\"DOT {x+10} 180 4\")\n        else:print(f\"POLYGON {x},180 {x},{end} {x+20},{end} {x+20},180\")\n    print(f\"DOT 440 {y(avg)} 6\")\n    print(f\"DOT 460 {y(med)} 10\")\n\ndef experiment(text,digits):\n    values=parse(text,digits)\n    if values is None:\n        print(\"输入须为1至12个-1000至1000整数的JSON列表，小数位0至2。\");return\n    avg,med,ordered=avg_median(values)\n    print(\"排序：\"+\", \".join(map(str,ordered)))\n    print(f\"样本数：{len(values)}，总和：{sum(values)}\")\n    print(\"平均：\"+decimal(avg,digits)+\"；中位数：\"+decimal(med,digits))\n    print(\"平均精确值：\"+str(avg)+\"；中位数精确值：\"+str(med))\n    print(\"柱按排序显示，小圆(右侧440)为平均，大圆(右侧460)为中位数。\")\n    draw(ordered,avg,med)\n\nexperiment(text,digits)",
+      "inputs": {
+        "text": "[5, 1, 9, 3]",
+        "digits": 1
+      }
+    },
+    "gates": [
+      {
+        "title": "平均数不能用整除",
+        "prompt": "错误代码向下取整，丢失平均数的小数。修改为精确总和/数量，再验证旧教案的四元素例子、负数与错误输入。",
+        "starter": "import json\nfrom fractions import Fraction\n\ndef parse(text,digits):\n    try:\n        values=json.loads(text)\n    except (ValueError,TypeError):\n        return None\n    if digits not in (0,1,2) or not isinstance(values,list) or not 1<=len(values)<=12:\n        return None\n    if any(type(v) is not int or abs(v)>1000 for v in values):\n        return None\n    return values\n\ndef avg_median(values):\n    ordered=sorted(values)\n    n=len(values)\n    avg=Fraction(sum(values)//n)\n    if n%2:\n        med=Fraction(ordered[n//2])\n    else:\n        med=Fraction(ordered[n//2-1]+ordered[n//2],2)\n    return avg,med,ordered\n\ndef decimal(value,d):\n    scale=10**d\n    rounded=round(value*scale)\n    sign=\"-\" if rounded<0 else \"\"\n    n=abs(rounded)\n    return sign+str(n//scale)+(f\".{n%scale:0{d}d}\" if d else \"\")\n\ndef draw(ordered,avg,med):\n    scale=max(1,max(abs(v) for v in ordered))\n    y=lambda x:180-round(Fraction(130)*x/scale)\n    print(\"LINE 20 180 460 180\")\n    for i,v in enumerate(ordered):\n        x=30+i*33;end=y(v)\n        # Zero has a dot rather than a degenerate polygon.\n        if v==0:print(f\"DOT {x+10} 180 4\")\n        else:print(f\"POLYGON {x},180 {x},{end} {x+20},{end} {x+20},180\")\n    print(f\"DOT 440 {y(avg)} 6\")\n    print(f\"DOT 460 {y(med)} 10\")\n\ndef experiment(text,digits):\n    values=parse(text,digits)\n    if values is None:\n        print(\"输入须为1至12个-1000至1000整数的JSON列表，小数位0至2。\");return\n    avg,med,ordered=avg_median(values)\n    print(\"排序：\"+\", \".join(map(str,ordered)))\n    print(f\"样本数：{len(values)}，总和：{sum(values)}\")\n    print(\"平均：\"+decimal(avg,digits)+\"；中位数：\"+decimal(med,digits))\n    print(\"平均精确值：\"+str(avg)+\"；中位数精确值：\"+str(med))\n    print(\"柱按排序显示，小圆(右侧440)为平均，大圆(右侧460)为中位数。\")\n    draw(ordered,avg,med)\n\nexperiment(text,digits)",
+        "hints": [
+          "平均数即总和除以个数。",
+          "整除会失去小数，负数也可能向下取整。",
+          "恢复 avg=Fraction(sum(values),n)，保留精确值。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "[5, 1, 9, 3]",
+              "digits": 1
+            },
+            "output": "排序：1, 3, 5, 9\n样本数：4，总和：18\n平均：4.5；中位数：4.0\n平均精确值：9/2；中位数精确值：4\n柱按排序显示，小圆(右侧440)为平均，大圆(右侧460)为中位数。\nLINE 20 180 460 180\nPOLYGON 30,180 30,166 50,166 50,180\nPOLYGON 63,180 63,137 83,137 83,180\nPOLYGON 96,180 96,108 116,108 116,180\nPOLYGON 129,180 129,50 149,50 149,180\nDOT 440 115 6\nDOT 460 122 10"
+          },
+          {
+            "inputs": {
+              "text": "[7,3,9]",
+              "digits": 1
+            },
+            "output": "排序：3, 7, 9\n样本数：3，总和：19\n平均：6.3；中位数：7.0\n平均精确值：19/3；中位数精确值：7\n柱按排序显示，小圆(右侧440)为平均，大圆(右侧460)为中位数。\nLINE 20 180 460 180\nPOLYGON 30,180 30,137 50,137 50,180\nPOLYGON 63,180 63,79 83,79 83,180\nPOLYGON 96,180 96,50 116,50 116,180\nDOT 440 89 6\nDOT 460 79 10"
+          },
+          {
+            "inputs": {
+              "text": "[-5,0]",
+              "digits": 1
+            },
+            "output": "排序：-5, 0\n样本数：2，总和：-5\n平均：-2.5；中位数：-2.5\n平均精确值：-5/2；中位数精确值：-5/2\n柱按排序显示，小圆(右侧440)为平均，大圆(右侧460)为中位数。\nLINE 20 180 460 180\nPOLYGON 30,180 30,310 50,310 50,180\nDOT 73 180 4\nDOT 440 245 6\nDOT 460 245 10"
+          },
+          {
+            "inputs": {
+              "text": "[10,20,30]",
+              "digits": 1
+            },
+            "output": "排序：10, 20, 30\n样本数：3，总和：60\n平均：20.0；中位数：20.0\n平均精确值：20；中位数精确值：20\n柱按排序显示，小圆(右侧440)为平均，大圆(右侧460)为中位数。\nLINE 20 180 460 180\nPOLYGON 30,180 30,137 50,137 50,180\nPOLYGON 63,180 63,93 83,93 83,180\nPOLYGON 96,180 96,50 116,50 116,180\nDOT 440 93 6\nDOT 460 93 10"
+          },
+          {
+            "inputs": {
+              "text": "[]",
+              "digits": 1
+            },
+            "output": "输入须为1至12个-1000至1000整数的JSON列表，小数位0至2。"
+          },
+          {
+            "inputs": {
+              "text": "[10,\"a\"]",
+              "digits": 1
+            },
+            "output": "输入须为1至12个-1000至1000整数的JSON列表，小数位0至2。"
+          }
+        ]
+      },
+      {
+        "title": "中位数要使用排序后的中间",
+        "prompt": "错误代码直接取得原顺序中间位置。恢复排序后取中位，分别检验奇数和偶数数组及原旧输入反例。",
+        "starter": "import json\nfrom fractions import Fraction\n\ndef parse(text,digits):\n    try:\n        values=json.loads(text)\n    except (ValueError,TypeError):\n        return None\n    if digits not in (0,1,2) or not isinstance(values,list) or not 1<=len(values)<=12:\n        return None\n    if any(type(v) is not int or abs(v)>1000 for v in values):\n        return None\n    return values\n\ndef avg_median(values):\n    ordered=sorted(values)\n    n=len(values)\n    avg=Fraction(sum(values),n)\n    if n%2:\n        med=Fraction(values[n//2])\n    else:\n        med=Fraction(values[n//2-1]+values[n//2],2)\n    return avg,med,ordered\n\ndef decimal(value,d):\n    scale=10**d\n    rounded=round(value*scale)\n    sign=\"-\" if rounded<0 else \"\"\n    n=abs(rounded)\n    return sign+str(n//scale)+(f\".{n%scale:0{d}d}\" if d else \"\")\n\ndef draw(ordered,avg,med):\n    scale=max(1,max(abs(v) for v in ordered))\n    y=lambda x:180-round(Fraction(130)*x/scale)\n    print(\"LINE 20 180 460 180\")\n    for i,v in enumerate(ordered):\n        x=30+i*33;end=y(v)\n        # Zero has a dot rather than a degenerate polygon.\n        if v==0:print(f\"DOT {x+10} 180 4\")\n        else:print(f\"POLYGON {x},180 {x},{end} {x+20},{end} {x+20},180\")\n    print(f\"DOT 440 {y(avg)} 6\")\n    print(f\"DOT 460 {y(med)} 10\")\n\ndef experiment(text,digits):\n    values=parse(text,digits)\n    if values is None:\n        print(\"输入须为1至12个-1000至1000整数的JSON列表，小数位0至2。\");return\n    avg,med,ordered=avg_median(values)\n    print(\"排序：\"+\", \".join(map(str,ordered)))\n    print(f\"样本数：{len(values)}，总和：{sum(values)}\")\n    print(\"平均：\"+decimal(avg,digits)+\"；中位数：\"+decimal(med,digits))\n    print(\"平均精确值：\"+str(avg)+\"；中位数精确值：\"+str(med))\n    print(\"柱按排序显示，小圆(右侧440)为平均，大圆(右侧460)为中位数。\")\n    draw(ordered,avg,med)\n\nexperiment(text,digits)",
+        "hints": [
+          "原排列顺序与中位数无关。",
+          "先排序，奇数个取正中间；偶数个平均中间两个。",
+          "恢复 ordered[n//2] 及 ordered[n//2-1]+ordered[n//2]。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "[5,1,9,3]",
+              "digits": 1
+            },
+            "output": "排序：1, 3, 5, 9\n样本数：4，总和：18\n平均：4.5；中位数：4.0\n平均精确值：9/2；中位数精确值：4\n柱按排序显示，小圆(右侧440)为平均，大圆(右侧460)为中位数。\nLINE 20 180 460 180\nPOLYGON 30,180 30,166 50,166 50,180\nPOLYGON 63,180 63,137 83,137 83,180\nPOLYGON 96,180 96,108 116,108 116,180\nPOLYGON 129,180 129,50 149,50 149,180\nDOT 440 115 6\nDOT 460 122 10"
+          },
+          {
+            "inputs": {
+              "text": "[9,1,3]",
+              "digits": 1
+            },
+            "output": "排序：1, 3, 9\n样本数：3，总和：13\n平均：4.3；中位数：3.0\n平均精确值：13/3；中位数精确值：3\n柱按排序显示，小圆(右侧440)为平均，大圆(右侧460)为中位数。\nLINE 20 180 460 180\nPOLYGON 30,180 30,166 50,166 50,180\nPOLYGON 63,180 63,137 83,137 83,180\nPOLYGON 96,180 96,50 116,50 116,180\nDOT 440 117 6\nDOT 460 137 10"
+          },
+          {
+            "inputs": {
+              "text": "[100,2,1,3,4]",
+              "digits": 1
+            },
+            "output": "排序：1, 2, 3, 4, 100\n样本数：5，总和：110\n平均：22.0；中位数：3.0\n平均精确值：22；中位数精确值：3\n柱按排序显示，小圆(右侧440)为平均，大圆(右侧460)为中位数。\nLINE 20 180 460 180\nPOLYGON 30,180 30,179 50,179 50,180\nPOLYGON 63,180 63,177 83,177 83,180\nPOLYGON 96,180 96,176 116,176 116,180\nPOLYGON 129,180 129,175 149,175 149,180\nPOLYGON 162,180 162,50 182,50 182,180\nDOT 440 151 6\nDOT 460 176 10"
+          },
+          {
+            "inputs": {
+              "text": "[10,20]",
+              "digits": 1
+            },
+            "output": "排序：10, 20\n样本数：2，总和：30\n平均：15.0；中位数：15.0\n平均精确值：15；中位数精确值：15\n柱按排序显示，小圆(右侧440)为平均，大圆(右侧460)为中位数。\nLINE 20 180 460 180\nPOLYGON 30,180 30,115 50,115 50,180\nPOLYGON 63,180 63,50 83,50 83,180\nDOT 440 82 6\nDOT 460 82 10"
+          },
+          {
+            "inputs": {
+              "text": "[0]",
+              "digits": 1
+            },
+            "output": "排序：0\n样本数：1，总和：0\n平均：0.0；中位数：0.0\n平均精确值：0；中位数精确值：0\n柱按排序显示，小圆(右侧440)为平均，大圆(右侧460)为中位数。\nLINE 20 180 460 180\nDOT 40 180 4\nDOT 440 180 6\nDOT 460 180 10"
+          },
+          {
+            "inputs": {
+              "text": "[10,\"a\"]",
+              "digits": 1
+            },
+            "output": "输入须为1至12个-1000至1000整数的JSON列表，小数位0至2。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给作品取名，修复统计图显示。运行[1,2,3,4,5]再换成[1,2,3,4,100]，比较两指标；尝试负数、0、偶数个、空数组，解释为什么不能用平均代替中位数。",
+      "starter": "import json\nfrom fractions import Fraction\n\ndef parse(text,digits):\n    try:\n        values=json.loads(text)\n    except (ValueError,TypeError):\n        return None\n    if digits not in (0,1,2) or not isinstance(values,list) or not 1<=len(values)<=12:\n        return None\n    if any(type(v) is not int or abs(v)>1000 for v in values):\n        return None\n    return values\n\ndef avg_median(values):\n    ordered=sorted(values)\n    n=len(values)\n    avg=Fraction(sum(values),n)\n    if n%2:\n        med=Fraction(ordered[n//2])\n    else:\n        med=Fraction(ordered[n//2-1]+ordered[n//2],2)\n    return avg,med,ordered\n\ndef decimal(value,d):\n    scale=10**d\n    rounded=round(value*scale)\n    sign=\"-\" if rounded<0 else \"\"\n    n=abs(rounded)\n    return sign+str(n//scale)+(f\".{n%scale:0{d}d}\" if d else \"\")\n\ndef draw(ordered,avg,med):\n    scale=max(1,max(abs(v) for v in ordered))\n    y=lambda x:180-round(Fraction(130)*x/scale)\n    print(\"LINE 20 180 460 180\")\n    for i,v in enumerate(ordered):\n        x=30+i*33;end=y(v)\n        # Zero has a dot rather than a degenerate polygon.\n        if v==0:print(f\"DOT {x+10} 180 4\")\n        else:print(f\"POLYGON {x},180 {x},{end} {x+20},{end} {x+20},180\")\n    print(f\"DOT 440 {y(avg)} 6\")\n    print(f\"DOT 460 {y(med)} 10\")\n\ndef experiment(text,digits):\n    values=parse(text,digits)\n    if values is None:\n        print(\"输入须为1至12个-1000至1000整数的JSON列表，小数位0至2。\");return\n    avg,med,ordered=avg_median(values)\n    print(\"排序：\"+\", \".join(map(str,ordered)))\n    print(f\"样本数：{len(values)}，总和：{sum(values)}\")\n    print(\"平均：\"+decimal(avg,digits)+\"；中位数：\"+decimal(med,digits))\n    print(\"平均精确值：\"+str(avg)+\"；中位数精确值：\"+str(med))\n    print(\"柱按排序显示，小圆(右侧440)为平均，大圆(右侧460)为中位数。\")\n    pass  # TODO: 绘制真实聚合结果\n\nexperiment(text,digits)"
+    }
+  }
+}

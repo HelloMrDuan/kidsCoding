@@ -1,0 +1,22 @@
+REAL_DEMO {"bars":[],"dots":[["40","300","6"],["140","297","6"],["240","300","6"],["340","295","6"],["440","60","12"]]}
+REAL_STARTER_FAIL 1 2
+REAL_GATE 1 6 passed
+REAL_STARTER_FAIL 2 2
+REAL_GATE 2 6 passed
+REAL_PRACTICE {"text":"项目,数值|A,-100|B,10|C,11|D,12","threshold":"1"}  {"bars":[],"dots":[["40","300","6"],["173","64","6"],["307","62","6"],["440","60","6"]]}
+REAL_PRACTICE {"text":"项目,数值|A,-100|B,10|C,11|D,12","threshold":"1"}  {"bars":[],"dots":[["40","300","12"],["173","64","6"],["307","62","6"],["440","60","6"]]}
+REAL_PRACTICE {"text":"项目,数值|A,10|B,11|C,12|D,100","threshold":"1.5"}  {"bars":[],"dots":[["40","300","6"],["173","297","6"],["307","295","6"],["440","60","12"]]}
+REAL_PRACTICE {"text":"项目,数值|A,1|B,1|C,3|D,3","threshold":"1"}  {"bars":[],"dots":[["40","300","6"],["173","300","6"],["307","60","6"],["440","60","6"]]}
+REAL_PRACTICE {"text":"项目,数值|A,1|B,1|C,3|D,3","threshold":"0.5"}  {"bars":[],"dots":[["40","300","12"],["173","300","12"],["307","60","12"],["440","60","12"]]}
+REAL_PRACTICE {"text":"项目,数值|A,1|B,2|C,3","threshold":"2"}  {"bars":[],"dots":[["40","300","6"],["240","180","6"],["440","60","6"]]}
+REAL_PRACTICE {"text":"项目,数值|A,1|B,1|C,1","threshold":"1"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"项目,数值|A,abc|B,10|C,12","threshold":"1"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"项目,数值|A,1|B,2|C,3","threshold":"abc"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"项目,数值|A,1|B,2|C,3","threshold":"0"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"项目,数值|A,-1000|B,1000|C,0","threshold":"1"}  {"bars":[],"dots":[["40","300","12"],["240","60","12"],["440","180","6"]]}
+REAL_PRACTICE {"text":"项目,数值|A,-100|B,10|C,11|D,12","threshold":"1"}  {"bars":[],"dots":[["40","300","12"],["173","64","6"],["307","62","6"],["440","60","6"]]}
+REAL_PRACTICE {"text":"项目,数值|A,-100|B,10|C,11|D,12","threshold":"1"}  {"bars":[],"dots":[["40","300","12"],["173","64","6"],["307","62","6"],["440","60","6"]]}
+REAL_DRAFT_REOPEN
+VIEWPORT 768 1024 {"width":768,"scroll":768}
+VIEWPORT 375 812 {"width":375,"scroll":375}
+REAL_DRAFT_REOPEN; actual anomaly points and exact variance, local early preview, no formal grade or portfolio submission

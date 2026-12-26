@@ -1,0 +1,41 @@
+{
+  "totalVerifiedJobs": 100,
+  "newJobs": 100,
+  "coveredRefs": 100,
+  "totalMissingJobs": 105,
+  "byLesson": {
+    "P2-U4-L01": {
+      "coveredRefs": 15,
+      "totalRefs": 15
+    },
+    "P2-U4-L02": {
+      "coveredRefs": 15,
+      "totalRefs": 15
+    },
+    "P2-U4-L03": {
+      "coveredRefs": 15,
+      "totalRefs": 15
+    },
+    "P2-U4-L04": {
+      "coveredRefs": 15,
+      "totalRefs": 15
+    },
+    "P2-U4-L05": {
+      "coveredRefs": 15,
+      "totalRefs": 15
+    },
+    "P2-U4-L06": {
+      "coveredRefs": 15,
+      "totalRefs": 15
+    },
+    "P2-U4-PROJECT": {
+      "coveredRefs": 10,
+      "totalRefs": 15
+    }
+  },
+  "totalBytes": 6950880,
+  "durationSeconds": 1158.48,
+  "nonzeroPcmReceiptAndActualHashVerified": true,
+  "productionApproved": false,
+  "prototypeOnly": true
+}

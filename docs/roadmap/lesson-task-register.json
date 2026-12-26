@@ -4561,7 +4561,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:44 私有先期原型（先修仍todo）：真实 unittest 正常/负数/边界断言和故意减法缺陷；native 12/12，错误实现6+6被识别，242套实测函数测试对及10次实操。原V2真实运行两关6+6、十次实操、图形及草稿重开三视口。 关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U4-L01/private-prototype/。原录音、正式课件、人工教研/学生实机账号、PR CI仍待审，不登记开放。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:44 私有先期原型（先修仍todo）：真实 unittest 正常/负数/边界断言和故意减法缺陷；native 12/12，错误实现6+6被识别，242套实测函数测试对及10次实操。原V2真实运行两关6+6、十次实操、图形及草稿重开三视口。 关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U4-L01/private-prototype/。原录音、正式课件、人工教研/学生实机账号、PR CI仍待审，不登记开放。 12:32 私有原声线录音15/15引用真实核验，整单元105 MP3/105 refs、35原课堂播放与L06排课原Pyodide协同运行通过，负责人已收到私人包；证据 docs/roadmap/evidence/P2-U4-PROJECT/private-voice/。不发布，独立教研/许可等仍待。"
     },
     {
       "id": "P2-U4-L02",
@@ -4589,7 +4589,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:44 私有先期原型（先修仍todo）：真实整数解析与-1000..1000边界，只捕获预期ValueError，明确验证意外RuntimeError传播；native 12/12错误6+6，4034边界/不合法输入，10次实操；原V2实际双关6+6、十次实操及草稿重开三视口。 关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U4-L02/private-prototype/。原录音、正式课件、人工教研/学生实机账号、PR CI仍待审，不登记开放。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:44 私有先期原型（先修仍todo）：真实整数解析与-1000..1000边界，只捕获预期ValueError，明确验证意外RuntimeError传播；native 12/12错误6+6，4034边界/不合法输入，10次实操；原V2实际双关6+6、十次实操及草稿重开三视口。 关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U4-L02/private-prototype/。原录音、正式课件、人工教研/学生实机账号、PR CI仍待审，不登记开放。 12:32 私有原声线录音15/15引用真实核验，整单元105 MP3/105 refs、35原课堂播放与L06排课原Pyodide协同运行通过，负责人已收到私人包；证据 docs/roadmap/evidence/P2-U4-PROJECT/private-voice/。不发布，独立教研/许可等仍待。"
     },
     {
       "id": "P2-U4-L03",
@@ -4617,7 +4617,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:44 私有先期原型（先修仍todo）：真实内存csv.DictReader，仅虚构匿名记录，字段缺失/重复、行诊断、成绩0..100范围、有效数据平均值；native 12/12错误3+2，2801组CSV组合与10次实操；原V2实际双关6+6、十次实操、图形、草稿重开三视口。初版课堂输入少一条数据导致演示断言失败，留存初版证据；修正课堂初始输入后native及真实浏览器重跑通过。 关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U4-L03/private-prototype/。原录音、正式课件、人工教研/学生实机账号、PR CI仍待审，不登记开放。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:44 私有先期原型（先修仍todo）：真实内存csv.DictReader，仅虚构匿名记录，字段缺失/重复、行诊断、成绩0..100范围、有效数据平均值；native 12/12错误3+2，2801组CSV组合与10次实操；原V2实际双关6+6、十次实操、图形、草稿重开三视口。初版课堂输入少一条数据导致演示断言失败，留存初版证据；修正课堂初始输入后native及真实浏览器重跑通过。 关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U4-L03/private-prototype/。原录音、正式课件、人工教研/学生实机账号、PR CI仍待审，不登记开放。 12:32 私有原声线录音15/15引用真实核验，整单元105 MP3/105 refs、35原课堂播放与L06排课原Pyodide协同运行通过，负责人已收到私人包；证据 docs/roadmap/evidence/P2-U4-PROJECT/private-voice/。不发布，独立教研/许可等仍待。"
     },
     {
       "id": "P2-U4-L04",
@@ -4645,7 +4645,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:50 私有先期原型（先修仍todo）：真实Python排序与断言，故意一趟排序和丢重复项；native 12/12，错误6+6，1093组数组穷举中一趟失败778、丢重复失败1077；10练习，固定种子可复现。原V2真实两关6+6、10练习、图形、草稿刷新及三视口。 关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U4-L04/private-prototype/。原录音、正式课件、人工教研/儿童实机账号、PR CI仍待审，不登记开放。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:50 私有先期原型（先修仍todo）：真实Python排序与断言，故意一趟排序和丢重复项；native 12/12，错误6+6，1093组数组穷举中一趟失败778、丢重复失败1077；10练习，固定种子可复现。原V2真实两关6+6、10练习、图形、草稿刷新及三视口。 关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U4-L04/private-prototype/。原录音、正式课件、人工教研/儿童实机账号、PR CI仍待审，不登记开放。 12:32 私有原声线录音15/15引用真实核验，整单元105 MP3/105 refs、35原课堂播放与L06排课原Pyodide协同运行通过，负责人已收到私人包；证据 docs/roadmap/evidence/P2-U4-PROJECT/private-voice/。不发布，独立教研/许可等仍待。"
     },
     {
       "id": "P2-U4-L05",
@@ -4673,7 +4673,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:50 私有先期原型（先修仍todo）：真实tracemalloc独立窗口，交替列表/生成器顺序、相同平方和、3次测中位数；native 12/12、错误6+6、600独立窗口、10练习。实际Pyodide双关6+6、10练习、27实测峰值行及54中位数核对、真实图形和草稿重开三视口。最大规模160时本次实际浏览器列表中位数3148B、生成器472B，仅本次Python分配峰值，不等于整个浏览器内存、不保证其他环境。 关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U4-L05/private-prototype/。原录音、正式课件、人工教研/儿童实机账号、PR CI仍待审，不登记开放。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:50 私有先期原型（先修仍todo）：真实tracemalloc独立窗口，交替列表/生成器顺序、相同平方和、3次测中位数；native 12/12、错误6+6、600独立窗口、10练习。实际Pyodide双关6+6、10练习、27实测峰值行及54中位数核对、真实图形和草稿重开三视口。最大规模160时本次实际浏览器列表中位数3148B、生成器472B，仅本次Python分配峰值，不等于整个浏览器内存、不保证其他环境。 关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U4-L05/private-prototype/。原录音、正式课件、人工教研/儿童实机账号、PR CI仍待审，不登记开放。 12:32 私有原声线录音15/15引用真实核验，整单元105 MP3/105 refs、35原课堂播放与L06排课原Pyodide协同运行通过，负责人已收到私人包；证据 docs/roadmap/evidence/P2-U4-PROJECT/private-voice/。不发布，独立教研/许可等仍待。"
     },
     {
       "id": "P2-U4-L06",
@@ -4701,7 +4701,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:50 私有先期原型（先修仍todo）：真实Kahn入度队列、循环拒绝、独立顺序验证与单房间工期区间；native 12/12、错4+3，4166图独立排列对照（3593有环/573无环），10练习；实际原V2双关6+6、10练习、真实日程图、草稿重开及三视口。 关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U4-L06/private-prototype/。原录音、正式课件、人工教研/儿童实机账号、PR CI仍待审，不登记开放。 独立综合项目：真实匿名CSV、Kahn入度队列、房间X/Y、工期和前驱依赖、max(同房间空闲,前驱结束)。独立验证覆盖、工期、前驱及同房间无冲突；同一任务比较串行基线与双房间可行日程，非全局最优。native 12/12错3+3，4165图（3593环）、17804实际资源调度的独立排列/区间/占用网格验证、10练习；实际原V2双关6+6、10练习、真实日程图、草稿重开三视口。与L06分别保存不同ID；个人草图、同伴测试和正式教研仍待。 关闭preview/普通项目404，证据 docs/roadmap/evidence/P2-U4-PROJECT/private-prototype/。六先修仍todo，project_blueprint_not_playable。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:50 私有先期原型（先修仍todo）：真实Kahn入度队列、循环拒绝、独立顺序验证与单房间工期区间；native 12/12、错4+3，4166图独立排列对照（3593有环/573无环），10练习；实际原V2双关6+6、10练习、真实日程图、草稿重开及三视口。 关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U4-L06/private-prototype/。原录音、正式课件、人工教研/儿童实机账号、PR CI仍待审，不登记开放。 独立综合项目：真实匿名CSV、Kahn入度队列、房间X/Y、工期和前驱依赖、max(同房间空闲,前驱结束)。独立验证覆盖、工期、前驱及同房间无冲突；同一任务比较串行基线与双房间可行日程，非全局最优。native 12/12错3+3，4165图（3593环）、17804实际资源调度的独立排列/区间/占用网格验证、10练习；实际原V2双关6+6、10练习、真实日程图、草稿重开三视口。与L06分别保存不同ID；个人草图、同伴测试和正式教研仍待。 关闭preview/普通项目404，证据 docs/roadmap/evidence/P2-U4-PROJECT/private-prototype/。六先修仍todo，project_blueprint_not_playable。 12:32 私有原声线录音15/15引用真实核验，整单元105 MP3/105 refs、35原课堂播放与L06排课原Pyodide协同运行通过，负责人已收到私人包；证据 docs/roadmap/evidence/P2-U4-PROJECT/private-voice/。不发布，独立教研/许可等仍待。"
     },
     {
       "id": "P3-U1-L01",
@@ -4898,7 +4898,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:07 真实历史Draft PR #300 为closed未merge，head 2aa01924f6981fe35045485cad11b22146423d28；原grade blob 58098ad796e31f6a16e2ce1cfd0c03d4db32eae0 exact 5组fixture已取回，独立reference native5/5、原starter全失败。先继承原任务设计/有效fixture、不重做旧代码或自行重开旧PR；旧文本图形不等于正式交互视觉验收。证据 docs/roadmap/evidence/P3-U2-closed-drafts-review/。保持todo，待私有合并候选验证及正式评审。 12:09 私有additive原PythonMultiLab与真实Pyodide实测原fixture5/5、原starter0/5、假ERROR返回0/5、自选正常与错误、草稿重开及三视口，关闭flag普通入口404；五课25/25。证据 docs/roadmap/evidence/P3-U2-closed-drafts-review/browser-receipt.log。历史草稿仍未合并，正式互动图表、老师/录音独立教研实机、PR/CI待完成。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:07 真实历史Draft PR #300 为closed未merge，head 2aa01924f6981fe35045485cad11b22146423d28；原grade blob 58098ad796e31f6a16e2ce1cfd0c03d4db32eae0 exact 5组fixture已取回，独立reference native5/5、原starter全失败。先继承原任务设计/有效fixture、不重做旧代码或自行重开旧PR；旧文本图形不等于正式交互视觉验收。证据 docs/roadmap/evidence/P3-U2-closed-drafts-review/。保持todo，待私有合并候选验证及正式评审。 12:09 私有additive原PythonMultiLab与真实Pyodide实测原fixture5/5、原starter0/5、假ERROR返回0/5、自选正常与错误、草稿重开及三视口，关闭flag普通入口404；五课25/25。证据 docs/roadmap/evidence/P3-U2-closed-drafts-review/browser-receipt.log。历史草稿仍未合并，正式互动图表、老师/录音独立教研实机、PR/CI待完成。 12:32 真实V2私有图形扩展，保留旧稿/旧输入证据，不替换正式课：继承#300旧5组fixture（正常输出匹配、旧ValueError转为明确错误提示），真实Fraction平均与中位数、整数JSON与0至2位显示、正负零动态图；native12/12错3+3，3905独立aggregate，10练习；原V2实际6+6/10、图、草稿重开、三视口。 证据 docs/roadmap/evidence/P3-U2-L01/private-visual-extension/。正式状态不变，独立验收仍待，未开放、未录音。"
     },
     {
       "id": "P3-U2-L02",
@@ -4927,7 +4927,7 @@
         "lessonReview": null,
         "mainTaskCI": "https://github.com/HelloMrDuan/kidsCoding/actions/runs/41369242230"
       },
-      "notes": "Muse-C：/learn/python-lab/P3-U2-L02 天气数据折线图 Draft PR #303，头 8dcd8cb，文本折线图 line_chart，本地 Python 参考实现 5/5、本地 vitest 7/7；本机真实浏览器 E2E 尚未执行，V2 视觉对齐未宣称通过、独立人工教研复核未完成，保持 in_review，未合并，未发布，catalogStatus 仍为 outline_not_playable。 12:06 实际GitHub核验PR已历史merge，上述merge SHA的content/task CI成功；独立人工/儿童试学、当前主线最终验收未完成，保持非completed，catalogStatus仍outline_not_playable。不新合并，不开放。"
+      "notes": "Muse-C：/learn/python-lab/P3-U2-L02 天气数据折线图 Draft PR #303，头 8dcd8cb，文本折线图 line_chart，本地 Python 参考实现 5/5、本地 vitest 7/7；本机真实浏览器 E2E 尚未执行，V2 视觉对齐未宣称通过、独立人工教研复核未完成，保持 in_review，未合并，未发布，catalogStatus 仍为 outline_not_playable。 12:06 实际GitHub核验PR已历史merge，上述merge SHA的content/task CI成功；独立人工/儿童试学、当前主线最终验收未完成，保持非completed，catalogStatus仍outline_not_playable。不新合并，不开放。 12:32 真实V2私有图形扩展，保留旧稿/旧输入证据，不替换正式课：继承已merge #303旧5组fixture，旧真实CSV文字图不变，新私有原V2按真实归一化行和日期顺序绘制实际折线与圆，native12/12错3+3、9408归一化、10练习，原V2双关6+6、10练习及草稿重开三视口。普通历史实验路由保留200，私有preview关闭404，不替换旧已合并课。 证据 docs/roadmap/evidence/P3-U2-L02/private-visual-extension/。正式状态不变，独立验收仍待，未开放、未录音。"
     },
     {
       "id": "P3-U2-L03",
@@ -4955,7 +4955,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:07 真实历史Draft PR #305 为closed未merge，head c4541486c8d5149afc4eeff786faa5f0e9a23813；原grade blob 197b58ce32c7564d23c3cb66a9a3252297311a1e exact 5组fixture已取回，独立reference native5/5、原starter全失败。先继承原任务设计/有效fixture、不重做旧代码或自行重开旧PR；旧文本图形不等于正式交互视觉验收。证据 docs/roadmap/evidence/P3-U2-closed-drafts-review/。保持todo，待私有合并候选验证及正式评审。 12:09 私有additive原PythonMultiLab与真实Pyodide实测原fixture5/5、原starter0/5、假ERROR返回0/5、自选正常与错误、草稿重开及三视口，关闭flag普通入口404；五课25/25。证据 docs/roadmap/evidence/P3-U2-closed-drafts-review/browser-receipt.log。历史草稿仍未合并，正式互动图表、老师/录音独立教研实机、PR/CI待完成。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:07 真实历史Draft PR #305 为closed未merge，head c4541486c8d5149afc4eeff786faa5f0e9a23813；原grade blob 197b58ce32c7564d23c3cb66a9a3252297311a1e exact 5组fixture已取回，独立reference native5/5、原starter全失败。先继承原任务设计/有效fixture、不重做旧代码或自行重开旧PR；旧文本图形不等于正式交互视觉验收。证据 docs/roadmap/evidence/P3-U2-closed-drafts-review/。保持todo，待私有合并候选验证及正式评审。 12:09 私有additive原PythonMultiLab与真实Pyodide实测原fixture5/5、原starter0/5、假ERROR返回0/5、自选正常与错误、草稿重开及三视口，关闭flag普通入口404；五课25/25。证据 docs/roadmap/evidence/P3-U2-closed-drafts-review/browser-receipt.log。历史草稿仍未合并，正式互动图表、老师/录音独立教研实机、PR/CI待完成。 12:32 真实V2私有图形扩展，保留旧稿/旧输入证据，不替换正式课：继承#305五旧fixture，原井号文本正比例保留，真实原V2横向柱、最大数满格与四舍五入、0值点，native12/12错3+3、27900比例核对、10练习，实际双关6+6/10/真实图/草稿重开三视口。 证据 docs/roadmap/evidence/P3-U2-L03/private-visual-extension/。正式状态不变，独立验收仍待，未开放、未录音。"
     },
     {
       "id": "P3-U2-L04",
@@ -4983,7 +4983,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:07 真实历史Draft PR #310 为closed未merge，head eba505968a623d34c6e1b566e13e4d15c139c2f0；原grade blob 9b8f186d5d07bdb9a36f761d61defdcaa7fa1c50 exact 5组fixture已取回，独立reference native5/5、原starter全失败。先继承原任务设计/有效fixture、不重做旧代码或自行重开旧PR；旧文本图形不等于正式交互视觉验收。证据 docs/roadmap/evidence/P3-U2-closed-drafts-review/。保持todo，待私有合并候选验证及正式评审。 12:09 私有additive原PythonMultiLab与真实Pyodide实测原fixture5/5、原starter0/5、假ERROR返回0/5、自选正常与错误、草稿重开及三视口，关闭flag普通入口404；五课25/25。证据 docs/roadmap/evidence/P3-U2-closed-drafts-review/browser-receipt.log。历史草稿仍未合并，正式互动图表、老师/录音独立教研实机、PR/CI待完成。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:07 真实历史Draft PR #310 为closed未merge，head eba505968a623d34c6e1b566e13e4d15c139c2f0；原grade blob 9b8f186d5d07bdb9a36f761d61defdcaa7fa1c50 exact 5组fixture已取回，独立reference native5/5、原starter全失败。先继承原任务设计/有效fixture、不重做旧代码或自行重开旧PR；旧文本图形不等于正式交互视觉验收。证据 docs/roadmap/evidence/P3-U2-closed-drafts-review/。保持todo，待私有合并候选验证及正式评审。 12:09 私有additive原PythonMultiLab与真实Pyodide实测原fixture5/5、原starter0/5、假ERROR返回0/5、自选正常与错误、草稿重开及三视口，关闭flag普通入口404；五课25/25。证据 docs/roadmap/evidence/P3-U2-closed-drafts-review/browser-receipt.log。历史草稿仍未合并，正式互动图表、老师/录音独立教研实机、PR/CI待完成。 12:32 真实V2私有图形扩展，保留旧稿/旧输入证据，不替换正式课：继承#310五旧fixture，实际Fraction按最大项补齐100%、真实Python百分比构造扇区多边形，native12/12错3+3、4068份额及14328真实扇区独立端点/边界核验，10练习；原V2双关6+6/10/真实扇区及草稿重开三视口。 证据 docs/roadmap/evidence/P3-U2-L04/private-visual-extension/。正式状态不变，独立验收仍待，未开放、未录音。"
     },
     {
       "id": "P3-U2-L05",
@@ -5011,7 +5011,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:07 真实历史Draft PR #314 为closed未merge，head 7220adb75ccd58e5c571dc2de7cbb9b2d660d780；原grade blob 5127ff86968a740cfc4c07dbed47f92b5a1ae357 exact 5组fixture已取回，独立reference native5/5、原starter全失败。先继承原任务设计/有效fixture、不重做旧代码或自行重开旧PR；旧文本图形不等于正式交互视觉验收。证据 docs/roadmap/evidence/P3-U2-closed-drafts-review/。保持todo，待私有合并候选验证及正式评审。 12:09 私有additive原PythonMultiLab与真实Pyodide实测原fixture5/5、原starter0/5、假ERROR返回0/5、自选正常与错误、草稿重开及三视口，关闭flag普通入口404；五课25/25。证据 docs/roadmap/evidence/P3-U2-closed-drafts-review/browser-receipt.log。历史草稿仍未合并，正式互动图表、老师/录音独立教研实机、PR/CI待完成。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:07 真实历史Draft PR #314 为closed未merge，head 7220adb75ccd58e5c571dc2de7cbb9b2d660d780；原grade blob 5127ff86968a740cfc4c07dbed47f92b5a1ae357 exact 5组fixture已取回，独立reference native5/5、原starter全失败。先继承原任务设计/有效fixture、不重做旧代码或自行重开旧PR；旧文本图形不等于正式交互视觉验收。证据 docs/roadmap/evidence/P3-U2-closed-drafts-review/。保持todo，待私有合并候选验证及正式评审。 12:09 私有additive原PythonMultiLab与真实Pyodide实测原fixture5/5、原starter0/5、假ERROR返回0/5、自选正常与错误、草稿重开及三视口，关闭flag普通入口404；五课25/25。证据 docs/roadmap/evidence/P3-U2-closed-drafts-review/browser-receipt.log。历史草稿仍未合并，正式互动图表、老师/录音独立教研实机、PR/CI待完成。 12:32 真实V2私有图形扩展，保留旧稿/旧输入证据，不替换正式课：继承#314五旧fixture，精确总体方差与双侧严格阈值比对，实际均值线和大小圆，native12/12错2+2、19300独立方差/阈值验证、10练习；实际原V2双关6+6/10/真实异常图、草稿重开三视口。 证据 docs/roadmap/evidence/P3-U2-L05/private-visual-extension/。正式状态不变，独立验收仍待，未开放、未录音。"
     },
     {
       "id": "P3-U2-L06",
@@ -5039,7 +5039,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:07 真实历史Draft PR #318 为closed未merge，head bfff6ff0cbc400b7d930eb6f607c38266eb2dfcb；原grade blob bc15d511af31b51871ed7a194943f41f0e2cc81d exact 5组fixture已取回，独立reference native5/5、原starter全失败。先继承原任务设计/有效fixture、不重做旧代码或自行重开旧PR；旧文本图形不等于正式交互视觉验收。证据 docs/roadmap/evidence/P3-U2-closed-drafts-review/。保持todo，待私有合并候选验证及正式评审。 12:09 私有additive原PythonMultiLab与真实Pyodide实测原fixture5/5、原starter0/5、假ERROR返回0/5、自选正常与错误、草稿重开及三视口，关闭flag普通入口404；五课25/25。证据 docs/roadmap/evidence/P3-U2-closed-drafts-review/browser-receipt.log。历史草稿仍未合并，正式互动图表、老师/录音独立教研实机、PR/CI待完成。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:07 真实历史Draft PR #318 为closed未merge，head bfff6ff0cbc400b7d930eb6f607c38266eb2dfcb；原grade blob bc15d511af31b51871ed7a194943f41f0e2cc81d exact 5组fixture已取回，独立reference native5/5、原starter全失败。先继承原任务设计/有效fixture、不重做旧代码或自行重开旧PR；旧文本图形不等于正式交互视觉验收。证据 docs/roadmap/evidence/P3-U2-closed-drafts-review/。保持todo，待私有合并候选验证及正式评审。 12:09 私有additive原PythonMultiLab与真实Pyodide实测原fixture5/5、原starter0/5、假ERROR返回0/5、自选正常与错误、草稿重开及三视口，关闭flag普通入口404；五课25/25。证据 docs/roadmap/evidence/P3-U2-closed-drafts-review/browser-receipt.log。历史草稿仍未合并，正式互动图表、老师/录音独立教研实机、PR/CI待完成。 12:32 真实V2私有图形扩展，保留旧稿/旧输入证据，不替换正式课：继承#318五旧fixture，原文本报告保留，三联真实图：左比例柱、右扇区饼、下均值/异常点；native12/12错3+2、11988聚合及1332真实几何验证、10练习；原V2实际双关6+6/10/真实三图与草稿重开三视口。 证据 docs/roadmap/evidence/P3-U2-L06/private-visual-extension/。正式状态不变，独立验收仍待，未开放、未录音。"
     },
     {
       "id": "P3-U3-L01",

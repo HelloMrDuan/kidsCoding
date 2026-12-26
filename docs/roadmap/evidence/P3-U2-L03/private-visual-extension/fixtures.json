@@ -1,0 +1,157 @@
+{
+  "reference": "import csv,io,re\nfrom fractions import Fraction\n\ndef read_counts(text,width):\n    if not 5<=width<=40:return None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"人数\"]:return None\n    rows=[]\n    for row in reader:\n        name=(row.get(\"项目\") or \"\").strip()\n        raw=(row.get(\"人数\") or \"\").strip()\n        if not name or any(k==name for k,v in rows) or None in row or not re.fullmatch(r\"[0-9]{1,4}\",raw) or int(raw)>1000:return None\n        rows.append((name,int(raw)))\n    if not 2<=len(rows)<=8:return None\n    return rows\n\ndef lengths(rows,width):\n    peak=max(v for k,v in rows)\n    if not peak:return [0 for k,v in rows]\n    return [max(1,round(Fraction(v*width,peak))) if v else 0 for k,v in rows]\n\ndef experiment(text,width):\n    rows=read_counts(text,width)\n    if rows is None:\n        print(\"需2至8条不同项目记录，人数0至1000整数，满格5至40。\");return\n    sizes=lengths(rows,width)\n    print(\"旧文本柱图：\")\n    for (label,n),size in zip(rows,sizes):print(f\"{label}：{'#'*size} ({n})\")\n    print(\"横向柱宽由真实人数比例与显示格数确定；零人数只有标记。\")\n    print(\"LINE 40 20 40 340\")\n    for i,size in enumerate(sizes):\n        y=35+i*39\n        if not size:print(f\"DOT 40 {y+10} 4\")\n        else:\n            x=40+round(Fraction(400*size,width))\n            print(f\"POLYGON 40,{y} {x},{y} {x},{y+22} 40,{y+22}\")\n\nexperiment(text,width)",
+  "lesson": {
+    "id": "P3-U2-L03",
+    "title": "班级运动柱状图",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "上一课按日期连折线；本课比较虚构运动人数。继承旧草稿的按比例井号柱图，用相同实际格数绘制真正的横向柱形。",
+    "objectives": [
+      "用CSV读取虚构项目人数，拒绝缺失、重复或非法人数。",
+      "以最高人数为满格，按人数比例四舍五入，非零数据至少一格。",
+      "比较相同数据不同满格的量化精度，输入变化时真实几何柱长变化。"
+    ],
+    "story": "虚构运动活动有跑步、跳绳和游泳等项目，人数不同。柱形让我们一眼比较哪个项目更多。",
+    "concept": "比例格数为人数除以最大人数乘满格。最大人数必须画满，不应除以总人数；小数按最近整数取格数，非零最少一格。零值不画柱，全部为零时用零标记避免除零。实际横向几何以格数为依据。",
+    "summary": "柱形图用于比较数量，而格数是显示精度，不改变真实人数；保持同一最大值比例和零值规则。",
+    "next": {
+      "id": "P3-U2-L04",
+      "title": "预算组成饼图"
+    },
+    "fields": [
+      {
+        "key": "text",
+        "label": "虚构运动CSV（竖线分行）",
+        "kind": "text",
+        "initial": "项目,人数|跑步,30|跳绳,20|游泳,10"
+      },
+      {
+        "key": "width",
+        "label": "满格数（5至40）",
+        "kind": "number",
+        "initial": "20"
+      }
+    ],
+    "demo": {
+      "source": "import csv,io,re\nfrom fractions import Fraction\n\ndef read_counts(text,width):\n    if not 5<=width<=40:return None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"人数\"]:return None\n    rows=[]\n    for row in reader:\n        name=(row.get(\"项目\") or \"\").strip()\n        raw=(row.get(\"人数\") or \"\").strip()\n        if not name or any(k==name for k,v in rows) or None in row or not re.fullmatch(r\"[0-9]{1,4}\",raw) or int(raw)>1000:return None\n        rows.append((name,int(raw)))\n    if not 2<=len(rows)<=8:return None\n    return rows\n\ndef lengths(rows,width):\n    peak=max(v for k,v in rows)\n    if not peak:return [0 for k,v in rows]\n    return [max(1,round(Fraction(v*width,peak))) if v else 0 for k,v in rows]\n\ndef experiment(text,width):\n    rows=read_counts(text,width)\n    if rows is None:\n        print(\"需2至8条不同项目记录，人数0至1000整数，满格5至40。\");return\n    sizes=lengths(rows,width)\n    print(\"旧文本柱图：\")\n    for (label,n),size in zip(rows,sizes):print(f\"{label}：{'#'*size} ({n})\")\n    print(\"横向柱宽由真实人数比例与显示格数确定；零人数只有标记。\")\n    print(\"LINE 40 20 40 340\")\n    for i,size in enumerate(sizes):\n        y=35+i*39\n        if not size:print(f\"DOT 40 {y+10} 4\")\n        else:\n            x=40+round(Fraction(400*size,width))\n            print(f\"POLYGON 40,{y} {x},{y} {x},{y+22} 40,{y+22}\")\n\nexperiment(text,width)",
+      "inputs": {
+        "text": "项目,人数|跑步,30|跳绳,20|游泳,10",
+        "width": 20
+      }
+    },
+    "gates": [
+      {
+        "title": "最大人数必须画满",
+        "prompt": "错误程序用总人数作分母。修复最大值比例，检查相同人数、零和缺失记录。",
+        "starter": "import csv,io,re\nfrom fractions import Fraction\n\ndef read_counts(text,width):\n    if not 5<=width<=40:return None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"人数\"]:return None\n    rows=[]\n    for row in reader:\n        name=(row.get(\"项目\") or \"\").strip()\n        raw=(row.get(\"人数\") or \"\").strip()\n        if not name or any(k==name for k,v in rows) or None in row or not re.fullmatch(r\"[0-9]{1,4}\",raw) or int(raw)>1000:return None\n        rows.append((name,int(raw)))\n    if not 2<=len(rows)<=8:return None\n    return rows\n\ndef lengths(rows,width):\n    peak=sum(v for k,v in rows)\n    if not peak:return [0 for k,v in rows]\n    return [max(1,round(Fraction(v*width,peak))) if v else 0 for k,v in rows]\n\ndef experiment(text,width):\n    rows=read_counts(text,width)\n    if rows is None:\n        print(\"需2至8条不同项目记录，人数0至1000整数，满格5至40。\");return\n    sizes=lengths(rows,width)\n    print(\"旧文本柱图：\")\n    for (label,n),size in zip(rows,sizes):print(f\"{label}：{'#'*size} ({n})\")\n    print(\"横向柱宽由真实人数比例与显示格数确定；零人数只有标记。\")\n    print(\"LINE 40 20 40 340\")\n    for i,size in enumerate(sizes):\n        y=35+i*39\n        if not size:print(f\"DOT 40 {y+10} 4\")\n        else:\n            x=40+round(Fraction(400*size,width))\n            print(f\"POLYGON 40,{y} {x},{y} {x},{y+22} 40,{y+22}\")\n\nexperiment(text,width)",
+        "hints": [
+          "柱形比较的是相对最大值。",
+          "最高人数对应全部width格。",
+          "恢复 peak=max(v for k,v in rows)，保留全零处理。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "项目,人数|跑步,30|跳绳,20|游泳,10",
+              "width": 20
+            },
+            "output": "旧文本柱图：\n跑步：#################### (30)\n跳绳：############# (20)\n游泳：####### (10)\n横向柱宽由真实人数比例与显示格数确定；零人数只有标记。\nLINE 40 20 40 340\nPOLYGON 40,35 440,35 440,57 40,57\nPOLYGON 40,74 300,74 300,96 40,96\nPOLYGON 40,113 180,113 180,135 40,135"
+          },
+          {
+            "inputs": {
+              "text": "项目,人数|篮球,5|足球,15",
+              "width": 10
+            },
+            "output": "旧文本柱图：\n篮球：### (5)\n足球：########## (15)\n横向柱宽由真实人数比例与显示格数确定；零人数只有标记。\nLINE 40 20 40 340\nPOLYGON 40,35 160,35 160,57 40,57\nPOLYGON 40,74 440,74 440,96 40,96"
+          },
+          {
+            "inputs": {
+              "text": "项目,人数|A,5|B,5",
+              "width": 10
+            },
+            "output": "旧文本柱图：\nA：########## (5)\nB：########## (5)\n横向柱宽由真实人数比例与显示格数确定；零人数只有标记。\nLINE 40 20 40 340\nPOLYGON 40,35 440,35 440,57 40,57\nPOLYGON 40,74 440,74 440,96 40,96"
+          },
+          {
+            "inputs": {
+              "text": "项目,人数|A,0|B,0",
+              "width": 20
+            },
+            "output": "旧文本柱图：\nA： (0)\nB： (0)\n横向柱宽由真实人数比例与显示格数确定；零人数只有标记。\nLINE 40 20 40 340\nDOT 40 45 4\nDOT 40 84 4"
+          },
+          {
+            "inputs": {
+              "text": "项目,人数|A,30|B,",
+              "width": 20
+            },
+            "output": "需2至8条不同项目记录，人数0至1000整数，满格5至40。"
+          },
+          {
+            "inputs": {
+              "text": "项目,人数|A,30|B,abc",
+              "width": 20
+            },
+            "output": "需2至8条不同项目记录，人数0至1000整数，满格5至40。"
+          }
+        ]
+      },
+      {
+        "title": "比例格数不应总是向下取整",
+        "prompt": "错误代码使用整除，某些柱长度偏短。按最近整数四舍五入，非零至少一格。",
+        "starter": "import csv,io,re\nfrom fractions import Fraction\n\ndef read_counts(text,width):\n    if not 5<=width<=40:return None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"人数\"]:return None\n    rows=[]\n    for row in reader:\n        name=(row.get(\"项目\") or \"\").strip()\n        raw=(row.get(\"人数\") or \"\").strip()\n        if not name or any(k==name for k,v in rows) or None in row or not re.fullmatch(r\"[0-9]{1,4}\",raw) or int(raw)>1000:return None\n        rows.append((name,int(raw)))\n    if not 2<=len(rows)<=8:return None\n    return rows\n\ndef lengths(rows,width):\n    peak=max(v for k,v in rows)\n    if not peak:return [0 for k,v in rows]\n    return [max(1,v*width//peak) if v else 0 for k,v in rows]\n\ndef experiment(text,width):\n    rows=read_counts(text,width)\n    if rows is None:\n        print(\"需2至8条不同项目记录，人数0至1000整数，满格5至40。\");return\n    sizes=lengths(rows,width)\n    print(\"旧文本柱图：\")\n    for (label,n),size in zip(rows,sizes):print(f\"{label}：{'#'*size} ({n})\")\n    print(\"横向柱宽由真实人数比例与显示格数确定；零人数只有标记。\")\n    print(\"LINE 40 20 40 340\")\n    for i,size in enumerate(sizes):\n        y=35+i*39\n        if not size:print(f\"DOT 40 {y+10} 4\")\n        else:\n            x=40+round(Fraction(400*size,width))\n            print(f\"POLYGON 40,{y} {x},{y} {x},{y+22} 40,{y+22}\")\n\nexperiment(text,width)",
+        "hints": [
+          "10/30×20=6.666…应显示7格。",
+          "取最近整数，恰好一半遵循Python round。",
+          "恢复 round(Fraction(v*width,peak))。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "项目,人数|跑步,30|跳绳,20|游泳,10",
+              "width": 20
+            },
+            "output": "旧文本柱图：\n跑步：#################### (30)\n跳绳：############# (20)\n游泳：####### (10)\n横向柱宽由真实人数比例与显示格数确定；零人数只有标记。\nLINE 40 20 40 340\nPOLYGON 40,35 440,35 440,57 40,57\nPOLYGON 40,74 300,74 300,96 40,96\nPOLYGON 40,113 180,113 180,135 40,135"
+          },
+          {
+            "inputs": {
+              "text": "项目,人数|A,2|B,3",
+              "width": 7
+            },
+            "output": "旧文本柱图：\nA：##### (2)\nB：####### (3)\n横向柱宽由真实人数比例与显示格数确定；零人数只有标记。\nLINE 40 20 40 340\nPOLYGON 40,35 326,35 326,57 40,57\nPOLYGON 40,74 440,74 440,96 40,96"
+          },
+          {
+            "inputs": {
+              "text": "项目,人数|A,1|B,100",
+              "width": 5
+            },
+            "output": "旧文本柱图：\nA：# (1)\nB：##### (100)\n横向柱宽由真实人数比例与显示格数确定；零人数只有标记。\nLINE 40 20 40 340\nPOLYGON 40,35 120,35 120,57 40,57\nPOLYGON 40,74 440,74 440,96 40,96"
+          },
+          {
+            "inputs": {
+              "text": "项目,人数|A,0|B,5",
+              "width": 20
+            },
+            "output": "旧文本柱图：\nA： (0)\nB：#################### (5)\n横向柱宽由真实人数比例与显示格数确定；零人数只有标记。\nLINE 40 20 40 340\nDOT 40 45 4\nPOLYGON 40,74 440,74 440,96 40,96"
+          },
+          {
+            "inputs": {
+              "text": "项目,人数|A,30|B,20",
+              "width": 2
+            },
+            "output": "需2至8条不同项目记录，人数0至1000整数，满格5至40。"
+          },
+          {
+            "inputs": {
+              "text": "项目,人数|A,3|B,7",
+              "width": 11
+            },
+            "output": "旧文本柱图：\nA：##### (3)\nB：########### (7)\n横向柱宽由真实人数比例与显示格数确定；零人数只有标记。\nLINE 40 20 40 340\nPOLYGON 40,35 222,35 222,57 40,57\nPOLYGON 40,74 440,74 440,96 40,96"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给自定义运动柱图取名，修复固定宽度。先用真实人数比较20格和10格，再改变人数、加入零值、测试全零和非法数据。解释为什么同一图中的比例必须一致。",
+      "starter": "import csv,io,re\nfrom fractions import Fraction\n\ndef read_counts(text,width):\n    if not 5<=width<=40:return None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"人数\"]:return None\n    rows=[]\n    for row in reader:\n        name=(row.get(\"项目\") or \"\").strip()\n        raw=(row.get(\"人数\") or \"\").strip()\n        if not name or any(k==name for k,v in rows) or None in row or not re.fullmatch(r\"[0-9]{1,4}\",raw) or int(raw)>1000:return None\n        rows.append((name,int(raw)))\n    if not 2<=len(rows)<=8:return None\n    return rows\n\ndef lengths(rows,width):\n    peak=max(v for k,v in rows)\n    if not peak:return [0 for k,v in rows]\n    return [max(1,round(Fraction(v*width,peak))) if v else 0 for k,v in rows]\n\ndef experiment(text,width):\n    rows=read_counts(text,width)\n    if rows is None:\n        print(\"需2至8条不同项目记录，人数0至1000整数，满格5至40。\");return\n    sizes=lengths(rows,width)\n    print(\"旧文本柱图：\")\n    for (label,n),size in zip(rows,sizes):print(f\"{label}：{'#'*size} ({n})\")\n    print(\"横向柱宽由真实人数比例与显示格数确定；零人数只有标记。\")\n    print(\"LINE 40 20 40 340\")\n    for i,size in enumerate(sizes):\n        y=35+i*39\n        if not size:print(f\"DOT 40 {y+10} 4\")\n        else:\n            x=80  # TODO: 根据实际格数画柱\n            print(f\"POLYGON 40,{y} {x},{y} {x},{y+22} 40,{y+22}\")\n\nexperiment(text,width)"
+    }
+  }
+}
