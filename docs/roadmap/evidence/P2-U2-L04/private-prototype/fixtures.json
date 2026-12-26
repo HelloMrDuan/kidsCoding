@@ -1,0 +1,157 @@
+{
+  "reference": "from collections import Counter\nfrom string import punctuation\n\nPUNCT = punctuation + \"，。！？；：“”‘’、（）《》【】\"\n\ndef normalize(word):\n    return word.lower().strip(PUNCT)\n\ndef tokenize(text, mode):\n    tokens = []\n    for raw in text.split():\n        word = normalize(raw)\n        if not word:\n            continue\n        if mode == \"char\":\n            cleaned = \"\".join(ch for ch in word if ch not in PUNCT)\n            if cleaned and all(\"\\u3400\" <= ch <= \"\\u9fff\" for ch in cleaned):\n                tokens.extend(cleaned)\n            else:\n                tokens.append(word)\n        else:\n            tokens.append(word)\n    return tokens\n\ndef draw_frequency(rows):\n    if not rows:\n        return\n    scale = max(count for word,count in rows)\n    step = 420 // len(rows)\n    bar = max(8,min(84,step-5))\n    print(\"LINE 20 280 460 280\")\n    for i,(word,count) in enumerate(rows):\n        x = 30+step*i+(step-bar)//2\n        y = 280-25-150*count//scale\n        print(f\"POLYGON {x},280 {x},{y} {x+bar},{y} {x+bar},280\")\n\ndef experiment(text, mode):\n    if mode not in (\"space\", \"char\"):\n        print(\"模式请输入 space 或 char。\")\n        return\n    tokens = tokenize(text, mode)\n    if len(tokens) > 24:\n        print(\"这次最多分析24个词或字，请缩短匿名文本。\")\n        return\n    frequency = Counter(tokens)\n    rows = sorted(frequency.items(), key=lambda row: (-row[1],row[0]))\n    print(f\"分词方式：{'按空格' if mode == 'space' else '按汉字（字符计数）'}\")\n    print(\"词项：[\" + \", \".join(tokens) + \"]\")\n    print(\"词频：\" + (\", \".join(f\"{word}:{count}\" for word,count in rows) if rows else \"无\"))\n    print(f\"词项总数：{len(tokens)}，不同词项：{len(frequency)}\")\n    print(f\"频数合计：{sum(frequency.values())}\")\n    print(\"柱形按频数降序、词项升序排列，柱高为出现次数。\")\n    draw_frequency(rows)\n\nexperiment(text, mode)",
+  "lesson": {
+    "id": "P2-U2-L04",
+    "title": "词频字典",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "上一课用集合保留唯一项目、用字典记录次数。本课把一段匿名词语拆成词项，再用 Counter 计算词频。",
+    "objectives": [
+      "按空格拆分词项，用 lower 统一大小写和 strip 去除前后标点，去掉空词项。",
+      "使用 Counter 计算出现次数，按频数降序、词项升序稳定显示，验证 apple apple orange。",
+      "比较人工空格标词和按汉字字符计数的差异，理解字符计数不是完整中文自然分词。"
+    ],
+    "story": "老师想看看一段自己编的练习短文里哪些词出现最多。我们只用苹果、橙子等虚构文本，不分析真实学生记录。",
+    "concept": "split() 拆分空格、换行等空白；lower() 统一大小写，strip 指定前后标点；中间的连字符不随意删除。Counter 的键是词项、值是出现频数，展示时按次数降序再按词项排序。普通空格方案把 Apple! 和 apple 变成同一词。中文可先人为标注空格的词边界；对纯汉字段落也可以选择逐汉字计数，结果是字符频率，不等于词义或自动分词。为保留课堂运行与图形预算，最多24词项。柱高是实际词频。",
+    "summary": "先规范化再计数，排序让结果清楚可重现。比较词项总数和频数之和；中文的不同切分规则会产生不同统计结果，不能混为一种词频。",
+    "next": {
+      "id": "P2-U2-L05",
+      "title": "二维地图数组"
+    },
+    "fields": [
+      {
+        "key": "text",
+        "label": "匿名练习短文（最多160字符）",
+        "kind": "raw-text",
+        "initial": "apple apple orange"
+      },
+      {
+        "key": "mode",
+        "label": "space空格 / char按汉字",
+        "kind": "text",
+        "initial": "space"
+      }
+    ],
+    "demo": {
+      "source": "from collections import Counter\nfrom string import punctuation\n\nPUNCT = punctuation + \"，。！？；：“”‘’、（）《》【】\"\n\ndef normalize(word):\n    return word.lower().strip(PUNCT)\n\ndef tokenize(text, mode):\n    tokens = []\n    for raw in text.split():\n        word = normalize(raw)\n        if not word:\n            continue\n        if mode == \"char\":\n            cleaned = \"\".join(ch for ch in word if ch not in PUNCT)\n            if cleaned and all(\"\\u3400\" <= ch <= \"\\u9fff\" for ch in cleaned):\n                tokens.extend(cleaned)\n            else:\n                tokens.append(word)\n        else:\n            tokens.append(word)\n    return tokens\n\ndef draw_frequency(rows):\n    if not rows:\n        return\n    scale = max(count for word,count in rows)\n    step = 420 // len(rows)\n    bar = max(8,min(84,step-5))\n    print(\"LINE 20 280 460 280\")\n    for i,(word,count) in enumerate(rows):\n        x = 30+step*i+(step-bar)//2\n        y = 280-25-150*count//scale\n        print(f\"POLYGON {x},280 {x},{y} {x+bar},{y} {x+bar},280\")\n\ndef experiment(text, mode):\n    if mode not in (\"space\", \"char\"):\n        print(\"模式请输入 space 或 char。\")\n        return\n    tokens = tokenize(text, mode)\n    if len(tokens) > 24:\n        print(\"这次最多分析24个词或字，请缩短匿名文本。\")\n        return\n    frequency = Counter(tokens)\n    rows = sorted(frequency.items(), key=lambda row: (-row[1],row[0]))\n    print(f\"分词方式：{'按空格' if mode == 'space' else '按汉字（字符计数）'}\")\n    print(\"词项：[\" + \", \".join(tokens) + \"]\")\n    print(\"词频：\" + (\", \".join(f\"{word}:{count}\" for word,count in rows) if rows else \"无\"))\n    print(f\"词项总数：{len(tokens)}，不同词项：{len(frequency)}\")\n    print(f\"频数合计：{sum(frequency.values())}\")\n    print(\"柱形按频数降序、词项升序排列，柱高为出现次数。\")\n    draw_frequency(rows)\n\nexperiment(text, mode)",
+      "inputs": {
+        "text": "apple apple orange",
+        "mode": "space"
+      }
+    },
+    "gates": [
+      {
+        "title": "大小写相同的词合并",
+        "prompt": "错误程序没有 lower，Apple 和 apple 分开。修复规范化，然后比较混合大小写、前后标点、空文本和相同频数。",
+        "starter": "from collections import Counter\nfrom string import punctuation\n\nPUNCT = punctuation + \"，。！？；：“”‘’、（）《》【】\"\n\ndef normalize(word):\n    return word.strip(PUNCT)\n\ndef tokenize(text, mode):\n    tokens = []\n    for raw in text.split():\n        word = normalize(raw)\n        if not word:\n            continue\n        if mode == \"char\":\n            cleaned = \"\".join(ch for ch in word if ch not in PUNCT)\n            if cleaned and all(\"\\u3400\" <= ch <= \"\\u9fff\" for ch in cleaned):\n                tokens.extend(cleaned)\n            else:\n                tokens.append(word)\n        else:\n            tokens.append(word)\n    return tokens\n\ndef draw_frequency(rows):\n    if not rows:\n        return\n    scale = max(count for word,count in rows)\n    step = 420 // len(rows)\n    bar = max(8,min(84,step-5))\n    print(\"LINE 20 280 460 280\")\n    for i,(word,count) in enumerate(rows):\n        x = 30+step*i+(step-bar)//2\n        y = 280-25-150*count//scale\n        print(f\"POLYGON {x},280 {x},{y} {x+bar},{y} {x+bar},280\")\n\ndef experiment(text, mode):\n    if mode not in (\"space\", \"char\"):\n        print(\"模式请输入 space 或 char。\")\n        return\n    tokens = tokenize(text, mode)\n    if len(tokens) > 24:\n        print(\"这次最多分析24个词或字，请缩短匿名文本。\")\n        return\n    frequency = Counter(tokens)\n    rows = sorted(frequency.items(), key=lambda row: (-row[1],row[0]))\n    print(f\"分词方式：{'按空格' if mode == 'space' else '按汉字（字符计数）'}\")\n    print(\"词项：[\" + \", \".join(tokens) + \"]\")\n    print(\"词频：\" + (\", \".join(f\"{word}:{count}\" for word,count in rows) if rows else \"无\"))\n    print(f\"词项总数：{len(tokens)}，不同词项：{len(frequency)}\")\n    print(f\"频数合计：{sum(frequency.values())}\")\n    print(\"柱形按频数降序、词项升序排列，柱高为出现次数。\")\n    draw_frequency(rows)\n\nexperiment(text, mode)",
+        "hints": [
+          "Apple 和 apple 在本课应算作同一个词。",
+          "先 lower 再 strip 前后标点。",
+          "在 normalize 中恢复 return word.lower().strip(PUNCT)。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "Apple apple ORANGE",
+              "mode": "space"
+            },
+            "output": "分词方式：按空格\n词项：[apple, apple, orange]\n词频：apple:2, orange:1\n词项总数：3，不同词项：2\n频数合计：3\n柱形按频数降序、词项升序排列，柱高为出现次数。\nLINE 20 280 460 280\nPOLYGON 93,280 93,105 177,105 177,280\nPOLYGON 303,280 303,180 387,180 387,280"
+          },
+          {
+            "inputs": {
+              "text": "APPLE! apple, orange",
+              "mode": "space"
+            },
+            "output": "分词方式：按空格\n词项：[apple, apple, orange]\n词频：apple:2, orange:1\n词项总数：3，不同词项：2\n频数合计：3\n柱形按频数降序、词项升序排列，柱高为出现次数。\nLINE 20 280 460 280\nPOLYGON 93,280 93,105 177,105 177,280\nPOLYGON 303,280 303,180 387,180 387,280"
+          },
+          {
+            "inputs": {
+              "text": "A a B b B",
+              "mode": "space"
+            },
+            "output": "分词方式：按空格\n词项：[a, a, b, b, b]\n词频：b:3, a:2\n词项总数：5，不同词项：2\n频数合计：5\n柱形按频数降序、词项升序排列，柱高为出现次数。\nLINE 20 280 460 280\nPOLYGON 93,280 93,105 177,105 177,280\nPOLYGON 303,280 303,155 387,155 387,280"
+          },
+          {
+            "inputs": {
+              "text": "Apple",
+              "mode": "space"
+            },
+            "output": "分词方式：按空格\n词项：[apple]\n词频：apple:1\n词项总数：1，不同词项：1\n频数合计：1\n柱形按频数降序、词项升序排列，柱高为出现次数。\nLINE 20 280 460 280\nPOLYGON 198,280 198,105 282,105 282,280"
+          },
+          {
+            "inputs": {
+              "text": "apple apple orange",
+              "mode": "space"
+            },
+            "output": "分词方式：按空格\n词项：[apple, apple, orange]\n词频：apple:2, orange:1\n词项总数：3，不同词项：2\n频数合计：3\n柱形按频数降序、词项升序排列，柱高为出现次数。\nLINE 20 280 460 280\nPOLYGON 93,280 93,105 177,105 177,280\nPOLYGON 303,280 303,180 387,180 387,280"
+          },
+          {
+            "inputs": {
+              "text": "",
+              "mode": "space"
+            },
+            "output": "分词方式：按空格\n词项：[]\n词频：无\n词项总数：0，不同词项：0\n频数合计：0\n柱形按频数降序、词项升序排列，柱高为出现次数。"
+          }
+        ]
+      },
+      {
+        "title": "前后标点不是词的一部分",
+        "prompt": "错误程序只 lower 但没 strip，apple! 和 apple 被分开，纯标点也成了词。修复并保留词中间的连字符；检验空文本和中文预分词。",
+        "starter": "from collections import Counter\nfrom string import punctuation\n\nPUNCT = punctuation + \"，。！？；：“”‘’、（）《》【】\"\n\ndef normalize(word):\n    return word.lower()\n\ndef tokenize(text, mode):\n    tokens = []\n    for raw in text.split():\n        word = normalize(raw)\n        if not word:\n            continue\n        if mode == \"char\":\n            cleaned = \"\".join(ch for ch in word if ch not in PUNCT)\n            if cleaned and all(\"\\u3400\" <= ch <= \"\\u9fff\" for ch in cleaned):\n                tokens.extend(cleaned)\n            else:\n                tokens.append(word)\n        else:\n            tokens.append(word)\n    return tokens\n\ndef draw_frequency(rows):\n    if not rows:\n        return\n    scale = max(count for word,count in rows)\n    step = 420 // len(rows)\n    bar = max(8,min(84,step-5))\n    print(\"LINE 20 280 460 280\")\n    for i,(word,count) in enumerate(rows):\n        x = 30+step*i+(step-bar)//2\n        y = 280-25-150*count//scale\n        print(f\"POLYGON {x},280 {x},{y} {x+bar},{y} {x+bar},280\")\n\ndef experiment(text, mode):\n    if mode not in (\"space\", \"char\"):\n        print(\"模式请输入 space 或 char。\")\n        return\n    tokens = tokenize(text, mode)\n    if len(tokens) > 24:\n        print(\"这次最多分析24个词或字，请缩短匿名文本。\")\n        return\n    frequency = Counter(tokens)\n    rows = sorted(frequency.items(), key=lambda row: (-row[1],row[0]))\n    print(f\"分词方式：{'按空格' if mode == 'space' else '按汉字（字符计数）'}\")\n    print(\"词项：[\" + \", \".join(tokens) + \"]\")\n    print(\"词频：\" + (\", \".join(f\"{word}:{count}\" for word,count in rows) if rows else \"无\"))\n    print(f\"词项总数：{len(tokens)}，不同词项：{len(frequency)}\")\n    print(f\"频数合计：{sum(frequency.values())}\")\n    print(\"柱形按频数降序、词项升序排列，柱高为出现次数。\")\n    draw_frequency(rows)\n\nexperiment(text, mode)",
+        "hints": [
+          "观察 apple! 与 apple 的尾端标点。",
+          "strip(PUNCT) 只去两端，不删除词中间连字符。",
+          "把 return word.lower() 改为 return word.lower().strip(PUNCT)，保留 tokenize 中的空词过滤。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "!Apple, apple. orange?",
+              "mode": "space"
+            },
+            "output": "分词方式：按空格\n词项：[apple, apple, orange]\n词频：apple:2, orange:1\n词项总数：3，不同词项：2\n频数合计：3\n柱形按频数降序、词项升序排列，柱高为出现次数。\nLINE 20 280 460 280\nPOLYGON 93,280 93,105 177,105 177,280\nPOLYGON 303,280 303,180 387,180 387,280"
+          },
+          {
+            "inputs": {
+              "text": "... apple ...",
+              "mode": "space"
+            },
+            "output": "分词方式：按空格\n词项：[apple]\n词频：apple:1\n词项总数：1，不同词项：1\n频数合计：1\n柱形按频数降序、词项升序排列，柱高为出现次数。\nLINE 20 280 460 280\nPOLYGON 198,280 198,105 282,105 282,280"
+          },
+          {
+            "inputs": {
+              "text": "co-op co-op!",
+              "mode": "space"
+            },
+            "output": "分词方式：按空格\n词项：[co-op, co-op]\n词频：co-op:2\n词项总数：2，不同词项：1\n频数合计：2\n柱形按频数降序、词项升序排列，柱高为出现次数。\nLINE 20 280 460 280\nPOLYGON 198,280 198,105 282,105 282,280"
+          },
+          {
+            "inputs": {
+              "text": "苹果， 苹果 橙子。",
+              "mode": "space"
+            },
+            "output": "分词方式：按空格\n词项：[苹果, 苹果, 橙子]\n词频：苹果:2, 橙子:1\n词项总数：3，不同词项：2\n频数合计：3\n柱形按频数降序、词项升序排列，柱高为出现次数。\nLINE 20 280 460 280\nPOLYGON 93,280 93,105 177,105 177,280\nPOLYGON 303,280 303,180 387,180 387,280"
+          },
+          {
+            "inputs": {
+              "text": "...",
+              "mode": "space"
+            },
+            "output": "分词方式：按空格\n词项：[]\n词频：无\n词项总数：0，不同词项：0\n频数合计：0\n柱形按频数降序、词项升序排列，柱高为出现次数。"
+          },
+          {
+            "inputs": {
+              "text": "apple apple orange",
+              "mode": "space"
+            },
+            "output": "分词方式：按空格\n词项：[apple, apple, orange]\n词频：apple:2, orange:1\n词项总数：3，不同词项：2\n频数合计：3\n柱形按频数降序、词项升序排列，柱高为出现次数。\nLINE 20 280 460 280\nPOLYGON 93,280 93,105 177,105 177,280\nPOLYGON 303,280 303,180 387,180 387,280"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给匿名词频工具取名，修复按汉字模式被禁用的问题。用“苹果 苹果 橙子”分别以 space 与 char 运行，比较人工词边界和汉字计数；再试含大小写、标点和空文本的英文短句，解释频数和为什么不同切分不能直接混比。",
+      "starter": "from collections import Counter\nfrom string import punctuation\n\nPUNCT = punctuation + \"，。！？；：“”‘’、（）《》【】\"\n\ndef normalize(word):\n    return word.lower().strip(PUNCT)\n\ndef tokenize(text, mode):\n    tokens = []\n    for raw in text.split():\n        word = normalize(raw)\n        if not word:\n            continue\n        if False:  # TODO: 允许选择按汉字计数\n            cleaned = \"\".join(ch for ch in word if ch not in PUNCT)\n            if cleaned and all(\"\\u3400\" <= ch <= \"\\u9fff\" for ch in cleaned):\n                tokens.extend(cleaned)\n            else:\n                tokens.append(word)\n        else:\n            tokens.append(word)\n    return tokens\n\ndef draw_frequency(rows):\n    if not rows:\n        return\n    scale = max(count for word,count in rows)\n    step = 420 // len(rows)\n    bar = max(8,min(84,step-5))\n    print(\"LINE 20 280 460 280\")\n    for i,(word,count) in enumerate(rows):\n        x = 30+step*i+(step-bar)//2\n        y = 280-25-150*count//scale\n        print(f\"POLYGON {x},280 {x},{y} {x+bar},{y} {x+bar},280\")\n\ndef experiment(text, mode):\n    if mode not in (\"space\", \"char\"):\n        print(\"模式请输入 space 或 char。\")\n        return\n    tokens = tokenize(text, mode)\n    if len(tokens) > 24:\n        print(\"这次最多分析24个词或字，请缩短匿名文本。\")\n        return\n    frequency = Counter(tokens)\n    rows = sorted(frequency.items(), key=lambda row: (-row[1],row[0]))\n    print(f\"分词方式：{'按空格' if mode == 'space' else '按汉字（字符计数）'}\")\n    print(\"词项：[\" + \", \".join(tokens) + \"]\")\n    print(\"词频：\" + (\", \".join(f\"{word}:{count}\" for word,count in rows) if rows else \"无\"))\n    print(f\"词项总数：{len(tokens)}，不同词项：{len(frequency)}\")\n    print(f\"频数合计：{sum(frequency.values())}\")\n    print(\"柱形按频数降序、词项升序排列，柱高为出现次数。\")\n    draw_frequency(rows)\n\nexperiment(text, mode)"
+    }
+  }
+}

@@ -4309,7 +4309,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:01 私有先期原型（L03先修未验收）：Counter词频 lower及前后标点归一、稳定排序、人工词边界/汉字计数方案（非自然分词），native12/12错4+5、3110短文本/模式与10练习，原V2 Pyodide两关6+6与10实际练习/图形草稿刷新三视口、关闭preview和普通课404。旧提示残留队列已记录教研待核，正式课不改。证据 docs/roadmap/evidence/P2-U2-L04/private-prototype/。 正式课件/原录音/独立教研与实机账号/PR CI待审，仍todo不登记开放。"
     },
     {
       "id": "P2-U2-L05",
@@ -4337,7 +4337,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:01 私有先期原型（L04先修未验收）：真实二维0/1矩形，行列双边界/障碍、4/8邻居，native12/12错5+3、682网格/5506独立邻居检查与10练习；原V2 Pyodide两关6+6/10实际图形草稿刷新三视口和私有关闭/普通路由404。原详案残留集合提示待独立审查。证据 docs/roadmap/evidence/P2-U2-L05/private-prototype/。 正式课件/原录音/独立教研与实机账号/PR CI待审，仍todo不登记开放。"
     },
     {
       "id": "P2-U2-L06",
@@ -4365,7 +4365,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:01 私有先期原型（L05先修未验收）：本机模拟消息deque FIFO消费、编号不重复、重试上限，绝无真实消息/网络；native12/12错4+4/78432序列重试组合、10练习；原V2 Pyodide两关6+6/10实际图形草稿刷新三视口、关闭preview及普通课404。证据 docs/roadmap/evidence/P2-U2-L06/private-prototype/。综合项目私有证据 docs/roadmap/evidence/P2-U2-PROJECT/private-prototype/：native12/12错3+3/137257序列，原V2两关6+6/10练习、草稿/视口及关闭preview/普通项目404。六课及项目先期技术验证而非正式完成。 正式课件/原录音/独立教研与实机账号/PR CI待审，仍todo不登记开放。"
     },
     {
       "id": "P2-U3-L01",

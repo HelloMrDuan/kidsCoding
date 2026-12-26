@@ -1,0 +1,22 @@
+REAL_DEMO {"bars":["93,280 93,105 177,105 177,280","303,280 303,180 387,180 387,280"],"dots":[]}
+REAL_STARTER_FAIL 1 4
+REAL_GATE 1 6 passed
+REAL_STARTER_FAIL 2 5
+REAL_GATE 2 6 passed
+REAL_PRACTICE {"text":"苹果 苹果 橙子","mode":"char"} 分词方式：按汉字（字符计数） | 词频：苹果:2, 橙子:1 | 词项总数：3，不同词项：2 | 频数合计：3 {"bars":["93,280 93,105 177,105 177,280","303,280 303,180 387,180 387,280"],"dots":[]}
+REAL_PRACTICE {"text":"苹果 苹果 橙子","mode":"space"} 分词方式：按空格 | 词频：苹果:2, 橙子:1 | 词项总数：3，不同词项：2 | 频数合计：3 {"bars":["93,280 93,105 177,105 177,280","303,280 303,180 387,180 387,280"],"dots":[]}
+REAL_PRACTICE {"text":"苹果 苹果 橙子","mode":"char"} 分词方式：按汉字（字符计数） | 词频：果:2, 苹:2, 子:1, 橙:1 | 词项总数：6，不同词项：4 | 频数合计：6 {"bars":["40,280 40,105 124,105 124,280","145,280 145,105 229,105 229,280","250,280 250,180 334,180 334,280","355,280 355,180 439,180 439,280"],"dots":[]}
+REAL_PRACTICE {"text":"!Apple, apple. ORANGE?","mode":"space"} 分词方式：按空格 | 词频：apple:2, orange:1 | 词项总数：3，不同词项：2 | 频数合计：3 {"bars":["93,280 93,105 177,105 177,280","303,280 303,180 387,180 387,280"],"dots":[]}
+REAL_PRACTICE {"text":"co-op co-op!","mode":"space"} 分词方式：按空格 | 词频：co-op:2 | 词项总数：2，不同词项：1 | 频数合计：2 {"bars":["198,280 198,105 282,105 282,280"],"dots":[]}
+REAL_PRACTICE {"text":"...","mode":"space"} 分词方式：按空格 | 词频：无 | 词项总数：0，不同词项：0 | 频数合计：0 {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"","mode":"space"} 分词方式：按空格 | 词频：无 | 词项总数：0，不同词项：0 | 频数合计：0 {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"苹果，橙子","mode":"char"} 分词方式：按汉字（字符计数） | 词频：子:1, 果:1, 橙:1, 苹:1 | 词项总数：4，不同词项：4 | 频数合计：4 {"bars":["40,280 40,105 124,105 124,280","145,280 145,105 229,105 229,280","250,280 250,105 334,105 334,280","355,280 355,105 439,105 439,280"],"dots":[]}
+REAL_PRACTICE {"text":"A\na\tB b","mode":"space"} 分词方式：按空格 | 词频：a:2, b:2 | 词项总数：4，不同词项：2 | 频数合计：4 {"bars":["93,280 93,105 177,105 177,280","303,280 303,105 387,105 387,280"],"dots":[]}
+REAL_PRACTICE {"text":"apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple apple","mode":"space"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"apple","mode":"wrong"}  {"bars":[],"dots":[]}
+REAL_PRACTICE {"text":"苹果 苹果 橙子","mode":"char"} 分词方式：按汉字（字符计数） | 词频：果:2, 苹:2, 子:1, 橙:1 | 词项总数：6，不同词项：4 | 频数合计：6 {"bars":["40,280 40,105 124,105 124,280","145,280 145,105 229,105 229,280","250,280 250,180 334,180 334,280","355,280 355,180 439,180 439,280"],"dots":[]}
+REAL_PRACTICE {"text":"苹果 苹果 橙子","mode":"char"} 分词方式：按汉字（字符计数） | 词频：果:2, 苹:2, 子:1, 橙:1 | 词项总数：6，不同词项：4 | 频数合计：6 {"bars":["40,280 40,105 124,105 124,280","145,280 145,105 229,105 229,280","250,280 250,180 334,180 334,280","355,280 355,180 439,180 439,280"],"dots":[]}
+REAL_DRAFT_REOPEN
+VIEWPORT 768 1024 {"width":768,"scroll":768}
+VIEWPORT 375 812 {"width":375,"scroll":375}
+REAL_DRAFT_REOPEN; actual Counter normalization and distinct human-spaced versus character count output, local early preview, no formal grade or portfolio submission

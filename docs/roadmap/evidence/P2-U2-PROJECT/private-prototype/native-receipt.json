@@ -1,0 +1,302 @@
+{
+  "pythonVersion": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "cases": [
+    {
+      "gate": 1,
+      "inputs": {
+        "commands": [
+          "A",
+          "A",
+          "B",
+          "DRAIN"
+        ],
+        "category": "ALL"
+      },
+      "actual": "A：接收 A | 等待 [A]\nA：重复编号，忽略 A | 等待 [A]\nB：接收 B | 等待 [A, B]\nDRAIN：处理 A；处理 B | 等待 []\n等待：[]\n完成：[A, B]\n取消：[]\n见过的唯一编号：[A, B]\n状态字典：A:完成, B:完成\n已完成类别计数：NOTICE:1, QA:1\n筛选 ALL 的完成消息：[A, B]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 107,190 135,138 163,190\nPOLYGON 317,190 345,138 373,190",
+      "wrongStarter": "A：接收 A | 等待 [A]\nA：接收 A | 等待 [A, A]\nB：接收 B | 等待 [A, A, B]\nDRAIN：处理 A；处理 A；处理 B | 等待 []\n等待：[]\n完成：[A, A, B]\n取消：[]\n见过的唯一编号：[A, B]\n状态字典：A:完成, B:完成\n已完成类别计数：NOTICE:2, QA:1\n筛选 ALL 的完成消息：[A, A, B]\n编号只处于一个状态：否\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 72,190 100,138 128,190\nPOLYGON 212,190 240,138 268,190\nPOLYGON 352,190 380,138 408,190",
+      "negativeDetected": true
+    },
+    {
+      "gate": 1,
+      "inputs": {
+        "commands": [
+          "A",
+          "C",
+          "A",
+          "PROCESS",
+          "DRAIN"
+        ],
+        "category": "NOTICE"
+      },
+      "actual": "A：接收 A | 等待 [A]\nC：接收 C | 等待 [A, C]\nA：重复编号，忽略 A | 等待 [A, C]\nPROCESS：处理 A | 等待 [C]\nDRAIN：处理 C | 等待 []\n等待：[]\n完成：[A, C]\n取消：[]\n见过的唯一编号：[A, C]\n状态字典：A:完成, C:完成\n已完成类别计数：NOTICE:2\n筛选 NOTICE 的完成消息：[A, C]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 107,190 135,138 163,190\nPOLYGON 317,190 345,138 373,190",
+      "wrongStarter": "A：接收 A | 等待 [A]\nC：接收 C | 等待 [A, C]\nA：接收 A | 等待 [A, C, A]\nPROCESS：处理 A | 等待 [C, A]\nDRAIN：处理 C；处理 A | 等待 []\n等待：[]\n完成：[A, C, A]\n取消：[]\n见过的唯一编号：[A, C]\n状态字典：A:完成, C:完成\n已完成类别计数：NOTICE:3\n筛选 NOTICE 的完成消息：[A, C, A]\n编号只处于一个状态：否\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 72,190 100,138 128,190\nPOLYGON 212,190 240,138 268,190\nPOLYGON 352,190 380,138 408,190",
+      "negativeDetected": true
+    },
+    {
+      "gate": 1,
+      "inputs": {
+        "commands": [
+          "A",
+          "UNDO",
+          "A",
+          "PROCESS"
+        ],
+        "category": "ALL"
+      },
+      "actual": "A：接收 A | 等待 [A]\nUNDO：撤销最新等待 A | 等待 []\nA：重复编号，忽略 A | 等待 []\nPROCESS：无待处理消息 | 等待 []\n等待：[]\n完成：[]\n取消：[A]\n见过的唯一编号：[A]\n状态字典：A:取消\n已完成类别计数：无\n筛选 ALL 的完成消息：[]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 290 460 290\nPOLYGON 212,290 212,238 268,238 268,290\nLINE 214 242 266 286\nLINE 266 242 214 286",
+      "wrongStarter": "A：接收 A | 等待 [A]\nUNDO：撤销最新等待 A | 等待 []\nA：接收 A | 等待 [A]\nPROCESS：处理 A | 等待 []\n等待：[]\n完成：[A]\n取消：[A]\n见过的唯一编号：[A]\n状态字典：A:完成\n已完成类别计数：NOTICE:1\n筛选 ALL 的完成消息：[A]\n编号只处于一个状态：否\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 212,190 240,138 268,190\nLINE 20 290 460 290\nPOLYGON 212,290 212,238 268,238 268,290\nLINE 214 242 266 286\nLINE 266 242 214 286",
+      "negativeDetected": true
+    },
+    {
+      "gate": 1,
+      "inputs": {
+        "commands": [
+          "A",
+          "B",
+          "C",
+          "DRAIN"
+        ],
+        "category": "ALL"
+      },
+      "actual": "A：接收 A | 等待 [A]\nB：接收 B | 等待 [A, B]\nC：接收 C | 等待 [A, B, C]\nDRAIN：处理 A；处理 B；处理 C | 等待 []\n等待：[]\n完成：[A, B, C]\n取消：[]\n见过的唯一编号：[A, B, C]\n状态字典：A:完成, B:完成, C:完成\n已完成类别计数：NOTICE:2, QA:1\n筛选 ALL 的完成消息：[A, B, C]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 72,190 100,138 128,190\nPOLYGON 212,190 240,138 268,190\nPOLYGON 352,190 380,138 408,190",
+      "wrongStarter": "A：接收 A | 等待 [A]\nB：接收 B | 等待 [A, B]\nC：接收 C | 等待 [A, B, C]\nDRAIN：处理 A；处理 B；处理 C | 等待 []\n等待：[]\n完成：[A, B, C]\n取消：[]\n见过的唯一编号：[A, B, C]\n状态字典：A:完成, B:完成, C:完成\n已完成类别计数：NOTICE:2, QA:1\n筛选 ALL 的完成消息：[A, B, C]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 72,190 100,138 128,190\nPOLYGON 212,190 240,138 268,190\nPOLYGON 352,190 380,138 408,190",
+      "negativeDetected": false
+    },
+    {
+      "gate": 1,
+      "inputs": {
+        "commands": [
+          "PROCESS",
+          "UNDO"
+        ],
+        "category": "ALL"
+      },
+      "actual": "PROCESS：无待处理消息 | 等待 []\nUNDO：没有可撤销的等待消息 | 等待 []\n等待：[]\n完成：[]\n取消：[]\n见过的唯一编号：[]\n状态字典：无\n已完成类别计数：无\n筛选 ALL 的完成消息：[]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。",
+      "wrongStarter": "PROCESS：无待处理消息 | 等待 []\nUNDO：没有可撤销的等待消息 | 等待 []\n等待：[]\n完成：[]\n取消：[]\n见过的唯一编号：[]\n状态字典：无\n已完成类别计数：无\n筛选 ALL 的完成消息：[]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。",
+      "negativeDetected": false
+    },
+    {
+      "gate": 1,
+      "inputs": {
+        "commands": [],
+        "category": "ALL"
+      },
+      "actual": "等待：[]\n完成：[]\n取消：[]\n见过的唯一编号：[]\n状态字典：无\n已完成类别计数：无\n筛选 ALL 的完成消息：[]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。",
+      "wrongStarter": "等待：[]\n完成：[]\n取消：[]\n见过的唯一编号：[]\n状态字典：无\n已完成类别计数：无\n筛选 ALL 的完成消息：[]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。",
+      "negativeDetected": false
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "commands": [
+          "A",
+          "B",
+          "C",
+          "UNDO",
+          "DRAIN"
+        ],
+        "category": "ALL"
+      },
+      "actual": "A：接收 A | 等待 [A]\nB：接收 B | 等待 [A, B]\nC：接收 C | 等待 [A, B, C]\nUNDO：撤销最新等待 C | 等待 [A, B]\nDRAIN：处理 A；处理 B | 等待 []\n等待：[]\n完成：[A, B]\n取消：[C]\n见过的唯一编号：[A, B, C]\n状态字典：A:完成, B:完成, C:取消\n已完成类别计数：NOTICE:1, QA:1\n筛选 ALL 的完成消息：[A, B]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 107,190 135,138 163,190\nPOLYGON 317,190 345,138 373,190\nLINE 20 290 460 290\nPOLYGON 212,290 212,238 268,238 268,290\nLINE 214 242 266 286\nLINE 266 242 214 286",
+      "wrongStarter": "A：接收 A | 等待 [A]\nB：接收 B | 等待 [A, B]\nC：接收 C | 等待 [A, B, C]\nUNDO：撤销最新等待 A | 等待 [B, C]\nDRAIN：处理 B；处理 C | 等待 []\n等待：[]\n完成：[B, C]\n取消：[A]\n见过的唯一编号：[A, B, C]\n状态字典：A:取消, B:完成, C:完成\n已完成类别计数：NOTICE:1, QA:1\n筛选 ALL 的完成消息：[B, C]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 107,190 135,138 163,190\nPOLYGON 317,190 345,138 373,190\nLINE 20 290 460 290\nPOLYGON 212,290 212,238 268,238 268,290\nLINE 214 242 266 286\nLINE 266 242 214 286",
+      "negativeDetected": true
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "commands": [
+          "A",
+          "B",
+          "PROCESS",
+          "C",
+          "UNDO",
+          "DRAIN"
+        ],
+        "category": "QA"
+      },
+      "actual": "A：接收 A | 等待 [A]\nB：接收 B | 等待 [A, B]\nPROCESS：处理 A | 等待 [B]\nC：接收 C | 等待 [B, C]\nUNDO：撤销最新等待 C | 等待 [B]\nDRAIN：处理 B | 等待 []\n等待：[]\n完成：[A, B]\n取消：[C]\n见过的唯一编号：[A, B, C]\n状态字典：A:完成, B:完成, C:取消\n已完成类别计数：NOTICE:1, QA:1\n筛选 QA 的完成消息：[B]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 107,190 135,138 163,190\nPOLYGON 317,190 345,138 373,190\nLINE 20 290 460 290\nPOLYGON 212,290 212,238 268,238 268,290\nLINE 214 242 266 286\nLINE 266 242 214 286",
+      "wrongStarter": "A：接收 A | 等待 [A]\nB：接收 B | 等待 [A, B]\nPROCESS：处理 A | 等待 [B]\nC：接收 C | 等待 [B, C]\nUNDO：撤销最新等待 B | 等待 [C]\nDRAIN：处理 C | 等待 []\n等待：[]\n完成：[A, C]\n取消：[B]\n见过的唯一编号：[A, B, C]\n状态字典：A:完成, B:取消, C:完成\n已完成类别计数：NOTICE:2\n筛选 QA 的完成消息：[]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 107,190 135,138 163,190\nPOLYGON 317,190 345,138 373,190\nLINE 20 290 460 290\nPOLYGON 212,290 212,238 268,238 268,290\nLINE 214 242 266 286\nLINE 266 242 214 286",
+      "negativeDetected": true
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "commands": [
+          "A",
+          "B",
+          "C",
+          "UNDO",
+          "UNDO",
+          "DRAIN"
+        ],
+        "category": "ALL"
+      },
+      "actual": "A：接收 A | 等待 [A]\nB：接收 B | 等待 [A, B]\nC：接收 C | 等待 [A, B, C]\nUNDO：撤销最新等待 C | 等待 [A, B]\nUNDO：撤销最新等待 B | 等待 [A]\nDRAIN：处理 A | 等待 []\n等待：[]\n完成：[A]\n取消：[C, B]\n见过的唯一编号：[A, B, C]\n状态字典：A:完成, B:取消, C:取消\n已完成类别计数：NOTICE:1\n筛选 ALL 的完成消息：[A]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 212,190 240,138 268,190\nLINE 20 290 460 290\nPOLYGON 107,290 107,238 163,238 163,290\nLINE 109 242 161 286\nLINE 161 242 109 286\nPOLYGON 317,290 317,238 373,238 373,290\nLINE 319 242 371 286\nLINE 371 242 319 286",
+      "wrongStarter": "A：接收 A | 等待 [A]\nB：接收 B | 等待 [A, B]\nC：接收 C | 等待 [A, B, C]\nUNDO：撤销最新等待 A | 等待 [B, C]\nUNDO：撤销最新等待 B | 等待 [C]\nDRAIN：处理 C | 等待 []\n等待：[]\n完成：[C]\n取消：[A, B]\n见过的唯一编号：[A, B, C]\n状态字典：A:取消, B:取消, C:完成\n已完成类别计数：NOTICE:1\n筛选 ALL 的完成消息：[C]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 212,190 240,138 268,190\nLINE 20 290 460 290\nPOLYGON 107,290 107,238 163,238 163,290\nLINE 109 242 161 286\nLINE 161 242 109 286\nPOLYGON 317,290 317,238 373,238 373,290\nLINE 319 242 371 286\nLINE 371 242 319 286",
+      "negativeDetected": true
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "commands": [
+          "A",
+          "PROCESS",
+          "UNDO"
+        ],
+        "category": "ALL"
+      },
+      "actual": "A：接收 A | 等待 [A]\nPROCESS：处理 A | 等待 []\nUNDO：没有可撤销的等待消息 | 等待 []\n等待：[]\n完成：[A]\n取消：[]\n见过的唯一编号：[A]\n状态字典：A:完成\n已完成类别计数：NOTICE:1\n筛选 ALL 的完成消息：[A]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 212,190 240,138 268,190",
+      "wrongStarter": "A：接收 A | 等待 [A]\nPROCESS：处理 A | 等待 []\nUNDO：没有可撤销的等待消息 | 等待 []\n等待：[]\n完成：[A]\n取消：[]\n见过的唯一编号：[A]\n状态字典：A:完成\n已完成类别计数：NOTICE:1\n筛选 ALL 的完成消息：[A]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 212,190 240,138 268,190",
+      "negativeDetected": false
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "commands": [
+          "A",
+          "UNDO",
+          "UNDO"
+        ],
+        "category": "ALL"
+      },
+      "actual": "A：接收 A | 等待 [A]\nUNDO：撤销最新等待 A | 等待 []\nUNDO：没有可撤销的等待消息 | 等待 []\n等待：[]\n完成：[]\n取消：[A]\n见过的唯一编号：[A]\n状态字典：A:取消\n已完成类别计数：无\n筛选 ALL 的完成消息：[]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 290 460 290\nPOLYGON 212,290 212,238 268,238 268,290\nLINE 214 242 266 286\nLINE 266 242 214 286",
+      "wrongStarter": "A：接收 A | 等待 [A]\nUNDO：撤销最新等待 A | 等待 []\nUNDO：没有可撤销的等待消息 | 等待 []\n等待：[]\n完成：[]\n取消：[A]\n见过的唯一编号：[A]\n状态字典：A:取消\n已完成类别计数：无\n筛选 ALL 的完成消息：[]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 290 460 290\nPOLYGON 212,290 212,238 268,238 268,290\nLINE 214 242 266 286\nLINE 266 242 214 286",
+      "negativeDetected": false
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "commands": [
+          "D",
+          "PROCESS"
+        ],
+        "category": "REMINDER"
+      },
+      "actual": "D：接收 D | 等待 [D]\nPROCESS：处理 D | 等待 []\n等待：[]\n完成：[D]\n取消：[]\n见过的唯一编号：[D]\n状态字典：D:完成\n已完成类别计数：REMINDER:1\n筛选 REMINDER 的完成消息：[D]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 212,190 240,138 268,190",
+      "wrongStarter": "D：接收 D | 等待 [D]\nPROCESS：处理 D | 等待 []\n等待：[]\n完成：[D]\n取消：[]\n见过的唯一编号：[D]\n状态字典：D:完成\n已完成类别计数：REMINDER:1\n筛选 REMINDER 的完成消息：[D]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 212,190 240,138 268,190",
+      "negativeDetected": false
+    }
+  ],
+  "exhaustiveSequences": 137257,
+  "practice": [
+    {
+      "inputs": {
+        "commands": [
+          "A",
+          "B",
+          "C",
+          "DRAIN"
+        ],
+        "category": "NOTICE"
+      },
+      "actual": "我的本机匿名消息中心\nA：接收 A | 等待 [A]\nB：接收 B | 等待 [A, B]\nC：接收 C | 等待 [A, B, C]\nDRAIN：处理 A；处理 B；处理 C | 等待 []\n等待：[]\n完成：[A, B, C]\n取消：[]\n见过的唯一编号：[A, B, C]\n状态字典：A:完成, B:完成, C:完成\n已完成类别计数：NOTICE:2, QA:1\n筛选 NOTICE 的完成消息：[A, C]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 72,190 100,138 128,190\nPOLYGON 212,190 240,138 268,190\nPOLYGON 352,190 380,138 408,190"
+    },
+    {
+      "inputs": {
+        "commands": [
+          "A",
+          "B",
+          "C",
+          "UNDO",
+          "PROCESS",
+          "D",
+          "A",
+          "DRAIN"
+        ],
+        "category": "ALL"
+      },
+      "actual": "我的本机匿名消息中心\nA：接收 A | 等待 [A]\nB：接收 B | 等待 [A, B]\nC：接收 C | 等待 [A, B, C]\nUNDO：撤销最新等待 C | 等待 [A, B]\nPROCESS：处理 A | 等待 [B]\nD：接收 D | 等待 [B, D]\nA：重复编号，忽略 A | 等待 [B, D]\nDRAIN：处理 B；处理 D | 等待 []\n等待：[]\n完成：[A, B, D]\n取消：[C]\n见过的唯一编号：[A, B, C, D]\n状态字典：A:完成, B:完成, C:取消, D:完成\n已完成类别计数：NOTICE:1, QA:1, REMINDER:1\n筛选 ALL 的完成消息：[A, B, D]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 72,190 100,138 128,190\nPOLYGON 212,190 240,138 268,190\nPOLYGON 352,190 380,138 408,190\nLINE 20 290 460 290\nPOLYGON 212,290 212,238 268,238 268,290\nLINE 214 242 266 286\nLINE 266 242 214 286"
+    },
+    {
+      "inputs": {
+        "commands": [
+          "A",
+          "A",
+          "PROCESS",
+          "A"
+        ],
+        "category": "ALL"
+      },
+      "actual": "我的本机匿名消息中心\nA：接收 A | 等待 [A]\nA：重复编号，忽略 A | 等待 [A]\nPROCESS：处理 A | 等待 []\nA：重复编号，忽略 A | 等待 []\n等待：[]\n完成：[A]\n取消：[]\n见过的唯一编号：[A]\n状态字典：A:完成\n已完成类别计数：NOTICE:1\n筛选 ALL 的完成消息：[A]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 212,190 240,138 268,190"
+    },
+    {
+      "inputs": {
+        "commands": [
+          "A",
+          "UNDO",
+          "A",
+          "PROCESS"
+        ],
+        "category": "QA"
+      },
+      "actual": "我的本机匿名消息中心\nA：接收 A | 等待 [A]\nUNDO：撤销最新等待 A | 等待 []\nA：重复编号，忽略 A | 等待 []\nPROCESS：无待处理消息 | 等待 []\n等待：[]\n完成：[]\n取消：[A]\n见过的唯一编号：[A]\n状态字典：A:取消\n已完成类别计数：无\n筛选 QA 的完成消息：[]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 290 460 290\nPOLYGON 212,290 212,238 268,238 268,290\nLINE 214 242 266 286\nLINE 266 242 214 286"
+    },
+    {
+      "inputs": {
+        "commands": [
+          "A",
+          "PROCESS",
+          "B",
+          "C",
+          "UNDO",
+          "UNDO",
+          "UNDO"
+        ],
+        "category": "ALL"
+      },
+      "actual": "我的本机匿名消息中心\nA：接收 A | 等待 [A]\nPROCESS：处理 A | 等待 []\nB：接收 B | 等待 [B]\nC：接收 C | 等待 [B, C]\nUNDO：撤销最新等待 C | 等待 [B]\nUNDO：撤销最新等待 B | 等待 []\nUNDO：没有可撤销的等待消息 | 等待 []\n等待：[]\n完成：[A]\n取消：[C, B]\n见过的唯一编号：[A, B, C]\n状态字典：A:完成, B:取消, C:取消\n已完成类别计数：NOTICE:1\n筛选 ALL 的完成消息：[A]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 212,190 240,138 268,190\nLINE 20 290 460 290\nPOLYGON 107,290 107,238 163,238 163,290\nLINE 109 242 161 286\nLINE 161 242 109 286\nPOLYGON 317,290 317,238 373,238 373,290\nLINE 319 242 371 286\nLINE 371 242 319 286"
+    },
+    {
+      "inputs": {
+        "commands": [
+          "UNDO",
+          "PROCESS",
+          "DRAIN"
+        ],
+        "category": "ALL"
+      },
+      "actual": "我的本机匿名消息中心\nUNDO：没有可撤销的等待消息 | 等待 []\nPROCESS：无待处理消息 | 等待 []\nDRAIN：无待处理消息 | 等待 []\n等待：[]\n完成：[]\n取消：[]\n见过的唯一编号：[]\n状态字典：无\n已完成类别计数：无\n筛选 ALL 的完成消息：[]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。"
+    },
+    {
+      "inputs": {
+        "commands": [],
+        "category": "ALL"
+      },
+      "actual": "我的本机匿名消息中心\n等待：[]\n完成：[]\n取消：[]\n见过的唯一编号：[]\n状态字典：无\n已完成类别计数：无\n筛选 ALL 的完成消息：[]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。"
+    },
+    {
+      "inputs": {
+        "commands": [
+          "D",
+          "A",
+          "DRAIN"
+        ],
+        "category": "REMINDER"
+      },
+      "actual": "我的本机匿名消息中心\nD：接收 D | 等待 [D]\nA：接收 A | 等待 [D, A]\nDRAIN：处理 D；处理 A | 等待 []\n等待：[]\n完成：[D, A]\n取消：[]\n见过的唯一编号：[A, D]\n状态字典：A:完成, D:完成\n已完成类别计数：NOTICE:1, REMINDER:1\n筛选 REMINDER 的完成消息：[D]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 107,190 135,138 163,190\nPOLYGON 317,190 345,138 373,190"
+    },
+    {
+      "inputs": {
+        "commands": [
+          "A",
+          "?",
+          "B",
+          "PROCESS"
+        ],
+        "category": "QA"
+      },
+      "actual": "我的本机匿名消息中心\nA：接收 A | 等待 [A]\n?：未知命令，保持不变 | 等待 [A]\nB：接收 B | 等待 [A, B]\nPROCESS：处理 A | 等待 [B]\n等待：[B]\n完成：[A]\n取消：[]\n见过的唯一编号：[A, B]\n状态字典：A:完成, B:等待\n已完成类别计数：NOTICE:1\n筛选 QA 的完成消息：[]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 90 460 90\nPOLYGON 212,90 212,38 268,38 268,90\nLINE 20 190 460 190\nPOLYGON 212,190 240,138 268,190"
+    },
+    {
+      "inputs": {
+        "commands": [
+          "A"
+        ],
+        "category": "WRONG"
+      },
+      "actual": "我的本机匿名消息中心\n类别请输入 ALL、NOTICE、QA 或 REMINDER。"
+    }
+  ],
+  "practiceUnrepaired": "A：接收 A | 等待 [A]\nB：接收 B | 等待 [A, B]\nC：接收 C | 等待 [A, B, C]\nDRAIN：处理 A；处理 B；处理 C | 等待 []\n等待：[]\n完成：[A, B, C]\n取消：[]\n见过的唯一编号：[A, B, C]\n状态字典：A:完成, B:完成, C:完成\n已完成类别计数：NOTICE:2, QA:1\n筛选 NOTICE 的完成消息：[A, B, C]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 72,190 100,138 128,190\nPOLYGON 212,190 240,138 268,190\nPOLYGON 352,190 380,138 408,190",
+  "demoActual": "A：接收 A | 等待 [A]\nB：接收 B | 等待 [A, B]\nC：接收 C | 等待 [A, B, C]\nUNDO：撤销最新等待 C | 等待 [A, B]\nPROCESS：处理 A | 等待 [B]\nD：接收 D | 等待 [B, D]\nA：重复编号，忽略 A | 等待 [B, D]\nDRAIN：处理 B；处理 D | 等待 []\n等待：[]\n完成：[A, B, D]\n取消：[C]\n见过的唯一编号：[A, B, C, D]\n状态字典：A:完成, B:完成, C:取消, D:完成\n已完成类别计数：NOTICE:1, QA:1, REMINDER:1\n筛选 ALL 的完成消息：[A, B, D]\n编号只处于一个状态：是\n上排等待，中排完成，下排取消（叉号）。\nLINE 20 190 460 190\nPOLYGON 72,190 100,138 128,190\nPOLYGON 212,190 240,138 268,190\nPOLYGON 352,190 380,138 408,190\nLINE 20 290 460 290\nPOLYGON 212,290 212,238 268,238 268,290\nLINE 214 242 266 286\nLINE 266 242 214 286"
+}

@@ -1,0 +1,205 @@
+{
+  "reference": "from collections import deque\n\ndef show(items):\n    return \"[\" + \", \".join(f\"{msg}#{number}\" for msg,number in items) + \"]\"\n\ndef consume(queue, done, failed, retries):\n    if not queue:\n        return \"无待处理消息\"\n    msg, number = queue.popleft()\n    success = False\n    attempts = 0\n    for attempt in range(retries + 1):\n        attempts += 1\n        if msg.startswith(\"X-\"):\n            continue\n        if msg.startswith(\"F-\") and attempt == 0:\n            continue\n        success = True\n        break\n    if success:\n        done.append((msg,number))\n    else:\n        failed.append((msg,number))\n    return f\"{msg}#{number} {'完成' if success else '失败'}，尝试 {attempts} 次\"\n\ndef run_center(commands,retries):\n    queue = deque()\n    done, failed, messages = [], [], []\n    serial = 0\n    for raw in commands:\n        a = raw.upper()\n        if a in (\"A\",\"B\",\"C\",\"D\",\"F-A\",\"F-B\",\"F-C\",\"F-D\",\"X-A\",\"X-B\",\"X-C\",\"X-D\"):\n            serial += 1\n            queue.append((a,serial))\n            event = f\"收到 {a}#{serial}\"\n        elif a == \"PROCESS\":\n            event = consume(queue,done,failed,retries)\n        elif a == \"DRAIN\":\n            events = []\n            for _ in range(len(queue)):\n                events.append(consume(queue,done,failed,retries))\n            event = \"；\".join(events) if events else \"无待处理消息\"\n        else:\n            event = \"未知命令，保持不变\"\n        messages.append(f\"{a}：{event} | 等待 {show(queue)}\")\n    return list(queue),done,failed,messages,serial\n\ndef draw_row(items,baseline,kind):\n    if not items:\n        return\n    print(f\"LINE 20 {baseline} 460 {baseline}\")\n    step = 420//len(items)\n    bar = max(10,min(48,step-8))\n    for i,item in enumerate(items):\n        x=30+step*i+(step-bar)//2\n        y=baseline-52\n        if kind == \"done\":\n            print(f\"POLYGON {x},{baseline} {x+bar//2},{y} {x+bar},{baseline}\")\n        else:\n            print(f\"POLYGON {x},{baseline} {x},{y} {x+bar},{y} {x+bar},{baseline}\")\n            if kind == \"failed\":\n                print(f\"LINE {x+2} {y+4} {x+bar-2} {baseline-4}\")\n                print(f\"LINE {x+bar-2} {y+4} {x+2} {baseline-4}\")\n\ndef experiment(commands,retries):\n    if not 0 <= retries <= 3:\n        print(\"允许重试次数必须在0至3之间。\")\n        return\n    queue,done,failed,messages,serial = run_center(commands,retries)\n    for message in messages:\n        print(message)\n    print(f\"等待队列：{show(queue)}\")\n    print(f\"完成顺序：{show(done)}\")\n    print(f\"失败记录：{show(failed)}\")\n    all_ids = [number for msg,number in queue+done+failed]\n    intact = sorted(all_ids) == list(range(1,serial+1))\n    print(f\"每个编号恰有一处状态：{'是' if intact else '否'}\")\n    print(\"上排等待，中排完成，下排失败（叉号）。\")\n    draw_row(queue,90,\"queue\")\n    draw_row(done,190,\"done\")\n    draw_row(failed,290,\"failed\")\n\nexperiment(commands,retries)",
+  "lesson": {
+    "id": "P2-U2-L06",
+    "title": "设计简易消息中心",
+    "minutes": 40,
+    "theme": "geometry",
+    "recap": "用栈撤销、队列排号、集合去重、字典计数和二维地图组织数据。现在设计一个本机模拟消息中心，让先到的消息先处理且各编号不会重复完成。",
+    "objectives": [
+      "用 deque 接收匿名模拟消息，popleft 取出队首并记录唯一编号。",
+      "正常三条消息各处理一次，空队列、相同内容但不同编号都正确。",
+      "对模拟失败加入0至3次重试上限，失败单独记录，不无限循环或重复完成。"
+    ],
+    "story": "模拟社区消息中心收到 A、B、C 三条虚构消息。PROCESS处理一条，DRAIN处理当前所有等待项。F-A 表示第一次模拟失败后可成功，X-A表示总失败；这不联系真实人员或网络。",
+    "concept": "每次入队都发唯一编号，即使内容相同也是两条记录。处理时从队首 popleft 移除，不能只查看 queue[0]。在有限重试上限内尝试当前消息，然后归入完成或失败记录；同一编号恰有一处状态。DRAIN 只循环当前队列长度，不会被错误代码拖成无限循环。图上排等待，中排完成，下排叉号失败。所有发送与失败均是本机模拟。",
+    "summary": "FIFO、唯一编号、完成/失败状态组成可验证的小系统。对空队列安全，重试有上限，不能把失败尝试当重复成功。输入序号让相同内容的消息仍各自独立。",
+    "next": {
+      "id": "P2-U3-L01",
+      "title": "树枝递归绘图"
+    },
+    "fields": [
+      {
+        "key": "commands",
+        "label": "模拟命令（A/B/C/D/F-A/X-A/PROCESS/DRAIN）",
+        "kind": "texts",
+        "initial": "A,B,C,DRAIN"
+      },
+      {
+        "key": "retries",
+        "label": "重试上限（0–3次）",
+        "kind": "number",
+        "initial": "1"
+      }
+    ],
+    "demo": {
+      "source": "from collections import deque\n\ndef show(items):\n    return \"[\" + \", \".join(f\"{msg}#{number}\" for msg,number in items) + \"]\"\n\ndef consume(queue, done, failed, retries):\n    if not queue:\n        return \"无待处理消息\"\n    msg, number = queue.popleft()\n    success = False\n    attempts = 0\n    for attempt in range(retries + 1):\n        attempts += 1\n        if msg.startswith(\"X-\"):\n            continue\n        if msg.startswith(\"F-\") and attempt == 0:\n            continue\n        success = True\n        break\n    if success:\n        done.append((msg,number))\n    else:\n        failed.append((msg,number))\n    return f\"{msg}#{number} {'完成' if success else '失败'}，尝试 {attempts} 次\"\n\ndef run_center(commands,retries):\n    queue = deque()\n    done, failed, messages = [], [], []\n    serial = 0\n    for raw in commands:\n        a = raw.upper()\n        if a in (\"A\",\"B\",\"C\",\"D\",\"F-A\",\"F-B\",\"F-C\",\"F-D\",\"X-A\",\"X-B\",\"X-C\",\"X-D\"):\n            serial += 1\n            queue.append((a,serial))\n            event = f\"收到 {a}#{serial}\"\n        elif a == \"PROCESS\":\n            event = consume(queue,done,failed,retries)\n        elif a == \"DRAIN\":\n            events = []\n            for _ in range(len(queue)):\n                events.append(consume(queue,done,failed,retries))\n            event = \"；\".join(events) if events else \"无待处理消息\"\n        else:\n            event = \"未知命令，保持不变\"\n        messages.append(f\"{a}：{event} | 等待 {show(queue)}\")\n    return list(queue),done,failed,messages,serial\n\ndef draw_row(items,baseline,kind):\n    if not items:\n        return\n    print(f\"LINE 20 {baseline} 460 {baseline}\")\n    step = 420//len(items)\n    bar = max(10,min(48,step-8))\n    for i,item in enumerate(items):\n        x=30+step*i+(step-bar)//2\n        y=baseline-52\n        if kind == \"done\":\n            print(f\"POLYGON {x},{baseline} {x+bar//2},{y} {x+bar},{baseline}\")\n        else:\n            print(f\"POLYGON {x},{baseline} {x},{y} {x+bar},{y} {x+bar},{baseline}\")\n            if kind == \"failed\":\n                print(f\"LINE {x+2} {y+4} {x+bar-2} {baseline-4}\")\n                print(f\"LINE {x+bar-2} {y+4} {x+2} {baseline-4}\")\n\ndef experiment(commands,retries):\n    if not 0 <= retries <= 3:\n        print(\"允许重试次数必须在0至3之间。\")\n        return\n    queue,done,failed,messages,serial = run_center(commands,retries)\n    for message in messages:\n        print(message)\n    print(f\"等待队列：{show(queue)}\")\n    print(f\"完成顺序：{show(done)}\")\n    print(f\"失败记录：{show(failed)}\")\n    all_ids = [number for msg,number in queue+done+failed]\n    intact = sorted(all_ids) == list(range(1,serial+1))\n    print(f\"每个编号恰有一处状态：{'是' if intact else '否'}\")\n    print(\"上排等待，中排完成，下排失败（叉号）。\")\n    draw_row(queue,90,\"queue\")\n    draw_row(done,190,\"done\")\n    draw_row(failed,290,\"failed\")\n\nexperiment(commands,retries)",
+      "inputs": {
+        "commands": [
+          "A",
+          "B",
+          "C",
+          "DRAIN"
+        ],
+        "retries": 1
+      }
+    },
+    "gates": [
+      {
+        "title": "消费后移出队首",
+        "prompt": "错误程序只看 queue[0] 而不出队，重复处理同一编号。修复为 popleft，让三条正常消息顺序完成一次，并验证空队列和内容相同的多条消息。",
+        "starter": "from collections import deque\n\ndef show(items):\n    return \"[\" + \", \".join(f\"{msg}#{number}\" for msg,number in items) + \"]\"\n\ndef consume(queue, done, failed, retries):\n    if not queue:\n        return \"无待处理消息\"\n    msg, number = queue[0]\n    success = False\n    attempts = 0\n    for attempt in range(retries + 1):\n        attempts += 1\n        if msg.startswith(\"X-\"):\n            continue\n        if msg.startswith(\"F-\") and attempt == 0:\n            continue\n        success = True\n        break\n    if success:\n        done.append((msg,number))\n    else:\n        failed.append((msg,number))\n    return f\"{msg}#{number} {'完成' if success else '失败'}，尝试 {attempts} 次\"\n\ndef run_center(commands,retries):\n    queue = deque()\n    done, failed, messages = [], [], []\n    serial = 0\n    for raw in commands:\n        a = raw.upper()\n        if a in (\"A\",\"B\",\"C\",\"D\",\"F-A\",\"F-B\",\"F-C\",\"F-D\",\"X-A\",\"X-B\",\"X-C\",\"X-D\"):\n            serial += 1\n            queue.append((a,serial))\n            event = f\"收到 {a}#{serial}\"\n        elif a == \"PROCESS\":\n            event = consume(queue,done,failed,retries)\n        elif a == \"DRAIN\":\n            events = []\n            for _ in range(len(queue)):\n                events.append(consume(queue,done,failed,retries))\n            event = \"；\".join(events) if events else \"无待处理消息\"\n        else:\n            event = \"未知命令，保持不变\"\n        messages.append(f\"{a}：{event} | 等待 {show(queue)}\")\n    return list(queue),done,failed,messages,serial\n\ndef draw_row(items,baseline,kind):\n    if not items:\n        return\n    print(f\"LINE 20 {baseline} 460 {baseline}\")\n    step = 420//len(items)\n    bar = max(10,min(48,step-8))\n    for i,item in enumerate(items):\n        x=30+step*i+(step-bar)//2\n        y=baseline-52\n        if kind == \"done\":\n            print(f\"POLYGON {x},{baseline} {x+bar//2},{y} {x+bar},{baseline}\")\n        else:\n            print(f\"POLYGON {x},{baseline} {x},{y} {x+bar},{y} {x+bar},{baseline}\")\n            if kind == \"failed\":\n                print(f\"LINE {x+2} {y+4} {x+bar-2} {baseline-4}\")\n                print(f\"LINE {x+bar-2} {y+4} {x+2} {baseline-4}\")\n\ndef experiment(commands,retries):\n    if not 0 <= retries <= 3:\n        print(\"允许重试次数必须在0至3之间。\")\n        return\n    queue,done,failed,messages,serial = run_center(commands,retries)\n    for message in messages:\n        print(message)\n    print(f\"等待队列：{show(queue)}\")\n    print(f\"完成顺序：{show(done)}\")\n    print(f\"失败记录：{show(failed)}\")\n    all_ids = [number for msg,number in queue+done+failed]\n    intact = sorted(all_ids) == list(range(1,serial+1))\n    print(f\"每个编号恰有一处状态：{'是' if intact else '否'}\")\n    print(\"上排等待，中排完成，下排失败（叉号）。\")\n    draw_row(queue,90,\"queue\")\n    draw_row(done,190,\"done\")\n    draw_row(failed,290,\"failed\")\n\nexperiment(commands,retries)",
+        "hints": [
+          "读取 queue[0] 不会移除消息。",
+          "每次 PROCESS 只能消费当前队首一次。",
+          "将 msg, number = queue[0] 改为 msg, number = queue.popleft()，用唯一编号检查不重不丢。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "commands": [
+                "A",
+                "B",
+                "C",
+                "DRAIN"
+              ],
+              "retries": 1
+            },
+            "output": "A：收到 A#1 | 等待 [A#1]\nB：收到 B#2 | 等待 [A#1, B#2]\nC：收到 C#3 | 等待 [A#1, B#2, C#3]\nDRAIN：A#1 完成，尝试 1 次；B#2 完成，尝试 1 次；C#3 完成，尝试 1 次 | 等待 []\n等待队列：[]\n完成顺序：[A#1, B#2, C#3]\n失败记录：[]\n每个编号恰有一处状态：是\n上排等待，中排完成，下排失败（叉号）。\nLINE 20 190 460 190\nPOLYGON 76,190 100,138 124,190\nPOLYGON 216,190 240,138 264,190\nPOLYGON 356,190 380,138 404,190"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "A",
+                "A",
+                "B",
+                "PROCESS",
+                "DRAIN"
+              ],
+              "retries": 1
+            },
+            "output": "A：收到 A#1 | 等待 [A#1]\nA：收到 A#2 | 等待 [A#1, A#2]\nB：收到 B#3 | 等待 [A#1, A#2, B#3]\nPROCESS：A#1 完成，尝试 1 次 | 等待 [A#2, B#3]\nDRAIN：A#2 完成，尝试 1 次；B#3 完成，尝试 1 次 | 等待 []\n等待队列：[]\n完成顺序：[A#1, A#2, B#3]\n失败记录：[]\n每个编号恰有一处状态：是\n上排等待，中排完成，下排失败（叉号）。\nLINE 20 190 460 190\nPOLYGON 76,190 100,138 124,190\nPOLYGON 216,190 240,138 264,190\nPOLYGON 356,190 380,138 404,190"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "D",
+                "PROCESS",
+                "PROCESS"
+              ],
+              "retries": 1
+            },
+            "output": "D：收到 D#1 | 等待 [D#1]\nPROCESS：D#1 完成，尝试 1 次 | 等待 []\nPROCESS：无待处理消息 | 等待 []\n等待队列：[]\n完成顺序：[D#1]\n失败记录：[]\n每个编号恰有一处状态：是\n上排等待，中排完成，下排失败（叉号）。\nLINE 20 190 460 190\nPOLYGON 216,190 240,138 264,190"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "F-A",
+                "B",
+                "DRAIN"
+              ],
+              "retries": 1
+            },
+            "output": "F-A：收到 F-A#1 | 等待 [F-A#1]\nB：收到 B#2 | 等待 [F-A#1, B#2]\nDRAIN：F-A#1 完成，尝试 2 次；B#2 完成，尝试 1 次 | 等待 []\n等待队列：[]\n完成顺序：[F-A#1, B#2]\n失败记录：[]\n每个编号恰有一处状态：是\n上排等待，中排完成，下排失败（叉号）。\nLINE 20 190 460 190\nPOLYGON 111,190 135,138 159,190\nPOLYGON 321,190 345,138 369,190"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "PROCESS"
+              ],
+              "retries": 1
+            },
+            "output": "PROCESS：无待处理消息 | 等待 []\n等待队列：[]\n完成顺序：[]\n失败记录：[]\n每个编号恰有一处状态：是\n上排等待，中排完成，下排失败（叉号）。"
+          },
+          {
+            "inputs": {
+              "commands": [],
+              "retries": 1
+            },
+            "output": "等待队列：[]\n完成顺序：[]\n失败记录：[]\n每个编号恰有一处状态：是\n上排等待，中排完成，下排失败（叉号）。"
+          }
+        ]
+      },
+      {
+        "title": "重试到上限后停止",
+        "prompt": "错误程序多尝试一次，使永久失败超出上限。修复重试循环，第一次尝试之外最多再试 retries 次；核对失败状态和后续正常消息仍能处理。",
+        "starter": "from collections import deque\n\ndef show(items):\n    return \"[\" + \", \".join(f\"{msg}#{number}\" for msg,number in items) + \"]\"\n\ndef consume(queue, done, failed, retries):\n    if not queue:\n        return \"无待处理消息\"\n    msg, number = queue.popleft()\n    success = False\n    attempts = 0\n    for attempt in range(retries + 2):\n        attempts += 1\n        if msg.startswith(\"X-\"):\n            continue\n        if msg.startswith(\"F-\") and attempt == 0:\n            continue\n        success = True\n        break\n    if success:\n        done.append((msg,number))\n    else:\n        failed.append((msg,number))\n    return f\"{msg}#{number} {'完成' if success else '失败'}，尝试 {attempts} 次\"\n\ndef run_center(commands,retries):\n    queue = deque()\n    done, failed, messages = [], [], []\n    serial = 0\n    for raw in commands:\n        a = raw.upper()\n        if a in (\"A\",\"B\",\"C\",\"D\",\"F-A\",\"F-B\",\"F-C\",\"F-D\",\"X-A\",\"X-B\",\"X-C\",\"X-D\"):\n            serial += 1\n            queue.append((a,serial))\n            event = f\"收到 {a}#{serial}\"\n        elif a == \"PROCESS\":\n            event = consume(queue,done,failed,retries)\n        elif a == \"DRAIN\":\n            events = []\n            for _ in range(len(queue)):\n                events.append(consume(queue,done,failed,retries))\n            event = \"；\".join(events) if events else \"无待处理消息\"\n        else:\n            event = \"未知命令，保持不变\"\n        messages.append(f\"{a}：{event} | 等待 {show(queue)}\")\n    return list(queue),done,failed,messages,serial\n\ndef draw_row(items,baseline,kind):\n    if not items:\n        return\n    print(f\"LINE 20 {baseline} 460 {baseline}\")\n    step = 420//len(items)\n    bar = max(10,min(48,step-8))\n    for i,item in enumerate(items):\n        x=30+step*i+(step-bar)//2\n        y=baseline-52\n        if kind == \"done\":\n            print(f\"POLYGON {x},{baseline} {x+bar//2},{y} {x+bar},{baseline}\")\n        else:\n            print(f\"POLYGON {x},{baseline} {x},{y} {x+bar},{y} {x+bar},{baseline}\")\n            if kind == \"failed\":\n                print(f\"LINE {x+2} {y+4} {x+bar-2} {baseline-4}\")\n                print(f\"LINE {x+bar-2} {y+4} {x+2} {baseline-4}\")\n\ndef experiment(commands,retries):\n    if not 0 <= retries <= 3:\n        print(\"允许重试次数必须在0至3之间。\")\n        return\n    queue,done,failed,messages,serial = run_center(commands,retries)\n    for message in messages:\n        print(message)\n    print(f\"等待队列：{show(queue)}\")\n    print(f\"完成顺序：{show(done)}\")\n    print(f\"失败记录：{show(failed)}\")\n    all_ids = [number for msg,number in queue+done+failed]\n    intact = sorted(all_ids) == list(range(1,serial+1))\n    print(f\"每个编号恰有一处状态：{'是' if intact else '否'}\")\n    print(\"上排等待，中排完成，下排失败（叉号）。\")\n    draw_row(queue,90,\"queue\")\n    draw_row(done,190,\"done\")\n    draw_row(failed,290,\"failed\")\n\nexperiment(commands,retries)",
+        "hints": [
+          "重试0次仍有第一次尝试。",
+          "重试上限1次意味着总共最多2次。",
+          "将 range(retries + 2) 改为 range(retries + 1)，成功时 break，耗尽后记录失败。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "commands": [
+                "X-A",
+                "B",
+                "DRAIN"
+              ],
+              "retries": 0
+            },
+            "output": "X-A：收到 X-A#1 | 等待 [X-A#1]\nB：收到 B#2 | 等待 [X-A#1, B#2]\nDRAIN：X-A#1 失败，尝试 1 次；B#2 完成，尝试 1 次 | 等待 []\n等待队列：[]\n完成顺序：[B#2]\n失败记录：[X-A#1]\n每个编号恰有一处状态：是\n上排等待，中排完成，下排失败（叉号）。\nLINE 20 190 460 190\nPOLYGON 216,190 240,138 264,190\nLINE 20 290 460 290\nPOLYGON 216,290 216,238 264,238 264,290\nLINE 218 242 262 286\nLINE 262 242 218 286"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "X-A",
+                "X-B",
+                "DRAIN"
+              ],
+              "retries": 2
+            },
+            "output": "X-A：收到 X-A#1 | 等待 [X-A#1]\nX-B：收到 X-B#2 | 等待 [X-A#1, X-B#2]\nDRAIN：X-A#1 失败，尝试 3 次；X-B#2 失败，尝试 3 次 | 等待 []\n等待队列：[]\n完成顺序：[]\n失败记录：[X-A#1, X-B#2]\n每个编号恰有一处状态：是\n上排等待，中排完成，下排失败（叉号）。\nLINE 20 290 460 290\nPOLYGON 111,290 111,238 159,238 159,290\nLINE 113 242 157 286\nLINE 157 242 113 286\nPOLYGON 321,290 321,238 369,238 369,290\nLINE 323 242 367 286\nLINE 367 242 323 286"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "F-A",
+                "X-B",
+                "C",
+                "DRAIN"
+              ],
+              "retries": 1
+            },
+            "output": "F-A：收到 F-A#1 | 等待 [F-A#1]\nX-B：收到 X-B#2 | 等待 [F-A#1, X-B#2]\nC：收到 C#3 | 等待 [F-A#1, X-B#2, C#3]\nDRAIN：F-A#1 完成，尝试 2 次；X-B#2 失败，尝试 2 次；C#3 完成，尝试 1 次 | 等待 []\n等待队列：[]\n完成顺序：[F-A#1, C#3]\n失败记录：[X-B#2]\n每个编号恰有一处状态：是\n上排等待，中排完成，下排失败（叉号）。\nLINE 20 190 460 190\nPOLYGON 111,190 135,138 159,190\nPOLYGON 321,190 345,138 369,190\nLINE 20 290 460 290\nPOLYGON 216,290 216,238 264,238 264,290\nLINE 218 242 262 286\nLINE 262 242 218 286"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "F-A",
+                "DRAIN"
+              ],
+              "retries": 0
+            },
+            "output": "F-A：收到 F-A#1 | 等待 [F-A#1]\nDRAIN：F-A#1 失败，尝试 1 次 | 等待 []\n等待队列：[]\n完成顺序：[]\n失败记录：[F-A#1]\n每个编号恰有一处状态：是\n上排等待，中排完成，下排失败（叉号）。\nLINE 20 290 460 290\nPOLYGON 216,290 216,238 264,238 264,290\nLINE 218 242 262 286\nLINE 262 242 218 286"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "A",
+                "B",
+                "DRAIN"
+              ],
+              "retries": 3
+            },
+            "output": "A：收到 A#1 | 等待 [A#1]\nB：收到 B#2 | 等待 [A#1, B#2]\nDRAIN：A#1 完成，尝试 1 次；B#2 完成，尝试 1 次 | 等待 []\n等待队列：[]\n完成顺序：[A#1, B#2]\n失败记录：[]\n每个编号恰有一处状态：是\n上排等待，中排完成，下排失败（叉号）。\nLINE 20 190 460 190\nPOLYGON 111,190 135,138 159,190\nPOLYGON 321,190 345,138 369,190"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "PROCESS"
+              ],
+              "retries": 4
+            },
+            "output": "允许重试次数必须在0至3之间。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给本机匿名消息中心取名，修复程序忽略用户重试上限的问题。用正常三条、第一次失败可恢复、永久失败、内容相同的不同编号，以及空队列和非法上限测试。记录一处修改前后结果，说明为什么失败尝试不能重复加入完成列表。",
+      "starter": "from collections import deque\n\ndef show(items):\n    return \"[\" + \", \".join(f\"{msg}#{number}\" for msg,number in items) + \"]\"\n\ndef consume(queue, done, failed, retries):\n    if not queue:\n        return \"无待处理消息\"\n    msg, number = queue.popleft()\n    success = False\n    attempts = 0\n    for attempt in range(retries + 1):\n        attempts += 1\n        if msg.startswith(\"X-\"):\n            continue\n        if msg.startswith(\"F-\") and attempt == 0:\n            continue\n        success = True\n        break\n    if success:\n        done.append((msg,number))\n    else:\n        failed.append((msg,number))\n    return f\"{msg}#{number} {'完成' if success else '失败'}，尝试 {attempts} 次\"\n\ndef run_center(commands,retries):\n    queue = deque()\n    done, failed, messages = [], [], []\n    serial = 0\n    for raw in commands:\n        a = raw.upper()\n        if a in (\"A\",\"B\",\"C\",\"D\",\"F-A\",\"F-B\",\"F-C\",\"F-D\",\"X-A\",\"X-B\",\"X-C\",\"X-D\"):\n            serial += 1\n            queue.append((a,serial))\n            event = f\"收到 {a}#{serial}\"\n        elif a == \"PROCESS\":\n            event = consume(queue,done,failed,retries)\n        elif a == \"DRAIN\":\n            events = []\n            for _ in range(len(queue)):\n                events.append(consume(queue,done,failed,retries))\n            event = \"；\".join(events) if events else \"无待处理消息\"\n        else:\n            event = \"未知命令，保持不变\"\n        messages.append(f\"{a}：{event} | 等待 {show(queue)}\")\n    return list(queue),done,failed,messages,serial\n\ndef draw_row(items,baseline,kind):\n    if not items:\n        return\n    print(f\"LINE 20 {baseline} 460 {baseline}\")\n    step = 420//len(items)\n    bar = max(10,min(48,step-8))\n    for i,item in enumerate(items):\n        x=30+step*i+(step-bar)//2\n        y=baseline-52\n        if kind == \"done\":\n            print(f\"POLYGON {x},{baseline} {x+bar//2},{y} {x+bar},{baseline}\")\n        else:\n            print(f\"POLYGON {x},{baseline} {x},{y} {x+bar},{y} {x+bar},{baseline}\")\n            if kind == \"failed\":\n                print(f\"LINE {x+2} {y+4} {x+bar-2} {baseline-4}\")\n                print(f\"LINE {x+bar-2} {y+4} {x+2} {baseline-4}\")\n\ndef experiment(commands,retries):\n    if not 0 <= retries <= 3:\n        print(\"允许重试次数必须在0至3之间。\")\n        return\n    queue,done,failed,messages,serial = run_center(commands,0)  # TODO: 使用输入的重试上限\n    for message in messages:\n        print(message)\n    print(f\"等待队列：{show(queue)}\")\n    print(f\"完成顺序：{show(done)}\")\n    print(f\"失败记录：{show(failed)}\")\n    all_ids = [number for msg,number in queue+done+failed]\n    intact = sorted(all_ids) == list(range(1,serial+1))\n    print(f\"每个编号恰有一处状态：{'是' if intact else '否'}\")\n    print(\"上排等待，中排完成，下排失败（叉号）。\")\n    draw_row(queue,90,\"queue\")\n    draw_row(done,190,\"done\")\n    draw_row(failed,290,\"failed\")\n\nexperiment(commands,retries)"
+    }
+  }
+}
