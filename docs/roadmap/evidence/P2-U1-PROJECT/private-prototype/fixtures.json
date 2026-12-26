@@ -1,0 +1,292 @@
+{
+  "reference": "from collections import Counter\n\ndef rank_scores(records):\n    ordered = sorted(records, key=lambda row: (-row[1], row[0]))\n    result = []\n    previous = None\n    rank = 0\n    for position, (name, score, tag) in enumerate(ordered, 1):\n        if score != previous:\n            rank = position\n        result.append((rank, name, score, tag))\n        previous = score\n    return result\n\ndef name_index(records):\n    return sorted(records, key=lambda row: row[0])\n\ndef linear_first(indexed, target):\n    probes = 0\n    for i, row in enumerate(indexed):\n        probes += 1\n        if row[0] == target:\n            return i, probes\n    return -1, probes\n\ndef binary_first(indexed, target):\n    low, high = 0, len(indexed) - 1\n    found = -1\n    probes = 0\n    while low <= high:\n        middle = (low + high) // 2\n        probes += 1\n        name = indexed[middle][0]\n        if name < target:\n            low = middle + 1\n        elif name > target:\n            high = middle - 1\n        else:\n            found = middle\n            high = middle - 1\n    return found, probes\n\ndef draw_row(values, baseline):\n    print(f\"LINE 20 {baseline} 460 {baseline}\")\n    step = 420 // max(1, len(values))\n    bar = max(12, min(84, step - 10))\n    for i, score in enumerate(values):\n        x = 30 + step*i + (step-bar)//2\n        y = baseline - (22 + 72*score//100)\n        print(f\"POLYGON {x},{baseline} {x},{y} {x+bar},{y} {x+bar},{baseline}\")\n\ndef experiment(names, scores, target, limit):\n    if len(names) != len(scores):\n        print(\"代号和分数数量必须相同。\")\n        return\n    if any(not 0 <= score <= 100 for score in scores):\n        print(\"分数必须在 0 到 100 之间。\")\n        return\n    if not 1 <= limit <= 12:\n        print(\"展示条数必须在 1 到 12 之间。\")\n        return\n    records = [(name, score, i+1) for i, (name, score) in enumerate(zip(names, scores))]\n    original = records.copy()\n    ranked = rank_scores(records)\n    indexed = name_index(records)\n    linear, l_steps = linear_first(indexed, target)\n    binary, b_steps = binary_first(indexed, target)\n    print(\"名次（分数降序，同分代号升序）：\")\n    for rank, name, score, tag in ranked:\n        print(f\"第 {rank} 名 | {name} | {score} 分 | #{tag}\")\n    print(\"按代号升序的检索索引：\" + (\", \".join(f\"{name}#{tag}\" for name,score,tag in indexed) if indexed else \"无\"))\n    print(f\"查找 {target}：线性索引 {linear}（探测 {l_steps} 次），二分索引 {binary}（探测 {b_steps} 次）\")\n    if binary >= 0:\n        name, score, tag = indexed[binary]\n        print(f\"第一条匹配：{name} {score} 分 | #{tag}\")\n    else:\n        print(\"第一条匹配：不存在\")\n    conserved = records == original and len(ranked) == len(indexed) == len(original)\n    conserved = conserved and Counter((name,score,tag) for rank,name,score,tag in ranked) == Counter(indexed) == Counter(original)\n    print(f\"两份视图保留全部记录与原始数据：{'是' if conserved else '否'}\")\n    print(f\"两种查找索引一致：{'是' if linear == binary else '否'}\")\n    top = ranked[:limit]\n    print(\"展示记录：\" + (\", \".join(f\"{r}:{name}\" for r,name,score,tag in top) if top else \"无\"))\n    average = f\"{sum(scores)/len(scores):.2f}\" if scores else \"无\"\n    print(f\"平均分：{average}\")\n    print(\"上排：输入顺序；下排：排名顺序（柱高为分数）\")\n    draw_row(scores,125)\n    draw_row([score for rank,name,score,tag in ranked],275)\n\nexperiment(names, scores, target, limit)",
+  "lesson": {
+    "id": "P2-U1-PROJECT",
+    "title": "整理全班成绩",
+    "minutes": 45,
+    "theme": "geometry",
+    "recap": "本单元比较线性与二分查找、三种排序、算法复杂度和并列名次规则。把这些组合成匿名排行榜作品。",
+    "objectives": [
+      "拆成输入检查、成绩排名、独立检索索引和输出四步，两份视图都要保存完整记录。",
+      "按代号升序后比较线性与二分的首次匹配和探测次数，验证空输入、缺失目标、同代号。",
+      "选择自己的展示条数和匿名测试，写下目标、边界预期、两个设计决定及一个改进。"
+    ],
+    "story": "给模拟竞赛小组做匿名成绩工具：既要按分数看排名，也要用代号找到一条记录；同伴将拿匿名示例检查两种查询是否一致。",
+    "concept": "同一份原始记录复制出两个不同的排序视图：排名按分数降序和代号升序稳定排列；检索索引单独按代号升序，不能直接在分数排序的数据上二分查找。同代号时线性和二分都返回索引第一条；二分命中后继续向左。探测次数是实际查看的条目数，不保证二分在每个目标上更少。空列表、找不到目标、相同代号和非法分数都需验证。",
+    "summary": "排序决定可见次序，二分依赖正确的检索次序，分解让两个视图互不改写。检查三类输入和每条记录身份，解释并列排名、首次命中及一次边界修复。",
+    "next": {
+      "id": "P2-U2-L01",
+      "title": "用栈撤销操作"
+    },
+    "fields": [
+      {
+        "key": "names",
+        "label": "匿名代号（逗号分隔，最多12项）",
+        "kind": "texts",
+        "initial": "D,B,A,B,C"
+      },
+      {
+        "key": "scores",
+        "label": "对应虚拟分数（0至100）",
+        "kind": "numbers",
+        "initial": "100,90,90,70,80"
+      },
+      {
+        "key": "target",
+        "label": "要查找的匿名代号",
+        "kind": "text",
+        "initial": "B"
+      },
+      {
+        "key": "limit",
+        "label": "展示前几条（1至12）",
+        "kind": "number",
+        "initial": "10"
+      }
+    ],
+    "demo": {
+      "source": "from collections import Counter\n\ndef rank_scores(records):\n    ordered = sorted(records, key=lambda row: (-row[1], row[0]))\n    result = []\n    previous = None\n    rank = 0\n    for position, (name, score, tag) in enumerate(ordered, 1):\n        if score != previous:\n            rank = position\n        result.append((rank, name, score, tag))\n        previous = score\n    return result\n\ndef name_index(records):\n    return sorted(records, key=lambda row: row[0])\n\ndef linear_first(indexed, target):\n    probes = 0\n    for i, row in enumerate(indexed):\n        probes += 1\n        if row[0] == target:\n            return i, probes\n    return -1, probes\n\ndef binary_first(indexed, target):\n    low, high = 0, len(indexed) - 1\n    found = -1\n    probes = 0\n    while low <= high:\n        middle = (low + high) // 2\n        probes += 1\n        name = indexed[middle][0]\n        if name < target:\n            low = middle + 1\n        elif name > target:\n            high = middle - 1\n        else:\n            found = middle\n            high = middle - 1\n    return found, probes\n\ndef draw_row(values, baseline):\n    print(f\"LINE 20 {baseline} 460 {baseline}\")\n    step = 420 // max(1, len(values))\n    bar = max(12, min(84, step - 10))\n    for i, score in enumerate(values):\n        x = 30 + step*i + (step-bar)//2\n        y = baseline - (22 + 72*score//100)\n        print(f\"POLYGON {x},{baseline} {x},{y} {x+bar},{y} {x+bar},{baseline}\")\n\ndef experiment(names, scores, target, limit):\n    if len(names) != len(scores):\n        print(\"代号和分数数量必须相同。\")\n        return\n    if any(not 0 <= score <= 100 for score in scores):\n        print(\"分数必须在 0 到 100 之间。\")\n        return\n    if not 1 <= limit <= 12:\n        print(\"展示条数必须在 1 到 12 之间。\")\n        return\n    records = [(name, score, i+1) for i, (name, score) in enumerate(zip(names, scores))]\n    original = records.copy()\n    ranked = rank_scores(records)\n    indexed = name_index(records)\n    linear, l_steps = linear_first(indexed, target)\n    binary, b_steps = binary_first(indexed, target)\n    print(\"名次（分数降序，同分代号升序）：\")\n    for rank, name, score, tag in ranked:\n        print(f\"第 {rank} 名 | {name} | {score} 分 | #{tag}\")\n    print(\"按代号升序的检索索引：\" + (\", \".join(f\"{name}#{tag}\" for name,score,tag in indexed) if indexed else \"无\"))\n    print(f\"查找 {target}：线性索引 {linear}（探测 {l_steps} 次），二分索引 {binary}（探测 {b_steps} 次）\")\n    if binary >= 0:\n        name, score, tag = indexed[binary]\n        print(f\"第一条匹配：{name} {score} 分 | #{tag}\")\n    else:\n        print(\"第一条匹配：不存在\")\n    conserved = records == original and len(ranked) == len(indexed) == len(original)\n    conserved = conserved and Counter((name,score,tag) for rank,name,score,tag in ranked) == Counter(indexed) == Counter(original)\n    print(f\"两份视图保留全部记录与原始数据：{'是' if conserved else '否'}\")\n    print(f\"两种查找索引一致：{'是' if linear == binary else '否'}\")\n    top = ranked[:limit]\n    print(\"展示记录：\" + (\", \".join(f\"{r}:{name}\" for r,name,score,tag in top) if top else \"无\"))\n    average = f\"{sum(scores)/len(scores):.2f}\" if scores else \"无\"\n    print(f\"平均分：{average}\")\n    print(\"上排：输入顺序；下排：排名顺序（柱高为分数）\")\n    draw_row(scores,125)\n    draw_row([score for rank,name,score,tag in ranked],275)\n\nexperiment(names, scores, target, limit)",
+      "inputs": {
+        "names": [
+          "D",
+          "B",
+          "A",
+          "B",
+          "C"
+        ],
+        "scores": [
+          100,
+          90,
+          90,
+          70,
+          80
+        ],
+        "target": "B",
+        "limit": 10
+      }
+    },
+    "gates": [
+      {
+        "title": "排名和检索顺序不能混用",
+        "prompt": "错误索引按照分数排序，二分查找代号可能找错。修复索引为代号升序，同时保持原排行榜次序与原始数据。",
+        "starter": "from collections import Counter\n\ndef rank_scores(records):\n    ordered = sorted(records, key=lambda row: (-row[1], row[0]))\n    result = []\n    previous = None\n    rank = 0\n    for position, (name, score, tag) in enumerate(ordered, 1):\n        if score != previous:\n            rank = position\n        result.append((rank, name, score, tag))\n        previous = score\n    return result\n\ndef name_index(records):\n    return sorted(records, key=lambda row: -row[1])\n\ndef linear_first(indexed, target):\n    probes = 0\n    for i, row in enumerate(indexed):\n        probes += 1\n        if row[0] == target:\n            return i, probes\n    return -1, probes\n\ndef binary_first(indexed, target):\n    low, high = 0, len(indexed) - 1\n    found = -1\n    probes = 0\n    while low <= high:\n        middle = (low + high) // 2\n        probes += 1\n        name = indexed[middle][0]\n        if name < target:\n            low = middle + 1\n        elif name > target:\n            high = middle - 1\n        else:\n            found = middle\n            high = middle - 1\n    return found, probes\n\ndef draw_row(values, baseline):\n    print(f\"LINE 20 {baseline} 460 {baseline}\")\n    step = 420 // max(1, len(values))\n    bar = max(12, min(84, step - 10))\n    for i, score in enumerate(values):\n        x = 30 + step*i + (step-bar)//2\n        y = baseline - (22 + 72*score//100)\n        print(f\"POLYGON {x},{baseline} {x},{y} {x+bar},{y} {x+bar},{baseline}\")\n\ndef experiment(names, scores, target, limit):\n    if len(names) != len(scores):\n        print(\"代号和分数数量必须相同。\")\n        return\n    if any(not 0 <= score <= 100 for score in scores):\n        print(\"分数必须在 0 到 100 之间。\")\n        return\n    if not 1 <= limit <= 12:\n        print(\"展示条数必须在 1 到 12 之间。\")\n        return\n    records = [(name, score, i+1) for i, (name, score) in enumerate(zip(names, scores))]\n    original = records.copy()\n    ranked = rank_scores(records)\n    indexed = name_index(records)\n    linear, l_steps = linear_first(indexed, target)\n    binary, b_steps = binary_first(indexed, target)\n    print(\"名次（分数降序，同分代号升序）：\")\n    for rank, name, score, tag in ranked:\n        print(f\"第 {rank} 名 | {name} | {score} 分 | #{tag}\")\n    print(\"按代号升序的检索索引：\" + (\", \".join(f\"{name}#{tag}\" for name,score,tag in indexed) if indexed else \"无\"))\n    print(f\"查找 {target}：线性索引 {linear}（探测 {l_steps} 次），二分索引 {binary}（探测 {b_steps} 次）\")\n    if binary >= 0:\n        name, score, tag = indexed[binary]\n        print(f\"第一条匹配：{name} {score} 分 | #{tag}\")\n    else:\n        print(\"第一条匹配：不存在\")\n    conserved = records == original and len(ranked) == len(indexed) == len(original)\n    conserved = conserved and Counter((name,score,tag) for rank,name,score,tag in ranked) == Counter(indexed) == Counter(original)\n    print(f\"两份视图保留全部记录与原始数据：{'是' if conserved else '否'}\")\n    print(f\"两种查找索引一致：{'是' if linear == binary else '否'}\")\n    top = ranked[:limit]\n    print(\"展示记录：\" + (\", \".join(f\"{r}:{name}\" for r,name,score,tag in top) if top else \"无\"))\n    average = f\"{sum(scores)/len(scores):.2f}\" if scores else \"无\"\n    print(f\"平均分：{average}\")\n    print(\"上排：输入顺序；下排：排名顺序（柱高为分数）\")\n    draw_row(scores,125)\n    draw_row([score for rank,name,score,tag in ranked],275)\n\nexperiment(names, scores, target, limit)",
+        "hints": [
+          "排名表和查找表不是同一个次序。",
+          "二分查找要在用相同规则排序的索引中执行。",
+          "只改 name_index 的 key 为 lambda row: row[0]；不要改变 rank_scores。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "names": [
+                "D",
+                "B",
+                "A",
+                "B",
+                "C"
+              ],
+              "scores": [
+                100,
+                90,
+                90,
+                70,
+                80
+              ],
+              "target": "B",
+              "limit": 10
+            },
+            "output": "名次（分数降序，同分代号升序）：\n第 1 名 | D | 100 分 | #1\n第 2 名 | A | 90 分 | #3\n第 2 名 | B | 90 分 | #2\n第 4 名 | C | 80 分 | #5\n第 5 名 | B | 70 分 | #4\n按代号升序的检索索引：A#3, B#2, B#4, C#5, D#1\n查找 B：线性索引 1（探测 2 次），二分索引 1（探测 3 次）\n第一条匹配：B 90 分 | #2\n两份视图保留全部记录与原始数据：是\n两种查找索引一致：是\n展示记录：1:D, 2:A, 2:B, 4:C, 5:B\n平均分：86.00\n上排：输入顺序；下排：排名顺序（柱高为分数）\nLINE 20 125 460 125\nPOLYGON 35,125 35,31 109,31 109,125\nPOLYGON 119,125 119,39 193,39 193,125\nPOLYGON 203,125 203,39 277,39 277,125\nPOLYGON 287,125 287,53 361,53 361,125\nPOLYGON 371,125 371,46 445,46 445,125\nLINE 20 275 460 275\nPOLYGON 35,275 35,181 109,181 109,275\nPOLYGON 119,275 119,189 193,189 193,275\nPOLYGON 203,275 203,189 277,189 277,275\nPOLYGON 287,275 287,196 361,196 361,275\nPOLYGON 371,275 371,203 445,203 445,275"
+          },
+          {
+            "inputs": {
+              "names": [
+                "C",
+                "A",
+                "B"
+              ],
+              "scores": [
+                0,
+                50,
+                100
+              ],
+              "target": "A",
+              "limit": 10
+            },
+            "output": "名次（分数降序，同分代号升序）：\n第 1 名 | B | 100 分 | #3\n第 2 名 | A | 50 分 | #2\n第 3 名 | C | 0 分 | #1\n按代号升序的检索索引：A#2, B#3, C#1\n查找 A：线性索引 0（探测 1 次），二分索引 0（探测 2 次）\n第一条匹配：A 50 分 | #2\n两份视图保留全部记录与原始数据：是\n两种查找索引一致：是\n展示记录：1:B, 2:A, 3:C\n平均分：50.00\n上排：输入顺序；下排：排名顺序（柱高为分数）\nLINE 20 125 460 125\nPOLYGON 58,125 58,103 142,103 142,125\nPOLYGON 198,125 198,67 282,67 282,125\nPOLYGON 338,125 338,31 422,31 422,125\nLINE 20 275 460 275\nPOLYGON 58,275 58,181 142,181 142,275\nPOLYGON 198,275 198,217 282,217 282,275\nPOLYGON 338,275 338,253 422,253 422,275"
+          },
+          {
+            "inputs": {
+              "names": [
+                "A",
+                "B",
+                "C"
+              ],
+              "scores": [
+                15,
+                40,
+                90
+              ],
+              "target": "C",
+              "limit": 10
+            },
+            "output": "名次（分数降序，同分代号升序）：\n第 1 名 | C | 90 分 | #3\n第 2 名 | B | 40 分 | #2\n第 3 名 | A | 15 分 | #1\n按代号升序的检索索引：A#1, B#2, C#3\n查找 C：线性索引 2（探测 3 次），二分索引 2（探测 2 次）\n第一条匹配：C 90 分 | #3\n两份视图保留全部记录与原始数据：是\n两种查找索引一致：是\n展示记录：1:C, 2:B, 3:A\n平均分：48.33\n上排：输入顺序；下排：排名顺序（柱高为分数）\nLINE 20 125 460 125\nPOLYGON 58,125 58,93 142,93 142,125\nPOLYGON 198,125 198,75 282,75 282,125\nPOLYGON 338,125 338,39 422,39 422,125\nLINE 20 275 460 275\nPOLYGON 58,275 58,189 142,189 142,275\nPOLYGON 198,275 198,225 282,225 282,275\nPOLYGON 338,275 338,243 422,243 422,275"
+          },
+          {
+            "inputs": {
+              "names": [
+                "B",
+                "A",
+                "B"
+              ],
+              "scores": [
+                10,
+                10,
+                20
+              ],
+              "target": "Z",
+              "limit": 10
+            },
+            "output": "名次（分数降序，同分代号升序）：\n第 1 名 | B | 20 分 | #3\n第 2 名 | A | 10 分 | #2\n第 2 名 | B | 10 分 | #1\n按代号升序的检索索引：A#2, B#1, B#3\n查找 Z：线性索引 -1（探测 3 次），二分索引 -1（探测 2 次）\n第一条匹配：不存在\n两份视图保留全部记录与原始数据：是\n两种查找索引一致：是\n展示记录：1:B, 2:A, 2:B\n平均分：13.33\n上排：输入顺序；下排：排名顺序（柱高为分数）\nLINE 20 125 460 125\nPOLYGON 58,125 58,96 142,96 142,125\nPOLYGON 198,125 198,96 282,96 282,125\nPOLYGON 338,125 338,89 422,89 422,125\nLINE 20 275 460 275\nPOLYGON 58,275 58,239 142,239 142,275\nPOLYGON 198,275 198,246 282,246 282,275\nPOLYGON 338,275 338,246 422,246 422,275"
+          },
+          {
+            "inputs": {
+              "names": [],
+              "scores": [],
+              "target": "A",
+              "limit": 10
+            },
+            "output": "名次（分数降序，同分代号升序）：\n按代号升序的检索索引：无\n查找 A：线性索引 -1（探测 0 次），二分索引 -1（探测 0 次）\n第一条匹配：不存在\n两份视图保留全部记录与原始数据：是\n两种查找索引一致：是\n展示记录：无\n平均分：无\n上排：输入顺序；下排：排名顺序（柱高为分数）\nLINE 20 125 460 125\nLINE 20 275 460 275"
+          },
+          {
+            "inputs": {
+              "names": [
+                "X"
+              ],
+              "scores": [
+                42
+              ],
+              "target": "X",
+              "limit": 10
+            },
+            "output": "名次（分数降序，同分代号升序）：\n第 1 名 | X | 42 分 | #1\n按代号升序的检索索引：X#1\n查找 X：线性索引 0（探测 1 次），二分索引 0（探测 1 次）\n第一条匹配：X 42 分 | #1\n两份视图保留全部记录与原始数据：是\n两种查找索引一致：是\n展示记录：1:X\n平均分：42.00\n上排：输入顺序；下排：排名顺序（柱高为分数）\nLINE 20 125 460 125\nPOLYGON 198,125 198,73 282,73 282,125\nLINE 20 275 460 275\nPOLYGON 198,275 198,223 282,223 282,275"
+          }
+        ]
+      },
+      {
+        "title": "重复代号要返回第一条",
+        "prompt": "二分查找错误地一命中就返回，会返回较后重复代号。修复后和线性首个索引比较，并验证空目标、没有匹配、数量不一致与越界分数。",
+        "starter": "from collections import Counter\n\ndef rank_scores(records):\n    ordered = sorted(records, key=lambda row: (-row[1], row[0]))\n    result = []\n    previous = None\n    rank = 0\n    for position, (name, score, tag) in enumerate(ordered, 1):\n        if score != previous:\n            rank = position\n        result.append((rank, name, score, tag))\n        previous = score\n    return result\n\ndef name_index(records):\n    return sorted(records, key=lambda row: row[0])\n\ndef linear_first(indexed, target):\n    probes = 0\n    for i, row in enumerate(indexed):\n        probes += 1\n        if row[0] == target:\n            return i, probes\n    return -1, probes\n\ndef binary_first(indexed, target):\n    low, high = 0, len(indexed) - 1\n    found = -1\n    probes = 0\n    while low <= high:\n        middle = (low + high) // 2\n        probes += 1\n        name = indexed[middle][0]\n        if name < target:\n            low = middle + 1\n        elif name > target:\n            high = middle - 1\n        else:\n            return middle, probes\n    return found, probes\n\ndef draw_row(values, baseline):\n    print(f\"LINE 20 {baseline} 460 {baseline}\")\n    step = 420 // max(1, len(values))\n    bar = max(12, min(84, step - 10))\n    for i, score in enumerate(values):\n        x = 30 + step*i + (step-bar)//2\n        y = baseline - (22 + 72*score//100)\n        print(f\"POLYGON {x},{baseline} {x},{y} {x+bar},{y} {x+bar},{baseline}\")\n\ndef experiment(names, scores, target, limit):\n    if len(names) != len(scores):\n        print(\"代号和分数数量必须相同。\")\n        return\n    if any(not 0 <= score <= 100 for score in scores):\n        print(\"分数必须在 0 到 100 之间。\")\n        return\n    if not 1 <= limit <= 12:\n        print(\"展示条数必须在 1 到 12 之间。\")\n        return\n    records = [(name, score, i+1) for i, (name, score) in enumerate(zip(names, scores))]\n    original = records.copy()\n    ranked = rank_scores(records)\n    indexed = name_index(records)\n    linear, l_steps = linear_first(indexed, target)\n    binary, b_steps = binary_first(indexed, target)\n    print(\"名次（分数降序，同分代号升序）：\")\n    for rank, name, score, tag in ranked:\n        print(f\"第 {rank} 名 | {name} | {score} 分 | #{tag}\")\n    print(\"按代号升序的检索索引：\" + (\", \".join(f\"{name}#{tag}\" for name,score,tag in indexed) if indexed else \"无\"))\n    print(f\"查找 {target}：线性索引 {linear}（探测 {l_steps} 次），二分索引 {binary}（探测 {b_steps} 次）\")\n    if binary >= 0:\n        name, score, tag = indexed[binary]\n        print(f\"第一条匹配：{name} {score} 分 | #{tag}\")\n    else:\n        print(\"第一条匹配：不存在\")\n    conserved = records == original and len(ranked) == len(indexed) == len(original)\n    conserved = conserved and Counter((name,score,tag) for rank,name,score,tag in ranked) == Counter(indexed) == Counter(original)\n    print(f\"两份视图保留全部记录与原始数据：{'是' if conserved else '否'}\")\n    print(f\"两种查找索引一致：{'是' if linear == binary else '否'}\")\n    top = ranked[:limit]\n    print(\"展示记录：\" + (\", \".join(f\"{r}:{name}\" for r,name,score,tag in top) if top else \"无\"))\n    average = f\"{sum(scores)/len(scores):.2f}\" if scores else \"无\"\n    print(f\"平均分：{average}\")\n    print(\"上排：输入顺序；下排：排名顺序（柱高为分数）\")\n    draw_row(scores,125)\n    draw_row([score for rank,name,score,tag in ranked],275)\n\nexperiment(names, scores, target, limit)",
+        "hints": [
+          "命中重复代号后，左侧可能还有更早的同代号。",
+          "先记录当前命中位置，再只在左半区继续。",
+          "恢复 found = middle 和 high = middle - 1，不在命中时直接 return；循环结束后返回 found。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "names": [
+                "D",
+                "B",
+                "A",
+                "B",
+                "C"
+              ],
+              "scores": [
+                100,
+                90,
+                90,
+                70,
+                80
+              ],
+              "target": "B",
+              "limit": 10
+            },
+            "output": "名次（分数降序，同分代号升序）：\n第 1 名 | D | 100 分 | #1\n第 2 名 | A | 90 分 | #3\n第 2 名 | B | 90 分 | #2\n第 4 名 | C | 80 分 | #5\n第 5 名 | B | 70 分 | #4\n按代号升序的检索索引：A#3, B#2, B#4, C#5, D#1\n查找 B：线性索引 1（探测 2 次），二分索引 1（探测 3 次）\n第一条匹配：B 90 分 | #2\n两份视图保留全部记录与原始数据：是\n两种查找索引一致：是\n展示记录：1:D, 2:A, 2:B, 4:C, 5:B\n平均分：86.00\n上排：输入顺序；下排：排名顺序（柱高为分数）\nLINE 20 125 460 125\nPOLYGON 35,125 35,31 109,31 109,125\nPOLYGON 119,125 119,39 193,39 193,125\nPOLYGON 203,125 203,39 277,39 277,125\nPOLYGON 287,125 287,53 361,53 361,125\nPOLYGON 371,125 371,46 445,46 445,125\nLINE 20 275 460 275\nPOLYGON 35,275 35,181 109,181 109,275\nPOLYGON 119,275 119,189 193,189 193,275\nPOLYGON 203,275 203,189 277,189 277,275\nPOLYGON 287,275 287,196 361,196 361,275\nPOLYGON 371,275 371,203 445,203 445,275"
+          },
+          {
+            "inputs": {
+              "names": [
+                "B",
+                "B",
+                "B",
+                "A"
+              ],
+              "scores": [
+                4,
+                3,
+                2,
+                1
+              ],
+              "target": "B",
+              "limit": 10
+            },
+            "output": "名次（分数降序，同分代号升序）：\n第 1 名 | B | 4 分 | #1\n第 2 名 | B | 3 分 | #2\n第 3 名 | B | 2 分 | #3\n第 4 名 | A | 1 分 | #4\n按代号升序的检索索引：A#4, B#1, B#2, B#3\n查找 B：线性索引 1（探测 2 次），二分索引 1（探测 2 次）\n第一条匹配：B 4 分 | #1\n两份视图保留全部记录与原始数据：是\n两种查找索引一致：是\n展示记录：1:B, 2:B, 3:B, 4:A\n平均分：2.50\n上排：输入顺序；下排：排名顺序（柱高为分数）\nLINE 20 125 460 125\nPOLYGON 40,125 40,101 124,101 124,125\nPOLYGON 145,125 145,101 229,101 229,125\nPOLYGON 250,125 250,102 334,102 334,125\nPOLYGON 355,125 355,103 439,103 439,125\nLINE 20 275 460 275\nPOLYGON 40,275 40,251 124,251 124,275\nPOLYGON 145,275 145,251 229,251 229,275\nPOLYGON 250,275 250,252 334,252 334,275\nPOLYGON 355,275 355,253 439,253 439,275"
+          },
+          {
+            "inputs": {
+              "names": [
+                "A",
+                "A",
+                "A"
+              ],
+              "scores": [
+                2,
+                1,
+                0
+              ],
+              "target": "A",
+              "limit": 10
+            },
+            "output": "名次（分数降序，同分代号升序）：\n第 1 名 | A | 2 分 | #1\n第 2 名 | A | 1 分 | #2\n第 3 名 | A | 0 分 | #3\n按代号升序的检索索引：A#1, A#2, A#3\n查找 A：线性索引 0（探测 1 次），二分索引 0（探测 2 次）\n第一条匹配：A 2 分 | #1\n两份视图保留全部记录与原始数据：是\n两种查找索引一致：是\n展示记录：1:A, 2:A, 3:A\n平均分：1.00\n上排：输入顺序；下排：排名顺序（柱高为分数）\nLINE 20 125 460 125\nPOLYGON 58,125 58,102 142,102 142,125\nPOLYGON 198,125 198,103 282,103 282,125\nPOLYGON 338,125 338,103 422,103 422,125\nLINE 20 275 460 275\nPOLYGON 58,275 58,252 142,252 142,275\nPOLYGON 198,275 198,253 282,253 282,275\nPOLYGON 338,275 338,253 422,253 422,275"
+          },
+          {
+            "inputs": {
+              "names": [
+                "A",
+                "B"
+              ],
+              "scores": [
+                100,
+                50
+              ],
+              "target": "",
+              "limit": 10
+            },
+            "output": "名次（分数降序，同分代号升序）：\n第 1 名 | A | 100 分 | #1\n第 2 名 | B | 50 分 | #2\n按代号升序的检索索引：A#1, B#2\n查找 ：线性索引 -1（探测 2 次），二分索引 -1（探测 1 次）\n第一条匹配：不存在\n两份视图保留全部记录与原始数据：是\n两种查找索引一致：是\n展示记录：1:A, 2:B\n平均分：75.00\n上排：输入顺序；下排：排名顺序（柱高为分数）\nLINE 20 125 460 125\nPOLYGON 93,125 93,31 177,31 177,125\nPOLYGON 303,125 303,67 387,67 387,125\nLINE 20 275 460 275\nPOLYGON 93,275 93,181 177,181 177,275\nPOLYGON 303,275 303,217 387,217 387,275"
+          },
+          {
+            "inputs": {
+              "names": [
+                "A",
+                "B"
+              ],
+              "scores": [
+                90
+              ],
+              "target": "B",
+              "limit": 10
+            },
+            "output": "代号和分数数量必须相同。"
+          },
+          {
+            "inputs": {
+              "names": [
+                "A"
+              ],
+              "scores": [
+                110
+              ],
+              "target": "A",
+              "limit": 10
+            },
+            "output": "分数必须在 0 到 100 之间。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "为匿名排行榜取自定标题，修复固定前三条为自行设置的展示条数。写清楚目标与拆分草图，选择正常、空输入、重复代号或找不到目标三组实验，比较实际索引、探测次数与排名。记录一条错误修复和两个设计决定；之后邀请同伴用匿名数据复查。",
+      "starter": "from collections import Counter\n\ndef rank_scores(records):\n    ordered = sorted(records, key=lambda row: (-row[1], row[0]))\n    result = []\n    previous = None\n    rank = 0\n    for position, (name, score, tag) in enumerate(ordered, 1):\n        if score != previous:\n            rank = position\n        result.append((rank, name, score, tag))\n        previous = score\n    return result\n\ndef name_index(records):\n    return sorted(records, key=lambda row: row[0])\n\ndef linear_first(indexed, target):\n    probes = 0\n    for i, row in enumerate(indexed):\n        probes += 1\n        if row[0] == target:\n            return i, probes\n    return -1, probes\n\ndef binary_first(indexed, target):\n    low, high = 0, len(indexed) - 1\n    found = -1\n    probes = 0\n    while low <= high:\n        middle = (low + high) // 2\n        probes += 1\n        name = indexed[middle][0]\n        if name < target:\n            low = middle + 1\n        elif name > target:\n            high = middle - 1\n        else:\n            found = middle\n            high = middle - 1\n    return found, probes\n\ndef draw_row(values, baseline):\n    print(f\"LINE 20 {baseline} 460 {baseline}\")\n    step = 420 // max(1, len(values))\n    bar = max(12, min(84, step - 10))\n    for i, score in enumerate(values):\n        x = 30 + step*i + (step-bar)//2\n        y = baseline - (22 + 72*score//100)\n        print(f\"POLYGON {x},{baseline} {x},{y} {x+bar},{y} {x+bar},{baseline}\")\n\ndef experiment(names, scores, target, limit):\n    if len(names) != len(scores):\n        print(\"代号和分数数量必须相同。\")\n        return\n    if any(not 0 <= score <= 100 for score in scores):\n        print(\"分数必须在 0 到 100 之间。\")\n        return\n    if not 1 <= limit <= 12:\n        print(\"展示条数必须在 1 到 12 之间。\")\n        return\n    records = [(name, score, i+1) for i, (name, score) in enumerate(zip(names, scores))]\n    original = records.copy()\n    ranked = rank_scores(records)\n    indexed = name_index(records)\n    linear, l_steps = linear_first(indexed, target)\n    binary, b_steps = binary_first(indexed, target)\n    print(\"名次（分数降序，同分代号升序）：\")\n    for rank, name, score, tag in ranked:\n        print(f\"第 {rank} 名 | {name} | {score} 分 | #{tag}\")\n    print(\"按代号升序的检索索引：\" + (\", \".join(f\"{name}#{tag}\" for name,score,tag in indexed) if indexed else \"无\"))\n    print(f\"查找 {target}：线性索引 {linear}（探测 {l_steps} 次），二分索引 {binary}（探测 {b_steps} 次）\")\n    if binary >= 0:\n        name, score, tag = indexed[binary]\n        print(f\"第一条匹配：{name} {score} 分 | #{tag}\")\n    else:\n        print(\"第一条匹配：不存在\")\n    conserved = records == original and len(ranked) == len(indexed) == len(original)\n    conserved = conserved and Counter((name,score,tag) for rank,name,score,tag in ranked) == Counter(indexed) == Counter(original)\n    print(f\"两份视图保留全部记录与原始数据：{'是' if conserved else '否'}\")\n    print(f\"两种查找索引一致：{'是' if linear == binary else '否'}\")\n    top = ranked[:3]  # TODO: 使用孩子输入的展示条数\n    print(\"展示记录：\" + (\", \".join(f\"{r}:{name}\" for r,name,score,tag in top) if top else \"无\"))\n    average = f\"{sum(scores)/len(scores):.2f}\" if scores else \"无\"\n    print(f\"平均分：{average}\")\n    print(\"上排：输入顺序；下排：排名顺序（柱高为分数）\")\n    draw_row(scores,125)\n    draw_row([score for rank,name,score,tag in ranked],275)\n\nexperiment(names, scores, target, limit)"
+    }
+  }
+}
