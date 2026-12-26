@@ -1,0 +1,157 @@
+{
+  "reference": "import json,io,logging\n\nLEVELS={\"INFO\":logging.INFO,\"WARNING\":logging.WARNING,\"ERROR\":logging.ERROR}\n\ndef read_logs(text,level):\n    if level not in (\"全部\",*LEVELS):return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or len(rows)>6:return None\n    for r in rows:\n        if not isinstance(r,dict) or not isinstance(r.get(\"时间\"),str) or not r[\"时间\"].strip() or r.get(\"级别\") not in LEVELS or not isinstance(r.get(\"消息\"),str) or not r[\"消息\"].strip():return None\n    return rows\n\ndef select(rows,level):\n    return [r for r in rows if level==\"全部\" or r[\"级别\"]==level]\n\ndef record(rows):\n    stream=io.StringIO()\n    logger=logging.Logger(\"kc-demo\",logging.DEBUG)\n    handler=logging.StreamHandler(stream)\n    handler.setFormatter(logging.Formatter(\"[%(stamp)s] %(levelname)s: %(message)s\"))\n    logger.addHandler(handler)\n    try:\n        for r in rows:\n            logger.log(LEVELS[r[\"级别\"]],r[\"消息\"],extra={\"stamp\":r[\"时间\"]})\n        handler.flush()\n        return stream.getvalue().rstrip(\"\\n\")\n    finally:\n        logger.removeHandler(handler);handler.close()\n\ndef experiment(text,level):\n    level=level.strip();rows=read_logs(text,level)\n    if rows is None:\n        print(\"模拟日志输入错误：最多6条，时间与消息非空，级别INFO/WARNING/ERROR或全部。\");return\n    selected=select(rows,level)\n    print(\"虚构日志（实际Python logging写入内存，不读系统日志或文件）\")\n    print(\"旧日志结果：\")\n    print(record(selected) if selected else \"没有匹配的日志\")\n    counts=[sum(r[\"级别\"]==k for r in selected) for k in (\"INFO\",\"WARNING\",\"ERROR\")]\n    print(f\"记录数：{len(selected)}；INFO={counts[0]}，WARNING={counts[1]}，ERROR={counts[2]}\")\n    print(\"三柱从左至右代表三种实际匹配级别；零记录用点。\")\n    print(\"LINE 20 280 460 280\")\n    peak=max(1,max(counts))\n    for i,n in enumerate(counts):\n        x=70+140*i;y=280-200*n//peak\n        if n:print(f\"POLYGON {x},280 {x},{y} {x+80},{y} {x+80},280\")\n        else:print(f\"DOT {x+40} 280 4\")\n\nexperiment(text,level)",
+  "lesson": {
+    "id": "P3-U4-L04",
+    "title": "记录程序日志",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "批量处理后脚本需要清楚的运行记录。本课沿用旧教案虚构INFO、WARNING、ERROR事件，真实Python logging把指定记录写入内存，不访问真实系统日志。",
+    "objectives": [
+      "校验虚构时间、消息和级别，理解记录的格式。",
+      "按精确级别或全部筛选，在真实内存日志中核对输出。",
+      "通过实际三类记录计数图验证筛选结果，记录正常、警告和错误测试。"
+    ],
+    "story": "虚构程序有启动、警告和保存失败三条记录，老师想快速查看某一级别。我们使用本地合成事件测试程序。",
+    "concept": "INFO、WARNING、ERROR表达不同运行情况。本课筛选的是精确级别，不是常见日志过滤器的最低级别阈值。使用独立Logger和StringIO内存Handler生成指定格式，保留虚构时间，不读取系统或用户日志。",
+    "summary": "日志让执行过程可查，筛选与记录必须区分。真实内存日志仅处理虚构示例，不是系统日志。",
+    "next": {
+      "id": "P3-U4-L05",
+      "title": "模拟定时提醒"
+    },
+    "fields": [
+      {
+        "key": "text",
+        "label": "虚构日志JSON（勿使用真实系统日志）",
+        "kind": "text",
+        "initial": "[{\"时间\":\"2026-10-30 10:00\",\"级别\":\"INFO\",\"消息\":\"程序启动\"},{\"时间\":\"2026-10-30 10:01\",\"级别\":\"WARNING\",\"消息\":\"磁盘空间不足\"},{\"时间\":\"2026-10-30 10:02\",\"级别\":\"ERROR\",\"消息\":\"保存失败\"}]"
+      },
+      {
+        "key": "level",
+        "label": "全部、INFO、WARNING 或 ERROR",
+        "kind": "text",
+        "initial": "全部"
+      }
+    ],
+    "demo": {
+      "source": "import json,io,logging\n\nLEVELS={\"INFO\":logging.INFO,\"WARNING\":logging.WARNING,\"ERROR\":logging.ERROR}\n\ndef read_logs(text,level):\n    if level not in (\"全部\",*LEVELS):return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or len(rows)>6:return None\n    for r in rows:\n        if not isinstance(r,dict) or not isinstance(r.get(\"时间\"),str) or not r[\"时间\"].strip() or r.get(\"级别\") not in LEVELS or not isinstance(r.get(\"消息\"),str) or not r[\"消息\"].strip():return None\n    return rows\n\ndef select(rows,level):\n    return [r for r in rows if level==\"全部\" or r[\"级别\"]==level]\n\ndef record(rows):\n    stream=io.StringIO()\n    logger=logging.Logger(\"kc-demo\",logging.DEBUG)\n    handler=logging.StreamHandler(stream)\n    handler.setFormatter(logging.Formatter(\"[%(stamp)s] %(levelname)s: %(message)s\"))\n    logger.addHandler(handler)\n    try:\n        for r in rows:\n            logger.log(LEVELS[r[\"级别\"]],r[\"消息\"],extra={\"stamp\":r[\"时间\"]})\n        handler.flush()\n        return stream.getvalue().rstrip(\"\\n\")\n    finally:\n        logger.removeHandler(handler);handler.close()\n\ndef experiment(text,level):\n    level=level.strip();rows=read_logs(text,level)\n    if rows is None:\n        print(\"模拟日志输入错误：最多6条，时间与消息非空，级别INFO/WARNING/ERROR或全部。\");return\n    selected=select(rows,level)\n    print(\"虚构日志（实际Python logging写入内存，不读系统日志或文件）\")\n    print(\"旧日志结果：\")\n    print(record(selected) if selected else \"没有匹配的日志\")\n    counts=[sum(r[\"级别\"]==k for r in selected) for k in (\"INFO\",\"WARNING\",\"ERROR\")]\n    print(f\"记录数：{len(selected)}；INFO={counts[0]}，WARNING={counts[1]}，ERROR={counts[2]}\")\n    print(\"三柱从左至右代表三种实际匹配级别；零记录用点。\")\n    print(\"LINE 20 280 460 280\")\n    peak=max(1,max(counts))\n    for i,n in enumerate(counts):\n        x=70+140*i;y=280-200*n//peak\n        if n:print(f\"POLYGON {x},280 {x},{y} {x+80},{y} {x+80},280\")\n        else:print(f\"DOT {x+40} 280 4\")\n\nexperiment(text,level)",
+      "inputs": {
+        "text": "[{\"时间\":\"2026-10-30 10:00\",\"级别\":\"INFO\",\"消息\":\"程序启动\"},{\"时间\":\"2026-10-30 10:01\",\"级别\":\"WARNING\",\"消息\":\"磁盘空间不足\"},{\"时间\":\"2026-10-30 10:02\",\"级别\":\"ERROR\",\"消息\":\"保存失败\"}]",
+        "level": "全部"
+      }
+    },
+    "gates": [
+      {
+        "title": "按指定级别筛选",
+        "prompt": "错误版返回全部。恢复选择逻辑，测试只看ERROR、WARNING、INFO、全部和无匹配。",
+        "starter": "import json,io,logging\n\nLEVELS={\"INFO\":logging.INFO,\"WARNING\":logging.WARNING,\"ERROR\":logging.ERROR}\n\ndef read_logs(text,level):\n    if level not in (\"全部\",*LEVELS):return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or len(rows)>6:return None\n    for r in rows:\n        if not isinstance(r,dict) or not isinstance(r.get(\"时间\"),str) or not r[\"时间\"].strip() or r.get(\"级别\") not in LEVELS or not isinstance(r.get(\"消息\"),str) or not r[\"消息\"].strip():return None\n    return rows\n\ndef select(rows,level):\n    return rows\n\ndef record(rows):\n    stream=io.StringIO()\n    logger=logging.Logger(\"kc-demo\",logging.DEBUG)\n    handler=logging.StreamHandler(stream)\n    handler.setFormatter(logging.Formatter(\"[%(stamp)s] %(levelname)s: %(message)s\"))\n    logger.addHandler(handler)\n    try:\n        for r in rows:\n            logger.log(LEVELS[r[\"级别\"]],r[\"消息\"],extra={\"stamp\":r[\"时间\"]})\n        handler.flush()\n        return stream.getvalue().rstrip(\"\\n\")\n    finally:\n        logger.removeHandler(handler);handler.close()\n\ndef experiment(text,level):\n    level=level.strip();rows=read_logs(text,level)\n    if rows is None:\n        print(\"模拟日志输入错误：最多6条，时间与消息非空，级别INFO/WARNING/ERROR或全部。\");return\n    selected=select(rows,level)\n    print(\"虚构日志（实际Python logging写入内存，不读系统日志或文件）\")\n    print(\"旧日志结果：\")\n    print(record(selected) if selected else \"没有匹配的日志\")\n    counts=[sum(r[\"级别\"]==k for r in selected) for k in (\"INFO\",\"WARNING\",\"ERROR\")]\n    print(f\"记录数：{len(selected)}；INFO={counts[0]}，WARNING={counts[1]}，ERROR={counts[2]}\")\n    print(\"三柱从左至右代表三种实际匹配级别；零记录用点。\")\n    print(\"LINE 20 280 460 280\")\n    peak=max(1,max(counts))\n    for i,n in enumerate(counts):\n        x=70+140*i;y=280-200*n//peak\n        if n:print(f\"POLYGON {x},280 {x},{y} {x+80},{y} {x+80},280\")\n        else:print(f\"DOT {x+40} 280 4\")\n\nexperiment(text,level)",
+        "hints": [
+          "全部才返回全部记录。",
+          "指定级别必须匹配该条记录。",
+          "恢复 level==\"全部\" or r[\"级别\"]==level。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"2026-10-30 10:00\",\"级别\":\"INFO\",\"消息\":\"程序启动\"},{\"时间\":\"2026-10-30 10:01\",\"级别\":\"WARNING\",\"消息\":\"磁盘空间不足\"},{\"时间\":\"2026-10-30 10:02\",\"级别\":\"ERROR\",\"消息\":\"保存失败\"}]",
+              "level": "ERROR"
+            },
+            "output": "虚构日志（实际Python logging写入内存，不读系统日志或文件）\n旧日志结果：\n[2026-10-30 10:02] ERROR: 保存失败\n记录数：1；INFO=0，WARNING=0，ERROR=1\n三柱从左至右代表三种实际匹配级别；零记录用点。\nLINE 20 280 460 280\nDOT 110 280 4\nDOT 250 280 4\nPOLYGON 350,280 350,80 430,80 430,280"
+          },
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"2026-10-30 10:00\",\"级别\":\"INFO\",\"消息\":\"程序启动\"},{\"时间\":\"2026-10-30 10:01\",\"级别\":\"WARNING\",\"消息\":\"磁盘空间不足\"},{\"时间\":\"2026-10-30 10:02\",\"级别\":\"ERROR\",\"消息\":\"保存失败\"}]",
+              "level": "WARNING"
+            },
+            "output": "虚构日志（实际Python logging写入内存，不读系统日志或文件）\n旧日志结果：\n[2026-10-30 10:01] WARNING: 磁盘空间不足\n记录数：1；INFO=0，WARNING=1，ERROR=0\n三柱从左至右代表三种实际匹配级别；零记录用点。\nLINE 20 280 460 280\nDOT 110 280 4\nPOLYGON 210,280 210,80 290,80 290,280\nDOT 390 280 4"
+          },
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"2026-10-30 10:00\",\"级别\":\"INFO\",\"消息\":\"程序启动\"},{\"时间\":\"2026-10-30 10:01\",\"级别\":\"WARNING\",\"消息\":\"磁盘空间不足\"},{\"时间\":\"2026-10-30 10:02\",\"级别\":\"ERROR\",\"消息\":\"保存失败\"}]",
+              "level": "INFO"
+            },
+            "output": "虚构日志（实际Python logging写入内存，不读系统日志或文件）\n旧日志结果：\n[2026-10-30 10:00] INFO: 程序启动\n记录数：1；INFO=1，WARNING=0，ERROR=0\n三柱从左至右代表三种实际匹配级别；零记录用点。\nLINE 20 280 460 280\nPOLYGON 70,280 70,80 150,80 150,280\nDOT 250 280 4\nDOT 390 280 4"
+          },
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"2026-10-30 10:00\",\"级别\":\"INFO\",\"消息\":\"程序启动\"},{\"时间\":\"2026-10-30 10:01\",\"级别\":\"WARNING\",\"消息\":\"磁盘空间不足\"},{\"时间\":\"2026-10-30 10:02\",\"级别\":\"ERROR\",\"消息\":\"保存失败\"}]",
+              "level": "全部"
+            },
+            "output": "虚构日志（实际Python logging写入内存，不读系统日志或文件）\n旧日志结果：\n[2026-10-30 10:00] INFO: 程序启动\n[2026-10-30 10:01] WARNING: 磁盘空间不足\n[2026-10-30 10:02] ERROR: 保存失败\n记录数：3；INFO=1，WARNING=1，ERROR=1\n三柱从左至右代表三种实际匹配级别；零记录用点。\nLINE 20 280 460 280\nPOLYGON 70,280 70,80 150,80 150,280\nPOLYGON 210,280 210,80 290,80 290,280\nPOLYGON 350,280 350,80 430,80 430,280"
+          },
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"2026-10-30 10:00\",\"级别\":\"INFO\",\"消息\":\"程序启动\"}]",
+              "level": "WARNING"
+            },
+            "output": "虚构日志（实际Python logging写入内存，不读系统日志或文件）\n旧日志结果：\n没有匹配的日志\n记录数：0；INFO=0，WARNING=0，ERROR=0\n三柱从左至右代表三种实际匹配级别；零记录用点。\nLINE 20 280 460 280\nDOT 110 280 4\nDOT 250 280 4\nDOT 390 280 4"
+          },
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"2026-10-30 10:00\",\"级别\":\"INFO\",\"消息\":\"程序启动\"}]",
+              "level": "DEBUG"
+            },
+            "output": "模拟日志输入错误：最多6条，时间与消息非空，级别INFO/WARNING/ERROR或全部。"
+          }
+        ]
+      },
+      {
+        "title": "精确级别不是最低级别",
+        "prompt": "错误版把指定级别当作最低阈值，WARNING时仍返回ERROR。修复等值判断，比较实际输出。",
+        "starter": "import json,io,logging\n\nLEVELS={\"INFO\":logging.INFO,\"WARNING\":logging.WARNING,\"ERROR\":logging.ERROR}\n\ndef read_logs(text,level):\n    if level not in (\"全部\",*LEVELS):return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or len(rows)>6:return None\n    for r in rows:\n        if not isinstance(r,dict) or not isinstance(r.get(\"时间\"),str) or not r[\"时间\"].strip() or r.get(\"级别\") not in LEVELS or not isinstance(r.get(\"消息\"),str) or not r[\"消息\"].strip():return None\n    return rows\n\ndef select(rows,level):\n    return [r for r in rows if level==\"全部\" or LEVELS[r[\"级别\"]]>=LEVELS[level]]\n\ndef record(rows):\n    stream=io.StringIO()\n    logger=logging.Logger(\"kc-demo\",logging.DEBUG)\n    handler=logging.StreamHandler(stream)\n    handler.setFormatter(logging.Formatter(\"[%(stamp)s] %(levelname)s: %(message)s\"))\n    logger.addHandler(handler)\n    try:\n        for r in rows:\n            logger.log(LEVELS[r[\"级别\"]],r[\"消息\"],extra={\"stamp\":r[\"时间\"]})\n        handler.flush()\n        return stream.getvalue().rstrip(\"\\n\")\n    finally:\n        logger.removeHandler(handler);handler.close()\n\ndef experiment(text,level):\n    level=level.strip();rows=read_logs(text,level)\n    if rows is None:\n        print(\"模拟日志输入错误：最多6条，时间与消息非空，级别INFO/WARNING/ERROR或全部。\");return\n    selected=select(rows,level)\n    print(\"虚构日志（实际Python logging写入内存，不读系统日志或文件）\")\n    print(\"旧日志结果：\")\n    print(record(selected) if selected else \"没有匹配的日志\")\n    counts=[sum(r[\"级别\"]==k for r in selected) for k in (\"INFO\",\"WARNING\",\"ERROR\")]\n    print(f\"记录数：{len(selected)}；INFO={counts[0]}，WARNING={counts[1]}，ERROR={counts[2]}\")\n    print(\"三柱从左至右代表三种实际匹配级别；零记录用点。\")\n    print(\"LINE 20 280 460 280\")\n    peak=max(1,max(counts))\n    for i,n in enumerate(counts):\n        x=70+140*i;y=280-200*n//peak\n        if n:print(f\"POLYGON {x},280 {x},{y} {x+80},{y} {x+80},280\")\n        else:print(f\"DOT {x+40} 280 4\")\n\nexperiment(text,level)",
+        "hints": [
+          "本课约定精确筛选。",
+          "WARNING与ERROR不是同一级别。",
+          "使用 r[\"级别\"]==level，不使用>=。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"2026-10-30 10:00\",\"级别\":\"INFO\",\"消息\":\"程序启动\"},{\"时间\":\"2026-10-30 10:01\",\"级别\":\"WARNING\",\"消息\":\"磁盘空间不足\"},{\"时间\":\"2026-10-30 10:02\",\"级别\":\"ERROR\",\"消息\":\"保存失败\"}]",
+              "level": "INFO"
+            },
+            "output": "虚构日志（实际Python logging写入内存，不读系统日志或文件）\n旧日志结果：\n[2026-10-30 10:00] INFO: 程序启动\n记录数：1；INFO=1，WARNING=0，ERROR=0\n三柱从左至右代表三种实际匹配级别；零记录用点。\nLINE 20 280 460 280\nPOLYGON 70,280 70,80 150,80 150,280\nDOT 250 280 4\nDOT 390 280 4"
+          },
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"2026-10-30 10:00\",\"级别\":\"INFO\",\"消息\":\"程序启动\"},{\"时间\":\"2026-10-30 10:01\",\"级别\":\"WARNING\",\"消息\":\"磁盘空间不足\"},{\"时间\":\"2026-10-30 10:02\",\"级别\":\"ERROR\",\"消息\":\"保存失败\"}]",
+              "level": "WARNING"
+            },
+            "output": "虚构日志（实际Python logging写入内存，不读系统日志或文件）\n旧日志结果：\n[2026-10-30 10:01] WARNING: 磁盘空间不足\n记录数：1；INFO=0，WARNING=1，ERROR=0\n三柱从左至右代表三种实际匹配级别；零记录用点。\nLINE 20 280 460 280\nDOT 110 280 4\nPOLYGON 210,280 210,80 290,80 290,280\nDOT 390 280 4"
+          },
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"2026-10-30 10:00\",\"级别\":\"INFO\",\"消息\":\"程序启动\"},{\"时间\":\"2026-10-30 10:01\",\"级别\":\"WARNING\",\"消息\":\"磁盘空间不足\"},{\"时间\":\"2026-10-30 10:02\",\"级别\":\"ERROR\",\"消息\":\"保存失败\"}]",
+              "level": "ERROR"
+            },
+            "output": "虚构日志（实际Python logging写入内存，不读系统日志或文件）\n旧日志结果：\n[2026-10-30 10:02] ERROR: 保存失败\n记录数：1；INFO=0，WARNING=0，ERROR=1\n三柱从左至右代表三种实际匹配级别；零记录用点。\nLINE 20 280 460 280\nDOT 110 280 4\nDOT 250 280 4\nPOLYGON 350,280 350,80 430,80 430,280"
+          },
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"2026-10-30 10:00\",\"级别\":\"INFO\",\"消息\":\"程序启动\"},{\"时间\":\"2026-10-30 10:01\",\"级别\":\"WARNING\",\"消息\":\"磁盘空间不足\"}]",
+              "level": "全部"
+            },
+            "output": "虚构日志（实际Python logging写入内存，不读系统日志或文件）\n旧日志结果：\n[2026-10-30 10:00] INFO: 程序启动\n[2026-10-30 10:01] WARNING: 磁盘空间不足\n记录数：2；INFO=1，WARNING=1，ERROR=0\n三柱从左至右代表三种实际匹配级别；零记录用点。\nLINE 20 280 460 280\nPOLYGON 70,280 70,80 150,80 150,280\nPOLYGON 210,280 210,80 290,80 290,280\nDOT 390 280 4"
+          },
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"2026-10-30 10:00\",\"级别\":\"INFO\",\"消息\":\"程序启动\"}]",
+              "level": "ERROR"
+            },
+            "output": "虚构日志（实际Python logging写入内存，不读系统日志或文件）\n旧日志结果：\n没有匹配的日志\n记录数：0；INFO=0，WARNING=0，ERROR=0\n三柱从左至右代表三种实际匹配级别；零记录用点。\nLINE 20 280 460 280\nDOT 110 280 4\nDOT 250 280 4\nDOT 390 280 4"
+          },
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"虚构\",\"级别\":\"DEBUG\",\"消息\":\"无效\"}]",
+              "level": "全部"
+            },
+            "output": "模拟日志输入错误：最多6条，时间与消息非空，级别INFO/WARNING/ERROR或全部。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给虚构日志工具取名，修复固定柱高，查看全部、INFO、WARNING、ERROR；新增虚构事件、重复级别和非法字段。解释精确筛选与实际系统最低级别的区别。",
+      "starter": "import json,io,logging\n\nLEVELS={\"INFO\":logging.INFO,\"WARNING\":logging.WARNING,\"ERROR\":logging.ERROR}\n\ndef read_logs(text,level):\n    if level not in (\"全部\",*LEVELS):return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or len(rows)>6:return None\n    for r in rows:\n        if not isinstance(r,dict) or not isinstance(r.get(\"时间\"),str) or not r[\"时间\"].strip() or r.get(\"级别\") not in LEVELS or not isinstance(r.get(\"消息\"),str) or not r[\"消息\"].strip():return None\n    return rows\n\ndef select(rows,level):\n    return [r for r in rows if level==\"全部\" or r[\"级别\"]==level]\n\ndef record(rows):\n    stream=io.StringIO()\n    logger=logging.Logger(\"kc-demo\",logging.DEBUG)\n    handler=logging.StreamHandler(stream)\n    handler.setFormatter(logging.Formatter(\"[%(stamp)s] %(levelname)s: %(message)s\"))\n    logger.addHandler(handler)\n    try:\n        for r in rows:\n            logger.log(LEVELS[r[\"级别\"]],r[\"消息\"],extra={\"stamp\":r[\"时间\"]})\n        handler.flush()\n        return stream.getvalue().rstrip(\"\\n\")\n    finally:\n        logger.removeHandler(handler);handler.close()\n\ndef experiment(text,level):\n    level=level.strip();rows=read_logs(text,level)\n    if rows is None:\n        print(\"模拟日志输入错误：最多6条，时间与消息非空，级别INFO/WARNING/ERROR或全部。\");return\n    selected=select(rows,level)\n    print(\"虚构日志（实际Python logging写入内存，不读系统日志或文件）\")\n    print(\"旧日志结果：\")\n    print(record(selected) if selected else \"没有匹配的日志\")\n    counts=[sum(r[\"级别\"]==k for r in selected) for k in (\"INFO\",\"WARNING\",\"ERROR\")]\n    print(f\"记录数：{len(selected)}；INFO={counts[0]}，WARNING={counts[1]}，ERROR={counts[2]}\")\n    print(\"三柱从左至右代表三种实际匹配级别；零记录用点。\")\n    print(\"LINE 20 280 460 280\")\n    peak=max(1,max(counts))\n    for i,n in enumerate(counts):\n        x=70+140*i;y=200  # TODO: 依据真实计数\n        if n:print(f\"POLYGON {x},280 {x},{y} {x+80},{y} {x+80},280\")\n        else:print(f\"DOT {x+40} 280 4\")\n\nexperiment(text,level)"
+    }
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "reference": "import json,re\nfrom fractions import Fraction\nDAYS=(\"周一\",\"周二\",\"周三\",\"周四\",\"周五\",\"周六\",\"周日\")\n\ndef minutes(value):\n    if not isinstance(value,str) or not re.fullmatch(r\"[0-9]{2}:[0-9]{2}\",value):return None\n    h,m=map(int,value.split(\":\"))\n    return h*60+m if h<24 and m<60 else None\n\ndef read(tasks,day,reminders,now):\n    current=minutes(now)\n    if day not in DAYS or current is None:return None,None,None\n    try:ts=json.loads(tasks);rs=json.loads(reminders)\n    except ValueError:return None,None,None\n    if not isinstance(ts,list) or not isinstance(rs,list) or len(ts)>6 or len(rs)>6:return None,None,None\n    for r in ts:\n        if not isinstance(r,dict) or not isinstance(r.get(\"任务\"),str) or not r[\"任务\"].strip() or r.get(\"星期\") not in DAYS or type(r.get(\"完成\")) is not bool:return None,None,None\n    for r in rs:\n        if not isinstance(r,dict) or minutes(r.get(\"时间\")) is None or not isinstance(r.get(\"内容\"),str) or not r[\"内容\"].strip():return None,None,None\n    return ts,rs,current\n\ndef select_tasks(tasks,day):\n    return [r for r in tasks if r[\"星期\"]==day]\n\ndef due_flags(reminders,current):\n    return [minutes(r[\"时间\"])<=current for r in reminders]\n\ndef draw(tasks,reminders,flags,current):\n    for i,r in enumerate(tasks):\n        x=35+70*i\n        print(f\"POLYGON {x},45 {x+55},45 {x+55},105 {x},105\")\n        if r[\"完成\"]:print(f\"DOT {x+27} 25 10\")\n    x=lambda m:40+round(Fraction(400*m,1439))\n    print(f\"LINE {x(current)} 130 {x(current)} 345\")\n    for i,(r,flag) in enumerate(zip(reminders,flags)):\n        y=145+35*i\n        print(f\"LINE 40 {y} 440 {y}\")\n        print(f\"DOT {x(minutes(r['时间']))} {y} {10 if flag else 5}\")\n\ndef experiment(tasks,day,reminders,now):\n    day=day.strip();now=now.strip()\n    ts,rs,current=read(tasks,day,reminders,now)\n    if ts is None:\n        print(\"虚构工具输入错误：校验星期、HH:MM、任务及提醒结构，每类最多6条。\");return\n    chosen=select_tasks(ts,day);flags=due_flags(rs,current)\n    due=[r for r,flag in zip(rs,flags) if flag]\n    print(\"虚构个人效率报告（不读取日历，不发送通知）\")\n    print(\"任务：\")\n    if not chosen:print(\"本日无任务\")\n    for r in chosen:print((\"已完成：\" if r[\"完成\"] else \"未完成：\")+r[\"任务\"])\n    print(\"提醒：\")\n    if not due:print(\"暂无提醒\")\n    for r in due:print(r[\"时间\"]+\" \"+r[\"内容\"])\n    print(f\"汇总：今日任务：{len(chosen)} 项，已完成 {sum(r['完成'] for r in chosen)} 项；到期提醒：{len(due)} 条\")\n    print(\"上方为当天任务及完成标记，下方为全部虚构提醒的时间位置，到期用大圆。\")\n    draw(chosen,rs,flags,current)\n\nexperiment(tasks,day,reminders,now)",
+  "lesson": {
+    "id": "P3-U4-L06",
+    "title": "个人效率工具套件",
+    "minutes": 45,
+    "theme": "geometry",
+    "recap": "旧稿整合任务清单与虚拟提醒两个模块，形成固定顺序汇总。邮件、转换、日志保留各独立课，本课不声称把所有工具合进一个函数。",
+    "objectives": [
+      "对两份虚构JSON分别校验任务和提醒，按指定星期及虚拟时刻筛选。",
+      "正确计入已完成任务、未完成任务和到期提醒（含等于）。",
+      "用实际任务图和虚拟时间图检查汇总，解释模拟报告与个人真实工具的区别。"
+    ],
+    "story": "一份虚构任务列表和模拟提醒列表，生成一个简单的一日效率报告展示实际数量。",
+    "concept": "模块化验证两份输入，先筛选当天任务（无论完成状态），再按分钟计算到期提醒。不真实安排、读取或发送通知；保留数据原顺序与完整汇总。",
+    "summary": "个人效率工具的第一版连接任务和虚拟提醒。每个模块的真实Python结果在同一报告中验证，不访问实际账号。",
+    "next": {
+      "id": "P3-U4-PROJECT",
+      "title": "个人效率工具套件（综合项目）"
+    },
+    "fields": [
+      {
+        "key": "tasks",
+        "label": "虚构任务JSON（不含个人安排）",
+        "kind": "text",
+        "initial": "[{\"任务\":\"数学作业\",\"星期\":\"周一\",\"完成\":false},{\"任务\":\"读英语\",\"星期\":\"周一\",\"完成\":true},{\"任务\":\"跑步\",\"星期\":\"周二\",\"完成\":false}]"
+      },
+      {
+        "key": "day",
+        "label": "星期",
+        "kind": "text",
+        "initial": "周一"
+      },
+      {
+        "key": "reminders",
+        "label": "虚构提醒JSON",
+        "kind": "text",
+        "initial": "[{\"时间\":\"08:00\",\"内容\":\"背单词\"},{\"时间\":\"09:30\",\"内容\":\"练琴\"},{\"时间\":\"10:00\",\"内容\":\"喝水\"}]"
+      },
+      {
+        "key": "now",
+        "label": "虚拟现在 HH:MM",
+        "kind": "text",
+        "initial": "09:30"
+      }
+    ],
+    "demo": {
+      "source": "import json,re\nfrom fractions import Fraction\nDAYS=(\"周一\",\"周二\",\"周三\",\"周四\",\"周五\",\"周六\",\"周日\")\n\ndef minutes(value):\n    if not isinstance(value,str) or not re.fullmatch(r\"[0-9]{2}:[0-9]{2}\",value):return None\n    h,m=map(int,value.split(\":\"))\n    return h*60+m if h<24 and m<60 else None\n\ndef read(tasks,day,reminders,now):\n    current=minutes(now)\n    if day not in DAYS or current is None:return None,None,None\n    try:ts=json.loads(tasks);rs=json.loads(reminders)\n    except ValueError:return None,None,None\n    if not isinstance(ts,list) or not isinstance(rs,list) or len(ts)>6 or len(rs)>6:return None,None,None\n    for r in ts:\n        if not isinstance(r,dict) or not isinstance(r.get(\"任务\"),str) or not r[\"任务\"].strip() or r.get(\"星期\") not in DAYS or type(r.get(\"完成\")) is not bool:return None,None,None\n    for r in rs:\n        if not isinstance(r,dict) or minutes(r.get(\"时间\")) is None or not isinstance(r.get(\"内容\"),str) or not r[\"内容\"].strip():return None,None,None\n    return ts,rs,current\n\ndef select_tasks(tasks,day):\n    return [r for r in tasks if r[\"星期\"]==day]\n\ndef due_flags(reminders,current):\n    return [minutes(r[\"时间\"])<=current for r in reminders]\n\ndef draw(tasks,reminders,flags,current):\n    for i,r in enumerate(tasks):\n        x=35+70*i\n        print(f\"POLYGON {x},45 {x+55},45 {x+55},105 {x},105\")\n        if r[\"完成\"]:print(f\"DOT {x+27} 25 10\")\n    x=lambda m:40+round(Fraction(400*m,1439))\n    print(f\"LINE {x(current)} 130 {x(current)} 345\")\n    for i,(r,flag) in enumerate(zip(reminders,flags)):\n        y=145+35*i\n        print(f\"LINE 40 {y} 440 {y}\")\n        print(f\"DOT {x(minutes(r['时间']))} {y} {10 if flag else 5}\")\n\ndef experiment(tasks,day,reminders,now):\n    day=day.strip();now=now.strip()\n    ts,rs,current=read(tasks,day,reminders,now)\n    if ts is None:\n        print(\"虚构工具输入错误：校验星期、HH:MM、任务及提醒结构，每类最多6条。\");return\n    chosen=select_tasks(ts,day);flags=due_flags(rs,current)\n    due=[r for r,flag in zip(rs,flags) if flag]\n    print(\"虚构个人效率报告（不读取日历，不发送通知）\")\n    print(\"任务：\")\n    if not chosen:print(\"本日无任务\")\n    for r in chosen:print((\"已完成：\" if r[\"完成\"] else \"未完成：\")+r[\"任务\"])\n    print(\"提醒：\")\n    if not due:print(\"暂无提醒\")\n    for r in due:print(r[\"时间\"]+\" \"+r[\"内容\"])\n    print(f\"汇总：今日任务：{len(chosen)} 项，已完成 {sum(r['完成'] for r in chosen)} 项；到期提醒：{len(due)} 条\")\n    print(\"上方为当天任务及完成标记，下方为全部虚构提醒的时间位置，到期用大圆。\")\n    draw(chosen,rs,flags,current)\n\nexperiment(tasks,day,reminders,now)",
+      "inputs": {
+        "tasks": "[{\"任务\":\"数学作业\",\"星期\":\"周一\",\"完成\":false},{\"任务\":\"读英语\",\"星期\":\"周一\",\"完成\":true},{\"任务\":\"跑步\",\"星期\":\"周二\",\"完成\":false}]",
+        "day": "周一",
+        "reminders": "[{\"时间\":\"08:00\",\"内容\":\"背单词\"},{\"时间\":\"09:30\",\"内容\":\"练琴\"},{\"时间\":\"10:00\",\"内容\":\"喝水\"}]",
+        "now": "09:30"
+      }
+    },
+    "gates": [
+      {
+        "title": "已完成也属于当天任务",
+        "prompt": "错误版筛选时删除已完成任务，导致报告统计错误。恢复当天所有状态，验证不同星期。",
+        "starter": "import json,re\nfrom fractions import Fraction\nDAYS=(\"周一\",\"周二\",\"周三\",\"周四\",\"周五\",\"周六\",\"周日\")\n\ndef minutes(value):\n    if not isinstance(value,str) or not re.fullmatch(r\"[0-9]{2}:[0-9]{2}\",value):return None\n    h,m=map(int,value.split(\":\"))\n    return h*60+m if h<24 and m<60 else None\n\ndef read(tasks,day,reminders,now):\n    current=minutes(now)\n    if day not in DAYS or current is None:return None,None,None\n    try:ts=json.loads(tasks);rs=json.loads(reminders)\n    except ValueError:return None,None,None\n    if not isinstance(ts,list) or not isinstance(rs,list) or len(ts)>6 or len(rs)>6:return None,None,None\n    for r in ts:\n        if not isinstance(r,dict) or not isinstance(r.get(\"任务\"),str) or not r[\"任务\"].strip() or r.get(\"星期\") not in DAYS or type(r.get(\"完成\")) is not bool:return None,None,None\n    for r in rs:\n        if not isinstance(r,dict) or minutes(r.get(\"时间\")) is None or not isinstance(r.get(\"内容\"),str) or not r[\"内容\"].strip():return None,None,None\n    return ts,rs,current\n\ndef select_tasks(tasks,day):\n    return [r for r in tasks if r[\"星期\"]==day and not r[\"完成\"]]\n\ndef due_flags(reminders,current):\n    return [minutes(r[\"时间\"])<=current for r in reminders]\n\ndef draw(tasks,reminders,flags,current):\n    for i,r in enumerate(tasks):\n        x=35+70*i\n        print(f\"POLYGON {x},45 {x+55},45 {x+55},105 {x},105\")\n        if r[\"完成\"]:print(f\"DOT {x+27} 25 10\")\n    x=lambda m:40+round(Fraction(400*m,1439))\n    print(f\"LINE {x(current)} 130 {x(current)} 345\")\n    for i,(r,flag) in enumerate(zip(reminders,flags)):\n        y=145+35*i\n        print(f\"LINE 40 {y} 440 {y}\")\n        print(f\"DOT {x(minutes(r['时间']))} {y} {10 if flag else 5}\")\n\ndef experiment(tasks,day,reminders,now):\n    day=day.strip();now=now.strip()\n    ts,rs,current=read(tasks,day,reminders,now)\n    if ts is None:\n        print(\"虚构工具输入错误：校验星期、HH:MM、任务及提醒结构，每类最多6条。\");return\n    chosen=select_tasks(ts,day);flags=due_flags(rs,current)\n    due=[r for r,flag in zip(rs,flags) if flag]\n    print(\"虚构个人效率报告（不读取日历，不发送通知）\")\n    print(\"任务：\")\n    if not chosen:print(\"本日无任务\")\n    for r in chosen:print((\"已完成：\" if r[\"完成\"] else \"未完成：\")+r[\"任务\"])\n    print(\"提醒：\")\n    if not due:print(\"暂无提醒\")\n    for r in due:print(r[\"时间\"]+\" \"+r[\"内容\"])\n    print(f\"汇总：今日任务：{len(chosen)} 项，已完成 {sum(r['完成'] for r in chosen)} 项；到期提醒：{len(due)} 条\")\n    print(\"上方为当天任务及完成标记，下方为全部虚构提醒的时间位置，到期用大圆。\")\n    draw(chosen,rs,flags,current)\n\nexperiment(tasks,day,reminders,now)",
+        "hints": [
+          "当天任务包含已完成与未完成两种。",
+          "筛选条件只有星期。",
+          "恢复 if r[\"星期\"]==day，另外统计完成数。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "tasks": "[{\"任务\":\"数学作业\",\"星期\":\"周一\",\"完成\":false},{\"任务\":\"读英语\",\"星期\":\"周一\",\"完成\":true},{\"任务\":\"跑步\",\"星期\":\"周二\",\"完成\":false}]",
+              "day": "周一",
+              "reminders": "[{\"时间\":\"08:00\",\"内容\":\"背单词\"},{\"时间\":\"09:30\",\"内容\":\"练琴\"}]",
+              "now": "09:30"
+            },
+            "output": "虚构个人效率报告（不读取日历，不发送通知）\n任务：\n未完成：数学作业\n已完成：读英语\n提醒：\n08:00 背单词\n09:30 练琴\n汇总：今日任务：2 项，已完成 1 项；到期提醒：2 条\n上方为当天任务及完成标记，下方为全部虚构提醒的时间位置，到期用大圆。\nPOLYGON 35,45 90,45 90,105 35,105\nPOLYGON 105,45 160,45 160,105 105,105\nDOT 132 25 10\nLINE 198 130 198 345\nLINE 40 145 440 145\nDOT 173 145 10\nLINE 40 180 440 180\nDOT 198 180 10"
+          },
+          {
+            "inputs": {
+              "tasks": "[{\"任务\":\"读英语\",\"星期\":\"周一\",\"完成\":true}]",
+              "day": "周一",
+              "reminders": "[{\"时间\":\"08:00\",\"内容\":\"背单词\"}]",
+              "now": "08:00"
+            },
+            "output": "虚构个人效率报告（不读取日历，不发送通知）\n任务：\n已完成：读英语\n提醒：\n08:00 背单词\n汇总：今日任务：1 项，已完成 1 项；到期提醒：1 条\n上方为当天任务及完成标记，下方为全部虚构提醒的时间位置，到期用大圆。\nPOLYGON 35,45 90,45 90,105 35,105\nDOT 62 25 10\nLINE 173 130 173 345\nLINE 40 145 440 145\nDOT 173 145 10"
+          },
+          {
+            "inputs": {
+              "tasks": "[{\"任务\":\"数学作业\",\"星期\":\"周一\",\"完成\":false}]",
+              "day": "周三",
+              "reminders": "[{\"时间\":\"08:00\",\"内容\":\"背单词\"}]",
+              "now": "07:00"
+            },
+            "output": "虚构个人效率报告（不读取日历，不发送通知）\n任务：\n本日无任务\n提醒：\n暂无提醒\n汇总：今日任务：0 项，已完成 0 项；到期提醒：0 条\n上方为当天任务及完成标记，下方为全部虚构提醒的时间位置，到期用大圆。\nLINE 157 130 157 345\nLINE 40 145 440 145\nDOT 173 145 5"
+          },
+          {
+            "inputs": {
+              "tasks": "[{\"任务\":\"跑步\",\"星期\":\"周二\",\"完成\":false}]",
+              "day": "周二",
+              "reminders": "[{\"时间\":\"08:00\",\"内容\":\"背单词\"}]",
+              "now": "09:30"
+            },
+            "output": "虚构个人效率报告（不读取日历，不发送通知）\n任务：\n未完成：跑步\n提醒：\n08:00 背单词\n汇总：今日任务：1 项，已完成 0 项；到期提醒：1 条\n上方为当天任务及完成标记，下方为全部虚构提醒的时间位置，到期用大圆。\nPOLYGON 35,45 90,45 90,105 35,105\nLINE 198 130 198 345\nLINE 40 145 440 145\nDOT 173 145 10"
+          },
+          {
+            "inputs": {
+              "tasks": "[{\"任务\":\"数学作业\",\"星期\":\"周一\",\"完成\":false}]",
+              "day": "周八",
+              "reminders": "[{\"时间\":\"08:00\",\"内容\":\"背单词\"}]",
+              "now": "09:30"
+            },
+            "output": "虚构工具输入错误：校验星期、HH:MM、任务及提醒结构，每类最多6条。"
+          },
+          {
+            "inputs": {
+              "tasks": "[]",
+              "day": "周一",
+              "reminders": "[]",
+              "now": "09:30"
+            },
+            "output": "虚构个人效率报告（不读取日历，不发送通知）\n任务：\n本日无任务\n提醒：\n暂无提醒\n汇总：今日任务：0 项，已完成 0 项；到期提醒：0 条\n上方为当天任务及完成标记，下方为全部虚构提醒的时间位置，到期用大圆。\nLINE 198 130 198 345"
+          }
+        ]
+      },
+      {
+        "title": "恰好到时的虚拟提醒也应包含",
+        "prompt": "错误版遗漏等于虚拟现在的提醒。恢复小于等于，核对当时和未来，并验证非法时间。",
+        "starter": "import json,re\nfrom fractions import Fraction\nDAYS=(\"周一\",\"周二\",\"周三\",\"周四\",\"周五\",\"周六\",\"周日\")\n\ndef minutes(value):\n    if not isinstance(value,str) or not re.fullmatch(r\"[0-9]{2}:[0-9]{2}\",value):return None\n    h,m=map(int,value.split(\":\"))\n    return h*60+m if h<24 and m<60 else None\n\ndef read(tasks,day,reminders,now):\n    current=minutes(now)\n    if day not in DAYS or current is None:return None,None,None\n    try:ts=json.loads(tasks);rs=json.loads(reminders)\n    except ValueError:return None,None,None\n    if not isinstance(ts,list) or not isinstance(rs,list) or len(ts)>6 or len(rs)>6:return None,None,None\n    for r in ts:\n        if not isinstance(r,dict) or not isinstance(r.get(\"任务\"),str) or not r[\"任务\"].strip() or r.get(\"星期\") not in DAYS or type(r.get(\"完成\")) is not bool:return None,None,None\n    for r in rs:\n        if not isinstance(r,dict) or minutes(r.get(\"时间\")) is None or not isinstance(r.get(\"内容\"),str) or not r[\"内容\"].strip():return None,None,None\n    return ts,rs,current\n\ndef select_tasks(tasks,day):\n    return [r for r in tasks if r[\"星期\"]==day]\n\ndef due_flags(reminders,current):\n    return [minutes(r[\"时间\"])<current for r in reminders]\n\ndef draw(tasks,reminders,flags,current):\n    for i,r in enumerate(tasks):\n        x=35+70*i\n        print(f\"POLYGON {x},45 {x+55},45 {x+55},105 {x},105\")\n        if r[\"完成\"]:print(f\"DOT {x+27} 25 10\")\n    x=lambda m:40+round(Fraction(400*m,1439))\n    print(f\"LINE {x(current)} 130 {x(current)} 345\")\n    for i,(r,flag) in enumerate(zip(reminders,flags)):\n        y=145+35*i\n        print(f\"LINE 40 {y} 440 {y}\")\n        print(f\"DOT {x(minutes(r['时间']))} {y} {10 if flag else 5}\")\n\ndef experiment(tasks,day,reminders,now):\n    day=day.strip();now=now.strip()\n    ts,rs,current=read(tasks,day,reminders,now)\n    if ts is None:\n        print(\"虚构工具输入错误：校验星期、HH:MM、任务及提醒结构，每类最多6条。\");return\n    chosen=select_tasks(ts,day);flags=due_flags(rs,current)\n    due=[r for r,flag in zip(rs,flags) if flag]\n    print(\"虚构个人效率报告（不读取日历，不发送通知）\")\n    print(\"任务：\")\n    if not chosen:print(\"本日无任务\")\n    for r in chosen:print((\"已完成：\" if r[\"完成\"] else \"未完成：\")+r[\"任务\"])\n    print(\"提醒：\")\n    if not due:print(\"暂无提醒\")\n    for r in due:print(r[\"时间\"]+\" \"+r[\"内容\"])\n    print(f\"汇总：今日任务：{len(chosen)} 项，已完成 {sum(r['完成'] for r in chosen)} 项；到期提醒：{len(due)} 条\")\n    print(\"上方为当天任务及完成标记，下方为全部虚构提醒的时间位置，到期用大圆。\")\n    draw(chosen,rs,flags,current)\n\nexperiment(tasks,day,reminders,now)",
+        "hints": [
+          "到期包含等于现在。",
+          "先转换成分钟再比较。",
+          "恢复 minutes(r[\"时间\"])<=current。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "tasks": "[{\"任务\":\"数学作业\",\"星期\":\"周一\",\"完成\":false},{\"任务\":\"读英语\",\"星期\":\"周一\",\"完成\":true}]",
+              "day": "周一",
+              "reminders": "[{\"时间\":\"08:00\",\"内容\":\"背单词\"},{\"时间\":\"09:30\",\"内容\":\"练琴\"},{\"时间\":\"10:00\",\"内容\":\"喝水\"}]",
+              "now": "09:30"
+            },
+            "output": "虚构个人效率报告（不读取日历，不发送通知）\n任务：\n未完成：数学作业\n已完成：读英语\n提醒：\n08:00 背单词\n09:30 练琴\n汇总：今日任务：2 项，已完成 1 项；到期提醒：2 条\n上方为当天任务及完成标记，下方为全部虚构提醒的时间位置，到期用大圆。\nPOLYGON 35,45 90,45 90,105 35,105\nPOLYGON 105,45 160,45 160,105 105,105\nDOT 132 25 10\nLINE 198 130 198 345\nLINE 40 145 440 145\nDOT 173 145 10\nLINE 40 180 440 180\nDOT 198 180 10\nLINE 40 215 440 215\nDOT 207 215 5"
+          },
+          {
+            "inputs": {
+              "tasks": "[{\"任务\":\"数学作业\",\"星期\":\"周一\",\"完成\":false}]",
+              "day": "周一",
+              "reminders": "[{\"时间\":\"08:00\",\"内容\":\"背单词\"}]",
+              "now": "08:00"
+            },
+            "output": "虚构个人效率报告（不读取日历，不发送通知）\n任务：\n未完成：数学作业\n提醒：\n08:00 背单词\n汇总：今日任务：1 项，已完成 0 项；到期提醒：1 条\n上方为当天任务及完成标记，下方为全部虚构提醒的时间位置，到期用大圆。\nPOLYGON 35,45 90,45 90,105 35,105\nLINE 173 130 173 345\nLINE 40 145 440 145\nDOT 173 145 10"
+          },
+          {
+            "inputs": {
+              "tasks": "[{\"任务\":\"数学作业\",\"星期\":\"周一\",\"完成\":false}]",
+              "day": "周一",
+              "reminders": "[{\"时间\":\"08:00\",\"内容\":\"背单词\"}]",
+              "now": "07:00"
+            },
+            "output": "虚构个人效率报告（不读取日历，不发送通知）\n任务：\n未完成：数学作业\n提醒：\n暂无提醒\n汇总：今日任务：1 项，已完成 0 项；到期提醒：0 条\n上方为当天任务及完成标记，下方为全部虚构提醒的时间位置，到期用大圆。\nPOLYGON 35,45 90,45 90,105 35,105\nLINE 157 130 157 345\nLINE 40 145 440 145\nDOT 173 145 5"
+          },
+          {
+            "inputs": {
+              "tasks": "[{\"任务\":\"数学作业\",\"星期\":\"周一\",\"完成\":false}]",
+              "day": "周一",
+              "reminders": "[{\"时间\":\"08:00\",\"内容\":\"背单词\"}]",
+              "now": "25:00"
+            },
+            "output": "虚构工具输入错误：校验星期、HH:MM、任务及提醒结构，每类最多6条。"
+          },
+          {
+            "inputs": {
+              "tasks": "[{\"任务\":\"数学作业\",\"星期\":\"周一\",\"完成\":false}]",
+              "day": "周一",
+              "reminders": "[{\"时间\":\"08:60\",\"内容\":\"假值\"}]",
+              "now": "09:30"
+            },
+            "output": "虚构工具输入错误：校验星期、HH:MM、任务及提醒结构，每类最多6条。"
+          },
+          {
+            "inputs": {
+              "tasks": "[]",
+              "day": "周日",
+              "reminders": "[{\"时间\":\"00:00\",\"内容\":\"假值\"}]",
+              "now": "00:00"
+            },
+            "output": "虚构个人效率报告（不读取日历，不发送通知）\n任务：\n本日无任务\n提醒：\n00:00 假值\n汇总：今日任务：0 项，已完成 0 项；到期提醒：1 条\n上方为当天任务及完成标记，下方为全部虚构提醒的时间位置，到期用大圆。\nLINE 40 130 40 345\nLINE 40 145 440 145\nDOT 40 145 10"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给虚构个人效率报告取名，修复图形。自选虚构任务与提醒、星期与模拟现在，测试完成数、到期数、空输入、非法字段。说明模块化设计与真实个人工具的区别。",
+      "starter": "import json,re\nfrom fractions import Fraction\nDAYS=(\"周一\",\"周二\",\"周三\",\"周四\",\"周五\",\"周六\",\"周日\")\n\ndef minutes(value):\n    if not isinstance(value,str) or not re.fullmatch(r\"[0-9]{2}:[0-9]{2}\",value):return None\n    h,m=map(int,value.split(\":\"))\n    return h*60+m if h<24 and m<60 else None\n\ndef read(tasks,day,reminders,now):\n    current=minutes(now)\n    if day not in DAYS or current is None:return None,None,None\n    try:ts=json.loads(tasks);rs=json.loads(reminders)\n    except ValueError:return None,None,None\n    if not isinstance(ts,list) or not isinstance(rs,list) or len(ts)>6 or len(rs)>6:return None,None,None\n    for r in ts:\n        if not isinstance(r,dict) or not isinstance(r.get(\"任务\"),str) or not r[\"任务\"].strip() or r.get(\"星期\") not in DAYS or type(r.get(\"完成\")) is not bool:return None,None,None\n    for r in rs:\n        if not isinstance(r,dict) or minutes(r.get(\"时间\")) is None or not isinstance(r.get(\"内容\"),str) or not r[\"内容\"].strip():return None,None,None\n    return ts,rs,current\n\ndef select_tasks(tasks,day):\n    return [r for r in tasks if r[\"星期\"]==day]\n\ndef due_flags(reminders,current):\n    return [minutes(r[\"时间\"])<=current for r in reminders]\n\ndef draw(tasks,reminders,flags,current):\n    for i,r in enumerate(tasks):\n        x=35+70*i\n        print(f\"POLYGON {x},45 {x+55},45 {x+55},105 {x},105\")\n        if r[\"完成\"]:print(f\"DOT {x+27} 25 10\")\n    x=lambda m:40+round(Fraction(400*m,1439))\n    print(f\"LINE {x(current)} 130 {x(current)} 345\")\n    for i,(r,flag) in enumerate(zip(reminders,flags)):\n        y=145+35*i\n        print(f\"LINE 40 {y} 440 {y}\")\n        print(f\"DOT {x(minutes(r['时间']))} {y} {10 if flag else 5}\")\n\ndef experiment(tasks,day,reminders,now):\n    day=day.strip();now=now.strip()\n    ts,rs,current=read(tasks,day,reminders,now)\n    if ts is None:\n        print(\"虚构工具输入错误：校验星期、HH:MM、任务及提醒结构，每类最多6条。\");return\n    chosen=select_tasks(ts,day);flags=due_flags(rs,current)\n    due=[r for r,flag in zip(rs,flags) if flag]\n    print(\"虚构个人效率报告（不读取日历，不发送通知）\")\n    print(\"任务：\")\n    if not chosen:print(\"本日无任务\")\n    for r in chosen:print((\"已完成：\" if r[\"完成\"] else \"未完成：\")+r[\"任务\"])\n    print(\"提醒：\")\n    if not due:print(\"暂无提醒\")\n    for r in due:print(r[\"时间\"]+\" \"+r[\"内容\"])\n    print(f\"汇总：今日任务：{len(chosen)} 项，已完成 {sum(r['完成'] for r in chosen)} 项；到期提醒：{len(due)} 条\")\n    print(\"上方为当天任务及完成标记，下方为全部虚构提醒的时间位置，到期用大圆。\")\n    pass  # TODO: 绘制实际任务与时间图\n\nexperiment(tasks,day,reminders,now)"
+    }
+  }
+}

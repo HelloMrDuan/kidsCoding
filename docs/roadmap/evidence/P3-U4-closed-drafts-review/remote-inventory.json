@@ -1,0 +1,188 @@
+[
+  {
+    "n": 342,
+    "state": "closed",
+    "merged": false,
+    "draft": true,
+    "head": "50187e4a105138bc7d1cbbd36196c7529d45296c",
+    "base": "2d91ec39fca011f8568de08129e3aeddbdefc6bf",
+    "title": "P3-U4-L01: 每周任务清单，按星期筛选并标完成状态",
+    "comments": 0,
+    "sha": "5b133777660686d98495ed3e17b2c09050bb85f6",
+    "runs": [
+      {
+        "id": 41037205294,
+        "name": "deploy-pipeline",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037205167,
+        "name": "KidsCoding curriculum content checks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037205096,
+        "name": "KidsCoding mandatory task accountability",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "n": 346,
+    "state": "closed",
+    "merged": false,
+    "draft": true,
+    "head": "6397003119841d71e5f43d1a049c363c8b8499f1",
+    "base": "2d91ec39fca011f8568de08129e3aeddbdefc6bf",
+    "title": "P3-U4-L02: 筛选邮件模拟数据，按关键词和未读筛选",
+    "comments": 0,
+    "sha": "752808f7fa9f35828ab04df196dce514b7407695",
+    "runs": [
+      {
+        "id": 41037208426,
+        "name": "KidsCoding mandatory task accountability",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037208494,
+        "name": "KidsCoding curriculum content checks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037208416,
+        "name": "deploy-pipeline",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "n": 348,
+    "state": "closed",
+    "merged": false,
+    "draft": true,
+    "head": "c5f175b96c66face27b7a58a972609c7da1369b4",
+    "base": "2d91ec39fca011f8568de08129e3aeddbdefc6bf",
+    "title": "P3-U4-L03: 表格批量转换，CSV转JSON批量处理",
+    "comments": 0,
+    "sha": "f545978c5a59832d32590105507815f625628962",
+    "runs": [
+      {
+        "id": 41156900446,
+        "name": "KidsCoding curriculum content checks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41156900434,
+        "name": "deploy-pipeline",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41156900500,
+        "name": "KidsCoding mandatory task accountability",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "n": 352,
+    "state": "closed",
+    "merged": false,
+    "draft": true,
+    "head": "ea1d6fe9b24c6d84bfd655f3550bb7655d1f38ab",
+    "base": "2d91ec39fca011f8568de08129e3aeddbdefc6bf",
+    "title": "P3-U4-L04: 记录程序日志，按级别筛选并格式化",
+    "comments": 0,
+    "sha": "483060e54833597979d1969b1c90ca00e8933179",
+    "runs": [
+      {
+        "id": 41037219137,
+        "name": "KidsCoding curriculum content checks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037218998,
+        "name": "KidsCoding mandatory task accountability",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037219050,
+        "name": "deploy-pipeline",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "n": 355,
+    "state": "closed",
+    "merged": false,
+    "draft": true,
+    "head": "c570b0a684a8af06fc2bd4925806e7bc2a9e7467",
+    "base": "2d91ec39fca011f8568de08129e3aeddbdefc6bf",
+    "title": "P3-U4-L05: 模拟定时提醒，按当前时间筛选到期提醒",
+    "comments": 0,
+    "sha": "a557bfba88f41f5b64fd1b13c10c3ce992ccad72",
+    "runs": [
+      {
+        "id": 41037220576,
+        "name": "KidsCoding curriculum content checks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037220522,
+        "name": "KidsCoding mandatory task accountability",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037220477,
+        "name": "deploy-pipeline",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "n": 358,
+    "state": "closed",
+    "merged": false,
+    "draft": true,
+    "head": "ff655dd52551ca0296b8c24445dc9916c84e0b10",
+    "base": "2d91ec39fca011f8568de08129e3aeddbdefc6bf",
+    "title": "P3-U4-L06: 个人效率工具套件，任务提醒汇总整合",
+    "comments": 0,
+    "sha": "c7432d5e881d8602c17f4ebd992b209564339bd0",
+    "runs": [
+      {
+        "id": 41156906882,
+        "name": "KidsCoding curriculum content checks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41156906807,
+        "name": "KidsCoding mandatory task accountability",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41156906867,
+        "name": "deploy-pipeline",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  }
+]

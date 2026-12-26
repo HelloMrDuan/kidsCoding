@@ -1,0 +1,157 @@
+{
+  "reference": "import json\n\nDAYS=(\"周一\",\"周二\",\"周三\",\"周四\",\"周五\",\"周六\",\"周日\")\n\ndef read_tasks(text,day):\n    if day not in DAYS:return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or len(rows)>6:return None\n    for r in rows:\n        if not isinstance(r,dict) or not isinstance(r.get(\"任务\"),str) or not r[\"任务\"].strip() or r.get(\"星期\") not in DAYS or type(r.get(\"完成\")) is not bool:return None\n    return rows\n\ndef select(rows,day):\n    return [r for r in rows if r[\"星期\"]==day]\n\ndef experiment(text,day):\n    day=day.strip()\n    rows=read_tasks(text,day)\n    if rows is None:\n        print(\"模拟任务输入错误：星期周一至周日，任务为非空文本，完成须为布尔值，最多6项。\");return\n    selected=select(rows,day)\n    print(\"虚构每周任务（未读取真实日历）\")\n    print(\"旧清单结果：\")\n    for r in selected:print((\"已完成：\" if r[\"完成\"] else \"未完成：\")+r[\"任务\"])\n    if not selected:print(\"本日无任务\")\n    done=sum(r[\"完成\"] for r in selected)\n    print(f\"{day}：任务{len(selected)}项，已完成{done}项，未完成{len(selected)-done}项\")\n    print(\"每个方块对应当天实际任务，大圆标记已完成。\")\n    for i,r in enumerate(selected):\n        x=35+i*70\n        print(f\"POLYGON {x},100 {x+55},100 {x+55},170 {x},170\")\n        if r[\"完成\"]:print(f\"DOT {x+27} 80 12\")\n\nexperiment(text,day)",
+  "lesson": {
+    "id": "P3-U4-L01",
+    "title": "每周任务清单",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "上一单元用离线模拟方式处理接口与安全条件。接下来使用虚构本地数据做效率工具，先筛选每周任务。",
+    "objectives": [
+      "用JSON读取给定的虚构任务列表，严格校验星期及完成布尔值。",
+      "按指定星期保留同日任务、原始顺序和已完成状态；无匹配明确提示。",
+      "用真实任务方块和完成标记检查结果，不读取真实日历或安排提醒。"
+    ],
+    "story": "虚构学习小组周一、周二有不同任务。选星期，看到当天任务和完成状态。",
+    "concept": "按星期筛选是检查每条记录，只留下匹配当前条件的记录。完成应为true或false，不要把数字或文本当作布尔值。保留原顺序，并用统计总数检查结果。",
+    "summary": "先校验数据，再按明确条件筛选，真实任务数和完成数来自实际JSON。课堂是虚构清单，与个人日历无关。",
+    "next": {
+      "id": "P3-U4-L02",
+      "title": "筛选邮件模拟数据"
+    },
+    "fields": [
+      {
+        "key": "text",
+        "label": "虚构任务JSON（不含个人数据）",
+        "kind": "text",
+        "initial": "[{\"任务\":\"数学作业\",\"星期\":\"周一\",\"完成\":false},{\"任务\":\"读英语\",\"星期\":\"周一\",\"完成\":true},{\"任务\":\"跑步\",\"星期\":\"周二\",\"完成\":false}]"
+      },
+      {
+        "key": "day",
+        "label": "星期（周一至周日）",
+        "kind": "text",
+        "initial": "周一"
+      }
+    ],
+    "demo": {
+      "source": "import json\n\nDAYS=(\"周一\",\"周二\",\"周三\",\"周四\",\"周五\",\"周六\",\"周日\")\n\ndef read_tasks(text,day):\n    if day not in DAYS:return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or len(rows)>6:return None\n    for r in rows:\n        if not isinstance(r,dict) or not isinstance(r.get(\"任务\"),str) or not r[\"任务\"].strip() or r.get(\"星期\") not in DAYS or type(r.get(\"完成\")) is not bool:return None\n    return rows\n\ndef select(rows,day):\n    return [r for r in rows if r[\"星期\"]==day]\n\ndef experiment(text,day):\n    day=day.strip()\n    rows=read_tasks(text,day)\n    if rows is None:\n        print(\"模拟任务输入错误：星期周一至周日，任务为非空文本，完成须为布尔值，最多6项。\");return\n    selected=select(rows,day)\n    print(\"虚构每周任务（未读取真实日历）\")\n    print(\"旧清单结果：\")\n    for r in selected:print((\"已完成：\" if r[\"完成\"] else \"未完成：\")+r[\"任务\"])\n    if not selected:print(\"本日无任务\")\n    done=sum(r[\"完成\"] for r in selected)\n    print(f\"{day}：任务{len(selected)}项，已完成{done}项，未完成{len(selected)-done}项\")\n    print(\"每个方块对应当天实际任务，大圆标记已完成。\")\n    for i,r in enumerate(selected):\n        x=35+i*70\n        print(f\"POLYGON {x},100 {x+55},100 {x+55},170 {x},170\")\n        if r[\"完成\"]:print(f\"DOT {x+27} 80 12\")\n\nexperiment(text,day)",
+      "inputs": {
+        "text": "[{\"任务\":\"数学作业\",\"星期\":\"周一\",\"完成\":false},{\"任务\":\"读英语\",\"星期\":\"周一\",\"完成\":true},{\"任务\":\"跑步\",\"星期\":\"周二\",\"完成\":false}]",
+        "day": "周一"
+      }
+    },
+    "gates": [
+      {
+        "title": "只选当天任务",
+        "prompt": "错误版返回全部任务，恢复星期条件；检查不同天、无任务及非法星期。",
+        "starter": "import json\n\nDAYS=(\"周一\",\"周二\",\"周三\",\"周四\",\"周五\",\"周六\",\"周日\")\n\ndef read_tasks(text,day):\n    if day not in DAYS:return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or len(rows)>6:return None\n    for r in rows:\n        if not isinstance(r,dict) or not isinstance(r.get(\"任务\"),str) or not r[\"任务\"].strip() or r.get(\"星期\") not in DAYS or type(r.get(\"完成\")) is not bool:return None\n    return rows\n\ndef select(rows,day):\n    return rows\n\ndef experiment(text,day):\n    day=day.strip()\n    rows=read_tasks(text,day)\n    if rows is None:\n        print(\"模拟任务输入错误：星期周一至周日，任务为非空文本，完成须为布尔值，最多6项。\");return\n    selected=select(rows,day)\n    print(\"虚构每周任务（未读取真实日历）\")\n    print(\"旧清单结果：\")\n    for r in selected:print((\"已完成：\" if r[\"完成\"] else \"未完成：\")+r[\"任务\"])\n    if not selected:print(\"本日无任务\")\n    done=sum(r[\"完成\"] for r in selected)\n    print(f\"{day}：任务{len(selected)}项，已完成{done}项，未完成{len(selected)-done}项\")\n    print(\"每个方块对应当天实际任务，大圆标记已完成。\")\n    for i,r in enumerate(selected):\n        x=35+i*70\n        print(f\"POLYGON {x},100 {x+55},100 {x+55},170 {x},170\")\n        if r[\"完成\"]:print(f\"DOT {x+27} 80 12\")\n\nexperiment(text,day)",
+        "hints": [
+          "每项记录有自己的星期。",
+          "只保留 r[\"星期\"]==day。",
+          "恢复列表筛选，保留原标题和完成状态。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "[{\"任务\":\"数学作业\",\"星期\":\"周一\",\"完成\":false},{\"任务\":\"读英语\",\"星期\":\"周一\",\"完成\":true},{\"任务\":\"跑步\",\"星期\":\"周二\",\"完成\":false}]",
+              "day": "周一"
+            },
+            "output": "虚构每周任务（未读取真实日历）\n旧清单结果：\n未完成：数学作业\n已完成：读英语\n周一：任务2项，已完成1项，未完成1项\n每个方块对应当天实际任务，大圆标记已完成。\nPOLYGON 35,100 90,100 90,170 35,170\nPOLYGON 105,100 160,100 160,170 105,170\nDOT 132 80 12"
+          },
+          {
+            "inputs": {
+              "text": "[{\"任务\":\"数学作业\",\"星期\":\"周一\",\"完成\":false},{\"任务\":\"读英语\",\"星期\":\"周一\",\"完成\":true},{\"任务\":\"跑步\",\"星期\":\"周二\",\"完成\":false}]",
+              "day": "周二"
+            },
+            "output": "虚构每周任务（未读取真实日历）\n旧清单结果：\n未完成：跑步\n周二：任务1项，已完成0项，未完成1项\n每个方块对应当天实际任务，大圆标记已完成。\nPOLYGON 35,100 90,100 90,170 35,170"
+          },
+          {
+            "inputs": {
+              "text": "[{\"任务\":\"数学作业\",\"星期\":\"周一\",\"完成\":false}]",
+              "day": "周三"
+            },
+            "output": "虚构每周任务（未读取真实日历）\n旧清单结果：\n本日无任务\n周三：任务0项，已完成0项，未完成0项\n每个方块对应当天实际任务，大圆标记已完成。"
+          },
+          {
+            "inputs": {
+              "text": "[{\"任务\":\"数学作业\",\"星期\":\"周一\",\"完成\":false}]",
+              "day": "周一"
+            },
+            "output": "虚构每周任务（未读取真实日历）\n旧清单结果：\n未完成：数学作业\n周一：任务1项，已完成0项，未完成1项\n每个方块对应当天实际任务，大圆标记已完成。\nPOLYGON 35,100 90,100 90,170 35,170"
+          },
+          {
+            "inputs": {
+              "text": "[{\"任务\":\"数学作业\",\"星期\":\"周一\",\"完成\":false}]",
+              "day": "周八"
+            },
+            "output": "模拟任务输入错误：星期周一至周日，任务为非空文本，完成须为布尔值，最多6项。"
+          },
+          {
+            "inputs": {
+              "text": "[]",
+              "day": "周一"
+            },
+            "output": "虚构每周任务（未读取真实日历）\n旧清单结果：\n本日无任务\n周一：任务0项，已完成0项，未完成0项\n每个方块对应当天实际任务，大圆标记已完成。"
+          }
+        ]
+      },
+      {
+        "title": "完成状态必须为布尔值",
+        "prompt": "错误版接受数字当完成状态，修复类型检查。测试1、0、字符串和正确true/false。",
+        "starter": "import json\n\nDAYS=(\"周一\",\"周二\",\"周三\",\"周四\",\"周五\",\"周六\",\"周日\")\n\ndef read_tasks(text,day):\n    if day not in DAYS:return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or len(rows)>6:return None\n    for r in rows:\n        if not isinstance(r,dict) or not isinstance(r.get(\"任务\"),str) or not r[\"任务\"].strip() or r.get(\"星期\") not in DAYS or not isinstance(r.get(\"完成\"),(bool,int)):return None\n    return rows\n\ndef select(rows,day):\n    return [r for r in rows if r[\"星期\"]==day]\n\ndef experiment(text,day):\n    day=day.strip()\n    rows=read_tasks(text,day)\n    if rows is None:\n        print(\"模拟任务输入错误：星期周一至周日，任务为非空文本，完成须为布尔值，最多6项。\");return\n    selected=select(rows,day)\n    print(\"虚构每周任务（未读取真实日历）\")\n    print(\"旧清单结果：\")\n    for r in selected:print((\"已完成：\" if r[\"完成\"] else \"未完成：\")+r[\"任务\"])\n    if not selected:print(\"本日无任务\")\n    done=sum(r[\"完成\"] for r in selected)\n    print(f\"{day}：任务{len(selected)}项，已完成{done}项，未完成{len(selected)-done}项\")\n    print(\"每个方块对应当天实际任务，大圆标记已完成。\")\n    for i,r in enumerate(selected):\n        x=35+i*70\n        print(f\"POLYGON {x},100 {x+55},100 {x+55},170 {x},170\")\n        if r[\"完成\"]:print(f\"DOT {x+27} 80 12\")\n\nexperiment(text,day)",
+        "hints": [
+          "布尔和数字含义不同。",
+          "JSON true/false是布尔值，不是数字。",
+          "恢复 type(r.get(\"完成\")) is not bool。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "[{\"任务\":\"假任务\",\"星期\":\"周一\",\"完成\":1}]",
+              "day": "周一"
+            },
+            "output": "模拟任务输入错误：星期周一至周日，任务为非空文本，完成须为布尔值，最多6项。"
+          },
+          {
+            "inputs": {
+              "text": "[{\"任务\":\"假任务\",\"星期\":\"周一\",\"完成\":0}]",
+              "day": "周一"
+            },
+            "output": "模拟任务输入错误：星期周一至周日，任务为非空文本，完成须为布尔值，最多6项。"
+          },
+          {
+            "inputs": {
+              "text": "[{\"任务\":\"假任务\",\"星期\":\"周一\",\"完成\":\"true\"}]",
+              "day": "周一"
+            },
+            "output": "模拟任务输入错误：星期周一至周日，任务为非空文本，完成须为布尔值，最多6项。"
+          },
+          {
+            "inputs": {
+              "text": "[{\"任务\":\"数学作业\",\"星期\":\"周一\",\"完成\":false},{\"任务\":\"读英语\",\"星期\":\"周一\",\"完成\":true}]",
+              "day": "周一"
+            },
+            "output": "虚构每周任务（未读取真实日历）\n旧清单结果：\n未完成：数学作业\n已完成：读英语\n周一：任务2项，已完成1项，未完成1项\n每个方块对应当天实际任务，大圆标记已完成。\nPOLYGON 35,100 90,100 90,170 35,170\nPOLYGON 105,100 160,100 160,170 105,170\nDOT 132 80 12"
+          },
+          {
+            "inputs": {
+              "text": "[{\"任务\":\"无状态\",\"星期\":\"周一\"}]",
+              "day": "周一"
+            },
+            "output": "模拟任务输入错误：星期周一至周日，任务为非空文本，完成须为布尔值，最多6项。"
+          },
+          {
+            "inputs": {
+              "text": "不是 JSON",
+              "day": "周一"
+            },
+            "output": "模拟任务输入错误：星期周一至周日，任务为非空文本，完成须为布尔值，最多6项。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给虚构清单取名，修复已完成标记。设计三项不同星期和状态的数据，切换星期，观察完成数和图形；测试空清单、非法状态及星期。不要填真实学生或个人任务。",
+      "starter": "import json\n\nDAYS=(\"周一\",\"周二\",\"周三\",\"周四\",\"周五\",\"周六\",\"周日\")\n\ndef read_tasks(text,day):\n    if day not in DAYS:return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or len(rows)>6:return None\n    for r in rows:\n        if not isinstance(r,dict) or not isinstance(r.get(\"任务\"),str) or not r[\"任务\"].strip() or r.get(\"星期\") not in DAYS or type(r.get(\"完成\")) is not bool:return None\n    return rows\n\ndef select(rows,day):\n    return [r for r in rows if r[\"星期\"]==day]\n\ndef experiment(text,day):\n    day=day.strip()\n    rows=read_tasks(text,day)\n    if rows is None:\n        print(\"模拟任务输入错误：星期周一至周日，任务为非空文本，完成须为布尔值，最多6项。\");return\n    selected=select(rows,day)\n    print(\"虚构每周任务（未读取真实日历）\")\n    print(\"旧清单结果：\")\n    for r in selected:print((\"已完成：\" if r[\"完成\"] else \"未完成：\")+r[\"任务\"])\n    if not selected:print(\"本日无任务\")\n    done=sum(r[\"完成\"] for r in selected)\n    print(f\"{day}：任务{len(selected)}项，已完成{done}项，未完成{len(selected)-done}项\")\n    print(\"每个方块对应当天实际任务，大圆标记已完成。\")\n    for i,r in enumerate(selected):\n        x=35+i*70\n        print(f\"POLYGON {x},100 {x+55},100 {x+55},170 {x},170\")\n        pass  # TODO: 显示已完成标记\n\nexperiment(text,day)"
+    }
+  }
+}

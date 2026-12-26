@@ -1,0 +1,233 @@
+{
+  "reference": "import json,csv,io,re,tempfile\nfrom pathlib import Path\n\nDAYS=(\"周一\",\"周二\",\"周三\",\"周四\",\"周五\",\"周六\",\"周日\")\n\ndef minutes(v):\n    if not isinstance(v,str) or not re.fullmatch(r\"[0-9]{2}:[0-9]{2}\",v):return None\n    h,m=map(int,v.split(\":\"))\n    return h*60+m if h<24 and m<60 else None\n\ndef read(tasks,mail,reminders,day,keyword,now):\n    current=minutes(now)\n    if day not in DAYS or not keyword or current is None:return None\n    try:ts=json.loads(tasks);ms=json.loads(mail);rs=json.loads(reminders)\n    except ValueError:return None\n    if any(not isinstance(x,list) or len(x)>6 for x in (ts,ms,rs)):return None\n    for r in ts:\n        if not isinstance(r,dict) or not isinstance(r.get(\"任务\"),str) or not r[\"任务\"].strip() or r.get(\"星期\") not in DAYS or type(r.get(\"完成\")) is not bool:return None\n    for r in ms:\n        if not isinstance(r,dict) or not isinstance(r.get(\"发件人\"),str) or not r[\"发件人\"].strip() or not isinstance(r.get(\"主题\"),str) or not r[\"主题\"].strip() or type(r.get(\"已读\")) is not bool:return None\n    for r in rs:\n        if not isinstance(r,dict) or minutes(r.get(\"时间\")) is None or not isinstance(r.get(\"内容\"),str) or not r[\"内容\"].strip():return None\n    return ts,ms,rs,current\n\ndef summarize(ts,ms,rs,current,day,keyword):\n    chosen=[r for r in ts if r[\"星期\"]==day]\n    unread=[r for r in ms if keyword in r[\"主题\"] and not r[\"已读\"]]\n    due=[r for r in rs if minutes(r[\"时间\"])<=current]\n    counts={\"任务\":len(chosen),\"完成\":sum(r[\"完成\"] for r in chosen),\"到期\":len(due),\"未读\":len(unread)}\n    return chosen,unread,due,counts\n\ndef roundtrip(counts):\n    with tempfile.TemporaryDirectory(prefix=\"kc-efficiency-\") as folder:\n        j=Path(folder)/\"summary.json\";c=Path(folder)/\"summary.csv\"\n        with j.open(\"w\",encoding=\"utf-8\") as f:json.dump(counts,f,ensure_ascii=False)\n        with c.open(\"w\",encoding=\"utf-8\",newline=\"\") as f:\n            writer=csv.writer(f);writer.writerow([\"项目\",\"数量\"]);writer.writerows(counts.items())\n        with j.open(\"r\",encoding=\"utf-8\") as f:json_data=json.load(f)\n        with c.open(\"r\",encoding=\"utf-8\",newline=\"\") as f:csv_data={r[\"项目\"]:int(r[\"数量\"]) for r in csv.DictReader(f)}\n        return counts==json_data==csv_data\n\ndef experiment(tasks,mail,reminders,day,keyword,now):\n    day=day.strip();keyword=keyword.strip();now=now.strip()\n    parsed=read(tasks,mail,reminders,day,keyword,now)\n    if parsed is None:\n        print(\"虚构工具输入错误：校验三个列表、星期、关键词与虚拟HH:MM。\");return\n    ts,ms,rs,current=parsed\n    chosen,unread,due,counts=summarize(ts,ms,rs,current,day,keyword)\n    print(\"虚构效率项目（无实际邮箱、日历或通知）\")\n    print(\"当天任务：\"+(\"、\".join((\"已完成：\" if r[\"完成\"] else \"未完成：\")+r[\"任务\"] for r in chosen) if chosen else \"本日无任务\"))\n    print(\"匹配未读：\"+(\"、\".join(r[\"主题\"] for r in unread) if unread else \"无\"))\n    print(\"虚拟到期：\"+(\"、\".join(r[\"时间\"]+\" \"+r[\"内容\"] for r in due) if due else \"无\"))\n    print(\"汇总：\"+ \"；\".join(k+\"=\"+str(v) for k,v in counts.items()))\n    if not roundtrip(counts):\n        print(\"临时报告回读失败。\");return\n    print(\"真实临时CSV与JSON汇总回读一致，临时目录已清理。\")\n    print(\"四柱依次为任务、完成、到期、匹配未读。\")\n    print(\"LINE 20 280 460 280\")\n    peak=max(1,max(counts.values()))\n    for i,n in enumerate(counts.values()):\n        x=45+i*105;y=280-200*n//peak\n        if n:print(f\"POLYGON {x},280 {x},{y} {x+65},{y} {x+65},280\")\n        else:print(f\"DOT {x+32} 280 4\")\n\nexperiment(tasks,mail,reminders,day,keyword,now)",
+  "lesson": {
+    "id": "P3-U4-PROJECT",
+    "title": "个人效率工具套件",
+    "minutes": 45,
+    "theme": "geometry",
+    "recap": "独立项目延伸L06任务+提醒报告，增加虚构邮件未读筛选和实际临时CSV/JSON汇总回读。",
+    "objectives": [
+      "拆分虚构任务、模拟邮件和虚拟提醒，校验三份数据。",
+      "组合精确筛选结果，真实汇总计数与两种临时文件回读一致。",
+      "实际图形和正常、失败、边界测试，保存个人设计与同伴验证记录。"
+    ],
+    "story": "虚构小组的周一报告整合任务、模拟通知与假设现在已到期提醒，用同一份真实汇总生成两个临时文件。",
+    "concept": "每类数据先独立校验，再选择。任务按星期，未读模拟邮件同时满足关键词和未读，到期模拟提醒≤输入时间。用固定临时目录写出JSON和CSV汇总、独立回读比较后自动清理，不访问任何真实账号或个人资料。",
+    "summary": "工具套件把多个实际本地算法组合起来，真实数据校验与文件回读证明结果一致；不能把它当个人邮箱、日历或实际提醒系统。",
+    "next": {
+      "id": "C0-U1-L01",
+      "title": "第一个Hello程序"
+    },
+    "fields": [
+      {
+        "key": "tasks",
+        "label": "虚构任务JSON",
+        "kind": "text",
+        "initial": "[{\"任务\":\"示例作业\",\"星期\":\"周一\",\"完成\":false},{\"任务\":\"示例阅读\",\"星期\":\"周一\",\"完成\":true},{\"任务\":\"示例运动\",\"星期\":\"周二\",\"完成\":false}]"
+      },
+      {
+        "key": "mail",
+        "label": "虚构邮件JSON",
+        "kind": "text",
+        "initial": "[{\"发件人\":\"虚构A\",\"主题\":\"作业提醒\",\"已读\":false},{\"发件人\":\"虚构B\",\"主题\":\"作业反馈\",\"已读\":true},{\"发件人\":\"虚构C\",\"主题\":\"课程通知\",\"已读\":false}]"
+      },
+      {
+        "key": "reminders",
+        "label": "虚构提醒JSON",
+        "kind": "text",
+        "initial": "[{\"时间\":\"08:00\",\"内容\":\"示例阅读\"},{\"时间\":\"09:30\",\"内容\":\"示例运动\"},{\"时间\":\"10:00\",\"内容\":\"示例休息\"}]"
+      },
+      {
+        "key": "day",
+        "label": "星期",
+        "kind": "text",
+        "initial": "周一"
+      },
+      {
+        "key": "keyword",
+        "label": "主题关键词",
+        "kind": "text",
+        "initial": "作业"
+      },
+      {
+        "key": "now",
+        "label": "虚拟现在HH:MM",
+        "kind": "text",
+        "initial": "09:30"
+      }
+    ],
+    "demo": {
+      "source": "import json,csv,io,re,tempfile\nfrom pathlib import Path\n\nDAYS=(\"周一\",\"周二\",\"周三\",\"周四\",\"周五\",\"周六\",\"周日\")\n\ndef minutes(v):\n    if not isinstance(v,str) or not re.fullmatch(r\"[0-9]{2}:[0-9]{2}\",v):return None\n    h,m=map(int,v.split(\":\"))\n    return h*60+m if h<24 and m<60 else None\n\ndef read(tasks,mail,reminders,day,keyword,now):\n    current=minutes(now)\n    if day not in DAYS or not keyword or current is None:return None\n    try:ts=json.loads(tasks);ms=json.loads(mail);rs=json.loads(reminders)\n    except ValueError:return None\n    if any(not isinstance(x,list) or len(x)>6 for x in (ts,ms,rs)):return None\n    for r in ts:\n        if not isinstance(r,dict) or not isinstance(r.get(\"任务\"),str) or not r[\"任务\"].strip() or r.get(\"星期\") not in DAYS or type(r.get(\"完成\")) is not bool:return None\n    for r in ms:\n        if not isinstance(r,dict) or not isinstance(r.get(\"发件人\"),str) or not r[\"发件人\"].strip() or not isinstance(r.get(\"主题\"),str) or not r[\"主题\"].strip() or type(r.get(\"已读\")) is not bool:return None\n    for r in rs:\n        if not isinstance(r,dict) or minutes(r.get(\"时间\")) is None or not isinstance(r.get(\"内容\"),str) or not r[\"内容\"].strip():return None\n    return ts,ms,rs,current\n\ndef summarize(ts,ms,rs,current,day,keyword):\n    chosen=[r for r in ts if r[\"星期\"]==day]\n    unread=[r for r in ms if keyword in r[\"主题\"] and not r[\"已读\"]]\n    due=[r for r in rs if minutes(r[\"时间\"])<=current]\n    counts={\"任务\":len(chosen),\"完成\":sum(r[\"完成\"] for r in chosen),\"到期\":len(due),\"未读\":len(unread)}\n    return chosen,unread,due,counts\n\ndef roundtrip(counts):\n    with tempfile.TemporaryDirectory(prefix=\"kc-efficiency-\") as folder:\n        j=Path(folder)/\"summary.json\";c=Path(folder)/\"summary.csv\"\n        with j.open(\"w\",encoding=\"utf-8\") as f:json.dump(counts,f,ensure_ascii=False)\n        with c.open(\"w\",encoding=\"utf-8\",newline=\"\") as f:\n            writer=csv.writer(f);writer.writerow([\"项目\",\"数量\"]);writer.writerows(counts.items())\n        with j.open(\"r\",encoding=\"utf-8\") as f:json_data=json.load(f)\n        with c.open(\"r\",encoding=\"utf-8\",newline=\"\") as f:csv_data={r[\"项目\"]:int(r[\"数量\"]) for r in csv.DictReader(f)}\n        return counts==json_data==csv_data\n\ndef experiment(tasks,mail,reminders,day,keyword,now):\n    day=day.strip();keyword=keyword.strip();now=now.strip()\n    parsed=read(tasks,mail,reminders,day,keyword,now)\n    if parsed is None:\n        print(\"虚构工具输入错误：校验三个列表、星期、关键词与虚拟HH:MM。\");return\n    ts,ms,rs,current=parsed\n    chosen,unread,due,counts=summarize(ts,ms,rs,current,day,keyword)\n    print(\"虚构效率项目（无实际邮箱、日历或通知）\")\n    print(\"当天任务：\"+(\"、\".join((\"已完成：\" if r[\"完成\"] else \"未完成：\")+r[\"任务\"] for r in chosen) if chosen else \"本日无任务\"))\n    print(\"匹配未读：\"+(\"、\".join(r[\"主题\"] for r in unread) if unread else \"无\"))\n    print(\"虚拟到期：\"+(\"、\".join(r[\"时间\"]+\" \"+r[\"内容\"] for r in due) if due else \"无\"))\n    print(\"汇总：\"+ \"；\".join(k+\"=\"+str(v) for k,v in counts.items()))\n    if not roundtrip(counts):\n        print(\"临时报告回读失败。\");return\n    print(\"真实临时CSV与JSON汇总回读一致，临时目录已清理。\")\n    print(\"四柱依次为任务、完成、到期、匹配未读。\")\n    print(\"LINE 20 280 460 280\")\n    peak=max(1,max(counts.values()))\n    for i,n in enumerate(counts.values()):\n        x=45+i*105;y=280-200*n//peak\n        if n:print(f\"POLYGON {x},280 {x},{y} {x+65},{y} {x+65},280\")\n        else:print(f\"DOT {x+32} 280 4\")\n\nexperiment(tasks,mail,reminders,day,keyword,now)",
+      "inputs": {
+        "tasks": "[{\"任务\":\"示例作业\",\"星期\":\"周一\",\"完成\":false},{\"任务\":\"示例阅读\",\"星期\":\"周一\",\"完成\":true},{\"任务\":\"示例运动\",\"星期\":\"周二\",\"完成\":false}]",
+        "mail": "[{\"发件人\":\"虚构A\",\"主题\":\"作业提醒\",\"已读\":false},{\"发件人\":\"虚构B\",\"主题\":\"作业反馈\",\"已读\":true},{\"发件人\":\"虚构C\",\"主题\":\"课程通知\",\"已读\":false}]",
+        "reminders": "[{\"时间\":\"08:00\",\"内容\":\"示例阅读\"},{\"时间\":\"09:30\",\"内容\":\"示例运动\"},{\"时间\":\"10:00\",\"内容\":\"示例休息\"}]",
+        "day": "周一",
+        "keyword": "作业",
+        "now": "09:30"
+      }
+    },
+    "gates": [
+      {
+        "title": "匹配主题并且未读",
+        "prompt": "错误版只检查关键词，已读通知被计入未读。恢复两条件，验证置空或不同关键词。",
+        "starter": "import json,csv,io,re,tempfile\nfrom pathlib import Path\n\nDAYS=(\"周一\",\"周二\",\"周三\",\"周四\",\"周五\",\"周六\",\"周日\")\n\ndef minutes(v):\n    if not isinstance(v,str) or not re.fullmatch(r\"[0-9]{2}:[0-9]{2}\",v):return None\n    h,m=map(int,v.split(\":\"))\n    return h*60+m if h<24 and m<60 else None\n\ndef read(tasks,mail,reminders,day,keyword,now):\n    current=minutes(now)\n    if day not in DAYS or not keyword or current is None:return None\n    try:ts=json.loads(tasks);ms=json.loads(mail);rs=json.loads(reminders)\n    except ValueError:return None\n    if any(not isinstance(x,list) or len(x)>6 for x in (ts,ms,rs)):return None\n    for r in ts:\n        if not isinstance(r,dict) or not isinstance(r.get(\"任务\"),str) or not r[\"任务\"].strip() or r.get(\"星期\") not in DAYS or type(r.get(\"完成\")) is not bool:return None\n    for r in ms:\n        if not isinstance(r,dict) or not isinstance(r.get(\"发件人\"),str) or not r[\"发件人\"].strip() or not isinstance(r.get(\"主题\"),str) or not r[\"主题\"].strip() or type(r.get(\"已读\")) is not bool:return None\n    for r in rs:\n        if not isinstance(r,dict) or minutes(r.get(\"时间\")) is None or not isinstance(r.get(\"内容\"),str) or not r[\"内容\"].strip():return None\n    return ts,ms,rs,current\n\ndef summarize(ts,ms,rs,current,day,keyword):\n    chosen=[r for r in ts if r[\"星期\"]==day]\n    unread=[r for r in ms if keyword in r[\"主题\"]]\n    due=[r for r in rs if minutes(r[\"时间\"])<=current]\n    counts={\"任务\":len(chosen),\"完成\":sum(r[\"完成\"] for r in chosen),\"到期\":len(due),\"未读\":len(unread)}\n    return chosen,unread,due,counts\n\ndef roundtrip(counts):\n    with tempfile.TemporaryDirectory(prefix=\"kc-efficiency-\") as folder:\n        j=Path(folder)/\"summary.json\";c=Path(folder)/\"summary.csv\"\n        with j.open(\"w\",encoding=\"utf-8\") as f:json.dump(counts,f,ensure_ascii=False)\n        with c.open(\"w\",encoding=\"utf-8\",newline=\"\") as f:\n            writer=csv.writer(f);writer.writerow([\"项目\",\"数量\"]);writer.writerows(counts.items())\n        with j.open(\"r\",encoding=\"utf-8\") as f:json_data=json.load(f)\n        with c.open(\"r\",encoding=\"utf-8\",newline=\"\") as f:csv_data={r[\"项目\"]:int(r[\"数量\"]) for r in csv.DictReader(f)}\n        return counts==json_data==csv_data\n\ndef experiment(tasks,mail,reminders,day,keyword,now):\n    day=day.strip();keyword=keyword.strip();now=now.strip()\n    parsed=read(tasks,mail,reminders,day,keyword,now)\n    if parsed is None:\n        print(\"虚构工具输入错误：校验三个列表、星期、关键词与虚拟HH:MM。\");return\n    ts,ms,rs,current=parsed\n    chosen,unread,due,counts=summarize(ts,ms,rs,current,day,keyword)\n    print(\"虚构效率项目（无实际邮箱、日历或通知）\")\n    print(\"当天任务：\"+(\"、\".join((\"已完成：\" if r[\"完成\"] else \"未完成：\")+r[\"任务\"] for r in chosen) if chosen else \"本日无任务\"))\n    print(\"匹配未读：\"+(\"、\".join(r[\"主题\"] for r in unread) if unread else \"无\"))\n    print(\"虚拟到期：\"+(\"、\".join(r[\"时间\"]+\" \"+r[\"内容\"] for r in due) if due else \"无\"))\n    print(\"汇总：\"+ \"；\".join(k+\"=\"+str(v) for k,v in counts.items()))\n    if not roundtrip(counts):\n        print(\"临时报告回读失败。\");return\n    print(\"真实临时CSV与JSON汇总回读一致，临时目录已清理。\")\n    print(\"四柱依次为任务、完成、到期、匹配未读。\")\n    print(\"LINE 20 280 460 280\")\n    peak=max(1,max(counts.values()))\n    for i,n in enumerate(counts.values()):\n        x=45+i*105;y=280-200*n//peak\n        if n:print(f\"POLYGON {x},280 {x},{y} {x+65},{y} {x+65},280\")\n        else:print(f\"DOT {x+32} 280 4\")\n\nexperiment(tasks,mail,reminders,day,keyword,now)",
+        "hints": [
+          "匹配主题只是第一个条件。",
+          "未读需要 not r[\"已读\"]。",
+          "恢复 keyword in r[\"主题\"] and not r[\"已读\"]。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "tasks": "[{\"任务\":\"示例作业\",\"星期\":\"周一\",\"完成\":false},{\"任务\":\"示例阅读\",\"星期\":\"周一\",\"完成\":true},{\"任务\":\"示例运动\",\"星期\":\"周二\",\"完成\":false}]",
+              "mail": "[{\"发件人\":\"虚构A\",\"主题\":\"作业提醒\",\"已读\":false},{\"发件人\":\"虚构B\",\"主题\":\"作业反馈\",\"已读\":true},{\"发件人\":\"虚构C\",\"主题\":\"课程通知\",\"已读\":false}]",
+              "reminders": "[{\"时间\":\"08:00\",\"内容\":\"示例阅读\"},{\"时间\":\"09:30\",\"内容\":\"示例运动\"},{\"时间\":\"10:00\",\"内容\":\"示例休息\"}]",
+              "day": "周一",
+              "keyword": "作业",
+              "now": "09:30"
+            },
+            "output": "虚构效率项目（无实际邮箱、日历或通知）\n当天任务：未完成：示例作业、已完成：示例阅读\n匹配未读：作业提醒\n虚拟到期：08:00 示例阅读、09:30 示例运动\n汇总：任务=2；完成=1；到期=2；未读=1\n真实临时CSV与JSON汇总回读一致，临时目录已清理。\n四柱依次为任务、完成、到期、匹配未读。\nLINE 20 280 460 280\nPOLYGON 45,280 45,80 110,80 110,280\nPOLYGON 150,280 150,180 215,180 215,280\nPOLYGON 255,280 255,80 320,80 320,280\nPOLYGON 360,280 360,180 425,180 425,280"
+          },
+          {
+            "inputs": {
+              "tasks": "[{\"任务\":\"示例作业\",\"星期\":\"周一\",\"完成\":false},{\"任务\":\"示例阅读\",\"星期\":\"周一\",\"完成\":true},{\"任务\":\"示例运动\",\"星期\":\"周二\",\"完成\":false}]",
+              "mail": "[{\"发件人\":\"虚构\",\"主题\":\"作业\",\"已读\":true}]",
+              "reminders": "[{\"时间\":\"08:00\",\"内容\":\"示例阅读\"},{\"时间\":\"09:30\",\"内容\":\"示例运动\"},{\"时间\":\"10:00\",\"内容\":\"示例休息\"}]",
+              "day": "周一",
+              "keyword": "作业",
+              "now": "09:30"
+            },
+            "output": "虚构效率项目（无实际邮箱、日历或通知）\n当天任务：未完成：示例作业、已完成：示例阅读\n匹配未读：无\n虚拟到期：08:00 示例阅读、09:30 示例运动\n汇总：任务=2；完成=1；到期=2；未读=0\n真实临时CSV与JSON汇总回读一致，临时目录已清理。\n四柱依次为任务、完成、到期、匹配未读。\nLINE 20 280 460 280\nPOLYGON 45,280 45,80 110,80 110,280\nPOLYGON 150,280 150,180 215,180 215,280\nPOLYGON 255,280 255,80 320,80 320,280\nDOT 392 280 4"
+          },
+          {
+            "inputs": {
+              "tasks": "[{\"任务\":\"示例作业\",\"星期\":\"周一\",\"完成\":false},{\"任务\":\"示例阅读\",\"星期\":\"周一\",\"完成\":true},{\"任务\":\"示例运动\",\"星期\":\"周二\",\"完成\":false}]",
+              "mail": "[{\"发件人\":\"虚构A\",\"主题\":\"作业提醒\",\"已读\":false},{\"发件人\":\"虚构B\",\"主题\":\"作业反馈\",\"已读\":true},{\"发件人\":\"虚构C\",\"主题\":\"课程通知\",\"已读\":false}]",
+              "reminders": "[{\"时间\":\"08:00\",\"内容\":\"示例阅读\"},{\"时间\":\"09:30\",\"内容\":\"示例运动\"},{\"时间\":\"10:00\",\"内容\":\"示例休息\"}]",
+              "day": "周一",
+              "keyword": "课程",
+              "now": "09:30"
+            },
+            "output": "虚构效率项目（无实际邮箱、日历或通知）\n当天任务：未完成：示例作业、已完成：示例阅读\n匹配未读：课程通知\n虚拟到期：08:00 示例阅读、09:30 示例运动\n汇总：任务=2；完成=1；到期=2；未读=1\n真实临时CSV与JSON汇总回读一致，临时目录已清理。\n四柱依次为任务、完成、到期、匹配未读。\nLINE 20 280 460 280\nPOLYGON 45,280 45,80 110,80 110,280\nPOLYGON 150,280 150,180 215,180 215,280\nPOLYGON 255,280 255,80 320,80 320,280\nPOLYGON 360,280 360,180 425,180 425,280"
+          },
+          {
+            "inputs": {
+              "tasks": "[{\"任务\":\"示例作业\",\"星期\":\"周一\",\"完成\":false},{\"任务\":\"示例阅读\",\"星期\":\"周一\",\"完成\":true},{\"任务\":\"示例运动\",\"星期\":\"周二\",\"完成\":false}]",
+              "mail": "[]",
+              "reminders": "[{\"时间\":\"08:00\",\"内容\":\"示例阅读\"},{\"时间\":\"09:30\",\"内容\":\"示例运动\"},{\"时间\":\"10:00\",\"内容\":\"示例休息\"}]",
+              "day": "周一",
+              "keyword": "作业",
+              "now": "09:30"
+            },
+            "output": "虚构效率项目（无实际邮箱、日历或通知）\n当天任务：未完成：示例作业、已完成：示例阅读\n匹配未读：无\n虚拟到期：08:00 示例阅读、09:30 示例运动\n汇总：任务=2；完成=1；到期=2；未读=0\n真实临时CSV与JSON汇总回读一致，临时目录已清理。\n四柱依次为任务、完成、到期、匹配未读。\nLINE 20 280 460 280\nPOLYGON 45,280 45,80 110,80 110,280\nPOLYGON 150,280 150,180 215,180 215,280\nPOLYGON 255,280 255,80 320,80 320,280\nDOT 392 280 4"
+          },
+          {
+            "inputs": {
+              "tasks": "[]",
+              "mail": "[{\"发件人\":\"虚构A\",\"主题\":\"作业提醒\",\"已读\":false},{\"发件人\":\"虚构B\",\"主题\":\"作业反馈\",\"已读\":true},{\"发件人\":\"虚构C\",\"主题\":\"课程通知\",\"已读\":false}]",
+              "reminders": "[]",
+              "day": "周一",
+              "keyword": "作业",
+              "now": "09:30"
+            },
+            "output": "虚构效率项目（无实际邮箱、日历或通知）\n当天任务：本日无任务\n匹配未读：作业提醒\n虚拟到期：无\n汇总：任务=0；完成=0；到期=0；未读=1\n真实临时CSV与JSON汇总回读一致，临时目录已清理。\n四柱依次为任务、完成、到期、匹配未读。\nLINE 20 280 460 280\nDOT 77 280 4\nDOT 182 280 4\nDOT 287 280 4\nPOLYGON 360,280 360,80 425,80 425,280"
+          },
+          {
+            "inputs": {
+              "tasks": "[{\"任务\":\"示例作业\",\"星期\":\"周一\",\"完成\":false},{\"任务\":\"示例阅读\",\"星期\":\"周一\",\"完成\":true},{\"任务\":\"示例运动\",\"星期\":\"周二\",\"完成\":false}]",
+              "mail": "[{\"发件人\":\"虚构A\",\"主题\":\"作业提醒\",\"已读\":false},{\"发件人\":\"虚构B\",\"主题\":\"作业反馈\",\"已读\":true},{\"发件人\":\"虚构C\",\"主题\":\"课程通知\",\"已读\":false}]",
+              "reminders": "[{\"时间\":\"08:00\",\"内容\":\"示例阅读\"},{\"时间\":\"09:30\",\"内容\":\"示例运动\"},{\"时间\":\"10:00\",\"内容\":\"示例休息\"}]",
+              "day": "周一",
+              "keyword": "",
+              "now": "09:30"
+            },
+            "output": "虚构工具输入错误：校验三个列表、星期、关键词与虚拟HH:MM。"
+          }
+        ]
+      },
+      {
+        "title": "恰好到期也进入汇总",
+        "prompt": "错误程序遗漏与虚拟现在相等的提醒。恢复小于等于，测不同时间和空数据。",
+        "starter": "import json,csv,io,re,tempfile\nfrom pathlib import Path\n\nDAYS=(\"周一\",\"周二\",\"周三\",\"周四\",\"周五\",\"周六\",\"周日\")\n\ndef minutes(v):\n    if not isinstance(v,str) or not re.fullmatch(r\"[0-9]{2}:[0-9]{2}\",v):return None\n    h,m=map(int,v.split(\":\"))\n    return h*60+m if h<24 and m<60 else None\n\ndef read(tasks,mail,reminders,day,keyword,now):\n    current=minutes(now)\n    if day not in DAYS or not keyword or current is None:return None\n    try:ts=json.loads(tasks);ms=json.loads(mail);rs=json.loads(reminders)\n    except ValueError:return None\n    if any(not isinstance(x,list) or len(x)>6 for x in (ts,ms,rs)):return None\n    for r in ts:\n        if not isinstance(r,dict) or not isinstance(r.get(\"任务\"),str) or not r[\"任务\"].strip() or r.get(\"星期\") not in DAYS or type(r.get(\"完成\")) is not bool:return None\n    for r in ms:\n        if not isinstance(r,dict) or not isinstance(r.get(\"发件人\"),str) or not r[\"发件人\"].strip() or not isinstance(r.get(\"主题\"),str) or not r[\"主题\"].strip() or type(r.get(\"已读\")) is not bool:return None\n    for r in rs:\n        if not isinstance(r,dict) or minutes(r.get(\"时间\")) is None or not isinstance(r.get(\"内容\"),str) or not r[\"内容\"].strip():return None\n    return ts,ms,rs,current\n\ndef summarize(ts,ms,rs,current,day,keyword):\n    chosen=[r for r in ts if r[\"星期\"]==day]\n    unread=[r for r in ms if keyword in r[\"主题\"] and not r[\"已读\"]]\n    due=[r for r in rs if minutes(r[\"时间\"])<current]\n    counts={\"任务\":len(chosen),\"完成\":sum(r[\"完成\"] for r in chosen),\"到期\":len(due),\"未读\":len(unread)}\n    return chosen,unread,due,counts\n\ndef roundtrip(counts):\n    with tempfile.TemporaryDirectory(prefix=\"kc-efficiency-\") as folder:\n        j=Path(folder)/\"summary.json\";c=Path(folder)/\"summary.csv\"\n        with j.open(\"w\",encoding=\"utf-8\") as f:json.dump(counts,f,ensure_ascii=False)\n        with c.open(\"w\",encoding=\"utf-8\",newline=\"\") as f:\n            writer=csv.writer(f);writer.writerow([\"项目\",\"数量\"]);writer.writerows(counts.items())\n        with j.open(\"r\",encoding=\"utf-8\") as f:json_data=json.load(f)\n        with c.open(\"r\",encoding=\"utf-8\",newline=\"\") as f:csv_data={r[\"项目\"]:int(r[\"数量\"]) for r in csv.DictReader(f)}\n        return counts==json_data==csv_data\n\ndef experiment(tasks,mail,reminders,day,keyword,now):\n    day=day.strip();keyword=keyword.strip();now=now.strip()\n    parsed=read(tasks,mail,reminders,day,keyword,now)\n    if parsed is None:\n        print(\"虚构工具输入错误：校验三个列表、星期、关键词与虚拟HH:MM。\");return\n    ts,ms,rs,current=parsed\n    chosen,unread,due,counts=summarize(ts,ms,rs,current,day,keyword)\n    print(\"虚构效率项目（无实际邮箱、日历或通知）\")\n    print(\"当天任务：\"+(\"、\".join((\"已完成：\" if r[\"完成\"] else \"未完成：\")+r[\"任务\"] for r in chosen) if chosen else \"本日无任务\"))\n    print(\"匹配未读：\"+(\"、\".join(r[\"主题\"] for r in unread) if unread else \"无\"))\n    print(\"虚拟到期：\"+(\"、\".join(r[\"时间\"]+\" \"+r[\"内容\"] for r in due) if due else \"无\"))\n    print(\"汇总：\"+ \"；\".join(k+\"=\"+str(v) for k,v in counts.items()))\n    if not roundtrip(counts):\n        print(\"临时报告回读失败。\");return\n    print(\"真实临时CSV与JSON汇总回读一致，临时目录已清理。\")\n    print(\"四柱依次为任务、完成、到期、匹配未读。\")\n    print(\"LINE 20 280 460 280\")\n    peak=max(1,max(counts.values()))\n    for i,n in enumerate(counts.values()):\n        x=45+i*105;y=280-200*n//peak\n        if n:print(f\"POLYGON {x},280 {x},{y} {x+65},{y} {x+65},280\")\n        else:print(f\"DOT {x+32} 280 4\")\n\nexperiment(tasks,mail,reminders,day,keyword,now)",
+        "hints": [
+          "到期包括恰好时刻。",
+          "转换成分钟再比较。",
+          "恢复 minutes(r[\"时间\"])<=current。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "tasks": "[{\"任务\":\"示例作业\",\"星期\":\"周一\",\"完成\":false},{\"任务\":\"示例阅读\",\"星期\":\"周一\",\"完成\":true},{\"任务\":\"示例运动\",\"星期\":\"周二\",\"完成\":false}]",
+              "mail": "[{\"发件人\":\"虚构A\",\"主题\":\"作业提醒\",\"已读\":false},{\"发件人\":\"虚构B\",\"主题\":\"作业反馈\",\"已读\":true},{\"发件人\":\"虚构C\",\"主题\":\"课程通知\",\"已读\":false}]",
+              "reminders": "[{\"时间\":\"08:00\",\"内容\":\"示例阅读\"},{\"时间\":\"09:30\",\"内容\":\"示例运动\"},{\"时间\":\"10:00\",\"内容\":\"示例休息\"}]",
+              "day": "周一",
+              "keyword": "作业",
+              "now": "09:30"
+            },
+            "output": "虚构效率项目（无实际邮箱、日历或通知）\n当天任务：未完成：示例作业、已完成：示例阅读\n匹配未读：作业提醒\n虚拟到期：08:00 示例阅读、09:30 示例运动\n汇总：任务=2；完成=1；到期=2；未读=1\n真实临时CSV与JSON汇总回读一致，临时目录已清理。\n四柱依次为任务、完成、到期、匹配未读。\nLINE 20 280 460 280\nPOLYGON 45,280 45,80 110,80 110,280\nPOLYGON 150,280 150,180 215,180 215,280\nPOLYGON 255,280 255,80 320,80 320,280\nPOLYGON 360,280 360,180 425,180 425,280"
+          },
+          {
+            "inputs": {
+              "tasks": "[{\"任务\":\"示例作业\",\"星期\":\"周一\",\"完成\":false},{\"任务\":\"示例阅读\",\"星期\":\"周一\",\"完成\":true},{\"任务\":\"示例运动\",\"星期\":\"周二\",\"完成\":false}]",
+              "mail": "[{\"发件人\":\"虚构A\",\"主题\":\"作业提醒\",\"已读\":false},{\"发件人\":\"虚构B\",\"主题\":\"作业反馈\",\"已读\":true},{\"发件人\":\"虚构C\",\"主题\":\"课程通知\",\"已读\":false}]",
+              "reminders": "[{\"时间\":\"08:00\",\"内容\":\"示例阅读\"},{\"时间\":\"09:30\",\"内容\":\"示例运动\"},{\"时间\":\"10:00\",\"内容\":\"示例休息\"}]",
+              "day": "周一",
+              "keyword": "作业",
+              "now": "08:00"
+            },
+            "output": "虚构效率项目（无实际邮箱、日历或通知）\n当天任务：未完成：示例作业、已完成：示例阅读\n匹配未读：作业提醒\n虚拟到期：08:00 示例阅读\n汇总：任务=2；完成=1；到期=1；未读=1\n真实临时CSV与JSON汇总回读一致，临时目录已清理。\n四柱依次为任务、完成、到期、匹配未读。\nLINE 20 280 460 280\nPOLYGON 45,280 45,80 110,80 110,280\nPOLYGON 150,280 150,180 215,180 215,280\nPOLYGON 255,280 255,180 320,180 320,280\nPOLYGON 360,280 360,180 425,180 425,280"
+          },
+          {
+            "inputs": {
+              "tasks": "[{\"任务\":\"示例作业\",\"星期\":\"周一\",\"完成\":false},{\"任务\":\"示例阅读\",\"星期\":\"周一\",\"完成\":true},{\"任务\":\"示例运动\",\"星期\":\"周二\",\"完成\":false}]",
+              "mail": "[{\"发件人\":\"虚构A\",\"主题\":\"作业提醒\",\"已读\":false},{\"发件人\":\"虚构B\",\"主题\":\"作业反馈\",\"已读\":true},{\"发件人\":\"虚构C\",\"主题\":\"课程通知\",\"已读\":false}]",
+              "reminders": "[{\"时间\":\"08:00\",\"内容\":\"示例阅读\"},{\"时间\":\"09:30\",\"内容\":\"示例运动\"},{\"时间\":\"10:00\",\"内容\":\"示例休息\"}]",
+              "day": "周一",
+              "keyword": "作业",
+              "now": "07:00"
+            },
+            "output": "虚构效率项目（无实际邮箱、日历或通知）\n当天任务：未完成：示例作业、已完成：示例阅读\n匹配未读：作业提醒\n虚拟到期：无\n汇总：任务=2；完成=1；到期=0；未读=1\n真实临时CSV与JSON汇总回读一致，临时目录已清理。\n四柱依次为任务、完成、到期、匹配未读。\nLINE 20 280 460 280\nPOLYGON 45,280 45,80 110,80 110,280\nPOLYGON 150,280 150,180 215,180 215,280\nDOT 287 280 4\nPOLYGON 360,280 360,180 425,180 425,280"
+          },
+          {
+            "inputs": {
+              "tasks": "[{\"任务\":\"示例作业\",\"星期\":\"周一\",\"完成\":false},{\"任务\":\"示例阅读\",\"星期\":\"周一\",\"完成\":true},{\"任务\":\"示例运动\",\"星期\":\"周二\",\"完成\":false}]",
+              "mail": "[{\"发件人\":\"虚构A\",\"主题\":\"作业提醒\",\"已读\":false},{\"发件人\":\"虚构B\",\"主题\":\"作业反馈\",\"已读\":true},{\"发件人\":\"虚构C\",\"主题\":\"课程通知\",\"已读\":false}]",
+              "reminders": "[{\"时间\":\"08:00\",\"内容\":\"示例阅读\"},{\"时间\":\"09:30\",\"内容\":\"示例运动\"},{\"时间\":\"10:00\",\"内容\":\"示例休息\"}]",
+              "day": "周一",
+              "keyword": "作业",
+              "now": "23:59"
+            },
+            "output": "虚构效率项目（无实际邮箱、日历或通知）\n当天任务：未完成：示例作业、已完成：示例阅读\n匹配未读：作业提醒\n虚拟到期：08:00 示例阅读、09:30 示例运动、10:00 示例休息\n汇总：任务=2；完成=1；到期=3；未读=1\n真实临时CSV与JSON汇总回读一致，临时目录已清理。\n四柱依次为任务、完成、到期、匹配未读。\nLINE 20 280 460 280\nPOLYGON 45,280 45,147 110,147 110,280\nPOLYGON 150,280 150,214 215,214 215,280\nPOLYGON 255,280 255,80 320,80 320,280\nPOLYGON 360,280 360,214 425,214 425,280"
+          },
+          {
+            "inputs": {
+              "tasks": "[]",
+              "mail": "[]",
+              "reminders": "[]",
+              "day": "周一",
+              "keyword": "作业",
+              "now": "09:30"
+            },
+            "output": "虚构效率项目（无实际邮箱、日历或通知）\n当天任务：本日无任务\n匹配未读：无\n虚拟到期：无\n汇总：任务=0；完成=0；到期=0；未读=0\n真实临时CSV与JSON汇总回读一致，临时目录已清理。\n四柱依次为任务、完成、到期、匹配未读。\nLINE 20 280 460 280\nDOT 77 280 4\nDOT 182 280 4\nDOT 287 280 4\nDOT 392 280 4"
+          },
+          {
+            "inputs": {
+              "tasks": "[{\"任务\":\"示例作业\",\"星期\":\"周一\",\"完成\":false},{\"任务\":\"示例阅读\",\"星期\":\"周一\",\"完成\":true},{\"任务\":\"示例运动\",\"星期\":\"周二\",\"完成\":false}]",
+              "mail": "[{\"发件人\":\"虚构A\",\"主题\":\"作业提醒\",\"已读\":false},{\"发件人\":\"虚构B\",\"主题\":\"作业反馈\",\"已读\":true},{\"发件人\":\"虚构C\",\"主题\":\"课程通知\",\"已读\":false}]",
+              "reminders": "[{\"时间\":\"08:00\",\"内容\":\"示例阅读\"},{\"时间\":\"09:30\",\"内容\":\"示例运动\"},{\"时间\":\"10:00\",\"内容\":\"示例休息\"}]",
+              "day": "周一",
+              "keyword": "作业",
+              "now": "25:00"
+            },
+            "output": "虚构工具输入错误：校验三个列表、星期、关键词与虚拟HH:MM。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给自己的虚构效率项目取名，修复汇总图。设计三类合成输入、测试星期/关键词/虚拟时间以及空列表和非法字段，核对两种临时文件回读；邀请同伴以虚构数据试用，记录前后修改。禁止输入真实任务、邮件或日历。",
+      "starter": "import json,csv,io,re,tempfile\nfrom pathlib import Path\n\nDAYS=(\"周一\",\"周二\",\"周三\",\"周四\",\"周五\",\"周六\",\"周日\")\n\ndef minutes(v):\n    if not isinstance(v,str) or not re.fullmatch(r\"[0-9]{2}:[0-9]{2}\",v):return None\n    h,m=map(int,v.split(\":\"))\n    return h*60+m if h<24 and m<60 else None\n\ndef read(tasks,mail,reminders,day,keyword,now):\n    current=minutes(now)\n    if day not in DAYS or not keyword or current is None:return None\n    try:ts=json.loads(tasks);ms=json.loads(mail);rs=json.loads(reminders)\n    except ValueError:return None\n    if any(not isinstance(x,list) or len(x)>6 for x in (ts,ms,rs)):return None\n    for r in ts:\n        if not isinstance(r,dict) or not isinstance(r.get(\"任务\"),str) or not r[\"任务\"].strip() or r.get(\"星期\") not in DAYS or type(r.get(\"完成\")) is not bool:return None\n    for r in ms:\n        if not isinstance(r,dict) or not isinstance(r.get(\"发件人\"),str) or not r[\"发件人\"].strip() or not isinstance(r.get(\"主题\"),str) or not r[\"主题\"].strip() or type(r.get(\"已读\")) is not bool:return None\n    for r in rs:\n        if not isinstance(r,dict) or minutes(r.get(\"时间\")) is None or not isinstance(r.get(\"内容\"),str) or not r[\"内容\"].strip():return None\n    return ts,ms,rs,current\n\ndef summarize(ts,ms,rs,current,day,keyword):\n    chosen=[r for r in ts if r[\"星期\"]==day]\n    unread=[r for r in ms if keyword in r[\"主题\"] and not r[\"已读\"]]\n    due=[r for r in rs if minutes(r[\"时间\"])<=current]\n    counts={\"任务\":len(chosen),\"完成\":sum(r[\"完成\"] for r in chosen),\"到期\":len(due),\"未读\":len(unread)}\n    return chosen,unread,due,counts\n\ndef roundtrip(counts):\n    with tempfile.TemporaryDirectory(prefix=\"kc-efficiency-\") as folder:\n        j=Path(folder)/\"summary.json\";c=Path(folder)/\"summary.csv\"\n        with j.open(\"w\",encoding=\"utf-8\") as f:json.dump(counts,f,ensure_ascii=False)\n        with c.open(\"w\",encoding=\"utf-8\",newline=\"\") as f:\n            writer=csv.writer(f);writer.writerow([\"项目\",\"数量\"]);writer.writerows(counts.items())\n        with j.open(\"r\",encoding=\"utf-8\") as f:json_data=json.load(f)\n        with c.open(\"r\",encoding=\"utf-8\",newline=\"\") as f:csv_data={r[\"项目\"]:int(r[\"数量\"]) for r in csv.DictReader(f)}\n        return counts==json_data==csv_data\n\ndef experiment(tasks,mail,reminders,day,keyword,now):\n    day=day.strip();keyword=keyword.strip();now=now.strip()\n    parsed=read(tasks,mail,reminders,day,keyword,now)\n    if parsed is None:\n        print(\"虚构工具输入错误：校验三个列表、星期、关键词与虚拟HH:MM。\");return\n    ts,ms,rs,current=parsed\n    chosen,unread,due,counts=summarize(ts,ms,rs,current,day,keyword)\n    print(\"虚构效率项目（无实际邮箱、日历或通知）\")\n    print(\"当天任务：\"+(\"、\".join((\"已完成：\" if r[\"完成\"] else \"未完成：\")+r[\"任务\"] for r in chosen) if chosen else \"本日无任务\"))\n    print(\"匹配未读：\"+(\"、\".join(r[\"主题\"] for r in unread) if unread else \"无\"))\n    print(\"虚拟到期：\"+(\"、\".join(r[\"时间\"]+\" \"+r[\"内容\"] for r in due) if due else \"无\"))\n    print(\"汇总：\"+ \"；\".join(k+\"=\"+str(v) for k,v in counts.items()))\n    if not roundtrip(counts):\n        print(\"临时报告回读失败。\");return\n    print(\"真实临时CSV与JSON汇总回读一致，临时目录已清理。\")\n    print(\"四柱依次为任务、完成、到期、匹配未读。\")\n    print(\"LINE 20 280 460 280\")\n    peak=max(1,max(counts.values()))\n    for i,n in enumerate(counts.values()):\n        x=45+i*105;y=200  # TODO: 依据真实汇总\n        if n:print(f\"POLYGON {x},280 {x},{y} {x+65},{y} {x+65},280\")\n        else:print(f\"DOT {x+32} 280 4\")\n\nexperiment(tasks,mail,reminders,day,keyword,now)"
+    }
+  }
+}

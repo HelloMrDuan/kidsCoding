@@ -1,0 +1,157 @@
+{
+  "reference": "import json,re\nfrom fractions import Fraction\n\ndef minutes(value):\n    if not isinstance(value,str) or not re.fullmatch(r\"[0-9]{2}:[0-9]{2}\",value):return None\n    h,m=map(int,value.split(\":\"))\n    if h>23 or m>59:return None\n    return h*60+m\n\ndef read_reminders(text,now):\n    current=minutes(now)\n    if current is None:return None,None\n    try:rows=json.loads(text)\n    except ValueError:return None,None\n    if not isinstance(rows,list) or len(rows)>6:return None,None\n    for r in rows:\n        if not isinstance(r,dict) or minutes(r.get(\"时间\")) is None or not isinstance(r.get(\"内容\"),str) or not r[\"内容\"].strip():return None,None\n    return rows,current\n\ndef due_flags(rows,current):\n    return [minutes(r[\"时间\"])<=current for r in rows]\n\ndef experiment(text,now):\n    rows,current=read_reminders(text,now.strip())\n    if rows is None:\n        print(\"模拟提醒输入错误：时间为HH:MM，内容非空，最多6条。\");return\n    flags=due_flags(rows,current)\n    print(\"虚拟时钟模拟（不等待、不发送通知、不读日历）\")\n    print(\"旧提醒结果：\")\n    due=[r[\"时间\"]+\" \"+r[\"内容\"] for r,flag in zip(rows,flags) if flag]\n    print(\"\\n\".join(due) if due else \"暂无提醒\")\n    print(f\"虚拟现在：{now.strip()}；到期{len(due)}条；未到期{len(rows)-len(due)}条\")\n    print(\"横轴是当天分钟数，竖线为给定现在，大圆表示到期。\")\n    x=lambda m:40+round(Fraction(400*m,1439))\n    print(f\"LINE {x(current)} 20 {x(current)} 340\")\n    for i,(r,flag) in enumerate(zip(rows,flags)):\n        y=40+i*52\n        print(f\"LINE 40 {y} 440 {y}\")\n        print(f\"DOT {x(minutes(r['时间']))} {y} {12 if flag else 6}\")\n\nexperiment(text,now)",
+  "lesson": {
+    "id": "P3-U4-L05",
+    "title": "模拟定时提醒",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "日志关注曾发生的事件，本课观察哪些虚构提醒到了给定的时间。时间由输入提供，不读当前真实时钟，也不发送或安排提醒。",
+    "objectives": [
+      "严格校验24小时制HH:MM，转换成当天分钟数。",
+      "用小于等于比较到期，恰好时刻也算到期，保留原顺序。",
+      "实际绘制虚拟时钟和提醒点，比较未来、到期和错误边界。"
+    ],
+    "story": "给定虚构的一天任务和假设现在时间，程序在本地计算哪些提醒已经到期。",
+    "concept": "小时×60+分钟是当天分钟数。到期条件是提醒分钟≤虚拟现在分钟，等于时刻也到期。日期跨天是另一个问题，本课只处理一日示例。不采用系统当前时间，也不安排真实定时通知。",
+    "summary": "清楚区分模拟判断与真实通知。用明确输入时间和边界验证，而非等待或访问个人日历。",
+    "next": {
+      "id": "P3-U4-L06",
+      "title": "个人效率工具套件"
+    },
+    "fields": [
+      {
+        "key": "text",
+        "label": "虚构提醒JSON（不含真实安排）",
+        "kind": "text",
+        "initial": "[{\"时间\":\"08:00\",\"内容\":\"背单词\"},{\"时间\":\"09:30\",\"内容\":\"练琴\"},{\"时间\":\"10:00\",\"内容\":\"喝水\"}]"
+      },
+      {
+        "key": "now",
+        "label": "虚拟现在 HH:MM",
+        "kind": "text",
+        "initial": "09:30"
+      }
+    ],
+    "demo": {
+      "source": "import json,re\nfrom fractions import Fraction\n\ndef minutes(value):\n    if not isinstance(value,str) or not re.fullmatch(r\"[0-9]{2}:[0-9]{2}\",value):return None\n    h,m=map(int,value.split(\":\"))\n    if h>23 or m>59:return None\n    return h*60+m\n\ndef read_reminders(text,now):\n    current=minutes(now)\n    if current is None:return None,None\n    try:rows=json.loads(text)\n    except ValueError:return None,None\n    if not isinstance(rows,list) or len(rows)>6:return None,None\n    for r in rows:\n        if not isinstance(r,dict) or minutes(r.get(\"时间\")) is None or not isinstance(r.get(\"内容\"),str) or not r[\"内容\"].strip():return None,None\n    return rows,current\n\ndef due_flags(rows,current):\n    return [minutes(r[\"时间\"])<=current for r in rows]\n\ndef experiment(text,now):\n    rows,current=read_reminders(text,now.strip())\n    if rows is None:\n        print(\"模拟提醒输入错误：时间为HH:MM，内容非空，最多6条。\");return\n    flags=due_flags(rows,current)\n    print(\"虚拟时钟模拟（不等待、不发送通知、不读日历）\")\n    print(\"旧提醒结果：\")\n    due=[r[\"时间\"]+\" \"+r[\"内容\"] for r,flag in zip(rows,flags) if flag]\n    print(\"\\n\".join(due) if due else \"暂无提醒\")\n    print(f\"虚拟现在：{now.strip()}；到期{len(due)}条；未到期{len(rows)-len(due)}条\")\n    print(\"横轴是当天分钟数，竖线为给定现在，大圆表示到期。\")\n    x=lambda m:40+round(Fraction(400*m,1439))\n    print(f\"LINE {x(current)} 20 {x(current)} 340\")\n    for i,(r,flag) in enumerate(zip(rows,flags)):\n        y=40+i*52\n        print(f\"LINE 40 {y} 440 {y}\")\n        print(f\"DOT {x(minutes(r['时间']))} {y} {12 if flag else 6}\")\n\nexperiment(text,now)",
+      "inputs": {
+        "text": "[{\"时间\":\"08:00\",\"内容\":\"背单词\"},{\"时间\":\"09:30\",\"内容\":\"练琴\"},{\"时间\":\"10:00\",\"内容\":\"喝水\"}]",
+        "now": "09:30"
+      }
+    },
+    "gates": [
+      {
+        "title": "恰好时刻也到期",
+        "prompt": "错误版使用严格小于。恢复包含等于的比较，测试恰好、未来、午夜与非法输入。",
+        "starter": "import json,re\nfrom fractions import Fraction\n\ndef minutes(value):\n    if not isinstance(value,str) or not re.fullmatch(r\"[0-9]{2}:[0-9]{2}\",value):return None\n    h,m=map(int,value.split(\":\"))\n    if h>23 or m>59:return None\n    return h*60+m\n\ndef read_reminders(text,now):\n    current=minutes(now)\n    if current is None:return None,None\n    try:rows=json.loads(text)\n    except ValueError:return None,None\n    if not isinstance(rows,list) or len(rows)>6:return None,None\n    for r in rows:\n        if not isinstance(r,dict) or minutes(r.get(\"时间\")) is None or not isinstance(r.get(\"内容\"),str) or not r[\"内容\"].strip():return None,None\n    return rows,current\n\ndef due_flags(rows,current):\n    return [minutes(r[\"时间\"])<current for r in rows]\n\ndef experiment(text,now):\n    rows,current=read_reminders(text,now.strip())\n    if rows is None:\n        print(\"模拟提醒输入错误：时间为HH:MM，内容非空，最多6条。\");return\n    flags=due_flags(rows,current)\n    print(\"虚拟时钟模拟（不等待、不发送通知、不读日历）\")\n    print(\"旧提醒结果：\")\n    due=[r[\"时间\"]+\" \"+r[\"内容\"] for r,flag in zip(rows,flags) if flag]\n    print(\"\\n\".join(due) if due else \"暂无提醒\")\n    print(f\"虚拟现在：{now.strip()}；到期{len(due)}条；未到期{len(rows)-len(due)}条\")\n    print(\"横轴是当天分钟数，竖线为给定现在，大圆表示到期。\")\n    x=lambda m:40+round(Fraction(400*m,1439))\n    print(f\"LINE {x(current)} 20 {x(current)} 340\")\n    for i,(r,flag) in enumerate(zip(rows,flags)):\n        y=40+i*52\n        print(f\"LINE 40 {y} 440 {y}\")\n        print(f\"DOT {x(minutes(r['时间']))} {y} {12 if flag else 6}\")\n\nexperiment(text,now)",
+        "hints": [
+          "到期指预设时刻已经到达。",
+          "包括与现在时间相等。",
+          "恢复 minutes(r[\"时间\"])<=current。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"08:00\",\"内容\":\"背单词\"},{\"时间\":\"09:30\",\"内容\":\"练琴\"},{\"时间\":\"10:00\",\"内容\":\"喝水\"}]",
+              "now": "09:30"
+            },
+            "output": "虚拟时钟模拟（不等待、不发送通知、不读日历）\n旧提醒结果：\n08:00 背单词\n09:30 练琴\n虚拟现在：09:30；到期2条；未到期1条\n横轴是当天分钟数，竖线为给定现在，大圆表示到期。\nLINE 198 20 198 340\nLINE 40 40 440 40\nDOT 173 40 12\nLINE 40 92 440 92\nDOT 198 92 12\nLINE 40 144 440 144\nDOT 207 144 6"
+          },
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"08:00\",\"内容\":\"背单词\"}]",
+              "now": "08:00"
+            },
+            "output": "虚拟时钟模拟（不等待、不发送通知、不读日历）\n旧提醒结果：\n08:00 背单词\n虚拟现在：08:00；到期1条；未到期0条\n横轴是当天分钟数，竖线为给定现在，大圆表示到期。\nLINE 173 20 173 340\nLINE 40 40 440 40\nDOT 173 40 12"
+          },
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"00:00\",\"内容\":\"虚构\"}]",
+              "now": "00:00"
+            },
+            "output": "虚拟时钟模拟（不等待、不发送通知、不读日历）\n旧提醒结果：\n00:00 虚构\n虚拟现在：00:00；到期1条；未到期0条\n横轴是当天分钟数，竖线为给定现在，大圆表示到期。\nLINE 40 20 40 340\nLINE 40 40 440 40\nDOT 40 40 12"
+          },
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"08:00\",\"内容\":\"背单词\"}]",
+              "now": "07:00"
+            },
+            "output": "虚拟时钟模拟（不等待、不发送通知、不读日历）\n旧提醒结果：\n暂无提醒\n虚拟现在：07:00；到期0条；未到期1条\n横轴是当天分钟数，竖线为给定现在，大圆表示到期。\nLINE 157 20 157 340\nLINE 40 40 440 40\nDOT 173 40 6"
+          },
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"08:00\",\"内容\":\"背单词\"}]",
+              "now": "25:00"
+            },
+            "output": "模拟提醒输入错误：时间为HH:MM，内容非空，最多6条。"
+          },
+          {
+            "inputs": {
+              "text": "[]",
+              "now": "09:30"
+            },
+            "output": "虚拟时钟模拟（不等待、不发送通知、不读日历）\n旧提醒结果：\n暂无提醒\n虚拟现在：09:30；到期0条；未到期0条\n横轴是当天分钟数，竖线为给定现在，大圆表示到期。\nLINE 198 20 198 340"
+          }
+        ]
+      },
+      {
+        "title": "到期方向不能反过来",
+        "prompt": "错误版选择了未来提醒。修复比较方向，检查早于、晚于、等于和非法时间。",
+        "starter": "import json,re\nfrom fractions import Fraction\n\ndef minutes(value):\n    if not isinstance(value,str) or not re.fullmatch(r\"[0-9]{2}:[0-9]{2}\",value):return None\n    h,m=map(int,value.split(\":\"))\n    if h>23 or m>59:return None\n    return h*60+m\n\ndef read_reminders(text,now):\n    current=minutes(now)\n    if current is None:return None,None\n    try:rows=json.loads(text)\n    except ValueError:return None,None\n    if not isinstance(rows,list) or len(rows)>6:return None,None\n    for r in rows:\n        if not isinstance(r,dict) or minutes(r.get(\"时间\")) is None or not isinstance(r.get(\"内容\"),str) or not r[\"内容\"].strip():return None,None\n    return rows,current\n\ndef due_flags(rows,current):\n    return [minutes(r[\"时间\"])>=current for r in rows]\n\ndef experiment(text,now):\n    rows,current=read_reminders(text,now.strip())\n    if rows is None:\n        print(\"模拟提醒输入错误：时间为HH:MM，内容非空，最多6条。\");return\n    flags=due_flags(rows,current)\n    print(\"虚拟时钟模拟（不等待、不发送通知、不读日历）\")\n    print(\"旧提醒结果：\")\n    due=[r[\"时间\"]+\" \"+r[\"内容\"] for r,flag in zip(rows,flags) if flag]\n    print(\"\\n\".join(due) if due else \"暂无提醒\")\n    print(f\"虚拟现在：{now.strip()}；到期{len(due)}条；未到期{len(rows)-len(due)}条\")\n    print(\"横轴是当天分钟数，竖线为给定现在，大圆表示到期。\")\n    x=lambda m:40+round(Fraction(400*m,1439))\n    print(f\"LINE {x(current)} 20 {x(current)} 340\")\n    for i,(r,flag) in enumerate(zip(rows,flags)):\n        y=40+i*52\n        print(f\"LINE 40 {y} 440 {y}\")\n        print(f\"DOT {x(minutes(r['时间']))} {y} {12 if flag else 6}\")\n\nexperiment(text,now)",
+        "hints": [
+          "早于现在已经到期。",
+          "晚于现在还没有到期。",
+          "使用提醒分钟<=当前分钟。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"08:00\",\"内容\":\"背单词\"},{\"时间\":\"09:30\",\"内容\":\"练琴\"},{\"时间\":\"10:00\",\"内容\":\"喝水\"}]",
+              "now": "09:30"
+            },
+            "output": "虚拟时钟模拟（不等待、不发送通知、不读日历）\n旧提醒结果：\n08:00 背单词\n09:30 练琴\n虚拟现在：09:30；到期2条；未到期1条\n横轴是当天分钟数，竖线为给定现在，大圆表示到期。\nLINE 198 20 198 340\nLINE 40 40 440 40\nDOT 173 40 12\nLINE 40 92 440 92\nDOT 198 92 12\nLINE 40 144 440 144\nDOT 207 144 6"
+          },
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"08:00\",\"内容\":\"背单词\"}]",
+              "now": "07:00"
+            },
+            "output": "虚拟时钟模拟（不等待、不发送通知、不读日历）\n旧提醒结果：\n暂无提醒\n虚拟现在：07:00；到期0条；未到期1条\n横轴是当天分钟数，竖线为给定现在，大圆表示到期。\nLINE 157 20 157 340\nLINE 40 40 440 40\nDOT 173 40 6"
+          },
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"08:00\",\"内容\":\"背单词\"}]",
+              "now": "20:00"
+            },
+            "output": "虚拟时钟模拟（不等待、不发送通知、不读日历）\n旧提醒结果：\n08:00 背单词\n虚拟现在：20:00；到期1条；未到期0条\n横轴是当天分钟数，竖线为给定现在，大圆表示到期。\nLINE 374 20 374 340\nLINE 40 40 440 40\nDOT 173 40 12"
+          },
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"08:00\",\"内容\":\"背单词\"}]",
+              "now": "08:00"
+            },
+            "output": "虚拟时钟模拟（不等待、不发送通知、不读日历）\n旧提醒结果：\n08:00 背单词\n虚拟现在：08:00；到期1条；未到期0条\n横轴是当天分钟数，竖线为给定现在，大圆表示到期。\nLINE 173 20 173 340\nLINE 40 40 440 40\nDOT 173 40 12"
+          },
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"08:60\",\"内容\":\"虚构\"}]",
+              "now": "09:30"
+            },
+            "output": "模拟提醒输入错误：时间为HH:MM，内容非空，最多6条。"
+          },
+          {
+            "inputs": {
+              "text": "[{\"时间\":\"23:59\",\"内容\":\"虚构\"}]",
+              "now": "23:59"
+            },
+            "output": "虚拟时钟模拟（不等待、不发送通知、不读日历）\n旧提醒结果：\n23:59 虚构\n虚拟现在：23:59；到期1条；未到期0条\n横轴是当天分钟数，竖线为给定现在，大圆表示到期。\nLINE 440 20 440 340\nLINE 40 40 440 40\nDOT 440 40 12"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给虚拟提醒工具取名，修复到期图标。用同一批虚构提醒切换07:00、08:00、09:30、23:59，测试00:00和非法时间。解释为什么模拟结果不是实际通知，不输入真实日历安排。",
+      "starter": "import json,re\nfrom fractions import Fraction\n\ndef minutes(value):\n    if not isinstance(value,str) or not re.fullmatch(r\"[0-9]{2}:[0-9]{2}\",value):return None\n    h,m=map(int,value.split(\":\"))\n    if h>23 or m>59:return None\n    return h*60+m\n\ndef read_reminders(text,now):\n    current=minutes(now)\n    if current is None:return None,None\n    try:rows=json.loads(text)\n    except ValueError:return None,None\n    if not isinstance(rows,list) or len(rows)>6:return None,None\n    for r in rows:\n        if not isinstance(r,dict) or minutes(r.get(\"时间\")) is None or not isinstance(r.get(\"内容\"),str) or not r[\"内容\"].strip():return None,None\n    return rows,current\n\ndef due_flags(rows,current):\n    return [minutes(r[\"时间\"])<=current for r in rows]\n\ndef experiment(text,now):\n    rows,current=read_reminders(text,now.strip())\n    if rows is None:\n        print(\"模拟提醒输入错误：时间为HH:MM，内容非空，最多6条。\");return\n    flags=due_flags(rows,current)\n    print(\"虚拟时钟模拟（不等待、不发送通知、不读日历）\")\n    print(\"旧提醒结果：\")\n    due=[r[\"时间\"]+\" \"+r[\"内容\"] for r,flag in zip(rows,flags) if flag]\n    print(\"\\n\".join(due) if due else \"暂无提醒\")\n    print(f\"虚拟现在：{now.strip()}；到期{len(due)}条；未到期{len(rows)-len(due)}条\")\n    print(\"横轴是当天分钟数，竖线为给定现在，大圆表示到期。\")\n    x=lambda m:40+round(Fraction(400*m,1439))\n    print(f\"LINE {x(current)} 20 {x(current)} 340\")\n    for i,(r,flag) in enumerate(zip(rows,flags)):\n        y=40+i*52\n        print(f\"LINE 40 {y} 440 {y}\")\n        print(f\"DOT {x(minutes(r['时间']))} {y} 6\")  # TODO: 标出到期\n\nexperiment(text,now)"
+    }
+  }
+}

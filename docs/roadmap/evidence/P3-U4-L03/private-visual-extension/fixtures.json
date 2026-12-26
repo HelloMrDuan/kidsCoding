@@ -1,0 +1,138 @@
+{
+  "reference": "import csv,io,json\n\ndef read_table(text):\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    fields=reader.fieldnames\n    if not fields or len(fields)>5 or len(set(fields))!=len(fields) or any(not v.strip() for v in fields):return None,None\n    rows=list(reader)\n    if not 1<=len(rows)<=6:return None,None\n    for row in rows:\n        if None in row or any(row.get(k) is None for k in fields):return None,None\n    return fields,rows\n\ndef encode(rows):\n    return json.dumps(rows,ensure_ascii=False)\n\ndef experiment(text):\n    fields,rows=read_table(text)\n    if rows is None:\n        print(\"表格错误：需不重复非空表头、1至6条完整记录，最多5列。\");return\n    result=encode(rows)\n    try:recovered=json.loads(result)\n    except ValueError:\n        print(\"批量转换失败：输出不是JSON。\");return\n    if recovered!=rows:\n        print(\"批量转换失败：回读记录不一致。\");return\n    print(\"虚构表格转换（本地文本）\")\n    print(\"旧JSON结果：\")\n    print(result)\n    print(f\"表头数：{len(fields)}；输入记录数：{len(rows)}；回读记录数：{len(recovered)}\")\n    print(\"值保持原字符串，左边CSV行、右边JSON记录；实际每行转换一次。\")\n    for i in range(len(rows)):\n        y=30+49*i\n        print(f\"POLYGON 40,{y} 170,{y} 170,{y+30} 40,{y+30}\")\n        print(f\"LINE 170 {y+15} 310 {y+15}\")\n        print(f\"POLYGON 310,{y} 440,{y} 440,{y+30} 310,{y+30}\")\n\nexperiment(text)",
+  "lesson": {
+    "id": "P3-U4-L03",
+    "title": "表格批量转换",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "之前按条件筛虚构数据；本课把完整CSV表格批量转成JSON，真实执行和回读测试保证记录没有丢失。",
+    "objectives": [
+      "用csv.DictReader读多列、多行、合法引号并拒绝缺字段或重复表头。",
+      "保留原CSV读出的字符串，以json.dumps批量编码并json.loads回读核对。",
+      "用真实每行转换对应图验证记录数，测试空表、缺字段和转换错误。"
+    ],
+    "story": "虚构活动统计有一张CSV表，另一个工具需要JSON。将每一行和表头变成一条对应记录。",
+    "concept": "CSV表头对应JSON字典的键，记录字段数必须一致；数据值保持原CSV字符串。Python字典的str不是合法JSON，必须用json库编码，再回读比较。字段位置存在的空字符串按原文本保留，本课只拒绝缺字段。",
+    "summary": "批量转换必须保留表头、行顺序和原值；回读校验和测试比只看一张图更可靠。",
+    "next": {
+      "id": "P3-U4-L04",
+      "title": "记录程序日志"
+    },
+    "fields": [
+      {
+        "key": "text",
+        "label": "虚构CSV（竖线分行，不含真实数据）",
+        "kind": "text",
+        "initial": "项目,数值|跑步,30|游泳,10"
+      }
+    ],
+    "demo": {
+      "source": "import csv,io,json\n\ndef read_table(text):\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    fields=reader.fieldnames\n    if not fields or len(fields)>5 or len(set(fields))!=len(fields) or any(not v.strip() for v in fields):return None,None\n    rows=list(reader)\n    if not 1<=len(rows)<=6:return None,None\n    for row in rows:\n        if None in row or any(row.get(k) is None for k in fields):return None,None\n    return fields,rows\n\ndef encode(rows):\n    return json.dumps(rows,ensure_ascii=False)\n\ndef experiment(text):\n    fields,rows=read_table(text)\n    if rows is None:\n        print(\"表格错误：需不重复非空表头、1至6条完整记录，最多5列。\");return\n    result=encode(rows)\n    try:recovered=json.loads(result)\n    except ValueError:\n        print(\"批量转换失败：输出不是JSON。\");return\n    if recovered!=rows:\n        print(\"批量转换失败：回读记录不一致。\");return\n    print(\"虚构表格转换（本地文本）\")\n    print(\"旧JSON结果：\")\n    print(result)\n    print(f\"表头数：{len(fields)}；输入记录数：{len(rows)}；回读记录数：{len(recovered)}\")\n    print(\"值保持原字符串，左边CSV行、右边JSON记录；实际每行转换一次。\")\n    for i in range(len(rows)):\n        y=30+49*i\n        print(f\"POLYGON 40,{y} 170,{y} 170,{y+30} 40,{y+30}\")\n        print(f\"LINE 170 {y+15} 310 {y+15}\")\n        print(f\"POLYGON 310,{y} 440,{y} 440,{y+30} 310,{y+30}\")\n\nexperiment(text)",
+      "inputs": {
+        "text": "项目,数值|跑步,30|游泳,10"
+      }
+    },
+    "gates": [
+      {
+        "title": "使用真正的JSON编码",
+        "prompt": "错误程序直接用str输出Python字典。修复json.dumps并回读，检查多行、引号和无效表格。",
+        "starter": "import csv,io,json\n\ndef read_table(text):\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    fields=reader.fieldnames\n    if not fields or len(fields)>5 or len(set(fields))!=len(fields) or any(not v.strip() for v in fields):return None,None\n    rows=list(reader)\n    if not 1<=len(rows)<=6:return None,None\n    for row in rows:\n        if None in row or any(row.get(k) is None for k in fields):return None,None\n    return fields,rows\n\ndef encode(rows):\n    return str(rows)\n\ndef experiment(text):\n    fields,rows=read_table(text)\n    if rows is None:\n        print(\"表格错误：需不重复非空表头、1至6条完整记录，最多5列。\");return\n    result=encode(rows)\n    try:recovered=json.loads(result)\n    except ValueError:\n        print(\"批量转换失败：输出不是JSON。\");return\n    if recovered!=rows:\n        print(\"批量转换失败：回读记录不一致。\");return\n    print(\"虚构表格转换（本地文本）\")\n    print(\"旧JSON结果：\")\n    print(result)\n    print(f\"表头数：{len(fields)}；输入记录数：{len(rows)}；回读记录数：{len(recovered)}\")\n    print(\"值保持原字符串，左边CSV行、右边JSON记录；实际每行转换一次。\")\n    for i in range(len(rows)):\n        y=30+49*i\n        print(f\"POLYGON 40,{y} 170,{y} 170,{y+30} 40,{y+30}\")\n        print(f\"LINE 170 {y+15} 310 {y+15}\")\n        print(f\"POLYGON 310,{y} 440,{y} 440,{y+30} 310,{y+30}\")\n\nexperiment(text)",
+        "hints": [
+          "Python显示字典的文本不一定是JSON。",
+          "使用json.dumps生成标准JSON。",
+          "恢复 return json.dumps(rows,ensure_ascii=False)。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "项目,数值|跑步,30|游泳,10"
+            },
+            "output": "虚构表格转换（本地文本）\n旧JSON结果：\n[{\"项目\": \"跑步\", \"数值\": \"30\"}, {\"项目\": \"游泳\", \"数值\": \"10\"}]\n表头数：2；输入记录数：2；回读记录数：2\n值保持原字符串，左边CSV行、右边JSON记录；实际每行转换一次。\nPOLYGON 40,30 170,30 170,60 40,60\nLINE 170 45 310 45\nPOLYGON 310,30 440,30 440,60 310,60\nPOLYGON 40,79 170,79 170,109 40,109\nLINE 170 94 310 94\nPOLYGON 310,79 440,79 440,109 310,109"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|跑步,30"
+            },
+            "output": "虚构表格转换（本地文本）\n旧JSON结果：\n[{\"项目\": \"跑步\", \"数值\": \"30\"}]\n表头数：2；输入记录数：1；回读记录数：1\n值保持原字符串，左边CSV行、右边JSON记录；实际每行转换一次。\nPOLYGON 40,30 170,30 170,60 40,60\nLINE 170 45 310 45\nPOLYGON 310,30 440,30 440,60 310,60"
+          },
+          {
+            "inputs": {
+              "text": "项目,说明|A,\"练习,测试\""
+            },
+            "output": "虚构表格转换（本地文本）\n旧JSON结果：\n[{\"项目\": \"A\", \"说明\": \"练习,测试\"}]\n表头数：2；输入记录数：1；回读记录数：1\n值保持原字符串，左边CSV行、右边JSON记录；实际每行转换一次。\nPOLYGON 40,30 170,30 170,60 40,60\nLINE 170 45 310 45\nPOLYGON 310,30 440,30 440,60 310,60"
+          },
+          {
+            "inputs": {
+              "text": "项目,说明|A,"
+            },
+            "output": "虚构表格转换（本地文本）\n旧JSON结果：\n[{\"项目\": \"A\", \"说明\": \"\"}]\n表头数：2；输入记录数：1；回读记录数：1\n值保持原字符串，左边CSV行、右边JSON记录；实际每行转换一次。\nPOLYGON 40,30 170,30 170,60 40,60\nLINE 170 45 310 45\nPOLYGON 310,30 440,30 440,60 310,60"
+          },
+          {
+            "inputs": {
+              "text": ""
+            },
+            "output": "表格错误：需不重复非空表头、1至6条完整记录，最多5列。"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值"
+            },
+            "output": "表格错误：需不重复非空表头、1至6条完整记录，最多5列。"
+          }
+        ]
+      },
+      {
+        "title": "完整行字段必须验证",
+        "prompt": "错误版跳过行长度检查，可能生成缺列或多列。恢复字段完整性校验。",
+        "starter": "import csv,io,json\n\ndef read_table(text):\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    fields=reader.fieldnames\n    if not fields or len(fields)>5 or len(set(fields))!=len(fields) or any(not v.strip() for v in fields):return None,None\n    rows=list(reader)\n    if not 1<=len(rows)<=6:return None,None\n    for row in rows:\n        if False:return None,None\n    return fields,rows\n\ndef encode(rows):\n    return json.dumps(rows,ensure_ascii=False)\n\ndef experiment(text):\n    fields,rows=read_table(text)\n    if rows is None:\n        print(\"表格错误：需不重复非空表头、1至6条完整记录，最多5列。\");return\n    result=encode(rows)\n    try:recovered=json.loads(result)\n    except ValueError:\n        print(\"批量转换失败：输出不是JSON。\");return\n    if recovered!=rows:\n        print(\"批量转换失败：回读记录不一致。\");return\n    print(\"虚构表格转换（本地文本）\")\n    print(\"旧JSON结果：\")\n    print(result)\n    print(f\"表头数：{len(fields)}；输入记录数：{len(rows)}；回读记录数：{len(recovered)}\")\n    print(\"值保持原字符串，左边CSV行、右边JSON记录；实际每行转换一次。\")\n    for i in range(len(rows)):\n        y=30+49*i\n        print(f\"POLYGON 40,{y} 170,{y} 170,{y+30} 40,{y+30}\")\n        print(f\"LINE 170 {y+15} 310 {y+15}\")\n        print(f\"POLYGON 310,{y} 440,{y} 440,{y+30} 310,{y+30}\")\n\nexperiment(text)",
+        "hints": [
+          "每行应与表头对应。",
+          "DictReader缺值为None，多出的字段使用None键。",
+          "恢复 if None in row or any(row.get(k) is None for k in fields)。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "项目,数值|跑步"
+            },
+            "output": "表格错误：需不重复非空表头、1至6条完整记录，最多5列。"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|跑步,30,额外"
+            },
+            "output": "表格错误：需不重复非空表头、1至6条完整记录，最多5列。"
+          },
+          {
+            "inputs": {
+              "text": "A,A|1,2"
+            },
+            "output": "表格错误：需不重复非空表头、1至6条完整记录，最多5列。"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|跑步,30"
+            },
+            "output": "虚构表格转换（本地文本）\n旧JSON结果：\n[{\"项目\": \"跑步\", \"数值\": \"30\"}]\n表头数：2；输入记录数：1；回读记录数：1\n值保持原字符串，左边CSV行、右边JSON记录；实际每行转换一次。\nPOLYGON 40,30 170,30 170,60 40,60\nLINE 170 45 310 45\nPOLYGON 310,30 440,30 440,60 310,60"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值"
+            },
+            "output": "表格错误：需不重复非空表头、1至6条完整记录，最多5列。"
+          },
+          {
+            "inputs": {
+              "text": "项目,数值|跑步,"
+            },
+            "output": "虚构表格转换（本地文本）\n旧JSON结果：\n[{\"项目\": \"跑步\", \"数值\": \"\"}]\n表头数：2；输入记录数：1；回读记录数：1\n值保持原字符串，左边CSV行、右边JSON记录；实际每行转换一次。\nPOLYGON 40,30 170,30 170,60 40,60\nLINE 170 45 310 45\nPOLYGON 310,30 440,30 440,60 310,60"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给虚构表格转换工具取名，修复实际行的连接线。改变表头与多条记录、使用带逗号引号、测试空表、缺字段、多字段、重复表头，验证真实转换前后记录数一致。",
+      "starter": "import csv,io,json\n\ndef read_table(text):\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    fields=reader.fieldnames\n    if not fields or len(fields)>5 or len(set(fields))!=len(fields) or any(not v.strip() for v in fields):return None,None\n    rows=list(reader)\n    if not 1<=len(rows)<=6:return None,None\n    for row in rows:\n        if None in row or any(row.get(k) is None for k in fields):return None,None\n    return fields,rows\n\ndef encode(rows):\n    return json.dumps(rows,ensure_ascii=False)\n\ndef experiment(text):\n    fields,rows=read_table(text)\n    if rows is None:\n        print(\"表格错误：需不重复非空表头、1至6条完整记录，最多5列。\");return\n    result=encode(rows)\n    try:recovered=json.loads(result)\n    except ValueError:\n        print(\"批量转换失败：输出不是JSON。\");return\n    if recovered!=rows:\n        print(\"批量转换失败：回读记录不一致。\");return\n    print(\"虚构表格转换（本地文本）\")\n    print(\"旧JSON结果：\")\n    print(result)\n    print(f\"表头数：{len(fields)}；输入记录数：{len(rows)}；回读记录数：{len(recovered)}\")\n    print(\"值保持原字符串，左边CSV行、右边JSON记录；实际每行转换一次。\")\n    for i in range(len(rows)):\n        y=30+49*i\n        print(f\"POLYGON 40,{y} 170,{y} 170,{y+30} 40,{y+30}\")\n        pass  # TODO: 连接实际转换行\n        print(f\"POLYGON 310,{y} 440,{y} 440,{y+30} 310,{y+30}\")\n\nexperiment(text)"
+    }
+  }
+}

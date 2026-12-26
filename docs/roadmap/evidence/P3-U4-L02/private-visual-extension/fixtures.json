@@ -1,0 +1,176 @@
+{
+  "reference": "import json\n\ndef read_mails(text,keyword,mode):\n    if not keyword or mode not in (\"全部\",\"未读\"):return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or len(rows)>6:return None\n    for r in rows:\n        if not isinstance(r,dict) or not isinstance(r.get(\"发件人\"),str) or not r[\"发件人\"].strip() or not isinstance(r.get(\"主题\"),str) or not r[\"主题\"].strip() or type(r.get(\"已读\")) is not bool:return None\n    return rows\n\ndef select(rows,keyword,mode):\n    return [r for r in rows if keyword in r[\"主题\"] and (mode==\"全部\" or not r[\"已读\"])]\n\ndef experiment(text,keyword,mode):\n    keyword=keyword.strip();mode=mode.strip()\n    rows=read_mails(text,keyword,mode)\n    if rows is None:\n        print(\"模拟邮件输入错误：非空关键词、全部/未读、最多6条虚构邮件及布尔已读状态。\");return\n    selected=select(rows,keyword,mode)\n    print(\"本地模拟邮件筛选（未连接真实邮箱）\")\n    print(\"旧筛选结果：\")\n    for r in selected:print(r[\"发件人\"]+\"：\"+r[\"主题\"])\n    if not selected:print(\"没有匹配的邮件\")\n    unread=sum(not r[\"已读\"] for r in selected)\n    print(f\"匹配数：{len(selected)}；匹配的未读：{unread}\")\n    print(\"每个方块对应匹配示例邮件，大圆标记未读。\")\n    for i,r in enumerate(selected):\n        x=35+i*70\n        print(f\"POLYGON {x},105 {x+55},105 {x+55},175 {x},175\")\n        if not r[\"已读\"]:print(f\"DOT {x+27} 80 12\")\n\nexperiment(text,keyword,mode)",
+  "lesson": {
+    "id": "P3-U4-L02",
+    "title": "筛选邮件模拟数据",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "按星期筛虚构任务后，再学习两条件筛选。这里使用合成邮件示例，不连接真实邮箱，也不发送任何消息。",
+    "objectives": [
+      "验证虚构邮件JSON结构、主题与布尔已读状态。",
+      "主题包含关键词且满足全部/未读模式；保持原记录顺序。",
+      "比较筛选前后和匹配未读数，真实图形验证两个条件。"
+    ],
+    "story": "虚构组员收到几张合成通知卡片，用关键词和已读状态找出需要查看的示例。不会读任何真实邮箱。",
+    "concept": "关键词匹配只检查主题，未读模式还必须满足已读为false；两个条件用and结合。全模式不限制已读状态。空关键词或非法模式应提示，未匹配不代表错误。",
+    "summary": "组合条件可精确筛选，原始合成记录不改，不连接邮箱、不读取个人通信。",
+    "next": {
+      "id": "P3-U4-L03",
+      "title": "表格批量转换"
+    },
+    "fields": [
+      {
+        "key": "text",
+        "label": "仅虚构邮件JSON（勿粘贴真实邮件）",
+        "kind": "text",
+        "initial": "[{\"发件人\":\"老师\",\"主题\":\"作业提醒\",\"已读\":false},{\"发件人\":\"班长\",\"主题\":\"课程通知\",\"已读\":true},{\"发件人\":\"同学\",\"主题\":\"作业答案\",\"已读\":false}]"
+      },
+      {
+        "key": "keyword",
+        "label": "主题关键词",
+        "kind": "text",
+        "initial": "作业"
+      },
+      {
+        "key": "mode",
+        "label": "全部或未读",
+        "kind": "text",
+        "initial": "全部"
+      }
+    ],
+    "demo": {
+      "source": "import json\n\ndef read_mails(text,keyword,mode):\n    if not keyword or mode not in (\"全部\",\"未读\"):return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or len(rows)>6:return None\n    for r in rows:\n        if not isinstance(r,dict) or not isinstance(r.get(\"发件人\"),str) or not r[\"发件人\"].strip() or not isinstance(r.get(\"主题\"),str) or not r[\"主题\"].strip() or type(r.get(\"已读\")) is not bool:return None\n    return rows\n\ndef select(rows,keyword,mode):\n    return [r for r in rows if keyword in r[\"主题\"] and (mode==\"全部\" or not r[\"已读\"])]\n\ndef experiment(text,keyword,mode):\n    keyword=keyword.strip();mode=mode.strip()\n    rows=read_mails(text,keyword,mode)\n    if rows is None:\n        print(\"模拟邮件输入错误：非空关键词、全部/未读、最多6条虚构邮件及布尔已读状态。\");return\n    selected=select(rows,keyword,mode)\n    print(\"本地模拟邮件筛选（未连接真实邮箱）\")\n    print(\"旧筛选结果：\")\n    for r in selected:print(r[\"发件人\"]+\"：\"+r[\"主题\"])\n    if not selected:print(\"没有匹配的邮件\")\n    unread=sum(not r[\"已读\"] for r in selected)\n    print(f\"匹配数：{len(selected)}；匹配的未读：{unread}\")\n    print(\"每个方块对应匹配示例邮件，大圆标记未读。\")\n    for i,r in enumerate(selected):\n        x=35+i*70\n        print(f\"POLYGON {x},105 {x+55},105 {x+55},175 {x},175\")\n        if not r[\"已读\"]:print(f\"DOT {x+27} 80 12\")\n\nexperiment(text,keyword,mode)",
+      "inputs": {
+        "text": "[{\"发件人\":\"老师\",\"主题\":\"作业提醒\",\"已读\":false},{\"发件人\":\"班长\",\"主题\":\"课程通知\",\"已读\":true},{\"发件人\":\"同学\",\"主题\":\"作业答案\",\"已读\":false}]",
+        "keyword": "作业",
+        "mode": "全部"
+      }
+    },
+    "gates": [
+      {
+        "title": "必须检查主题关键词",
+        "prompt": "错误程序只看已读条件，没有查关键词。恢复主题包含条件；测试匹配和不匹配。",
+        "starter": "import json\n\ndef read_mails(text,keyword,mode):\n    if not keyword or mode not in (\"全部\",\"未读\"):return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or len(rows)>6:return None\n    for r in rows:\n        if not isinstance(r,dict) or not isinstance(r.get(\"发件人\"),str) or not r[\"发件人\"].strip() or not isinstance(r.get(\"主题\"),str) or not r[\"主题\"].strip() or type(r.get(\"已读\")) is not bool:return None\n    return rows\n\ndef select(rows,keyword,mode):\n    return [r for r in rows if mode==\"全部\" or not r[\"已读\"]]\n\ndef experiment(text,keyword,mode):\n    keyword=keyword.strip();mode=mode.strip()\n    rows=read_mails(text,keyword,mode)\n    if rows is None:\n        print(\"模拟邮件输入错误：非空关键词、全部/未读、最多6条虚构邮件及布尔已读状态。\");return\n    selected=select(rows,keyword,mode)\n    print(\"本地模拟邮件筛选（未连接真实邮箱）\")\n    print(\"旧筛选结果：\")\n    for r in selected:print(r[\"发件人\"]+\"：\"+r[\"主题\"])\n    if not selected:print(\"没有匹配的邮件\")\n    unread=sum(not r[\"已读\"] for r in selected)\n    print(f\"匹配数：{len(selected)}；匹配的未读：{unread}\")\n    print(\"每个方块对应匹配示例邮件，大圆标记未读。\")\n    for i,r in enumerate(selected):\n        x=35+i*70\n        print(f\"POLYGON {x},105 {x+55},105 {x+55},175 {x},175\")\n        if not r[\"已读\"]:print(f\"DOT {x+27} 80 12\")\n\nexperiment(text,keyword,mode)",
+        "hints": [
+          "关键词只能匹配主题。",
+          "符合模式还要符合关键词。",
+          "恢复 keyword in r[\"主题\"] and (...)。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "[{\"发件人\":\"老师\",\"主题\":\"作业提醒\",\"已读\":false},{\"发件人\":\"班长\",\"主题\":\"课程通知\",\"已读\":true},{\"发件人\":\"同学\",\"主题\":\"作业答案\",\"已读\":false}]",
+              "keyword": "作业",
+              "mode": "全部"
+            },
+            "output": "本地模拟邮件筛选（未连接真实邮箱）\n旧筛选结果：\n老师：作业提醒\n同学：作业答案\n匹配数：2；匹配的未读：2\n每个方块对应匹配示例邮件，大圆标记未读。\nPOLYGON 35,105 90,105 90,175 35,175\nDOT 62 80 12\nPOLYGON 105,105 160,105 160,175 105,175\nDOT 132 80 12"
+          },
+          {
+            "inputs": {
+              "text": "[{\"发件人\":\"老师\",\"主题\":\"作业提醒\",\"已读\":false},{\"发件人\":\"班长\",\"主题\":\"课程通知\",\"已读\":true}]",
+              "keyword": "课程",
+              "mode": "全部"
+            },
+            "output": "本地模拟邮件筛选（未连接真实邮箱）\n旧筛选结果：\n班长：课程通知\n匹配数：1；匹配的未读：0\n每个方块对应匹配示例邮件，大圆标记未读。\nPOLYGON 35,105 90,105 90,175 35,175"
+          },
+          {
+            "inputs": {
+              "text": "[{\"发件人\":\"老师\",\"主题\":\"作业提醒\",\"已读\":false},{\"发件人\":\"班长\",\"主题\":\"课程通知\",\"已读\":true}]",
+              "keyword": "课程",
+              "mode": "未读"
+            },
+            "output": "本地模拟邮件筛选（未连接真实邮箱）\n旧筛选结果：\n没有匹配的邮件\n匹配数：0；匹配的未读：0\n每个方块对应匹配示例邮件，大圆标记未读。"
+          },
+          {
+            "inputs": {
+              "text": "[{\"发件人\":\"老师\",\"主题\":\"作业提醒\",\"已读\":false}]",
+              "keyword": "新闻",
+              "mode": "全部"
+            },
+            "output": "本地模拟邮件筛选（未连接真实邮箱）\n旧筛选结果：\n没有匹配的邮件\n匹配数：0；匹配的未读：0\n每个方块对应匹配示例邮件，大圆标记未读。"
+          },
+          {
+            "inputs": {
+              "text": "[{\"发件人\":\"老师\",\"主题\":\"作业提醒\",\"已读\":false}]",
+              "keyword": "作业",
+              "mode": "全部"
+            },
+            "output": "本地模拟邮件筛选（未连接真实邮箱）\n旧筛选结果：\n老师：作业提醒\n匹配数：1；匹配的未读：1\n每个方块对应匹配示例邮件，大圆标记未读。\nPOLYGON 35,105 90,105 90,175 35,175\nDOT 62 80 12"
+          },
+          {
+            "inputs": {
+              "text": "[{\"发件人\":\"老师\",\"主题\":\"作业提醒\",\"已读\":false}]",
+              "keyword": "",
+              "mode": "全部"
+            },
+            "output": "模拟邮件输入错误：非空关键词、全部/未读、最多6条虚构邮件及布尔已读状态。"
+          }
+        ]
+      },
+      {
+        "title": "未读模式只留未读邮件",
+        "prompt": "错误程序忽略模式。修复条件，检查已读匹配不应在未读模式显示。",
+        "starter": "import json\n\ndef read_mails(text,keyword,mode):\n    if not keyword or mode not in (\"全部\",\"未读\"):return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or len(rows)>6:return None\n    for r in rows:\n        if not isinstance(r,dict) or not isinstance(r.get(\"发件人\"),str) or not r[\"发件人\"].strip() or not isinstance(r.get(\"主题\"),str) or not r[\"主题\"].strip() or type(r.get(\"已读\")) is not bool:return None\n    return rows\n\ndef select(rows,keyword,mode):\n    return [r for r in rows if keyword in r[\"主题\"]]\n\ndef experiment(text,keyword,mode):\n    keyword=keyword.strip();mode=mode.strip()\n    rows=read_mails(text,keyword,mode)\n    if rows is None:\n        print(\"模拟邮件输入错误：非空关键词、全部/未读、最多6条虚构邮件及布尔已读状态。\");return\n    selected=select(rows,keyword,mode)\n    print(\"本地模拟邮件筛选（未连接真实邮箱）\")\n    print(\"旧筛选结果：\")\n    for r in selected:print(r[\"发件人\"]+\"：\"+r[\"主题\"])\n    if not selected:print(\"没有匹配的邮件\")\n    unread=sum(not r[\"已读\"] for r in selected)\n    print(f\"匹配数：{len(selected)}；匹配的未读：{unread}\")\n    print(\"每个方块对应匹配示例邮件，大圆标记未读。\")\n    for i,r in enumerate(selected):\n        x=35+i*70\n        print(f\"POLYGON {x},105 {x+55},105 {x+55},175 {x},175\")\n        if not r[\"已读\"]:print(f\"DOT {x+27} 80 12\")\n\nexperiment(text,keyword,mode)",
+        "hints": [
+          "全部模式不限已读。",
+          "未读模式要求 not r[\"已读\"]。",
+          "关键词和模式条件同时满足。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "[{\"发件人\":\"老师\",\"主题\":\"作业提醒\",\"已读\":false},{\"发件人\":\"班长\",\"主题\":\"作业通知\",\"已读\":true}]",
+              "keyword": "作业",
+              "mode": "未读"
+            },
+            "output": "本地模拟邮件筛选（未连接真实邮箱）\n旧筛选结果：\n老师：作业提醒\n匹配数：1；匹配的未读：1\n每个方块对应匹配示例邮件，大圆标记未读。\nPOLYGON 35,105 90,105 90,175 35,175\nDOT 62 80 12"
+          },
+          {
+            "inputs": {
+              "text": "[{\"发件人\":\"老师\",\"主题\":\"作业提醒\",\"已读\":false},{\"发件人\":\"班长\",\"主题\":\"作业通知\",\"已读\":true}]",
+              "keyword": "作业",
+              "mode": "全部"
+            },
+            "output": "本地模拟邮件筛选（未连接真实邮箱）\n旧筛选结果：\n老师：作业提醒\n班长：作业通知\n匹配数：2；匹配的未读：1\n每个方块对应匹配示例邮件，大圆标记未读。\nPOLYGON 35,105 90,105 90,175 35,175\nDOT 62 80 12\nPOLYGON 105,105 160,105 160,175 105,175"
+          },
+          {
+            "inputs": {
+              "text": "[{\"发件人\":\"班长\",\"主题\":\"课程通知\",\"已读\":true}]",
+              "keyword": "课程",
+              "mode": "未读"
+            },
+            "output": "本地模拟邮件筛选（未连接真实邮箱）\n旧筛选结果：\n没有匹配的邮件\n匹配数：0；匹配的未读：0\n每个方块对应匹配示例邮件，大圆标记未读。"
+          },
+          {
+            "inputs": {
+              "text": "[{\"发件人\":\"老师\",\"主题\":\"作业提醒\",\"已读\":false}]",
+              "keyword": "作业",
+              "mode": "随便"
+            },
+            "output": "模拟邮件输入错误：非空关键词、全部/未读、最多6条虚构邮件及布尔已读状态。"
+          },
+          {
+            "inputs": {
+              "text": "[{\"发件人\":\"假名\",\"主题\":\"作业\",\"已读\":1}]",
+              "keyword": "作业",
+              "mode": "未读"
+            },
+            "output": "模拟邮件输入错误：非空关键词、全部/未读、最多6条虚构邮件及布尔已读状态。"
+          },
+          {
+            "inputs": {
+              "text": "[]",
+              "keyword": "作业",
+              "mode": "全部"
+            },
+            "output": "本地模拟邮件筛选（未连接真实邮箱）\n旧筛选结果：\n没有匹配的邮件\n匹配数：0；匹配的未读：0\n每个方块对应匹配示例邮件，大圆标记未读。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给模拟邮件筛选器取名，修复未读图标显示。仅修改虚构记录，比较多个关键词与全部/未读模式；测试无匹配、错误模式和不正确的布尔值，不输入真实邮件或账号。",
+      "starter": "import json\n\ndef read_mails(text,keyword,mode):\n    if not keyword or mode not in (\"全部\",\"未读\"):return None\n    try:rows=json.loads(text)\n    except ValueError:return None\n    if not isinstance(rows,list) or len(rows)>6:return None\n    for r in rows:\n        if not isinstance(r,dict) or not isinstance(r.get(\"发件人\"),str) or not r[\"发件人\"].strip() or not isinstance(r.get(\"主题\"),str) or not r[\"主题\"].strip() or type(r.get(\"已读\")) is not bool:return None\n    return rows\n\ndef select(rows,keyword,mode):\n    return [r for r in rows if keyword in r[\"主题\"] and (mode==\"全部\" or not r[\"已读\"])]\n\ndef experiment(text,keyword,mode):\n    keyword=keyword.strip();mode=mode.strip()\n    rows=read_mails(text,keyword,mode)\n    if rows is None:\n        print(\"模拟邮件输入错误：非空关键词、全部/未读、最多6条虚构邮件及布尔已读状态。\");return\n    selected=select(rows,keyword,mode)\n    print(\"本地模拟邮件筛选（未连接真实邮箱）\")\n    print(\"旧筛选结果：\")\n    for r in selected:print(r[\"发件人\"]+\"：\"+r[\"主题\"])\n    if not selected:print(\"没有匹配的邮件\")\n    unread=sum(not r[\"已读\"] for r in selected)\n    print(f\"匹配数：{len(selected)}；匹配的未读：{unread}\")\n    print(\"每个方块对应匹配示例邮件，大圆标记未读。\")\n    for i,r in enumerate(selected):\n        x=35+i*70\n        print(f\"POLYGON {x},105 {x+55},105 {x+55},175 {x},175\")\n        pass  # TODO: 显示未读标记\n\nexperiment(text,keyword,mode)"
+    }
+  }
+}

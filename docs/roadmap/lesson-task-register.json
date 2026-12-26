@@ -5235,7 +5235,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:59 私有图形课堂：继承#342 5旧fixture，虚构JSON星期精确筛选、严格bool完成及真实任务卡/标记。native12/12错3+2/10885独立检查/10练习，原V2双关6+6/10真实图及草稿重开三视口。 证据 docs/roadmap/evidence/P3-U4-L01/private-visual-extension/。关闭preview和普通入口404，未注册、未录音、正式独立审核仍待。"
     },
     {
       "id": "P3-U4-L02",
@@ -5263,7 +5263,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:59 私有图形课堂：继承#346 6旧fixture，仅合成邮件JSON，不接真实邮箱，主题关键词+未读筛选与实际标记。native12/12错4+2/9330独立筛选/10练习，原V2实际6+6/10/图/草稿三视口。 证据 docs/roadmap/evidence/P3-U4-L02/private-visual-extension/。关闭preview和普通入口404，未注册、未录音、正式独立审核仍待。"
     },
     {
       "id": "P3-U4-L03",
@@ -5291,7 +5291,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:59 私有图形课堂：继承#348 5旧fixture，真实CSV读表及JSON回读、完整字段和批量转换图。native12/12错4+2/16275实际CSV/JSON roundtrip/10练习，原V2实际6+6/10/图/草稿三视口。 证据 docs/roadmap/evidence/P3-U4-L03/private-visual-extension/。关闭preview和普通入口404，未注册、未录音、正式独立审核仍待。"
     },
     {
       "id": "P3-U4-L04",
@@ -5319,7 +5319,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:59 私有图形课堂：继承#352 6旧fixture，真实Python logging仅写入StringIO虚构时间内存事件，精确级别筛选计数，未读取真实系统日志。native12/12错4+2/484内存日志检查/10练习，原V2实际6+6/10/图/草稿三视口。 证据 docs/roadmap/evidence/P3-U4-L04/private-visual-extension/。关闭preview和普通入口404，未注册、未录音、正式独立审核仍待。"
     },
     {
       "id": "P3-U4-L05",
@@ -5347,7 +5347,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:59 私有图形课堂：继承#355 5旧fixture，虚拟HH:MM转换当天分钟、<=到期，真实虚拟时钟图，不实际安排通知。native12/12错3+3/10080分钟对照/10，原V2实际6+6/10/图/草稿三视口。 证据 docs/roadmap/evidence/P3-U4-L05/private-visual-extension/。关闭preview和普通入口404，未注册、未录音、正式独立审核仍待。"
     },
     {
       "id": "P3-U4-L06",
@@ -5375,7 +5375,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 12:59 私有图形课堂：继承#358 6旧fixture，虚构任务+虚拟提醒真实汇总，严格星期/完成和分钟比较，真实清单/时轴。native12/12错2+3/9065组合/10，原V2实际6+6/10/图/草稿三视口。 证据 docs/roadmap/evidence/P3-U4-L06/private-visual-extension/。关闭preview和普通入口404，未注册、未录音、正式独立审核仍待。 12:59 私有图形课堂独立项目：真实三个虚构模块：按日任务、按关键词匹配未读合成邮件、按虚拟时钟到期；真实temporary CSV和JSON汇总文件分别写入回读、实际四柱，自动清理；native12/12错3+2/2880独立汇总与真实双格式roundtrip/10练习；V2原课堂实际6+6/10/图/草稿三视口。与L06不同ID和练习，不访问真实账户或发通知。 证据 docs/roadmap/evidence/P3-U4-PROJECT/private-visual-extension/。关闭preview和普通入口404，未注册、未录音、正式独立审核仍待。"
     },
     {
       "id": "C0-U1-L01",
