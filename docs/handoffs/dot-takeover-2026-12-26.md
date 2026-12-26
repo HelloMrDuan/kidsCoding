@@ -55,3 +55,6 @@ U3固定预置转写、文本歧义不确定、规则机器人和多轮清空、
 
 ### 原A0-U1-L01课堂恢复复验
 重新拉取干净开发分支后，原历史Classify trial实际Next本地服务+Chromium三视口5项×3=15实测（6题有理由/少理由/收音机反例/自创无理由/访客草稿重开与独立context空白），原L01 200，未注册L02 404、0外部请求。见 docs/roadmap/evidence/A0-U1-trusted-synthetic-classifier-spike/original-classify-trial-regression/。没有修改原课堂代码或正式范围，没有真实学生登录或正式复审。
+
+### A1-U1/U2继承与接续
+原#453/#454试点、#457第二批L06源码保留、16原单测及实际原试点两视口9项浏览器回归通过，第一批5/6→6/6练习、第二批4/6→5/6 S2误判及owner草稿/复验资格/存储失败/窄屏错误正常。A1-U2新七固定Python数据参考420真实Pyodide正反例，8:2总体80%、少见0%、类别平均50%，保留独立复验和模型卡局限，不宣称通用泛化。证据 A1-U1-inherited-real-classroom-regression 与 A1-U2-trusted-metrics-browser-spike，0外部请求，未真实学员账号、未语音、未注册或发布。

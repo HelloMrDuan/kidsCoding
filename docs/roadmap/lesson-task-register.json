@@ -8751,7 +8751,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 继承已合并#453/#454、#457原固定Pyodide试点与owner草稿，L06两原单测套16/16、两视口原课堂真实9项回归（5/6→6/6练习、第二批4/6→5/6 S2误判，原草稿/失败/窄屏），零外部请求。见 docs/roadmap/evidence/A1-U1-inherited-real-classroom-regression/。原状态不变，非独立正式审核。"
     },
     {
       "id": "A1-U1-L02",
@@ -8779,7 +8779,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 继承已合并#453/#454、#457原固定Pyodide试点与owner草稿，L06两原单测套16/16、两视口原课堂真实9项回归（5/6→6/6练习、第二批4/6→5/6 S2误判，原草稿/失败/窄屏），零外部请求。见 docs/roadmap/evidence/A1-U1-inherited-real-classroom-regression/。原状态不变，非独立正式审核。"
     },
     {
       "id": "A1-U1-L03",
@@ -8807,7 +8807,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 继承已合并#453/#454、#457原固定Pyodide试点与owner草稿，L06两原单测套16/16、两视口原课堂真实9项回归（5/6→6/6练习、第二批4/6→5/6 S2误判，原草稿/失败/窄屏），零外部请求。见 docs/roadmap/evidence/A1-U1-inherited-real-classroom-regression/。原状态不变，非独立正式审核。"
     },
     {
       "id": "A1-U1-L04",
@@ -8835,7 +8835,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 继承已合并#453/#454、#457原固定Pyodide试点与owner草稿，L06两原单测套16/16、两视口原课堂真实9项回归（5/6→6/6练习、第二批4/6→5/6 S2误判，原草稿/失败/窄屏），零外部请求。见 docs/roadmap/evidence/A1-U1-inherited-real-classroom-regression/。原状态不变，非独立正式审核。"
     },
     {
       "id": "A1-U1-L05",
@@ -8863,7 +8863,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 继承已合并#453/#454、#457原固定Pyodide试点与owner草稿，L06两原单测套16/16、两视口原课堂真实9项回归（5/6→6/6练习、第二批4/6→5/6 S2误判，原草稿/失败/窄屏），零外部请求。见 docs/roadmap/evidence/A1-U1-inherited-real-classroom-regression/。原状态不变，非独立正式审核。"
     },
     {
       "id": "A1-U1-L06",
@@ -8891,7 +8891,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "4号：/learn/ai-python-lab-u1-l06/A1-U1-L06 水果分类综合项目：第二批复验 PR #457（首席裁定正式课名，不再用手写数字识别实验）；第二批固定合成样本 S1-S6，与原始 30 条无一行重合；复验成绩 v1 4/6、v2 5/6（固定合成复验数据，不得宣传为严格盲测或真实泛化准确率）；本机草稿保存与刷新恢复已加，刷新或恢复默认代码不恢复未用于调规则的复验资格；V2 品牌 token 已应用于本页（以代码与三端截图为准），视觉符合性待独立视觉复核，不宣称通过；专属 Vitest 与 Playwright 规格已纳入正式 CI；未合并，未发布，独立人工教研复核未完成，保持 in_review，catalogStatus 仍为 outline_not_playable。"
+      "notes": "4号：/learn/ai-python-lab-u1-l06/A1-U1-L06 水果分类综合项目：第二批复验 PR #457（首席裁定正式课名，不再用手写数字识别实验）；第二批固定合成样本 S1-S6，与原始 30 条无一行重合；复验成绩 v1 4/6、v2 5/6（固定合成复验数据，不得宣传为严格盲测或真实泛化准确率）；本机草稿保存与刷新恢复已加，刷新或恢复默认代码不恢复未用于调规则的复验资格；V2 品牌 token 已应用于本页（以代码与三端截图为准），视觉符合性待独立视觉复核，不宣称通过；专属 Vitest 与 Playwright 规格已纳入正式 CI；未合并，未发布，独立人工教研复核未完成，保持 in_review，catalogStatus 仍为 outline_not_playable。 2026-12-26 继承已合并#453/#454、#457原固定Pyodide试点与owner草稿，L06两原单测套16/16、两视口原课堂真实9项回归（5/6→6/6练习、第二批4/6→5/6 S2误判，原草稿/失败/窄屏），零外部请求。见 docs/roadmap/evidence/A1-U1-inherited-real-classroom-regression/。原状态不变，非独立正式审核。"
     },
     {
       "id": "A1-U2-L01",
@@ -8919,7 +8919,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 七可信固定数据清洗/不均衡/过拟合/评估/错误复盘/模型卡参考，真实Pyodide三视口420正反例，8:2常见/少见控制80%总体与0%少见召回、50%类别平均；见 docs/roadmap/evidence/A1-U2-trusted-metrics-browser-spike/。非真实泛化或正式课堂/语音/开放，todo保持。"
     },
     {
       "id": "A1-U2-L02",
@@ -8947,7 +8947,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 七可信固定数据清洗/不均衡/过拟合/评估/错误复盘/模型卡参考，真实Pyodide三视口420正反例，8:2常见/少见控制80%总体与0%少见召回、50%类别平均；见 docs/roadmap/evidence/A1-U2-trusted-metrics-browser-spike/。非真实泛化或正式课堂/语音/开放，todo保持。"
     },
     {
       "id": "A1-U2-L03",
@@ -8975,7 +8975,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 七可信固定数据清洗/不均衡/过拟合/评估/错误复盘/模型卡参考，真实Pyodide三视口420正反例，8:2常见/少见控制80%总体与0%少见召回、50%类别平均；见 docs/roadmap/evidence/A1-U2-trusted-metrics-browser-spike/。非真实泛化或正式课堂/语音/开放，todo保持。"
     },
     {
       "id": "A1-U2-L04",
@@ -9003,7 +9003,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 七可信固定数据清洗/不均衡/过拟合/评估/错误复盘/模型卡参考，真实Pyodide三视口420正反例，8:2常见/少见控制80%总体与0%少见召回、50%类别平均；见 docs/roadmap/evidence/A1-U2-trusted-metrics-browser-spike/。非真实泛化或正式课堂/语音/开放，todo保持。"
     },
     {
       "id": "A1-U2-L05",
@@ -9031,7 +9031,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 七可信固定数据清洗/不均衡/过拟合/评估/错误复盘/模型卡参考，真实Pyodide三视口420正反例，8:2常见/少见控制80%总体与0%少见召回、50%类别平均；见 docs/roadmap/evidence/A1-U2-trusted-metrics-browser-spike/。非真实泛化或正式课堂/语音/开放，todo保持。"
     },
     {
       "id": "A1-U2-L06",
@@ -9059,7 +9059,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 七可信固定数据清洗/不均衡/过拟合/评估/错误复盘/模型卡参考，真实Pyodide三视口420正反例，8:2常见/少见控制80%总体与0%少见召回、50%类别平均；见 docs/roadmap/evidence/A1-U2-trusted-metrics-browser-spike/。非真实泛化或正式课堂/语音/开放，todo保持。"
     },
     {
       "id": "A1-U3-L01",

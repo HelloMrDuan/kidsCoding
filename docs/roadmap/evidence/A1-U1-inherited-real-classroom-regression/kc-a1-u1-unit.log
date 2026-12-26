@@ -1,0 +1,9 @@
+
+ RUN  v4.1.2 apps/web
+
+················
+
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+   Start at  16:31:10
+   Duration  1.50s (transform 165ms, setup 250ms, import 132ms, tests 13ms, environment 1.82s)
