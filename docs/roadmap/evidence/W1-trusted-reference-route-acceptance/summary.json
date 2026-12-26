@@ -1,0 +1,52 @@
+{
+  "scope": "fixed original trusted references only, not actual V2 classroom or arbitrary student sandbox",
+  "units": [
+    {
+      "unit": "W1-U1",
+      "positive": 210,
+      "negative": 210,
+      "browserCases": 420,
+      "externalRequests": 0
+    },
+    {
+      "unit": "W1-U2",
+      "positive": 210,
+      "negative": 210,
+      "browserCases": 420,
+      "externalRequests": 0
+    },
+    {
+      "unit": "W1-U3",
+      "positive": 210,
+      "negative": 210,
+      "browserCases": 420,
+      "externalRequests": 0
+    },
+    {
+      "unit": "W1-U4",
+      "positive": 60,
+      "negative": 60,
+      "browserCases": 120,
+      "performanceComparisons": 30,
+      "performanceNegative": 30,
+      "disposableGitRepos": 10,
+      "offlineArchives": 20,
+      "archiveReopenedTests": 80,
+      "externalRequests": 0
+    }
+  ],
+  "totals": {
+    "interactionPositive": 690,
+    "interactionNegative": 690,
+    "interactionBrowserCases": 1380,
+    "performanceComparisons": 30,
+    "performanceNegative": 30,
+    "disposableGitRepos": 10,
+    "offlineArchives": 20,
+    "archiveReopenedTests": 80,
+    "externalRequests": 0
+  },
+  "formalCatalogChanged": false,
+  "productionApproved": false,
+  "recordingAuthorized": false
+}

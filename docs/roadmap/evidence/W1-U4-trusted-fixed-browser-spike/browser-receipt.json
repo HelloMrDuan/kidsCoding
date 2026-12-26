@@ -1,0 +1,2838 @@
+{
+  "scope": "trusted local reopened export and fixed synthetic performance workload. Not browser Git, student content, real collaboration, or actual release.",
+  "browser": "145.0.7632.6",
+  "localRequests": 240,
+  "externalRequests": [],
+  "rejectedRequests": [],
+  "runtimeErrors": [],
+  "gameRows": [
+    {
+      "theme": "星空",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 375,
+      "observed": {
+        "title": "星空-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "星空",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 375,
+      "observed": {
+        "title": "星空-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "星空",
+      "kind": "project",
+      "variant": "good",
+      "width": 375,
+      "observed": {
+        "title": "星空-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "星空",
+      "kind": "project",
+      "variant": "bad",
+      "width": 375,
+      "observed": {
+        "title": "星空-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "树叶",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 375,
+      "observed": {
+        "title": "树叶-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "树叶",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 375,
+      "observed": {
+        "title": "树叶-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "树叶",
+      "kind": "project",
+      "variant": "good",
+      "width": 375,
+      "observed": {
+        "title": "树叶-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "树叶",
+      "kind": "project",
+      "variant": "bad",
+      "width": 375,
+      "observed": {
+        "title": "树叶-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "地图",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 375,
+      "observed": {
+        "title": "地图-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "地图",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 375,
+      "observed": {
+        "title": "地图-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "地图",
+      "kind": "project",
+      "variant": "good",
+      "width": 375,
+      "observed": {
+        "title": "地图-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "地图",
+      "kind": "project",
+      "variant": "bad",
+      "width": 375,
+      "observed": {
+        "title": "地图-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "山峰",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 375,
+      "observed": {
+        "title": "山峰-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "山峰",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 375,
+      "observed": {
+        "title": "山峰-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "山峰",
+      "kind": "project",
+      "variant": "good",
+      "width": 375,
+      "observed": {
+        "title": "山峰-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "山峰",
+      "kind": "project",
+      "variant": "bad",
+      "width": 375,
+      "observed": {
+        "title": "山峰-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "风车",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 375,
+      "observed": {
+        "title": "风车-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "风车",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 375,
+      "observed": {
+        "title": "风车-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "风车",
+      "kind": "project",
+      "variant": "good",
+      "width": 375,
+      "observed": {
+        "title": "风车-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "风车",
+      "kind": "project",
+      "variant": "bad",
+      "width": 375,
+      "observed": {
+        "title": "风车-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "纸船",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 375,
+      "observed": {
+        "title": "纸船-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "纸船",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 375,
+      "observed": {
+        "title": "纸船-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "纸船",
+      "kind": "project",
+      "variant": "good",
+      "width": 375,
+      "observed": {
+        "title": "纸船-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "纸船",
+      "kind": "project",
+      "variant": "bad",
+      "width": 375,
+      "observed": {
+        "title": "纸船-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "彩虹",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 375,
+      "observed": {
+        "title": "彩虹-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "彩虹",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 375,
+      "observed": {
+        "title": "彩虹-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "彩虹",
+      "kind": "project",
+      "variant": "good",
+      "width": 375,
+      "observed": {
+        "title": "彩虹-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "彩虹",
+      "kind": "project",
+      "variant": "bad",
+      "width": 375,
+      "observed": {
+        "title": "彩虹-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "图书",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 375,
+      "observed": {
+        "title": "图书-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "图书",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 375,
+      "observed": {
+        "title": "图书-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "图书",
+      "kind": "project",
+      "variant": "good",
+      "width": 375,
+      "observed": {
+        "title": "图书-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "图书",
+      "kind": "project",
+      "variant": "bad",
+      "width": 375,
+      "observed": {
+        "title": "图书-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "水滴",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 375,
+      "observed": {
+        "title": "水滴-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "水滴",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 375,
+      "observed": {
+        "title": "水滴-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "水滴",
+      "kind": "project",
+      "variant": "good",
+      "width": 375,
+      "observed": {
+        "title": "水滴-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "水滴",
+      "kind": "project",
+      "variant": "bad",
+      "width": 375,
+      "observed": {
+        "title": "水滴-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "种子",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 375,
+      "observed": {
+        "title": "种子-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "种子",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 375,
+      "observed": {
+        "title": "种子-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "种子",
+      "kind": "project",
+      "variant": "good",
+      "width": 375,
+      "observed": {
+        "title": "种子-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "种子",
+      "kind": "project",
+      "variant": "bad",
+      "width": 375,
+      "observed": {
+        "title": "种子-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "星空",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 768,
+      "observed": {
+        "title": "星空-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "星空",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 768,
+      "observed": {
+        "title": "星空-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "星空",
+      "kind": "project",
+      "variant": "good",
+      "width": 768,
+      "observed": {
+        "title": "星空-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "星空",
+      "kind": "project",
+      "variant": "bad",
+      "width": 768,
+      "observed": {
+        "title": "星空-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "树叶",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 768,
+      "observed": {
+        "title": "树叶-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "树叶",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 768,
+      "observed": {
+        "title": "树叶-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "树叶",
+      "kind": "project",
+      "variant": "good",
+      "width": 768,
+      "observed": {
+        "title": "树叶-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "树叶",
+      "kind": "project",
+      "variant": "bad",
+      "width": 768,
+      "observed": {
+        "title": "树叶-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "地图",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 768,
+      "observed": {
+        "title": "地图-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "地图",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 768,
+      "observed": {
+        "title": "地图-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "地图",
+      "kind": "project",
+      "variant": "good",
+      "width": 768,
+      "observed": {
+        "title": "地图-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "地图",
+      "kind": "project",
+      "variant": "bad",
+      "width": 768,
+      "observed": {
+        "title": "地图-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "山峰",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 768,
+      "observed": {
+        "title": "山峰-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "山峰",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 768,
+      "observed": {
+        "title": "山峰-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "山峰",
+      "kind": "project",
+      "variant": "good",
+      "width": 768,
+      "observed": {
+        "title": "山峰-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "山峰",
+      "kind": "project",
+      "variant": "bad",
+      "width": 768,
+      "observed": {
+        "title": "山峰-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "风车",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 768,
+      "observed": {
+        "title": "风车-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "风车",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 768,
+      "observed": {
+        "title": "风车-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "风车",
+      "kind": "project",
+      "variant": "good",
+      "width": 768,
+      "observed": {
+        "title": "风车-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "风车",
+      "kind": "project",
+      "variant": "bad",
+      "width": 768,
+      "observed": {
+        "title": "风车-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "纸船",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 768,
+      "observed": {
+        "title": "纸船-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "纸船",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 768,
+      "observed": {
+        "title": "纸船-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "纸船",
+      "kind": "project",
+      "variant": "good",
+      "width": 768,
+      "observed": {
+        "title": "纸船-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "纸船",
+      "kind": "project",
+      "variant": "bad",
+      "width": 768,
+      "observed": {
+        "title": "纸船-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "彩虹",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 768,
+      "observed": {
+        "title": "彩虹-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "彩虹",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 768,
+      "observed": {
+        "title": "彩虹-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "彩虹",
+      "kind": "project",
+      "variant": "good",
+      "width": 768,
+      "observed": {
+        "title": "彩虹-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "彩虹",
+      "kind": "project",
+      "variant": "bad",
+      "width": 768,
+      "observed": {
+        "title": "彩虹-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "图书",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 768,
+      "observed": {
+        "title": "图书-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "图书",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 768,
+      "observed": {
+        "title": "图书-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "图书",
+      "kind": "project",
+      "variant": "good",
+      "width": 768,
+      "observed": {
+        "title": "图书-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "图书",
+      "kind": "project",
+      "variant": "bad",
+      "width": 768,
+      "observed": {
+        "title": "图书-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "水滴",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 768,
+      "observed": {
+        "title": "水滴-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "水滴",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 768,
+      "observed": {
+        "title": "水滴-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "水滴",
+      "kind": "project",
+      "variant": "good",
+      "width": 768,
+      "observed": {
+        "title": "水滴-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "水滴",
+      "kind": "project",
+      "variant": "bad",
+      "width": 768,
+      "observed": {
+        "title": "水滴-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "种子",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 768,
+      "observed": {
+        "title": "种子-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "种子",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 768,
+      "observed": {
+        "title": "种子-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "种子",
+      "kind": "project",
+      "variant": "good",
+      "width": 768,
+      "observed": {
+        "title": "种子-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "种子",
+      "kind": "project",
+      "variant": "bad",
+      "width": 768,
+      "observed": {
+        "title": "种子-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "星空",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 1280,
+      "observed": {
+        "title": "星空-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "星空",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 1280,
+      "observed": {
+        "title": "星空-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "星空",
+      "kind": "project",
+      "variant": "good",
+      "width": 1280,
+      "observed": {
+        "title": "星空-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "星空",
+      "kind": "project",
+      "variant": "bad",
+      "width": 1280,
+      "observed": {
+        "title": "星空-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "树叶",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 1280,
+      "observed": {
+        "title": "树叶-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "树叶",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 1280,
+      "observed": {
+        "title": "树叶-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "树叶",
+      "kind": "project",
+      "variant": "good",
+      "width": 1280,
+      "observed": {
+        "title": "树叶-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "树叶",
+      "kind": "project",
+      "variant": "bad",
+      "width": 1280,
+      "observed": {
+        "title": "树叶-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "地图",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 1280,
+      "observed": {
+        "title": "地图-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "地图",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 1280,
+      "observed": {
+        "title": "地图-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "地图",
+      "kind": "project",
+      "variant": "good",
+      "width": 1280,
+      "observed": {
+        "title": "地图-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "地图",
+      "kind": "project",
+      "variant": "bad",
+      "width": 1280,
+      "observed": {
+        "title": "地图-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "山峰",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 1280,
+      "observed": {
+        "title": "山峰-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "山峰",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 1280,
+      "observed": {
+        "title": "山峰-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "山峰",
+      "kind": "project",
+      "variant": "good",
+      "width": 1280,
+      "observed": {
+        "title": "山峰-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "山峰",
+      "kind": "project",
+      "variant": "bad",
+      "width": 1280,
+      "observed": {
+        "title": "山峰-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "风车",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 1280,
+      "observed": {
+        "title": "风车-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "风车",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 1280,
+      "observed": {
+        "title": "风车-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "风车",
+      "kind": "project",
+      "variant": "good",
+      "width": 1280,
+      "observed": {
+        "title": "风车-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "风车",
+      "kind": "project",
+      "variant": "bad",
+      "width": 1280,
+      "observed": {
+        "title": "风车-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "纸船",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 1280,
+      "observed": {
+        "title": "纸船-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "纸船",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 1280,
+      "observed": {
+        "title": "纸船-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "纸船",
+      "kind": "project",
+      "variant": "good",
+      "width": 1280,
+      "observed": {
+        "title": "纸船-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "纸船",
+      "kind": "project",
+      "variant": "bad",
+      "width": 1280,
+      "observed": {
+        "title": "纸船-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "彩虹",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 1280,
+      "observed": {
+        "title": "彩虹-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "彩虹",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 1280,
+      "observed": {
+        "title": "彩虹-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "彩虹",
+      "kind": "project",
+      "variant": "good",
+      "width": 1280,
+      "observed": {
+        "title": "彩虹-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "彩虹",
+      "kind": "project",
+      "variant": "bad",
+      "width": 1280,
+      "observed": {
+        "title": "彩虹-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "图书",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 1280,
+      "observed": {
+        "title": "图书-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "图书",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 1280,
+      "observed": {
+        "title": "图书-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "图书",
+      "kind": "project",
+      "variant": "good",
+      "width": 1280,
+      "observed": {
+        "title": "图书-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "图书",
+      "kind": "project",
+      "variant": "bad",
+      "width": 1280,
+      "observed": {
+        "title": "图书-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "水滴",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 1280,
+      "observed": {
+        "title": "水滴-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "水滴",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 1280,
+      "observed": {
+        "title": "水滴-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "水滴",
+      "kind": "project",
+      "variant": "good",
+      "width": 1280,
+      "observed": {
+        "title": "水滴-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "水滴",
+      "kind": "project",
+      "variant": "bad",
+      "width": 1280,
+      "observed": {
+        "title": "水滴-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    },
+    {
+      "theme": "种子",
+      "kind": "lesson",
+      "variant": "good",
+      "width": 1280,
+      "observed": {
+        "title": "种子-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "theme": "种子",
+      "kind": "lesson",
+      "variant": "bad",
+      "width": 1280,
+      "observed": {
+        "title": "种子-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "theme": "种子",
+      "kind": "project",
+      "variant": "good",
+      "width": 1280,
+      "observed": {
+        "title": "种子-甲乙",
+        "position": "10",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "theme": "种子",
+      "kind": "project",
+      "variant": "bad",
+      "width": 1280,
+      "observed": {
+        "title": "种子-甲乙",
+        "position": "11",
+        "score": "2",
+        "pageOk": true,
+        "reset": [
+          "0",
+          "0"
+        ]
+      },
+      "pass": false
+    }
+  ],
+  "benchRows": [
+    {
+      "theme": "星空",
+      "width": 375,
+      "baselines": [
+        {
+          "elapsed": 7.0999999940395355,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.8999999910593033,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.5999999940395355,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 4.5,
+          "allocations": 36
+        },
+        {
+          "elapsed": 3,
+          "allocations": 36
+        },
+        {
+          "elapsed": 3.0999999940395355,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "树叶",
+      "width": 375,
+      "baselines": [
+        {
+          "elapsed": 4.0999999940395355,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.5999999940395355,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 4.299999997019768,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 2.8999999910593033,
+          "allocations": 36
+        },
+        {
+          "elapsed": 3.2000000029802322,
+          "allocations": 36
+        },
+        {
+          "elapsed": 3.9000000059604645,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "地图",
+      "width": 375,
+      "baselines": [
+        {
+          "elapsed": 3.2999999970197678,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.7999999970197678,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.7000000029802322,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 3.5999999940395355,
+          "allocations": 36
+        },
+        {
+          "elapsed": 3.2000000029802322,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.7999999970197678,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "山峰",
+      "width": 375,
+      "baselines": [
+        {
+          "elapsed": 3.2999999970197678,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 4.200000002980232,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.2000000029802322,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 3.2000000029802322,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.7999999970197678,
+          "allocations": 36
+        },
+        {
+          "elapsed": 4.4000000059604645,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "风车",
+      "width": 375,
+      "baselines": [
+        {
+          "elapsed": 3.2000000029802322,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 6.399999991059303,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 5.700000002980232,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 3,
+          "allocations": 36
+        },
+        {
+          "elapsed": 4.5,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.5999999940395355,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "纸船",
+      "width": 375,
+      "baselines": [
+        {
+          "elapsed": 3.4000000059604645,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 4.299999997019768,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.199999988079071,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 3.3999999910593033,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.7999999970197678,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.9000000059604645,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "彩虹",
+      "width": 375,
+      "baselines": [
+        {
+          "elapsed": 3.7000000029802322,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.0999999940395355,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 4.5999999940395355,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 3.5,
+          "allocations": 36
+        },
+        {
+          "elapsed": 3.1000000089406967,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.9000000059604645,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "图书",
+      "width": 375,
+      "baselines": [
+        {
+          "elapsed": 5,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 2.5999999940395355,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 2.7999999970197678,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 5.0999999940395355,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.5999999940395355,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.9000000059604645,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "水滴",
+      "width": 375,
+      "baselines": [
+        {
+          "elapsed": 3.199999988079071,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.1000000089406967,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.5,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 3.3999999910593033,
+          "allocations": 36
+        },
+        {
+          "elapsed": 3,
+          "allocations": 36
+        },
+        {
+          "elapsed": 4.4000000059604645,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "种子",
+      "width": 375,
+      "baselines": [
+        {
+          "elapsed": 2.9000000059604645,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 2.6000000089406967,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 2.7000000029802322,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 2.9000000059604645,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.5999999940395355,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.5,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "星空",
+      "width": 768,
+      "baselines": [
+        {
+          "elapsed": 7.399999991059303,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.2000000029802322,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 4.200000002980232,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 4,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.8999999910593033,
+          "allocations": 36
+        },
+        {
+          "elapsed": 3.2999999970197678,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "树叶",
+      "width": 768,
+      "baselines": [
+        {
+          "elapsed": 4,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 7.299999997019768,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 4.5,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 3.699999988079071,
+          "allocations": 36
+        },
+        {
+          "elapsed": 5,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.9000000059604645,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "地图",
+      "width": 768,
+      "baselines": [
+        {
+          "elapsed": 3.5999999940395355,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.9000000059604645,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 4,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 3.5,
+          "allocations": 36
+        },
+        {
+          "elapsed": 3,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.699999988079071,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "山峰",
+      "width": 768,
+      "baselines": [
+        {
+          "elapsed": 3,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.4000000059604645,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.0999999940395355,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 3.0999999940395355,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.7000000029802322,
+          "allocations": 36
+        },
+        {
+          "elapsed": 3.800000011920929,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "风车",
+      "width": 768,
+      "baselines": [
+        {
+          "elapsed": 3.0999999940395355,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 4.200000002980232,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 5.100000008940697,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 3,
+          "allocations": 36
+        },
+        {
+          "elapsed": 3.9000000059604645,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.5999999940395355,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "纸船",
+      "width": 768,
+      "baselines": [
+        {
+          "elapsed": 3.2999999970197678,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 4.200000002980232,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 2.7999999970197678,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 3.7999999970197678,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.5999999940395355,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.9000000059604645,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "彩虹",
+      "width": 768,
+      "baselines": [
+        {
+          "elapsed": 2.8999999910593033,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 2.7000000029802322,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 5.4000000059604645,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 2.8999999910593033,
+          "allocations": 36
+        },
+        {
+          "elapsed": 3.2999999970197678,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.7999999970197678,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "图书",
+      "width": 768,
+      "baselines": [
+        {
+          "elapsed": 3.199999988079071,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.2000000029802322,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 4.299999997019768,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 4.9000000059604645,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.7000000029802322,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.7000000029802322,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "水滴",
+      "width": 768,
+      "baselines": [
+        {
+          "elapsed": 3,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 4,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 4.299999997019768,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 3.8999999910593033,
+          "allocations": 36
+        },
+        {
+          "elapsed": 4.200000002980232,
+          "allocations": 36
+        },
+        {
+          "elapsed": 9.400000005960464,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "种子",
+      "width": 768,
+      "baselines": [
+        {
+          "elapsed": 3.199999988079071,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.0999999940395355,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 3.2000000029802322,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.9000000059604645,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.800000011920929,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "星空",
+      "width": 1280,
+      "baselines": [
+        {
+          "elapsed": 7.200000002980232,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.6000000089406967,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.6000000089406967,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 5.299999997019768,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.7999999970197678,
+          "allocations": 36
+        },
+        {
+          "elapsed": 3.2000000029802322,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "树叶",
+      "width": 1280,
+      "baselines": [
+        {
+          "elapsed": 4.5,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 6.4000000059604645,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 4.5,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 2.9000000059604645,
+          "allocations": 36
+        },
+        {
+          "elapsed": 3.2999999970197678,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.699999988079071,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "地图",
+      "width": 1280,
+      "baselines": [
+        {
+          "elapsed": 3.4000000059604645,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.7999999970197678,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 4,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 3.5999999940395355,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.800000011920929,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.699999988079071,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "山峰",
+      "width": 1280,
+      "baselines": [
+        {
+          "elapsed": 3.199999988079071,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.5,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.0999999940395355,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 3.1000000089406967,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.7999999970197678,
+          "allocations": 36
+        },
+        {
+          "elapsed": 3.7000000029802322,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "风车",
+      "width": 1280,
+      "baselines": [
+        {
+          "elapsed": 3.9000000059604645,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 6.4000000059604645,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 5.5,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 3.5,
+          "allocations": 36
+        },
+        {
+          "elapsed": 4.5,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.9000000059604645,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "纸船",
+      "width": 1280,
+      "baselines": [
+        {
+          "elapsed": 3.2999999970197678,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 4.200000002980232,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 2.7999999970197678,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 3.5,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.5999999940395355,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.6000000089406967,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "彩虹",
+      "width": 1280,
+      "baselines": [
+        {
+          "elapsed": 3.5,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 4.299999997019768,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 5.4000000059604645,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 3.2999999970197678,
+          "allocations": 36
+        },
+        {
+          "elapsed": 4.200000002980232,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.8999999910593033,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "图书",
+      "width": 1280,
+      "baselines": [
+        {
+          "elapsed": 3.1000000089406967,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 2.7999999970197678,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 2.8999999910593033,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 5,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.7999999970197678,
+          "allocations": 36
+        },
+        {
+          "elapsed": 2.7000000029802322,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "水滴",
+      "width": 1280,
+      "baselines": [
+        {
+          "elapsed": 3.7000000029802322,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 4.5,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 5.199999988079071,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 4.700000002980232,
+          "allocations": 36
+        },
+        {
+          "elapsed": 4.0999999940395355,
+          "allocations": 36
+        },
+        {
+          "elapsed": 13.600000008940697,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    },
+    {
+      "theme": "种子",
+      "width": 1280,
+      "baselines": [
+        {
+          "elapsed": 4.300000011920929,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 3.6000000089406967,
+          "allocations": 4320
+        },
+        {
+          "elapsed": 4.299999997019768,
+          "allocations": 4320
+        }
+      ],
+      "optimized": [
+        {
+          "elapsed": 3.8999999910593033,
+          "allocations": 36
+        },
+        {
+          "elapsed": 3.0999999940395355,
+          "allocations": 36
+        },
+        {
+          "elapsed": 3,
+          "allocations": 36
+        }
+      ],
+      "same": true,
+      "negativeDetected": true
+    }
+  ],
+  "counts": {
+    "archivePositive": 60,
+    "archiveNegative": 60,
+    "performanceComparisons": 30,
+    "performanceNegative": 30
+  }
+}

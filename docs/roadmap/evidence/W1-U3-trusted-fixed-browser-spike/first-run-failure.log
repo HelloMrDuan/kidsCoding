@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"id":"W1-U3-L04","topic":"植物","width":375,"variant":"good","observed":{"log":"","items":["虚构天文卡","虚构植物卡"],"pageOk":true}}
+
+false !== true
+
+    at file://[fixture]/run-browser.mjs:19:128 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

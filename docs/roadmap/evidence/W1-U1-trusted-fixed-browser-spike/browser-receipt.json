@@ -1,0 +1,7094 @@
+{
+  "scope": "trusted fixed JS + real local ES modules. Local loopback fixture server only; not real learner sandbox",
+  "browser": "145.0.7632.6",
+  "localRequests": 900,
+  "externalRequests": [],
+  "rejectedRequests": [],
+  "rows": [
+    {
+      "id": "W1-U1-L01",
+      "topic": "森林",
+      "width": 375,
+      "variant": "good",
+      "sha256": "1b6789c1d780b1f06fa6ecaafc29a793a17c2645b838a24af71fd6bd3fa01b6f",
+      "observed": {
+        "before": "森林角色 | HP 20 | speed 2",
+        "after": "森林角色 | HP 17 | speed 2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "森林",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "93d9272eb016b795a4e2c1264023feffcbca46a2ee03adf297b52f74f2739501",
+      "observed": {
+        "before": "森林角色 | HP undefined | speed 2",
+        "after": "森林角色 | HP undefined | speed 2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "森林",
+      "width": 375,
+      "variant": "good",
+      "sha256": "6a55927b8adb408605596b7d84fc50c8e4743dcfd01c211307f350b536c3f19b",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "森林",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "511ed8595e1043026f7970001585e048773c348beba0f823b64c777827ba308f",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "森林",
+      "width": 375,
+      "variant": "good",
+      "sha256": "aac75b3c34ef29c3d715830e9b2c267ad52f3c5e3d558da07426a9a1a535eb04",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "森林",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "f7772c6ac09d015b9e5451428bb5a30ff5464d274bf6f5eabf432383e16d1e5e",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "森林",
+      "width": 375,
+      "variant": "good",
+      "sha256": "f9c94f4c02cccffd2b4d22f69fe42dd103f4b3e96eaf6ff3c4f4404b23ec0d72",
+      "observed": {
+        "output": "森林角色 | HP 20 | speed 2",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "森林",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "85d1754b916d4055837777675a2a0b3e078eac40330f0f99ed92dea99c776c1c",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "森林",
+      "width": 375,
+      "variant": "good",
+      "sha256": "75c7a28a0fdba3edf80d94cc48bcbcb6202380dbe9a906a48b609127f08d6c8d",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "森林",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "cd52592cc87f61bb9c0c9d0df34db65efbb7dbf6047f11d32dfca158acf209f6",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "森林",
+      "width": 375,
+      "variant": "good",
+      "sha256": "5d6e5dc878f83a4fa7ab0862a7596d7d9c21d79e315f6d1e78477c2c9b1a7549",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "森林",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "313af3ec8db1407cba658bf4fc85d9ec748d5c53c1c0bb63a86542fb5ff6a07b",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "森林",
+      "width": 375,
+      "variant": "good",
+      "sha256": "d521403621689f24d43e2f057a7c6a613ef6b417195db003ef84e94d5d342a79",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "森林",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "61ba645d1ca65ee0164bebd02f2238eeec8ef9f7720e34c8e56dabc84c0f3bd3",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "星空",
+      "width": 375,
+      "variant": "good",
+      "sha256": "96ddf79c71a3059141f05580f99050ecd25a07e6cf4dd0b4abbc7979386f5dc9",
+      "observed": {
+        "before": "星空角色 | HP 21 | speed 3",
+        "after": "星空角色 | HP 18 | speed 3",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "星空",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "c8488106ba0f92fcd00b48e767bc04daa1673660a697c813caa73ef2049e6fd7",
+      "observed": {
+        "before": "星空角色 | HP undefined | speed 3",
+        "after": "星空角色 | HP undefined | speed 3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "星空",
+      "width": 375,
+      "variant": "good",
+      "sha256": "63048186ad65a4d154e34e822658c45e93c8dde20ab651d09a16e60466cad3a9",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "星空",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "87b6002d0824b8d8556dccdabdadb2f628dc3e88292f9e2e413fa0bd78e39942",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "星空",
+      "width": 375,
+      "variant": "good",
+      "sha256": "a6adf2653c56f24f8743425a9c488dd153bcff5a4530c4586d0902e4c95e981a",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "星空",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "96a73a96f3faf88b9cecc9562d219072ec52cfa08e015f817ae9b758925105dc",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "星空",
+      "width": 375,
+      "variant": "good",
+      "sha256": "98868d74e9974e0ed3ee632b4c62b72cb5d1db3888e85dfef0d99d106f892c5d",
+      "observed": {
+        "output": "星空角色 | HP 21 | speed 3",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "星空",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "c7f53486d74be5bc51ee16d3667c75cf46cf4bd25c152635eacd219b0783171f",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "星空",
+      "width": 375,
+      "variant": "good",
+      "sha256": "1f98b1efeb09f6507675f4107df384cacc9a97c020f66446a17e4896fca29ca2",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "星空",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "4656b7fc539e0eeb46255c6083d2eb6d067460953f9cd2858803d1269aef3860",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "星空",
+      "width": 375,
+      "variant": "good",
+      "sha256": "5a210eca8ed6e88c3068fb9ed0d9aea084eecd1a7015bb73bf7ea79e1ca217b0",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "星空",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "eec664b7f437623ce31bea9df8245227d836d41cf0d73da6f7bbc3f3c2fec0cf",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "星空",
+      "width": 375,
+      "variant": "good",
+      "sha256": "5eafbdabd87606da5cd43eff209c378fbb93903984e5d5a7430dd3e1cc0f9cf9",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "星空",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "64911260b61b998c90e8e35172db88bfdfcfba8a56df79140ec5ad92bec9c6b7",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "水滴",
+      "width": 375,
+      "variant": "good",
+      "sha256": "e1e43b9d51005e2208b037e77b445ddcbd1b6c25e4953ae85e6e931576406e3b",
+      "observed": {
+        "before": "水滴角色 | HP 22 | speed 4",
+        "after": "水滴角色 | HP 19 | speed 4",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "水滴",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "e0a5ed6a6da8da1523da0f90188684214cf801eaad5e383405b6c6cbbfca8569",
+      "observed": {
+        "before": "水滴角色 | HP undefined | speed 4",
+        "after": "水滴角色 | HP undefined | speed 4",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "水滴",
+      "width": 375,
+      "variant": "good",
+      "sha256": "db1adbceeabae4ec83fff2ad95ae1a494b0d7be242250088f5dd2b2a95e2ea89",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "水滴",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "1a680c0c6efd6a2072dfbadc744a56bef6439ebdadbbf90815946ff6e3536012",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "水滴",
+      "width": 375,
+      "variant": "good",
+      "sha256": "3aa71a5b9c7f251976c71c7600a7c557f5003df82d9691ced82f28a4df44174d",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "水滴",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "12d1348085435b5549b0c1b0049dc54f64b09d0285aae1825e213b8ac3ea17ed",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "水滴",
+      "width": 375,
+      "variant": "good",
+      "sha256": "2e49628cdb9e7a6d6180a51a3544e827c63899dcadb0846714de05f255445c4c",
+      "observed": {
+        "output": "水滴角色 | HP 22 | speed 4",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "水滴",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "7e6ccb8ca75716365ab3d164e2ff399302409e6d82f5e13d95d23c030e49fcac",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "水滴",
+      "width": 375,
+      "variant": "good",
+      "sha256": "0af74e1f5482234850331e816477456621e3316add20eb2a625047ef75d241cc",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "水滴",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "27d4e74f959ec788595992bbbfeea76fc6db2867e7cfc709deda71b3488d579c",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "水滴",
+      "width": 375,
+      "variant": "good",
+      "sha256": "4b85845dfcd2b76ad399fac64dfe59f1d22e6c68b2dd9e2244c2aa16b0756b25",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "水滴",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "72a03b891439a540ce5b3b745940901071b20e3d4e96883fd50de845c0a284ad",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "水滴",
+      "width": 375,
+      "variant": "good",
+      "sha256": "6e055ea9aa48753001fb7a3b6c15b293c694f31617f11f753d7d841d45d5bdf3",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "水滴",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "4470b1431ea9575b0a6069d8b16f7aa8297f53a4808cfc57ea310f9e123972fb",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "good",
+      "sha256": "66b8abd3fa9406c53148f0b80dc9ec151743066074411f402ac2a8bbaabfdbda",
+      "observed": {
+        "before": "纸船角色 | HP 23 | speed 2",
+        "after": "纸船角色 | HP 20 | speed 2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "52591dc29c27d26bf87226bb8e70a395dc3ae31dcc2b88b20851544746d88a89",
+      "observed": {
+        "before": "纸船角色 | HP undefined | speed 2",
+        "after": "纸船角色 | HP undefined | speed 2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "good",
+      "sha256": "fc402bb1c0d5f3fbc5509f0545c6e33dea2bc67fdc0484e882fb27ffd9301716",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "d56bdef0f3678a805c1cf2ed83ee51231df7aad547dceb148e55f8ca371e1632",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "good",
+      "sha256": "219deacc2fd6590e066981277662eefd2cda38405e6ed046aa9dbe4af1cd9e60",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "9392b797a285fe0835a76ce07f608f2e0d499f6c1305e9d065272a38e9d3befd",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "good",
+      "sha256": "cc7df0b0ce701c13ac79984647277817d15cee9087a9ad5c13d718d311b096d7",
+      "observed": {
+        "output": "纸船角色 | HP 23 | speed 2",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "75daa16d1c147462dd762f3c026ae122603a67c768adac913794179b7b9fc1b9",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "good",
+      "sha256": "bf605ba8b9d543f2363140c20dbfaa62a1ad77f927fc29626a6a041f022c5273",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "b55d7321c67c75b71debb1842047ccf7197a1595498cea3fabc3726e98993269",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "good",
+      "sha256": "fc961330541ff112187a377a002c17bdaf775d2e0b8c28445e80aff40681175f",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "3be05cbcb499b5fb8d3dc54a057327e868eede908b75c782273fa1e64ee3b3fa",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "good",
+      "sha256": "e8e666fbb3ca9604327bb1bcdd2530b352a7732b868021f273ddaaaca2f12ff5",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "f399e46a9073fc6fa6921b875ba8fac613850200ff3bdd09417a0cd6922cb76f",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "图书",
+      "width": 375,
+      "variant": "good",
+      "sha256": "edfc8fb4900113ff4cf3725223d623207f76eb3b4f99d68afdfd2c8b0b2a296b",
+      "observed": {
+        "before": "图书角色 | HP 24 | speed 3",
+        "after": "图书角色 | HP 21 | speed 3",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "图书",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "e4dd27792ac85509c10b07ca158d0fe07f55a11e2702956a2332b622b9b0efad",
+      "observed": {
+        "before": "图书角色 | HP undefined | speed 3",
+        "after": "图书角色 | HP undefined | speed 3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "图书",
+      "width": 375,
+      "variant": "good",
+      "sha256": "81bda45e8a0010cc808faa27cf1e76bcc573e6a08a21bbfe67bae2359401f8ff",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "图书",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "227ebd29dfb2caac66a6b7d15f5db5104df65d7ea90d13538e4d6882f2194f15",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "图书",
+      "width": 375,
+      "variant": "good",
+      "sha256": "ba29ffa3176d7fad3a47409faaa981836243b88b7d998c38358088f61d803347",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "图书",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "8f40d8f1fea27923fe5e640ee374dd5a4bb99e52fb4193b55f0e5203beef5512",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "图书",
+      "width": 375,
+      "variant": "good",
+      "sha256": "8046364ac7548a0a6f46515b59c831fe962519ee2fe24b440f49b9726b92de9f",
+      "observed": {
+        "output": "图书角色 | HP 24 | speed 3",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "图书",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "e5c79b16b933ee50b5ed88007286ca93c81718710a40f52203a1718c06be91b8",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "图书",
+      "width": 375,
+      "variant": "good",
+      "sha256": "53acc757a95a3138534c8d89788e275337069ed5ef48cd0f9676fa39d60dc556",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "图书",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "1c3ef3f5ef51e4968c1644932ddff9a45ba7203f04f098ab89611d6778e3f317",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "图书",
+      "width": 375,
+      "variant": "good",
+      "sha256": "f87c238966bdf7dd8f79aa09cef51c2928f33e812a734be585ab03c26b2aacc4",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "图书",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "96300b863069163a1e28cc670517ff3473606c84d1fc409b0b7941f35a552b1e",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "图书",
+      "width": 375,
+      "variant": "good",
+      "sha256": "a3473e409041a6914110c171e8253dc8172ba52b2a5326c443e77b85a56676a8",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "图书",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "2a15e4adf2d011c5e018dffb763b94e9beb9f734168ac87769d98033e1419715",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "种子",
+      "width": 375,
+      "variant": "good",
+      "sha256": "20be55da7341f88b06ed7f0e89e625179506be956cff95176bfe997ab7cee395",
+      "observed": {
+        "before": "种子角色 | HP 25 | speed 4",
+        "after": "种子角色 | HP 22 | speed 4",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "种子",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "633690b092dd303c005e82d285508519d69f1022702420e32fc164d8654de7db",
+      "observed": {
+        "before": "种子角色 | HP undefined | speed 4",
+        "after": "种子角色 | HP undefined | speed 4",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "种子",
+      "width": 375,
+      "variant": "good",
+      "sha256": "89cbe4c68c58627a8d26f0dffe9bd64f96f70402321c8f86ed488bdfcb8db552",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "种子",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "e5f272ed5f5269be8a105c619e79373feb404856092d0edff3214964edca11fe",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "种子",
+      "width": 375,
+      "variant": "good",
+      "sha256": "80cb2f10897bddff65443dbc570f9304fbda938c0839445e891ebe9d96403965",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "种子",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "0e418d4856905f93fd95c2909bea74b4dbac6573da1bc592efda0cc6960eb9b0",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "种子",
+      "width": 375,
+      "variant": "good",
+      "sha256": "278faa39bd51cb6dc5c3d5b04ff8660900d919841d192872525d504355308428",
+      "observed": {
+        "output": "种子角色 | HP 25 | speed 4",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "种子",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "d0bbf5bfd7c75ad7a3ee35c676f5de1fcc81c6d8fb9f5b41ba0dd1b40edc8560",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "种子",
+      "width": 375,
+      "variant": "good",
+      "sha256": "5d16d14876f3c2e06c5f072451ebf2b3c15faaa201bf8fa2bc65555e2ede9ae8",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "种子",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "5f8d48b817eb5f8280cf03526b8af19f2fead1740de9a193c1939953d761a047",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "种子",
+      "width": 375,
+      "variant": "good",
+      "sha256": "fb22afed4436716f8744be711a5140b41badb8d61bc231d7f53230016c4f7a71",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "种子",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "864abb273ff6955cbe0bf3a948d7587fb3438721d50ee9240989dc2e53c225ce",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "种子",
+      "width": 375,
+      "variant": "good",
+      "sha256": "0e7c10ba46012b82bbfc1a36ba224ec3da2f498b5b54c7988c381228c66c443c",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "种子",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "483da0ec9a465c335d14ebf9e9df2bf1756bc7abd9f7425d26447638a2c86916",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "山脉",
+      "width": 375,
+      "variant": "good",
+      "sha256": "bad77523c3e0b6b1895fb11b8714da6483d7b0a2816d1da262488d85f6c31da7",
+      "observed": {
+        "before": "山脉角色 | HP 26 | speed 2",
+        "after": "山脉角色 | HP 23 | speed 2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "山脉",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "d9d58143c8a8073c2f9dc379cce867b722ae40593969fcf07c25e1e574142fae",
+      "observed": {
+        "before": "山脉角色 | HP undefined | speed 2",
+        "after": "山脉角色 | HP undefined | speed 2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "山脉",
+      "width": 375,
+      "variant": "good",
+      "sha256": "d3feddd417e52777cb301df268b9dd7f80984dbf48a7b7b6f7771b44c548a2e3",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "山脉",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "39c19cf16c93b59ec5213522f7f46491ec1a5922703d502acb0a5983739a93bd",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "山脉",
+      "width": 375,
+      "variant": "good",
+      "sha256": "7c268a47fa8e18c85a4c2baa00c3567c986cdd9d09b92e8a771a8ef447d9f6d3",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "山脉",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "2de582f034d1c80d6c0136cae7d677f70f88d522e9a99f3d5a48923f79bd3161",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "山脉",
+      "width": 375,
+      "variant": "good",
+      "sha256": "ad4c0e75911eb37c216f6e1c457e31d7f58d0c8c608fb8affb36b07510ea5544",
+      "observed": {
+        "output": "山脉角色 | HP 26 | speed 2",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "山脉",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "cac50bf90a10fcf9e26eb52320c55d246b44bd6728ddee5188e9c6c7e6fbea67",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "山脉",
+      "width": 375,
+      "variant": "good",
+      "sha256": "0c6a7dcc9c82bfa5b0ba986a821ca7f097201d6bbc357ddbeafc6ccfc6074aa5",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "山脉",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "6b6c1ec39e4b946b3e687e69fe9e5111d7144b0e756dbfbb83f6aae3eb0d7635",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "山脉",
+      "width": 375,
+      "variant": "good",
+      "sha256": "dd828695331044c35c6f8f47cd2fa566050819586d1f8317286ad2908f769e9c",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "山脉",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "c4a031e1d5d7437286ba754a9f23e089204f34cf985f75da9cca86745c44f171",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "山脉",
+      "width": 375,
+      "variant": "good",
+      "sha256": "22fb2fd40bf8622101fc2be2ad05198cbd61642e06ed1abc0b66587f4f050e56",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "山脉",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "838040ac1a6701830595a6217c90af0a9b6392884410e0429df310cbb80d34ef",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "黄昏",
+      "width": 375,
+      "variant": "good",
+      "sha256": "ace539a22d7500aa9ff7ad133d120fb76ab7d0e81cd71853dbf46e8ecadb4ce4",
+      "observed": {
+        "before": "黄昏角色 | HP 27 | speed 3",
+        "after": "黄昏角色 | HP 24 | speed 3",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "黄昏",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "13744844d863a9ca717cac659d2d8b53a9348630f21f1cff1214a57560768ad2",
+      "observed": {
+        "before": "黄昏角色 | HP undefined | speed 3",
+        "after": "黄昏角色 | HP undefined | speed 3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "黄昏",
+      "width": 375,
+      "variant": "good",
+      "sha256": "1b37a4e69129b12c4bc84916c5a1b5e0a16c6b81e1933db23972215cecb9a558",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "黄昏",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "0f6a94af8a6218a46347f8633175a2d305be858e5e1504cf056efd15ce19ee4e",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "黄昏",
+      "width": 375,
+      "variant": "good",
+      "sha256": "5cbc8e84c2ccd734904e867b159dc1d9053d28d015cd027a56748b8ac01ca212",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "黄昏",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "3eae8af36b4f16dc21ea83df41c353a7a2aae6e343ca528e521815c103385c7b",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "黄昏",
+      "width": 375,
+      "variant": "good",
+      "sha256": "f1bc3f1ac8f4cbc98a90d3110310b1a179fab143f28658a336ed8d2610654e4d",
+      "observed": {
+        "output": "黄昏角色 | HP 27 | speed 3",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "黄昏",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "cda2727c11f0ccec9f98859043e97fef5632a8760ed6394c7d60eb2761502ee9",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "黄昏",
+      "width": 375,
+      "variant": "good",
+      "sha256": "d632ff7518a060661b2d14154807f2255a4d5fc0a64684a4e5241c3dcc69a0a2",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "黄昏",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "23a0edce1ff89c4431c4553952fd881e0720bacab86b3aae91672b42a6ba1a54",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "黄昏",
+      "width": 375,
+      "variant": "good",
+      "sha256": "3a66c98097dfb8e0775d2777a4cc20ba9cfb9d9b1a5a52311132373209750a6c",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "黄昏",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "137b9722ac2ec23064caaa118597812179f694537495e5a4c59f6d732062a76f",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "黄昏",
+      "width": 375,
+      "variant": "good",
+      "sha256": "a2d9a2a8812af218bcfbfb1b4c00ec7de3bef26dcc77518ef5ca641c178b0f4a",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "黄昏",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "9a8be09d43097c494bf2745e1d623faed924640c2c6c5944906d57c1fa9c1122",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "风车",
+      "width": 375,
+      "variant": "good",
+      "sha256": "0aeaaf9c19e8ee7a51145b247994a31eb33d2e67ea84b72daa7bb4ab22d73b4c",
+      "observed": {
+        "before": "风车角色 | HP 28 | speed 4",
+        "after": "风车角色 | HP 25 | speed 4",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "风车",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "b4de5e7ed94af022b95b213ff9412a23d3ca583aa50caa13c2f3a678b2317a84",
+      "observed": {
+        "before": "风车角色 | HP undefined | speed 4",
+        "after": "风车角色 | HP undefined | speed 4",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "风车",
+      "width": 375,
+      "variant": "good",
+      "sha256": "a12d4cbb72934f23fc633d51ca54763d4fd8fa1d46433af00bf1bc5725d13998",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "风车",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "f156f369ede6ff629b76fc9f44aaf4bace5bd7b6408e53fb8cedb748b087bdbf",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "风车",
+      "width": 375,
+      "variant": "good",
+      "sha256": "3d1fd7a5c47c7248702bcab7f0b421c7bdb6198a467722b4b34cc633a267442c",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "风车",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "c7b8492927709a0f97a8cd58845933e55583a7221a0c3f371e099ab3507f4838",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "风车",
+      "width": 375,
+      "variant": "good",
+      "sha256": "47f98232a77a28d378b28f7ca3018bc024c4cd2cf83913bed8c633ecb2bde87b",
+      "observed": {
+        "output": "风车角色 | HP 28 | speed 4",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "风车",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "ed14ca2c13216a1ab9814474981c495bc7d5edc2aa8554c95bfe05314c3debda",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "风车",
+      "width": 375,
+      "variant": "good",
+      "sha256": "e48671ee3c9316bb1d9e00821fb49fda5952fec620d5d334d9a2cb14046cb85d",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "风车",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "131c7d4268de82fdb58ec3790e005fb67d4e1e4ae3a3417c162f09738a398348",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "风车",
+      "width": 375,
+      "variant": "good",
+      "sha256": "3381b3068fee3deb722e4eeaf0705227d2137cc91f067fdd4e14648100bcfaa5",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "风车",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "18251fefd5fde80db0ba17aede46224c2608f0c6cdfd168cda4c8822c443067d",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "风车",
+      "width": 375,
+      "variant": "good",
+      "sha256": "58c4e2af1de919f228a9fa1cc71d95a391f91008bcabb69c90e5cef001682f24",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "风车",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "27a3858281519a8331c5cba5c69327a2f78527bc58598ace34773fa21821e90e",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "good",
+      "sha256": "1586c68096379525a813acf4f9b44de72a0040256e18b1b7d7a36091b73743bd",
+      "observed": {
+        "before": "彩虹角色 | HP 29 | speed 2",
+        "after": "彩虹角色 | HP 26 | speed 2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "67e5d96f0edfcdb6c309e58c978ad3e8eda2a017232a779345ef66176cf7da50",
+      "observed": {
+        "before": "彩虹角色 | HP undefined | speed 2",
+        "after": "彩虹角色 | HP undefined | speed 2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "good",
+      "sha256": "de611b0df8bc438016f2bb1cccb7e448e35b9db0dee1c96f4bad5ea9df6fb448",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "8b626a2d311ffa723aec3db4289e6da3fc098fd7de1496c54f8a4625247cfde2",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "good",
+      "sha256": "2c791be2815de6a7f2be8b60054bec904a541d5adfbe15cbe16e7ed4be71f838",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "17e301427e0a867a8765c725dabc58a893aa399a2f60454f016003decf945edc",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "good",
+      "sha256": "7c1334f9596889a318b4cfc7cc049af6e32ab0b6cabe3deb6e791ae2b2528997",
+      "observed": {
+        "output": "彩虹角色 | HP 29 | speed 2",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "14a1afd766ce8551dfb62945c2d4f8e4ef92df52b713adfc6def4b6c82178835",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "good",
+      "sha256": "ec6f2a2fc0d6de8da001c15341096d4fe3a464db556a2b835da7b4d2a4c912cd",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "380f242a286e2f3c01f4757fd931c1a2be22caec01c56958e1057285768d3be9",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "good",
+      "sha256": "e0d36d806df9d32cbd27bc362cb284bfc205127ad1102b89f2f0e32b69772263",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "c7196f031880816f35428683f3fd0bc1ce6639e0ba2506e12ef2ecf34c1e947e",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "good",
+      "sha256": "3025051497449559791dfbf7cc4a986741931bec89539f1c40457d157341b2ce",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "fb1cda6ee4b704a538fd6d3ee92d09116427e4f6a80ea1ffb4081ef25b61d62b",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "森林",
+      "width": 768,
+      "variant": "good",
+      "sha256": "1b6789c1d780b1f06fa6ecaafc29a793a17c2645b838a24af71fd6bd3fa01b6f",
+      "observed": {
+        "before": "森林角色 | HP 20 | speed 2",
+        "after": "森林角色 | HP 17 | speed 2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "森林",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "93d9272eb016b795a4e2c1264023feffcbca46a2ee03adf297b52f74f2739501",
+      "observed": {
+        "before": "森林角色 | HP undefined | speed 2",
+        "after": "森林角色 | HP undefined | speed 2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "森林",
+      "width": 768,
+      "variant": "good",
+      "sha256": "6a55927b8adb408605596b7d84fc50c8e4743dcfd01c211307f350b536c3f19b",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "森林",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "511ed8595e1043026f7970001585e048773c348beba0f823b64c777827ba308f",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "森林",
+      "width": 768,
+      "variant": "good",
+      "sha256": "aac75b3c34ef29c3d715830e9b2c267ad52f3c5e3d558da07426a9a1a535eb04",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "森林",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "f7772c6ac09d015b9e5451428bb5a30ff5464d274bf6f5eabf432383e16d1e5e",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "森林",
+      "width": 768,
+      "variant": "good",
+      "sha256": "f9c94f4c02cccffd2b4d22f69fe42dd103f4b3e96eaf6ff3c4f4404b23ec0d72",
+      "observed": {
+        "output": "森林角色 | HP 20 | speed 2",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "森林",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "85d1754b916d4055837777675a2a0b3e078eac40330f0f99ed92dea99c776c1c",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "森林",
+      "width": 768,
+      "variant": "good",
+      "sha256": "75c7a28a0fdba3edf80d94cc48bcbcb6202380dbe9a906a48b609127f08d6c8d",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "森林",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "cd52592cc87f61bb9c0c9d0df34db65efbb7dbf6047f11d32dfca158acf209f6",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "森林",
+      "width": 768,
+      "variant": "good",
+      "sha256": "5d6e5dc878f83a4fa7ab0862a7596d7d9c21d79e315f6d1e78477c2c9b1a7549",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "森林",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "313af3ec8db1407cba658bf4fc85d9ec748d5c53c1c0bb63a86542fb5ff6a07b",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "森林",
+      "width": 768,
+      "variant": "good",
+      "sha256": "d521403621689f24d43e2f057a7c6a613ef6b417195db003ef84e94d5d342a79",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "森林",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "61ba645d1ca65ee0164bebd02f2238eeec8ef9f7720e34c8e56dabc84c0f3bd3",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "星空",
+      "width": 768,
+      "variant": "good",
+      "sha256": "96ddf79c71a3059141f05580f99050ecd25a07e6cf4dd0b4abbc7979386f5dc9",
+      "observed": {
+        "before": "星空角色 | HP 21 | speed 3",
+        "after": "星空角色 | HP 18 | speed 3",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "星空",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "c8488106ba0f92fcd00b48e767bc04daa1673660a697c813caa73ef2049e6fd7",
+      "observed": {
+        "before": "星空角色 | HP undefined | speed 3",
+        "after": "星空角色 | HP undefined | speed 3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "星空",
+      "width": 768,
+      "variant": "good",
+      "sha256": "63048186ad65a4d154e34e822658c45e93c8dde20ab651d09a16e60466cad3a9",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "星空",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "87b6002d0824b8d8556dccdabdadb2f628dc3e88292f9e2e413fa0bd78e39942",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "星空",
+      "width": 768,
+      "variant": "good",
+      "sha256": "a6adf2653c56f24f8743425a9c488dd153bcff5a4530c4586d0902e4c95e981a",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "星空",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "96a73a96f3faf88b9cecc9562d219072ec52cfa08e015f817ae9b758925105dc",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "星空",
+      "width": 768,
+      "variant": "good",
+      "sha256": "98868d74e9974e0ed3ee632b4c62b72cb5d1db3888e85dfef0d99d106f892c5d",
+      "observed": {
+        "output": "星空角色 | HP 21 | speed 3",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "星空",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "c7f53486d74be5bc51ee16d3667c75cf46cf4bd25c152635eacd219b0783171f",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "星空",
+      "width": 768,
+      "variant": "good",
+      "sha256": "1f98b1efeb09f6507675f4107df384cacc9a97c020f66446a17e4896fca29ca2",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "星空",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "4656b7fc539e0eeb46255c6083d2eb6d067460953f9cd2858803d1269aef3860",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "星空",
+      "width": 768,
+      "variant": "good",
+      "sha256": "5a210eca8ed6e88c3068fb9ed0d9aea084eecd1a7015bb73bf7ea79e1ca217b0",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "星空",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "eec664b7f437623ce31bea9df8245227d836d41cf0d73da6f7bbc3f3c2fec0cf",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "星空",
+      "width": 768,
+      "variant": "good",
+      "sha256": "5eafbdabd87606da5cd43eff209c378fbb93903984e5d5a7430dd3e1cc0f9cf9",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "星空",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "64911260b61b998c90e8e35172db88bfdfcfba8a56df79140ec5ad92bec9c6b7",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "水滴",
+      "width": 768,
+      "variant": "good",
+      "sha256": "e1e43b9d51005e2208b037e77b445ddcbd1b6c25e4953ae85e6e931576406e3b",
+      "observed": {
+        "before": "水滴角色 | HP 22 | speed 4",
+        "after": "水滴角色 | HP 19 | speed 4",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "水滴",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "e0a5ed6a6da8da1523da0f90188684214cf801eaad5e383405b6c6cbbfca8569",
+      "observed": {
+        "before": "水滴角色 | HP undefined | speed 4",
+        "after": "水滴角色 | HP undefined | speed 4",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "水滴",
+      "width": 768,
+      "variant": "good",
+      "sha256": "db1adbceeabae4ec83fff2ad95ae1a494b0d7be242250088f5dd2b2a95e2ea89",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "水滴",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "1a680c0c6efd6a2072dfbadc744a56bef6439ebdadbbf90815946ff6e3536012",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "水滴",
+      "width": 768,
+      "variant": "good",
+      "sha256": "3aa71a5b9c7f251976c71c7600a7c557f5003df82d9691ced82f28a4df44174d",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "水滴",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "12d1348085435b5549b0c1b0049dc54f64b09d0285aae1825e213b8ac3ea17ed",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "水滴",
+      "width": 768,
+      "variant": "good",
+      "sha256": "2e49628cdb9e7a6d6180a51a3544e827c63899dcadb0846714de05f255445c4c",
+      "observed": {
+        "output": "水滴角色 | HP 22 | speed 4",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "水滴",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "7e6ccb8ca75716365ab3d164e2ff399302409e6d82f5e13d95d23c030e49fcac",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "水滴",
+      "width": 768,
+      "variant": "good",
+      "sha256": "0af74e1f5482234850331e816477456621e3316add20eb2a625047ef75d241cc",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "水滴",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "27d4e74f959ec788595992bbbfeea76fc6db2867e7cfc709deda71b3488d579c",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "水滴",
+      "width": 768,
+      "variant": "good",
+      "sha256": "4b85845dfcd2b76ad399fac64dfe59f1d22e6c68b2dd9e2244c2aa16b0756b25",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "水滴",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "72a03b891439a540ce5b3b745940901071b20e3d4e96883fd50de845c0a284ad",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "水滴",
+      "width": 768,
+      "variant": "good",
+      "sha256": "6e055ea9aa48753001fb7a3b6c15b293c694f31617f11f753d7d841d45d5bdf3",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "水滴",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "4470b1431ea9575b0a6069d8b16f7aa8297f53a4808cfc57ea310f9e123972fb",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "good",
+      "sha256": "66b8abd3fa9406c53148f0b80dc9ec151743066074411f402ac2a8bbaabfdbda",
+      "observed": {
+        "before": "纸船角色 | HP 23 | speed 2",
+        "after": "纸船角色 | HP 20 | speed 2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "52591dc29c27d26bf87226bb8e70a395dc3ae31dcc2b88b20851544746d88a89",
+      "observed": {
+        "before": "纸船角色 | HP undefined | speed 2",
+        "after": "纸船角色 | HP undefined | speed 2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "good",
+      "sha256": "fc402bb1c0d5f3fbc5509f0545c6e33dea2bc67fdc0484e882fb27ffd9301716",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "d56bdef0f3678a805c1cf2ed83ee51231df7aad547dceb148e55f8ca371e1632",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "good",
+      "sha256": "219deacc2fd6590e066981277662eefd2cda38405e6ed046aa9dbe4af1cd9e60",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "9392b797a285fe0835a76ce07f608f2e0d499f6c1305e9d065272a38e9d3befd",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "good",
+      "sha256": "cc7df0b0ce701c13ac79984647277817d15cee9087a9ad5c13d718d311b096d7",
+      "observed": {
+        "output": "纸船角色 | HP 23 | speed 2",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "75daa16d1c147462dd762f3c026ae122603a67c768adac913794179b7b9fc1b9",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "good",
+      "sha256": "bf605ba8b9d543f2363140c20dbfaa62a1ad77f927fc29626a6a041f022c5273",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "b55d7321c67c75b71debb1842047ccf7197a1595498cea3fabc3726e98993269",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "good",
+      "sha256": "fc961330541ff112187a377a002c17bdaf775d2e0b8c28445e80aff40681175f",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "3be05cbcb499b5fb8d3dc54a057327e868eede908b75c782273fa1e64ee3b3fa",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "good",
+      "sha256": "e8e666fbb3ca9604327bb1bcdd2530b352a7732b868021f273ddaaaca2f12ff5",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "f399e46a9073fc6fa6921b875ba8fac613850200ff3bdd09417a0cd6922cb76f",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "图书",
+      "width": 768,
+      "variant": "good",
+      "sha256": "edfc8fb4900113ff4cf3725223d623207f76eb3b4f99d68afdfd2c8b0b2a296b",
+      "observed": {
+        "before": "图书角色 | HP 24 | speed 3",
+        "after": "图书角色 | HP 21 | speed 3",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "图书",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "e4dd27792ac85509c10b07ca158d0fe07f55a11e2702956a2332b622b9b0efad",
+      "observed": {
+        "before": "图书角色 | HP undefined | speed 3",
+        "after": "图书角色 | HP undefined | speed 3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "图书",
+      "width": 768,
+      "variant": "good",
+      "sha256": "81bda45e8a0010cc808faa27cf1e76bcc573e6a08a21bbfe67bae2359401f8ff",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "图书",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "227ebd29dfb2caac66a6b7d15f5db5104df65d7ea90d13538e4d6882f2194f15",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "图书",
+      "width": 768,
+      "variant": "good",
+      "sha256": "ba29ffa3176d7fad3a47409faaa981836243b88b7d998c38358088f61d803347",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "图书",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "8f40d8f1fea27923fe5e640ee374dd5a4bb99e52fb4193b55f0e5203beef5512",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "图书",
+      "width": 768,
+      "variant": "good",
+      "sha256": "8046364ac7548a0a6f46515b59c831fe962519ee2fe24b440f49b9726b92de9f",
+      "observed": {
+        "output": "图书角色 | HP 24 | speed 3",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "图书",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "e5c79b16b933ee50b5ed88007286ca93c81718710a40f52203a1718c06be91b8",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "图书",
+      "width": 768,
+      "variant": "good",
+      "sha256": "53acc757a95a3138534c8d89788e275337069ed5ef48cd0f9676fa39d60dc556",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "图书",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "1c3ef3f5ef51e4968c1644932ddff9a45ba7203f04f098ab89611d6778e3f317",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "图书",
+      "width": 768,
+      "variant": "good",
+      "sha256": "f87c238966bdf7dd8f79aa09cef51c2928f33e812a734be585ab03c26b2aacc4",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "图书",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "96300b863069163a1e28cc670517ff3473606c84d1fc409b0b7941f35a552b1e",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "图书",
+      "width": 768,
+      "variant": "good",
+      "sha256": "a3473e409041a6914110c171e8253dc8172ba52b2a5326c443e77b85a56676a8",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "图书",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "2a15e4adf2d011c5e018dffb763b94e9beb9f734168ac87769d98033e1419715",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "种子",
+      "width": 768,
+      "variant": "good",
+      "sha256": "20be55da7341f88b06ed7f0e89e625179506be956cff95176bfe997ab7cee395",
+      "observed": {
+        "before": "种子角色 | HP 25 | speed 4",
+        "after": "种子角色 | HP 22 | speed 4",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "种子",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "633690b092dd303c005e82d285508519d69f1022702420e32fc164d8654de7db",
+      "observed": {
+        "before": "种子角色 | HP undefined | speed 4",
+        "after": "种子角色 | HP undefined | speed 4",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "种子",
+      "width": 768,
+      "variant": "good",
+      "sha256": "89cbe4c68c58627a8d26f0dffe9bd64f96f70402321c8f86ed488bdfcb8db552",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "种子",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "e5f272ed5f5269be8a105c619e79373feb404856092d0edff3214964edca11fe",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "种子",
+      "width": 768,
+      "variant": "good",
+      "sha256": "80cb2f10897bddff65443dbc570f9304fbda938c0839445e891ebe9d96403965",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "种子",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "0e418d4856905f93fd95c2909bea74b4dbac6573da1bc592efda0cc6960eb9b0",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "种子",
+      "width": 768,
+      "variant": "good",
+      "sha256": "278faa39bd51cb6dc5c3d5b04ff8660900d919841d192872525d504355308428",
+      "observed": {
+        "output": "种子角色 | HP 25 | speed 4",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "种子",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "d0bbf5bfd7c75ad7a3ee35c676f5de1fcc81c6d8fb9f5b41ba0dd1b40edc8560",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "种子",
+      "width": 768,
+      "variant": "good",
+      "sha256": "5d16d14876f3c2e06c5f072451ebf2b3c15faaa201bf8fa2bc65555e2ede9ae8",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "种子",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "5f8d48b817eb5f8280cf03526b8af19f2fead1740de9a193c1939953d761a047",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "种子",
+      "width": 768,
+      "variant": "good",
+      "sha256": "fb22afed4436716f8744be711a5140b41badb8d61bc231d7f53230016c4f7a71",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "种子",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "864abb273ff6955cbe0bf3a948d7587fb3438721d50ee9240989dc2e53c225ce",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "种子",
+      "width": 768,
+      "variant": "good",
+      "sha256": "0e7c10ba46012b82bbfc1a36ba224ec3da2f498b5b54c7988c381228c66c443c",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "种子",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "483da0ec9a465c335d14ebf9e9df2bf1756bc7abd9f7425d26447638a2c86916",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "山脉",
+      "width": 768,
+      "variant": "good",
+      "sha256": "bad77523c3e0b6b1895fb11b8714da6483d7b0a2816d1da262488d85f6c31da7",
+      "observed": {
+        "before": "山脉角色 | HP 26 | speed 2",
+        "after": "山脉角色 | HP 23 | speed 2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "山脉",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "d9d58143c8a8073c2f9dc379cce867b722ae40593969fcf07c25e1e574142fae",
+      "observed": {
+        "before": "山脉角色 | HP undefined | speed 2",
+        "after": "山脉角色 | HP undefined | speed 2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "山脉",
+      "width": 768,
+      "variant": "good",
+      "sha256": "d3feddd417e52777cb301df268b9dd7f80984dbf48a7b7b6f7771b44c548a2e3",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "山脉",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "39c19cf16c93b59ec5213522f7f46491ec1a5922703d502acb0a5983739a93bd",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "山脉",
+      "width": 768,
+      "variant": "good",
+      "sha256": "7c268a47fa8e18c85a4c2baa00c3567c986cdd9d09b92e8a771a8ef447d9f6d3",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "山脉",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "2de582f034d1c80d6c0136cae7d677f70f88d522e9a99f3d5a48923f79bd3161",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "山脉",
+      "width": 768,
+      "variant": "good",
+      "sha256": "ad4c0e75911eb37c216f6e1c457e31d7f58d0c8c608fb8affb36b07510ea5544",
+      "observed": {
+        "output": "山脉角色 | HP 26 | speed 2",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "山脉",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "cac50bf90a10fcf9e26eb52320c55d246b44bd6728ddee5188e9c6c7e6fbea67",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "山脉",
+      "width": 768,
+      "variant": "good",
+      "sha256": "0c6a7dcc9c82bfa5b0ba986a821ca7f097201d6bbc357ddbeafc6ccfc6074aa5",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "山脉",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "6b6c1ec39e4b946b3e687e69fe9e5111d7144b0e756dbfbb83f6aae3eb0d7635",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "山脉",
+      "width": 768,
+      "variant": "good",
+      "sha256": "dd828695331044c35c6f8f47cd2fa566050819586d1f8317286ad2908f769e9c",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "山脉",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "c4a031e1d5d7437286ba754a9f23e089204f34cf985f75da9cca86745c44f171",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "山脉",
+      "width": 768,
+      "variant": "good",
+      "sha256": "22fb2fd40bf8622101fc2be2ad05198cbd61642e06ed1abc0b66587f4f050e56",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "山脉",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "838040ac1a6701830595a6217c90af0a9b6392884410e0429df310cbb80d34ef",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "黄昏",
+      "width": 768,
+      "variant": "good",
+      "sha256": "ace539a22d7500aa9ff7ad133d120fb76ab7d0e81cd71853dbf46e8ecadb4ce4",
+      "observed": {
+        "before": "黄昏角色 | HP 27 | speed 3",
+        "after": "黄昏角色 | HP 24 | speed 3",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "黄昏",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "13744844d863a9ca717cac659d2d8b53a9348630f21f1cff1214a57560768ad2",
+      "observed": {
+        "before": "黄昏角色 | HP undefined | speed 3",
+        "after": "黄昏角色 | HP undefined | speed 3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "黄昏",
+      "width": 768,
+      "variant": "good",
+      "sha256": "1b37a4e69129b12c4bc84916c5a1b5e0a16c6b81e1933db23972215cecb9a558",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "黄昏",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "0f6a94af8a6218a46347f8633175a2d305be858e5e1504cf056efd15ce19ee4e",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "黄昏",
+      "width": 768,
+      "variant": "good",
+      "sha256": "5cbc8e84c2ccd734904e867b159dc1d9053d28d015cd027a56748b8ac01ca212",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "黄昏",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "3eae8af36b4f16dc21ea83df41c353a7a2aae6e343ca528e521815c103385c7b",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "黄昏",
+      "width": 768,
+      "variant": "good",
+      "sha256": "f1bc3f1ac8f4cbc98a90d3110310b1a179fab143f28658a336ed8d2610654e4d",
+      "observed": {
+        "output": "黄昏角色 | HP 27 | speed 3",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "黄昏",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "cda2727c11f0ccec9f98859043e97fef5632a8760ed6394c7d60eb2761502ee9",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "黄昏",
+      "width": 768,
+      "variant": "good",
+      "sha256": "d632ff7518a060661b2d14154807f2255a4d5fc0a64684a4e5241c3dcc69a0a2",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "黄昏",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "23a0edce1ff89c4431c4553952fd881e0720bacab86b3aae91672b42a6ba1a54",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "黄昏",
+      "width": 768,
+      "variant": "good",
+      "sha256": "3a66c98097dfb8e0775d2777a4cc20ba9cfb9d9b1a5a52311132373209750a6c",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "黄昏",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "137b9722ac2ec23064caaa118597812179f694537495e5a4c59f6d732062a76f",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "黄昏",
+      "width": 768,
+      "variant": "good",
+      "sha256": "a2d9a2a8812af218bcfbfb1b4c00ec7de3bef26dcc77518ef5ca641c178b0f4a",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "黄昏",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "9a8be09d43097c494bf2745e1d623faed924640c2c6c5944906d57c1fa9c1122",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "风车",
+      "width": 768,
+      "variant": "good",
+      "sha256": "0aeaaf9c19e8ee7a51145b247994a31eb33d2e67ea84b72daa7bb4ab22d73b4c",
+      "observed": {
+        "before": "风车角色 | HP 28 | speed 4",
+        "after": "风车角色 | HP 25 | speed 4",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "风车",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "b4de5e7ed94af022b95b213ff9412a23d3ca583aa50caa13c2f3a678b2317a84",
+      "observed": {
+        "before": "风车角色 | HP undefined | speed 4",
+        "after": "风车角色 | HP undefined | speed 4",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "风车",
+      "width": 768,
+      "variant": "good",
+      "sha256": "a12d4cbb72934f23fc633d51ca54763d4fd8fa1d46433af00bf1bc5725d13998",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "风车",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "f156f369ede6ff629b76fc9f44aaf4bace5bd7b6408e53fb8cedb748b087bdbf",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "风车",
+      "width": 768,
+      "variant": "good",
+      "sha256": "3d1fd7a5c47c7248702bcab7f0b421c7bdb6198a467722b4b34cc633a267442c",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "风车",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "c7b8492927709a0f97a8cd58845933e55583a7221a0c3f371e099ab3507f4838",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "风车",
+      "width": 768,
+      "variant": "good",
+      "sha256": "47f98232a77a28d378b28f7ca3018bc024c4cd2cf83913bed8c633ecb2bde87b",
+      "observed": {
+        "output": "风车角色 | HP 28 | speed 4",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "风车",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "ed14ca2c13216a1ab9814474981c495bc7d5edc2aa8554c95bfe05314c3debda",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "风车",
+      "width": 768,
+      "variant": "good",
+      "sha256": "e48671ee3c9316bb1d9e00821fb49fda5952fec620d5d334d9a2cb14046cb85d",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "风车",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "131c7d4268de82fdb58ec3790e005fb67d4e1e4ae3a3417c162f09738a398348",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "风车",
+      "width": 768,
+      "variant": "good",
+      "sha256": "3381b3068fee3deb722e4eeaf0705227d2137cc91f067fdd4e14648100bcfaa5",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "风车",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "18251fefd5fde80db0ba17aede46224c2608f0c6cdfd168cda4c8822c443067d",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "风车",
+      "width": 768,
+      "variant": "good",
+      "sha256": "58c4e2af1de919f228a9fa1cc71d95a391f91008bcabb69c90e5cef001682f24",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "风车",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "27a3858281519a8331c5cba5c69327a2f78527bc58598ace34773fa21821e90e",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "good",
+      "sha256": "1586c68096379525a813acf4f9b44de72a0040256e18b1b7d7a36091b73743bd",
+      "observed": {
+        "before": "彩虹角色 | HP 29 | speed 2",
+        "after": "彩虹角色 | HP 26 | speed 2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "67e5d96f0edfcdb6c309e58c978ad3e8eda2a017232a779345ef66176cf7da50",
+      "observed": {
+        "before": "彩虹角色 | HP undefined | speed 2",
+        "after": "彩虹角色 | HP undefined | speed 2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "good",
+      "sha256": "de611b0df8bc438016f2bb1cccb7e448e35b9db0dee1c96f4bad5ea9df6fb448",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "8b626a2d311ffa723aec3db4289e6da3fc098fd7de1496c54f8a4625247cfde2",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "good",
+      "sha256": "2c791be2815de6a7f2be8b60054bec904a541d5adfbe15cbe16e7ed4be71f838",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "17e301427e0a867a8765c725dabc58a893aa399a2f60454f016003decf945edc",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "good",
+      "sha256": "7c1334f9596889a318b4cfc7cc049af6e32ab0b6cabe3deb6e791ae2b2528997",
+      "observed": {
+        "output": "彩虹角色 | HP 29 | speed 2",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "14a1afd766ce8551dfb62945c2d4f8e4ef92df52b713adfc6def4b6c82178835",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "good",
+      "sha256": "ec6f2a2fc0d6de8da001c15341096d4fe3a464db556a2b835da7b4d2a4c912cd",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "380f242a286e2f3c01f4757fd931c1a2be22caec01c56958e1057285768d3be9",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "good",
+      "sha256": "e0d36d806df9d32cbd27bc362cb284bfc205127ad1102b89f2f0e32b69772263",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "c7196f031880816f35428683f3fd0bc1ce6639e0ba2506e12ef2ecf34c1e947e",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "good",
+      "sha256": "3025051497449559791dfbf7cc4a986741931bec89539f1c40457d157341b2ce",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "fb1cda6ee4b704a538fd6d3ee92d09116427e4f6a80ea1ffb4081ef25b61d62b",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "森林",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "1b6789c1d780b1f06fa6ecaafc29a793a17c2645b838a24af71fd6bd3fa01b6f",
+      "observed": {
+        "before": "森林角色 | HP 20 | speed 2",
+        "after": "森林角色 | HP 17 | speed 2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "森林",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "93d9272eb016b795a4e2c1264023feffcbca46a2ee03adf297b52f74f2739501",
+      "observed": {
+        "before": "森林角色 | HP undefined | speed 2",
+        "after": "森林角色 | HP undefined | speed 2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "森林",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "6a55927b8adb408605596b7d84fc50c8e4743dcfd01c211307f350b536c3f19b",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "森林",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "511ed8595e1043026f7970001585e048773c348beba0f823b64c777827ba308f",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "森林",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "aac75b3c34ef29c3d715830e9b2c267ad52f3c5e3d558da07426a9a1a535eb04",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "森林",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "f7772c6ac09d015b9e5451428bb5a30ff5464d274bf6f5eabf432383e16d1e5e",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "森林",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "f9c94f4c02cccffd2b4d22f69fe42dd103f4b3e96eaf6ff3c4f4404b23ec0d72",
+      "observed": {
+        "output": "森林角色 | HP 20 | speed 2",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "森林",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "85d1754b916d4055837777675a2a0b3e078eac40330f0f99ed92dea99c776c1c",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "森林",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "75c7a28a0fdba3edf80d94cc48bcbcb6202380dbe9a906a48b609127f08d6c8d",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "森林",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "cd52592cc87f61bb9c0c9d0df34db65efbb7dbf6047f11d32dfca158acf209f6",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "森林",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "5d6e5dc878f83a4fa7ab0862a7596d7d9c21d79e315f6d1e78477c2c9b1a7549",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "森林",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "313af3ec8db1407cba658bf4fc85d9ec748d5c53c1c0bb63a86542fb5ff6a07b",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "森林",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "d521403621689f24d43e2f057a7c6a613ef6b417195db003ef84e94d5d342a79",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "森林",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "61ba645d1ca65ee0164bebd02f2238eeec8ef9f7720e34c8e56dabc84c0f3bd3",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "96ddf79c71a3059141f05580f99050ecd25a07e6cf4dd0b4abbc7979386f5dc9",
+      "observed": {
+        "before": "星空角色 | HP 21 | speed 3",
+        "after": "星空角色 | HP 18 | speed 3",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "c8488106ba0f92fcd00b48e767bc04daa1673660a697c813caa73ef2049e6fd7",
+      "observed": {
+        "before": "星空角色 | HP undefined | speed 3",
+        "after": "星空角色 | HP undefined | speed 3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "63048186ad65a4d154e34e822658c45e93c8dde20ab651d09a16e60466cad3a9",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "87b6002d0824b8d8556dccdabdadb2f628dc3e88292f9e2e413fa0bd78e39942",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "a6adf2653c56f24f8743425a9c488dd153bcff5a4530c4586d0902e4c95e981a",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "96a73a96f3faf88b9cecc9562d219072ec52cfa08e015f817ae9b758925105dc",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "98868d74e9974e0ed3ee632b4c62b72cb5d1db3888e85dfef0d99d106f892c5d",
+      "observed": {
+        "output": "星空角色 | HP 21 | speed 3",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "c7f53486d74be5bc51ee16d3667c75cf46cf4bd25c152635eacd219b0783171f",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "1f98b1efeb09f6507675f4107df384cacc9a97c020f66446a17e4896fca29ca2",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "4656b7fc539e0eeb46255c6083d2eb6d067460953f9cd2858803d1269aef3860",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "5a210eca8ed6e88c3068fb9ed0d9aea084eecd1a7015bb73bf7ea79e1ca217b0",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "eec664b7f437623ce31bea9df8245227d836d41cf0d73da6f7bbc3f3c2fec0cf",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "5eafbdabd87606da5cd43eff209c378fbb93903984e5d5a7430dd3e1cc0f9cf9",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "64911260b61b998c90e8e35172db88bfdfcfba8a56df79140ec5ad92bec9c6b7",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "水滴",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "e1e43b9d51005e2208b037e77b445ddcbd1b6c25e4953ae85e6e931576406e3b",
+      "observed": {
+        "before": "水滴角色 | HP 22 | speed 4",
+        "after": "水滴角色 | HP 19 | speed 4",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "水滴",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "e0a5ed6a6da8da1523da0f90188684214cf801eaad5e383405b6c6cbbfca8569",
+      "observed": {
+        "before": "水滴角色 | HP undefined | speed 4",
+        "after": "水滴角色 | HP undefined | speed 4",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "水滴",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "db1adbceeabae4ec83fff2ad95ae1a494b0d7be242250088f5dd2b2a95e2ea89",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "水滴",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "1a680c0c6efd6a2072dfbadc744a56bef6439ebdadbbf90815946ff6e3536012",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "水滴",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "3aa71a5b9c7f251976c71c7600a7c557f5003df82d9691ced82f28a4df44174d",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "水滴",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "12d1348085435b5549b0c1b0049dc54f64b09d0285aae1825e213b8ac3ea17ed",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "水滴",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "2e49628cdb9e7a6d6180a51a3544e827c63899dcadb0846714de05f255445c4c",
+      "observed": {
+        "output": "水滴角色 | HP 22 | speed 4",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "水滴",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "7e6ccb8ca75716365ab3d164e2ff399302409e6d82f5e13d95d23c030e49fcac",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "水滴",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "0af74e1f5482234850331e816477456621e3316add20eb2a625047ef75d241cc",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "水滴",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "27d4e74f959ec788595992bbbfeea76fc6db2867e7cfc709deda71b3488d579c",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "水滴",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "4b85845dfcd2b76ad399fac64dfe59f1d22e6c68b2dd9e2244c2aa16b0756b25",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "水滴",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "72a03b891439a540ce5b3b745940901071b20e3d4e96883fd50de845c0a284ad",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "水滴",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "6e055ea9aa48753001fb7a3b6c15b293c694f31617f11f753d7d841d45d5bdf3",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "水滴",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "4470b1431ea9575b0a6069d8b16f7aa8297f53a4808cfc57ea310f9e123972fb",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "66b8abd3fa9406c53148f0b80dc9ec151743066074411f402ac2a8bbaabfdbda",
+      "observed": {
+        "before": "纸船角色 | HP 23 | speed 2",
+        "after": "纸船角色 | HP 20 | speed 2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "52591dc29c27d26bf87226bb8e70a395dc3ae31dcc2b88b20851544746d88a89",
+      "observed": {
+        "before": "纸船角色 | HP undefined | speed 2",
+        "after": "纸船角色 | HP undefined | speed 2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "fc402bb1c0d5f3fbc5509f0545c6e33dea2bc67fdc0484e882fb27ffd9301716",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "d56bdef0f3678a805c1cf2ed83ee51231df7aad547dceb148e55f8ca371e1632",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "219deacc2fd6590e066981277662eefd2cda38405e6ed046aa9dbe4af1cd9e60",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "9392b797a285fe0835a76ce07f608f2e0d499f6c1305e9d065272a38e9d3befd",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "cc7df0b0ce701c13ac79984647277817d15cee9087a9ad5c13d718d311b096d7",
+      "observed": {
+        "output": "纸船角色 | HP 23 | speed 2",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "75daa16d1c147462dd762f3c026ae122603a67c768adac913794179b7b9fc1b9",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "bf605ba8b9d543f2363140c20dbfaa62a1ad77f927fc29626a6a041f022c5273",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "b55d7321c67c75b71debb1842047ccf7197a1595498cea3fabc3726e98993269",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "fc961330541ff112187a377a002c17bdaf775d2e0b8c28445e80aff40681175f",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "3be05cbcb499b5fb8d3dc54a057327e868eede908b75c782273fa1e64ee3b3fa",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "e8e666fbb3ca9604327bb1bcdd2530b352a7732b868021f273ddaaaca2f12ff5",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "f399e46a9073fc6fa6921b875ba8fac613850200ff3bdd09417a0cd6922cb76f",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "edfc8fb4900113ff4cf3725223d623207f76eb3b4f99d68afdfd2c8b0b2a296b",
+      "observed": {
+        "before": "图书角色 | HP 24 | speed 3",
+        "after": "图书角色 | HP 21 | speed 3",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "e4dd27792ac85509c10b07ca158d0fe07f55a11e2702956a2332b622b9b0efad",
+      "observed": {
+        "before": "图书角色 | HP undefined | speed 3",
+        "after": "图书角色 | HP undefined | speed 3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "81bda45e8a0010cc808faa27cf1e76bcc573e6a08a21bbfe67bae2359401f8ff",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "227ebd29dfb2caac66a6b7d15f5db5104df65d7ea90d13538e4d6882f2194f15",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "ba29ffa3176d7fad3a47409faaa981836243b88b7d998c38358088f61d803347",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "8f40d8f1fea27923fe5e640ee374dd5a4bb99e52fb4193b55f0e5203beef5512",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "8046364ac7548a0a6f46515b59c831fe962519ee2fe24b440f49b9726b92de9f",
+      "observed": {
+        "output": "图书角色 | HP 24 | speed 3",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "e5c79b16b933ee50b5ed88007286ca93c81718710a40f52203a1718c06be91b8",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "53acc757a95a3138534c8d89788e275337069ed5ef48cd0f9676fa39d60dc556",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "1c3ef3f5ef51e4968c1644932ddff9a45ba7203f04f098ab89611d6778e3f317",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "f87c238966bdf7dd8f79aa09cef51c2928f33e812a734be585ab03c26b2aacc4",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "96300b863069163a1e28cc670517ff3473606c84d1fc409b0b7941f35a552b1e",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "a3473e409041a6914110c171e8253dc8172ba52b2a5326c443e77b85a56676a8",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "2a15e4adf2d011c5e018dffb763b94e9beb9f734168ac87769d98033e1419715",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "种子",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "20be55da7341f88b06ed7f0e89e625179506be956cff95176bfe997ab7cee395",
+      "observed": {
+        "before": "种子角色 | HP 25 | speed 4",
+        "after": "种子角色 | HP 22 | speed 4",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "种子",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "633690b092dd303c005e82d285508519d69f1022702420e32fc164d8654de7db",
+      "observed": {
+        "before": "种子角色 | HP undefined | speed 4",
+        "after": "种子角色 | HP undefined | speed 4",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "种子",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "89cbe4c68c58627a8d26f0dffe9bd64f96f70402321c8f86ed488bdfcb8db552",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "种子",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "e5f272ed5f5269be8a105c619e79373feb404856092d0edff3214964edca11fe",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "种子",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "80cb2f10897bddff65443dbc570f9304fbda938c0839445e891ebe9d96403965",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "种子",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "0e418d4856905f93fd95c2909bea74b4dbac6573da1bc592efda0cc6960eb9b0",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "种子",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "278faa39bd51cb6dc5c3d5b04ff8660900d919841d192872525d504355308428",
+      "observed": {
+        "output": "种子角色 | HP 25 | speed 4",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "种子",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "d0bbf5bfd7c75ad7a3ee35c676f5de1fcc81c6d8fb9f5b41ba0dd1b40edc8560",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "种子",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "5d16d14876f3c2e06c5f072451ebf2b3c15faaa201bf8fa2bc65555e2ede9ae8",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "种子",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "5f8d48b817eb5f8280cf03526b8af19f2fead1740de9a193c1939953d761a047",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "种子",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "fb22afed4436716f8744be711a5140b41badb8d61bc231d7f53230016c4f7a71",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "种子",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "864abb273ff6955cbe0bf3a948d7587fb3438721d50ee9240989dc2e53c225ce",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "种子",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "0e7c10ba46012b82bbfc1a36ba224ec3da2f498b5b54c7988c381228c66c443c",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "种子",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "483da0ec9a465c335d14ebf9e9df2bf1756bc7abd9f7425d26447638a2c86916",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "山脉",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "bad77523c3e0b6b1895fb11b8714da6483d7b0a2816d1da262488d85f6c31da7",
+      "observed": {
+        "before": "山脉角色 | HP 26 | speed 2",
+        "after": "山脉角色 | HP 23 | speed 2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "山脉",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "d9d58143c8a8073c2f9dc379cce867b722ae40593969fcf07c25e1e574142fae",
+      "observed": {
+        "before": "山脉角色 | HP undefined | speed 2",
+        "after": "山脉角色 | HP undefined | speed 2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "山脉",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "d3feddd417e52777cb301df268b9dd7f80984dbf48a7b7b6f7771b44c548a2e3",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "山脉",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "39c19cf16c93b59ec5213522f7f46491ec1a5922703d502acb0a5983739a93bd",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "山脉",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "7c268a47fa8e18c85a4c2baa00c3567c986cdd9d09b92e8a771a8ef447d9f6d3",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "山脉",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "2de582f034d1c80d6c0136cae7d677f70f88d522e9a99f3d5a48923f79bd3161",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "山脉",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "ad4c0e75911eb37c216f6e1c457e31d7f58d0c8c608fb8affb36b07510ea5544",
+      "observed": {
+        "output": "山脉角色 | HP 26 | speed 2",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "山脉",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "cac50bf90a10fcf9e26eb52320c55d246b44bd6728ddee5188e9c6c7e6fbea67",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "山脉",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "0c6a7dcc9c82bfa5b0ba986a821ca7f097201d6bbc357ddbeafc6ccfc6074aa5",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "山脉",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "6b6c1ec39e4b946b3e687e69fe9e5111d7144b0e756dbfbb83f6aae3eb0d7635",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "山脉",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "dd828695331044c35c6f8f47cd2fa566050819586d1f8317286ad2908f769e9c",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "山脉",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "c4a031e1d5d7437286ba754a9f23e089204f34cf985f75da9cca86745c44f171",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "山脉",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "22fb2fd40bf8622101fc2be2ad05198cbd61642e06ed1abc0b66587f4f050e56",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "山脉",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "838040ac1a6701830595a6217c90af0a9b6392884410e0429df310cbb80d34ef",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "黄昏",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "ace539a22d7500aa9ff7ad133d120fb76ab7d0e81cd71853dbf46e8ecadb4ce4",
+      "observed": {
+        "before": "黄昏角色 | HP 27 | speed 3",
+        "after": "黄昏角色 | HP 24 | speed 3",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "黄昏",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "13744844d863a9ca717cac659d2d8b53a9348630f21f1cff1214a57560768ad2",
+      "observed": {
+        "before": "黄昏角色 | HP undefined | speed 3",
+        "after": "黄昏角色 | HP undefined | speed 3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "黄昏",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "1b37a4e69129b12c4bc84916c5a1b5e0a16c6b81e1933db23972215cecb9a558",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "黄昏",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "0f6a94af8a6218a46347f8633175a2d305be858e5e1504cf056efd15ce19ee4e",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "黄昏",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "5cbc8e84c2ccd734904e867b159dc1d9053d28d015cd027a56748b8ac01ca212",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "黄昏",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "3eae8af36b4f16dc21ea83df41c353a7a2aae6e343ca528e521815c103385c7b",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "黄昏",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "f1bc3f1ac8f4cbc98a90d3110310b1a179fab143f28658a336ed8d2610654e4d",
+      "observed": {
+        "output": "黄昏角色 | HP 27 | speed 3",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "黄昏",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "cda2727c11f0ccec9f98859043e97fef5632a8760ed6394c7d60eb2761502ee9",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "黄昏",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "d632ff7518a060661b2d14154807f2255a4d5fc0a64684a4e5241c3dcc69a0a2",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "黄昏",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "23a0edce1ff89c4431c4553952fd881e0720bacab86b3aae91672b42a6ba1a54",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "黄昏",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "3a66c98097dfb8e0775d2777a4cc20ba9cfb9d9b1a5a52311132373209750a6c",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "黄昏",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "137b9722ac2ec23064caaa118597812179f694537495e5a4c59f6d732062a76f",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "黄昏",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "a2d9a2a8812af218bcfbfb1b4c00ec7de3bef26dcc77518ef5ca641c178b0f4a",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "黄昏",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "9a8be09d43097c494bf2745e1d623faed924640c2c6c5944906d57c1fa9c1122",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "0aeaaf9c19e8ee7a51145b247994a31eb33d2e67ea84b72daa7bb4ab22d73b4c",
+      "observed": {
+        "before": "风车角色 | HP 28 | speed 4",
+        "after": "风车角色 | HP 25 | speed 4",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "b4de5e7ed94af022b95b213ff9412a23d3ca583aa50caa13c2f3a678b2317a84",
+      "observed": {
+        "before": "风车角色 | HP undefined | speed 4",
+        "after": "风车角色 | HP undefined | speed 4",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "a12d4cbb72934f23fc633d51ca54763d4fd8fa1d46433af00bf1bc5725d13998",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "f156f369ede6ff629b76fc9f44aaf4bace5bd7b6408e53fb8cedb748b087bdbf",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "3d1fd7a5c47c7248702bcab7f0b421c7bdb6198a467722b4b34cc633a267442c",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "c7b8492927709a0f97a8cd58845933e55583a7221a0c3f371e099ab3507f4838",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "47f98232a77a28d378b28f7ca3018bc024c4cd2cf83913bed8c633ecb2bde87b",
+      "observed": {
+        "output": "风车角色 | HP 28 | speed 4",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "ed14ca2c13216a1ab9814474981c495bc7d5edc2aa8554c95bfe05314c3debda",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "e48671ee3c9316bb1d9e00821fb49fda5952fec620d5d334d9a2cb14046cb85d",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "131c7d4268de82fdb58ec3790e005fb67d4e1e4ae3a3417c162f09738a398348",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "3381b3068fee3deb722e4eeaf0705227d2137cc91f067fdd4e14648100bcfaa5",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "18251fefd5fde80db0ba17aede46224c2608f0c6cdfd168cda4c8822c443067d",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "58c4e2af1de919f228a9fa1cc71d95a391f91008bcabb69c90e5cef001682f24",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "27a3858281519a8331c5cba5c69327a2f78527bc58598ace34773fa21821e90e",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "1586c68096379525a813acf4f9b44de72a0040256e18b1b7d7a36091b73743bd",
+      "observed": {
+        "before": "彩虹角色 | HP 29 | speed 2",
+        "after": "彩虹角色 | HP 26 | speed 2",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L01",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "67e5d96f0edfcdb6c309e58c978ad3e8eda2a017232a779345ef66176cf7da50",
+      "observed": {
+        "before": "彩虹角色 | HP undefined | speed 2",
+        "after": "彩虹角色 | HP undefined | speed 2",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "de611b0df8bc438016f2bb1cccb7e448e35b9db0dee1c96f4bad5ea9df6fb448",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "地图",
+          "钥匙"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L02",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "8b626a2d311ffa723aec3db4289e6da3fc098fd7de1496c54f8a4625247cfde2",
+      "observed": {
+        "before": [
+          "地图",
+          "药水",
+          "钥匙"
+        ],
+        "push": [
+          "地图",
+          "药水",
+          "钥匙",
+          "药水"
+        ],
+        "remove": [
+          "药水",
+          "药水"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "2c791be2815de6a7f2be8b60054bec904a541d5adfbe15cbe16e7ed4be71f838",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,1",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L03",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "17e301427e0a867a8765c725dabc58a893aa399a2f60454f016003decf945edc",
+      "observed": {
+        "damage": "2,0,0",
+        "counts": "2,3",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "7c1334f9596889a318b4cfc7cc049af6e32ab0b6cabe3deb6e791ae2b2528997",
+      "observed": {
+        "output": "彩虹角色 | HP 29 | speed 2",
+        "moduleErrors": [],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L04",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "14a1afd766ce8551dfb62945c2d4f8e4ef92df52b713adfc6def4b6c82178835",
+      "observed": {
+        "output": "等待模块",
+        "moduleErrors": [
+          "SyntaxError: The requested module '/missing.mjs' does not provide an export named 'heroCard'"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "ec6f2a2fc0d6de8da001c15341096d4fe3a464db556a2b835da7b4d2a4c912cd",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "失败",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L05",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "380f242a286e2f3c01f4757fd931c1a2be22caec01c56958e1057285768d3be9",
+      "observed": {
+        "json": "7",
+        "badJson": "JSON错误",
+        "loading": "加载中",
+        "success": "成功：虚构资料",
+        "failure": "成功",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "e0d36d806df9d32cbd27bc362cb284bfc205127ad1102b89f2f0e32b69772263",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/2",
+        "correct": "1/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-L06",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "c7196f031880816f35428683f3fd0bc1ce6639e0ba2506e12ef2ecf34c1e947e",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "1/2",
+        "correct": "2/2",
+        "exportCount": 2,
+        "reopened": "1+1等于几？",
+        "reset": "0/2",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "3025051497449559791dfbf7cc4a986741931bec89539f1c40457d157341b2ce",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "0/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U1-PROJECT",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "fb1cda6ee4b704a538fd6d3ee92d09116427e4f6a80ea1ffb4081ef25b61d62b",
+      "observed": {
+        "invalid": "请输入答案",
+        "wrong": "0/3",
+        "correct": "1/3",
+        "exportCount": 3,
+        "reopened": "天空晴朗时通常是什么颜色？",
+        "reset": "1/3",
+        "invalidBank": "题库格式错误",
+        "pageOk": true
+      },
+      "pass": false
+    }
+  ],
+  "counts": {
+    "positive": 210,
+    "negative": 210,
+    "viewports": 3
+  }
+}

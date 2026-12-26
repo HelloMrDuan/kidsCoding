@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"id":"W1-U2-L03","name":"图书","variant":"good","width":375,"observed":{"moved":{"x":46,"y":36},"release":{"x":46,"y":41},"still":{"x":46,"y":42},"pageOk":true}}
+
+false !== true
+
+    at file://[fixture]/run-browser.mjs:17:128 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

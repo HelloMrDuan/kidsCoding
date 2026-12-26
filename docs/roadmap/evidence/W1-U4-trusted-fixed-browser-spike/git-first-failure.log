@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "[fixture]/run-local-git.py", line 45, in <module>
+    good=run(cwd,['node','--test','game.test.mjs']);assert '# fail 0' in good.stdout
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

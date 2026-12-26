@@ -1,0 +1,8001 @@
+{
+  "scope": "trusted fixed local fixture origin and simulated Response GET/POST. No real public API, user data, actual accounts or generic bridge.",
+  "browser": "145.0.7632.6",
+  "localRequests": 1143,
+  "externalRequests": [],
+  "rejectedRequests": [],
+  "runtimeErrors": [],
+  "independentContexts": {
+    "a": "1",
+    "b": "0",
+    "aReload": "1"
+  },
+  "opaqueStorageError": "SecurityError",
+  "rows": [
+    {
+      "id": "W1-U3-L01",
+      "topic": "植物",
+      "width": 375,
+      "variant": "good",
+      "sha256": "aa4740ac7e491f5495c4a7d5097fa7e2c59319312de2def906d4d2d2b1129088",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "植物",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "a8f3d08be166bc1fa8c2134e71fb5d217a88eabc610707780056c4129e341bce",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "植物",
+      "width": 375,
+      "variant": "good",
+      "sha256": "12a1c499dbaa6a7b2bea0271a81099786b3a31e47198eedf151cff53e0cdebca",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "植物",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "9ee05f86ca9fbb8a6f86e52341d83f3d5c7e06fb0f94a3052dc6d0214fa4853d",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "植物",
+      "width": 375,
+      "variant": "good",
+      "sha256": "539ac3c649f0550de415dd62253aeac78693d6f6c4bbfb9c4666327605f36ea5",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "植物",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "5d1df46e6ecb12710d60cabe539da906e9a611c4d5e9550830af185e26155088",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "植物",
+      "width": 375,
+      "variant": "good",
+      "sha256": "21325a07778a77914b7595b81da5403026d2c0e8b6df63bc8b38404685df0429",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "植物",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "b179d269e3ad19c44734d4ad57643c0d3bc26f8d55b38916175712fab82ed9ee",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "植物",
+      "width": 375,
+      "variant": "good",
+      "sha256": "a05c89c7c27e7ea017357b6c42ce3acd59af3cf00e9037e66755de163bbdf7ac",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "植物",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "6ae6f1274078b6927ba94b99ded0a728bf0cafa8305cb6a30bf7a948a10c920d",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "植物",
+      "width": 375,
+      "variant": "good",
+      "sha256": "d1b8fb6a067d884eb265392bd2b38871a1f4ddf284b35302e2041d173323d6f9",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "植物",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "0b039cde09b938131cd895c02db89f77dd4f5ebdefad5385559620e6d05de55d",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "植物",
+      "width": 375,
+      "variant": "good",
+      "sha256": "013ffda6a5790c71af8281ae76ec690a498890f89ad5a7507c06597e089f8d71",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "植物",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "daef20ac6b640630246130d45d2ec620c4d8b670134c4d0c40ce5bc5ee9aa3e7",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "星光",
+      "width": 375,
+      "variant": "good",
+      "sha256": "b600dbc47f38f3d2b8b488b86ea471d7fbd0afeb3cd7a8770298ee9a4d277845",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "星光",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "59afb343776f4052c87d520ce71ee5205d2072418ed6016b4363ffd931dac4cb",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "星光",
+      "width": 375,
+      "variant": "good",
+      "sha256": "5908ed367172e7a922b42ca3a6b3a9479a7c994f9163fe2cbbd6825f37237902",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "星光",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "432d0374a901b1433c9d863f91826fea827cb38f3daa23d1ed5207999ed8a443",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "星光",
+      "width": 375,
+      "variant": "good",
+      "sha256": "3bcea12fb7d55b34fb20283c5d7f0e3fee7488adb0d4959adbf415214a7fff09",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "星光",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "27543a30b513053c11c0ff1b2123663159a2c8c7eca054731971f0840e5c1079",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "星光",
+      "width": 375,
+      "variant": "good",
+      "sha256": "5fb4f75b5582fa8c86125980cb773019ad3dbf451e1e5b0fdeb3b87dce8645d6",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "星光",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "f6d10f0202d2121f64f86b028dd1a149de68349dbbdf0d983b8f3c605306c236",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "星光",
+      "width": 375,
+      "variant": "good",
+      "sha256": "8c42229101536411ebd37ea0dadd563521982c1a3204ea8ddb6dd7495f727114",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "星光",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "33035f1286657eebf513f2d46066e3f6a690db25d23f2fbc913b04d2cd034df4",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "星光",
+      "width": 375,
+      "variant": "good",
+      "sha256": "b26988660567d62474869d66929403fad053b8f65edbf9ba202992bf27dacdf0",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "星光",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "c3ed9683e2509659e7fe15b2703cea7609ae496920fc651ddb1ad1d8da8fcebb",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "星光",
+      "width": 375,
+      "variant": "good",
+      "sha256": "a4e3e68fe5b81aac858ca867c09fe29f5b038141e3420766fcc80b210a7053be",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "星光",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "7a50699c9bcdac49464f35da893dbed1b40647df787a7477344c31acf6c14a34",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "good",
+      "sha256": "09131feb428d56eeea4e017e5c061c2624720098be2eaff388d92c8c25576b34",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "14bddfc09ea2d65d693034f5c0ff5c55a268ef91b6790d22a969588df1418978",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "good",
+      "sha256": "584ea22ab3d06249d5c690466c1f487f3cbf25a073b5fc3789575f08bf0b0662",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "d6a78cfb5561c367ce1ef60eecf1a79a73453c7a2aa07e8d5ffde6a81817787b",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "good",
+      "sha256": "e799d41f5120016e5f5cb0e67fa8f7845ad9bbc2f0291e4eabdd5301ce6ecdbe",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "9a309930602711785392121125175ad4692dfd38d254384637dcd1850de5d78e",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "good",
+      "sha256": "310622584049b7bc6fc0c648eddc8d4b235943df00a87eba819656c750e0f434",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "9ed1e819fa590c5f90eff66e535a2b0eabfc4a31ec5a2bc418fec2637a28ff51",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "good",
+      "sha256": "e048de51ba61ffba1b006942681fdedc1ff7c2f2d70708e42a17c141d6304e1b",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "37a5cec842ab57eebdbe8616d8a8acb3e5498cb629c430e4762d4069b39882b2",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "good",
+      "sha256": "0ee0395a0588c73ce6bddc4cb2e7847b59cbaf8814e0121df22cd336a61bfc2c",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "84462d56670c657730e640b3bdaa32843e4e409b590f0f5158330d8151dbca8c",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "good",
+      "sha256": "5681b7e5d261c81e62063c58af8fc129a6a3383b15867ae9b6f4200a84216edf",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "纸船",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "43c1e4de066d58d41c3954a432f4c2673800f55c4f8d912f47db71b5f4a2c6a4",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "岩石",
+      "width": 375,
+      "variant": "good",
+      "sha256": "354d0d2e0a91ce7749383b98207d09b6a9ff2e9e4d7b6e1f8073e8d3491b336e",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "岩石",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "f5bd90993e2a0556c5b222c9ab23fc064466bd24a1282f6e5a2e6cb6ee61b335",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "岩石",
+      "width": 375,
+      "variant": "good",
+      "sha256": "de49b9d389848847585b5865e36c111311555d26739cae21cf1a52cadebeace6",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "岩石",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "1bbbe10dd60e95c564e601cfe0ca087a8867864726391b011a8c2ec802943e1e",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "岩石",
+      "width": 375,
+      "variant": "good",
+      "sha256": "a06f7037f3abcdb7fb8371e50d73c0e6d308eb72fb1f270cfd856a4d7fb332ca",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "岩石",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "e541f91ad4c1e4ce94adb49616404413a32ee0075a3a554e89433ba11a20a6da",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "岩石",
+      "width": 375,
+      "variant": "good",
+      "sha256": "29541809943382f4fbdc97a9b1a4f09d185a0d7e3a570a35d2016705043eee07",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "岩石",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "561ab1fda4c355605085663e1da1bd5bd488d6f26d198a2c99dc6f41c6f73641",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "岩石",
+      "width": 375,
+      "variant": "good",
+      "sha256": "c42e54064482679c081ce1921ec8a63fbfcb00d4b04f752fd1018a6df5b3dfd6",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "岩石",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "fdddae97883446ccf976dd049972fe890c4878681df8d1d7bea926847f4c933e",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "岩石",
+      "width": 375,
+      "variant": "good",
+      "sha256": "fd2e96099e69e5954e34ceca733b106145c6d78d56217c685376c04772941237",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "岩石",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "2dd1499261ce7cd24f16256b446b4a3cc4cf4d7825c5c0961ad13e315488115c",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "岩石",
+      "width": 375,
+      "variant": "good",
+      "sha256": "65f5c378c161c978fe54cd63cf33fd9eb7581983ea6ae34aca8185a21ee79136",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "岩石",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "4ab35ed56d43e084e0f6e69c181c4148f0029002b3bfc7f63179c1e213a5e6f6",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "图书",
+      "width": 375,
+      "variant": "good",
+      "sha256": "0fe06217cb9b1618ce58626cc184c81fa980a111aea3f332bc30ff31eb81402c",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "图书",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "140245d18c13c928a427b1df9d296ca1f9bc19fc7fad02ef5b884d8db99dbaad",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "图书",
+      "width": 375,
+      "variant": "good",
+      "sha256": "b598eeb57ffbf58066ccd652a75678e771cc64f73d7250449aada2b66ed8de70",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "图书",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "cbf321a68667ec159cd5a208a1e3fd3a9ca1e9bed83c3df6e5668556789f3ac1",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "图书",
+      "width": 375,
+      "variant": "good",
+      "sha256": "5e6b5e0abe63fb78e5d7f7034214bee230028071693949d2dc9a55c3ab3f812a",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "图书",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "381e2c6710417fa6bc9280577773682afc6e58d66b102996cae73402a4d58478",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "图书",
+      "width": 375,
+      "variant": "good",
+      "sha256": "15fd9da80b93b65135db98947fae395de5ac03c9c44dde8b2f453d58d3c15f7d",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "图书",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "c27f3fa0618652319dc8eb636c1f640eaca3d282fa38bc8fa79fc8843d278c46",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "图书",
+      "width": 375,
+      "variant": "good",
+      "sha256": "f4971da0a92fc0363d96cd55a7d9c15a8ffacd37919c3f5aae81a3f5ec40284a",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "图书",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "1b8b09e26a91686354f8d8bc36a05acd7d2e163ef71c7f92f4029b154ea050d1",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "图书",
+      "width": 375,
+      "variant": "good",
+      "sha256": "da515651a76436e670a6628070d6f8683b46a111195b6e5b786a3ed3616566f7",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "图书",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "a4352394c004b9b7f3c59861b99951d9b5f472996fa8196f1f36b0107cbdcccc",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "图书",
+      "width": 375,
+      "variant": "good",
+      "sha256": "d4be878be4ed78736625107ad7d7b50dfd474f0272cc8c221458baded26c7362",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "图书",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "7371a82eb312a667db5322620a583a9c79149d6a1f36f18bf91627a2bcea45cf",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "数学",
+      "width": 375,
+      "variant": "good",
+      "sha256": "42baf2d85eeecba4004e1c30ffed260d2a914ffa01aee3b2f4e32c4b8dc724bd",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "数学",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "0fd201c9ec49d769d1758cdc17b539500148439883d2a47a25f22b4fdc2f637b",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "数学",
+      "width": 375,
+      "variant": "good",
+      "sha256": "f217bc5a5bc9471d49a46fc7b5d9362d3a4072f1749c23d4730ea181f3ab92d8",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "数学",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "771b8a286c6f747bf6e4dd020068b2933f97a1afb2d961144979a8e94b43d59e",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "数学",
+      "width": 375,
+      "variant": "good",
+      "sha256": "a35082b013d1db3365c5fa5f843fd9ea2fa9203b8ccc68787f7c5e3dba3a0e5d",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "数学",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "458656e60034f7fc6e176248344f3d5b8edbd325a74e02e69ee91226b45d2dea",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "数学",
+      "width": 375,
+      "variant": "good",
+      "sha256": "cf860a7671bd4c777f9e5ae81c9caab2f87f6cd6f10ebd66ee5843c92d6bf4a9",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "数学",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "ee43ed66c2babf0b3b8e9906e6d3d88e8ca44564f91fdc8a7c5b6293b63cbd3d",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "数学",
+      "width": 375,
+      "variant": "good",
+      "sha256": "e3eeda13bac6c8244660b39e890aed90c13176557fa1c61016d8d80c733d75ab",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "数学",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "08b89d6074db0c68fd6c9826f77ccba54df1f41d0d589e46ef598d276e0da127",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "数学",
+      "width": 375,
+      "variant": "good",
+      "sha256": "c25e7b5368446171fb5ab38f7359849409e90cae61be3068b15efa4f63c28d77",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "数学",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "b7daef59ff28026601db58c0426b8383620d5e4da1a248dd70d3fc1631c0f8e8",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "数学",
+      "width": 375,
+      "variant": "good",
+      "sha256": "b8806a07032f597d7139367ca47d58b7a9c7285e578eb6c50593eeb035d9361d",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "数学",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "6af4f9d17e284ac3b9373ce44653adc3f827948faf46ce88270ae1ef2b7457f8",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "地理",
+      "width": 375,
+      "variant": "good",
+      "sha256": "213ac61eb2b274636fbf91514b79a5e2945b963351ef2929112487c94ad6421f",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "地理",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "d2d8896cf467bb56a4d2bde42e06f9b541e0fd5baeb36ba8db77d5958b0db1f3",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "地理",
+      "width": 375,
+      "variant": "good",
+      "sha256": "5c6d1ee9c7ffcc45053c0470ca6b66d2c0882826c8b86f73dd8c6f23894514de",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "地理",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "145d3f2c019fdcdaa6d7628fb4d458550816ff05aa65fa948f1be3b2e097d636",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "地理",
+      "width": 375,
+      "variant": "good",
+      "sha256": "82e29e8463b6597d63ac5277ab08e4ae0df5ced2e2befad56b68841dbeece272",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "地理",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "11e11e83deaf0d298fdabc3fe9754b23883f3d243f40e94ec0e562024f8f95d3",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "地理",
+      "width": 375,
+      "variant": "good",
+      "sha256": "9ff0e6a76cc84e7e5fec196bf9c534c4dd798d749e4c999daeef0ebe3b62d17c",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "地理",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "390aeb146a080c5d58c7195a61615968e84530dbc90840938e6ac664dc80cea0",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "地理",
+      "width": 375,
+      "variant": "good",
+      "sha256": "d5ac6784bcd2321f30106081cafbda3be31a15284679e67021bf88253ff48520",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "地理",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "35f351f1da32fc587dde0a5cfa5e135715effb9fd729cb7befed1cf2ef43b8c4",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "地理",
+      "width": 375,
+      "variant": "good",
+      "sha256": "6e8a4ac1d268a34704e54aa64a58faa995dd1a5b2117aacda3b341e012ea04fa",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "地理",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "8a0207356908c52df4a862969f2130db13483729fad7e46a2c001cdd2eb7553e",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "地理",
+      "width": 375,
+      "variant": "good",
+      "sha256": "ac84733f5a077fa426f6396ecf9219403fd6f9adcf22d098e38a85c0bb9569a1",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "地理",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "2d140544732bfd6609915b9a78ee98b006d4a850e54f696e82112f62d3532aae",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "good",
+      "sha256": "5c90f8ff944b7e53025c6ba59c413830716dbcc1460fe3e0f7924a0450aff073",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "7836f42a05a608cc914f174261c4f10be6cee89ec1b84ab9bec4b99e14a19680",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "good",
+      "sha256": "7e672a6b3ea5d862214fde2676ce3e8d79f559fcc4e6d55c34589319c7da9897",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "5fbe5000450ec42f07211c3971ecff003da2b1f1e31909f994932fc6426b6c29",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "good",
+      "sha256": "8afc4a85d245c293ed9fcddf7456bf83b057f2f65cd78a0a24d1d42d49fb6c09",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "b8b04161299d716806fe7539a7cf0617ff4ceeee59e3736c3ba4f281398433b3",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "good",
+      "sha256": "be67de62977c54061ef0fdf70fc36d2ae84a2624bbe03fc607d0a9d4be75eaef",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "e0e7969f04f17d49878943f84230efb422c8d20a8953ac08d93b54512ab578ed",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "good",
+      "sha256": "e4fbf25b9f6237016b96dcf191ed1460f4fad26f3092faa071f24c4c0b5a6c9f",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "2d1deb9f41ec186e4e13aa3cde87f71c6dac4b4a943d8ec429f7d41a54f1311e",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "good",
+      "sha256": "8003e6003ea25df237012fe5810f9b5df8eacf0e69ab192d3965cd0b5df306d7",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "d053322daed4757c90f48c5c5aea799aaae89af02abda6bb4c0862e023e48aea",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "good",
+      "sha256": "af2b18db1916530da2a879bdb8f2282015cb4bdd32758da95d991ce0cb4e5480",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "彩虹",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "c366f59b979dbaed177c5de40c3328142769a4ab2c843848e1a8a65021474595",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "风车",
+      "width": 375,
+      "variant": "good",
+      "sha256": "d9f31ef9e19f517703468949bcb595d9bba78b7f6e732ec021f72ea7dcef0f15",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "风车",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "ab0c64790e2fb1de3b0ba3c066a0f73512ef957e35e195b32ab8b9cd1b7fc1cf",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "风车",
+      "width": 375,
+      "variant": "good",
+      "sha256": "cec29b9c080451c1d933acba3f8a90fa346cb40385f0624cfd3d949ad3486174",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "风车",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "50cab70e53ab57cf15ac10f06b2f709b28f63067a8fee977761d0712c077ee3c",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "风车",
+      "width": 375,
+      "variant": "good",
+      "sha256": "18a9c9ea0e8acdb46a8ca6259c1e165c5333fa06f43073b439e0e581d2b1ab6e",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "风车",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "615fa90cbb2b4e3fad2eea538cfd3da4ae49305e967e345bc35d6ee2fd3d1b28",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "风车",
+      "width": 375,
+      "variant": "good",
+      "sha256": "3d639c86dd642efb7cf8ba0d584d800bc0558d7b2533fa4b861f116bcb441a8a",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "风车",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "5960acecbfe4c39baa7cd53f25b1f5ae173e5fc3ae40e7d8557fbea8603e8a82",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "风车",
+      "width": 375,
+      "variant": "good",
+      "sha256": "e6e4bf6ea6353033f4f150a40520aad37977397c1ca869f77d44f498f6b2b906",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "风车",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "b29966d1b091a8155bfb1e4ab0806158eb7bee0a2eab3eb97a288605c290a458",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "风车",
+      "width": 375,
+      "variant": "good",
+      "sha256": "0c646b6ff6e33cf75431290c6de809745560289682f60af0a3b5c223a85cf142",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "风车",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "a34d3f1f90c4ed9e792ea67c2349b1e95ba127fbd5343a1d52edca0e7b32a4b2",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "风车",
+      "width": 375,
+      "variant": "good",
+      "sha256": "8bc09ba3e65b17168abe3a947b272b2907c517f223db2f6c9f5437e9069eb4c3",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "风车",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "7453e3cb4a3ec818210233504009d08c8e65678ca81904d7701c4571de89c895",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "实验",
+      "width": 375,
+      "variant": "good",
+      "sha256": "d7111f5ef11deb79c304ce67172d125b4e7ca5069d4c0b833f8144303c0b73e8",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "实验",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "64a7275ea1765409a702811b51d86842cfc3f4cfea2461862bd9b8547eba9a80",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "实验",
+      "width": 375,
+      "variant": "good",
+      "sha256": "75dd9afecc3d1a93bec6ee2a5c987ec703f79a6992a26ecdce66d14cff19c764",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "实验",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "95a9410c5353a3f43e6da726a3d0073974f59e04b7a7a58c48fee9f75ccb34b7",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "实验",
+      "width": 375,
+      "variant": "good",
+      "sha256": "aae0fc48eb497f0b466061b40aca47f26bba93474f6004a5f672db732aadb6c8",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "实验",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "c310af99d691fd7225b56a980f77315a7f1b2305335d94fb31935a6384d6c6d3",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "实验",
+      "width": 375,
+      "variant": "good",
+      "sha256": "5f3b751d765650a556410b3789afaf18d004a006210312efd7cb4787db9bea02",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "实验",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "3d18e26876295dd34bf0da7d1d267730f2fea67f666adee74e6212667cb6fcb9",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "实验",
+      "width": 375,
+      "variant": "good",
+      "sha256": "9f482b84a450522d8344b4849fe8e056f2aa6a0015a490e0467419998b1f1dcc",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "实验",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "0a557e836023b012188bee56db276f3a183b9b87b51a379d7857d771fcc26d9a",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "实验",
+      "width": 375,
+      "variant": "good",
+      "sha256": "86b68ea765d0c7dc70d5e901835c0f84530e525a0bdda8d0fe67e4f17f566f82",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "实验",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "e8484a9f37f2b038eb573d202b28aedd4920b0ca639d2622f79fdf7a91722965",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "实验",
+      "width": 375,
+      "variant": "good",
+      "sha256": "200d1e577a9de58aa33e4f2bfacd56eb876f181ca223cd9161ff5cb22cfd665d",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "实验",
+      "width": 375,
+      "variant": "bad",
+      "sha256": "2414f975ecf808da0b55be1769bc43bdc2cfc869756a30faa1d3be7430a3add6",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "植物",
+      "width": 768,
+      "variant": "good",
+      "sha256": "aa4740ac7e491f5495c4a7d5097fa7e2c59319312de2def906d4d2d2b1129088",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "植物",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "a8f3d08be166bc1fa8c2134e71fb5d217a88eabc610707780056c4129e341bce",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "植物",
+      "width": 768,
+      "variant": "good",
+      "sha256": "12a1c499dbaa6a7b2bea0271a81099786b3a31e47198eedf151cff53e0cdebca",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "植物",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "9ee05f86ca9fbb8a6f86e52341d83f3d5c7e06fb0f94a3052dc6d0214fa4853d",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "植物",
+      "width": 768,
+      "variant": "good",
+      "sha256": "539ac3c649f0550de415dd62253aeac78693d6f6c4bbfb9c4666327605f36ea5",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "植物",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "5d1df46e6ecb12710d60cabe539da906e9a611c4d5e9550830af185e26155088",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "植物",
+      "width": 768,
+      "variant": "good",
+      "sha256": "21325a07778a77914b7595b81da5403026d2c0e8b6df63bc8b38404685df0429",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "植物",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "b179d269e3ad19c44734d4ad57643c0d3bc26f8d55b38916175712fab82ed9ee",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "植物",
+      "width": 768,
+      "variant": "good",
+      "sha256": "a05c89c7c27e7ea017357b6c42ce3acd59af3cf00e9037e66755de163bbdf7ac",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "植物",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "6ae6f1274078b6927ba94b99ded0a728bf0cafa8305cb6a30bf7a948a10c920d",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "植物",
+      "width": 768,
+      "variant": "good",
+      "sha256": "d1b8fb6a067d884eb265392bd2b38871a1f4ddf284b35302e2041d173323d6f9",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "植物",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "0b039cde09b938131cd895c02db89f77dd4f5ebdefad5385559620e6d05de55d",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "植物",
+      "width": 768,
+      "variant": "good",
+      "sha256": "013ffda6a5790c71af8281ae76ec690a498890f89ad5a7507c06597e089f8d71",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "植物",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "daef20ac6b640630246130d45d2ec620c4d8b670134c4d0c40ce5bc5ee9aa3e7",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "星光",
+      "width": 768,
+      "variant": "good",
+      "sha256": "b600dbc47f38f3d2b8b488b86ea471d7fbd0afeb3cd7a8770298ee9a4d277845",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "星光",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "59afb343776f4052c87d520ce71ee5205d2072418ed6016b4363ffd931dac4cb",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "星光",
+      "width": 768,
+      "variant": "good",
+      "sha256": "5908ed367172e7a922b42ca3a6b3a9479a7c994f9163fe2cbbd6825f37237902",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "星光",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "432d0374a901b1433c9d863f91826fea827cb38f3daa23d1ed5207999ed8a443",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "星光",
+      "width": 768,
+      "variant": "good",
+      "sha256": "3bcea12fb7d55b34fb20283c5d7f0e3fee7488adb0d4959adbf415214a7fff09",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "星光",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "27543a30b513053c11c0ff1b2123663159a2c8c7eca054731971f0840e5c1079",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "星光",
+      "width": 768,
+      "variant": "good",
+      "sha256": "5fb4f75b5582fa8c86125980cb773019ad3dbf451e1e5b0fdeb3b87dce8645d6",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "星光",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "f6d10f0202d2121f64f86b028dd1a149de68349dbbdf0d983b8f3c605306c236",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "星光",
+      "width": 768,
+      "variant": "good",
+      "sha256": "8c42229101536411ebd37ea0dadd563521982c1a3204ea8ddb6dd7495f727114",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "星光",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "33035f1286657eebf513f2d46066e3f6a690db25d23f2fbc913b04d2cd034df4",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "星光",
+      "width": 768,
+      "variant": "good",
+      "sha256": "b26988660567d62474869d66929403fad053b8f65edbf9ba202992bf27dacdf0",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "星光",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "c3ed9683e2509659e7fe15b2703cea7609ae496920fc651ddb1ad1d8da8fcebb",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "星光",
+      "width": 768,
+      "variant": "good",
+      "sha256": "a4e3e68fe5b81aac858ca867c09fe29f5b038141e3420766fcc80b210a7053be",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "星光",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "7a50699c9bcdac49464f35da893dbed1b40647df787a7477344c31acf6c14a34",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "good",
+      "sha256": "09131feb428d56eeea4e017e5c061c2624720098be2eaff388d92c8c25576b34",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "14bddfc09ea2d65d693034f5c0ff5c55a268ef91b6790d22a969588df1418978",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "good",
+      "sha256": "584ea22ab3d06249d5c690466c1f487f3cbf25a073b5fc3789575f08bf0b0662",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "d6a78cfb5561c367ce1ef60eecf1a79a73453c7a2aa07e8d5ffde6a81817787b",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "good",
+      "sha256": "e799d41f5120016e5f5cb0e67fa8f7845ad9bbc2f0291e4eabdd5301ce6ecdbe",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "9a309930602711785392121125175ad4692dfd38d254384637dcd1850de5d78e",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "good",
+      "sha256": "310622584049b7bc6fc0c648eddc8d4b235943df00a87eba819656c750e0f434",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "9ed1e819fa590c5f90eff66e535a2b0eabfc4a31ec5a2bc418fec2637a28ff51",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "good",
+      "sha256": "e048de51ba61ffba1b006942681fdedc1ff7c2f2d70708e42a17c141d6304e1b",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "37a5cec842ab57eebdbe8616d8a8acb3e5498cb629c430e4762d4069b39882b2",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "good",
+      "sha256": "0ee0395a0588c73ce6bddc4cb2e7847b59cbaf8814e0121df22cd336a61bfc2c",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "84462d56670c657730e640b3bdaa32843e4e409b590f0f5158330d8151dbca8c",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "good",
+      "sha256": "5681b7e5d261c81e62063c58af8fc129a6a3383b15867ae9b6f4200a84216edf",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "纸船",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "43c1e4de066d58d41c3954a432f4c2673800f55c4f8d912f47db71b5f4a2c6a4",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "岩石",
+      "width": 768,
+      "variant": "good",
+      "sha256": "354d0d2e0a91ce7749383b98207d09b6a9ff2e9e4d7b6e1f8073e8d3491b336e",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "岩石",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "f5bd90993e2a0556c5b222c9ab23fc064466bd24a1282f6e5a2e6cb6ee61b335",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "岩石",
+      "width": 768,
+      "variant": "good",
+      "sha256": "de49b9d389848847585b5865e36c111311555d26739cae21cf1a52cadebeace6",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "岩石",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "1bbbe10dd60e95c564e601cfe0ca087a8867864726391b011a8c2ec802943e1e",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "岩石",
+      "width": 768,
+      "variant": "good",
+      "sha256": "a06f7037f3abcdb7fb8371e50d73c0e6d308eb72fb1f270cfd856a4d7fb332ca",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "岩石",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "e541f91ad4c1e4ce94adb49616404413a32ee0075a3a554e89433ba11a20a6da",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "岩石",
+      "width": 768,
+      "variant": "good",
+      "sha256": "29541809943382f4fbdc97a9b1a4f09d185a0d7e3a570a35d2016705043eee07",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "岩石",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "561ab1fda4c355605085663e1da1bd5bd488d6f26d198a2c99dc6f41c6f73641",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "岩石",
+      "width": 768,
+      "variant": "good",
+      "sha256": "c42e54064482679c081ce1921ec8a63fbfcb00d4b04f752fd1018a6df5b3dfd6",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "岩石",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "fdddae97883446ccf976dd049972fe890c4878681df8d1d7bea926847f4c933e",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "岩石",
+      "width": 768,
+      "variant": "good",
+      "sha256": "fd2e96099e69e5954e34ceca733b106145c6d78d56217c685376c04772941237",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "岩石",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "2dd1499261ce7cd24f16256b446b4a3cc4cf4d7825c5c0961ad13e315488115c",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "岩石",
+      "width": 768,
+      "variant": "good",
+      "sha256": "65f5c378c161c978fe54cd63cf33fd9eb7581983ea6ae34aca8185a21ee79136",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "岩石",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "4ab35ed56d43e084e0f6e69c181c4148f0029002b3bfc7f63179c1e213a5e6f6",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "图书",
+      "width": 768,
+      "variant": "good",
+      "sha256": "0fe06217cb9b1618ce58626cc184c81fa980a111aea3f332bc30ff31eb81402c",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "图书",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "140245d18c13c928a427b1df9d296ca1f9bc19fc7fad02ef5b884d8db99dbaad",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "图书",
+      "width": 768,
+      "variant": "good",
+      "sha256": "b598eeb57ffbf58066ccd652a75678e771cc64f73d7250449aada2b66ed8de70",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "图书",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "cbf321a68667ec159cd5a208a1e3fd3a9ca1e9bed83c3df6e5668556789f3ac1",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "图书",
+      "width": 768,
+      "variant": "good",
+      "sha256": "5e6b5e0abe63fb78e5d7f7034214bee230028071693949d2dc9a55c3ab3f812a",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "图书",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "381e2c6710417fa6bc9280577773682afc6e58d66b102996cae73402a4d58478",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "图书",
+      "width": 768,
+      "variant": "good",
+      "sha256": "15fd9da80b93b65135db98947fae395de5ac03c9c44dde8b2f453d58d3c15f7d",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "图书",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "c27f3fa0618652319dc8eb636c1f640eaca3d282fa38bc8fa79fc8843d278c46",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "图书",
+      "width": 768,
+      "variant": "good",
+      "sha256": "f4971da0a92fc0363d96cd55a7d9c15a8ffacd37919c3f5aae81a3f5ec40284a",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "图书",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "1b8b09e26a91686354f8d8bc36a05acd7d2e163ef71c7f92f4029b154ea050d1",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "图书",
+      "width": 768,
+      "variant": "good",
+      "sha256": "da515651a76436e670a6628070d6f8683b46a111195b6e5b786a3ed3616566f7",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "图书",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "a4352394c004b9b7f3c59861b99951d9b5f472996fa8196f1f36b0107cbdcccc",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "图书",
+      "width": 768,
+      "variant": "good",
+      "sha256": "d4be878be4ed78736625107ad7d7b50dfd474f0272cc8c221458baded26c7362",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "图书",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "7371a82eb312a667db5322620a583a9c79149d6a1f36f18bf91627a2bcea45cf",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "数学",
+      "width": 768,
+      "variant": "good",
+      "sha256": "42baf2d85eeecba4004e1c30ffed260d2a914ffa01aee3b2f4e32c4b8dc724bd",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "数学",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "0fd201c9ec49d769d1758cdc17b539500148439883d2a47a25f22b4fdc2f637b",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "数学",
+      "width": 768,
+      "variant": "good",
+      "sha256": "f217bc5a5bc9471d49a46fc7b5d9362d3a4072f1749c23d4730ea181f3ab92d8",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "数学",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "771b8a286c6f747bf6e4dd020068b2933f97a1afb2d961144979a8e94b43d59e",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "数学",
+      "width": 768,
+      "variant": "good",
+      "sha256": "a35082b013d1db3365c5fa5f843fd9ea2fa9203b8ccc68787f7c5e3dba3a0e5d",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "数学",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "458656e60034f7fc6e176248344f3d5b8edbd325a74e02e69ee91226b45d2dea",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "数学",
+      "width": 768,
+      "variant": "good",
+      "sha256": "cf860a7671bd4c777f9e5ae81c9caab2f87f6cd6f10ebd66ee5843c92d6bf4a9",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "数学",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "ee43ed66c2babf0b3b8e9906e6d3d88e8ca44564f91fdc8a7c5b6293b63cbd3d",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "数学",
+      "width": 768,
+      "variant": "good",
+      "sha256": "e3eeda13bac6c8244660b39e890aed90c13176557fa1c61016d8d80c733d75ab",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "数学",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "08b89d6074db0c68fd6c9826f77ccba54df1f41d0d589e46ef598d276e0da127",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "数学",
+      "width": 768,
+      "variant": "good",
+      "sha256": "c25e7b5368446171fb5ab38f7359849409e90cae61be3068b15efa4f63c28d77",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "数学",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "b7daef59ff28026601db58c0426b8383620d5e4da1a248dd70d3fc1631c0f8e8",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "数学",
+      "width": 768,
+      "variant": "good",
+      "sha256": "b8806a07032f597d7139367ca47d58b7a9c7285e578eb6c50593eeb035d9361d",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "数学",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "6af4f9d17e284ac3b9373ce44653adc3f827948faf46ce88270ae1ef2b7457f8",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "地理",
+      "width": 768,
+      "variant": "good",
+      "sha256": "213ac61eb2b274636fbf91514b79a5e2945b963351ef2929112487c94ad6421f",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "地理",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "d2d8896cf467bb56a4d2bde42e06f9b541e0fd5baeb36ba8db77d5958b0db1f3",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "地理",
+      "width": 768,
+      "variant": "good",
+      "sha256": "5c6d1ee9c7ffcc45053c0470ca6b66d2c0882826c8b86f73dd8c6f23894514de",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "地理",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "145d3f2c019fdcdaa6d7628fb4d458550816ff05aa65fa948f1be3b2e097d636",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "地理",
+      "width": 768,
+      "variant": "good",
+      "sha256": "82e29e8463b6597d63ac5277ab08e4ae0df5ced2e2befad56b68841dbeece272",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "地理",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "11e11e83deaf0d298fdabc3fe9754b23883f3d243f40e94ec0e562024f8f95d3",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "地理",
+      "width": 768,
+      "variant": "good",
+      "sha256": "9ff0e6a76cc84e7e5fec196bf9c534c4dd798d749e4c999daeef0ebe3b62d17c",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "地理",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "390aeb146a080c5d58c7195a61615968e84530dbc90840938e6ac664dc80cea0",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "地理",
+      "width": 768,
+      "variant": "good",
+      "sha256": "d5ac6784bcd2321f30106081cafbda3be31a15284679e67021bf88253ff48520",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "地理",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "35f351f1da32fc587dde0a5cfa5e135715effb9fd729cb7befed1cf2ef43b8c4",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "地理",
+      "width": 768,
+      "variant": "good",
+      "sha256": "6e8a4ac1d268a34704e54aa64a58faa995dd1a5b2117aacda3b341e012ea04fa",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "地理",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "8a0207356908c52df4a862969f2130db13483729fad7e46a2c001cdd2eb7553e",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "地理",
+      "width": 768,
+      "variant": "good",
+      "sha256": "ac84733f5a077fa426f6396ecf9219403fd6f9adcf22d098e38a85c0bb9569a1",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "地理",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "2d140544732bfd6609915b9a78ee98b006d4a850e54f696e82112f62d3532aae",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "good",
+      "sha256": "5c90f8ff944b7e53025c6ba59c413830716dbcc1460fe3e0f7924a0450aff073",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "7836f42a05a608cc914f174261c4f10be6cee89ec1b84ab9bec4b99e14a19680",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "good",
+      "sha256": "7e672a6b3ea5d862214fde2676ce3e8d79f559fcc4e6d55c34589319c7da9897",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "5fbe5000450ec42f07211c3971ecff003da2b1f1e31909f994932fc6426b6c29",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "good",
+      "sha256": "8afc4a85d245c293ed9fcddf7456bf83b057f2f65cd78a0a24d1d42d49fb6c09",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "b8b04161299d716806fe7539a7cf0617ff4ceeee59e3736c3ba4f281398433b3",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "good",
+      "sha256": "be67de62977c54061ef0fdf70fc36d2ae84a2624bbe03fc607d0a9d4be75eaef",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "e0e7969f04f17d49878943f84230efb422c8d20a8953ac08d93b54512ab578ed",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "good",
+      "sha256": "e4fbf25b9f6237016b96dcf191ed1460f4fad26f3092faa071f24c4c0b5a6c9f",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "2d1deb9f41ec186e4e13aa3cde87f71c6dac4b4a943d8ec429f7d41a54f1311e",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "good",
+      "sha256": "8003e6003ea25df237012fe5810f9b5df8eacf0e69ab192d3965cd0b5df306d7",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "d053322daed4757c90f48c5c5aea799aaae89af02abda6bb4c0862e023e48aea",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "good",
+      "sha256": "af2b18db1916530da2a879bdb8f2282015cb4bdd32758da95d991ce0cb4e5480",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "彩虹",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "c366f59b979dbaed177c5de40c3328142769a4ab2c843848e1a8a65021474595",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "风车",
+      "width": 768,
+      "variant": "good",
+      "sha256": "d9f31ef9e19f517703468949bcb595d9bba78b7f6e732ec021f72ea7dcef0f15",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "风车",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "ab0c64790e2fb1de3b0ba3c066a0f73512ef957e35e195b32ab8b9cd1b7fc1cf",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "风车",
+      "width": 768,
+      "variant": "good",
+      "sha256": "cec29b9c080451c1d933acba3f8a90fa346cb40385f0624cfd3d949ad3486174",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "风车",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "50cab70e53ab57cf15ac10f06b2f709b28f63067a8fee977761d0712c077ee3c",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "风车",
+      "width": 768,
+      "variant": "good",
+      "sha256": "18a9c9ea0e8acdb46a8ca6259c1e165c5333fa06f43073b439e0e581d2b1ab6e",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "风车",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "615fa90cbb2b4e3fad2eea538cfd3da4ae49305e967e345bc35d6ee2fd3d1b28",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "风车",
+      "width": 768,
+      "variant": "good",
+      "sha256": "3d639c86dd642efb7cf8ba0d584d800bc0558d7b2533fa4b861f116bcb441a8a",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "风车",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "5960acecbfe4c39baa7cd53f25b1f5ae173e5fc3ae40e7d8557fbea8603e8a82",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "风车",
+      "width": 768,
+      "variant": "good",
+      "sha256": "e6e4bf6ea6353033f4f150a40520aad37977397c1ca869f77d44f498f6b2b906",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "风车",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "b29966d1b091a8155bfb1e4ab0806158eb7bee0a2eab3eb97a288605c290a458",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "风车",
+      "width": 768,
+      "variant": "good",
+      "sha256": "0c646b6ff6e33cf75431290c6de809745560289682f60af0a3b5c223a85cf142",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "风车",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "a34d3f1f90c4ed9e792ea67c2349b1e95ba127fbd5343a1d52edca0e7b32a4b2",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "风车",
+      "width": 768,
+      "variant": "good",
+      "sha256": "8bc09ba3e65b17168abe3a947b272b2907c517f223db2f6c9f5437e9069eb4c3",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "风车",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "7453e3cb4a3ec818210233504009d08c8e65678ca81904d7701c4571de89c895",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "实验",
+      "width": 768,
+      "variant": "good",
+      "sha256": "d7111f5ef11deb79c304ce67172d125b4e7ca5069d4c0b833f8144303c0b73e8",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "实验",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "64a7275ea1765409a702811b51d86842cfc3f4cfea2461862bd9b8547eba9a80",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "实验",
+      "width": 768,
+      "variant": "good",
+      "sha256": "75dd9afecc3d1a93bec6ee2a5c987ec703f79a6992a26ecdce66d14cff19c764",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "实验",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "95a9410c5353a3f43e6da726a3d0073974f59e04b7a7a58c48fee9f75ccb34b7",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "实验",
+      "width": 768,
+      "variant": "good",
+      "sha256": "aae0fc48eb497f0b466061b40aca47f26bba93474f6004a5f672db732aadb6c8",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "实验",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "c310af99d691fd7225b56a980f77315a7f1b2305335d94fb31935a6384d6c6d3",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "实验",
+      "width": 768,
+      "variant": "good",
+      "sha256": "5f3b751d765650a556410b3789afaf18d004a006210312efd7cb4787db9bea02",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "实验",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "3d18e26876295dd34bf0da7d1d267730f2fea67f666adee74e6212667cb6fcb9",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "实验",
+      "width": 768,
+      "variant": "good",
+      "sha256": "9f482b84a450522d8344b4849fe8e056f2aa6a0015a490e0467419998b1f1dcc",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "实验",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "0a557e836023b012188bee56db276f3a183b9b87b51a379d7857d771fcc26d9a",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "实验",
+      "width": 768,
+      "variant": "good",
+      "sha256": "86b68ea765d0c7dc70d5e901835c0f84530e525a0bdda8d0fe67e4f17f566f82",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "实验",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "e8484a9f37f2b038eb573d202b28aedd4920b0ca639d2622f79fdf7a91722965",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "实验",
+      "width": 768,
+      "variant": "good",
+      "sha256": "200d1e577a9de58aa33e4f2bfacd56eb876f181ca223cd9161ff5cb22cfd665d",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "实验",
+      "width": 768,
+      "variant": "bad",
+      "sha256": "2414f975ecf808da0b55be1769bc43bdc2cfc869756a30faa1d3be7430a3add6",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "aa4740ac7e491f5495c4a7d5097fa7e2c59319312de2def906d4d2d2b1129088",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "a8f3d08be166bc1fa8c2134e71fb5d217a88eabc610707780056c4129e341bce",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "12a1c499dbaa6a7b2bea0271a81099786b3a31e47198eedf151cff53e0cdebca",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "9ee05f86ca9fbb8a6f86e52341d83f3d5c7e06fb0f94a3052dc6d0214fa4853d",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "539ac3c649f0550de415dd62253aeac78693d6f6c4bbfb9c4666327605f36ea5",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "5d1df46e6ecb12710d60cabe539da906e9a611c4d5e9550830af185e26155088",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "21325a07778a77914b7595b81da5403026d2c0e8b6df63bc8b38404685df0429",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "b179d269e3ad19c44734d4ad57643c0d3bc26f8d55b38916175712fab82ed9ee",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "a05c89c7c27e7ea017357b6c42ce3acd59af3cf00e9037e66755de163bbdf7ac",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "6ae6f1274078b6927ba94b99ded0a728bf0cafa8305cb6a30bf7a948a10c920d",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "d1b8fb6a067d884eb265392bd2b38871a1f4ddf284b35302e2041d173323d6f9",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "0b039cde09b938131cd895c02db89f77dd4f5ebdefad5385559620e6d05de55d",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "013ffda6a5790c71af8281ae76ec690a498890f89ad5a7507c06597e089f8d71",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "daef20ac6b640630246130d45d2ec620c4d8b670134c4d0c40ce5bc5ee9aa3e7",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "星光",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "b600dbc47f38f3d2b8b488b86ea471d7fbd0afeb3cd7a8770298ee9a4d277845",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "星光",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "59afb343776f4052c87d520ce71ee5205d2072418ed6016b4363ffd931dac4cb",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "星光",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "5908ed367172e7a922b42ca3a6b3a9479a7c994f9163fe2cbbd6825f37237902",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "星光",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "432d0374a901b1433c9d863f91826fea827cb38f3daa23d1ed5207999ed8a443",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "星光",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "3bcea12fb7d55b34fb20283c5d7f0e3fee7488adb0d4959adbf415214a7fff09",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "星光",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "27543a30b513053c11c0ff1b2123663159a2c8c7eca054731971f0840e5c1079",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "星光",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "5fb4f75b5582fa8c86125980cb773019ad3dbf451e1e5b0fdeb3b87dce8645d6",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "星光",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "f6d10f0202d2121f64f86b028dd1a149de68349dbbdf0d983b8f3c605306c236",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "星光",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "8c42229101536411ebd37ea0dadd563521982c1a3204ea8ddb6dd7495f727114",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "星光",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "33035f1286657eebf513f2d46066e3f6a690db25d23f2fbc913b04d2cd034df4",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "星光",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "b26988660567d62474869d66929403fad053b8f65edbf9ba202992bf27dacdf0",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "星光",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "c3ed9683e2509659e7fe15b2703cea7609ae496920fc651ddb1ad1d8da8fcebb",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "星光",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "a4e3e68fe5b81aac858ca867c09fe29f5b038141e3420766fcc80b210a7053be",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "星光",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "7a50699c9bcdac49464f35da893dbed1b40647df787a7477344c31acf6c14a34",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "09131feb428d56eeea4e017e5c061c2624720098be2eaff388d92c8c25576b34",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "14bddfc09ea2d65d693034f5c0ff5c55a268ef91b6790d22a969588df1418978",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "584ea22ab3d06249d5c690466c1f487f3cbf25a073b5fc3789575f08bf0b0662",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "d6a78cfb5561c367ce1ef60eecf1a79a73453c7a2aa07e8d5ffde6a81817787b",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "e799d41f5120016e5f5cb0e67fa8f7845ad9bbc2f0291e4eabdd5301ce6ecdbe",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "9a309930602711785392121125175ad4692dfd38d254384637dcd1850de5d78e",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "310622584049b7bc6fc0c648eddc8d4b235943df00a87eba819656c750e0f434",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "9ed1e819fa590c5f90eff66e535a2b0eabfc4a31ec5a2bc418fec2637a28ff51",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "e048de51ba61ffba1b006942681fdedc1ff7c2f2d70708e42a17c141d6304e1b",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "37a5cec842ab57eebdbe8616d8a8acb3e5498cb629c430e4762d4069b39882b2",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "0ee0395a0588c73ce6bddc4cb2e7847b59cbaf8814e0121df22cd336a61bfc2c",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "84462d56670c657730e640b3bdaa32843e4e409b590f0f5158330d8151dbca8c",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "5681b7e5d261c81e62063c58af8fc129a6a3383b15867ae9b6f4200a84216edf",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "纸船",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "43c1e4de066d58d41c3954a432f4c2673800f55c4f8d912f47db71b5f4a2c6a4",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "岩石",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "354d0d2e0a91ce7749383b98207d09b6a9ff2e9e4d7b6e1f8073e8d3491b336e",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "岩石",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "f5bd90993e2a0556c5b222c9ab23fc064466bd24a1282f6e5a2e6cb6ee61b335",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "岩石",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "de49b9d389848847585b5865e36c111311555d26739cae21cf1a52cadebeace6",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "岩石",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "1bbbe10dd60e95c564e601cfe0ca087a8867864726391b011a8c2ec802943e1e",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "岩石",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "a06f7037f3abcdb7fb8371e50d73c0e6d308eb72fb1f270cfd856a4d7fb332ca",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "岩石",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "e541f91ad4c1e4ce94adb49616404413a32ee0075a3a554e89433ba11a20a6da",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "岩石",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "29541809943382f4fbdc97a9b1a4f09d185a0d7e3a570a35d2016705043eee07",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "岩石",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "561ab1fda4c355605085663e1da1bd5bd488d6f26d198a2c99dc6f41c6f73641",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "岩石",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "c42e54064482679c081ce1921ec8a63fbfcb00d4b04f752fd1018a6df5b3dfd6",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "岩石",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "fdddae97883446ccf976dd049972fe890c4878681df8d1d7bea926847f4c933e",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "岩石",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "fd2e96099e69e5954e34ceca733b106145c6d78d56217c685376c04772941237",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "岩石",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "2dd1499261ce7cd24f16256b446b4a3cc4cf4d7825c5c0961ad13e315488115c",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "岩石",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "65f5c378c161c978fe54cd63cf33fd9eb7581983ea6ae34aca8185a21ee79136",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "岩石",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "4ab35ed56d43e084e0f6e69c181c4148f0029002b3bfc7f63179c1e213a5e6f6",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "0fe06217cb9b1618ce58626cc184c81fa980a111aea3f332bc30ff31eb81402c",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "140245d18c13c928a427b1df9d296ca1f9bc19fc7fad02ef5b884d8db99dbaad",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "b598eeb57ffbf58066ccd652a75678e771cc64f73d7250449aada2b66ed8de70",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "cbf321a68667ec159cd5a208a1e3fd3a9ca1e9bed83c3df6e5668556789f3ac1",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "5e6b5e0abe63fb78e5d7f7034214bee230028071693949d2dc9a55c3ab3f812a",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "381e2c6710417fa6bc9280577773682afc6e58d66b102996cae73402a4d58478",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "15fd9da80b93b65135db98947fae395de5ac03c9c44dde8b2f453d58d3c15f7d",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "c27f3fa0618652319dc8eb636c1f640eaca3d282fa38bc8fa79fc8843d278c46",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "f4971da0a92fc0363d96cd55a7d9c15a8ffacd37919c3f5aae81a3f5ec40284a",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "1b8b09e26a91686354f8d8bc36a05acd7d2e163ef71c7f92f4029b154ea050d1",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "da515651a76436e670a6628070d6f8683b46a111195b6e5b786a3ed3616566f7",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "a4352394c004b9b7f3c59861b99951d9b5f472996fa8196f1f36b0107cbdcccc",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "d4be878be4ed78736625107ad7d7b50dfd474f0272cc8c221458baded26c7362",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "7371a82eb312a667db5322620a583a9c79149d6a1f36f18bf91627a2bcea45cf",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "42baf2d85eeecba4004e1c30ffed260d2a914ffa01aee3b2f4e32c4b8dc724bd",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "0fd201c9ec49d769d1758cdc17b539500148439883d2a47a25f22b4fdc2f637b",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "f217bc5a5bc9471d49a46fc7b5d9362d3a4072f1749c23d4730ea181f3ab92d8",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "771b8a286c6f747bf6e4dd020068b2933f97a1afb2d961144979a8e94b43d59e",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "a35082b013d1db3365c5fa5f843fd9ea2fa9203b8ccc68787f7c5e3dba3a0e5d",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "458656e60034f7fc6e176248344f3d5b8edbd325a74e02e69ee91226b45d2dea",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "cf860a7671bd4c777f9e5ae81c9caab2f87f6cd6f10ebd66ee5843c92d6bf4a9",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "ee43ed66c2babf0b3b8e9906e6d3d88e8ca44564f91fdc8a7c5b6293b63cbd3d",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "e3eeda13bac6c8244660b39e890aed90c13176557fa1c61016d8d80c733d75ab",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "08b89d6074db0c68fd6c9826f77ccba54df1f41d0d589e46ef598d276e0da127",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "c25e7b5368446171fb5ab38f7359849409e90cae61be3068b15efa4f63c28d77",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "b7daef59ff28026601db58c0426b8383620d5e4da1a248dd70d3fc1631c0f8e8",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "b8806a07032f597d7139367ca47d58b7a9c7285e578eb6c50593eeb035d9361d",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "6af4f9d17e284ac3b9373ce44653adc3f827948faf46ce88270ae1ef2b7457f8",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "213ac61eb2b274636fbf91514b79a5e2945b963351ef2929112487c94ad6421f",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "d2d8896cf467bb56a4d2bde42e06f9b541e0fd5baeb36ba8db77d5958b0db1f3",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "5c6d1ee9c7ffcc45053c0470ca6b66d2c0882826c8b86f73dd8c6f23894514de",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "145d3f2c019fdcdaa6d7628fb4d458550816ff05aa65fa948f1be3b2e097d636",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "82e29e8463b6597d63ac5277ab08e4ae0df5ced2e2befad56b68841dbeece272",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "11e11e83deaf0d298fdabc3fe9754b23883f3d243f40e94ec0e562024f8f95d3",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "9ff0e6a76cc84e7e5fec196bf9c534c4dd798d749e4c999daeef0ebe3b62d17c",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "390aeb146a080c5d58c7195a61615968e84530dbc90840938e6ac664dc80cea0",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "d5ac6784bcd2321f30106081cafbda3be31a15284679e67021bf88253ff48520",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "35f351f1da32fc587dde0a5cfa5e135715effb9fd729cb7befed1cf2ef43b8c4",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "6e8a4ac1d268a34704e54aa64a58faa995dd1a5b2117aacda3b341e012ea04fa",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "8a0207356908c52df4a862969f2130db13483729fad7e46a2c001cdd2eb7553e",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "ac84733f5a077fa426f6396ecf9219403fd6f9adcf22d098e38a85c0bb9569a1",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "2d140544732bfd6609915b9a78ee98b006d4a850e54f696e82112f62d3532aae",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "5c90f8ff944b7e53025c6ba59c413830716dbcc1460fe3e0f7924a0450aff073",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "7836f42a05a608cc914f174261c4f10be6cee89ec1b84ab9bec4b99e14a19680",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "7e672a6b3ea5d862214fde2676ce3e8d79f559fcc4e6d55c34589319c7da9897",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "5fbe5000450ec42f07211c3971ecff003da2b1f1e31909f994932fc6426b6c29",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "8afc4a85d245c293ed9fcddf7456bf83b057f2f65cd78a0a24d1d42d49fb6c09",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "b8b04161299d716806fe7539a7cf0617ff4ceeee59e3736c3ba4f281398433b3",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "be67de62977c54061ef0fdf70fc36d2ae84a2624bbe03fc607d0a9d4be75eaef",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "e0e7969f04f17d49878943f84230efb422c8d20a8953ac08d93b54512ab578ed",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "e4fbf25b9f6237016b96dcf191ed1460f4fad26f3092faa071f24c4c0b5a6c9f",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "2d1deb9f41ec186e4e13aa3cde87f71c6dac4b4a943d8ec429f7d41a54f1311e",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "8003e6003ea25df237012fe5810f9b5df8eacf0e69ab192d3965cd0b5df306d7",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "d053322daed4757c90f48c5c5aea799aaae89af02abda6bb4c0862e023e48aea",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "af2b18db1916530da2a879bdb8f2282015cb4bdd32758da95d991ce0cb4e5480",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "彩虹",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "c366f59b979dbaed177c5de40c3328142769a4ab2c843848e1a8a65021474595",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "d9f31ef9e19f517703468949bcb595d9bba78b7f6e732ec021f72ea7dcef0f15",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "ab0c64790e2fb1de3b0ba3c066a0f73512ef957e35e195b32ab8b9cd1b7fc1cf",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "cec29b9c080451c1d933acba3f8a90fa346cb40385f0624cfd3d949ad3486174",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "50cab70e53ab57cf15ac10f06b2f709b28f63067a8fee977761d0712c077ee3c",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "18a9c9ea0e8acdb46a8ca6259c1e165c5333fa06f43073b439e0e581d2b1ab6e",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "615fa90cbb2b4e3fad2eea538cfd3da4ae49305e967e345bc35d6ee2fd3d1b28",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "3d639c86dd642efb7cf8ba0d584d800bc0558d7b2533fa4b861f116bcb441a8a",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "5960acecbfe4c39baa7cd53f25b1f5ae173e5fc3ae40e7d8557fbea8603e8a82",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "e6e4bf6ea6353033f4f150a40520aad37977397c1ca869f77d44f498f6b2b906",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "b29966d1b091a8155bfb1e4ab0806158eb7bee0a2eab3eb97a288605c290a458",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "0c646b6ff6e33cf75431290c6de809745560289682f60af0a3b5c223a85cf142",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "a34d3f1f90c4ed9e792ea67c2349b1e95ba127fbd5343a1d52edca0e7b32a4b2",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "8bc09ba3e65b17168abe3a947b272b2907c517f223db2f6c9f5437e9069eb4c3",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "风车",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "7453e3cb4a3ec818210233504009d08c8e65678ca81904d7701c4571de89c895",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "实验",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "d7111f5ef11deb79c304ce67172d125b4e7ca5069d4c0b833f8144303c0b73e8",
+      "observed": {
+        "initial": "0",
+        "reloaded": "2",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L01",
+      "topic": "实验",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "64a7275ea1765409a702811b51d86842cfc3f4cfea2461862bd9b8547eba9a80",
+      "observed": {
+        "initial": "0",
+        "reloaded": "0",
+        "corrupt": "0",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "实验",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "75dd9afecc3d1a93bec6ee2a5c987ec703f79a6992a26ecdce66d14cff19c764",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 1,
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L02",
+      "topic": "实验",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "95a9410c5353a3f43e6da726a3d0073974f59e04b7a7a58c48fee9f75ccb34b7",
+      "observed": {
+        "empty": "拒绝空输入",
+        "done": 1,
+        "saved": 2,
+        "checked": true,
+        "remaining": 2,
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "实验",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "aae0fc48eb497f0b466061b40aca47f26bba93474f6004a5f672db732aadb6c8",
+      "observed": {
+        "initial": "30",
+        "kind": "15",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L03",
+      "topic": "实验",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "c310af99d691fd7225b56a980f77315a7f1b2305335d94fb31935a6384d6c6d3",
+      "observed": {
+        "initial": "30",
+        "kind": "30",
+        "filtered": "1",
+        "empty": "没有结果",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "实验",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "5f3b751d765650a556410b3789afaf18d004a006210312efd7cb4787db9bea02",
+      "observed": {
+        "log": "模拟GET 200",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L04",
+      "topic": "实验",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "3d18e26876295dd34bf0da7d1d267730f2fea67f666adee74e6212667cb6fcb9",
+      "observed": {
+        "log": "模拟GET 201",
+        "items": [
+          "虚构天文卡",
+          "虚构植物卡"
+        ],
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "实验",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "9f482b84a450522d8344b4849fe8e056f2aa6a0015a490e0467419998b1f1dcc",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "新资料",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L05",
+      "topic": "实验",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "0a557e836023b012188bee56db276f3a183b9b87b51a379d7857d771fcc26d9a",
+      "observed": {
+        "e404": [
+          "模拟HTTP 404",
+          "原有资料"
+        ],
+        "e500": [
+          "模拟HTTP 500",
+          "原有资料"
+        ],
+        "timeout": [
+          "模拟超时",
+          "原有资料"
+        ],
+        "retry": [
+          "成功",
+          "新资料"
+        ],
+        "late": "旧资料",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "实验",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "86b68ea765d0c7dc70d5e901835c0f84530e525a0bdda8d0fe67e4f17f566f82",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-L06",
+      "topic": "实验",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "e8484a9f37f2b038eb573d202b28aedd4920b0ca639d2622f79fdf7a91722965",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "无虚构记录",
+        "pageOk": true
+      },
+      "pass": false
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "实验",
+      "width": 1280,
+      "variant": "good",
+      "sha256": "200d1e577a9de58aa33e4f2bfacd56eb876f181ca223cd9161ff5cb22cfd665d",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [
+          "stars/blue"
+        ],
+        "pageOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "W1-U3-PROJECT",
+      "topic": "实验",
+      "width": 1280,
+      "variant": "bad",
+      "sha256": "2414f975ecf808da0b55be1769bc43bdc2cfc869756a30faa1d3be7430a3add6",
+      "observed": {
+        "invalid": "请选择虚构活动和队伍",
+        "success": [
+          "模拟POST HTTP 201",
+          "stars/blue"
+        ],
+        "failed": [
+          "模拟POST HTTP 500",
+          "stars/blue"
+        ],
+        "saved": "stars/blue",
+        "preview": [],
+        "pageOk": true
+      },
+      "pass": false
+    }
+  ],
+  "counts": {
+    "positive": 210,
+    "negative": 210,
+    "viewports": 3
+  }
+}

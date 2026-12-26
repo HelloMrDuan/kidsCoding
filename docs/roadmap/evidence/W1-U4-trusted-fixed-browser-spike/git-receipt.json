@@ -1,0 +1,586 @@
+{
+  "scope": "trusted fictional disposable local repositories; not browser Git, real peer review, GitHub PR or publication",
+  "count": 10,
+  "records": [
+    {
+      "theme": "星空",
+      "commits": [
+        "ca325b8a83629ef8f194eb6cdbadddc3de004af0",
+        "d253e3e5f135131b167469e84246800ed154d607",
+        "770dd309c7ddfba036e5d8ed67a1b5ec15fc21af"
+      ],
+      "actualDiffIncludedScoreMove": true,
+      "actualDiff": "diff --git a/game.mjs b/game.mjs\nnew file mode 100644\nindex 0000000..433e84e\n--- /dev/null\n+++ b/game.mjs\n@@ -0,0 +1,3 @@\n+export const title=\"星空\";\n+export function score(n){return Math.max(0,n)}\n+export function move(x,dx){return Math.max(0,Math.min(10,x+dx))}\n",
+      "conflictExcerpt": "<<<<<<< HEAD\nexport const title=\"星空-甲\";\n=======\nexport const title=\"星空-乙\";\n>>>>>>> fictional-b\nexport function score(n){return Math.max(0,n)}\nexport function move(x,dx){return Math.max(0,Math.min(10,x+dx))}\n",
+      "actualLog": "f44ccca 虚构队友乙调整主题\n177ee44 修复得分并补回归测试\n770dd30 补充固定测试\n3f6496e 解决虚构主题冲突\nd253e3e 增加角色移动和积分\nb745061 虚构队友甲调整主题\nca325b8 建立虚构项目\n",
+      "fictionalBranch": "f44ccca343058848cdca0d691ba245d682d67678",
+      "mergeCommit": "3f6496ea204b4184d371a450bdc8d28c63829d98",
+      "mergeParents": [
+        "b745061459fba17a5729cdc9a3f9e09d07ea999e",
+        "f44ccca343058848cdca0d691ba245d682d67678"
+      ],
+      "conflictObserved": true,
+      "reviewSimulated": [
+        {
+          "category": "边界",
+          "line": "score(n)",
+          "comment": "负值应限制为0，添加负值回归测试。"
+        },
+        {
+          "category": "测试",
+          "line": "score positive",
+          "comment": "当前5分用例未覆盖低于0边界；补充一例并保留原移动边界测试。"
+        }
+      ],
+      "beforeFailedExit": 1,
+      "beforeTestOutput": "TAP version 13\n# Subtest: score positive\nnot ok 1 - score positive\n  ---\n  duration_ms: 2.161879\n  type: 'test'\n  location: '[fixture]/game.test.mjs:2:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    4 !== 5\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 5\n  actual: 4\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://[fixture]/game.test.mjs:2:34)\n    Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n    Test.run (node:internal/test_runner/test:1432:25)\n    Test.start (node:internal/test_runner/test:1292:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)\n  ...\n# Subtest: left and right bounds\nok 2 - left and right bounds\n  ---\n  duration_ms: 0.241908\n  type: 'test'\n  ...\n# Subtest: combined theme\nok 3 - combined theme\n  ---\n  duration_ms: 0.217873\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 2\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 91.661492\n",
+      "afterPassedExit": 0,
+      "afterTestOutput": "TAP version 13\n# Subtest: score positive\nok 1 - score positive\n  ---\n  duration_ms: 0.785142\n  type: 'test'\n  ...\n# Subtest: left and right bounds\nok 2 - left and right bounds\n  ---\n  duration_ms: 0.133397\n  type: 'test'\n  ...\n# Subtest: combined theme\nok 3 - combined theme\n  ---\n  duration_ms: 0.175389\n  type: 'test'\n  ...\n# Subtest: score lower boundary\nok 4 - score lower boundary\n  ---\n  duration_ms: 0.173356\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 87.971463\n",
+      "afterTests": 4,
+      "fixCommit": "177ee444f328a6ece6c59d2014e8d0e38bfcc270",
+      "lessonArchive": {
+        "file": "lesson-0.zip",
+        "sha256": "00ed51ff6afac7c7d76bf5bab0ac5bb8d96b16945f9e59c2790e5dad901f002d",
+        "members": [
+          "index.html",
+          "game.mjs",
+          "game.test.mjs",
+          "CHANGELOG.md"
+        ]
+      },
+      "projectArchive": {
+        "file": "project-0.zip",
+        "sha256": "5b2475c5dfd79f87e61c16304d2377c3e369fade40daea0f16848dea7920111e",
+        "members": [
+          "index.html",
+          "game.mjs",
+          "game.test.mjs",
+          "CHANGELOG.md"
+        ]
+      },
+      "remoteCount": 0
+    },
+    {
+      "theme": "树叶",
+      "commits": [
+        "6674d4a5e0791c96691103676b77a4e078dad719",
+        "14c8474a61b59efec609f5cac8222d3906c51379",
+        "ca52fabfe84f5e6916a84d8c6662dee8b65ce5ac"
+      ],
+      "actualDiffIncludedScoreMove": true,
+      "actualDiff": "diff --git a/game.mjs b/game.mjs\nnew file mode 100644\nindex 0000000..17a73b7\n--- /dev/null\n+++ b/game.mjs\n@@ -0,0 +1,3 @@\n+export const title=\"树叶\";\n+export function score(n){return Math.max(0,n)}\n+export function move(x,dx){return Math.max(0,Math.min(10,x+dx))}\n",
+      "conflictExcerpt": "<<<<<<< HEAD\nexport const title=\"树叶-甲\";\n=======\nexport const title=\"树叶-乙\";\n>>>>>>> fictional-b\nexport function score(n){return Math.max(0,n)}\nexport function move(x,dx){return Math.max(0,Math.min(10,x+dx))}\n",
+      "actualLog": "369e79b 虚构队友乙调整主题\n9b4bcce 修复得分并补回归测试\nca52fab 补充固定测试\n7f1df5c 解决虚构主题冲突\n14c8474 增加角色移动和积分\n0793fe5 虚构队友甲调整主题\n6674d4a 建立虚构项目\n",
+      "fictionalBranch": "369e79b7f34a4d2d1b56cea76ee3e5ab24685d47",
+      "mergeCommit": "7f1df5c26e660b97591629682fff6c896933dc93",
+      "mergeParents": [
+        "0793fe5d492b756a83db63620d4d7c9067a0526d",
+        "369e79b7f34a4d2d1b56cea76ee3e5ab24685d47"
+      ],
+      "conflictObserved": true,
+      "reviewSimulated": [
+        {
+          "category": "边界",
+          "line": "score(n)",
+          "comment": "负值应限制为0，添加负值回归测试。"
+        },
+        {
+          "category": "测试",
+          "line": "score positive",
+          "comment": "当前5分用例未覆盖低于0边界；补充一例并保留原移动边界测试。"
+        }
+      ],
+      "beforeFailedExit": 1,
+      "beforeTestOutput": "TAP version 13\n# Subtest: score positive\nnot ok 1 - score positive\n  ---\n  duration_ms: 1.18981\n  type: 'test'\n  location: '[fixture]/game.test.mjs:2:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    4 !== 5\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 5\n  actual: 4\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://[fixture]/game.test.mjs:2:34)\n    Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n    Test.run (node:internal/test_runner/test:1432:25)\n    Test.start (node:internal/test_runner/test:1292:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)\n  ...\n# Subtest: left and right bounds\nok 2 - left and right bounds\n  ---\n  duration_ms: 0.126487\n  type: 'test'\n  ...\n# Subtest: combined theme\nok 3 - combined theme\n  ---\n  duration_ms: 0.117183\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 2\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 56.751944\n",
+      "afterPassedExit": 0,
+      "afterTestOutput": "TAP version 13\n# Subtest: score positive\nok 1 - score positive\n  ---\n  duration_ms: 0.836768\n  type: 'test'\n  ...\n# Subtest: left and right bounds\nok 2 - left and right bounds\n  ---\n  duration_ms: 0.162971\n  type: 'test'\n  ...\n# Subtest: combined theme\nok 3 - combined theme\n  ---\n  duration_ms: 0.178213\n  type: 'test'\n  ...\n# Subtest: score lower boundary\nok 4 - score lower boundary\n  ---\n  duration_ms: 0.118055\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 90.463665\n",
+      "afterTests": 4,
+      "fixCommit": "9b4bcce422df6cd812c4325d66cbe9de38821bbe",
+      "lessonArchive": {
+        "file": "lesson-1.zip",
+        "sha256": "56f3d5705d308f0701ffbec6b7d78d3cf2eb4c9c7fe90517cbdcc6af94bc8358",
+        "members": [
+          "index.html",
+          "game.mjs",
+          "game.test.mjs",
+          "CHANGELOG.md"
+        ]
+      },
+      "projectArchive": {
+        "file": "project-1.zip",
+        "sha256": "d3df09e714df646d95108da597be06a512bd23df132fedf413a0fe883a71601f",
+        "members": [
+          "index.html",
+          "game.mjs",
+          "game.test.mjs",
+          "CHANGELOG.md"
+        ]
+      },
+      "remoteCount": 0
+    },
+    {
+      "theme": "地图",
+      "commits": [
+        "5498a77f29d9572b87cc5e3835779289f5db5392",
+        "71ca3a0db18d385600e208096c74848a1b256057",
+        "8b6304f9d0c2990ee3dfdf79a3d8147b50b63c22"
+      ],
+      "actualDiffIncludedScoreMove": true,
+      "actualDiff": "diff --git a/game.mjs b/game.mjs\nnew file mode 100644\nindex 0000000..4a816d8\n--- /dev/null\n+++ b/game.mjs\n@@ -0,0 +1,3 @@\n+export const title=\"地图\";\n+export function score(n){return Math.max(0,n)}\n+export function move(x,dx){return Math.max(0,Math.min(10,x+dx))}\n",
+      "conflictExcerpt": "<<<<<<< HEAD\nexport const title=\"地图-甲\";\n=======\nexport const title=\"地图-乙\";\n>>>>>>> fictional-b\nexport function score(n){return Math.max(0,n)}\nexport function move(x,dx){return Math.max(0,Math.min(10,x+dx))}\n",
+      "actualLog": "dc52f3a 虚构队友乙调整主题\n1e8c5fc 修复得分并补回归测试\n8b6304f 补充固定测试\n7fb8cac 解决虚构主题冲突\n71ca3a0 增加角色移动和积分\ne6550c6 虚构队友甲调整主题\n5498a77 建立虚构项目\n",
+      "fictionalBranch": "dc52f3a528a3767e71d5477d65b125086bc19674",
+      "mergeCommit": "7fb8cac342e7b825d2ffb399be1ea2d66c1b7a18",
+      "mergeParents": [
+        "e6550c6c9c371e7765c7d7940c792a24b4d777ea",
+        "dc52f3a528a3767e71d5477d65b125086bc19674"
+      ],
+      "conflictObserved": true,
+      "reviewSimulated": [
+        {
+          "category": "边界",
+          "line": "score(n)",
+          "comment": "负值应限制为0，添加负值回归测试。"
+        },
+        {
+          "category": "测试",
+          "line": "score positive",
+          "comment": "当前5分用例未覆盖低于0边界；补充一例并保留原移动边界测试。"
+        }
+      ],
+      "beforeFailedExit": 1,
+      "beforeTestOutput": "TAP version 13\n# Subtest: score positive\nnot ok 1 - score positive\n  ---\n  duration_ms: 1.653566\n  type: 'test'\n  location: '[fixture]/game.test.mjs:2:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    4 !== 5\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 5\n  actual: 4\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://[fixture]/game.test.mjs:2:34)\n    Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n    Test.run (node:internal/test_runner/test:1432:25)\n    Test.start (node:internal/test_runner/test:1292:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)\n  ...\n# Subtest: left and right bounds\nok 2 - left and right bounds\n  ---\n  duration_ms: 0.211433\n  type: 'test'\n  ...\n# Subtest: combined theme\nok 3 - combined theme\n  ---\n  duration_ms: 0.163632\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 2\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 90.255222\n",
+      "afterPassedExit": 0,
+      "afterTestOutput": "TAP version 13\n# Subtest: score positive\nok 1 - score positive\n  ---\n  duration_ms: 0.83801\n  type: 'test'\n  ...\n# Subtest: left and right bounds\nok 2 - left and right bounds\n  ---\n  duration_ms: 0.141029\n  type: 'test'\n  ...\n# Subtest: combined theme\nok 3 - combined theme\n  ---\n  duration_ms: 0.207417\n  type: 'test'\n  ...\n# Subtest: score lower boundary\nok 4 - score lower boundary\n  ---\n  duration_ms: 0.119977\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 57.140409\n",
+      "afterTests": 4,
+      "fixCommit": "1e8c5fcb6deaa5d28aed31bd86e4547a709f1b0d",
+      "lessonArchive": {
+        "file": "lesson-2.zip",
+        "sha256": "13975f587f8fadd890d63cc4bbd02f8887743ef5b94461f70c6e41c1ab5d4163",
+        "members": [
+          "index.html",
+          "game.mjs",
+          "game.test.mjs",
+          "CHANGELOG.md"
+        ]
+      },
+      "projectArchive": {
+        "file": "project-2.zip",
+        "sha256": "832bf804fc65d7346d979b8c570a15089eb2223df068f83bd37d1625a4e2a63b",
+        "members": [
+          "index.html",
+          "game.mjs",
+          "game.test.mjs",
+          "CHANGELOG.md"
+        ]
+      },
+      "remoteCount": 0
+    },
+    {
+      "theme": "山峰",
+      "commits": [
+        "e7f5f6d86fe1ced644bacb150fa3eb90f57d356e",
+        "1a80eea411dacba0e2b1a1a4ee6c32d1590fb3f8",
+        "87d66fd54248c9af9bfbd7a073c6d72104593c87"
+      ],
+      "actualDiffIncludedScoreMove": true,
+      "actualDiff": "diff --git a/game.mjs b/game.mjs\nnew file mode 100644\nindex 0000000..1d359a6\n--- /dev/null\n+++ b/game.mjs\n@@ -0,0 +1,3 @@\n+export const title=\"山峰\";\n+export function score(n){return Math.max(0,n)}\n+export function move(x,dx){return Math.max(0,Math.min(10,x+dx))}\n",
+      "conflictExcerpt": "<<<<<<< HEAD\nexport const title=\"山峰-甲\";\n=======\nexport const title=\"山峰-乙\";\n>>>>>>> fictional-b\nexport function score(n){return Math.max(0,n)}\nexport function move(x,dx){return Math.max(0,Math.min(10,x+dx))}\n",
+      "actualLog": "070e3e1 虚构队友乙调整主题\ne8fae06 修复得分并补回归测试\n87d66fd 补充固定测试\nc1e5b8e 解决虚构主题冲突\n1a80eea 增加角色移动和积分\n89863ea 虚构队友甲调整主题\ne7f5f6d 建立虚构项目\n",
+      "fictionalBranch": "070e3e1197b6fcdd261f492128917d7728ca11b8",
+      "mergeCommit": "c1e5b8e6f7ae17e3ce3e67efbe648a7b7b064369",
+      "mergeParents": [
+        "89863ea4553f884675a8ab3274000229ff85e53e",
+        "070e3e1197b6fcdd261f492128917d7728ca11b8"
+      ],
+      "conflictObserved": true,
+      "reviewSimulated": [
+        {
+          "category": "边界",
+          "line": "score(n)",
+          "comment": "负值应限制为0，添加负值回归测试。"
+        },
+        {
+          "category": "测试",
+          "line": "score positive",
+          "comment": "当前5分用例未覆盖低于0边界；补充一例并保留原移动边界测试。"
+        }
+      ],
+      "beforeFailedExit": 1,
+      "beforeTestOutput": "TAP version 13\n# Subtest: score positive\nnot ok 1 - score positive\n  ---\n  duration_ms: 1.173537\n  type: 'test'\n  location: '[fixture]/game.test.mjs:2:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    4 !== 5\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 5\n  actual: 4\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://[fixture]/game.test.mjs:2:34)\n    Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n    Test.run (node:internal/test_runner/test:1432:25)\n    Test.start (node:internal/test_runner/test:1292:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)\n  ...\n# Subtest: left and right bounds\nok 2 - left and right bounds\n  ---\n  duration_ms: 0.133027\n  type: 'test'\n  ...\n# Subtest: combined theme\nok 3 - combined theme\n  ---\n  duration_ms: 0.217482\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 2\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 61.584144\n",
+      "afterPassedExit": 0,
+      "afterTestOutput": "TAP version 13\n# Subtest: score positive\nok 1 - score positive\n  ---\n  duration_ms: 1.154539\n  type: 'test'\n  ...\n# Subtest: left and right bounds\nok 2 - left and right bounds\n  ---\n  duration_ms: 0.167137\n  type: 'test'\n  ...\n# Subtest: combined theme\nok 3 - combined theme\n  ---\n  duration_ms: 0.136512\n  type: 'test'\n  ...\n# Subtest: score lower boundary\nok 4 - score lower boundary\n  ---\n  duration_ms: 0.090123\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 58.152036\n",
+      "afterTests": 4,
+      "fixCommit": "e8fae06b51f90737425653fbbdc559ac2a6662da",
+      "lessonArchive": {
+        "file": "lesson-3.zip",
+        "sha256": "ff2e17fefae0b0d34288fc0a7c7726928fdb2fc1a40be3bfdf8fd68f2e1da773",
+        "members": [
+          "index.html",
+          "game.mjs",
+          "game.test.mjs",
+          "CHANGELOG.md"
+        ]
+      },
+      "projectArchive": {
+        "file": "project-3.zip",
+        "sha256": "e66887cdc6dfc39c52701d21b85cb473f960f466c626883983109e7e49c51a84",
+        "members": [
+          "index.html",
+          "game.mjs",
+          "game.test.mjs",
+          "CHANGELOG.md"
+        ]
+      },
+      "remoteCount": 0
+    },
+    {
+      "theme": "风车",
+      "commits": [
+        "0b5ec8f17abfcd1dcccd88c77125addace3ee42b",
+        "7c9a6863adbcda7129e615b6b866ec2d2e54d020",
+        "da45f0b537042e00c0d386ccf03b59675760a28a"
+      ],
+      "actualDiffIncludedScoreMove": true,
+      "actualDiff": "diff --git a/game.mjs b/game.mjs\nnew file mode 100644\nindex 0000000..6f89366\n--- /dev/null\n+++ b/game.mjs\n@@ -0,0 +1,3 @@\n+export const title=\"风车\";\n+export function score(n){return Math.max(0,n)}\n+export function move(x,dx){return Math.max(0,Math.min(10,x+dx))}\n",
+      "conflictExcerpt": "<<<<<<< HEAD\nexport const title=\"风车-甲\";\n=======\nexport const title=\"风车-乙\";\n>>>>>>> fictional-b\nexport function score(n){return Math.max(0,n)}\nexport function move(x,dx){return Math.max(0,Math.min(10,x+dx))}\n",
+      "actualLog": "1dbc369 虚构队友乙调整主题\n8d7ad3b 修复得分并补回归测试\nda45f0b 补充固定测试\n8810ec3 解决虚构主题冲突\n7c9a686 增加角色移动和积分\n9d588cc 虚构队友甲调整主题\n0b5ec8f 建立虚构项目\n",
+      "fictionalBranch": "1dbc369855dd5d2778d32d574581b04e3d7426a5",
+      "mergeCommit": "8810ec304b43e837ba54579fe885246c1835bfbc",
+      "mergeParents": [
+        "9d588cccd8f285e412f06929f1019725bcbebe92",
+        "1dbc369855dd5d2778d32d574581b04e3d7426a5"
+      ],
+      "conflictObserved": true,
+      "reviewSimulated": [
+        {
+          "category": "边界",
+          "line": "score(n)",
+          "comment": "负值应限制为0，添加负值回归测试。"
+        },
+        {
+          "category": "测试",
+          "line": "score positive",
+          "comment": "当前5分用例未覆盖低于0边界；补充一例并保留原移动边界测试。"
+        }
+      ],
+      "beforeFailedExit": 1,
+      "beforeTestOutput": "TAP version 13\n# Subtest: score positive\nnot ok 1 - score positive\n  ---\n  duration_ms: 1.633827\n  type: 'test'\n  location: '[fixture]/game.test.mjs:2:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    4 !== 5\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 5\n  actual: 4\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://[fixture]/game.test.mjs:2:34)\n    Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n    Test.run (node:internal/test_runner/test:1432:25)\n    Test.start (node:internal/test_runner/test:1292:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)\n  ...\n# Subtest: left and right bounds\nok 2 - left and right bounds\n  ---\n  duration_ms: 0.193366\n  type: 'test'\n  ...\n# Subtest: combined theme\nok 3 - combined theme\n  ---\n  duration_ms: 0.161679\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 2\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 97.453512\n",
+      "afterPassedExit": 0,
+      "afterTestOutput": "TAP version 13\n# Subtest: score positive\nok 1 - score positive\n  ---\n  duration_ms: 0.745092\n  type: 'test'\n  ...\n# Subtest: left and right bounds\nok 2 - left and right bounds\n  ---\n  duration_ms: 0.105797\n  type: 'test'\n  ...\n# Subtest: combined theme\nok 3 - combined theme\n  ---\n  duration_ms: 0.117854\n  type: 'test'\n  ...\n# Subtest: score lower boundary\nok 4 - score lower boundary\n  ---\n  duration_ms: 0.06788\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 54.440505\n",
+      "afterTests": 4,
+      "fixCommit": "8d7ad3b57a8e9246b3872106a4134b7d30ced842",
+      "lessonArchive": {
+        "file": "lesson-4.zip",
+        "sha256": "b9815f86fd298f1e204b210e8e5d020a21a66764e963ee57e81ff1826f331a8b",
+        "members": [
+          "index.html",
+          "game.mjs",
+          "game.test.mjs",
+          "CHANGELOG.md"
+        ]
+      },
+      "projectArchive": {
+        "file": "project-4.zip",
+        "sha256": "536a7145534a1bec6c27c741214ad9f5cf06d5835af4463e4dbc2a72ef6467d4",
+        "members": [
+          "index.html",
+          "game.mjs",
+          "game.test.mjs",
+          "CHANGELOG.md"
+        ]
+      },
+      "remoteCount": 0
+    },
+    {
+      "theme": "纸船",
+      "commits": [
+        "392964b643e744e7a4ca216229ac8162ee9fc58d",
+        "56ea15656047b9249028380d59721f661277e2c6",
+        "ab69b85d64ba0776cca825a03c20e4625668e3a0"
+      ],
+      "actualDiffIncludedScoreMove": true,
+      "actualDiff": "diff --git a/game.mjs b/game.mjs\nnew file mode 100644\nindex 0000000..7b453c2\n--- /dev/null\n+++ b/game.mjs\n@@ -0,0 +1,3 @@\n+export const title=\"纸船\";\n+export function score(n){return Math.max(0,n)}\n+export function move(x,dx){return Math.max(0,Math.min(10,x+dx))}\n",
+      "conflictExcerpt": "<<<<<<< HEAD\nexport const title=\"纸船-甲\";\n=======\nexport const title=\"纸船-乙\";\n>>>>>>> fictional-b\nexport function score(n){return Math.max(0,n)}\nexport function move(x,dx){return Math.max(0,Math.min(10,x+dx))}\n",
+      "actualLog": "267c4e4 虚构队友乙调整主题\n0cd44d1 修复得分并补回归测试\nab69b85 补充固定测试\nd90a889 解决虚构主题冲突\n56ea156 增加角色移动和积分\n2b07cc2 虚构队友甲调整主题\n392964b 建立虚构项目\n",
+      "fictionalBranch": "267c4e4765d1a3de75e4d9b9d9b096042773e165",
+      "mergeCommit": "d90a889ccc1baf9cb53c6234061e0e6705325352",
+      "mergeParents": [
+        "2b07cc26125091e50f0d8d6dced448a3c5b682c1",
+        "267c4e4765d1a3de75e4d9b9d9b096042773e165"
+      ],
+      "conflictObserved": true,
+      "reviewSimulated": [
+        {
+          "category": "边界",
+          "line": "score(n)",
+          "comment": "负值应限制为0，添加负值回归测试。"
+        },
+        {
+          "category": "测试",
+          "line": "score positive",
+          "comment": "当前5分用例未覆盖低于0边界；补充一例并保留原移动边界测试。"
+        }
+      ],
+      "beforeFailedExit": 1,
+      "beforeTestOutput": "TAP version 13\n# Subtest: score positive\nnot ok 1 - score positive\n  ---\n  duration_ms: 1.244351\n  type: 'test'\n  location: '[fixture]/game.test.mjs:2:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    4 !== 5\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 5\n  actual: 4\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://[fixture]/game.test.mjs:2:34)\n    Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n    Test.run (node:internal/test_runner/test:1432:25)\n    Test.start (node:internal/test_runner/test:1292:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)\n  ...\n# Subtest: left and right bounds\nok 2 - left and right bounds\n  ---\n  duration_ms: 0.128069\n  type: 'test'\n  ...\n# Subtest: combined theme\nok 3 - combined theme\n  ---\n  duration_ms: 0.122211\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 2\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 58.176121\n",
+      "afterPassedExit": 0,
+      "afterTestOutput": "TAP version 13\n# Subtest: score positive\nok 1 - score positive\n  ---\n  duration_ms: 1.028712\n  type: 'test'\n  ...\n# Subtest: left and right bounds\nok 2 - left and right bounds\n  ---\n  duration_ms: 0.153638\n  type: 'test'\n  ...\n# Subtest: combined theme\nok 3 - combined theme\n  ---\n  duration_ms: 0.188479\n  type: 'test'\n  ...\n# Subtest: score lower boundary\nok 4 - score lower boundary\n  ---\n  duration_ms: 0.119617\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 132.808679\n",
+      "afterTests": 4,
+      "fixCommit": "0cd44d1e51eb148bb6745f2ac574aef99493fb94",
+      "lessonArchive": {
+        "file": "lesson-5.zip",
+        "sha256": "16186d6d54c356600f5387ee71fa48bec6a32a2d0d97abe63a75b2447639a2c5",
+        "members": [
+          "index.html",
+          "game.mjs",
+          "game.test.mjs",
+          "CHANGELOG.md"
+        ]
+      },
+      "projectArchive": {
+        "file": "project-5.zip",
+        "sha256": "19ddffb71ec2a106c6dfc57784d72b65f191609f915f8ab161a7972c641abe20",
+        "members": [
+          "index.html",
+          "game.mjs",
+          "game.test.mjs",
+          "CHANGELOG.md"
+        ]
+      },
+      "remoteCount": 0
+    },
+    {
+      "theme": "彩虹",
+      "commits": [
+        "145be9cb2b44ef87eeb9137b07ee1a6a82d43c84",
+        "c9e644d95a5a9d4ab768e7acee5ffd0b0e1f6d25",
+        "19e6b6ec26cde3c1d247eec6b823fd544c7e3f37"
+      ],
+      "actualDiffIncludedScoreMove": true,
+      "actualDiff": "diff --git a/game.mjs b/game.mjs\nnew file mode 100644\nindex 0000000..90254e7\n--- /dev/null\n+++ b/game.mjs\n@@ -0,0 +1,3 @@\n+export const title=\"彩虹\";\n+export function score(n){return Math.max(0,n)}\n+export function move(x,dx){return Math.max(0,Math.min(10,x+dx))}\n",
+      "conflictExcerpt": "<<<<<<< HEAD\nexport const title=\"彩虹-甲\";\n=======\nexport const title=\"彩虹-乙\";\n>>>>>>> fictional-b\nexport function score(n){return Math.max(0,n)}\nexport function move(x,dx){return Math.max(0,Math.min(10,x+dx))}\n",
+      "actualLog": "632444a 虚构队友乙调整主题\n1a6313d 修复得分并补回归测试\n19e6b6e 补充固定测试\nb7f1a43 解决虚构主题冲突\nc9e644d 增加角色移动和积分\nfba462b 虚构队友甲调整主题\n145be9c 建立虚构项目\n",
+      "fictionalBranch": "632444a1c482204962ac816e7961fa7dfce4755d",
+      "mergeCommit": "b7f1a43ec8115f34a863dba463f85ffa4280cb99",
+      "mergeParents": [
+        "fba462ba4432d74d7cfc81711dca53b2c7b08844",
+        "632444a1c482204962ac816e7961fa7dfce4755d"
+      ],
+      "conflictObserved": true,
+      "reviewSimulated": [
+        {
+          "category": "边界",
+          "line": "score(n)",
+          "comment": "负值应限制为0，添加负值回归测试。"
+        },
+        {
+          "category": "测试",
+          "line": "score positive",
+          "comment": "当前5分用例未覆盖低于0边界；补充一例并保留原移动边界测试。"
+        }
+      ],
+      "beforeFailedExit": 1,
+      "beforeTestOutput": "TAP version 13\n# Subtest: score positive\nnot ok 1 - score positive\n  ---\n  duration_ms: 1.2509\n  type: 'test'\n  location: '[fixture]/game.test.mjs:2:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    4 !== 5\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 5\n  actual: 4\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://[fixture]/game.test.mjs:2:34)\n    Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n    Test.run (node:internal/test_runner/test:1432:25)\n    Test.start (node:internal/test_runner/test:1292:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)\n  ...\n# Subtest: left and right bounds\nok 2 - left and right bounds\n  ---\n  duration_ms: 0.1418\n  type: 'test'\n  ...\n# Subtest: combined theme\nok 3 - combined theme\n  ---\n  duration_ms: 0.127379\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 2\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 61.894227\n",
+      "afterPassedExit": 0,
+      "afterTestOutput": "TAP version 13\n# Subtest: score positive\nok 1 - score positive\n  ---\n  duration_ms: 0.713306\n  type: 'test'\n  ...\n# Subtest: left and right bounds\nok 2 - left and right bounds\n  ---\n  duration_ms: 0.111415\n  type: 'test'\n  ...\n# Subtest: combined theme\nok 3 - combined theme\n  ---\n  duration_ms: 0.159616\n  type: 'test'\n  ...\n# Subtest: score lower boundary\nok 4 - score lower boundary\n  ---\n  duration_ms: 0.078436\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 55.476136\n",
+      "afterTests": 4,
+      "fixCommit": "1a6313d35488a763c664ecfe3e8153b2af597e7c",
+      "lessonArchive": {
+        "file": "lesson-6.zip",
+        "sha256": "59a1a009f6c28b98e0bf2476eba0a5699d8fbf8723aa4ef2aab6c2683b716af6",
+        "members": [
+          "index.html",
+          "game.mjs",
+          "game.test.mjs",
+          "CHANGELOG.md"
+        ]
+      },
+      "projectArchive": {
+        "file": "project-6.zip",
+        "sha256": "e274444a0240a508dd5bf1d7ff900419365559a83b85b9cfb5b1e168ad6bb382",
+        "members": [
+          "index.html",
+          "game.mjs",
+          "game.test.mjs",
+          "CHANGELOG.md"
+        ]
+      },
+      "remoteCount": 0
+    },
+    {
+      "theme": "图书",
+      "commits": [
+        "ea6d4790261dd469eaaaa3ece86c12fa9f3f666a",
+        "b5a5c6a16131c53211dcf98b34400df40da26559",
+        "548da0d1ea273354b84b26dda355c8164f72e063"
+      ],
+      "actualDiffIncludedScoreMove": true,
+      "actualDiff": "diff --git a/game.mjs b/game.mjs\nnew file mode 100644\nindex 0000000..3145c4d\n--- /dev/null\n+++ b/game.mjs\n@@ -0,0 +1,3 @@\n+export const title=\"图书\";\n+export function score(n){return Math.max(0,n)}\n+export function move(x,dx){return Math.max(0,Math.min(10,x+dx))}\n",
+      "conflictExcerpt": "<<<<<<< HEAD\nexport const title=\"图书-甲\";\n=======\nexport const title=\"图书-乙\";\n>>>>>>> fictional-b\nexport function score(n){return Math.max(0,n)}\nexport function move(x,dx){return Math.max(0,Math.min(10,x+dx))}\n",
+      "actualLog": "1e66509 虚构队友乙调整主题\n244cc36 修复得分并补回归测试\n548da0d 补充固定测试\n63b57b1 解决虚构主题冲突\nb5a5c6a 增加角色移动和积分\n247566d 虚构队友甲调整主题\nea6d479 建立虚构项目\n",
+      "fictionalBranch": "1e66509689eea4da4014cea403e9e67a4c94fc7e",
+      "mergeCommit": "63b57b11dff0a948f3bf83eacac8ac78674cc5d2",
+      "mergeParents": [
+        "247566d2b587060d52bf3d6a201350bf8f46ebe9",
+        "1e66509689eea4da4014cea403e9e67a4c94fc7e"
+      ],
+      "conflictObserved": true,
+      "reviewSimulated": [
+        {
+          "category": "边界",
+          "line": "score(n)",
+          "comment": "负值应限制为0，添加负值回归测试。"
+        },
+        {
+          "category": "测试",
+          "line": "score positive",
+          "comment": "当前5分用例未覆盖低于0边界；补充一例并保留原移动边界测试。"
+        }
+      ],
+      "beforeFailedExit": 1,
+      "beforeTestOutput": "TAP version 13\n# Subtest: score positive\nnot ok 1 - score positive\n  ---\n  duration_ms: 1.2432\n  type: 'test'\n  location: '[fixture]/game.test.mjs:2:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    4 !== 5\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 5\n  actual: 4\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://[fixture]/game.test.mjs:2:34)\n    Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n    Test.run (node:internal/test_runner/test:1432:25)\n    Test.start (node:internal/test_runner/test:1292:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)\n  ...\n# Subtest: left and right bounds\nok 2 - left and right bounds\n  ---\n  duration_ms: 0.163181\n  type: 'test'\n  ...\n# Subtest: combined theme\nok 3 - combined theme\n  ---\n  duration_ms: 0.12174\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 2\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 58.984958\n",
+      "afterPassedExit": 0,
+      "afterTestOutput": "TAP version 13\n# Subtest: score positive\nok 1 - score positive\n  ---\n  duration_ms: 0.605135\n  type: 'test'\n  ...\n# Subtest: left and right bounds\nok 2 - left and right bounds\n  ---\n  duration_ms: 0.163622\n  type: 'test'\n  ...\n# Subtest: combined theme\nok 3 - combined theme\n  ---\n  duration_ms: 0.122832\n  type: 'test'\n  ...\n# Subtest: score lower boundary\nok 4 - score lower boundary\n  ---\n  duration_ms: 0.069152\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 53.810562\n",
+      "afterTests": 4,
+      "fixCommit": "244cc36eaff905848f7f5ccfde1c70101a234b31",
+      "lessonArchive": {
+        "file": "lesson-7.zip",
+        "sha256": "99a393300061b0a12f91a78e0aa675e48e28b1403d30c0efb7efbc7f0fe10669",
+        "members": [
+          "index.html",
+          "game.mjs",
+          "game.test.mjs",
+          "CHANGELOG.md"
+        ]
+      },
+      "projectArchive": {
+        "file": "project-7.zip",
+        "sha256": "9961a2a1278c4cabccc612bfaccae2ab1d32ff1b4ee98b01824c0dcd4ebdedd2",
+        "members": [
+          "index.html",
+          "game.mjs",
+          "game.test.mjs",
+          "CHANGELOG.md"
+        ]
+      },
+      "remoteCount": 0
+    },
+    {
+      "theme": "水滴",
+      "commits": [
+        "d6107c146f566e4cd7f7fb1bb209ce12b02a2af1",
+        "ffdf90333301d87138ac101602d770fb2c8040e8",
+        "55dd08f79f569cc74c4ddcba00072eb5517e1b1c"
+      ],
+      "actualDiffIncludedScoreMove": true,
+      "actualDiff": "diff --git a/game.mjs b/game.mjs\nnew file mode 100644\nindex 0000000..020a2a9\n--- /dev/null\n+++ b/game.mjs\n@@ -0,0 +1,3 @@\n+export const title=\"水滴\";\n+export function score(n){return Math.max(0,n)}\n+export function move(x,dx){return Math.max(0,Math.min(10,x+dx))}\n",
+      "conflictExcerpt": "<<<<<<< HEAD\nexport const title=\"水滴-甲\";\n=======\nexport const title=\"水滴-乙\";\n>>>>>>> fictional-b\nexport function score(n){return Math.max(0,n)}\nexport function move(x,dx){return Math.max(0,Math.min(10,x+dx))}\n",
+      "actualLog": "c0f2f68 虚构队友乙调整主题\n30c59a9 修复得分并补回归测试\n55dd08f 补充固定测试\na88e9f5 解决虚构主题冲突\nffdf903 增加角色移动和积分\nbf9e494 虚构队友甲调整主题\nd6107c1 建立虚构项目\n",
+      "fictionalBranch": "c0f2f68f9096692c0f59b61a9d1757c4d3aed202",
+      "mergeCommit": "a88e9f5f13c242eb7d1c9ec52f247833b54918bb",
+      "mergeParents": [
+        "bf9e494f5360e0dff1ec5443398d434006d1482a",
+        "c0f2f68f9096692c0f59b61a9d1757c4d3aed202"
+      ],
+      "conflictObserved": true,
+      "reviewSimulated": [
+        {
+          "category": "边界",
+          "line": "score(n)",
+          "comment": "负值应限制为0，添加负值回归测试。"
+        },
+        {
+          "category": "测试",
+          "line": "score positive",
+          "comment": "当前5分用例未覆盖低于0边界；补充一例并保留原移动边界测试。"
+        }
+      ],
+      "beforeFailedExit": 1,
+      "beforeTestOutput": "TAP version 13\n# Subtest: score positive\nnot ok 1 - score positive\n  ---\n  duration_ms: 1.323098\n  type: 'test'\n  location: '[fixture]/game.test.mjs:2:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    4 !== 5\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 5\n  actual: 4\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://[fixture]/game.test.mjs:2:34)\n    Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n    Test.run (node:internal/test_runner/test:1432:25)\n    Test.start (node:internal/test_runner/test:1292:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)\n  ...\n# Subtest: left and right bounds\nok 2 - left and right bounds\n  ---\n  duration_ms: 0.193026\n  type: 'test'\n  ...\n# Subtest: combined theme\nok 3 - combined theme\n  ---\n  duration_ms: 0.126527\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 2\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 56.908606\n",
+      "afterPassedExit": 0,
+      "afterTestOutput": "TAP version 13\n# Subtest: score positive\nok 1 - score positive\n  ---\n  duration_ms: 0.600398\n  type: 'test'\n  ...\n# Subtest: left and right bounds\nok 2 - left and right bounds\n  ---\n  duration_ms: 0.103202\n  type: 'test'\n  ...\n# Subtest: combined theme\nok 3 - combined theme\n  ---\n  duration_ms: 0.117934\n  type: 'test'\n  ...\n# Subtest: score lower boundary\nok 4 - score lower boundary\n  ---\n  duration_ms: 0.073148\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 61.283669\n",
+      "afterTests": 4,
+      "fixCommit": "30c59a975652981cec3367dc8634e15ab48edfcc",
+      "lessonArchive": {
+        "file": "lesson-8.zip",
+        "sha256": "80b2561714060f603542caaa426ffa2069eb19f1a879ca56eabd47ab214c9988",
+        "members": [
+          "index.html",
+          "game.mjs",
+          "game.test.mjs",
+          "CHANGELOG.md"
+        ]
+      },
+      "projectArchive": {
+        "file": "project-8.zip",
+        "sha256": "4b586833de14201d9e5a35111c129b62d8f9e4dcffd1fdecf09f6ce63106f0f3",
+        "members": [
+          "index.html",
+          "game.mjs",
+          "game.test.mjs",
+          "CHANGELOG.md"
+        ]
+      },
+      "remoteCount": 0
+    },
+    {
+      "theme": "种子",
+      "commits": [
+        "5d34931596e3154161e219de2a6b9f72da772283",
+        "00f4a0d634e16b003b9addad5a062821dacf42f4",
+        "d808abf5fb0cb035aec3b31e6ac92fe617033470"
+      ],
+      "actualDiffIncludedScoreMove": true,
+      "actualDiff": "diff --git a/game.mjs b/game.mjs\nnew file mode 100644\nindex 0000000..209b2fb\n--- /dev/null\n+++ b/game.mjs\n@@ -0,0 +1,3 @@\n+export const title=\"种子\";\n+export function score(n){return Math.max(0,n)}\n+export function move(x,dx){return Math.max(0,Math.min(10,x+dx))}\n",
+      "conflictExcerpt": "<<<<<<< HEAD\nexport const title=\"种子-甲\";\n=======\nexport const title=\"种子-乙\";\n>>>>>>> fictional-b\nexport function score(n){return Math.max(0,n)}\nexport function move(x,dx){return Math.max(0,Math.min(10,x+dx))}\n",
+      "actualLog": "676c440 虚构队友乙调整主题\n7ae7228 修复得分并补回归测试\nd808abf 补充固定测试\nd3a263d 解决虚构主题冲突\n00f4a0d 增加角色移动和积分\nb47f7d6 虚构队友甲调整主题\n5d34931 建立虚构项目\n",
+      "fictionalBranch": "676c440db22f6260f7531a017b50c279418bbae0",
+      "mergeCommit": "d3a263d79a807400c5ce515776528d2438cfb90f",
+      "mergeParents": [
+        "b47f7d605b8a53ef1d038940947ab1906768023a",
+        "676c440db22f6260f7531a017b50c279418bbae0"
+      ],
+      "conflictObserved": true,
+      "reviewSimulated": [
+        {
+          "category": "边界",
+          "line": "score(n)",
+          "comment": "负值应限制为0，添加负值回归测试。"
+        },
+        {
+          "category": "测试",
+          "line": "score positive",
+          "comment": "当前5分用例未覆盖低于0边界；补充一例并保留原移动边界测试。"
+        }
+      ],
+      "beforeFailedExit": 1,
+      "beforeTestOutput": "TAP version 13\n# Subtest: score positive\nnot ok 1 - score positive\n  ---\n  duration_ms: 1.220155\n  type: 'test'\n  location: '[fixture]/game.test.mjs:2:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    4 !== 5\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 5\n  actual: 4\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file://[fixture]/game.test.mjs:2:34)\n    Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n    Test.run (node:internal/test_runner/test:1432:25)\n    Test.start (node:internal/test_runner/test:1292:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)\n  ...\n# Subtest: left and right bounds\nok 2 - left and right bounds\n  ---\n  duration_ms: 0.131865\n  type: 'test'\n  ...\n# Subtest: combined theme\nok 3 - combined theme\n  ---\n  duration_ms: 0.147749\n  type: 'test'\n  ...\n1..3\n# tests 3\n# suites 0\n# pass 2\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 51.137398\n",
+      "afterPassedExit": 0,
+      "afterTestOutput": "TAP version 13\n# Subtest: score positive\nok 1 - score positive\n  ---\n  duration_ms: 0.640718\n  type: 'test'\n  ...\n# Subtest: left and right bounds\nok 2 - left and right bounds\n  ---\n  duration_ms: 0.113818\n  type: 'test'\n  ...\n# Subtest: combined theme\nok 3 - combined theme\n  ---\n  duration_ms: 0.119747\n  type: 'test'\n  ...\n# Subtest: score lower boundary\nok 4 - score lower boundary\n  ---\n  duration_ms: 0.070764\n  type: 'test'\n  ...\n1..4\n# tests 4\n# suites 0\n# pass 4\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 53.558009\n",
+      "afterTests": 4,
+      "fixCommit": "7ae722814e8667d80ac7712c26950b7ff36a746b",
+      "lessonArchive": {
+        "file": "lesson-9.zip",
+        "sha256": "48a7fbb92b1f87866d01f0089b1cc26ba20d6a31b3140b45799dec3e2dca5cb1",
+        "members": [
+          "index.html",
+          "game.mjs",
+          "game.test.mjs",
+          "CHANGELOG.md"
+        ]
+      },
+      "projectArchive": {
+        "file": "project-9.zip",
+        "sha256": "114c8e738886e5b34c322440d27d5c866a3bedfa7e1698c55a6341e5097a699a",
+        "members": [
+          "index.html",
+          "game.mjs",
+          "game.test.mjs",
+          "CHANGELOG.md"
+        ]
+      },
+      "remoteCount": 0
+    }
+  ]
+}

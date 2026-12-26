@@ -1,0 +1,6 @@
+PASS {
+  archivePositive: 60,
+  archiveNegative: 60,
+  performanceComparisons: 30,
+  performanceNegative: 30
+} external 0

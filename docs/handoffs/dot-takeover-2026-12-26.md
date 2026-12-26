@@ -40,3 +40,6 @@ C1 U3地图/堆/并查集/树/Dijkstra/路径规划和U4建模/测试/边界/空
 
 ### W0四单元固定参考完成
 U3实际浏览器点击、输入判定、可控时钟倒计时、收藏、展开、字面笔记增删与独立项目；U4网站结构、移动布局、原创PNG 6244→128字节逐像素一致、真实键盘Tab/Enter、离线预览、模拟发布及独立展板项目。各420真实正反例，全W0四单元28固定模型、10虚构主题、三视口共1680正反例，0外部请求，原L01 10项测试通过。见 docs/roadmap/evidence/W0-trusted-reference-route-acceptance/summary.json。没有真正发布或开放，正式状态不变；仍需真实V2课堂/独立教研/学员源码安全与设备批准。
+
+### W1四单元可信参考接续
+继承主线历史Hark B审计逐课目标，保留正式标签、课程ID和先修；不把历史自评当独立验收。U1真实本地独立ES模块/漏导出错误、JSON导出重开；U2实际Canvas帧、键盘状态/碰撞边界/暂停积分；U3可信来源真实localStorage缺失损坏/刷新、两个独立测试浏览器上下文与不透明iframe SecurityError、模拟GET/POST区分HTTP错误与超时、旧响应不覆盖新成功，无通用bridge；前三单元各420正反例实际通过。U4十个一次性本地Git真实三初始提交/冲突/双父合并、模拟评审、真实修复红绿回归、20离线包80重开测试、120浏览器交互正反例及30实际性能对照与错误检出。见 docs/roadmap/evidence/W1-trusted-reference-route-acceptance/summary.json。无外部请求/真实用户账号、无真实PR/实际发布、无新录音、正式课程不开放。真实V2课堂、受限前端/Canvas/存储/mock API/browser Git引擎、真实账号及独立教研继续单独门禁。

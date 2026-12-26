@@ -1,0 +1,142 @@
+[
+  {
+    "theme": "星空",
+    "archive": "lesson-0.zip",
+    "sha256": "00ed51ff6afac7c7d76bf5bab0ac5bb8d96b16945f9e59c2790e5dad901f002d",
+    "reopenedTests": 4,
+    "exitCode": 0
+  },
+  {
+    "theme": "星空",
+    "archive": "project-0.zip",
+    "sha256": "5b2475c5dfd79f87e61c16304d2377c3e369fade40daea0f16848dea7920111e",
+    "reopenedTests": 4,
+    "exitCode": 0
+  },
+  {
+    "theme": "树叶",
+    "archive": "lesson-1.zip",
+    "sha256": "56f3d5705d308f0701ffbec6b7d78d3cf2eb4c9c7fe90517cbdcc6af94bc8358",
+    "reopenedTests": 4,
+    "exitCode": 0
+  },
+  {
+    "theme": "树叶",
+    "archive": "project-1.zip",
+    "sha256": "d3df09e714df646d95108da597be06a512bd23df132fedf413a0fe883a71601f",
+    "reopenedTests": 4,
+    "exitCode": 0
+  },
+  {
+    "theme": "地图",
+    "archive": "lesson-2.zip",
+    "sha256": "13975f587f8fadd890d63cc4bbd02f8887743ef5b94461f70c6e41c1ab5d4163",
+    "reopenedTests": 4,
+    "exitCode": 0
+  },
+  {
+    "theme": "地图",
+    "archive": "project-2.zip",
+    "sha256": "832bf804fc65d7346d979b8c570a15089eb2223df068f83bd37d1625a4e2a63b",
+    "reopenedTests": 4,
+    "exitCode": 0
+  },
+  {
+    "theme": "山峰",
+    "archive": "lesson-3.zip",
+    "sha256": "ff2e17fefae0b0d34288fc0a7c7726928fdb2fc1a40be3bfdf8fd68f2e1da773",
+    "reopenedTests": 4,
+    "exitCode": 0
+  },
+  {
+    "theme": "山峰",
+    "archive": "project-3.zip",
+    "sha256": "e66887cdc6dfc39c52701d21b85cb473f960f466c626883983109e7e49c51a84",
+    "reopenedTests": 4,
+    "exitCode": 0
+  },
+  {
+    "theme": "风车",
+    "archive": "lesson-4.zip",
+    "sha256": "b9815f86fd298f1e204b210e8e5d020a21a66764e963ee57e81ff1826f331a8b",
+    "reopenedTests": 4,
+    "exitCode": 0
+  },
+  {
+    "theme": "风车",
+    "archive": "project-4.zip",
+    "sha256": "536a7145534a1bec6c27c741214ad9f5cf06d5835af4463e4dbc2a72ef6467d4",
+    "reopenedTests": 4,
+    "exitCode": 0
+  },
+  {
+    "theme": "纸船",
+    "archive": "lesson-5.zip",
+    "sha256": "16186d6d54c356600f5387ee71fa48bec6a32a2d0d97abe63a75b2447639a2c5",
+    "reopenedTests": 4,
+    "exitCode": 0
+  },
+  {
+    "theme": "纸船",
+    "archive": "project-5.zip",
+    "sha256": "19ddffb71ec2a106c6dfc57784d72b65f191609f915f8ab161a7972c641abe20",
+    "reopenedTests": 4,
+    "exitCode": 0
+  },
+  {
+    "theme": "彩虹",
+    "archive": "lesson-6.zip",
+    "sha256": "59a1a009f6c28b98e0bf2476eba0a5699d8fbf8723aa4ef2aab6c2683b716af6",
+    "reopenedTests": 4,
+    "exitCode": 0
+  },
+  {
+    "theme": "彩虹",
+    "archive": "project-6.zip",
+    "sha256": "e274444a0240a508dd5bf1d7ff900419365559a83b85b9cfb5b1e168ad6bb382",
+    "reopenedTests": 4,
+    "exitCode": 0
+  },
+  {
+    "theme": "图书",
+    "archive": "lesson-7.zip",
+    "sha256": "99a393300061b0a12f91a78e0aa675e48e28b1403d30c0efb7efbc7f0fe10669",
+    "reopenedTests": 4,
+    "exitCode": 0
+  },
+  {
+    "theme": "图书",
+    "archive": "project-7.zip",
+    "sha256": "9961a2a1278c4cabccc612bfaccae2ab1d32ff1b4ee98b01824c0dcd4ebdedd2",
+    "reopenedTests": 4,
+    "exitCode": 0
+  },
+  {
+    "theme": "水滴",
+    "archive": "lesson-8.zip",
+    "sha256": "80b2561714060f603542caaa426ffa2069eb19f1a879ca56eabd47ab214c9988",
+    "reopenedTests": 4,
+    "exitCode": 0
+  },
+  {
+    "theme": "水滴",
+    "archive": "project-8.zip",
+    "sha256": "4b586833de14201d9e5a35111c129b62d8f9e4dcffd1fdecf09f6ce63106f0f3",
+    "reopenedTests": 4,
+    "exitCode": 0
+  },
+  {
+    "theme": "种子",
+    "archive": "lesson-9.zip",
+    "sha256": "48a7fbb92b1f87866d01f0089b1cc26ba20d6a31b3140b45799dec3e2dca5cb1",
+    "reopenedTests": 4,
+    "exitCode": 0
+  },
+  {
+    "theme": "种子",
+    "archive": "project-9.zip",
+    "sha256": "114c8e738886e5b34c322440d27d5c866a3bedfa7e1698c55a6341e5097a699a",
+    "reopenedTests": 4,
+    "exitCode": 0
+  }
+]
