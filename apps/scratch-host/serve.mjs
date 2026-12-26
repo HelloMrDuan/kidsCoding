@@ -138,6 +138,9 @@ createServer((request, response) => {
     const stats = statSync(file)
     if (!stats.isFile()) throw new Error('not found')
     const etag = '"' + stats.size + '-' + Math.round(stats.mtimeMs) + '"'
+    // OPS-110 CI smoke 实证：静态资产（/static/assets/*.png）须带 CORS *，
+    // 顶部统一设置外在此显式再设一次，防后续分支改动漏头（304 同样带）。
+    if (isProd) response.setHeader('Access-Control-Allow-Origin', '*')
     response.setHeader('Cache-Control', cacheControlFor(bundledPath))
     response.setHeader('ETag', etag)
     if (request.headers['if-none-match'] === etag) {
