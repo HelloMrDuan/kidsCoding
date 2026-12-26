@@ -1,0 +1,364 @@
+{
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "scope": "fixed trusted native samples only; NOT a validated arbitrary learner-code sandbox",
+  "cases": [
+    {
+      "sample": "l01-week-temperature.cpp",
+      "stdin": "1 2 3 4 5 6 7\n",
+      "expected": "七天总和：28\n平均：4.00\n",
+      "actual": "七天总和：28\n平均：4.00\n",
+      "deliberateMutation": "七天总和：28\n平均：4\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-week-temperature.cpp",
+      "stdin": "-7 -6 -5 -4 -3 -2 -1\n",
+      "expected": "七天总和：-28\n平均：-4.00\n",
+      "actual": "七天总和：-28\n平均：-4.00\n",
+      "deliberateMutation": "七天总和：-28\n平均：-4\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-week-temperature.cpp",
+      "stdin": "0 0 0 0 0 0 0\n",
+      "expected": "七天总和：0\n平均：0.00\n",
+      "actual": "七天总和：0\n平均：0.00\n",
+      "deliberateMutation": "七天总和：0\n平均：0\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-week-temperature.cpp",
+      "stdin": "1 1 1 1 1 1 2\n",
+      "expected": "七天总和：8\n平均：1.14\n",
+      "actual": "七天总和：8\n平均：1.14\n",
+      "deliberateMutation": "七天总和：8\n平均：1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-week-temperature.cpp",
+      "stdin": "-50 60 0 0 0 0 0\n",
+      "expected": "七天总和：10\n平均：1.43\n",
+      "actual": "七天总和：10\n平均：1.43\n",
+      "deliberateMutation": "七天总和：10\n平均：1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-week-temperature.cpp",
+      "stdin": "1 2 3\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-week-temperature.cpp",
+      "stdin": "61 1 2 3 4 5 6\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-maximum.cpp",
+      "stdin": "5 -5 -2 -9 -2 -3\n",
+      "expected": "最大值：-2；首次下标：1\n",
+      "actual": "最大值：-2；首次下标：1\n",
+      "deliberateMutation": "最大值：0；首次下标：0\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-maximum.cpp",
+      "stdin": "4 2 9 9 1\n",
+      "expected": "最大值：9；首次下标：1\n",
+      "actual": "最大值：9；首次下标：1\n",
+      "deliberateMutation": "最大值：9；首次下标：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-maximum.cpp",
+      "stdin": "1 0\n",
+      "expected": "最大值：0；首次下标：0\n",
+      "actual": "最大值：0；首次下标：0\n",
+      "deliberateMutation": "最大值：0；首次下标：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-maximum.cpp",
+      "stdin": "1 -4\n",
+      "expected": "最大值：-4；首次下标：0\n",
+      "actual": "最大值：-4；首次下标：0\n",
+      "deliberateMutation": "最大值：0；首次下标：0\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-maximum.cpp",
+      "stdin": "0\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-maximum.cpp",
+      "stdin": "2 1\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-reverse.cpp",
+      "stdin": "Hello\n",
+      "expected": "反转：olleH\n",
+      "actual": "反转：olleH\n",
+      "deliberateMutation": "反转：Hello\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l03-reverse.cpp",
+      "stdin": "Coder Bee\n",
+      "expected": "反转：eeB redoC\n",
+      "actual": "反转：eeB redoC\n",
+      "deliberateMutation": "反转：Coder Bee\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l03-reverse.cpp",
+      "stdin": "a\n",
+      "expected": "反转：a\n",
+      "actual": "反转：a\n",
+      "deliberateMutation": "反转：a\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-reverse.cpp",
+      "stdin": "\n",
+      "expected": "反转：\n",
+      "actual": "反转：\n",
+      "deliberateMutation": "反转：\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-reverse.cpp",
+      "stdin": "aba\n",
+      "expected": "反转：aba\n",
+      "actual": "反转：aba\n",
+      "deliberateMutation": "反转：aba\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-reverse.cpp",
+      "stdin": "虚构\n",
+      "expected": "本例仅ASCII字符\n",
+      "actual": "本例仅ASCII字符\n",
+      "deliberateMutation": "本例仅ASCII字符\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-reverse.cpp",
+      "stdin": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-functions.cpp",
+      "stdin": "3 2.5\n",
+      "expected": "面积：7.50\n周长：11.00\n",
+      "actual": "面积：7.50\n周长：11.00\n",
+      "deliberateMutation": "面积：7.50\n周长：5.50\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-functions.cpp",
+      "stdin": "0 4\n",
+      "expected": "面积：0.00\n周长：8.00\n",
+      "actual": "面积：0.00\n周长：8.00\n",
+      "deliberateMutation": "面积：0.00\n周长：4.00\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-functions.cpp",
+      "stdin": "10 10\n",
+      "expected": "面积：100.00\n周长：40.00\n",
+      "actual": "面积：100.00\n周长：40.00\n",
+      "deliberateMutation": "面积：100.00\n周长：20.00\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-functions.cpp",
+      "stdin": "-1 2\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-functions.cpp",
+      "stdin": "bad 2\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-reference.cpp",
+      "stdin": "-1000\n",
+      "expected": "值传递返回：-995；原变量：-1000\n引用传递后原变量：-995\n",
+      "actual": "值传递返回：-995；原变量：-1000\n引用传递后原变量：-995\n",
+      "deliberateMutation": "值传递返回：-995；原变量：-1000\n引用传递后原变量：-1000\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-reference.cpp",
+      "stdin": "-1\n",
+      "expected": "值传递返回：4；原变量：-1\n引用传递后原变量：4\n",
+      "actual": "值传递返回：4；原变量：-1\n引用传递后原变量：4\n",
+      "deliberateMutation": "值传递返回：4；原变量：-1\n引用传递后原变量：-1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-reference.cpp",
+      "stdin": "0\n",
+      "expected": "值传递返回：5；原变量：0\n引用传递后原变量：5\n",
+      "actual": "值传递返回：5；原变量：0\n引用传递后原变量：5\n",
+      "deliberateMutation": "值传递返回：5；原变量：0\n引用传递后原变量：0\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-reference.cpp",
+      "stdin": "7\n",
+      "expected": "值传递返回：12；原变量：7\n引用传递后原变量：12\n",
+      "actual": "值传递返回：12；原变量：7\n引用传递后原变量：12\n",
+      "deliberateMutation": "值传递返回：12；原变量：7\n引用传递后原变量：7\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-reference.cpp",
+      "stdin": "1000\n",
+      "expected": "值传递返回：1005；原变量：1000\n引用传递后原变量：1005\n",
+      "actual": "值传递返回：1005；原变量：1000\n引用传递后原变量：1005\n",
+      "deliberateMutation": "值传递返回：1005；原变量：1000\n引用传递后原变量：1000\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-reference.cpp",
+      "stdin": "1001\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-score-manager.cpp",
+      "stdin": "3 59 60 100\n",
+      "expected": "虚构记录：3；总分：219；及格数：2\n平均：73.00\n",
+      "actual": "虚构记录：3；总分：219；及格数：2\n平均：73.00\n",
+      "deliberateMutation": "虚构记录：3；总分：219；及格数：1\n平均：73.00\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l06-score-manager.cpp",
+      "stdin": "1 60\n",
+      "expected": "虚构记录：1；总分：60；及格数：1\n平均：60.00\n",
+      "actual": "虚构记录：1；总分：60；及格数：1\n平均：60.00\n",
+      "deliberateMutation": "虚构记录：1；总分：60；及格数：0\n平均：60.00\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l06-score-manager.cpp",
+      "stdin": "3 0 1 1\n",
+      "expected": "虚构记录：3；总分：2；及格数：0\n平均：0.67\n",
+      "actual": "虚构记录：3；总分：2；及格数：0\n平均：0.67\n",
+      "deliberateMutation": "虚构记录：3；总分：2；及格数：0\n平均：0.67\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-score-manager.cpp",
+      "stdin": "0\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-score-manager.cpp",
+      "stdin": "2 100 101\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-score-manager.cpp",
+      "stdin": "2 1\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-score-manager.cpp",
+      "stdin": "2 60 80 3 0 60 90\n",
+      "expected": "虚构A组：最高80，及格2，平均70.00\n虚构B组：最高90，及格2，平均50.00\n平均差(A-B)：20.00\n",
+      "actual": "虚构A组：最高80，及格2，平均70.00\n虚构B组：最高90，及格2，平均50.00\n平均差(A-B)：20.00\n",
+      "deliberateMutation": "虚构A组：最高80，及格1，平均70.00\n虚构B组：最高90，及格1，平均50.00\n平均差(A-B)：20.00\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-score-manager.cpp",
+      "stdin": "1 60 1 60\n",
+      "expected": "虚构A组：最高60，及格1，平均60.00\n虚构B组：最高60，及格1，平均60.00\n平均差(A-B)：0.00\n",
+      "actual": "虚构A组：最高60，及格1，平均60.00\n虚构B组：最高60，及格1，平均60.00\n平均差(A-B)：0.00\n",
+      "deliberateMutation": "虚构A组：最高60，及格0，平均60.00\n虚构B组：最高60，及格0，平均60.00\n平均差(A-B)：0.00\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-score-manager.cpp",
+      "stdin": "1 0 1 100\n",
+      "expected": "虚构A组：最高0，及格0，平均0.00\n虚构B组：最高100，及格1，平均100.00\n平均差(A-B)：-100.00\n",
+      "actual": "虚构A组：最高0，及格0，平均0.00\n虚构B组：最高100，及格1，平均100.00\n平均差(A-B)：-100.00\n",
+      "deliberateMutation": "虚构A组：最高0，及格0，平均0.00\n虚构B组：最高100，及格1，平均100.00\n平均差(A-B)：-100.00\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-score-manager.cpp",
+      "stdin": "0\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-score-manager.cpp",
+      "stdin": "1 50 1 101\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    }
+  ],
+  "compileNegative": {
+    "exitCode": 1,
+    "diagnostic": "[temporary]/syntax.cpp: In function ‘int main()’:\n[temporary]/syntax.cpp:2:32: error: expected ‘;’ before ‘return’\n    2 | int main(){std::cout << \"Hello\"\n      |                                ^\n      |                                ;\n    3 | return 0;}\n      | ~~~~~~                          \n"
+  },
+  "counts": {
+    "l01-week-temperature.cpp": 7,
+    "l02-maximum.cpp": 6,
+    "l03-reverse.cpp": 7,
+    "l04-functions.cpp": 5,
+    "l05-reference.cpp": 6,
+    "l06-score-manager.cpp": 6,
+    "project-score-manager.cpp": 5
+  },
+  "detectedMutations": {
+    "l01-week-temperature.cpp": 5,
+    "l02-maximum.cpp": 2,
+    "l03-reverse.cpp": 2,
+    "l04-functions.cpp": 3,
+    "l05-reference.cpp": 5,
+    "l06-score-manager.cpp": 2,
+    "project-score-manager.cpp": 2
+  }
+}

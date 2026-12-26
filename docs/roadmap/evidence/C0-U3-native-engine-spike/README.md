@@ -1,0 +1,5 @@
+# C0-U3 数组与函数 — native trusted sample proof, 13:19 CST
+
+Seven fixed, author-created trusted C++17 source fixtures (six course samples plus independent project), actual g++ Debian 14.2.0-19 compiled with warnings-as-errors and real local runs 42/42 expected fixed inputs, 21 deliberate wrong cases detected, actual missing-semicolon compiler exit1. Output receipts preserve exact inputs, results and negative comparisons. For U2 fictional ticket pricing is teaching data, no sales; U3 only fictional numeric scores; U4 synthetic algorithm inputs. Source code is fixed private evidence, no arbitrary learner-code execution. 
+
+OPS-113 C0/C1 actual reviewed isolation gate remains blocked: current local namespace probe did not pass, no browser C++ runner or formal course integration. Do not run arbitrary learner code in host, fabricate a browser classroom, use unapproved external judge or weaken existing CSP. All lesson/project formal status remains todo/outline_not_playable/project_blueprint_not_playable. Native samples are not final classroom or production acceptance. U4 initial harness string syntax error preserved and corrected before successful actual test.

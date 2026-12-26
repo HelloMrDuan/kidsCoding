@@ -1,0 +1,428 @@
+{
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "scope": "fixed trusted native samples only; NOT a validated arbitrary learner-code sandbox",
+  "cases": [
+    {
+      "sample": "l01-time.cpp",
+      "stdin": "0\n",
+      "expected": "0天 0小时 0分钟\n",
+      "actual": "0天 0小时 0分钟\n",
+      "deliberateMutation": "0天 0小时 0分钟\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-time.cpp",
+      "stdin": "59\n",
+      "expected": "0天 0小时 59分钟\n",
+      "actual": "0天 0小时 59分钟\n",
+      "deliberateMutation": "0天 0小时 59分钟\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-time.cpp",
+      "stdin": "60\n",
+      "expected": "0天 1小时 0分钟\n",
+      "actual": "0天 1小时 0分钟\n",
+      "deliberateMutation": "0天 1小时 0分钟\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-time.cpp",
+      "stdin": "1439\n",
+      "expected": "0天 23小时 59分钟\n",
+      "actual": "0天 23小时 59分钟\n",
+      "deliberateMutation": "0天 23小时 59分钟\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-time.cpp",
+      "stdin": "1440\n",
+      "expected": "1天 0小时 0分钟\n",
+      "actual": "1天 0小时 0分钟\n",
+      "deliberateMutation": "1天 24小时 0分钟\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-time.cpp",
+      "stdin": "1501\n",
+      "expected": "1天 1小时 1分钟\n",
+      "actual": "1天 1小时 1分钟\n",
+      "deliberateMutation": "1天 25小时 1分钟\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-time.cpp",
+      "stdin": "1000000\n",
+      "expected": "694天 10小时 40分钟\n",
+      "actual": "694天 10小时 40分钟\n",
+      "deliberateMutation": "694天 16666小时 40分钟\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-time.cpp",
+      "stdin": "-1\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-coins.cpp",
+      "stdin": "0\n",
+      "expected": "组合数：1\n",
+      "actual": "组合数：1\n",
+      "deliberateMutation": "组合数：0\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-coins.cpp",
+      "stdin": "1\n",
+      "expected": "组合数：1\n",
+      "actual": "组合数：1\n",
+      "deliberateMutation": "组合数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-coins.cpp",
+      "stdin": "2\n",
+      "expected": "组合数：2\n",
+      "actual": "组合数：2\n",
+      "deliberateMutation": "组合数：2\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-coins.cpp",
+      "stdin": "5\n",
+      "expected": "组合数：4\n",
+      "actual": "组合数：4\n",
+      "deliberateMutation": "组合数：3\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-coins.cpp",
+      "stdin": "10\n",
+      "expected": "组合数：10\n",
+      "actual": "组合数：10\n",
+      "deliberateMutation": "组合数：9\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-coins.cpp",
+      "stdin": "23\n",
+      "expected": "组合数：36\n",
+      "actual": "组合数：36\n",
+      "deliberateMutation": "组合数：36\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-coins.cpp",
+      "stdin": "200\n",
+      "expected": "组合数：2081\n",
+      "actual": "组合数：2081\n",
+      "deliberateMutation": "组合数：2080\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-coins.cpp",
+      "stdin": "-1\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-coins.cpp",
+      "stdin": "201\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-bubble.cpp",
+      "stdin": "3 3 1 2\n",
+      "expected": "排序：1 2 3\n交换次数：2\n",
+      "actual": "排序：1 2 3\n交换次数：2\n",
+      "deliberateMutation": "排序：3 2 1\n交换次数：1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l03-bubble.cpp",
+      "stdin": "3 2 2 1\n",
+      "expected": "排序：1 2 2\n交换次数：2\n",
+      "actual": "排序：1 2 2\n交换次数：2\n",
+      "deliberateMutation": "排序：2 2 1\n交换次数：0\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l03-bubble.cpp",
+      "stdin": "3 -3 -1 -2\n",
+      "expected": "排序：-3 -2 -1\n交换次数：1\n",
+      "actual": "排序：-3 -2 -1\n交换次数：1\n",
+      "deliberateMutation": "排序：-1 -2 -3\n交换次数：2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l03-bubble.cpp",
+      "stdin": "3 1 2 3\n",
+      "expected": "排序：1 2 3\n交换次数：0\n",
+      "actual": "排序：1 2 3\n交换次数：0\n",
+      "deliberateMutation": "排序：3 2 1\n交换次数：3\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l03-bubble.cpp",
+      "stdin": "1 5\n",
+      "expected": "排序：5\n交换次数：0\n",
+      "actual": "排序：5\n交换次数：0\n",
+      "deliberateMutation": "排序：5\n交换次数：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-bubble.cpp",
+      "stdin": "5 5 4 3 2 1\n",
+      "expected": "排序：1 2 3 4 5\n交换次数：10\n",
+      "actual": "排序：1 2 3 4 5\n交换次数：10\n",
+      "deliberateMutation": "排序：5 4 3 2 1\n交换次数：0\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l03-bubble.cpp",
+      "stdin": "0\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-bubble.cpp",
+      "stdin": "2 1\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-frequency.cpp",
+      "stdin": "AbA\n",
+      "expected": "A:2\nb:1\n不同字符：2\n",
+      "actual": "A:2\nb:1\n不同字符：2\n",
+      "deliberateMutation": "a:2\nb:1\n不同字符：2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-frequency.cpp",
+      "stdin": "aA1 1\n",
+      "expected": "1:2\nA:1\na:1\n不同字符：3\n",
+      "actual": "1:2\nA:1\na:1\n不同字符：3\n",
+      "deliberateMutation": "1:2\na:2\n不同字符：2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-frequency.cpp",
+      "stdin": "\n",
+      "expected": "不同字符：0\n",
+      "actual": "不同字符：0\n",
+      "deliberateMutation": "不同字符：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-frequency.cpp",
+      "stdin": "  \n",
+      "expected": "不同字符：0\n",
+      "actual": "不同字符：0\n",
+      "deliberateMutation": "不同字符：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-frequency.cpp",
+      "stdin": "ZZz9\n",
+      "expected": "9:1\nZ:2\nz:1\n不同字符：3\n",
+      "actual": "9:1\nZ:2\nz:1\n不同字符：3\n",
+      "deliberateMutation": "9:1\nz:3\n不同字符：2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-frequency.cpp",
+      "stdin": "虚构\n",
+      "expected": "输入错误：仅ASCII字母数字与空格\n",
+      "actual": "输入错误：仅ASCII字母数字与空格\n",
+      "deliberateMutation": "输入错误：仅ASCII字母数字与空格\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-frequency.cpp",
+      "stdin": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-multi.cpp",
+      "stdin": "3 3 1 2 -1 -3 -2 5 5 5\n",
+      "expected": "第1组：1 2 3\n第2组：-3 -2 -1\n第3组：5 5 5\n",
+      "actual": "第1组：1 2 3\n第2组：-3 -2 -1\n第3组：5 5 5\n",
+      "deliberateMutation": "第1组：3 2 1\n第2组：-1 -2 -3\n第3组：5 5 5\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-multi.cpp",
+      "stdin": "1 7 1 4\n",
+      "expected": "第1组：1 4 7\n",
+      "actual": "第1组：1 4 7\n",
+      "deliberateMutation": "第1组：7 4 1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-multi.cpp",
+      "stdin": "2 1 2 3 1 2\n",
+      "expected": "第1组：1 2 3\n第2组输入错误\n",
+      "actual": "第1组：1 2 3\n第2组输入错误\n",
+      "deliberateMutation": "第1组：3 2 1\n第2组输入错误\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-multi.cpp",
+      "stdin": "0\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-multi.cpp",
+      "stdin": "1 1001 0 1\n",
+      "expected": "第1组输入错误\n",
+      "actual": "第1组输入错误\n",
+      "deliberateMutation": "第1组输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-challenge.cpp",
+      "stdin": "4 3 1 3 2\n",
+      "expected": "最小：1；最大：3；不同数：3\n",
+      "actual": "最小：1；最大：3；不同数：3\n",
+      "deliberateMutation": "最小：1；最大：3；不同数：2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l06-challenge.cpp",
+      "stdin": "3 -5 -2 -5\n",
+      "expected": "最小：-5；最大：-2；不同数：2\n",
+      "actual": "最小：-5；最大：-2；不同数：2\n",
+      "deliberateMutation": "最小：-5；最大：-2；不同数：2\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-challenge.cpp",
+      "stdin": "1 1\n",
+      "expected": "最小：1；最大：1；不同数：1\n",
+      "actual": "最小：1；最大：1；不同数：1\n",
+      "deliberateMutation": "最小：1；最大：1；不同数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-challenge.cpp",
+      "stdin": "3 2 2 2\n",
+      "expected": "最小：2；最大：2；不同数：1\n",
+      "actual": "最小：2；最大：2；不同数：1\n",
+      "deliberateMutation": "最小：2；最大：2；不同数：3\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l06-challenge.cpp",
+      "stdin": "5 5 4 3 2 1\n",
+      "expected": "最小：1；最大：5；不同数：5\n",
+      "actual": "最小：1；最大：5；不同数：5\n",
+      "deliberateMutation": "最小：1；最大：5；不同数：1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l06-challenge.cpp",
+      "stdin": "0\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-challenge.cpp",
+      "stdin": "2 1\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-challenge.cpp",
+      "stdin": "time 1501\n",
+      "expected": "1天 1小时 1分钟\n",
+      "actual": "1天 1小时 1分钟\n",
+      "deliberateMutation": "1天 1小时 1分钟\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-challenge.cpp",
+      "stdin": "coins 5\n",
+      "expected": "组合数：4\n",
+      "actual": "组合数：4\n",
+      "deliberateMutation": "组合数：3\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-challenge.cpp",
+      "stdin": "coins 10\n",
+      "expected": "组合数：10\n",
+      "actual": "组合数：10\n",
+      "deliberateMutation": "组合数：9\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-challenge.cpp",
+      "stdin": "sort 5 3 1 3 -1 2\n",
+      "expected": "排序：-1 1 2 3 3\n",
+      "actual": "排序：-1 1 2 3 3\n",
+      "deliberateMutation": "排序：-1 1 2 3 3\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-challenge.cpp",
+      "stdin": "sort 0\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-challenge.cpp",
+      "stdin": "unknown 5\n",
+      "expected": "未知功能\n",
+      "actual": "未知功能\n",
+      "deliberateMutation": "未知功能\n",
+      "negativeDetected": false
+    }
+  ],
+  "compileNegative": {
+    "exitCode": 1,
+    "diagnostic": "[temporary]/syntax.cpp: In function ‘int main()’:\n[temporary]/syntax.cpp:2:32: error: expected ‘;’ before ‘return’\n    2 | int main(){std::cout << \"Hello\"\n      |                                ^\n      |                                ;\n    3 | return 0;}\n      | ~~~~~~                          \n"
+  },
+  "counts": {
+    "l01-time.cpp": 8,
+    "l02-coins.cpp": 9,
+    "l03-bubble.cpp": 8,
+    "l04-frequency.cpp": 7,
+    "l05-multi.cpp": 5,
+    "l06-challenge.cpp": 7,
+    "project-challenge.cpp": 6
+  },
+  "detectedMutations": {
+    "l01-time.cpp": 3,
+    "l02-coins.cpp": 4,
+    "l03-bubble.cpp": 5,
+    "l04-frequency.cpp": 3,
+    "l05-multi.cpp": 3,
+    "l06-challenge.cpp": 3,
+    "project-challenge.cpp": 2
+  }
+}

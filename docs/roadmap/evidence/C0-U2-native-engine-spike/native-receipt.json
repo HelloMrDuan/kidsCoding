@@ -1,0 +1,436 @@
+{
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "scope": "fixed trusted native samples only; NOT a validated arbitrary learner-code sandbox",
+  "cases": [
+    {
+      "sample": "l01-grade.cpp",
+      "stdin": "100\n",
+      "expected": "A\n",
+      "actual": "A\n",
+      "deliberateMutation": "A\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-grade.cpp",
+      "stdin": "90\n",
+      "expected": "A\n",
+      "actual": "A\n",
+      "deliberateMutation": "B\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-grade.cpp",
+      "stdin": "89\n",
+      "expected": "B\n",
+      "actual": "B\n",
+      "deliberateMutation": "B\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-grade.cpp",
+      "stdin": "80\n",
+      "expected": "B\n",
+      "actual": "B\n",
+      "deliberateMutation": "B\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-grade.cpp",
+      "stdin": "79\n",
+      "expected": "C\n",
+      "actual": "C\n",
+      "deliberateMutation": "C\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-grade.cpp",
+      "stdin": "70\n",
+      "expected": "C\n",
+      "actual": "C\n",
+      "deliberateMutation": "C\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-grade.cpp",
+      "stdin": "60\n",
+      "expected": "D\n",
+      "actual": "D\n",
+      "deliberateMutation": "D\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-grade.cpp",
+      "stdin": "59\n",
+      "expected": "F\n",
+      "actual": "F\n",
+      "deliberateMutation": "F\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-grade.cpp",
+      "stdin": "0\n",
+      "expected": "F\n",
+      "actual": "F\n",
+      "deliberateMutation": "F\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-grade.cpp",
+      "stdin": "101\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-grade.cpp",
+      "stdin": "-1\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-sum.cpp",
+      "stdin": "0\n",
+      "expected": "整数和：0\n",
+      "actual": "整数和：0\n",
+      "deliberateMutation": "整数和：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-sum.cpp",
+      "stdin": "1\n",
+      "expected": "整数和：1\n",
+      "actual": "整数和：1\n",
+      "deliberateMutation": "整数和：0\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-sum.cpp",
+      "stdin": "2\n",
+      "expected": "整数和：3\n",
+      "actual": "整数和：3\n",
+      "deliberateMutation": "整数和：1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-sum.cpp",
+      "stdin": "10\n",
+      "expected": "整数和：55\n",
+      "actual": "整数和：55\n",
+      "deliberateMutation": "整数和：45\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-sum.cpp",
+      "stdin": "10000\n",
+      "expected": "整数和：50005000\n",
+      "actual": "整数和：50005000\n",
+      "deliberateMutation": "整数和：49995000\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-sum.cpp",
+      "stdin": "-1\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-sum.cpp",
+      "stdin": "10001\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-prime.cpp",
+      "stdin": "0\n",
+      "expected": "不是质数\n",
+      "actual": "不是质数\n",
+      "deliberateMutation": "不是质数\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-prime.cpp",
+      "stdin": "1\n",
+      "expected": "不是质数\n",
+      "actual": "不是质数\n",
+      "deliberateMutation": "不是质数\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-prime.cpp",
+      "stdin": "2\n",
+      "expected": "质数\n",
+      "actual": "质数\n",
+      "deliberateMutation": "质数\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-prime.cpp",
+      "stdin": "3\n",
+      "expected": "质数\n",
+      "actual": "质数\n",
+      "deliberateMutation": "质数\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-prime.cpp",
+      "stdin": "4\n",
+      "expected": "不是质数\n",
+      "actual": "不是质数\n",
+      "deliberateMutation": "质数\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l03-prime.cpp",
+      "stdin": "9\n",
+      "expected": "不是质数\n",
+      "actual": "不是质数\n",
+      "deliberateMutation": "质数\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l03-prime.cpp",
+      "stdin": "17\n",
+      "expected": "质数\n",
+      "actual": "质数\n",
+      "deliberateMutation": "质数\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-prime.cpp",
+      "stdin": "49\n",
+      "expected": "不是质数\n",
+      "actual": "不是质数\n",
+      "deliberateMutation": "质数\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l03-prime.cpp",
+      "stdin": "97\n",
+      "expected": "质数\n",
+      "actual": "质数\n",
+      "deliberateMutation": "质数\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-prime.cpp",
+      "stdin": "100\n",
+      "expected": "不是质数\n",
+      "actual": "不是质数\n",
+      "deliberateMutation": "不是质数\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-prime.cpp",
+      "stdin": "-1\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-triangle.cpp",
+      "stdin": "1\n",
+      "expected": "#\n",
+      "actual": "#\n",
+      "deliberateMutation": "",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-triangle.cpp",
+      "stdin": "2\n",
+      "expected": "#\n##\n",
+      "actual": "#\n##\n",
+      "deliberateMutation": "#\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-triangle.cpp",
+      "stdin": "5\n",
+      "expected": "#\n##\n###\n####\n#####\n",
+      "actual": "#\n##\n###\n####\n#####\n",
+      "deliberateMutation": "#\n##\n###\n####\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-triangle.cpp",
+      "stdin": "20\n",
+      "expected": "#\n##\n###\n####\n#####\n######\n#######\n########\n#########\n##########\n###########\n############\n#############\n##############\n###############\n################\n#################\n##################\n###################\n####################\n",
+      "actual": "#\n##\n###\n####\n#####\n######\n#######\n########\n#########\n##########\n###########\n############\n#############\n##############\n###############\n################\n#################\n##################\n###################\n####################\n",
+      "deliberateMutation": "#\n##\n###\n####\n#####\n######\n#######\n########\n#########\n##########\n###########\n############\n#############\n##############\n###############\n################\n#################\n##################\n###################\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-triangle.cpp",
+      "stdin": "0\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-triangle.cpp",
+      "stdin": "21\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-boundary.cpp",
+      "stdin": "0\n",
+      "expected": "循环次数：0\n总和：0\n",
+      "actual": "循环次数：0\n总和：0\n",
+      "deliberateMutation": "循环次数：0\n总和：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-boundary.cpp",
+      "stdin": "1\n",
+      "expected": "循环次数：1\n总和：1\n",
+      "actual": "循环次数：1\n总和：1\n",
+      "deliberateMutation": "循环次数：0\n总和：0\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-boundary.cpp",
+      "stdin": "2\n",
+      "expected": "循环次数：2\n总和：3\n",
+      "actual": "循环次数：2\n总和：3\n",
+      "deliberateMutation": "循环次数：1\n总和：1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-boundary.cpp",
+      "stdin": "7\n",
+      "expected": "循环次数：7\n总和：28\n",
+      "actual": "循环次数：7\n总和：28\n",
+      "deliberateMutation": "循环次数：6\n总和：21\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-boundary.cpp",
+      "stdin": "1000\n",
+      "expected": "循环次数：1000\n总和：500500\n",
+      "actual": "循环次数：1000\n总和：500500\n",
+      "deliberateMutation": "循环次数：999\n总和：499500\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-boundary.cpp",
+      "stdin": "-1\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-ticket.cpp",
+      "stdin": "5 6 17 18 64 65 -1\n",
+      "expected": "模拟票价：0\n模拟票价：10\n模拟票价：10\n模拟票价：20\n模拟票价：20\n模拟票价：10\n模拟票数：6；总额：70\n",
+      "actual": "模拟票价：0\n模拟票价：10\n模拟票价：10\n模拟票价：20\n模拟票价：20\n模拟票价：10\n模拟票数：6；总额：70\n",
+      "deliberateMutation": "模拟票价：10\n模拟票价：10\n模拟票价：10\n模拟票价：20\n模拟票价：20\n模拟票价：10\n模拟票数：6；总额：80\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l06-ticket.cpp",
+      "stdin": "-1\n",
+      "expected": "模拟票数：0；总额：0\n",
+      "actual": "模拟票数：0；总额：0\n",
+      "deliberateMutation": "模拟票数：0；总额：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-ticket.cpp",
+      "stdin": "0 120 -1\n",
+      "expected": "模拟票价：0\n模拟票价：10\n模拟票数：2；总额：10\n",
+      "actual": "模拟票价：0\n模拟票价：10\n模拟票数：2；总额：10\n",
+      "deliberateMutation": "模拟票价：0\n模拟票价：10\n模拟票数：2；总额：10\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-ticket.cpp",
+      "stdin": "121 -1\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-ticket.cpp",
+      "stdin": "10\n",
+      "expected": "模拟票价：10\n输入错误：需要结束标记-1或人数超限\n",
+      "actual": "模拟票价：10\n输入错误：需要结束标记-1或人数超限\n",
+      "deliberateMutation": "模拟票价：10\n输入错误：需要结束标记-1或人数超限\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-ticket.cpp",
+      "stdin": "6 5 6 17 18 64 65\n",
+      "expected": "虚构批次：6人\n免费：1；半价：3；全价：2\n模拟总额：70\n",
+      "actual": "虚构批次：6人\n免费：1；半价：3；全价：2\n模拟总额：70\n",
+      "deliberateMutation": "虚构批次：6人\n免费：1；半价：2；全价：3\n模拟总额：80\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-ticket.cpp",
+      "stdin": "0\n",
+      "expected": "虚构批次：0人\n免费：0；半价：0；全价：0\n模拟总额：0\n",
+      "actual": "虚构批次：0人\n免费：0；半价：0；全价：0\n模拟总额：0\n",
+      "deliberateMutation": "虚构批次：0人\n免费：0；半价：0；全价：0\n模拟总额：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-ticket.cpp",
+      "stdin": "3 0 5 65\n",
+      "expected": "虚构批次：3人\n免费：2；半价：1；全价：0\n模拟总额：10\n",
+      "actual": "虚构批次：3人\n免费：2；半价：1；全价：0\n模拟总额：10\n",
+      "deliberateMutation": "虚构批次：3人\n免费：2；半价：0；全价：1\n模拟总额：20\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-ticket.cpp",
+      "stdin": "3 10 20\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-ticket.cpp",
+      "stdin": "1 121\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    }
+  ],
+  "compileNegative": {
+    "exitCode": 1,
+    "diagnostic": "[temporary]/syntax.cpp: In function ‘int main()’:\n[temporary]/syntax.cpp:2:32: error: expected ‘;’ before ‘return’\n    2 | int main(){std::cout << \"Hello\"\n      |                                ^\n      |                                ;\n    3 | return 0;}\n      | ~~~~~~                          \n"
+  },
+  "counts": {
+    "l01-grade.cpp": 11,
+    "l02-sum.cpp": 7,
+    "l03-prime.cpp": 11,
+    "l04-triangle.cpp": 6,
+    "l05-boundary.cpp": 6,
+    "l06-ticket.cpp": 5,
+    "project-ticket.cpp": 5
+  },
+  "detectedMutations": {
+    "l01-grade.cpp": 1,
+    "l02-sum.cpp": 4,
+    "l03-prime.cpp": 3,
+    "l04-triangle.cpp": 4,
+    "l05-boundary.cpp": 4,
+    "l06-ticket.cpp": 1,
+    "project-ticket.cpp": 2
+  }
+}
