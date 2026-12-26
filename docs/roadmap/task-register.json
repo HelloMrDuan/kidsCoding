@@ -5635,7 +5635,15 @@
       "id": "OPS-109",
       "title": "创作中心 randomUUID 非安全上下文兼容",
       "priority": "P1",
-      "status": "in_review"
+      "category": "OPS",
+      "status": "in_review",
+      "dependencies": [],
+      "scope": "创作中心新建/复制作品在 http 裸 IP 等非安全上下文下 crypto.randomUUID 不存在，抛错显示在我的作品区。newWorkId 有 randomUUID 用之，否则 getRandomValues 生成 UUIDv4。",
+      "acceptance": [
+        "非安全上下文新建/复制作品不报错，ID 为合法 UUIDv4。",
+        "https 下行为不变。"
+      ],
+      "notes": "2026-12-26 duan 截图报告，本地 vitest 7/7 通过。"
     }
   ]
 }
