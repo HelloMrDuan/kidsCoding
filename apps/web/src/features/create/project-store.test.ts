@@ -1,7 +1,7 @@
 // @vitest-environment node
 import 'fake-indexeddb/auto'
-import { describe, expect, it } from 'vitest'
-import { workLibrary } from './project-store'
+import { describe, expect, it, vi } from 'vitest'
+import { newWorkId, workLibrary } from './project-store'
 
 describe('Unified local project storage', () => {
   it('migrates legacy Scratch to guests only and preserves the original ID and archive', async () => {
@@ -92,5 +92,20 @@ describe('R4 guest isolation and exclusive legacy claim', () => {
     await workLibrary(A).delete(legacy!.id)
     expect((await workLibrary(A).list()).filter((item) => item.name === '老作品')).toHaveLength(0)
     expect((await workLibrary(B).list()).find((item) => item.name === '老作品')).toBeUndefined()
+  })
+})
+
+describe('newWorkId without crypto.randomUUID (plain-http origin / old browser)', () => {
+  it('falls back to getRandomValues and still mints a version-4 UUID', async () => {
+    const real = globalThis.crypto
+    // Simulate a non-secure context: randomUUID absent, getRandomValues present.
+    vi.stubGlobal('crypto', { getRandomValues: real.getRandomValues.bind(real) })
+    try {
+      expect(newWorkId()).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)
+      const work = await workLibrary('user:no-random-uuid').create('http 作品', { language: 'python', source: '' })
+      expect(work.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 })
