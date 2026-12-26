@@ -4393,7 +4393,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:17 私有早期原型（P2-U2-L06先修未验收）：真实递归枝段depth3=15，0=1，负深度有安全预算，native12/12错6+2/336深角组合/10练习；原V2 Pyodide两关6+6与10实际绘图、草稿刷新、三视口和关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U3-L01/private-prototype/。 原正式课件录音/独立教研实机账号/PR CI待、仍todo不登记开放。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:17 私有早期原型（P2-U2-L06先修未验收）：真实递归枝段depth3=15，0=1，负深度有安全预算，native12/12错6+2/336深角组合/10练习；原V2 Pyodide两关6+6与10实际绘图、草稿刷新、三视口和关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U3-L01/private-prototype/。 原正式课件录音/独立教研实机账号/PR CI待、仍todo不登记开放。 12:02 本私有教案原声线免费录音15/15引用已真实核验，整单元104 MP3/105 refs/35原课堂静态播放及代表性Pyodide图运行，私人包已交负责人。证据 docs/roadmap/evidence/P2-U3-PROJECT/private-voice/。未发布；独立教研/许可等仍待。"
     },
     {
       "id": "P2-U3-L02",
@@ -4421,7 +4421,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:17 私有先期原型（L01未验收）：真实递归汉诺塔3盘7步4盘15步、栈验证只动顶部大不压小，native12/12错4+4/342合法移动及63实际帧/10练习；原V2两关6+6与10真实帧、草稿刷新三视口及关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U3-L02/private-prototype/。 原正式课件录音/独立教研实机账号/PR CI待、仍todo不登记开放。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:17 私有先期原型（L01未验收）：真实递归汉诺塔3盘7步4盘15步、栈验证只动顶部大不压小，native12/12错4+4/342合法移动及63实际帧/10练习；原V2两关6+6与10真实帧、草稿刷新三视口及关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U3-L02/private-prototype/。 原正式课件录音/独立教研实机账号/PR CI待、仍todo不登记开放。 12:02 本私有教案原声线免费录音15/15引用已真实核验，整单元104 MP3/105 refs/35原课堂静态播放及代表性Pyodide图运行，私人包已交负责人。证据 docs/roadmap/evidence/P2-U3-PROJECT/private-voice/。未发布；独立教研/许可等仍待。"
     },
     {
       "id": "P2-U3-L03",
@@ -4449,7 +4449,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:17 私有先期原型（L02未验收）：真实DFS visited、无解None、安全预算捕获环缺陷，native12/12错3+3、682网格13005独立BFS/合法路径验证、10练习；原V2 Pyodide两关6+6真实原图形/草稿刷新三视口、关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U3-L03/private-prototype/。 原正式课件录音/独立教研实机账号/PR CI待、仍todo不登记开放。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:17 私有先期原型（L02未验收）：真实DFS visited、无解None、安全预算捕获环缺陷，native12/12错3+3、682网格13005独立BFS/合法路径验证、10练习；原V2 Pyodide两关6+6真实原图形/草稿刷新三视口、关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U3-L03/private-prototype/。 原正式课件录音/独立教研实机账号/PR CI待、仍todo不登记开放。 12:02 本私有教案原声线免费录音15/15引用已真实核验，整单元104 MP3/105 refs/35原课堂静态播放及代表性Pyodide图运行，私人包已交负责人。证据 docs/roadmap/evidence/P2-U3-PROJECT/private-voice/。未发布；独立教研/许可等仍待。"
     },
     {
       "id": "P2-U3-L04",
@@ -4477,7 +4477,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:28 私有先期原型（L03未验收）：等权BFS队列parent恢复/DFS参考及多出口，native12/12错3+4、682网格13005独立最短校验/2717多出口、10练习；原V2 Pyodide两关6+6/10实测图形草稿刷新三视口、关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U3-L04/private-prototype/。 正式课件/原声线录音/独立教研好友实机账号/PR CI待审，仍todo不登记开放。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:28 私有先期原型（L03未验收）：等权BFS队列parent恢复/DFS参考及多出口，native12/12错3+4、682网格13005独立最短校验/2717多出口、10练习；原V2 Pyodide两关6+6/10实测图形草稿刷新三视口、关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U3-L04/private-prototype/。 正式课件/原声线录音/独立教研好友实机账号/PR CI待审，仍todo不登记开放。 12:02 本私有教案原声线免费录音15/15引用已真实核验，整单元104 MP3/105 refs/35原课堂静态播放及代表性Pyodide图运行，私人包已交负责人。证据 docs/roadmap/evidence/P2-U3-PROJECT/private-voice/。未发布；独立教研/许可等仍待。"
     },
     {
       "id": "P2-U3-L05",
@@ -4505,7 +4505,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:28 私有先期原型（L04未验收）：真实分治左右递归/全负最大-2/空数组拒绝/2n-1实际调用，native12/12错4+3、3279非空数组独立区间核验/10练习；原V2两关6+6/10实际区间树图形草稿刷新三视口、关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U3-L05/private-prototype/。 正式课件/原声线录音/独立教研好友实机账号/PR CI待审，仍todo不登记开放。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:28 私有先期原型（L04未验收）：真实分治左右递归/全负最大-2/空数组拒绝/2n-1实际调用，native12/12错4+3、3279非空数组独立区间核验/10练习；原V2两关6+6/10实际区间树图形草稿刷新三视口、关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U3-L05/private-prototype/。 正式课件/原声线录音/独立教研好友实机账号/PR CI待审，仍todo不登记开放。 12:02 本私有教案原声线免费录音15/15引用已真实核验，整单元104 MP3/105 refs/35原课堂静态播放及代表性Pyodide图运行，私人包已交负责人。证据 docs/roadmap/evidence/P2-U3-PROJECT/private-voice/。未发布；独立教研/许可等仍待。"
     },
     {
       "id": "P2-U3-L06",
@@ -4533,7 +4533,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:28 私有先期原型（L05未验收）：真实邻接表等权BFS/带权拒绝+BFS之外实际正权Dijkstra，native12/12错2+3、729图11664 Dijkstra/1024 BFS独立Floyd-Warshall、10练习；原V2两关6+6真实图/草稿刷新三视口、关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U3-L06/private-prototype/。综合项目 docs/roadmap/evidence/P2-U3-PROJECT/private-prototype/：1241网格24156正权/12192 BFS/5199多出口独立对照，native12/12错2+3，初版5331字符被原5000限制拒绝保留失败；私有代码精简4750保持算法，原V2试验两关6+6/10/图/草稿/三视口和关闭preview/普通项目404；六先修仍todo、project_blueprint_not_playable。 正式课件/原声线录音/独立教研好友实机账号/PR CI待审，仍todo不登记开放。 配音中断：17/105私有引用、17真实MP3，L01 15/15及L02 2/15，其余未生成，明确授权待回复；证据 docs/roadmap/evidence/P2-U3-PROJECT/private-voice/。不提交音频资产，不正式开放。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 11:28 私有先期原型（L05未验收）：真实邻接表等权BFS/带权拒绝+BFS之外实际正权Dijkstra，native12/12错2+3、729图11664 Dijkstra/1024 BFS独立Floyd-Warshall、10练习；原V2两关6+6真实图/草稿刷新三视口、关闭preview/普通课404。证据 docs/roadmap/evidence/P2-U3-L06/private-prototype/。综合项目 docs/roadmap/evidence/P2-U3-PROJECT/private-prototype/：1241网格24156正权/12192 BFS/5199多出口独立对照，native12/12错2+3，初版5331字符被原5000限制拒绝保留失败；私有代码精简4750保持算法，原V2试验两关6+6/10/图/草稿/三视口和关闭preview/普通项目404；六先修仍todo、project_blueprint_not_playable。 正式课件/原声线录音/独立教研好友实机账号/PR CI待审，仍todo不登记开放。 配音中断：17/105私有引用、17真实MP3，L01 15/15及L02 2/15，其余未生成，明确授权待回复；证据 docs/roadmap/evidence/P2-U3-PROJECT/private-voice/。不提交音频资产，不正式开放。 12:02 本私有教案原声线免费录音15/15引用已真实核验，整单元104 MP3/105 refs/35原课堂静态播放及代表性Pyodide图运行，私人包已交负责人。证据 docs/roadmap/evidence/P2-U3-PROJECT/private-voice/。未发布；独立教研/许可等仍待。"
     },
     {
       "id": "P2-U4-L01",
