@@ -1,0 +1,157 @@
+[
+  {
+    "n": 300,
+    "state": "closed",
+    "merged": false,
+    "draft": true,
+    "head": "2aa01924f6981fe35045485cad11b22146423d28",
+    "base": "4f4f7aa07be40b1ec2f45f1900c8b365a21c434a",
+    "title": "P3-U2-L01: 计算平均与中位数，JSON数字列表聚合",
+    "comments": 0,
+    "sha": "58098ad796e31f6a16e2ce1cfd0c03d4db32eae0",
+    "runs": [
+      {
+        "id": 41037148101,
+        "name": "deploy-pipeline",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037148061,
+        "name": "KidsCoding mandatory task accountability",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037147994,
+        "name": "KidsCoding curriculum content checks",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "n": 305,
+    "state": "closed",
+    "merged": false,
+    "draft": true,
+    "head": "c4541486c8d5149afc4eeff786faa5f0e9a23813",
+    "base": "4f4f7aa07be40b1ec2f45f1900c8b365a21c434a",
+    "title": "P3-U2-L03: 班级运动柱状图，按比例画井号柱状图",
+    "comments": 0,
+    "sha": "197b58ce32c7564d23c3cb66a9a3252297311a1e",
+    "runs": [
+      {
+        "id": 41037157174,
+        "name": "KidsCoding curriculum content checks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037157206,
+        "name": "deploy-pipeline",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037157107,
+        "name": "KidsCoding mandatory task accountability",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "n": 310,
+    "state": "closed",
+    "merged": false,
+    "draft": true,
+    "head": "eba505968a623d34c6e1b566e13e4d15c139c2f0",
+    "base": "4f4f7aa07be40b1ec2f45f1900c8b365a21c434a",
+    "title": "P3-U2-L04: 预算组成饼图，百分比计算与合计补齐",
+    "comments": 0,
+    "sha": "9b8f186d5d07bdb9a36f761d61defdcaa7fa1c50",
+    "runs": [
+      {
+        "id": 41037161225,
+        "name": "KidsCoding curriculum content checks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037161235,
+        "name": "deploy-pipeline",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037161277,
+        "name": "KidsCoding mandatory task accountability",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "n": 314,
+    "state": "closed",
+    "merged": false,
+    "draft": true,
+    "head": "7220adb75ccd58e5c571dc2de7cbb9b2d660d780",
+    "base": "4f4f7aa07be40b1ec2f45f1900c8b365a21c434a",
+    "title": "P3-U2-L05: 识别异常数据，平均标准差偏离判定",
+    "comments": 0,
+    "sha": "5127ff86968a740cfc4c07dbed47f92b5a1ae357",
+    "runs": [
+      {
+        "id": 41037169033,
+        "name": "deploy-pipeline",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037169096,
+        "name": "KidsCoding curriculum content checks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037169222,
+        "name": "KidsCoding mandatory task accountability",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  {
+    "n": 318,
+    "state": "closed",
+    "merged": false,
+    "draft": true,
+    "head": "bfff6ff0cbc400b7d930eb6f607c38266eb2dfcb",
+    "base": "4f4f7aa07be40b1ec2f45f1900c8b365a21c434a",
+    "title": "P3-U2-L06: 生成校园数据报告，平均占比柱状异常整合",
+    "comments": 0,
+    "sha": "bc15d511af31b51871ed7a194943f41f0e2cc81d",
+    "runs": [
+      {
+        "id": 41037173384,
+        "name": "KidsCoding curriculum content checks",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037173542,
+        "name": "deploy-pipeline",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 41037173281,
+        "name": "KidsCoding mandatory task accountability",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  }
+]

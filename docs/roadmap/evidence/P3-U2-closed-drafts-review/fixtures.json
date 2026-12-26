@@ -1,0 +1,268 @@
+{
+  "P3-U2-L01": {
+    "title": "第1课 · 计算平均与中位数",
+    "prompt": "编写 avg_median(json_text, digits) 函数。先用 json.loads 解析一个数字列表，再计算平均数和中位数：平均数是全部数字之和除以个数，中位数是排序后中间的数（偶数个取中间两个的平均）。digits 是保留的小数位数（字符串，如 \"1\"），结果格式为“平均：X；中位数：Y”，按 digits 保留小数。列表为空、含非数字、JSON 解析失败、digits 不是非负整数时都抛出 ValueError。数据全部是虚构示例。",
+    "argLabels": [
+      "数字 JSON 列表",
+      "保留小数位数"
+    ],
+    "startCode": "import json\n\ndef avg_median(json_text, digits):\n    # 先 json.loads 解析，再排序求平均和中位数\n    return \"待完成\"",
+    "cases": [
+      {
+        "function": "avg_median",
+        "args": [
+          "[10, 20, 30]",
+          "1"
+        ],
+        "expected": "平均：20.0；中位数：20.0"
+      },
+      {
+        "function": "avg_median",
+        "args": [
+          "[10, 20]",
+          "1"
+        ],
+        "expected": "平均：15.0；中位数：15.0"
+      },
+      {
+        "function": "avg_median",
+        "args": [
+          "[5, 1, 9, 3]",
+          "1"
+        ],
+        "expected": "平均：4.5；中位数：4.0"
+      },
+      {
+        "function": "avg_median",
+        "args": [
+          "[]",
+          "1"
+        ],
+        "expected": "ERROR:ValueError"
+      },
+      {
+        "function": "avg_median",
+        "args": [
+          "[10, \"a\"]",
+          "1"
+        ],
+        "expected": "ERROR:ValueError"
+      }
+    ],
+    "hint": "提示：nums = json.loads(json_text)，不是列表、为空、含非数字就 raise ValueError；d = int(digits)，失败或小于 0 就 raise ValueError；排序后，奇数取中间，偶数取中间两个平均；用 f\"平均：{avg:.{d}f}；中位数：{med:.{d}f}\" 返回。"
+  },
+  "P3-U2-L03": {
+    "title": "第3课 · 班级运动柱状图",
+    "prompt": "编写 bar_chart(csv_text, max_width) 函数。先用 csv.DictReader 读出运动统计表（表头 项目,人数），再按人数比例画文本柱状图：人数最多的项目画满 max_width 个 #，其他项目按人数除以最高人数乘以 max_width 四舍五入（人数大于 0 时至少 1 个 #，人数为 0 时不画 #），每行格式为“项目：### (人数)”，按原顺序拼接返回。max_width 是最长柱子的字符数（字符串，如 \"20\"）。记录少于 2 条、人数为空、不是数字或为负数、max_width 不是 5 到 40 之间的整数时都抛出 ValueError。数据全部是虚构示例。",
+    "argLabels": [
+      "运动统计 CSV 文本",
+      "最长柱子字符数"
+    ],
+    "startCode": "import csv\nimport io\n\ndef bar_chart(csv_text, max_width):\n    # 先 DictReader 读表，再按比例画 # 柱状图\n    return \"待完成\"",
+    "cases": [
+      {
+        "function": "bar_chart",
+        "args": [
+          "项目,人数\n跑步,30\n跳绳,20\n游泳,10\n",
+          "20"
+        ],
+        "expected": "跑步：#################### (30)\n跳绳：############# (20)\n游泳：####### (10)"
+      },
+      {
+        "function": "bar_chart",
+        "args": [
+          "项目,人数\n篮球,5\n足球,15\n",
+          "10"
+        ],
+        "expected": "篮球：### (5)\n足球：########## (15)"
+      },
+      {
+        "function": "bar_chart",
+        "args": [
+          "项目,人数\n跑步,30\n跳绳,\n",
+          "20"
+        ],
+        "expected": "ERROR:ValueError"
+      },
+      {
+        "function": "bar_chart",
+        "args": [
+          "项目,人数\n跑步,30\n跳绳,abc\n",
+          "20"
+        ],
+        "expected": "ERROR:ValueError"
+      },
+      {
+        "function": "bar_chart",
+        "args": [
+          "项目,人数\n跑步,30\n跳绳,20\n",
+          "2"
+        ],
+        "expected": "ERROR:ValueError"
+      }
+    ],
+    "hint": "提示：w = int(max_width)，不在 5 到 40 之间就 raise ValueError；人数用 int() 转换，失败、为空或为负就 raise ValueError；最高人数记为 mx，长度 round(n / mx * w)，人数大于 0 时至少 1；每行用项目、井号串和人数拼成“项目：井号串 (人数)”。"
+  },
+  "P3-U2-L04": {
+    "title": "第4课 · 预算组成饼图",
+    "prompt": "编写 pie_share(csv_text, digits) 函数。先用 csv.DictReader 读出预算表（表头 项目,金额），再算每个项目占总预算的百分比：百分比等于金额除以总金额乘以 100，按 digits 保留小数；四舍五入后如果合计不是 100，就把差额加到金额最大的第一项上（差额也按 digits 取整），保证合计恰好是 100。返回每行“项目：金额 (百分比%)”，按原顺序拼接。digits 是保留小数位数（字符串，只能是 0、1、2）。记录少于 2 条、金额为空、不是数字、为负数、总金额为 0、digits 不合法时都抛出 ValueError。数据全部是虚构示例。",
+    "argLabels": [
+      "预算 CSV 文本",
+      "保留小数位数"
+    ],
+    "startCode": "import csv\nimport io\n\ndef pie_share(csv_text, digits):\n    # 先 DictReader 读表求总金额，再算百分比并补齐合计\n    return \"待完成\"",
+    "cases": [
+      {
+        "function": "pie_share",
+        "args": [
+          "项目,金额\n餐饮,300\n交通,200\n学习,500\n",
+          "1"
+        ],
+        "expected": "餐饮：300 (30.0%)\n交通：200 (20.0%)\n学习：500 (50.0%)"
+      },
+      {
+        "function": "pie_share",
+        "args": [
+          "项目,金额\n零食,1\n文具,1\n交通,1\n",
+          "1"
+        ],
+        "expected": "零食：1 (33.4%)\n文具：1 (33.3%)\n交通：1 (33.3%)"
+      },
+      {
+        "function": "pie_share",
+        "args": [
+          "项目,金额\n餐饮,300\n交通,\n",
+          "1"
+        ],
+        "expected": "ERROR:ValueError"
+      },
+      {
+        "function": "pie_share",
+        "args": [
+          "项目,金额\n餐饮,300\n交通,-50\n",
+          "1"
+        ],
+        "expected": "ERROR:ValueError"
+      },
+      {
+        "function": "pie_share",
+        "args": [
+          "项目,金额\n餐饮,0\n交通,0\n",
+          "1"
+        ],
+        "expected": "ERROR:ValueError"
+      }
+    ],
+    "hint": "提示：d = int(digits)，不在 0、1、2 之间就 raise ValueError；金额用 int() 转换，失败、为空或为负就 raise ValueError；总金额为 0 就 raise ValueError；百分比 round(金额 / 总金额 * 100, d)，合计差额加到金额最大的第一项；用 f 串按 digits 格式化百分比。"
+  },
+  "P3-U2-L05": {
+    "title": "第5课 · 识别异常数据",
+    "prompt": "编写 find_outliers(csv_text, threshold) 函数。先用 csv.DictReader 读出数据表（表头 项目,数值），再算平均数和总体标准差：偏离平均数的绝对值大于 threshold 倍标准差的项目就是异常数据。threshold 是倍数（字符串，如 \"1\" 或 \"2\"）。返回异常项目，每行“项目：数值”，按原顺序拼接；没有异常时返回“无异常”。记录少于 3 条、数值为空、不是数字、threshold 不是大于 0 的数字、标准差为 0 时都抛出 ValueError。数据全部是虚构示例。",
+    "argLabels": [
+      "数据 CSV 文本",
+      "异常倍数"
+    ],
+    "startCode": "import csv\nimport io\nimport math\n\ndef find_outliers(csv_text, threshold):\n    # 先 DictReader 读表，再算平均和标准差找异常\n    return \"待完成\"",
+    "cases": [
+      {
+        "function": "find_outliers",
+        "args": [
+          "项目,数值\nA,10\nB,11\nC,10\nD,12\nE,100\n",
+          "1"
+        ],
+        "expected": "E：100"
+      },
+      {
+        "function": "find_outliers",
+        "args": [
+          "项目,数值\nA,10\nB,11\nC,12\nD,13\n",
+          "2"
+        ],
+        "expected": "无异常"
+      },
+      {
+        "function": "find_outliers",
+        "args": [
+          "项目,数值\nA,10\nB,abc\nC,12\n",
+          "1"
+        ],
+        "expected": "ERROR:ValueError"
+      },
+      {
+        "function": "find_outliers",
+        "args": [
+          "项目,数值\nA,10\nB,\nC,12\n",
+          "1"
+        ],
+        "expected": "ERROR:ValueError"
+      },
+      {
+        "function": "find_outliers",
+        "args": [
+          "项目,数值\nA,10\nB,11\nC,12\n",
+          "abc"
+        ],
+        "expected": "ERROR:ValueError"
+      }
+    ],
+    "hint": "提示：k = float(threshold)，小于等于 0 就 raise ValueError；数值用 float() 转换，失败或为空就 raise ValueError；记录少于 3 条就 raise ValueError；平均等于数值之和除以个数，标准差等于方差开平方，方差等于每个数与平均差的平方和除以个数；标准差为 0 就 raise ValueError；偏离大于 k 倍标准差的记为异常，没有异常返回无异常；输出用原始数值文本，不要转成浮点再输出，以免 100 变成 100.0。"
+  },
+  "P3-U2-L06": {
+    "title": "第6课 · 生成校园数据报告",
+    "prompt": "单元作品：编写 campus_report(csv_text, threshold, digits) 函数，把本单元 L01-L05 连起来。先用 csv.DictReader 读出数据表（表头 项目,数值），再依次做四件事：按 L01 算平均和中位数；按 L04 算每个项目占总和的百分比（四舍五入后合计不是 100 时，把差额补到数值最大的第一项）；按 L03 的比例缩放画井号柱状图（最大数值画满 20 个井号，其他按比例四舍五入，大于 0 至少 1 个）；按 L05 用平均和总体标准差找异常（偏离大于 threshold 倍标准差）。返回报告文本，顺序固定为：第一行“平均：X；中位数：Y”，接着“占比：”和每行“项目：数值 (百分比%)”，接着“柱状：”和每行“项目：井号串 (数值)”，接着“异常：”和异常行（没有异常时写“无异常”）。digits 是保留小数位数（字符串，只能是 0、1、2）。记录少于 3 条、数值为空、不是数字、为负数、总和为 0、标准差为 0、threshold 不是大于 0 的数字、digits 不合法时都抛出 ValueError。数据全部是虚构示例。",
+    "argLabels": [
+      "数据 CSV 文本",
+      "异常倍数",
+      "保留小数位数"
+    ],
+    "startCode": "import csv\nimport io\nimport math\n\ndef campus_report(csv_text, threshold, digits):\n    # 读表、算平均中位数、算占比、画柱状、找异常，拼成报告\n    return \"待完成\"",
+    "cases": [
+      {
+        "function": "campus_report",
+        "args": [
+          "项目,数值\n跑步,30\n跳绳,20\n游泳,10\n",
+          "1",
+          "1"
+        ],
+        "expected": "平均：20.0；中位数：20.0\n占比：\n跑步：30 (50.0%)\n跳绳：20 (33.3%)\n游泳：10 (16.7%)\n柱状：\n跑步：#################### (30)\n跳绳：############# (20)\n游泳：####### (10)\n异常：\n跑步：30\n游泳：10"
+      },
+      {
+        "function": "campus_report",
+        "args": [
+          "项目,数值\nA,10\nB,11\nC,12\nD,13\n",
+          "2",
+          "1"
+        ],
+        "expected": "平均：11.5；中位数：11.5\n占比：\nA：10 (21.7%)\nB：11 (23.9%)\nC：12 (26.1%)\nD：13 (28.3%)\n柱状：\nA：############### (10)\nB：################# (11)\nC：################## (12)\nD：#################### (13)\n异常：\n无异常"
+      },
+      {
+        "function": "campus_report",
+        "args": [
+          "项目,数值\nA,10\nB,abc\nC,12\n",
+          "1",
+          "1"
+        ],
+        "expected": "ERROR:ValueError"
+      },
+      {
+        "function": "campus_report",
+        "args": [
+          "项目,数值\nA,10\nB,\nC,12\n",
+          "1",
+          "1"
+        ],
+        "expected": "ERROR:ValueError"
+      },
+      {
+        "function": "campus_report",
+        "args": [
+          "项目,数值\nA,10\nB,11\nC,12\n",
+          "abc",
+          "1"
+        ],
+        "expected": "ERROR:ValueError"
+      }
+    ],
+    "hint": "提示：先校验 threshold 大于 0、digits 在 0、1、2 之间；数值用 float() 转换，失败、为空或为负就 raise ValueError；记录少于 3 条、总和为 0、标准差为 0 就 raise ValueError；平均中位数按排序求；百分比四舍五入后差额补到最大项；柱状最大数值画满 20 个井号；异常偏离大于 threshold 倍标准差；输出数值用原始文本。"
+  }
+}

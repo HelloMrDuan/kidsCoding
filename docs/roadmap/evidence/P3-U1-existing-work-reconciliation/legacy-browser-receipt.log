@@ -1,0 +1,24 @@
+
+Running 12 tests using 1 worker
+
+(node:56) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:56) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/12] tests/e2e/python-multi.spec.ts:144:5 › P3-U1-L02 ledger_row writes a quoted CSV row and rejects bad amounts
+[2/12] tests/e2e/python-multi.spec.ts:176:5 › P3-U1-L03 contact_card finds a contact and rejects bad JSON
+[3/12] tests/e2e/python-multi.spec.ts:208:5 › P3-U2-L02 line_chart draws a text line chart and rejects bad data
+[4/12] tests/e2e/python-multi.spec.ts:266:7 › P3-U1-L01 [desktop] diary CSV round-trip runs five real cases and restores the draft after reload
+[5/12] tests/e2e/python-multi.spec.ts:266:7 › P3-U1-L01 [tablet] diary CSV round-trip runs five real cases and restores the draft after reload
+[6/12] tests/e2e/python-multi.spec.ts:266:7 › P3-U1-L01 [phone] diary CSV round-trip runs five real cases and restores the draft after reload
+[7/12] tests/e2e/python-multi.spec.ts:293:7 › P3-U1-L01 [desktop] second practice runs a new diary date and reports a missing date as a real error
+[8/12] tests/e2e/python-multi.spec.ts:293:7 › P3-U1-L01 [tablet] second practice runs a new diary date and reports a missing date as a real error
+[9/12] tests/e2e/python-multi.spec.ts:293:7 › P3-U1-L01 [phone] second practice runs a new diary date and reports a missing date as a real error
+[10/12] tests/e2e/python-multi.spec.ts:314:7 › P3-U1-L01 [desktop] viewport fits without horizontal overflow
+[11/12] tests/e2e/python-multi.spec.ts:314:7 › P3-U1-L01 [tablet] viewport fits without horizontal overflow
+[12/12] tests/e2e/python-multi.spec.ts:314:7 › P3-U1-L01 [phone] viewport fits without horizontal overflow
+  12 passed (1.2m)
