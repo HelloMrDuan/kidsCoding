@@ -1,0 +1,210 @@
+{
+  "reference": "from collections import Counter\n\ndef selection_sort(items):\n    a = items.copy()\n    frames = [a.copy()]\n    for i in range(len(a) - 1):\n        smallest = i\n        for j in range(i + 1, len(a)):\n            if a[j][0] < a[smallest][0]:\n                smallest = j\n        a[i], a[smallest] = a[smallest], a[i]\n        frames.append(a.copy())\n    return a, frames\n\ndef insertion_sort(items):\n    a = items.copy()\n    frames = [a.copy()]\n    for i in range(1, len(a)):\n        item = a[i]\n        j = i - 1\n        while j >= 0 and a[j][0] > item[0]:\n            a[j + 1] = a[j]\n            j -= 1\n        a[j + 1] = item\n        frames.append(a.copy())\n    return a, frames\n\ndef scores(items):\n    return [score for score, tag in items]\n\ndef frequencies(items):\n    return [[key, count] for key, count in sorted(Counter(scores(items)).items())]\n\ndef is_stable(items):\n    groups = {}\n    for score, tag in items:\n        groups.setdefault(score, []).append(tag)\n    return all(tags == sorted(tags) for tags in groups.values())\n\ndef draw_row(items, baseline, lo, hi):\n    print(f\"LINE 20 {baseline} 460 {baseline}\")\n    step = 420 // max(1, len(items))\n    bar = max(12, min(84, step - 10))\n    for i, (score, tag) in enumerate(items):\n        x = 30 + step * i + (step - bar) // 2\n        height = 22 + (72 * (score - lo) // (hi - lo) if hi > lo else 36)\n        y = baseline - height\n        print(f\"POLYGON {x},{baseline} {x},{y} {x+bar},{y} {x+bar},{baseline}\")\n\ndef experiment(values, frame):\n    original = [(score, i + 1) for i, score in enumerate(values)]\n    selected, s_frames = selection_sort(original)\n    inserted, i_frames = insertion_sort(original)\n    print(f\"原始：{values}\")\n    print(f\"选择结果：{scores(selected)}\")\n    print(f\"插入结果：{scores(inserted)}\")\n    print(f\"原始频数：{frequencies(original)}\")\n    print(f\"选择频数：{frequencies(selected)}\")\n    print(f\"插入频数：{frequencies(inserted)}\")\n    keep_selection = len(selected) == len(original) and Counter(selected) == Counter(original)\n    keep_insertion = len(inserted) == len(original) and Counter(inserted) == Counter(original)\n    print(f\"选择长度与元素保持：{'是' if keep_selection else '否'}\")\n    print(f\"插入长度与元素保持：{'是' if keep_insertion else '否'}\")\n    print(f\"选择标签：{[tag for score, tag in selected]}\")\n    print(f\"插入标签：{[tag for score, tag in inserted]}\")\n    stable_selection = is_stable(selected)\n    stable_insert = is_stable(inserted)\n    print(f\"选择保留同分顺序：{'是' if stable_selection else '否'}\")\n    print(f\"插入保留同分顺序：{'是' if stable_insert else '否'}\")\n    limit = min(len(s_frames), len(i_frames)) - 1\n    if not 0 <= frame <= limit:\n        print(f\"帧号范围：0 到 {limit}\")\n        return\n    print(f\"帧 {frame}/{limit} | 上排选择 {scores(s_frames[frame])} | 下排插入 {scores(i_frames[frame])}\")\n    lo, hi = min(values, default=0), max(values, default=0)\n    draw_row(s_frames[frame], 125, lo, hi)\n    draw_row(i_frames[frame], 275, lo, hi)\n\nexperiment(values, frame)",
+  "lesson": {
+    "id": "P2-U1-L04",
+    "title": "选择与插入排序",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "上一课的冒泡排序每趟相邻交换。选拔赛要用同一份匿名分数比较另外两种排序方法；同分选手不能丢，也不能改写原始数据。",
+    "objectives": [
+      "把任务分解为保留原始数据、选择最小项、插入合适位置和检查结果。",
+      "让两种排序都与 sorted 一致，并用元素频数与原始标签检查重复分数没有丢失。",
+      "逐帧比较两种真实中间状态；同分时观察标签顺序为何可能不同。"
+    ],
+    "story": "选拔赛有 5、2、5、1、4、2 六个匿名分数。先给每个分数贴上原来的序号，再比较选择排序和插入排序，不用任何真实学生信息。",
+    "concept": "选择排序在未排序区找最小项放到当前前端，每趟固定一个位置；插入排序从第二项开始，把当前分数插入左边已经排好的区间。复制数据给两种算法。频数和标签都保留才能说明没有丢元素。标签表示输入顺序；选择交换可能改变同分顺序，插入只移动严格更大的值时保持同分顺序。图上排为选择，下排为插入；同尺度柱高表示分数，序号只在输出中显示。每次运行手动选择一趟后的真实状态。",
+    "summary": "两种方法都把排序拆成若干小步骤。选择找最小值再交换，插入向左移动较大值再放入当前项。核对最终顺序、长度、频数和原始标签；稳定性只关心相同分数的相对顺序。",
+    "next": {
+      "id": "P2-U1-L05",
+      "title": "算法耗时实验"
+    },
+    "fields": [
+      {
+        "key": "values",
+        "label": "匿名分数（逗号分隔，最多12项）",
+        "kind": "numbers",
+        "initial": "5,2,5,1,4,2"
+      },
+      {
+        "key": "frame",
+        "label": "趟后帧号（0为起点）",
+        "kind": "number",
+        "initial": "1"
+      }
+    ],
+    "demo": {
+      "source": "from collections import Counter\n\ndef selection_sort(items):\n    a = items.copy()\n    frames = [a.copy()]\n    for i in range(len(a) - 1):\n        smallest = i\n        for j in range(i + 1, len(a)):\n            if a[j][0] < a[smallest][0]:\n                smallest = j\n        a[i], a[smallest] = a[smallest], a[i]\n        frames.append(a.copy())\n    return a, frames\n\ndef insertion_sort(items):\n    a = items.copy()\n    frames = [a.copy()]\n    for i in range(1, len(a)):\n        item = a[i]\n        j = i - 1\n        while j >= 0 and a[j][0] > item[0]:\n            a[j + 1] = a[j]\n            j -= 1\n        a[j + 1] = item\n        frames.append(a.copy())\n    return a, frames\n\ndef scores(items):\n    return [score for score, tag in items]\n\ndef frequencies(items):\n    return [[key, count] for key, count in sorted(Counter(scores(items)).items())]\n\ndef is_stable(items):\n    groups = {}\n    for score, tag in items:\n        groups.setdefault(score, []).append(tag)\n    return all(tags == sorted(tags) for tags in groups.values())\n\ndef draw_row(items, baseline, lo, hi):\n    print(f\"LINE 20 {baseline} 460 {baseline}\")\n    step = 420 // max(1, len(items))\n    bar = max(12, min(84, step - 10))\n    for i, (score, tag) in enumerate(items):\n        x = 30 + step * i + (step - bar) // 2\n        height = 22 + (72 * (score - lo) // (hi - lo) if hi > lo else 36)\n        y = baseline - height\n        print(f\"POLYGON {x},{baseline} {x},{y} {x+bar},{y} {x+bar},{baseline}\")\n\ndef experiment(values, frame):\n    original = [(score, i + 1) for i, score in enumerate(values)]\n    selected, s_frames = selection_sort(original)\n    inserted, i_frames = insertion_sort(original)\n    print(f\"原始：{values}\")\n    print(f\"选择结果：{scores(selected)}\")\n    print(f\"插入结果：{scores(inserted)}\")\n    print(f\"原始频数：{frequencies(original)}\")\n    print(f\"选择频数：{frequencies(selected)}\")\n    print(f\"插入频数：{frequencies(inserted)}\")\n    keep_selection = len(selected) == len(original) and Counter(selected) == Counter(original)\n    keep_insertion = len(inserted) == len(original) and Counter(inserted) == Counter(original)\n    print(f\"选择长度与元素保持：{'是' if keep_selection else '否'}\")\n    print(f\"插入长度与元素保持：{'是' if keep_insertion else '否'}\")\n    print(f\"选择标签：{[tag for score, tag in selected]}\")\n    print(f\"插入标签：{[tag for score, tag in inserted]}\")\n    stable_selection = is_stable(selected)\n    stable_insert = is_stable(inserted)\n    print(f\"选择保留同分顺序：{'是' if stable_selection else '否'}\")\n    print(f\"插入保留同分顺序：{'是' if stable_insert else '否'}\")\n    limit = min(len(s_frames), len(i_frames)) - 1\n    if not 0 <= frame <= limit:\n        print(f\"帧号范围：0 到 {limit}\")\n        return\n    print(f\"帧 {frame}/{limit} | 上排选择 {scores(s_frames[frame])} | 下排插入 {scores(i_frames[frame])}\")\n    lo, hi = min(values, default=0), max(values, default=0)\n    draw_row(s_frames[frame], 125, lo, hi)\n    draw_row(i_frames[frame], 275, lo, hi)\n\nexperiment(values, frame)",
+      "inputs": {
+        "values": [
+          5,
+          2,
+          5,
+          1,
+          4,
+          2
+        ],
+        "frame": 1
+      }
+    },
+    "gates": [
+      {
+        "title": "同分也要保留下来",
+        "prompt": "选择排序错误地用分数作字典键，把同分选手覆盖了。修复工作列表的复制，让选择与插入两种结果和 sorted 一致，统计频数、长度和标签。",
+        "starter": "from collections import Counter\n\ndef selection_sort(items):\n    a = list({score: (score, tag) for score, tag in items}.values())\n    frames = [a.copy()]\n    for i in range(len(a) - 1):\n        smallest = i\n        for j in range(i + 1, len(a)):\n            if a[j][0] < a[smallest][0]:\n                smallest = j\n        a[i], a[smallest] = a[smallest], a[i]\n        frames.append(a.copy())\n    return a, frames\n\ndef insertion_sort(items):\n    a = items.copy()\n    frames = [a.copy()]\n    for i in range(1, len(a)):\n        item = a[i]\n        j = i - 1\n        while j >= 0 and a[j][0] > item[0]:\n            a[j + 1] = a[j]\n            j -= 1\n        a[j + 1] = item\n        frames.append(a.copy())\n    return a, frames\n\ndef scores(items):\n    return [score for score, tag in items]\n\ndef frequencies(items):\n    return [[key, count] for key, count in sorted(Counter(scores(items)).items())]\n\ndef is_stable(items):\n    groups = {}\n    for score, tag in items:\n        groups.setdefault(score, []).append(tag)\n    return all(tags == sorted(tags) for tags in groups.values())\n\ndef draw_row(items, baseline, lo, hi):\n    print(f\"LINE 20 {baseline} 460 {baseline}\")\n    step = 420 // max(1, len(items))\n    bar = max(12, min(84, step - 10))\n    for i, (score, tag) in enumerate(items):\n        x = 30 + step * i + (step - bar) // 2\n        height = 22 + (72 * (score - lo) // (hi - lo) if hi > lo else 36)\n        y = baseline - height\n        print(f\"POLYGON {x},{baseline} {x},{y} {x+bar},{y} {x+bar},{baseline}\")\n\ndef experiment(values, frame):\n    original = [(score, i + 1) for i, score in enumerate(values)]\n    selected, s_frames = selection_sort(original)\n    inserted, i_frames = insertion_sort(original)\n    print(f\"原始：{values}\")\n    print(f\"选择结果：{scores(selected)}\")\n    print(f\"插入结果：{scores(inserted)}\")\n    print(f\"原始频数：{frequencies(original)}\")\n    print(f\"选择频数：{frequencies(selected)}\")\n    print(f\"插入频数：{frequencies(inserted)}\")\n    keep_selection = len(selected) == len(original) and Counter(selected) == Counter(original)\n    keep_insertion = len(inserted) == len(original) and Counter(inserted) == Counter(original)\n    print(f\"选择长度与元素保持：{'是' if keep_selection else '否'}\")\n    print(f\"插入长度与元素保持：{'是' if keep_insertion else '否'}\")\n    print(f\"选择标签：{[tag for score, tag in selected]}\")\n    print(f\"插入标签：{[tag for score, tag in inserted]}\")\n    stable_selection = is_stable(selected)\n    stable_insert = is_stable(inserted)\n    print(f\"选择保留同分顺序：{'是' if stable_selection else '否'}\")\n    print(f\"插入保留同分顺序：{'是' if stable_insert else '否'}\")\n    limit = min(len(s_frames), len(i_frames)) - 1\n    if not 0 <= frame <= limit:\n        print(f\"帧号范围：0 到 {limit}\")\n        return\n    print(f\"帧 {frame}/{limit} | 上排选择 {scores(s_frames[frame])} | 下排插入 {scores(i_frames[frame])}\")\n    lo, hi = min(values, default=0), max(values, default=0)\n    draw_row(s_frames[frame], 125, lo, hi)\n    draw_row(i_frames[frame], 275, lo, hi)\n\nexperiment(values, frame)",
+        "hints": [
+          "两名选手同为 5 分，仍然是两项。",
+          "字典中同一个键只保留一个值；不能用分数键去重。",
+          "把 selection_sort 中错误的字典转换改为 a = items.copy()，依然保留每项的原标签。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "values": [
+                5,
+                2,
+                5,
+                1,
+                4,
+                2
+              ],
+              "frame": 5
+            },
+            "output": "原始：[5, 2, 5, 1, 4, 2]\n选择结果：[1, 2, 2, 4, 5, 5]\n插入结果：[1, 2, 2, 4, 5, 5]\n原始频数：[[1, 1], [2, 2], [4, 1], [5, 2]]\n选择频数：[[1, 1], [2, 2], [4, 1], [5, 2]]\n插入频数：[[1, 1], [2, 2], [4, 1], [5, 2]]\n选择长度与元素保持：是\n插入长度与元素保持：是\n选择标签：[4, 2, 6, 5, 1, 3]\n插入标签：[4, 2, 6, 5, 1, 3]\n选择保留同分顺序：是\n插入保留同分顺序：是\n帧 5/5 | 上排选择 [1, 2, 2, 4, 5, 5] | 下排插入 [1, 2, 2, 4, 5, 5]\nLINE 20 125 460 125\nPOLYGON 35,125 35,103 95,103 95,125\nPOLYGON 105,125 105,85 165,85 165,125\nPOLYGON 175,125 175,85 235,85 235,125\nPOLYGON 245,125 245,49 305,49 305,125\nPOLYGON 315,125 315,31 375,31 375,125\nPOLYGON 385,125 385,31 445,31 445,125\nLINE 20 275 460 275\nPOLYGON 35,275 35,253 95,253 95,275\nPOLYGON 105,275 105,235 165,235 165,275\nPOLYGON 175,275 175,235 235,235 235,275\nPOLYGON 245,275 245,199 305,199 305,275\nPOLYGON 315,275 315,181 375,181 375,275\nPOLYGON 385,275 385,181 445,181 445,275"
+          },
+          {
+            "inputs": {
+              "values": [
+                2,
+                2,
+                1
+              ],
+              "frame": 2
+            },
+            "output": "原始：[2, 2, 1]\n选择结果：[1, 2, 2]\n插入结果：[1, 2, 2]\n原始频数：[[1, 1], [2, 2]]\n选择频数：[[1, 1], [2, 2]]\n插入频数：[[1, 1], [2, 2]]\n选择长度与元素保持：是\n插入长度与元素保持：是\n选择标签：[3, 2, 1]\n插入标签：[3, 1, 2]\n选择保留同分顺序：否\n插入保留同分顺序：是\n帧 2/2 | 上排选择 [1, 2, 2] | 下排插入 [1, 2, 2]\nLINE 20 125 460 125\nPOLYGON 58,125 58,103 142,103 142,125\nPOLYGON 198,125 198,31 282,31 282,125\nPOLYGON 338,125 338,31 422,31 422,125\nLINE 20 275 460 275\nPOLYGON 58,275 58,253 142,253 142,275\nPOLYGON 198,275 198,181 282,181 282,275\nPOLYGON 338,275 338,181 422,181 422,275"
+          },
+          {
+            "inputs": {
+              "values": [
+                0,
+                0,
+                0
+              ],
+              "frame": 0
+            },
+            "output": "原始：[0, 0, 0]\n选择结果：[0, 0, 0]\n插入结果：[0, 0, 0]\n原始频数：[[0, 3]]\n选择频数：[[0, 3]]\n插入频数：[[0, 3]]\n选择长度与元素保持：是\n插入长度与元素保持：是\n选择标签：[1, 2, 3]\n插入标签：[1, 2, 3]\n选择保留同分顺序：是\n插入保留同分顺序：是\n帧 0/2 | 上排选择 [0, 0, 0] | 下排插入 [0, 0, 0]\nLINE 20 125 460 125\nPOLYGON 58,125 58,67 142,67 142,125\nPOLYGON 198,125 198,67 282,67 282,125\nPOLYGON 338,125 338,67 422,67 422,125\nLINE 20 275 460 275\nPOLYGON 58,275 58,217 142,217 142,275\nPOLYGON 198,275 198,217 282,217 282,275\nPOLYGON 338,275 338,217 422,217 422,275"
+          },
+          {
+            "inputs": {
+              "values": [
+                -2,
+                3,
+                -2,
+                0
+              ],
+              "frame": 3
+            },
+            "output": "原始：[-2, 3, -2, 0]\n选择结果：[-2, -2, 0, 3]\n插入结果：[-2, -2, 0, 3]\n原始频数：[[-2, 2], [0, 1], [3, 1]]\n选择频数：[[-2, 2], [0, 1], [3, 1]]\n插入频数：[[-2, 2], [0, 1], [3, 1]]\n选择长度与元素保持：是\n插入长度与元素保持：是\n选择标签：[1, 3, 4, 2]\n插入标签：[1, 3, 4, 2]\n选择保留同分顺序：是\n插入保留同分顺序：是\n帧 3/3 | 上排选择 [-2, -2, 0, 3] | 下排插入 [-2, -2, 0, 3]\nLINE 20 125 460 125\nPOLYGON 40,125 40,103 124,103 124,125\nPOLYGON 145,125 145,103 229,103 229,125\nPOLYGON 250,125 250,75 334,75 334,125\nPOLYGON 355,125 355,31 439,31 439,125\nLINE 20 275 460 275\nPOLYGON 40,275 40,253 124,253 124,275\nPOLYGON 145,275 145,253 229,253 229,275\nPOLYGON 250,275 250,225 334,225 334,275\nPOLYGON 355,275 355,181 439,181 439,275"
+          },
+          {
+            "inputs": {
+              "values": [
+                7
+              ],
+              "frame": 0
+            },
+            "output": "原始：[7]\n选择结果：[7]\n插入结果：[7]\n原始频数：[[7, 1]]\n选择频数：[[7, 1]]\n插入频数：[[7, 1]]\n选择长度与元素保持：是\n插入长度与元素保持：是\n选择标签：[1]\n插入标签：[1]\n选择保留同分顺序：是\n插入保留同分顺序：是\n帧 0/0 | 上排选择 [7] | 下排插入 [7]\nLINE 20 125 460 125\nPOLYGON 198,125 198,67 282,67 282,125\nLINE 20 275 460 275\nPOLYGON 198,275 198,217 282,217 282,275"
+          },
+          {
+            "inputs": {
+              "values": [],
+              "frame": 0
+            },
+            "output": "原始：[]\n选择结果：[]\n插入结果：[]\n原始频数：[]\n选择频数：[]\n插入频数：[]\n选择长度与元素保持：是\n插入长度与元素保持：是\n选择标签：[]\n插入标签：[]\n选择保留同分顺序：是\n插入保留同分顺序：是\n帧 0/0 | 上排选择 [] | 下排插入 []\nLINE 20 125 460 125\nLINE 20 275 460 275"
+          }
+        ]
+      },
+      {
+        "title": "插入可以到最左端",
+        "prompt": "第二个错误只检查索引大于0的位置，可能把最小分数留在第二位。修复边界并保持严格大于条件；检查逆序、同分、负数和非重复列表。",
+        "starter": "from collections import Counter\n\ndef selection_sort(items):\n    a = items.copy()\n    frames = [a.copy()]\n    for i in range(len(a) - 1):\n        smallest = i\n        for j in range(i + 1, len(a)):\n            if a[j][0] < a[smallest][0]:\n                smallest = j\n        a[i], a[smallest] = a[smallest], a[i]\n        frames.append(a.copy())\n    return a, frames\n\ndef insertion_sort(items):\n    a = items.copy()\n    frames = [a.copy()]\n    for i in range(1, len(a)):\n        item = a[i]\n        j = i - 1\n        while j > 0 and a[j][0] > item[0]:\n            a[j + 1] = a[j]\n            j -= 1\n        a[j + 1] = item\n        frames.append(a.copy())\n    return a, frames\n\ndef scores(items):\n    return [score for score, tag in items]\n\ndef frequencies(items):\n    return [[key, count] for key, count in sorted(Counter(scores(items)).items())]\n\ndef is_stable(items):\n    groups = {}\n    for score, tag in items:\n        groups.setdefault(score, []).append(tag)\n    return all(tags == sorted(tags) for tags in groups.values())\n\ndef draw_row(items, baseline, lo, hi):\n    print(f\"LINE 20 {baseline} 460 {baseline}\")\n    step = 420 // max(1, len(items))\n    bar = max(12, min(84, step - 10))\n    for i, (score, tag) in enumerate(items):\n        x = 30 + step * i + (step - bar) // 2\n        height = 22 + (72 * (score - lo) // (hi - lo) if hi > lo else 36)\n        y = baseline - height\n        print(f\"POLYGON {x},{baseline} {x},{y} {x+bar},{y} {x+bar},{baseline}\")\n\ndef experiment(values, frame):\n    original = [(score, i + 1) for i, score in enumerate(values)]\n    selected, s_frames = selection_sort(original)\n    inserted, i_frames = insertion_sort(original)\n    print(f\"原始：{values}\")\n    print(f\"选择结果：{scores(selected)}\")\n    print(f\"插入结果：{scores(inserted)}\")\n    print(f\"原始频数：{frequencies(original)}\")\n    print(f\"选择频数：{frequencies(selected)}\")\n    print(f\"插入频数：{frequencies(inserted)}\")\n    keep_selection = len(selected) == len(original) and Counter(selected) == Counter(original)\n    keep_insertion = len(inserted) == len(original) and Counter(inserted) == Counter(original)\n    print(f\"选择长度与元素保持：{'是' if keep_selection else '否'}\")\n    print(f\"插入长度与元素保持：{'是' if keep_insertion else '否'}\")\n    print(f\"选择标签：{[tag for score, tag in selected]}\")\n    print(f\"插入标签：{[tag for score, tag in inserted]}\")\n    stable_selection = is_stable(selected)\n    stable_insert = is_stable(inserted)\n    print(f\"选择保留同分顺序：{'是' if stable_selection else '否'}\")\n    print(f\"插入保留同分顺序：{'是' if stable_insert else '否'}\")\n    limit = min(len(s_frames), len(i_frames)) - 1\n    if not 0 <= frame <= limit:\n        print(f\"帧号范围：0 到 {limit}\")\n        return\n    print(f\"帧 {frame}/{limit} | 上排选择 {scores(s_frames[frame])} | 下排插入 {scores(i_frames[frame])}\")\n    lo, hi = min(values, default=0), max(values, default=0)\n    draw_row(s_frames[frame], 125, lo, hi)\n    draw_row(i_frames[frame], 275, lo, hi)\n\nexperiment(values, frame)",
+        "hints": [
+          "左边已排序区包含索引 0。",
+          "j 等于 0 时仍需要比较；j 等于 -1 才表示已移到最左端。",
+          "将 while j > 0 改为 while j >= 0，并保留 a[j][0] > item[0]。相等时不移动，才能保持同分顺序。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "values": [
+                3,
+                2,
+                1
+              ],
+              "frame": 2
+            },
+            "output": "原始：[3, 2, 1]\n选择结果：[1, 2, 3]\n插入结果：[1, 2, 3]\n原始频数：[[1, 1], [2, 1], [3, 1]]\n选择频数：[[1, 1], [2, 1], [3, 1]]\n插入频数：[[1, 1], [2, 1], [3, 1]]\n选择长度与元素保持：是\n插入长度与元素保持：是\n选择标签：[3, 2, 1]\n插入标签：[3, 2, 1]\n选择保留同分顺序：是\n插入保留同分顺序：是\n帧 2/2 | 上排选择 [1, 2, 3] | 下排插入 [1, 2, 3]\nLINE 20 125 460 125\nPOLYGON 58,125 58,103 142,103 142,125\nPOLYGON 198,125 198,67 282,67 282,125\nPOLYGON 338,125 338,31 422,31 422,125\nLINE 20 275 460 275\nPOLYGON 58,275 58,253 142,253 142,275\nPOLYGON 198,275 198,217 282,217 282,275\nPOLYGON 338,275 338,181 422,181 422,275"
+          },
+          {
+            "inputs": {
+              "values": [
+                2,
+                2,
+                1
+              ],
+              "frame": 1
+            },
+            "output": "原始：[2, 2, 1]\n选择结果：[1, 2, 2]\n插入结果：[1, 2, 2]\n原始频数：[[1, 1], [2, 2]]\n选择频数：[[1, 1], [2, 2]]\n插入频数：[[1, 1], [2, 2]]\n选择长度与元素保持：是\n插入长度与元素保持：是\n选择标签：[3, 2, 1]\n插入标签：[3, 1, 2]\n选择保留同分顺序：否\n插入保留同分顺序：是\n帧 1/2 | 上排选择 [1, 2, 2] | 下排插入 [2, 2, 1]\nLINE 20 125 460 125\nPOLYGON 58,125 58,103 142,103 142,125\nPOLYGON 198,125 198,31 282,31 282,125\nPOLYGON 338,125 338,31 422,31 422,125\nLINE 20 275 460 275\nPOLYGON 58,275 58,181 142,181 142,275\nPOLYGON 198,275 198,181 282,181 282,275\nPOLYGON 338,275 338,253 422,253 422,275"
+          },
+          {
+            "inputs": {
+              "values": [
+                -1,
+                3,
+                -2,
+                0
+              ],
+              "frame": 3
+            },
+            "output": "原始：[-1, 3, -2, 0]\n选择结果：[-2, -1, 0, 3]\n插入结果：[-2, -1, 0, 3]\n原始频数：[[-2, 1], [-1, 1], [0, 1], [3, 1]]\n选择频数：[[-2, 1], [-1, 1], [0, 1], [3, 1]]\n插入频数：[[-2, 1], [-1, 1], [0, 1], [3, 1]]\n选择长度与元素保持：是\n插入长度与元素保持：是\n选择标签：[3, 1, 4, 2]\n插入标签：[3, 1, 4, 2]\n选择保留同分顺序：是\n插入保留同分顺序：是\n帧 3/3 | 上排选择 [-2, -1, 0, 3] | 下排插入 [-2, -1, 0, 3]\nLINE 20 125 460 125\nPOLYGON 40,125 40,103 124,103 124,125\nPOLYGON 145,125 145,89 229,89 229,125\nPOLYGON 250,125 250,75 334,75 334,125\nPOLYGON 355,125 355,31 439,31 439,125\nLINE 20 275 460 275\nPOLYGON 40,275 40,253 124,253 124,275\nPOLYGON 145,275 145,239 229,239 229,275\nPOLYGON 250,275 250,225 334,225 334,275\nPOLYGON 355,275 355,181 439,181 439,275"
+          },
+          {
+            "inputs": {
+              "values": [
+                5,
+                2,
+                5,
+                1,
+                4,
+                2
+              ],
+              "frame": 5
+            },
+            "output": "原始：[5, 2, 5, 1, 4, 2]\n选择结果：[1, 2, 2, 4, 5, 5]\n插入结果：[1, 2, 2, 4, 5, 5]\n原始频数：[[1, 1], [2, 2], [4, 1], [5, 2]]\n选择频数：[[1, 1], [2, 2], [4, 1], [5, 2]]\n插入频数：[[1, 1], [2, 2], [4, 1], [5, 2]]\n选择长度与元素保持：是\n插入长度与元素保持：是\n选择标签：[4, 2, 6, 5, 1, 3]\n插入标签：[4, 2, 6, 5, 1, 3]\n选择保留同分顺序：是\n插入保留同分顺序：是\n帧 5/5 | 上排选择 [1, 2, 2, 4, 5, 5] | 下排插入 [1, 2, 2, 4, 5, 5]\nLINE 20 125 460 125\nPOLYGON 35,125 35,103 95,103 95,125\nPOLYGON 105,125 105,85 165,85 165,125\nPOLYGON 175,125 175,85 235,85 235,125\nPOLYGON 245,125 245,49 305,49 305,125\nPOLYGON 315,125 315,31 375,31 375,125\nPOLYGON 385,125 385,31 445,31 445,125\nLINE 20 275 460 275\nPOLYGON 35,275 35,253 95,253 95,275\nPOLYGON 105,275 105,235 165,235 165,275\nPOLYGON 175,275 175,235 235,235 235,275\nPOLYGON 245,275 245,199 305,199 305,275\nPOLYGON 315,275 315,181 375,181 375,275\nPOLYGON 385,275 385,181 445,181 445,275"
+          },
+          {
+            "inputs": {
+              "values": [
+                1,
+                2,
+                3
+              ],
+              "frame": 0
+            },
+            "output": "原始：[1, 2, 3]\n选择结果：[1, 2, 3]\n插入结果：[1, 2, 3]\n原始频数：[[1, 1], [2, 1], [3, 1]]\n选择频数：[[1, 1], [2, 1], [3, 1]]\n插入频数：[[1, 1], [2, 1], [3, 1]]\n选择长度与元素保持：是\n插入长度与元素保持：是\n选择标签：[1, 2, 3]\n插入标签：[1, 2, 3]\n选择保留同分顺序：是\n插入保留同分顺序：是\n帧 0/2 | 上排选择 [1, 2, 3] | 下排插入 [1, 2, 3]\nLINE 20 125 460 125\nPOLYGON 58,125 58,103 142,103 142,125\nPOLYGON 198,125 198,67 282,67 282,125\nPOLYGON 338,125 338,31 422,31 422,125\nLINE 20 275 460 275\nPOLYGON 58,275 58,253 142,253 142,275\nPOLYGON 198,275 198,217 282,217 282,275\nPOLYGON 338,275 338,181 422,181 422,275"
+          },
+          {
+            "inputs": {
+              "values": [],
+              "frame": 0
+            },
+            "output": "原始：[]\n选择结果：[]\n插入结果：[]\n原始频数：[]\n选择频数：[]\n插入频数：[]\n选择长度与元素保持：是\n插入长度与元素保持：是\n选择标签：[]\n插入标签：[]\n选择保留同分顺序：是\n插入保留同分顺序：是\n帧 0/0 | 上排选择 [] | 下排插入 []\nLINE 20 125 460 125\nLINE 20 275 460 275"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给匿名成绩分析作品取自定名称，修复 stable_insert = False 使稳定性来自真实标签。用 [2,2,1] 和已排序的 [1,2,2] 两组数据比较两种方法的标签顺序，再自选含重复的分数和有效帧号观察实际变化，说明为什么选择交换可能打乱同分标签、插入严格大于不会。",
+      "starter": "from collections import Counter\n\ndef selection_sort(items):\n    a = items.copy()\n    frames = [a.copy()]\n    for i in range(len(a) - 1):\n        smallest = i\n        for j in range(i + 1, len(a)):\n            if a[j][0] < a[smallest][0]:\n                smallest = j\n        a[i], a[smallest] = a[smallest], a[i]\n        frames.append(a.copy())\n    return a, frames\n\ndef insertion_sort(items):\n    a = items.copy()\n    frames = [a.copy()]\n    for i in range(1, len(a)):\n        item = a[i]\n        j = i - 1\n        while j >= 0 and a[j][0] > item[0]:\n            a[j + 1] = a[j]\n            j -= 1\n        a[j + 1] = item\n        frames.append(a.copy())\n    return a, frames\n\ndef scores(items):\n    return [score for score, tag in items]\n\ndef frequencies(items):\n    return [[key, count] for key, count in sorted(Counter(scores(items)).items())]\n\ndef is_stable(items):\n    groups = {}\n    for score, tag in items:\n        groups.setdefault(score, []).append(tag)\n    return all(tags == sorted(tags) for tags in groups.values())\n\ndef draw_row(items, baseline, lo, hi):\n    print(f\"LINE 20 {baseline} 460 {baseline}\")\n    step = 420 // max(1, len(items))\n    bar = max(12, min(84, step - 10))\n    for i, (score, tag) in enumerate(items):\n        x = 30 + step * i + (step - bar) // 2\n        height = 22 + (72 * (score - lo) // (hi - lo) if hi > lo else 36)\n        y = baseline - height\n        print(f\"POLYGON {x},{baseline} {x},{y} {x+bar},{y} {x+bar},{baseline}\")\n\ndef experiment(values, frame):\n    original = [(score, i + 1) for i, score in enumerate(values)]\n    selected, s_frames = selection_sort(original)\n    inserted, i_frames = insertion_sort(original)\n    print(f\"原始：{values}\")\n    print(f\"选择结果：{scores(selected)}\")\n    print(f\"插入结果：{scores(inserted)}\")\n    print(f\"原始频数：{frequencies(original)}\")\n    print(f\"选择频数：{frequencies(selected)}\")\n    print(f\"插入频数：{frequencies(inserted)}\")\n    keep_selection = len(selected) == len(original) and Counter(selected) == Counter(original)\n    keep_insertion = len(inserted) == len(original) and Counter(inserted) == Counter(original)\n    print(f\"选择长度与元素保持：{'是' if keep_selection else '否'}\")\n    print(f\"插入长度与元素保持：{'是' if keep_insertion else '否'}\")\n    print(f\"选择标签：{[tag for score, tag in selected]}\")\n    print(f\"插入标签：{[tag for score, tag in inserted]}\")\n    stable_selection = is_stable(selected)\n    stable_insert = False  # TODO: 根据同分标签顺序计算\n    print(f\"选择保留同分顺序：{'是' if stable_selection else '否'}\")\n    print(f\"插入保留同分顺序：{'是' if stable_insert else '否'}\")\n    limit = min(len(s_frames), len(i_frames)) - 1\n    if not 0 <= frame <= limit:\n        print(f\"帧号范围：0 到 {limit}\")\n        return\n    print(f\"帧 {frame}/{limit} | 上排选择 {scores(s_frames[frame])} | 下排插入 {scores(i_frames[frame])}\")\n    lo, hi = min(values, default=0), max(values, default=0)\n    draw_row(s_frames[frame], 125, lo, hi)\n    draw_row(i_frames[frame], 275, lo, hi)\n\nexperiment(values, frame)"
+    }
+  }
+}

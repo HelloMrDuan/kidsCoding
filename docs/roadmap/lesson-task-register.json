@@ -4141,7 +4141,7 @@
         "realE2E": null,
         "lessonReview": null
       },
-      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。"
+      "notes": "全量目录仍为 outline_not_playable；本行是待实施任务，非已经可玩或发布。 2026-12-26 私有先期原型（非正式认领，P2-U1-L03先修未验收）：实际CPython 12/12、错误4+4、1093数组（518选择排序不稳定）双算法排序/长度/多重集/原始/帧顺序及插入稳定；原V2 Pyodide两关6/6、10实际自定义实验、双排手动逐趟图/标签/草稿刷新，三视口检查及关闭preview与原课堂404通过。证据 docs/roadmap/evidence/P2-U1-L04/private-prototype/。独立课件、原声线静态录音、教研与实机账户、正式PR/CI待审，不登记开放."
     },
     {
       "id": "P2-U1-L05",
