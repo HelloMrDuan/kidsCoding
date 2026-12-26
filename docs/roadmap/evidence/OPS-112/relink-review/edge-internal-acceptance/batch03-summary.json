@@ -1,0 +1,40 @@
+{
+  "totalVerifiedJobs": 251,
+  "newJobs": 100,
+  "coveredRefs": 253,
+  "totalMissingJobs": 757,
+  "P1MissingJobs": 416,
+  "byUnit": {
+    "P1-U1": {
+      "coveredRefs": 105,
+      "totalRefs": 105
+    },
+    "P1-U2": {
+      "coveredRefs": 105,
+      "totalRefs": 105
+    },
+    "P1-U3": {
+      "coveredRefs": 43,
+      "totalRefs": 105
+    },
+    "P1-U4": {
+      "coveredRefs": 0,
+      "totalRefs": 105
+    }
+  },
+  "totalBytes": 16754832,
+  "nonzeroPcmAndHashVerified": true,
+  "u2Package": {
+    "unit": "P1-U2",
+    "provider": "Microsoft Edge Read Aloud (edge-tts 7.3.1)",
+    "usage": "internal-acceptance-only",
+    "productionApproved": false,
+    "coveredAudioKeys": 105,
+    "uniqueAudioFiles": 104,
+    "durationSeconds": 1229.472,
+    "bytes": 7376832,
+    "zipBytes": 6865860,
+    "zipSha256": "1fe2fb9873ff36ba8887b1b3e5de9ad602e830e149e9b4bb221fa69c76235aac"
+  },
+  "productionApproved": false
+}
