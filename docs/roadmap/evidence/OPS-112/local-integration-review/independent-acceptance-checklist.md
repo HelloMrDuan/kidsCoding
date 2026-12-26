@@ -16,3 +16,5 @@
 4. 由非开发者教研复核12课与两综合项目各教案/分层提示/独立原创练习、两位真实同伴试玩反馈与学生讲解。不能自行给原创性和项目正式等级，独立审核记录独立于提交者。
 5. 许可审核：核实老师PNG特定授权、两未确认旧MP3及新增静态配音实际提供商之授权；原WAV音效权利待独立确认；准确核查历史FreeSans0.4适用GPL及例外（不得套用新版），完整对应源码/重链接对象、全部实际链接组件的notice。私有源/对象真实性已经技术验证，不代表独立许可批准；配音未获授权不合成、不发布。
 6. 所有上述证据与真实PR/CI、独立评审齐全，再由负责人决定合并/部署/正式范围。本执行端不自动合并、部署、扩大正式102个开放ID；OPS-112 in_progress，P1-U3/U4 12课 blocked。
+
+10:29: route-specific physical touch test matrix is recorded in [physical-touch-acceptance-matrix.md](physical-touch-acceptance-matrix.md). A generic left/right/fire bar would not cover actual original held-key cancellation, save/invalid/delete, numeric difficulty and peer P/R/S/L/C exercises. The pending touch-control decision is unchanged; this is test-only evidence, no mobile UI or desktop changes.
