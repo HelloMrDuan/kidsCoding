@@ -1,0 +1,19 @@
+FAILED Error: page.goto: Page crashed
+Call log:
+[2m  - navigating to "http://127.0.0.1:3038/learn/python-local-preview/P3-U2-PROJECT", waiting until "load"[22m
+
+ACTUAL_STDOUT 
+ACTUAL_FEEDBACK 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.goto: Page crashed
+Call log:
+[2m  - navigating to "http://127.0.0.1:3038/learn/python-local-preview/P3-U2-PROJECT", waiting until "load"[22m
+
+    at /tmp/kc-p3-u2-project-prototype/run-private-classroom.mjs:13:13 {
+  name: 'Error'
+}
+
+Node.js v24.24.0

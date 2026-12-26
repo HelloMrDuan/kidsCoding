@@ -1,0 +1,157 @@
+{
+  "reference": "import csv,io,re,math\nfrom fractions import Fraction\n\ndef parse(text,threshold):\n    if not re.fullmatch(r\"[0-9](?:\\.[0-9]{1,2})?\",threshold):return None,None\n    t=Fraction(threshold)\n    if not Fraction(1,10)<=t<=5:return None,None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"前\",\"后\"]:return None,None\n    rows=[]\n    for row in reader:\n        k=(row.get(\"项目\") or \"\").strip();a=(row.get(\"前\") or \"\").strip();b=(row.get(\"后\") or \"\").strip()\n        if None in row or not k or any(n==k for n,*_ in rows) or any(not re.fullmatch(r\"[0-9]{1,4}\",v) or int(v)>1000 for v in (a,b)):return None,None\n        rows.append((k,int(a),int(b)))\n    if not 3<=len(rows)<=5 or not sum(b for k,a,b in rows):return None,None\n    return rows,t\n\ndef calculate(rows,t):\n    delta=[b-a for k,a,b in rows]\n    n=len(delta);avg=Fraction(sum(delta),n);ordered=sorted(delta)\n    med=Fraction(ordered[n//2]) if n%2 else Fraction(ordered[n//2-1]+ordered[n//2],2)\n    var=sum((v-avg)**2 for v in delta)/n\n    flags=[var>0 and (v-avg)**2>t*t*var for v in delta]\n    after=[b for k,a,b in rows];total=sum(after)\n    units=[round(Fraction(b*1000,total)) for b in after]\n    best=after.index(max(after))\n    units[best]+=1000-sum(units)\n    return delta,avg,med,flags,units\n\ndef draw(rows,delta,avg,flags,units):\n    peak=max(max(a,b) for k,a,b in rows)\n    print(\"LINE 20 15 20 230\")\n    for i,(k,a,b) in enumerate(rows):\n        y=25+39*i\n        for j,v in enumerate((a,b)):\n            yy=y+j*16;x=20+round(Fraction(200*v,peak))\n            if not v:print(f\"DOT 20 {yy+6} 3\")\n            else:print(f\"POLYGON 20,{yy} {x},{yy} {x},{yy+13} 20,{yy+13}\")\n    pos=0\n    for u in units:\n        if not u:continue\n        steps=max(1,math.ceil(u*30/1000));pts=[\"355,120\"]\n        for j in range(steps+1):\n            a=-math.pi/2+2*math.pi*(pos+u*j/steps)/1000\n            pts.append(f\"{math.floor(355+90*math.cos(a)+0.5)},{math.floor(120+90*math.sin(a)+0.5)}\")\n        print(\"POLYGON \"+\" \".join(pts));pos+=u\n    scale=max(1,max(abs(d) for d in delta))\n    y=lambda v:290-round(Fraction(50)*v/scale)\n    print(\"LINE 20 290 460 290\")\n    print(f\"LINE 20 {y(avg)} 460 {y(avg)}\")\n    for i,(v,flag) in enumerate(zip(delta,flags)):\n        x=40+round(Fraction(400*i,len(rows)-1))\n        print(f\"DOT {x} {y(v)} {12 if flag else 6}\")\n\ndef experiment(text,threshold):\n    rows,t=parse(text,threshold)\n    if rows is None:\n        print(\"需3至5项不同虚构项目，前后0至1000整数且后总额大于0，阈值0.1至5。\");return\n    delta,avg,med,flags,units=calculate(rows,t)\n    before=sum(a for k,a,b in rows);after=sum(b for k,a,b in rows)\n    print(f\"前合计：{before}；后合计：{after}；变化合计：{sum(delta)}\")\n    print(\"平均变化：\"+str(avg)+\"；中位变化：\"+str(med))\n    for (k,a,b),d,u,flag in zip(rows,delta,units,flags):\n        print(f\"{k}：{a}→{b}，变化 {d}，后占比 {u//10}.{u%10}%\"+(\"，异常变化\" if flag else \"\"))\n    print(f\"后占比合计：{sum(units)//10}.{sum(units)%10}%\")\n    print(\"变化值全相同时无异常；标记不代表有害或删除。\")\n    print(\"左侧成对柱同尺度，右侧后占比，底部变化点和两条基准线。\")\n    draw(rows,delta,avg,flags,units)\n\nexperiment(text,threshold)",
+  "lesson": {
+    "id": "P3-U2-PROJECT",
+    "title": "生成校园数据报告",
+    "minutes": 45,
+    "theme": "geometry",
+    "recap": "与L06单次统计不同，本项目对同一虚构项目比较前后两组数据，输出成对柱、后一组饼图、变化异常图。",
+    "objectives": [
+      "设计自己的前后两组虚构数据，保持同一比例尺以公平比较。",
+      "计算后减前、平均与中位变化，后占比正确补齐，统计异常阈值。",
+      "保留正常、零、边界和无变化验证，写出两种图形选择和同伴反馈。"
+    ],
+    "story": "虚构校园活动两次调查，比较各项目数量变化，而不是把两次图用不同尺度造成误导。",
+    "concept": "变化=后减前，正值表示增加、负值减少；柱形同一最大值比例，后份额合计100%，变化点的异常基于总体标准差。全相同变化时无异常。图形均来自计算结果，输入只包含虚构项目，不含姓名或账号。",
+    "summary": "用同一数据表回答大小、构成、变化三个问题。真实前后统计与对应图形、独立测试和同伴反馈共同证明作品有效。",
+    "next": {
+      "id": "P3-U3-L01",
+      "title": "理解请求与响应"
+    },
+    "fields": [
+      {
+        "key": "text",
+        "label": "虚构前后CSV（竖线分行）",
+        "kind": "text",
+        "initial": "项目,前,后|跑步,20,30|跳绳,25,20|游泳,10,10"
+      },
+      {
+        "key": "threshold",
+        "label": "变化异常阈值（0.1至5）",
+        "kind": "text",
+        "initial": "1"
+      }
+    ],
+    "demo": {
+      "source": "import csv,io,re,math\nfrom fractions import Fraction\n\ndef parse(text,threshold):\n    if not re.fullmatch(r\"[0-9](?:\\.[0-9]{1,2})?\",threshold):return None,None\n    t=Fraction(threshold)\n    if not Fraction(1,10)<=t<=5:return None,None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"前\",\"后\"]:return None,None\n    rows=[]\n    for row in reader:\n        k=(row.get(\"项目\") or \"\").strip();a=(row.get(\"前\") or \"\").strip();b=(row.get(\"后\") or \"\").strip()\n        if None in row or not k or any(n==k for n,*_ in rows) or any(not re.fullmatch(r\"[0-9]{1,4}\",v) or int(v)>1000 for v in (a,b)):return None,None\n        rows.append((k,int(a),int(b)))\n    if not 3<=len(rows)<=5 or not sum(b for k,a,b in rows):return None,None\n    return rows,t\n\ndef calculate(rows,t):\n    delta=[b-a for k,a,b in rows]\n    n=len(delta);avg=Fraction(sum(delta),n);ordered=sorted(delta)\n    med=Fraction(ordered[n//2]) if n%2 else Fraction(ordered[n//2-1]+ordered[n//2],2)\n    var=sum((v-avg)**2 for v in delta)/n\n    flags=[var>0 and (v-avg)**2>t*t*var for v in delta]\n    after=[b for k,a,b in rows];total=sum(after)\n    units=[round(Fraction(b*1000,total)) for b in after]\n    best=after.index(max(after))\n    units[best]+=1000-sum(units)\n    return delta,avg,med,flags,units\n\ndef draw(rows,delta,avg,flags,units):\n    peak=max(max(a,b) for k,a,b in rows)\n    print(\"LINE 20 15 20 230\")\n    for i,(k,a,b) in enumerate(rows):\n        y=25+39*i\n        for j,v in enumerate((a,b)):\n            yy=y+j*16;x=20+round(Fraction(200*v,peak))\n            if not v:print(f\"DOT 20 {yy+6} 3\")\n            else:print(f\"POLYGON 20,{yy} {x},{yy} {x},{yy+13} 20,{yy+13}\")\n    pos=0\n    for u in units:\n        if not u:continue\n        steps=max(1,math.ceil(u*30/1000));pts=[\"355,120\"]\n        for j in range(steps+1):\n            a=-math.pi/2+2*math.pi*(pos+u*j/steps)/1000\n            pts.append(f\"{math.floor(355+90*math.cos(a)+0.5)},{math.floor(120+90*math.sin(a)+0.5)}\")\n        print(\"POLYGON \"+\" \".join(pts));pos+=u\n    scale=max(1,max(abs(d) for d in delta))\n    y=lambda v:290-round(Fraction(50)*v/scale)\n    print(\"LINE 20 290 460 290\")\n    print(f\"LINE 20 {y(avg)} 460 {y(avg)}\")\n    for i,(v,flag) in enumerate(zip(delta,flags)):\n        x=40+round(Fraction(400*i,len(rows)-1))\n        print(f\"DOT {x} {y(v)} {12 if flag else 6}\")\n\ndef experiment(text,threshold):\n    rows,t=parse(text,threshold)\n    if rows is None:\n        print(\"需3至5项不同虚构项目，前后0至1000整数且后总额大于0，阈值0.1至5。\");return\n    delta,avg,med,flags,units=calculate(rows,t)\n    before=sum(a for k,a,b in rows);after=sum(b for k,a,b in rows)\n    print(f\"前合计：{before}；后合计：{after}；变化合计：{sum(delta)}\")\n    print(\"平均变化：\"+str(avg)+\"；中位变化：\"+str(med))\n    for (k,a,b),d,u,flag in zip(rows,delta,units,flags):\n        print(f\"{k}：{a}→{b}，变化 {d}，后占比 {u//10}.{u%10}%\"+(\"，异常变化\" if flag else \"\"))\n    print(f\"后占比合计：{sum(units)//10}.{sum(units)%10}%\")\n    print(\"变化值全相同时无异常；标记不代表有害或删除。\")\n    print(\"左侧成对柱同尺度，右侧后占比，底部变化点和两条基准线。\")\n    draw(rows,delta,avg,flags,units)\n\nexperiment(text,threshold)",
+      "inputs": {
+        "text": "项目,前,后|跑步,20,30|跳绳,25,20|游泳,10,10",
+        "threshold": "1"
+      }
+    },
+    "gates": [
+      {
+        "title": "变化方向应该是后减前",
+        "prompt": "错误程序使用前减后，增加变减少。修复变化方向，检验正负零和无效输入。",
+        "starter": "import csv,io,re,math\nfrom fractions import Fraction\n\ndef parse(text,threshold):\n    if not re.fullmatch(r\"[0-9](?:\\.[0-9]{1,2})?\",threshold):return None,None\n    t=Fraction(threshold)\n    if not Fraction(1,10)<=t<=5:return None,None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"前\",\"后\"]:return None,None\n    rows=[]\n    for row in reader:\n        k=(row.get(\"项目\") or \"\").strip();a=(row.get(\"前\") or \"\").strip();b=(row.get(\"后\") or \"\").strip()\n        if None in row or not k or any(n==k for n,*_ in rows) or any(not re.fullmatch(r\"[0-9]{1,4}\",v) or int(v)>1000 for v in (a,b)):return None,None\n        rows.append((k,int(a),int(b)))\n    if not 3<=len(rows)<=5 or not sum(b for k,a,b in rows):return None,None\n    return rows,t\n\ndef calculate(rows,t):\n    delta=[a-b for k,a,b in rows]\n    n=len(delta);avg=Fraction(sum(delta),n);ordered=sorted(delta)\n    med=Fraction(ordered[n//2]) if n%2 else Fraction(ordered[n//2-1]+ordered[n//2],2)\n    var=sum((v-avg)**2 for v in delta)/n\n    flags=[var>0 and (v-avg)**2>t*t*var for v in delta]\n    after=[b for k,a,b in rows];total=sum(after)\n    units=[round(Fraction(b*1000,total)) for b in after]\n    best=after.index(max(after))\n    units[best]+=1000-sum(units)\n    return delta,avg,med,flags,units\n\ndef draw(rows,delta,avg,flags,units):\n    peak=max(max(a,b) for k,a,b in rows)\n    print(\"LINE 20 15 20 230\")\n    for i,(k,a,b) in enumerate(rows):\n        y=25+39*i\n        for j,v in enumerate((a,b)):\n            yy=y+j*16;x=20+round(Fraction(200*v,peak))\n            if not v:print(f\"DOT 20 {yy+6} 3\")\n            else:print(f\"POLYGON 20,{yy} {x},{yy} {x},{yy+13} 20,{yy+13}\")\n    pos=0\n    for u in units:\n        if not u:continue\n        steps=max(1,math.ceil(u*30/1000));pts=[\"355,120\"]\n        for j in range(steps+1):\n            a=-math.pi/2+2*math.pi*(pos+u*j/steps)/1000\n            pts.append(f\"{math.floor(355+90*math.cos(a)+0.5)},{math.floor(120+90*math.sin(a)+0.5)}\")\n        print(\"POLYGON \"+\" \".join(pts));pos+=u\n    scale=max(1,max(abs(d) for d in delta))\n    y=lambda v:290-round(Fraction(50)*v/scale)\n    print(\"LINE 20 290 460 290\")\n    print(f\"LINE 20 {y(avg)} 460 {y(avg)}\")\n    for i,(v,flag) in enumerate(zip(delta,flags)):\n        x=40+round(Fraction(400*i,len(rows)-1))\n        print(f\"DOT {x} {y(v)} {12 if flag else 6}\")\n\ndef experiment(text,threshold):\n    rows,t=parse(text,threshold)\n    if rows is None:\n        print(\"需3至5项不同虚构项目，前后0至1000整数且后总额大于0，阈值0.1至5。\");return\n    delta,avg,med,flags,units=calculate(rows,t)\n    before=sum(a for k,a,b in rows);after=sum(b for k,a,b in rows)\n    print(f\"前合计：{before}；后合计：{after}；变化合计：{sum(delta)}\")\n    print(\"平均变化：\"+str(avg)+\"；中位变化：\"+str(med))\n    for (k,a,b),d,u,flag in zip(rows,delta,units,flags):\n        print(f\"{k}：{a}→{b}，变化 {d}，后占比 {u//10}.{u%10}%\"+(\"，异常变化\" if flag else \"\"))\n    print(f\"后占比合计：{sum(units)//10}.{sum(units)%10}%\")\n    print(\"变化值全相同时无异常；标记不代表有害或删除。\")\n    print(\"左侧成对柱同尺度，右侧后占比，底部变化点和两条基准线。\")\n    draw(rows,delta,avg,flags,units)\n\nexperiment(text,threshold)",
+        "hints": [
+          "后更大代表增加。",
+          "每行变化为后值减前值。",
+          "恢复 delta=[b-a for k,a,b in rows]。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "项目,前,后|跑步,20,30|跳绳,25,20|游泳,10,10",
+              "threshold": "1"
+            },
+            "output": "前合计：55；后合计：60；变化合计：5\n平均变化：5/3；中位变化：0\n跑步：20→30，变化 10，后占比 50.0%，异常变化\n跳绳：25→20，变化 -5，后占比 33.3%，异常变化\n游泳：10→10，变化 0，后占比 16.7%\n后占比合计：100.0%\n变化值全相同时无异常；标记不代表有害或删除。\n左侧成对柱同尺度，右侧后占比，底部变化点和两条基准线。\nLINE 20 15 20 230\nPOLYGON 20,25 153,25 153,38 20,38\nPOLYGON 20,41 220,41 220,54 20,54\nPOLYGON 20,64 187,64 187,77 20,77\nPOLYGON 20,80 153,80 153,93 20,93\nPOLYGON 20,103 87,103 87,116 20,116\nPOLYGON 20,119 87,119 87,132 20,132\nPOLYGON 355,120 355,30 374,32 392,38 408,47 422,60 433,75 441,92 445,111 445,129 441,148 433,165 422,180 408,193 392,202 374,208 355,210\nPOLYGON 355,120 355,210 336,208 318,202 302,193 288,180 277,165 269,148 266,130 265,111 269,92 277,75\nPOLYGON 355,120 277,75 286,62 297,51 310,42 324,35 339,31 355,30\nLINE 20 290 460 290\nLINE 20 282 460 282\nDOT 40 240 12\nDOT 240 315 12\nDOT 440 290 6"
+          },
+          {
+            "inputs": {
+              "text": "项目,前,后|A,1,10|B,3,2|C,1,1",
+              "threshold": "1"
+            },
+            "output": "前合计：5；后合计：13；变化合计：8\n平均变化：8/3；中位变化：0\nA：1→10，变化 9，后占比 76.9%，异常变化\nB：3→2，变化 -1，后占比 15.4%\nC：1→1，变化 0，后占比 7.7%\n后占比合计：100.0%\n变化值全相同时无异常；标记不代表有害或删除。\n左侧成对柱同尺度，右侧后占比，底部变化点和两条基准线。\nLINE 20 15 20 230\nPOLYGON 20,25 40,25 40,38 20,38\nPOLYGON 20,41 220,41 220,54 20,54\nPOLYGON 20,64 80,64 80,77 20,77\nPOLYGON 20,80 60,80 60,93 20,93\nPOLYGON 20,103 40,103 40,116 20,116\nPOLYGON 20,119 40,119 40,132 20,132\nPOLYGON 355,120 355,30 373,32 390,37 406,46 420,58 431,72 439,88 444,106 445,124 442,141 436,159 427,174 415,187 400,198 384,205 366,209 348,210 330,206 313,200 298,190 285,177 275,162 269,145 265,127 266,109\nPOLYGON 355,120 266,109 269,92 276,76 286,62 299,50 313,40\nPOLYGON 355,120 313,40 326,35 341,31 355,30\nLINE 20 290 460 290\nLINE 20 275 460 275\nDOT 40 240 12\nDOT 240 296 6\nDOT 440 290 6"
+          },
+          {
+            "inputs": {
+              "text": "项目,前,后|A,2,1|B,3,2|C,4,3",
+              "threshold": "1"
+            },
+            "output": "前合计：9；后合计：6；变化合计：-3\n平均变化：-1；中位变化：-1\nA：2→1，变化 -1，后占比 16.7%\nB：3→2，变化 -1，后占比 33.3%\nC：4→3，变化 -1，后占比 50.0%\n后占比合计：100.0%\n变化值全相同时无异常；标记不代表有害或删除。\n左侧成对柱同尺度，右侧后占比，底部变化点和两条基准线。\nLINE 20 15 20 230\nPOLYGON 20,25 120,25 120,38 20,38\nPOLYGON 20,41 70,41 70,54 20,54\nPOLYGON 20,64 170,64 170,77 20,77\nPOLYGON 20,80 120,80 120,93 20,93\nPOLYGON 20,103 220,103 220,116 20,116\nPOLYGON 20,119 170,119 170,132 20,132\nPOLYGON 355,120 355,30 371,31 386,35 400,42 413,51 424,62 433,75\nPOLYGON 355,120 433,75 441,92 445,111 444,130 441,148 433,165 422,180 408,193 392,202 374,208 355,210\nPOLYGON 355,120 355,210 336,208 318,202 302,193 288,180 277,165 269,148 265,129 265,111 269,92 277,75 288,60 302,47 318,38 336,32 355,30\nLINE 20 290 460 290\nLINE 20 340 460 340\nDOT 40 340 6\nDOT 240 340 6\nDOT 440 340 6"
+          },
+          {
+            "inputs": {
+              "text": "项目,前,后|A,0,1|B,0,1|C,0,1",
+              "threshold": "1"
+            },
+            "output": "前合计：0；后合计：3；变化合计：3\n平均变化：1；中位变化：1\nA：0→1，变化 1，后占比 33.4%\nB：0→1，变化 1，后占比 33.3%\nC：0→1，变化 1，后占比 33.3%\n后占比合计：100.0%\n变化值全相同时无异常；标记不代表有害或删除。\n左侧成对柱同尺度，右侧后占比，底部变化点和两条基准线。\nLINE 20 15 20 230\nDOT 20 31 3\nPOLYGON 20,41 220,41 220,54 20,54\nDOT 20 70 3\nPOLYGON 20,80 220,80 220,93 20,93\nDOT 20 109 3\nPOLYGON 20,119 220,119 220,132 20,132\nPOLYGON 355,120 355,30 372,32 389,36 404,44 417,55 428,68 437,83 443,99 445,116 444,133 440,150 433,165\nPOLYGON 355,120 433,165 422,180 408,193 391,202 373,208 355,210 336,208 318,202 302,193 288,180 277,165\nPOLYGON 355,120 277,165 269,148 265,129 266,110 269,92 277,75 288,60 302,47 318,38 336,32 355,30\nLINE 20 290 460 290\nLINE 20 240 460 240\nDOT 40 240 6\nDOT 240 240 6\nDOT 440 240 6"
+          },
+          {
+            "inputs": {
+              "text": "项目,前,后|A,1,0|B,2,0|C,3,0",
+              "threshold": "1"
+            },
+            "output": "需3至5项不同虚构项目，前后0至1000整数且后总额大于0，阈值0.1至5。"
+          },
+          {
+            "inputs": {
+              "text": "项目,前,后|A,1,abc|B,2,10|C,3,3",
+              "threshold": "1"
+            },
+            "output": "需3至5项不同虚构项目，前后0至1000整数且后总额大于0，阈值0.1至5。"
+          }
+        ]
+      },
+      {
+        "title": "后占比合计100%",
+        "prompt": "错误程序没有补齐舍入误差。修复最大项差额，检验三等份与最大项不是首项。",
+        "starter": "import csv,io,re,math\nfrom fractions import Fraction\n\ndef parse(text,threshold):\n    if not re.fullmatch(r\"[0-9](?:\\.[0-9]{1,2})?\",threshold):return None,None\n    t=Fraction(threshold)\n    if not Fraction(1,10)<=t<=5:return None,None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"前\",\"后\"]:return None,None\n    rows=[]\n    for row in reader:\n        k=(row.get(\"项目\") or \"\").strip();a=(row.get(\"前\") or \"\").strip();b=(row.get(\"后\") or \"\").strip()\n        if None in row or not k or any(n==k for n,*_ in rows) or any(not re.fullmatch(r\"[0-9]{1,4}\",v) or int(v)>1000 for v in (a,b)):return None,None\n        rows.append((k,int(a),int(b)))\n    if not 3<=len(rows)<=5 or not sum(b for k,a,b in rows):return None,None\n    return rows,t\n\ndef calculate(rows,t):\n    delta=[b-a for k,a,b in rows]\n    n=len(delta);avg=Fraction(sum(delta),n);ordered=sorted(delta)\n    med=Fraction(ordered[n//2]) if n%2 else Fraction(ordered[n//2-1]+ordered[n//2],2)\n    var=sum((v-avg)**2 for v in delta)/n\n    flags=[var>0 and (v-avg)**2>t*t*var for v in delta]\n    after=[b for k,a,b in rows];total=sum(after)\n    units=[round(Fraction(b*1000,total)) for b in after]\n    best=after.index(max(after))\n    pass\n    return delta,avg,med,flags,units\n\ndef draw(rows,delta,avg,flags,units):\n    peak=max(max(a,b) for k,a,b in rows)\n    print(\"LINE 20 15 20 230\")\n    for i,(k,a,b) in enumerate(rows):\n        y=25+39*i\n        for j,v in enumerate((a,b)):\n            yy=y+j*16;x=20+round(Fraction(200*v,peak))\n            if not v:print(f\"DOT 20 {yy+6} 3\")\n            else:print(f\"POLYGON 20,{yy} {x},{yy} {x},{yy+13} 20,{yy+13}\")\n    pos=0\n    for u in units:\n        if not u:continue\n        steps=max(1,math.ceil(u*30/1000));pts=[\"355,120\"]\n        for j in range(steps+1):\n            a=-math.pi/2+2*math.pi*(pos+u*j/steps)/1000\n            pts.append(f\"{math.floor(355+90*math.cos(a)+0.5)},{math.floor(120+90*math.sin(a)+0.5)}\")\n        print(\"POLYGON \"+\" \".join(pts));pos+=u\n    scale=max(1,max(abs(d) for d in delta))\n    y=lambda v:290-round(Fraction(50)*v/scale)\n    print(\"LINE 20 290 460 290\")\n    print(f\"LINE 20 {y(avg)} 460 {y(avg)}\")\n    for i,(v,flag) in enumerate(zip(delta,flags)):\n        x=40+round(Fraction(400*i,len(rows)-1))\n        print(f\"DOT {x} {y(v)} {12 if flag else 6}\")\n\ndef experiment(text,threshold):\n    rows,t=parse(text,threshold)\n    if rows is None:\n        print(\"需3至5项不同虚构项目，前后0至1000整数且后总额大于0，阈值0.1至5。\");return\n    delta,avg,med,flags,units=calculate(rows,t)\n    before=sum(a for k,a,b in rows);after=sum(b for k,a,b in rows)\n    print(f\"前合计：{before}；后合计：{after}；变化合计：{sum(delta)}\")\n    print(\"平均变化：\"+str(avg)+\"；中位变化：\"+str(med))\n    for (k,a,b),d,u,flag in zip(rows,delta,units,flags):\n        print(f\"{k}：{a}→{b}，变化 {d}，后占比 {u//10}.{u%10}%\"+(\"，异常变化\" if flag else \"\"))\n    print(f\"后占比合计：{sum(units)//10}.{sum(units)%10}%\")\n    print(\"变化值全相同时无异常；标记不代表有害或删除。\")\n    print(\"左侧成对柱同尺度，右侧后占比，底部变化点和两条基准线。\")\n    draw(rows,delta,avg,flags,units)\n\nexperiment(text,threshold)",
+        "hints": [
+          "小数位舍入使合计可能不是100%。",
+          "计算1000个0.1百分点格的差额。",
+          "恢复 units[best]+=1000-sum(units)。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "text": "项目,前,后|A,0,1|B,0,1|C,0,1",
+              "threshold": "1"
+            },
+            "output": "前合计：0；后合计：3；变化合计：3\n平均变化：1；中位变化：1\nA：0→1，变化 1，后占比 33.4%\nB：0→1，变化 1，后占比 33.3%\nC：0→1，变化 1，后占比 33.3%\n后占比合计：100.0%\n变化值全相同时无异常；标记不代表有害或删除。\n左侧成对柱同尺度，右侧后占比，底部变化点和两条基准线。\nLINE 20 15 20 230\nDOT 20 31 3\nPOLYGON 20,41 220,41 220,54 20,54\nDOT 20 70 3\nPOLYGON 20,80 220,80 220,93 20,93\nDOT 20 109 3\nPOLYGON 20,119 220,119 220,132 20,132\nPOLYGON 355,120 355,30 372,32 389,36 404,44 417,55 428,68 437,83 443,99 445,116 444,133 440,150 433,165\nPOLYGON 355,120 433,165 422,180 408,193 391,202 373,208 355,210 336,208 318,202 302,193 288,180 277,165\nPOLYGON 355,120 277,165 269,148 265,129 266,110 269,92 277,75 288,60 302,47 318,38 336,32 355,30\nLINE 20 290 460 290\nLINE 20 240 460 240\nDOT 40 240 6\nDOT 240 240 6\nDOT 440 240 6"
+          },
+          {
+            "inputs": {
+              "text": "项目,前,后|A,1,1|B,2,1|C,3,4",
+              "threshold": "1"
+            },
+            "output": "前合计：6；后合计：6；变化合计：0\n平均变化：0；中位变化：0\nA：1→1，变化 0，后占比 16.7%\nB：2→1，变化 -1，后占比 16.7%，异常变化\nC：3→4，变化 1，后占比 66.6%，异常变化\n后占比合计：100.0%\n变化值全相同时无异常；标记不代表有害或删除。\n左侧成对柱同尺度，右侧后占比，底部变化点和两条基准线。\nLINE 20 15 20 230\nPOLYGON 20,25 70,25 70,38 20,38\nPOLYGON 20,41 70,41 70,54 20,54\nPOLYGON 20,64 120,64 120,77 20,77\nPOLYGON 20,80 70,80 70,93 20,93\nPOLYGON 20,103 170,103 170,116 20,116\nPOLYGON 20,119 220,119 220,132 20,132\nPOLYGON 355,120 355,30 371,31 386,35 400,42 413,51 424,62 433,75\nPOLYGON 355,120 433,75 440,89 444,105 445,120 444,136 439,151 433,165\nPOLYGON 355,120 433,165 422,180 408,193 391,202 373,208 355,210 336,208 318,202 302,193 288,180 277,165 269,148 265,129 266,110 269,92 277,75 288,60 302,47 318,38 336,32 355,30\nLINE 20 290 460 290\nLINE 20 290 460 290\nDOT 40 290 6\nDOT 240 340 12\nDOT 440 240 12"
+          },
+          {
+            "inputs": {
+              "text": "项目,前,后|A,1,2|B,2,2|C,3,3",
+              "threshold": "1"
+            },
+            "output": "前合计：6；后合计：7；变化合计：1\n平均变化：1/3；中位变化：0\nA：1→2，变化 1，后占比 28.6%，异常变化\nB：2→2，变化 0，后占比 28.6%\nC：3→3，变化 0，后占比 42.8%\n后占比合计：100.0%\n变化值全相同时无异常；标记不代表有害或删除。\n左侧成对柱同尺度，右侧后占比，底部变化点和两条基准线。\nLINE 20 15 20 230\nPOLYGON 20,25 87,25 87,38 20,38\nPOLYGON 20,41 153,41 153,54 20,54\nPOLYGON 20,64 153,64 153,77 20,77\nPOLYGON 20,80 153,80 153,93 20,93\nPOLYGON 20,103 220,103 220,116 20,116\nPOLYGON 20,119 220,119 220,132 20,132\nPOLYGON 355,120 355,30 373,32 390,37 406,46 419,57 431,71 439,87 444,104 445,122 443,140\nPOLYGON 355,120 443,140 437,157 428,173 416,186 402,197 386,205 368,209 350,210 332,207 316,201\nPOLYGON 355,120 316,201 300,191 286,178 276,163 269,146 265,128 266,109 270,91 278,74 289,59 303,47 319,38 337,32 355,30\nLINE 20 290 460 290\nLINE 20 273 460 273\nDOT 40 240 12\nDOT 240 290 6\nDOT 440 290 6"
+          },
+          {
+            "inputs": {
+              "text": "项目,前,后|跑步,20,30|跳绳,25,20|游泳,10,10",
+              "threshold": "1"
+            },
+            "output": "前合计：55；后合计：60；变化合计：5\n平均变化：5/3；中位变化：0\n跑步：20→30，变化 10，后占比 50.0%，异常变化\n跳绳：25→20，变化 -5，后占比 33.3%，异常变化\n游泳：10→10，变化 0，后占比 16.7%\n后占比合计：100.0%\n变化值全相同时无异常；标记不代表有害或删除。\n左侧成对柱同尺度，右侧后占比，底部变化点和两条基准线。\nLINE 20 15 20 230\nPOLYGON 20,25 153,25 153,38 20,38\nPOLYGON 20,41 220,41 220,54 20,54\nPOLYGON 20,64 187,64 187,77 20,77\nPOLYGON 20,80 153,80 153,93 20,93\nPOLYGON 20,103 87,103 87,116 20,116\nPOLYGON 20,119 87,119 87,132 20,132\nPOLYGON 355,120 355,30 374,32 392,38 408,47 422,60 433,75 441,92 445,111 445,129 441,148 433,165 422,180 408,193 392,202 374,208 355,210\nPOLYGON 355,120 355,210 336,208 318,202 302,193 288,180 277,165 269,148 266,130 265,111 269,92 277,75\nPOLYGON 355,120 277,75 286,62 297,51 310,42 324,35 339,31 355,30\nLINE 20 290 460 290\nLINE 20 282 460 282\nDOT 40 240 12\nDOT 240 315 12\nDOT 440 290 6"
+          },
+          {
+            "inputs": {
+              "text": "项目,前,后|A,0,0|B,0,8|C,0,4",
+              "threshold": "1"
+            },
+            "output": "前合计：0；后合计：12；变化合计：12\n平均变化：4；中位变化：4\nA：0→0，变化 0，后占比 0.0%，异常变化\nB：0→8，变化 8，后占比 66.7%，异常变化\nC：0→4，变化 4，后占比 33.3%\n后占比合计：100.0%\n变化值全相同时无异常；标记不代表有害或删除。\n左侧成对柱同尺度，右侧后占比，底部变化点和两条基准线。\nLINE 20 15 20 230\nDOT 20 31 3\nDOT 20 47 3\nDOT 20 70 3\nPOLYGON 20,80 220,80 220,93 20,93\nDOT 20 109 3\nPOLYGON 20,119 120,119 120,132 20,132\nPOLYGON 355,120 355,30 373,32 390,37 406,46 419,57 431,71 439,87 444,104 445,122 443,140 437,157 428,173 416,186 402,197 386,205 368,209 350,210 333,207 316,201 301,192 287,179 277,165\nPOLYGON 355,120 277,165 269,148 265,129 266,110 269,92 277,75 288,60 302,47 318,38 336,32 355,30\nLINE 20 290 460 290\nLINE 20 265 460 265\nDOT 40 290 12\nDOT 240 240 12\nDOT 440 265 6"
+          },
+          {
+            "inputs": {
+              "text": "项目,前,后|跑步,20,30|跳绳,25,20|游泳,10,10",
+              "threshold": "abc"
+            },
+            "output": "需3至5项不同虚构项目，前后0至1000整数且后总额大于0，阈值0.1至5。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给比较报告取名，修复真实图形显示。自主设计前后数据，含增加、减少、零；比较阈值1和2，测试全相同变化、后总额为0、非法字段。写出输入输出草图和一条真实修复；邀请同伴试用匿名数据保留反馈。",
+      "starter": "import csv,io,re,math\nfrom fractions import Fraction\n\ndef parse(text,threshold):\n    if not re.fullmatch(r\"[0-9](?:\\.[0-9]{1,2})?\",threshold):return None,None\n    t=Fraction(threshold)\n    if not Fraction(1,10)<=t<=5:return None,None\n    reader=csv.DictReader(io.StringIO(text.replace(\"|\",\"\\n\")))\n    if reader.fieldnames!=[\"项目\",\"前\",\"后\"]:return None,None\n    rows=[]\n    for row in reader:\n        k=(row.get(\"项目\") or \"\").strip();a=(row.get(\"前\") or \"\").strip();b=(row.get(\"后\") or \"\").strip()\n        if None in row or not k or any(n==k for n,*_ in rows) or any(not re.fullmatch(r\"[0-9]{1,4}\",v) or int(v)>1000 for v in (a,b)):return None,None\n        rows.append((k,int(a),int(b)))\n    if not 3<=len(rows)<=5 or not sum(b for k,a,b in rows):return None,None\n    return rows,t\n\ndef calculate(rows,t):\n    delta=[b-a for k,a,b in rows]\n    n=len(delta);avg=Fraction(sum(delta),n);ordered=sorted(delta)\n    med=Fraction(ordered[n//2]) if n%2 else Fraction(ordered[n//2-1]+ordered[n//2],2)\n    var=sum((v-avg)**2 for v in delta)/n\n    flags=[var>0 and (v-avg)**2>t*t*var for v in delta]\n    after=[b for k,a,b in rows];total=sum(after)\n    units=[round(Fraction(b*1000,total)) for b in after]\n    best=after.index(max(after))\n    units[best]+=1000-sum(units)\n    return delta,avg,med,flags,units\n\ndef draw(rows,delta,avg,flags,units):\n    peak=max(max(a,b) for k,a,b in rows)\n    print(\"LINE 20 15 20 230\")\n    for i,(k,a,b) in enumerate(rows):\n        y=25+39*i\n        for j,v in enumerate((a,b)):\n            yy=y+j*16;x=20+round(Fraction(200*v,peak))\n            if not v:print(f\"DOT 20 {yy+6} 3\")\n            else:print(f\"POLYGON 20,{yy} {x},{yy} {x},{yy+13} 20,{yy+13}\")\n    pos=0\n    for u in units:\n        if not u:continue\n        steps=max(1,math.ceil(u*30/1000));pts=[\"355,120\"]\n        for j in range(steps+1):\n            a=-math.pi/2+2*math.pi*(pos+u*j/steps)/1000\n            pts.append(f\"{math.floor(355+90*math.cos(a)+0.5)},{math.floor(120+90*math.sin(a)+0.5)}\")\n        print(\"POLYGON \"+\" \".join(pts));pos+=u\n    scale=max(1,max(abs(d) for d in delta))\n    y=lambda v:290-round(Fraction(50)*v/scale)\n    print(\"LINE 20 290 460 290\")\n    print(f\"LINE 20 {y(avg)} 460 {y(avg)}\")\n    for i,(v,flag) in enumerate(zip(delta,flags)):\n        x=40+round(Fraction(400*i,len(rows)-1))\n        print(f\"DOT {x} {y(v)} {12 if flag else 6}\")\n\ndef experiment(text,threshold):\n    rows,t=parse(text,threshold)\n    if rows is None:\n        print(\"需3至5项不同虚构项目，前后0至1000整数且后总额大于0，阈值0.1至5。\");return\n    delta,avg,med,flags,units=calculate(rows,t)\n    before=sum(a for k,a,b in rows);after=sum(b for k,a,b in rows)\n    print(f\"前合计：{before}；后合计：{after}；变化合计：{sum(delta)}\")\n    print(\"平均变化：\"+str(avg)+\"；中位变化：\"+str(med))\n    for (k,a,b),d,u,flag in zip(rows,delta,units,flags):\n        print(f\"{k}：{a}→{b}，变化 {d}，后占比 {u//10}.{u%10}%\"+(\"，异常变化\" if flag else \"\"))\n    print(f\"后占比合计：{sum(units)//10}.{sum(units)%10}%\")\n    print(\"变化值全相同时无异常；标记不代表有害或删除。\")\n    print(\"左侧成对柱同尺度，右侧后占比，底部变化点和两条基准线。\")\n    pass  # TODO: 输出自己的比较图\n\nexperiment(text,threshold)"
+    }
+  }
+}

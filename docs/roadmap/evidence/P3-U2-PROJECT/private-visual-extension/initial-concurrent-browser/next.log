@@ -1,0 +1,7 @@
+▲ Next.js 16.2.1 (webpack)
+- Local:         http://127.0.0.1:3038
+- Network:       http://127.0.0.1:3038
+✓ Ready in 320ms
+
+○ Compiling /learn/python-local-preview/[lessonId] ...
+ GET /learn/python-local-preview/P3-U2-PROJECT 200 in 5.7s (proxy.ts: 190ms)
