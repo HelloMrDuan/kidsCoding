@@ -1,0 +1,56 @@
+test_comparison_text_rejected_with_domain_error (test_u2_virtual_boundary.U2VirtualBoundary.test_comparison_text_rejected_with_domain_error) ... 
+  test_comparison_text_rejected_with_domain_error (test_u2_virtual_boundary.U2VirtualBoundary.test_comparison_text_rejected_with_domain_error) (mod='calibrate_executor') ... ERROR
+  test_comparison_text_rejected_with_domain_error (test_u2_virtual_boundary.U2VirtualBoundary.test_comparison_text_rejected_with_domain_error) (mod='station_executor') ... ERROR
+test_digital_sample_is_integer (test_u2_virtual_boundary.U2VirtualBoundary.test_digital_sample_is_integer) ... FAIL
+test_nonfinite_climate_reading_rejected (test_u2_virtual_boundary.U2VirtualBoundary.test_nonfinite_climate_reading_rejected) ... FAIL
+
+======================================================================
+ERROR: test_comparison_text_rejected_with_domain_error (test_u2_virtual_boundary.U2VirtualBoundary.test_comparison_text_rejected_with_domain_error) (mod='calibrate_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/test_u2_virtual_boundary.py", line 28, in test_comparison_text_rejected_with_domain_error
+    mod.run_program(p)
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/calibrate_executor.py", line 129, in run_program
+    if not _close(b.get("error_a", -1), error_a) or not _close(b.get("error_b", -1), error_b):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/calibrate_executor.py", line 55, in _close
+    return abs(a - b) < 1e-9
+               ~~^~~
+TypeError: unsupported operand type(s) for -: 'str' and 'float'
+
+======================================================================
+ERROR: test_comparison_text_rejected_with_domain_error (test_u2_virtual_boundary.U2VirtualBoundary.test_comparison_text_rejected_with_domain_error) (mod='station_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/test_u2_virtual_boundary.py", line 28, in test_comparison_text_rejected_with_domain_error
+    mod.run_program(p)
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/station_executor.py", line 131, in run_program
+    if not _close(b.get("error_temp", -1), error_temp) or not _close(b.get("error_humidity", -1), error_humidity):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/station_executor.py", line 61, in _close
+    return abs(a - b) < 1e-9
+               ~~^~~
+TypeError: unsupported operand type(s) for -: 'str' and 'float'
+
+======================================================================
+FAIL: test_digital_sample_is_integer (test_u2_virtual_boundary.U2VirtualBoundary.test_digital_sample_is_integer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/test_u2_virtual_boundary.py", line 18, in test_digital_sample_is_integer
+    with self.assertRaises(debounce.DebounceError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: DebounceError not raised
+
+======================================================================
+FAIL: test_nonfinite_climate_reading_rejected (test_u2_virtual_boundary.U2VirtualBoundary.test_nonfinite_climate_reading_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/test_u2_virtual_boundary.py", line 12, in test_nonfinite_climate_reading_rejected
+    with self.assertRaises(climate.ClimateError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ClimateError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=2, errors=2)

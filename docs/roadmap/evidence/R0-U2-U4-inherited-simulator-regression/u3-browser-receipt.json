@@ -1,0 +1,268 @@
+{
+  "unit": 3,
+  "scope": "fixed inherited virtual models only; no hardware, sound, arbitrary student source, real classroom or release",
+  "browser": "145.0.7632.6",
+  "pyodide": "0.27.7",
+  "unitTests": {
+    "run": 75,
+    "failures": 0,
+    "errors": 0,
+    "log": "test_correct_avoidance (test_avoid_executor.TestR0U3L04.test_correct_avoidance) ... ok\ntest_extension_five_pairs_pass (test_avoid_executor.TestR0U3L04.test_extension_five_pairs_pass) ... ok\ntest_forward_into_obstacle_fails (test_avoid_executor.TestR0U3L04.test_forward_into_obstacle_fails) ... ok\ntest_missing_finish_fails (test_avoid_executor.TestR0U3L04.test_missing_finish_fails) ... ok\ntest_missing_start_fails (test_avoid_executor.TestR0U3L04.test_missing_start_fails) ... ok\ntest_practice_b_two_obstacles (test_avoid_executor.TestR0U3L04.test_practice_b_two_obstacles) ... ok\ntest_save_reopen_reruns_identically (test_avoid_executor.TestR0U3L04.test_save_reopen_reruns_identically) ... ok\ntest_sense_out_of_range_fails (test_avoid_executor.TestR0U3L04.test_sense_out_of_range_fails) ... ok\ntest_too_few_pairs_fails (test_avoid_executor.TestR0U3L04.test_too_few_pairs_fails) ... ok\ntest_turn_with_clear_road_fails (test_avoid_executor.TestR0U3L04.test_turn_with_clear_road_fails) ... ok\ntest_two_senses_in_a_row_fails (test_avoid_executor.TestR0U3L04.test_two_senses_in_a_row_fails) ... ok\ntest_wrong_motor_pin_fails (test_avoid_executor.TestR0U3L04.test_wrong_motor_pin_fails) ... ok\ntest_wrong_sensor_pin_fails (test_avoid_executor.TestR0U3L04.test_wrong_sensor_pin_fails) ... ok\ntest_correct_line_follower (test_linefollower_executor.TestR0U3L06.test_correct_line_follower) ... ok\ntest_duties_mismatch_fails (test_linefollower_executor.TestR0U3L06.test_duties_mismatch_fails) ... ok\ntest_extension_all_cases_pass (test_linefollower_executor.TestR0U3L06.test_extension_all_cases_pass) ... ok\ntest_invalid_sensor_value_fails (test_linefollower_executor.TestR0U3L06.test_invalid_sensor_value_fails) ... ok\ntest_missing_duties_fails (test_linefollower_executor.TestR0U3L06.test_missing_duties_fails) ... ok\ntest_missing_start_fails (test_linefollower_executor.TestR0U3L06.test_missing_start_fails) ... ok\ntest_no_straight_fails (test_linefollower_executor.TestR0U3L06.test_no_straight_fails) ... ok\ntest_no_turn_fails (test_linefollower_executor.TestR0U3L06.test_no_turn_fails) ... ok\ntest_practice_b_lost_and_found (test_linefollower_executor.TestR0U3L06.test_practice_b_lost_and_found) ... ok\ntest_save_reopen_reruns_identically (test_linefollower_executor.TestR0U3L06.test_save_reopen_reruns_identically) ... ok\ntest_too_few_steps_fails (test_linefollower_executor.TestR0U3L06.test_too_few_steps_fails) ... ok\ntest_wrong_motor_pin_fails (test_linefollower_executor.TestR0U3L06.test_wrong_motor_pin_fails) ... ok\ntest_wrong_sensor_pin_fails (test_linefollower_executor.TestR0U3L06.test_wrong_sensor_pin_fails) ... ok\ntest_correct_motor (test_motor_executor.TestR0U3L02.test_correct_motor) ... ok\ntest_extension_down_at_zero_stays_zero (test_motor_executor.TestR0U3L02.test_extension_down_at_zero_stays_zero) ... ok\ntest_invalid_action_fails (test_motor_executor.TestR0U3L02.test_invalid_action_fails) ... ok\ntest_missing_motor_fails (test_motor_executor.TestR0U3L02.test_missing_motor_fails) ... ok\ntest_missing_speeds_fails (test_motor_executor.TestR0U3L02.test_missing_speeds_fails) ... ok\ntest_missing_start_fails (test_motor_executor.TestR0U3L02.test_missing_start_fails) ... ok\ntest_practice_b_clamp_at_max (test_motor_executor.TestR0U3L02.test_practice_b_clamp_at_max) ... ok\ntest_save_reopen_reruns_identically (test_motor_executor.TestR0U3L02.test_save_reopen_reruns_identically) ... ok\ntest_speeds_mismatch_fails (test_motor_executor.TestR0U3L02.test_speeds_mismatch_fails) ... ok\ntest_too_few_commands_fails (test_motor_executor.TestR0U3L02.test_too_few_commands_fails) ... ok\ntest_wrong_pin_fails (test_motor_executor.TestR0U3L02.test_wrong_pin_fails) ... ok\ntest_boundaries_change_nothing (test_nightlight_executor.TestR0U3L01.test_boundaries_change_nothing) ... ok\ntest_correct_nightlight (test_nightlight_executor.TestR0U3L01.test_correct_nightlight) ... ok\ntest_extension_long_sequence_pass (test_nightlight_executor.TestR0U3L01.test_extension_long_sequence_pass) ... ok\ntest_missing_start_fails (test_nightlight_executor.TestR0U3L01.test_missing_start_fails) ... ok\ntest_missing_states_fails (test_nightlight_executor.TestR0U3L01.test_missing_states_fails) ... ok\ntest_practice_b_hysteresis_keeps_on (test_nightlight_executor.TestR0U3L01.test_practice_b_hysteresis_keeps_on) ... ok\ntest_reading_out_of_range_fails (test_nightlight_executor.TestR0U3L01.test_reading_out_of_range_fails) ... ok\ntest_save_reopen_reruns_identically (test_nightlight_executor.TestR0U3L01.test_save_reopen_reruns_identically) ... ok\ntest_states_mismatch_fails (test_nightlight_executor.TestR0U3L01.test_states_mismatch_fails) ... ok\ntest_too_few_readings_fails (test_nightlight_executor.TestR0U3L01.test_too_few_readings_fails) ... ok\ntest_wrong_led_pin_fails (test_nightlight_executor.TestR0U3L01.test_wrong_led_pin_fails) ... ok\ntest_wrong_sensor_pin_fails (test_nightlight_executor.TestR0U3L01.test_wrong_sensor_pin_fails) ... ok\ntest_correct_state_machine (test_statemachine_executor.TestR0U3L05.test_correct_state_machine) ... ok\ntest_duties_mismatch_fails (test_statemachine_executor.TestR0U3L05.test_duties_mismatch_fails) ... ok\ntest_extension_long_sequence_pass (test_statemachine_executor.TestR0U3L05.test_extension_long_sequence_pass) ... ok\ntest_illegal_transition_fails (test_statemachine_executor.TestR0U3L05.test_illegal_transition_fails) ... ok\ntest_invalid_event_fails (test_statemachine_executor.TestR0U3L05.test_invalid_event_fails) ... ok\ntest_missing_duties_fails (test_statemachine_executor.TestR0U3L05.test_missing_duties_fails) ... ok\ntest_missing_motor_fails (test_statemachine_executor.TestR0U3L05.test_missing_motor_fails) ... ok\ntest_missing_start_fails (test_statemachine_executor.TestR0U3L05.test_missing_start_fails) ... ok\ntest_practice_b_restart_from_stop (test_statemachine_executor.TestR0U3L05.test_practice_b_restart_from_stop) ... ok\ntest_save_reopen_reruns_identically (test_statemachine_executor.TestR0U3L05.test_save_reopen_reruns_identically) ... ok\ntest_too_few_events_fails (test_statemachine_executor.TestR0U3L05.test_too_few_events_fails) ... ok\ntest_wrong_pin_fails (test_statemachine_executor.TestR0U3L05.test_wrong_pin_fails) ... ok\ntest_correct_traffic (test_traffic_executor.TestR0U3L03.test_correct_traffic) ... ok\ntest_extension_two_cycles_pass (test_traffic_executor.TestR0U3L03.test_extension_two_cycles_pass) ... ok\ntest_green_too_long_without_waiting_fails (test_traffic_executor.TestR0U3L03.test_green_too_long_without_waiting_fails) ... ok\ntest_green_too_short_with_waiting_fails (test_traffic_executor.TestR0U3L03.test_green_too_short_with_waiting_fails) ... ok\ntest_incomplete_cycle_fails (test_traffic_executor.TestR0U3L03.test_incomplete_cycle_fails) ... ok\ntest_invalid_transition_fails (test_traffic_executor.TestR0U3L03.test_invalid_transition_fails) ... ok\ntest_missing_led_fails (test_traffic_executor.TestR0U3L03.test_missing_led_fails) ... ok\ntest_missing_start_fails (test_traffic_executor.TestR0U3L03.test_missing_start_fails) ... ok\ntest_practice_b_short_green (test_traffic_executor.TestR0U3L03.test_practice_b_short_green) ... ok\ntest_save_reopen_reruns_identically (test_traffic_executor.TestR0U3L03.test_save_reopen_reruns_identically) ... ok\ntest_too_few_steps_fails (test_traffic_executor.TestR0U3L03.test_too_few_steps_fails) ... ok\ntest_wrong_led_pin_fails (test_traffic_executor.TestR0U3L03.test_wrong_led_pin_fails) ... ok\ntest_line_sensor_digital_sample_is_integer (test_u3_virtual_boundary.U3VirtualBoundary.test_line_sensor_digital_sample_is_integer) ... ok\ntest_traffic_duplicate_component_cannot_pass (test_u3_virtual_boundary.U3VirtualBoundary.test_traffic_duplicate_component_cannot_pass) ... ok\n\n----------------------------------------------------------------------\nRan 75 tests in 0.005s\n\nOK\n"
+  },
+  "rows": [
+    {
+      "name": "nightlight",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "nightlight",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "motor",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "motor",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "traffic",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "traffic",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "avoid",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "avoid",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "statemachine",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "statemachine",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "linefollower",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "linefollower",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "nightlight",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "nightlight",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "motor",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "motor",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "traffic",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "traffic",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "avoid",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "avoid",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "statemachine",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "statemachine",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "linefollower",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "linefollower",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "nightlight",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "nightlight",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "motor",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "motor",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "traffic",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "traffic",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "avoid",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "avoid",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "statemachine",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "statemachine",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "linefollower",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "linefollower",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    }
+  ],
+  "externalRequests": [],
+  "localRequests": 6
+}

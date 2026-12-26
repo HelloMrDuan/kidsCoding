@@ -1,0 +1,55 @@
+test_demo_result_explicitly_marks_simulation (test_u4_virtual_boundary.U4VirtualBoundary.test_demo_result_explicitly_marks_simulation) ... ERROR
+test_log_timestamp_must_be_text (test_u4_virtual_boundary.U4VirtualBoundary.test_log_timestamp_must_be_text) ... FAIL
+test_nonfinite_middle_energy_record_rejected (test_u4_virtual_boundary.U4VirtualBoundary.test_nonfinite_middle_energy_record_rejected) ... FAIL
+test_whitespace_presentation_answer_rejected (test_u4_virtual_boundary.U4VirtualBoundary.test_whitespace_presentation_answer_rejected) ... FAIL
+test_whitespace_storyboard_narration_rejected (test_u4_virtual_boundary.U4VirtualBoundary.test_whitespace_storyboard_narration_rejected) ... FAIL
+
+======================================================================
+ERROR: test_demo_result_explicitly_marks_simulation (test_u4_virtual_boundary.U4VirtualBoundary.test_demo_result_explicitly_marks_simulation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/test_u4_virtual_boundary.py", line 34, in test_demo_result_explicitly_marks_simulation
+    self.assertIs(r["simulation_only"], True)
+                  ~^^^^^^^^^^^^^^^^^^^
+KeyError: 'simulation_only'
+
+======================================================================
+FAIL: test_log_timestamp_must_be_text (test_u4_virtual_boundary.U4VirtualBoundary.test_log_timestamp_must_be_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/test_u4_virtual_boundary.py", line 17, in test_log_timestamp_must_be_text
+    with self.assertRaises(datalog.DataLogError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: DataLogError not raised
+
+======================================================================
+FAIL: test_nonfinite_middle_energy_record_rejected (test_u4_virtual_boundary.U4VirtualBoundary.test_nonfinite_middle_energy_record_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/test_u4_virtual_boundary.py", line 11, in test_nonfinite_middle_energy_record_rejected
+    with self.assertRaises(energy.EnergyError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: EnergyError not raised
+
+======================================================================
+FAIL: test_whitespace_presentation_answer_rejected (test_u4_virtual_boundary.U4VirtualBoundary.test_whitespace_presentation_answer_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/test_u4_virtual_boundary.py", line 29, in test_whitespace_presentation_answer_rejected
+    with self.assertRaises(defense.DefenseError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: DefenseError not raised
+
+======================================================================
+FAIL: test_whitespace_storyboard_narration_rejected (test_u4_virtual_boundary.U4VirtualBoundary.test_whitespace_storyboard_narration_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/r0/test_u4_virtual_boundary.py", line 23, in test_whitespace_storyboard_narration_rejected
+    with self.assertRaises(demo.DemoError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: DemoError not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+FAILED (failures=4, errors=1)
