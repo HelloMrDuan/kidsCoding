@@ -1,0 +1,363 @@
+{
+  "scope": "original assertions copied unchanged with local-only context network guard; original source untouched",
+  "runs": [
+    {
+      "run": "kc-a1-u34-browser-receipt",
+      "stats": {
+        "startTime": "2026-12-26T07:34:15.734Z",
+        "duration": 118381.06,
+        "expected": 31,
+        "skipped": 0,
+        "unexpected": 6,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "file": "ai-python-a1-u3-l02.spec.ts",
+          "title": "independent summary passes all five checks with three-line judging",
+          "status": "passed",
+          "durationMs": 9711,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3-l02.spec.ts",
+          "title": "fix flow: failing summary, post-change prediction, then pass",
+          "status": "passed",
+          "durationMs": 1754,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3-l02.spec.ts",
+          "title": "shell save failure is shown, never reported as saved; saving recovers after storage returns",
+          "status": "passed",
+          "durationMs": 4358,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3-l03.spec.ts",
+          "title": "a correct record passes all five checks and shows the work summary",
+          "status": "passed",
+          "durationMs": 2886,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3-l03.spec.ts",
+          "title": "broken JSON shows a format error",
+          "status": "passed",
+          "durationMs": 1308,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3-l03.spec.ts",
+          "title": "shell save failure is shown, never reported as saved; saving recovers after storage returns",
+          "status": "passed",
+          "durationMs": 6939,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3-l03.spec.ts",
+          "title": "768px: a correct record passes; shell feedback conclusion is in view",
+          "status": "passed",
+          "durationMs": 1211,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3-l03.spec.ts",
+          "title": "375px: a correct record passes; shell feedback conclusion is in view",
+          "status": "passed",
+          "durationMs": 1079,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3-l04.spec.ts",
+          "title": "a correct retrieval passes all five checks and shows the work summary",
+          "status": "passed",
+          "durationMs": 3433,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3-l04.spec.ts",
+          "title": "fabricated source: card D is named with its veto reason",
+          "status": "passed",
+          "durationMs": 1098,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3-l04.spec.ts",
+          "title": "shell save failure is shown, never reported as saved; saving recovers after storage returns",
+          "status": "passed",
+          "durationMs": 7236,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3-l04.spec.ts",
+          "title": "768px: a correct retrieval passes; shell feedback conclusion is in view",
+          "status": "passed",
+          "durationMs": 2562,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3-l04.spec.ts",
+          "title": "375px: a correct retrieval passes; shell feedback conclusion is in view; no horizontal overflow",
+          "status": "passed",
+          "durationMs": 2713,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3-l05.spec.ts",
+          "title": "all eight correct pass and show the work summary",
+          "status": "passed",
+          "durationMs": 3094,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3-l05.spec.ts",
+          "title": "no-citation boundary P4: insufficient evidence is the correct verdict",
+          "status": "passed",
+          "durationMs": 1260,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3-l05.spec.ts",
+          "title": "shell save failure is shown, never reported as saved; saving recovers after storage returns",
+          "status": "failed",
+          "durationMs": 3553,
+          "error": "Error: page.reload: Page crashed\nCall log:\n  - waiting for navigation until \"load\"\n    - navigated to \"http://127.0.0.1:3043/learn/ai-python-lab-u3-l05/A1-U3-L05\"\n"
+        },
+        {
+          "file": "ai-python-a1-u3-l05.spec.ts",
+          "title": "768px: all eight correct pass; shell feedback conclusion is in view",
+          "status": "passed",
+          "durationMs": 1422,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3-l05.spec.ts",
+          "title": "375px: all eight correct pass; shell feedback conclusion is in view",
+          "status": "passed",
+          "durationMs": 1458,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3-l06.spec.ts",
+          "title": "all eight correct predictions pass and show the work summary",
+          "status": "passed",
+          "durationMs": 3001,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3-l06.spec.ts",
+          "title": "out-of-scope questions are refused with the fixed refusal",
+          "status": "passed",
+          "durationMs": 1189,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3-l06.spec.ts",
+          "title": "shell save failure is shown, never reported as saved; saving recovers after storage returns",
+          "status": "passed",
+          "durationMs": 7019,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3-l06.spec.ts",
+          "title": "768px: all eight correct predictions pass; shell feedback conclusion is in view",
+          "status": "passed",
+          "durationMs": 1863,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3-l06.spec.ts",
+          "title": "375px: all eight correct predictions pass; shell feedback conclusion is in view",
+          "status": "passed",
+          "durationMs": 1725,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3.spec.ts",
+          "title": "L01 route loads and the default refusal case shows gate ① failure",
+          "status": "passed",
+          "durationMs": 2240,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3.spec.ts",
+          "title": "L03 type-error record shows failure with the type check named",
+          "status": "passed",
+          "durationMs": 927,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3.spec.ts",
+          "title": "L06 drill totals are answered 6 and refused 2, and an out-of-scope question refuses",
+          "status": "passed",
+          "durationMs": 869,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u3.spec.ts",
+          "title": "L05 route loads with its lesson heading",
+          "status": "passed",
+          "durationMs": 843,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u4-l01.spec.ts",
+          "title": "a wrong grades answer fails transfer and shows the correction",
+          "status": "passed",
+          "durationMs": 2667,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u4-l01.spec.ts",
+          "title": "the full lesson passes and shows the work summary",
+          "status": "passed",
+          "durationMs": 1820,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u4-l01.spec.ts",
+          "title": "shell save failure is shown, never reported as saved; saving recovers after storage returns",
+          "status": "failed",
+          "durationMs": 3373,
+          "error": "Error: page.reload: Page crashed\nCall log:\n  - waiting for navigation until \"load\"\n    - navigated to \"http://127.0.0.1:3043/learn/ai-python-lab-u4-l01/A1-U4-L01\"\n"
+        },
+        {
+          "file": "ai-python-a1-u4-l01.spec.ts",
+          "title": "768px: the full lesson passes; shell feedback conclusion is in view",
+          "status": "passed",
+          "durationMs": 1819,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u4-l01.spec.ts",
+          "title": "375px: the full lesson passes; shell feedback conclusion is in view",
+          "status": "passed",
+          "durationMs": 1656,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u4-l02.spec.ts",
+          "title": "a wrong scope answer fails transfer and shows the correction",
+          "status": "passed",
+          "durationMs": 2766,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u4-l02.spec.ts",
+          "title": "the full lesson passes and shows the work summary",
+          "status": "failed",
+          "durationMs": 478,
+          "error": "Error: page.goto: Page crashed\nCall log:\n  - navigating to \"http://127.0.0.1:3043/learn/ai-python-lab-u4-l02/A1-U4-L02\", waiting until \"load\"\n"
+        },
+        {
+          "file": "ai-python-a1-u4-l02.spec.ts",
+          "title": "shell save failure is shown, never reported as saved; saving recovers after storage returns",
+          "status": "failed",
+          "durationMs": 1096,
+          "error": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3043/learn/ai-python-lab-u4-l02/A1-U4-L02\nCall log:\n  - navigating to \"http://127.0.0.1:3043/learn/ai-python-lab-u4-l02/A1-U4-L02\", waiting until \"load\"\n"
+        },
+        {
+          "file": "ai-python-a1-u4-l02.spec.ts",
+          "title": "768px: the full lesson passes; shell feedback conclusion is in view",
+          "status": "failed",
+          "durationMs": 1076,
+          "error": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3043/learn/ai-python-lab-u4-l02/A1-U4-L02\nCall log:\n  - navigating to \"http://127.0.0.1:3043/learn/ai-python-lab-u4-l02/A1-U4-L02\", waiting until \"load\"\n"
+        },
+        {
+          "file": "ai-python-a1-u4-l02.spec.ts",
+          "title": "375px: the full lesson passes; shell feedback conclusion is in view",
+          "status": "failed",
+          "durationMs": 1079,
+          "error": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3043/learn/ai-python-lab-u4-l02/A1-U4-L02\nCall log:\n  - navigating to \"http://127.0.0.1:3043/learn/ai-python-lab-u4-l02/A1-U4-L02\", waiting until \"load\"\n"
+        }
+      ]
+    },
+    {
+      "run": "kc-a1-u3-l05-retry",
+      "stats": {
+        "startTime": "2026-12-26T07:36:46.432Z",
+        "duration": 26999.115,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "file": "ai-python-a1-u3-l05.spec.ts",
+          "title": "shell save failure is shown, never reported as saved; saving recovers after storage returns",
+          "status": "passed",
+          "durationMs": 15086,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "run": "kc-a1-u4-l01-retry",
+      "stats": {
+        "startTime": "2026-12-26T07:37:14.894Z",
+        "duration": 23483.303,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "file": "ai-python-a1-u4-l01.spec.ts",
+          "title": "shell save failure is shown, never reported as saved; saving recovers after storage returns",
+          "status": "passed",
+          "durationMs": 14041,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "run": "kc-a1-u4-l02-retry",
+      "stats": {
+        "startTime": "2026-12-26T07:37:39.280Z",
+        "duration": 31394.5,
+        "expected": 4,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "cases": [
+        {
+          "file": "ai-python-a1-u4-l02.spec.ts",
+          "title": "the full lesson passes and shows the work summary",
+          "status": "passed",
+          "durationMs": 10409,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u4-l02.spec.ts",
+          "title": "shell save failure is shown, never reported as saved; saving recovers after storage returns",
+          "status": "passed",
+          "durationMs": 7447,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u4-l02.spec.ts",
+          "title": "768px: the full lesson passes; shell feedback conclusion is in view",
+          "status": "passed",
+          "durationMs": 2575,
+          "error": ""
+        },
+        {
+          "file": "ai-python-a1-u4-l02.spec.ts",
+          "title": "375px: the full lesson passes; shell feedback conclusion is in view",
+          "status": "passed",
+          "durationMs": 1963,
+          "error": ""
+        }
+      ]
+    }
+  ],
+  "uniqueSelectedCases": 37,
+  "initialPass": 31,
+  "initialInfrastructureInterruptions": 6,
+  "isolatedRerunPass": 6,
+  "finalUniqueCasesPassed": 37
+}

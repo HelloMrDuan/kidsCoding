@@ -1,0 +1,29 @@
+[WebServer] (node:347) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:359) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:451) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/ai-python-a1-u4-l02.spec.ts:202:7 › A1-U4-L02 lesson page (unified LessonWorkspace integration) › the full lesson passes and shows the work summary (10.4s)
+[WebServer] (node:475) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:490) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:499) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 tests/e2e/ai-python-a1-u4-l02.spec.ts:248:7 › A1-U4-L02 lesson page (unified LessonWorkspace integration) › shell save failure is shown, never reported as saved; saving recovers after storage returns (7.4s)
+[WebServer] (node:515) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 tests/e2e/ai-python-a1-u4-l02.spec.ts:292:7 › A1-U4-L02 tablet screen › 768px: the full lesson passes; shell feedback conclusion is in view (2.6s)
+[WebServer] (node:538) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 tests/e2e/ai-python-a1-u4-l02.spec.ts:354:7 › A1-U4-L02 narrow screen › 375px: the full lesson passes; shell feedback conclusion is in view (2.0s)
+
+  4 passed (31.4s)
