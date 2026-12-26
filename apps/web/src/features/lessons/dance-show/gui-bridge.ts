@@ -735,6 +735,27 @@ export class ScratchBridgeClient {
   }
 
   /**
+   * OPS-110：发 load-project 前先等宿主桥接响应（get-readiness 轮询）。
+   * 冷加载 standalone gzip 约 5.7MB、3Mbps 出口约 15 秒起，手机慢网更久；
+   * iframe onLoad 只证明文档到齐，不证明桥接监听已挂。无响应时消息会被
+   * 静默丢弃、只能靠 15 秒×3 超时重试，错误还误导为 load-project 超时。
+   * 这里轮询到任一 readiness 回复（证明监听+origin 校验通过）即返回阶段；
+   * 总超时仍无回复抛明确错误。旧宿主不支持 get-readiness 时同样无回复——
+   * 调用方须只在新宿主路径启用（自由创作宿主为 SYS-125 新宿主）。
+   */
+  async waitForHost(timeoutMs = 90000, intervalMs = 1000): Promise<ScratchReadiness> {
+    const deadline = Date.now() + timeoutMs
+    for (;;) {
+      const phase = await this.getReadiness()
+      if (phase) return phase
+      if (Date.now() >= deadline) {
+        throw new Error('Scratch 编辑器长时间没有响应，可能是网络太慢或入口地址不对，请换网络或用正式域名重试。')
+      }
+      await new Promise((resolve) => setTimeout(resolve, intervalMs))
+    }
+  }
+
+  /**
    * 向 GUI 请求当前作品（get-project）。
    * 返回解析后的 project.json + 完整 .sb3 二进制（调用方可直接存 IndexedDB）。
    * 校验：回复必须是 project 类型；projectJson 必须能解析且含 targets 数组；

@@ -1,10 +1,15 @@
-/* global GUI, KC_SCRATCH_PARENT */
+/* global GUI, KC_SCRATCH_PARENT, KC_SCRATCH_PARENTS */
 (() => {
   'use strict'
 
   const root = document.getElementById('scratch-root')
-  const parentOrigin = KC_SCRATCH_PARENT
-  if (window.parent === window || !parentOrigin || parentOrigin === location.origin) {
+  // OPS-110：多父 origin 白名单（kc 域名 + 裸 IP 入口）；旧 config 只有
+  // 单值 KC_SCRATCH_PARENT 时退化为单元素。回复只发给已校验的实际父 origin。
+  const parentOrigins = (typeof KC_SCRATCH_PARENTS !== 'undefined' && Array.isArray(KC_SCRATCH_PARENTS) && KC_SCRATCH_PARENTS.length > 0
+    ? KC_SCRATCH_PARENTS
+    : [KC_SCRATCH_PARENT]).filter((o) => typeof o === 'string' && o && o !== location.origin)
+  let parentOrigin = parentOrigins[0]
+  if (window.parent === window || parentOrigins.length === 0) {
     root.textContent = '请从已配置的 KidsCoding 创作中心打开 Scratch。'
     return
   }
@@ -170,7 +175,8 @@
   }
 
   window.addEventListener('message', async (event) => {
-    if (event.source !== window.parent || event.origin !== parentOrigin) return
+    if (event.source !== window.parent || !parentOrigins.includes(event.origin)) return
+    parentOrigin = event.origin
     const request = event.data
     if (request?.protocol !== protocol || request.version !== 1 ||
         typeof request.requestId !== 'string' || !request.requestId || request.requestId.length > 128) return

@@ -22,8 +22,9 @@ function makeSite({ withStarter = true } = {}) {
   writeFileSync(join(dir, 'bridge-host.html'), '<html>prod bridge</html>')
   writeFileSync(join(dir, 'host.js'), '// host.js')
   writeFileSync(join(dir, 'scratch-gui-standalone.js'), '// gui')
-  mkdirSync(join(dir, 'static'), { recursive: true })
+  mkdirSync(join(dir, 'static', 'assets'), { recursive: true })
   writeFileSync(join(dir, 'static', 'app.js'), '// static')
+  writeFileSync(join(dir, 'static', 'assets', 'makeymakey-test.png'), Buffer.alloc(4096, 1))
   mkdirSync(join(dir, 'chunks'), { recursive: true })
   writeFileSync(join(dir, 'chunks', 'c1.js'), '// chunk')
   mkdirSync(join(dir, 'dist'), { recursive: true })
@@ -108,7 +109,7 @@ test('生产模式：CORS、/health、/version.json、入口与扁平布局', as
   assert.equal(config.status, 200)
   assert.match(config.text, new RegExp(PARENT_ORIGIN.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
 
-  for (const path of ['/static/app.js', '/chunks/c1.js', '/scratch-gui-standalone.js', '/dist/compat.js']) {
+  for (const path of ['/static/app.js', '/static/assets/makeymakey-test.png', '/chunks/c1.js', '/scratch-gui-standalone.js', '/dist/compat.js']) {
     const r = await get(base, path)
     assert.equal(r.status, 200, `${path} 应 200`)
     assert.equal(r.headers.get('access-control-allow-origin'), '*', `${path} 应带 CORS *`)
@@ -212,4 +213,19 @@ test('OPS-105：version.json 缺失时 /health 仍 ok 且版本字段为 null', 
   })
   // /version.json 本身缺失仍如实 404，不伪造版本。
   assert.equal((await get(base, '/version.json')).status, 404)
+})
+
+test('OPS-110 多父 origin：CSP frame-ancestors 与 config.js 含全部入口', async (t) => {
+  const site = makeSite()
+  t.after(() => rmSync(site, { recursive: true, force: true }))
+  const { child, base } = await startServer(site, 18716, {
+    SCRATCH_HOST_MODE: 'prod',
+    SCRATCH_PARENT_ORIGINS: 'https://kc.example.org,http://203.0.113.10:3000',
+  })
+  t.after(() => stopServer(child))
+  const index = await get(base, '/')
+  assert.equal(index.headers.get('content-security-policy'),
+    'frame-ancestors https://kc.example.org http://203.0.113.10:3000')
+  const config = await get(base, '/config.js')
+  assert.match(config.text, /KC_SCRATCH_PARENTS = \["https:\/\/kc\.example\.org","http:\/\/203\.0\.113\.10:3000"\]/)
 })

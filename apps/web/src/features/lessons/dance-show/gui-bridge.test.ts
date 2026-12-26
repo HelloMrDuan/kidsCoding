@@ -1117,3 +1117,35 @@ describe('OPS-062 load-project 有界重试（只重试加载操作）', () => {
     }
   })
 })
+
+describe('OPS-110 waitForHost 就绪预检', () => {
+  const ORIGIN = 'http://localhost:8904'
+  function setup() {
+    const iframe = document.createElement('iframe')
+    document.body.appendChild(iframe)
+    const posted: Array<Record<string, unknown>> = []
+    const win = iframe.contentWindow!
+    win.postMessage = ((msg: Record<string, unknown>) => { posted.push(msg) }) as typeof win.postMessage
+    const client = new ScratchBridgeClient({ iframe, targetOrigin: ORIGIN, allowlist: [ORIGIN], requestTimeoutMs: 50 })
+    client.start()
+    const reply = (data: unknown) => window.dispatchEvent(new MessageEvent('message', { origin: ORIGIN, source: win, data }))
+    return { posted, client, reply, cleanup: () => { client.dispose(); iframe.remove() } }
+  }
+  it('宿主迟迟才回 readiness：轮询到回复才返回阶段', async () => {
+    const { posted, client, reply, cleanup } = setup()
+    try {
+      const p = client.waitForHost(5000, 10)
+      await vi.waitFor(() => expect(posted.length).toBeGreaterThanOrEqual(2))
+      const last = posted[posted.length - 1]
+      reply({ protocol: 'kidscoding-scratch-bridge', version: 1, type: 'readiness', requestId: last.requestId, payload: { phase: 'vm-ready' } })
+      await expect(p).resolves.toBe('vm-ready')
+      expect(posted.every((m) => m.type === 'get-readiness')).toBe(true)
+    } finally { cleanup() }
+  })
+  it('总超时无回复：抛明确错误而非 load-project 超时', async () => {
+    const { client, cleanup } = setup()
+    try {
+      await expect(client.waitForHost(600, 10)).rejects.toThrow(/长时间没有响应/)
+    } finally { cleanup() }
+  })
+})
