@@ -1,0 +1,153 @@
+{
+  "units": [
+    {
+      "unit": "P3-U1",
+      "provider": "Microsoft Edge Read Aloud (edge-tts 7.3.1)",
+      "usage": "internal-acceptance-only",
+      "productionApproved": false,
+      "coveredAudioKeys": 105,
+      "uniqueAudioFiles": 105,
+      "durationSeconds": 1033.2,
+      "bytes": 6199200,
+      "zipBytes": 5806396,
+      "zipSha256": "6dd349a4a5546a040abfd4a2b7281fb4a75139cf95326c0c6fd25dba1e538d32"
+    },
+    {
+      "unit": "P3-U2",
+      "provider": "Microsoft Edge Read Aloud (edge-tts 7.3.1)",
+      "usage": "internal-acceptance-only",
+      "productionApproved": false,
+      "coveredAudioKeys": 105,
+      "uniqueAudioFiles": 105,
+      "durationSeconds": 1006.2,
+      "bytes": 6037200,
+      "zipBytes": 5633618,
+      "zipSha256": "da3be25134a22d0b14a3051cad0913f7211cd045552ef7fd18154273eea5f462"
+    },
+    {
+      "unit": "P3-U3",
+      "provider": "Microsoft Edge Read Aloud (edge-tts 7.3.1)",
+      "usage": "internal-acceptance-only",
+      "productionApproved": false,
+      "coveredAudioKeys": 105,
+      "uniqueAudioFiles": 105,
+      "durationSeconds": 1033.488,
+      "bytes": 6200928,
+      "zipBytes": 5816394,
+      "zipSha256": "848f4880e6afcefc5d04917ccd4be1b7580a720f1a1cf58fe7ae8e8c0c3a568f"
+    },
+    {
+      "unit": "P3-U4",
+      "provider": "Microsoft Edge Read Aloud (edge-tts 7.3.1)",
+      "usage": "internal-acceptance-only",
+      "productionApproved": false,
+      "coveredAudioKeys": 105,
+      "uniqueAudioFiles": 103,
+      "durationSeconds": 905.064,
+      "bytes": 5430384,
+      "zipBytes": 5051750,
+      "zipSha256": "3ed9c5b993fcaeb7ab2070b1085befd67d9f482f3c04763e6aa54765dada4080"
+    }
+  ],
+  "totalUniqueAudioFiles": 418,
+  "totalCoveredRefs": 420,
+  "totalDurationSeconds": 3977.952,
+  "totalMP3Bytes": 23867712,
+  "newPrivateAudioSinceP0P1P2": 1592,
+  "recipeCounts": [
+    {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "-4%",
+      "pitch": "-2Hz",
+      "count": 362
+    },
+    {
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "count": 56
+    }
+  ],
+  "duplicateRefGroups": [
+    [
+      "P3-U4-L05/gate-1/hint-3",
+      "P3-U4-L06/gate-2/hint-3",
+      "P3-U4-PROJECT/gate-2/hint-3"
+    ]
+  ],
+  "internalAcceptanceOnly": true,
+  "productionApproved": false,
+  "browserAcceptance": {
+    "units": [
+      {
+        "unit": "P3-U1",
+        "browser": {
+          "prototypeRoutes": 7,
+          "actualStaticPlaybacks": 35,
+          "actualRepresentativePythonRuntime": 1,
+          "speechFallback": 0,
+          "localOnly": true,
+          "productionApproved": false
+        },
+        "resolver": {
+          "exactKeyTextSpeakerAndBytes": 105,
+          "distinctFiles": 105,
+          "localOnly": true
+        }
+      },
+      {
+        "unit": "P3-U2",
+        "browser": {
+          "prototypeRoutes": 7,
+          "actualStaticPlaybacks": 35,
+          "actualRepresentativePythonRuntime": 1,
+          "speechFallback": 0,
+          "localOnly": true,
+          "productionApproved": false
+        },
+        "resolver": {
+          "exactKeyTextSpeakerAndBytes": 105,
+          "distinctFiles": 105,
+          "localOnly": true
+        }
+      },
+      {
+        "unit": "P3-U3",
+        "browser": {
+          "prototypeRoutes": 7,
+          "actualStaticPlaybacks": 35,
+          "actualRepresentativePythonRuntime": 1,
+          "speechFallback": 0,
+          "localOnly": true,
+          "productionApproved": false
+        },
+        "resolver": {
+          "exactKeyTextSpeakerAndBytes": 105,
+          "distinctFiles": 105,
+          "localOnly": true
+        }
+      },
+      {
+        "unit": "P3-U4",
+        "browser": {
+          "prototypeRoutes": 7,
+          "actualStaticPlaybacks": 35,
+          "actualRepresentativePythonRuntime": 1,
+          "speechFallback": 0,
+          "localOnly": true,
+          "productionApproved": false
+        },
+        "resolver": {
+          "exactKeyTextSpeakerAndBytes": 105,
+          "distinctFiles": 103,
+          "localOnly": true
+        }
+      }
+    ],
+    "prototypeRoutes": 28,
+    "actualStaticPlaybacks": 140,
+    "runtimeDuringNarration": 4,
+    "speechFallback": 0,
+    "originalIndexRestoredSha256": "fc48e0c45709d092cf8c612fe03c68ad420b0bf4ef652313b539c129cc1250fa"
+  }
+}
