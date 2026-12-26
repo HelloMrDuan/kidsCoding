@@ -1,0 +1,181 @@
+{
+  "reference": "def unique_names(items):\n    return sorted(set(items))\n\ndef count_names(items):\n    counts = {}\n    for item in items:\n        counts[item] = counts.get(item, 0) + 1\n    return counts\n\ndef show(items):\n    return \"[\" + \", \".join(items) + \"]\"\n\ndef draw_counts(names, counts):\n    if not names:\n        return\n    scale = max(counts.get(name,0) for name in names) or 1\n    step = 420 // len(names)\n    bar = max(12,min(84,step-10))\n    print(\"LINE 20 280 460 280\")\n    for i,name in enumerate(names):\n        x = 30+step*i+(step-bar)//2\n        h = 25+150*counts.get(name,0)//scale\n        y = 280-h\n        print(f\"POLYGON {x},280 {x},{y} {x+bar},{y} {x+bar},280\")\n\ndef experiment(items):\n    before = items.copy()\n    unique = unique_names(items)\n    print(f\"原始报名：{show(before)}\")\n    if type(unique) is not list:\n        print(\"展示需要有序列表：集合不保证遍历顺序。\")\n        return\n    print(f\"稳定去重：{show(unique)}\")\n    proper = sorted(set(items)) == unique\n    print(f\"成员唯一且按规则排列：{'是' if proper else '否'}\")\n    print(f\"原始记录保留：{'是' if before == items else '否'}\")\n    print(f\"报名次数：{len(items)}，不同项目：{len(unique)}\")\n    counts = count_names(items)\n    print(\"各项次数：\" + (\", \".join(f\"{name}={counts[name]}\" for name in unique) if unique else \"无\"))\n    print(f\"频数之和：{sum(counts.values())}\")\n    print(\"柱形按稳定项目列表排列，柱高是实际出现次数。\")\n    draw_counts(unique, counts)\n\nexperiment(items)",
+  "lesson": {
+    "id": "P2-U2-L03",
+    "title": "集合去重",
+    "minutes": 30,
+    "theme": "geometry",
+    "recap": "队列让每张票按到达顺序服务。报名系统有另一个需求：重复项目只显示一次，不必保留插入顺序。",
+    "objectives": [
+      "用 set 让重复项目只保留一个成员。",
+      "用 sorted 明确生成稳定有序列表，不依赖集合遍历顺序；保持原始报名记录。",
+      "统计实际出现次数，比较总报名数和不同项目数，并验证空列表。"
+    ],
+    "story": "社团模拟报名出现 A、B、A 多条项目名。报名次数有3次，项目只有A、B两种，整理一张稳定的列表和匿名频数图。",
+    "concept": "集合保证成员唯一，不保证展示顺序。先 set(items)，再 sorted(...) 返回有序列表，原始报名明细仍保留。相同字母严格区分大小写。展示前应检查有序列表类型；即使某次集合遍历恰好看起来有序，也不能依赖它。统计每个项目的出现次数需要从原列表累加，而不是在去重后的列表上计数。",
+    "summary": "唯一成员和稳定展示是两个不同任务，set 去重、sorted 排序。原始报名保留用于统计，总次数与不同项目数不是同一个数。",
+    "next": {
+      "id": "P2-U2-L04",
+      "title": "词频字典"
+    },
+    "fields": [
+      {
+        "key": "items",
+        "label": "匿名项目（逗号分隔，最多12项）",
+        "kind": "texts",
+        "initial": "A,B,A"
+      }
+    ],
+    "demo": {
+      "source": "def unique_names(items):\n    return sorted(set(items))\n\ndef count_names(items):\n    counts = {}\n    for item in items:\n        counts[item] = counts.get(item, 0) + 1\n    return counts\n\ndef show(items):\n    return \"[\" + \", \".join(items) + \"]\"\n\ndef draw_counts(names, counts):\n    if not names:\n        return\n    scale = max(counts.get(name,0) for name in names) or 1\n    step = 420 // len(names)\n    bar = max(12,min(84,step-10))\n    print(\"LINE 20 280 460 280\")\n    for i,name in enumerate(names):\n        x = 30+step*i+(step-bar)//2\n        h = 25+150*counts.get(name,0)//scale\n        y = 280-h\n        print(f\"POLYGON {x},280 {x},{y} {x+bar},{y} {x+bar},280\")\n\ndef experiment(items):\n    before = items.copy()\n    unique = unique_names(items)\n    print(f\"原始报名：{show(before)}\")\n    if type(unique) is not list:\n        print(\"展示需要有序列表：集合不保证遍历顺序。\")\n        return\n    print(f\"稳定去重：{show(unique)}\")\n    proper = sorted(set(items)) == unique\n    print(f\"成员唯一且按规则排列：{'是' if proper else '否'}\")\n    print(f\"原始记录保留：{'是' if before == items else '否'}\")\n    print(f\"报名次数：{len(items)}，不同项目：{len(unique)}\")\n    counts = count_names(items)\n    print(\"各项次数：\" + (\", \".join(f\"{name}={counts[name]}\" for name in unique) if unique else \"无\"))\n    print(f\"频数之和：{sum(counts.values())}\")\n    print(\"柱形按稳定项目列表排列，柱高是实际出现次数。\")\n    draw_counts(unique, counts)\n\nexperiment(items)",
+      "inputs": {
+        "items": [
+          "A",
+          "B",
+          "A"
+        ]
+      }
+    },
+    "gates": [
+      {
+        "title": "集合不是有序展示列表",
+        "prompt": "错误程序直接返回 set。即使某次看起来顺序正确，集合也没有保证；修复为排序后的有序列表。",
+        "starter": "def unique_names(items):\n    return set(items)\n\ndef count_names(items):\n    counts = {}\n    for item in items:\n        counts[item] = counts.get(item, 0) + 1\n    return counts\n\ndef show(items):\n    return \"[\" + \", \".join(items) + \"]\"\n\ndef draw_counts(names, counts):\n    if not names:\n        return\n    scale = max(counts.get(name,0) for name in names) or 1\n    step = 420 // len(names)\n    bar = max(12,min(84,step-10))\n    print(\"LINE 20 280 460 280\")\n    for i,name in enumerate(names):\n        x = 30+step*i+(step-bar)//2\n        h = 25+150*counts.get(name,0)//scale\n        y = 280-h\n        print(f\"POLYGON {x},280 {x},{y} {x+bar},{y} {x+bar},280\")\n\ndef experiment(items):\n    before = items.copy()\n    unique = unique_names(items)\n    print(f\"原始报名：{show(before)}\")\n    if type(unique) is not list:\n        print(\"展示需要有序列表：集合不保证遍历顺序。\")\n        return\n    print(f\"稳定去重：{show(unique)}\")\n    proper = sorted(set(items)) == unique\n    print(f\"成员唯一且按规则排列：{'是' if proper else '否'}\")\n    print(f\"原始记录保留：{'是' if before == items else '否'}\")\n    print(f\"报名次数：{len(items)}，不同项目：{len(unique)}\")\n    counts = count_names(items)\n    print(\"各项次数：\" + (\", \".join(f\"{name}={counts[name]}\" for name in unique) if unique else \"无\"))\n    print(f\"频数之和：{sum(counts.values())}\")\n    print(\"柱形按稳定项目列表排列，柱高是实际出现次数。\")\n    draw_counts(unique, counts)\n\nexperiment(items)",
+        "hints": [
+          "集合只有唯一成员规则。",
+          "展示需要一个确定顺序的列表。",
+          "将 return set(items) 改为 return sorted(set(items))。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "items": [
+                "A",
+                "B",
+                "A"
+              ]
+            },
+            "output": "原始报名：[A, B, A]\n稳定去重：[A, B]\n成员唯一且按规则排列：是\n原始记录保留：是\n报名次数：3，不同项目：2\n各项次数：A=2, B=1\n频数之和：3\n柱形按稳定项目列表排列，柱高是实际出现次数。\nLINE 20 280 460 280\nPOLYGON 93,280 93,105 177,105 177,280\nPOLYGON 303,280 303,180 387,180 387,280"
+          },
+          {
+            "inputs": {
+              "items": [
+                "C",
+                "B",
+                "A"
+              ]
+            },
+            "output": "原始报名：[C, B, A]\n稳定去重：[A, B, C]\n成员唯一且按规则排列：是\n原始记录保留：是\n报名次数：3，不同项目：3\n各项次数：A=1, B=1, C=1\n频数之和：3\n柱形按稳定项目列表排列，柱高是实际出现次数。\nLINE 20 280 460 280\nPOLYGON 58,280 58,105 142,105 142,280\nPOLYGON 198,280 198,105 282,105 282,280\nPOLYGON 338,280 338,105 422,105 422,280"
+          },
+          {
+            "inputs": {
+              "items": [
+                "Z",
+                "A",
+                "M",
+                "Z"
+              ]
+            },
+            "output": "原始报名：[Z, A, M, Z]\n稳定去重：[A, M, Z]\n成员唯一且按规则排列：是\n原始记录保留：是\n报名次数：4，不同项目：3\n各项次数：A=1, M=1, Z=2\n频数之和：4\n柱形按稳定项目列表排列，柱高是实际出现次数。\nLINE 20 280 460 280\nPOLYGON 58,280 58,180 142,180 142,280\nPOLYGON 198,280 198,180 282,180 282,280\nPOLYGON 338,280 338,105 422,105 422,280"
+          },
+          {
+            "inputs": {
+              "items": [
+                "a",
+                "A",
+                "a"
+              ]
+            },
+            "output": "原始报名：[a, A, a]\n稳定去重：[A, a]\n成员唯一且按规则排列：是\n原始记录保留：是\n报名次数：3，不同项目：2\n各项次数：A=1, a=2\n频数之和：3\n柱形按稳定项目列表排列，柱高是实际出现次数。\nLINE 20 280 460 280\nPOLYGON 93,280 93,180 177,180 177,280\nPOLYGON 303,280 303,105 387,105 387,280"
+          },
+          {
+            "inputs": {
+              "items": [
+                "A"
+              ]
+            },
+            "output": "原始报名：[A]\n稳定去重：[A]\n成员唯一且按规则排列：是\n原始记录保留：是\n报名次数：1，不同项目：1\n各项次数：A=1\n频数之和：1\n柱形按稳定项目列表排列，柱高是实际出现次数。\nLINE 20 280 460 280\nPOLYGON 198,280 198,105 282,105 282,280"
+          },
+          {
+            "inputs": {
+              "items": []
+            },
+            "output": "原始报名：[]\n稳定去重：[]\n成员唯一且按规则排列：是\n原始记录保留：是\n报名次数：0，不同项目：0\n各项次数：无\n频数之和：0\n柱形按稳定项目列表排列，柱高是实际出现次数。"
+          }
+        ]
+      },
+      {
+        "title": "排序不等于去重",
+        "prompt": "错误程序只调用 sorted，所以 A、B、A 排完后仍有两个 A。补 set 去重并且保留原始三条报名，以便统计频数。",
+        "starter": "def unique_names(items):\n    return sorted(items)\n\ndef count_names(items):\n    counts = {}\n    for item in items:\n        counts[item] = counts.get(item, 0) + 1\n    return counts\n\ndef show(items):\n    return \"[\" + \", \".join(items) + \"]\"\n\ndef draw_counts(names, counts):\n    if not names:\n        return\n    scale = max(counts.get(name,0) for name in names) or 1\n    step = 420 // len(names)\n    bar = max(12,min(84,step-10))\n    print(\"LINE 20 280 460 280\")\n    for i,name in enumerate(names):\n        x = 30+step*i+(step-bar)//2\n        h = 25+150*counts.get(name,0)//scale\n        y = 280-h\n        print(f\"POLYGON {x},280 {x},{y} {x+bar},{y} {x+bar},280\")\n\ndef experiment(items):\n    before = items.copy()\n    unique = unique_names(items)\n    print(f\"原始报名：{show(before)}\")\n    if type(unique) is not list:\n        print(\"展示需要有序列表：集合不保证遍历顺序。\")\n        return\n    print(f\"稳定去重：{show(unique)}\")\n    proper = sorted(set(items)) == unique\n    print(f\"成员唯一且按规则排列：{'是' if proper else '否'}\")\n    print(f\"原始记录保留：{'是' if before == items else '否'}\")\n    print(f\"报名次数：{len(items)}，不同项目：{len(unique)}\")\n    counts = count_names(items)\n    print(\"各项次数：\" + (\", \".join(f\"{name}={counts[name]}\" for name in unique) if unique else \"无\"))\n    print(f\"频数之和：{sum(counts.values())}\")\n    print(\"柱形按稳定项目列表排列，柱高是实际出现次数。\")\n    draw_counts(unique, counts)\n\nexperiment(items)",
+        "hints": [
+          "排序会改变顺序，不会减少元素。",
+          "集合才负责去掉相同成员。",
+          "调用 sorted(set(items))，原始 items 不要被覆盖。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "items": [
+                "A",
+                "B",
+                "A"
+              ]
+            },
+            "output": "原始报名：[A, B, A]\n稳定去重：[A, B]\n成员唯一且按规则排列：是\n原始记录保留：是\n报名次数：3，不同项目：2\n各项次数：A=2, B=1\n频数之和：3\n柱形按稳定项目列表排列，柱高是实际出现次数。\nLINE 20 280 460 280\nPOLYGON 93,280 93,105 177,105 177,280\nPOLYGON 303,280 303,180 387,180 387,280"
+          },
+          {
+            "inputs": {
+              "items": [
+                "A",
+                "A",
+                "A"
+              ]
+            },
+            "output": "原始报名：[A, A, A]\n稳定去重：[A]\n成员唯一且按规则排列：是\n原始记录保留：是\n报名次数：3，不同项目：1\n各项次数：A=3\n频数之和：3\n柱形按稳定项目列表排列，柱高是实际出现次数。\nLINE 20 280 460 280\nPOLYGON 198,280 198,105 282,105 282,280"
+          },
+          {
+            "inputs": {
+              "items": [
+                "C",
+                "B",
+                "C",
+                "A"
+              ]
+            },
+            "output": "原始报名：[C, B, C, A]\n稳定去重：[A, B, C]\n成员唯一且按规则排列：是\n原始记录保留：是\n报名次数：4，不同项目：3\n各项次数：A=1, B=1, C=2\n频数之和：4\n柱形按稳定项目列表排列，柱高是实际出现次数。\nLINE 20 280 460 280\nPOLYGON 58,280 58,180 142,180 142,280\nPOLYGON 198,280 198,180 282,180 282,280\nPOLYGON 338,280 338,105 422,105 422,280"
+          },
+          {
+            "inputs": {
+              "items": [
+                "a",
+                "A",
+                "a"
+              ]
+            },
+            "output": "原始报名：[a, A, a]\n稳定去重：[A, a]\n成员唯一且按规则排列：是\n原始记录保留：是\n报名次数：3，不同项目：2\n各项次数：A=1, a=2\n频数之和：3\n柱形按稳定项目列表排列，柱高是实际出现次数。\nLINE 20 280 460 280\nPOLYGON 93,280 93,180 177,180 177,280\nPOLYGON 303,280 303,105 387,105 387,280"
+          },
+          {
+            "inputs": {
+              "items": [
+                "B",
+                "A"
+              ]
+            },
+            "output": "原始报名：[B, A]\n稳定去重：[A, B]\n成员唯一且按规则排列：是\n原始记录保留：是\n报名次数：2，不同项目：2\n各项次数：A=1, B=1\n频数之和：2\n柱形按稳定项目列表排列，柱高是实际出现次数。\nLINE 20 280 460 280\nPOLYGON 93,280 93,105 177,105 177,280\nPOLYGON 303,280 303,105 387,105 387,280"
+          },
+          {
+            "inputs": {
+              "items": []
+            },
+            "output": "原始报名：[]\n稳定去重：[]\n成员唯一且按规则排列：是\n原始记录保留：是\n报名次数：0，不同项目：0\n各项次数：无\n频数之和：0\n柱形按稳定项目列表排列，柱高是实际出现次数。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给匿名社团作品取名，修复每项次数始终为1的错误，让次数来自原始记录的逐次累加。自选重复项目、大小写不同、全部相等、空报名和另一种输入顺序，比较去重结果与实际频数。",
+      "starter": "def unique_names(items):\n    return sorted(set(items))\n\ndef count_names(items):\n    counts = {}\n    for item in items:\n        counts[item] = 1  # TODO: 在原次数上累加\n    return counts\n\ndef show(items):\n    return \"[\" + \", \".join(items) + \"]\"\n\ndef draw_counts(names, counts):\n    if not names:\n        return\n    scale = max(counts.get(name,0) for name in names) or 1\n    step = 420 // len(names)\n    bar = max(12,min(84,step-10))\n    print(\"LINE 20 280 460 280\")\n    for i,name in enumerate(names):\n        x = 30+step*i+(step-bar)//2\n        h = 25+150*counts.get(name,0)//scale\n        y = 280-h\n        print(f\"POLYGON {x},280 {x},{y} {x+bar},{y} {x+bar},280\")\n\ndef experiment(items):\n    before = items.copy()\n    unique = unique_names(items)\n    print(f\"原始报名：{show(before)}\")\n    if type(unique) is not list:\n        print(\"展示需要有序列表：集合不保证遍历顺序。\")\n        return\n    print(f\"稳定去重：{show(unique)}\")\n    proper = sorted(set(items)) == unique\n    print(f\"成员唯一且按规则排列：{'是' if proper else '否'}\")\n    print(f\"原始记录保留：{'是' if before == items else '否'}\")\n    print(f\"报名次数：{len(items)}，不同项目：{len(unique)}\")\n    counts = count_names(items)\n    print(\"各项次数：\" + (\", \".join(f\"{name}={counts[name]}\" for name in unique) if unique else \"无\"))\n    print(f\"频数之和：{sum(counts.values())}\")\n    print(\"柱形按稳定项目列表排列，柱高是实际出现次数。\")\n    draw_counts(unique, counts)\n\nexperiment(items)"
+    }
+  }
+}

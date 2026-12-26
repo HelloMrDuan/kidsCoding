@@ -1,0 +1,275 @@
+{
+  "pythonVersion": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "cases": [
+    {
+      "gate": 1,
+      "inputs": {
+        "commands": [
+          "A",
+          "B",
+          "C",
+          "UNDO"
+        ]
+      },
+      "actual": "A：绘制 A | 动作 [A] | 重做 []\nB：绘制 B | 动作 [A, B] | 重做 []\nC：绘制 C | 动作 [A, B, C] | 重做 []\nUNDO：撤销 C | 动作 [A, B] | 重做 [C]\n最终动作：[A, B]\n可重做：[C]\n画板：2 个图形\nPOLYGON 25,91 63,25 101,91\nPOLYGON 137,25 213,25 213,91 137,91",
+      "wrongStarter": "A：绘制 A | 动作 [A] | 重做 []\nB：绘制 B | 动作 [A, B] | 重做 []\nC：绘制 C | 动作 [A, B, C] | 重做 []\nUNDO：撤销 A | 动作 [B, C] | 重做 [A]\n最终动作：[B, C]\n可重做：[A]\n画板：2 个图形\nPOLYGON 25,25 101,25 101,91 25,91\nDOT 175 58 18",
+      "negativeDetected": true
+    },
+    {
+      "gate": 1,
+      "inputs": {
+        "commands": [
+          "A",
+          "B",
+          "C",
+          "UNDO",
+          "UNDO"
+        ]
+      },
+      "actual": "A：绘制 A | 动作 [A] | 重做 []\nB：绘制 B | 动作 [A, B] | 重做 []\nC：绘制 C | 动作 [A, B, C] | 重做 []\nUNDO：撤销 C | 动作 [A, B] | 重做 [C]\nUNDO：撤销 B | 动作 [A] | 重做 [C, B]\n最终动作：[A]\n可重做：[C, B]\n画板：1 个图形\nPOLYGON 25,91 63,25 101,91",
+      "wrongStarter": "A：绘制 A | 动作 [A] | 重做 []\nB：绘制 B | 动作 [A, B] | 重做 []\nC：绘制 C | 动作 [A, B, C] | 重做 []\nUNDO：撤销 A | 动作 [B, C] | 重做 [A]\nUNDO：撤销 B | 动作 [C] | 重做 [A, B]\n最终动作：[C]\n可重做：[A, B]\n画板：1 个图形\nDOT 63 58 18",
+      "negativeDetected": true
+    },
+    {
+      "gate": 1,
+      "inputs": {
+        "commands": [
+          "D",
+          "C",
+          "UNDO",
+          "REDO"
+        ]
+      },
+      "actual": "D：绘制 D | 动作 [D] | 重做 []\nC：绘制 C | 动作 [D, C] | 重做 []\nUNDO：撤销 C | 动作 [D] | 重做 [C]\nREDO：重做 C | 动作 [D, C] | 重做 []\n最终动作：[D, C]\n可重做：[]\n画板：2 个图形\nLINE 25 91 101 25\nDOT 175 58 18",
+      "wrongStarter": "D：绘制 D | 动作 [D] | 重做 []\nC：绘制 C | 动作 [D, C] | 重做 []\nUNDO：撤销 D | 动作 [C] | 重做 [D]\nREDO：重做 D | 动作 [C, D] | 重做 []\n最终动作：[C, D]\n可重做：[]\n画板：2 个图形\nDOT 63 58 18\nLINE 137 91 213 25",
+      "negativeDetected": true
+    },
+    {
+      "gate": 1,
+      "inputs": {
+        "commands": [
+          "A",
+          "A",
+          "B",
+          "UNDO"
+        ]
+      },
+      "actual": "A：绘制 A | 动作 [A] | 重做 []\nA：绘制 A | 动作 [A, A] | 重做 []\nB：绘制 B | 动作 [A, A, B] | 重做 []\nUNDO：撤销 B | 动作 [A, A] | 重做 [B]\n最终动作：[A, A]\n可重做：[B]\n画板：2 个图形\nPOLYGON 25,91 63,25 101,91\nPOLYGON 137,91 175,25 213,91",
+      "wrongStarter": "A：绘制 A | 动作 [A] | 重做 []\nA：绘制 A | 动作 [A, A] | 重做 []\nB：绘制 B | 动作 [A, A, B] | 重做 []\nUNDO：撤销 A | 动作 [A, B] | 重做 [A]\n最终动作：[A, B]\n可重做：[A]\n画板：2 个图形\nPOLYGON 25,91 63,25 101,91\nPOLYGON 137,25 213,25 213,91 137,91",
+      "negativeDetected": true
+    },
+    {
+      "gate": 1,
+      "inputs": {
+        "commands": [
+          "UNDO"
+        ]
+      },
+      "actual": "UNDO：空栈，不能撤销 | 动作 [] | 重做 []\n最终动作：[]\n可重做：[]\n画板：0 个图形",
+      "wrongStarter": "UNDO：空栈，不能撤销 | 动作 [] | 重做 []\n最终动作：[]\n可重做：[]\n画板：0 个图形",
+      "negativeDetected": false
+    },
+    {
+      "gate": 1,
+      "inputs": {
+        "commands": []
+      },
+      "actual": "最终动作：[]\n可重做：[]\n画板：0 个图形",
+      "wrongStarter": "最终动作：[]\n可重做：[]\n画板：0 个图形",
+      "negativeDetected": false
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "commands": [
+          "A",
+          "UNDO"
+        ]
+      },
+      "actual": "A：绘制 A | 动作 [A] | 重做 []\nUNDO：撤销 A | 动作 [] | 重做 [A]\n最终动作：[]\n可重做：[A]\n画板：0 个图形",
+      "wrongStarter": "A：绘制 A | 动作 [A] | 重做 []\nUNDO：空栈，不能撤销 | 动作 [A] | 重做 []\n最终动作：[A]\n可重做：[]\n画板：1 个图形\nPOLYGON 25,91 63,25 101,91",
+      "negativeDetected": true
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "commands": [
+          "A",
+          "B",
+          "UNDO",
+          "UNDO",
+          "UNDO"
+        ]
+      },
+      "actual": "A：绘制 A | 动作 [A] | 重做 []\nB：绘制 B | 动作 [A, B] | 重做 []\nUNDO：撤销 B | 动作 [A] | 重做 [B]\nUNDO：撤销 A | 动作 [] | 重做 [B, A]\nUNDO：空栈，不能撤销 | 动作 [] | 重做 [B, A]\n最终动作：[]\n可重做：[B, A]\n画板：0 个图形",
+      "wrongStarter": "A：绘制 A | 动作 [A] | 重做 []\nB：绘制 B | 动作 [A, B] | 重做 []\nUNDO：撤销 B | 动作 [A] | 重做 [B]\nUNDO：空栈，不能撤销 | 动作 [A] | 重做 [B]\nUNDO：空栈，不能撤销 | 动作 [A] | 重做 [B]\n最终动作：[A]\n可重做：[B]\n画板：1 个图形\nPOLYGON 25,91 63,25 101,91",
+      "negativeDetected": true
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "commands": [
+          "C",
+          "UNDO",
+          "REDO"
+        ]
+      },
+      "actual": "C：绘制 C | 动作 [C] | 重做 []\nUNDO：撤销 C | 动作 [] | 重做 [C]\nREDO：重做 C | 动作 [C] | 重做 []\n最终动作：[C]\n可重做：[]\n画板：1 个图形\nDOT 63 58 18",
+      "wrongStarter": "C：绘制 C | 动作 [C] | 重做 []\nUNDO：空栈，不能撤销 | 动作 [C] | 重做 []\nREDO：无可重做动作 | 动作 [C] | 重做 []\n最终动作：[C]\n可重做：[]\n画板：1 个图形\nDOT 63 58 18",
+      "negativeDetected": true
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "commands": [
+          "UNDO",
+          "REDO"
+        ]
+      },
+      "actual": "UNDO：空栈，不能撤销 | 动作 [] | 重做 []\nREDO：无可重做动作 | 动作 [] | 重做 []\n最终动作：[]\n可重做：[]\n画板：0 个图形",
+      "wrongStarter": "UNDO：空栈，不能撤销 | 动作 [] | 重做 []\nREDO：无可重做动作 | 动作 [] | 重做 []\n最终动作：[]\n可重做：[]\n画板：0 个图形",
+      "negativeDetected": false
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "commands": [
+          "A",
+          "UNDO",
+          "B",
+          "UNDO"
+        ]
+      },
+      "actual": "A：绘制 A | 动作 [A] | 重做 []\nUNDO：撤销 A | 动作 [] | 重做 [A]\nB：绘制 B | 动作 [B] | 重做 []\nUNDO：撤销 B | 动作 [] | 重做 [B]\n最终动作：[]\n可重做：[B]\n画板：0 个图形",
+      "wrongStarter": "A：绘制 A | 动作 [A] | 重做 []\nUNDO：空栈，不能撤销 | 动作 [A] | 重做 []\nB：绘制 B | 动作 [A, B] | 重做 []\nUNDO：撤销 B | 动作 [A] | 重做 [B]\n最终动作：[A]\n可重做：[B]\n画板：1 个图形\nPOLYGON 25,91 63,25 101,91",
+      "negativeDetected": true
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "commands": []
+      },
+      "actual": "最终动作：[]\n可重做：[]\n画板：0 个图形",
+      "wrongStarter": "最终动作：[]\n可重做：[]\n画板：0 个图形",
+      "negativeDetected": false
+    }
+  ],
+  "exhaustiveSequences": 19608,
+  "practice": [
+    {
+      "inputs": {
+        "commands": [
+          "A",
+          "B",
+          "UNDO",
+          "REDO"
+        ]
+      },
+      "actual": "我的撤销画板\nA：绘制 A | 动作 [A] | 重做 []\nB：绘制 B | 动作 [A, B] | 重做 []\nUNDO：撤销 B | 动作 [A] | 重做 [B]\nREDO：重做 B | 动作 [A, B] | 重做 []\n最终动作：[A, B]\n可重做：[]\n画板：2 个图形\nPOLYGON 25,91 63,25 101,91\nPOLYGON 137,25 213,25 213,91 137,91"
+    },
+    {
+      "inputs": {
+        "commands": [
+          "A",
+          "B",
+          "UNDO",
+          "C",
+          "REDO"
+        ]
+      },
+      "actual": "我的撤销画板\nA：绘制 A | 动作 [A] | 重做 []\nB：绘制 B | 动作 [A, B] | 重做 []\nUNDO：撤销 B | 动作 [A] | 重做 [B]\nC：绘制 C | 动作 [A, C] | 重做 []\nREDO：无可重做动作 | 动作 [A, C] | 重做 []\n最终动作：[A, C]\n可重做：[]\n画板：2 个图形\nPOLYGON 25,91 63,25 101,91\nDOT 175 58 18"
+    },
+    {
+      "inputs": {
+        "commands": [
+          "A",
+          "B",
+          "C",
+          "UNDO"
+        ]
+      },
+      "actual": "我的撤销画板\nA：绘制 A | 动作 [A] | 重做 []\nB：绘制 B | 动作 [A, B] | 重做 []\nC：绘制 C | 动作 [A, B, C] | 重做 []\nUNDO：撤销 C | 动作 [A, B] | 重做 [C]\n最终动作：[A, B]\n可重做：[C]\n画板：2 个图形\nPOLYGON 25,91 63,25 101,91\nPOLYGON 137,25 213,25 213,91 137,91"
+    },
+    {
+      "inputs": {
+        "commands": [
+          "A",
+          "UNDO",
+          "UNDO"
+        ]
+      },
+      "actual": "我的撤销画板\nA：绘制 A | 动作 [A] | 重做 []\nUNDO：撤销 A | 动作 [] | 重做 [A]\nUNDO：空栈，不能撤销 | 动作 [] | 重做 [A]\n最终动作：[]\n可重做：[A]\n画板：0 个图形"
+    },
+    {
+      "inputs": {
+        "commands": [
+          "UNDO",
+          "REDO"
+        ]
+      },
+      "actual": "我的撤销画板\nUNDO：空栈，不能撤销 | 动作 [] | 重做 []\nREDO：无可重做动作 | 动作 [] | 重做 []\n最终动作：[]\n可重做：[]\n画板：0 个图形"
+    },
+    {
+      "inputs": {
+        "commands": []
+      },
+      "actual": "我的撤销画板\n最终动作：[]\n可重做：[]\n画板：0 个图形"
+    },
+    {
+      "inputs": {
+        "commands": [
+          "A",
+          "?",
+          "B",
+          "UNDO",
+          "redo"
+        ]
+      },
+      "actual": "我的撤销画板\nA：绘制 A | 动作 [A] | 重做 []\n?：未知操作，保持不变 | 动作 [A] | 重做 []\nB：绘制 B | 动作 [A, B] | 重做 []\nUNDO：撤销 B | 动作 [A] | 重做 [B]\nREDO：重做 B | 动作 [A, B] | 重做 []\n最终动作：[A, B]\n可重做：[]\n画板：2 个图形\nPOLYGON 25,91 63,25 101,91\nPOLYGON 137,25 213,25 213,91 137,91"
+    },
+    {
+      "inputs": {
+        "commands": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "A",
+          "B",
+          "C",
+          "D",
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "actual": "我的撤销画板\nA：绘制 A | 动作 [A] | 重做 []\nB：绘制 B | 动作 [A, B] | 重做 []\nC：绘制 C | 动作 [A, B, C] | 重做 []\nD：绘制 D | 动作 [A, B, C, D] | 重做 []\nA：绘制 A | 动作 [A, B, C, D, A] | 重做 []\nB：绘制 B | 动作 [A, B, C, D, A, B] | 重做 []\nC：绘制 C | 动作 [A, B, C, D, A, B, C] | 重做 []\nD：绘制 D | 动作 [A, B, C, D, A, B, C, D] | 重做 []\nA：绘制 A | 动作 [A, B, C, D, A, B, C, D, A] | 重做 []\nB：绘制 B | 动作 [A, B, C, D, A, B, C, D, A, B] | 重做 []\nC：绘制 C | 动作 [A, B, C, D, A, B, C, D, A, B, C] | 重做 []\nD：绘制 D | 动作 [A, B, C, D, A, B, C, D, A, B, C, D] | 重做 []\n最终动作：[A, B, C, D, A, B, C, D, A, B, C, D]\n可重做：[]\n画板：12 个图形\nPOLYGON 25,91 63,25 101,91\nPOLYGON 137,25 213,25 213,91 137,91\nDOT 287 58 18\nLINE 361 91 437 25\nPOLYGON 25,201 63,135 101,201\nPOLYGON 137,135 213,135 213,201 137,201\nDOT 287 168 18\nLINE 361 201 437 135\nPOLYGON 25,311 63,245 101,311\nPOLYGON 137,245 213,245 213,311 137,311\nDOT 287 278 18\nLINE 361 311 437 245"
+    },
+    {
+      "inputs": {
+        "commands": [
+          "A",
+          "B",
+          "C",
+          "UNDO",
+          "UNDO",
+          "REDO"
+        ]
+      },
+      "actual": "我的撤销画板\nA：绘制 A | 动作 [A] | 重做 []\nB：绘制 B | 动作 [A, B] | 重做 []\nC：绘制 C | 动作 [A, B, C] | 重做 []\nUNDO：撤销 C | 动作 [A, B] | 重做 [C]\nUNDO：撤销 B | 动作 [A] | 重做 [C, B]\nREDO：重做 B | 动作 [A, B] | 重做 [C]\n最终动作：[A, B]\n可重做：[C]\n画板：2 个图形\nPOLYGON 25,91 63,25 101,91\nPOLYGON 137,25 213,25 213,91 137,91"
+    },
+    {
+      "inputs": {
+        "commands": [
+          "D",
+          "UNDO",
+          "D"
+        ]
+      },
+      "actual": "我的撤销画板\nD：绘制 D | 动作 [D] | 重做 []\nUNDO：撤销 D | 动作 [] | 重做 [D]\nD：绘制 D | 动作 [D] | 重做 []\n最终动作：[D]\n可重做：[]\n画板：1 个图形\nLINE 25 91 101 25"
+    }
+  ],
+  "practiceUnrepaired": "A：绘制 A | 动作 [A] | 重做 []\nB：绘制 B | 动作 [A, B] | 重做 []\nUNDO：撤销 B | 动作 [A] | 重做 [B]\nC：绘制 C | 动作 [A, C] | 重做 [B]\nREDO：重做 B | 动作 [A, C, B] | 重做 []\n最终动作：[A, C, B]\n可重做：[]\n画板：3 个图形\nPOLYGON 25,91 63,25 101,91\nDOT 175 58 18\nPOLYGON 249,25 325,25 325,91 249,91",
+  "demoActual": "A：绘制 A | 动作 [A] | 重做 []\nB：绘制 B | 动作 [A, B] | 重做 []\nC：绘制 C | 动作 [A, B, C] | 重做 []\nUNDO：撤销 C | 动作 [A, B] | 重做 [C]\n最终动作：[A, B]\n可重做：[C]\n画板：2 个图形\nPOLYGON 25,91 63,25 101,91\nPOLYGON 137,25 213,25 213,91 137,91"
+}

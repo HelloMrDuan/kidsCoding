@@ -1,0 +1,192 @@
+{
+  "reference": "from collections import deque\n\ndef show(tickets):\n    return \"[\" + \", \".join(f\"{name}#{number}\" for name,number in tickets) + \"]\"\n\ndef run_queue(commands):\n    normal = deque()\n    priority = deque()\n    served = []\n    serial = 0\n    messages = []\n    for raw in commands:\n        action = raw.upper()\n        if action in (\"A\",\"B\",\"C\",\"D\",\"P-A\",\"P-B\",\"P-C\",\"P-D\"):\n            serial += 1\n            if action.startswith(\"P-\"):\n                ticket = (action, serial)\n                priority.append(ticket)\n                event = f\"优先取号 {action}#{serial}\"\n            else:\n                ticket = (action, serial)\n                normal.append(ticket)\n                event = f\"普通取号 {action}#{serial}\"\n        elif action == \"SERVE\":\n            if priority:\n                ticket = priority.popleft()\n                served.append(ticket)\n                event = f\"服务 {ticket[0]}#{ticket[1]}\"\n            elif normal:\n                ticket = normal.popleft()\n                served.append(ticket)\n                event = f\"服务 {ticket[0]}#{ticket[1]}\"\n            else:\n                event = \"空队列，等待下一位\"\n        else:\n            event = \"未知操作，保持不变\"\n        messages.append(f\"{action}：{event} | 普通 {show(normal)} | 优先 {show(priority)}\")\n    return list(normal), list(priority), served, messages, serial\n\ndef draw_row(tickets, baseline, triangle):\n    if not tickets:\n        return\n    print(f\"LINE 20 {baseline} 460 {baseline}\")\n    step = 420 // max(1,len(tickets))\n    bar = max(10,min(48,step-8))\n    for i,ticket in enumerate(tickets):\n        x = 30 + step*i + (step-bar)//2\n        y = baseline-60\n        if triangle:\n            print(f\"POLYGON {x},{baseline} {x+bar//2},{y} {x+bar},{baseline}\")\n        else:\n            print(f\"POLYGON {x},{baseline} {x},{y} {x+bar},{y} {x+bar},{baseline}\")\n\ndef experiment(commands):\n    normal,priority,served,messages,total = run_queue(commands)\n    for message in messages:\n        print(message)\n    print(f\"普通等待：{show(normal)}\")\n    print(f\"优先等待：{show(priority)}\")\n    print(\"叫号顺序：[\" + \", \".join(name for name,number in served) + \"]\")\n    print(f\"服务票号：{show(served)}\")\n    complete = sorted([t[1] for t in normal + priority + served]) == list(range(1,total+1))\n    print(f\"取号记录完整：{'是' if complete else '否'}\")\n    print(\"上排普通队列，下排优先队列；队首在左。\")\n    draw_row(normal,130,False)\n    draw_row(priority,270,True)\n\nexperiment(commands)",
+  "lesson": {
+    "id": "P2-U2-L02",
+    "title": "排队取号系统",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "上一课撤销用后进先出的栈。游乐园取号恰好相反，先到的人应先被叫号，这叫先进先出的队列。",
+    "objectives": [
+      "用 collections.deque 保存普通取号，append 入队、popleft 出队。",
+      "A、B、C依次取号后依次服务A、B、C，最后一位和空队列也正确。",
+      "独立加入优先通道，保持两个通道各自先后顺序和每张票号不丢失。"
+    ],
+    "story": "游乐园窗口给到达的虚拟游客 A、B、C、D 发连续票号。输入 SERVE 叫下一位；P-A 等是虚拟优先票，不使用真实身份。",
+    "concept": "deque 的右端 append 入队，左端 popleft 出队，pop 从右端取走最新，和队列规则相反。服务前检查队列非空。扩展用两条队列：本例优先队先服务，但普通队内部原先到达顺序不变，每个入队动作获得唯一序号。本模型只演示优先策略，不宣称消除长期等待。上排普通、下排优先，左边是队首。",
+    "summary": "队列先进先出，用 append 和 popleft。区分栈的 pop 与队列的 popleft，核对最后一位、空队列和两通道内部顺序。优先策略不应破坏普通队列的相对次序。",
+    "next": {
+      "id": "P2-U2-L03",
+      "title": "集合去重"
+    },
+    "fields": [
+      {
+        "key": "commands",
+        "label": "取号动作（A/B/C/D/P-A等/SERVE，最多12项）",
+        "kind": "texts",
+        "initial": "A,B,C,SERVE,SERVE,SERVE"
+      }
+    ],
+    "demo": {
+      "source": "from collections import deque\n\ndef show(tickets):\n    return \"[\" + \", \".join(f\"{name}#{number}\" for name,number in tickets) + \"]\"\n\ndef run_queue(commands):\n    normal = deque()\n    priority = deque()\n    served = []\n    serial = 0\n    messages = []\n    for raw in commands:\n        action = raw.upper()\n        if action in (\"A\",\"B\",\"C\",\"D\",\"P-A\",\"P-B\",\"P-C\",\"P-D\"):\n            serial += 1\n            if action.startswith(\"P-\"):\n                ticket = (action, serial)\n                priority.append(ticket)\n                event = f\"优先取号 {action}#{serial}\"\n            else:\n                ticket = (action, serial)\n                normal.append(ticket)\n                event = f\"普通取号 {action}#{serial}\"\n        elif action == \"SERVE\":\n            if priority:\n                ticket = priority.popleft()\n                served.append(ticket)\n                event = f\"服务 {ticket[0]}#{ticket[1]}\"\n            elif normal:\n                ticket = normal.popleft()\n                served.append(ticket)\n                event = f\"服务 {ticket[0]}#{ticket[1]}\"\n            else:\n                event = \"空队列，等待下一位\"\n        else:\n            event = \"未知操作，保持不变\"\n        messages.append(f\"{action}：{event} | 普通 {show(normal)} | 优先 {show(priority)}\")\n    return list(normal), list(priority), served, messages, serial\n\ndef draw_row(tickets, baseline, triangle):\n    if not tickets:\n        return\n    print(f\"LINE 20 {baseline} 460 {baseline}\")\n    step = 420 // max(1,len(tickets))\n    bar = max(10,min(48,step-8))\n    for i,ticket in enumerate(tickets):\n        x = 30 + step*i + (step-bar)//2\n        y = baseline-60\n        if triangle:\n            print(f\"POLYGON {x},{baseline} {x+bar//2},{y} {x+bar},{baseline}\")\n        else:\n            print(f\"POLYGON {x},{baseline} {x},{y} {x+bar},{y} {x+bar},{baseline}\")\n\ndef experiment(commands):\n    normal,priority,served,messages,total = run_queue(commands)\n    for message in messages:\n        print(message)\n    print(f\"普通等待：{show(normal)}\")\n    print(f\"优先等待：{show(priority)}\")\n    print(\"叫号顺序：[\" + \", \".join(name for name,number in served) + \"]\")\n    print(f\"服务票号：{show(served)}\")\n    complete = sorted([t[1] for t in normal + priority + served]) == list(range(1,total+1))\n    print(f\"取号记录完整：{'是' if complete else '否'}\")\n    print(\"上排普通队列，下排优先队列；队首在左。\")\n    draw_row(normal,130,False)\n    draw_row(priority,270,True)\n\nexperiment(commands)",
+      "inputs": {
+        "commands": [
+          "A",
+          "B",
+          "C",
+          "SERVE",
+          "SERVE",
+          "SERVE"
+        ]
+      }
+    },
+    "gates": [
+      {
+        "title": "先到的票先叫",
+        "prompt": "错误程序用 pop 从队尾取出最近票，形成插队。改为从队首 popleft，复查A、B、C及交错到达与服务。",
+        "starter": "from collections import deque\n\ndef show(tickets):\n    return \"[\" + \", \".join(f\"{name}#{number}\" for name,number in tickets) + \"]\"\n\ndef run_queue(commands):\n    normal = deque()\n    priority = deque()\n    served = []\n    serial = 0\n    messages = []\n    for raw in commands:\n        action = raw.upper()\n        if action in (\"A\",\"B\",\"C\",\"D\",\"P-A\",\"P-B\",\"P-C\",\"P-D\"):\n            serial += 1\n            if action.startswith(\"P-\"):\n                ticket = (action, serial)\n                priority.append(ticket)\n                event = f\"优先取号 {action}#{serial}\"\n            else:\n                ticket = (action, serial)\n                normal.append(ticket)\n                event = f\"普通取号 {action}#{serial}\"\n        elif action == \"SERVE\":\n            if priority:\n                ticket = priority.popleft()\n                served.append(ticket)\n                event = f\"服务 {ticket[0]}#{ticket[1]}\"\n            elif normal:\n                ticket = normal.pop()\n                served.append(ticket)\n                event = f\"服务 {ticket[0]}#{ticket[1]}\"\n            else:\n                event = \"空队列，等待下一位\"\n        else:\n            event = \"未知操作，保持不变\"\n        messages.append(f\"{action}：{event} | 普通 {show(normal)} | 优先 {show(priority)}\")\n    return list(normal), list(priority), served, messages, serial\n\ndef draw_row(tickets, baseline, triangle):\n    if not tickets:\n        return\n    print(f\"LINE 20 {baseline} 460 {baseline}\")\n    step = 420 // max(1,len(tickets))\n    bar = max(10,min(48,step-8))\n    for i,ticket in enumerate(tickets):\n        x = 30 + step*i + (step-bar)//2\n        y = baseline-60\n        if triangle:\n            print(f\"POLYGON {x},{baseline} {x+bar//2},{y} {x+bar},{baseline}\")\n        else:\n            print(f\"POLYGON {x},{baseline} {x},{y} {x+bar},{y} {x+bar},{baseline}\")\n\ndef experiment(commands):\n    normal,priority,served,messages,total = run_queue(commands)\n    for message in messages:\n        print(message)\n    print(f\"普通等待：{show(normal)}\")\n    print(f\"优先等待：{show(priority)}\")\n    print(\"叫号顺序：[\" + \", \".join(name for name,number in served) + \"]\")\n    print(f\"服务票号：{show(served)}\")\n    complete = sorted([t[1] for t in normal + priority + served]) == list(range(1,total+1))\n    print(f\"取号记录完整：{'是' if complete else '否'}\")\n    print(\"上排普通队列，下排优先队列；队首在左。\")\n    draw_row(normal,130,False)\n    draw_row(priority,270,True)\n\nexperiment(commands)",
+        "hints": [
+          "append把票加到右端队尾。",
+          "pop() 从右端取出，最后来到的反而先走。",
+          "用 normal.popleft() 从左端取出最早到达的普通票。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "commands": [
+                "A",
+                "B",
+                "C",
+                "SERVE",
+                "SERVE",
+                "SERVE"
+              ]
+            },
+            "output": "A：普通取号 A#1 | 普通 [A#1] | 优先 []\nB：普通取号 B#2 | 普通 [A#1, B#2] | 优先 []\nC：普通取号 C#3 | 普通 [A#1, B#2, C#3] | 优先 []\nSERVE：服务 A#1 | 普通 [B#2, C#3] | 优先 []\nSERVE：服务 B#2 | 普通 [C#3] | 优先 []\nSERVE：服务 C#3 | 普通 [] | 优先 []\n普通等待：[]\n优先等待：[]\n叫号顺序：[A, B, C]\n服务票号：[A#1, B#2, C#3]\n取号记录完整：是\n上排普通队列，下排优先队列；队首在左。"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "A",
+                "B",
+                "SERVE",
+                "C",
+                "SERVE",
+                "SERVE"
+              ]
+            },
+            "output": "A：普通取号 A#1 | 普通 [A#1] | 优先 []\nB：普通取号 B#2 | 普通 [A#1, B#2] | 优先 []\nSERVE：服务 A#1 | 普通 [B#2] | 优先 []\nC：普通取号 C#3 | 普通 [B#2, C#3] | 优先 []\nSERVE：服务 B#2 | 普通 [C#3] | 优先 []\nSERVE：服务 C#3 | 普通 [] | 优先 []\n普通等待：[]\n优先等待：[]\n叫号顺序：[A, B, C]\n服务票号：[A#1, B#2, C#3]\n取号记录完整：是\n上排普通队列，下排优先队列；队首在左。"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "A",
+                "A",
+                "B",
+                "SERVE"
+              ]
+            },
+            "output": "A：普通取号 A#1 | 普通 [A#1] | 优先 []\nA：普通取号 A#2 | 普通 [A#1, A#2] | 优先 []\nB：普通取号 B#3 | 普通 [A#1, A#2, B#3] | 优先 []\nSERVE：服务 A#1 | 普通 [A#2, B#3] | 优先 []\n普通等待：[A#2, B#3]\n优先等待：[]\n叫号顺序：[A]\n服务票号：[A#1]\n取号记录完整：是\n上排普通队列，下排优先队列；队首在左。\nLINE 20 130 460 130\nPOLYGON 111,130 111,70 159,70 159,130\nPOLYGON 321,130 321,70 369,70 369,130"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "D",
+                "A",
+                "C",
+                "SERVE"
+              ]
+            },
+            "output": "D：普通取号 D#1 | 普通 [D#1] | 优先 []\nA：普通取号 A#2 | 普通 [D#1, A#2] | 优先 []\nC：普通取号 C#3 | 普通 [D#1, A#2, C#3] | 优先 []\nSERVE：服务 D#1 | 普通 [A#2, C#3] | 优先 []\n普通等待：[A#2, C#3]\n优先等待：[]\n叫号顺序：[D]\n服务票号：[D#1]\n取号记录完整：是\n上排普通队列，下排优先队列；队首在左。\nLINE 20 130 460 130\nPOLYGON 111,130 111,70 159,70 159,130\nPOLYGON 321,130 321,70 369,70 369,130"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "SERVE"
+              ]
+            },
+            "output": "SERVE：空队列，等待下一位 | 普通 [] | 优先 []\n普通等待：[]\n优先等待：[]\n叫号顺序：[]\n服务票号：[]\n取号记录完整：是\n上排普通队列，下排优先队列；队首在左。"
+          },
+          {
+            "inputs": {
+              "commands": []
+            },
+            "output": "普通等待：[]\n优先等待：[]\n叫号顺序：[]\n服务票号：[]\n取号记录完整：是\n上排普通队列，下排优先队列；队首在左。"
+          }
+        ]
+      },
+      {
+        "title": "最后一位和空队列",
+        "prompt": "错误程序要求普通队至少有两张票，导致最后一位永远得不到服务。修复非空条件，叫完最后一位后再服务一次应该提示等待，不能报错。",
+        "starter": "from collections import deque\n\ndef show(tickets):\n    return \"[\" + \", \".join(f\"{name}#{number}\" for name,number in tickets) + \"]\"\n\ndef run_queue(commands):\n    normal = deque()\n    priority = deque()\n    served = []\n    serial = 0\n    messages = []\n    for raw in commands:\n        action = raw.upper()\n        if action in (\"A\",\"B\",\"C\",\"D\",\"P-A\",\"P-B\",\"P-C\",\"P-D\"):\n            serial += 1\n            if action.startswith(\"P-\"):\n                ticket = (action, serial)\n                priority.append(ticket)\n                event = f\"优先取号 {action}#{serial}\"\n            else:\n                ticket = (action, serial)\n                normal.append(ticket)\n                event = f\"普通取号 {action}#{serial}\"\n        elif action == \"SERVE\":\n            if priority:\n                ticket = priority.popleft()\n                served.append(ticket)\n                event = f\"服务 {ticket[0]}#{ticket[1]}\"\n            elif len(normal) > 1:\n                ticket = normal.popleft()\n                served.append(ticket)\n                event = f\"服务 {ticket[0]}#{ticket[1]}\"\n            else:\n                event = \"空队列，等待下一位\"\n        else:\n            event = \"未知操作，保持不变\"\n        messages.append(f\"{action}：{event} | 普通 {show(normal)} | 优先 {show(priority)}\")\n    return list(normal), list(priority), served, messages, serial\n\ndef draw_row(tickets, baseline, triangle):\n    if not tickets:\n        return\n    print(f\"LINE 20 {baseline} 460 {baseline}\")\n    step = 420 // max(1,len(tickets))\n    bar = max(10,min(48,step-8))\n    for i,ticket in enumerate(tickets):\n        x = 30 + step*i + (step-bar)//2\n        y = baseline-60\n        if triangle:\n            print(f\"POLYGON {x},{baseline} {x+bar//2},{y} {x+bar},{baseline}\")\n        else:\n            print(f\"POLYGON {x},{baseline} {x},{y} {x+bar},{y} {x+bar},{baseline}\")\n\ndef experiment(commands):\n    normal,priority,served,messages,total = run_queue(commands)\n    for message in messages:\n        print(message)\n    print(f\"普通等待：{show(normal)}\")\n    print(f\"优先等待：{show(priority)}\")\n    print(\"叫号顺序：[\" + \", \".join(name for name,number in served) + \"]\")\n    print(f\"服务票号：{show(served)}\")\n    complete = sorted([t[1] for t in normal + priority + served]) == list(range(1,total+1))\n    print(f\"取号记录完整：{'是' if complete else '否'}\")\n    print(\"上排普通队列，下排优先队列；队首在左。\")\n    draw_row(normal,130,False)\n    draw_row(priority,270,True)\n\nexperiment(commands)",
+        "hints": [
+          "队列只剩一张票，仍然可以出队。",
+          "只有长度为0时才不能 popleft。",
+          "使用 elif normal:，空队列落入等待提示分支。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "commands": [
+                "A",
+                "SERVE"
+              ]
+            },
+            "output": "A：普通取号 A#1 | 普通 [A#1] | 优先 []\nSERVE：服务 A#1 | 普通 [] | 优先 []\n普通等待：[]\n优先等待：[]\n叫号顺序：[A]\n服务票号：[A#1]\n取号记录完整：是\n上排普通队列，下排优先队列；队首在左。"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "A",
+                "B",
+                "SERVE",
+                "SERVE",
+                "SERVE"
+              ]
+            },
+            "output": "A：普通取号 A#1 | 普通 [A#1] | 优先 []\nB：普通取号 B#2 | 普通 [A#1, B#2] | 优先 []\nSERVE：服务 A#1 | 普通 [B#2] | 优先 []\nSERVE：服务 B#2 | 普通 [] | 优先 []\nSERVE：空队列，等待下一位 | 普通 [] | 优先 []\n普通等待：[]\n优先等待：[]\n叫号顺序：[A, B]\n服务票号：[A#1, B#2]\n取号记录完整：是\n上排普通队列，下排优先队列；队首在左。"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "A",
+                "P-A",
+                "SERVE",
+                "SERVE"
+              ]
+            },
+            "output": "A：普通取号 A#1 | 普通 [A#1] | 优先 []\nP-A：优先取号 P-A#2 | 普通 [A#1] | 优先 [P-A#2]\nSERVE：服务 P-A#2 | 普通 [A#1] | 优先 []\nSERVE：服务 A#1 | 普通 [] | 优先 []\n普通等待：[]\n优先等待：[]\n叫号顺序：[P-A, A]\n服务票号：[P-A#2, A#1]\n取号记录完整：是\n上排普通队列，下排优先队列；队首在左。"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "SERVE",
+                "A",
+                "SERVE"
+              ]
+            },
+            "output": "SERVE：空队列，等待下一位 | 普通 [] | 优先 []\nA：普通取号 A#1 | 普通 [A#1] | 优先 []\nSERVE：服务 A#1 | 普通 [] | 优先 []\n普通等待：[]\n优先等待：[]\n叫号顺序：[A]\n服务票号：[A#1]\n取号记录完整：是\n上排普通队列，下排优先队列；队首在左。"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "D",
+                "SERVE"
+              ]
+            },
+            "output": "D：普通取号 D#1 | 普通 [D#1] | 优先 []\nSERVE：服务 D#1 | 普通 [] | 优先 []\n普通等待：[]\n优先等待：[]\n叫号顺序：[D]\n服务票号：[D#1]\n取号记录完整：是\n上排普通队列，下排优先队列；队首在左。"
+          },
+          {
+            "inputs": {
+              "commands": []
+            },
+            "output": "普通等待：[]\n优先等待：[]\n叫号顺序：[]\n服务票号：[]\n取号记录完整：是\n上排普通队列，下排优先队列；队首在左。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给游乐园窗口取名，修复优先队只有普通队为空才服务的错误。用 A,B,P-A,P-B,SERVE,SERVE,SERVE,SERVE 验证优先通道顺序和普通通道顺序，再自选一组交错入队、空服务与重复代号，检查每张票的唯一序号和原队列次序。说明本例优先策略的限制。",
+      "starter": "from collections import deque\n\ndef show(tickets):\n    return \"[\" + \", \".join(f\"{name}#{number}\" for name,number in tickets) + \"]\"\n\ndef run_queue(commands):\n    normal = deque()\n    priority = deque()\n    served = []\n    serial = 0\n    messages = []\n    for raw in commands:\n        action = raw.upper()\n        if action in (\"A\",\"B\",\"C\",\"D\",\"P-A\",\"P-B\",\"P-C\",\"P-D\"):\n            serial += 1\n            if action.startswith(\"P-\"):\n                ticket = (action, serial)\n                priority.append(ticket)\n                event = f\"优先取号 {action}#{serial}\"\n            else:\n                ticket = (action, serial)\n                normal.append(ticket)\n                event = f\"普通取号 {action}#{serial}\"\n        elif action == \"SERVE\":\n            if priority and not normal:  # TODO: 优先队列先服务\n                ticket = priority.popleft()\n                served.append(ticket)\n                event = f\"服务 {ticket[0]}#{ticket[1]}\"\n            elif normal:\n                ticket = normal.popleft()\n                served.append(ticket)\n                event = f\"服务 {ticket[0]}#{ticket[1]}\"\n            else:\n                event = \"空队列，等待下一位\"\n        else:\n            event = \"未知操作，保持不变\"\n        messages.append(f\"{action}：{event} | 普通 {show(normal)} | 优先 {show(priority)}\")\n    return list(normal), list(priority), served, messages, serial\n\ndef draw_row(tickets, baseline, triangle):\n    if not tickets:\n        return\n    print(f\"LINE 20 {baseline} 460 {baseline}\")\n    step = 420 // max(1,len(tickets))\n    bar = max(10,min(48,step-8))\n    for i,ticket in enumerate(tickets):\n        x = 30 + step*i + (step-bar)//2\n        y = baseline-60\n        if triangle:\n            print(f\"POLYGON {x},{baseline} {x+bar//2},{y} {x+bar},{baseline}\")\n        else:\n            print(f\"POLYGON {x},{baseline} {x},{y} {x+bar},{y} {x+bar},{baseline}\")\n\ndef experiment(commands):\n    normal,priority,served,messages,total = run_queue(commands)\n    for message in messages:\n        print(message)\n    print(f\"普通等待：{show(normal)}\")\n    print(f\"优先等待：{show(priority)}\")\n    print(\"叫号顺序：[\" + \", \".join(name for name,number in served) + \"]\")\n    print(f\"服务票号：{show(served)}\")\n    complete = sorted([t[1] for t in normal + priority + served]) == list(range(1,total+1))\n    print(f\"取号记录完整：{'是' if complete else '否'}\")\n    print(\"上排普通队列，下排优先队列；队首在左。\")\n    draw_row(normal,130,False)\n    draw_row(priority,270,True)\n\nexperiment(commands)"
+    }
+  }
+}

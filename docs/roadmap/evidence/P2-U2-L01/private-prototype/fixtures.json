@@ -1,0 +1,187 @@
+{
+  "reference": "def show(stack):\n    return \"[\" + \", \".join(stack) + \"]\"\n\ndef run_actions(commands):\n    history = []\n    undone = []\n    messages = []\n    for raw in commands:\n        action = raw.upper()\n        if action in (\"A\",\"B\",\"C\",\"D\"):\n            history.append(action)\n            undone.clear()\n            event = \"绘制 \" + action\n        elif action == \"UNDO\":\n            if history:\n                undone.append(history.pop())\n                event = \"撤销 \" + undone[-1]\n            else:\n                event = \"空栈，不能撤销\"\n        elif action == \"REDO\":\n            if undone:\n                history.append(undone.pop())\n                event = \"重做 \" + history[-1]\n            else:\n                event = \"无可重做动作\"\n        else:\n            event = \"未知操作，保持不变\"\n        messages.append(f\"{action}：{event} | 动作 {show(history)} | 重做 {show(undone)}\")\n    return history, undone, messages\n\ndef draw(history):\n    for i, shape in enumerate(history):\n        x = 25 + (i % 4) * 112\n        y = 25 + (i // 4) * 110\n        if shape == \"A\":\n            print(f\"POLYGON {x},{y+66} {x+38},{y} {x+76},{y+66}\")\n        elif shape == \"B\":\n            print(f\"POLYGON {x},{y} {x+76},{y} {x+76},{y+66} {x},{y+66}\")\n        elif shape == \"C\":\n            print(f\"DOT {x+38} {y+33} 18\")\n        elif shape == \"D\":\n            print(f\"LINE {x} {y+66} {x+76} {y}\")\n\ndef experiment(commands):\n    history, undone, messages = run_actions(commands)\n    for message in messages:\n        print(message)\n    print(f\"最终动作：{show(history)}\")\n    print(f\"可重做：{show(undone)}\")\n    print(f\"画板：{len(history)} 个图形\")\n    draw(history)\n\nexperiment(commands)",
+  "lesson": {
+    "id": "P2-U2-L01",
+    "title": "用栈撤销操作",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "之前把输入拆成不同排序和查找规则。今天画板里最后画的图形要最先撤销，这个后进先出的结构叫栈。",
+    "objectives": [
+      "把绘画拆成动作入栈、撤销弹栈和根据现存动作重画三个部分。",
+      "执行 A、B、C 再 UNDO 得到 A、B，空栈撤销安全无报错。",
+      "探索 REDO 重做和新绘画清除旧重做动作，编排原创图形序列。"
+    ],
+    "story": "画板上 A 画三角形，B 画方块，C 画圆点，D 画斜线。每个动作入栈；画错时撤销最近的一笔，而不是最早的一笔。",
+    "concept": "Python 列表末尾是栈顶。append 把新动作推入栈顶，pop() 取走最后一项，pop(0) 反而取走最早的动作。弹出前先检查列表非空。撤销的动作进入另一份重做栈，REDO 从其栈顶恢复；如果先画了新图形，旧的重做路径要清空。图形由当前保存的真实动作重画，不是预先做好的画。",
+    "summary": "栈是后进先出。撤销和重做都先检查是否有元素，重做栈只记录可恢复的路径；新动作会切断原路径。用真实动作列表解释画板的所有变化。",
+    "next": {
+      "id": "P2-U2-L02",
+      "title": "排队取号系统"
+    },
+    "fields": [
+      {
+        "key": "commands",
+        "label": "动作序列（A/B/C/D/UNDO/REDO，最多12项）",
+        "kind": "texts",
+        "initial": "A,B,C,UNDO"
+      }
+    ],
+    "demo": {
+      "source": "def show(stack):\n    return \"[\" + \", \".join(stack) + \"]\"\n\ndef run_actions(commands):\n    history = []\n    undone = []\n    messages = []\n    for raw in commands:\n        action = raw.upper()\n        if action in (\"A\",\"B\",\"C\",\"D\"):\n            history.append(action)\n            undone.clear()\n            event = \"绘制 \" + action\n        elif action == \"UNDO\":\n            if history:\n                undone.append(history.pop())\n                event = \"撤销 \" + undone[-1]\n            else:\n                event = \"空栈，不能撤销\"\n        elif action == \"REDO\":\n            if undone:\n                history.append(undone.pop())\n                event = \"重做 \" + history[-1]\n            else:\n                event = \"无可重做动作\"\n        else:\n            event = \"未知操作，保持不变\"\n        messages.append(f\"{action}：{event} | 动作 {show(history)} | 重做 {show(undone)}\")\n    return history, undone, messages\n\ndef draw(history):\n    for i, shape in enumerate(history):\n        x = 25 + (i % 4) * 112\n        y = 25 + (i // 4) * 110\n        if shape == \"A\":\n            print(f\"POLYGON {x},{y+66} {x+38},{y} {x+76},{y+66}\")\n        elif shape == \"B\":\n            print(f\"POLYGON {x},{y} {x+76},{y} {x+76},{y+66} {x},{y+66}\")\n        elif shape == \"C\":\n            print(f\"DOT {x+38} {y+33} 18\")\n        elif shape == \"D\":\n            print(f\"LINE {x} {y+66} {x+76} {y}\")\n\ndef experiment(commands):\n    history, undone, messages = run_actions(commands)\n    for message in messages:\n        print(message)\n    print(f\"最终动作：{show(history)}\")\n    print(f\"可重做：{show(undone)}\")\n    print(f\"画板：{len(history)} 个图形\")\n    draw(history)\n\nexperiment(commands)",
+      "inputs": {
+        "commands": [
+          "A",
+          "B",
+          "C",
+          "UNDO"
+        ]
+      }
+    },
+    "gates": [
+      {
+        "title": "最后画的最先撤销",
+        "prompt": "错误代码用了 pop(0)，撤销的是第一笔。改为从栈顶弹出，并观察 A、B、C 撤销后仍是 A、B；再次撤销或重做也要符合后进先出。",
+        "starter": "def show(stack):\n    return \"[\" + \", \".join(stack) + \"]\"\n\ndef run_actions(commands):\n    history = []\n    undone = []\n    messages = []\n    for raw in commands:\n        action = raw.upper()\n        if action in (\"A\",\"B\",\"C\",\"D\"):\n            history.append(action)\n            undone.clear()\n            event = \"绘制 \" + action\n        elif action == \"UNDO\":\n            if history:\n                undone.append(history.pop(0))\n                event = \"撤销 \" + undone[-1]\n            else:\n                event = \"空栈，不能撤销\"\n        elif action == \"REDO\":\n            if undone:\n                history.append(undone.pop())\n                event = \"重做 \" + history[-1]\n            else:\n                event = \"无可重做动作\"\n        else:\n            event = \"未知操作，保持不变\"\n        messages.append(f\"{action}：{event} | 动作 {show(history)} | 重做 {show(undone)}\")\n    return history, undone, messages\n\ndef draw(history):\n    for i, shape in enumerate(history):\n        x = 25 + (i % 4) * 112\n        y = 25 + (i // 4) * 110\n        if shape == \"A\":\n            print(f\"POLYGON {x},{y+66} {x+38},{y} {x+76},{y+66}\")\n        elif shape == \"B\":\n            print(f\"POLYGON {x},{y} {x+76},{y} {x+76},{y+66} {x},{y+66}\")\n        elif shape == \"C\":\n            print(f\"DOT {x+38} {y+33} 18\")\n        elif shape == \"D\":\n            print(f\"LINE {x} {y+66} {x+76} {y}\")\n\ndef experiment(commands):\n    history, undone, messages = run_actions(commands)\n    for message in messages:\n        print(message)\n    print(f\"最终动作：{show(history)}\")\n    print(f\"可重做：{show(undone)}\")\n    print(f\"画板：{len(history)} 个图形\")\n    draw(history)\n\nexperiment(commands)",
+        "hints": [
+          "第一笔在列表下标0；最后一笔在末尾。",
+          "pop(0) 取走最早一项。",
+          "用 history.pop()，把弹出的实际栈顶存进 undone 重做栈。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "commands": [
+                "A",
+                "B",
+                "C",
+                "UNDO"
+              ]
+            },
+            "output": "A：绘制 A | 动作 [A] | 重做 []\nB：绘制 B | 动作 [A, B] | 重做 []\nC：绘制 C | 动作 [A, B, C] | 重做 []\nUNDO：撤销 C | 动作 [A, B] | 重做 [C]\n最终动作：[A, B]\n可重做：[C]\n画板：2 个图形\nPOLYGON 25,91 63,25 101,91\nPOLYGON 137,25 213,25 213,91 137,91"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "A",
+                "B",
+                "C",
+                "UNDO",
+                "UNDO"
+              ]
+            },
+            "output": "A：绘制 A | 动作 [A] | 重做 []\nB：绘制 B | 动作 [A, B] | 重做 []\nC：绘制 C | 动作 [A, B, C] | 重做 []\nUNDO：撤销 C | 动作 [A, B] | 重做 [C]\nUNDO：撤销 B | 动作 [A] | 重做 [C, B]\n最终动作：[A]\n可重做：[C, B]\n画板：1 个图形\nPOLYGON 25,91 63,25 101,91"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "D",
+                "C",
+                "UNDO",
+                "REDO"
+              ]
+            },
+            "output": "D：绘制 D | 动作 [D] | 重做 []\nC：绘制 C | 动作 [D, C] | 重做 []\nUNDO：撤销 C | 动作 [D] | 重做 [C]\nREDO：重做 C | 动作 [D, C] | 重做 []\n最终动作：[D, C]\n可重做：[]\n画板：2 个图形\nLINE 25 91 101 25\nDOT 175 58 18"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "A",
+                "A",
+                "B",
+                "UNDO"
+              ]
+            },
+            "output": "A：绘制 A | 动作 [A] | 重做 []\nA：绘制 A | 动作 [A, A] | 重做 []\nB：绘制 B | 动作 [A, A, B] | 重做 []\nUNDO：撤销 B | 动作 [A, A] | 重做 [B]\n最终动作：[A, A]\n可重做：[B]\n画板：2 个图形\nPOLYGON 25,91 63,25 101,91\nPOLYGON 137,91 175,25 213,91"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "UNDO"
+              ]
+            },
+            "output": "UNDO：空栈，不能撤销 | 动作 [] | 重做 []\n最终动作：[]\n可重做：[]\n画板：0 个图形"
+          },
+          {
+            "inputs": {
+              "commands": []
+            },
+            "output": "最终动作：[]\n可重做：[]\n画板：0 个图形"
+          }
+        ]
+      },
+      {
+        "title": "处理最后一个动作与空栈",
+        "prompt": "错误版本只有至少两笔时才撤销，最后一笔一直留在画板。修复条件为非空即可，连续撤销到空画板并再撤销一次，确保无报错和新动作可重做。",
+        "starter": "def show(stack):\n    return \"[\" + \", \".join(stack) + \"]\"\n\ndef run_actions(commands):\n    history = []\n    undone = []\n    messages = []\n    for raw in commands:\n        action = raw.upper()\n        if action in (\"A\",\"B\",\"C\",\"D\"):\n            history.append(action)\n            undone.clear()\n            event = \"绘制 \" + action\n        elif action == \"UNDO\":\n            if len(history) > 1:\n                undone.append(history.pop())\n                event = \"撤销 \" + undone[-1]\n            else:\n                event = \"空栈，不能撤销\"\n        elif action == \"REDO\":\n            if undone:\n                history.append(undone.pop())\n                event = \"重做 \" + history[-1]\n            else:\n                event = \"无可重做动作\"\n        else:\n            event = \"未知操作，保持不变\"\n        messages.append(f\"{action}：{event} | 动作 {show(history)} | 重做 {show(undone)}\")\n    return history, undone, messages\n\ndef draw(history):\n    for i, shape in enumerate(history):\n        x = 25 + (i % 4) * 112\n        y = 25 + (i // 4) * 110\n        if shape == \"A\":\n            print(f\"POLYGON {x},{y+66} {x+38},{y} {x+76},{y+66}\")\n        elif shape == \"B\":\n            print(f\"POLYGON {x},{y} {x+76},{y} {x+76},{y+66} {x},{y+66}\")\n        elif shape == \"C\":\n            print(f\"DOT {x+38} {y+33} 18\")\n        elif shape == \"D\":\n            print(f\"LINE {x} {y+66} {x+76} {y}\")\n\ndef experiment(commands):\n    history, undone, messages = run_actions(commands)\n    for message in messages:\n        print(message)\n    print(f\"最终动作：{show(history)}\")\n    print(f\"可重做：{show(undone)}\")\n    print(f\"画板：{len(history)} 个图形\")\n    draw(history)\n\nexperiment(commands)",
+        "hints": [
+          "只有一笔时仍然有栈顶。",
+          "检查条件是有没有元素，不是有几笔。",
+          "使用 if history:，空栈时进入提示分支，不执行 pop()。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "commands": [
+                "A",
+                "UNDO"
+              ]
+            },
+            "output": "A：绘制 A | 动作 [A] | 重做 []\nUNDO：撤销 A | 动作 [] | 重做 [A]\n最终动作：[]\n可重做：[A]\n画板：0 个图形"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "A",
+                "B",
+                "UNDO",
+                "UNDO",
+                "UNDO"
+              ]
+            },
+            "output": "A：绘制 A | 动作 [A] | 重做 []\nB：绘制 B | 动作 [A, B] | 重做 []\nUNDO：撤销 B | 动作 [A] | 重做 [B]\nUNDO：撤销 A | 动作 [] | 重做 [B, A]\nUNDO：空栈，不能撤销 | 动作 [] | 重做 [B, A]\n最终动作：[]\n可重做：[B, A]\n画板：0 个图形"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "C",
+                "UNDO",
+                "REDO"
+              ]
+            },
+            "output": "C：绘制 C | 动作 [C] | 重做 []\nUNDO：撤销 C | 动作 [] | 重做 [C]\nREDO：重做 C | 动作 [C] | 重做 []\n最终动作：[C]\n可重做：[]\n画板：1 个图形\nDOT 63 58 18"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "UNDO",
+                "REDO"
+              ]
+            },
+            "output": "UNDO：空栈，不能撤销 | 动作 [] | 重做 []\nREDO：无可重做动作 | 动作 [] | 重做 []\n最终动作：[]\n可重做：[]\n画板：0 个图形"
+          },
+          {
+            "inputs": {
+              "commands": [
+                "A",
+                "UNDO",
+                "B",
+                "UNDO"
+              ]
+            },
+            "output": "A：绘制 A | 动作 [A] | 重做 []\nUNDO：撤销 A | 动作 [] | 重做 [A]\nB：绘制 B | 动作 [B] | 重做 []\nUNDO：撤销 B | 动作 [] | 重做 [B]\n最终动作：[]\n可重做：[B]\n画板：0 个图形"
+          },
+          {
+            "inputs": {
+              "commands": []
+            },
+            "output": "最终动作：[]\n可重做：[]\n画板：0 个图形"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给自己的画板取名。修复新绘画后没有清空重做栈的问题，比较 A,B,UNDO,REDO 和 A,B,UNDO,C,REDO 两条路径，自己用 A/B/C/D 编排图形及撤销重做流程。试空列表和未知命令，说明为什么新动作后不能恢复旧路径。",
+      "starter": "def show(stack):\n    return \"[\" + \", \".join(stack) + \"]\"\n\ndef run_actions(commands):\n    history = []\n    undone = []\n    messages = []\n    for raw in commands:\n        action = raw.upper()\n        if action in (\"A\",\"B\",\"C\",\"D\"):\n            history.append(action)\n            pass  # TODO: 新绘画后清空旧重做栈\n            event = \"绘制 \" + action\n        elif action == \"UNDO\":\n            if history:\n                undone.append(history.pop())\n                event = \"撤销 \" + undone[-1]\n            else:\n                event = \"空栈，不能撤销\"\n        elif action == \"REDO\":\n            if undone:\n                history.append(undone.pop())\n                event = \"重做 \" + history[-1]\n            else:\n                event = \"无可重做动作\"\n        else:\n            event = \"未知操作，保持不变\"\n        messages.append(f\"{action}：{event} | 动作 {show(history)} | 重做 {show(undone)}\")\n    return history, undone, messages\n\ndef draw(history):\n    for i, shape in enumerate(history):\n        x = 25 + (i % 4) * 112\n        y = 25 + (i // 4) * 110\n        if shape == \"A\":\n            print(f\"POLYGON {x},{y+66} {x+38},{y} {x+76},{y+66}\")\n        elif shape == \"B\":\n            print(f\"POLYGON {x},{y} {x+76},{y} {x+76},{y+66} {x},{y+66}\")\n        elif shape == \"C\":\n            print(f\"DOT {x+38} {y+33} 18\")\n        elif shape == \"D\":\n            print(f\"LINE {x} {y+66} {x+76} {y}\")\n\ndef experiment(commands):\n    history, undone, messages = run_actions(commands)\n    for message in messages:\n        print(message)\n    print(f\"最终动作：{show(history)}\")\n    print(f\"可重做：{show(undone)}\")\n    print(f\"画板：{len(history)} 个图形\")\n    draw(history)\n\nexperiment(commands)"
+    }
+  }
+}
