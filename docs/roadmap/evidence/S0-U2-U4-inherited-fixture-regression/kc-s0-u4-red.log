@@ -1,0 +1,86 @@
+test_all_models_are_explicitly_fictional (test_u4_fixture_boundary.U4FixtureBoundary.test_all_models_are_explicitly_fictional) ... 
+  test_all_models_are_explicitly_fictional (test_u4_fixture_boundary.U4FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='threat_executor') ... ERROR
+  test_all_models_are_explicitly_fictional (test_u4_fixture_boundary.U4FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='update_executor') ... ERROR
+  test_all_models_are_explicitly_fictional (test_u4_fixture_boundary.U4FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='backup_executor') ... ERROR
+  test_all_models_are_explicitly_fictional (test_u4_fixture_boundary.U4FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='recovery_executor') ... ERROR
+  test_all_models_are_explicitly_fictional (test_u4_fixture_boundary.U4FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='log_executor') ... ERROR
+  test_all_models_are_explicitly_fictional (test_u4_fixture_boundary.U4FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='guide_executor') ... ERROR
+test_backup_final_check_must_follow_copy (test_u4_fixture_boundary.U4FixtureBoundary.test_backup_final_check_must_follow_copy) ... FAIL
+test_repeated_virtual_recovery_requires_new_verification (test_u4_fixture_boundary.U4FixtureBoundary.test_repeated_virtual_recovery_requires_new_verification) ... FAIL
+
+======================================================================
+ERROR: test_all_models_are_explicitly_fictional (test_u4_fixture_boundary.U4FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='threat_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u4_fixture_boundary.py", line 13, in test_all_models_are_explicitly_fictional
+    self.assertIs(mod.run_program(mod.correct_program())["fixture_only"], True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'fixture_only'
+
+======================================================================
+ERROR: test_all_models_are_explicitly_fictional (test_u4_fixture_boundary.U4FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='update_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u4_fixture_boundary.py", line 13, in test_all_models_are_explicitly_fictional
+    self.assertIs(mod.run_program(mod.correct_program())["fixture_only"], True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'fixture_only'
+
+======================================================================
+ERROR: test_all_models_are_explicitly_fictional (test_u4_fixture_boundary.U4FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='backup_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u4_fixture_boundary.py", line 13, in test_all_models_are_explicitly_fictional
+    self.assertIs(mod.run_program(mod.correct_program())["fixture_only"], True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'fixture_only'
+
+======================================================================
+ERROR: test_all_models_are_explicitly_fictional (test_u4_fixture_boundary.U4FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='recovery_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u4_fixture_boundary.py", line 13, in test_all_models_are_explicitly_fictional
+    self.assertIs(mod.run_program(mod.correct_program())["fixture_only"], True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'fixture_only'
+
+======================================================================
+ERROR: test_all_models_are_explicitly_fictional (test_u4_fixture_boundary.U4FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='log_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u4_fixture_boundary.py", line 13, in test_all_models_are_explicitly_fictional
+    self.assertIs(mod.run_program(mod.correct_program())["fixture_only"], True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'fixture_only'
+
+======================================================================
+ERROR: test_all_models_are_explicitly_fictional (test_u4_fixture_boundary.U4FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='guide_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u4_fixture_boundary.py", line 13, in test_all_models_are_explicitly_fictional
+    self.assertIs(mod.run_program(mod.correct_program())["fixture_only"], True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'fixture_only'
+
+======================================================================
+FAIL: test_backup_final_check_must_follow_copy (test_u4_fixture_boundary.U4FixtureBoundary.test_backup_final_check_must_follow_copy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u4_fixture_boundary.py", line 18, in test_backup_final_check_must_follow_copy
+    with self.assertRaises(backup.BackupError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BackupError not raised
+
+======================================================================
+FAIL: test_repeated_virtual_recovery_requires_new_verification (test_u4_fixture_boundary.U4FixtureBoundary.test_repeated_virtual_recovery_requires_new_verification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u4_fixture_boundary.py", line 24, in test_repeated_virtual_recovery_requires_new_verification
+    with self.assertRaises(recovery.RecoveryError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RecoveryError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=2, errors=6)

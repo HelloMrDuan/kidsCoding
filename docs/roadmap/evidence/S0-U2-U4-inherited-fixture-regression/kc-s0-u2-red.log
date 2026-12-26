@@ -1,0 +1,90 @@
+test_all_models_are_explicitly_fictional (test_u2_fixture_boundary.U2FixtureBoundary.test_all_models_are_explicitly_fictional) ... 
+  test_all_models_are_explicitly_fictional (test_u2_fixture_boundary.U2FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='password_executor') ... ERROR
+  test_all_models_are_explicitly_fictional (test_u2_fixture_boundary.U2FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='two_factor_executor') ... ERROR
+  test_all_models_are_explicitly_fictional (test_u2_fixture_boundary.U2FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='phishing_executor') ... ERROR
+  test_all_models_are_explicitly_fictional (test_u2_fixture_boundary.U2FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='privacy_executor') ... ERROR
+  test_all_models_are_explicitly_fictional (test_u2_fixture_boundary.U2FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='permission_executor') ... ERROR
+  test_all_models_are_explicitly_fictional (test_u2_fixture_boundary.U2FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='poster_executor') ... ERROR
+test_missing_message_card_flag_is_invalid (test_u2_fixture_boundary.U2FixtureBoundary.test_missing_message_card_flag_is_invalid) ... FAIL
+test_password_sample_requires_text (test_u2_fixture_boundary.U2FixtureBoundary.test_password_sample_requires_text) ... ERROR
+
+======================================================================
+ERROR: test_all_models_are_explicitly_fictional (test_u2_fixture_boundary.U2FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='password_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u2_fixture_boundary.py", line 13, in test_all_models_are_explicitly_fictional
+    self.assertIs(mod.run_program(mod.correct_program())["fixture_only"], True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'fixture_only'
+
+======================================================================
+ERROR: test_all_models_are_explicitly_fictional (test_u2_fixture_boundary.U2FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='two_factor_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u2_fixture_boundary.py", line 13, in test_all_models_are_explicitly_fictional
+    self.assertIs(mod.run_program(mod.correct_program())["fixture_only"], True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'fixture_only'
+
+======================================================================
+ERROR: test_all_models_are_explicitly_fictional (test_u2_fixture_boundary.U2FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='phishing_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u2_fixture_boundary.py", line 13, in test_all_models_are_explicitly_fictional
+    self.assertIs(mod.run_program(mod.correct_program())["fixture_only"], True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'fixture_only'
+
+======================================================================
+ERROR: test_all_models_are_explicitly_fictional (test_u2_fixture_boundary.U2FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='privacy_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u2_fixture_boundary.py", line 13, in test_all_models_are_explicitly_fictional
+    self.assertIs(mod.run_program(mod.correct_program())["fixture_only"], True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'fixture_only'
+
+======================================================================
+ERROR: test_all_models_are_explicitly_fictional (test_u2_fixture_boundary.U2FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='permission_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u2_fixture_boundary.py", line 13, in test_all_models_are_explicitly_fictional
+    self.assertIs(mod.run_program(mod.correct_program())["fixture_only"], True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'fixture_only'
+
+======================================================================
+ERROR: test_all_models_are_explicitly_fictional (test_u2_fixture_boundary.U2FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='poster_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u2_fixture_boundary.py", line 13, in test_all_models_are_explicitly_fictional
+    self.assertIs(mod.run_program(mod.correct_program())["fixture_only"], True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'fixture_only'
+
+======================================================================
+ERROR: test_password_sample_requires_text (test_u2_fixture_boundary.U2FixtureBoundary.test_password_sample_requires_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u2_fixture_boundary.py", line 19, in test_password_sample_requires_text
+    password.run_program(p)
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/password_executor.py", line 81, in run_program
+    check_password(password, account)
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/password_executor.py", line 37, in check_password
+    if len(password) < 8:
+       ^^^^^^^^^^^^^
+TypeError: object of type 'int' has no len()
+
+======================================================================
+FAIL: test_missing_message_card_flag_is_invalid (test_u2_fixture_boundary.U2FixtureBoundary.test_missing_message_card_flag_is_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u2_fixture_boundary.py", line 24, in test_missing_message_card_flag_is_invalid
+    with self.assertRaises(phishing.PhishingError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: PhishingError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=1, errors=7)

@@ -1,0 +1,268 @@
+{
+  "unit": 3,
+  "scope": "fixed digital literacy models only; no actual file operations, URL navigation, accounts, personal data, arbitrary student source, classroom or release",
+  "browser": "145.0.7632.6",
+  "pyodide": "0.27.7",
+  "unitTests": {
+    "run": 64,
+    "failures": 0,
+    "errors": 0,
+    "log": "test_correct_collab (test_collab_executor.TestS0U3L05.test_correct_collab) ... ok\ntest_duplicate_member_fails (test_collab_executor.TestS0U3L05.test_duplicate_member_fails) ... ok\ntest_extension_third_member_passes (test_collab_executor.TestS0U3L05.test_extension_third_member_passes) ... ok\ntest_member_without_task_fails (test_collab_executor.TestS0U3L05.test_member_without_task_fails) ... ok\ntest_missing_review_fails (test_collab_executor.TestS0U3L05.test_missing_review_fails) ... ok\ntest_missing_start_fails (test_collab_executor.TestS0U3L05.test_missing_start_fails) ... ok\ntest_only_one_member_fails (test_collab_executor.TestS0U3L05.test_only_one_member_fails) ... ok\ntest_practice_b_different_project (test_collab_executor.TestS0U3L05.test_practice_b_different_project) ... ok\ntest_private_share_fails (test_collab_executor.TestS0U3L05.test_private_share_fails) ... ok\ntest_save_reopen_reruns_identically (test_collab_executor.TestS0U3L05.test_save_reopen_reruns_identically) ... ok\ntest_correct_initiative (test_initiative_executor.TestS0U3L06.test_correct_initiative) ... ok\ntest_duplicate_topic_fails (test_initiative_executor.TestS0U3L06.test_duplicate_topic_fails) ... ok\ntest_extension_fourth_pledge_passes (test_initiative_executor.TestS0U3L06.test_extension_fourth_pledge_passes) ... ok\ntest_missing_action_fails (test_initiative_executor.TestS0U3L06.test_missing_action_fails) ... ok\ntest_missing_start_fails (test_initiative_executor.TestS0U3L06.test_missing_start_fails) ... ok\ntest_missing_title_fails (test_initiative_executor.TestS0U3L06.test_missing_title_fails) ... ok\ntest_only_one_signer_fails (test_initiative_executor.TestS0U3L06.test_only_one_signer_fails) ... ok\ntest_only_two_pledges_fails (test_initiative_executor.TestS0U3L06.test_only_two_pledges_fails) ... ok\ntest_practice_b_different_initiative (test_initiative_executor.TestS0U3L06.test_practice_b_different_initiative) ... ok\ntest_save_reopen_reruns_identically (test_initiative_executor.TestS0U3L06.test_save_reopen_reruns_identically) ... ok\ntest_correct_messages (test_kind_message_executor.TestS0U3L04.test_correct_messages) ... ok\ntest_duplicate_id_fails (test_kind_message_executor.TestS0U3L04.test_duplicate_id_fails) ... ok\ntest_extension_fifth_comment_passes (test_kind_message_executor.TestS0U3L04.test_extension_fifth_comment_passes) ... ok\ntest_missing_start_fails (test_kind_message_executor.TestS0U3L04.test_missing_start_fails) ... ok\ntest_only_three_comments_fails (test_kind_message_executor.TestS0U3L04.test_only_three_comments_fails) ... ok\ntest_practice_b_different_messages (test_kind_message_executor.TestS0U3L04.test_practice_b_different_messages) ... ok\ntest_rewrite_for_kind_fails (test_kind_message_executor.TestS0U3L04.test_rewrite_for_kind_fails) ... ok\ntest_rewrite_with_unkind_word_fails (test_kind_message_executor.TestS0U3L04.test_rewrite_with_unkind_word_fails) ... ok\ntest_rude_without_rewrite_fails (test_kind_message_executor.TestS0U3L04.test_rude_without_rewrite_fails) ... ok\ntest_save_reopen_reruns_identically (test_kind_message_executor.TestS0U3L04.test_save_reopen_reruns_identically) ... ok\ntest_ask_permission_used_directly_fails (test_license_executor.TestS0U3L03.test_ask_permission_used_directly_fails) ... ok\ntest_correct_actions (test_license_executor.TestS0U3L03.test_correct_actions) ... ok\ntest_duplicate_work_fails (test_license_executor.TestS0U3L03.test_duplicate_work_fails) ... ok\ntest_extension_fifth_work_passes (test_license_executor.TestS0U3L03.test_extension_fifth_work_passes) ... ok\ntest_missing_start_fails (test_license_executor.TestS0U3L03.test_missing_start_fails) ... ok\ntest_not_allowed_used_fails (test_license_executor.TestS0U3L03.test_not_allowed_used_fails) ... ok\ntest_only_three_works_fails (test_license_executor.TestS0U3L03.test_only_three_works_fails) ... ok\ntest_practice_b_different_works (test_license_executor.TestS0U3L03.test_practice_b_different_works) ... ok\ntest_save_reopen_reruns_identically (test_license_executor.TestS0U3L03.test_save_reopen_reruns_identically) ... ok\ntest_with_credit_without_credit_fails (test_license_executor.TestS0U3L03.test_with_credit_without_credit_fails) ... ok\ntest_copied_judged_trust_fails (test_message_judge_executor.TestS0U3L01.test_copied_judged_trust_fails) ... ok\ntest_correct_judgements (test_message_judge_executor.TestS0U3L01.test_correct_judgements) ... ok\ntest_duplicate_id_fails (test_message_judge_executor.TestS0U3L01.test_duplicate_id_fails) ... ok\ntest_extension_fifth_trust_passes (test_message_judge_executor.TestS0U3L01.test_extension_fifth_trust_passes) ... ok\ntest_missing_start_fails (test_message_judge_executor.TestS0U3L01.test_missing_start_fails) ... ok\ntest_only_trust_fails (test_message_judge_executor.TestS0U3L01.test_only_trust_fails) ... ok\ntest_practice_b_different_messages (test_message_judge_executor.TestS0U3L01.test_practice_b_different_messages) ... ok\ntest_save_reopen_reruns_identically (test_message_judge_executor.TestS0U3L01.test_save_reopen_reruns_identically) ... ok\ntest_too_few_messages_fails (test_message_judge_executor.TestS0U3L01.test_too_few_messages_fails) ... ok\ntest_wrong_verdict_fails (test_message_judge_executor.TestS0U3L01.test_wrong_verdict_fails) ... ok\ntest_correct_labels (test_source_label_executor.TestS0U3L02.test_correct_labels) ... ok\ntest_duplicate_id_fails (test_source_label_executor.TestS0U3L02.test_duplicate_id_fails) ... ok\ntest_extension_fourth_image_passes (test_source_label_executor.TestS0U3L02.test_extension_fourth_image_passes) ... ok\ntest_missing_author_fails (test_source_label_executor.TestS0U3L02.test_missing_author_fails) ... ok\ntest_missing_source_fails (test_source_label_executor.TestS0U3L02.test_missing_source_fails) ... ok\ntest_missing_start_fails (test_source_label_executor.TestS0U3L02.test_missing_start_fails) ... ok\ntest_not_allowed_fails (test_source_label_executor.TestS0U3L02.test_not_allowed_fails) ... ok\ntest_only_two_images_fails (test_source_label_executor.TestS0U3L02.test_only_two_images_fails) ... ok\ntest_practice_b_different_images (test_source_label_executor.TestS0U3L02.test_practice_b_different_images) ... ok\ntest_save_reopen_reruns_identically (test_source_label_executor.TestS0U3L02.test_save_reopen_reruns_identically) ... ok\ntest_unknown_permission_fails (test_source_label_executor.TestS0U3L02.test_unknown_permission_fails) ... ok\ntest_all_models_are_explicitly_fictional (test_u3_fixture_boundary.U3FixtureBoundary.test_all_models_are_explicitly_fictional) ... ok\ntest_collab_review_must_be_final (test_u3_fixture_boundary.U3FixtureBoundary.test_collab_review_must_be_final) ... ok\ntest_missing_card_provenance_flag_rejected (test_u3_fixture_boundary.U3FixtureBoundary.test_missing_card_provenance_flag_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 64 tests in 0.004s\n\nOK\n"
+  },
+  "rows": [
+    {
+      "name": "message_judge",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "message_judge",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "source_label",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "source_label",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "license",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "license",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "kind_message",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "kind_message",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "collab",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "collab",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "initiative",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "initiative",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "message_judge",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "message_judge",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "source_label",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "source_label",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "license",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "license",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "kind_message",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "kind_message",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "collab",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "collab",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "initiative",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "initiative",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "message_judge",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "message_judge",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "source_label",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "source_label",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "license",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "license",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "kind_message",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "kind_message",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "collab",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "collab",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "initiative",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "initiative",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    }
+  ],
+  "externalRequests": [],
+  "localRequests": 6
+}

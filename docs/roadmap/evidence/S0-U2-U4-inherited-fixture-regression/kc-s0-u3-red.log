@@ -1,0 +1,86 @@
+test_all_models_are_explicitly_fictional (test_u3_fixture_boundary.U3FixtureBoundary.test_all_models_are_explicitly_fictional) ... 
+  test_all_models_are_explicitly_fictional (test_u3_fixture_boundary.U3FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='message_judge_executor') ... ERROR
+  test_all_models_are_explicitly_fictional (test_u3_fixture_boundary.U3FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='source_label_executor') ... ERROR
+  test_all_models_are_explicitly_fictional (test_u3_fixture_boundary.U3FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='license_executor') ... ERROR
+  test_all_models_are_explicitly_fictional (test_u3_fixture_boundary.U3FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='kind_message_executor') ... ERROR
+  test_all_models_are_explicitly_fictional (test_u3_fixture_boundary.U3FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='collab_executor') ... ERROR
+  test_all_models_are_explicitly_fictional (test_u3_fixture_boundary.U3FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='initiative_executor') ... ERROR
+test_collab_review_must_be_final (test_u3_fixture_boundary.U3FixtureBoundary.test_collab_review_must_be_final) ... FAIL
+test_missing_card_provenance_flag_rejected (test_u3_fixture_boundary.U3FixtureBoundary.test_missing_card_provenance_flag_rejected) ... FAIL
+
+======================================================================
+ERROR: test_all_models_are_explicitly_fictional (test_u3_fixture_boundary.U3FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='message_judge_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u3_fixture_boundary.py", line 13, in test_all_models_are_explicitly_fictional
+    self.assertIs(mod.run_program(mod.correct_program())["fixture_only"], True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'fixture_only'
+
+======================================================================
+ERROR: test_all_models_are_explicitly_fictional (test_u3_fixture_boundary.U3FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='source_label_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u3_fixture_boundary.py", line 13, in test_all_models_are_explicitly_fictional
+    self.assertIs(mod.run_program(mod.correct_program())["fixture_only"], True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'fixture_only'
+
+======================================================================
+ERROR: test_all_models_are_explicitly_fictional (test_u3_fixture_boundary.U3FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='license_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u3_fixture_boundary.py", line 13, in test_all_models_are_explicitly_fictional
+    self.assertIs(mod.run_program(mod.correct_program())["fixture_only"], True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'fixture_only'
+
+======================================================================
+ERROR: test_all_models_are_explicitly_fictional (test_u3_fixture_boundary.U3FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='kind_message_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u3_fixture_boundary.py", line 13, in test_all_models_are_explicitly_fictional
+    self.assertIs(mod.run_program(mod.correct_program())["fixture_only"], True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'fixture_only'
+
+======================================================================
+ERROR: test_all_models_are_explicitly_fictional (test_u3_fixture_boundary.U3FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='collab_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u3_fixture_boundary.py", line 13, in test_all_models_are_explicitly_fictional
+    self.assertIs(mod.run_program(mod.correct_program())["fixture_only"], True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'fixture_only'
+
+======================================================================
+ERROR: test_all_models_are_explicitly_fictional (test_u3_fixture_boundary.U3FixtureBoundary.test_all_models_are_explicitly_fictional) (mod='initiative_executor')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u3_fixture_boundary.py", line 13, in test_all_models_are_explicitly_fictional
+    self.assertIs(mod.run_program(mod.correct_program())["fixture_only"], True)
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'fixture_only'
+
+======================================================================
+FAIL: test_collab_review_must_be_final (test_u3_fixture_boundary.U3FixtureBoundary.test_collab_review_must_be_final)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u3_fixture_boundary.py", line 24, in test_collab_review_must_be_final
+    with self.assertRaises(collab.CollabError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: CollabError not raised
+
+======================================================================
+FAIL: test_missing_card_provenance_flag_rejected (test_u3_fixture_boundary.U3FixtureBoundary.test_missing_card_provenance_flag_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u3_fixture_boundary.py", line 18, in test_missing_card_provenance_flag_rejected
+    with self.assertRaises(judge.JudgeError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: JudgeError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=2, errors=6)

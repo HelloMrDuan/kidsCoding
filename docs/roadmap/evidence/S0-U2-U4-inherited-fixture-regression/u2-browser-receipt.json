@@ -1,0 +1,268 @@
+{
+  "unit": 2,
+  "scope": "fixed digital literacy models only; no actual file operations, URL navigation, accounts, personal data, arbitrary student source, classroom or release",
+  "browser": "145.0.7632.6",
+  "pyodide": "0.27.7",
+  "unitTests": {
+    "run": 64,
+    "failures": 0,
+    "errors": 0,
+    "log": "test_common_weak_fails (test_password_executor.TestS0U2L01.test_common_weak_fails) ... ok\ntest_confirm_mismatch_fails (test_password_executor.TestS0U2L01.test_confirm_mismatch_fails) ... ok\ntest_correct_password (test_password_executor.TestS0U2L01.test_correct_password) ... ok\ntest_digits_only_fails (test_password_executor.TestS0U2L01.test_digits_only_fails) ... ok\ntest_extension_strong_password_passes (test_password_executor.TestS0U2L01.test_extension_strong_password_passes) ... ok\ntest_letters_only_fails (test_password_executor.TestS0U2L01.test_letters_only_fails) ... ok\ntest_missing_start_fails (test_password_executor.TestS0U2L01.test_missing_start_fails) ... ok\ntest_practice_b_different_account (test_password_executor.TestS0U2L01.test_practice_b_different_account) ... ok\ntest_same_as_account_fails (test_password_executor.TestS0U2L01.test_same_as_account_fails) ... ok\ntest_save_reopen_reruns_identically (test_password_executor.TestS0U2L01.test_save_reopen_reruns_identically) ... ok\ntest_too_short_fails (test_password_executor.TestS0U2L01.test_too_short_fails) ... ok\ntest_correct_settings (test_permission_executor.TestS0U2L05.test_correct_settings) ... ok\ntest_duplicate_setting_fails (test_permission_executor.TestS0U2L05.test_duplicate_setting_fails) ... ok\ntest_extension_fifth_setting_passes (test_permission_executor.TestS0U2L05.test_extension_fifth_setting_passes) ... ok\ntest_missing_start_fails (test_permission_executor.TestS0U2L05.test_missing_start_fails) ... ok\ntest_needed_denied_fails (test_permission_executor.TestS0U2L05.test_needed_denied_fails) ... ok\ntest_only_allows_fails (test_permission_executor.TestS0U2L05.test_only_allows_fails) ... ok\ntest_practice_b_different_apps (test_permission_executor.TestS0U2L05.test_practice_b_different_apps) ... ok\ntest_save_reopen_reruns_identically (test_permission_executor.TestS0U2L05.test_save_reopen_reruns_identically) ... ok\ntest_unknown_app_fails (test_permission_executor.TestS0U2L05.test_unknown_app_fails) ... ok\ntest_unneeded_allowed_fails (test_permission_executor.TestS0U2L05.test_unneeded_allowed_fails) ... ok\ntest_correct_judgements (test_phishing_executor.TestS0U2L04.test_correct_judgements) ... ok\ntest_duplicate_id_fails (test_phishing_executor.TestS0U2L04.test_duplicate_id_fails) ... ok\ntest_extension_unknown_alone_is_phishing (test_phishing_executor.TestS0U2L04.test_extension_unknown_alone_is_phishing) ... ok\ntest_missing_start_fails (test_phishing_executor.TestS0U2L04.test_missing_start_fails) ... ok\ntest_only_safe_fails (test_phishing_executor.TestS0U2L04.test_only_safe_fails) ... ok\ntest_practice_b_different_messages (test_phishing_executor.TestS0U2L04.test_practice_b_different_messages) ... ok\ntest_save_reopen_reruns_identically (test_phishing_executor.TestS0U2L04.test_save_reopen_reruns_identically) ... ok\ntest_too_few_messages_fails (test_phishing_executor.TestS0U2L04.test_too_few_messages_fails) ... ok\ntest_unknown_sender_judged_safe_fails (test_phishing_executor.TestS0U2L04.test_unknown_sender_judged_safe_fails) ... ok\ntest_wrong_verdict_fails (test_phishing_executor.TestS0U2L04.test_wrong_verdict_fails) ... ok\ntest_correct_poster (test_poster_executor.TestS0U2L06.test_correct_poster) ... ok\ntest_duplicate_topic_fails (test_poster_executor.TestS0U2L06.test_duplicate_topic_fails) ... ok\ntest_empty_rule_fails (test_poster_executor.TestS0U2L06.test_empty_rule_fails) ... ok\ntest_extension_fourth_rule_passes (test_poster_executor.TestS0U2L06.test_extension_fourth_rule_passes) ... ok\ntest_missing_help_fails (test_poster_executor.TestS0U2L06.test_missing_help_fails) ... ok\ntest_missing_start_fails (test_poster_executor.TestS0U2L06.test_missing_start_fails) ... ok\ntest_missing_title_fails (test_poster_executor.TestS0U2L06.test_missing_title_fails) ... ok\ntest_only_two_rules_fails (test_poster_executor.TestS0U2L06.test_only_two_rules_fails) ... ok\ntest_practice_b_different_poster (test_poster_executor.TestS0U2L06.test_practice_b_different_poster) ... ok\ntest_save_reopen_reruns_identically (test_poster_executor.TestS0U2L06.test_save_reopen_reruns_identically) ... ok\ntest_correct_protection (test_privacy_executor.TestS0U2L03.test_correct_protection) ... ok\ntest_duplicate_item_fails (test_privacy_executor.TestS0U2L03.test_duplicate_item_fails) ... ok\ntest_extension_fifth_item_passes (test_privacy_executor.TestS0U2L03.test_extension_fifth_item_passes) ... ok\ntest_missing_start_fails (test_privacy_executor.TestS0U2L03.test_missing_start_fails) ... ok\ntest_only_private_fails (test_privacy_executor.TestS0U2L03.test_only_private_fails) ... ok\ntest_practice_b_different_items (test_privacy_executor.TestS0U2L03.test_practice_b_different_items) ... ok\ntest_private_shared_fails (test_privacy_executor.TestS0U2L03.test_private_shared_fails) ... ok\ntest_save_reopen_reruns_identically (test_privacy_executor.TestS0U2L03.test_save_reopen_reruns_identically) ... ok\ntest_shareable_kept_fails_classification (test_privacy_executor.TestS0U2L03.test_shareable_kept_fails_classification) ... ok\ntest_unknown_item_fails (test_privacy_executor.TestS0U2L03.test_unknown_item_fails) ... ok\ntest_code_before_password_fails (test_two_factor_executor.TestS0U2L02.test_code_before_password_fails) ... ok\ntest_correct_login (test_two_factor_executor.TestS0U2L02.test_correct_login) ... ok\ntest_extension_app_method_passes (test_two_factor_executor.TestS0U2L02.test_extension_app_method_passes) ... ok\ntest_missing_request_fails (test_two_factor_executor.TestS0U2L02.test_missing_request_fails) ... ok\ntest_missing_second_factor_fails (test_two_factor_executor.TestS0U2L02.test_missing_second_factor_fails) ... ok\ntest_missing_start_fails (test_two_factor_executor.TestS0U2L02.test_missing_start_fails) ... ok\ntest_practice_b_different_password (test_two_factor_executor.TestS0U2L02.test_practice_b_different_password) ... ok\ntest_save_reopen_reruns_identically (test_two_factor_executor.TestS0U2L02.test_save_reopen_reruns_identically) ... ok\ntest_short_code_fails (test_two_factor_executor.TestS0U2L02.test_short_code_fails) ... ok\ntest_wrong_code_fails (test_two_factor_executor.TestS0U2L02.test_wrong_code_fails) ... ok\ntest_all_models_are_explicitly_fictional (test_u2_fixture_boundary.U2FixtureBoundary.test_all_models_are_explicitly_fictional) ... ok\ntest_missing_message_card_flag_is_invalid (test_u2_fixture_boundary.U2FixtureBoundary.test_missing_message_card_flag_is_invalid) ... ok\ntest_password_sample_requires_text (test_u2_fixture_boundary.U2FixtureBoundary.test_password_sample_requires_text) ... ok\n\n----------------------------------------------------------------------\nRan 64 tests in 0.004s\n\nOK\n"
+  },
+  "rows": [
+    {
+      "name": "password",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "password",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "two_factor",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "two_factor",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "privacy",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "privacy",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "phishing",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "phishing",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "permission",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "permission",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "poster",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "poster",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "password",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "password",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "two_factor",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "two_factor",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "privacy",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "privacy",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "phishing",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "phishing",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "permission",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "permission",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "poster",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "poster",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "password",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "password",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "two_factor",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "two_factor",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "privacy",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "privacy",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "phishing",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "phishing",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "permission",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "permission",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "poster",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "poster",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    }
+  ],
+  "externalRequests": [],
+  "localRequests": 6
+}

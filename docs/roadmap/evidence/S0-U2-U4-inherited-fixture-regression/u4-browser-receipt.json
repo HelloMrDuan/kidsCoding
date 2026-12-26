@@ -1,0 +1,268 @@
+{
+  "unit": 4,
+  "scope": "fixed digital literacy models only; no actual file operations, URL navigation, accounts, personal data, arbitrary student source, classroom or release",
+  "browser": "145.0.7632.6",
+  "pyodide": "0.27.7",
+  "unitTests": {
+    "run": 64,
+    "failures": 0,
+    "errors": 0,
+    "log": "test_content_mismatch_fails (test_backup_executor.TestS0U4L03.test_content_mismatch_fails) ... ok\ntest_correct_backup (test_backup_executor.TestS0U4L03.test_correct_backup) ... ok\ntest_duplicate_backup_fails (test_backup_executor.TestS0U4L03.test_duplicate_backup_fails) ... ok\ntest_extension_third_file_passes (test_backup_executor.TestS0U4L03.test_extension_third_file_passes) ... ok\ntest_missing_backup_fails (test_backup_executor.TestS0U4L03.test_missing_backup_fails) ... ok\ntest_missing_check_fails (test_backup_executor.TestS0U4L03.test_missing_check_fails) ... ok\ntest_missing_start_fails (test_backup_executor.TestS0U4L03.test_missing_start_fails) ... ok\ntest_only_one_file_fails (test_backup_executor.TestS0U4L03.test_only_one_file_fails) ... ok\ntest_practice_b_different_files (test_backup_executor.TestS0U4L03.test_practice_b_different_files) ... ok\ntest_save_reopen_reruns_identically (test_backup_executor.TestS0U4L03.test_save_reopen_reruns_identically) ... ok\ntest_unknown_file_backup_fails (test_backup_executor.TestS0U4L03.test_unknown_file_backup_fails) ... ok\ntest_correct_guide (test_guide_executor.TestS0U4L06.test_correct_guide) ... ok\ntest_duplicate_topic_fails (test_guide_executor.TestS0U4L06.test_duplicate_topic_fails) ... ok\ntest_extension_fifth_section_passes (test_guide_executor.TestS0U4L06.test_extension_fifth_section_passes) ... ok\ntest_missing_check_fails (test_guide_executor.TestS0U4L06.test_missing_check_fails) ... ok\ntest_missing_recovery_fails (test_guide_executor.TestS0U4L06.test_missing_recovery_fails) ... ok\ntest_missing_start_fails (test_guide_executor.TestS0U4L06.test_missing_start_fails) ... ok\ntest_only_one_contributor_fails (test_guide_executor.TestS0U4L06.test_only_one_contributor_fails) ... ok\ntest_only_three_sections_fails (test_guide_executor.TestS0U4L06.test_only_three_sections_fails) ... ok\ntest_practice_b_different_guide (test_guide_executor.TestS0U4L06.test_practice_b_different_guide) ... ok\ntest_save_reopen_reruns_identically (test_guide_executor.TestS0U4L06.test_save_reopen_reruns_identically) ... ok\ntest_correct_log_reading (test_log_executor.TestS0U4L05.test_correct_log_reading) ... ok\ntest_extension_two_anomalies_pass (test_log_executor.TestS0U4L05.test_extension_two_anomalies_pass) ... ok\ntest_invented_diagnosis_fails (test_log_executor.TestS0U4L05.test_invented_diagnosis_fails) ... ok\ntest_missing_start_fails (test_log_executor.TestS0U4L05.test_missing_start_fails) ... ok\ntest_no_error_log_fails (test_log_executor.TestS0U4L05.test_no_error_log_fails) ... ok\ntest_practice_b_different_log (test_log_executor.TestS0U4L05.test_practice_b_different_log) ... ok\ntest_save_reopen_reruns_identically (test_log_executor.TestS0U4L05.test_save_reopen_reruns_identically) ... ok\ntest_too_few_logs_fails (test_log_executor.TestS0U4L05.test_too_few_logs_fails) ... ok\ntest_unknown_action_fails (test_log_executor.TestS0U4L05.test_unknown_action_fails) ... ok\ntest_warning_as_diagnosis_fails (test_log_executor.TestS0U4L05.test_warning_as_diagnosis_fails) ... ok\ntest_correct_recovery (test_recovery_executor.TestS0U4L04.test_correct_recovery) ... ok\ntest_delete_without_backup_fails (test_recovery_executor.TestS0U4L04.test_delete_without_backup_fails) ... ok\ntest_deleted_not_restored_fails (test_recovery_executor.TestS0U4L04.test_deleted_not_restored_fails) ... ok\ntest_extension_two_files_pass (test_recovery_executor.TestS0U4L04.test_extension_two_files_pass) ... ok\ntest_missing_start_fails (test_recovery_executor.TestS0U4L04.test_missing_start_fails) ... ok\ntest_practice_b_different_file (test_recovery_executor.TestS0U4L04.test_practice_b_different_file) ... ok\ntest_restore_content_mismatch_fails (test_recovery_executor.TestS0U4L04.test_restore_content_mismatch_fails) ... ok\ntest_restore_without_delete_fails (test_recovery_executor.TestS0U4L04.test_restore_without_delete_fails) ... ok\ntest_save_reopen_reruns_identically (test_recovery_executor.TestS0U4L04.test_save_reopen_reruns_identically) ... ok\ntest_verify_content_mismatch_fails (test_recovery_executor.TestS0U4L04.test_verify_content_mismatch_fails) ... ok\ntest_correct_model (test_threat_executor.TestS0U4L01.test_correct_model) ... ok\ntest_duplicate_method_fails (test_threat_executor.TestS0U4L01.test_duplicate_method_fails) ... ok\ntest_extension_third_threat_passes (test_threat_executor.TestS0U4L01.test_extension_third_threat_passes) ... ok\ntest_missing_asset_fails (test_threat_executor.TestS0U4L01.test_missing_asset_fails) ... ok\ntest_missing_review_fails (test_threat_executor.TestS0U4L01.test_missing_review_fails) ... ok\ntest_missing_start_fails (test_threat_executor.TestS0U4L01.test_missing_start_fails) ... ok\ntest_only_one_threat_fails (test_threat_executor.TestS0U4L01.test_only_one_threat_fails) ... ok\ntest_practice_b_different_asset (test_threat_executor.TestS0U4L01.test_practice_b_different_asset) ... ok\ntest_save_reopen_reruns_identically (test_threat_executor.TestS0U4L01.test_save_reopen_reruns_identically) ... ok\ntest_threat_missing_guard_fails (test_threat_executor.TestS0U4L01.test_threat_missing_guard_fails) ... ok\ntest_all_models_are_explicitly_fictional (test_u4_fixture_boundary.U4FixtureBoundary.test_all_models_are_explicitly_fictional) ... ok\ntest_backup_final_check_must_follow_copy (test_u4_fixture_boundary.U4FixtureBoundary.test_backup_final_check_must_follow_copy) ... ok\ntest_repeated_virtual_recovery_requires_new_verification (test_u4_fixture_boundary.U4FixtureBoundary.test_repeated_virtual_recovery_requires_new_verification) ... ok\ntest_correct_update (test_update_executor.TestS0U4L02.test_correct_update) ... ok\ntest_extension_two_updates_pass (test_update_executor.TestS0U4L02.test_extension_two_updates_pass) ... ok\ntest_missing_fix_fails (test_update_executor.TestS0U4L02.test_missing_fix_fails) ... ok\ntest_missing_start_fails (test_update_executor.TestS0U4L02.test_missing_start_fails) ... ok\ntest_older_version_fails (test_update_executor.TestS0U4L02.test_older_version_fails) ... ok\ntest_practice_b_different_app (test_update_executor.TestS0U4L02.test_practice_b_different_app) ... ok\ntest_save_reopen_reruns_identically (test_update_executor.TestS0U4L02.test_save_reopen_reruns_identically) ... ok\ntest_unknown_source_fails (test_update_executor.TestS0U4L02.test_unknown_source_fails) ... ok\ntest_verify_not_working_fails (test_update_executor.TestS0U4L02.test_verify_not_working_fails) ... ok\ntest_verify_version_mismatch_fails (test_update_executor.TestS0U4L02.test_verify_version_mismatch_fails) ... ok\n\n----------------------------------------------------------------------\nRan 64 tests in 0.004s\n\nOK\n"
+  },
+  "rows": [
+    {
+      "name": "threat",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "threat",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "update",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "update",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "backup",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "backup",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "recovery",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "recovery",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "log",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "log",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "guide",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "guide",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "threat",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "threat",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "update",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "update",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "backup",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "backup",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "recovery",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "recovery",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "log",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "log",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "guide",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "guide",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "threat",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "threat",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "update",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "update",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "backup",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "backup",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "recovery",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "recovery",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "log",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "log",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "guide",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "guide",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    }
+  ],
+  "externalRequests": [],
+  "localRequests": 6
+}
