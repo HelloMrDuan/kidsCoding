@@ -5745,27 +5745,54 @@
           "04:30 实际原pygame-ce 8个C/Cython原生物件与SDL dummy4个上游源物件全部fresh重建字节相同；115MiB私有源审阅包79文件含原厂源码/SDK运行时源子集/生成C/GNU历史源与notice/build，manifestSHA7dcbab21be72d998c3d364c290450c2873402cd4831fa043acb7fb6aeedb1286，与90MiB独立对象包分离，尚非独立审查批准的完整发行包。证据relink-review/，原开放102和12课blocked不变。",
           "05:27 原CPython fresh archive差异真实定位：raw 10/252对象同，strip-debug额外203同、39残留路径或getpath VPATH；原SOURCE_DATE_EPOCH+ffile-prefix-map及getpath元数据修正后4 archive重建逐byte一致，用fresh CPython/Pygame/SDL对象真实重链接精简JS/WASM同原，私有源清单82文件。精简原V2全部12课+2项目实际正反恢复及草稿回开通过（两次并发资源相关中断保留，串行第三次U4-L01/02/03/05全通过），逐课台账回执及blocked新原因更新。独立本机clean source-only整合62路径、原main OPS108八文件及3870音频索引原样、两未许可MP3及其索引排除、原授权PNG SHA一致，84 focused+2 boundary通过，完整测试首次430/431文件4416+2预期失败/worker异常不宣称全量成功，HTTP首检Chrome崩溃保留。见OPS-112/{cpython-repro,wav-v2-complete,local-integration-review}/。不发布二进制/音频，不变102正式范围，保持OPS112 in_progress和12课blocked。",
           "05:29 本机整合前次全量worker异常文件G3-U3单独真实重测18/18通过；全套单次仍有worker异常保留，不宣称单次全绿。独立真实Chrome旧P1及通用预览开关均开启时12课、2项目、私有Pygame预览共15路由HTTP404无课堂，现有P1-U1-L01试听对照200有真实课堂。local-integration-review/回执，未注册Pygame或扩开放。",
-      "06:31 精确双树本机纯源码整合复建后独立单worker全量430/430文件、4424通过/2预期失败、exit0（547.25s）；额外评审专用boundary独立2/2。真实本机Next.js生产模式构建编译、TypeScript、页面生成exit0，不触发部署/发布。前次worker异常记录保留。证据OPS-112/local-integration-review/，102正式开放、12课blocked、OPS112 in_progress不变，独立真实账号/实机/教研和许可仍待。",
-      "07:28 精确双树本机整合加私有精简资源后原V2 L01真实两独立服务端新发访客、两gate、真实作品保存/回开与A→B运行中退役/B无A作品/A恢复，两虚构进度信封逐字节不变；非真实账户。原L03真实两gate，375x812 hasTouch实tap仅聚焦，船x320不动且无发射、无替代按键；模拟外接键盘实际x360/Space光点(360,148)，触摸Stop退役。确立纯触屏阻塞，建议仅舞台手机端现有V2按键，先负责人批准；当前不改UI。云机无Docker/Supabase CLI/psql，未启动或reset数据库。详见local-integration-review/independent-acceptance-checklist.md，102开放/12课blocked不变。",
-      "08:17 静态配音来源从确切main清单确认Edge Read Aloud(edge-tts7.3.1)，internal-acceptance-only/productionApproved=false；原晓晓晓伊声线不改，四条同文同参数Azure私有A/B SSML仅离线计划、0合成，需实际授权付费资源及独立试听。真实main 3440个公开目录音频blob逐一验Git SHA并算内容SHA256，共137590416字节；3870索引和manifest完全对应、无缺失/孤立/大小差异，inventory SHA a21915ef。Dockerfile.web实际复制全public目录，发行审查必须覆盖旧录音而非仅208新P1作业；未建镜像、未发布、未改源音频。证据relink-review/azure-same-voice-pilot.json及audit-main-coach.py/main-audio-inventory-summary.json，许可仍待。",
-      "08:29 用户明确录音必补并选择使用现有Azure Speech资源。实际原56个P0/P1课/项目及旧课/共享提示抽取800键，主线39匹配旧录音、761缺录键/757去重任务（P0 341、P1 416 jobs；含两未许可原MP3按main缺录重新计划）；36,606字符。旧录音如须重新生成则另行批准，候选合计4197 jobs。私有固定原声线REST生成器、离线dry-run及mock验证通过，未真正联网生成；本机连接中断且云机无Speech凭据，待安全接续已有资源，0新录音、原索引不变。证据relink-review/python-voice-queue-summary.json及脚本。",
-      "09:04 用户纠正原配音免费，取消付费开户。原edge-tts7.3.1私有试听首次证书验证失败，加载本环境既定可信CA、保留证书/域名验证后成功。第一批51实际MP3，3,566,448 bytes/594.408s、内容SHA与ffprobe24kHz mono及解码峰值非零全验，P1-U1-L01/02/03各15/15、L04 6/15。原V2首课15条临时本机索引，六真实静态按钮HTTP206/playing、自然结束/替换/退役/停止通过，索引原样恢复，未提交MP3或开放。证据relink-review/edge-internal-acceptance/。生产许可仍未批准，继续757缺录任务内部验收，不计正式结课。",
-      "09:13 原免费配音第二批100/100，累积151个校验MP3/152音频键、11158128 bytes，P1-U1 105/105（104实际文件，私有zip用户已收），U2 47/105。实际原resolver105/105 key/text/speaker/SHA，六课真实浏览器静态播放停止通过；项目page crash两次实录保留，待隔离复验。临时本机索引恢复，未推音频、未付费、未开放。证据edge-internal-acceptance/；第三批继续。",
-      "09:22 原免费配音第三批100/100、累计251真MP3/253位置、全内容SHA及解码非零复查。P1-U1/U2两个单元各105/105配音位置、104去重文件，U2私有完整包已交用户；U3 43/105，第四批100继续。证据edge-internal-acceptance/batch03-summary.json等，未提交MP3或改正式开放，许可/独立课堂审核未齐。",
-      "09:30 原免费配音第4批100/100，累计351真实MP3/354位置，20,886,768 bytes；P1前三单元各105/105，U4 39/105。U3 104文件私有完整包用户已收；原U2/U3 resolver各105/105 exact key/text/speaker/bytes通过、临时索引恢复；最后65 P1任务继续。无收费、公开MP3、生产许可或正式开放变更。",
-      "09:37 第5批65/65 exit0，P1四单元24课+4项目420/420缺失位置、416实际MP3（23260896 bytes/3876.816秒），逐原配方/声线/文本及实际文件SHA、非零PCM回执核验，四单元私有包已交用户。原App Vite resolver420/420精确key/text/speaker/bytes通过；P0缺341（U1项目15/U2 116/U3 105/U4 105）继续。无公开MP3、收费或正式开放；独立发行/课堂验收继续。",
-      "09:37 原V2 P1-U1项目隔离真实播放HTTP206/currentTime推进/停止通过，先前2次浏览器崩溃保留；U2-L01刻意移开私有复制MP3→HTTP404/failed无浏览器SpeechSynthesis回退，恢复文件→HTTP206真实静态播放/停止成功，exit0。原index逐字恢复、私有复制移出public，未提交录音。P1-U3/U4运行器录音现场与真人听审仍待。",
-      "09:40 P0-U1项目缺失15/15真实录音补齐，私有包用户已收，原App resolver15/15 exact key/text/speaker/asset SHA；既有39参考（U1旧课12/共享错因27）真实原App resolver39/39 exact key/文件/文本/音色、原盘点无偏差。累计新431文件/435位置，P0-U2首100/116继续，老音频许可仍待。无公开MP3/索引/正式开放变更。",
-      "09:50 P0-U2第7/8批100+16 exit0，116/116缺失位置/实际MP3录齐（6354000 bytes/1059秒），私有ZIP已交用户。原App resolver116/116 exact key/text/speaker/asset SHA，各真实原配方和内容校验。累计547文件/551位置，P1全线及P0-U1/U2齐全，P0-U3/U4各105待补；无公开MP3/索引/正式开放变更，独立发行/教学验收未批准。",
-      "09:51 Claude原特殊P0-U2-L01真实课堂回顾/开场/目标/知识/演示/关卡任务/提示7原按钮各HTTP206静态播放、媒体时间推进，切换/停止/阶段退役通过，0浏览器TTS，exit0。原索引逐字恢复、私有复制移出public；P0-U3首100继续。",
-      "10:01 P0-U3第9/10批100+5 exit0，105/105缺失位置/真实MP3（7160400B/1193.4秒），私有ZIP用户已收；原App resolver105/105 exact key/text/speaker/asset SHA。累计652文件/656位置，最后P0-U4 105待补；09:52核实main54ca0f00、Claude3c2b1507、9开放PR未变；无公开音频、正式开放/部署变更。",
-      "10:02 原P0-U3-L01课堂/P0-U3-PROJECT项目各回顾、开场真实HTTP206播放进度推进，切换、停止通过，0浏览器TTS，exit0；原索引逐字恢复、私有录音复制移出public；最后P0-U4首100继续。",
-      "10:12 全部P0/P1原免费静态录音完成：第11/12批100+5 exit0，P0-U4 105/105，八单元48课+8项目共761/761缺失位置、757实际MP3（44716464B/7452.744秒），八私有单元包+完整交接包用户已收。组合原App resolver761/761新精确键/text/speaker/实际文件SHA与39旧完全相同=800/800；P0-U4-L01与PROJECT各回顾/开场真实HTTP206播放推进、切换停止通过、0 browser TTS，exit0。原索引逐字恢复/私有复制移出public，无收费、公开录音、合并、部署、正式开放变更。原声线实际录音工作已齐，OPS112独立发行权/听审/账号实机/触屏及Pygame集成录音UI仍待，不标完成。",
-      "10:17 重建精确clean120cc750+restored42b1749 source-only候选，原私有WAV-only runtime及P1录音overlay actual resolver420/420 exact key/text/speaker/asset hash。原V2 U3/U4 14/14课+项目、70次回顾/开场/演示/gate task/hint真实HTTP206媒体推进, 切换/停止/退役与0浏览器TTS；代表U3-L01/U4-L01语音播放中实际Run，canvas真实RGBA[16,32,64,255]/[13,23,47,255]、iframe退役，exit0。main原index逐字恢复，私有音频/候选不提交。正式独立人审/实机/账号/许可及触屏裁定仍未过，OPS112 in_progress，102正式开放不变。",
-      "10:29 依据确切P1原教案及clean controller允许键核验触屏验收矩阵：U3-L03同时左右抵消/单键释放，U4-L04 S/N/L/B及练习D，U4-L03数字键/项目S/L/P/R/C，U4-L06躲避实际Enter/方向而非Space开火。泛用移动/发射栏不足以覆盖全线；记录实机测试切片，等待原移动触控裁定，未修改UI/桌面交互/正式开放。证据local-integration-review/physical-touch-acceptance-matrix.md。"
+          "06:31 精确双树本机纯源码整合复建后独立单worker全量430/430文件、4424通过/2预期失败、exit0（547.25s）；额外评审专用boundary独立2/2。真实本机Next.js生产模式构建编译、TypeScript、页面生成exit0，不触发部署/发布。前次worker异常记录保留。证据OPS-112/local-integration-review/，102正式开放、12课blocked、OPS112 in_progress不变，独立真实账号/实机/教研和许可仍待。",
+          "07:28 精确双树本机整合加私有精简资源后原V2 L01真实两独立服务端新发访客、两gate、真实作品保存/回开与A→B运行中退役/B无A作品/A恢复，两虚构进度信封逐字节不变；非真实账户。原L03真实两gate，375x812 hasTouch实tap仅聚焦，船x320不动且无发射、无替代按键；模拟外接键盘实际x360/Space光点(360,148)，触摸Stop退役。确立纯触屏阻塞，建议仅舞台手机端现有V2按键，先负责人批准；当前不改UI。云机无Docker/Supabase CLI/psql，未启动或reset数据库。详见local-integration-review/independent-acceptance-checklist.md，102开放/12课blocked不变。",
+          "08:17 静态配音来源从确切main清单确认Edge Read Aloud(edge-tts7.3.1)，internal-acceptance-only/productionApproved=false；原晓晓晓伊声线不改，四条同文同参数Azure私有A/B SSML仅离线计划、0合成，需实际授权付费资源及独立试听。真实main 3440个公开目录音频blob逐一验Git SHA并算内容SHA256，共137590416字节；3870索引和manifest完全对应、无缺失/孤立/大小差异，inventory SHA a21915ef。Dockerfile.web实际复制全public目录，发行审查必须覆盖旧录音而非仅208新P1作业；未建镜像、未发布、未改源音频。证据relink-review/azure-same-voice-pilot.json及audit-main-coach.py/main-audio-inventory-summary.json，许可仍待。",
+          "08:29 用户明确录音必补并选择使用现有Azure Speech资源。实际原56个P0/P1课/项目及旧课/共享提示抽取800键，主线39匹配旧录音、761缺录键/757去重任务（P0 341、P1 416 jobs；含两未许可原MP3按main缺录重新计划）；36,606字符。旧录音如须重新生成则另行批准，候选合计4197 jobs。私有固定原声线REST生成器、离线dry-run及mock验证通过，未真正联网生成；本机连接中断且云机无Speech凭据，待安全接续已有资源，0新录音、原索引不变。证据relink-review/python-voice-queue-summary.json及脚本。",
+          "09:04 用户纠正原配音免费，取消付费开户。原edge-tts7.3.1私有试听首次证书验证失败，加载本环境既定可信CA、保留证书/域名验证后成功。第一批51实际MP3，3,566,448 bytes/594.408s、内容SHA与ffprobe24kHz mono及解码峰值非零全验，P1-U1-L01/02/03各15/15、L04 6/15。原V2首课15条临时本机索引，六真实静态按钮HTTP206/playing、自然结束/替换/退役/停止通过，索引原样恢复，未提交MP3或开放。证据relink-review/edge-internal-acceptance/。生产许可仍未批准，继续757缺录任务内部验收，不计正式结课。",
+          "09:13 原免费配音第二批100/100，累积151个校验MP3/152音频键、11158128 bytes，P1-U1 105/105（104实际文件，私有zip用户已收），U2 47/105。实际原resolver105/105 key/text/speaker/SHA，六课真实浏览器静态播放停止通过；项目page crash两次实录保留，待隔离复验。临时本机索引恢复，未推音频、未付费、未开放。证据edge-internal-acceptance/；第三批继续。",
+          "09:22 原免费配音第三批100/100、累计251真MP3/253位置、全内容SHA及解码非零复查。P1-U1/U2两个单元各105/105配音位置、104去重文件，U2私有完整包已交用户；U3 43/105，第四批100继续。证据edge-internal-acceptance/batch03-summary.json等，未提交MP3或改正式开放，许可/独立课堂审核未齐。",
+          "09:30 原免费配音第4批100/100，累计351真实MP3/354位置，20,886,768 bytes；P1前三单元各105/105，U4 39/105。U3 104文件私有完整包用户已收；原U2/U3 resolver各105/105 exact key/text/speaker/bytes通过、临时索引恢复；最后65 P1任务继续。无收费、公开MP3、生产许可或正式开放变更。",
+          "09:37 第5批65/65 exit0，P1四单元24课+4项目420/420缺失位置、416实际MP3（23260896 bytes/3876.816秒），逐原配方/声线/文本及实际文件SHA、非零PCM回执核验，四单元私有包已交用户。原App Vite resolver420/420精确key/text/speaker/bytes通过；P0缺341（U1项目15/U2 116/U3 105/U4 105）继续。无公开MP3、收费或正式开放；独立发行/课堂验收继续。",
+          "09:37 原V2 P1-U1项目隔离真实播放HTTP206/currentTime推进/停止通过，先前2次浏览器崩溃保留；U2-L01刻意移开私有复制MP3→HTTP404/failed无浏览器SpeechSynthesis回退，恢复文件→HTTP206真实静态播放/停止成功，exit0。原index逐字恢复、私有复制移出public，未提交录音。P1-U3/U4运行器录音现场与真人听审仍待。",
+          "09:40 P0-U1项目缺失15/15真实录音补齐，私有包用户已收，原App resolver15/15 exact key/text/speaker/asset SHA；既有39参考（U1旧课12/共享错因27）真实原App resolver39/39 exact key/文件/文本/音色、原盘点无偏差。累计新431文件/435位置，P0-U2首100/116继续，老音频许可仍待。无公开MP3/索引/正式开放变更。",
+          "09:50 P0-U2第7/8批100+16 exit0，116/116缺失位置/实际MP3录齐（6354000 bytes/1059秒），私有ZIP已交用户。原App resolver116/116 exact key/text/speaker/asset SHA，各真实原配方和内容校验。累计547文件/551位置，P1全线及P0-U1/U2齐全，P0-U3/U4各105待补；无公开MP3/索引/正式开放变更，独立发行/教学验收未批准。",
+          "09:51 Claude原特殊P0-U2-L01真实课堂回顾/开场/目标/知识/演示/关卡任务/提示7原按钮各HTTP206静态播放、媒体时间推进，切换/停止/阶段退役通过，0浏览器TTS，exit0。原索引逐字恢复、私有复制移出public；P0-U3首100继续。",
+          "10:01 P0-U3第9/10批100+5 exit0，105/105缺失位置/真实MP3（7160400B/1193.4秒），私有ZIP用户已收；原App resolver105/105 exact key/text/speaker/asset SHA。累计652文件/656位置，最后P0-U4 105待补；09:52核实main54ca0f00、Claude3c2b1507、9开放PR未变；无公开音频、正式开放/部署变更。",
+          "10:02 原P0-U3-L01课堂/P0-U3-PROJECT项目各回顾、开场真实HTTP206播放进度推进，切换、停止通过，0浏览器TTS，exit0；原索引逐字恢复、私有录音复制移出public；最后P0-U4首100继续。",
+          "10:12 全部P0/P1原免费静态录音完成：第11/12批100+5 exit0，P0-U4 105/105，八单元48课+8项目共761/761缺失位置、757实际MP3（44716464B/7452.744秒），八私有单元包+完整交接包用户已收。组合原App resolver761/761新精确键/text/speaker/实际文件SHA与39旧完全相同=800/800；P0-U4-L01与PROJECT各回顾/开场真实HTTP206播放推进、切换停止通过、0 browser TTS，exit0。原索引逐字恢复/私有复制移出public，无收费、公开录音、合并、部署、正式开放变更。原声线实际录音工作已齐，OPS112独立发行权/听审/账号实机/触屏及Pygame集成录音UI仍待，不标完成。",
+          "10:17 重建精确clean120cc750+restored42b1749 source-only候选，原私有WAV-only runtime及P1录音overlay actual resolver420/420 exact key/text/speaker/asset hash。原V2 U3/U4 14/14课+项目、70次回顾/开场/演示/gate task/hint真实HTTP206媒体推进, 切换/停止/退役与0浏览器TTS；代表U3-L01/U4-L01语音播放中实际Run，canvas真实RGBA[16,32,64,255]/[13,23,47,255]、iframe退役，exit0。main原index逐字恢复，私有音频/候选不提交。正式独立人审/实机/账号/许可及触屏裁定仍未过，OPS112 in_progress，102正式开放不变。",
+          "10:29 依据确切P1原教案及clean controller允许键核验触屏验收矩阵：U3-L03同时左右抵消/单键释放，U4-L04 S/N/L/B及练习D，U4-L03数字键/项目S/L/P/R/C，U4-L06躲避实际Enter/方向而非Space开火。泛用移动/发射栏不足以覆盖全线；记录实机测试切片，等待原移动触控裁定，未修改UI/桌面交互/正式开放。证据local-integration-review/physical-touch-acceptance-matrix.md。"
         ]
       },
       "notes": "2026-12-25 阻塞：旧/新官方Pygame side module 动态求值不符合课堂 CSP，同时 SDL Worker 显示需要真实软件帧后台；官方 emsdk 4.0.9 已装，复建两次 SHA 一致；真实SDL2 2.32.0 static DYNAMIC_EXECUTION=0 软件表面通过，默认emscripten video driver screen未定义，启用上游 dummy backend 后真SDL_CreateWindow/GetWindowSurface/UpdateWindowSurface与输入清理通过。解锁：已核对Pyodide 0.29.4/CPython3.13.2原始源码版本，已在stock CPython3.13.2静态内建SDL proof后，用原始pygame-ce2.5.6.dev2单体C/Cython静态链接，真实严格Worker import、窗口、绘图字体、事件队列、独立停止重启均成功；需要继续原课程 async/顶层await、实际SDL持续键状态、完整音频输出、真实学生运行器事务/资源界限/三端/账户作品、静态链接许可和可重链接方案；若需另种架构先裁定。普通Python帧/停止、静态SDL窗口、静态CPython内建模块及真正Pygame固定诊断已实测通过，属于可行性关键门禁但不等同于产品运行器；新增 static-cpython/ 与 static-pygame/ 构建/浏览器复验回执，12节课程保持blocked，未发布运行二进制。"
+    },
+    {
+      "id": "OPS-113",
+      "title": "C0/C1 真实C++17可信隔离编译运行器候选",
+      "priority": "P1",
+      "category": "OPS",
+      "status": "blocked",
+      "dependencies": [
+        "OPS-103"
+      ],
+      "scope": "C0/C1私有课程候选实际编译与运行、安全隔离与资源限额；只在已验证的隔离环境执行任意学习者代码，不改现有Python/Blockly/Pygame边界，不使用假执行器、未授权外部在线编译器或生产发布，不扩大正式102。",
+      "acceptance": [
+        "选定固定C++17编译器和隔离运行时版本及来源，实际编译真实C++教学夹具和真实错误诊断；依赖许可登记。",
+        "在独立审查批准的编译与执行隔离中，资源与输出限额、文件隔离、网络拒绝、独立终止/干净重启及无环境凭据验证通过；不在宿主执行任意学生代码。",
+        "接续确认的原V2课堂、真实运行、编辑与草稿、三端设备/账号、教学与错误反馈真实验收；正式PR/CI/独立审查待齐，未获批准不发布。"
+      ],
+      "evidence": {
+        "pr": null,
+        "mergeCommit": null,
+        "mainCI": null,
+        "tests": [
+          "g++ 14.2.0 (Debian 14.2.0-19)实际编译C++17七份固定可信自写样例，39/39真实参考输入输出，14故意错误检出，缺分号真实编译exit1；不代表任意学习者代码隔离。",
+          "bubblewrap 0.12.0 普通权限隔离探测exit1: loopback: Failed to create NETLINK_ROUTE socket: Operation not permitted；未绕过、未提升权限、未运行不可信学生代码。",
+          "docs/roadmap/evidence/C0-U1-native-engine-spike/ 原生可信测试源和实际收据。"
+        ]
+      },
+      "notes": "本轮实际项目C0/C1尚无可用受控浏览器执行器；本机可信固定g++夹具可验证教材算法，但隔离探测失败。恢复路径：选择独立、可信、经过安全评估的编译与运行环境，满足离线/资源/文件/身份边界验收；无可信环境前保持C0正式todo。依据08-CURRICULUM-QUALITY-AND-432-ROADMAP.md第19、93行；不创建静态假执行器或自动部署。"
     }
   ]
 }
