@@ -1,0 +1,52 @@
+{
+  "scope": "fixed authored HTML/CSS/JS model evidence; no arbitrary student code or real publication",
+  "units": [
+    {
+      "unit": "W0-U1",
+      "fixedModels": 7,
+      "themes": 10,
+      "viewports": 3,
+      "positive": 210,
+      "negative": 210,
+      "externalRequests": 0
+    },
+    {
+      "unit": "W0-U2",
+      "fixedModels": 7,
+      "themes": 10,
+      "viewports": 3,
+      "positive": 210,
+      "negative": 210,
+      "externalRequests": 0
+    },
+    {
+      "unit": "W0-U3",
+      "fixedModels": 7,
+      "themes": 10,
+      "viewports": 3,
+      "positive": 210,
+      "negative": 210,
+      "externalRequests": 0
+    },
+    {
+      "unit": "W0-U4",
+      "fixedModels": 7,
+      "themes": 10,
+      "viewports": 3,
+      "positive": 210,
+      "negative": 210,
+      "externalRequests": 0
+    }
+  ],
+  "totals": {
+    "fixedModels": 28,
+    "positive": 840,
+    "negative": 840,
+    "browserCases": 1680,
+    "externalRequests": 0
+  },
+  "originalL01TestsPassed": 10,
+  "formalCatalogChanged": false,
+  "productionApproved": false,
+  "recordingAuthorized": false
+}

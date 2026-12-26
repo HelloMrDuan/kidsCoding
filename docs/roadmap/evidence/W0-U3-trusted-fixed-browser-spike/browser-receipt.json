@@ -1,0 +1,6013 @@
+{
+  "scope": "fixed authored JS interaction reference examples with offline browser; no arbitrary learner code",
+  "browser": "145.0.7632.6",
+  "externalRequests": [],
+  "runtimeErrors": [],
+  "rows": [
+    {
+      "id": "W0-U3-L01",
+      "topic": "星空",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "d3e562134ac50844a918ef80ced2c7d6af089678e331c3d4f01ed21ed9a55477",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "星空",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "9be8f237d9c46ad875b9e052bc79cc6097544453d9ffe39585f355803d7aaa54",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "星空",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "2107a8ab34af3ea9d2c6e14edf9e38eb1e3da2cfa50f605d167e86b9209134d2",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "星空",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "11b4dcde9055bbbca60290709f98bc1afb7a30b1b9164f3a3017f14bb537fcbd",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "星空",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "17ef368572210b530185bf174d5b296cbd49c77cba3c7acf54383a42697554a0",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "星空",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "f647d9759937baf8997054e55d3eead52977f9e1edbfb131c97aa7879d67a82a",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "星空",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "787be35c236ebfa229fe8f60e242dba31b88265956db0903879ac3765a0c7d48",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "星空",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "17e97a2b9f0de0c27e9d6e3ecb46bc6683c50091149b359c3f7249a8aad11d5e",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "星空",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "8c109a813484e8ad20dda09790636f981610c78bc808517d5d8df8b37d12c76d",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "星空",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "a7b8e1159f5a4894f162a918ffc236810beefd3f56a34077fd1c7f517123dff3",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "星空",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "03489e1aaf724a848cd0ed76637ca0571895928a56540a963f84ef3938cb21d3",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "星空",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "928104de49ce2e87c0771cb1b91639bf2b23c11d28682f7163083a2e5613429d",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "星空",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "72ffd29b9d12e0c4f9cec4cc59b0bdfa6f03f2ee8b768217f96b50d976f0e27b",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "星空",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "f5eab62c214f85334748738486c1bbceee444e88fb61b30c0642eafaff8afbe3",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "植物",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "0526e40ea08d00bf50ad5a2938fcd258941846d5db1c7e095f2f723a1129f8af",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "植物",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "93a259e9e97caeeec25a882f049c03743a47a60a60ca4b2ee218abe61ba3f3c0",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "植物",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "fe2886d3e1dad5fe10a25d9a3782b391edb1bf4fdd4717f233e8c81b991483f9",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "植物",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "06acaa542053dc8994d719e7c532fe690870bbf8c7a288473115f568467fbb84",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "植物",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "b3fa53171a7cb71fddee4e4834db8a5af055f03063765e105dba690624a683c2",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "植物",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "ffb652259967c6f2d9f47b20a126980df02596a6280fa2cb80e4e24f06860db2",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "植物",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "4a55480ed4e94db4e6db3eb455be6a361c3f0e42f0fa85e4a98c1f7015db6ec3",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "植物",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "fc36caa370f52a4eee8a70011e917c1a1cd8de899c045b40b746ec4517d23528",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "植物",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "62670572e3d2cc52343a159b2cfb82de8e235fee1a49ca50027fb21883757328",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "植物",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "752764cd7b993d350e36f3eee47600010697e197e164f4aee9a0c54358334087",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "植物",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "43bb53ae3cad631768e5f29eb9234485226090dd3a400dca20a273aea3f727c6",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "植物",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "54b6538b6eb45e0f52a9cb68c07a5887032de166e0a492ab405db9c245a42418",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "植物",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "195fafe3a5f0e12a908dd7653b0db59bf99df04f2cce12681a4f98fb28899b54",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "植物",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "2d3d2d850aad4e130727faa69cd1c288074cb0bd82e0e7cc9f81130b6e4da8d6",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "地理",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "ff73f4f319759be3adceac674f913e22c128e509d5d05b3338ce310e74f07d12",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "地理",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "7a7600a6473b531e05ca228108ef9f5cb3e40c2e9f62f9efcbe6ed7473c4d347",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "地理",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "d68cd0d5697f3ea4e9d040764bedd8dd01dfb176b20b3131ceadabf96a2a485e",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "地理",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "6e685d03787a4d4066c8058b252b2e85fbd6a8f7b154a2956a5da740975c5e72",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "地理",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "7ca2da01fbf39c2573ddfdace850281c8f72b51c7327378d364fac176fbaa87f",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "地理",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "40b24354e24cd7f53e28428e403f4ffb8c45a7554585442402428b21d2a2a576",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "地理",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "1e399bc2ff89a3ede00eee23acd3c571d7c10e0684295733a414ac3203cecac0",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "地理",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "2f26af8a15d7e85b7c371c30cd367404a11a4e86cc527265830a975ba4471564",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "地理",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "509f6a65db1778dcb074eb3a8e6d840722655e2d13d0a5a8d814da4c80c59386",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "地理",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "402705ba65cd943780816e715a1ef619ca8958e3bbd963369568c7a76da18095",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "地理",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "725c74065919f30f4dee9ec038379b49f918e96fd9c60ab532bc42c9f409c352",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "地理",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "344aad71820403f47759e53dd55691e1e98a4a9813fb725e855d318a7c26fc2c",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "地理",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "fbdea88fd3da66d9d17babef38aed2cbb585ca0045092434726f1cfde7ea7b5f",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "地理",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "7b1c6d3ad326f2e0f6b65e52c4a9958041131939958b451e4c79c95058830615",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "小实验",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "5dfadde2c5513fad4bc6caf1a237f68a418af82580908bdbe412e9ad89a23bec",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "小实验",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "ad76eb8f87751e07272a0b7d2552dbbb355e335893809340e09cb85bf84d19d6",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "小实验",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "5422ce45bbf8d3ea62a1dccd32f8e7fd1824360713617663ba06c062ebb10fd4",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "小实验",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "f7e1a10bfa7c8201f7ef36b44c086d7a4338144fd47f9adad539daa943183d12",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "小实验",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "f185d1b2cd407087f8df185ae68f571b46283a9a40b58a87c705c84b6791de98",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "小实验",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "f0f8f6185e96c0e2721f6d9fb79ad81554c4260d8c4825a6f8dada4bbff9efdd",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "小实验",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "3b887566ea2882ff13692208ad3d3ea8691d60e1d5cb3e9798432b4124491005",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "小实验",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "0ef1839f6ae59a9bfa23096b367213871928a8801ef4b346f094cb247f0272e1",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "小实验",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "d22966d441dc5d66dc7024e3533ea76fe73edae35f6111134430b50a21c5a991",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "小实验",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "e93ff56b95a0f6282beff0bb542070f42ce15e4e22f95475555ed4b9aa448791",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "小实验",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "12fac46702a0666dad4585b930342ea3772e297c5e3dc4bac2543365890e533e",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "小实验",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "de190daef7c9813e3d03f43ba1b6e21be2359f9a1683ee5d8f524089111dd455",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "小实验",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "782a1a846c00dd7c1b2b711e725318f865f8a16925130b98ead94ba8ab9586ee",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "小实验",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "d9af4de91a1c0ded754d1645055cfa4e9e55da4b2df0f618c30ead2543b21460",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "历史",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "5e9ee8016e3dfe3adc43f6673d344dc0c98695738468b1f176ea55aaefa77110",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "历史",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "a0fba0ea11dd441011d11cc5f6e4aad85579422ee75d70f717d8921c9d798daa",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "历史",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "78bec6c199487abdbdd61feb1410cca39de5ba06d2a958c5fb3069f7fd8fd0fb",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "历史",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "b58d6a619a06cd90beb7701c3c319376e7789a10e4ebedb245be55fec361010a",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "历史",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "13b4844cea29848b957b756b896c80d9d0bbf7c0a84f0f53087d8975fd96f3be",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "历史",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "44c8f153ed299e00e46acb2c22d817fd4d4fa06bf6e43f2439543511dcb86087",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "历史",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "382c102f6508ef0bf8e0bfb854a13448772149b8703d5d2a4cdd50dbaf2928d3",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "历史",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "1a4667f7d70948a16f61fd56accc197a0b4d83791c4e36405437a2a66637dcb3",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "历史",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "01076a594c1d07eac187ae948c42ea42f77e5218df49943ec811fae6bc46afce",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "历史",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "472b3941f829db9c79810161d4d0f0e8950475ac6f423dd899aae734c4c47ab9",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "历史",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "45dfd378acb8299b77c7b6149b1b32a5f56daa6ece04033dc994571144165036",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "历史",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "81cebc7824d5982008668dee7d1714cf54d9d60cf5c9a36f09f38c2d8234df05",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "历史",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "c667ffbdeba91a93ebcd87a7cd7b30b49ce65a516da7c12c9e7475d06950b6af",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "历史",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "3c5a8dbd8fc48a288f62c3ba0f2b8906d08068d9045dc47c985a67c14b588ee5",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "数学",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "13765697129548c4bd6c60288430fa45b2fea0d040b6bde929bc18d7f3a0781d",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "数学",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "3c09304b3634f004cb51d15d616ef0d4c7f9c37a0c41092eef2061d2198c7376",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "数学",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "77c6f010ee71e2f20623be81f538b6a122fe1d3f73d499d2bd0b15e6b750c8c6",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "数学",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "ba7bbaada4faea70fc3d939c7f79479b7268b66db857c3a197f25a07d79ad770",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "数学",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "969328634e10a476e850abc5aa28e47b9e8dfa9e71d48fbb4f800d2f2fe24fa3",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "数学",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "4bc082dd8898ef3637c100bba0c01e994837144ca9b75c7d1c678872a585b796",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "数学",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "38917cecd6a69ea8cc3a5c38421c10f81d99b5483fe57bc47f468f0d1e1c5498",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "数学",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "f7e35b1e661a4c12042ed996ed1df9a23b3a9529ac548841ba9ad5b37db87590",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "数学",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "01a2429af7b7b98b69dba1083f2e6746a03819f8f11570c7767fc1a15cdf355b",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "数学",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "9444f3f865bc5dfeaa27961f5fd6c4b94352584cdddcb203ec4e1a121088ee24",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "数学",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "2d84a9ab792be0e93ddfbd4ff2d3ce2fa0c14adb379ddc6df0865617b07aee82",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "数学",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "b3c6f0ff65a3ceec5d592546002f893230691ae8ca0e1a9f4d11110a96ffe2dc",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "数学",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "7447ada7f56f943694aa5bb464fc0efc0335778ebe2bee40f8e463b0e35a418c",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "数学",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "f4c458f741b18176ba28b38078b715f94c077f5332421d817e7429e2756c84a8",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "图书",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "73c9579b8216ad1878f50f86fb6e58ceb0496156e0803d2cefb6bfc2623f907f",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "图书",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "71a98e9f11dcd46dbb600b5e4375566838f8093319448ad2bcc0cfedee9d6dd6",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "图书",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "d59807ef4d8dccaf4cc43f9ee9296e64959e1264cd281fadc086567417b5239c",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "图书",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "c684a1a2b637bb994b81fd8121c99dd770f87c37786601bb783e44278c21b4a1",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "图书",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "0f372bc9e2568dc751b570d9eab0932695727dd3406d6d06faa258dd5c43f4b7",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "图书",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "db9444128e51e9afc6023fab3ea174e125a42ed0ccfd188fd50b1f7f303b471d",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "图书",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "5883c2a2c0ead20d83c9b71858c9f547e610a57605666254a1aecd7cefc51afe",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "图书",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "17be1d61fb2573a993b418ad6bc0d6a5d402cc9a47ac278b4cf99ba6ed5b4693",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "图书",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "0b9dbbeec3600949c6181f6e0a3bc1193cfe511a9809ed495cc2e9543b2b6589",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "图书",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "926f3057073a972d82f2c37cb8dc6b2fbc2e2ae0bb66dd8bf23c938e57af783c",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "图书",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "62a8b2ff8eb6829806469943c090bbbdfd5a83d792d7db6fa537550eb4b2d432",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "图书",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "0bb07928edf9da73e011fe661d8ecabc7b569beac7789fe2ae82c56350f50e0d",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "图书",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "01f37e8caffaa450b5db47a1948fd2fbf7ebf016ce5bcd2c1316a5ffbbd5b026",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "图书",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "ebf86cce71a9c2ab34beb47d27aaf0fcd7323733f9e74f870319051e6400b3f2",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "阅读",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "bcc8619b40af05eaf1bdf4800eb31b5c5961e7b0890028bfc350aaf33ff03809",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "阅读",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "e359223cb481bf3b49905311a50a539258a9f52d87ddbd8d2dee2311df7e9095",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "阅读",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "98543e38053236a091292671e7a9af9fdf0e4148d275055b70bcb3df92ebddac",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "阅读",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "48d0b34818a75555b068ad289ea88c5574726abecb16f41b686ac4d7f0b22aa4",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "阅读",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "a1fdd74dad8647455b728aa7a8d286fbb709a0134839a197b817e3d8c9fabdc7",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "阅读",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "5417625671e2d442011928e37ea9131b6115bf227071f5994504f4eab9beb46b",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "阅读",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "847e9066af9b2026e5201b707ca7bbeb9e3058746b6cb22506704b210b541246",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "阅读",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "5664b346fdcfc8eb938abb80811f2a6c1c0c9645ee14f4047da0c388f47b6b6c",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "阅读",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "32419dd1f01d69fc1641f6d8a8a849692e6773fcdb13383895960c8bd3ccea00",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "阅读",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "a604a418ed95e6e29830de3e3162ae40a86de028181e362f231c3f8e6f643431",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "阅读",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "4240b4f5d18a8a4918ec86cae146289005e31fded19e02aba1da14ec1f92d4de",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "阅读",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "342ec67ab8f74bae861ce86dce55f472bac7425ee06ce41df5c14a5c50a97c7b",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "阅读",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "2ca30f4254db0e49a8117917a8c447389d7130c83c45fd58570a470ceae07441",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "阅读",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "8574d94f4746499330e1c0457e9dda130fc2f00531fbcbe05f3052ca5e890464",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "天文",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "9463a34f1fab2e5c2087d49a4670b3ef8771564e0e587590f863d063de902b7e",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "天文",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "973892d5988cc7403281ba4749b2adecc7d971d37cdb9504bf8ede4e86c82916",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "天文",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "3a505e05ceb06a636bf5193e2e8e790f989956103c02864257b66483acb4203b",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "天文",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "afa74f6110b41e19847582176814872ddebca3572679ee5b7ecbb54dfe917458",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "天文",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "4edb468f6aac3fb600e04ed2222dc618d29b269a5cb6def4e84a58487142815a",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "天文",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "99756d713e3c6121af77132848bc352b7f868bef7ed67712db9c7d5bc33edd00",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "天文",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "ff7a924ba4839f3faecd8af273739ab92146525606a51b7f261bb25e4d4fee1b",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "天文",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "a99776e3580c34db084ebe6953cbbec4a8fa263680417bf1fb0dedc60134a40b",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "天文",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "24e03b08a8f42baebf658521df6be9742793fdff324b4d170228d21955e13f77",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "天文",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "be5d4e626c00900fd20a6d6f7540428cd8fa9da02f4e12f9e6ea1738b96135f4",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "天文",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "8977fb5f9c6ed177d995c8ba10c7a13067ff4abe63364bafb48ff5aff76b89cf",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "天文",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "4f765ba5f5a26e43f97adc7800034de2082ddd30bec04173ab9a60998ea93574",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "天文",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "82a0a72b523b9fb8dea5d6c700820450e01e21c782091b07254d5cf908d5aefb",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "天文",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "68677226f3402ad452c942fad84b1a0011c73a5d4841c3b05bb532b4d53ef2cc",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "艺术",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "5adf30acc5e50fba82810ab3bc91a8eac0ac5d95fe7b463fa1aa73a38afe9dc5",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "艺术",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "9d041109b24d014961315856e3f0bf42f25f21434c730e68dab562bf6ef74920",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "艺术",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "9e7db735ac4893e8d64a25f5a4e4c43703c3b5b7f5c731bed8b45e72efa4b583",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "艺术",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "e9f0b36789a5d1bf61f551c1a96826e377d29b7e82f70f9ff098d4b51028a02d",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "艺术",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "9a8021f5774a3441d91dc974b35746ff7adffe607484f7fa8325920527c56076",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "艺术",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "9495968d663fb556d1b2e66f1bdc797d4bcd98113b241134c5ed52df53ca81d2",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "艺术",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "bcf2d5202ad78f7c4d6db6e4bbd6eba9ac4d33066ac7c48f6521273c8e57c8df",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "艺术",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "45152ac028469bf922fd1d7e3ffd1dc3f4796435839e17b3fa1c35cc07e5e2fb",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "艺术",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "001195d737ddff2ba8d8cbc47e4817a17e9d347d5b9b93751fac3f10b975d0ea",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "艺术",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "00f9b9ff74921221e4cffe5662643922af27bbe6a34faa0d360a815672a59106",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "艺术",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "e94afb2d81f507e26ce32101df9dcd629ac194aa7a1d257ae823210fd8b0ad4a",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "艺术",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "4ed126d87c96f3898d9210c5a3dbbf72d5483551f7cf840d67755dba55e1dad8",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "艺术",
+      "width": 375,
+      "variant": "good",
+      "htmlSha256": "e8f5343443cbf658ac8173077689a388257661aebfad3e2b5d1543d2b75bf2d6",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "艺术",
+      "width": 375,
+      "variant": "bad",
+      "htmlSha256": "74fadec099b17798de037079a6a45709c3971eb42ad3331527165b6911b8ee34",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "星空",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "d3e562134ac50844a918ef80ced2c7d6af089678e331c3d4f01ed21ed9a55477",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "星空",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "9be8f237d9c46ad875b9e052bc79cc6097544453d9ffe39585f355803d7aaa54",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "星空",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "2107a8ab34af3ea9d2c6e14edf9e38eb1e3da2cfa50f605d167e86b9209134d2",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "星空",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "11b4dcde9055bbbca60290709f98bc1afb7a30b1b9164f3a3017f14bb537fcbd",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "星空",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "17ef368572210b530185bf174d5b296cbd49c77cba3c7acf54383a42697554a0",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "星空",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "f647d9759937baf8997054e55d3eead52977f9e1edbfb131c97aa7879d67a82a",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "星空",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "787be35c236ebfa229fe8f60e242dba31b88265956db0903879ac3765a0c7d48",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "星空",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "17e97a2b9f0de0c27e9d6e3ecb46bc6683c50091149b359c3f7249a8aad11d5e",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "星空",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "8c109a813484e8ad20dda09790636f981610c78bc808517d5d8df8b37d12c76d",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "星空",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "a7b8e1159f5a4894f162a918ffc236810beefd3f56a34077fd1c7f517123dff3",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "星空",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "03489e1aaf724a848cd0ed76637ca0571895928a56540a963f84ef3938cb21d3",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "星空",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "928104de49ce2e87c0771cb1b91639bf2b23c11d28682f7163083a2e5613429d",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "星空",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "72ffd29b9d12e0c4f9cec4cc59b0bdfa6f03f2ee8b768217f96b50d976f0e27b",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "星空",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "f5eab62c214f85334748738486c1bbceee444e88fb61b30c0642eafaff8afbe3",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "植物",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "0526e40ea08d00bf50ad5a2938fcd258941846d5db1c7e095f2f723a1129f8af",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "植物",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "93a259e9e97caeeec25a882f049c03743a47a60a60ca4b2ee218abe61ba3f3c0",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "植物",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "fe2886d3e1dad5fe10a25d9a3782b391edb1bf4fdd4717f233e8c81b991483f9",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "植物",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "06acaa542053dc8994d719e7c532fe690870bbf8c7a288473115f568467fbb84",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "植物",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "b3fa53171a7cb71fddee4e4834db8a5af055f03063765e105dba690624a683c2",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "植物",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "ffb652259967c6f2d9f47b20a126980df02596a6280fa2cb80e4e24f06860db2",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "植物",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "4a55480ed4e94db4e6db3eb455be6a361c3f0e42f0fa85e4a98c1f7015db6ec3",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "植物",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "fc36caa370f52a4eee8a70011e917c1a1cd8de899c045b40b746ec4517d23528",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "植物",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "62670572e3d2cc52343a159b2cfb82de8e235fee1a49ca50027fb21883757328",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "植物",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "752764cd7b993d350e36f3eee47600010697e197e164f4aee9a0c54358334087",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "植物",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "43bb53ae3cad631768e5f29eb9234485226090dd3a400dca20a273aea3f727c6",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "植物",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "54b6538b6eb45e0f52a9cb68c07a5887032de166e0a492ab405db9c245a42418",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "植物",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "195fafe3a5f0e12a908dd7653b0db59bf99df04f2cce12681a4f98fb28899b54",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "植物",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "2d3d2d850aad4e130727faa69cd1c288074cb0bd82e0e7cc9f81130b6e4da8d6",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "地理",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "ff73f4f319759be3adceac674f913e22c128e509d5d05b3338ce310e74f07d12",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "地理",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "7a7600a6473b531e05ca228108ef9f5cb3e40c2e9f62f9efcbe6ed7473c4d347",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "地理",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "d68cd0d5697f3ea4e9d040764bedd8dd01dfb176b20b3131ceadabf96a2a485e",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "地理",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "6e685d03787a4d4066c8058b252b2e85fbd6a8f7b154a2956a5da740975c5e72",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "地理",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "7ca2da01fbf39c2573ddfdace850281c8f72b51c7327378d364fac176fbaa87f",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "地理",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "40b24354e24cd7f53e28428e403f4ffb8c45a7554585442402428b21d2a2a576",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "地理",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "1e399bc2ff89a3ede00eee23acd3c571d7c10e0684295733a414ac3203cecac0",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "地理",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "2f26af8a15d7e85b7c371c30cd367404a11a4e86cc527265830a975ba4471564",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "地理",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "509f6a65db1778dcb074eb3a8e6d840722655e2d13d0a5a8d814da4c80c59386",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "地理",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "402705ba65cd943780816e715a1ef619ca8958e3bbd963369568c7a76da18095",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "地理",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "725c74065919f30f4dee9ec038379b49f918e96fd9c60ab532bc42c9f409c352",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "地理",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "344aad71820403f47759e53dd55691e1e98a4a9813fb725e855d318a7c26fc2c",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "地理",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "fbdea88fd3da66d9d17babef38aed2cbb585ca0045092434726f1cfde7ea7b5f",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "地理",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "7b1c6d3ad326f2e0f6b65e52c4a9958041131939958b451e4c79c95058830615",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "小实验",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "5dfadde2c5513fad4bc6caf1a237f68a418af82580908bdbe412e9ad89a23bec",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "小实验",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "ad76eb8f87751e07272a0b7d2552dbbb355e335893809340e09cb85bf84d19d6",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "小实验",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "5422ce45bbf8d3ea62a1dccd32f8e7fd1824360713617663ba06c062ebb10fd4",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "小实验",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "f7e1a10bfa7c8201f7ef36b44c086d7a4338144fd47f9adad539daa943183d12",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "小实验",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "f185d1b2cd407087f8df185ae68f571b46283a9a40b58a87c705c84b6791de98",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "小实验",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "f0f8f6185e96c0e2721f6d9fb79ad81554c4260d8c4825a6f8dada4bbff9efdd",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "小实验",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "3b887566ea2882ff13692208ad3d3ea8691d60e1d5cb3e9798432b4124491005",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "小实验",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "0ef1839f6ae59a9bfa23096b367213871928a8801ef4b346f094cb247f0272e1",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "小实验",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "d22966d441dc5d66dc7024e3533ea76fe73edae35f6111134430b50a21c5a991",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "小实验",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "e93ff56b95a0f6282beff0bb542070f42ce15e4e22f95475555ed4b9aa448791",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "小实验",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "12fac46702a0666dad4585b930342ea3772e297c5e3dc4bac2543365890e533e",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "小实验",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "de190daef7c9813e3d03f43ba1b6e21be2359f9a1683ee5d8f524089111dd455",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "小实验",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "782a1a846c00dd7c1b2b711e725318f865f8a16925130b98ead94ba8ab9586ee",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "小实验",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "d9af4de91a1c0ded754d1645055cfa4e9e55da4b2df0f618c30ead2543b21460",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "历史",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "5e9ee8016e3dfe3adc43f6673d344dc0c98695738468b1f176ea55aaefa77110",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "历史",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "a0fba0ea11dd441011d11cc5f6e4aad85579422ee75d70f717d8921c9d798daa",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "历史",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "78bec6c199487abdbdd61feb1410cca39de5ba06d2a958c5fb3069f7fd8fd0fb",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "历史",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "b58d6a619a06cd90beb7701c3c319376e7789a10e4ebedb245be55fec361010a",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "历史",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "13b4844cea29848b957b756b896c80d9d0bbf7c0a84f0f53087d8975fd96f3be",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "历史",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "44c8f153ed299e00e46acb2c22d817fd4d4fa06bf6e43f2439543511dcb86087",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "历史",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "382c102f6508ef0bf8e0bfb854a13448772149b8703d5d2a4cdd50dbaf2928d3",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "历史",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "1a4667f7d70948a16f61fd56accc197a0b4d83791c4e36405437a2a66637dcb3",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "历史",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "01076a594c1d07eac187ae948c42ea42f77e5218df49943ec811fae6bc46afce",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "历史",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "472b3941f829db9c79810161d4d0f0e8950475ac6f423dd899aae734c4c47ab9",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "历史",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "45dfd378acb8299b77c7b6149b1b32a5f56daa6ece04033dc994571144165036",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "历史",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "81cebc7824d5982008668dee7d1714cf54d9d60cf5c9a36f09f38c2d8234df05",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "历史",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "c667ffbdeba91a93ebcd87a7cd7b30b49ce65a516da7c12c9e7475d06950b6af",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "历史",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "3c5a8dbd8fc48a288f62c3ba0f2b8906d08068d9045dc47c985a67c14b588ee5",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "数学",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "13765697129548c4bd6c60288430fa45b2fea0d040b6bde929bc18d7f3a0781d",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "数学",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "3c09304b3634f004cb51d15d616ef0d4c7f9c37a0c41092eef2061d2198c7376",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "数学",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "77c6f010ee71e2f20623be81f538b6a122fe1d3f73d499d2bd0b15e6b750c8c6",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "数学",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "ba7bbaada4faea70fc3d939c7f79479b7268b66db857c3a197f25a07d79ad770",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "数学",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "969328634e10a476e850abc5aa28e47b9e8dfa9e71d48fbb4f800d2f2fe24fa3",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "数学",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "4bc082dd8898ef3637c100bba0c01e994837144ca9b75c7d1c678872a585b796",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "数学",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "38917cecd6a69ea8cc3a5c38421c10f81d99b5483fe57bc47f468f0d1e1c5498",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "数学",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "f7e35b1e661a4c12042ed996ed1df9a23b3a9529ac548841ba9ad5b37db87590",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "数学",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "01a2429af7b7b98b69dba1083f2e6746a03819f8f11570c7767fc1a15cdf355b",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "数学",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "9444f3f865bc5dfeaa27961f5fd6c4b94352584cdddcb203ec4e1a121088ee24",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "数学",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "2d84a9ab792be0e93ddfbd4ff2d3ce2fa0c14adb379ddc6df0865617b07aee82",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "数学",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "b3c6f0ff65a3ceec5d592546002f893230691ae8ca0e1a9f4d11110a96ffe2dc",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "数学",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "7447ada7f56f943694aa5bb464fc0efc0335778ebe2bee40f8e463b0e35a418c",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "数学",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "f4c458f741b18176ba28b38078b715f94c077f5332421d817e7429e2756c84a8",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "图书",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "73c9579b8216ad1878f50f86fb6e58ceb0496156e0803d2cefb6bfc2623f907f",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "图书",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "71a98e9f11dcd46dbb600b5e4375566838f8093319448ad2bcc0cfedee9d6dd6",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "图书",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "d59807ef4d8dccaf4cc43f9ee9296e64959e1264cd281fadc086567417b5239c",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "图书",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "c684a1a2b637bb994b81fd8121c99dd770f87c37786601bb783e44278c21b4a1",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "图书",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "0f372bc9e2568dc751b570d9eab0932695727dd3406d6d06faa258dd5c43f4b7",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "图书",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "db9444128e51e9afc6023fab3ea174e125a42ed0ccfd188fd50b1f7f303b471d",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "图书",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "5883c2a2c0ead20d83c9b71858c9f547e610a57605666254a1aecd7cefc51afe",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "图书",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "17be1d61fb2573a993b418ad6bc0d6a5d402cc9a47ac278b4cf99ba6ed5b4693",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "图书",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "0b9dbbeec3600949c6181f6e0a3bc1193cfe511a9809ed495cc2e9543b2b6589",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "图书",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "926f3057073a972d82f2c37cb8dc6b2fbc2e2ae0bb66dd8bf23c938e57af783c",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "图书",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "62a8b2ff8eb6829806469943c090bbbdfd5a83d792d7db6fa537550eb4b2d432",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "图书",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "0bb07928edf9da73e011fe661d8ecabc7b569beac7789fe2ae82c56350f50e0d",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "图书",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "01f37e8caffaa450b5db47a1948fd2fbf7ebf016ce5bcd2c1316a5ffbbd5b026",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "图书",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "ebf86cce71a9c2ab34beb47d27aaf0fcd7323733f9e74f870319051e6400b3f2",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "阅读",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "bcc8619b40af05eaf1bdf4800eb31b5c5961e7b0890028bfc350aaf33ff03809",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "阅读",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "e359223cb481bf3b49905311a50a539258a9f52d87ddbd8d2dee2311df7e9095",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "阅读",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "98543e38053236a091292671e7a9af9fdf0e4148d275055b70bcb3df92ebddac",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "阅读",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "48d0b34818a75555b068ad289ea88c5574726abecb16f41b686ac4d7f0b22aa4",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "阅读",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "a1fdd74dad8647455b728aa7a8d286fbb709a0134839a197b817e3d8c9fabdc7",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "阅读",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "5417625671e2d442011928e37ea9131b6115bf227071f5994504f4eab9beb46b",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "阅读",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "847e9066af9b2026e5201b707ca7bbeb9e3058746b6cb22506704b210b541246",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "阅读",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "5664b346fdcfc8eb938abb80811f2a6c1c0c9645ee14f4047da0c388f47b6b6c",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "阅读",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "32419dd1f01d69fc1641f6d8a8a849692e6773fcdb13383895960c8bd3ccea00",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "阅读",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "a604a418ed95e6e29830de3e3162ae40a86de028181e362f231c3f8e6f643431",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "阅读",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "4240b4f5d18a8a4918ec86cae146289005e31fded19e02aba1da14ec1f92d4de",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "阅读",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "342ec67ab8f74bae861ce86dce55f472bac7425ee06ce41df5c14a5c50a97c7b",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "阅读",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "2ca30f4254db0e49a8117917a8c447389d7130c83c45fd58570a470ceae07441",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "阅读",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "8574d94f4746499330e1c0457e9dda130fc2f00531fbcbe05f3052ca5e890464",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "天文",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "9463a34f1fab2e5c2087d49a4670b3ef8771564e0e587590f863d063de902b7e",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "天文",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "973892d5988cc7403281ba4749b2adecc7d971d37cdb9504bf8ede4e86c82916",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "天文",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "3a505e05ceb06a636bf5193e2e8e790f989956103c02864257b66483acb4203b",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "天文",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "afa74f6110b41e19847582176814872ddebca3572679ee5b7ecbb54dfe917458",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "天文",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "4edb468f6aac3fb600e04ed2222dc618d29b269a5cb6def4e84a58487142815a",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "天文",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "99756d713e3c6121af77132848bc352b7f868bef7ed67712db9c7d5bc33edd00",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "天文",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "ff7a924ba4839f3faecd8af273739ab92146525606a51b7f261bb25e4d4fee1b",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "天文",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "a99776e3580c34db084ebe6953cbbec4a8fa263680417bf1fb0dedc60134a40b",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "天文",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "24e03b08a8f42baebf658521df6be9742793fdff324b4d170228d21955e13f77",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "天文",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "be5d4e626c00900fd20a6d6f7540428cd8fa9da02f4e12f9e6ea1738b96135f4",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "天文",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "8977fb5f9c6ed177d995c8ba10c7a13067ff4abe63364bafb48ff5aff76b89cf",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "天文",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "4f765ba5f5a26e43f97adc7800034de2082ddd30bec04173ab9a60998ea93574",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "天文",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "82a0a72b523b9fb8dea5d6c700820450e01e21c782091b07254d5cf908d5aefb",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "天文",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "68677226f3402ad452c942fad84b1a0011c73a5d4841c3b05bb532b4d53ef2cc",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "艺术",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "5adf30acc5e50fba82810ab3bc91a8eac0ac5d95fe7b463fa1aa73a38afe9dc5",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "艺术",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "9d041109b24d014961315856e3f0bf42f25f21434c730e68dab562bf6ef74920",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "艺术",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "9e7db735ac4893e8d64a25f5a4e4c43703c3b5b7f5c731bed8b45e72efa4b583",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "艺术",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "e9f0b36789a5d1bf61f551c1a96826e377d29b7e82f70f9ff098d4b51028a02d",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "艺术",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "9a8021f5774a3441d91dc974b35746ff7adffe607484f7fa8325920527c56076",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "艺术",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "9495968d663fb556d1b2e66f1bdc797d4bcd98113b241134c5ed52df53ca81d2",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "艺术",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "bcf2d5202ad78f7c4d6db6e4bbd6eba9ac4d33066ac7c48f6521273c8e57c8df",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "艺术",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "45152ac028469bf922fd1d7e3ffd1dc3f4796435839e17b3fa1c35cc07e5e2fb",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "艺术",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "001195d737ddff2ba8d8cbc47e4817a17e9d347d5b9b93751fac3f10b975d0ea",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "艺术",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "00f9b9ff74921221e4cffe5662643922af27bbe6a34faa0d360a815672a59106",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "艺术",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "e94afb2d81f507e26ce32101df9dcd629ac194aa7a1d257ae823210fd8b0ad4a",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "艺术",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "4ed126d87c96f3898d9210c5a3dbbf72d5483551f7cf840d67755dba55e1dad8",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "艺术",
+      "width": 768,
+      "variant": "good",
+      "htmlSha256": "e8f5343443cbf658ac8173077689a388257661aebfad3e2b5d1543d2b75bf2d6",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "艺术",
+      "width": 768,
+      "variant": "bad",
+      "htmlSha256": "74fadec099b17798de037079a6a45709c3971eb42ad3331527165b6911b8ee34",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "d3e562134ac50844a918ef80ced2c7d6af089678e331c3d4f01ed21ed9a55477",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "9be8f237d9c46ad875b9e052bc79cc6097544453d9ffe39585f355803d7aaa54",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "2107a8ab34af3ea9d2c6e14edf9e38eb1e3da2cfa50f605d167e86b9209134d2",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "11b4dcde9055bbbca60290709f98bc1afb7a30b1b9164f3a3017f14bb537fcbd",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "17ef368572210b530185bf174d5b296cbd49c77cba3c7acf54383a42697554a0",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "f647d9759937baf8997054e55d3eead52977f9e1edbfb131c97aa7879d67a82a",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "787be35c236ebfa229fe8f60e242dba31b88265956db0903879ac3765a0c7d48",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "17e97a2b9f0de0c27e9d6e3ecb46bc6683c50091149b359c3f7249a8aad11d5e",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "8c109a813484e8ad20dda09790636f981610c78bc808517d5d8df8b37d12c76d",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "a7b8e1159f5a4894f162a918ffc236810beefd3f56a34077fd1c7f517123dff3",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "03489e1aaf724a848cd0ed76637ca0571895928a56540a963f84ef3938cb21d3",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "928104de49ce2e87c0771cb1b91639bf2b23c11d28682f7163083a2e5613429d",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "72ffd29b9d12e0c4f9cec4cc59b0bdfa6f03f2ee8b768217f96b50d976f0e27b",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "星空",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "f5eab62c214f85334748738486c1bbceee444e88fb61b30c0642eafaff8afbe3",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "0526e40ea08d00bf50ad5a2938fcd258941846d5db1c7e095f2f723a1129f8af",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "93a259e9e97caeeec25a882f049c03743a47a60a60ca4b2ee218abe61ba3f3c0",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "fe2886d3e1dad5fe10a25d9a3782b391edb1bf4fdd4717f233e8c81b991483f9",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "06acaa542053dc8994d719e7c532fe690870bbf8c7a288473115f568467fbb84",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "b3fa53171a7cb71fddee4e4834db8a5af055f03063765e105dba690624a683c2",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "ffb652259967c6f2d9f47b20a126980df02596a6280fa2cb80e4e24f06860db2",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "4a55480ed4e94db4e6db3eb455be6a361c3f0e42f0fa85e4a98c1f7015db6ec3",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "fc36caa370f52a4eee8a70011e917c1a1cd8de899c045b40b746ec4517d23528",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "62670572e3d2cc52343a159b2cfb82de8e235fee1a49ca50027fb21883757328",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "752764cd7b993d350e36f3eee47600010697e197e164f4aee9a0c54358334087",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "43bb53ae3cad631768e5f29eb9234485226090dd3a400dca20a273aea3f727c6",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "54b6538b6eb45e0f52a9cb68c07a5887032de166e0a492ab405db9c245a42418",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "195fafe3a5f0e12a908dd7653b0db59bf99df04f2cce12681a4f98fb28899b54",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "植物",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "2d3d2d850aad4e130727faa69cd1c288074cb0bd82e0e7cc9f81130b6e4da8d6",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "ff73f4f319759be3adceac674f913e22c128e509d5d05b3338ce310e74f07d12",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "7a7600a6473b531e05ca228108ef9f5cb3e40c2e9f62f9efcbe6ed7473c4d347",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "d68cd0d5697f3ea4e9d040764bedd8dd01dfb176b20b3131ceadabf96a2a485e",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "6e685d03787a4d4066c8058b252b2e85fbd6a8f7b154a2956a5da740975c5e72",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "7ca2da01fbf39c2573ddfdace850281c8f72b51c7327378d364fac176fbaa87f",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "40b24354e24cd7f53e28428e403f4ffb8c45a7554585442402428b21d2a2a576",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "1e399bc2ff89a3ede00eee23acd3c571d7c10e0684295733a414ac3203cecac0",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "2f26af8a15d7e85b7c371c30cd367404a11a4e86cc527265830a975ba4471564",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "509f6a65db1778dcb074eb3a8e6d840722655e2d13d0a5a8d814da4c80c59386",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "402705ba65cd943780816e715a1ef619ca8958e3bbd963369568c7a76da18095",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "725c74065919f30f4dee9ec038379b49f918e96fd9c60ab532bc42c9f409c352",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "344aad71820403f47759e53dd55691e1e98a4a9813fb725e855d318a7c26fc2c",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "fbdea88fd3da66d9d17babef38aed2cbb585ca0045092434726f1cfde7ea7b5f",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "地理",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "7b1c6d3ad326f2e0f6b65e52c4a9958041131939958b451e4c79c95058830615",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "小实验",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "5dfadde2c5513fad4bc6caf1a237f68a418af82580908bdbe412e9ad89a23bec",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "小实验",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "ad76eb8f87751e07272a0b7d2552dbbb355e335893809340e09cb85bf84d19d6",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "小实验",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "5422ce45bbf8d3ea62a1dccd32f8e7fd1824360713617663ba06c062ebb10fd4",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "小实验",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "f7e1a10bfa7c8201f7ef36b44c086d7a4338144fd47f9adad539daa943183d12",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "小实验",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "f185d1b2cd407087f8df185ae68f571b46283a9a40b58a87c705c84b6791de98",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "小实验",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "f0f8f6185e96c0e2721f6d9fb79ad81554c4260d8c4825a6f8dada4bbff9efdd",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "小实验",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "3b887566ea2882ff13692208ad3d3ea8691d60e1d5cb3e9798432b4124491005",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "小实验",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "0ef1839f6ae59a9bfa23096b367213871928a8801ef4b346f094cb247f0272e1",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "小实验",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "d22966d441dc5d66dc7024e3533ea76fe73edae35f6111134430b50a21c5a991",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "小实验",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "e93ff56b95a0f6282beff0bb542070f42ce15e4e22f95475555ed4b9aa448791",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "小实验",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "12fac46702a0666dad4585b930342ea3772e297c5e3dc4bac2543365890e533e",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "小实验",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "de190daef7c9813e3d03f43ba1b6e21be2359f9a1683ee5d8f524089111dd455",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "小实验",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "782a1a846c00dd7c1b2b711e725318f865f8a16925130b98ead94ba8ab9586ee",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "小实验",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "d9af4de91a1c0ded754d1645055cfa4e9e55da4b2df0f618c30ead2543b21460",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "历史",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "5e9ee8016e3dfe3adc43f6673d344dc0c98695738468b1f176ea55aaefa77110",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "历史",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "a0fba0ea11dd441011d11cc5f6e4aad85579422ee75d70f717d8921c9d798daa",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "历史",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "78bec6c199487abdbdd61feb1410cca39de5ba06d2a958c5fb3069f7fd8fd0fb",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "历史",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "b58d6a619a06cd90beb7701c3c319376e7789a10e4ebedb245be55fec361010a",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "历史",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "13b4844cea29848b957b756b896c80d9d0bbf7c0a84f0f53087d8975fd96f3be",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "历史",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "44c8f153ed299e00e46acb2c22d817fd4d4fa06bf6e43f2439543511dcb86087",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "历史",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "382c102f6508ef0bf8e0bfb854a13448772149b8703d5d2a4cdd50dbaf2928d3",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "历史",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "1a4667f7d70948a16f61fd56accc197a0b4d83791c4e36405437a2a66637dcb3",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "历史",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "01076a594c1d07eac187ae948c42ea42f77e5218df49943ec811fae6bc46afce",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "历史",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "472b3941f829db9c79810161d4d0f0e8950475ac6f423dd899aae734c4c47ab9",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "历史",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "45dfd378acb8299b77c7b6149b1b32a5f56daa6ece04033dc994571144165036",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "历史",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "81cebc7824d5982008668dee7d1714cf54d9d60cf5c9a36f09f38c2d8234df05",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "历史",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "c667ffbdeba91a93ebcd87a7cd7b30b49ce65a516da7c12c9e7475d06950b6af",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "历史",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "3c5a8dbd8fc48a288f62c3ba0f2b8906d08068d9045dc47c985a67c14b588ee5",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "13765697129548c4bd6c60288430fa45b2fea0d040b6bde929bc18d7f3a0781d",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "3c09304b3634f004cb51d15d616ef0d4c7f9c37a0c41092eef2061d2198c7376",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "77c6f010ee71e2f20623be81f538b6a122fe1d3f73d499d2bd0b15e6b750c8c6",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "ba7bbaada4faea70fc3d939c7f79479b7268b66db857c3a197f25a07d79ad770",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "969328634e10a476e850abc5aa28e47b9e8dfa9e71d48fbb4f800d2f2fe24fa3",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "4bc082dd8898ef3637c100bba0c01e994837144ca9b75c7d1c678872a585b796",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "38917cecd6a69ea8cc3a5c38421c10f81d99b5483fe57bc47f468f0d1e1c5498",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "f7e35b1e661a4c12042ed996ed1df9a23b3a9529ac548841ba9ad5b37db87590",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "01a2429af7b7b98b69dba1083f2e6746a03819f8f11570c7767fc1a15cdf355b",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "9444f3f865bc5dfeaa27961f5fd6c4b94352584cdddcb203ec4e1a121088ee24",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "2d84a9ab792be0e93ddfbd4ff2d3ce2fa0c14adb379ddc6df0865617b07aee82",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "b3c6f0ff65a3ceec5d592546002f893230691ae8ca0e1a9f4d11110a96ffe2dc",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "7447ada7f56f943694aa5bb464fc0efc0335778ebe2bee40f8e463b0e35a418c",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "数学",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "f4c458f741b18176ba28b38078b715f94c077f5332421d817e7429e2756c84a8",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "73c9579b8216ad1878f50f86fb6e58ceb0496156e0803d2cefb6bfc2623f907f",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "71a98e9f11dcd46dbb600b5e4375566838f8093319448ad2bcc0cfedee9d6dd6",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "d59807ef4d8dccaf4cc43f9ee9296e64959e1264cd281fadc086567417b5239c",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "c684a1a2b637bb994b81fd8121c99dd770f87c37786601bb783e44278c21b4a1",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "0f372bc9e2568dc751b570d9eab0932695727dd3406d6d06faa258dd5c43f4b7",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "db9444128e51e9afc6023fab3ea174e125a42ed0ccfd188fd50b1f7f303b471d",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "5883c2a2c0ead20d83c9b71858c9f547e610a57605666254a1aecd7cefc51afe",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "17be1d61fb2573a993b418ad6bc0d6a5d402cc9a47ac278b4cf99ba6ed5b4693",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "0b9dbbeec3600949c6181f6e0a3bc1193cfe511a9809ed495cc2e9543b2b6589",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "926f3057073a972d82f2c37cb8dc6b2fbc2e2ae0bb66dd8bf23c938e57af783c",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "62a8b2ff8eb6829806469943c090bbbdfd5a83d792d7db6fa537550eb4b2d432",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "0bb07928edf9da73e011fe661d8ecabc7b569beac7789fe2ae82c56350f50e0d",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "01f37e8caffaa450b5db47a1948fd2fbf7ebf016ce5bcd2c1316a5ffbbd5b026",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "图书",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "ebf86cce71a9c2ab34beb47d27aaf0fcd7323733f9e74f870319051e6400b3f2",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "阅读",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "bcc8619b40af05eaf1bdf4800eb31b5c5961e7b0890028bfc350aaf33ff03809",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "阅读",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "e359223cb481bf3b49905311a50a539258a9f52d87ddbd8d2dee2311df7e9095",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "阅读",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "98543e38053236a091292671e7a9af9fdf0e4148d275055b70bcb3df92ebddac",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "阅读",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "48d0b34818a75555b068ad289ea88c5574726abecb16f41b686ac4d7f0b22aa4",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "阅读",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "a1fdd74dad8647455b728aa7a8d286fbb709a0134839a197b817e3d8c9fabdc7",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "阅读",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "5417625671e2d442011928e37ea9131b6115bf227071f5994504f4eab9beb46b",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "阅读",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "847e9066af9b2026e5201b707ca7bbeb9e3058746b6cb22506704b210b541246",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "阅读",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "5664b346fdcfc8eb938abb80811f2a6c1c0c9645ee14f4047da0c388f47b6b6c",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "阅读",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "32419dd1f01d69fc1641f6d8a8a849692e6773fcdb13383895960c8bd3ccea00",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "阅读",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "a604a418ed95e6e29830de3e3162ae40a86de028181e362f231c3f8e6f643431",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "阅读",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "4240b4f5d18a8a4918ec86cae146289005e31fded19e02aba1da14ec1f92d4de",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "阅读",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "342ec67ab8f74bae861ce86dce55f472bac7425ee06ce41df5c14a5c50a97c7b",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "阅读",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "2ca30f4254db0e49a8117917a8c447389d7130c83c45fd58570a470ceae07441",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "阅读",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "8574d94f4746499330e1c0457e9dda130fc2f00531fbcbe05f3052ca5e890464",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "天文",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "9463a34f1fab2e5c2087d49a4670b3ef8771564e0e587590f863d063de902b7e",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "天文",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "973892d5988cc7403281ba4749b2adecc7d971d37cdb9504bf8ede4e86c82916",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "天文",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "3a505e05ceb06a636bf5193e2e8e790f989956103c02864257b66483acb4203b",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "天文",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "afa74f6110b41e19847582176814872ddebca3572679ee5b7ecbb54dfe917458",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "天文",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "4edb468f6aac3fb600e04ed2222dc618d29b269a5cb6def4e84a58487142815a",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "天文",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "99756d713e3c6121af77132848bc352b7f868bef7ed67712db9c7d5bc33edd00",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "天文",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "ff7a924ba4839f3faecd8af273739ab92146525606a51b7f261bb25e4d4fee1b",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "天文",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "a99776e3580c34db084ebe6953cbbec4a8fa263680417bf1fb0dedc60134a40b",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "天文",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "24e03b08a8f42baebf658521df6be9742793fdff324b4d170228d21955e13f77",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "天文",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "be5d4e626c00900fd20a6d6f7540428cd8fa9da02f4e12f9e6ea1738b96135f4",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "天文",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "8977fb5f9c6ed177d995c8ba10c7a13067ff4abe63364bafb48ff5aff76b89cf",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "天文",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "4f765ba5f5a26e43f97adc7800034de2082ddd30bec04173ab9a60998ea93574",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "天文",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "82a0a72b523b9fb8dea5d6c700820450e01e21c782091b07254d5cf908d5aefb",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "天文",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "68677226f3402ad452c942fad84b1a0011c73a5d4841c3b05bb532b4d53ef2cc",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "艺术",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "5adf30acc5e50fba82810ab3bc91a8eac0ac5d95fe7b463fa1aa73a38afe9dc5",
+      "pass": true,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(232, 237, 242)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L01",
+      "topic": "艺术",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "9d041109b24d014961315856e3f0bf42f25f21434c730e68dab562bf6ef74920",
+      "pass": false,
+      "observed": {
+        "before": "rgb(232, 237, 242)",
+        "on": "rgb(23, 107, 135)",
+        "off": "rgb(23, 107, 135)",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "艺术",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "9e7db735ac4893e8d64a25f5a4e4c43703c3b5b7f5c731bed8b45e72efa4b583",
+      "pass": true,
+      "observed": {
+        "invalid": "请填1至5的整数",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L02",
+      "topic": "艺术",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "e9f0b36789a5d1bf61f551c1a96826e377d29b7e82f70f9ff098d4b51028a02d",
+      "pass": false,
+      "observed": {
+        "invalid": "输入有效",
+        "valid": "输入有效",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "艺术",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "9a8021f5774a3441d91dc974b35746ff7adffe607484f7fa8325920527c56076",
+      "pass": true,
+      "observed": {
+        "one": "2",
+        "done": "0",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L03",
+      "topic": "艺术",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "9495968d663fb556d1b2e66f1bdc797d4bcd98113b241134c5ed52df53ca81d2",
+      "pass": false,
+      "observed": {
+        "one": "2",
+        "done": "-1",
+        "enabled": true,
+        "reset": "3",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "艺术",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "bcf2d5202ad78f7c4d6db6e4bbd6eba9ac4d33066ac7c48f6521273c8e57c8df",
+      "pass": true,
+      "observed": {
+        "both": "2",
+        "one": "1",
+        "b": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L04",
+      "topic": "艺术",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "45152ac028469bf922fd1d7e3ffd1dc3f4796435839e17b3fa1c35cc07e5e2fb",
+      "pass": false,
+      "observed": {
+        "both": "0",
+        "one": "1",
+        "b": "false",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "艺术",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "001195d737ddff2ba8d8cbc47e4817a17e9d347d5b9b93751fac3f10b975d0ea",
+      "pass": true,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "true",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L05",
+      "topic": "艺术",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "00f9b9ff74921221e4cffe5662643922af27bbe6a34faa0d360a815672a59106",
+      "pass": false,
+      "observed": {
+        "initial": false,
+        "open": true,
+        "aria": "false",
+        "closed": true,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "艺术",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "e94afb2d81f507e26ce32101df9dcd629ac194aa7a1d257ae823210fd8b0ad4a",
+      "pass": true,
+      "observed": {
+        "text": "观察到<标记>",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-L06",
+      "topic": "艺术",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "4ed126d87c96f3898d9210c5a3dbbf72d5483551f7cf840d67755dba55e1dad8",
+      "pass": false,
+      "observed": {
+        "text": "观察",
+        "noElements": 0,
+        "remaining": 0,
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "艺术",
+      "width": 1280,
+      "variant": "good",
+      "htmlSha256": "e8f5343443cbf658ac8173077689a388257661aebfad3e2b5d1543d2b75bf2d6",
+      "pass": true,
+      "observed": {
+        "before": 2,
+        "after": 1,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    },
+    {
+      "id": "W0-U3-PROJECT",
+      "topic": "艺术",
+      "width": 1280,
+      "variant": "bad",
+      "htmlSha256": "74fadec099b17798de037079a6a45709c3971eb42ad3331527165b6911b8ee34",
+      "pass": false,
+      "observed": {
+        "before": 2,
+        "after": 0,
+        "favorite": "1",
+        "expanded": "true",
+        "pageOk": true
+      }
+    }
+  ],
+  "counts": {
+    "positive": 210,
+    "negative": 210,
+    "viewports": 3
+  }
+}
