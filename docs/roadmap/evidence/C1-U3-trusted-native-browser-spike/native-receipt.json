@@ -1,0 +1,3216 @@
+{
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "scope": "fixed trusted C1-U3 algorithm samples only; no classroom release",
+  "counts": {
+    "l01-graph.cpp": 57,
+    "l02-heap-ranking.cpp": 57,
+    "l03-dsu.cpp": 57,
+    "l04-tree.cpp": 57,
+    "l05-dijkstra.cpp": 57,
+    "l06-city-path.cpp": 57,
+    "project-network.cpp": 57
+  },
+  "negativeCounts": {
+    "l01-graph.cpp": 33,
+    "l02-heap-ranking.cpp": 41,
+    "l03-dsu.cpp": 8,
+    "l04-tree.cpp": 33,
+    "l05-dijkstra.cpp": 34,
+    "l06-city-path.cpp": 1,
+    "project-network.cpp": 24
+  },
+  "cases": [
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "4 3\n2 4\n4 2\n3 4\n",
+      "expected": "1:\n2: 4\n3: 4\n4: 2 3\n",
+      "actual": "1:\n2: 4\n3: 4\n4: 2 3\n",
+      "deliberateMutation": "1:\n2: 4\n3: 4\n4: 2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "4 2\n3 2\n4 3\n",
+      "expected": "1:\n2: 3\n3: 2 4\n4: 3\n",
+      "actual": "1:\n2: 3\n3: 2 4\n4: 3\n",
+      "deliberateMutation": "1:\n2:\n3: 2\n4: 3\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "5 4\n5 1\n1 2\n4 2\n4 2\n",
+      "expected": "1: 2 5\n2: 1 4\n3:\n4: 2\n5: 1\n",
+      "actual": "1: 2 5\n2: 1 4\n3:\n4: 2\n5: 1\n",
+      "deliberateMutation": "1: 2\n2:\n3:\n4: 2\n5: 1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "4 5\n4 2\n1 2\n4 1\n1 2\n3 4\n",
+      "expected": "1: 2 4\n2: 1 4\n3: 4\n4: 1 2 3\n",
+      "actual": "1: 2 4\n2: 1 4\n3: 4\n4: 1 2 3\n",
+      "deliberateMutation": "1: 2\n2:\n3: 4\n4: 1 2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "1 0\n",
+      "expected": "1:\n",
+      "actual": "1:\n",
+      "deliberateMutation": "1:\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "2 4\n1 2\n1 2\n1 2\n1 2\n",
+      "expected": "1: 2\n2: 1\n",
+      "actual": "1: 2\n2: 1\n",
+      "deliberateMutation": "1: 2\n2:\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "1 0\n",
+      "expected": "1:\n",
+      "actual": "1:\n",
+      "deliberateMutation": "1:\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "7 8\n2 3\n3 2\n2 3\n5 2\n2 3\n5 1\n3 7\n3 7\n",
+      "expected": "1: 5\n2: 3 5\n3: 2 7\n4:\n5: 1 2\n6:\n7: 3\n",
+      "actual": "1: 5\n2: 3 5\n3: 2 7\n4:\n5: 1 2\n6:\n7: 3\n",
+      "deliberateMutation": "1:\n2: 3\n3: 2 7\n4:\n5: 1 2\n6:\n7:\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "5 10\n2 3\n2 1\n4 5\n5 3\n2 1\n4 2\n5 3\n1 3\n4 2\n3 2\n",
+      "expected": "1: 2 3\n2: 1 3 4\n3: 1 2 5\n4: 2 5\n5: 3 4\n",
+      "actual": "1: 2 3\n2: 1 3 4\n3: 1 2 5\n4: 2 5\n5: 3 4\n",
+      "deliberateMutation": "1: 3\n2: 1 3\n3: 2\n4: 2 5\n5: 3\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "4 4\n4 3\n1 2\n1 4\n4 2\n",
+      "expected": "1: 2 4\n2: 1 4\n3: 4\n4: 1 2 3\n",
+      "actual": "1: 2 4\n2: 1 4\n3: 4\n4: 1 2 3\n",
+      "deliberateMutation": "1: 2 4\n2:\n3:\n4: 2 3\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "2 2\n2 1\n2 1\n",
+      "expected": "1: 2\n2: 1\n",
+      "actual": "1: 2\n2: 1\n",
+      "deliberateMutation": "1:\n2: 1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "1 0\n",
+      "expected": "1:\n",
+      "actual": "1:\n",
+      "deliberateMutation": "1:\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "4 5\n2 3\n1 4\n4 2\n2 3\n2 1\n",
+      "expected": "1: 2 4\n2: 1 3 4\n3: 2\n4: 1 2\n",
+      "actual": "1: 2 4\n2: 1 3 4\n3: 2\n4: 1 2\n",
+      "deliberateMutation": "1: 4\n2: 1 3\n3:\n4: 2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "3 5\n1 2\n3 2\n3 1\n3 1\n1 2\n",
+      "expected": "1: 2 3\n2: 1 3\n3: 1 2\n",
+      "actual": "1: 2 3\n2: 1 3\n3: 1 2\n",
+      "deliberateMutation": "1: 2\n2:\n3: 1 2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "1 0\n",
+      "expected": "1:\n",
+      "actual": "1:\n",
+      "deliberateMutation": "1:\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "3 0\n",
+      "expected": "1:\n2:\n3:\n",
+      "actual": "1:\n2:\n3:\n",
+      "deliberateMutation": "1:\n2:\n3:\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "5 0\n",
+      "expected": "1:\n2:\n3:\n4:\n5:\n",
+      "actual": "1:\n2:\n3:\n4:\n5:\n",
+      "deliberateMutation": "1:\n2:\n3:\n4:\n5:\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "5 1\n5 3\n",
+      "expected": "1:\n2:\n3: 5\n4:\n5: 3\n",
+      "actual": "1:\n2:\n3: 5\n4:\n5: 3\n",
+      "deliberateMutation": "1:\n2:\n3:\n4:\n5: 3\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "1 0\n",
+      "expected": "1:\n",
+      "actual": "1:\n",
+      "deliberateMutation": "1:\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "8 10\n3 2\n6 8\n5 3\n4 2\n1 5\n4 6\n3 8\n4 7\n3 2\n3 7\n",
+      "expected": "1: 5\n2: 3 4\n3: 2 5 7 8\n4: 2 6 7\n5: 1 3\n6: 4 8\n7: 3 4\n8: 3 6\n",
+      "actual": "1: 5\n2: 3 4\n3: 2 5 7 8\n4: 2 6 7\n5: 1 3\n6: 4 8\n7: 3 4\n8: 3 6\n",
+      "deliberateMutation": "1: 5\n2:\n3: 2 7 8\n4: 2 6 7\n5: 3\n6: 8\n7:\n8:\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "3 3\n2 1\n2 1\n2 3\n",
+      "expected": "1: 2\n2: 1 3\n3: 2\n",
+      "actual": "1: 2\n2: 1 3\n3: 2\n",
+      "deliberateMutation": "1:\n2: 1 3\n3:\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "2 2\n2 1\n2 1\n",
+      "expected": "1: 2\n2: 1\n",
+      "actual": "1: 2\n2: 1\n",
+      "deliberateMutation": "1:\n2: 1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "7 8\n2 6\n2 7\n4 1\n4 3\n2 5\n1 6\n1 6\n2 4\n",
+      "expected": "1: 4 6\n2: 4 5 6 7\n3: 4\n4: 1 2 3\n5: 2\n6: 1 2\n7: 2\n",
+      "actual": "1: 4 6\n2: 4 5 6 7\n3: 4\n4: 1 2 3\n5: 2\n6: 1 2\n7: 2\n",
+      "deliberateMutation": "1: 6\n2: 4 5 6 7\n3:\n4: 1 3\n5:\n6:\n7:\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "4 12\n1 2\n1 4\n4 2\n1 4\n3 1\n4 2\n1 2\n4 1\n3 2\n3 2\n2 3\n4 3\n",
+      "expected": "1: 2 3 4\n2: 1 3 4\n3: 1 2 4\n4: 1 2 3\n",
+      "actual": "1: 2 3 4\n2: 1 3 4\n3: 1 2 4\n4: 1 2 3\n",
+      "deliberateMutation": "1: 2 4\n2: 3\n3: 1 2\n4: 1 2 3\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "5 8\n3 2\n4 5\n3 2\n2 4\n2 4\n3 2\n5 4\n4 5\n",
+      "expected": "1:\n2: 3 4\n3: 2\n4: 2 5\n5: 4\n",
+      "actual": "1:\n2: 3 4\n3: 2\n4: 2 5\n5: 4\n",
+      "deliberateMutation": "1:\n2: 4\n3: 2\n4: 5\n5: 4\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "1 0\n",
+      "expected": "1:\n",
+      "actual": "1:\n",
+      "deliberateMutation": "1:\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "2 5\n1 2\n1 2\n1 2\n2 1\n1 2\n",
+      "expected": "1: 2\n2: 1\n",
+      "actual": "1: 2\n2: 1\n",
+      "deliberateMutation": "1: 2\n2: 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "1 0\n",
+      "expected": "1:\n",
+      "actual": "1:\n",
+      "deliberateMutation": "1:\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "1 0\n",
+      "expected": "1:\n",
+      "actual": "1:\n",
+      "deliberateMutation": "1:\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "4 4\n2 4\n3 4\n2 1\n1 2\n",
+      "expected": "1: 2\n2: 1 4\n3: 4\n4: 2 3\n",
+      "actual": "1: 2\n2: 1 4\n3: 4\n4: 2 3\n",
+      "deliberateMutation": "1: 2\n2: 1 4\n3: 4\n4:\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "2 5\n2 1\n2 1\n1 2\n2 1\n1 2\n",
+      "expected": "1: 2\n2: 1\n",
+      "actual": "1: 2\n2: 1\n",
+      "deliberateMutation": "1: 2\n2: 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "6 5\n2 5\n1 6\n3 4\n3 1\n5 1\n",
+      "expected": "1: 3 5 6\n2: 5\n3: 1 4\n4: 3\n5: 1 2\n6: 1\n",
+      "actual": "1: 3 5 6\n2: 5\n3: 1 4\n4: 3\n5: 1 2\n6: 1\n",
+      "deliberateMutation": "1: 6\n2: 5\n3: 1 4\n4:\n5: 1\n6:\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "6 9\n4 3\n2 5\n5 3\n2 1\n5 3\n3 1\n3 6\n2 1\n2 1\n",
+      "expected": "1: 2 3\n2: 1 5\n3: 1 4 5 6\n4: 3\n5: 2 3\n6: 3\n",
+      "actual": "1: 2 3\n2: 1 5\n3: 1 4 5 6\n4: 3\n5: 2 3\n6: 3\n",
+      "deliberateMutation": "1:\n2: 1 5\n3: 1 6\n4: 3\n5: 3\n6:\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "4 6\n1 4\n1 2\n3 4\n1 2\n2 4\n1 4\n",
+      "expected": "1: 2 4\n2: 1 4\n3: 4\n4: 1 2 3\n",
+      "actual": "1: 2 4\n2: 1 4\n3: 4\n4: 1 2 3\n",
+      "deliberateMutation": "1: 2 4\n2: 4\n3: 4\n4:\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "1 0\n",
+      "expected": "1:\n",
+      "actual": "1:\n",
+      "deliberateMutation": "1:\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "5 7\n5 2\n4 1\n5 4\n4 2\n2 4\n5 3\n5 4\n",
+      "expected": "1: 4\n2: 4 5\n3: 5\n4: 1 2 5\n5: 2 3 4\n",
+      "actual": "1: 4\n2: 4 5\n3: 5\n4: 1 2 5\n5: 2 3 4\n",
+      "deliberateMutation": "1:\n2: 4\n3:\n4: 1 2\n5: 2 3 4\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "2 4\n2 1\n1 2\n2 1\n1 2\n",
+      "expected": "1: 2\n2: 1\n",
+      "actual": "1: 2\n2: 1\n",
+      "deliberateMutation": "1: 2\n2: 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "6 1\n6 1\n",
+      "expected": "1: 6\n2:\n3:\n4:\n5:\n6: 1\n",
+      "actual": "1: 6\n2:\n3:\n4:\n5:\n6: 1\n",
+      "deliberateMutation": "1:\n2:\n3:\n4:\n5:\n6: 1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "1 0\n",
+      "expected": "1:\n",
+      "actual": "1:\n",
+      "deliberateMutation": "1:\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "3 1\n3 2\n",
+      "expected": "1:\n2: 3\n3: 2\n",
+      "actual": "1:\n2: 3\n3: 2\n",
+      "deliberateMutation": "1:\n2:\n3: 2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "6 0\n",
+      "expected": "1:\n2:\n3:\n4:\n5:\n6:\n",
+      "actual": "1:\n2:\n3:\n4:\n5:\n6:\n",
+      "deliberateMutation": "1:\n2:\n3:\n4:\n5:\n6:\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "5 9\n2 4\n1 5\n1 5\n5 1\n5 2\n3 5\n1 4\n5 3\n1 2\n",
+      "expected": "1: 2 4 5\n2: 1 4 5\n3: 5\n4: 1 2\n5: 1 2 3\n",
+      "actual": "1: 2 4 5\n2: 1 4 5\n3: 5\n4: 1 2\n5: 1 2 3\n",
+      "deliberateMutation": "1: 2 4 5\n2: 4\n3: 5\n4:\n5: 1 2 3\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "1 0\n",
+      "expected": "1:\n",
+      "actual": "1:\n",
+      "deliberateMutation": "1:\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "4 5\n4 1\n4 1\n3 2\n4 1\n4 3\n",
+      "expected": "1: 4\n2: 3\n3: 2 4\n4: 1 3\n",
+      "actual": "1: 4\n2: 3\n3: 2 4\n4: 1 3\n",
+      "deliberateMutation": "1:\n2:\n3: 2\n4: 1 3\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "2 3\n1 2\n1 2\n1 2\n",
+      "expected": "1: 2\n2: 1\n",
+      "actual": "1: 2\n2: 1\n",
+      "deliberateMutation": "1: 2\n2:\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "2 4\n2 1\n1 2\n2 1\n1 2\n",
+      "expected": "1: 2\n2: 1\n",
+      "actual": "1: 2\n2: 1\n",
+      "deliberateMutation": "1: 2\n2: 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "4 8\n4 1\n1 4\n1 3\n3 2\n4 2\n3 2\n4 3\n2 3\n",
+      "expected": "1: 3 4\n2: 3 4\n3: 1 2 4\n4: 1 2 3\n",
+      "actual": "1: 3 4\n2: 3 4\n3: 1 2 4\n4: 1 2 3\n",
+      "deliberateMutation": "1: 3 4\n2: 3\n3: 2\n4: 1 2 3\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "1 0\n",
+      "expected": "1:\n",
+      "actual": "1:\n",
+      "deliberateMutation": "1:\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "8 0\n",
+      "expected": "1:\n2:\n3:\n4:\n5:\n6:\n7:\n8:\n",
+      "actual": "1:\n2:\n3:\n4:\n5:\n6:\n7:\n8:\n",
+      "deliberateMutation": "1:\n2:\n3:\n4:\n5:\n6:\n7:\n8:\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "1 0\n",
+      "expected": "1:\n",
+      "actual": "1:\n",
+      "deliberateMutation": "1:\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "1 0\n",
+      "expected": "1:\n",
+      "actual": "1:\n",
+      "deliberateMutation": "1:\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "1 0\n",
+      "expected": "1:\n",
+      "actual": "1:\n",
+      "deliberateMutation": "1:\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "7 2\n2 5\n2 5\n",
+      "expected": "1:\n2: 5\n3:\n4:\n5: 2\n6:\n7:\n",
+      "actual": "1:\n2: 5\n3:\n4:\n5: 2\n6:\n7:\n",
+      "deliberateMutation": "1:\n2: 5\n3:\n4:\n5:\n6:\n7:\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "8 5\n4 7\n3 4\n4 2\n1 6\n7 2\n",
+      "expected": "1: 6\n2: 4 7\n3: 4\n4: 2 3 7\n5:\n6: 1\n7: 2 4\n8:\n",
+      "actual": "1: 6\n2: 4 7\n3: 4\n4: 2 3 7\n5:\n6: 1\n7: 2 4\n8:\n",
+      "deliberateMutation": "1: 6\n2:\n3: 4\n4: 2 7\n5:\n6:\n7: 2\n8:\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "7 3\n6 4\n5 3\n7 2\n",
+      "expected": "1:\n2: 7\n3: 5\n4: 6\n5: 3\n6: 4\n7: 2\n",
+      "actual": "1:\n2: 7\n3: 5\n4: 6\n5: 3\n6: 4\n7: 2\n",
+      "deliberateMutation": "1:\n2:\n3:\n4:\n5: 3\n6: 4\n7: 2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "3 3\n1 2\n2 1\n2 3\n",
+      "expected": "1: 2\n2: 1 3\n3: 2\n",
+      "actual": "1: 2\n2: 1 3\n3: 2\n",
+      "deliberateMutation": "1: 2\n2: 1 3\n3:\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-graph.cpp",
+      "stdin": "2 1\n1 1\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "5 4\n13 4 5 1 9\n",
+      "expected": "前4名： 13 9 5 4\n",
+      "actual": "前4名： 13 9 5 4\n",
+      "deliberateMutation": "前4名： 4 5 9 13\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "5 1\n8 -5 9 4 5\n",
+      "expected": "前1名： 9\n",
+      "actual": "前1名： 9\n",
+      "deliberateMutation": "前1名： 9\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "14 3\n10 -1 -6 -5 -8 -6 14 -5 10 2 8 0 11 -4\n",
+      "expected": "前3名： 14 11 10\n",
+      "actual": "前3名： 14 11 10\n",
+      "deliberateMutation": "前3名： 10 11 14\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "11 6\n-7 8 3 -6 -2 -5 9 -1 6 -8 6\n",
+      "expected": "前6名： 9 8 6 6 3 -1\n",
+      "actual": "前6名： 9 8 6 6 3 -1\n",
+      "deliberateMutation": "前6名： -1 3 6 6 8 9\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "17 3\n-8 1 -6 -6 1 -7 -2 -6 3 3 7 2 13 -3 3 5 15\n",
+      "expected": "前3名： 15 13 7\n",
+      "actual": "前3名： 15 13 7\n",
+      "deliberateMutation": "前3名： 7 13 15\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "15 13\n9 4 0 -7 -5 4 3 8 15 2 7 4 9 1 4\n",
+      "expected": "前13名： 15 9 9 8 7 4 4 4 4 3 2 1 0\n",
+      "actual": "前13名： 15 9 9 8 7 4 4 4 4 3 2 1 0\n",
+      "deliberateMutation": "前13名： 0 1 2 3 4 4 4 4 7 8 9 9 15\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "4 1\n8 7 6 6\n",
+      "expected": "前1名： 8\n",
+      "actual": "前1名： 8\n",
+      "deliberateMutation": "前1名： 8\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "25 5\n4 6 1 7 14 -1 -5 8 14 7 8 6 6 7 6 -5 6 15 -4 6 -5 -3 4 11 11\n",
+      "expected": "前5名： 15 14 14 11 11\n",
+      "actual": "前5名： 15 14 14 11 11\n",
+      "deliberateMutation": "前5名： 11 11 14 14 15\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "13 3\n12 10 -5 5 10 -5 12 7 6 9 13 -4 13\n",
+      "expected": "前3名： 13 13 12\n",
+      "actual": "前3名： 13 13 12\n",
+      "deliberateMutation": "前3名： 12 13 13\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "7 0\n7 11 1 1 6 5 0\n",
+      "expected": "前0名：\n",
+      "actual": "前0名：\n",
+      "deliberateMutation": "前0名：\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "25 15\n-3 0 -3 3 12 -2 13 -8 7 10 3 11 5 -8 4 11 -1 14 -1 -2 5 -3 11 -2 -2\n",
+      "expected": "前15名： 14 13 12 11 11 11 10 7 5 5 4 3 3 0 -1\n",
+      "actual": "前15名： 14 13 12 11 11 11 10 7 5 5 4 3 3 0 -1\n",
+      "deliberateMutation": "前15名： -1 0 3 3 4 5 5 7 10 11 11 11 12 13 14\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "25 4\n11 12 1 1 3 7 7 14 6 12 2 11 0 4 -3 -4 11 6 -2 -8 10 12 11 -4 -5\n",
+      "expected": "前4名： 14 12 12 12\n",
+      "actual": "前4名： 14 12 12 12\n",
+      "deliberateMutation": "前4名： 12 12 12 14\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "11 8\n-7 2 8 3 8 -5 -2 8 -4 0 3\n",
+      "expected": "前8名： 8 8 8 3 3 2 0 -2\n",
+      "actual": "前8名： 8 8 8 3 3 2 0 -2\n",
+      "deliberateMutation": "前8名： -2 0 2 3 3 8 8 8\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "12 11\n-7 4 7 -8 7 -2 5 7 -4 -2 -1 14\n",
+      "expected": "前11名： 14 7 7 7 5 4 -1 -2 -2 -4 -7\n",
+      "actual": "前11名： 14 7 7 7 5 4 -1 -2 -2 -4 -7\n",
+      "deliberateMutation": "前11名： -7 -4 -2 -2 -1 4 5 7 7 7 14\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "20 17\n4 2 2 0 1 3 -8 11 5 15 -8 0 -6 3 5 1 8 -5 0 4\n",
+      "expected": "前17名： 15 11 8 5 5 4 4 3 3 2 2 1 1 0 0 0 -5\n",
+      "actual": "前17名： 15 11 8 5 5 4 4 3 3 2 2 1 1 0 0 0 -5\n",
+      "deliberateMutation": "前17名： -5 0 0 0 1 1 2 2 3 3 4 4 5 5 8 11 15\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "1 0\n13\n",
+      "expected": "前0名：\n",
+      "actual": "前0名：\n",
+      "deliberateMutation": "前0名：\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "14 7\n12 12 4 7 5 15 10 0 -6 8 10 -5 9 -2\n",
+      "expected": "前7名： 15 12 12 10 10 9 8\n",
+      "actual": "前7名： 15 12 12 10 10 9 8\n",
+      "deliberateMutation": "前7名： 8 9 10 10 12 12 15\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "2 2\n11 1\n",
+      "expected": "前2名： 11 1\n",
+      "actual": "前2名： 11 1\n",
+      "deliberateMutation": "前2名： 1 11\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "18 18\n11 0 8 8 0 6 -8 8 -3 -3 -2 5 8 -5 7 10 -5 1\n",
+      "expected": "前18名： 11 10 8 8 8 8 7 6 5 1 0 0 -2 -3 -3 -5 -5 -8\n",
+      "actual": "前18名： 11 10 8 8 8 8 7 6 5 1 0 0 -2 -3 -3 -5 -5 -8\n",
+      "deliberateMutation": "前18名： -8 -5 -5 -3 -3 -2 0 0 1 5 6 7 8 8 8 8 10 11\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "19 2\n12 8 3 -4 14 -6 3 14 10 -5 8 5 13 7 10 13 -1 -6 5\n",
+      "expected": "前2名： 14 14\n",
+      "actual": "前2名： 14 14\n",
+      "deliberateMutation": "前2名： 14 14\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "6 1\n-8 5 7 1 8 15\n",
+      "expected": "前1名： 15\n",
+      "actual": "前1名： 15\n",
+      "deliberateMutation": "前1名： 15\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "5 1\n13 0 7 -7 7\n",
+      "expected": "前1名： 13\n",
+      "actual": "前1名： 13\n",
+      "deliberateMutation": "前1名： 13\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "9 5\n0 -3 -1 -4 12 6 8 -4 -8\n",
+      "expected": "前5名： 12 8 6 0 -1\n",
+      "actual": "前5名： 12 8 6 0 -1\n",
+      "deliberateMutation": "前5名： -1 0 6 8 12\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "0 0\n\n",
+      "expected": "前0名：\n",
+      "actual": "前0名：\n",
+      "deliberateMutation": "前0名：\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "8 2\n8 2 -5 14 7 8 12 13\n",
+      "expected": "前2名： 14 13\n",
+      "actual": "前2名： 14 13\n",
+      "deliberateMutation": "前2名： 13 14\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "14 10\n-6 -2 5 -8 8 7 -4 -1 4 12 9 4 14 15\n",
+      "expected": "前10名： 15 14 12 9 8 7 5 4 4 -1\n",
+      "actual": "前10名： 15 14 12 9 8 7 5 4 4 -1\n",
+      "deliberateMutation": "前10名： -1 4 4 5 7 8 9 12 14 15\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "21 8\n5 9 -7 13 7 2 -6 15 7 -7 -8 5 1 8 14 -8 3 1 -4 -5 3\n",
+      "expected": "前8名： 15 14 13 9 8 7 7 5\n",
+      "actual": "前8名： 15 14 13 9 8 7 7 5\n",
+      "deliberateMutation": "前8名： 5 7 7 8 9 13 14 15\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "1 1\n-5\n",
+      "expected": "前1名： -5\n",
+      "actual": "前1名： -5\n",
+      "deliberateMutation": "前1名： -5\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "24 10\n4 -7 14 2 5 1 -2 -1 15 -8 7 15 -4 -8 13 7 -6 15 11 6 -4 13 11 1\n",
+      "expected": "前10名： 15 15 15 14 13 13 11 11 7 7\n",
+      "actual": "前10名： 15 15 15 14 13 13 11 11 7 7\n",
+      "deliberateMutation": "前10名： 7 7 11 11 13 13 14 15 15 15\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "11 3\n11 10 11 5 -5 6 -8 15 7 -4 -2\n",
+      "expected": "前3名： 15 11 11\n",
+      "actual": "前3名： 15 11 11\n",
+      "deliberateMutation": "前3名： 11 11 15\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "19 4\n9 4 0 -3 6 15 6 15 3 15 -5 11 3 4 -1 -8 -2 5 4\n",
+      "expected": "前4名： 15 15 15 11\n",
+      "actual": "前4名： 15 15 15 11\n",
+      "deliberateMutation": "前4名： 11 15 15 15\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "22 4\n-1 -2 6 -3 4 2 -5 11 13 15 4 5 -2 13 8 10 4 -1 -8 -5 3 -4\n",
+      "expected": "前4名： 15 13 13 11\n",
+      "actual": "前4名： 15 13 13 11\n",
+      "deliberateMutation": "前4名： 11 13 13 15\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "21 7\n-8 4 0 15 6 -2 -2 5 -6 10 10 0 2 12 -8 15 6 -1 11 2 14\n",
+      "expected": "前7名： 15 15 14 12 11 10 10\n",
+      "actual": "前7名： 15 15 14 12 11 10 10\n",
+      "deliberateMutation": "前7名： 10 10 11 12 14 15 15\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "24 2\n13 2 2 -8 0 5 14 4 -6 2 15 3 -1 -2 15 5 8 7 12 14 10 -6 -8 -2\n",
+      "expected": "前2名： 15 15\n",
+      "actual": "前2名： 15 15\n",
+      "deliberateMutation": "前2名： 15 15\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "22 0\n-7 1 -8 2 -3 9 -8 -8 2 -2 -3 -6 -7 0 -7 14 6 -2 12 0 8 -6\n",
+      "expected": "前0名：\n",
+      "actual": "前0名：\n",
+      "deliberateMutation": "前0名：\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "12 7\n12 10 -4 6 -1 -2 0 -3 2 5 3 7\n",
+      "expected": "前7名： 12 10 7 6 5 3 2\n",
+      "actual": "前7名： 12 10 7 6 5 3 2\n",
+      "deliberateMutation": "前7名： 2 3 5 6 7 10 12\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "8 3\n-8 14 0 15 -8 3 4 7\n",
+      "expected": "前3名： 15 14 7\n",
+      "actual": "前3名： 15 14 7\n",
+      "deliberateMutation": "前3名： 7 14 15\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "19 7\n12 3 -7 -3 10 13 3 11 -4 15 -3 -2 -4 9 4 8 -5 7 14\n",
+      "expected": "前7名： 15 14 13 12 11 10 9\n",
+      "actual": "前7名： 15 14 13 12 11 10 9\n",
+      "deliberateMutation": "前7名： 9 10 11 12 13 14 15\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "25 18\n2 9 7 -5 5 -8 13 10 1 -1 6 -2 -4 9 13 6 11 7 12 -5 -2 8 -1 13 6\n",
+      "expected": "前18名： 13 13 13 12 11 10 9 9 8 7 7 6 6 6 5 2 1 -1\n",
+      "actual": "前18名： 13 13 13 12 11 10 9 9 8 7 7 6 6 6 5 2 1 -1\n",
+      "deliberateMutation": "前18名： -1 1 2 5 6 6 6 7 7 8 9 9 10 11 12 13 13 13\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "23 6\n5 1 14 13 8 14 11 1 10 2 11 -3 12 -7 -6 13 13 15 9 10 15 -1 0\n",
+      "expected": "前6名： 15 15 14 14 13 13\n",
+      "actual": "前6名： 15 15 14 14 13 13\n",
+      "deliberateMutation": "前6名： 13 13 14 14 15 15\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "2 1\n-5 -4\n",
+      "expected": "前1名： -4\n",
+      "actual": "前1名： -4\n",
+      "deliberateMutation": "前1名： -4\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "18 16\n11 10 1 0 14 13 11 10 6 13 -2 -1 -3 1 -3 -1 -2 8\n",
+      "expected": "前16名： 14 13 13 11 11 10 10 8 6 1 1 0 -1 -1 -2 -2\n",
+      "actual": "前16名： 14 13 13 11 11 10 10 8 6 1 1 0 -1 -1 -2 -2\n",
+      "deliberateMutation": "前16名： -2 -2 -1 -1 0 1 1 6 8 10 10 11 11 13 13 14\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "9 9\n-4 7 -5 -6 12 -6 -7 -4 12\n",
+      "expected": "前9名： 12 12 7 -4 -4 -5 -6 -6 -7\n",
+      "actual": "前9名： 12 12 7 -4 -4 -5 -6 -6 -7\n",
+      "deliberateMutation": "前9名： -7 -6 -6 -5 -4 -4 7 12 12\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "7 0\n14 4 0 -2 11 -3 11\n",
+      "expected": "前0名：\n",
+      "actual": "前0名：\n",
+      "deliberateMutation": "前0名：\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "8 0\n7 -5 4 5 7 4 -5 -4\n",
+      "expected": "前0名：\n",
+      "actual": "前0名：\n",
+      "deliberateMutation": "前0名：\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "23 13\n-5 5 8 11 9 -2 0 14 -3 4 -4 15 -4 -5 -5 2 15 13 -7 13 9 8 1\n",
+      "expected": "前13名： 15 15 14 13 13 11 9 9 8 8 5 4 2\n",
+      "actual": "前13名： 15 15 14 13 13 11 9 9 8 8 5 4 2\n",
+      "deliberateMutation": "前13名： 2 4 5 8 8 9 9 11 13 13 14 15 15\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "7 1\n3 -2 -2 -1 8 11 0\n",
+      "expected": "前1名： 11\n",
+      "actual": "前1名： 11\n",
+      "deliberateMutation": "前1名： 11\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "8 7\n5 15 3 13 14 3 -3 -6\n",
+      "expected": "前7名： 15 14 13 5 3 3 -3\n",
+      "actual": "前7名： 15 14 13 5 3 3 -3\n",
+      "deliberateMutation": "前7名： -3 3 3 5 13 14 15\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "8 8\n3 1 0 8 0 11 4 6\n",
+      "expected": "前8名： 11 8 6 4 3 1 0 0\n",
+      "actual": "前8名： 11 8 6 4 3 1 0 0\n",
+      "deliberateMutation": "前8名： 0 0 1 3 4 6 8 11\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "7 2\n14 4 2 12 9 8 -1\n",
+      "expected": "前2名： 14 12\n",
+      "actual": "前2名： 14 12\n",
+      "deliberateMutation": "前2名： 12 14\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "5 4\n2 -3 -2 7 14\n",
+      "expected": "前4名： 14 7 2 -2\n",
+      "actual": "前4名： 14 7 2 -2\n",
+      "deliberateMutation": "前4名： -2 2 7 14\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "9 8\n-5 5 3 14 8 15 -1 14 -2\n",
+      "expected": "前8名： 15 14 14 8 5 3 -1 -2\n",
+      "actual": "前8名： 15 14 14 8 5 3 -1 -2\n",
+      "deliberateMutation": "前8名： -2 -1 3 5 8 14 14 15\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "15 9\n5 -5 13 0 3 10 11 3 -1 5 5 4 14 -8 -2\n",
+      "expected": "前9名： 14 13 11 10 5 5 5 4 3\n",
+      "actual": "前9名： 14 13 11 10 5 5 5 4 3\n",
+      "deliberateMutation": "前9名： 3 4 5 5 5 10 11 13 14\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "20 8\n1 9 -8 9 -1 -6 9 -2 -8 9 -6 9 12 15 -1 14 -4 -8 8 -7\n",
+      "expected": "前8名： 15 14 12 9 9 9 9 9\n",
+      "actual": "前8名： 15 14 12 9 9 9 9 9\n",
+      "deliberateMutation": "前8名： 9 9 9 9 9 12 14 15\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "10 2\n9 6 9 -8 -7 8 6 3 -5 14\n",
+      "expected": "前2名： 14 9\n",
+      "actual": "前2名： 14 9\n",
+      "deliberateMutation": "前2名： 9 14\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "5 3\n0 4 4 -2 3\n",
+      "expected": "前3名： 4 4 3\n",
+      "actual": "前3名： 4 4 3\n",
+      "deliberateMutation": "前3名： 3 4 4\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-heap-ranking.cpp",
+      "stdin": "2 3\n1 2\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "4 1\n1 3\n4\n",
+      "expected": "社团数：3\n查询成员所在社团人数：1\n",
+      "actual": "社团数：3\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：3\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "4 5\n4 2\n3 4\n4 4\n2 2\n3 4\n1\n",
+      "expected": "社团数：2\n查询成员所在社团人数：1\n",
+      "actual": "社团数：2\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：2\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "5 6\n5 5\n3 3\n3 1\n5 3\n3 4\n1 2\n2\n",
+      "expected": "社团数：1\n查询成员所在社团人数：5\n",
+      "actual": "社团数：1\n查询成员所在社团人数：5\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：5\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "4 1\n4 1\n4\n",
+      "expected": "社团数：3\n查询成员所在社团人数：2\n",
+      "actual": "社团数：3\n查询成员所在社团人数：2\n",
+      "deliberateMutation": "社团数：3\n查询成员所在社团人数：2\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "1 11\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：1\n",
+      "actual": "社团数：1\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "2 12\n2 1\n1 1\n2 1\n2 2\n1 2\n1 1\n2 1\n2 1\n2 2\n1 1\n1 1\n1 1\n2\n",
+      "expected": "社团数：1\n查询成员所在社团人数：2\n",
+      "actual": "社团数：1\n查询成员所在社团人数：2\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：2\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "1 0\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：1\n",
+      "actual": "社团数：1\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "7 3\n3 5\n3 6\n3 3\n1\n",
+      "expected": "社团数：5\n查询成员所在社团人数：1\n",
+      "actual": "社团数：5\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：5\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "5 8\n4 3\n2 3\n2 2\n2 1\n3 5\n1 3\n3 2\n3 4\n5\n",
+      "expected": "社团数：1\n查询成员所在社团人数：5\n",
+      "actual": "社团数：1\n查询成员所在社团人数：5\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：5\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "4 6\n2 3\n2 1\n2 2\n2 2\n1 4\n1 2\n4\n",
+      "expected": "社团数：1\n查询成员所在社团人数：4\n",
+      "actual": "社团数：1\n查询成员所在社团人数：4\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：4\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "2 10\n1 1\n2 1\n2 1\n1 1\n1 1\n2 1\n2 2\n1 1\n1 2\n2 2\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：2\n",
+      "actual": "社团数：1\n查询成员所在社团人数：2\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：2\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "1 14\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：1\n",
+      "actual": "社团数：1\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "4 1\n3 4\n2\n",
+      "expected": "社团数：3\n查询成员所在社团人数：1\n",
+      "actual": "社团数：3\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：3\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "3 7\n1 3\n1 2\n3 2\n2 2\n3 3\n1 3\n3 3\n2\n",
+      "expected": "社团数：1\n查询成员所在社团人数：3\n",
+      "actual": "社团数：1\n查询成员所在社团人数：3\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：3\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "1 4\n1 1\n1 1\n1 1\n1 1\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：1\n",
+      "actual": "社团数：1\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "3 11\n2 2\n2 3\n2 2\n2 1\n3 1\n3 2\n1 1\n1 3\n3 2\n2 3\n3 2\n3\n",
+      "expected": "社团数：1\n查询成员所在社团人数：3\n",
+      "actual": "社团数：1\n查询成员所在社团人数：3\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：3\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "5 13\n2 2\n3 4\n3 1\n4 3\n2 4\n5 5\n5 4\n5 4\n4 5\n5 3\n1 4\n2 4\n2 5\n2\n",
+      "expected": "社团数：1\n查询成员所在社团人数：5\n",
+      "actual": "社团数：1\n查询成员所在社团人数：5\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：5\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "5 12\n3 1\n3 1\n3 2\n3 2\n2 4\n1 1\n4 2\n2 3\n4 4\n1 3\n5 3\n1 3\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：5\n",
+      "actual": "社团数：1\n查询成员所在社团人数：5\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：5\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "1 3\n1 1\n1 1\n1 1\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：1\n",
+      "actual": "社团数：1\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "8 12\n6 1\n3 7\n4 8\n2 7\n4 8\n7 5\n1 2\n3 6\n3 8\n7 7\n3 7\n3 5\n6\n",
+      "expected": "社团数：1\n查询成员所在社团人数：8\n",
+      "actual": "社团数：1\n查询成员所在社团人数：8\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：6\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "3 8\n1 2\n2 2\n2 2\n3 1\n3 2\n1 1\n2 1\n3 1\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：3\n",
+      "actual": "社团数：1\n查询成员所在社团人数：3\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：3\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "2 0\n1\n",
+      "expected": "社团数：2\n查询成员所在社团人数：1\n",
+      "actual": "社团数：2\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：2\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "7 7\n4 3\n7 1\n6 2\n3 1\n2 4\n7 2\n4 3\n2\n",
+      "expected": "社团数：2\n查询成员所在社团人数：6\n",
+      "actual": "社团数：2\n查询成员所在社团人数：6\n",
+      "deliberateMutation": "社团数：2\n查询成员所在社团人数：4\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "4 0\n2\n",
+      "expected": "社团数：4\n查询成员所在社团人数：1\n",
+      "actual": "社团数：4\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：4\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "5 2\n4 4\n2 3\n1\n",
+      "expected": "社团数：4\n查询成员所在社团人数：1\n",
+      "actual": "社团数：4\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：4\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "1 6\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：1\n",
+      "actual": "社团数：1\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "2 12\n1 2\n2 1\n1 1\n2 2\n2 1\n2 1\n1 1\n1 2\n1 1\n1 1\n1 1\n1 2\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：2\n",
+      "actual": "社团数：1\n查询成员所在社团人数：2\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：2\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "1 2\n1 1\n1 1\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：1\n",
+      "actual": "社团数：1\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "1 2\n1 1\n1 1\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：1\n",
+      "actual": "社团数：1\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "4 13\n4 2\n2 3\n2 3\n4 4\n3 1\n2 4\n1 2\n3 3\n3 4\n1 1\n1 2\n2 4\n1 3\n4\n",
+      "expected": "社团数：1\n查询成员所在社团人数：4\n",
+      "actual": "社团数：1\n查询成员所在社团人数：4\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：4\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "2 14\n1 1\n1 1\n1 1\n2 1\n2 2\n1 1\n1 2\n1 1\n2 2\n1 1\n1 1\n2 1\n2 2\n2 1\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：2\n",
+      "actual": "社团数：1\n查询成员所在社团人数：2\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：2\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "6 11\n4 5\n1 6\n1 1\n4 4\n6 2\n2 6\n4 1\n6 1\n2 6\n3 5\n2 5\n4\n",
+      "expected": "社团数：1\n查询成员所在社团人数：6\n",
+      "actual": "社团数：1\n查询成员所在社团人数：6\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：5\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "6 14\n3 2\n5 3\n4 1\n4 6\n3 3\n6 6\n4 2\n6 2\n3 1\n6 6\n3 2\n5 3\n6 3\n1 1\n4\n",
+      "expected": "社团数：1\n查询成员所在社团人数：6\n",
+      "actual": "社团数：1\n查询成员所在社团人数：6\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：4\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "4 11\n4 2\n3 1\n1 2\n4 3\n4 4\n2 4\n2 2\n3 4\n3 2\n1 3\n1 4\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：4\n",
+      "actual": "社团数：1\n查询成员所在社团人数：4\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：3\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "1 12\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：1\n",
+      "actual": "社团数：1\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "5 2\n5 3\n2 3\n5\n",
+      "expected": "社团数：3\n查询成员所在社团人数：3\n",
+      "actual": "社团数：3\n查询成员所在社团人数：3\n",
+      "deliberateMutation": "社团数：3\n查询成员所在社团人数：3\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "2 5\n1 2\n1 1\n2 2\n2 1\n2 2\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：2\n",
+      "actual": "社团数：1\n查询成员所在社团人数：2\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：2\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "6 10\n1 3\n3 4\n5 5\n6 5\n6 3\n2 5\n6 5\n5 4\n4 4\n4 6\n3\n",
+      "expected": "社团数：1\n查询成员所在社团人数：6\n",
+      "actual": "社团数：1\n查询成员所在社团人数：6\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：5\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "1 11\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：1\n",
+      "actual": "社团数：1\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "3 5\n3 2\n1 1\n1 1\n2 2\n2 1\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：3\n",
+      "actual": "社团数：1\n查询成员所在社团人数：3\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：3\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "6 12\n4 4\n4 1\n6 4\n2 3\n5 3\n5 3\n2 5\n6 2\n2 6\n5 3\n2 6\n3 4\n2\n",
+      "expected": "社团数：1\n查询成员所在社团人数：6\n",
+      "actual": "社团数：1\n查询成员所在社团人数：6\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：4\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "5 6\n4 2\n5 2\n2 1\n5 3\n4 2\n2 5\n4\n",
+      "expected": "社团数：1\n查询成员所在社团人数：5\n",
+      "actual": "社团数：1\n查询成员所在社团人数：5\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：5\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "1 0\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：1\n",
+      "actual": "社团数：1\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "4 1\n2 2\n3\n",
+      "expected": "社团数：4\n查询成员所在社团人数：1\n",
+      "actual": "社团数：4\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：4\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "2 5\n2 2\n1 1\n1 1\n2 1\n1 2\n2\n",
+      "expected": "社团数：1\n查询成员所在社团人数：2\n",
+      "actual": "社团数：1\n查询成员所在社团人数：2\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：2\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "2 13\n1 2\n1 1\n2 2\n2 2\n1 2\n1 1\n1 1\n2 2\n1 2\n2 2\n1 2\n2 1\n1 1\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：2\n",
+      "actual": "社团数：1\n查询成员所在社团人数：2\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：2\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "4 8\n2 2\n1 1\n4 3\n3 2\n2 3\n1 2\n4 3\n4 3\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：4\n",
+      "actual": "社团数：1\n查询成员所在社团人数：4\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：4\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "1 7\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：1\n",
+      "actual": "社团数：1\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "8 8\n1 1\n5 5\n4 6\n7 8\n3 4\n4 1\n8 7\n4 5\n4\n",
+      "expected": "社团数：3\n查询成员所在社团人数：5\n",
+      "actual": "社团数：3\n查询成员所在社团人数：5\n",
+      "deliberateMutation": "社团数：3\n查询成员所在社团人数：5\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "1 0\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：1\n",
+      "actual": "社团数：1\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "1 5\n1 1\n1 1\n1 1\n1 1\n1 1\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：1\n",
+      "actual": "社团数：1\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "1 14\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1\n",
+      "expected": "社团数：1\n查询成员所在社团人数：1\n",
+      "actual": "社团数：1\n查询成员所在社团人数：1\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "7 6\n4 7\n3 4\n5 6\n5 1\n3 2\n3 4\n7\n",
+      "expected": "社团数：2\n查询成员所在社团人数：4\n",
+      "actual": "社团数：2\n查询成员所在社团人数：4\n",
+      "deliberateMutation": "社团数：2\n查询成员所在社团人数：4\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "8 5\n5 8\n3 3\n8 7\n7 5\n3 3\n7\n",
+      "expected": "社团数：6\n查询成员所在社团人数：3\n",
+      "actual": "社团数：6\n查询成员所在社团人数：3\n",
+      "deliberateMutation": "社团数：6\n查询成员所在社团人数：3\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "7 9\n7 3\n3 7\n5 3\n2 3\n4 5\n1 6\n3 2\n6 4\n4 4\n2\n",
+      "expected": "社团数：1\n查询成员所在社团人数：7\n",
+      "actual": "社团数：1\n查询成员所在社团人数：7\n",
+      "deliberateMutation": "社团数：1\n查询成员所在社团人数：6\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "4 3\n1 2\n2 1\n2 3\n2\n",
+      "expected": "社团数：2\n查询成员所在社团人数：3\n",
+      "actual": "社团数：2\n查询成员所在社团人数：3\n",
+      "deliberateMutation": "社团数：2\n查询成员所在社团人数：3\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-dsu.cpp",
+      "stdin": "3 1\n1 4\n1\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "4\n2 0\n0 3\n0 4\n0 0\n",
+      "expected": "前序： 1 2 3 4\n中序： 2 3 4 1\n后序： 4 3 2 1\n",
+      "actual": "前序： 1 2 3 4\n中序： 2 3 4 1\n后序： 4 3 2 1\n",
+      "deliberateMutation": "前序： 1 2 3 4\n中序： 1 2 3 4\n后序： 4 3 2 1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "4\n0 0\n4 1\n0 0\n3 0\n",
+      "expected": "前序： 2 4 3 1\n中序： 3 4 2 1\n后序： 3 4 1 2\n",
+      "actual": "前序： 2 4 3 1\n中序： 3 4 2 1\n后序： 3 4 1 2\n",
+      "deliberateMutation": "前序： 2 4 3 1\n中序： 2 4 3 1\n后序： 3 4 1 2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "5\n2 4\n3 0\n0 0\n5 0\n0 0\n",
+      "expected": "前序： 1 2 3 4 5\n中序： 3 2 1 5 4\n后序： 3 2 5 4 1\n",
+      "actual": "前序： 1 2 3 4 5\n中序： 3 2 1 5 4\n后序： 3 2 5 4 1\n",
+      "deliberateMutation": "前序： 1 2 3 4 5\n中序： 1 2 3 4 5\n后序： 3 2 5 4 1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "4\n4 0\n0 3\n1 0\n0 0\n",
+      "expected": "前序： 2 3 1 4\n中序： 2 4 1 3\n后序： 4 1 3 2\n",
+      "actual": "前序： 2 3 1 4\n中序： 2 4 1 3\n后序： 4 1 3 2\n",
+      "deliberateMutation": "前序： 2 3 1 4\n中序： 2 3 1 4\n后序： 4 1 3 2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "1\n0 0\n",
+      "expected": "前序： 1\n中序： 1\n后序： 1\n",
+      "actual": "前序： 1\n中序： 1\n后序： 1\n",
+      "deliberateMutation": "前序： 1\n中序： 1\n后序： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "2\n0 0\n0 1\n",
+      "expected": "前序： 2 1\n中序： 2 1\n后序： 1 2\n",
+      "actual": "前序： 2 1\n中序： 2 1\n后序： 1 2\n",
+      "deliberateMutation": "前序： 2 1\n中序： 2 1\n后序： 1 2\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "1\n0 0\n",
+      "expected": "前序： 1\n中序： 1\n后序： 1\n",
+      "actual": "前序： 1\n中序： 1\n后序： 1\n",
+      "deliberateMutation": "前序： 1\n中序： 1\n后序： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "7\n0 0\n0 7\n4 1\n0 5\n6 2\n0 0\n0 0\n",
+      "expected": "前序： 3 4 5 6 2 7 1\n中序： 4 6 5 2 7 3 1\n后序： 6 7 2 5 4 1 3\n",
+      "actual": "前序： 3 4 5 6 2 7 1\n中序： 4 6 5 2 7 3 1\n后序： 6 7 2 5 4 1 3\n",
+      "deliberateMutation": "前序： 3 4 5 6 2 7 1\n中序： 3 4 5 6 2 7 1\n后序： 6 7 2 5 4 1 3\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "5\n5 3\n0 0\n0 2\n0 0\n0 4\n",
+      "expected": "前序： 1 5 4 3 2\n中序： 5 4 1 3 2\n后序： 4 5 2 3 1\n",
+      "actual": "前序： 1 5 4 3 2\n中序： 5 4 1 3 2\n后序： 4 5 2 3 1\n",
+      "deliberateMutation": "前序： 1 5 4 3 2\n中序： 1 5 4 3 2\n后序： 4 5 2 3 1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "4\n0 0\n4 1\n2 0\n0 0\n",
+      "expected": "前序： 3 2 4 1\n中序： 4 2 1 3\n后序： 4 1 2 3\n",
+      "actual": "前序： 3 2 4 1\n中序： 4 2 1 3\n后序： 4 1 2 3\n",
+      "deliberateMutation": "前序： 3 2 4 1\n中序： 3 2 4 1\n后序： 4 1 2 3\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "2\n0 0\n1 0\n",
+      "expected": "前序： 2 1\n中序： 1 2\n后序： 1 2\n",
+      "actual": "前序： 2 1\n中序： 1 2\n后序： 1 2\n",
+      "deliberateMutation": "前序： 2 1\n中序： 2 1\n后序： 1 2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "1\n0 0\n",
+      "expected": "前序： 1\n中序： 1\n后序： 1\n",
+      "actual": "前序： 1\n中序： 1\n后序： 1\n",
+      "deliberateMutation": "前序： 1\n中序： 1\n后序： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "4\n4 0\n1 0\n0 0\n3 0\n",
+      "expected": "前序： 2 1 4 3\n中序： 3 4 1 2\n后序： 3 4 1 2\n",
+      "actual": "前序： 2 1 4 3\n中序： 3 4 1 2\n后序： 3 4 1 2\n",
+      "deliberateMutation": "前序： 2 1 4 3\n中序： 2 1 4 3\n后序： 3 4 1 2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "3\n0 0\n1 3\n0 0\n",
+      "expected": "前序： 2 1 3\n中序： 1 2 3\n后序： 1 3 2\n",
+      "actual": "前序： 2 1 3\n中序： 1 2 3\n后序： 1 3 2\n",
+      "deliberateMutation": "前序： 2 1 3\n中序： 2 1 3\n后序： 1 3 2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "1\n0 0\n",
+      "expected": "前序： 1\n中序： 1\n后序： 1\n",
+      "actual": "前序： 1\n中序： 1\n后序： 1\n",
+      "deliberateMutation": "前序： 1\n中序： 1\n后序： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "3\n3 2\n0 0\n0 0\n",
+      "expected": "前序： 1 3 2\n中序： 3 1 2\n后序： 3 2 1\n",
+      "actual": "前序： 1 3 2\n中序： 3 1 2\n后序： 3 2 1\n",
+      "deliberateMutation": "前序： 1 3 2\n中序： 1 3 2\n后序： 3 2 1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "5\n2 0\n3 5\n0 4\n0 0\n0 0\n",
+      "expected": "前序： 1 2 3 4 5\n中序： 3 4 2 5 1\n后序： 4 3 5 2 1\n",
+      "actual": "前序： 1 2 3 4 5\n中序： 3 4 2 5 1\n后序： 4 3 5 2 1\n",
+      "deliberateMutation": "前序： 1 2 3 4 5\n中序： 1 2 3 4 5\n后序： 4 3 5 2 1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "5\n0 0\n0 4\n5 1\n0 0\n0 2\n",
+      "expected": "前序： 3 5 2 4 1\n中序： 5 2 4 3 1\n后序： 4 2 5 1 3\n",
+      "actual": "前序： 3 5 2 4 1\n中序： 5 2 4 3 1\n后序： 4 2 5 1 3\n",
+      "deliberateMutation": "前序： 3 5 2 4 1\n中序： 3 5 2 4 1\n后序： 4 2 5 1 3\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "1\n0 0\n",
+      "expected": "前序： 1\n中序： 1\n后序： 1\n",
+      "actual": "前序： 1\n中序： 1\n后序： 1\n",
+      "deliberateMutation": "前序： 1\n中序： 1\n后序： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "8\n4 3\n6 0\n0 0\n0 0\n0 0\n0 7\n0 5\n1 2\n",
+      "expected": "前序： 8 1 4 3 2 6 7 5\n中序： 4 1 3 8 6 7 5 2\n后序： 4 3 1 5 7 6 2 8\n",
+      "actual": "前序： 8 1 4 3 2 6 7 5\n中序： 4 1 3 8 6 7 5 2\n后序： 4 3 1 5 7 6 2 8\n",
+      "deliberateMutation": "前序： 8 1 4 3 2 6 7 5\n中序： 8 1 4 3 2 6 7 5\n后序： 4 3 1 5 7 6 2 8\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "3\n0 0\n1 0\n2 0\n",
+      "expected": "前序： 3 2 1\n中序： 1 2 3\n后序： 1 2 3\n",
+      "actual": "前序： 3 2 1\n中序： 1 2 3\n后序： 1 2 3\n",
+      "deliberateMutation": "前序： 3 2 1\n中序： 3 2 1\n后序： 1 2 3\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "2\n0 0\n1 0\n",
+      "expected": "前序： 2 1\n中序： 1 2\n后序： 1 2\n",
+      "actual": "前序： 2 1\n中序： 1 2\n后序： 1 2\n",
+      "deliberateMutation": "前序： 2 1\n中序： 2 1\n后序： 1 2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "7\n0 0\n4 6\n0 0\n0 1\n7 2\n0 3\n0 0\n",
+      "expected": "前序： 5 7 2 4 1 6 3\n中序： 7 5 4 1 2 6 3\n后序： 7 1 4 3 6 2 5\n",
+      "actual": "前序： 5 7 2 4 1 6 3\n中序： 7 5 4 1 2 6 3\n后序： 7 1 4 3 6 2 5\n",
+      "deliberateMutation": "前序： 5 7 2 4 1 6 3\n中序： 5 7 2 4 1 6 3\n后序： 7 1 4 3 6 2 5\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "4\n0 0\n0 4\n2 0\n1 0\n",
+      "expected": "前序： 3 2 4 1\n中序： 2 1 4 3\n后序： 1 4 2 3\n",
+      "actual": "前序： 3 2 4 1\n中序： 2 1 4 3\n后序： 1 4 2 3\n",
+      "deliberateMutation": "前序： 3 2 4 1\n中序： 3 2 4 1\n后序： 1 4 2 3\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "5\n4 5\n0 0\n0 1\n0 0\n2 0\n",
+      "expected": "前序： 3 1 4 5 2\n中序： 3 4 1 2 5\n后序： 4 2 5 1 3\n",
+      "actual": "前序： 3 1 4 5 2\n中序： 3 4 1 2 5\n后序： 4 2 5 1 3\n",
+      "deliberateMutation": "前序： 3 1 4 5 2\n中序： 3 1 4 5 2\n后序： 4 2 5 1 3\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "1\n0 0\n",
+      "expected": "前序： 1\n中序： 1\n后序： 1\n",
+      "actual": "前序： 1\n中序： 1\n后序： 1\n",
+      "deliberateMutation": "前序： 1\n中序： 1\n后序： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "2\n0 2\n0 0\n",
+      "expected": "前序： 1 2\n中序： 1 2\n后序： 2 1\n",
+      "actual": "前序： 1 2\n中序： 1 2\n后序： 2 1\n",
+      "deliberateMutation": "前序： 1 2\n中序： 1 2\n后序： 2 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "1\n0 0\n",
+      "expected": "前序： 1\n中序： 1\n后序： 1\n",
+      "actual": "前序： 1\n中序： 1\n后序： 1\n",
+      "deliberateMutation": "前序： 1\n中序： 1\n后序： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "1\n0 0\n",
+      "expected": "前序： 1\n中序： 1\n后序： 1\n",
+      "actual": "前序： 1\n中序： 1\n后序： 1\n",
+      "deliberateMutation": "前序： 1\n中序： 1\n后序： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "4\n0 3\n4 0\n0 2\n0 0\n",
+      "expected": "前序： 1 3 2 4\n中序： 1 3 4 2\n后序： 4 2 3 1\n",
+      "actual": "前序： 1 3 2 4\n中序： 1 3 4 2\n后序： 4 2 3 1\n",
+      "deliberateMutation": "前序： 1 3 2 4\n中序： 1 3 2 4\n后序： 4 2 3 1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "2\n0 0\n0 1\n",
+      "expected": "前序： 2 1\n中序： 2 1\n后序： 1 2\n",
+      "actual": "前序： 2 1\n中序： 2 1\n后序： 1 2\n",
+      "deliberateMutation": "前序： 2 1\n中序： 2 1\n后序： 1 2\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "6\n3 5\n0 0\n0 6\n2 1\n0 0\n0 0\n",
+      "expected": "前序： 4 2 1 3 6 5\n中序： 2 4 3 6 1 5\n后序： 2 6 3 5 1 4\n",
+      "actual": "前序： 4 2 1 3 6 5\n中序： 2 4 3 6 1 5\n后序： 2 6 3 5 1 4\n",
+      "deliberateMutation": "前序： 4 2 1 3 6 5\n中序： 4 2 1 3 6 5\n后序： 2 6 3 5 1 4\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "6\n4 0\n1 6\n0 0\n0 0\n3 0\n5 0\n",
+      "expected": "前序： 2 1 4 6 5 3\n中序： 4 1 2 3 5 6\n后序： 4 1 3 5 6 2\n",
+      "actual": "前序： 2 1 4 6 5 3\n中序： 4 1 2 3 5 6\n后序： 4 1 3 5 6 2\n",
+      "deliberateMutation": "前序： 2 1 4 6 5 3\n中序： 2 1 4 6 5 3\n后序： 4 1 3 5 6 2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "4\n0 4\n0 0\n0 1\n0 2\n",
+      "expected": "前序： 3 1 4 2\n中序： 3 1 4 2\n后序： 2 4 1 3\n",
+      "actual": "前序： 3 1 4 2\n中序： 3 1 4 2\n后序： 2 4 1 3\n",
+      "deliberateMutation": "前序： 3 1 4 2\n中序： 3 1 4 2\n后序： 2 4 1 3\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "1\n0 0\n",
+      "expected": "前序： 1\n中序： 1\n后序： 1\n",
+      "actual": "前序： 1\n中序： 1\n后序： 1\n",
+      "deliberateMutation": "前序： 1\n中序： 1\n后序： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "5\n0 0\n0 0\n0 0\n3 2\n4 1\n",
+      "expected": "前序： 5 4 3 2 1\n中序： 3 4 2 5 1\n后序： 3 2 4 1 5\n",
+      "actual": "前序： 5 4 3 2 1\n中序： 3 4 2 5 1\n后序： 3 2 4 1 5\n",
+      "deliberateMutation": "前序： 5 4 3 2 1\n中序： 5 4 3 2 1\n后序： 3 2 4 1 5\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "2\n0 0\n0 1\n",
+      "expected": "前序： 2 1\n中序： 2 1\n后序： 1 2\n",
+      "actual": "前序： 2 1\n中序： 2 1\n后序： 1 2\n",
+      "deliberateMutation": "前序： 2 1\n中序： 2 1\n后序： 1 2\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "6\n0 0\n4 3\n6 1\n0 5\n0 0\n0 0\n",
+      "expected": "前序： 2 4 5 3 6 1\n中序： 4 5 2 6 3 1\n后序： 5 4 6 1 3 2\n",
+      "actual": "前序： 2 4 5 3 6 1\n中序： 4 5 2 6 3 1\n后序： 5 4 6 1 3 2\n",
+      "deliberateMutation": "前序： 2 4 5 3 6 1\n中序： 2 4 5 3 6 1\n后序： 5 4 6 1 3 2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "1\n0 0\n",
+      "expected": "前序： 1\n中序： 1\n后序： 1\n",
+      "actual": "前序： 1\n中序： 1\n后序： 1\n",
+      "deliberateMutation": "前序： 1\n中序： 1\n后序： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "3\n0 2\n0 0\n0 1\n",
+      "expected": "前序： 3 1 2\n中序： 3 1 2\n后序： 2 1 3\n",
+      "actual": "前序： 3 1 2\n中序： 3 1 2\n后序： 2 1 3\n",
+      "deliberateMutation": "前序： 3 1 2\n中序： 3 1 2\n后序： 2 1 3\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "6\n0 0\n0 0\n0 2\n0 0\n6 1\n4 3\n",
+      "expected": "前序： 5 6 4 3 2 1\n中序： 4 6 3 2 5 1\n后序： 4 2 3 6 1 5\n",
+      "actual": "前序： 5 6 4 3 2 1\n中序： 4 6 3 2 5 1\n后序： 4 2 3 6 1 5\n",
+      "deliberateMutation": "前序： 5 6 4 3 2 1\n中序： 5 6 4 3 2 1\n后序： 4 2 3 6 1 5\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "5\n0 0\n0 3\n5 0\n2 1\n0 0\n",
+      "expected": "前序： 4 2 3 5 1\n中序： 2 5 3 4 1\n后序： 5 3 2 1 4\n",
+      "actual": "前序： 4 2 3 5 1\n中序： 2 5 3 4 1\n后序： 5 3 2 1 4\n",
+      "deliberateMutation": "前序： 4 2 3 5 1\n中序： 4 2 3 5 1\n后序： 5 3 2 1 4\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "1\n0 0\n",
+      "expected": "前序： 1\n中序： 1\n后序： 1\n",
+      "actual": "前序： 1\n中序： 1\n后序： 1\n",
+      "deliberateMutation": "前序： 1\n中序： 1\n后序： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "4\n3 2\n0 0\n0 0\n0 1\n",
+      "expected": "前序： 4 1 3 2\n中序： 4 3 1 2\n后序： 3 2 1 4\n",
+      "actual": "前序： 4 1 3 2\n中序： 4 3 1 2\n后序： 3 2 1 4\n",
+      "deliberateMutation": "前序： 4 1 3 2\n中序： 4 1 3 2\n后序： 3 2 1 4\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "2\n0 0\n0 1\n",
+      "expected": "前序： 2 1\n中序： 2 1\n后序： 1 2\n",
+      "actual": "前序： 2 1\n中序： 2 1\n后序： 1 2\n",
+      "deliberateMutation": "前序： 2 1\n中序： 2 1\n后序： 1 2\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "2\n0 2\n0 0\n",
+      "expected": "前序： 1 2\n中序： 1 2\n后序： 2 1\n",
+      "actual": "前序： 1 2\n中序： 1 2\n后序： 2 1\n",
+      "deliberateMutation": "前序： 1 2\n中序： 1 2\n后序： 2 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "4\n4 0\n0 0\n1 2\n0 0\n",
+      "expected": "前序： 3 1 4 2\n中序： 4 1 3 2\n后序： 4 1 2 3\n",
+      "actual": "前序： 3 1 4 2\n中序： 4 1 3 2\n后序： 4 1 2 3\n",
+      "deliberateMutation": "前序： 3 1 4 2\n中序： 3 1 4 2\n后序： 4 1 2 3\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "1\n0 0\n",
+      "expected": "前序： 1\n中序： 1\n后序： 1\n",
+      "actual": "前序： 1\n中序： 1\n后序： 1\n",
+      "deliberateMutation": "前序： 1\n中序： 1\n后序： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "8\n0 0\n7 8\n0 4\n0 0\n0 1\n5 0\n0 0\n6 3\n",
+      "expected": "前序： 2 7 8 6 5 1 3 4\n中序： 7 2 5 1 6 8 3 4\n后序： 7 1 5 6 4 3 8 2\n",
+      "actual": "前序： 2 7 8 6 5 1 3 4\n中序： 7 2 5 1 6 8 3 4\n后序： 7 1 5 6 4 3 8 2\n",
+      "deliberateMutation": "前序： 2 7 8 6 5 1 3 4\n中序： 2 7 8 6 5 1 3 4\n后序： 7 1 5 6 4 3 8 2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "1\n0 0\n",
+      "expected": "前序： 1\n中序： 1\n后序： 1\n",
+      "actual": "前序： 1\n中序： 1\n后序： 1\n",
+      "deliberateMutation": "前序： 1\n中序： 1\n后序： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "1\n0 0\n",
+      "expected": "前序： 1\n中序： 1\n后序： 1\n",
+      "actual": "前序： 1\n中序： 1\n后序： 1\n",
+      "deliberateMutation": "前序： 1\n中序： 1\n后序： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "1\n0 0\n",
+      "expected": "前序： 1\n中序： 1\n后序： 1\n",
+      "actual": "前序： 1\n中序： 1\n后序： 1\n",
+      "deliberateMutation": "前序： 1\n中序： 1\n后序： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "7\n0 3\n1 5\n0 0\n0 0\n6 7\n0 0\n4 0\n",
+      "expected": "前序： 2 1 3 5 6 7 4\n中序： 1 3 2 6 5 4 7\n后序： 3 1 6 4 7 5 2\n",
+      "actual": "前序： 2 1 3 5 6 7 4\n中序： 1 3 2 6 5 4 7\n后序： 3 1 6 4 7 5 2\n",
+      "deliberateMutation": "前序： 2 1 3 5 6 7 4\n中序： 2 1 3 5 6 7 4\n后序： 3 1 6 4 7 5 2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "8\n0 0\n7 3\n0 0\n8 2\n1 0\n4 0\n0 0\n5 0\n",
+      "expected": "前序： 6 4 8 5 1 2 7 3\n中序： 1 5 8 4 7 2 3 6\n后序： 1 5 8 7 3 2 4 6\n",
+      "actual": "前序： 6 4 8 5 1 2 7 3\n中序： 1 5 8 4 7 2 3 6\n后序： 1 5 8 7 3 2 4 6\n",
+      "deliberateMutation": "前序： 6 4 8 5 1 2 7 3\n中序： 6 4 8 5 1 2 7 3\n后序： 1 5 8 7 3 2 4 6\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "7\n6 0\n0 5\n0 0\n1 2\n0 0\n7 0\n3 0\n",
+      "expected": "前序： 4 1 6 7 3 2 5\n中序： 3 7 6 1 4 2 5\n后序： 3 7 6 1 5 2 4\n",
+      "actual": "前序： 4 1 6 7 3 2 5\n中序： 3 7 6 1 4 2 5\n后序： 3 7 6 1 5 2 4\n",
+      "deliberateMutation": "前序： 4 1 6 7 3 2 5\n中序： 4 1 6 7 3 2 5\n后序： 3 7 6 1 5 2 4\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "3\n2 3\n0 0\n0 0\n",
+      "expected": "前序： 1 2 3\n中序： 2 1 3\n后序： 2 3 1\n",
+      "actual": "前序： 1 2 3\n中序： 2 1 3\n后序： 2 3 1\n",
+      "deliberateMutation": "前序： 1 2 3\n中序： 1 2 3\n后序： 2 3 1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-tree.cpp",
+      "stdin": "2\n2 0\n1 0\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "4 1 4\n2 3 1\n",
+      "expected": "距离： -1 -1 -1 0\n",
+      "actual": "距离： -1 -1 -1 0\n",
+      "deliberateMutation": "距离： -1 -1 -1 0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "4 12 2\n2 4 5\n4 4 7\n1 2 1\n2 2 6\n3 4 0\n4 3 2\n2 3 0\n1 3 5\n4 1 9\n1 1 11\n1 1 10\n3 4 4\n",
+      "expected": "距离： 1 0 0 0\n",
+      "actual": "距离： 1 0 0 0\n",
+      "deliberateMutation": "距离： 2 0 1 2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "5 9 3\n1 2 0\n4 5 2\n3 4 6\n1 3 11\n4 2 4\n4 3 3\n4 5 11\n4 1 1\n1 1 4\n",
+      "expected": "距离： 4 4 0 3 5\n",
+      "actual": "距离： 4 4 0 3 5\n",
+      "deliberateMutation": "距离： 6 7 0 4 7\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "4 14 3\n3 1 2\n2 1 2\n1 4 3\n2 4 11\n3 1 11\n1 3 11\n2 4 8\n4 4 1\n3 1 1\n2 2 9\n1 2 0\n1 2 4\n2 2 2\n2 1 4\n",
+      "expected": "距离： 1 1 0 4\n",
+      "actual": "距离： 1 1 0 4\n",
+      "deliberateMutation": "距离： 2 3 0 6\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "1 4 1\n1 1 4\n1 1 12\n1 1 0\n1 1 11\n",
+      "expected": "距离： 0\n",
+      "actual": "距离： 0\n",
+      "deliberateMutation": "距离： 0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "2 13 2\n1 1 1\n2 1 11\n2 2 2\n1 1 7\n1 2 10\n2 2 1\n2 2 7\n2 1 5\n1 1 10\n2 2 6\n1 2 0\n2 1 9\n1 2 3\n",
+      "expected": "距离： 0 0\n",
+      "actual": "距离： 0 0\n",
+      "deliberateMutation": "距离： 1 0\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "1 4 1\n1 1 2\n1 1 11\n1 1 11\n1 1 10\n",
+      "expected": "距离： 0\n",
+      "actual": "距离： 0\n",
+      "deliberateMutation": "距离： 0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "7 5 1\n6 4 5\n1 6 8\n2 7 9\n1 2 3\n1 3 1\n",
+      "expected": "距离： 0 3 1 13 -1 8 12\n",
+      "actual": "距离： 0 3 1 13 -1 8 12\n",
+      "deliberateMutation": "距离： 0 4 2 15 -1 9 14\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "5 3 5\n2 4 4\n5 3 0\n3 5 1\n",
+      "expected": "距离： -1 -1 0 -1 0\n",
+      "actual": "距离： -1 -1 0 -1 0\n",
+      "deliberateMutation": "距离： -1 -1 1 -1 0\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "4 14 2\n2 4 1\n4 3 9\n3 3 9\n3 4 6\n2 1 6\n3 2 0\n2 2 1\n4 3 7\n1 1 2\n2 3 11\n2 4 2\n2 3 7\n2 4 4\n3 1 0\n",
+      "expected": "距离： 0 0 0 1\n",
+      "actual": "距离： 0 0 0 1\n",
+      "deliberateMutation": "距离： 2 0 1 2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "2 13 2\n2 1 0\n1 2 4\n2 1 1\n2 2 10\n2 2 1\n1 2 11\n1 1 5\n2 2 10\n2 1 1\n1 2 3\n2 2 1\n2 2 10\n2 2 9\n",
+      "expected": "距离： 0 0\n",
+      "actual": "距离： 0 0\n",
+      "deliberateMutation": "距离： 1 0\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "1 3 1\n1 1 12\n1 1 9\n1 1 6\n",
+      "expected": "距离： 0\n",
+      "actual": "距离： 0\n",
+      "deliberateMutation": "距离： 0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "4 4 3\n3 2 9\n4 1 8\n3 3 5\n2 2 8\n",
+      "expected": "距离： -1 9 0 -1\n",
+      "actual": "距离： -1 9 0 -1\n",
+      "deliberateMutation": "距离： -1 10 0 -1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "3 8 1\n2 2 12\n3 3 10\n2 2 5\n3 2 12\n3 1 10\n2 2 9\n3 3 8\n2 3 6\n",
+      "expected": "距离： 0 16 10\n",
+      "actual": "距离： 0 16 10\n",
+      "deliberateMutation": "距离： 0 18 11\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "1 1 1\n1 1 8\n",
+      "expected": "距离： 0\n",
+      "actual": "距离： 0\n",
+      "deliberateMutation": "距离： 0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "3 2 2\n1 2 5\n1 3 0\n",
+      "expected": "距离： 5 0 5\n",
+      "actual": "距离： 5 0 5\n",
+      "deliberateMutation": "距离： 6 0 7\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "5 5 3\n2 3 8\n4 4 6\n2 5 10\n1 5 10\n3 4 8\n",
+      "expected": "距离： 28 8 0 8 18\n",
+      "actual": "距离： 28 8 0 8 18\n",
+      "deliberateMutation": "距离： 31 9 0 9 20\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "5 11 3\n1 2 5\n4 2 2\n1 5 4\n5 4 5\n4 2 8\n5 2 11\n3 2 5\n5 1 3\n1 2 0\n1 2 6\n4 2 0\n",
+      "expected": "距离： 5 5 0 5 8\n",
+      "actual": "距离： 5 5 0 5 8\n",
+      "deliberateMutation": "距离： 7 6 0 7 11\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "1 2 1\n1 1 2\n1 1 8\n",
+      "expected": "距离： 0\n",
+      "actual": "距离： 0\n",
+      "deliberateMutation": "距离： 0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "8 9 7\n5 4 11\n5 1 8\n7 3 10\n4 1 12\n5 4 5\n8 5 5\n7 6 8\n6 2 7\n8 2 8\n",
+      "expected": "距离： 36 15 10 33 28 8 0 23\n",
+      "actual": "距离： 36 15 10 33 28 8 0 23\n",
+      "deliberateMutation": "距离： 41 17 11 38 32 9 0 26\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "3 9 3\n2 1 0\n2 3 0\n2 1 6\n1 2 12\n1 2 12\n1 2 3\n1 1 1\n2 3 2\n2 3 4\n",
+      "expected": "距离： 0 0 0\n",
+      "actual": "距离： 0 0 0\n",
+      "deliberateMutation": "距离： 2 1 0\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "2 14 2\n1 1 8\n2 1 10\n2 2 3\n2 2 5\n1 1 3\n1 1 5\n2 2 7\n1 1 1\n2 2 1\n2 2 7\n1 1 8\n2 2 8\n1 1 6\n2 2 7\n",
+      "expected": "距离： 10 0\n",
+      "actual": "距离： 10 0\n",
+      "deliberateMutation": "距离： 11 0\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "7 12 1\n2 1 7\n6 5 1\n2 7 7\n5 7 8\n2 4 11\n5 3 5\n5 7 10\n2 7 0\n4 4 5\n1 6 10\n6 7 8\n5 7 8\n",
+      "expected": "距离： 0 7 16 18 11 10 7\n",
+      "actual": "距离： 0 7 16 18 11 10 7\n",
+      "deliberateMutation": "距离： 0 8 19 20 13 11 9\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "4 13 2\n3 3 3\n1 1 5\n1 2 6\n4 3 1\n4 3 8\n3 3 4\n3 3 1\n4 3 5\n1 4 4\n1 1 10\n1 2 10\n4 1 11\n3 2 4\n",
+      "expected": "距离： 6 0 4 5\n",
+      "actual": "距离： 6 0 4 5\n",
+      "deliberateMutation": "距离： 7 0 5 7\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "5 1 3\n3 3 2\n",
+      "expected": "距离： -1 -1 0 -1 -1\n",
+      "actual": "距离： -1 -1 0 -1 -1\n",
+      "deliberateMutation": "距离： -1 -1 0 -1 -1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "1 6 1\n1 1 11\n1 1 0\n1 1 4\n1 1 12\n1 1 0\n1 1 11\n",
+      "expected": "距离： 0\n",
+      "actual": "距离： 0\n",
+      "deliberateMutation": "距离： 0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "2 7 2\n1 2 5\n1 1 3\n2 2 2\n1 1 0\n2 1 5\n1 1 3\n1 1 1\n",
+      "expected": "距离： 5 0\n",
+      "actual": "距离： 5 0\n",
+      "deliberateMutation": "距离： 6 0\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "1 5 1\n1 1 2\n1 1 10\n1 1 5\n1 1 7\n1 1 5\n",
+      "expected": "距离： 0\n",
+      "actual": "距离： 0\n",
+      "deliberateMutation": "距离： 0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "1 13 1\n1 1 10\n1 1 11\n1 1 0\n1 1 4\n1 1 9\n1 1 5\n1 1 2\n1 1 12\n1 1 10\n1 1 0\n1 1 6\n1 1 12\n1 1 12\n",
+      "expected": "距离： 0\n",
+      "actual": "距离： 0\n",
+      "deliberateMutation": "距离： 0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "4 4 2\n4 2 7\n1 4 10\n1 4 6\n2 3 7\n",
+      "expected": "距离： 13 0 7 7\n",
+      "actual": "距离： 13 0 7 7\n",
+      "deliberateMutation": "距离： 15 0 8 8\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "2 8 1\n1 2 7\n2 1 7\n1 2 10\n1 1 6\n2 2 9\n2 2 2\n2 1 11\n1 1 10\n",
+      "expected": "距离： 0 7\n",
+      "actual": "距离： 0 7\n",
+      "deliberateMutation": "距离： 0 8\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "6 8 2\n5 2 3\n4 4 9\n1 4 12\n5 6 4\n2 6 1\n6 3 12\n4 1 0\n5 2 0\n",
+      "expected": "距离： -1 0 13 -1 0 1\n",
+      "actual": "距离： -1 0 13 -1 0 1\n",
+      "deliberateMutation": "距离： -1 0 15 -1 1 2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "6 8 3\n2 2 2\n6 5 5\n1 5 5\n4 5 4\n1 3 11\n1 6 3\n4 3 0\n1 5 7\n",
+      "expected": "距离： 9 -1 0 0 4 9\n",
+      "actual": "距离： 9 -1 0 0 4 9\n",
+      "deliberateMutation": "距离： 12 -1 0 1 6 12\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "4 6 1\n3 1 6\n4 3 6\n1 3 5\n4 1 7\n3 1 10\n2 1 11\n",
+      "expected": "距离： 0 11 5 7\n",
+      "actual": "距离： 0 11 5 7\n",
+      "deliberateMutation": "距离： 0 12 6 8\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "1 4 1\n1 1 9\n1 1 11\n1 1 7\n1 1 10\n",
+      "expected": "距离： 0\n",
+      "actual": "距离： 0\n",
+      "deliberateMutation": "距离： 0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "5 14 2\n1 4 9\n2 4 1\n4 3 5\n5 2 1\n4 5 11\n1 3 1\n4 3 0\n4 3 0\n5 2 4\n2 2 7\n1 4 5\n5 4 3\n5 5 10\n4 3 4\n",
+      "expected": "距离： 2 0 1 1 1\n",
+      "actual": "距离： 2 0 1 1 1\n",
+      "deliberateMutation": "距离： 5 0 3 2 2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "2 9 2\n1 1 11\n1 1 0\n1 1 7\n1 1 3\n2 1 12\n2 1 10\n2 2 1\n1 2 9\n2 2 10\n",
+      "expected": "距离： 9 0\n",
+      "actual": "距离： 9 0\n",
+      "deliberateMutation": "距离： 10 0\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "6 4 3\n2 4 2\n6 3 7\n2 6 9\n4 6 12\n",
+      "expected": "距离： -1 16 0 18 -1 7\n",
+      "actual": "距离： -1 16 0 18 -1 7\n",
+      "deliberateMutation": "距离： -1 18 0 21 -1 8\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "1 13 1\n1 1 6\n1 1 3\n1 1 4\n1 1 0\n1 1 9\n1 1 2\n1 1 2\n1 1 3\n1 1 4\n1 1 6\n1 1 6\n1 1 7\n1 1 3\n",
+      "expected": "距离： 0\n",
+      "actual": "距离： 0\n",
+      "deliberateMutation": "距离： 0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "3 0 3\n",
+      "expected": "距离： -1 -1 0\n",
+      "actual": "距离： -1 -1 0\n",
+      "deliberateMutation": "距离： -1 -1 0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "6 0 3\n",
+      "expected": "距离： -1 -1 0 -1 -1 -1\n",
+      "actual": "距离： -1 -1 0 -1 -1 -1\n",
+      "deliberateMutation": "距离： -1 -1 0 -1 -1 -1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "5 7 3\n3 2 0\n5 3 8\n5 5 7\n1 2 5\n3 1 12\n1 3 5\n1 3 0\n",
+      "expected": "距离： 0 0 0 -1 8\n",
+      "actual": "距离： 0 0 0 -1 8\n",
+      "deliberateMutation": "距离： 1 1 0 -1 9\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "1 0 1\n",
+      "expected": "距离： 0\n",
+      "actual": "距离： 0\n",
+      "deliberateMutation": "距离： 0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "4 11 2\n4 3 7\n2 4 10\n3 2 4\n4 3 1\n2 4 9\n3 1 12\n3 2 4\n4 3 0\n2 4 5\n4 2 10\n1 1 0\n",
+      "expected": "距离： 16 0 4 4\n",
+      "actual": "距离： 16 0 4 4\n",
+      "deliberateMutation": "距离： 18 0 5 6\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "2 6 1\n2 2 4\n1 1 2\n1 2 10\n1 2 9\n2 2 6\n2 2 2\n",
+      "expected": "距离： 0 9\n",
+      "actual": "距离： 0 9\n",
+      "deliberateMutation": "距离： 0 10\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "2 14 1\n1 2 0\n1 1 10\n2 1 10\n2 2 8\n2 1 12\n2 2 5\n2 2 8\n1 1 9\n1 1 1\n1 1 2\n1 1 12\n2 1 0\n2 2 10\n1 2 8\n",
+      "expected": "距离： 0 0\n",
+      "actual": "距离： 0 0\n",
+      "deliberateMutation": "距离： 0 1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "4 4 2\n2 1 3\n3 2 5\n4 3 0\n2 4 0\n",
+      "expected": "距离： 3 0 0 0\n",
+      "actual": "距离： 3 0 0 0\n",
+      "deliberateMutation": "距离： 4 0 2 1\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "1 14 1\n1 1 3\n1 1 2\n1 1 4\n1 1 5\n1 1 5\n1 1 7\n1 1 12\n1 1 2\n1 1 7\n1 1 3\n1 1 0\n1 1 10\n1 1 3\n1 1 11\n",
+      "expected": "距离： 0\n",
+      "actual": "距离： 0\n",
+      "deliberateMutation": "距离： 0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "8 1 5\n2 8 1\n",
+      "expected": "距离： -1 -1 -1 -1 0 -1 -1 -1\n",
+      "actual": "距离： -1 -1 -1 -1 0 -1 -1 -1\n",
+      "deliberateMutation": "距离： -1 -1 -1 -1 0 -1 -1 -1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "1 4 1\n1 1 1\n1 1 5\n1 1 5\n1 1 3\n",
+      "expected": "距离： 0\n",
+      "actual": "距离： 0\n",
+      "deliberateMutation": "距离： 0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "1 11 1\n1 1 4\n1 1 3\n1 1 12\n1 1 11\n1 1 11\n1 1 7\n1 1 8\n1 1 6\n1 1 1\n1 1 9\n1 1 9\n",
+      "expected": "距离： 0\n",
+      "actual": "距离： 0\n",
+      "deliberateMutation": "距离： 0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "1 6 1\n1 1 5\n1 1 6\n1 1 1\n1 1 1\n1 1 9\n1 1 10\n",
+      "expected": "距离： 0\n",
+      "actual": "距离： 0\n",
+      "deliberateMutation": "距离： 0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "7 0 1\n",
+      "expected": "距离： 0 -1 -1 -1 -1 -1 -1\n",
+      "actual": "距离： 0 -1 -1 -1 -1 -1 -1\n",
+      "deliberateMutation": "距离： 0 -1 -1 -1 -1 -1 -1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "8 1 4\n5 6 6\n",
+      "expected": "距离： -1 -1 -1 0 -1 -1 -1 -1\n",
+      "actual": "距离： -1 -1 -1 0 -1 -1 -1 -1\n",
+      "deliberateMutation": "距离： -1 -1 -1 0 -1 -1 -1 -1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "7 13 2\n4 4 6\n5 3 6\n5 4 6\n2 1 7\n6 3 6\n3 4 7\n7 7 4\n3 3 8\n3 1 10\n1 7 6\n4 4 7\n1 1 7\n6 4 2\n",
+      "expected": "距离： 7 0 17 24 23 23 13\n",
+      "actual": "距离： 7 0 17 24 23 23 13\n",
+      "deliberateMutation": "距离： 8 0 19 27 26 26 15\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "3 2 1\n1 2 0\n2 3 4\n",
+      "expected": "距离： 0 0 4\n",
+      "actual": "距离： 0 0 4\n",
+      "deliberateMutation": "距离： 0 1 6\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-dijkstra.cpp",
+      "stdin": "2 1 1\n1 2 -1\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "4 5 2 4\n4 3 3\n4 4 4\n3 1 11\n3 2 11\n2 1 1\n",
+      "expected": "最短费用：14\n路线： 2 3 4\n",
+      "actual": "最短费用：14\n路线： 2 3 4\n",
+      "deliberateMutation": "最短费用：14\n路线： 2 3 4\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "4 0 1 4\n",
+      "expected": "无法到达\n",
+      "actual": "无法到达\n",
+      "deliberateMutation": "无法到达\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "5 9 1 5\n1 1 6\n1 5 2\n5 1 3\n2 3 8\n1 4 6\n2 5 7\n2 4 4\n3 4 11\n1 3 3\n",
+      "expected": "最短费用：2\n路线： 1 5\n",
+      "actual": "最短费用：2\n路线： 1 5\n",
+      "deliberateMutation": "最短费用：2\n路线： 1 5\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "4 9 3 3\n1 1 1\n1 2 4\n1 4 5\n4 2 8\n2 2 1\n4 2 5\n1 1 5\n1 1 3\n1 2 2\n",
+      "expected": "最短费用：0\n路线： 3\n",
+      "actual": "最短费用：0\n路线： 3\n",
+      "deliberateMutation": "最短费用：0\n路线： 3\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "1 8 1 1\n1 1 8\n1 1 11\n1 1 10\n1 1 4\n1 1 4\n1 1 5\n1 1 5\n1 1 2\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "2 0 1 1\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "1 4 1 1\n1 1 5\n1 1 3\n1 1 5\n1 1 5\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "7 10 2 4\n6 7 1\n7 2 7\n6 6 9\n2 5 10\n3 3 8\n2 3 4\n2 6 9\n4 7 4\n1 6 2\n5 3 2\n",
+      "expected": "最短费用：11\n路线： 2 7 4\n",
+      "actual": "最短费用：11\n路线： 2 7 4\n",
+      "deliberateMutation": "最短费用：11\n路线： 2 7 4\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "5 2 2 4\n1 1 6\n3 4 2\n",
+      "expected": "无法到达\n",
+      "actual": "无法到达\n",
+      "deliberateMutation": "无法到达\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "4 4 3 1\n2 4 8\n2 3 1\n4 2 4\n1 2 1\n",
+      "expected": "最短费用：2\n路线： 3 2 1\n",
+      "actual": "最短费用：2\n路线： 3 2 1\n",
+      "deliberateMutation": "最短费用：2\n路线： 3 2 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "2 4 1 1\n1 2 2\n2 2 10\n2 2 5\n1 2 5\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "1 0 1 1\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "4 5 1 1\n2 1 2\n4 3 5\n3 4 7\n4 4 1\n3 2 8\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "3 1 2 2\n3 3 11\n",
+      "expected": "最短费用：0\n路线： 2\n",
+      "actual": "最短费用：0\n路线： 2\n",
+      "deliberateMutation": "最短费用：0\n路线： 2\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "1 9 1 1\n1 1 6\n1 1 11\n1 1 7\n1 1 11\n1 1 8\n1 1 8\n1 1 5\n1 1 7\n1 1 2\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "3 10 3 3\n3 1 1\n2 2 8\n3 1 2\n1 3 2\n2 3 3\n2 2 1\n2 1 4\n3 2 7\n1 3 8\n1 3 7\n",
+      "expected": "最短费用：0\n路线： 3\n",
+      "actual": "最短费用：0\n路线： 3\n",
+      "deliberateMutation": "最短费用：0\n路线： 3\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "5 8 2 4\n4 5 9\n3 1 4\n5 3 11\n2 1 8\n3 3 6\n2 5 8\n4 5 4\n5 2 3\n",
+      "expected": "最短费用：7\n路线： 2 5 4\n",
+      "actual": "最短费用：7\n路线： 2 5 4\n",
+      "deliberateMutation": "最短费用：7\n路线： 2 5 4\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "5 0 5 2\n",
+      "expected": "无法到达\n",
+      "actual": "无法到达\n",
+      "deliberateMutation": "无法到达\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "1 5 1 1\n1 1 7\n1 1 11\n1 1 10\n1 1 10\n1 1 3\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "8 0 3 3\n",
+      "expected": "最短费用：0\n路线： 3\n",
+      "actual": "最短费用：0\n路线： 3\n",
+      "deliberateMutation": "最短费用：0\n路线： 3\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "3 2 1 1\n3 1 1\n3 1 7\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "2 2 1 1\n1 2 1\n1 1 9\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "7 9 5 4\n7 7 6\n1 4 1\n1 5 5\n4 2 4\n6 6 9\n2 4 1\n4 2 2\n1 4 1\n6 4 4\n",
+      "expected": "最短费用：6\n路线： 5 1 4\n",
+      "actual": "最短费用：6\n路线： 5 1 4\n",
+      "deliberateMutation": "最短费用：6\n路线： 5 1 4\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "4 4 4 2\n3 4 9\n4 4 5\n1 1 8\n2 4 3\n",
+      "expected": "最短费用：3\n路线： 4 2\n",
+      "actual": "最短费用：3\n路线： 4 2\n",
+      "deliberateMutation": "最短费用：3\n路线： 4 2\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "5 8 1 5\n5 4 7\n5 5 1\n5 4 7\n3 2 9\n5 1 6\n3 3 2\n5 1 8\n2 3 9\n",
+      "expected": "最短费用：6\n路线： 1 5\n",
+      "actual": "最短费用：6\n路线： 1 5\n",
+      "deliberateMutation": "最短费用：6\n路线： 1 5\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "1 5 1 1\n1 1 5\n1 1 7\n1 1 10\n1 1 5\n1 1 5\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "2 1 2 1\n1 1 3\n",
+      "expected": "无法到达\n",
+      "actual": "无法到达\n",
+      "deliberateMutation": "无法到达\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "1 2 1 1\n1 1 10\n1 1 2\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "1 7 1 1\n1 1 3\n1 1 4\n1 1 3\n1 1 9\n1 1 8\n1 1 9\n1 1 6\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "4 3 4 4\n3 2 5\n3 4 11\n2 2 10\n",
+      "expected": "最短费用：0\n路线： 4\n",
+      "actual": "最短费用：0\n路线： 4\n",
+      "deliberateMutation": "最短费用：0\n路线： 4\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "2 0 1 2\n",
+      "expected": "无法到达\n",
+      "actual": "无法到达\n",
+      "deliberateMutation": "无法到达\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "6 10 2 3\n6 2 5\n6 3 11\n5 1 8\n5 5 11\n1 2 12\n6 4 6\n1 1 6\n1 2 6\n3 2 6\n2 6 5\n",
+      "expected": "最短费用：6\n路线： 2 3\n",
+      "actual": "最短费用：6\n路线： 2 3\n",
+      "deliberateMutation": "最短费用：6\n路线： 2 3\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "6 10 4 3\n2 4 4\n6 2 10\n4 6 5\n6 5 5\n6 2 2\n5 5 10\n1 3 2\n5 1 10\n3 6 1\n5 1 5\n",
+      "expected": "最短费用：6\n路线： 4 6 3\n",
+      "actual": "最短费用：6\n路线： 4 6 3\n",
+      "deliberateMutation": "最短费用：6\n路线： 4 6 3\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "4 3 4 1\n2 4 10\n4 2 10\n2 2 4\n",
+      "expected": "无法到达\n",
+      "actual": "无法到达\n",
+      "deliberateMutation": "无法到达\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "1 5 1 1\n1 1 2\n1 1 5\n1 1 6\n1 1 7\n1 1 3\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "5 6 2 2\n2 3 1\n5 5 6\n5 4 12\n4 2 7\n4 4 12\n4 5 7\n",
+      "expected": "最短费用：0\n路线： 2\n",
+      "actual": "最短费用：0\n路线： 2\n",
+      "deliberateMutation": "最短费用：0\n路线： 2\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "2 6 1 1\n2 2 4\n2 1 5\n2 2 3\n1 1 12\n2 1 4\n2 2 6\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "6 0 2 2\n",
+      "expected": "最短费用：0\n路线： 2\n",
+      "actual": "最短费用：0\n路线： 2\n",
+      "deliberateMutation": "最短费用：0\n路线： 2\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "1 6 1 1\n1 1 12\n1 1 2\n1 1 11\n1 1 12\n1 1 10\n1 1 6\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "3 0 1 3\n",
+      "expected": "无法到达\n",
+      "actual": "无法到达\n",
+      "deliberateMutation": "无法到达\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "6 1 1 1\n6 2 6\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "5 10 1 1\n5 4 8\n4 4 6\n4 3 9\n3 5 1\n4 5 6\n3 2 6\n4 2 7\n5 3 5\n4 1 4\n2 1 1\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "1 6 1 1\n1 1 11\n1 1 8\n1 1 4\n1 1 10\n1 1 6\n1 1 7\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "4 9 2 3\n2 4 3\n1 4 3\n3 4 3\n3 2 10\n1 2 6\n1 1 1\n3 4 8\n2 1 5\n3 1 5\n",
+      "expected": "最短费用：6\n路线： 2 4 3\n",
+      "actual": "最短费用：6\n路线： 2 4 3\n",
+      "deliberateMutation": "最短费用：6\n路线： 2 4 3\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "2 6 2 1\n1 1 4\n1 1 2\n2 1 5\n2 2 11\n2 2 4\n1 1 12\n",
+      "expected": "最短费用：5\n路线： 2 1\n",
+      "actual": "最短费用：5\n路线： 2 1\n",
+      "deliberateMutation": "最短费用：5\n路线： 2 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "2 7 2 2\n2 2 11\n1 2 3\n2 1 10\n2 2 4\n2 2 12\n2 1 6\n1 2 2\n",
+      "expected": "最短费用：0\n路线： 2\n",
+      "actual": "最短费用：0\n路线： 2\n",
+      "deliberateMutation": "最短费用：0\n路线： 2\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "4 2 1 3\n2 1 1\n3 1 4\n",
+      "expected": "最短费用：4\n路线： 1 3\n",
+      "actual": "最短费用：4\n路线： 1 3\n",
+      "deliberateMutation": "最短费用：4\n路线： 1 3\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "1 5 1 1\n1 1 4\n1 1 11\n1 1 8\n1 1 9\n1 1 6\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "8 3 3 8\n2 4 2\n5 2 11\n5 8 6\n",
+      "expected": "无法到达\n",
+      "actual": "无法到达\n",
+      "deliberateMutation": "无法到达\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "1 2 1 1\n1 1 9\n1 1 8\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "1 9 1 1\n1 1 10\n1 1 12\n1 1 4\n1 1 7\n1 1 1\n1 1 3\n1 1 6\n1 1 3\n1 1 1\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "1 10 1 1\n1 1 1\n1 1 3\n1 1 4\n1 1 2\n1 1 2\n1 1 6\n1 1 4\n1 1 2\n1 1 4\n1 1 3\n",
+      "expected": "最短费用：0\n路线： 1\n",
+      "actual": "最短费用：0\n路线： 1\n",
+      "deliberateMutation": "最短费用：0\n路线： 1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "7 5 5 3\n2 2 6\n5 2 6\n3 5 9\n6 7 9\n6 2 9\n",
+      "expected": "最短费用：9\n路线： 5 3\n",
+      "actual": "最短费用：9\n路线： 5 3\n",
+      "deliberateMutation": "最短费用：9\n路线： 5 3\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "8 7 6 7\n4 4 10\n4 8 7\n8 8 9\n8 8 9\n5 3 3\n2 7 8\n4 1 8\n",
+      "expected": "无法到达\n",
+      "actual": "无法到达\n",
+      "deliberateMutation": "无法到达\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "7 0 3 7\n",
+      "expected": "无法到达\n",
+      "actual": "无法到达\n",
+      "deliberateMutation": "无法到达\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "4 4 1 4\n1 2 2\n2 4 2\n1 3 2\n3 4 2\n",
+      "expected": "最短费用：4\n路线： 1 2 4\n",
+      "actual": "最短费用：4\n路线： 1 2 4\n",
+      "deliberateMutation": "最短费用：4\n路线： 1 3 4\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l06-city-path.cpp",
+      "stdin": "2 1 1 2\n1 2 0\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "4 8\n2 3 12\n3 2 8\n1 3 2\n3 4 9\n4 3 6\n1 2 8\n1 2 1\n2 1 7\n",
+      "expected": "连通分区：1\n最小森林费用：9\n",
+      "actual": "连通分区：1\n最小森林费用：9\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：29\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "4 0\n",
+      "expected": "连通分区：4\n最小森林费用：0\n",
+      "actual": "连通分区：4\n最小森林费用：0\n",
+      "deliberateMutation": "连通分区：4\n最小森林费用：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "5 2\n2 1 1\n1 2 4\n",
+      "expected": "连通分区：4\n最小森林费用：1\n",
+      "actual": "连通分区：4\n最小森林费用：1\n",
+      "deliberateMutation": "连通分区：4\n最小森林费用：4\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "4 0\n",
+      "expected": "连通分区：4\n最小森林费用：0\n",
+      "actual": "连通分区：4\n最小森林费用：0\n",
+      "deliberateMutation": "连通分区：4\n最小森林费用：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "1 3\n1 1 4\n1 1 5\n1 1 11\n",
+      "expected": "连通分区：1\n最小森林费用：0\n",
+      "actual": "连通分区：1\n最小森林费用：0\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "2 8\n1 2 12\n2 2 3\n1 2 5\n2 2 0\n2 2 4\n1 1 8\n2 2 0\n1 2 12\n",
+      "expected": "连通分区：1\n最小森林费用：5\n",
+      "actual": "连通分区：1\n最小森林费用：5\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：12\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "1 5\n1 1 9\n1 1 0\n1 1 2\n1 1 12\n1 1 5\n",
+      "expected": "连通分区：1\n最小森林费用：0\n",
+      "actual": "连通分区：1\n最小森林费用：0\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "7 1\n3 1 6\n",
+      "expected": "连通分区：6\n最小森林费用：6\n",
+      "actual": "连通分区：6\n最小森林费用：6\n",
+      "deliberateMutation": "连通分区：6\n最小森林费用：6\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "5 2\n1 2 1\n3 3 9\n",
+      "expected": "连通分区：4\n最小森林费用：1\n",
+      "actual": "连通分区：4\n最小森林费用：1\n",
+      "deliberateMutation": "连通分区：4\n最小森林费用：1\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "4 2\n3 1 4\n4 1 2\n",
+      "expected": "连通分区：2\n最小森林费用：6\n",
+      "actual": "连通分区：2\n最小森林费用：6\n",
+      "deliberateMutation": "连通分区：2\n最小森林费用：6\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "2 9\n2 1 11\n1 1 12\n1 2 9\n2 1 8\n1 2 0\n1 1 6\n2 2 1\n2 2 5\n1 2 2\n",
+      "expected": "连通分区：1\n最小森林费用：0\n",
+      "actual": "连通分区：1\n最小森林费用：0\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：11\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "1 7\n1 1 0\n1 1 1\n1 1 5\n1 1 12\n1 1 5\n1 1 10\n1 1 2\n",
+      "expected": "连通分区：1\n最小森林费用：0\n",
+      "actual": "连通分区：1\n最小森林费用：0\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "4 7\n3 3 8\n3 2 10\n4 4 4\n1 2 7\n4 3 2\n1 3 2\n1 2 12\n",
+      "expected": "连通分区：1\n最小森林费用：11\n",
+      "actual": "连通分区：1\n最小森林费用：11\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：24\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "3 6\n1 1 2\n1 2 9\n3 2 3\n2 2 0\n3 3 9\n3 1 1\n",
+      "expected": "连通分区：1\n最小森林费用：4\n",
+      "actual": "连通分区：1\n最小森林费用：4\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：12\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "1 1\n1 1 0\n",
+      "expected": "连通分区：1\n最小森林费用：0\n",
+      "actual": "连通分区：1\n最小森林费用：0\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "3 8\n3 3 8\n2 1 4\n3 1 8\n3 2 11\n3 1 0\n2 3 1\n3 2 10\n2 3 8\n",
+      "expected": "连通分区：1\n最小森林费用：1\n",
+      "actual": "连通分区：1\n最小森林费用：1\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：19\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "5 7\n3 2 9\n5 2 9\n2 5 7\n5 2 10\n3 1 10\n2 4 2\n3 4 9\n",
+      "expected": "连通分区：1\n最小森林费用：28\n",
+      "actual": "连通分区：1\n最小森林费用：28\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：38\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "5 3\n4 2 3\n5 1 1\n4 2 1\n",
+      "expected": "连通分区：3\n最小森林费用：2\n",
+      "actual": "连通分区：3\n最小森林费用：2\n",
+      "deliberateMutation": "连通分区：3\n最小森林费用：4\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "1 1\n1 1 4\n",
+      "expected": "连通分区：1\n最小森林费用：0\n",
+      "actual": "连通分区：1\n最小森林费用：0\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "8 7\n8 1 4\n7 4 8\n5 4 2\n8 1 12\n6 6 1\n2 1 11\n2 7 10\n",
+      "expected": "连通分区：3\n最小森林费用：35\n",
+      "actual": "连通分区：3\n最小森林费用：35\n",
+      "deliberateMutation": "连通分区：3\n最小森林费用：43\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "3 3\n1 3 4\n3 3 11\n1 2 2\n",
+      "expected": "连通分区：1\n最小森林费用：6\n",
+      "actual": "连通分区：1\n最小森林费用：6\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：6\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "2 2\n2 2 0\n1 2 2\n",
+      "expected": "连通分区：1\n最小森林费用：2\n",
+      "actual": "连通分区：1\n最小森林费用：2\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：2\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "7 1\n4 6 7\n",
+      "expected": "连通分区：6\n最小森林费用：7\n",
+      "actual": "连通分区：6\n最小森林费用：7\n",
+      "deliberateMutation": "连通分区：6\n最小森林费用：7\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "4 3\n1 4 3\n4 2 2\n4 1 3\n",
+      "expected": "连通分区：2\n最小森林费用：5\n",
+      "actual": "连通分区：2\n最小森林费用：5\n",
+      "deliberateMutation": "连通分区：2\n最小森林费用：5\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "5 5\n3 4 2\n1 3 6\n3 1 8\n5 4 9\n5 2 7\n",
+      "expected": "连通分区：1\n最小森林费用：24\n",
+      "actual": "连通分区：1\n最小森林费用：24\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：26\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "1 8\n1 1 10\n1 1 4\n1 1 1\n1 1 5\n1 1 0\n1 1 2\n1 1 12\n1 1 8\n",
+      "expected": "连通分区：1\n最小森林费用：0\n",
+      "actual": "连通分区：1\n最小森林费用：0\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "2 1\n2 2 3\n",
+      "expected": "连通分区：2\n最小森林费用：0\n",
+      "actual": "连通分区：2\n最小森林费用：0\n",
+      "deliberateMutation": "连通分区：2\n最小森林费用：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "1 0\n",
+      "expected": "连通分区：1\n最小森林费用：0\n",
+      "actual": "连通分区：1\n最小森林费用：0\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "1 3\n1 1 8\n1 1 3\n1 1 9\n",
+      "expected": "连通分区：1\n最小森林费用：0\n",
+      "actual": "连通分区：1\n最小森林费用：0\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "4 6\n1 4 9\n2 3 2\n2 4 9\n1 2 1\n2 4 0\n4 1 11\n",
+      "expected": "连通分区：1\n最小森林费用：3\n",
+      "actual": "连通分区：1\n最小森林费用：3\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：22\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "2 4\n2 2 4\n1 2 11\n2 2 6\n1 1 7\n",
+      "expected": "连通分区：1\n最小森林费用：11\n",
+      "actual": "连通分区：1\n最小森林费用：11\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：11\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "6 9\n4 5 6\n1 1 10\n3 3 7\n3 3 7\n3 6 4\n1 2 9\n5 6 2\n3 1 8\n4 4 1\n",
+      "expected": "连通分区：1\n最小森林费用：29\n",
+      "actual": "连通分区：1\n最小森林费用：29\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：29\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "6 1\n4 2 10\n",
+      "expected": "连通分区：5\n最小森林费用：10\n",
+      "actual": "连通分区：5\n最小森林费用：10\n",
+      "deliberateMutation": "连通分区：5\n最小森林费用：10\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "4 2\n1 2 10\n1 2 9\n",
+      "expected": "连通分区：3\n最小森林费用：9\n",
+      "actual": "连通分区：3\n最小森林费用：9\n",
+      "deliberateMutation": "连通分区：3\n最小森林费用：10\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "1 7\n1 1 3\n1 1 10\n1 1 5\n1 1 12\n1 1 4\n1 1 11\n1 1 5\n",
+      "expected": "连通分区：1\n最小森林费用：0\n",
+      "actual": "连通分区：1\n最小森林费用：0\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "5 5\n2 2 9\n4 4 8\n4 4 0\n5 3 11\n3 2 8\n",
+      "expected": "连通分区：3\n最小森林费用：19\n",
+      "actual": "连通分区：3\n最小森林费用：19\n",
+      "deliberateMutation": "连通分区：3\n最小森林费用：19\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "2 7\n1 1 3\n1 1 12\n2 1 6\n2 1 12\n1 2 2\n2 2 8\n1 1 11\n",
+      "expected": "连通分区：1\n最小森林费用：2\n",
+      "actual": "连通分区：1\n最小森林费用：2\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：12\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "6 9\n3 4 2\n5 6 3\n2 4 2\n3 4 3\n6 2 8\n3 3 7\n5 5 8\n4 2 4\n3 5 1\n",
+      "expected": "连通分区：2\n最小森林费用：8\n",
+      "actual": "连通分区：2\n最小森林费用：8\n",
+      "deliberateMutation": "连通分区：2\n最小森林费用：18\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "1 8\n1 1 11\n1 1 11\n1 1 3\n1 1 3\n1 1 0\n1 1 5\n1 1 11\n1 1 3\n",
+      "expected": "连通分区：1\n最小森林费用：0\n",
+      "actual": "连通分区：1\n最小森林费用：0\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "3 4\n3 3 5\n1 2 1\n1 3 12\n1 2 10\n",
+      "expected": "连通分区：1\n最小森林费用：13\n",
+      "actual": "连通分区：1\n最小森林费用：13\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：22\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "6 1\n5 5 7\n",
+      "expected": "连通分区：6\n最小森林费用：0\n",
+      "actual": "连通分区：6\n最小森林费用：0\n",
+      "deliberateMutation": "连通分区：6\n最小森林费用：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "5 7\n2 2 2\n4 3 8\n3 2 10\n3 5 1\n4 1 10\n2 2 9\n3 1 10\n",
+      "expected": "连通分区：1\n最小森林费用：29\n",
+      "actual": "连通分区：1\n最小森林费用：29\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：31\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "1 8\n1 1 6\n1 1 10\n1 1 2\n1 1 0\n1 1 9\n1 1 0\n1 1 6\n1 1 6\n",
+      "expected": "连通分区：1\n最小森林费用：0\n",
+      "actual": "连通分区：1\n最小森林费用：0\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "4 7\n1 1 5\n2 4 5\n2 1 11\n3 3 9\n1 3 2\n3 4 9\n2 2 7\n",
+      "expected": "连通分区：1\n最小森林费用：16\n",
+      "actual": "连通分区：1\n最小森林费用：16\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：25\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "2 9\n2 1 9\n1 1 3\n1 2 9\n2 2 2\n1 1 7\n2 2 10\n2 1 9\n1 2 4\n2 2 4\n",
+      "expected": "连通分区：1\n最小森林费用：4\n",
+      "actual": "连通分区：1\n最小森林费用：4\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：9\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "2 9\n1 2 6\n1 1 7\n2 1 7\n1 1 11\n1 1 9\n2 1 11\n1 2 1\n1 2 4\n2 1 12\n",
+      "expected": "连通分区：1\n最小森林费用：1\n",
+      "actual": "连通分区：1\n最小森林费用：1\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：12\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "4 8\n2 3 9\n3 4 11\n2 3 1\n4 3 3\n4 3 8\n4 2 4\n3 2 8\n2 4 9\n",
+      "expected": "连通分区：2\n最小森林费用：4\n",
+      "actual": "连通分区：2\n最小森林费用：4\n",
+      "deliberateMutation": "连通分区：2\n最小森林费用：20\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "1 4\n1 1 2\n1 1 1\n1 1 8\n1 1 7\n",
+      "expected": "连通分区：1\n最小森林费用：0\n",
+      "actual": "连通分区：1\n最小森林费用：0\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "8 4\n6 3 4\n3 8 5\n8 2 6\n6 3 3\n",
+      "expected": "连通分区：5\n最小森林费用：14\n",
+      "actual": "连通分区：5\n最小森林费用：14\n",
+      "deliberateMutation": "连通分区：5\n最小森林费用：15\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "1 0\n",
+      "expected": "连通分区：1\n最小森林费用：0\n",
+      "actual": "连通分区：1\n最小森林费用：0\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "1 8\n1 1 12\n1 1 4\n1 1 7\n1 1 8\n1 1 2\n1 1 8\n1 1 1\n1 1 10\n",
+      "expected": "连通分区：1\n最小森林费用：0\n",
+      "actual": "连通分区：1\n最小森林费用：0\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "1 6\n1 1 7\n1 1 8\n1 1 8\n1 1 4\n1 1 11\n1 1 5\n",
+      "expected": "连通分区：1\n最小森林费用：0\n",
+      "actual": "连通分区：1\n最小森林费用：0\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：0\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "7 1\n2 7 12\n",
+      "expected": "连通分区：6\n最小森林费用：12\n",
+      "actual": "连通分区：6\n最小森林费用：12\n",
+      "deliberateMutation": "连通分区：6\n最小森林费用：12\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "8 5\n4 8 9\n2 8 2\n7 6 12\n6 6 3\n7 7 6\n",
+      "expected": "连通分区：5\n最小森林费用：23\n",
+      "actual": "连通分区：5\n最小森林费用：23\n",
+      "deliberateMutation": "连通分区：5\n最小森林费用：23\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "7 8\n7 7 0\n3 1 8\n1 6 3\n5 4 6\n7 6 11\n6 1 5\n4 2 7\n3 1 5\n",
+      "expected": "连通分区：2\n最小森林费用：32\n",
+      "actual": "连通分区：2\n最小森林费用：32\n",
+      "deliberateMutation": "连通分区：2\n最小森林费用：37\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "3 3\n1 2 1\n2 3 2\n1 3 9\n",
+      "expected": "连通分区：1\n最小森林费用：3\n",
+      "actual": "连通分区：1\n最小森林费用：3\n",
+      "deliberateMutation": "连通分区：1\n最小森林费用：11\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-network.cpp",
+      "stdin": "2 1\n1 2 -1\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    }
+  ]
+}

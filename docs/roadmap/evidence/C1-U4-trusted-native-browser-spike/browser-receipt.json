@@ -1,0 +1,4086 @@
+{
+  "scope": "7 fixed C1-U4 C++17 teaching sources in-browser compile and 399 actual outputs; not student source or approved production",
+  "browser": "145.0.7632.6",
+  "package": "browsercc 0.1.1",
+  "loopbackRequests": [
+    "/",
+    "/compiler-worker.mjs",
+    "/package/dist/index.js",
+    "/package/dist/clang.js",
+    "/package/dist/lld.js",
+    "/package/dist/clang.wasm",
+    "/package/dist/lld.wasm",
+    "/package/dist/sysroot.tar",
+    "/package/dist/clang.wasm",
+    "/runtime-worker.js",
+    "/compiler-worker.mjs",
+    "/package/dist/index.js",
+    "/package/dist/clang.js",
+    "/package/dist/lld.js",
+    "/package/dist/clang.wasm",
+    "/package/dist/lld.wasm",
+    "/package/dist/sysroot.tar",
+    "/package/dist/clang.wasm",
+    "/runtime-worker.js",
+    "/compiler-worker.mjs",
+    "/package/dist/index.js",
+    "/package/dist/clang.js",
+    "/package/dist/lld.js",
+    "/package/dist/clang.wasm",
+    "/package/dist/lld.wasm",
+    "/package/dist/sysroot.tar",
+    "/package/dist/clang.wasm",
+    "/runtime-worker.js",
+    "/compiler-worker.mjs",
+    "/package/dist/index.js",
+    "/package/dist/clang.js",
+    "/package/dist/lld.js",
+    "/package/dist/clang.wasm",
+    "/package/dist/lld.wasm",
+    "/package/dist/sysroot.tar",
+    "/package/dist/clang.wasm",
+    "/runtime-worker.js",
+    "/compiler-worker.mjs",
+    "/package/dist/index.js",
+    "/package/dist/clang.js",
+    "/package/dist/lld.js",
+    "/package/dist/clang.wasm",
+    "/package/dist/lld.wasm",
+    "/package/dist/sysroot.tar",
+    "/package/dist/clang.wasm",
+    "/runtime-worker.js",
+    "/compiler-worker.mjs",
+    "/package/dist/index.js",
+    "/package/dist/clang.js",
+    "/package/dist/lld.js",
+    "/package/dist/clang.wasm",
+    "/package/dist/lld.wasm",
+    "/package/dist/sysroot.tar",
+    "/package/dist/clang.wasm",
+    "/runtime-worker.js",
+    "/compiler-worker.mjs",
+    "/package/dist/index.js",
+    "/package/dist/clang.js",
+    "/package/dist/lld.js",
+    "/package/dist/clang.wasm",
+    "/package/dist/lld.wasm",
+    "/package/dist/sysroot.tar",
+    "/package/dist/clang.wasm",
+    "/runtime-worker.js"
+  ],
+  "external": [],
+  "rejected": [],
+  "rows": [
+    {
+      "name": "C1-U4-l01-model.cpp",
+      "sourceSha256": "e03f303c5984d973d2509b537ac881f67ac87fff649e7c1cb3968000fec03c52",
+      "result": {
+        "compiled": true,
+        "diagnostics": "",
+        "elapsedMs": 3918.5999999940395,
+        "imports": [
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_sizes_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_close",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_fdstat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_dir_name",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_read",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_seek",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_write",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "proc_exit",
+            "kind": "function"
+          }
+        ],
+        "execution": {
+          "results": [
+            {
+              "stdin": "3\n18 22\n17 20\n22 30\n",
+              "expected": "最多活动数：2\n",
+              "actual": "最多活动数：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7\n16 22\n3 6\n22 26\n20 22\n18 22\n2 5\n2 10\n",
+              "expected": "最多活动数：3\n",
+              "actual": "最多活动数：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8\n12 13\n13 21\n8 16\n0 4\n4 9\n6 11\n1 4\n0 5\n",
+              "expected": "最多活动数：4\n",
+              "actual": "最多活动数：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4\n18 26\n11 17\n9 15\n8 16\n",
+              "expected": "最多活动数：2\n",
+              "actual": "最多活动数：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3\n5 13\n9 12\n3 8\n",
+              "expected": "最多活动数：2\n",
+              "actual": "最多活动数：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8\n14 22\n3 8\n13 19\n20 22\n1 2\n1 8\n10 18\n11 13\n",
+              "expected": "最多活动数：5\n",
+              "actual": "最多活动数：5\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "9\n8 10\n2 9\n9 14\n5 6\n5 9\n5 6\n3 9\n14 19\n21 22\n",
+              "expected": "最多活动数：4\n",
+              "actual": "最多活动数：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4\n18 26\n11 19\n16 22\n19 25\n",
+              "expected": "最多活动数：2\n",
+              "actual": "最多活动数：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3\n17 24\n16 20\n12 13\n",
+              "expected": "最多活动数：2\n",
+              "actual": "最多活动数：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2\n2 5\n13 15\n",
+              "expected": "最多活动数：2\n",
+              "actual": "最多活动数：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1\n0 5\n",
+              "expected": "最多活动数：1\n",
+              "actual": "最多活动数：1\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3\n11 13\n15 17\n0 2\n",
+              "expected": "最多活动数：3\n",
+              "actual": "最多活动数：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4\n2 10\n6 14\n13 19\n16 22\n",
+              "expected": "最多活动数：2\n",
+              "actual": "最多活动数：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3\n12 20\n16 20\n21 28\n",
+              "expected": "最多活动数：2\n",
+              "actual": "最多活动数：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8\n7 9\n5 10\n21 26\n0 8\n20 27\n4 10\n4 7\n9 11\n",
+              "expected": "最多活动数：4\n",
+              "actual": "最多活动数：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3\n4 6\n19 20\n17 25\n",
+              "expected": "最多活动数：2\n",
+              "actual": "最多活动数：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8\n14 15\n9 12\n10 18\n17 21\n18 19\n12 17\n17 24\n11 18\n",
+              "expected": "最多活动数：3\n",
+              "actual": "最多活动数：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7\n17 24\n9 11\n6 9\n1 5\n7 11\n2 4\n6 7\n",
+              "expected": "最多活动数：4\n",
+              "actual": "最多活动数：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8\n3 4\n6 12\n8 13\n21 23\n9 16\n12 15\n3 8\n9 14\n",
+              "expected": "最多活动数：4\n",
+              "actual": "最多活动数：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2\n11 12\n6 8\n",
+              "expected": "最多活动数：2\n",
+              "actual": "最多活动数：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3\n18 26\n20 27\n13 19\n",
+              "expected": "最多活动数：2\n",
+              "actual": "最多活动数：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8\n20 22\n10 18\n20 23\n13 19\n3 7\n17 19\n8 15\n1 2\n",
+              "expected": "最多活动数：5\n",
+              "actual": "最多活动数：5\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4\n20 21\n2 10\n7 12\n10 14\n",
+              "expected": "最多活动数：3\n",
+              "actual": "最多活动数：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5\n1 6\n6 7\n17 23\n4 12\n1 2\n",
+              "expected": "最多活动数：3\n",
+              "actual": "最多活动数：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8\n20 22\n10 18\n2 4\n2 9\n1 7\n4 7\n22 27\n16 21\n",
+              "expected": "最多活动数：5\n",
+              "actual": "最多活动数：5\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7\n14 19\n6 11\n9 12\n7 13\n13 21\n1 9\n5 13\n",
+              "expected": "最多活动数：3\n",
+              "actual": "最多活动数：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5\n16 24\n14 15\n20 23\n0 5\n5 9\n",
+              "expected": "最多活动数：4\n",
+              "actual": "最多活动数：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8\n8 9\n7 15\n15 19\n16 24\n6 11\n1 7\n22 27\n15 22\n",
+              "expected": "最多活动数：4\n",
+              "actual": "最多活动数：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7\n7 8\n10 15\n4 5\n3 10\n5 8\n4 10\n7 10\n",
+              "expected": "最多活动数：3\n",
+              "actual": "最多活动数：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6\n11 17\n4 11\n0 8\n8 10\n1 5\n22 25\n",
+              "expected": "最多活动数：4\n",
+              "actual": "最多活动数：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6\n18 20\n11 12\n12 16\n2 9\n15 19\n20 22\n",
+              "expected": "最多活动数：5\n",
+              "actual": "最多活动数：5\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3\n19 22\n8 11\n7 13\n",
+              "expected": "最多活动数：2\n",
+              "actual": "最多活动数：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "0\n",
+              "expected": "最多活动数：0\n",
+              "actual": "最多活动数：0\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6\n7 9\n8 12\n7 9\n8 10\n4 8\n6 9\n",
+              "expected": "最多活动数：2\n",
+              "actual": "最多活动数：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7\n18 22\n3 11\n5 6\n8 10\n7 12\n11 14\n12 16\n",
+              "expected": "最多活动数：4\n",
+              "actual": "最多活动数：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1\n1 3\n",
+              "expected": "最多活动数：1\n",
+              "actual": "最多活动数：1\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4\n1 3\n20 21\n6 12\n7 12\n",
+              "expected": "最多活动数：3\n",
+              "actual": "最多活动数：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5\n9 16\n8 14\n2 7\n18 26\n9 15\n",
+              "expected": "最多活动数：3\n",
+              "actual": "最多活动数：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "0\n",
+              "expected": "最多活动数：0\n",
+              "actual": "最多活动数：0\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3\n6 14\n16 21\n4 5\n",
+              "expected": "最多活动数：3\n",
+              "actual": "最多活动数：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4\n13 21\n2 6\n20 22\n1 9\n",
+              "expected": "最多活动数：2\n",
+              "actual": "最多活动数：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4\n3 8\n6 9\n7 12\n13 16\n",
+              "expected": "最多活动数：2\n",
+              "actual": "最多活动数：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "0\n",
+              "expected": "最多活动数：0\n",
+              "actual": "最多活动数：0\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5\n18 26\n19 24\n8 15\n1 3\n22 26\n",
+              "expected": "最多活动数：3\n",
+              "actual": "最多活动数：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5\n4 12\n6 12\n4 9\n14 20\n21 26\n",
+              "expected": "最多活动数：3\n",
+              "actual": "最多活动数：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7\n10 13\n18 23\n0 7\n0 5\n12 16\n18 19\n1 6\n",
+              "expected": "最多活动数：3\n",
+              "actual": "最多活动数：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6\n17 22\n15 21\n13 20\n1 4\n8 15\n19 22\n",
+              "expected": "最多活动数：3\n",
+              "actual": "最多活动数：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5\n18 22\n22 26\n7 9\n19 27\n9 16\n",
+              "expected": "最多活动数：4\n",
+              "actual": "最多活动数：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7\n19 24\n10 13\n8 15\n17 21\n10 18\n9 11\n14 21\n",
+              "expected": "最多活动数：2\n",
+              "actual": "最多活动数：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7\n12 17\n17 21\n4 10\n21 27\n15 19\n20 26\n0 5\n",
+              "expected": "最多活动数：4\n",
+              "actual": "最多活动数：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2\n16 24\n18 20\n",
+              "expected": "最多活动数：1\n",
+              "actual": "最多活动数：1\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4\n1 9\n7 8\n19 25\n11 12\n",
+              "expected": "最多活动数：3\n",
+              "actual": "最多活动数：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8\n19 23\n15 19\n0 1\n7 15\n5 6\n19 20\n19 24\n17 22\n",
+              "expected": "最多活动数：5\n",
+              "actual": "最多活动数：5\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3\n10 12\n6 14\n10 17\n",
+              "expected": "最多活动数：1\n",
+              "actual": "最多活动数：1\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3\n20 22\n0 7\n10 13\n",
+              "expected": "最多活动数：3\n",
+              "actual": "最多活动数：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2\n0 1\n1 2\n",
+              "expected": "最多活动数：2\n",
+              "actual": "最多活动数：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1\n3 3\n",
+              "expected": "输入错误\n",
+              "actual": "输入错误\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            }
+          ],
+          "imports": [
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_sizes_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_close",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_fdstat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_dir_name",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_read",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_seek",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_write",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "proc_exit",
+              "kind": "function"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "C1-U4-l02-random-tester.cpp",
+      "sourceSha256": "1ac2d6cae8de15d66be6ed7c974deabd78bf974b1f3d438e39d50a218f849fff",
+      "result": {
+        "compiled": true,
+        "diagnostics": "",
+        "elapsedMs": 3247.5,
+        "imports": [
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_sizes_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_close",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_fdstat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_dir_name",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_read",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_seek",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_write",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "proc_exit",
+            "kind": "function"
+          }
+        ],
+        "execution": {
+          "results": [
+            {
+              "stdin": "2359468348 7\n",
+              "expected": "一致用例：7/7\n参考校验和：-28\n",
+              "actual": "一致用例：7/7\n参考校验和：-28\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "727769100 23\n",
+              "expected": "一致用例：23/23\n参考校验和：4\n",
+              "actual": "一致用例：23/23\n参考校验和：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2808227393 19\n",
+              "expected": "一致用例：19/19\n参考校验和：32\n",
+              "actual": "一致用例：19/19\n参考校验和：32\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2678070192 10\n",
+              "expected": "一致用例：10/10\n参考校验和：-20\n",
+              "actual": "一致用例：10/10\n参考校验和：-20\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2218562403 19\n",
+              "expected": "一致用例：19/19\n参考校验和：55\n",
+              "actual": "一致用例：19/19\n参考校验和：55\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3047235941 24\n",
+              "expected": "一致用例：24/24\n参考校验和：-7\n",
+              "actual": "一致用例：24/24\n参考校验和：-7\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "949967372 11\n",
+              "expected": "一致用例：11/11\n参考校验和：-41\n",
+              "actual": "一致用例：11/11\n参考校验和：-41\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3521105025 18\n",
+              "expected": "一致用例：18/18\n参考校验和：-16\n",
+              "actual": "一致用例：18/18\n参考校验和：-16\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3890550633 2\n",
+              "expected": "一致用例：2/2\n参考校验和：-4\n",
+              "actual": "一致用例：2/2\n参考校验和：-4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2909613824 14\n",
+              "expected": "一致用例：14/14\n参考校验和：2\n",
+              "actual": "一致用例：14/14\n参考校验和：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "389083249 16\n",
+              "expected": "一致用例：16/16\n参考校验和：-16\n",
+              "actual": "一致用例：16/16\n参考校验和：-16\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3390034020 2\n",
+              "expected": "一致用例：2/2\n参考校验和：0\n",
+              "actual": "一致用例：2/2\n参考校验和：0\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2604067958 22\n",
+              "expected": "一致用例：22/22\n参考校验和：55\n",
+              "actual": "一致用例：22/22\n参考校验和：55\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1218172428 25\n",
+              "expected": "一致用例：25/25\n参考校验和：-16\n",
+              "actual": "一致用例：25/25\n参考校验和：-16\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3484637688 3\n",
+              "expected": "一致用例：3/3\n参考校验和：-2\n",
+              "actual": "一致用例：3/3\n参考校验和：-2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1927111463 8\n",
+              "expected": "一致用例：8/8\n参考校验和：-9\n",
+              "actual": "一致用例：8/8\n参考校验和：-9\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1235377709 10\n",
+              "expected": "一致用例：10/10\n参考校验和：14\n",
+              "actual": "一致用例：10/10\n参考校验和：14\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "704384640 9\n",
+              "expected": "一致用例：9/9\n参考校验和：39\n",
+              "actual": "一致用例：9/9\n参考校验和：39\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1845381091 8\n",
+              "expected": "一致用例：8/8\n参考校验和：-17\n",
+              "actual": "一致用例：8/8\n参考校验和：-17\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2878935532 17\n",
+              "expected": "一致用例：17/17\n参考校验和：-22\n",
+              "actual": "一致用例：17/17\n参考校验和：-22\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "291742864 1\n",
+              "expected": "一致用例：1/1\n参考校验和：-10\n",
+              "actual": "一致用例：1/1\n参考校验和：-10\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "877772598 5\n",
+              "expected": "一致用例：5/5\n参考校验和：-33\n",
+              "actual": "一致用例：5/5\n参考校验和：-33\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2638159574 6\n",
+              "expected": "一致用例：6/6\n参考校验和：-40\n",
+              "actual": "一致用例：6/6\n参考校验和：-40\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2056736687 6\n",
+              "expected": "一致用例：6/6\n参考校验和：0\n",
+              "actual": "一致用例：6/6\n参考校验和：0\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2281022550 25\n",
+              "expected": "一致用例：25/25\n参考校验和：16\n",
+              "actual": "一致用例：25/25\n参考校验和：16\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1710208903 4\n",
+              "expected": "一致用例：4/4\n参考校验和：10\n",
+              "actual": "一致用例：4/4\n参考校验和：10\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1720773933 3\n",
+              "expected": "一致用例：3/3\n参考校验和：-2\n",
+              "actual": "一致用例：3/3\n参考校验和：-2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "869899395 11\n",
+              "expected": "一致用例：11/11\n参考校验和：3\n",
+              "actual": "一致用例：11/11\n参考校验和：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "627789867 16\n",
+              "expected": "一致用例：16/16\n参考校验和：62\n",
+              "actual": "一致用例：16/16\n参考校验和：62\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "261679863 8\n",
+              "expected": "一致用例：8/8\n参考校验和：34\n",
+              "actual": "一致用例：8/8\n参考校验和：34\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3541305817 5\n",
+              "expected": "一致用例：5/5\n参考校验和：8\n",
+              "actual": "一致用例：5/5\n参考校验和：8\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1537183595 10\n",
+              "expected": "一致用例：10/10\n参考校验和：-22\n",
+              "actual": "一致用例：10/10\n参考校验和：-22\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "540938772 4\n",
+              "expected": "一致用例：4/4\n参考校验和：7\n",
+              "actual": "一致用例：4/4\n参考校验和：7\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3499310512 14\n",
+              "expected": "一致用例：14/14\n参考校验和：7\n",
+              "actual": "一致用例：14/14\n参考校验和：7\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "316489743 19\n",
+              "expected": "一致用例：19/19\n参考校验和：19\n",
+              "actual": "一致用例：19/19\n参考校验和：19\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "197646110 12\n",
+              "expected": "一致用例：12/12\n参考校验和：19\n",
+              "actual": "一致用例：12/12\n参考校验和：19\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1602439367 20\n",
+              "expected": "一致用例：20/20\n参考校验和：54\n",
+              "actual": "一致用例：20/20\n参考校验和：54\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "350142602 11\n",
+              "expected": "一致用例：11/11\n参考校验和：-24\n",
+              "actual": "一致用例：11/11\n参考校验和：-24\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3471233962 12\n",
+              "expected": "一致用例：12/12\n参考校验和：8\n",
+              "actual": "一致用例：12/12\n参考校验和：8\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3527585592 25\n",
+              "expected": "一致用例：25/25\n参考校验和：-2\n",
+              "actual": "一致用例：25/25\n参考校验和：-2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4002234540 25\n",
+              "expected": "一致用例：25/25\n参考校验和：-10\n",
+              "actual": "一致用例：25/25\n参考校验和：-10\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4090380381 10\n",
+              "expected": "一致用例：10/10\n参考校验和：-15\n",
+              "actual": "一致用例：10/10\n参考校验和：-15\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "208954046 21\n",
+              "expected": "一致用例：21/21\n参考校验和：50\n",
+              "actual": "一致用例：21/21\n参考校验和：50\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3157273814 5\n",
+              "expected": "一致用例：5/5\n参考校验和：-28\n",
+              "actual": "一致用例：5/5\n参考校验和：-28\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3147843674 2\n",
+              "expected": "一致用例：2/2\n参考校验和：-6\n",
+              "actual": "一致用例：2/2\n参考校验和：-6\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "904137822 22\n",
+              "expected": "一致用例：22/22\n参考校验和：-57\n",
+              "actual": "一致用例：22/22\n参考校验和：-57\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "957061511 23\n",
+              "expected": "一致用例：23/23\n参考校验和：25\n",
+              "actual": "一致用例：23/23\n参考校验和：25\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "565626977 24\n",
+              "expected": "一致用例：24/24\n参考校验和：-58\n",
+              "actual": "一致用例：24/24\n参考校验和：-58\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2394734498 4\n",
+              "expected": "一致用例：4/4\n参考校验和：-13\n",
+              "actual": "一致用例：4/4\n参考校验和：-13\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1344360490 10\n",
+              "expected": "一致用例：10/10\n参考校验和：21\n",
+              "actual": "一致用例：10/10\n参考校验和：21\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3256062589 21\n",
+              "expected": "一致用例：21/21\n参考校验和：13\n",
+              "actual": "一致用例：21/21\n参考校验和：13\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3942841444 20\n",
+              "expected": "一致用例：20/20\n参考校验和：13\n",
+              "actual": "一致用例：20/20\n参考校验和：13\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3994525759 8\n",
+              "expected": "一致用例：8/8\n参考校验和：9\n",
+              "actual": "一致用例：8/8\n参考校验和：9\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3349745352 8\n",
+              "expected": "一致用例：8/8\n参考校验和：-28\n",
+              "actual": "一致用例：8/8\n参考校验和：-28\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3987540738 5\n",
+              "expected": "一致用例：5/5\n参考校验和：-16\n",
+              "actual": "一致用例：5/5\n参考校验和：-16\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4294967295 7\n",
+              "expected": "一致用例：7/7\n参考校验和：33\n",
+              "actual": "一致用例：7/7\n参考校验和：33\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "0 5\n",
+              "expected": "输入错误\n",
+              "actual": "输入错误\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            }
+          ],
+          "imports": [
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_sizes_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_close",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_fdstat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_dir_name",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_read",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_seek",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_write",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "proc_exit",
+              "kind": "function"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "C1-U4-l03-boundaries.cpp",
+      "sourceSha256": "fc61e2f2f7a003c68dbea3de1f119220703548cb0bbb1047e15b669f3383a496",
+      "result": {
+        "compiled": true,
+        "diagnostics": "",
+        "elapsedMs": 3947.5,
+        "imports": [
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_sizes_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_close",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_fdstat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_dir_name",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_read",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_seek",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_write",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "proc_exit",
+            "kind": "function"
+          }
+        ],
+        "execution": {
+          "results": [
+            {
+              "stdin": "0 1 8\n0 7 9 4 1 10 -2 0\n",
+              "expected": "低于：1 区间内：3 高于：4\n边界覆盖：不足\n",
+              "actual": "低于：1 区间内：3 高于：4\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 6 15\n6 -2 -3 5 -8 12 3 5 8 0 1 5 6 6 7\n",
+              "expected": "低于：9 区间内：3 高于：3\n边界覆盖：完整\n",
+              "actual": "低于：9 区间内：3 高于：3\n边界覆盖：完整\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-7 5 14\n4 4 -1 -6 -10 3 -8 11 6 6 -8 -7 5 6\n",
+              "expected": "低于：3 区间内：7 高于：4\n边界覆盖：完整\n",
+              "actual": "低于：3 区间内：7 高于：4\n边界覆盖：完整\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 6 10\n-7 4 11 5 -7 11 12 5 -2 12\n",
+              "expected": "低于：3 区间内：3 高于：4\n边界覆盖：不足\n",
+              "actual": "低于：3 区间内：3 高于：4\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-1 -1 10\n-6 6 -8 -3 7 -2 -5 4 -2 6\n",
+              "expected": "低于：6 区间内：0 高于：4\n边界覆盖：不足\n",
+              "actual": "低于：6 区间内：0 高于：4\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "0 4 15\n10 8 12 -1 -1 7 -5 -9 -5 -2 -3 -1 0 4 5\n",
+              "expected": "低于：8 区间内：2 高于：5\n边界覆盖：完整\n",
+              "actual": "低于：8 区间内：2 高于：5\n边界覆盖：完整\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-5 4 9\n0 -8 -8 -10 2 1 -1 11 -1\n",
+              "expected": "低于：3 区间内：5 高于：1\n边界覆盖：不足\n",
+              "actual": "低于：3 区间内：5 高于：1\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 5 14\n3 -8 -8 -5 3 -3 2 -8 -7 6 3 2 4 11\n",
+              "expected": "低于：6 区间内：6 高于：2\n边界覆盖：不足\n",
+              "actual": "低于：6 区间内：6 高于：2\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5 8 20\n7 -7 3 4 -2 5 -4 -5 1 -2 -6 -3 8 -2 12 -1 -3 -4 -8 -3\n",
+              "expected": "低于：16 区间内：3 高于：1\n边界覆盖：不足\n",
+              "actual": "低于：16 区间内：3 高于：1\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-4 -2 19\n12 8 6 2 -4 5 2 1 11 -7 4 4 1 0 12 -5 -7 7 8\n",
+              "expected": "低于：3 区间内：1 高于：15\n边界覆盖：不足\n",
+              "actual": "低于：3 区间内：1 高于：15\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-5 5 11\n6 -4 9 -1 -1 4 -10 -6 -5 5 6\n",
+              "expected": "低于：2 区间内：6 高于：3\n边界覆盖：完整\n",
+              "actual": "低于：2 区间内：6 高于：3\n边界覆盖：完整\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "0 1 2\n8 -6\n",
+              "expected": "低于：1 区间内：0 高于：1\n边界覆盖：不足\n",
+              "actual": "低于：1 区间内：0 高于：1\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-5 5 6\n10 0 -6 -5 5 6\n",
+              "expected": "低于：1 区间内：3 高于：2\n边界覆盖：完整\n",
+              "actual": "低于：1 区间内：3 高于：2\n边界覆盖：完整\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-8 8 19\n-3 11 -7 6 9 1 1 4 -10 6 -6 5 -9 -1 4 1 12 -3 8\n",
+              "expected": "低于：2 区间内：14 高于：3\n边界覆盖：不足\n",
+              "actual": "低于：2 区间内：14 高于：3\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 2 17\n3 -8 9 8 11 -10 4 9 6 8 -10 12 12 12 4 3 -9\n",
+              "expected": "低于：4 区间内：0 高于：13\n边界覆盖：不足\n",
+              "actual": "低于：4 区间内：0 高于：13\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-2 3 10\n-1 3 9 -6 -10 4 -1 10 9 4\n",
+              "expected": "低于：2 区间内：3 高于：5\n边界覆盖：不足\n",
+              "actual": "低于：2 区间内：3 高于：5\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-3 9 1\n-4\n",
+              "expected": "低于：1 区间内：0 高于：0\n边界覆盖：不足\n",
+              "actual": "低于：1 区间内：0 高于：0\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-6 -1 11\n10 12 6 9 -3 6 8 7 2 -10 9\n",
+              "expected": "低于：1 区间内：1 高于：9\n边界覆盖：不足\n",
+              "actual": "低于：1 区间内：1 高于：9\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-5 8 14\n8 4 0 -5 11 10 -2 -10 3 -5 11 -7 3 9\n",
+              "expected": "低于：2 区间内：8 高于：4\n边界覆盖：不足\n",
+              "actual": "低于：2 区间内：8 高于：4\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5 7 6\n-1 -10 -4 -9 9 -1\n",
+              "expected": "低于：5 区间内：0 高于：1\n边界覆盖：不足\n",
+              "actual": "低于：5 区间内：0 高于：1\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-3 -3 13\n-7 9 -10 12 5 1 12 -3 4 1 0 -6 -1\n",
+              "expected": "低于：3 区间内：1 高于：9\n边界覆盖：不足\n",
+              "actual": "低于：3 区间内：1 高于：9\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 7 16\n-4 -2 -6 5 -10 2 -8 9 -10 0 5 -6 1 2 7 8\n",
+              "expected": "低于：9 区间内：5 高于：2\n边界覆盖：完整\n",
+              "actual": "低于：9 区间内：5 高于：2\n边界覆盖：完整\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 7 9\n12 -10 3 -10 0 4 -7 5 -5\n",
+              "expected": "低于：5 区间内：3 高于：1\n边界覆盖：不足\n",
+              "actual": "低于：5 区间内：3 高于：1\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-8 -1 14\n-6 -2 9 4 -2 11 4 3 -5 0 -9 -8 -1 0\n",
+              "expected": "低于：1 区间内：6 高于：7\n边界覆盖：完整\n",
+              "actual": "低于：1 区间内：6 高于：7\n边界覆盖：完整\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-5 8 8\n3 9 0 -1 -2 8 -2 -3\n",
+              "expected": "低于：0 区间内：7 高于：1\n边界覆盖：不足\n",
+              "actual": "低于：0 区间内：7 高于：1\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-4 5 18\n4 -10 -7 -8 3 -8 0 1 -4 -6 10 -6 -3 0 -8 10 12 -8\n",
+              "expected": "低于：8 区间内：7 高于：3\n边界覆盖：不足\n",
+              "actual": "低于：8 区间内：7 高于：3\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-7 -4 11\n-4 9 12 1 2 -10 -10 -9 0 -7 7\n",
+              "expected": "低于：3 区间内：2 高于：6\n边界覆盖：不足\n",
+              "actual": "低于：3 区间内：2 高于：6\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 6 24\n5 1 -6 -4 -7 -5 8 -7 -10 -1 -5 -8 -2 -8 2 7 -5 -3 8 -2 1 2 6 7\n",
+              "expected": "低于：16 区间内：4 高于：4\n边界覆盖：完整\n",
+              "actual": "低于：16 区间内：4 高于：4\n边界覆盖：完整\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 4 11\n1 10 -2 -7 4 3 -9 1 2 4 5\n",
+              "expected": "低于：5 区间内：4 高于：2\n边界覆盖：完整\n",
+              "actual": "低于：5 区间内：4 高于：2\n边界覆盖：完整\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-1 4 24\n4 8 -3 -1 12 -4 12 -6 5 11 -4 -10 -8 -8 10 -2 1 -10 -2 -6 -2 -1 4 5\n",
+              "expected": "低于：12 区间内：5 高于：7\n边界覆盖：完整\n",
+              "actual": "低于：12 区间内：5 高于：7\n边界覆盖：完整\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-6 5 9\n11 -8 5 6 -4 -7 -6 5 6\n",
+              "expected": "低于：2 区间内：4 高于：3\n边界覆盖：完整\n",
+              "actual": "低于：2 区间内：4 高于：3\n边界覆盖：完整\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4 5 7\n-4 -5 3 3 4 5 6\n",
+              "expected": "低于：4 区间内：2 高于：1\n边界覆盖：完整\n",
+              "actual": "低于：4 区间内：2 高于：1\n边界覆盖：完整\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "0 6 24\n11 11 -1 -9 8 9 -7 7 9 -1 3 10 12 8 -8 1 -8 9 -1 0 -1 0 6 7\n",
+              "expected": "低于：8 区间内：5 高于：11\n边界覆盖：完整\n",
+              "actual": "低于：8 区间内：5 高于：11\n边界覆盖：完整\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 3 16\n3 -10 6 10 -10 5 12 -9 -5 12 -9 -4 4 -10 -6 -2\n",
+              "expected": "低于：9 区间内：1 高于：6\n边界覆盖：不足\n",
+              "actual": "低于：9 区间内：1 高于：6\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-2 6 15\n9 9 -6 3 9 -9 -6 -3 10 -2 -9 -6 -9 8 -6\n",
+              "expected": "低于：8 区间内：2 高于：5\n边界覆盖：不足\n",
+              "actual": "低于：8 区间内：2 高于：5\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-8 2 9\n-4 2 -8 -10 11 -9 -8 2 3\n",
+              "expected": "低于：2 区间内：5 高于：2\n边界覆盖：完整\n",
+              "actual": "低于：2 区间内：5 高于：2\n边界覆盖：完整\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 5 7\n11 -8 6 -5 7 -5 12\n",
+              "expected": "低于：3 区间内：0 高于：4\n边界覆盖：不足\n",
+              "actual": "低于：3 区间内：0 高于：4\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-1 0 14\n1 3 7 11 4 -1 8 -3 8 10 -2 -1 0 1\n",
+              "expected": "低于：2 区间内：3 高于：9\n边界覆盖：完整\n",
+              "actual": "低于：2 区间内：3 高于：9\n边界覆盖：完整\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-6 1 8\n-8 1 -4 8 10 -4 6 -1\n",
+              "expected": "低于：1 区间内：4 高于：3\n边界覆盖：不足\n",
+              "actual": "低于：1 区间内：4 高于：3\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-8 8 11\n9 12 10 -9 1 -7 8 2 7 -1 12\n",
+              "expected": "低于：1 区间内：6 高于：4\n边界覆盖：不足\n",
+              "actual": "低于：1 区间内：6 高于：4\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "0 4 19\n-10 -1 5 12 -1 -2 1 -8 8 10 1 7 -5 1 5 -9 4 -7 1\n",
+              "expected": "低于：8 区间内：5 高于：6\n边界覆盖：不足\n",
+              "actual": "低于：8 区间内：5 高于：6\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 3 16\n8 -6 8 -10 8 4 -2 4 8 2 7 -1 5 -10 7 12\n",
+              "expected": "低于：5 区间内：1 高于：10\n边界覆盖：不足\n",
+              "actual": "低于：5 区间内：1 高于：10\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-6 6 16\n-4 -6 -7 -4 3 0 -1 -3 4 4 11 -10 -7 -6 6 7\n",
+              "expected": "低于：3 区间内：11 高于：2\n边界覆盖：完整\n",
+              "actual": "低于：3 区间内：11 高于：2\n边界覆盖：完整\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-1 8 14\n-6 6 -6 1 -10 3 7 5 -10 0 -2 -1 8 9\n",
+              "expected": "低于：5 区间内：8 高于：1\n边界覆盖：完整\n",
+              "actual": "低于：5 区间内：8 高于：1\n边界覆盖：完整\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 3 2\n5 -9\n",
+              "expected": "低于：1 区间内：0 高于：1\n边界覆盖：不足\n",
+              "actual": "低于：1 区间内：0 高于：1\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 9 5\n7 -1 12 -5 8\n",
+              "expected": "低于：2 区间内：2 高于：1\n边界覆盖：不足\n",
+              "actual": "低于：2 区间内：2 高于：1\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 6 19\n3 7 4 -5 -7 -7 9 -9 -4 3 -8 -2 8 11 -8 6 12 11 -9\n",
+              "expected": "低于：9 区间内：4 高于：6\n边界覆盖：不足\n",
+              "actual": "低于：9 区间内：4 高于：6\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "0 2 17\n12 5 7 -8 7 1 -4 1 3 9 -9 9 10 12 -6 8 -8\n",
+              "expected": "低于：5 区间内：2 高于：10\n边界覆盖：不足\n",
+              "actual": "低于：5 区间内：2 高于：10\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-2 -2 4\n-10 -10 -7 -5\n",
+              "expected": "低于：4 区间内：0 高于：0\n边界覆盖：不足\n",
+              "actual": "低于：4 区间内：0 高于：0\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-6 7 13\n0 9 8 6 -5 11 -10 2 6 -1 9 -10 10\n",
+              "expected": "低于：2 区间内：6 高于：5\n边界覆盖：不足\n",
+              "actual": "低于：2 区间内：6 高于：5\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-8 2 2\n3 -10\n",
+              "expected": "低于：1 区间内：0 高于：1\n边界覆盖：不足\n",
+              "actual": "低于：1 区间内：0 高于：1\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-6 4 17\n7 5 -7 4 1 -8 -5 -5 2 8 4 -7 -4 -1 6 0 8\n",
+              "expected": "低于：3 区间内：9 高于：5\n边界覆盖：不足\n",
+              "actual": "低于：3 区间内：9 高于：5\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 7 6\n6 1 10 2 -4 -1\n",
+              "expected": "低于：2 区间内：3 高于：1\n边界覆盖：不足\n",
+              "actual": "低于：2 区间内：3 高于：1\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "-1 4 13\n3 -6 9 2 7 3 -3 -4 -7 -2 -1 4 5\n",
+              "expected": "低于：5 区间内：5 高于：3\n边界覆盖：完整\n",
+              "actual": "低于：5 区间内：5 高于：3\n边界覆盖：完整\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4 8 14\n8 8 -8 1 10 10 5 -1 12 8 1 2 6 0\n",
+              "expected": "低于：6 区间内：5 高于：3\n边界覆盖：不足\n",
+              "actual": "低于：6 区间内：5 高于：3\n边界覆盖：不足\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3 3 4\n2 3 3 4\n",
+              "expected": "低于：1 区间内：2 高于：1\n边界覆盖：完整\n",
+              "actual": "低于：1 区间内：2 高于：1\n边界覆盖：完整\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 0 1\n0\n",
+              "expected": "输入错误\n",
+              "actual": "输入错误\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            }
+          ],
+          "imports": [
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_sizes_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_close",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_fdstat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_dir_name",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_read",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_seek",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_write",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "proc_exit",
+              "kind": "function"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "C1-U4-l04-rolling.cpp",
+      "sourceSha256": "4325a4d79f29ffe23f2eaa48dba9d083824c715d6cdb1d48405cfe89d816c8d7",
+      "result": {
+        "compiled": true,
+        "diagnostics": "",
+        "elapsedMs": 3603.2999999970198,
+        "imports": [
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_sizes_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_close",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_fdstat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_dir_name",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_read",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_seek",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_write",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "proc_exit",
+            "kind": "function"
+          }
+        ],
+        "execution": {
+          "results": [
+            {
+              "stdin": "4 6\n......\n##....\n#..##.\n#...#.\n",
+              "expected": "路径数：4\n滚动数组槽位：6\n",
+              "actual": "路径数：4\n滚动数组槽位：6\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3 5\n###..\n.##..\n.....\n",
+              "expected": "路径数：0\n滚动数组槽位：5\n",
+              "actual": "路径数：0\n滚动数组槽位：5\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4 6\n...##.\n......\n##....\n#.....\n",
+              "expected": "路径数：30\n滚动数组槽位：6\n",
+              "actual": "路径数：30\n滚动数组槽位：6\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4 5\n..#.#\n.##..\n##.##\n.....\n",
+              "expected": "路径数：0\n滚动数组槽位：5\n",
+              "actual": "路径数：0\n滚动数组槽位：5\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 2\n..\n..\n",
+              "expected": "路径数：2\n滚动数组槽位：2\n",
+              "actual": "路径数：2\n滚动数组槽位：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 3\n#..\n...\n",
+              "expected": "路径数：0\n滚动数组槽位：3\n",
+              "actual": "路径数：0\n滚动数组槽位：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 1\n.\n",
+              "expected": "路径数：1\n滚动数组槽位：1\n",
+              "actual": "路径数：1\n滚动数组槽位：1\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5 2\n#.\n..\n.#\n..\n..\n",
+              "expected": "路径数：0\n滚动数组槽位：2\n",
+              "actual": "路径数：0\n滚动数组槽位：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 1\n.\n",
+              "expected": "路径数：1\n滚动数组槽位：1\n",
+              "actual": "路径数：1\n滚动数组槽位：1\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4 2\n..\n#.\n#.\n..\n",
+              "expected": "路径数：1\n滚动数组槽位：2\n",
+              "actual": "路径数：1\n滚动数组槽位：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 4\n.#..\n",
+              "expected": "路径数：0\n滚动数组槽位：4\n",
+              "actual": "路径数：0\n滚动数组槽位：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4 1\n#\n.\n.\n.\n",
+              "expected": "路径数：0\n滚动数组槽位：1\n",
+              "actual": "路径数：0\n滚动数组槽位：1\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 6\n....#.\n...#..\n.....#\n#...#.\n#....#\n##..##\n",
+              "expected": "路径数：0\n滚动数组槽位：6\n",
+              "actual": "路径数：0\n滚动数组槽位：6\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5 4\n#...\n..#.\n....\n....\n#.#.\n",
+              "expected": "路径数：0\n滚动数组槽位：4\n",
+              "actual": "路径数：0\n滚动数组槽位：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3 2\n..\n#.\n..\n",
+              "expected": "路径数：1\n滚动数组槽位：2\n",
+              "actual": "路径数：1\n滚动数组槽位：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 4\n....\n...#\n",
+              "expected": "路径数：0\n滚动数组槽位：4\n",
+              "actual": "路径数：0\n滚动数组槽位：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 3\n..#\n..#\n",
+              "expected": "路径数：0\n滚动数组槽位：3\n",
+              "actual": "路径数：0\n滚动数组槽位：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 6\n.#...#\n#.#.##\n#..#.#\n##....\n#.....\n......\n",
+              "expected": "路径数：0\n滚动数组槽位：6\n",
+              "actual": "路径数：0\n滚动数组槽位：6\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5 4\n.#.#\n....\n..##\n....\n..#.\n",
+              "expected": "路径数：3\n滚动数组槽位：4\n",
+              "actual": "路径数：3\n滚动数组槽位：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 6\n......\n...#.#\n..#.#.\n.#.#..\n.#.#.#\n......\n",
+              "expected": "路径数：1\n滚动数组槽位：6\n",
+              "actual": "路径数：1\n滚动数组槽位：6\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3 2\n..\n##\n#.\n",
+              "expected": "路径数：0\n滚动数组槽位：2\n",
+              "actual": "路径数：0\n滚动数组槽位：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 6\n......\n...##.\n",
+              "expected": "路径数：1\n滚动数组槽位：6\n",
+              "actual": "路径数：1\n滚动数组槽位：6\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3 4\n##.#\n.##.\n....\n",
+              "expected": "路径数：0\n滚动数组槽位：4\n",
+              "actual": "路径数：0\n滚动数组槽位：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 7\n..##.#.\n",
+              "expected": "路径数：0\n滚动数组槽位：7\n",
+              "actual": "路径数：0\n滚动数组槽位：7\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 7\n.#.....\n.....##\n.....##\n..#....\n.......\n#......\n",
+              "expected": "路径数：94\n滚动数组槽位：7\n",
+              "actual": "路径数：94\n滚动数组槽位：7\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5 2\n..\n..\n..\n#.\n..\n",
+              "expected": "路径数：3\n滚动数组槽位：2\n",
+              "actual": "路径数：3\n滚动数组槽位：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7 5\n..#..\n.....\n.....\n.#...\n.....\n.....\n###.#\n",
+              "expected": "路径数：0\n滚动数组槽位：5\n",
+              "actual": "路径数：0\n滚动数组槽位：5\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 1\n#\n.\n#\n.\n#\n.\n",
+              "expected": "路径数：0\n滚动数组槽位：1\n",
+              "actual": "路径数：0\n滚动数组槽位：1\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 2\n.#\n#.\n..\n.#\n..\n.#\n",
+              "expected": "路径数：0\n滚动数组槽位：2\n",
+              "actual": "路径数：0\n滚动数组槽位：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 3\n.#.\n...\n##.\n...\n...\n...\n",
+              "expected": "路径数：1\n滚动数组槽位：3\n",
+              "actual": "路径数：1\n滚动数组槽位：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 6\n.#..##\n",
+              "expected": "路径数：0\n滚动数组槽位：6\n",
+              "actual": "路径数：0\n滚动数组槽位：6\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3 3\n...\n..#\n#..\n",
+              "expected": "路径数：2\n滚动数组槽位：3\n",
+              "actual": "路径数：2\n滚动数组槽位：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 2\n..\n",
+              "expected": "路径数：1\n滚动数组槽位：2\n",
+              "actual": "路径数：1\n滚动数组槽位：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 1\n.\n",
+              "expected": "路径数：1\n滚动数组槽位：1\n",
+              "actual": "路径数：1\n滚动数组槽位：1\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 3\n...\n",
+              "expected": "路径数：1\n滚动数组槽位：3\n",
+              "actual": "路径数：1\n滚动数组槽位：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 4\n....\n...#\n",
+              "expected": "路径数：0\n滚动数组槽位：4\n",
+              "actual": "路径数：0\n滚动数组槽位：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4 4\n....\n....\n.#.#\n#.#.\n",
+              "expected": "路径数：0\n滚动数组槽位：4\n",
+              "actual": "路径数：0\n滚动数组槽位：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3 7\n....#..\n.....#.\n.....#.\n",
+              "expected": "路径数：0\n滚动数组槽位：7\n",
+              "actual": "路径数：0\n滚动数组槽位：7\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5 1\n.\n.\n.\n.\n.\n",
+              "expected": "路径数：1\n滚动数组槽位：1\n",
+              "actual": "路径数：1\n滚动数组槽位：1\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 2\n#.\n.#\n",
+              "expected": "路径数：0\n滚动数组槽位：2\n",
+              "actual": "路径数：0\n滚动数组槽位：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5 7\n....##.\n.......\n#......\n#.#.##.\n.......\n",
+              "expected": "路径数：32\n滚动数组槽位：7\n",
+              "actual": "路径数：32\n滚动数组槽位：7\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4 4\n....\n#...\n....\n....\n",
+              "expected": "路径数：10\n滚动数组槽位：4\n",
+              "actual": "路径数：10\n滚动数组槽位：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 3\n.#.\n",
+              "expected": "路径数：0\n滚动数组槽位：3\n",
+              "actual": "路径数：0\n滚动数组槽位：3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4 1\n.\n.\n.\n.\n",
+              "expected": "路径数：1\n滚动数组槽位：1\n",
+              "actual": "路径数：1\n滚动数组槽位：1\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 4\n#..#\n...#\n",
+              "expected": "路径数：0\n滚动数组槽位：4\n",
+              "actual": "路径数：0\n滚动数组槽位：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 5\n###..\n",
+              "expected": "路径数：0\n滚动数组槽位：5\n",
+              "actual": "路径数：0\n滚动数组槽位：5\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7 2\n#.\n..\n..\n#.\n..\n..\n..\n",
+              "expected": "路径数：0\n滚动数组槽位：2\n",
+              "actual": "路径数：0\n滚动数组槽位：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7 6\n#.....\n..#...\n......\n......\n#.....\n##..##\n......\n",
+              "expected": "路径数：0\n滚动数组槽位：6\n",
+              "actual": "路径数：0\n滚动数组槽位：6\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5 7\n#......\n.......\n#...#..\n....#..\n#......\n",
+              "expected": "路径数：0\n滚动数组槽位：7\n",
+              "actual": "路径数：0\n滚动数组槽位：7\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7 2\n..\n..\n##\n..\n#.\n.#\n#.\n",
+              "expected": "路径数：0\n滚动数组槽位：2\n",
+              "actual": "路径数：0\n滚动数组槽位：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 5\n..#..\n.....\n....#\n###..\n.....\n.....\n",
+              "expected": "路径数：21\n滚动数组槽位：5\n",
+              "actual": "路径数：21\n滚动数组槽位：5\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4 1\n.\n.\n.\n.\n",
+              "expected": "路径数：1\n滚动数组槽位：1\n",
+              "actual": "路径数：1\n滚动数组槽位：1\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7 6\n..#...\n..#.#.\n..#.#.\n..#.#.\n..#...\n..#.#.\n......\n",
+              "expected": "路径数：7\n滚动数组槽位：6\n",
+              "actual": "路径数：7\n滚动数组槽位：6\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4 4\n.#..\n..#.\n.#..\n.#..\n",
+              "expected": "路径数：0\n滚动数组槽位：4\n",
+              "actual": "路径数：0\n滚动数组槽位：4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5 7\n...#...\n.......\n......#\n.#...#.\n..#.#..\n",
+              "expected": "路径数：0\n滚动数组槽位：7\n",
+              "actual": "路径数：0\n滚动数组槽位：7\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 2\n.#\n..\n",
+              "expected": "路径数：1\n滚动数组槽位：2\n",
+              "actual": "路径数：1\n滚动数组槽位：2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 1\nX\n",
+              "expected": "输入错误\n",
+              "actual": "输入错误\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            }
+          ],
+          "imports": [
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_sizes_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_close",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_fdstat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_dir_name",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_read",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_seek",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_write",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "proc_exit",
+              "kind": "function"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "C1-U4-l05-retrospective.cpp",
+      "sourceSha256": "b68f2da0035719b19be7cce5b267fe36db5478b974a96f1050af702278c53401",
+      "result": {
+        "compiled": true,
+        "diagnostics": "",
+        "elapsedMs": 3377.699999988079,
+        "imports": [
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_sizes_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_close",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_fdstat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_dir_name",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_read",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_seek",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_write",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "proc_exit",
+            "kind": "function"
+          }
+        ],
+        "execution": {
+          "results": [
+            {
+              "stdin": "5\nTLE 55\nTLE 37\nWA 88\nAC 23\nAC 54\n",
+              "expected": "模拟提交：5\n通过：2 答案错误：1 超时：2\n累计练习分钟：257\n",
+              "actual": "模拟提交：5\n通过：2 答案错误：1 超时：2\n累计练习分钟：257\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4\nAC 43\nWA 19\nWA 27\nWA 65\n",
+              "expected": "模拟提交：4\n通过：1 答案错误：3 超时：0\n累计练习分钟：154\n",
+              "actual": "模拟提交：4\n通过：1 答案错误：3 超时：0\n累计练习分钟：154\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1\nWA 17\n",
+              "expected": "模拟提交：1\n通过：0 答案错误：1 超时：0\n累计练习分钟：17\n",
+              "actual": "模拟提交：1\n通过：0 答案错误：1 超时：0\n累计练习分钟：17\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "9\nAC 39\nWA 62\nWA 19\nWA 69\nTLE 54\nAC 2\nTLE 23\nWA 34\nWA 39\n",
+              "expected": "模拟提交：9\n通过：2 答案错误：5 超时：2\n累计练习分钟：341\n",
+              "actual": "模拟提交：9\n通过：2 答案错误：5 超时：2\n累计练习分钟：341\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "0\n",
+              "expected": "模拟提交：0\n通过：0 答案错误：0 超时：0\n累计练习分钟：0\n",
+              "actual": "模拟提交：0\n通过：0 答案错误：0 超时：0\n累计练习分钟：0\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2\nAC 31\nAC 66\n",
+              "expected": "模拟提交：2\n通过：2 答案错误：0 超时：0\n累计练习分钟：97\n",
+              "actual": "模拟提交：2\n通过：2 答案错误：0 超时：0\n累计练习分钟：97\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7\nAC 59\nAC 21\nWA 25\nTLE 61\nWA 4\nTLE 53\nTLE 88\n",
+              "expected": "模拟提交：7\n通过：2 答案错误：2 超时：3\n累计练习分钟：311\n",
+              "actual": "模拟提交：7\n通过：2 答案错误：2 超时：3\n累计练习分钟：311\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "15\nAC 5\nWA 14\nAC 4\nWA 44\nTLE 40\nAC 17\nAC 39\nTLE 73\nTLE 22\nAC 81\nTLE 21\nTLE 14\nTLE 77\nTLE 29\nTLE 37\n",
+              "expected": "模拟提交：15\n通过：5 答案错误：2 超时：8\n累计练习分钟：517\n",
+              "actual": "模拟提交：15\n通过：5 答案错误：2 超时：8\n累计练习分钟：517\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8\nAC 71\nTLE 10\nTLE 39\nTLE 18\nWA 26\nTLE 90\nWA 32\nWA 42\n",
+              "expected": "模拟提交：8\n通过：1 答案错误：3 超时：4\n累计练习分钟：328\n",
+              "actual": "模拟提交：8\n通过：1 答案错误：3 超时：4\n累计练习分钟：328\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3\nTLE 85\nWA 78\nWA 30\n",
+              "expected": "模拟提交：3\n通过：0 答案错误：2 超时：1\n累计练习分钟：193\n",
+              "actual": "模拟提交：3\n通过：0 答案错误：2 超时：1\n累计练习分钟：193\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7\nTLE 7\nTLE 52\nAC 73\nTLE 26\nAC 2\nTLE 70\nAC 55\n",
+              "expected": "模拟提交：7\n通过：3 答案错误：0 超时：4\n累计练习分钟：285\n",
+              "actual": "模拟提交：7\n通过：3 答案错误：0 超时：4\n累计练习分钟：285\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "11\nTLE 69\nAC 5\nWA 47\nWA 37\nWA 32\nTLE 22\nTLE 27\nAC 87\nWA 30\nWA 16\nTLE 22\n",
+              "expected": "模拟提交：11\n通过：2 答案错误：5 超时：4\n累计练习分钟：394\n",
+              "actual": "模拟提交：11\n通过：2 答案错误：5 超时：4\n累计练习分钟：394\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2\nAC 89\nTLE 69\n",
+              "expected": "模拟提交：2\n通过：1 答案错误：0 超时：1\n累计练习分钟：158\n",
+              "actual": "模拟提交：2\n通过：1 答案错误：0 超时：1\n累计练习分钟：158\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1\nWA 50\n",
+              "expected": "模拟提交：1\n通过：0 答案错误：1 超时：0\n累计练习分钟：50\n",
+              "actual": "模拟提交：1\n通过：0 答案错误：1 超时：0\n累计练习分钟：50\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1\nAC 54\n",
+              "expected": "模拟提交：1\n通过：1 答案错误：0 超时：0\n累计练习分钟：54\n",
+              "actual": "模拟提交：1\n通过：1 答案错误：0 超时：0\n累计练习分钟：54\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "18\nWA 0\nTLE 49\nAC 90\nAC 78\nWA 47\nWA 40\nWA 5\nAC 67\nAC 3\nTLE 2\nWA 64\nWA 38\nWA 62\nAC 67\nAC 0\nAC 40\nWA 87\nTLE 29\n",
+              "expected": "模拟提交：18\n通过：7 答案错误：8 超时：3\n累计练习分钟：768\n",
+              "actual": "模拟提交：18\n通过：7 答案错误：8 超时：3\n累计练习分钟：768\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5\nTLE 72\nAC 30\nWA 56\nTLE 44\nAC 15\n",
+              "expected": "模拟提交：5\n通过：2 答案错误：1 超时：2\n累计练习分钟：217\n",
+              "actual": "模拟提交：5\n通过：2 答案错误：1 超时：2\n累计练习分钟：217\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2\nTLE 53\nTLE 11\n",
+              "expected": "模拟提交：2\n通过：0 答案错误：0 超时：2\n累计练习分钟：64\n",
+              "actual": "模拟提交：2\n通过：0 答案错误：0 超时：2\n累计练习分钟：64\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "0\n",
+              "expected": "模拟提交：0\n通过：0 答案错误：0 超时：0\n累计练习分钟：0\n",
+              "actual": "模拟提交：0\n通过：0 答案错误：0 超时：0\n累计练习分钟：0\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "10\nTLE 3\nWA 81\nWA 57\nWA 66\nTLE 80\nTLE 24\nTLE 87\nAC 76\nWA 9\nAC 69\n",
+              "expected": "模拟提交：10\n通过：2 答案错误：4 超时：4\n累计练习分钟：552\n",
+              "actual": "模拟提交：10\n通过：2 答案错误：4 超时：4\n累计练习分钟：552\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "17\nWA 25\nWA 89\nAC 26\nAC 55\nAC 53\nWA 23\nAC 57\nTLE 38\nWA 48\nAC 40\nAC 83\nTLE 54\nWA 49\nWA 76\nAC 69\nAC 24\nAC 38\n",
+              "expected": "模拟提交：17\n通过：9 答案错误：6 超时：2\n累计练习分钟：847\n",
+              "actual": "模拟提交：17\n通过：9 答案错误：6 超时：2\n累计练习分钟：847\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5\nWA 46\nTLE 36\nAC 32\nAC 55\nAC 47\n",
+              "expected": "模拟提交：5\n通过：3 答案错误：1 超时：1\n累计练习分钟：216\n",
+              "actual": "模拟提交：5\n通过：3 答案错误：1 超时：1\n累计练习分钟：216\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7\nAC 87\nAC 12\nAC 51\nTLE 20\nAC 29\nAC 72\nTLE 69\n",
+              "expected": "模拟提交：7\n通过：5 答案错误：0 超时：2\n累计练习分钟：340\n",
+              "actual": "模拟提交：7\n通过：5 答案错误：0 超时：2\n累计练习分钟：340\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "13\nWA 48\nTLE 41\nAC 11\nAC 6\nTLE 79\nAC 78\nAC 76\nTLE 81\nWA 1\nTLE 80\nWA 80\nAC 64\nTLE 63\n",
+              "expected": "模拟提交：13\n通过：5 答案错误：3 超时：5\n累计练习分钟：708\n",
+              "actual": "模拟提交：13\n通过：5 答案错误：3 超时：5\n累计练习分钟：708\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8\nAC 22\nTLE 54\nAC 32\nWA 9\nAC 30\nWA 34\nTLE 69\nTLE 80\n",
+              "expected": "模拟提交：8\n通过：3 答案错误：2 超时：3\n累计练习分钟：330\n",
+              "actual": "模拟提交：8\n通过：3 答案错误：2 超时：3\n累计练习分钟：330\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "15\nWA 61\nWA 20\nTLE 37\nAC 39\nWA 47\nTLE 40\nAC 54\nWA 59\nWA 50\nWA 45\nWA 82\nTLE 27\nTLE 21\nTLE 3\nAC 60\n",
+              "expected": "模拟提交：15\n通过：3 答案错误：7 超时：5\n累计练习分钟：645\n",
+              "actual": "模拟提交：15\n通过：3 答案错误：7 超时：5\n累计练习分钟：645\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6\nAC 58\nAC 25\nAC 42\nWA 90\nWA 68\nWA 51\n",
+              "expected": "模拟提交：6\n通过：3 答案错误：3 超时：0\n累计练习分钟：334\n",
+              "actual": "模拟提交：6\n通过：3 答案错误：3 超时：0\n累计练习分钟：334\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7\nAC 63\nTLE 61\nWA 76\nTLE 18\nTLE 69\nWA 58\nWA 77\n",
+              "expected": "模拟提交：7\n通过：1 答案错误：3 超时：3\n累计练习分钟：422\n",
+              "actual": "模拟提交：7\n通过：1 答案错误：3 超时：3\n累计练习分钟：422\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7\nWA 26\nAC 86\nWA 69\nTLE 2\nTLE 11\nTLE 16\nTLE 78\n",
+              "expected": "模拟提交：7\n通过：1 答案错误：2 超时：4\n累计练习分钟：288\n",
+              "actual": "模拟提交：7\n通过：1 答案错误：2 超时：4\n累计练习分钟：288\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8\nWA 38\nTLE 23\nWA 57\nWA 87\nAC 25\nWA 74\nTLE 64\nWA 90\n",
+              "expected": "模拟提交：8\n通过：1 答案错误：5 超时：2\n累计练习分钟：458\n",
+              "actual": "模拟提交：8\n通过：1 答案错误：5 超时：2\n累计练习分钟：458\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "13\nTLE 73\nTLE 30\nWA 55\nWA 22\nWA 11\nWA 61\nWA 1\nWA 19\nAC 80\nTLE 64\nWA 87\nAC 75\nWA 18\n",
+              "expected": "模拟提交：13\n通过：2 答案错误：8 超时：3\n累计练习分钟：596\n",
+              "actual": "模拟提交：13\n通过：2 答案错误：8 超时：3\n累计练习分钟：596\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "11\nAC 2\nAC 72\nTLE 5\nAC 77\nWA 32\nAC 49\nTLE 42\nWA 45\nTLE 15\nWA 2\nAC 15\n",
+              "expected": "模拟提交：11\n通过：5 答案错误：3 超时：3\n累计练习分钟：356\n",
+              "actual": "模拟提交：11\n通过：5 答案错误：3 超时：3\n累计练习分钟：356\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "0\n",
+              "expected": "模拟提交：0\n通过：0 答案错误：0 超时：0\n累计练习分钟：0\n",
+              "actual": "模拟提交：0\n通过：0 答案错误：0 超时：0\n累计练习分钟：0\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8\nWA 82\nTLE 89\nAC 78\nTLE 36\nWA 68\nTLE 59\nWA 31\nWA 0\n",
+              "expected": "模拟提交：8\n通过：1 答案错误：4 超时：3\n累计练习分钟：443\n",
+              "actual": "模拟提交：8\n通过：1 答案错误：4 超时：3\n累计练习分钟：443\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5\nTLE 12\nTLE 45\nTLE 61\nTLE 41\nWA 5\n",
+              "expected": "模拟提交：5\n通过：0 答案错误：1 超时：4\n累计练习分钟：164\n",
+              "actual": "模拟提交：5\n通过：0 答案错误：1 超时：4\n累计练习分钟：164\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8\nWA 18\nWA 22\nAC 5\nTLE 34\nTLE 20\nTLE 11\nAC 23\nTLE 60\n",
+              "expected": "模拟提交：8\n通过：2 答案错误：2 超时：4\n累计练习分钟：193\n",
+              "actual": "模拟提交：8\n通过：2 答案错误：2 超时：4\n累计练习分钟：193\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3\nAC 18\nTLE 84\nAC 2\n",
+              "expected": "模拟提交：3\n通过：2 答案错误：0 超时：1\n累计练习分钟：104\n",
+              "actual": "模拟提交：3\n通过：2 答案错误：0 超时：1\n累计练习分钟：104\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "16\nTLE 55\nWA 12\nWA 60\nWA 50\nAC 68\nAC 21\nAC 11\nTLE 90\nAC 15\nAC 12\nAC 74\nAC 60\nWA 79\nWA 49\nWA 26\nAC 8\n",
+              "expected": "模拟提交：16\n通过：8 答案错误：6 超时：2\n累计练习分钟：690\n",
+              "actual": "模拟提交：16\n通过：8 答案错误：6 超时：2\n累计练习分钟：690\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "11\nWA 62\nAC 3\nTLE 79\nAC 75\nWA 8\nAC 70\nWA 54\nTLE 80\nTLE 79\nAC 90\nTLE 11\n",
+              "expected": "模拟提交：11\n通过：4 答案错误：3 超时：4\n累计练习分钟：611\n",
+              "actual": "模拟提交：11\n通过：4 答案错误：3 超时：4\n累计练习分钟：611\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "17\nWA 46\nTLE 48\nTLE 41\nAC 71\nWA 58\nAC 17\nWA 6\nWA 66\nWA 84\nWA 22\nWA 71\nWA 56\nWA 10\nWA 82\nTLE 10\nTLE 0\nTLE 32\n",
+              "expected": "模拟提交：17\n通过：2 答案错误：10 超时：5\n累计练习分钟：720\n",
+              "actual": "模拟提交：17\n通过：2 答案错误：10 超时：5\n累计练习分钟：720\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "19\nAC 57\nAC 40\nTLE 56\nAC 86\nAC 37\nWA 51\nWA 75\nAC 18\nAC 65\nAC 14\nTLE 55\nAC 25\nWA 51\nTLE 68\nWA 36\nTLE 88\nAC 30\nTLE 23\nAC 74\n",
+              "expected": "模拟提交：19\n通过：10 答案错误：4 超时：5\n累计练习分钟：949\n",
+              "actual": "模拟提交：19\n通过：10 答案错误：4 超时：5\n累计练习分钟：949\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2\nAC 23\nAC 49\n",
+              "expected": "模拟提交：2\n通过：2 答案错误：0 超时：0\n累计练习分钟：72\n",
+              "actual": "模拟提交：2\n通过：2 答案错误：0 超时：0\n累计练习分钟：72\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "10\nWA 36\nTLE 14\nWA 60\nWA 85\nAC 7\nWA 75\nWA 10\nTLE 54\nAC 56\nWA 89\n",
+              "expected": "模拟提交：10\n通过：2 答案错误：6 超时：2\n累计练习分钟：486\n",
+              "actual": "模拟提交：10\n通过：2 答案错误：6 超时：2\n累计练习分钟：486\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "11\nAC 83\nTLE 56\nAC 21\nAC 32\nWA 38\nAC 57\nTLE 46\nWA 80\nTLE 78\nAC 73\nAC 57\n",
+              "expected": "模拟提交：11\n通过：6 答案错误：2 超时：3\n累计练习分钟：621\n",
+              "actual": "模拟提交：11\n通过：6 答案错误：2 超时：3\n累计练习分钟：621\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "17\nAC 28\nAC 75\nWA 9\nWA 3\nWA 62\nTLE 86\nTLE 13\nAC 5\nWA 52\nWA 52\nWA 15\nTLE 71\nAC 77\nWA 78\nTLE 3\nTLE 79\nTLE 5\n",
+              "expected": "模拟提交：17\n通过：4 答案错误：7 超时：6\n累计练习分钟：713\n",
+              "actual": "模拟提交：17\n通过：4 答案错误：7 超时：6\n累计练习分钟：713\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "17\nAC 79\nAC 33\nTLE 77\nWA 7\nTLE 75\nAC 0\nWA 30\nTLE 56\nAC 24\nAC 73\nTLE 47\nAC 72\nWA 50\nWA 29\nAC 69\nTLE 77\nAC 33\n",
+              "expected": "模拟提交：17\n通过：8 答案错误：4 超时：5\n累计练习分钟：831\n",
+              "actual": "模拟提交：17\n通过：8 答案错误：4 超时：5\n累计练习分钟：831\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "17\nAC 51\nWA 27\nWA 15\nWA 31\nTLE 11\nTLE 82\nWA 27\nWA 21\nTLE 31\nTLE 57\nAC 64\nTLE 53\nWA 73\nWA 30\nTLE 32\nAC 39\nTLE 33\n",
+              "expected": "模拟提交：17\n通过：3 答案错误：7 超时：7\n累计练习分钟：677\n",
+              "actual": "模拟提交：17\n通过：3 答案错误：7 超时：7\n累计练习分钟：677\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4\nWA 21\nWA 75\nTLE 52\nAC 62\n",
+              "expected": "模拟提交：4\n通过：1 答案错误：2 超时：1\n累计练习分钟：210\n",
+              "actual": "模拟提交：4\n通过：1 答案错误：2 超时：1\n累计练习分钟：210\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "10\nWA 19\nWA 33\nAC 28\nTLE 82\nAC 10\nWA 68\nTLE 54\nTLE 68\nTLE 45\nAC 18\n",
+              "expected": "模拟提交：10\n通过：3 答案错误：3 超时：4\n累计练习分钟：425\n",
+              "actual": "模拟提交：10\n通过：3 答案错误：3 超时：4\n累计练习分钟：425\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6\nTLE 46\nAC 38\nWA 40\nAC 29\nWA 4\nWA 68\n",
+              "expected": "模拟提交：6\n通过：2 答案错误：3 超时：1\n累计练习分钟：225\n",
+              "actual": "模拟提交：6\n通过：2 答案错误：3 超时：1\n累计练习分钟：225\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "11\nTLE 3\nAC 4\nWA 42\nTLE 18\nTLE 3\nAC 80\nTLE 68\nWA 84\nTLE 33\nAC 57\nWA 48\n",
+              "expected": "模拟提交：11\n通过：3 答案错误：3 超时：5\n累计练习分钟：440\n",
+              "actual": "模拟提交：11\n通过：3 答案错误：3 超时：5\n累计练习分钟：440\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "16\nTLE 32\nWA 6\nTLE 88\nAC 73\nWA 40\nTLE 72\nAC 70\nWA 5\nWA 18\nTLE 89\nTLE 85\nAC 19\nTLE 36\nAC 80\nTLE 74\nTLE 53\n",
+              "expected": "模拟提交：16\n通过：4 答案错误：4 超时：8\n累计练习分钟：840\n",
+              "actual": "模拟提交：16\n通过：4 答案错误：4 超时：8\n累计练习分钟：840\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "18\nAC 64\nAC 27\nTLE 49\nWA 30\nWA 67\nWA 74\nTLE 28\nAC 25\nAC 15\nWA 54\nWA 55\nTLE 86\nTLE 18\nWA 18\nWA 63\nAC 18\nAC 53\nWA 19\n",
+              "expected": "模拟提交：18\n通过：6 答案错误：8 超时：4\n累计练习分钟：763\n",
+              "actual": "模拟提交：18\n通过：6 答案错误：8 超时：4\n累计练习分钟：763\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "17\nAC 57\nWA 76\nTLE 77\nAC 3\nAC 46\nWA 25\nWA 87\nAC 61\nWA 56\nTLE 51\nAC 42\nWA 20\nWA 73\nWA 46\nTLE 4\nTLE 12\nAC 58\n",
+              "expected": "模拟提交：17\n通过：6 答案错误：7 超时：4\n累计练习分钟：794\n",
+              "actual": "模拟提交：17\n通过：6 答案错误：7 超时：4\n累计练习分钟：794\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "15\nTLE 89\nWA 0\nTLE 77\nWA 38\nWA 10\nTLE 15\nWA 19\nTLE 25\nTLE 14\nWA 48\nTLE 89\nTLE 25\nTLE 43\nWA 35\nTLE 18\n",
+              "expected": "模拟提交：15\n通过：0 答案错误：6 超时：9\n累计练习分钟：545\n",
+              "actual": "模拟提交：15\n通过：0 答案错误：6 超时：9\n累计练习分钟：545\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3\nAC 1\nWA 2\nTLE 3\n",
+              "expected": "模拟提交：3\n通过：1 答案错误：1 超时：1\n累计练习分钟：6\n",
+              "actual": "模拟提交：3\n通过：1 答案错误：1 超时：1\n累计练习分钟：6\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1\nXX 2\n",
+              "expected": "输入错误\n",
+              "actual": "输入错误\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            }
+          ],
+          "imports": [
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_sizes_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_close",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_fdstat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_dir_name",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_read",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_seek",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_write",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "proc_exit",
+              "kind": "function"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "C1-U4-l06-defense.cpp",
+      "sourceSha256": "450dbf5f70e285d5c70c40c9d5525615dd9813848625b36dbb231ac48a8135b0",
+      "result": {
+        "compiled": true,
+        "diagnostics": "",
+        "elapsedMs": 3481.8999999910593,
+        "imports": [
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_sizes_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_close",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_fdstat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_dir_name",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_read",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_seek",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_write",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "proc_exit",
+            "kind": "function"
+          }
+        ],
+        "execution": {
+          "results": [
+            {
+              "stdin": "5 1\n1 1 1 1 1\n",
+              "expected": "最少连续组数：5\n小样例枚举：5\n结果一致：是\n",
+              "actual": "最少连续组数：5\n小样例枚举：5\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5 9\n7 7 4 6 2\n",
+              "expected": "最少连续组数：4\n小样例枚举：4\n结果一致：是\n",
+              "actual": "最少连续组数：4\n小样例枚举：4\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 5\n1 4 3 3 2 3\n",
+              "expected": "最少连续组数：4\n小样例枚举：4\n结果一致：是\n",
+              "actual": "最少连续组数：4\n小样例枚举：4\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 12\n8 4\n",
+              "expected": "最少连续组数：1\n小样例枚举：1\n结果一致：是\n",
+              "actual": "最少连续组数：1\n小样例枚举：1\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 17\n5 9 17 2 3 11\n",
+              "expected": "最少连续组数：3\n小样例枚举：3\n结果一致：是\n",
+              "actual": "最少连续组数：3\n小样例枚举：3\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5 9\n5 7 9 2 5\n",
+              "expected": "最少连续组数：4\n小样例枚举：4\n结果一致：是\n",
+              "actual": "最少连续组数：4\n小样例枚举：4\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 12\n9 6 10 2 6 4\n",
+              "expected": "最少连续组数：4\n小样例枚举：4\n结果一致：是\n",
+              "actual": "最少连续组数：4\n小样例枚举：4\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8 10\n7 8 6 7 8 9 4 8\n",
+              "expected": "最少连续组数：8\n小样例枚举：8\n结果一致：是\n",
+              "actual": "最少连续组数：8\n小样例枚举：8\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4 4\n2 1 1 1\n",
+              "expected": "最少连续组数：2\n小样例枚举：2\n结果一致：是\n",
+              "actual": "最少连续组数：2\n小样例枚举：2\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4 12\n1 2 9 10\n",
+              "expected": "最少连续组数：2\n小样例枚举：2\n结果一致：是\n",
+              "actual": "最少连续组数：2\n小样例枚举：2\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 19\n5\n",
+              "expected": "最少连续组数：1\n小样例枚举：1\n结果一致：是\n",
+              "actual": "最少连续组数：1\n小样例枚举：1\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8 10\n3 6 10 5 1 1 1 2\n",
+              "expected": "最少连续组数：3\n小样例枚举：3\n结果一致：是\n",
+              "actual": "最少连续组数：3\n小样例枚举：3\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8 3\n2 1 3 1 2 1 2 1\n",
+              "expected": "最少连续组数：5\n小样例枚举：5\n结果一致：是\n",
+              "actual": "最少连续组数：5\n小样例枚举：5\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "10 11\n3 8 1 5 5 10 11 6 8 8\n",
+              "expected": "最少连续组数：7\n小样例枚举：7\n结果一致：是\n",
+              "actual": "最少连续组数：7\n小样例枚举：7\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 18\n9 10\n",
+              "expected": "最少连续组数：2\n小样例枚举：2\n结果一致：是\n",
+              "actual": "最少连续组数：2\n小样例枚举：2\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "10 18\n2 14 7 9 18 4 18 5 4 8\n",
+              "expected": "最少连续组数：6\n小样例枚举：6\n结果一致：是\n",
+              "actual": "最少连续组数：6\n小样例枚举：6\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 11\n4 9\n",
+              "expected": "最少连续组数：2\n小样例枚举：2\n结果一致：是\n",
+              "actual": "最少连续组数：2\n小样例枚举：2\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8 18\n10 3 10 5 2 7 11 15\n",
+              "expected": "最少连续组数：4\n小样例枚举：4\n结果一致：是\n",
+              "actual": "最少连续组数：4\n小样例枚举：4\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "9 4\n2 4 3 1 4 2 1 2 1\n",
+              "expected": "最少连续组数：6\n小样例枚举：6\n结果一致：是\n",
+              "actual": "最少连续组数：6\n小样例枚举：6\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3 6\n5 2 3\n",
+              "expected": "最少连续组数：2\n小样例枚举：2\n结果一致：是\n",
+              "actual": "最少连续组数：2\n小样例枚举：2\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "10 14\n9 8 4 13 6 6 1 1 10 7\n",
+              "expected": "最少连续组数：6\n小样例枚举：6\n结果一致：是\n",
+              "actual": "最少连续组数：6\n小样例枚举：6\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4 7\n5 1 3 2\n",
+              "expected": "最少连续组数：2\n小样例枚举：2\n结果一致：是\n",
+              "actual": "最少连续组数：2\n小样例枚举：2\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "9 15\n4 10 6 14 11 12 11 3 10\n",
+              "expected": "最少连续组数：7\n小样例枚举：7\n结果一致：是\n",
+              "actual": "最少连续组数：7\n小样例枚举：7\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8 2\n1 1 1 1 1 2 1 2\n",
+              "expected": "最少连续组数：6\n小样例枚举：6\n结果一致：是\n",
+              "actual": "最少连续组数：6\n小样例枚举：6\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3 3\n1 2 2\n",
+              "expected": "最少连续组数：2\n小样例枚举：2\n结果一致：是\n",
+              "actual": "最少连续组数：2\n小样例枚举：2\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 6\n3\n",
+              "expected": "最少连续组数：1\n小样例枚举：1\n结果一致：是\n",
+              "actual": "最少连续组数：1\n小样例枚举：1\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "10 20\n3 10 13 3 7 4 8 19 11 10\n",
+              "expected": "最少连续组数：6\n小样例枚举：6\n结果一致：是\n",
+              "actual": "最少连续组数：6\n小样例枚举：6\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 13\n8 3 2 10 3 12\n",
+              "expected": "最少连续组数：3\n小样例枚举：3\n结果一致：是\n",
+              "actual": "最少连续组数：3\n小样例枚举：3\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3 11\n11 11 2\n",
+              "expected": "最少连续组数：3\n小样例枚举：3\n结果一致：是\n",
+              "actual": "最少连续组数：3\n小样例枚举：3\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8 3\n2 2 2 3 2 3 3 2\n",
+              "expected": "最少连续组数：8\n小样例枚举：8\n结果一致：是\n",
+              "actual": "最少连续组数：8\n小样例枚举：8\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5 17\n6 6 2 14 16\n",
+              "expected": "最少连续组数：3\n小样例枚举：3\n结果一致：是\n",
+              "actual": "最少连续组数：3\n小样例枚举：3\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8 10\n8 7 1 5 8 1 8 8\n",
+              "expected": "最少连续组数：6\n小样例枚举：6\n结果一致：是\n",
+              "actual": "最少连续组数：6\n小样例枚举：6\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3 9\n5 7 1\n",
+              "expected": "最少连续组数：2\n小样例枚举：2\n结果一致：是\n",
+              "actual": "最少连续组数：2\n小样例枚举：2\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 5\n2 1 5 3 4 5\n",
+              "expected": "最少连续组数：5\n小样例枚举：5\n结果一致：是\n",
+              "actual": "最少连续组数：5\n小样例枚举：5\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5 2\n2 1 2 2 1\n",
+              "expected": "最少连续组数：5\n小样例枚举：5\n结果一致：是\n",
+              "actual": "最少连续组数：5\n小样例枚举：5\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5 6\n1 2 6 2 1\n",
+              "expected": "最少连续组数：3\n小样例枚举：3\n结果一致：是\n",
+              "actual": "最少连续组数：3\n小样例枚举：3\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 11\n6 7 9 2 7 10\n",
+              "expected": "最少连续组数：5\n小样例枚举：5\n结果一致：是\n",
+              "actual": "最少连续组数：5\n小样例枚举：5\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "10 6\n4 4 3 5 2 3 4 3 4 4\n",
+              "expected": "最少连续组数：9\n小样例枚举：9\n结果一致：是\n",
+              "actual": "最少连续组数：9\n小样例枚举：9\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7 18\n2 12 12 13 12 1 7\n",
+              "expected": "最少连续组数：5\n小样例枚举：5\n结果一致：是\n",
+              "actual": "最少连续组数：5\n小样例枚举：5\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 1\n1 1 1 1 1 1\n",
+              "expected": "最少连续组数：6\n小样例枚举：6\n结果一致：是\n",
+              "actual": "最少连续组数：6\n小样例枚举：6\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3 6\n4 6 1\n",
+              "expected": "最少连续组数：3\n小样例枚举：3\n结果一致：是\n",
+              "actual": "最少连续组数：3\n小样例枚举：3\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 19\n11\n",
+              "expected": "最少连续组数：1\n小样例枚举：1\n结果一致：是\n",
+              "actual": "最少连续组数：1\n小样例枚举：1\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8 11\n10 6 4 9 11 6 10 8\n",
+              "expected": "最少连续组数：7\n小样例枚举：7\n结果一致：是\n",
+              "actual": "最少连续组数：7\n小样例枚举：7\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 19\n13 10 3 11 7 2\n",
+              "expected": "最少连续组数：4\n小样例枚举：4\n结果一致：是\n",
+              "actual": "最少连续组数：4\n小样例枚举：4\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7 15\n9 9 13 14 12 12 14\n",
+              "expected": "最少连续组数：7\n小样例枚举：7\n结果一致：是\n",
+              "actual": "最少连续组数：7\n小样例枚举：7\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8 17\n3 5 12 11 7 12 5 7\n",
+              "expected": "最少连续组数：6\n小样例枚举：6\n结果一致：是\n",
+              "actual": "最少连续组数：6\n小样例枚举：6\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "10 12\n9 6 7 8 12 12 1 6 5 1\n",
+              "expected": "最少连续组数：8\n小样例枚举：8\n结果一致：是\n",
+              "actual": "最少连续组数：8\n小样例枚举：8\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "9 6\n2 2 2 5 5 3 5 1 4\n",
+              "expected": "最少连续组数：6\n小样例枚举：6\n结果一致：是\n",
+              "actual": "最少连续组数：6\n小样例枚举：6\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3 19\n5 14 9\n",
+              "expected": "最少连续组数：2\n小样例枚举：2\n结果一致：是\n",
+              "actual": "最少连续组数：2\n小样例枚举：2\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8 5\n2 2 2 2 2 1 2 4\n",
+              "expected": "最少连续组数：4\n小样例枚举：4\n结果一致：是\n",
+              "actual": "最少连续组数：4\n小样例枚举：4\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8 19\n17 13 10 2 6 18 18 14\n",
+              "expected": "最少连续组数：6\n小样例枚举：6\n结果一致：是\n",
+              "actual": "最少连续组数：6\n小样例枚举：6\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7 20\n15 2 4 5 6 3 8\n",
+              "expected": "最少连续组数：3\n小样例枚举：3\n结果一致：是\n",
+              "actual": "最少连续组数：3\n小样例枚举：3\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3 16\n5 3 4\n",
+              "expected": "最少连续组数：1\n小样例枚举：1\n结果一致：是\n",
+              "actual": "最少连续组数：1\n小样例枚举：1\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3 2\n1 2 1\n",
+              "expected": "最少连续组数：3\n小样例枚举：3\n结果一致：是\n",
+              "actual": "最少连续组数：3\n小样例枚举：3\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 15\n12\n",
+              "expected": "最少连续组数：1\n小样例枚举：1\n结果一致：是\n",
+              "actual": "最少连续组数：1\n小样例枚举：1\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3 5\n2 3 5\n",
+              "expected": "最少连续组数：2\n小样例枚举：2\n结果一致：是\n",
+              "actual": "最少连续组数：2\n小样例枚举：2\n结果一致：是\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 3\n4\n",
+              "expected": "输入错误\n",
+              "actual": "输入错误\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            }
+          ],
+          "imports": [
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_sizes_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_close",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_fdstat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_dir_name",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_read",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_seek",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_write",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "proc_exit",
+              "kind": "function"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "C1-U4-project-validation.cpp",
+      "sourceSha256": "69e72ef7d9efbea18541b190746fa47497573e4f6ec6d7a06f2fdc4fda6688b5",
+      "result": {
+        "compiled": true,
+        "diagnostics": "",
+        "elapsedMs": 3273.9000000059605,
+        "imports": [
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "environ_sizes_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_close",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_fdstat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_get",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_prestat_dir_name",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_read",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_seek",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "fd_write",
+            "kind": "function"
+          },
+          {
+            "module": "wasi_snapshot_preview1",
+            "name": "proc_exit",
+            "kind": "function"
+          }
+        ],
+        "execution": {
+          "results": [
+            {
+              "stdin": "8 15\n2 3 1 5 5 8 2 -3\n-3 0 16 0 -11 -1 -15 -2 -9 -7 13 16 -1 5 -15\n",
+              "expected": "存在配对：7\n独立核验：15/15\n",
+              "actual": "存在配对：7\n独立核验：15/15\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "11 4\n4 -4 1 -7 2 9 9 -6 -7 6 -6\n-11 2 -15 10\n",
+              "expected": "存在配对：3\n独立核验：4/4\n",
+              "actual": "存在配对：3\n独立核验：4/4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "12 4\n3 -8 8 8 5 -4 -4 -1 -5 9 -1 -3\n-6 8 -12 -5\n",
+              "expected": "存在配对：4\n独立核验：4/4\n",
+              "actual": "存在配对：4\n独立核验：4/4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "10 14\n-7 4 -7 -1 0 -5 -3 5 7 -4\n-10 1 9 -1 -6 5 -15 -11 17 -6 18 -9 -9 6\n",
+              "expected": "存在配对：11\n独立核验：14/14\n",
+              "actual": "存在配对：11\n独立核验：14/14\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "9 20\n9 1 1 10 9 1 -8 10 -8\n-12 -8 -11 10 15 8 12 -2 1 8 -15 -13 -9 12 -3 4 -10 12 -10 -12\n",
+              "expected": "存在配对：2\n独立核验：20/20\n",
+              "actual": "存在配对：2\n独立核验：20/20\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 13\n-1 10 10 -2 -5 4\n3 -1 14 9 -2 14 3 5 -11 -2 2 16 11\n",
+              "expected": "存在配对：8\n独立核验：13/13\n",
+              "actual": "存在配对：8\n独立核验：13/13\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7 13\n-1 -6 -7 5 -6 2 0\n-3 6 18 1 -11 10 -12 -8 6 8 -3 8 -4\n",
+              "expected": "存在配对：4\n独立核验：13/13\n",
+              "actual": "存在配对：4\n独立核验：13/13\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "11 16\n-2 3 -2 4 0 0 9 -8 3 -3 6\n9 -2 -13 -6 7 15 -10 -11 18 8 -8 -4 11 16 2 0\n",
+              "expected": "存在配对：10\n独立核验：16/16\n",
+              "actual": "存在配对：10\n独立核验：16/16\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "9 8\n3 8 0 -4 3 -7 7 -8 -7\n16 2 13 16 -5 -5 -15 16\n",
+              "expected": "存在配对：3\n独立核验：8/8\n",
+              "actual": "存在配对：3\n独立核验：8/8\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 5\n10 -1 -7 1 3 -6\n-11 -11 11 -7 -12\n",
+              "expected": "存在配对：2\n独立核验：5/5\n",
+              "actual": "存在配对：2\n独立核验：5/5\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "11 11\n3 6 -2 6 -6 6 5 -6 -3 1 6\n3 -8 2 8 -13 -4 -4 18 12 5 -15\n",
+              "expected": "存在配对：5\n独立核验：11/11\n",
+              "actual": "存在配对：5\n独立核验：11/11\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "11 14\n2 -1 8 3 -5 -7 7 7 2 3 -6\n14 10 13 -13 12 -4 -5 1 4 15 -15 14 -8 -8\n",
+              "expected": "存在配对：11\n独立核验：14/14\n",
+              "actual": "存在配对：11\n独立核验：14/14\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 19\n-8 -6\n-4 0 -2 1 -7 10 -10 -8 -8 3 -3 12 0 5 9 4 -1 18 7\n",
+              "expected": "存在配对：0\n独立核验：19/19\n",
+              "actual": "存在配对：0\n独立核验：19/19\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4 17\n1 3 7 8\n18 -3 -5 5 -1 -14 -2 17 -8 -1 7 -2 15 18 0 -2 17\n",
+              "expected": "存在配对：1\n独立核验：17/17\n",
+              "actual": "存在配对：1\n独立核验：17/17\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "13 6\n0 0 5 8 9 -1 -6 -7 -8 4 -5 6 -4\n0 12 -15 -5 14 -11\n",
+              "expected": "存在配对：6\n独立核验：6/6\n",
+              "actual": "存在配对：6\n独立核验：6/6\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 15\n7 -7\n2 15 -5 -5 7 -5 15 1 -7 -4 15 8 -12 -5 5\n",
+              "expected": "存在配对：0\n独立核验：15/15\n",
+              "actual": "存在配对：0\n独立核验：15/15\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "13 6\n-6 -8 2 -5 7 10 -5 6 7 8 0 -7 -4\n4 -2 -7 13 7 18\n",
+              "expected": "存在配对：6\n独立核验：6/6\n",
+              "actual": "存在配对：6\n独立核验：6/6\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 5\n-1\n18 10 9 -4 -15\n",
+              "expected": "存在配对：0\n独立核验：5/5\n",
+              "actual": "存在配对：0\n独立核验：5/5\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 5\n-6 2 4 -2 1 7\n14 8 11 2 10\n",
+              "expected": "存在配对：3\n独立核验：5/5\n",
+              "actual": "存在配对：3\n独立核验：5/5\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "13 14\n-5 -8 5 -3 1 5 3 10 -2 -2 10 7 -6\n4 -14 -15 18 13 -11 18 15 -4 -5 -9 -2 10 15\n",
+              "expected": "存在配对：11\n独立核验：14/14\n",
+              "actual": "存在配对：11\n独立核验：14/14\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 14\n-1 1 -5 7 8 -3\n-15 -12 13 17 -2 14 9 10 4 9 -2 11 17 4\n",
+              "expected": "存在配对：6\n独立核验：14/14\n",
+              "actual": "存在配对：6\n独立核验：14/14\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "11 14\n8 -6 3 6 6 -8 5 -3 -6 2 -5\n7 13 -7 11 2 -9 7 16 -2 13 -8 9 -6 6\n",
+              "expected": "存在配对：11\n独立核验：14/14\n",
+              "actual": "存在配对：11\n独立核验：14/14\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "10 8\n6 -1 -1 8 1 -2 5 3 -5 9\n11 9 0 2 12 5 -8 2\n",
+              "expected": "存在配对：7\n独立核验：8/8\n",
+              "actual": "存在配对：7\n独立核验：8/8\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "10 17\n3 -2 -8 -4 -1 9 6 -6 -8 5\n13 -2 3 9 -13 12 -5 3 -14 3 -10 16 -8 -5 10 7 12\n",
+              "expected": "存在配对：13\n独立核验：17/17\n",
+              "actual": "存在配对：13\n独立核验：17/17\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5 18\n8 9 6 -4 1\n-5 18 -7 -3 -2 -12 8 5 15 -5 1 -5 5 -6 -11 -8 5 12\n",
+              "expected": "存在配对：5\n独立核验：18/18\n",
+              "actual": "存在配对：5\n独立核验：18/18\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "14 4\n-1 -1 -7 4 -7 -6 4 -8 10 9 1 -2 -2 3\n-8 -14 9 -1\n",
+              "expected": "存在配对：4\n独立核验：4/4\n",
+              "actual": "存在配对：4\n独立核验：4/4\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "9 9\n-5 5 10 7 8 1 5 6 8\n0 -2 -14 -5 -4 3 2 13 3\n",
+              "expected": "存在配对：6\n独立核验：9/9\n",
+              "actual": "存在配对：6\n独立核验：9/9\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "0 11\n\n-7 -4 10 10 5 10 17 14 18 4 -3\n",
+              "expected": "存在配对：0\n独立核验：11/11\n",
+              "actual": "存在配对：0\n独立核验：11/11\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "13 15\n-5 -1 -6 1 10 -4 -7 10 -1 -2 -1 -7 3\n14 -5 -1 3 8 16 -5 2 -14 7 15 -14 9 -15 -6\n",
+              "expected": "存在配对：10\n独立核验：15/15\n",
+              "actual": "存在配对：10\n独立核验：15/15\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4 3\n1 -4 -3 1\n11 -1 -14\n",
+              "expected": "存在配对：0\n独立核验：3/3\n",
+              "actual": "存在配对：0\n独立核验：3/3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7 19\n10 0 10 -6 -1 8 10\n-14 -4 -1 1 10 -14 9 9 9 -8 7 7 -1 17 8 12 -7 18 -11\n",
+              "expected": "存在配对：11\n独立核验：19/19\n",
+              "actual": "存在配对：11\n独立核验：19/19\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "10 1\n-3 10 -6 -4 0 3 5 5 9 7\n-6\n",
+              "expected": "存在配对：1\n独立核验：1/1\n",
+              "actual": "存在配对：1\n独立核验：1/1\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "0 3\n\n5 -10 17\n",
+              "expected": "存在配对：0\n独立核验：3/3\n",
+              "actual": "存在配对：0\n独立核验：3/3\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "14 6\n4 10 -5 -2 -8 -2 5 -5 -3 -5 4 -3 -4 -2\n-1 0 -13 -9 5 10\n",
+              "expected": "存在配对：5\n独立核验：6/6\n",
+              "actual": "存在配对：5\n独立核验：6/6\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "12 0\n3 3 -2 1 2 3 -1 10 5 -6 4 3\n\n",
+              "expected": "存在配对：0\n独立核验：0/0\n",
+              "actual": "存在配对：0\n独立核验：0/0\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "9 20\n-7 1 8 -6 -8 0 -5 -4 10\n-15 -13 16 1 12 11 -5 7 10 -2 -10 -1 -7 -6 -5 15 -9 14 -9 9\n",
+              "expected": "存在配对：13\n独立核验：20/20\n",
+              "actual": "存在配对：13\n独立核验：20/20\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "8 9\n-5 -5 7 8 1 0 -1 5\n17 10 7 1 16 -3 -8 -4 -10\n",
+              "expected": "存在配对：4\n独立核验：9/9\n",
+              "actual": "存在配对：4\n独立核验：9/9\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4 6\n-3 -1 9 2\n7 -12 17 10 -2 -11\n",
+              "expected": "存在配对：0\n独立核验：6/6\n",
+              "actual": "存在配对：0\n独立核验：6/6\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "5 19\n8 8 1 -1 -7\n15 5 7 7 -9 -4 -13 15 15 16 3 -6 11 7 -2 -12 4 2 3\n",
+              "expected": "存在配对：5\n独立核验：19/19\n",
+              "actual": "存在配对：5\n独立核验：19/19\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "4 10\n4 -5 -4 2\n4 -13 -5 -11 -8 -2 -3 16 -2 13\n",
+              "expected": "存在配对：3\n独立核验：10/10\n",
+              "actual": "存在配对：3\n独立核验：10/10\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "11 15\n7 -1 -1 7 -4 -7 7 1 7 -2 -5\n6 11 8 2 -14 3 1 1 9 8 -10 -15 16 12 15\n",
+              "expected": "存在配对：5\n独立核验：15/15\n",
+              "actual": "存在配对：5\n独立核验：15/15\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 1\n-4 3\n18\n",
+              "expected": "存在配对：0\n独立核验：1/1\n",
+              "actual": "存在配对：0\n独立核验：1/1\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "0 14\n\n9 -14 11 14 9 5 -1 3 14 -13 6 18 9 7\n",
+              "expected": "存在配对：0\n独立核验：14/14\n",
+              "actual": "存在配对：0\n独立核验：14/14\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "9 1\n-3 -7 -1 9 7 -7 6 3 -3\n-11\n",
+              "expected": "存在配对：0\n独立核验：1/1\n",
+              "actual": "存在配对：0\n独立核验：1/1\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7 15\n-8 4 1 7 8 -7 4\n1 -2 -6 14 12 -3 -6 18 -6 17 -12 -1 5 -7 12\n",
+              "expected": "存在配对：10\n独立核验：15/15\n",
+              "actual": "存在配对：10\n独立核验：15/15\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "0 19\n\n-11 -11 -4 -3 8 -6 -4 -10 1 13 -10 16 15 13 15 14 5 16 10\n",
+              "expected": "存在配对：0\n独立核验：19/19\n",
+              "actual": "存在配对：0\n独立核验：19/19\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "7 12\n-1 -4 1 -6 4 3 10\n-3 16 1 -2 4 7 -7 -5 12 3 -7 -8\n",
+              "expected": "存在配对：8\n独立核验：12/12\n",
+              "actual": "存在配对：8\n独立核验：12/12\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "11 12\n6 1 -3 2 1 6 -8 -1 3 9 9\n-14 -3 -11 -1 3 -4 10 -8 -15 0 -13 -3\n",
+              "expected": "存在配对：6\n独立核验：12/12\n",
+              "actual": "存在配对：6\n独立核验：12/12\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 9\n6\n3 6 -2 3 -7 -6 -2 2 0\n",
+              "expected": "存在配对：0\n独立核验：9/9\n",
+              "actual": "存在配对：0\n独立核验：9/9\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 6\n5\n8 3 -11 -5 2 -7\n",
+              "expected": "存在配对：0\n独立核验：6/6\n",
+              "actual": "存在配对：0\n独立核验：6/6\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "3 18\n5 6 7\n14 6 -9 -3 -5 15 7 11 -13 3 18 -11 -12 14 8 9 -2 -3\n",
+              "expected": "存在配对：1\n独立核验：18/18\n",
+              "actual": "存在配对：1\n独立核验：18/18\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "13 15\n3 8 -6 6 4 7 0 5 -5 0 -4 -2 -3\n-4 15 17 -13 -8 6 13 -11 4 -7 4 0 0 7 7\n",
+              "expected": "存在配对：13\n独立核验：15/15\n",
+              "actual": "存在配对：13\n独立核验：15/15\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "6 2\n2 2 3 3 5 0\n-3 -1\n",
+              "expected": "存在配对：0\n独立核验：2/2\n",
+              "actual": "存在配对：0\n独立核验：2/2\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "10 13\n9 6 5 0 3 -6 7 10 -1 10\n7 12 6 -11 1 -4 5 11 4 6 4 -8 -9\n",
+              "expected": "存在配对：9\n独立核验：13/13\n",
+              "actual": "存在配对：9\n独立核验：13/13\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "10 17\n-7 -5 9 -1 2 -3 5 10 -1 4\n13 16 18 -1 18 17 5 6 -6 16 5 -4 -2 8 15 -12 -6\n",
+              "expected": "存在配对：12\n独立核验：17/17\n",
+              "actual": "存在配对：12\n独立核验：17/17\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "1 1\n5\n10\n",
+              "expected": "存在配对：0\n独立核验：1/1\n",
+              "actual": "存在配对：0\n独立核验：1/1\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            },
+            {
+              "stdin": "2 1\n1 2\n20001\n",
+              "expected": "输入错误\n",
+              "actual": "输入错误\n",
+              "stderr": "",
+              "exitCode": 0,
+              "wasmMemoryBytes": 1114112
+            }
+          ],
+          "imports": [
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "environ_sizes_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_close",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_fdstat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_get",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_prestat_dir_name",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_read",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_seek",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "fd_write",
+              "kind": "function"
+            },
+            {
+              "module": "wasi_snapshot_preview1",
+              "name": "proc_exit",
+              "kind": "function"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

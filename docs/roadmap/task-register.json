@@ -5795,7 +5795,7 @@
           "2026-12-26 13:33 pinned browsercc0.1.1 SHA512 verified; actual Chromium private browser compiler Worker all28 trusted C++17 source dynamic compile /182 exact outputs; 7 extended checks include real source edit, UTF8 split, 64bit, semicolon diagnostic, stop/rerun; external requests0. docs/roadmap/evidence/C0-browser-compiler-private-spike/. 不验证任意学习者安全。"
         ]
       },
-      "notes": "本轮实际项目C0/C1尚无可用受控浏览器执行器；本机可信固定g++夹具可验证教材算法，但隔离探测失败。恢复路径：选择独立、可信、经过安全评估的编译与运行环境，满足离线/资源/文件/身份边界验收；无可信环境前保持C0正式todo。依据08-CURRICULUM-QUALITY-AND-432-ROADMAP.md第19、93行；不创建静态假执行器或自动部署。 本轮固定WASM运行可行性通过，但学生动态编译边界、独立安全审查与真实原V2课堂集成仍阻塞；不把宿主编译器开放给任意输入。 动态浏览器编译固定源码可行（非静态答案）；第三方二进制审查、编译内存/超时及全部不可信输入边界、真实课堂、设备性能和许可证仍为独立发布门禁。 C1-U1/U2 14可信参考算法原生/真实浏览器动态编译978/978、479故意错误；待独立动态编译安全与真实V2课堂，目录状态不改变。"
+      "notes": "本轮实际项目C0/C1尚无可用受控浏览器执行器；本机可信固定g++夹具可验证教材算法，但隔离探测失败。恢复路径：选择独立、可信、经过安全评估的编译与运行环境，满足离线/资源/文件/身份边界验收；无可信环境前保持C0正式todo。依据08-CURRICULUM-QUALITY-AND-432-ROADMAP.md第19、93行；不创建静态假执行器或自动部署。 本轮固定WASM运行可行性通过，但学生动态编译边界、独立安全审查与真实原V2课堂集成仍阻塞；不把宿主编译器开放给任意输入。 动态浏览器编译固定源码可行（非静态答案）；第三方二进制审查、编译内存/超时及全部不可信输入边界、真实课堂、设备性能和许可证仍为独立发布门禁。 C1-U1/U2 14可信参考算法原生/真实浏览器动态编译978/978、479故意错误；待独立动态编译安全与真实V2课堂，目录状态不改变。 C1四单元28份可信参考固定源码全部完成原生与真实浏览器动态编译各1776/1776、896故意错误检出；见 C1-trusted-reference-route-acceptance。正式V2课堂和任意学员安全仍阻塞。"
     }
   ]
 }

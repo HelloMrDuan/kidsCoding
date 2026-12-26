@@ -1,0 +1,52 @@
+{
+  "scope": "fixed trusted algorithm source tests only, no arbitrary learner compilation or production approval",
+  "units": [
+    {
+      "unit": "C1-U1",
+      "trustedSources": 7,
+      "nativeCases": 541,
+      "browserCases": 541,
+      "wrongMutationCases": 267,
+      "externalRequests": 0,
+      "rejectedRequests": 0
+    },
+    {
+      "unit": "C1-U2",
+      "trustedSources": 7,
+      "nativeCases": 437,
+      "browserCases": 437,
+      "wrongMutationCases": 212,
+      "externalRequests": 0,
+      "rejectedRequests": 0
+    },
+    {
+      "unit": "C1-U3",
+      "trustedSources": 7,
+      "nativeCases": 399,
+      "browserCases": 399,
+      "wrongMutationCases": 174,
+      "externalRequests": 0,
+      "rejectedRequests": 0
+    },
+    {
+      "unit": "C1-U4",
+      "trustedSources": 7,
+      "nativeCases": 399,
+      "browserCases": 399,
+      "wrongMutationCases": 243,
+      "externalRequests": 0,
+      "rejectedRequests": 0
+    }
+  ],
+  "totals": {
+    "trustedSources": 28,
+    "nativeCases": 1776,
+    "browserCases": 1776,
+    "wrongMutationCases": 896,
+    "externalRequests": 0,
+    "rejectedRequests": 0
+  },
+  "formalCatalogChanged": false,
+  "recordingAuthorized": false,
+  "productionApproved": false
+}
