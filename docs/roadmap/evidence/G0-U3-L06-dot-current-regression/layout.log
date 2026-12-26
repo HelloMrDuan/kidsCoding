@@ -1,0 +1,10 @@
+
+Running 1 test using 1 worker
+
+(node:69) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:69) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:2432:5 › G0-U3-L06 three breakpoints: the rhythm-show studio fits and really runs at 1440×900, 768×1024 and 375×812 (11.3s)
+
+  1 passed (13.7s)

@@ -1,0 +1,29 @@
+
+Running 1 test using 1 worker
+
+(node:69) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:69) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop] › tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:2261:5 › G0-U3-L06 rhythm show: empty repeat, one unit, rabbit enters, off-beat fix, chorus; real drum hits, stop and rerun release sound, saved, reopened and owner-isolated (2.0m)
+
+
+  1) [desktop] › tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:2261:5 › G0-U3-L06 rhythm show: empty repeat, one unit, rabbit enters, off-beat fix, chorus; real drum hits, stop and rerun release sound, saved, reopened and owner-isolated 
+
+    Error: page.reload: Page crashed
+    Call log:
+      - waiting for navigation until "load"
+        - navigated to "http://127.0.0.1:3198/studio/blockly/event/G0-U3-L06"
+
+
+      2407 |   // Saved and reopened.
+      2408 |   await waitForSaved(page)
+    > 2409 |   await page.reload()
+           |              ^
+      2410 |   await lessonPane(page, 'stage')
+      2411 |   await expect(page.getByTestId('grid-lesson-finished')).toBeVisible()
+      2412 |   await expect(page.getByTestId('grid-project-status')).toContainText('副歌：跳、跳、咚')
+        at [repo]/apps/web/tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:2409:14
+
+  1 failed
+    [desktop] › tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:2261:5 › G0-U3-L06 rhythm show: empty repeat, one unit, rabbit enters, off-beat fix, chorus; real drum hits, stop and rerun release sound, saved, reopened and owner-isolated 

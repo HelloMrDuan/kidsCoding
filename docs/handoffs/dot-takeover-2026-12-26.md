@@ -79,3 +79,6 @@ U3固定预置转写、文本歧义不确定、规则机器人和多轮清空、
 
 ### D0 四单元24旧跨学科模型承接
 #308/#345/#347/#349/#350/#351 等24个旧关闭未合并PR真实获取96原文件，196原测试通过、9新增先红后绿。U1静默节拍符号/循环边界以及 actual_publication=False，U2虚构天数及重复分类，U3抽象工程题卡 simulation_only，U4空白或未知无障碍项和反馈。实际本机与Chromium本地Pyodide各205/205，三视口144固定模型结果，零外部请求；没有真实音频/出版/实际工程/真实个人或设备。保留历史设计差异，不承诺真实工程安全或页面无障碍。详 docs/roadmap/evidence/D0-inherited-interdisciplinary-model-regression/；正式102不变。
+
+### G0-U3-L06 历史实现与旧逐课台账纠正
+PR #580实现与 #589关账均已合并，主课程30个job+追踪1 success真实查询；OPS-055 completed但逐课遗漏todo。当前74原单测、原三断点、首关短A/B/A访客新页重开8鼓与B空初始0鼓通过；原五关第一次Practice B idle后服务断连，补本地Blockly媒体后独立重试已运行至完整保存后刷新崩溃，完整E2E仍待，不虚报。逐课状态仅 in_review +历史真实evidence，不改release-evidence或catalogStatus，102不变。见 docs/roadmap/evidence/G0-U3-L06-dot-current-regression/。无新音频、真实注册账号或正式生产操作，真机/人工耳听/独立教研/儿童试学未完成。

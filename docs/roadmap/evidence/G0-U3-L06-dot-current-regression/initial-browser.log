@@ -1,0 +1,87 @@
+
+Running 4 tests using 1 worker
+
+(node:69) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:69) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop] › tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:2261:5 › G0-U3-L06 rhythm show: empty repeat, one unit, rabbit enters, off-beat fix, chorus; real drum hits, stop and rerun release sound, saved, reopened and owner-isolated (1.2m)
+(node:227) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:227) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 [desktop] › tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:2432:5 › G0-U3-L06 three breakpoints: the rhythm-show studio fits and really runs at 1440×900, 768×1024 and 375×812 (1.2s)
+(node:307) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:307) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  3 [mobile] › tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:2261:5 › G0-U3-L06 rhythm show: empty repeat, one unit, rabbit enters, off-beat fix, chorus; real drum hits, stop and rerun release sound, saved, reopened and owner-isolated (1.1s)
+(node:386) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:386) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  4 [mobile] › tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:2432:5 › G0-U3-L06 three breakpoints: the rhythm-show studio fits and really runs at 1440×900, 768×1024 and 375×812
+
+
+  1) [desktop] › tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:2261:5 › G0-U3-L06 rhythm show: empty repeat, one unit, rabbit enters, off-beat fix, chorus; real drum hits, stop and rerun release sound, saved, reopened and owner-isolated 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTestId('grid-feedback')
+    Expected: "error"
+    Received: "idle"
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 15000ms
+      - waiting for getByTestId('grid-feedback')
+        8 × locator resolved to <div data-tone="idle" aria-live="polite" class="kc-feedback " data-testid="grid-feedback">…</div>
+          - unexpected value "idle"
+
+
+      104 |   await gridRun(page)
+      105 |   const feedback = page.getByTestId('grid-feedback')
+    > 106 |   await expect(feedback).toHaveAttribute('data-tone', tone, { timeout: 15_000 })
+          |                          ^
+      107 |   if (text) await expect(feedback).toContainText(text)
+      108 | }
+      109 | async function next(page: Page) {
+        at runAndExpect ([repo]/apps/web/tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:106:26)
+        at [repo]/apps/web/tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:2367:3
+
+  2) [desktop] › tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:2432:5 › G0-U3-L06 three breakpoints: the rhythm-show studio fits and really runs at 1440×900, 768×1024 and 375×812 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3197/studio/blockly/event/G0-U3-L06
+    Call log:
+      - navigating to "http://127.0.0.1:3197/studio/blockly/event/G0-U3-L06", waiting until "load"
+
+
+      2435 |   for (const [name, width, height] of [['desktop-1440x900', 1440, 900], ['tablet-768x1024', 768, 1024], ['phone-375x812', 375, 812]] as const) {
+      2436 |     await page.setViewportSize({ width, height })
+    > 2437 |     await page.goto('/studio/blockly/event/G0-U3-L06')
+           |                ^
+      2438 |     await expect(page.getByTestId('studio-shell')).toBeVisible({ timeout: 30_000 })
+      2439 |     await runAndExpect(page, 'error', '预想')
+      2440 |     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1), name).toBe(false)
+        at [repo]/apps/web/tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:2437:16
+
+  3) [mobile] › tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:2261:5 › G0-U3-L06 rhythm show: empty repeat, one unit, rabbit enters, off-beat fix, chorus; real drum hits, stop and rerun release sound, saved, reopened and owner-isolated 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3197/learn/catalog/G0-U3-L06
+    Call log:
+      - navigating to "http://127.0.0.1:3197/learn/catalog/G0-U3-L06", waiting until "load"
+
+
+      2266 |   const slot = page.getByTestId('event-stage-slot')
+      2267 |   const hits = async () => Number(await slot.getAttribute('data-drum-hits'))
+    > 2268 |   await page.goto('/learn/catalog/G0-U3-L06')
+           |              ^
+      2269 |   await expect(page.getByTestId('catalog-lesson-maturity')).toHaveAttribute('data-level', '3')
+      2270 |   await page.getByTestId('event-trial-entry').click()
+      2271 |   await expect(page).toHaveURL(/\/studio\/blockly\/event\/G0-U3-L06$/, { timeout: 30_000 })
+        at [repo]/apps/web/tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:2268:14
+
+  3 failed
+    [desktop] › tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:2261:5 › G0-U3-L06 rhythm show: empty repeat, one unit, rabbit enters, off-beat fix, chorus; real drum hits, stop and rerun release sound, saved, reopened and owner-isolated 
+    [desktop] › tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:2432:5 › G0-U3-L06 three breakpoints: the rhythm-show studio fits and really runs at 1440×900, 768×1024 and 375×812 
+    [mobile] › tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:2261:5 › G0-U3-L06 rhythm show: empty repeat, one unit, rabbit enters, off-beat fix, chorus; real drum hits, stop and rerun release sound, saved, reopened and owner-isolated 
+  1 skipped

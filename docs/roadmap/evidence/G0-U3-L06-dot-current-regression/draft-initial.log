@@ -1,0 +1,29 @@
+
+Running 1 test using 1 worker
+
+(node:71) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop] › tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:3515:5 › Dot G0-U3-L06 fresh page first-step draft and A/B/A guest isolation (17.1s)
+
+
+  1) [desktop] › tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:3515:5 › Dot G0-U3-L06 fresh page first-step draft and A/B/A guest isolation 
+
+    Error: expect(received).toBeNull()
+
+    Received: "{\"lessonId\":\"G0-U3-L06\",\"savedAt\":\"2026-12-26T09:05:28.804Z\",\"script\":{\"version\":1,\"lessonId\":\"G0-U3-L06\",\"stepIndex\":0,\"programs\":{\"empty-drum-loop\":{\"fox\":[{\"type\":\"when_start\"},{\"type\":\"repeat_times\",\"times\":4,\"body\":[]}]},\"one-unit\":{\"fox\":[]},\"rabbit-joins\":{\"rabbit\":[]},\"who-is-off-beat\":{\"rabbit\":[{\"type\":\"when_start\"},{\"type\":\"enter_stage\"},{\"type\":\"repeat_times\",\"times\":4,\"body\":[{\"type\":\"drum_beat\"},{\"type\":\"jump\"},{\"type\":\"drum_beat\"}]}]},\"my-chorus\":{\"fox\":[{\"type\":\"when_start\"},{\"type\":\"enter_stage\"},{\"type\":\"repeat_times\",\"times\":4,\"body\":[{\"type\":\"drum_beat\"},{\"type\":\"drum_beat\"},{\"type\":\"jump\"}]}],\"rabbit\":[{\"type\":\"when_start\"},{\"type\":\"enter_stage\"},{\"type\":\"repeat_times\",\"times\":4,\"body\":[{\"type\":\"drum_beat\"},{\"type\":\"drum_beat\"},{\"type\":\"jump\"}]}]}},\"passed\":[],\"failures\":0},\"version\":1}"
+
+      3534 |  await expect(fresh.getByTestId('studio-shell')).toBeVisible({timeout:30000})
+      3535 |  expect(await readKey(fresh,keyA)).toBe(saved)
+    > 3536 |  expect(await readKey(fresh,v3DraftKey('G0-U3-L06','guest:00000000-0000-4000-8000-000000000003'))).toBeNull()
+           |                                                                                                    ^
+      3537 |  await fresh.close()
+      3538 |  await ctx.addCookies([{name:'kc_guest_id',value:a.id,url:'http://127.0.0.1:3201'}])
+      3539 |  fresh=await ctx.newPage()
+        at [repo]/apps/web/tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:3536:100
+
+    Error Context: [local test artifact]
+
+  1 failed
+    [desktop] › tests/e2e/kc-dot-g0-u3-l06-regression.spec.ts:3515:5 › Dot G0-U3-L06 fresh page first-step draft and A/B/A guest isolation 

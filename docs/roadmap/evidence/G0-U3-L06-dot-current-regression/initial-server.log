@@ -1,0 +1,33 @@
+▲ Next.js 16.2.1 (webpack)
+- Local:         http://127.0.0.1:3197
+- Network:       http://127.0.0.1:3197
+✓ Ready in 353ms
+
+○ Compiling / ...
+ GET / 200 in 4.2s (next.js: 3.7s, proxy.ts: 206ms, application-code: 256ms)
+○ Compiling /learn/catalog/[lessonId] ...
+ GET /learn/catalog/G0-U3-L06 200 in 5.3s (next.js: 4.8s, proxy.ts: 57ms, application-code: 494ms)
+ GET /api/lesson-draft-owner 200 in 1055ms (next.js: 1022ms, application-code: 33ms)
+ GET /api/lesson-draft-owner 200 in 1056ms (next.js: 1022ms, application-code: 34ms)
+ GET /api/lesson-draft-owner 200 in 1093ms (next.js: 1058ms, application-code: 35ms)
+ GET /studio/blockly/event/G0-U3-L06 200 in 3.5s (next.js: 3.2s, proxy.ts: 175ms, application-code: 84ms)
+ GET /blockly-media/click.mp3 404 in 1422ms (next.js: 1209ms, proxy.ts: 12ms, application-code: 200ms)
+ GET /blockly-media/click.mp3 404 in 1408ms (next.js: 1197ms, proxy.ts: 11ms, application-code: 201ms)
+ GET /blockly-media/disconnect.mp3 404 in 1419ms (next.js: 1202ms, proxy.ts: 15ms, application-code: 201ms)
+ GET /blockly-media/delete.mp3 404 in 1419ms (next.js: 1202ms, proxy.ts: 16ms, application-code: 201ms)
+ GET /blockly-media/disconnect.mp3 404 in 1409ms (next.js: 1197ms, proxy.ts: 11ms, application-code: 202ms)
+ GET /blockly-media/delete.mp3 404 in 1408ms (next.js: 1162ms, proxy.ts: 43ms, application-code: 203ms)
+[browser] ⨯ unhandledRejection: EncodingError: Unable to decode audio data
+
+[browser] ⨯ unhandledRejection: EncodingError: Unable to decode audio data
+
+[browser] ⨯ unhandledRejection: EncodingError: Unable to decode audio data
+
+[browser] ⨯ unhandledRejection: EncodingError: Unable to decode audio data
+
+[browser] ⨯ unhandledRejection: EncodingError: Unable to decode audio data
+
+[browser] ⨯ unhandledRejection: EncodingError: Unable to decode audio data
+
+ GET /blockly-media/sprites.png 404 in 41ms (next.js: 1540µs, application-code: 40ms)
+ GET /studio/blockly/event/G0-U3-L06 200 in 301ms (next.js: 196ms, proxy.ts: 9ms, application-code: 97ms)
