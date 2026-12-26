@@ -1,0 +1,327 @@
+{
+  "reference": "import re\nfrom collections import deque\nfrom heapq import heappush, heappop\n\ndef build_graph(nodes,edges):\n    if not 1<=len(nodes)<=12 or len(set(nodes))!=len(nodes) or any(not re.fullmatch(r\"[A-L]\",n) for n in nodes):\n        return None,[],\"节点须为不重复的A至L（至少1个）。\"\n    graph={n:[] for n in sorted(nodes)}\n    normalized={}\n    for line in edges:\n        match=re.fullmatch(r\"([A-L])-([A-L])(?::([1-9]))?\",line)\n        if not match:\n            return None,[],\"道路格式为A-B或A-B:1至9。\"\n        a,b,raw=match.groups()\n        if a==b or a not in graph or b not in graph:\n            return None,[],\"道路端点必须是两个不同的已知节点。\"\n        key=tuple(sorted((a,b)))\n        if key in normalized:\n            return None,[],\"道路不能重复。\"\n        normalized[key]=int(raw or 1)\n    for (a,b),weight in sorted(normalized.items()):\n        graph[a].append((b,weight));graph[b].append((a,weight))\n    for n in graph:graph[n].sort()\n    return graph,[(a,b,w) for (a,b),w in sorted(normalized.items())],\"\"\n\ndef restore(parent,target):\n    path=[];p=target\n    while p is not None:\n        path.append(p);p=parent[p]\n    return list(reversed(path))\n\ndef bfs(graph,start,target):\n    queue=deque([start]);parent={start:None};explored=[]\n    while queue:\n        node=queue.popleft();explored.append(node)\n        if node==target:\n            path=restore(parent,target)\n            return path,len(path)-1,explored\n        for nb,weight in graph[node]:\n            if nb not in parent:\n                parent[nb]=node;queue.append(nb)\n    return None,None,explored\n\ndef dijkstra(graph,start,target):\n    heap=[(0,start)];dist={start:0};parent={start:None};expanded=set();explored=[]\n    while heap:\n        total,node=heappop(heap)\n        if node in expanded or total!=dist[node]:\n            continue\n        expanded.add(node);explored.append(node)\n        if node==target:\n            return restore(parent,target),total,explored\n        for nb,weight in graph[node]:\n            cost=total+weight\n            if nb not in dist or cost<dist[nb]:\n                dist[nb]=cost;parent[nb]=node\n                heappush(heap,(cost,nb))\n    return None,None,explored\n\ndef show(items):\n    return \"[\"+\", \".join(items)+\"]\"\n\ndef draw(graph,edges,path):\n    pos={n:(55+120*(i%4),60+110*(i//4)) for i,n in enumerate(graph)}\n    print(\"节点坐标：\" + \", \".join(f\"{n}@{pos[n]}\" for n in graph))\n    for a,b,weight in edges:\n        x,y=pos[a];nx,ny=pos[b];print(f\"LINE {x} {y} {nx} {ny}\")\n    for node,(x,y) in pos.items():\n        radius=14 if path is not None and node in path else 6\n        print(f\"DOT {x} {y} {radius}\")\n\ndef experiment(nodes,edges,start,target,mode):\n    graph,roads,error=build_graph(nodes,edges)\n    if error:\n        print(error);return\n    if start not in graph or target not in graph:\n        print(\"起点和终点须为已知节点。\");return\n    if mode not in (\"bfs\",\"dijkstra\"):\n        print(\"算法请输入 bfs 或 dijkstra。\");return\n    if mode == \"bfs\" and any(weight != 1 for a,b,weight in roads):\n        print(\"道路不全等权：不能声称BFS最短权重，请选dijkstra。\");return\n    path,cost,explored=bfs(graph,start,target) if mode==\"bfs\" else dijkstra(graph,start,target)\n    print(\"邻接表（双向道路）：\")\n    for node,links in graph.items():\n        print(node+\": \"+(\", \".join(f\"{n}({w})\" for n,w in links) if links else \"无\"))\n    print(f\"方法：{mode} | 路径：{show(path) if path is not None else 'None'}\")\n    print(f\"边数：{len(path)-1 if path is not None else 'None'} | 总权重：{cost if cost is not None else 'None'}\")\n    print(f\"访问顺序：{show(explored)}\")\n    print(\"大圆表示路径中的节点，连线为所有道路。\")\n    draw(graph,roads,path)\n\nexperiment(nodes,edges,start,target,mode)",
+  "lesson": {
+    "id": "P2-U3-L06",
+    "title": "迷宫自动寻路器",
+    "minutes": 40,
+    "theme": "geometry",
+    "recap": "从二维迷宫的BFS转到一般图：节点和道路存成邻接表，等权图按边数找最短路。不同道路长度时需要另一种最短路规则。",
+    "objectives": [
+      "建双向邻接表并验证节点和道路，BFS在等权图中找到A至C两步，不可达返回None。",
+      "明确BFS只保证等权最短路径，发现带权边时拒绝错误声明。",
+      "扩展Dijkstra按累计权重优先访问，比较边数最少与总路长最短。"
+    ],
+    "story": "冒险地图的节点A、B、C等通过双向道路连通。原来每条通道都等长，智能向导按层找最少步；如果路长不同，必须考虑总路长。",
+    "concept": "每个节点的邻接表记录能直接到达的节点和路长。无权或全权重1时BFS的第一条到达路径边数最少；非等权时不能据此给最短总路长，本课明确拒绝。Dijkstra使用最小堆，选择当前已知累计距离最小的节点，只在找到更短值时更新父节点；这里所有路长都是正整数1至9，不处理负权。图上圆点是节点，大圆在找到的实际路径中，坐标和完整路径见输出。",
+    "summary": "邻接表存图，先检查是否等权再选算法。BFS计算最少边数，Dijkstra比较正权累计距离。不可达、起终点相等、重复或未知道路都应明确处理。",
+    "next": {
+      "id": "P2-U4-L01",
+      "title": "为函数写测试"
+    },
+    "fields": [
+      {
+        "key": "nodes",
+        "label": "节点A至L（逗号分隔）",
+        "kind": "texts",
+        "initial": "A,B,C,D,E,F"
+      },
+      {
+        "key": "edges",
+        "label": "双向路A-B或A-B:3（逗号分隔）",
+        "kind": "texts",
+        "initial": "A-B,B-C,A-D,D-E,E-C"
+      },
+      {
+        "key": "start",
+        "label": "起点",
+        "kind": "text",
+        "initial": "A"
+      },
+      {
+        "key": "target",
+        "label": "终点",
+        "kind": "text",
+        "initial": "C"
+      },
+      {
+        "key": "mode",
+        "label": "bfs或dijkstra",
+        "kind": "text",
+        "initial": "bfs"
+      }
+    ],
+    "demo": {
+      "source": "import re\nfrom collections import deque\nfrom heapq import heappush, heappop\n\ndef build_graph(nodes,edges):\n    if not 1<=len(nodes)<=12 or len(set(nodes))!=len(nodes) or any(not re.fullmatch(r\"[A-L]\",n) for n in nodes):\n        return None,[],\"节点须为不重复的A至L（至少1个）。\"\n    graph={n:[] for n in sorted(nodes)}\n    normalized={}\n    for line in edges:\n        match=re.fullmatch(r\"([A-L])-([A-L])(?::([1-9]))?\",line)\n        if not match:\n            return None,[],\"道路格式为A-B或A-B:1至9。\"\n        a,b,raw=match.groups()\n        if a==b or a not in graph or b not in graph:\n            return None,[],\"道路端点必须是两个不同的已知节点。\"\n        key=tuple(sorted((a,b)))\n        if key in normalized:\n            return None,[],\"道路不能重复。\"\n        normalized[key]=int(raw or 1)\n    for (a,b),weight in sorted(normalized.items()):\n        graph[a].append((b,weight));graph[b].append((a,weight))\n    for n in graph:graph[n].sort()\n    return graph,[(a,b,w) for (a,b),w in sorted(normalized.items())],\"\"\n\ndef restore(parent,target):\n    path=[];p=target\n    while p is not None:\n        path.append(p);p=parent[p]\n    return list(reversed(path))\n\ndef bfs(graph,start,target):\n    queue=deque([start]);parent={start:None};explored=[]\n    while queue:\n        node=queue.popleft();explored.append(node)\n        if node==target:\n            path=restore(parent,target)\n            return path,len(path)-1,explored\n        for nb,weight in graph[node]:\n            if nb not in parent:\n                parent[nb]=node;queue.append(nb)\n    return None,None,explored\n\ndef dijkstra(graph,start,target):\n    heap=[(0,start)];dist={start:0};parent={start:None};expanded=set();explored=[]\n    while heap:\n        total,node=heappop(heap)\n        if node in expanded or total!=dist[node]:\n            continue\n        expanded.add(node);explored.append(node)\n        if node==target:\n            return restore(parent,target),total,explored\n        for nb,weight in graph[node]:\n            cost=total+weight\n            if nb not in dist or cost<dist[nb]:\n                dist[nb]=cost;parent[nb]=node\n                heappush(heap,(cost,nb))\n    return None,None,explored\n\ndef show(items):\n    return \"[\"+\", \".join(items)+\"]\"\n\ndef draw(graph,edges,path):\n    pos={n:(55+120*(i%4),60+110*(i//4)) for i,n in enumerate(graph)}\n    print(\"节点坐标：\" + \", \".join(f\"{n}@{pos[n]}\" for n in graph))\n    for a,b,weight in edges:\n        x,y=pos[a];nx,ny=pos[b];print(f\"LINE {x} {y} {nx} {ny}\")\n    for node,(x,y) in pos.items():\n        radius=14 if path is not None and node in path else 6\n        print(f\"DOT {x} {y} {radius}\")\n\ndef experiment(nodes,edges,start,target,mode):\n    graph,roads,error=build_graph(nodes,edges)\n    if error:\n        print(error);return\n    if start not in graph or target not in graph:\n        print(\"起点和终点须为已知节点。\");return\n    if mode not in (\"bfs\",\"dijkstra\"):\n        print(\"算法请输入 bfs 或 dijkstra。\");return\n    if mode == \"bfs\" and any(weight != 1 for a,b,weight in roads):\n        print(\"道路不全等权：不能声称BFS最短权重，请选dijkstra。\");return\n    path,cost,explored=bfs(graph,start,target) if mode==\"bfs\" else dijkstra(graph,start,target)\n    print(\"邻接表（双向道路）：\")\n    for node,links in graph.items():\n        print(node+\": \"+(\", \".join(f\"{n}({w})\" for n,w in links) if links else \"无\"))\n    print(f\"方法：{mode} | 路径：{show(path) if path is not None else 'None'}\")\n    print(f\"边数：{len(path)-1 if path is not None else 'None'} | 总权重：{cost if cost is not None else 'None'}\")\n    print(f\"访问顺序：{show(explored)}\")\n    print(\"大圆表示路径中的节点，连线为所有道路。\")\n    draw(graph,roads,path)\n\nexperiment(nodes,edges,start,target,mode)",
+      "inputs": {
+        "nodes": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "edges": [
+          "A-B",
+          "B-C",
+          "A-D",
+          "D-E",
+          "E-C"
+        ],
+        "start": "A",
+        "target": "C",
+        "mode": "bfs"
+      }
+    },
+    "gates": [
+      {
+        "title": "带权道路不能当等权",
+        "prompt": "错误代码忽略权重检查，直接用BFS声称最短。修复拒绝不同路长的BFS；选dijkstra验证直达3与绕行1+1的取舍。",
+        "starter": "import re\nfrom collections import deque\nfrom heapq import heappush, heappop\n\ndef build_graph(nodes,edges):\n    if not 1<=len(nodes)<=12 or len(set(nodes))!=len(nodes) or any(not re.fullmatch(r\"[A-L]\",n) for n in nodes):\n        return None,[],\"节点须为不重复的A至L（至少1个）。\"\n    graph={n:[] for n in sorted(nodes)}\n    normalized={}\n    for line in edges:\n        match=re.fullmatch(r\"([A-L])-([A-L])(?::([1-9]))?\",line)\n        if not match:\n            return None,[],\"道路格式为A-B或A-B:1至9。\"\n        a,b,raw=match.groups()\n        if a==b or a not in graph or b not in graph:\n            return None,[],\"道路端点必须是两个不同的已知节点。\"\n        key=tuple(sorted((a,b)))\n        if key in normalized:\n            return None,[],\"道路不能重复。\"\n        normalized[key]=int(raw or 1)\n    for (a,b),weight in sorted(normalized.items()):\n        graph[a].append((b,weight));graph[b].append((a,weight))\n    for n in graph:graph[n].sort()\n    return graph,[(a,b,w) for (a,b),w in sorted(normalized.items())],\"\"\n\ndef restore(parent,target):\n    path=[];p=target\n    while p is not None:\n        path.append(p);p=parent[p]\n    return list(reversed(path))\n\ndef bfs(graph,start,target):\n    queue=deque([start]);parent={start:None};explored=[]\n    while queue:\n        node=queue.popleft();explored.append(node)\n        if node==target:\n            path=restore(parent,target)\n            return path,len(path)-1,explored\n        for nb,weight in graph[node]:\n            if nb not in parent:\n                parent[nb]=node;queue.append(nb)\n    return None,None,explored\n\ndef dijkstra(graph,start,target):\n    heap=[(0,start)];dist={start:0};parent={start:None};expanded=set();explored=[]\n    while heap:\n        total,node=heappop(heap)\n        if node in expanded or total!=dist[node]:\n            continue\n        expanded.add(node);explored.append(node)\n        if node==target:\n            return restore(parent,target),total,explored\n        for nb,weight in graph[node]:\n            cost=total+weight\n            if nb not in dist or cost<dist[nb]:\n                dist[nb]=cost;parent[nb]=node\n                heappush(heap,(cost,nb))\n    return None,None,explored\n\ndef show(items):\n    return \"[\"+\", \".join(items)+\"]\"\n\ndef draw(graph,edges,path):\n    pos={n:(55+120*(i%4),60+110*(i//4)) for i,n in enumerate(graph)}\n    print(\"节点坐标：\" + \", \".join(f\"{n}@{pos[n]}\" for n in graph))\n    for a,b,weight in edges:\n        x,y=pos[a];nx,ny=pos[b];print(f\"LINE {x} {y} {nx} {ny}\")\n    for node,(x,y) in pos.items():\n        radius=14 if path is not None and node in path else 6\n        print(f\"DOT {x} {y} {radius}\")\n\ndef experiment(nodes,edges,start,target,mode):\n    graph,roads,error=build_graph(nodes,edges)\n    if error:\n        print(error);return\n    if start not in graph or target not in graph:\n        print(\"起点和终点须为已知节点。\");return\n    if mode not in (\"bfs\",\"dijkstra\"):\n        print(\"算法请输入 bfs 或 dijkstra。\");return\n    if False:\n        print(\"道路不全等权：不能声称BFS最短权重，请选dijkstra。\");return\n    path,cost,explored=bfs(graph,start,target) if mode==\"bfs\" else dijkstra(graph,start,target)\n    print(\"邻接表（双向道路）：\")\n    for node,links in graph.items():\n        print(node+\": \"+(\", \".join(f\"{n}({w})\" for n,w in links) if links else \"无\"))\n    print(f\"方法：{mode} | 路径：{show(path) if path is not None else 'None'}\")\n    print(f\"边数：{len(path)-1 if path is not None else 'None'} | 总权重：{cost if cost is not None else 'None'}\")\n    print(f\"访问顺序：{show(explored)}\")\n    print(\"大圆表示路径中的节点，连线为所有道路。\")\n    draw(graph,roads,path)\n\nexperiment(nodes,edges,start,target,mode)",
+        "hints": [
+          "最少边数不一定是最短总路长。",
+          "检查邻接表里是否所有路长等于1。",
+          "恢复 if mode == \"bfs\" and any(weight != 1 ...): 提示选择 dijkstra 并 return。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "nodes": [
+                "A",
+                "B",
+                "C"
+              ],
+              "edges": [
+                "A-C:3",
+                "A-B",
+                "B-C"
+              ],
+              "start": "A",
+              "target": "C",
+              "mode": "bfs"
+            },
+            "output": "道路不全等权：不能声称BFS最短权重，请选dijkstra。"
+          },
+          {
+            "inputs": {
+              "nodes": [
+                "A",
+                "B",
+                "C"
+              ],
+              "edges": [
+                "A-C:3",
+                "A-B",
+                "B-C"
+              ],
+              "start": "A",
+              "target": "C",
+              "mode": "dijkstra"
+            },
+            "output": "邻接表（双向道路）：\nA: B(1), C(3)\nB: A(1), C(1)\nC: A(3), B(1)\n方法：dijkstra | 路径：[A, B, C]\n边数：2 | 总权重：2\n访问顺序：[A, B, C]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60)\nLINE 55 60 175 60\nLINE 55 60 295 60\nLINE 175 60 295 60\nDOT 55 60 14\nDOT 175 60 14\nDOT 295 60 14"
+          },
+          {
+            "inputs": {
+              "nodes": [
+                "A",
+                "B"
+              ],
+              "edges": [
+                "A-B:2"
+              ],
+              "start": "A",
+              "target": "B",
+              "mode": "bfs"
+            },
+            "output": "道路不全等权：不能声称BFS最短权重，请选dijkstra。"
+          },
+          {
+            "inputs": {
+              "nodes": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ],
+              "edges": [
+                "A-B",
+                "B-C",
+                "A-D",
+                "D-E",
+                "E-C"
+              ],
+              "start": "A",
+              "target": "C",
+              "mode": "bfs"
+            },
+            "output": "邻接表（双向道路）：\nA: B(1), D(1)\nB: A(1), C(1)\nC: B(1), E(1)\nD: A(1), E(1)\nE: C(1), D(1)\nF: 无\n方法：bfs | 路径：[A, B, C]\n边数：2 | 总权重：2\n访问顺序：[A, B, D, C]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60), D@(415, 60), E@(55, 170), F@(175, 170)\nLINE 55 60 175 60\nLINE 55 60 415 60\nLINE 175 60 295 60\nLINE 295 60 55 170\nLINE 415 60 55 170\nDOT 55 60 14\nDOT 175 60 14\nDOT 295 60 14\nDOT 415 60 6\nDOT 55 170 6\nDOT 175 170 6"
+          },
+          {
+            "inputs": {
+              "nodes": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ],
+              "edges": [
+                "A-B",
+                "B-C",
+                "A-D",
+                "D-E",
+                "E-C"
+              ],
+              "start": "A",
+              "target": "F",
+              "mode": "bfs"
+            },
+            "output": "邻接表（双向道路）：\nA: B(1), D(1)\nB: A(1), C(1)\nC: B(1), E(1)\nD: A(1), E(1)\nE: C(1), D(1)\nF: 无\n方法：bfs | 路径：None\n边数：None | 总权重：None\n访问顺序：[A, B, D, C, E]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60), D@(415, 60), E@(55, 170), F@(175, 170)\nLINE 55 60 175 60\nLINE 55 60 415 60\nLINE 175 60 295 60\nLINE 295 60 55 170\nLINE 415 60 55 170\nDOT 55 60 6\nDOT 175 60 6\nDOT 295 60 6\nDOT 415 60 6\nDOT 55 170 6\nDOT 175 170 6"
+          },
+          {
+            "inputs": {
+              "nodes": [
+                "A"
+              ],
+              "edges": [],
+              "start": "A",
+              "target": "A",
+              "mode": "bfs"
+            },
+            "output": "邻接表（双向道路）：\nA: 无\n方法：bfs | 路径：[A]\n边数：0 | 总权重：0\n访问顺序：[A]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60)\nDOT 55 60 14"
+          }
+        ]
+      },
+      {
+        "title": "等权也必须按层访问",
+        "prompt": "错误BFS从队尾pop，可能先找到绕远路。改回popleft，验证A至C最短2步、无路点、起终点相同与无效图。",
+        "starter": "import re\nfrom collections import deque\nfrom heapq import heappush, heappop\n\ndef build_graph(nodes,edges):\n    if not 1<=len(nodes)<=12 or len(set(nodes))!=len(nodes) or any(not re.fullmatch(r\"[A-L]\",n) for n in nodes):\n        return None,[],\"节点须为不重复的A至L（至少1个）。\"\n    graph={n:[] for n in sorted(nodes)}\n    normalized={}\n    for line in edges:\n        match=re.fullmatch(r\"([A-L])-([A-L])(?::([1-9]))?\",line)\n        if not match:\n            return None,[],\"道路格式为A-B或A-B:1至9。\"\n        a,b,raw=match.groups()\n        if a==b or a not in graph or b not in graph:\n            return None,[],\"道路端点必须是两个不同的已知节点。\"\n        key=tuple(sorted((a,b)))\n        if key in normalized:\n            return None,[],\"道路不能重复。\"\n        normalized[key]=int(raw or 1)\n    for (a,b),weight in sorted(normalized.items()):\n        graph[a].append((b,weight));graph[b].append((a,weight))\n    for n in graph:graph[n].sort()\n    return graph,[(a,b,w) for (a,b),w in sorted(normalized.items())],\"\"\n\ndef restore(parent,target):\n    path=[];p=target\n    while p is not None:\n        path.append(p);p=parent[p]\n    return list(reversed(path))\n\ndef bfs(graph,start,target):\n    queue=deque([start]);parent={start:None};explored=[]\n    while queue:\n        node=queue.pop();explored.append(node)\n        if node==target:\n            path=restore(parent,target)\n            return path,len(path)-1,explored\n        for nb,weight in graph[node]:\n            if nb not in parent:\n                parent[nb]=node;queue.append(nb)\n    return None,None,explored\n\ndef dijkstra(graph,start,target):\n    heap=[(0,start)];dist={start:0};parent={start:None};expanded=set();explored=[]\n    while heap:\n        total,node=heappop(heap)\n        if node in expanded or total!=dist[node]:\n            continue\n        expanded.add(node);explored.append(node)\n        if node==target:\n            return restore(parent,target),total,explored\n        for nb,weight in graph[node]:\n            cost=total+weight\n            if nb not in dist or cost<dist[nb]:\n                dist[nb]=cost;parent[nb]=node\n                heappush(heap,(cost,nb))\n    return None,None,explored\n\ndef show(items):\n    return \"[\"+\", \".join(items)+\"]\"\n\ndef draw(graph,edges,path):\n    pos={n:(55+120*(i%4),60+110*(i//4)) for i,n in enumerate(graph)}\n    print(\"节点坐标：\" + \", \".join(f\"{n}@{pos[n]}\" for n in graph))\n    for a,b,weight in edges:\n        x,y=pos[a];nx,ny=pos[b];print(f\"LINE {x} {y} {nx} {ny}\")\n    for node,(x,y) in pos.items():\n        radius=14 if path is not None and node in path else 6\n        print(f\"DOT {x} {y} {radius}\")\n\ndef experiment(nodes,edges,start,target,mode):\n    graph,roads,error=build_graph(nodes,edges)\n    if error:\n        print(error);return\n    if start not in graph or target not in graph:\n        print(\"起点和终点须为已知节点。\");return\n    if mode not in (\"bfs\",\"dijkstra\"):\n        print(\"算法请输入 bfs 或 dijkstra。\");return\n    if mode == \"bfs\" and any(weight != 1 for a,b,weight in roads):\n        print(\"道路不全等权：不能声称BFS最短权重，请选dijkstra。\");return\n    path,cost,explored=bfs(graph,start,target) if mode==\"bfs\" else dijkstra(graph,start,target)\n    print(\"邻接表（双向道路）：\")\n    for node,links in graph.items():\n        print(node+\": \"+(\", \".join(f\"{n}({w})\" for n,w in links) if links else \"无\"))\n    print(f\"方法：{mode} | 路径：{show(path) if path is not None else 'None'}\")\n    print(f\"边数：{len(path)-1 if path is not None else 'None'} | 总权重：{cost if cost is not None else 'None'}\")\n    print(f\"访问顺序：{show(explored)}\")\n    print(\"大圆表示路径中的节点，连线为所有道路。\")\n    draw(graph,roads,path)\n\nexperiment(nodes,edges,start,target,mode)",
+        "hints": [
+          "BFS队首还未处理时，不能先从队尾深入。",
+          "固定按层访问才保证等权最短边数。",
+          "恢复 node=queue.popleft()，保留入队时记录parent。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "nodes": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ],
+              "edges": [
+                "A-B",
+                "B-C",
+                "A-D",
+                "D-E",
+                "E-C"
+              ],
+              "start": "A",
+              "target": "C",
+              "mode": "bfs"
+            },
+            "output": "邻接表（双向道路）：\nA: B(1), D(1)\nB: A(1), C(1)\nC: B(1), E(1)\nD: A(1), E(1)\nE: C(1), D(1)\nF: 无\n方法：bfs | 路径：[A, B, C]\n边数：2 | 总权重：2\n访问顺序：[A, B, D, C]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60), D@(415, 60), E@(55, 170), F@(175, 170)\nLINE 55 60 175 60\nLINE 55 60 415 60\nLINE 175 60 295 60\nLINE 295 60 55 170\nLINE 415 60 55 170\nDOT 55 60 14\nDOT 175 60 14\nDOT 295 60 14\nDOT 415 60 6\nDOT 55 170 6\nDOT 175 170 6"
+          },
+          {
+            "inputs": {
+              "nodes": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E"
+              ],
+              "edges": [
+                "A-B",
+                "B-E",
+                "A-C",
+                "C-D",
+                "D-E"
+              ],
+              "start": "A",
+              "target": "E",
+              "mode": "bfs"
+            },
+            "output": "邻接表（双向道路）：\nA: B(1), C(1)\nB: A(1), E(1)\nC: A(1), D(1)\nD: C(1), E(1)\nE: B(1), D(1)\n方法：bfs | 路径：[A, B, E]\n边数：2 | 总权重：2\n访问顺序：[A, B, C, E]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60), D@(415, 60), E@(55, 170)\nLINE 55 60 175 60\nLINE 55 60 295 60\nLINE 175 60 55 170\nLINE 295 60 415 60\nLINE 415 60 55 170\nDOT 55 60 14\nDOT 175 60 14\nDOT 295 60 6\nDOT 415 60 6\nDOT 55 170 14"
+          },
+          {
+            "inputs": {
+              "nodes": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F"
+              ],
+              "edges": [
+                "A-B",
+                "B-C",
+                "A-D",
+                "D-E",
+                "E-C"
+              ],
+              "start": "A",
+              "target": "F",
+              "mode": "bfs"
+            },
+            "output": "邻接表（双向道路）：\nA: B(1), D(1)\nB: A(1), C(1)\nC: B(1), E(1)\nD: A(1), E(1)\nE: C(1), D(1)\nF: 无\n方法：bfs | 路径：None\n边数：None | 总权重：None\n访问顺序：[A, B, D, C, E]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60), D@(415, 60), E@(55, 170), F@(175, 170)\nLINE 55 60 175 60\nLINE 55 60 415 60\nLINE 175 60 295 60\nLINE 295 60 55 170\nLINE 415 60 55 170\nDOT 55 60 6\nDOT 175 60 6\nDOT 295 60 6\nDOT 415 60 6\nDOT 55 170 6\nDOT 175 170 6"
+          },
+          {
+            "inputs": {
+              "nodes": [
+                "A"
+              ],
+              "edges": [],
+              "start": "A",
+              "target": "A",
+              "mode": "bfs"
+            },
+            "output": "邻接表（双向道路）：\nA: 无\n方法：bfs | 路径：[A]\n边数：0 | 总权重：0\n访问顺序：[A]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60)\nDOT 55 60 14"
+          },
+          {
+            "inputs": {
+              "nodes": [
+                "A",
+                "B"
+              ],
+              "edges": [
+                "A-B",
+                "B-A"
+              ],
+              "start": "A",
+              "target": "B",
+              "mode": "bfs"
+            },
+            "output": "道路不能重复。"
+          },
+          {
+            "inputs": {
+              "nodes": [
+                "A",
+                "B"
+              ],
+              "edges": [
+                "A-C"
+              ],
+              "start": "A",
+              "target": "B",
+              "mode": "bfs"
+            },
+            "output": "道路端点必须是两个不同的已知节点。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给自己的地图向导取名，修复算法被固定为bfs的问题。用等权图验证A至C两步，再使用带权A-C:3、A-B:1、B-C:1，比较BFS明确拒绝和Dijkstra选择权重2，设计一种新的道路或不可达案例，说明边数与累计路长的区别。",
+      "starter": "import re\nfrom collections import deque\nfrom heapq import heappush, heappop\n\ndef build_graph(nodes,edges):\n    if not 1<=len(nodes)<=12 or len(set(nodes))!=len(nodes) or any(not re.fullmatch(r\"[A-L]\",n) for n in nodes):\n        return None,[],\"节点须为不重复的A至L（至少1个）。\"\n    graph={n:[] for n in sorted(nodes)}\n    normalized={}\n    for line in edges:\n        match=re.fullmatch(r\"([A-L])-([A-L])(?::([1-9]))?\",line)\n        if not match:\n            return None,[],\"道路格式为A-B或A-B:1至9。\"\n        a,b,raw=match.groups()\n        if a==b or a not in graph or b not in graph:\n            return None,[],\"道路端点必须是两个不同的已知节点。\"\n        key=tuple(sorted((a,b)))\n        if key in normalized:\n            return None,[],\"道路不能重复。\"\n        normalized[key]=int(raw or 1)\n    for (a,b),weight in sorted(normalized.items()):\n        graph[a].append((b,weight));graph[b].append((a,weight))\n    for n in graph:graph[n].sort()\n    return graph,[(a,b,w) for (a,b),w in sorted(normalized.items())],\"\"\n\ndef restore(parent,target):\n    path=[];p=target\n    while p is not None:\n        path.append(p);p=parent[p]\n    return list(reversed(path))\n\ndef bfs(graph,start,target):\n    queue=deque([start]);parent={start:None};explored=[]\n    while queue:\n        node=queue.popleft();explored.append(node)\n        if node==target:\n            path=restore(parent,target)\n            return path,len(path)-1,explored\n        for nb,weight in graph[node]:\n            if nb not in parent:\n                parent[nb]=node;queue.append(nb)\n    return None,None,explored\n\ndef dijkstra(graph,start,target):\n    heap=[(0,start)];dist={start:0};parent={start:None};expanded=set();explored=[]\n    while heap:\n        total,node=heappop(heap)\n        if node in expanded or total!=dist[node]:\n            continue\n        expanded.add(node);explored.append(node)\n        if node==target:\n            return restore(parent,target),total,explored\n        for nb,weight in graph[node]:\n            cost=total+weight\n            if nb not in dist or cost<dist[nb]:\n                dist[nb]=cost;parent[nb]=node\n                heappush(heap,(cost,nb))\n    return None,None,explored\n\ndef show(items):\n    return \"[\"+\", \".join(items)+\"]\"\n\ndef draw(graph,edges,path):\n    pos={n:(55+120*(i%4),60+110*(i//4)) for i,n in enumerate(graph)}\n    print(\"节点坐标：\" + \", \".join(f\"{n}@{pos[n]}\" for n in graph))\n    for a,b,weight in edges:\n        x,y=pos[a];nx,ny=pos[b];print(f\"LINE {x} {y} {nx} {ny}\")\n    for node,(x,y) in pos.items():\n        radius=14 if path is not None and node in path else 6\n        print(f\"DOT {x} {y} {radius}\")\n\ndef experiment(nodes,edges,start,target,mode):\n    graph,roads,error=build_graph(nodes,edges)\n    if error:\n        print(error);return\n    if start not in graph or target not in graph:\n        print(\"起点和终点须为已知节点。\");return\n    mode = \"bfs\"  # TODO: 使用实际选择的算法\n    if mode not in (\"bfs\",\"dijkstra\"):\n        print(\"算法请输入 bfs 或 dijkstra。\");return\n    if mode == \"bfs\" and any(weight != 1 for a,b,weight in roads):\n        print(\"道路不全等权：不能声称BFS最短权重，请选dijkstra。\");return\n    path,cost,explored=bfs(graph,start,target) if mode==\"bfs\" else dijkstra(graph,start,target)\n    print(\"邻接表（双向道路）：\")\n    for node,links in graph.items():\n        print(node+\": \"+(\", \".join(f\"{n}({w})\" for n,w in links) if links else \"无\"))\n    print(f\"方法：{mode} | 路径：{show(path) if path is not None else 'None'}\")\n    print(f\"边数：{len(path)-1 if path is not None else 'None'} | 总权重：{cost if cost is not None else 'None'}\")\n    print(f\"访问顺序：{show(explored)}\")\n    print(\"大圆表示路径中的节点，连线为所有道路。\")\n    draw(graph,roads,path)\n\nexperiment(nodes,edges,start,target,mode)"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+FAILED TimeoutError: page.waitForFunction: Timeout 60000ms exceeded.
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 60000ms exceeded.
+    at waitOutput (/tmp/kc-p2-u3-project-prototype/run-private-classroom.mjs:17:38)
+    at /tmp/kc-p2-u3-project-prototype/run-private-classroom.mjs:30:57 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0

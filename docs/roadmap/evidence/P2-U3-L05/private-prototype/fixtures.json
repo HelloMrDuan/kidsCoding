@@ -1,0 +1,182 @@
+{
+  "reference": "def maximum(values,lo,hi,level,trace):\n    if hi-lo == 1:\n        answer = values[lo]\n    else:\n        mid=(lo+hi)//2\n        a=maximum(values,lo,mid,level+1,trace)\n        b=maximum(values,mid,hi,level+1,trace)\n        answer=max(a,b)\n    trace.append([lo,hi,answer,level])\n    return answer\n\ndef draw_tree(trace,n):\n    nodes=sorted(trace,key=lambda item:(item[3],item[0]))\n    def bounds(lo,hi,level):\n        return 30+420*lo//n,30+420*hi//n,30+level*65\n    for lo,hi,value,level in nodes:\n        x1,x2,y=bounds(lo,hi,level)\n        print(f\"POLYGON {x1+2},{y} {x2-2},{y} {x2-2},{y+30} {x1+2},{y+30}\")\n        if hi-lo>1:\n            mid=(lo+hi)//2\n            parent=(x1+x2)//2\n            for a,b in [(lo,mid),(mid,hi)]:\n                cx1,cx2,cy=bounds(a,b,level+1)\n                print(f\"LINE {parent} {y+30} {(cx1+cx2)//2} {cy}\")\n\ndef experiment(values):\n    if not values:\n        print(\"空数组没有最大值，请输入至少一个数字。\")\n        return\n    before=values.copy()\n    trace=[]\n    answer=maximum(values,0,len(values),0,trace)\n    count=len(trace)\n    print(f\"原始：{before}\")\n    print(f\"最大值：{answer}\")\n    for lo,hi,value,level in trace:\n        print(f\"区间 [{lo},{hi}) | 层 {level} | 最大 {value}\")\n    print(f\"递归调用次数：{count}\")\n    print(f\"原始列表保留：{'是' if values==before else '否'}\")\n    print(\"图按层展示左右半区间，方框宽度为区间大小；区间结果见文字。\")\n    draw_tree(trace,len(values))\n\nexperiment(values)",
+  "lesson": {
+    "id": "P2-U3-L05",
+    "title": "分治寻找最大值",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "汉诺塔和迷宫把大问题拆成递归的子问题。这次把匿名数字列表分成两半，分别找最大值，再合并。",
+    "objectives": [
+      "递归处理半开区间[lo,hi)，单个元素时返回该元素，空数组入口给明确提示。",
+      "左右子区间分别求最大，再比较两者，验证全负数组[-5,-2,-8]的最大为-2。",
+      "统计真实递归调用并解释分治树为何仍需看每个元素，不把分治说成一定比线性更快。"
+    ],
+    "story": "分治队拿到一组虚拟分数，需要找到最大值。两组成员各负责半段，返回局部最大值后再比较。分数也可能为负，不能擅自把0当候选。",
+    "concept": "区间[lo,hi)包含lo但不包含hi，mid把非空区间分成两个更小的非空部分。单项区间直接返回值；左右结果用 max 合并。空列表无最大值，应先拒绝。对n项完整分治树有n个叶、n-1个内部节点，共2n-1次调用；仍访问全体元素，比较数是n-1，不保证比线性更快。图中方框宽度为区间，不是数值，实际局部最大值在文字输出。",
+    "summary": "分治先拆分，递归到一个元素，再合并左右答案。全负数据也应从真实元素取值；空输入拒绝。调用次数和每次比较的真实意义比单次时间更重要。",
+    "next": {
+      "id": "P2-U3-L06",
+      "title": "迷宫自动寻路器"
+    },
+    "fields": [
+      {
+        "key": "values",
+        "label": "匿名数字（逗号分隔，最多12项）",
+        "kind": "numbers",
+        "initial": "-5,-2,-8"
+      }
+    ],
+    "demo": {
+      "source": "def maximum(values,lo,hi,level,trace):\n    if hi-lo == 1:\n        answer = values[lo]\n    else:\n        mid=(lo+hi)//2\n        a=maximum(values,lo,mid,level+1,trace)\n        b=maximum(values,mid,hi,level+1,trace)\n        answer=max(a,b)\n    trace.append([lo,hi,answer,level])\n    return answer\n\ndef draw_tree(trace,n):\n    nodes=sorted(trace,key=lambda item:(item[3],item[0]))\n    def bounds(lo,hi,level):\n        return 30+420*lo//n,30+420*hi//n,30+level*65\n    for lo,hi,value,level in nodes:\n        x1,x2,y=bounds(lo,hi,level)\n        print(f\"POLYGON {x1+2},{y} {x2-2},{y} {x2-2},{y+30} {x1+2},{y+30}\")\n        if hi-lo>1:\n            mid=(lo+hi)//2\n            parent=(x1+x2)//2\n            for a,b in [(lo,mid),(mid,hi)]:\n                cx1,cx2,cy=bounds(a,b,level+1)\n                print(f\"LINE {parent} {y+30} {(cx1+cx2)//2} {cy}\")\n\ndef experiment(values):\n    if not values:\n        print(\"空数组没有最大值，请输入至少一个数字。\")\n        return\n    before=values.copy()\n    trace=[]\n    answer=maximum(values,0,len(values),0,trace)\n    count=len(trace)\n    print(f\"原始：{before}\")\n    print(f\"最大值：{answer}\")\n    for lo,hi,value,level in trace:\n        print(f\"区间 [{lo},{hi}) | 层 {level} | 最大 {value}\")\n    print(f\"递归调用次数：{count}\")\n    print(f\"原始列表保留：{'是' if values==before else '否'}\")\n    print(\"图按层展示左右半区间，方框宽度为区间大小；区间结果见文字。\")\n    draw_tree(trace,len(values))\n\nexperiment(values)",
+      "inputs": {
+        "values": [
+          -5,
+          -2,
+          -8
+        ]
+      }
+    },
+    "gates": [
+      {
+        "title": "最大值不能凭空设成0",
+        "prompt": "错误版单元素返回 max(0,该元素)，把全负数组的最大值错成0。修复单项出口，检查负数、单个负数和空数组。",
+        "starter": "def maximum(values,lo,hi,level,trace):\n    if hi-lo == 1:\n        answer = max(0,values[lo])\n    else:\n        mid=(lo+hi)//2\n        a=maximum(values,lo,mid,level+1,trace)\n        b=maximum(values,mid,hi,level+1,trace)\n        answer=max(a,b)\n    trace.append([lo,hi,answer,level])\n    return answer\n\ndef draw_tree(trace,n):\n    nodes=sorted(trace,key=lambda item:(item[3],item[0]))\n    def bounds(lo,hi,level):\n        return 30+420*lo//n,30+420*hi//n,30+level*65\n    for lo,hi,value,level in nodes:\n        x1,x2,y=bounds(lo,hi,level)\n        print(f\"POLYGON {x1+2},{y} {x2-2},{y} {x2-2},{y+30} {x1+2},{y+30}\")\n        if hi-lo>1:\n            mid=(lo+hi)//2\n            parent=(x1+x2)//2\n            for a,b in [(lo,mid),(mid,hi)]:\n                cx1,cx2,cy=bounds(a,b,level+1)\n                print(f\"LINE {parent} {y+30} {(cx1+cx2)//2} {cy}\")\n\ndef experiment(values):\n    if not values:\n        print(\"空数组没有最大值，请输入至少一个数字。\")\n        return\n    before=values.copy()\n    trace=[]\n    answer=maximum(values,0,len(values),0,trace)\n    count=len(trace)\n    print(f\"原始：{before}\")\n    print(f\"最大值：{answer}\")\n    for lo,hi,value,level in trace:\n        print(f\"区间 [{lo},{hi}) | 层 {level} | 最大 {value}\")\n    print(f\"递归调用次数：{count}\")\n    print(f\"原始列表保留：{'是' if values==before else '否'}\")\n    print(\"图按层展示左右半区间，方框宽度为区间大小；区间结果见文字。\")\n    draw_tree(trace,len(values))\n\nexperiment(values)",
+        "hints": [
+          "最大值必须来自原始列表中的某个数字。",
+          "单个负数的最大值就是它自己。",
+          "单项递归出口恢复 answer = values[lo]，空数组仍先提示。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "values": [
+                -5,
+                -2,
+                -8
+              ]
+            },
+            "output": "原始：[-5, -2, -8]\n最大值：-2\n区间 [0,1) | 层 1 | 最大 -5\n区间 [1,2) | 层 2 | 最大 -2\n区间 [2,3) | 层 2 | 最大 -8\n区间 [1,3) | 层 1 | 最大 -2\n区间 [0,3) | 层 0 | 最大 -2\n递归调用次数：5\n原始列表保留：是\n图按层展示左右半区间，方框宽度为区间大小；区间结果见文字。\nPOLYGON 32,30 448,30 448,60 32,60\nLINE 240 60 100 95\nLINE 240 60 310 95\nPOLYGON 32,95 168,95 168,125 32,125\nPOLYGON 172,95 448,95 448,125 172,125\nLINE 310 125 240 160\nLINE 310 125 380 160\nPOLYGON 172,160 308,160 308,190 172,190\nPOLYGON 312,160 448,160 448,190 312,190"
+          },
+          {
+            "inputs": {
+              "values": [
+                -9
+              ]
+            },
+            "output": "原始：[-9]\n最大值：-9\n区间 [0,1) | 层 0 | 最大 -9\n递归调用次数：1\n原始列表保留：是\n图按层展示左右半区间，方框宽度为区间大小；区间结果见文字。\nPOLYGON 32,30 448,30 448,60 32,60"
+          },
+          {
+            "inputs": {
+              "values": [
+                -1,
+                -3,
+                -1
+              ]
+            },
+            "output": "原始：[-1, -3, -1]\n最大值：-1\n区间 [0,1) | 层 1 | 最大 -1\n区间 [1,2) | 层 2 | 最大 -3\n区间 [2,3) | 层 2 | 最大 -1\n区间 [1,3) | 层 1 | 最大 -1\n区间 [0,3) | 层 0 | 最大 -1\n递归调用次数：5\n原始列表保留：是\n图按层展示左右半区间，方框宽度为区间大小；区间结果见文字。\nPOLYGON 32,30 448,30 448,60 32,60\nLINE 240 60 100 95\nLINE 240 60 310 95\nPOLYGON 32,95 168,95 168,125 32,125\nPOLYGON 172,95 448,95 448,125 172,125\nLINE 310 125 240 160\nLINE 310 125 380 160\nPOLYGON 172,160 308,160 308,190 172,190\nPOLYGON 312,160 448,160 448,190 312,190"
+          },
+          {
+            "inputs": {
+              "values": [
+                0,
+                -2
+              ]
+            },
+            "output": "原始：[0, -2]\n最大值：0\n区间 [0,1) | 层 1 | 最大 0\n区间 [1,2) | 层 1 | 最大 -2\n区间 [0,2) | 层 0 | 最大 0\n递归调用次数：3\n原始列表保留：是\n图按层展示左右半区间，方框宽度为区间大小；区间结果见文字。\nPOLYGON 32,30 448,30 448,60 32,60\nLINE 240 60 135 95\nLINE 240 60 345 95\nPOLYGON 32,95 238,95 238,125 32,125\nPOLYGON 242,95 448,95 448,125 242,125"
+          },
+          {
+            "inputs": {
+              "values": [
+                3,
+                1,
+                2
+              ]
+            },
+            "output": "原始：[3, 1, 2]\n最大值：3\n区间 [0,1) | 层 1 | 最大 3\n区间 [1,2) | 层 2 | 最大 1\n区间 [2,3) | 层 2 | 最大 2\n区间 [1,3) | 层 1 | 最大 2\n区间 [0,3) | 层 0 | 最大 3\n递归调用次数：5\n原始列表保留：是\n图按层展示左右半区间，方框宽度为区间大小；区间结果见文字。\nPOLYGON 32,30 448,30 448,60 32,60\nLINE 240 60 100 95\nLINE 240 60 310 95\nPOLYGON 32,95 168,95 168,125 32,125\nPOLYGON 172,95 448,95 448,125 172,125\nLINE 310 125 240 160\nLINE 310 125 380 160\nPOLYGON 172,160 308,160 308,190 172,190\nPOLYGON 312,160 448,160 448,190 312,190"
+          },
+          {
+            "inputs": {
+              "values": []
+            },
+            "output": "空数组没有最大值，请输入至少一个数字。"
+          }
+        ]
+      },
+      {
+        "title": "左右两半都需要合并",
+        "prompt": "错误版虽然递归右半却只返回左半结果；最大值在右半时错误。修复合并，测试奇数长度、重复最大值和最大值在不同位置。",
+        "starter": "def maximum(values,lo,hi,level,trace):\n    if hi-lo == 1:\n        answer = values[lo]\n    else:\n        mid=(lo+hi)//2\n        a=maximum(values,lo,mid,level+1,trace)\n        b=maximum(values,mid,hi,level+1,trace)\n        answer=a\n    trace.append([lo,hi,answer,level])\n    return answer\n\ndef draw_tree(trace,n):\n    nodes=sorted(trace,key=lambda item:(item[3],item[0]))\n    def bounds(lo,hi,level):\n        return 30+420*lo//n,30+420*hi//n,30+level*65\n    for lo,hi,value,level in nodes:\n        x1,x2,y=bounds(lo,hi,level)\n        print(f\"POLYGON {x1+2},{y} {x2-2},{y} {x2-2},{y+30} {x1+2},{y+30}\")\n        if hi-lo>1:\n            mid=(lo+hi)//2\n            parent=(x1+x2)//2\n            for a,b in [(lo,mid),(mid,hi)]:\n                cx1,cx2,cy=bounds(a,b,level+1)\n                print(f\"LINE {parent} {y+30} {(cx1+cx2)//2} {cy}\")\n\ndef experiment(values):\n    if not values:\n        print(\"空数组没有最大值，请输入至少一个数字。\")\n        return\n    before=values.copy()\n    trace=[]\n    answer=maximum(values,0,len(values),0,trace)\n    count=len(trace)\n    print(f\"原始：{before}\")\n    print(f\"最大值：{answer}\")\n    for lo,hi,value,level in trace:\n        print(f\"区间 [{lo},{hi}) | 层 {level} | 最大 {value}\")\n    print(f\"递归调用次数：{count}\")\n    print(f\"原始列表保留：{'是' if values==before else '否'}\")\n    print(\"图按层展示左右半区间，方框宽度为区间大小；区间结果见文字。\")\n    draw_tree(trace,len(values))\n\nexperiment(values)",
+        "hints": [
+          "递归左半与右半各得到一个局部最大值。",
+          "不能只保留左侧答案。",
+          "将 answer=a 改为 answer=max(a,b)，继续记录真实区间结果。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "values": [
+                -5,
+                -8,
+                -2
+              ]
+            },
+            "output": "原始：[-5, -8, -2]\n最大值：-2\n区间 [0,1) | 层 1 | 最大 -5\n区间 [1,2) | 层 2 | 最大 -8\n区间 [2,3) | 层 2 | 最大 -2\n区间 [1,3) | 层 1 | 最大 -2\n区间 [0,3) | 层 0 | 最大 -2\n递归调用次数：5\n原始列表保留：是\n图按层展示左右半区间，方框宽度为区间大小；区间结果见文字。\nPOLYGON 32,30 448,30 448,60 32,60\nLINE 240 60 100 95\nLINE 240 60 310 95\nPOLYGON 32,95 168,95 168,125 32,125\nPOLYGON 172,95 448,95 448,125 172,125\nLINE 310 125 240 160\nLINE 310 125 380 160\nPOLYGON 172,160 308,160 308,190 172,190\nPOLYGON 312,160 448,160 448,190 312,190"
+          },
+          {
+            "inputs": {
+              "values": [
+                1,
+                9
+              ]
+            },
+            "output": "原始：[1, 9]\n最大值：9\n区间 [0,1) | 层 1 | 最大 1\n区间 [1,2) | 层 1 | 最大 9\n区间 [0,2) | 层 0 | 最大 9\n递归调用次数：3\n原始列表保留：是\n图按层展示左右半区间，方框宽度为区间大小；区间结果见文字。\nPOLYGON 32,30 448,30 448,60 32,60\nLINE 240 60 135 95\nLINE 240 60 345 95\nPOLYGON 32,95 238,95 238,125 32,125\nPOLYGON 242,95 448,95 448,125 242,125"
+          },
+          {
+            "inputs": {
+              "values": [
+                4,
+                9,
+                2,
+                5,
+                12
+              ]
+            },
+            "output": "原始：[4, 9, 2, 5, 12]\n最大值：12\n区间 [0,1) | 层 2 | 最大 4\n区间 [1,2) | 层 2 | 最大 9\n区间 [0,2) | 层 1 | 最大 9\n区间 [2,3) | 层 2 | 最大 2\n区间 [3,4) | 层 3 | 最大 5\n区间 [4,5) | 层 3 | 最大 12\n区间 [3,5) | 层 2 | 最大 12\n区间 [2,5) | 层 1 | 最大 12\n区间 [0,5) | 层 0 | 最大 12\n递归调用次数：9\n原始列表保留：是\n图按层展示左右半区间，方框宽度为区间大小；区间结果见文字。\nPOLYGON 32,30 448,30 448,60 32,60\nLINE 240 60 114 95\nLINE 240 60 324 95\nPOLYGON 32,95 196,95 196,125 32,125\nLINE 114 125 72 160\nLINE 114 125 156 160\nPOLYGON 200,95 448,95 448,125 200,125\nLINE 324 125 240 160\nLINE 324 125 366 160\nPOLYGON 32,160 112,160 112,190 32,190\nPOLYGON 116,160 196,160 196,190 116,190\nPOLYGON 200,160 280,160 280,190 200,190\nPOLYGON 284,160 448,160 448,190 284,190\nLINE 366 190 324 225\nLINE 366 190 408 225\nPOLYGON 284,225 364,225 364,255 284,255\nPOLYGON 368,225 448,225 448,255 368,255"
+          },
+          {
+            "inputs": {
+              "values": [
+                8,
+                8,
+                2
+              ]
+            },
+            "output": "原始：[8, 8, 2]\n最大值：8\n区间 [0,1) | 层 1 | 最大 8\n区间 [1,2) | 层 2 | 最大 8\n区间 [2,3) | 层 2 | 最大 2\n区间 [1,3) | 层 1 | 最大 8\n区间 [0,3) | 层 0 | 最大 8\n递归调用次数：5\n原始列表保留：是\n图按层展示左右半区间，方框宽度为区间大小；区间结果见文字。\nPOLYGON 32,30 448,30 448,60 32,60\nLINE 240 60 100 95\nLINE 240 60 310 95\nPOLYGON 32,95 168,95 168,125 32,125\nPOLYGON 172,95 448,95 448,125 172,125\nLINE 310 125 240 160\nLINE 310 125 380 160\nPOLYGON 172,160 308,160 308,190 172,190\nPOLYGON 312,160 448,160 448,190 312,190"
+          },
+          {
+            "inputs": {
+              "values": [
+                6,
+                2,
+                -5
+              ]
+            },
+            "output": "原始：[6, 2, -5]\n最大值：6\n区间 [0,1) | 层 1 | 最大 6\n区间 [1,2) | 层 2 | 最大 2\n区间 [2,3) | 层 2 | 最大 -5\n区间 [1,3) | 层 1 | 最大 2\n区间 [0,3) | 层 0 | 最大 6\n递归调用次数：5\n原始列表保留：是\n图按层展示左右半区间，方框宽度为区间大小；区间结果见文字。\nPOLYGON 32,30 448,30 448,60 32,60\nLINE 240 60 100 95\nLINE 240 60 310 95\nPOLYGON 32,95 168,95 168,125 32,125\nPOLYGON 172,95 448,95 448,125 172,125\nLINE 310 125 240 160\nLINE 310 125 380 160\nPOLYGON 172,160 308,160 308,190 172,190\nPOLYGON 312,160 448,160 448,190 312,190"
+          },
+          {
+            "inputs": {
+              "values": [
+                7
+              ]
+            },
+            "output": "原始：[7]\n最大值：7\n区间 [0,1) | 层 0 | 最大 7\n递归调用次数：1\n原始列表保留：是\n图按层展示左右半区间，方框宽度为区间大小；区间结果见文字。\nPOLYGON 32,30 448,30 448,60 32,60"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给分治实验取名，修复固定0的调用次数，使次数来自实际递归记录。比较1、3、6、12项以及全负、重复和空数组，核对2n-1和区间树，解释为何仍需访问每个元素。",
+      "starter": "def maximum(values,lo,hi,level,trace):\n    if hi-lo == 1:\n        answer = values[lo]\n    else:\n        mid=(lo+hi)//2\n        a=maximum(values,lo,mid,level+1,trace)\n        b=maximum(values,mid,hi,level+1,trace)\n        answer=max(a,b)\n    trace.append([lo,hi,answer,level])\n    return answer\n\ndef draw_tree(trace,n):\n    nodes=sorted(trace,key=lambda item:(item[3],item[0]))\n    def bounds(lo,hi,level):\n        return 30+420*lo//n,30+420*hi//n,30+level*65\n    for lo,hi,value,level in nodes:\n        x1,x2,y=bounds(lo,hi,level)\n        print(f\"POLYGON {x1+2},{y} {x2-2},{y} {x2-2},{y+30} {x1+2},{y+30}\")\n        if hi-lo>1:\n            mid=(lo+hi)//2\n            parent=(x1+x2)//2\n            for a,b in [(lo,mid),(mid,hi)]:\n                cx1,cx2,cy=bounds(a,b,level+1)\n                print(f\"LINE {parent} {y+30} {(cx1+cx2)//2} {cy}\")\n\ndef experiment(values):\n    if not values:\n        print(\"空数组没有最大值，请输入至少一个数字。\")\n        return\n    before=values.copy()\n    trace=[]\n    answer=maximum(values,0,len(values),0,trace)\n    count=0  # TODO: 统计每次真实递归返回记录\n    print(f\"原始：{before}\")\n    print(f\"最大值：{answer}\")\n    for lo,hi,value,level in trace:\n        print(f\"区间 [{lo},{hi}) | 层 {level} | 最大 {value}\")\n    print(f\"递归调用次数：{count}\")\n    print(f\"原始列表保留：{'是' if values==before else '否'}\")\n    print(\"图按层展示左右半区间，方框宽度为区间大小；区间结果见文字。\")\n    draw_tree(trace,len(values))\n\nexperiment(values)"
+    }
+  }
+}

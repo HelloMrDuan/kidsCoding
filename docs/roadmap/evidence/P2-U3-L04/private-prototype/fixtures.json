@@ -1,0 +1,258 @@
+{
+  "reference": "from collections import deque\nimport re\n\ndef parse_grid(rows):\n    if not 1<=len(rows)<=5 or not 1<=len(rows[0])<=5:\n        return None\n    width=len(rows[0])\n    if any(len(r)!=width or any(ch not in \"01\" for ch in r) for r in rows):\n        return None\n    return [[int(ch) for ch in r] for r in rows]\n\ndef walkable(grid,r,c):\n    return 0<=r<len(grid) and 0<=c<len(grid[0]) and grid[r][c]==0\n\ndef neighbors(grid,point):\n    r,c=point\n    return [(r+dr,c+dc) for dr,dc in [(-1,0),(0,-1),(0,1),(1,0)] if walkable(grid,r+dr,c+dc)]\n\ndef bfs(grid,start,goals):\n    queue=deque([start])\n    parent={start:None}\n    explored=[]\n    while queue:\n        point=queue.popleft()\n        explored.append(list(point))\n        if point in goals:\n            path=[]\n            p=point\n            while p is not None:\n                path.append(list(p))\n                p=parent[p]\n            return list(reversed(path)),explored\n        for nb in neighbors(grid,point):\n            if nb not in parent:\n                parent[nb]=point\n                queue.append(nb)\n    return None,explored\n\ndef dfs(grid,start,goals):\n    visited=set()\n    def visit(point):\n        if point in visited:\n            return None\n        visited.add(point)\n        if point in goals:\n            return [list(point)]\n        for nb in neighbors(grid,point):\n            child=visit(nb)\n            if child is not None:\n                return [list(point)]+child\n        return None\n    return visit(start)\n\ndef draw_map(grid,start,goals,explored,path):\n    h,w=len(grid),len(grid[0]);cell=min(60,420//w,300//h)\n    x0,y0=(480-cell*w)//2,(360-cell*h)//2\n    def xy(r,c):return x0+c*cell+cell//2,y0+r*cell+cell//2\n    for r in range(h):\n        for c in range(w):\n            b=grid[r][c]\n            x,y=x0+c*cell,y0+r*cell\n            print(f\"POLYGON {x},{y} {x+cell},{y} {x+cell},{y+cell} {x},{y+cell}\")\n            if b:\n                print(f\"LINE {x+8} {y+8} {x+cell-8} {y+cell-8}\")\n                print(f\"LINE {x+cell-8} {y+8} {x+8} {y+cell-8}\")\n    for r,c in explored:\n        x,y=xy(r,c);print(f\"DOT {x} {y} 4\")\n    if path:\n        for a,b in zip(path,path[1:]):\n            x,y=xy(*a);nx,ny=xy(*b);print(f\"LINE {x} {y} {nx} {ny}\")\n    x,y=xy(*start);print(f\"DOT {x} {y} 14\")\n    for point in sorted(goals):\n        x,y=xy(*point);print(f\"DOT {x} {y} 10\")\n\ndef experiment(rows,sr,sc,exits):\n    grid=parse_grid(rows)\n    if grid is None:\n        print(\"地图须为1至5行、1至5列等宽的0/1字符串。\")\n        return\n    if not walkable(grid,sr,sc):\n        print(\"起点必须在地图内且可走。\")\n        return\n    if not 1<=len(exits)<=4:\n        print(\"请输入1至4个出口坐标（行:列）。\")\n        return\n    goals=set()\n    for goal in exits:\n        pieces=goal.split(\":\")\n        if len(pieces)!=2 or any(not re.fullmatch(r\"-?[0-9]+\",p) for p in pieces):\n            print(\"出口格式须为行:列。\")\n            return\n        r,c=map(int,pieces)\n        if not walkable(grid,r,c):\n            print(\"全部出口必须在地图内且可走。\")\n            return\n        goals.add((r,c))\n    path,explored=bfs(grid,(sr,sc),goals)\n    other=dfs(grid,(sr,sc),goals)\n    pl=len(path)-1 if path is not None else None\n    dl=len(other)-1 if other is not None else None\n    print(f\"出口：{[list(p) for p in sorted(goals)]}\")\n    print(f\"BFS路径：{path}\")\n    print(f\"DFS路径：{other}\")\n    print(f\"BFS步数：{pl}，DFS步数：{dl}\")\n    print(f\"BFS不长于DFS：{'同无解' if pl is None and dl is None else '是' if pl is not None and dl is not None and pl<=dl else '否'}\")\n    print(f\"BFS探索顺序：{explored}\")\n    print(\"叉号障碍，小点探索，大圆起点，中圆出口，连线是BFS路径。\")\n    draw_map(grid,(sr,sc),goals,explored,path)\n\nexperiment(rows,sr,sc,exits)",
+  "lesson": {
+    "id": "P2-U3-L04",
+    "title": "广度优先找最短路",
+    "minutes": 40,
+    "theme": "geometry",
+    "recap": "DFS回溯可以找到可达出口，但不一定是最短路线。救援机器人在每一步代价相同的网格里希望走最少的格子。",
+    "objectives": [
+      "用FIFO队列按距离一层层访问，入队时记录 parent。",
+      "从出口沿 parent 反向追溯并翻转为起点至出口的合法路径，比较DFS。",
+      "添加多个候选出口，选择最近的任意出口；测试同起点、无解与边界。"
+    ],
+    "story": "机器人要救援迷路伙伴。每次移动到相邻空格消耗相同的一步；可以比较深度优先找到的路径与广度优先找到的最短路径。",
+    "concept": "BFS从起点按层访问，利用deque append/popleft保证先发现的先处理。首次入队就记录父节点；第一次处理任一出口时，路径步数已经是等权网格的最少步数。沿父节点从出口回到起点后要反转。DFS按深度可能走远路，stack pop不是BFS。多个出口取距离最小，若同距按固定遍历次序选其中一个。无解两者None。",
+    "summary": "FIFO确保按距离一层层扩展，parent保证可回溯路径。最短结论只用于每步等权的地图；多出口先找到任一出口即可。",
+    "next": {
+      "id": "P2-U3-L05",
+      "title": "分治寻找最大值"
+    },
+    "fields": [
+      {
+        "key": "rows",
+        "label": "迷宫行（0可走1障碍，最多5×5）",
+        "kind": "texts",
+        "initial": "000,010,000"
+      },
+      {
+        "key": "sr",
+        "label": "起点行",
+        "kind": "number",
+        "initial": "0"
+      },
+      {
+        "key": "sc",
+        "label": "起点列",
+        "kind": "number",
+        "initial": "0"
+      },
+      {
+        "key": "exits",
+        "label": "出口行:列（逗号分隔，最多4个）",
+        "kind": "texts",
+        "initial": "0:2"
+      }
+    ],
+    "demo": {
+      "source": "from collections import deque\nimport re\n\ndef parse_grid(rows):\n    if not 1<=len(rows)<=5 or not 1<=len(rows[0])<=5:\n        return None\n    width=len(rows[0])\n    if any(len(r)!=width or any(ch not in \"01\" for ch in r) for r in rows):\n        return None\n    return [[int(ch) for ch in r] for r in rows]\n\ndef walkable(grid,r,c):\n    return 0<=r<len(grid) and 0<=c<len(grid[0]) and grid[r][c]==0\n\ndef neighbors(grid,point):\n    r,c=point\n    return [(r+dr,c+dc) for dr,dc in [(-1,0),(0,-1),(0,1),(1,0)] if walkable(grid,r+dr,c+dc)]\n\ndef bfs(grid,start,goals):\n    queue=deque([start])\n    parent={start:None}\n    explored=[]\n    while queue:\n        point=queue.popleft()\n        explored.append(list(point))\n        if point in goals:\n            path=[]\n            p=point\n            while p is not None:\n                path.append(list(p))\n                p=parent[p]\n            return list(reversed(path)),explored\n        for nb in neighbors(grid,point):\n            if nb not in parent:\n                parent[nb]=point\n                queue.append(nb)\n    return None,explored\n\ndef dfs(grid,start,goals):\n    visited=set()\n    def visit(point):\n        if point in visited:\n            return None\n        visited.add(point)\n        if point in goals:\n            return [list(point)]\n        for nb in neighbors(grid,point):\n            child=visit(nb)\n            if child is not None:\n                return [list(point)]+child\n        return None\n    return visit(start)\n\ndef draw_map(grid,start,goals,explored,path):\n    h,w=len(grid),len(grid[0]);cell=min(60,420//w,300//h)\n    x0,y0=(480-cell*w)//2,(360-cell*h)//2\n    def xy(r,c):return x0+c*cell+cell//2,y0+r*cell+cell//2\n    for r in range(h):\n        for c in range(w):\n            b=grid[r][c]\n            x,y=x0+c*cell,y0+r*cell\n            print(f\"POLYGON {x},{y} {x+cell},{y} {x+cell},{y+cell} {x},{y+cell}\")\n            if b:\n                print(f\"LINE {x+8} {y+8} {x+cell-8} {y+cell-8}\")\n                print(f\"LINE {x+cell-8} {y+8} {x+8} {y+cell-8}\")\n    for r,c in explored:\n        x,y=xy(r,c);print(f\"DOT {x} {y} 4\")\n    if path:\n        for a,b in zip(path,path[1:]):\n            x,y=xy(*a);nx,ny=xy(*b);print(f\"LINE {x} {y} {nx} {ny}\")\n    x,y=xy(*start);print(f\"DOT {x} {y} 14\")\n    for point in sorted(goals):\n        x,y=xy(*point);print(f\"DOT {x} {y} 10\")\n\ndef experiment(rows,sr,sc,exits):\n    grid=parse_grid(rows)\n    if grid is None:\n        print(\"地图须为1至5行、1至5列等宽的0/1字符串。\")\n        return\n    if not walkable(grid,sr,sc):\n        print(\"起点必须在地图内且可走。\")\n        return\n    if not 1<=len(exits)<=4:\n        print(\"请输入1至4个出口坐标（行:列）。\")\n        return\n    goals=set()\n    for goal in exits:\n        pieces=goal.split(\":\")\n        if len(pieces)!=2 or any(not re.fullmatch(r\"-?[0-9]+\",p) for p in pieces):\n            print(\"出口格式须为行:列。\")\n            return\n        r,c=map(int,pieces)\n        if not walkable(grid,r,c):\n            print(\"全部出口必须在地图内且可走。\")\n            return\n        goals.add((r,c))\n    path,explored=bfs(grid,(sr,sc),goals)\n    other=dfs(grid,(sr,sc),goals)\n    pl=len(path)-1 if path is not None else None\n    dl=len(other)-1 if other is not None else None\n    print(f\"出口：{[list(p) for p in sorted(goals)]}\")\n    print(f\"BFS路径：{path}\")\n    print(f\"DFS路径：{other}\")\n    print(f\"BFS步数：{pl}，DFS步数：{dl}\")\n    print(f\"BFS不长于DFS：{'同无解' if pl is None and dl is None else '是' if pl is not None and dl is not None and pl<=dl else '否'}\")\n    print(f\"BFS探索顺序：{explored}\")\n    print(\"叉号障碍，小点探索，大圆起点，中圆出口，连线是BFS路径。\")\n    draw_map(grid,(sr,sc),goals,explored,path)\n\nexperiment(rows,sr,sc,exits)",
+      "inputs": {
+        "rows": [
+          "000",
+          "010",
+          "000"
+        ],
+        "sr": 0,
+        "sc": 0,
+        "exits": [
+          "0:2"
+        ]
+      }
+    },
+    "gates": [
+      {
+        "title": "从队首取出，而不是栈顶",
+        "prompt": "错误 BFS 使用 pop，会优先深入较晚发现的节点；在有绕路的迷宫可能不是最短。改回 popleft，比较实际路径和探索次序。",
+        "starter": "from collections import deque\nimport re\n\ndef parse_grid(rows):\n    if not 1<=len(rows)<=5 or not 1<=len(rows[0])<=5:\n        return None\n    width=len(rows[0])\n    if any(len(r)!=width or any(ch not in \"01\" for ch in r) for r in rows):\n        return None\n    return [[int(ch) for ch in r] for r in rows]\n\ndef walkable(grid,r,c):\n    return 0<=r<len(grid) and 0<=c<len(grid[0]) and grid[r][c]==0\n\ndef neighbors(grid,point):\n    r,c=point\n    return [(r+dr,c+dc) for dr,dc in [(-1,0),(0,-1),(0,1),(1,0)] if walkable(grid,r+dr,c+dc)]\n\ndef bfs(grid,start,goals):\n    queue=deque([start])\n    parent={start:None}\n    explored=[]\n    while queue:\n        point=queue.pop()\n        explored.append(list(point))\n        if point in goals:\n            path=[]\n            p=point\n            while p is not None:\n                path.append(list(p))\n                p=parent[p]\n            return list(reversed(path)),explored\n        for nb in neighbors(grid,point):\n            if nb not in parent:\n                parent[nb]=point\n                queue.append(nb)\n    return None,explored\n\ndef dfs(grid,start,goals):\n    visited=set()\n    def visit(point):\n        if point in visited:\n            return None\n        visited.add(point)\n        if point in goals:\n            return [list(point)]\n        for nb in neighbors(grid,point):\n            child=visit(nb)\n            if child is not None:\n                return [list(point)]+child\n        return None\n    return visit(start)\n\ndef draw_map(grid,start,goals,explored,path):\n    h,w=len(grid),len(grid[0]);cell=min(60,420//w,300//h)\n    x0,y0=(480-cell*w)//2,(360-cell*h)//2\n    def xy(r,c):return x0+c*cell+cell//2,y0+r*cell+cell//2\n    for r in range(h):\n        for c in range(w):\n            b=grid[r][c]\n            x,y=x0+c*cell,y0+r*cell\n            print(f\"POLYGON {x},{y} {x+cell},{y} {x+cell},{y+cell} {x},{y+cell}\")\n            if b:\n                print(f\"LINE {x+8} {y+8} {x+cell-8} {y+cell-8}\")\n                print(f\"LINE {x+cell-8} {y+8} {x+8} {y+cell-8}\")\n    for r,c in explored:\n        x,y=xy(r,c);print(f\"DOT {x} {y} 4\")\n    if path:\n        for a,b in zip(path,path[1:]):\n            x,y=xy(*a);nx,ny=xy(*b);print(f\"LINE {x} {y} {nx} {ny}\")\n    x,y=xy(*start);print(f\"DOT {x} {y} 14\")\n    for point in sorted(goals):\n        x,y=xy(*point);print(f\"DOT {x} {y} 10\")\n\ndef experiment(rows,sr,sc,exits):\n    grid=parse_grid(rows)\n    if grid is None:\n        print(\"地图须为1至5行、1至5列等宽的0/1字符串。\")\n        return\n    if not walkable(grid,sr,sc):\n        print(\"起点必须在地图内且可走。\")\n        return\n    if not 1<=len(exits)<=4:\n        print(\"请输入1至4个出口坐标（行:列）。\")\n        return\n    goals=set()\n    for goal in exits:\n        pieces=goal.split(\":\")\n        if len(pieces)!=2 or any(not re.fullmatch(r\"-?[0-9]+\",p) for p in pieces):\n            print(\"出口格式须为行:列。\")\n            return\n        r,c=map(int,pieces)\n        if not walkable(grid,r,c):\n            print(\"全部出口必须在地图内且可走。\")\n            return\n        goals.add((r,c))\n    path,explored=bfs(grid,(sr,sc),goals)\n    other=dfs(grid,(sr,sc),goals)\n    pl=len(path)-1 if path is not None else None\n    dl=len(other)-1 if other is not None else None\n    print(f\"出口：{[list(p) for p in sorted(goals)]}\")\n    print(f\"BFS路径：{path}\")\n    print(f\"DFS路径：{other}\")\n    print(f\"BFS步数：{pl}，DFS步数：{dl}\")\n    print(f\"BFS不长于DFS：{'同无解' if pl is None and dl is None else '是' if pl is not None and dl is not None and pl<=dl else '否'}\")\n    print(f\"BFS探索顺序：{explored}\")\n    print(\"叉号障碍，小点探索，大圆起点，中圆出口，连线是BFS路径。\")\n    draw_map(grid,(sr,sc),goals,explored,path)\n\nexperiment(rows,sr,sc,exits)",
+        "hints": [
+          "BFS的关键是按层访问。",
+          "pop 是后进先出，可能越过更近的等待节点。",
+          "使用 queue.popleft()，继续在入队时设置 parent。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "rows": [
+                "000",
+                "000",
+                "000"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "0:2"
+              ]
+            },
+            "output": "出口：[[0, 2]]\nBFS路径：[[0, 0], [0, 1], [0, 2]]\nDFS路径：[[0, 0], [0, 1], [0, 2]]\nBFS步数：2，DFS步数：2\nBFS不长于DFS：是\nBFS探索顺序：[[0, 0], [0, 1], [1, 0], [0, 2]]\n叉号障碍，小点探索，大圆起点，中圆出口，连线是BFS路径。\nPOLYGON 150,90 210,90 210,150 150,150\nPOLYGON 210,90 270,90 270,150 210,150\nPOLYGON 270,90 330,90 330,150 270,150\nPOLYGON 150,150 210,150 210,210 150,210\nPOLYGON 210,150 270,150 270,210 210,210\nPOLYGON 270,150 330,150 330,210 270,210\nPOLYGON 150,210 210,210 210,270 150,270\nPOLYGON 210,210 270,210 270,270 210,270\nPOLYGON 270,210 330,210 330,270 270,270\nDOT 180 120 4\nDOT 240 120 4\nDOT 180 180 4\nDOT 300 120 4\nLINE 180 120 240 120\nLINE 240 120 300 120\nDOT 180 120 14\nDOT 300 120 10"
+          },
+          {
+            "inputs": {
+              "rows": [
+                "000",
+                "010",
+                "000"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "0:2"
+              ]
+            },
+            "output": "出口：[[0, 2]]\nBFS路径：[[0, 0], [0, 1], [0, 2]]\nDFS路径：[[0, 0], [0, 1], [0, 2]]\nBFS步数：2，DFS步数：2\nBFS不长于DFS：是\nBFS探索顺序：[[0, 0], [0, 1], [1, 0], [0, 2]]\n叉号障碍，小点探索，大圆起点，中圆出口，连线是BFS路径。\nPOLYGON 150,90 210,90 210,150 150,150\nPOLYGON 210,90 270,90 270,150 210,150\nPOLYGON 270,90 330,90 330,150 270,150\nPOLYGON 150,150 210,150 210,210 150,210\nPOLYGON 210,150 270,150 270,210 210,210\nLINE 218 158 262 202\nLINE 262 158 218 202\nPOLYGON 270,150 330,150 330,210 270,210\nPOLYGON 150,210 210,210 210,270 150,270\nPOLYGON 210,210 270,210 270,270 210,270\nPOLYGON 270,210 330,210 330,270 270,270\nDOT 180 120 4\nDOT 240 120 4\nDOT 180 180 4\nDOT 300 120 4\nLINE 180 120 240 120\nLINE 240 120 300 120\nDOT 180 120 14\nDOT 300 120 10"
+          },
+          {
+            "inputs": {
+              "rows": [
+                "000",
+                "000"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "1:2"
+              ]
+            },
+            "output": "出口：[[1, 2]]\nBFS路径：[[0, 0], [0, 1], [0, 2], [1, 2]]\nDFS路径：[[0, 0], [0, 1], [0, 2], [1, 2]]\nBFS步数：3，DFS步数：3\nBFS不长于DFS：是\nBFS探索顺序：[[0, 0], [0, 1], [1, 0], [0, 2], [1, 1], [1, 2]]\n叉号障碍，小点探索，大圆起点，中圆出口，连线是BFS路径。\nPOLYGON 150,120 210,120 210,180 150,180\nPOLYGON 210,120 270,120 270,180 210,180\nPOLYGON 270,120 330,120 330,180 270,180\nPOLYGON 150,180 210,180 210,240 150,240\nPOLYGON 210,180 270,180 270,240 210,240\nPOLYGON 270,180 330,180 330,240 270,240\nDOT 180 150 4\nDOT 240 150 4\nDOT 180 210 4\nDOT 300 150 4\nDOT 240 210 4\nDOT 300 210 4\nLINE 180 150 240 150\nLINE 240 150 300 150\nLINE 300 150 300 210\nDOT 180 150 14\nDOT 300 210 10"
+          },
+          {
+            "inputs": {
+              "rows": [
+                "010"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "0:2"
+              ]
+            },
+            "output": "出口：[[0, 2]]\nBFS路径：None\nDFS路径：None\nBFS步数：None，DFS步数：None\nBFS不长于DFS：同无解\nBFS探索顺序：[[0, 0]]\n叉号障碍，小点探索，大圆起点，中圆出口，连线是BFS路径。\nPOLYGON 150,150 210,150 210,210 150,210\nPOLYGON 210,150 270,150 270,210 210,210\nLINE 218 158 262 202\nLINE 262 158 218 202\nPOLYGON 270,150 330,150 330,210 270,210\nDOT 180 180 4\nDOT 180 180 14\nDOT 300 180 10"
+          },
+          {
+            "inputs": {
+              "rows": [
+                "0"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "0:0"
+              ]
+            },
+            "output": "出口：[[0, 0]]\nBFS路径：[[0, 0]]\nDFS路径：[[0, 0]]\nBFS步数：0，DFS步数：0\nBFS不长于DFS：是\nBFS探索顺序：[[0, 0]]\n叉号障碍，小点探索，大圆起点，中圆出口，连线是BFS路径。\nPOLYGON 210,150 270,150 270,210 210,210\nDOT 240 180 4\nDOT 240 180 14\nDOT 240 180 10"
+          },
+          {
+            "inputs": {
+              "rows": [
+                "000"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "0:2"
+              ]
+            },
+            "output": "出口：[[0, 2]]\nBFS路径：[[0, 0], [0, 1], [0, 2]]\nDFS路径：[[0, 0], [0, 1], [0, 2]]\nBFS步数：2，DFS步数：2\nBFS不长于DFS：是\nBFS探索顺序：[[0, 0], [0, 1], [0, 2]]\n叉号障碍，小点探索，大圆起点，中圆出口，连线是BFS路径。\nPOLYGON 150,150 210,150 210,210 150,210\nPOLYGON 210,150 270,150 270,210 210,210\nPOLYGON 270,150 330,150 330,210 270,210\nDOT 180 180 4\nDOT 240 180 4\nDOT 300 180 4\nLINE 180 180 240 180\nLINE 240 180 300 180\nDOT 180 180 14\nDOT 300 180 10"
+          }
+        ]
+      },
+      {
+        "title": "父节点路径要反转",
+        "prompt": "错误程序从出口沿父节点直接输出，路径开头变成出口。修复反转，核对第一格是起点、最后格是出口、长度与DFS。",
+        "starter": "from collections import deque\nimport re\n\ndef parse_grid(rows):\n    if not 1<=len(rows)<=5 or not 1<=len(rows[0])<=5:\n        return None\n    width=len(rows[0])\n    if any(len(r)!=width or any(ch not in \"01\" for ch in r) for r in rows):\n        return None\n    return [[int(ch) for ch in r] for r in rows]\n\ndef walkable(grid,r,c):\n    return 0<=r<len(grid) and 0<=c<len(grid[0]) and grid[r][c]==0\n\ndef neighbors(grid,point):\n    r,c=point\n    return [(r+dr,c+dc) for dr,dc in [(-1,0),(0,-1),(0,1),(1,0)] if walkable(grid,r+dr,c+dc)]\n\ndef bfs(grid,start,goals):\n    queue=deque([start])\n    parent={start:None}\n    explored=[]\n    while queue:\n        point=queue.popleft()\n        explored.append(list(point))\n        if point in goals:\n            path=[]\n            p=point\n            while p is not None:\n                path.append(list(p))\n                p=parent[p]\n            return path,explored\n        for nb in neighbors(grid,point):\n            if nb not in parent:\n                parent[nb]=point\n                queue.append(nb)\n    return None,explored\n\ndef dfs(grid,start,goals):\n    visited=set()\n    def visit(point):\n        if point in visited:\n            return None\n        visited.add(point)\n        if point in goals:\n            return [list(point)]\n        for nb in neighbors(grid,point):\n            child=visit(nb)\n            if child is not None:\n                return [list(point)]+child\n        return None\n    return visit(start)\n\ndef draw_map(grid,start,goals,explored,path):\n    h,w=len(grid),len(grid[0]);cell=min(60,420//w,300//h)\n    x0,y0=(480-cell*w)//2,(360-cell*h)//2\n    def xy(r,c):return x0+c*cell+cell//2,y0+r*cell+cell//2\n    for r in range(h):\n        for c in range(w):\n            b=grid[r][c]\n            x,y=x0+c*cell,y0+r*cell\n            print(f\"POLYGON {x},{y} {x+cell},{y} {x+cell},{y+cell} {x},{y+cell}\")\n            if b:\n                print(f\"LINE {x+8} {y+8} {x+cell-8} {y+cell-8}\")\n                print(f\"LINE {x+cell-8} {y+8} {x+8} {y+cell-8}\")\n    for r,c in explored:\n        x,y=xy(r,c);print(f\"DOT {x} {y} 4\")\n    if path:\n        for a,b in zip(path,path[1:]):\n            x,y=xy(*a);nx,ny=xy(*b);print(f\"LINE {x} {y} {nx} {ny}\")\n    x,y=xy(*start);print(f\"DOT {x} {y} 14\")\n    for point in sorted(goals):\n        x,y=xy(*point);print(f\"DOT {x} {y} 10\")\n\ndef experiment(rows,sr,sc,exits):\n    grid=parse_grid(rows)\n    if grid is None:\n        print(\"地图须为1至5行、1至5列等宽的0/1字符串。\")\n        return\n    if not walkable(grid,sr,sc):\n        print(\"起点必须在地图内且可走。\")\n        return\n    if not 1<=len(exits)<=4:\n        print(\"请输入1至4个出口坐标（行:列）。\")\n        return\n    goals=set()\n    for goal in exits:\n        pieces=goal.split(\":\")\n        if len(pieces)!=2 or any(not re.fullmatch(r\"-?[0-9]+\",p) for p in pieces):\n            print(\"出口格式须为行:列。\")\n            return\n        r,c=map(int,pieces)\n        if not walkable(grid,r,c):\n            print(\"全部出口必须在地图内且可走。\")\n            return\n        goals.add((r,c))\n    path,explored=bfs(grid,(sr,sc),goals)\n    other=dfs(grid,(sr,sc),goals)\n    pl=len(path)-1 if path is not None else None\n    dl=len(other)-1 if other is not None else None\n    print(f\"出口：{[list(p) for p in sorted(goals)]}\")\n    print(f\"BFS路径：{path}\")\n    print(f\"DFS路径：{other}\")\n    print(f\"BFS步数：{pl}，DFS步数：{dl}\")\n    print(f\"BFS不长于DFS：{'同无解' if pl is None and dl is None else '是' if pl is not None and dl is not None and pl<=dl else '否'}\")\n    print(f\"BFS探索顺序：{explored}\")\n    print(\"叉号障碍，小点探索，大圆起点，中圆出口，连线是BFS路径。\")\n    draw_map(grid,(sr,sc),goals,explored,path)\n\nexperiment(rows,sr,sc,exits)",
+        "hints": [
+          "parent记录前一个位置。",
+          "从出口追溯会先得到出口，再得到起点。",
+          "return list(reversed(path)), explored，保留 None 无解分支。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "rows": [
+                "000",
+                "010",
+                "000"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "2:2"
+              ]
+            },
+            "output": "出口：[[2, 2]]\nBFS路径：[[0, 0], [0, 1], [0, 2], [1, 2], [2, 2]]\nDFS路径：[[0, 0], [0, 1], [0, 2], [1, 2], [2, 2]]\nBFS步数：4，DFS步数：4\nBFS不长于DFS：是\nBFS探索顺序：[[0, 0], [0, 1], [1, 0], [0, 2], [2, 0], [1, 2], [2, 1], [2, 2]]\n叉号障碍，小点探索，大圆起点，中圆出口，连线是BFS路径。\nPOLYGON 150,90 210,90 210,150 150,150\nPOLYGON 210,90 270,90 270,150 210,150\nPOLYGON 270,90 330,90 330,150 270,150\nPOLYGON 150,150 210,150 210,210 150,210\nPOLYGON 210,150 270,150 270,210 210,210\nLINE 218 158 262 202\nLINE 262 158 218 202\nPOLYGON 270,150 330,150 330,210 270,210\nPOLYGON 150,210 210,210 210,270 150,270\nPOLYGON 210,210 270,210 270,270 210,270\nPOLYGON 270,210 330,210 330,270 270,270\nDOT 180 120 4\nDOT 240 120 4\nDOT 180 180 4\nDOT 300 120 4\nDOT 180 240 4\nDOT 300 180 4\nDOT 240 240 4\nDOT 300 240 4\nLINE 180 120 240 120\nLINE 240 120 300 120\nLINE 300 120 300 180\nLINE 300 180 300 240\nDOT 180 120 14\nDOT 300 240 10"
+          },
+          {
+            "inputs": {
+              "rows": [
+                "000"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "0:2"
+              ]
+            },
+            "output": "出口：[[0, 2]]\nBFS路径：[[0, 0], [0, 1], [0, 2]]\nDFS路径：[[0, 0], [0, 1], [0, 2]]\nBFS步数：2，DFS步数：2\nBFS不长于DFS：是\nBFS探索顺序：[[0, 0], [0, 1], [0, 2]]\n叉号障碍，小点探索，大圆起点，中圆出口，连线是BFS路径。\nPOLYGON 150,150 210,150 210,210 150,210\nPOLYGON 210,150 270,150 270,210 210,210\nPOLYGON 270,150 330,150 330,210 270,210\nDOT 180 180 4\nDOT 240 180 4\nDOT 300 180 4\nLINE 180 180 240 180\nLINE 240 180 300 180\nDOT 180 180 14\nDOT 300 180 10"
+          },
+          {
+            "inputs": {
+              "rows": [
+                "000",
+                "000"
+              ],
+              "sr": 1,
+              "sc": 2,
+              "exits": [
+                "0:0"
+              ]
+            },
+            "output": "出口：[[0, 0]]\nBFS路径：[[1, 2], [0, 2], [0, 1], [0, 0]]\nDFS路径：[[1, 2], [0, 2], [0, 1], [0, 0]]\nBFS步数：3，DFS步数：3\nBFS不长于DFS：是\nBFS探索顺序：[[1, 2], [0, 2], [1, 1], [0, 1], [1, 0], [0, 0]]\n叉号障碍，小点探索，大圆起点，中圆出口，连线是BFS路径。\nPOLYGON 150,120 210,120 210,180 150,180\nPOLYGON 210,120 270,120 270,180 210,180\nPOLYGON 270,120 330,120 330,180 270,180\nPOLYGON 150,180 210,180 210,240 150,240\nPOLYGON 210,180 270,180 270,240 210,240\nPOLYGON 270,180 330,180 330,240 270,240\nDOT 300 210 4\nDOT 300 150 4\nDOT 240 210 4\nDOT 240 150 4\nDOT 180 210 4\nDOT 180 150 4\nLINE 300 210 300 150\nLINE 300 150 240 150\nLINE 240 150 180 150\nDOT 300 210 14\nDOT 180 150 10"
+          },
+          {
+            "inputs": {
+              "rows": [
+                "010"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "0:2"
+              ]
+            },
+            "output": "出口：[[0, 2]]\nBFS路径：None\nDFS路径：None\nBFS步数：None，DFS步数：None\nBFS不长于DFS：同无解\nBFS探索顺序：[[0, 0]]\n叉号障碍，小点探索，大圆起点，中圆出口，连线是BFS路径。\nPOLYGON 150,150 210,150 210,210 150,210\nPOLYGON 210,150 270,150 270,210 210,210\nLINE 218 158 262 202\nLINE 262 158 218 202\nPOLYGON 270,150 330,150 330,210 270,210\nDOT 180 180 4\nDOT 180 180 14\nDOT 300 180 10"
+          },
+          {
+            "inputs": {
+              "rows": [
+                "0"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "0:0"
+              ]
+            },
+            "output": "出口：[[0, 0]]\nBFS路径：[[0, 0]]\nDFS路径：[[0, 0]]\nBFS步数：0，DFS步数：0\nBFS不长于DFS：是\nBFS探索顺序：[[0, 0]]\n叉号障碍，小点探索，大圆起点，中圆出口，连线是BFS路径。\nPOLYGON 210,150 270,150 270,210 210,210\nDOT 240 180 4\nDOT 240 180 14\nDOT 240 180 10"
+          },
+          {
+            "inputs": {
+              "rows": [
+                "000"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "0:2",
+                "0:1"
+              ]
+            },
+            "output": "出口：[[0, 1], [0, 2]]\nBFS路径：[[0, 0], [0, 1]]\nDFS路径：[[0, 0], [0, 1]]\nBFS步数：1，DFS步数：1\nBFS不长于DFS：是\nBFS探索顺序：[[0, 0], [0, 1]]\n叉号障碍，小点探索，大圆起点，中圆出口，连线是BFS路径。\nPOLYGON 150,150 210,150 210,210 150,210\nPOLYGON 210,150 270,150 270,210 210,210\nPOLYGON 270,150 330,150 330,210 270,210\nDOT 180 180 4\nDOT 240 180 4\nLINE 180 180 240 180\nDOT 180 180 14\nDOT 240 180 10\nDOT 300 180 10"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给救援机器人取名，修复只读第一个出口的错误，比较列表中较远的第一个出口与较近的第二个出口。自行设计一张有两条可行路径的地图，说明何时DFS绕远、BFS如何按层找到出口，再测试无解与无效出口。",
+      "starter": "from collections import deque\nimport re\n\ndef parse_grid(rows):\n    if not 1<=len(rows)<=5 or not 1<=len(rows[0])<=5:\n        return None\n    width=len(rows[0])\n    if any(len(r)!=width or any(ch not in \"01\" for ch in r) for r in rows):\n        return None\n    return [[int(ch) for ch in r] for r in rows]\n\ndef walkable(grid,r,c):\n    return 0<=r<len(grid) and 0<=c<len(grid[0]) and grid[r][c]==0\n\ndef neighbors(grid,point):\n    r,c=point\n    return [(r+dr,c+dc) for dr,dc in [(-1,0),(0,-1),(0,1),(1,0)] if walkable(grid,r+dr,c+dc)]\n\ndef bfs(grid,start,goals):\n    queue=deque([start])\n    parent={start:None}\n    explored=[]\n    while queue:\n        point=queue.popleft()\n        explored.append(list(point))\n        if point in goals:\n            path=[]\n            p=point\n            while p is not None:\n                path.append(list(p))\n                p=parent[p]\n            return list(reversed(path)),explored\n        for nb in neighbors(grid,point):\n            if nb not in parent:\n                parent[nb]=point\n                queue.append(nb)\n    return None,explored\n\ndef dfs(grid,start,goals):\n    visited=set()\n    def visit(point):\n        if point in visited:\n            return None\n        visited.add(point)\n        if point in goals:\n            return [list(point)]\n        for nb in neighbors(grid,point):\n            child=visit(nb)\n            if child is not None:\n                return [list(point)]+child\n        return None\n    return visit(start)\n\ndef draw_map(grid,start,goals,explored,path):\n    h,w=len(grid),len(grid[0]);cell=min(60,420//w,300//h)\n    x0,y0=(480-cell*w)//2,(360-cell*h)//2\n    def xy(r,c):return x0+c*cell+cell//2,y0+r*cell+cell//2\n    for r in range(h):\n        for c in range(w):\n            b=grid[r][c]\n            x,y=x0+c*cell,y0+r*cell\n            print(f\"POLYGON {x},{y} {x+cell},{y} {x+cell},{y+cell} {x},{y+cell}\")\n            if b:\n                print(f\"LINE {x+8} {y+8} {x+cell-8} {y+cell-8}\")\n                print(f\"LINE {x+cell-8} {y+8} {x+8} {y+cell-8}\")\n    for r,c in explored:\n        x,y=xy(r,c);print(f\"DOT {x} {y} 4\")\n    if path:\n        for a,b in zip(path,path[1:]):\n            x,y=xy(*a);nx,ny=xy(*b);print(f\"LINE {x} {y} {nx} {ny}\")\n    x,y=xy(*start);print(f\"DOT {x} {y} 14\")\n    for point in sorted(goals):\n        x,y=xy(*point);print(f\"DOT {x} {y} 10\")\n\ndef experiment(rows,sr,sc,exits):\n    grid=parse_grid(rows)\n    if grid is None:\n        print(\"地图须为1至5行、1至5列等宽的0/1字符串。\")\n        return\n    if not walkable(grid,sr,sc):\n        print(\"起点必须在地图内且可走。\")\n        return\n    if not 1<=len(exits)<=4:\n        print(\"请输入1至4个出口坐标（行:列）。\")\n        return\n    goals=set()\n    for goal in exits[:1]:  # TODO: 比较所有有效出口\n        pieces=goal.split(\":\")\n        if len(pieces)!=2 or any(not re.fullmatch(r\"-?[0-9]+\",p) for p in pieces):\n            print(\"出口格式须为行:列。\")\n            return\n        r,c=map(int,pieces)\n        if not walkable(grid,r,c):\n            print(\"全部出口必须在地图内且可走。\")\n            return\n        goals.add((r,c))\n    path,explored=bfs(grid,(sr,sc),goals)\n    other=dfs(grid,(sr,sc),goals)\n    pl=len(path)-1 if path is not None else None\n    dl=len(other)-1 if other is not None else None\n    print(f\"出口：{[list(p) for p in sorted(goals)]}\")\n    print(f\"BFS路径：{path}\")\n    print(f\"DFS路径：{other}\")\n    print(f\"BFS步数：{pl}，DFS步数：{dl}\")\n    print(f\"BFS不长于DFS：{'同无解' if pl is None and dl is None else '是' if pl is not None and dl is not None and pl<=dl else '否'}\")\n    print(f\"BFS探索顺序：{explored}\")\n    print(\"叉号障碍，小点探索，大圆起点，中圆出口，连线是BFS路径。\")\n    draw_map(grid,(sr,sc),goals,explored,path)\n\nexperiment(rows,sr,sc,exits)"
+    }
+  }
+}

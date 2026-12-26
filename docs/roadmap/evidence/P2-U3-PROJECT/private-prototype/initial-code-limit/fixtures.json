@@ -1,0 +1,274 @@
+{
+  "reference": "from collections import deque\nfrom heapq import heappop, heappush\nimport re\n\ndef parse_grid(rows):\n    if not 1<=len(rows)<=5 or not 1<=len(rows[0])<=5:\n        return None\n    width=len(rows[0])\n    if any(len(row)!=width or any(ch not in \"0123456789\" for ch in row) for row in rows):\n        return None\n    return [[int(ch) for ch in row] for row in rows]\n\ndef cost(value):\n    return 1 if value==0 else value\n\ndef graph_of(grid):\n    h,w=len(grid),len(grid[0])\n    graph={}\n    for r in range(h):\n        for c in range(w):\n            if grid[r][c]==1:\n                continue\n            adjacent=[]\n            for dr,dc in [(-1,0),(0,-1),(0,1),(1,0)]:\n                nr,nc=r+dr,c+dc\n                if 0<=nr<h and 0<=nc<w and grid[nr][nc]!=1:\n                    adjacent.append(((nr,nc),cost(grid[nr][nc])))\n            graph[(r,c)]=adjacent\n    return graph\n\ndef restore(parent,target):\n    path=[]\n    while target is not None:\n        path.append(target)\n        target=parent[target]\n    return list(reversed(path))\n\ndef bfs(graph,start,goals):\n    queue=deque([start]);parent={start:None};seen=[]\n    while queue:\n        point=queue.popleft();seen.append(point)\n        if point in goals:\n            return restore(parent,point),seen\n        for nb,weight in graph[point]:\n            if nb not in parent:\n                parent[nb]=point;queue.append(nb)\n    return None,seen\n\ndef dijkstra(graph,start,goals):\n    heap=[(0,start)];dist={start:0};parent={start:None};closed=set();seen=[]\n    while heap:\n        total,point=heappop(heap)\n        if point in closed or total!=dist[point]:\n            continue\n        closed.add(point);seen.append(point)\n        if point in goals:\n            return restore(parent,point),seen\n        for nb,weight in graph[point]:\n            next_cost=total+weight\n            if nb not in dist or next_cost<dist[nb]:\n                dist[nb]=next_cost;parent[nb]=point;heappush(heap,(next_cost,nb))\n    return None,seen\n\ndef dfs(graph,start,goals):\n    seen=set()\n    def visit(p):\n        if p in seen:return None\n        seen.add(p)\n        if p in goals:return [p]\n        for nb,weight in graph[p]:\n            child=visit(nb)\n            if child is not None:return [p]+child\n        return None\n    return visit(start)\n\ndef path_cost(graph,path,start,goals):\n    if path is None:\n        return None\n    if not path or path[0]!=start or path[-1] not in goals or len(set(path))!=len(path):\n        return \"非法\"\n    result=0\n    for a,b in zip(path,path[1:]):\n        links=dict(graph[a])\n        if b not in links:return \"非法\"\n        result+=links[b]\n    return result\n\ndef draw_map(grid,start,goals,seen,path):\n    h,w=len(grid),len(grid[0]);cell=min(60,420//w,300//h)\n    x0,y0=(480-cell*w)//2,(360-cell*h)//2\n    def xy(r,c):return x0+c*cell+cell//2,y0+r*cell+cell//2\n    for r in range(h):\n        for c in range(w):\n            x,y=x0+c*cell,y0+r*cell\n            print(f\"POLYGON {x},{y} {x+cell},{y} {x+cell},{y+cell} {x},{y+cell}\")\n            if grid[r][c]==1:\n                print(f\"LINE {x+8} {y+8} {x+cell-8} {y+cell-8}\")\n                print(f\"LINE {x+cell-8} {y+8} {x+8} {y+cell-8}\")\n            elif grid[r][c]>1:\n                px,py=xy(r,c);print(f\"DOT {px} {py} 7\")\n    for point in seen:\n        x,y=xy(*point);print(f\"DOT {x} {y} 3\")\n    if path:\n        for a,b in zip(path,path[1:]):\n            x,y=xy(*a);nx,ny=xy(*b);print(f\"LINE {x} {y} {nx} {ny}\")\n    x,y=xy(*start);print(f\"DOT {x} {y} 14\")\n    for p in sorted(goals):\n        x,y=xy(*p);print(f\"DOT {x} {y} 10\")\n\ndef experiment(rows,sr,sc,exits,mode):\n    grid=parse_grid(rows)\n    if grid is None:\n        print(\"地图须为1至5行、1至5列等宽的数字字符串。\")\n        return\n    graph=graph_of(grid);start=(sr,sc)\n    if start not in graph:\n        print(\"起点必须在地图内且可走。\")\n        return\n    if not 1<=len(exits)<=4:\n        print(\"请输入1至4个出口坐标（行:列）。\")\n        return\n    goals=set()\n    for goal in exits:\n        pieces=goal.split(\":\")\n        if len(pieces)!=2 or any(not re.fullmatch(r\"-?[0-9]+\",p) for p in pieces):\n            print(\"出口格式须为行:列。\");return\n        point=tuple(map(int,pieces))\n        if point not in graph:\n            print(\"全部出口必须在地图内且可走。\");return\n        goals.add(point)\n    if mode not in (\"bfs\",\"dijkstra\"):\n        print(\"算法请输入 bfs 或 dijkstra。\");return\n    if mode==\"bfs\" and any(v>1 for r in grid for v in r):\n        print(\"地图有不同进入代价：请使用 dijkstra。\");return\n    path,seen=bfs(graph,start,goals) if mode==\"bfs\" else dijkstra(graph,start,goals)\n    other=dfs(graph,start,goals)\n    weight=path_cost(graph,path,start,goals)\n    other_weight=path_cost(graph,other,start,goals)\n    print(f\"原始地图：{rows}\")\n    print(f\"图节点：{len(graph)}，有向邻接边：{sum(len(v) for v in graph.values())}\")\n    print(f\"出口：{[list(p) for p in sorted(goals)]}\")\n    print(f\"算法：{mode} | 路径：{[list(p) for p in path] if path is not None else None}\")\n    print(f\"步数：{len(path)-1 if path is not None else None}，总进入代价：{weight}\")\n    print(f\"DFS参考路径：{[list(p) for p in other] if other is not None else None}，参考代价：{other_weight}\")\n    valid=weight!=\"非法\" and other_weight!=\"非法\" and (path is None)==(other is None)\n    print(f\"路径端点、道路与不重复校验：{'是' if valid else '否'}\")\n    print(f\"访问数量：{len(seen)}\")\n    print(\"叉号障碍，中小点高代价格，小点探索，大圆起点/中圆出口，连线为选定路径。\")\n    if valid:draw_map(grid,start,goals,seen,path)\n\nexperiment(rows,sr,sc,exits,mode)",
+  "lesson": {
+    "id": "P2-U3-PROJECT",
+    "title": "迷宫自动寻路器",
+    "minutes": 45,
+    "theme": "geometry",
+    "recap": "本单元用递归分解树和汉诺塔、DFS回溯、BFS最短步数、分治以及Dijkstra正权图。现在做一台在虚构迷宫中自动寻路的机器人。",
+    "objectives": [
+      "把输入地图、建邻接图、搜索、路径校验和展示拆分；用DFS作参考路径。",
+      "等权地图用BFS最少步，不同进入代价用Dijkstra最小总成本。",
+      "个人设计多个出口和不同地图，提出正常、无解和边界测试，复查路径与两个设计决定。"
+    ],
+    "story": "救援机器人面对虚构地图，有平地0、障碍1、高代价地形2至9。它从起点走到任一出口，比较最少步和最小总代价，不能穿过障碍。",
+    "concept": "把每个非障碍格看作图节点，上下左右可走格是邻接边。进入0格代价1，进入2至9格代价等于数字，起点不收费，因此进入代价有方向。全单位代价用BFS，不同代价用Dijkstra；DFS只是可达参考。parent追溯后翻转，独立检查起点、出口、每段道路及无重复节点。多个出口按真实算法寻找最佳可达目标。",
+    "summary": "地图转换成图，递归DFS做可达参考，BFS或Dijkstra找合适的最短路线。用边界、权重、路径校验和多出口反例证明作品真实工作，而不是只看一张图。",
+    "next": {
+      "id": "P2-U4-L01",
+      "title": "为函数写测试"
+    },
+    "fields": [
+      {
+        "key": "rows",
+        "label": "地图行（0平地，1障碍，2–9进入代价）",
+        "kind": "texts",
+        "initial": "090,000"
+      },
+      {
+        "key": "sr",
+        "label": "起点行",
+        "kind": "number",
+        "initial": "0"
+      },
+      {
+        "key": "sc",
+        "label": "起点列",
+        "kind": "number",
+        "initial": "0"
+      },
+      {
+        "key": "exits",
+        "label": "出口行:列（最多4个）",
+        "kind": "texts",
+        "initial": "0:2"
+      },
+      {
+        "key": "mode",
+        "label": "bfs或dijkstra",
+        "kind": "text",
+        "initial": "dijkstra"
+      }
+    ],
+    "demo": {
+      "source": "from collections import deque\nfrom heapq import heappop, heappush\nimport re\n\ndef parse_grid(rows):\n    if not 1<=len(rows)<=5 or not 1<=len(rows[0])<=5:\n        return None\n    width=len(rows[0])\n    if any(len(row)!=width or any(ch not in \"0123456789\" for ch in row) for row in rows):\n        return None\n    return [[int(ch) for ch in row] for row in rows]\n\ndef cost(value):\n    return 1 if value==0 else value\n\ndef graph_of(grid):\n    h,w=len(grid),len(grid[0])\n    graph={}\n    for r in range(h):\n        for c in range(w):\n            if grid[r][c]==1:\n                continue\n            adjacent=[]\n            for dr,dc in [(-1,0),(0,-1),(0,1),(1,0)]:\n                nr,nc=r+dr,c+dc\n                if 0<=nr<h and 0<=nc<w and grid[nr][nc]!=1:\n                    adjacent.append(((nr,nc),cost(grid[nr][nc])))\n            graph[(r,c)]=adjacent\n    return graph\n\ndef restore(parent,target):\n    path=[]\n    while target is not None:\n        path.append(target)\n        target=parent[target]\n    return list(reversed(path))\n\ndef bfs(graph,start,goals):\n    queue=deque([start]);parent={start:None};seen=[]\n    while queue:\n        point=queue.popleft();seen.append(point)\n        if point in goals:\n            return restore(parent,point),seen\n        for nb,weight in graph[point]:\n            if nb not in parent:\n                parent[nb]=point;queue.append(nb)\n    return None,seen\n\ndef dijkstra(graph,start,goals):\n    heap=[(0,start)];dist={start:0};parent={start:None};closed=set();seen=[]\n    while heap:\n        total,point=heappop(heap)\n        if point in closed or total!=dist[point]:\n            continue\n        closed.add(point);seen.append(point)\n        if point in goals:\n            return restore(parent,point),seen\n        for nb,weight in graph[point]:\n            next_cost=total+weight\n            if nb not in dist or next_cost<dist[nb]:\n                dist[nb]=next_cost;parent[nb]=point;heappush(heap,(next_cost,nb))\n    return None,seen\n\ndef dfs(graph,start,goals):\n    seen=set()\n    def visit(p):\n        if p in seen:return None\n        seen.add(p)\n        if p in goals:return [p]\n        for nb,weight in graph[p]:\n            child=visit(nb)\n            if child is not None:return [p]+child\n        return None\n    return visit(start)\n\ndef path_cost(graph,path,start,goals):\n    if path is None:\n        return None\n    if not path or path[0]!=start or path[-1] not in goals or len(set(path))!=len(path):\n        return \"非法\"\n    result=0\n    for a,b in zip(path,path[1:]):\n        links=dict(graph[a])\n        if b not in links:return \"非法\"\n        result+=links[b]\n    return result\n\ndef draw_map(grid,start,goals,seen,path):\n    h,w=len(grid),len(grid[0]);cell=min(60,420//w,300//h)\n    x0,y0=(480-cell*w)//2,(360-cell*h)//2\n    def xy(r,c):return x0+c*cell+cell//2,y0+r*cell+cell//2\n    for r in range(h):\n        for c in range(w):\n            x,y=x0+c*cell,y0+r*cell\n            print(f\"POLYGON {x},{y} {x+cell},{y} {x+cell},{y+cell} {x},{y+cell}\")\n            if grid[r][c]==1:\n                print(f\"LINE {x+8} {y+8} {x+cell-8} {y+cell-8}\")\n                print(f\"LINE {x+cell-8} {y+8} {x+8} {y+cell-8}\")\n            elif grid[r][c]>1:\n                px,py=xy(r,c);print(f\"DOT {px} {py} 7\")\n    for point in seen:\n        x,y=xy(*point);print(f\"DOT {x} {y} 3\")\n    if path:\n        for a,b in zip(path,path[1:]):\n            x,y=xy(*a);nx,ny=xy(*b);print(f\"LINE {x} {y} {nx} {ny}\")\n    x,y=xy(*start);print(f\"DOT {x} {y} 14\")\n    for p in sorted(goals):\n        x,y=xy(*p);print(f\"DOT {x} {y} 10\")\n\ndef experiment(rows,sr,sc,exits,mode):\n    grid=parse_grid(rows)\n    if grid is None:\n        print(\"地图须为1至5行、1至5列等宽的数字字符串。\")\n        return\n    graph=graph_of(grid);start=(sr,sc)\n    if start not in graph:\n        print(\"起点必须在地图内且可走。\")\n        return\n    if not 1<=len(exits)<=4:\n        print(\"请输入1至4个出口坐标（行:列）。\")\n        return\n    goals=set()\n    for goal in exits:\n        pieces=goal.split(\":\")\n        if len(pieces)!=2 or any(not re.fullmatch(r\"-?[0-9]+\",p) for p in pieces):\n            print(\"出口格式须为行:列。\");return\n        point=tuple(map(int,pieces))\n        if point not in graph:\n            print(\"全部出口必须在地图内且可走。\");return\n        goals.add(point)\n    if mode not in (\"bfs\",\"dijkstra\"):\n        print(\"算法请输入 bfs 或 dijkstra。\");return\n    if mode==\"bfs\" and any(v>1 for r in grid for v in r):\n        print(\"地图有不同进入代价：请使用 dijkstra。\");return\n    path,seen=bfs(graph,start,goals) if mode==\"bfs\" else dijkstra(graph,start,goals)\n    other=dfs(graph,start,goals)\n    weight=path_cost(graph,path,start,goals)\n    other_weight=path_cost(graph,other,start,goals)\n    print(f\"原始地图：{rows}\")\n    print(f\"图节点：{len(graph)}，有向邻接边：{sum(len(v) for v in graph.values())}\")\n    print(f\"出口：{[list(p) for p in sorted(goals)]}\")\n    print(f\"算法：{mode} | 路径：{[list(p) for p in path] if path is not None else None}\")\n    print(f\"步数：{len(path)-1 if path is not None else None}，总进入代价：{weight}\")\n    print(f\"DFS参考路径：{[list(p) for p in other] if other is not None else None}，参考代价：{other_weight}\")\n    valid=weight!=\"非法\" and other_weight!=\"非法\" and (path is None)==(other is None)\n    print(f\"路径端点、道路与不重复校验：{'是' if valid else '否'}\")\n    print(f\"访问数量：{len(seen)}\")\n    print(\"叉号障碍，中小点高代价格，小点探索，大圆起点/中圆出口，连线为选定路径。\")\n    if valid:draw_map(grid,start,goals,seen,path)\n\nexperiment(rows,sr,sc,exits,mode)",
+      "inputs": {
+        "rows": [
+          "090",
+          "000"
+        ],
+        "sr": 0,
+        "sc": 0,
+        "exits": [
+          "0:2"
+        ],
+        "mode": "dijkstra"
+      }
+    },
+    "gates": [
+      {
+        "title": "带权地形不能冒充等权",
+        "prompt": "错误程序没有检查高代价格，BFS可能走最少步却更贵。恢复拒绝不同进入代价的BFS，改用Dijkstra试0/9地图，再用普通地图BFS。",
+        "starter": "from collections import deque\nfrom heapq import heappop, heappush\nimport re\n\ndef parse_grid(rows):\n    if not 1<=len(rows)<=5 or not 1<=len(rows[0])<=5:\n        return None\n    width=len(rows[0])\n    if any(len(row)!=width or any(ch not in \"0123456789\" for ch in row) for row in rows):\n        return None\n    return [[int(ch) for ch in row] for row in rows]\n\ndef cost(value):\n    return 1 if value==0 else value\n\ndef graph_of(grid):\n    h,w=len(grid),len(grid[0])\n    graph={}\n    for r in range(h):\n        for c in range(w):\n            if grid[r][c]==1:\n                continue\n            adjacent=[]\n            for dr,dc in [(-1,0),(0,-1),(0,1),(1,0)]:\n                nr,nc=r+dr,c+dc\n                if 0<=nr<h and 0<=nc<w and grid[nr][nc]!=1:\n                    adjacent.append(((nr,nc),cost(grid[nr][nc])))\n            graph[(r,c)]=adjacent\n    return graph\n\ndef restore(parent,target):\n    path=[]\n    while target is not None:\n        path.append(target)\n        target=parent[target]\n    return list(reversed(path))\n\ndef bfs(graph,start,goals):\n    queue=deque([start]);parent={start:None};seen=[]\n    while queue:\n        point=queue.popleft();seen.append(point)\n        if point in goals:\n            return restore(parent,point),seen\n        for nb,weight in graph[point]:\n            if nb not in parent:\n                parent[nb]=point;queue.append(nb)\n    return None,seen\n\ndef dijkstra(graph,start,goals):\n    heap=[(0,start)];dist={start:0};parent={start:None};closed=set();seen=[]\n    while heap:\n        total,point=heappop(heap)\n        if point in closed or total!=dist[point]:\n            continue\n        closed.add(point);seen.append(point)\n        if point in goals:\n            return restore(parent,point),seen\n        for nb,weight in graph[point]:\n            next_cost=total+weight\n            if nb not in dist or next_cost<dist[nb]:\n                dist[nb]=next_cost;parent[nb]=point;heappush(heap,(next_cost,nb))\n    return None,seen\n\ndef dfs(graph,start,goals):\n    seen=set()\n    def visit(p):\n        if p in seen:return None\n        seen.add(p)\n        if p in goals:return [p]\n        for nb,weight in graph[p]:\n            child=visit(nb)\n            if child is not None:return [p]+child\n        return None\n    return visit(start)\n\ndef path_cost(graph,path,start,goals):\n    if path is None:\n        return None\n    if not path or path[0]!=start or path[-1] not in goals or len(set(path))!=len(path):\n        return \"非法\"\n    result=0\n    for a,b in zip(path,path[1:]):\n        links=dict(graph[a])\n        if b not in links:return \"非法\"\n        result+=links[b]\n    return result\n\ndef draw_map(grid,start,goals,seen,path):\n    h,w=len(grid),len(grid[0]);cell=min(60,420//w,300//h)\n    x0,y0=(480-cell*w)//2,(360-cell*h)//2\n    def xy(r,c):return x0+c*cell+cell//2,y0+r*cell+cell//2\n    for r in range(h):\n        for c in range(w):\n            x,y=x0+c*cell,y0+r*cell\n            print(f\"POLYGON {x},{y} {x+cell},{y} {x+cell},{y+cell} {x},{y+cell}\")\n            if grid[r][c]==1:\n                print(f\"LINE {x+8} {y+8} {x+cell-8} {y+cell-8}\")\n                print(f\"LINE {x+cell-8} {y+8} {x+8} {y+cell-8}\")\n            elif grid[r][c]>1:\n                px,py=xy(r,c);print(f\"DOT {px} {py} 7\")\n    for point in seen:\n        x,y=xy(*point);print(f\"DOT {x} {y} 3\")\n    if path:\n        for a,b in zip(path,path[1:]):\n            x,y=xy(*a);nx,ny=xy(*b);print(f\"LINE {x} {y} {nx} {ny}\")\n    x,y=xy(*start);print(f\"DOT {x} {y} 14\")\n    for p in sorted(goals):\n        x,y=xy(*p);print(f\"DOT {x} {y} 10\")\n\ndef experiment(rows,sr,sc,exits,mode):\n    grid=parse_grid(rows)\n    if grid is None:\n        print(\"地图须为1至5行、1至5列等宽的数字字符串。\")\n        return\n    graph=graph_of(grid);start=(sr,sc)\n    if start not in graph:\n        print(\"起点必须在地图内且可走。\")\n        return\n    if not 1<=len(exits)<=4:\n        print(\"请输入1至4个出口坐标（行:列）。\")\n        return\n    goals=set()\n    for goal in exits:\n        pieces=goal.split(\":\")\n        if len(pieces)!=2 or any(not re.fullmatch(r\"-?[0-9]+\",p) for p in pieces):\n            print(\"出口格式须为行:列。\");return\n        point=tuple(map(int,pieces))\n        if point not in graph:\n            print(\"全部出口必须在地图内且可走。\");return\n        goals.add(point)\n    if mode not in (\"bfs\",\"dijkstra\"):\n        print(\"算法请输入 bfs 或 dijkstra。\");return\n    if False:\n        print(\"地图有不同进入代价：请使用 dijkstra。\");return\n    path,seen=bfs(graph,start,goals) if mode==\"bfs\" else dijkstra(graph,start,goals)\n    other=dfs(graph,start,goals)\n    weight=path_cost(graph,path,start,goals)\n    other_weight=path_cost(graph,other,start,goals)\n    print(f\"原始地图：{rows}\")\n    print(f\"图节点：{len(graph)}，有向邻接边：{sum(len(v) for v in graph.values())}\")\n    print(f\"出口：{[list(p) for p in sorted(goals)]}\")\n    print(f\"算法：{mode} | 路径：{[list(p) for p in path] if path is not None else None}\")\n    print(f\"步数：{len(path)-1 if path is not None else None}，总进入代价：{weight}\")\n    print(f\"DFS参考路径：{[list(p) for p in other] if other is not None else None}，参考代价：{other_weight}\")\n    valid=weight!=\"非法\" and other_weight!=\"非法\" and (path is None)==(other is None)\n    print(f\"路径端点、道路与不重复校验：{'是' if valid else '否'}\")\n    print(f\"访问数量：{len(seen)}\")\n    print(\"叉号障碍，中小点高代价格，小点探索，大圆起点/中圆出口，连线为选定路径。\")\n    if valid:draw_map(grid,start,goals,seen,path)\n\nexperiment(rows,sr,sc,exits,mode)",
+        "hints": [
+          "少走两步不代表进入代价更低。",
+          "只要地图有不同进入代价，不能直接把BFS的步数认作最小总成本。",
+          "恢复 if mode==\"bfs\" and any(v>1 ...): 提示使用dijkstra并return。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "rows": [
+                "090",
+                "000"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "0:2"
+              ],
+              "mode": "bfs"
+            },
+            "output": "地图有不同进入代价：请使用 dijkstra。"
+          },
+          {
+            "inputs": {
+              "rows": [
+                "090",
+                "000"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "0:2"
+              ],
+              "mode": "dijkstra"
+            },
+            "output": "原始地图：['090', '000']\n图节点：6，有向邻接边：14\n出口：[[0, 2]]\n算法：dijkstra | 路径：[[0, 0], [1, 0], [1, 1], [1, 2], [0, 2]]\n步数：4，总进入代价：4\nDFS参考路径：[[0, 0], [0, 1], [0, 2]]，参考代价：10\n路径端点、道路与不重复校验：是\n访问数量：5\n叉号障碍，中小点高代价格，小点探索，大圆起点/中圆出口，连线为选定路径。\nPOLYGON 150,120 210,120 210,180 150,180\nPOLYGON 210,120 270,120 270,180 210,180\nDOT 240 150 7\nPOLYGON 270,120 330,120 330,180 270,180\nPOLYGON 150,180 210,180 210,240 150,240\nPOLYGON 210,180 270,180 270,240 210,240\nPOLYGON 270,180 330,180 330,240 270,240\nDOT 180 150 3\nDOT 180 210 3\nDOT 240 210 3\nDOT 300 210 3\nDOT 300 150 3\nLINE 180 150 180 210\nLINE 180 210 240 210\nLINE 240 210 300 210\nLINE 300 210 300 150\nDOT 180 150 14\nDOT 300 150 10"
+          },
+          {
+            "inputs": {
+              "rows": [
+                "020"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "0:2"
+              ],
+              "mode": "bfs"
+            },
+            "output": "地图有不同进入代价：请使用 dijkstra。"
+          },
+          {
+            "inputs": {
+              "rows": [
+                "000",
+                "010",
+                "000"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "2:2"
+              ],
+              "mode": "bfs"
+            },
+            "output": "原始地图：['000', '010', '000']\n图节点：8，有向邻接边：16\n出口：[[2, 2]]\n算法：bfs | 路径：[[0, 0], [0, 1], [0, 2], [1, 2], [2, 2]]\n步数：4，总进入代价：4\nDFS参考路径：[[0, 0], [0, 1], [0, 2], [1, 2], [2, 2]]，参考代价：4\n路径端点、道路与不重复校验：是\n访问数量：8\n叉号障碍，中小点高代价格，小点探索，大圆起点/中圆出口，连线为选定路径。\nPOLYGON 150,90 210,90 210,150 150,150\nPOLYGON 210,90 270,90 270,150 210,150\nPOLYGON 270,90 330,90 330,150 270,150\nPOLYGON 150,150 210,150 210,210 150,210\nPOLYGON 210,150 270,150 270,210 210,210\nLINE 218 158 262 202\nLINE 262 158 218 202\nPOLYGON 270,150 330,150 330,210 270,210\nPOLYGON 150,210 210,210 210,270 150,270\nPOLYGON 210,210 270,210 270,270 210,270\nPOLYGON 270,210 330,210 330,270 270,270\nDOT 180 120 3\nDOT 240 120 3\nDOT 180 180 3\nDOT 300 120 3\nDOT 180 240 3\nDOT 300 180 3\nDOT 240 240 3\nDOT 300 240 3\nLINE 180 120 240 120\nLINE 240 120 300 120\nLINE 300 120 300 180\nLINE 300 180 300 240\nDOT 180 120 14\nDOT 300 240 10"
+          },
+          {
+            "inputs": {
+              "rows": [
+                "010"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "0:2"
+              ],
+              "mode": "bfs"
+            },
+            "output": "原始地图：['010']\n图节点：2，有向邻接边：0\n出口：[[0, 2]]\n算法：bfs | 路径：None\n步数：None，总进入代价：None\nDFS参考路径：None，参考代价：None\n路径端点、道路与不重复校验：是\n访问数量：1\n叉号障碍，中小点高代价格，小点探索，大圆起点/中圆出口，连线为选定路径。\nPOLYGON 150,150 210,150 210,210 150,210\nPOLYGON 210,150 270,150 270,210 210,210\nLINE 218 158 262 202\nLINE 262 158 218 202\nPOLYGON 270,150 330,150 330,210 270,210\nDOT 180 180 3\nDOT 180 180 14\nDOT 300 180 10"
+          },
+          {
+            "inputs": {
+              "rows": [
+                "0"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "0:0"
+              ],
+              "mode": "bfs"
+            },
+            "output": "原始地图：['0']\n图节点：1，有向邻接边：0\n出口：[[0, 0]]\n算法：bfs | 路径：[[0, 0]]\n步数：0，总进入代价：0\nDFS参考路径：[[0, 0]]，参考代价：0\n路径端点、道路与不重复校验：是\n访问数量：1\n叉号障碍，中小点高代价格，小点探索，大圆起点/中圆出口，连线为选定路径。\nPOLYGON 210,150 270,150 270,210 210,210\nDOT 240 180 3\nDOT 240 180 14\nDOT 240 180 10"
+          }
+        ]
+      },
+      {
+        "title": "路径必须从起点到出口",
+        "prompt": "错误程序沿parent从出口回溯后没反转，独立路径验证捕获错误。修复顺序，核对加权路径、普通路径、多出口与不可达。",
+        "starter": "from collections import deque\nfrom heapq import heappop, heappush\nimport re\n\ndef parse_grid(rows):\n    if not 1<=len(rows)<=5 or not 1<=len(rows[0])<=5:\n        return None\n    width=len(rows[0])\n    if any(len(row)!=width or any(ch not in \"0123456789\" for ch in row) for row in rows):\n        return None\n    return [[int(ch) for ch in row] for row in rows]\n\ndef cost(value):\n    return 1 if value==0 else value\n\ndef graph_of(grid):\n    h,w=len(grid),len(grid[0])\n    graph={}\n    for r in range(h):\n        for c in range(w):\n            if grid[r][c]==1:\n                continue\n            adjacent=[]\n            for dr,dc in [(-1,0),(0,-1),(0,1),(1,0)]:\n                nr,nc=r+dr,c+dc\n                if 0<=nr<h and 0<=nc<w and grid[nr][nc]!=1:\n                    adjacent.append(((nr,nc),cost(grid[nr][nc])))\n            graph[(r,c)]=adjacent\n    return graph\n\ndef restore(parent,target):\n    path=[]\n    while target is not None:\n        path.append(target)\n        target=parent[target]\n    return path\n\ndef bfs(graph,start,goals):\n    queue=deque([start]);parent={start:None};seen=[]\n    while queue:\n        point=queue.popleft();seen.append(point)\n        if point in goals:\n            return restore(parent,point),seen\n        for nb,weight in graph[point]:\n            if nb not in parent:\n                parent[nb]=point;queue.append(nb)\n    return None,seen\n\ndef dijkstra(graph,start,goals):\n    heap=[(0,start)];dist={start:0};parent={start:None};closed=set();seen=[]\n    while heap:\n        total,point=heappop(heap)\n        if point in closed or total!=dist[point]:\n            continue\n        closed.add(point);seen.append(point)\n        if point in goals:\n            return restore(parent,point),seen\n        for nb,weight in graph[point]:\n            next_cost=total+weight\n            if nb not in dist or next_cost<dist[nb]:\n                dist[nb]=next_cost;parent[nb]=point;heappush(heap,(next_cost,nb))\n    return None,seen\n\ndef dfs(graph,start,goals):\n    seen=set()\n    def visit(p):\n        if p in seen:return None\n        seen.add(p)\n        if p in goals:return [p]\n        for nb,weight in graph[p]:\n            child=visit(nb)\n            if child is not None:return [p]+child\n        return None\n    return visit(start)\n\ndef path_cost(graph,path,start,goals):\n    if path is None:\n        return None\n    if not path or path[0]!=start or path[-1] not in goals or len(set(path))!=len(path):\n        return \"非法\"\n    result=0\n    for a,b in zip(path,path[1:]):\n        links=dict(graph[a])\n        if b not in links:return \"非法\"\n        result+=links[b]\n    return result\n\ndef draw_map(grid,start,goals,seen,path):\n    h,w=len(grid),len(grid[0]);cell=min(60,420//w,300//h)\n    x0,y0=(480-cell*w)//2,(360-cell*h)//2\n    def xy(r,c):return x0+c*cell+cell//2,y0+r*cell+cell//2\n    for r in range(h):\n        for c in range(w):\n            x,y=x0+c*cell,y0+r*cell\n            print(f\"POLYGON {x},{y} {x+cell},{y} {x+cell},{y+cell} {x},{y+cell}\")\n            if grid[r][c]==1:\n                print(f\"LINE {x+8} {y+8} {x+cell-8} {y+cell-8}\")\n                print(f\"LINE {x+cell-8} {y+8} {x+8} {y+cell-8}\")\n            elif grid[r][c]>1:\n                px,py=xy(r,c);print(f\"DOT {px} {py} 7\")\n    for point in seen:\n        x,y=xy(*point);print(f\"DOT {x} {y} 3\")\n    if path:\n        for a,b in zip(path,path[1:]):\n            x,y=xy(*a);nx,ny=xy(*b);print(f\"LINE {x} {y} {nx} {ny}\")\n    x,y=xy(*start);print(f\"DOT {x} {y} 14\")\n    for p in sorted(goals):\n        x,y=xy(*p);print(f\"DOT {x} {y} 10\")\n\ndef experiment(rows,sr,sc,exits,mode):\n    grid=parse_grid(rows)\n    if grid is None:\n        print(\"地图须为1至5行、1至5列等宽的数字字符串。\")\n        return\n    graph=graph_of(grid);start=(sr,sc)\n    if start not in graph:\n        print(\"起点必须在地图内且可走。\")\n        return\n    if not 1<=len(exits)<=4:\n        print(\"请输入1至4个出口坐标（行:列）。\")\n        return\n    goals=set()\n    for goal in exits:\n        pieces=goal.split(\":\")\n        if len(pieces)!=2 or any(not re.fullmatch(r\"-?[0-9]+\",p) for p in pieces):\n            print(\"出口格式须为行:列。\");return\n        point=tuple(map(int,pieces))\n        if point not in graph:\n            print(\"全部出口必须在地图内且可走。\");return\n        goals.add(point)\n    if mode not in (\"bfs\",\"dijkstra\"):\n        print(\"算法请输入 bfs 或 dijkstra。\");return\n    if mode==\"bfs\" and any(v>1 for r in grid for v in r):\n        print(\"地图有不同进入代价：请使用 dijkstra。\");return\n    path,seen=bfs(graph,start,goals) if mode==\"bfs\" else dijkstra(graph,start,goals)\n    other=dfs(graph,start,goals)\n    weight=path_cost(graph,path,start,goals)\n    other_weight=path_cost(graph,other,start,goals)\n    print(f\"原始地图：{rows}\")\n    print(f\"图节点：{len(graph)}，有向邻接边：{sum(len(v) for v in graph.values())}\")\n    print(f\"出口：{[list(p) for p in sorted(goals)]}\")\n    print(f\"算法：{mode} | 路径：{[list(p) for p in path] if path is not None else None}\")\n    print(f\"步数：{len(path)-1 if path is not None else None}，总进入代价：{weight}\")\n    print(f\"DFS参考路径：{[list(p) for p in other] if other is not None else None}，参考代价：{other_weight}\")\n    valid=weight!=\"非法\" and other_weight!=\"非法\" and (path is None)==(other is None)\n    print(f\"路径端点、道路与不重复校验：{'是' if valid else '否'}\")\n    print(f\"访问数量：{len(seen)}\")\n    print(\"叉号障碍，中小点高代价格，小点探索，大圆起点/中圆出口，连线为选定路径。\")\n    if valid:draw_map(grid,start,goals,seen,path)\n\nexperiment(rows,sr,sc,exits,mode)",
+        "hints": [
+          "parent链是倒着走回起点的。",
+          "最终路径需要起点在第一格、出口在最后一格。",
+          "恢复 return list(reversed(path))，保留独立path_cost校验。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "rows": [
+                "090",
+                "000"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "0:2"
+              ],
+              "mode": "dijkstra"
+            },
+            "output": "原始地图：['090', '000']\n图节点：6，有向邻接边：14\n出口：[[0, 2]]\n算法：dijkstra | 路径：[[0, 0], [1, 0], [1, 1], [1, 2], [0, 2]]\n步数：4，总进入代价：4\nDFS参考路径：[[0, 0], [0, 1], [0, 2]]，参考代价：10\n路径端点、道路与不重复校验：是\n访问数量：5\n叉号障碍，中小点高代价格，小点探索，大圆起点/中圆出口，连线为选定路径。\nPOLYGON 150,120 210,120 210,180 150,180\nPOLYGON 210,120 270,120 270,180 210,180\nDOT 240 150 7\nPOLYGON 270,120 330,120 330,180 270,180\nPOLYGON 150,180 210,180 210,240 150,240\nPOLYGON 210,180 270,180 270,240 210,240\nPOLYGON 270,180 330,180 330,240 270,240\nDOT 180 150 3\nDOT 180 210 3\nDOT 240 210 3\nDOT 300 210 3\nDOT 300 150 3\nLINE 180 150 180 210\nLINE 180 210 240 210\nLINE 240 210 300 210\nLINE 300 210 300 150\nDOT 180 150 14\nDOT 300 150 10"
+          },
+          {
+            "inputs": {
+              "rows": [
+                "000"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "0:2"
+              ],
+              "mode": "bfs"
+            },
+            "output": "原始地图：['000']\n图节点：3，有向邻接边：4\n出口：[[0, 2]]\n算法：bfs | 路径：[[0, 0], [0, 1], [0, 2]]\n步数：2，总进入代价：2\nDFS参考路径：[[0, 0], [0, 1], [0, 2]]，参考代价：2\n路径端点、道路与不重复校验：是\n访问数量：3\n叉号障碍，中小点高代价格，小点探索，大圆起点/中圆出口，连线为选定路径。\nPOLYGON 150,150 210,150 210,210 150,210\nPOLYGON 210,150 270,150 270,210 210,210\nPOLYGON 270,150 330,150 330,210 270,210\nDOT 180 180 3\nDOT 240 180 3\nDOT 300 180 3\nLINE 180 180 240 180\nLINE 240 180 300 180\nDOT 180 180 14\nDOT 300 180 10"
+          },
+          {
+            "inputs": {
+              "rows": [
+                "000",
+                "000"
+              ],
+              "sr": 1,
+              "sc": 2,
+              "exits": [
+                "0:0",
+                "1:1"
+              ],
+              "mode": "bfs"
+            },
+            "output": "原始地图：['000', '000']\n图节点：6，有向邻接边：14\n出口：[[0, 0], [1, 1]]\n算法：bfs | 路径：[[1, 2], [1, 1]]\n步数：1，总进入代价：1\nDFS参考路径：[[1, 2], [0, 2], [0, 1], [0, 0]]，参考代价：3\n路径端点、道路与不重复校验：是\n访问数量：3\n叉号障碍，中小点高代价格，小点探索，大圆起点/中圆出口，连线为选定路径。\nPOLYGON 150,120 210,120 210,180 150,180\nPOLYGON 210,120 270,120 270,180 210,180\nPOLYGON 270,120 330,120 330,180 270,180\nPOLYGON 150,180 210,180 210,240 150,240\nPOLYGON 210,180 270,180 270,240 210,240\nPOLYGON 270,180 330,180 330,240 270,240\nDOT 300 210 3\nDOT 300 150 3\nDOT 240 210 3\nLINE 300 210 240 210\nDOT 300 210 14\nDOT 180 150 10\nDOT 240 210 10"
+          },
+          {
+            "inputs": {
+              "rows": [
+                "010"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "0:2"
+              ],
+              "mode": "bfs"
+            },
+            "output": "原始地图：['010']\n图节点：2，有向邻接边：0\n出口：[[0, 2]]\n算法：bfs | 路径：None\n步数：None，总进入代价：None\nDFS参考路径：None，参考代价：None\n路径端点、道路与不重复校验：是\n访问数量：1\n叉号障碍，中小点高代价格，小点探索，大圆起点/中圆出口，连线为选定路径。\nPOLYGON 150,150 210,150 210,210 150,210\nPOLYGON 210,150 270,150 270,210 210,210\nLINE 218 158 262 202\nLINE 262 158 218 202\nPOLYGON 270,150 330,150 330,210 270,210\nDOT 180 180 3\nDOT 180 180 14\nDOT 300 180 10"
+          },
+          {
+            "inputs": {
+              "rows": [
+                "0"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "0:0"
+              ],
+              "mode": "bfs"
+            },
+            "output": "原始地图：['0']\n图节点：1，有向邻接边：0\n出口：[[0, 0]]\n算法：bfs | 路径：[[0, 0]]\n步数：0，总进入代价：0\nDFS参考路径：[[0, 0]]，参考代价：0\n路径端点、道路与不重复校验：是\n访问数量：1\n叉号障碍，中小点高代价格，小点探索，大圆起点/中圆出口，连线为选定路径。\nPOLYGON 210,150 270,150 270,210 210,210\nDOT 240 180 3\nDOT 240 180 14\nDOT 240 180 10"
+          },
+          {
+            "inputs": {
+              "rows": [
+                "1"
+              ],
+              "sr": 0,
+              "sc": 0,
+              "exits": [
+                "0:0"
+              ],
+              "mode": "bfs"
+            },
+            "output": "起点必须在地图内且可走。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给你的自动寻路器取名，修复只看第一个出口的问题。自选等权和非等权地图，找出至少一个最少步但不是最低代价的例子，设计两个出口及不可达边界。写出拆分草图、两项选择和一次错误修复，再邀同伴用匿名地图复查。",
+      "starter": "from collections import deque\nfrom heapq import heappop, heappush\nimport re\n\ndef parse_grid(rows):\n    if not 1<=len(rows)<=5 or not 1<=len(rows[0])<=5:\n        return None\n    width=len(rows[0])\n    if any(len(row)!=width or any(ch not in \"0123456789\" for ch in row) for row in rows):\n        return None\n    return [[int(ch) for ch in row] for row in rows]\n\ndef cost(value):\n    return 1 if value==0 else value\n\ndef graph_of(grid):\n    h,w=len(grid),len(grid[0])\n    graph={}\n    for r in range(h):\n        for c in range(w):\n            if grid[r][c]==1:\n                continue\n            adjacent=[]\n            for dr,dc in [(-1,0),(0,-1),(0,1),(1,0)]:\n                nr,nc=r+dr,c+dc\n                if 0<=nr<h and 0<=nc<w and grid[nr][nc]!=1:\n                    adjacent.append(((nr,nc),cost(grid[nr][nc])))\n            graph[(r,c)]=adjacent\n    return graph\n\ndef restore(parent,target):\n    path=[]\n    while target is not None:\n        path.append(target)\n        target=parent[target]\n    return list(reversed(path))\n\ndef bfs(graph,start,goals):\n    queue=deque([start]);parent={start:None};seen=[]\n    while queue:\n        point=queue.popleft();seen.append(point)\n        if point in goals:\n            return restore(parent,point),seen\n        for nb,weight in graph[point]:\n            if nb not in parent:\n                parent[nb]=point;queue.append(nb)\n    return None,seen\n\ndef dijkstra(graph,start,goals):\n    heap=[(0,start)];dist={start:0};parent={start:None};closed=set();seen=[]\n    while heap:\n        total,point=heappop(heap)\n        if point in closed or total!=dist[point]:\n            continue\n        closed.add(point);seen.append(point)\n        if point in goals:\n            return restore(parent,point),seen\n        for nb,weight in graph[point]:\n            next_cost=total+weight\n            if nb not in dist or next_cost<dist[nb]:\n                dist[nb]=next_cost;parent[nb]=point;heappush(heap,(next_cost,nb))\n    return None,seen\n\ndef dfs(graph,start,goals):\n    seen=set()\n    def visit(p):\n        if p in seen:return None\n        seen.add(p)\n        if p in goals:return [p]\n        for nb,weight in graph[p]:\n            child=visit(nb)\n            if child is not None:return [p]+child\n        return None\n    return visit(start)\n\ndef path_cost(graph,path,start,goals):\n    if path is None:\n        return None\n    if not path or path[0]!=start or path[-1] not in goals or len(set(path))!=len(path):\n        return \"非法\"\n    result=0\n    for a,b in zip(path,path[1:]):\n        links=dict(graph[a])\n        if b not in links:return \"非法\"\n        result+=links[b]\n    return result\n\ndef draw_map(grid,start,goals,seen,path):\n    h,w=len(grid),len(grid[0]);cell=min(60,420//w,300//h)\n    x0,y0=(480-cell*w)//2,(360-cell*h)//2\n    def xy(r,c):return x0+c*cell+cell//2,y0+r*cell+cell//2\n    for r in range(h):\n        for c in range(w):\n            x,y=x0+c*cell,y0+r*cell\n            print(f\"POLYGON {x},{y} {x+cell},{y} {x+cell},{y+cell} {x},{y+cell}\")\n            if grid[r][c]==1:\n                print(f\"LINE {x+8} {y+8} {x+cell-8} {y+cell-8}\")\n                print(f\"LINE {x+cell-8} {y+8} {x+8} {y+cell-8}\")\n            elif grid[r][c]>1:\n                px,py=xy(r,c);print(f\"DOT {px} {py} 7\")\n    for point in seen:\n        x,y=xy(*point);print(f\"DOT {x} {y} 3\")\n    if path:\n        for a,b in zip(path,path[1:]):\n            x,y=xy(*a);nx,ny=xy(*b);print(f\"LINE {x} {y} {nx} {ny}\")\n    x,y=xy(*start);print(f\"DOT {x} {y} 14\")\n    for p in sorted(goals):\n        x,y=xy(*p);print(f\"DOT {x} {y} 10\")\n\ndef experiment(rows,sr,sc,exits,mode):\n    grid=parse_grid(rows)\n    if grid is None:\n        print(\"地图须为1至5行、1至5列等宽的数字字符串。\")\n        return\n    graph=graph_of(grid);start=(sr,sc)\n    if start not in graph:\n        print(\"起点必须在地图内且可走。\")\n        return\n    if not 1<=len(exits)<=4:\n        print(\"请输入1至4个出口坐标（行:列）。\")\n        return\n    goals=set()\n    for goal in exits[:1]:  # TODO: 使用所有出口\n        pieces=goal.split(\":\")\n        if len(pieces)!=2 or any(not re.fullmatch(r\"-?[0-9]+\",p) for p in pieces):\n            print(\"出口格式须为行:列。\");return\n        point=tuple(map(int,pieces))\n        if point not in graph:\n            print(\"全部出口必须在地图内且可走。\");return\n        goals.add(point)\n    if mode not in (\"bfs\",\"dijkstra\"):\n        print(\"算法请输入 bfs 或 dijkstra。\");return\n    if mode==\"bfs\" and any(v>1 for r in grid for v in r):\n        print(\"地图有不同进入代价：请使用 dijkstra。\");return\n    path,seen=bfs(graph,start,goals) if mode==\"bfs\" else dijkstra(graph,start,goals)\n    other=dfs(graph,start,goals)\n    weight=path_cost(graph,path,start,goals)\n    other_weight=path_cost(graph,other,start,goals)\n    print(f\"原始地图：{rows}\")\n    print(f\"图节点：{len(graph)}，有向邻接边：{sum(len(v) for v in graph.values())}\")\n    print(f\"出口：{[list(p) for p in sorted(goals)]}\")\n    print(f\"算法：{mode} | 路径：{[list(p) for p in path] if path is not None else None}\")\n    print(f\"步数：{len(path)-1 if path is not None else None}，总进入代价：{weight}\")\n    print(f\"DFS参考路径：{[list(p) for p in other] if other is not None else None}，参考代价：{other_weight}\")\n    valid=weight!=\"非法\" and other_weight!=\"非法\" and (path is None)==(other is None)\n    print(f\"路径端点、道路与不重复校验：{'是' if valid else '否'}\")\n    print(f\"访问数量：{len(seen)}\")\n    print(\"叉号障碍，中小点高代价格，小点探索，大圆起点/中圆出口，连线为选定路径。\")\n    if valid:draw_map(grid,start,goals,seen,path)\n\nexperiment(rows,sr,sc,exits,mode)"
+    }
+  }
+}

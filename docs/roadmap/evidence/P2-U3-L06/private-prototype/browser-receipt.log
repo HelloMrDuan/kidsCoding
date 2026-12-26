@@ -1,0 +1,22 @@
+REAL_DEMO {"bars":[],"dots":[["55","60","14"],["175","60","14"],["295","60","14"],["415","60","6"],["55","170","6"],["175","170","6"]],"lines":[["55","60","175","60"],["55","60","415","60"],["175","60","295","60"],["295","60","55","170"],["415","60","55","170"]]}
+REAL_STARTER_FAIL 1 2
+REAL_GATE 1 6 passed
+REAL_STARTER_FAIL 2 3
+REAL_GATE 2 6 passed
+REAL_PRACTICE {"nodes":["A","B","C"],"edges":["A-C:3","A-B","B-C"],"start":"A","target":"C","mode":"dijkstra"} 道路不全等权：不能声称BFS最短权重，请选dijkstra。 {"bars":[],"dots":[],"lines":[]}
+REAL_PRACTICE {"nodes":["A","B","C"],"edges":["A-C:3","A-B","B-C"],"start":"A","target":"C","mode":"dijkstra"} 方法：dijkstra | 路径：[A, B, C] | 边数：2 | 总权重：2 | 访问顺序：[A, B, C] {"bars":[],"dots":[["55","60","14"],["175","60","14"],["295","60","14"]],"lines":[["55","60","175","60"],["55","60","295","60"],["175","60","295","60"]]}
+REAL_PRACTICE {"nodes":["A","B","C"],"edges":["A-C:3","A-B","B-C"],"start":"A","target":"C","mode":"bfs"} 道路不全等权：不能声称BFS最短权重，请选dijkstra。 {"bars":[],"dots":[],"lines":[]}
+REAL_PRACTICE {"nodes":["A","B","C","D","E","F"],"edges":["A-B","B-C","A-D","D-E","E-C"],"start":"A","target":"C","mode":"bfs"} 方法：bfs | 路径：[A, B, C] | 边数：2 | 总权重：2 | 访问顺序：[A, B, D, C] {"bars":[],"dots":[["55","60","14"],["175","60","14"],["295","60","14"],["415","60","6"],["55","170","6"],["175","170","6"]],"lines":[["55","60","175","60"],["55","60","415","60"],["175","60","295","60"],["295","60","55","170"],["415","60","55","170"]]}
+REAL_PRACTICE {"nodes":["A","B","C"],"edges":["A-B:9","A-C:1","C-B:1"],"start":"A","target":"B","mode":"dijkstra"} 方法：dijkstra | 路径：[A, C, B] | 边数：2 | 总权重：2 | 访问顺序：[A, C, B] {"bars":[],"dots":[["55","60","14"],["175","60","14"],["295","60","14"]],"lines":[["55","60","175","60"],["55","60","295","60"],["175","60","295","60"]]}
+REAL_PRACTICE {"nodes":["A","B","C"],"edges":["A-B"],"start":"A","target":"C","mode":"dijkstra"} 方法：dijkstra | 路径：None | 边数：None | 总权重：None | 访问顺序：[A, B] {"bars":[],"dots":[["55","60","6"],["175","60","6"],["295","60","6"]],"lines":[["55","60","175","60"]]}
+REAL_PRACTICE {"nodes":["A"],"edges":[],"start":"A","target":"A","mode":"dijkstra"} 方法：dijkstra | 路径：[A] | 边数：0 | 总权重：0 | 访问顺序：[A] {"bars":[],"dots":[["55","60","14"]],"lines":[]}
+REAL_PRACTICE {"nodes":["A","B"],"edges":["A-B:0"],"start":"A","target":"B","mode":"dijkstra"}  {"bars":[],"dots":[],"lines":[]}
+REAL_PRACTICE {"nodes":["A","B"],"edges":["A-B","B-A"],"start":"A","target":"B","mode":"bfs"}  {"bars":[],"dots":[],"lines":[]}
+REAL_PRACTICE {"nodes":["A","B"],"edges":["A-A"],"start":"A","target":"B","mode":"bfs"}  {"bars":[],"dots":[],"lines":[]}
+REAL_PRACTICE {"nodes":["A","B"],"edges":["A-B"],"start":"A","target":"C","mode":"bfs"}  {"bars":[],"dots":[],"lines":[]}
+REAL_PRACTICE {"nodes":["A","B","C"],"edges":["A-C:3","A-B","B-C"],"start":"A","target":"C","mode":"dijkstra"} 方法：dijkstra | 路径：[A, B, C] | 边数：2 | 总权重：2 | 访问顺序：[A, B, C] {"bars":[],"dots":[["55","60","14"],["175","60","14"],["295","60","14"]],"lines":[["55","60","175","60"],["55","60","295","60"],["175","60","295","60"]]}
+REAL_PRACTICE {"nodes":["A","B","C"],"edges":["A-C:3","A-B","B-C"],"start":"A","target":"C","mode":"dijkstra"} 方法：dijkstra | 路径：[A, B, C] | 边数：2 | 总权重：2 | 访问顺序：[A, B, C] {"bars":[],"dots":[["55","60","14"],["175","60","14"],["295","60","14"]],"lines":[["55","60","175","60"],["55","60","295","60"],["175","60","295","60"]]}
+REAL_DRAFT_REOPEN
+VIEWPORT 768 1024 {"width":768,"scroll":768}
+VIEWPORT 375 812 {"width":375,"scroll":375}
+REAL_DRAFT_REOPEN; actual graph adjacency, equal-weight BFS guard and Dijkstra weighted path, local early preview, no formal grade or portfolio submission

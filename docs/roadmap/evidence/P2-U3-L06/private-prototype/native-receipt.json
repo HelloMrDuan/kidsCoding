@@ -1,0 +1,434 @@
+{
+  "pythonVersion": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "cases": [
+    {
+      "gate": 1,
+      "inputs": {
+        "nodes": [
+          "A",
+          "B",
+          "C"
+        ],
+        "edges": [
+          "A-C:3",
+          "A-B",
+          "B-C"
+        ],
+        "start": "A",
+        "target": "C",
+        "mode": "bfs"
+      },
+      "actual": "道路不全等权：不能声称BFS最短权重，请选dijkstra。",
+      "wrongStarter": "邻接表（双向道路）：\nA: B(1), C(3)\nB: A(1), C(1)\nC: A(3), B(1)\n方法：bfs | 路径：[A, C]\n边数：1 | 总权重：1\n访问顺序：[A, B, C]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60)\nLINE 55 60 175 60\nLINE 55 60 295 60\nLINE 175 60 295 60\nDOT 55 60 14\nDOT 175 60 6\nDOT 295 60 14",
+      "negativeDetected": true
+    },
+    {
+      "gate": 1,
+      "inputs": {
+        "nodes": [
+          "A",
+          "B",
+          "C"
+        ],
+        "edges": [
+          "A-C:3",
+          "A-B",
+          "B-C"
+        ],
+        "start": "A",
+        "target": "C",
+        "mode": "dijkstra"
+      },
+      "actual": "邻接表（双向道路）：\nA: B(1), C(3)\nB: A(1), C(1)\nC: A(3), B(1)\n方法：dijkstra | 路径：[A, B, C]\n边数：2 | 总权重：2\n访问顺序：[A, B, C]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60)\nLINE 55 60 175 60\nLINE 55 60 295 60\nLINE 175 60 295 60\nDOT 55 60 14\nDOT 175 60 14\nDOT 295 60 14",
+      "wrongStarter": "邻接表（双向道路）：\nA: B(1), C(3)\nB: A(1), C(1)\nC: A(3), B(1)\n方法：dijkstra | 路径：[A, B, C]\n边数：2 | 总权重：2\n访问顺序：[A, B, C]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60)\nLINE 55 60 175 60\nLINE 55 60 295 60\nLINE 175 60 295 60\nDOT 55 60 14\nDOT 175 60 14\nDOT 295 60 14",
+      "negativeDetected": false
+    },
+    {
+      "gate": 1,
+      "inputs": {
+        "nodes": [
+          "A",
+          "B"
+        ],
+        "edges": [
+          "A-B:2"
+        ],
+        "start": "A",
+        "target": "B",
+        "mode": "bfs"
+      },
+      "actual": "道路不全等权：不能声称BFS最短权重，请选dijkstra。",
+      "wrongStarter": "邻接表（双向道路）：\nA: B(2)\nB: A(2)\n方法：bfs | 路径：[A, B]\n边数：1 | 总权重：1\n访问顺序：[A, B]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60)\nLINE 55 60 175 60\nDOT 55 60 14\nDOT 175 60 14",
+      "negativeDetected": true
+    },
+    {
+      "gate": 1,
+      "inputs": {
+        "nodes": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "edges": [
+          "A-B",
+          "B-C",
+          "A-D",
+          "D-E",
+          "E-C"
+        ],
+        "start": "A",
+        "target": "C",
+        "mode": "bfs"
+      },
+      "actual": "邻接表（双向道路）：\nA: B(1), D(1)\nB: A(1), C(1)\nC: B(1), E(1)\nD: A(1), E(1)\nE: C(1), D(1)\nF: 无\n方法：bfs | 路径：[A, B, C]\n边数：2 | 总权重：2\n访问顺序：[A, B, D, C]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60), D@(415, 60), E@(55, 170), F@(175, 170)\nLINE 55 60 175 60\nLINE 55 60 415 60\nLINE 175 60 295 60\nLINE 295 60 55 170\nLINE 415 60 55 170\nDOT 55 60 14\nDOT 175 60 14\nDOT 295 60 14\nDOT 415 60 6\nDOT 55 170 6\nDOT 175 170 6",
+      "wrongStarter": "邻接表（双向道路）：\nA: B(1), D(1)\nB: A(1), C(1)\nC: B(1), E(1)\nD: A(1), E(1)\nE: C(1), D(1)\nF: 无\n方法：bfs | 路径：[A, B, C]\n边数：2 | 总权重：2\n访问顺序：[A, B, D, C]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60), D@(415, 60), E@(55, 170), F@(175, 170)\nLINE 55 60 175 60\nLINE 55 60 415 60\nLINE 175 60 295 60\nLINE 295 60 55 170\nLINE 415 60 55 170\nDOT 55 60 14\nDOT 175 60 14\nDOT 295 60 14\nDOT 415 60 6\nDOT 55 170 6\nDOT 175 170 6",
+      "negativeDetected": false
+    },
+    {
+      "gate": 1,
+      "inputs": {
+        "nodes": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "edges": [
+          "A-B",
+          "B-C",
+          "A-D",
+          "D-E",
+          "E-C"
+        ],
+        "start": "A",
+        "target": "F",
+        "mode": "bfs"
+      },
+      "actual": "邻接表（双向道路）：\nA: B(1), D(1)\nB: A(1), C(1)\nC: B(1), E(1)\nD: A(1), E(1)\nE: C(1), D(1)\nF: 无\n方法：bfs | 路径：None\n边数：None | 总权重：None\n访问顺序：[A, B, D, C, E]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60), D@(415, 60), E@(55, 170), F@(175, 170)\nLINE 55 60 175 60\nLINE 55 60 415 60\nLINE 175 60 295 60\nLINE 295 60 55 170\nLINE 415 60 55 170\nDOT 55 60 6\nDOT 175 60 6\nDOT 295 60 6\nDOT 415 60 6\nDOT 55 170 6\nDOT 175 170 6",
+      "wrongStarter": "邻接表（双向道路）：\nA: B(1), D(1)\nB: A(1), C(1)\nC: B(1), E(1)\nD: A(1), E(1)\nE: C(1), D(1)\nF: 无\n方法：bfs | 路径：None\n边数：None | 总权重：None\n访问顺序：[A, B, D, C, E]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60), D@(415, 60), E@(55, 170), F@(175, 170)\nLINE 55 60 175 60\nLINE 55 60 415 60\nLINE 175 60 295 60\nLINE 295 60 55 170\nLINE 415 60 55 170\nDOT 55 60 6\nDOT 175 60 6\nDOT 295 60 6\nDOT 415 60 6\nDOT 55 170 6\nDOT 175 170 6",
+      "negativeDetected": false
+    },
+    {
+      "gate": 1,
+      "inputs": {
+        "nodes": [
+          "A"
+        ],
+        "edges": [],
+        "start": "A",
+        "target": "A",
+        "mode": "bfs"
+      },
+      "actual": "邻接表（双向道路）：\nA: 无\n方法：bfs | 路径：[A]\n边数：0 | 总权重：0\n访问顺序：[A]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60)\nDOT 55 60 14",
+      "wrongStarter": "邻接表（双向道路）：\nA: 无\n方法：bfs | 路径：[A]\n边数：0 | 总权重：0\n访问顺序：[A]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60)\nDOT 55 60 14",
+      "negativeDetected": false
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "nodes": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "edges": [
+          "A-B",
+          "B-C",
+          "A-D",
+          "D-E",
+          "E-C"
+        ],
+        "start": "A",
+        "target": "C",
+        "mode": "bfs"
+      },
+      "actual": "邻接表（双向道路）：\nA: B(1), D(1)\nB: A(1), C(1)\nC: B(1), E(1)\nD: A(1), E(1)\nE: C(1), D(1)\nF: 无\n方法：bfs | 路径：[A, B, C]\n边数：2 | 总权重：2\n访问顺序：[A, B, D, C]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60), D@(415, 60), E@(55, 170), F@(175, 170)\nLINE 55 60 175 60\nLINE 55 60 415 60\nLINE 175 60 295 60\nLINE 295 60 55 170\nLINE 415 60 55 170\nDOT 55 60 14\nDOT 175 60 14\nDOT 295 60 14\nDOT 415 60 6\nDOT 55 170 6\nDOT 175 170 6",
+      "wrongStarter": "邻接表（双向道路）：\nA: B(1), D(1)\nB: A(1), C(1)\nC: B(1), E(1)\nD: A(1), E(1)\nE: C(1), D(1)\nF: 无\n方法：bfs | 路径：[A, D, E, C]\n边数：3 | 总权重：3\n访问顺序：[A, D, E, C]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60), D@(415, 60), E@(55, 170), F@(175, 170)\nLINE 55 60 175 60\nLINE 55 60 415 60\nLINE 175 60 295 60\nLINE 295 60 55 170\nLINE 415 60 55 170\nDOT 55 60 14\nDOT 175 60 6\nDOT 295 60 14\nDOT 415 60 14\nDOT 55 170 14\nDOT 175 170 6",
+      "negativeDetected": true
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "nodes": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "edges": [
+          "A-B",
+          "B-E",
+          "A-C",
+          "C-D",
+          "D-E"
+        ],
+        "start": "A",
+        "target": "E",
+        "mode": "bfs"
+      },
+      "actual": "邻接表（双向道路）：\nA: B(1), C(1)\nB: A(1), E(1)\nC: A(1), D(1)\nD: C(1), E(1)\nE: B(1), D(1)\n方法：bfs | 路径：[A, B, E]\n边数：2 | 总权重：2\n访问顺序：[A, B, C, E]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60), D@(415, 60), E@(55, 170)\nLINE 55 60 175 60\nLINE 55 60 295 60\nLINE 175 60 55 170\nLINE 295 60 415 60\nLINE 415 60 55 170\nDOT 55 60 14\nDOT 175 60 14\nDOT 295 60 6\nDOT 415 60 6\nDOT 55 170 14",
+      "wrongStarter": "邻接表（双向道路）：\nA: B(1), C(1)\nB: A(1), E(1)\nC: A(1), D(1)\nD: C(1), E(1)\nE: B(1), D(1)\n方法：bfs | 路径：[A, C, D, E]\n边数：3 | 总权重：3\n访问顺序：[A, C, D, E]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60), D@(415, 60), E@(55, 170)\nLINE 55 60 175 60\nLINE 55 60 295 60\nLINE 175 60 55 170\nLINE 295 60 415 60\nLINE 415 60 55 170\nDOT 55 60 14\nDOT 175 60 6\nDOT 295 60 14\nDOT 415 60 14\nDOT 55 170 14",
+      "negativeDetected": true
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "nodes": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "edges": [
+          "A-B",
+          "B-C",
+          "A-D",
+          "D-E",
+          "E-C"
+        ],
+        "start": "A",
+        "target": "F",
+        "mode": "bfs"
+      },
+      "actual": "邻接表（双向道路）：\nA: B(1), D(1)\nB: A(1), C(1)\nC: B(1), E(1)\nD: A(1), E(1)\nE: C(1), D(1)\nF: 无\n方法：bfs | 路径：None\n边数：None | 总权重：None\n访问顺序：[A, B, D, C, E]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60), D@(415, 60), E@(55, 170), F@(175, 170)\nLINE 55 60 175 60\nLINE 55 60 415 60\nLINE 175 60 295 60\nLINE 295 60 55 170\nLINE 415 60 55 170\nDOT 55 60 6\nDOT 175 60 6\nDOT 295 60 6\nDOT 415 60 6\nDOT 55 170 6\nDOT 175 170 6",
+      "wrongStarter": "邻接表（双向道路）：\nA: B(1), D(1)\nB: A(1), C(1)\nC: B(1), E(1)\nD: A(1), E(1)\nE: C(1), D(1)\nF: 无\n方法：bfs | 路径：None\n边数：None | 总权重：None\n访问顺序：[A, D, E, C, B]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60), D@(415, 60), E@(55, 170), F@(175, 170)\nLINE 55 60 175 60\nLINE 55 60 415 60\nLINE 175 60 295 60\nLINE 295 60 55 170\nLINE 415 60 55 170\nDOT 55 60 6\nDOT 175 60 6\nDOT 295 60 6\nDOT 415 60 6\nDOT 55 170 6\nDOT 175 170 6",
+      "negativeDetected": true
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "nodes": [
+          "A"
+        ],
+        "edges": [],
+        "start": "A",
+        "target": "A",
+        "mode": "bfs"
+      },
+      "actual": "邻接表（双向道路）：\nA: 无\n方法：bfs | 路径：[A]\n边数：0 | 总权重：0\n访问顺序：[A]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60)\nDOT 55 60 14",
+      "wrongStarter": "邻接表（双向道路）：\nA: 无\n方法：bfs | 路径：[A]\n边数：0 | 总权重：0\n访问顺序：[A]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60)\nDOT 55 60 14",
+      "negativeDetected": false
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "nodes": [
+          "A",
+          "B"
+        ],
+        "edges": [
+          "A-B",
+          "B-A"
+        ],
+        "start": "A",
+        "target": "B",
+        "mode": "bfs"
+      },
+      "actual": "道路不能重复。",
+      "wrongStarter": "道路不能重复。",
+      "negativeDetected": false
+    },
+    {
+      "gate": 2,
+      "inputs": {
+        "nodes": [
+          "A",
+          "B"
+        ],
+        "edges": [
+          "A-C"
+        ],
+        "start": "A",
+        "target": "B",
+        "mode": "bfs"
+      },
+      "actual": "道路端点必须是两个不同的已知节点。",
+      "wrongStarter": "道路端点必须是两个不同的已知节点。",
+      "negativeDetected": false
+    }
+  ],
+  "exhaustiveGraphs": 729,
+  "dijkstraPairs": 11664,
+  "bfsPairs": 1024,
+  "practice": [
+    {
+      "inputs": {
+        "nodes": [
+          "A",
+          "B",
+          "C"
+        ],
+        "edges": [
+          "A-C:3",
+          "A-B",
+          "B-C"
+        ],
+        "start": "A",
+        "target": "C",
+        "mode": "dijkstra"
+      },
+      "actual": "我的地图向导\n邻接表（双向道路）：\nA: B(1), C(3)\nB: A(1), C(1)\nC: A(3), B(1)\n方法：dijkstra | 路径：[A, B, C]\n边数：2 | 总权重：2\n访问顺序：[A, B, C]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60)\nLINE 55 60 175 60\nLINE 55 60 295 60\nLINE 175 60 295 60\nDOT 55 60 14\nDOT 175 60 14\nDOT 295 60 14"
+    },
+    {
+      "inputs": {
+        "nodes": [
+          "A",
+          "B",
+          "C"
+        ],
+        "edges": [
+          "A-C:3",
+          "A-B",
+          "B-C"
+        ],
+        "start": "A",
+        "target": "C",
+        "mode": "bfs"
+      },
+      "actual": "我的地图向导\n道路不全等权：不能声称BFS最短权重，请选dijkstra。"
+    },
+    {
+      "inputs": {
+        "nodes": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "edges": [
+          "A-B",
+          "B-C",
+          "A-D",
+          "D-E",
+          "E-C"
+        ],
+        "start": "A",
+        "target": "C",
+        "mode": "bfs"
+      },
+      "actual": "我的地图向导\n邻接表（双向道路）：\nA: B(1), D(1)\nB: A(1), C(1)\nC: B(1), E(1)\nD: A(1), E(1)\nE: C(1), D(1)\nF: 无\n方法：bfs | 路径：[A, B, C]\n边数：2 | 总权重：2\n访问顺序：[A, B, D, C]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60), D@(415, 60), E@(55, 170), F@(175, 170)\nLINE 55 60 175 60\nLINE 55 60 415 60\nLINE 175 60 295 60\nLINE 295 60 55 170\nLINE 415 60 55 170\nDOT 55 60 14\nDOT 175 60 14\nDOT 295 60 14\nDOT 415 60 6\nDOT 55 170 6\nDOT 175 170 6"
+    },
+    {
+      "inputs": {
+        "nodes": [
+          "A",
+          "B",
+          "C"
+        ],
+        "edges": [
+          "A-B:9",
+          "A-C:1",
+          "C-B:1"
+        ],
+        "start": "A",
+        "target": "B",
+        "mode": "dijkstra"
+      },
+      "actual": "我的地图向导\n邻接表（双向道路）：\nA: B(9), C(1)\nB: A(9), C(1)\nC: A(1), B(1)\n方法：dijkstra | 路径：[A, C, B]\n边数：2 | 总权重：2\n访问顺序：[A, C, B]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60)\nLINE 55 60 175 60\nLINE 55 60 295 60\nLINE 175 60 295 60\nDOT 55 60 14\nDOT 175 60 14\nDOT 295 60 14"
+    },
+    {
+      "inputs": {
+        "nodes": [
+          "A",
+          "B",
+          "C"
+        ],
+        "edges": [
+          "A-B"
+        ],
+        "start": "A",
+        "target": "C",
+        "mode": "dijkstra"
+      },
+      "actual": "我的地图向导\n邻接表（双向道路）：\nA: B(1)\nB: A(1)\nC: 无\n方法：dijkstra | 路径：None\n边数：None | 总权重：None\n访问顺序：[A, B]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60)\nLINE 55 60 175 60\nDOT 55 60 6\nDOT 175 60 6\nDOT 295 60 6"
+    },
+    {
+      "inputs": {
+        "nodes": [
+          "A"
+        ],
+        "edges": [],
+        "start": "A",
+        "target": "A",
+        "mode": "dijkstra"
+      },
+      "actual": "我的地图向导\n邻接表（双向道路）：\nA: 无\n方法：dijkstra | 路径：[A]\n边数：0 | 总权重：0\n访问顺序：[A]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60)\nDOT 55 60 14"
+    },
+    {
+      "inputs": {
+        "nodes": [
+          "A",
+          "B"
+        ],
+        "edges": [
+          "A-B:0"
+        ],
+        "start": "A",
+        "target": "B",
+        "mode": "dijkstra"
+      },
+      "actual": "我的地图向导\n道路格式为A-B或A-B:1至9。"
+    },
+    {
+      "inputs": {
+        "nodes": [
+          "A",
+          "B"
+        ],
+        "edges": [
+          "A-B",
+          "B-A"
+        ],
+        "start": "A",
+        "target": "B",
+        "mode": "bfs"
+      },
+      "actual": "我的地图向导\n道路不能重复。"
+    },
+    {
+      "inputs": {
+        "nodes": [
+          "A",
+          "B"
+        ],
+        "edges": [
+          "A-A"
+        ],
+        "start": "A",
+        "target": "B",
+        "mode": "bfs"
+      },
+      "actual": "我的地图向导\n道路端点必须是两个不同的已知节点。"
+    },
+    {
+      "inputs": {
+        "nodes": [
+          "A",
+          "B"
+        ],
+        "edges": [
+          "A-B"
+        ],
+        "start": "A",
+        "target": "C",
+        "mode": "bfs"
+      },
+      "actual": "我的地图向导\n起点和终点须为已知节点。"
+    }
+  ],
+  "practiceUnrepaired": "道路不全等权：不能声称BFS最短权重，请选dijkstra。",
+  "demoActual": "邻接表（双向道路）：\nA: B(1), D(1)\nB: A(1), C(1)\nC: B(1), E(1)\nD: A(1), E(1)\nE: C(1), D(1)\nF: 无\n方法：bfs | 路径：[A, B, C]\n边数：2 | 总权重：2\n访问顺序：[A, B, D, C]\n大圆表示路径中的节点，连线为所有道路。\n节点坐标：A@(55, 60), B@(175, 60), C@(295, 60), D@(415, 60), E@(55, 170), F@(175, 170)\nLINE 55 60 175 60\nLINE 55 60 415 60\nLINE 175 60 295 60\nLINE 295 60 55 170\nLINE 415 60 55 170\nDOT 55 60 14\nDOT 175 60 14\nDOT 295 60 14\nDOT 415 60 6\nDOT 55 170 6\nDOT 175 170 6"
+}
