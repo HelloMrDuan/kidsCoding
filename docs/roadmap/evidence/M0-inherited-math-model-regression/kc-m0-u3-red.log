@@ -1,0 +1,35 @@
+test_absent_chart_bars_cannot_be_equal (test_u3_math_boundary.U3MathBoundary.test_absent_chart_bars_cannot_be_equal) ... FAIL
+test_duplicate_fictional_label_rejected (test_u3_math_boundary.U3MathBoundary.test_duplicate_fictional_label_rejected) ... FAIL
+test_empty_fictional_ticket_sets_are_not_fair (test_u3_math_boundary.U3MathBoundary.test_empty_fictional_ticket_sets_are_not_fair) ... FAIL
+
+======================================================================
+FAIL: test_absent_chart_bars_cannot_be_equal (test_u3_math_boundary.U3MathBoundary.test_absent_chart_bars_cannot_be_equal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/m0/test_u3_math_boundary.py", line 19, in test_absent_chart_bars_cannot_be_equal
+    with self.assertRaises(chart.ChartError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ChartError not raised
+
+======================================================================
+FAIL: test_duplicate_fictional_label_rejected (test_u3_math_boundary.U3MathBoundary.test_duplicate_fictional_label_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/m0/test_u3_math_boundary.py", line 14, in test_duplicate_fictional_label_rejected
+    with self.assertRaises(raffle.LotteryError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: LotteryError not raised
+
+======================================================================
+FAIL: test_empty_fictional_ticket_sets_are_not_fair (test_u3_math_boundary.U3MathBoundary.test_empty_fictional_ticket_sets_are_not_fair)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/m0/test_u3_math_boundary.py", line 9, in test_empty_fictional_ticket_sets_are_not_fair
+    with self.assertRaises(raffle.LotteryError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: LotteryError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=3)

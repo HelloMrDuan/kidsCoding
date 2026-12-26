@@ -1,0 +1,268 @@
+{
+  "unit": 1,
+  "scope": "fixed fictional math models only; no real prizes, payments, personal data, network, arbitrary student source, classroom or release",
+  "browser": "145.0.7632.6",
+  "pyodide": "0.27.7",
+  "unitTests": {
+    "run": 47,
+    "failures": 0,
+    "errors": 0,
+    "log": "test_asymmetric_fails (test_fractal_executor.TestM0U1L05.test_asymmetric_fails) ... ok\ntest_build_tree_lengths_shrink (test_fractal_executor.TestM0U1L05.test_build_tree_lengths_shrink) ... ok\ntest_correct_tree (test_fractal_executor.TestM0U1L05.test_correct_tree) ... ok\ntest_extension_depth4_passes (test_fractal_executor.TestM0U1L05.test_extension_depth4_passes) ... ok\ntest_missing_start_fails (test_fractal_executor.TestM0U1L05.test_missing_start_fails) ... ok\ntest_no_tree_fails (test_fractal_executor.TestM0U1L05.test_no_tree_fails) ... ok\ntest_practice_b_deeper (test_fractal_executor.TestM0U1L05.test_practice_b_deeper) ... ok\ntest_save_reopen_reruns_identically (test_fractal_executor.TestM0U1L05.test_save_reopen_reruns_identically) ... ok\ntest_asymmetric_work_fails (test_gallery_executor.TestM0U1L06.test_asymmetric_work_fails) ... ok\ntest_correct_gallery (test_gallery_executor.TestM0U1L06.test_correct_gallery) ... ok\ntest_extension_fourth_exhibit_passes (test_gallery_executor.TestM0U1L06.test_extension_fourth_exhibit_passes) ... ok\ntest_missing_start_fails (test_gallery_executor.TestM0U1L06.test_missing_start_fails) ... ok\ntest_missing_title_fails (test_gallery_executor.TestM0U1L06.test_missing_title_fails) ... ok\ntest_practice_b_different_selection (test_gallery_executor.TestM0U1L06.test_practice_b_different_selection) ... ok\ntest_save_reopen_reruns_identically (test_gallery_executor.TestM0U1L06.test_save_reopen_reruns_identically) ... ok\ntest_too_few_exhibits_fails (test_gallery_executor.TestM0U1L06.test_too_few_exhibits_fails) ... ok\ntest_correct_flower (test_mirror_executor.TestM0U1L03.test_correct_flower) ... ok\ntest_extension_second_flower_passes (test_mirror_executor.TestM0U1L03.test_extension_second_flower_passes) ... ok\ntest_missing_mirror_fails (test_mirror_executor.TestM0U1L03.test_missing_mirror_fails) ... ok\ntest_missing_start_fails (test_mirror_executor.TestM0U1L03.test_missing_start_fails) ... ok\ntest_practice_b_shifted_up (test_mirror_executor.TestM0U1L03.test_practice_b_shifted_up) ... ok\ntest_save_reopen_reruns_identically (test_mirror_executor.TestM0U1L03.test_save_reopen_reruns_identically) ... ok\ntest_single_centre_petal_passes (test_mirror_executor.TestM0U1L03.test_single_centre_petal_passes) ... ok\ntest_correct_pentagon (test_polygon_executor.TestM0U1L04.test_correct_pentagon) ... ok\ntest_extension_second_polygon_passes (test_polygon_executor.TestM0U1L04.test_extension_second_polygon_passes) ... ok\ntest_missing_start_fails (test_polygon_executor.TestM0U1L04.test_missing_start_fails) ... ok\ntest_practice_b_hexagon (test_polygon_executor.TestM0U1L04.test_practice_b_hexagon) ... ok\ntest_save_reopen_reruns_identically (test_polygon_executor.TestM0U1L04.test_save_reopen_reruns_identically) ... ok\ntest_two_sides_fails (test_polygon_executor.TestM0U1L04.test_two_sides_fails) ... ok\ntest_wrong_turn_fails (test_polygon_executor.TestM0U1L04.test_wrong_turn_fails) ... ok\ntest_correct_rotation (test_rotation_executor.TestM0U1L02.test_correct_rotation) ... ok\ntest_extension_full_spin_returns (test_rotation_executor.TestM0U1L02.test_extension_full_spin_returns) ... ok\ntest_missing_start_fails (test_rotation_executor.TestM0U1L02.test_missing_start_fails) ... ok\ntest_practice_b_other_way (test_rotation_executor.TestM0U1L02.test_practice_b_other_way) ... ok\ntest_save_reopen_reruns_identically (test_rotation_executor.TestM0U1L02.test_save_reopen_reruns_identically) ... ok\ntest_two_turns_to_180 (test_rotation_executor.TestM0U1L02.test_two_turns_to_180) ... ok\ntest_wrong_angle_fails (test_rotation_executor.TestM0U1L02.test_wrong_angle_fails) ... ok\ntest_correct_square (test_square_executor.TestM0U1L01.test_correct_square) ... ok\ntest_extension_second_square_colour_passes (test_square_executor.TestM0U1L01.test_extension_second_square_colour_passes) ... ok\ntest_missing_start_fails (test_square_executor.TestM0U1L01.test_missing_start_fails) ... ok\ntest_only_three_sides_fails (test_square_executor.TestM0U1L01.test_only_three_sides_fails) ... ok\ntest_practice_b_different_size_position (test_square_executor.TestM0U1L01.test_practice_b_different_size_position) ... ok\ntest_save_reopen_reruns_identically (test_square_executor.TestM0U1L01.test_save_reopen_reruns_identically) ... ok\ntest_wrong_angle_fails (test_square_executor.TestM0U1L01.test_wrong_angle_fails) ... ok\ntest_degenerate_polygon_is_invalid (test_u1_math_boundary.U1MathBoundary.test_degenerate_polygon_is_invalid) ... ok\ntest_rectangle_is_not_square (test_u1_math_boundary.U1MathBoundary.test_rectangle_is_not_square) ... ok\ntest_tree_depth_is_positive_integer (test_u1_math_boundary.U1MathBoundary.test_tree_depth_is_positive_integer) ... ok\n\n----------------------------------------------------------------------\nRan 47 tests in 0.006s\n\nOK\n"
+  },
+  "rows": [
+    {
+      "name": "square",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "square",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "rotation",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "rotation",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "mirror",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "mirror",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "polygon",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "polygon",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "fractal",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "fractal",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "gallery",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "gallery",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "square",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "square",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "rotation",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "rotation",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "mirror",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "mirror",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "polygon",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "polygon",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "fractal",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "fractal",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "gallery",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "gallery",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "square",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "square",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "rotation",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "rotation",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "mirror",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "mirror",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "polygon",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "polygon",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "fractal",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "fractal",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "gallery",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "gallery",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    }
+  ],
+  "externalRequests": [],
+  "localRequests": 6
+}

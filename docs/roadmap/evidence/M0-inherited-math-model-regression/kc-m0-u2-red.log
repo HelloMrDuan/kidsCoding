@@ -1,0 +1,25 @@
+test_boolean_month_is_invalid (test_u2_math_boundary.U2MathBoundary.test_boolean_month_is_invalid) ... FAIL
+test_zero_months_cannot_pass (test_u2_math_boundary.U2MathBoundary.test_zero_months_cannot_pass) ... FAIL
+
+======================================================================
+FAIL: test_boolean_month_is_invalid (test_u2_math_boundary.U2MathBoundary.test_boolean_month_is_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/m0/test_u2_math_boundary.py", line 15, in test_boolean_month_is_invalid
+    with self.assertRaises(fib.FibonacciError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: FibonacciError not raised
+
+======================================================================
+FAIL: test_zero_months_cannot_pass (test_u2_math_boundary.U2MathBoundary.test_zero_months_cannot_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/m0/test_u2_math_boundary.py", line 9, in test_zero_months_cannot_pass
+    with self.assertRaises(fib.FibonacciError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: FibonacciError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+FAILED (failures=2)

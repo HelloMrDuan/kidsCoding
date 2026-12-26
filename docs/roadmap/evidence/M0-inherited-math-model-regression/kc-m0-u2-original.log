@@ -1,0 +1,53 @@
+test_broken_pattern_fails (test_pattern_executor.TestM0U2L01.test_broken_pattern_fails) ... ok
+test_correct_pattern (test_pattern_executor.TestM0U2L01.test_correct_pattern) ... ok
+test_extension_predict_next_passes (test_pattern_executor.TestM0U2L01.test_extension_predict_next_passes) ... ok
+test_missing_start_fails (test_pattern_executor.TestM0U2L01.test_missing_start_fails) ... ok
+test_missing_unit_fails (test_pattern_executor.TestM0U2L01.test_missing_unit_fails) ... ok
+test_practice_b_three_colours (test_pattern_executor.TestM0U2L01.test_practice_b_three_colours) ... ok
+test_save_reopen_reruns_identically (test_pattern_executor.TestM0U2L01.test_save_reopen_reruns_identically) ... ok
+test_wrong_prediction_fails (test_pattern_executor.TestM0U2L01.test_wrong_prediction_fails) ... ok
+test_all_wrong_fails (test_multiplication_executor.TestM0U2L02.test_all_wrong_fails) ... ok
+test_correct_game (test_multiplication_executor.TestM0U2L02.test_correct_game) ... ok
+test_extension_bonus_passes (test_multiplication_executor.TestM0U2L02.test_extension_bonus_passes) ... ok
+test_missing_start_fails (test_multiplication_executor.TestM0U2L02.test_missing_start_fails) ... ok
+test_no_question_fails (test_multiplication_executor.TestM0U2L02.test_no_question_fails) ... ok
+test_practice_b_one_wrong (test_multiplication_executor.TestM0U2L02.test_practice_b_one_wrong) ... ok
+test_save_reopen_reruns_identically (test_multiplication_executor.TestM0U2L02.test_save_reopen_reruns_identically) ... ok
+test_wrong_bonus_no_point (test_multiplication_executor.TestM0U2L02.test_wrong_bonus_no_point) ... ok
+test_correct_parity (test_parity_executor.TestM0U2L03.test_correct_parity) ... ok
+test_extension_counts_pass (test_parity_executor.TestM0U2L03.test_extension_counts_pass) ... ok
+test_missing_loop_fails (test_parity_executor.TestM0U2L03.test_missing_loop_fails) ... ok
+test_missing_result_fails (test_parity_executor.TestM0U2L03.test_missing_result_fails) ... ok
+test_missing_start_fails (test_parity_executor.TestM0U2L03.test_missing_start_fails) ... ok
+test_practice_b_two_digit (test_parity_executor.TestM0U2L03.test_practice_b_two_digit) ... ok
+test_save_reopen_reruns_identically (test_parity_executor.TestM0U2L03.test_save_reopen_reruns_identically) ... ok
+test_wrong_classification_fails (test_parity_executor.TestM0U2L03.test_wrong_classification_fails) ... ok
+test_correct_fibonacci (test_fibonacci_executor.TestM0U2L04.test_correct_fibonacci) ... ok
+test_extension_month9_passes (test_fibonacci_executor.TestM0U2L04.test_extension_month9_passes) ... ok
+test_first_two_months_both_one (test_fibonacci_executor.TestM0U2L04.test_first_two_months_both_one) ... ok
+test_missing_months_fails (test_fibonacci_executor.TestM0U2L04.test_missing_months_fails) ... ok
+test_missing_start_fails (test_fibonacci_executor.TestM0U2L04.test_missing_start_fails) ... ok
+test_practice_b_eight_months (test_fibonacci_executor.TestM0U2L04.test_practice_b_eight_months) ... ok
+test_save_reopen_reruns_identically (test_fibonacci_executor.TestM0U2L04.test_save_reopen_reruns_identically) ... ok
+test_wrong_sequence_fails (test_fibonacci_executor.TestM0U2L04.test_wrong_sequence_fails) ... ok
+test_correct_comparison (test_counting_executor.TestM0U2L05.test_correct_comparison) ... ok
+test_extension_n100_passes (test_counting_executor.TestM0U2L05.test_extension_n100_passes) ... ok
+test_missing_method_fails (test_counting_executor.TestM0U2L05.test_missing_method_fails) ... ok
+test_missing_start_fails (test_counting_executor.TestM0U2L05.test_missing_start_fails) ... ok
+test_practice_b_odd_n (test_counting_executor.TestM0U2L05.test_practice_b_odd_n) ... ok
+test_save_reopen_reruns_identically (test_counting_executor.TestM0U2L05.test_save_reopen_reruns_identically) ... ok
+test_wrong_by_twos_steps_fails (test_counting_executor.TestM0U2L05.test_wrong_by_twos_steps_fails) ... ok
+test_wrong_total_fails (test_counting_executor.TestM0U2L05.test_wrong_total_fails) ... ok
+test_correct_challenge (test_challenge_executor.TestM0U2L06.test_correct_challenge) ... ok
+test_extension_bonus_passes (test_challenge_executor.TestM0U2L06.test_extension_bonus_passes) ... ok
+test_missing_level_fails (test_challenge_executor.TestM0U2L06.test_missing_level_fails) ... ok
+test_missing_start_fails (test_challenge_executor.TestM0U2L06.test_missing_start_fails) ... ok
+test_practice_b_partial_fails (test_challenge_executor.TestM0U2L06.test_practice_b_partial_fails) ... ok
+test_save_reopen_reruns_identically (test_challenge_executor.TestM0U2L06.test_save_reopen_reruns_identically) ... ok
+test_wrong_bonus_fails (test_challenge_executor.TestM0U2L06.test_wrong_bonus_fails) ... ok
+test_wrong_level1_fails (test_challenge_executor.TestM0U2L06.test_wrong_level1_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 0.001s
+
+OK

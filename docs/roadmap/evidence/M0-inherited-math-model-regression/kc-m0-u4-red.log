@@ -1,0 +1,25 @@
+test_negative_fictional_price_rejected (test_u4_math_boundary.U4MathBoundary.test_negative_fictional_price_rejected) ... FAIL
+test_negative_fictional_service_rejected (test_u4_math_boundary.U4MathBoundary.test_negative_fictional_service_rejected) ... FAIL
+
+======================================================================
+FAIL: test_negative_fictional_price_rejected (test_u4_math_boundary.U4MathBoundary.test_negative_fictional_price_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/m0/test_u4_math_boundary.py", line 10, in test_negative_fictional_price_rejected
+    with self.assertRaises(shop.ShopError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ShopError not raised
+
+======================================================================
+FAIL: test_negative_fictional_service_rejected (test_u4_math_boundary.U4MathBoundary.test_negative_fictional_service_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/m0/test_u4_math_boundary.py", line 17, in test_negative_fictional_service_rejected
+    with self.assertRaises(queue.QueueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: QueueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+FAILED (failures=2)

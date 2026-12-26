@@ -1,0 +1,35 @@
+test_degenerate_polygon_is_invalid (test_u1_math_boundary.U1MathBoundary.test_degenerate_polygon_is_invalid) ... FAIL
+test_rectangle_is_not_square (test_u1_math_boundary.U1MathBoundary.test_rectangle_is_not_square) ... FAIL
+test_tree_depth_is_positive_integer (test_u1_math_boundary.U1MathBoundary.test_tree_depth_is_positive_integer) ... FAIL
+
+======================================================================
+FAIL: test_degenerate_polygon_is_invalid (test_u1_math_boundary.U1MathBoundary.test_degenerate_polygon_is_invalid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/m0/test_u1_math_boundary.py", line 15, in test_degenerate_polygon_is_invalid
+    with self.assertRaises(polygon.PolygonError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: PolygonError not raised
+
+======================================================================
+FAIL: test_rectangle_is_not_square (test_u1_math_boundary.U1MathBoundary.test_rectangle_is_not_square)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/m0/test_u1_math_boundary.py", line 10, in test_rectangle_is_not_square
+    with self.assertRaises(square.SquareError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SquareError not raised
+
+======================================================================
+FAIL: test_tree_depth_is_positive_integer (test_u1_math_boundary.U1MathBoundary.test_tree_depth_is_positive_integer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/m0/test_u1_math_boundary.py", line 20, in test_tree_depth_is_positive_integer
+    with self.assertRaises(fractal.FractalError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: FractalError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=3)

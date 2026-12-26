@@ -1,0 +1,268 @@
+{
+  "unit": 2,
+  "scope": "fixed fictional math models only; no real prizes, payments, personal data, network, arbitrary student source, classroom or release",
+  "browser": "145.0.7632.6",
+  "pyodide": "0.27.7",
+  "unitTests": {
+    "run": 50,
+    "failures": 0,
+    "errors": 0,
+    "log": "test_correct_challenge (test_challenge_executor.TestM0U2L06.test_correct_challenge) ... ok\ntest_extension_bonus_passes (test_challenge_executor.TestM0U2L06.test_extension_bonus_passes) ... ok\ntest_missing_level_fails (test_challenge_executor.TestM0U2L06.test_missing_level_fails) ... ok\ntest_missing_start_fails (test_challenge_executor.TestM0U2L06.test_missing_start_fails) ... ok\ntest_practice_b_partial_fails (test_challenge_executor.TestM0U2L06.test_practice_b_partial_fails) ... ok\ntest_save_reopen_reruns_identically (test_challenge_executor.TestM0U2L06.test_save_reopen_reruns_identically) ... ok\ntest_wrong_bonus_fails (test_challenge_executor.TestM0U2L06.test_wrong_bonus_fails) ... ok\ntest_wrong_level1_fails (test_challenge_executor.TestM0U2L06.test_wrong_level1_fails) ... ok\ntest_correct_comparison (test_counting_executor.TestM0U2L05.test_correct_comparison) ... ok\ntest_extension_n100_passes (test_counting_executor.TestM0U2L05.test_extension_n100_passes) ... ok\ntest_missing_method_fails (test_counting_executor.TestM0U2L05.test_missing_method_fails) ... ok\ntest_missing_start_fails (test_counting_executor.TestM0U2L05.test_missing_start_fails) ... ok\ntest_practice_b_odd_n (test_counting_executor.TestM0U2L05.test_practice_b_odd_n) ... ok\ntest_save_reopen_reruns_identically (test_counting_executor.TestM0U2L05.test_save_reopen_reruns_identically) ... ok\ntest_wrong_by_twos_steps_fails (test_counting_executor.TestM0U2L05.test_wrong_by_twos_steps_fails) ... ok\ntest_wrong_total_fails (test_counting_executor.TestM0U2L05.test_wrong_total_fails) ... ok\ntest_correct_fibonacci (test_fibonacci_executor.TestM0U2L04.test_correct_fibonacci) ... ok\ntest_extension_month9_passes (test_fibonacci_executor.TestM0U2L04.test_extension_month9_passes) ... ok\ntest_first_two_months_both_one (test_fibonacci_executor.TestM0U2L04.test_first_two_months_both_one) ... ok\ntest_missing_months_fails (test_fibonacci_executor.TestM0U2L04.test_missing_months_fails) ... ok\ntest_missing_start_fails (test_fibonacci_executor.TestM0U2L04.test_missing_start_fails) ... ok\ntest_practice_b_eight_months (test_fibonacci_executor.TestM0U2L04.test_practice_b_eight_months) ... ok\ntest_save_reopen_reruns_identically (test_fibonacci_executor.TestM0U2L04.test_save_reopen_reruns_identically) ... ok\ntest_wrong_sequence_fails (test_fibonacci_executor.TestM0U2L04.test_wrong_sequence_fails) ... ok\ntest_all_wrong_fails (test_multiplication_executor.TestM0U2L02.test_all_wrong_fails) ... ok\ntest_correct_game (test_multiplication_executor.TestM0U2L02.test_correct_game) ... ok\ntest_extension_bonus_passes (test_multiplication_executor.TestM0U2L02.test_extension_bonus_passes) ... ok\ntest_missing_start_fails (test_multiplication_executor.TestM0U2L02.test_missing_start_fails) ... ok\ntest_no_question_fails (test_multiplication_executor.TestM0U2L02.test_no_question_fails) ... ok\ntest_practice_b_one_wrong (test_multiplication_executor.TestM0U2L02.test_practice_b_one_wrong) ... ok\ntest_save_reopen_reruns_identically (test_multiplication_executor.TestM0U2L02.test_save_reopen_reruns_identically) ... ok\ntest_wrong_bonus_no_point (test_multiplication_executor.TestM0U2L02.test_wrong_bonus_no_point) ... ok\ntest_correct_parity (test_parity_executor.TestM0U2L03.test_correct_parity) ... ok\ntest_extension_counts_pass (test_parity_executor.TestM0U2L03.test_extension_counts_pass) ... ok\ntest_missing_loop_fails (test_parity_executor.TestM0U2L03.test_missing_loop_fails) ... ok\ntest_missing_result_fails (test_parity_executor.TestM0U2L03.test_missing_result_fails) ... ok\ntest_missing_start_fails (test_parity_executor.TestM0U2L03.test_missing_start_fails) ... ok\ntest_practice_b_two_digit (test_parity_executor.TestM0U2L03.test_practice_b_two_digit) ... ok\ntest_save_reopen_reruns_identically (test_parity_executor.TestM0U2L03.test_save_reopen_reruns_identically) ... ok\ntest_wrong_classification_fails (test_parity_executor.TestM0U2L03.test_wrong_classification_fails) ... ok\ntest_broken_pattern_fails (test_pattern_executor.TestM0U2L01.test_broken_pattern_fails) ... ok\ntest_correct_pattern (test_pattern_executor.TestM0U2L01.test_correct_pattern) ... ok\ntest_extension_predict_next_passes (test_pattern_executor.TestM0U2L01.test_extension_predict_next_passes) ... ok\ntest_missing_start_fails (test_pattern_executor.TestM0U2L01.test_missing_start_fails) ... ok\ntest_missing_unit_fails (test_pattern_executor.TestM0U2L01.test_missing_unit_fails) ... ok\ntest_practice_b_three_colours (test_pattern_executor.TestM0U2L01.test_practice_b_three_colours) ... ok\ntest_save_reopen_reruns_identically (test_pattern_executor.TestM0U2L01.test_save_reopen_reruns_identically) ... ok\ntest_wrong_prediction_fails (test_pattern_executor.TestM0U2L01.test_wrong_prediction_fails) ... ok\ntest_boolean_month_is_invalid (test_u2_math_boundary.U2MathBoundary.test_boolean_month_is_invalid) ... ok\ntest_zero_months_cannot_pass (test_u2_math_boundary.U2MathBoundary.test_zero_months_cannot_pass) ... ok\n\n----------------------------------------------------------------------\nRan 50 tests in 0.006s\n\nOK\n"
+  },
+  "rows": [
+    {
+      "name": "pattern",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "pattern",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "multiplication",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "multiplication",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "parity",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "parity",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "fibonacci",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "fibonacci",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "counting",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "counting",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "challenge",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "challenge",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "pattern",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "pattern",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "multiplication",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "multiplication",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "parity",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "parity",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "fibonacci",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "fibonacci",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "counting",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "counting",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "challenge",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "challenge",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "pattern",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "pattern",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "multiplication",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "multiplication",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "parity",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "parity",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "fibonacci",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "fibonacci",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "counting",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "counting",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "challenge",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "challenge",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    }
+  ],
+  "externalRequests": [],
+  "localRequests": 6
+}

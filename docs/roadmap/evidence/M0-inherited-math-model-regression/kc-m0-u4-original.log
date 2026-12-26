@@ -1,0 +1,53 @@
+test_area_instead_fails (test_perimeter_executor.TestM0U4L01.test_area_instead_fails) ... ok
+test_correct_perimeter (test_perimeter_executor.TestM0U4L01.test_correct_perimeter) ... ok
+test_extension_two_fields_total (test_perimeter_executor.TestM0U4L01.test_extension_two_fields_total) ... ok
+test_length_plus_width_fails (test_perimeter_executor.TestM0U4L01.test_length_plus_width_fails) ... ok
+test_missing_start_fails (test_perimeter_executor.TestM0U4L01.test_missing_start_fails) ... ok
+test_no_field_fails (test_perimeter_executor.TestM0U4L01.test_no_field_fails) ... ok
+test_practice_b_square (test_perimeter_executor.TestM0U4L01.test_practice_b_square) ... ok
+test_save_reopen_reruns_identically (test_perimeter_executor.TestM0U4L01.test_save_reopen_reruns_identically) ... ok
+test_blocked_cell_fails (test_path_executor.TestM0U4L02.test_blocked_cell_fails) ... ok
+test_correct_path (test_path_executor.TestM0U4L02.test_correct_path) ... ok
+test_extension_second_map_passes (test_path_executor.TestM0U4L02.test_extension_second_map_passes) ... ok
+test_longer_route_fails (test_path_executor.TestM0U4L02.test_longer_route_fails) ... ok
+test_missing_start_fails (test_path_executor.TestM0U4L02.test_missing_start_fails) ... ok
+test_not_reaching_goal_fails (test_path_executor.TestM0U4L02.test_not_reaching_goal_fails) ... ok
+test_practice_b_other_route (test_path_executor.TestM0U4L02.test_practice_b_other_route) ... ok
+test_save_reopen_reruns_identically (test_path_executor.TestM0U4L02.test_save_reopen_reruns_identically) ... ok
+test_correct_shopping (test_shop_executor.TestM0U4L03.test_correct_shopping) ... ok
+test_extension_extra_item_passes (test_shop_executor.TestM0U4L03.test_extension_extra_item_passes) ... ok
+test_missing_start_fails (test_shop_executor.TestM0U4L03.test_missing_start_fails) ... ok
+test_no_item_fails (test_shop_executor.TestM0U4L03.test_no_item_fails) ... ok
+test_over_budget_fails (test_shop_executor.TestM0U4L03.test_over_budget_fails) ... ok
+test_practice_b_different_items (test_shop_executor.TestM0U4L03.test_practice_b_different_items) ... ok
+test_save_reopen_reruns_identically (test_shop_executor.TestM0U4L03.test_save_reopen_reruns_identically) ... ok
+test_wrong_total_fails (test_shop_executor.TestM0U4L03.test_wrong_total_fails) ... ok
+test_correct_queue (test_queue_executor.TestM0U4L04.test_correct_queue) ... ok
+test_extension_fourth_passes (test_queue_executor.TestM0U4L04.test_extension_fourth_passes) ... ok
+test_missing_start_fails (test_queue_executor.TestM0U4L04.test_missing_start_fails) ... ok
+test_practice_b_shorter_queue (test_queue_executor.TestM0U4L04.test_practice_b_shorter_queue) ... ok
+test_reversed_order_fails (test_queue_executor.TestM0U4L04.test_reversed_order_fails) ... ok
+test_save_reopen_reruns_identically (test_queue_executor.TestM0U4L04.test_save_reopen_reruns_identically) ... ok
+test_single_person_fails (test_queue_executor.TestM0U4L04.test_single_person_fails) ... ok
+test_wrong_wait_fails (test_queue_executor.TestM0U4L04.test_wrong_wait_fails) ... ok
+test_blocked_cell_fails (test_strategy_executor.TestM0U4L05.test_blocked_cell_fails) ... ok
+test_correct_strategy (test_strategy_executor.TestM0U4L05.test_correct_strategy) ... ok
+test_extension_other_order_passes (test_strategy_executor.TestM0U4L05.test_extension_other_order_passes) ... ok
+test_extra_steps_fails (test_strategy_executor.TestM0U4L05.test_extra_steps_fails) ... ok
+test_missing_start_fails (test_strategy_executor.TestM0U4L05.test_missing_start_fails) ... ok
+test_not_reaching_goal_fails (test_strategy_executor.TestM0U4L05.test_not_reaching_goal_fails) ... ok
+test_practice_b_shorter_goal (test_strategy_executor.TestM0U4L05.test_practice_b_shorter_goal) ... ok
+test_save_reopen_reruns_identically (test_strategy_executor.TestM0U4L05.test_save_reopen_reruns_identically) ... ok
+test_correct_plan (test_planner_executor.TestM0U4L06.test_correct_plan) ... ok
+test_extension_fourth_at_budget_passes (test_planner_executor.TestM0U4L06.test_extension_fourth_at_budget_passes) ... ok
+test_missing_reason_fails (test_planner_executor.TestM0U4L06.test_missing_reason_fails) ... ok
+test_missing_start_fails (test_planner_executor.TestM0U4L06.test_missing_start_fails) ... ok
+test_over_budget_fails (test_planner_executor.TestM0U4L06.test_over_budget_fails) ... ok
+test_practice_b_different_projects (test_planner_executor.TestM0U4L06.test_practice_b_different_projects) ... ok
+test_save_reopen_reruns_identically (test_planner_executor.TestM0U4L06.test_save_reopen_reruns_identically) ... ok
+test_too_few_projects_fails (test_planner_executor.TestM0U4L06.test_too_few_projects_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 0.001s
+
+OK

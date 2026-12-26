@@ -1,0 +1,53 @@
+test_correct_run (test_coin_executor.TestM0U3L01.test_correct_run) ... ok
+test_count_mismatch_fails (test_coin_executor.TestM0U3L01.test_count_mismatch_fails) ... ok
+test_extension_second_run_passes (test_coin_executor.TestM0U3L01.test_extension_second_run_passes) ... ok
+test_invalid_side_fails (test_coin_executor.TestM0U3L01.test_invalid_side_fails) ... ok
+test_missing_start_fails (test_coin_executor.TestM0U3L01.test_missing_start_fails) ... ok
+test_no_run_fails (test_coin_executor.TestM0U3L01.test_no_run_fails) ... ok
+test_practice_b_small_run (test_coin_executor.TestM0U3L01.test_practice_b_small_run) ... ok
+test_save_reopen_reruns_identically (test_coin_executor.TestM0U3L01.test_save_reopen_reruns_identically) ... ok
+test_correct_run (test_dice_executor.TestM0U3L02.test_correct_run) ... ok
+test_count_sum_fails (test_dice_executor.TestM0U3L02.test_count_sum_fails) ... ok
+test_extension_second_run_passes (test_dice_executor.TestM0U3L02.test_extension_second_run_passes) ... ok
+test_invalid_face_fails (test_dice_executor.TestM0U3L02.test_invalid_face_fails) ... ok
+test_missing_start_fails (test_dice_executor.TestM0U3L02.test_missing_start_fails) ... ok
+test_practice_b_uneven (test_dice_executor.TestM0U3L02.test_practice_b_uneven) ... ok
+test_save_reopen_reruns_identically (test_dice_executor.TestM0U3L02.test_save_reopen_reruns_identically) ... ok
+test_wrong_face_count_fails (test_dice_executor.TestM0U3L02.test_wrong_face_count_fails) ... ok
+test_correct_lottery (test_lottery_executor.TestM0U3L03.test_correct_lottery) ... ok
+test_extension_fifth_passes (test_lottery_executor.TestM0U3L03.test_extension_fifth_passes) ... ok
+test_missing_start_fails (test_lottery_executor.TestM0U3L03.test_missing_start_fails) ... ok
+test_no_participant_fails (test_lottery_executor.TestM0U3L03.test_no_participant_fails) ... ok
+test_practice_b_different_size (test_lottery_executor.TestM0U3L03.test_practice_b_different_size) ... ok
+test_save_reopen_reruns_identically (test_lottery_executor.TestM0U3L03.test_save_reopen_reruns_identically) ... ok
+test_single_participant_fails (test_lottery_executor.TestM0U3L03.test_single_participant_fails) ... ok
+test_unfair_fails (test_lottery_executor.TestM0U3L03.test_unfair_fails) ... ok
+test_correct_survey (test_survey_executor.TestM0U3L04.test_correct_survey) ... ok
+test_extension_extra_respondent_passes (test_survey_executor.TestM0U3L04.test_extension_extra_respondent_passes) ... ok
+test_invalid_answer_fails (test_survey_executor.TestM0U3L04.test_invalid_answer_fails) ... ok
+test_missing_start_fails (test_survey_executor.TestM0U3L04.test_missing_start_fails) ... ok
+test_practice_b_tie (test_survey_executor.TestM0U3L04.test_practice_b_tie) ... ok
+test_save_reopen_reruns_identically (test_survey_executor.TestM0U3L04.test_save_reopen_reruns_identically) ... ok
+test_too_few_respondents_fails (test_survey_executor.TestM0U3L04.test_too_few_respondents_fails) ... ok
+test_wrong_counts_fails (test_survey_executor.TestM0U3L04.test_wrong_counts_fails) ... ok
+test_correct_chart (test_chart_executor.TestM0U3L05.test_correct_chart) ... ok
+test_extension_shortest_passes (test_chart_executor.TestM0U3L05.test_extension_shortest_passes) ... ok
+test_missing_start_fails (test_chart_executor.TestM0U3L05.test_missing_start_fails) ... ok
+test_no_finding_fails (test_chart_executor.TestM0U3L05.test_no_finding_fails) ... ok
+test_practice_b_equal (test_chart_executor.TestM0U3L05.test_practice_b_equal) ... ok
+test_save_reopen_reruns_identically (test_chart_executor.TestM0U3L05.test_save_reopen_reruns_identically) ... ok
+test_wrong_equal_fails (test_chart_executor.TestM0U3L05.test_wrong_equal_fails) ... ok
+test_wrong_tallest_fails (test_chart_executor.TestM0U3L05.test_wrong_tallest_fails) ... ok
+test_correct_expo (test_expo_executor.TestM0U3L06.test_correct_expo) ... ok
+test_extension_fourth_passes (test_expo_executor.TestM0U3L06.test_extension_fourth_passes) ... ok
+test_missing_start_fails (test_expo_executor.TestM0U3L06.test_missing_start_fails) ... ok
+test_missing_title_fails (test_expo_executor.TestM0U3L06.test_missing_title_fails) ... ok
+test_practice_b_different_set (test_expo_executor.TestM0U3L06.test_practice_b_different_set) ... ok
+test_save_reopen_reruns_identically (test_expo_executor.TestM0U3L06.test_save_reopen_reruns_identically) ... ok
+test_too_few_exhibits_fails (test_expo_executor.TestM0U3L06.test_too_few_exhibits_fails) ... ok
+test_wrong_finding_fails (test_expo_executor.TestM0U3L06.test_wrong_finding_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 0.001s
+
+OK
