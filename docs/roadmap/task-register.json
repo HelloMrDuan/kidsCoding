@@ -5643,7 +5643,10 @@
         "非安全上下文新建/复制作品不报错，ID 为合法 UUIDv4。",
         "https 下行为不变。"
       ],
-      "notes": "2026-12-26 duan 截图报告，本地 vitest 7/7 通过。"
+      "notes": "2026-12-26 duan 截图报告，本地 vitest 7/7 通过。",
+      "evidence": {
+        "pr": "https://github.com/HelloMrDuan/kidsCoding/pull/682"
+      }
     }
   ]
 }
