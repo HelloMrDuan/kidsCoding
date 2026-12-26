@@ -1,0 +1,282 @@
+{
+  "exactKey": 39,
+  "reusedCompleteText": 0,
+  "changedFromAudit": 0,
+  "total": 39,
+  "records": [
+    {
+      "key": "P0-U1-L01/task",
+      "selectedKey": "P0-U1-L01/task",
+      "selectedFile": "/audio/coach/v1/25ff2e357a50600d627dcde7.mp3",
+      "auditFile": "/audio/coach/v1/25ff2e357a50600d627dcde7.mp3",
+      "byteSha256": "20f059e0c74d2146598d444b2ca38cd76fc3e620d2bce80976bf47face6053c5"
+    },
+    {
+      "key": "P0-U1-L01/hint-1",
+      "selectedKey": "P0-U1-L01/hint-1",
+      "selectedFile": "/audio/coach/v1/e33f431d1ad8a6ad1fd8c2d5.mp3",
+      "auditFile": "/audio/coach/v1/e33f431d1ad8a6ad1fd8c2d5.mp3",
+      "byteSha256": "d0e6f0ff9568a87a5a814d97c299ee2f8d7d6ed4f0bf555db4deade7ff497255"
+    },
+    {
+      "key": "P0-U1-L02/task",
+      "selectedKey": "P0-U1-L02/task",
+      "selectedFile": "/audio/coach/v1/a68f385cd4b54608b87fea1b.mp3",
+      "auditFile": "/audio/coach/v1/a68f385cd4b54608b87fea1b.mp3",
+      "byteSha256": "4926c475c87d75e7b400290781e8f4427431218fe551b9d292899cec8d715e04"
+    },
+    {
+      "key": "P0-U1-L02/hint-1",
+      "selectedKey": "P0-U1-L02/hint-1",
+      "selectedFile": "/audio/coach/v1/75c437a768bad508d5657d0f.mp3",
+      "auditFile": "/audio/coach/v1/75c437a768bad508d5657d0f.mp3",
+      "byteSha256": "81532f025cbc6815e5abd9c8049dac1ecb4be68e39b5854803efc9730fa9f3d4"
+    },
+    {
+      "key": "P0-U1-L03/task",
+      "selectedKey": "P0-U1-L03/task",
+      "selectedFile": "/audio/coach/v1/61331ccba2e3030d2e06bb33.mp3",
+      "auditFile": "/audio/coach/v1/61331ccba2e3030d2e06bb33.mp3",
+      "byteSha256": "23ecdfc2cc743ab6b7f120b303890e60d1b5a897239a0cf7f7ab305030af2951"
+    },
+    {
+      "key": "P0-U1-L03/hint-1",
+      "selectedKey": "P0-U1-L03/hint-1",
+      "selectedFile": "/audio/coach/v1/c39c6b8acd746cfbbd83953a.mp3",
+      "auditFile": "/audio/coach/v1/c39c6b8acd746cfbbd83953a.mp3",
+      "byteSha256": "a453d7dfa34da8fbc6301cb65422741ed5e661ba1a7db77609cf88077ef03024"
+    },
+    {
+      "key": "P0-U1-L04/task",
+      "selectedKey": "P0-U1-L04/task",
+      "selectedFile": "/audio/coach/v1/4130d894bd803581ad8baccc.mp3",
+      "auditFile": "/audio/coach/v1/4130d894bd803581ad8baccc.mp3",
+      "byteSha256": "d19d9fdf6a70c323a761761f23369b95b9bbdf68e2c6aeb6199b4f3732cf3848"
+    },
+    {
+      "key": "P0-U1-L04/hint-1",
+      "selectedKey": "P0-U1-L04/hint-1",
+      "selectedFile": "/audio/coach/v1/2c9501612338fe15cc0c5102.mp3",
+      "auditFile": "/audio/coach/v1/2c9501612338fe15cc0c5102.mp3",
+      "byteSha256": "41e51ec6feedacf2b7c0f656dc16b6e2839e0a28f230d6d47bc48a481658ba52"
+    },
+    {
+      "key": "P0-U1-L05/task",
+      "selectedKey": "P0-U1-L05/task",
+      "selectedFile": "/audio/coach/v1/9a02fd57334b74f3fa85efbe.mp3",
+      "auditFile": "/audio/coach/v1/9a02fd57334b74f3fa85efbe.mp3",
+      "byteSha256": "dd4ccd7ec8ba8d7d0394fefb21f7754cf4b83e1047b939970f6c9d9afdccfed1"
+    },
+    {
+      "key": "P0-U1-L05/hint-1",
+      "selectedKey": "P0-U1-L05/hint-1",
+      "selectedFile": "/audio/coach/v1/55544a8f4cd4ed5bc2561758.mp3",
+      "auditFile": "/audio/coach/v1/55544a8f4cd4ed5bc2561758.mp3",
+      "byteSha256": "7ab7d967834aeca709ee294a005c5de4c4a886c5d70b6ac7023bcdbb47d92cbd"
+    },
+    {
+      "key": "P0-U1-L06/task",
+      "selectedKey": "P0-U1-L06/task",
+      "selectedFile": "/audio/coach/v1/ee1764887258eaa394cbac1f.mp3",
+      "auditFile": "/audio/coach/v1/ee1764887258eaa394cbac1f.mp3",
+      "byteSha256": "df43978517fe18dade10e854d89caf167a5f058b7236bc4d8a513bb18d4de558"
+    },
+    {
+      "key": "P0-U1-L06/hint-1",
+      "selectedKey": "P0-U1-L06/hint-1",
+      "selectedFile": "/audio/coach/v1/3ddc8174b1626df921691457.mp3",
+      "auditFile": "/audio/coach/v1/3ddc8174b1626df921691457.mp3",
+      "byteSha256": "a1552d27d3be5ccd5857f6bc6de4ec26a788bd4b8836d1bde88ce33bd4b30db1"
+    },
+    {
+      "key": "python-shared/error-hint-syntax-1",
+      "selectedKey": "python-shared/error-hint-syntax-1",
+      "selectedFile": "/audio/coach/v1/72ee749ae6e9810afc069051.mp3",
+      "auditFile": "/audio/coach/v1/72ee749ae6e9810afc069051.mp3",
+      "byteSha256": "9cd4a9a2a46090b8737adee8b74d9af4f5578426b34e1a858463e22ba7211e72"
+    },
+    {
+      "key": "python-shared/error-hint-syntax-2",
+      "selectedKey": "python-shared/error-hint-syntax-2",
+      "selectedFile": "/audio/coach/v1/d861f2a3c8fb92a76e33cd33.mp3",
+      "auditFile": "/audio/coach/v1/d861f2a3c8fb92a76e33cd33.mp3",
+      "byteSha256": "b9fb026fa30734927e471e2ad8217d9ac69df9818cf1281b06eab80edded2ebc"
+    },
+    {
+      "key": "python-shared/error-hint-syntax-3",
+      "selectedKey": "python-shared/error-hint-syntax-3",
+      "selectedFile": "/audio/coach/v1/692b21e11fb6299b556bba05.mp3",
+      "auditFile": "/audio/coach/v1/692b21e11fb6299b556bba05.mp3",
+      "byteSha256": "9f97c75b3782d69a7ddad728b69fa01a8829dc0aaeaa747ecbb7c2b26acb9960"
+    },
+    {
+      "key": "python-shared/error-hint-indentation-1",
+      "selectedKey": "python-shared/error-hint-indentation-1",
+      "selectedFile": "/audio/coach/v1/4e7a1e549ae11014ec68fce4.mp3",
+      "auditFile": "/audio/coach/v1/4e7a1e549ae11014ec68fce4.mp3",
+      "byteSha256": "6e14753a21580c10bfbaf2ee03f367b41cd88ef3994b33aeb11408876f8d86aa"
+    },
+    {
+      "key": "python-shared/error-hint-indentation-2",
+      "selectedKey": "python-shared/error-hint-indentation-2",
+      "selectedFile": "/audio/coach/v1/1ce618a92559c5d8ce0771dc.mp3",
+      "auditFile": "/audio/coach/v1/1ce618a92559c5d8ce0771dc.mp3",
+      "byteSha256": "16e3d8d0963a3b3d1205be126e4a92088869773f09fd3100cf7e3ccc9bff1691"
+    },
+    {
+      "key": "python-shared/error-hint-indentation-3",
+      "selectedKey": "python-shared/error-hint-indentation-3",
+      "selectedFile": "/audio/coach/v1/f453eb73b9cc02a9f63b3760.mp3",
+      "auditFile": "/audio/coach/v1/f453eb73b9cc02a9f63b3760.mp3",
+      "byteSha256": "23846ae3ba53eda0cf83a2d85dd6a180cefc5ca59046fd8f78a55ec6abd37174"
+    },
+    {
+      "key": "python-shared/error-hint-name-1",
+      "selectedKey": "python-shared/error-hint-name-1",
+      "selectedFile": "/audio/coach/v1/08129eb6b9c6e994d4eff8f5.mp3",
+      "auditFile": "/audio/coach/v1/08129eb6b9c6e994d4eff8f5.mp3",
+      "byteSha256": "38806ab82ec30088039336ac32b95482804c1c1fc8795ca872a9825a5483e58c"
+    },
+    {
+      "key": "python-shared/error-hint-name-2",
+      "selectedKey": "python-shared/error-hint-name-2",
+      "selectedFile": "/audio/coach/v1/fea9318898358bbf4cefba96.mp3",
+      "auditFile": "/audio/coach/v1/fea9318898358bbf4cefba96.mp3",
+      "byteSha256": "2f16a2e1116178d08af6b3ffba179189869bc6b81870e0b4cc91fae7e4e4e18e"
+    },
+    {
+      "key": "python-shared/error-hint-name-3",
+      "selectedKey": "python-shared/error-hint-name-3",
+      "selectedFile": "/audio/coach/v1/537e416465e75414bac05b34.mp3",
+      "auditFile": "/audio/coach/v1/537e416465e75414bac05b34.mp3",
+      "byteSha256": "9d6888510a409762b9f756b748d299702c4fd5573d211f11a72115786b07eba0"
+    },
+    {
+      "key": "python-shared/error-hint-type-1",
+      "selectedKey": "python-shared/error-hint-type-1",
+      "selectedFile": "/audio/coach/v1/752eb9085f6f0b1e5f883909.mp3",
+      "auditFile": "/audio/coach/v1/752eb9085f6f0b1e5f883909.mp3",
+      "byteSha256": "50bf60b8b67e7364e354b0c8646b6b4a1616853cd7a4fc61323dba61cdedd75a"
+    },
+    {
+      "key": "python-shared/error-hint-type-2",
+      "selectedKey": "python-shared/error-hint-type-2",
+      "selectedFile": "/audio/coach/v1/1abf9e9f79bbc3128f7c8287.mp3",
+      "auditFile": "/audio/coach/v1/1abf9e9f79bbc3128f7c8287.mp3",
+      "byteSha256": "e13008eb4045ec05ce8207e150bbe7296eaa45d2a017f5961cb3a2617b54f3fa"
+    },
+    {
+      "key": "python-shared/error-hint-type-3",
+      "selectedKey": "python-shared/error-hint-type-3",
+      "selectedFile": "/audio/coach/v1/6c8ae6a49db57d2fc3a31864.mp3",
+      "auditFile": "/audio/coach/v1/6c8ae6a49db57d2fc3a31864.mp3",
+      "byteSha256": "9064a15d8dc592592f683a320d6f3d9b03562fcfd0ffaa8d8ff8a596b12bc7ec"
+    },
+    {
+      "key": "python-shared/error-hint-value-1",
+      "selectedKey": "python-shared/error-hint-value-1",
+      "selectedFile": "/audio/coach/v1/7be6a3dfbccc84240e2a07b0.mp3",
+      "auditFile": "/audio/coach/v1/7be6a3dfbccc84240e2a07b0.mp3",
+      "byteSha256": "74ad89ee0f14f599f75277f659e6d2eee7543dfdeecb477fef5d802cfd651c09"
+    },
+    {
+      "key": "python-shared/error-hint-value-2",
+      "selectedKey": "python-shared/error-hint-value-2",
+      "selectedFile": "/audio/coach/v1/73045345a8ccc8a2a9e76659.mp3",
+      "auditFile": "/audio/coach/v1/73045345a8ccc8a2a9e76659.mp3",
+      "byteSha256": "033927dc4e280bd4f196cddc1f977f57d10f4deba576a8e9ed0342573986bd0b"
+    },
+    {
+      "key": "python-shared/error-hint-value-3",
+      "selectedKey": "python-shared/error-hint-value-3",
+      "selectedFile": "/audio/coach/v1/fe23a13a5f0b23f8668d2c98.mp3",
+      "auditFile": "/audio/coach/v1/fe23a13a5f0b23f8668d2c98.mp3",
+      "byteSha256": "7c4e2c9e1be6469595ff7bf1c31257a54eb97e202af2166667f6a1b7634efc4b"
+    },
+    {
+      "key": "python-shared/error-hint-timeout-1",
+      "selectedKey": "python-shared/error-hint-timeout-1",
+      "selectedFile": "/audio/coach/v1/97858a6f59ca5bcb66ab1dee.mp3",
+      "auditFile": "/audio/coach/v1/97858a6f59ca5bcb66ab1dee.mp3",
+      "byteSha256": "6b11899d77e76c1d6d0367827d90c26f7b7192be240e25ee5041d020ce160eb5"
+    },
+    {
+      "key": "python-shared/error-hint-timeout-2",
+      "selectedKey": "python-shared/error-hint-timeout-2",
+      "selectedFile": "/audio/coach/v1/89c4cf1a6907c91517f54088.mp3",
+      "auditFile": "/audio/coach/v1/89c4cf1a6907c91517f54088.mp3",
+      "byteSha256": "e8d3ea4e6d6379fb14ebf17c0e95fa03efade6def427ae99ecab28a63e92a3bf"
+    },
+    {
+      "key": "python-shared/error-hint-timeout-3",
+      "selectedKey": "python-shared/error-hint-timeout-3",
+      "selectedFile": "/audio/coach/v1/ae0a61a44b58835c1673a1a3.mp3",
+      "auditFile": "/audio/coach/v1/ae0a61a44b58835c1673a1a3.mp3",
+      "byteSha256": "9c94537cc9236074195a841a259be81665f851ca15a95403e75e4035dfc0b254"
+    },
+    {
+      "key": "python-shared/error-hint-wrong-output-1",
+      "selectedKey": "python-shared/error-hint-wrong-output-1",
+      "selectedFile": "/audio/coach/v1/ef2e216a1d0f99e99fb2d43f.mp3",
+      "auditFile": "/audio/coach/v1/ef2e216a1d0f99e99fb2d43f.mp3",
+      "byteSha256": "6976d773d2636692ba2123df1a1ecfb1e0b7034f0d10794be4dcee0aa4f9bd97"
+    },
+    {
+      "key": "python-shared/error-hint-wrong-output-2",
+      "selectedKey": "python-shared/error-hint-wrong-output-2",
+      "selectedFile": "/audio/coach/v1/21c4469855c954a960d68dd9.mp3",
+      "auditFile": "/audio/coach/v1/21c4469855c954a960d68dd9.mp3",
+      "byteSha256": "da83ae01aa47da9979c3f6bee3c7b32b4e6ffb9d5c6226b2ad1fff3baa445574"
+    },
+    {
+      "key": "python-shared/error-hint-wrong-output-3",
+      "selectedKey": "python-shared/error-hint-wrong-output-3",
+      "selectedFile": "/audio/coach/v1/711845608f47596e431ca7e4.mp3",
+      "auditFile": "/audio/coach/v1/711845608f47596e431ca7e4.mp3",
+      "byteSha256": "b8a5d7329d45fd5aa9b35b89ab81f2109f53f35e96fb100607caed7ba1892e32"
+    },
+    {
+      "key": "python-shared/error-hint-engine-1",
+      "selectedKey": "python-shared/error-hint-engine-1",
+      "selectedFile": "/audio/coach/v1/4969e3ba5d35563f69a390ef.mp3",
+      "auditFile": "/audio/coach/v1/4969e3ba5d35563f69a390ef.mp3",
+      "byteSha256": "ae1df8adf643058814d2f7c62bdfbbeda2af2fe295f9a5ad041134416da6e1f0"
+    },
+    {
+      "key": "python-shared/error-hint-engine-2",
+      "selectedKey": "python-shared/error-hint-engine-2",
+      "selectedFile": "/audio/coach/v1/2d66e0f660cde404548d0d8e.mp3",
+      "auditFile": "/audio/coach/v1/2d66e0f660cde404548d0d8e.mp3",
+      "byteSha256": "caf3e13f9a77677e04cc56293c1558b3751d314e45dd15258d22168e80e10607"
+    },
+    {
+      "key": "python-shared/error-hint-engine-3",
+      "selectedKey": "python-shared/error-hint-engine-3",
+      "selectedFile": "/audio/coach/v1/5d5e9d1c8b077ea3acfcd576.mp3",
+      "auditFile": "/audio/coach/v1/5d5e9d1c8b077ea3acfcd576.mp3",
+      "byteSha256": "06c1a3f0bae2547463366485737871542c3ead1c6b1352f44694fd7f85092da6"
+    },
+    {
+      "key": "python-shared/error-hint-unknown-1",
+      "selectedKey": "python-shared/error-hint-unknown-1",
+      "selectedFile": "/audio/coach/v1/47e302e91b8b333a9c51afd6.mp3",
+      "auditFile": "/audio/coach/v1/47e302e91b8b333a9c51afd6.mp3",
+      "byteSha256": "3b206f3f756f6f88ffd4a44de1daf29ae5de8d2095523998baa7275248394b30"
+    },
+    {
+      "key": "python-shared/error-hint-unknown-2",
+      "selectedKey": "python-shared/error-hint-unknown-2",
+      "selectedFile": "/audio/coach/v1/676797fac742c501d843092c.mp3",
+      "auditFile": "/audio/coach/v1/676797fac742c501d843092c.mp3",
+      "byteSha256": "540790dd5b7e8ba96ac3518cd0a6b07cf32a99cc82f50281606a1ba6af76fde2"
+    },
+    {
+      "key": "python-shared/error-hint-unknown-3",
+      "selectedKey": "python-shared/error-hint-unknown-3",
+      "selectedFile": "/audio/coach/v1/d8a06f802c728c47e0905e0e.mp3",
+      "auditFile": "/audio/coach/v1/d8a06f802c728c47e0905e0e.mp3",
+      "byteSha256": "b5777370b8fb7fc314bf7d326f8b89d5212734c6ebccc2f52e458cdeef51a7f9"
+    }
+  ],
+  "productionApproved": false
+}
