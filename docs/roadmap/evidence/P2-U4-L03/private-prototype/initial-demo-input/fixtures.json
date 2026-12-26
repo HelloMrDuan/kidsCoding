@@ -1,0 +1,138 @@
+{
+  "reference": "import csv\nimport io\nimport re\n\ndef read_scores(csv_text):\n    records,errors=[],[]\n    reader=csv.DictReader(io.StringIO(csv_text.replace(\"|\",\"\\n\")),strict=True)\n    try:\n        fields=reader.fieldnames\n        if fields is None:\n            return records,errors\n        if len(set(fields))!=len(fields) or not {\"id\",\"score\"}.issubset(fields):\n            errors.append(\"第1行：缺少必需字段或字段名重复。\")\n            return records,errors\n        for row in reader:\n            number=reader.line_num\n            name=row.get(\"id\")\n            score_text=row.get(\"score\")\n            if None in row or name is None or score_text is None or not name.strip() or not score_text.strip():\n                errors.append(f\"第{number}行：缺少字段或多余列。\")\n                continue\n            if not re.fullmatch(r\"[0-9]+\",score_text.strip()):\n                errors.append(f\"第{number}行：分数不是整数。\")\n                continue\n            score=int(score_text)\n            if not 0<=score<=100:\n                errors.append(f\"第{number}行：分数须在0至100之间。\")\n                continue\n            records.append((name.strip(),score))\n    except csv.Error:\n        errors.append(f\"第{reader.line_num}行：CSV格式错误。\")\n    return records,errors\n\ndef draw(records):\n    if not records:return\n    print(\"LINE 20 280 460 280\")\n    step=420//max(1,len(records))\n    bar=max(8,min(84,step-8))\n    for i,(name,score) in enumerate(records):\n        x=30+i*step+(step-bar)//2\n        y=280-20-180*score//100\n        print(f\"POLYGON {x},280 {x},{y} {x+bar},{y} {x+bar},280\")\n\ndef experiment(csv_text):\n    records,errors=read_scores(csv_text)\n    print(\"有效记录：\")\n    for name,score in records:\n        print(f\"{name}: {score}\")\n    print(\"错误记录：\")\n    for error in errors:\n        print(error)\n    print(f\"有效数：{len(records)}，错误数：{len(errors)}\")\n    average=f\"{sum(score for name,score in records)/len(records):.2f}\" if records else \"无数据\"\n    print(f\"平均分：{average}\")\n    print(\"柱形仅对应有效匿名记录，按输入顺序。\")\n    draw(records)\n\nexperiment(csv_text)",
+  "lesson": {
+    "id": "P2-U4-L03",
+    "title": "读取CSV数据",
+    "minutes": 40,
+    "theme": "geometry",
+    "recap": "上一课用异常测试区分输入错误和程序错误。模拟CSV成绩表也需要先检查字段，再统计有效记录。",
+    "objectives": [
+      "用csv.DictReader读取内存中的匿名CSV，检查id和score两个必需字段。",
+      "筛选缺失、多余列、非法或越界分数，报告实际行号并统计有效分数和平均。",
+      "显示有效匿名记录图，测试空CSV、缺列、有引号字段及无效行。"
+    ],
+    "story": "虚拟学校数据员拿到一份用代号替代姓名的CSV样例：A,80 和 B,90 两条有效分数平均85。空表应显示无数据；坏行需要说明原因。",
+    "concept": "本课堂单行实验卡以 | 表示CSV换行，在内存中把它转换为换行后，用io.StringIO与csv.DictReader实际解析CSV，不读取任何真实文件。检查表头包含id和score且无重名；每行检查字段、0到100整数，使用 reader.line_num 报告行号。只累计有效分数，空有效集显示无数据。真实CSV支持带引号逗号，但本课只用模拟代号和分数。",
+    "summary": "先校验表头，再逐行清洗，再统计有效记录；保留实际错误行号，空数据不除零。图形只展示有效匿名分数。",
+    "next": {
+      "id": "P2-U4-L04",
+      "title": "验证算法正确性"
+    },
+    "fields": [
+      {
+        "key": "csv_text",
+        "label": "模拟CSV（|表示换行，最多160字符）",
+        "kind": "raw-text",
+        "initial": "id,score|A,80|B,90|C,abc"
+      }
+    ],
+    "demo": {
+      "source": "import csv\nimport io\nimport re\n\ndef read_scores(csv_text):\n    records,errors=[],[]\n    reader=csv.DictReader(io.StringIO(csv_text.replace(\"|\",\"\\n\")),strict=True)\n    try:\n        fields=reader.fieldnames\n        if fields is None:\n            return records,errors\n        if len(set(fields))!=len(fields) or not {\"id\",\"score\"}.issubset(fields):\n            errors.append(\"第1行：缺少必需字段或字段名重复。\")\n            return records,errors\n        for row in reader:\n            number=reader.line_num\n            name=row.get(\"id\")\n            score_text=row.get(\"score\")\n            if None in row or name is None or score_text is None or not name.strip() or not score_text.strip():\n                errors.append(f\"第{number}行：缺少字段或多余列。\")\n                continue\n            if not re.fullmatch(r\"[0-9]+\",score_text.strip()):\n                errors.append(f\"第{number}行：分数不是整数。\")\n                continue\n            score=int(score_text)\n            if not 0<=score<=100:\n                errors.append(f\"第{number}行：分数须在0至100之间。\")\n                continue\n            records.append((name.strip(),score))\n    except csv.Error:\n        errors.append(f\"第{reader.line_num}行：CSV格式错误。\")\n    return records,errors\n\ndef draw(records):\n    if not records:return\n    print(\"LINE 20 280 460 280\")\n    step=420//max(1,len(records))\n    bar=max(8,min(84,step-8))\n    for i,(name,score) in enumerate(records):\n        x=30+i*step+(step-bar)//2\n        y=280-20-180*score//100\n        print(f\"POLYGON {x},280 {x},{y} {x+bar},{y} {x+bar},280\")\n\ndef experiment(csv_text):\n    records,errors=read_scores(csv_text)\n    print(\"有效记录：\")\n    for name,score in records:\n        print(f\"{name}: {score}\")\n    print(\"错误记录：\")\n    for error in errors:\n        print(error)\n    print(f\"有效数：{len(records)}，错误数：{len(errors)}\")\n    average=f\"{sum(score for name,score in records)/len(records):.2f}\" if records else \"无数据\"\n    print(f\"平均分：{average}\")\n    print(\"柱形仅对应有效匿名记录，按输入顺序。\")\n    draw(records)\n\nexperiment(csv_text)",
+      "inputs": {
+        "csv_text": "id,score|A,80|B,90|C,abc|D,101"
+      }
+    },
+    "gates": [
+      {
+        "title": "先检查CSV必需列",
+        "prompt": "错误程序跳过表头检查并直接读取score，CSV缺列时可能KeyError。恢复表头校验及安全取值，报告第1行和实际坏行。",
+        "starter": "import csv\nimport io\nimport re\n\ndef read_scores(csv_text):\n    records,errors=[],[]\n    reader=csv.DictReader(io.StringIO(csv_text.replace(\"|\",\"\\n\")),strict=True)\n    try:\n        fields=reader.fieldnames\n        if fields is None:\n            return records,errors\n        if False:\n            errors.append(\"第1行：缺少必需字段或字段名重复。\")\n            return records,errors\n        for row in reader:\n            number=reader.line_num\n            name=row.get(\"id\")\n            score_text=row[\"score\"]\n            if None in row or name is None or score_text is None or not name.strip() or not score_text.strip():\n                errors.append(f\"第{number}行：缺少字段或多余列。\")\n                continue\n            if not re.fullmatch(r\"[0-9]+\",score_text.strip()):\n                errors.append(f\"第{number}行：分数不是整数。\")\n                continue\n            score=int(score_text)\n            if not 0<=score<=100:\n                errors.append(f\"第{number}行：分数须在0至100之间。\")\n                continue\n            records.append((name.strip(),score))\n    except csv.Error:\n        errors.append(f\"第{reader.line_num}行：CSV格式错误。\")\n    return records,errors\n\ndef draw(records):\n    if not records:return\n    print(\"LINE 20 280 460 280\")\n    step=420//max(1,len(records))\n    bar=max(8,min(84,step-8))\n    for i,(name,score) in enumerate(records):\n        x=30+i*step+(step-bar)//2\n        y=280-20-180*score//100\n        print(f\"POLYGON {x},280 {x},{y} {x+bar},{y} {x+bar},280\")\n\ndef experiment(csv_text):\n    records,errors=read_scores(csv_text)\n    print(\"有效记录：\")\n    for name,score in records:\n        print(f\"{name}: {score}\")\n    print(\"错误记录：\")\n    for error in errors:\n        print(error)\n    print(f\"有效数：{len(records)}，错误数：{len(errors)}\")\n    average=f\"{sum(score for name,score in records)/len(records):.2f}\" if records else \"无数据\"\n    print(f\"平均分：{average}\")\n    print(\"柱形仅对应有效匿名记录，按输入顺序。\")\n    draw(records)\n\nexperiment(csv_text)",
+        "hints": [
+          "DictReader的fieldnames告诉我们列名。",
+          "表头缺少id或score时应该先报告第1行。",
+          "恢复必需字段检查并使用 row.get(\"score\")，别直接访问可能没有的列。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "csv_text": "id|A"
+            },
+            "output": "有效记录：\n错误记录：\n第1行：缺少必需字段或字段名重复。\n有效数：0，错误数：1\n平均分：无数据\n柱形仅对应有效匿名记录，按输入顺序。"
+          },
+          {
+            "inputs": {
+              "csv_text": "name,points|A,80"
+            },
+            "output": "有效记录：\n错误记录：\n第1行：缺少必需字段或字段名重复。\n有效数：0，错误数：1\n平均分：无数据\n柱形仅对应有效匿名记录，按输入顺序。"
+          },
+          {
+            "inputs": {
+              "csv_text": "id,id,score|A,B,90"
+            },
+            "output": "有效记录：\n错误记录：\n第1行：缺少必需字段或字段名重复。\n有效数：0，错误数：1\n平均分：无数据\n柱形仅对应有效匿名记录，按输入顺序。"
+          },
+          {
+            "inputs": {
+              "csv_text": "id,score|A,80|B,90"
+            },
+            "output": "有效记录：\nA: 80\nB: 90\n错误记录：\n有效数：2，错误数：0\n平均分：85.00\n柱形仅对应有效匿名记录，按输入顺序。\nLINE 20 280 460 280\nPOLYGON 93,280 93,116 177,116 177,280\nPOLYGON 303,280 303,98 387,98 387,280"
+          },
+          {
+            "inputs": {
+              "csv_text": ""
+            },
+            "output": "有效记录：\n错误记录：\n有效数：0，错误数：0\n平均分：无数据\n柱形仅对应有效匿名记录，按输入顺序。"
+          },
+          {
+            "inputs": {
+              "csv_text": "id,score|A|B,90"
+            },
+            "output": "有效记录：\nB: 90\n错误记录：\n第2行：缺少字段或多余列。\n有效数：1，错误数：1\n平均分：90.00\n柱形仅对应有效匿名记录，按输入顺序。\nLINE 20 280 460 280\nPOLYGON 198,280 198,98 282,98 282,280"
+          }
+        ]
+      },
+      {
+        "title": "只统计有效分数",
+        "prompt": "错误版没有0至100范围检查，会把101分当有效。补范围判断、保留实际行号，验证空有效集、合法分数与额外列。",
+        "starter": "import csv\nimport io\nimport re\n\ndef read_scores(csv_text):\n    records,errors=[],[]\n    reader=csv.DictReader(io.StringIO(csv_text.replace(\"|\",\"\\n\")),strict=True)\n    try:\n        fields=reader.fieldnames\n        if fields is None:\n            return records,errors\n        if len(set(fields))!=len(fields) or not {\"id\",\"score\"}.issubset(fields):\n            errors.append(\"第1行：缺少必需字段或字段名重复。\")\n            return records,errors\n        for row in reader:\n            number=reader.line_num\n            name=row.get(\"id\")\n            score_text=row.get(\"score\")\n            if None in row or name is None or score_text is None or not name.strip() or not score_text.strip():\n                errors.append(f\"第{number}行：缺少字段或多余列。\")\n                continue\n            if not re.fullmatch(r\"[0-9]+\",score_text.strip()):\n                errors.append(f\"第{number}行：分数不是整数。\")\n                continue\n            score=int(score_text)\n            if False:\n                errors.append(f\"第{number}行：分数须在0至100之间。\")\n                continue\n            records.append((name.strip(),score))\n    except csv.Error:\n        errors.append(f\"第{reader.line_num}行：CSV格式错误。\")\n    return records,errors\n\ndef draw(records):\n    if not records:return\n    print(\"LINE 20 280 460 280\")\n    step=420//max(1,len(records))\n    bar=max(8,min(84,step-8))\n    for i,(name,score) in enumerate(records):\n        x=30+i*step+(step-bar)//2\n        y=280-20-180*score//100\n        print(f\"POLYGON {x},280 {x},{y} {x+bar},{y} {x+bar},280\")\n\ndef experiment(csv_text):\n    records,errors=read_scores(csv_text)\n    print(\"有效记录：\")\n    for name,score in records:\n        print(f\"{name}: {score}\")\n    print(\"错误记录：\")\n    for error in errors:\n        print(error)\n    print(f\"有效数：{len(records)}，错误数：{len(errors)}\")\n    average=f\"{sum(score for name,score in records)/len(records):.2f}\" if records else \"无数据\"\n    print(f\"平均分：{average}\")\n    print(\"柱形仅对应有效匿名记录，按输入顺序。\")\n    draw(records)\n\nexperiment(csv_text)",
+        "hints": [
+          "能转换成整数不等于合理分数。",
+          "本次合规分数为0至100。",
+          "恢复 if not 0<=score<=100:，记录行号并 continue。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "csv_text": "id,score|A,80|B,90|C,101"
+            },
+            "output": "有效记录：\nA: 80\nB: 90\n错误记录：\n第4行：分数须在0至100之间。\n有效数：2，错误数：1\n平均分：85.00\n柱形仅对应有效匿名记录，按输入顺序。\nLINE 20 280 460 280\nPOLYGON 93,280 93,116 177,116 177,280\nPOLYGON 303,280 303,98 387,98 387,280"
+          },
+          {
+            "inputs": {
+              "csv_text": "id,score|A,abc|B,100"
+            },
+            "output": "有效记录：\nB: 100\n错误记录：\n第2行：分数不是整数。\n有效数：1，错误数：1\n平均分：100.00\n柱形仅对应有效匿名记录，按输入顺序。\nLINE 20 280 460 280\nPOLYGON 198,280 198,80 282,80 282,280"
+          },
+          {
+            "inputs": {
+              "csv_text": "id,score|A,1001"
+            },
+            "output": "有效记录：\n错误记录：\n第2行：分数须在0至100之间。\n有效数：0，错误数：1\n平均分：无数据\n柱形仅对应有效匿名记录，按输入顺序。"
+          },
+          {
+            "inputs": {
+              "csv_text": "id,score|A,0|B,100"
+            },
+            "output": "有效记录：\nA: 0\nB: 100\n错误记录：\n有效数：2，错误数：0\n平均分：50.00\n柱形仅对应有效匿名记录，按输入顺序。\nLINE 20 280 460 280\nPOLYGON 93,280 93,260 177,260 177,280\nPOLYGON 303,280 303,80 387,80 387,280"
+          },
+          {
+            "inputs": {
+              "csv_text": "id,score|A,80,extra"
+            },
+            "output": "有效记录：\n错误记录：\n第2行：缺少字段或多余列。\n有效数：0，错误数：1\n平均分：无数据\n柱形仅对应有效匿名记录，按输入顺序。"
+          },
+          {
+            "inputs": {
+              "csv_text": "id,score"
+            },
+            "output": "有效记录：\n错误记录：\n有效数：0，错误数：0\n平均分：无数据\n柱形仅对应有效匿名记录，按输入顺序。"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给匿名数据统计工具取名，修复最后未执行 draw(records) 的地方。自选模拟CSV，包含有效分数、缺失字段、非法分数、空表和带逗号的引号代号；比较错误行号与只统计有效数据的平均分。不得输入真实学生信息。",
+      "starter": "import csv\nimport io\nimport re\n\ndef read_scores(csv_text):\n    records,errors=[],[]\n    reader=csv.DictReader(io.StringIO(csv_text.replace(\"|\",\"\\n\")),strict=True)\n    try:\n        fields=reader.fieldnames\n        if fields is None:\n            return records,errors\n        if len(set(fields))!=len(fields) or not {\"id\",\"score\"}.issubset(fields):\n            errors.append(\"第1行：缺少必需字段或字段名重复。\")\n            return records,errors\n        for row in reader:\n            number=reader.line_num\n            name=row.get(\"id\")\n            score_text=row.get(\"score\")\n            if None in row or name is None or score_text is None or not name.strip() or not score_text.strip():\n                errors.append(f\"第{number}行：缺少字段或多余列。\")\n                continue\n            if not re.fullmatch(r\"[0-9]+\",score_text.strip()):\n                errors.append(f\"第{number}行：分数不是整数。\")\n                continue\n            score=int(score_text)\n            if not 0<=score<=100:\n                errors.append(f\"第{number}行：分数须在0至100之间。\")\n                continue\n            records.append((name.strip(),score))\n    except csv.Error:\n        errors.append(f\"第{reader.line_num}行：CSV格式错误。\")\n    return records,errors\n\ndef draw(records):\n    if not records:return\n    print(\"LINE 20 280 460 280\")\n    step=420//max(1,len(records))\n    bar=max(8,min(84,step-8))\n    for i,(name,score) in enumerate(records):\n        x=30+i*step+(step-bar)//2\n        y=280-20-180*score//100\n        print(f\"POLYGON {x},280 {x},{y} {x+bar},{y} {x+bar},280\")\n\ndef experiment(csv_text):\n    records,errors=read_scores(csv_text)\n    print(\"有效记录：\")\n    for name,score in records:\n        print(f\"{name}: {score}\")\n    print(\"错误记录：\")\n    for error in errors:\n        print(error)\n    print(f\"有效数：{len(records)}，错误数：{len(errors)}\")\n    average=f\"{sum(score for name,score in records)/len(records):.2f}\" if records else \"无数据\"\n    print(f\"平均分：{average}\")\n    print(\"柱形仅对应有效匿名记录，按输入顺序。\")\n    pass  # TODO: 绘制有效匿名记录\n\nexperiment(csv_text)"
+    }
+  }
+}

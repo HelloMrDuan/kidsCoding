@@ -1,0 +1,22 @@
+REAL_DEMO {"bars":[],"dots":[]}
+REAL_STARTER_FAIL 1 6
+REAL_GATE 1 6 passed
+REAL_STARTER_FAIL 2 6
+REAL_GATE 2 6 passed
+REAL_PRACTICE {"raw_score":"+7","signed":1} 当前输入：'+7' | 当前结果：输入错误：请输入合法整数 | 意外编程错误未吞掉：是 {"bars":[],"dots":[]}
+REAL_PRACTICE {"raw_score":"+7","signed":1} 当前输入：'+7' | 当前结果：成功 int 7 | 意外编程错误未吞掉：是 {"bars":[],"dots":[]}
+REAL_PRACTICE {"raw_score":"-7","signed":1} 当前输入：'-7' | 当前结果：成功 int -7 | 意外编程错误未吞掉：是 {"bars":[],"dots":[]}
+REAL_PRACTICE {"raw_score":"+7","signed":0} 当前输入：'+7' | 当前结果：输入错误：请输入合法整数 | 意外编程错误未吞掉：是 {"bars":[],"dots":[]}
+REAL_PRACTICE {"raw_score":"--7","signed":1} 当前输入：'--7' | 当前结果：输入错误：请输入合法整数 | 意外编程错误未吞掉：是 {"bars":[],"dots":[]}
+REAL_PRACTICE {"raw_score":"  ","signed":1} 当前输入：'  ' | 当前结果：输入错误：请输入合法整数 | 意外编程错误未吞掉：是 {"bars":[],"dots":[]}
+REAL_PRACTICE {"raw_score":"0","signed":0} 当前输入：'0' | 当前结果：成功 int 0 | 意外编程错误未吞掉：是 {"bars":[],"dots":[]}
+REAL_PRACTICE {"raw_score":"-1000","signed":1} 当前输入：'-1000' | 当前结果：成功 int -1000 | 意外编程错误未吞掉：是 {"bars":[],"dots":[]}
+REAL_PRACTICE {"raw_score":"1001","signed":1} 当前输入：'1001' | 当前结果：输入错误：整数须在-1000至1000之间 | 意外编程错误未吞掉：是 {"bars":[],"dots":[]}
+REAL_PRACTICE {"raw_score":"  +42  ","signed":1} 当前输入：'  +42  ' | 当前结果：成功 int 42 | 意外编程错误未吞掉：是 {"bars":[],"dots":[]}
+REAL_PRACTICE {"raw_score":"abc","signed":1} 当前输入：'abc' | 当前结果：输入错误：请输入合法整数 | 意外编程错误未吞掉：是 {"bars":[],"dots":[]}
+REAL_PRACTICE {"raw_score":"  +42  ","signed":1} 当前输入：'  +42  ' | 当前结果：成功 int 42 | 意外编程错误未吞掉：是 {"bars":[],"dots":[]}
+REAL_PRACTICE {"raw_score":"  +42  ","signed":1} 当前输入：'  +42  ' | 当前结果：成功 int 42 | 意外编程错误未吞掉：是 {"bars":[],"dots":[]}
+REAL_DRAFT_REOPEN
+VIEWPORT 768 1024 {"width":768,"scroll":768}
+VIEWPORT 375 812 {"width":375,"scroll":375}
+REAL_DRAFT_REOPEN; actual typed integer parsing, ValueError boundary and RuntimeError transparency, local early preview, no formal grade or portfolio submission

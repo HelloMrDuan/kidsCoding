@@ -1,0 +1,192 @@
+{
+  "reference": "import unittest\nimport io\n\ndef add(a,b):\n    return a+b\n\ndef mutant(a,b):\n    return a-b\n\ndef run_tests(fn,values,extra):\n    probes=[0]\n    class AddTests(unittest.TestCase):\n        def test_normal(self):\n            self.assertEqual(fn(2,3),5)\n        def test_negative(self):\n            self.assertEqual(fn(-4,-6),-10)\n        def test_boundary(self):\n            self.assertEqual(fn(10000,0),10000)\n        def test_commutative(self):\n            for a in values:\n                for b in values:\n                    probes[0] += 1\n                    self.assertEqual(fn(a,b),fn(b,a))\n    names=[\"test_normal\",\"test_negative\",\"test_boundary\"]\n    if extra:\n        names.append(\"test_commutative\")\n    suite=unittest.TestSuite(AddTests(name) for name in names)\n    result=unittest.TextTestRunner(stream=io.StringIO(),verbosity=0).run(suite)\n    failed=sorted(t._testMethodName for t,trace in result.failures)\n    errors=sorted(t._testMethodName for t,trace in result.errors)\n    return result.testsRun,failed,errors,result.wasSuccessful(),probes[0]\n\ndef show(names):\n    return \"[\"+\", \".join(names)+\"]\"\n\ndef draw(result1,result2):\n    print(\"LINE 20 280 460 280\")\n    total=max(result1[0],result2[0],1)\n    for i,r in enumerate([result1,result2]):\n        passed=r[0]-len(r[1])-len(r[2]);bad=len(r[1])+len(r[2])\n        for j,value in enumerate([passed,bad]):\n            x=70+i*220+j*72\n            h=20+180*value//total\n            print(f\"POLYGON {x},280 {x},{280-h} {x+56},{280-h} {x+56},280\")\ndef experiment(values,extra):\n    if extra not in (0,1):\n        print(\"属性测试开关请输入0或1。\");return\n    good=run_tests(add,values,extra)\n    bad=run_tests(mutant,values,extra)\n    print(f\"正确函数：运行 {good[0]}，失败 {len(good[1])}，错误 {len(good[2])}\")\n    print(f\"正确函数失败项：{show(good[1]+good[2])}\")\n    print(f\"故意减法：运行 {bad[0]}，失败 {len(bad[1])}，错误 {len(bad[2])}\")\n    print(f\"减法失败项：{show(bad[1]+bad[2])}\")\n    print(f\"正确实现全部通过：{'是' if good[3] else '否'}\")\n    print(f\"能检出故意错误：{'是' if not bad[3] else '否'}\")\n    print(f\"属性实际组合数：正确 {good[4]}，故意错误 {bad[4]}\")\n    print(\"左组正确函数，右组故意错误；每组左列通过，右列失败或报错。\")\n    draw(good,bad)\n\nexperiment(values,extra)",
+  "lesson": {
+    "id": "P2-U4-L01",
+    "title": "为函数写测试",
+    "minutes": 35,
+    "theme": "geometry",
+    "recap": "上一单元的路径算法靠正常、空和边界测试证明功能。本单元让程序自己运行断言，验证一个小小的加法函数。",
+    "objectives": [
+      "用 unittest.TestCase 为正常、负数和边界输入写3条真实断言。",
+      "让正确加法全部通过，故意减法至少一项失败；识别永真表达式不是有效测试。",
+      "添加可选的交换律属性测试，比较不同匿名数字组合，但清楚属性测试不是万能证明。"
+    ],
+    "story": "小测试员收到加法函数，希望检查它不只是碰巧对一个样例。再故意制造减法版本，程序应该能自动发现错误。",
+    "concept": "unittest.TestSuite 每次创建独立测试集，TextTestRunner实际运行断言，结果包括执行/失败/错误。正常2+3=5、负数-4+-6=-10、边界10000+0=10000。只 assertTrue(True) 不会调用函数，错误实现也可能通过。交换律要求 a+b=b+a，属性测试遍历给定小列表的所有组合，因此也需要具体值断言。图左组正确、右组故意错误，组内左通过右失败或错误。",
+    "summary": "测试的价值是发现错，而不只是给绿灯。用可重复的具体断言和属性，故意换成错误实现检查测试能检错；不能因几个通过就宣称所有输入绝对正确。",
+    "next": {
+      "id": "P2-U4-L02",
+      "title": "设计异常输入"
+    },
+    "fields": [
+      {
+        "key": "values",
+        "label": "匿名属性测试数字（最多12项）",
+        "kind": "numbers",
+        "initial": "-2,0,3"
+      },
+      {
+        "key": "extra",
+        "label": "属性测试开关（0关1开）",
+        "kind": "number",
+        "initial": "0"
+      }
+    ],
+    "demo": {
+      "source": "import unittest\nimport io\n\ndef add(a,b):\n    return a+b\n\ndef mutant(a,b):\n    return a-b\n\ndef run_tests(fn,values,extra):\n    probes=[0]\n    class AddTests(unittest.TestCase):\n        def test_normal(self):\n            self.assertEqual(fn(2,3),5)\n        def test_negative(self):\n            self.assertEqual(fn(-4,-6),-10)\n        def test_boundary(self):\n            self.assertEqual(fn(10000,0),10000)\n        def test_commutative(self):\n            for a in values:\n                for b in values:\n                    probes[0] += 1\n                    self.assertEqual(fn(a,b),fn(b,a))\n    names=[\"test_normal\",\"test_negative\",\"test_boundary\"]\n    if extra:\n        names.append(\"test_commutative\")\n    suite=unittest.TestSuite(AddTests(name) for name in names)\n    result=unittest.TextTestRunner(stream=io.StringIO(),verbosity=0).run(suite)\n    failed=sorted(t._testMethodName for t,trace in result.failures)\n    errors=sorted(t._testMethodName for t,trace in result.errors)\n    return result.testsRun,failed,errors,result.wasSuccessful(),probes[0]\n\ndef show(names):\n    return \"[\"+\", \".join(names)+\"]\"\n\ndef draw(result1,result2):\n    print(\"LINE 20 280 460 280\")\n    total=max(result1[0],result2[0],1)\n    for i,r in enumerate([result1,result2]):\n        passed=r[0]-len(r[1])-len(r[2]);bad=len(r[1])+len(r[2])\n        for j,value in enumerate([passed,bad]):\n            x=70+i*220+j*72\n            h=20+180*value//total\n            print(f\"POLYGON {x},280 {x},{280-h} {x+56},{280-h} {x+56},280\")\ndef experiment(values,extra):\n    if extra not in (0,1):\n        print(\"属性测试开关请输入0或1。\");return\n    good=run_tests(add,values,extra)\n    bad=run_tests(mutant,values,extra)\n    print(f\"正确函数：运行 {good[0]}，失败 {len(good[1])}，错误 {len(good[2])}\")\n    print(f\"正确函数失败项：{show(good[1]+good[2])}\")\n    print(f\"故意减法：运行 {bad[0]}，失败 {len(bad[1])}，错误 {len(bad[2])}\")\n    print(f\"减法失败项：{show(bad[1]+bad[2])}\")\n    print(f\"正确实现全部通过：{'是' if good[3] else '否'}\")\n    print(f\"能检出故意错误：{'是' if not bad[3] else '否'}\")\n    print(f\"属性实际组合数：正确 {good[4]}，故意错误 {bad[4]}\")\n    print(\"左组正确函数，右组故意错误；每组左列通过，右列失败或报错。\")\n    draw(good,bad)\n\nexperiment(values,extra)",
+      "inputs": {
+        "values": [
+          -2,
+          0,
+          3
+        ],
+        "extra": 0
+      }
+    },
+    "gates": [
+      {
+        "title": "永真断言不会发现错误",
+        "prompt": "错误测试只 assertTrue(True)，故意减法也全通过。改成三条具体 assertEqual，确认正确实现通过且减法有失败。",
+        "starter": "import unittest\nimport io\n\ndef add(a,b):\n    return a+b\n\ndef mutant(a,b):\n    return a-b\n\ndef run_tests(fn,values,extra):\n    probes=[0]\n    class AddTests(unittest.TestCase):\n        def test_normal(self):\n            self.assertTrue(True)\n        def test_negative(self):\n            self.assertTrue(True)\n        def test_boundary(self):\n            self.assertTrue(True)\n        def test_commutative(self):\n            for a in values:\n                for b in values:\n                    probes[0] += 1\n                    self.assertEqual(fn(a,b),fn(b,a))\n    names=[\"test_normal\",\"test_negative\",\"test_boundary\"]\n    if extra:\n        names.append(\"test_commutative\")\n    suite=unittest.TestSuite(AddTests(name) for name in names)\n    result=unittest.TextTestRunner(stream=io.StringIO(),verbosity=0).run(suite)\n    failed=sorted(t._testMethodName for t,trace in result.failures)\n    errors=sorted(t._testMethodName for t,trace in result.errors)\n    return result.testsRun,failed,errors,result.wasSuccessful(),probes[0]\n\ndef show(names):\n    return \"[\"+\", \".join(names)+\"]\"\n\ndef draw(result1,result2):\n    print(\"LINE 20 280 460 280\")\n    total=max(result1[0],result2[0],1)\n    for i,r in enumerate([result1,result2]):\n        passed=r[0]-len(r[1])-len(r[2]);bad=len(r[1])+len(r[2])\n        for j,value in enumerate([passed,bad]):\n            x=70+i*220+j*72\n            h=20+180*value//total\n            print(f\"POLYGON {x},280 {x},{280-h} {x+56},{280-h} {x+56},280\")\ndef experiment(values,extra):\n    if extra not in (0,1):\n        print(\"属性测试开关请输入0或1。\");return\n    good=run_tests(add,values,extra)\n    bad=run_tests(mutant,values,extra)\n    print(f\"正确函数：运行 {good[0]}，失败 {len(good[1])}，错误 {len(good[2])}\")\n    print(f\"正确函数失败项：{show(good[1]+good[2])}\")\n    print(f\"故意减法：运行 {bad[0]}，失败 {len(bad[1])}，错误 {len(bad[2])}\")\n    print(f\"减法失败项：{show(bad[1]+bad[2])}\")\n    print(f\"正确实现全部通过：{'是' if good[3] else '否'}\")\n    print(f\"能检出故意错误：{'是' if not bad[3] else '否'}\")\n    print(f\"属性实际组合数：正确 {good[4]}，故意错误 {bad[4]}\")\n    print(\"左组正确函数，右组故意错误；每组左列通过，右列失败或报错。\")\n    draw(good,bad)\n\nexperiment(values,extra)",
+        "hints": [
+          "断言必须调用正在测试的函数。",
+          "给出输入和预期结果，而不是永真的True。",
+          "恢复正常、负数、边界三条 self.assertEqual(fn(...),expected)。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "values": [
+                -2,
+                0,
+                3
+              ],
+              "extra": 0
+            },
+            "output": "正确函数：运行 3，失败 0，错误 0\n正确函数失败项：[]\n故意减法：运行 3，失败 2，错误 0\n减法失败项：[test_negative, test_normal]\n正确实现全部通过：是\n能检出故意错误：是\n属性实际组合数：正确 0，故意错误 0\n左组正确函数，右组故意错误；每组左列通过，右列失败或报错。\nLINE 20 280 460 280\nPOLYGON 70,280 70,80 126,80 126,280\nPOLYGON 142,280 142,260 198,260 198,280\nPOLYGON 290,280 290,200 346,200 346,280\nPOLYGON 362,280 362,140 418,140 418,280"
+          },
+          {
+            "inputs": {
+              "values": [],
+              "extra": 0
+            },
+            "output": "正确函数：运行 3，失败 0，错误 0\n正确函数失败项：[]\n故意减法：运行 3，失败 2，错误 0\n减法失败项：[test_negative, test_normal]\n正确实现全部通过：是\n能检出故意错误：是\n属性实际组合数：正确 0，故意错误 0\n左组正确函数，右组故意错误；每组左列通过，右列失败或报错。\nLINE 20 280 460 280\nPOLYGON 70,280 70,80 126,80 126,280\nPOLYGON 142,280 142,260 198,260 198,280\nPOLYGON 290,280 290,200 346,200 346,280\nPOLYGON 362,280 362,140 418,140 418,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                0
+              ],
+              "extra": 0
+            },
+            "output": "正确函数：运行 3，失败 0，错误 0\n正确函数失败项：[]\n故意减法：运行 3，失败 2，错误 0\n减法失败项：[test_negative, test_normal]\n正确实现全部通过：是\n能检出故意错误：是\n属性实际组合数：正确 0，故意错误 0\n左组正确函数，右组故意错误；每组左列通过，右列失败或报错。\nLINE 20 280 460 280\nPOLYGON 70,280 70,80 126,80 126,280\nPOLYGON 142,280 142,260 198,260 198,280\nPOLYGON 290,280 290,200 346,200 346,280\nPOLYGON 362,280 362,140 418,140 418,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                -5,
+                -2
+              ],
+              "extra": 0
+            },
+            "output": "正确函数：运行 3，失败 0，错误 0\n正确函数失败项：[]\n故意减法：运行 3，失败 2，错误 0\n减法失败项：[test_negative, test_normal]\n正确实现全部通过：是\n能检出故意错误：是\n属性实际组合数：正确 0，故意错误 0\n左组正确函数，右组故意错误；每组左列通过，右列失败或报错。\nLINE 20 280 460 280\nPOLYGON 70,280 70,80 126,80 126,280\nPOLYGON 142,280 142,260 198,260 198,280\nPOLYGON 290,280 290,200 346,200 346,280\nPOLYGON 362,280 362,140 418,140 418,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                3,
+                3
+              ],
+              "extra": 0
+            },
+            "output": "正确函数：运行 3，失败 0，错误 0\n正确函数失败项：[]\n故意减法：运行 3，失败 2，错误 0\n减法失败项：[test_negative, test_normal]\n正确实现全部通过：是\n能检出故意错误：是\n属性实际组合数：正确 0，故意错误 0\n左组正确函数，右组故意错误；每组左列通过，右列失败或报错。\nLINE 20 280 460 280\nPOLYGON 70,280 70,80 126,80 126,280\nPOLYGON 142,280 142,260 198,260 198,280\nPOLYGON 290,280 290,200 346,200 346,280\nPOLYGON 362,280 362,140 418,140 418,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                10000,
+                -10000
+              ],
+              "extra": 0
+            },
+            "output": "正确函数：运行 3，失败 0，错误 0\n正确函数失败项：[]\n故意减法：运行 3，失败 2，错误 0\n减法失败项：[test_negative, test_normal]\n正确实现全部通过：是\n能检出故意错误：是\n属性实际组合数：正确 0，故意错误 0\n左组正确函数，右组故意错误；每组左列通过，右列失败或报错。\nLINE 20 280 460 280\nPOLYGON 70,280 70,80 126,80 126,280\nPOLYGON 142,280 142,260 198,260 198,280\nPOLYGON 290,280 290,200 346,200 346,280\nPOLYGON 362,280 362,140 418,140 418,280"
+          }
+        ]
+      },
+      {
+        "title": "测试还要检查正确实现",
+        "prompt": "正确函数错误地返回减法，正常与负数用例失败。修复 add，保留故意减法作为独立负例；可打开属性测试。",
+        "starter": "import unittest\nimport io\n\ndef add(a,b):\n    return a-b\n\ndef mutant(a,b):\n    return a-b\n\ndef run_tests(fn,values,extra):\n    probes=[0]\n    class AddTests(unittest.TestCase):\n        def test_normal(self):\n            self.assertEqual(fn(2,3),5)\n        def test_negative(self):\n            self.assertEqual(fn(-4,-6),-10)\n        def test_boundary(self):\n            self.assertEqual(fn(10000,0),10000)\n        def test_commutative(self):\n            for a in values:\n                for b in values:\n                    probes[0] += 1\n                    self.assertEqual(fn(a,b),fn(b,a))\n    names=[\"test_normal\",\"test_negative\",\"test_boundary\"]\n    if extra:\n        names.append(\"test_commutative\")\n    suite=unittest.TestSuite(AddTests(name) for name in names)\n    result=unittest.TextTestRunner(stream=io.StringIO(),verbosity=0).run(suite)\n    failed=sorted(t._testMethodName for t,trace in result.failures)\n    errors=sorted(t._testMethodName for t,trace in result.errors)\n    return result.testsRun,failed,errors,result.wasSuccessful(),probes[0]\n\ndef show(names):\n    return \"[\"+\", \".join(names)+\"]\"\n\ndef draw(result1,result2):\n    print(\"LINE 20 280 460 280\")\n    total=max(result1[0],result2[0],1)\n    for i,r in enumerate([result1,result2]):\n        passed=r[0]-len(r[1])-len(r[2]);bad=len(r[1])+len(r[2])\n        for j,value in enumerate([passed,bad]):\n            x=70+i*220+j*72\n            h=20+180*value//total\n            print(f\"POLYGON {x},280 {x},{280-h} {x+56},{280-h} {x+56},280\")\ndef experiment(values,extra):\n    if extra not in (0,1):\n        print(\"属性测试开关请输入0或1。\");return\n    good=run_tests(add,values,extra)\n    bad=run_tests(mutant,values,extra)\n    print(f\"正确函数：运行 {good[0]}，失败 {len(good[1])}，错误 {len(good[2])}\")\n    print(f\"正确函数失败项：{show(good[1]+good[2])}\")\n    print(f\"故意减法：运行 {bad[0]}，失败 {len(bad[1])}，错误 {len(bad[2])}\")\n    print(f\"减法失败项：{show(bad[1]+bad[2])}\")\n    print(f\"正确实现全部通过：{'是' if good[3] else '否'}\")\n    print(f\"能检出故意错误：{'是' if not bad[3] else '否'}\")\n    print(f\"属性实际组合数：正确 {good[4]}，故意错误 {bad[4]}\")\n    print(\"左组正确函数，右组故意错误；每组左列通过，右列失败或报错。\")\n    draw(good,bad)\n\nexperiment(values,extra)",
+        "hints": [
+          "先区分正确函数add与故意错误mutant。",
+          "正常2和3应返回5，不是-1。",
+          "只修 add 的 return a+b，mutant保持a-b，用测试证明差异。"
+        ],
+        "cases": [
+          {
+            "inputs": {
+              "values": [
+                -2,
+                0,
+                3
+              ],
+              "extra": 0
+            },
+            "output": "正确函数：运行 3，失败 0，错误 0\n正确函数失败项：[]\n故意减法：运行 3，失败 2，错误 0\n减法失败项：[test_negative, test_normal]\n正确实现全部通过：是\n能检出故意错误：是\n属性实际组合数：正确 0，故意错误 0\n左组正确函数，右组故意错误；每组左列通过，右列失败或报错。\nLINE 20 280 460 280\nPOLYGON 70,280 70,80 126,80 126,280\nPOLYGON 142,280 142,260 198,260 198,280\nPOLYGON 290,280 290,200 346,200 346,280\nPOLYGON 362,280 362,140 418,140 418,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                -2,
+                0,
+                3
+              ],
+              "extra": 1
+            },
+            "output": "正确函数：运行 4，失败 0，错误 0\n正确函数失败项：[]\n故意减法：运行 4，失败 3，错误 0\n减法失败项：[test_commutative, test_negative, test_normal]\n正确实现全部通过：是\n能检出故意错误：是\n属性实际组合数：正确 9，故意错误 2\n左组正确函数，右组故意错误；每组左列通过，右列失败或报错。\nLINE 20 280 460 280\nPOLYGON 70,280 70,80 126,80 126,280\nPOLYGON 142,280 142,260 198,260 198,280\nPOLYGON 290,280 290,215 346,215 346,280\nPOLYGON 362,280 362,125 418,125 418,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                4,
+                4
+              ],
+              "extra": 1
+            },
+            "output": "正确函数：运行 4，失败 0，错误 0\n正确函数失败项：[]\n故意减法：运行 4，失败 2，错误 0\n减法失败项：[test_negative, test_normal]\n正确实现全部通过：是\n能检出故意错误：是\n属性实际组合数：正确 4，故意错误 4\n左组正确函数，右组故意错误；每组左列通过，右列失败或报错。\nLINE 20 280 460 280\nPOLYGON 70,280 70,80 126,80 126,280\nPOLYGON 142,280 142,260 198,260 198,280\nPOLYGON 290,280 290,170 346,170 346,280\nPOLYGON 362,280 362,170 418,170 418,280"
+          },
+          {
+            "inputs": {
+              "values": [],
+              "extra": 1
+            },
+            "output": "正确函数：运行 4，失败 0，错误 0\n正确函数失败项：[]\n故意减法：运行 4，失败 2，错误 0\n减法失败项：[test_negative, test_normal]\n正确实现全部通过：是\n能检出故意错误：是\n属性实际组合数：正确 0，故意错误 0\n左组正确函数，右组故意错误；每组左列通过，右列失败或报错。\nLINE 20 280 460 280\nPOLYGON 70,280 70,80 126,80 126,280\nPOLYGON 142,280 142,260 198,260 198,280\nPOLYGON 290,280 290,170 346,170 346,280\nPOLYGON 362,280 362,170 418,170 418,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                -1,
+                1
+              ],
+              "extra": 1
+            },
+            "output": "正确函数：运行 4，失败 0，错误 0\n正确函数失败项：[]\n故意减法：运行 4，失败 3，错误 0\n减法失败项：[test_commutative, test_negative, test_normal]\n正确实现全部通过：是\n能检出故意错误：是\n属性实际组合数：正确 4，故意错误 2\n左组正确函数，右组故意错误；每组左列通过，右列失败或报错。\nLINE 20 280 460 280\nPOLYGON 70,280 70,80 126,80 126,280\nPOLYGON 142,280 142,260 198,260 198,280\nPOLYGON 290,280 290,215 346,215 346,280\nPOLYGON 362,280 362,125 418,125 418,280"
+          },
+          {
+            "inputs": {
+              "values": [
+                1
+              ],
+              "extra": 0
+            },
+            "output": "正确函数：运行 3，失败 0，错误 0\n正确函数失败项：[]\n故意减法：运行 3，失败 2，错误 0\n减法失败项：[test_negative, test_normal]\n正确实现全部通过：是\n能检出故意错误：是\n属性实际组合数：正确 0，故意错误 0\n左组正确函数，右组故意错误；每组左列通过，右列失败或报错。\nLINE 20 280 460 280\nPOLYGON 70,280 70,80 126,80 126,280\nPOLYGON 142,280 142,260 198,260 198,280\nPOLYGON 290,280 290,200 346,200 346,280\nPOLYGON 362,280 362,140 418,140 418,280"
+          }
+        ]
+      }
+    ],
+    "practice": {
+      "prompt": "给测试报告取名，修复属性测试开关，使 extra=1 时实际加入 test_commutative。选择不同/相同数字和空列表，比较断言次数、正确和错误实现。解释为什么只有交换律还不能证明全部加法结果正确。",
+      "starter": "import unittest\nimport io\n\ndef add(a,b):\n    return a+b\n\ndef mutant(a,b):\n    return a-b\n\ndef run_tests(fn,values,extra):\n    probes=[0]\n    class AddTests(unittest.TestCase):\n        def test_normal(self):\n            self.assertEqual(fn(2,3),5)\n        def test_negative(self):\n            self.assertEqual(fn(-4,-6),-10)\n        def test_boundary(self):\n            self.assertEqual(fn(10000,0),10000)\n        def test_commutative(self):\n            for a in values:\n                for b in values:\n                    probes[0] += 1\n                    self.assertEqual(fn(a,b),fn(b,a))\n    names=[\"test_normal\",\"test_negative\",\"test_boundary\"]\n    if False:  # TODO: 允许选择交换律属性测试\n        names.append(\"test_commutative\")\n    suite=unittest.TestSuite(AddTests(name) for name in names)\n    result=unittest.TextTestRunner(stream=io.StringIO(),verbosity=0).run(suite)\n    failed=sorted(t._testMethodName for t,trace in result.failures)\n    errors=sorted(t._testMethodName for t,trace in result.errors)\n    return result.testsRun,failed,errors,result.wasSuccessful(),probes[0]\n\ndef show(names):\n    return \"[\"+\", \".join(names)+\"]\"\n\ndef draw(result1,result2):\n    print(\"LINE 20 280 460 280\")\n    total=max(result1[0],result2[0],1)\n    for i,r in enumerate([result1,result2]):\n        passed=r[0]-len(r[1])-len(r[2]);bad=len(r[1])+len(r[2])\n        for j,value in enumerate([passed,bad]):\n            x=70+i*220+j*72\n            h=20+180*value//total\n            print(f\"POLYGON {x},280 {x},{280-h} {x+56},{280-h} {x+56},280\")\ndef experiment(values,extra):\n    if extra not in (0,1):\n        print(\"属性测试开关请输入0或1。\");return\n    good=run_tests(add,values,extra)\n    bad=run_tests(mutant,values,extra)\n    print(f\"正确函数：运行 {good[0]}，失败 {len(good[1])}，错误 {len(good[2])}\")\n    print(f\"正确函数失败项：{show(good[1]+good[2])}\")\n    print(f\"故意减法：运行 {bad[0]}，失败 {len(bad[1])}，错误 {len(bad[2])}\")\n    print(f\"减法失败项：{show(bad[1]+bad[2])}\")\n    print(f\"正确实现全部通过：{'是' if good[3] else '否'}\")\n    print(f\"能检出故意错误：{'是' if not bad[3] else '否'}\")\n    print(f\"属性实际组合数：正确 {good[4]}，故意错误 {bad[4]}\")\n    print(\"左组正确函数，右组故意错误；每组左列通过，右列失败或报错。\")\n    draw(good,bad)\n\nexperiment(values,extra)"
+    }
+  }
+}

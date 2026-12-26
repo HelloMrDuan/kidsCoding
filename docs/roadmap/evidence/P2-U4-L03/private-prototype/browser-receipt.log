@@ -1,0 +1,22 @@
+REAL_DEMO {"bars":["93,280 93,116 177,116 177,280","303,280 303,98 387,98 387,280"],"dots":[]}
+REAL_STARTER_FAIL 1 3
+REAL_GATE 1 6 passed
+REAL_STARTER_FAIL 2 2
+REAL_GATE 2 6 passed
+REAL_PRACTICE {"csv_text":"id,score|A,80|B,90"} 有效数：2，错误数：0 | 平均分：85.00 {"bars":[],"dots":[]}
+REAL_PRACTICE {"csv_text":"id,score|A,80|B,90"} 有效数：2，错误数：0 | 平均分：85.00 {"bars":["93,280 93,116 177,116 177,280","303,280 303,98 387,98 387,280"],"dots":[]}
+REAL_PRACTICE {"csv_text":"id,score|A,80|B,90|C,abc|D,101"} 第4行：分数不是整数。 | 第5行：分数须在0至100之间。 | 有效数：2，错误数：2 | 平均分：85.00 {"bars":["93,280 93,116 177,116 177,280","303,280 303,98 387,98 387,280"],"dots":[]}
+REAL_PRACTICE {"csv_text":"id|A"} 第1行：缺少必需字段或字段名重复。 | 有效数：0，错误数：1 | 平均分：无数据 {"bars":[],"dots":[]}
+REAL_PRACTICE {"csv_text":""} 有效数：0，错误数：0 | 平均分：无数据 {"bars":[],"dots":[]}
+REAL_PRACTICE {"csv_text":"id,score"} 有效数：0，错误数：0 | 平均分：无数据 {"bars":[],"dots":[]}
+REAL_PRACTICE {"csv_text":"id,score|\"A,1\",85|B,95"} 有效数：2，错误数：0 | 平均分：90.00 {"bars":["93,280 93,107 177,107 177,280","303,280 303,89 387,89 387,280"],"dots":[]}
+REAL_PRACTICE {"csv_text":"id,score|A|B,55"} 第2行：缺少字段或多余列。 | 有效数：1，错误数：1 | 平均分：55.00 {"bars":["198,280 198,161 282,161 282,280"],"dots":[]}
+REAL_PRACTICE {"csv_text":"id,score|A,80,extra|B,0"} 第2行：缺少字段或多余列。 | 有效数：1，错误数：1 | 平均分：0.00 {"bars":["198,280 198,260 282,260 282,280"],"dots":[]}
+REAL_PRACTICE {"csv_text":"id,score|A,abc|B,101"} 第2行：分数不是整数。 | 第3行：分数须在0至100之间。 | 有效数：0，错误数：2 | 平均分：无数据 {"bars":[],"dots":[]}
+REAL_PRACTICE {"csv_text":"id,score|A,100|B,0"} 有效数：2，错误数：0 | 平均分：50.00 {"bars":["93,280 93,80 177,80 177,280","303,280 303,260 387,260 387,280"],"dots":[]}
+REAL_PRACTICE {"csv_text":"id,score|\"A,1\",85|B,95"} 有效数：2，错误数：0 | 平均分：90.00 {"bars":["93,280 93,107 177,107 177,280","303,280 303,89 387,89 387,280"],"dots":[]}
+REAL_PRACTICE {"csv_text":"id,score|\"A,1\",85|B,95"} 有效数：2，错误数：0 | 平均分：90.00 {"bars":["93,280 93,107 177,107 177,280","303,280 303,89 387,89 387,280"],"dots":[]}
+REAL_DRAFT_REOPEN
+VIEWPORT 768 1024 {"width":768,"scroll":768}
+VIEWPORT 375 812 {"width":375,"scroll":375}
+REAL_DRAFT_REOPEN; actual in-memory CSV parser, row diagnostics, mean and score geometry, local early preview, no formal grade or portfolio submission
