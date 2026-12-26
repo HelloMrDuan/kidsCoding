@@ -1,0 +1,88 @@
+test_invalid_virtual_folder_name (test_u1_fixture_boundary.U1FixtureBoundary.test_invalid_virtual_folder_name) ... 
+  test_invalid_virtual_folder_name (test_u1_fixture_boundary.U1FixtureBoundary.test_invalid_virtual_folder_name) (value='.') ... FAIL
+  test_invalid_virtual_folder_name (test_u1_fixture_boundary.U1FixtureBoundary.test_invalid_virtual_folder_name) (value='..') ... FAIL
+  test_invalid_virtual_folder_name (test_u1_fixture_boundary.U1FixtureBoundary.test_invalid_virtual_folder_name) (value=123) ... ERROR
+test_plan_review_must_be_final (test_u1_fixture_boundary.U1FixtureBoundary.test_plan_review_must_be_final) ... FAIL
+test_unknown_suffix_is_not_proof_of_trust (test_u1_fixture_boundary.U1FixtureBoundary.test_unknown_suffix_is_not_proof_of_trust) ... FAIL
+test_url_model_has_no_general_reliability_claim (test_u1_fixture_boundary.U1FixtureBoundary.test_url_model_has_no_general_reliability_claim) ... ERROR
+test_url_must_be_text (test_u1_fixture_boundary.U1FixtureBoundary.test_url_must_be_text) ... ERROR
+
+======================================================================
+ERROR: test_invalid_virtual_folder_name (test_u1_fixture_boundary.U1FixtureBoundary.test_invalid_virtual_folder_name) (value=123)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u1_fixture_boundary.py", line 26, in test_invalid_virtual_folder_name
+    folder.run_program(p)
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/folder_executor.py", line 61, in run_program
+    _check_name(name)
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/folder_executor.py", line 35, in _check_name
+    if len(name) > 20:
+       ^^^^^^^^^
+TypeError: object of type 'int' has no len()
+
+======================================================================
+ERROR: test_url_model_has_no_general_reliability_claim (test_u1_fixture_boundary.U1FixtureBoundary.test_url_model_has_no_general_reliability_claim)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u1_fixture_boundary.py", line 12, in test_url_model_has_no_general_reliability_claim
+    self.assertIs(r["fixture_only"], True)
+                  ~^^^^^^^^^^^^^^^^
+KeyError: 'fixture_only'
+
+======================================================================
+ERROR: test_url_must_be_text (test_u1_fixture_boundary.U1FixtureBoundary.test_url_must_be_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u1_fixture_boundary.py", line 18, in test_url_must_be_text
+    url.run_program(p)
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/url_executor.py", line 70, in run_program
+    if verdict != expected_verdict(url):
+                  ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/url_executor.py", line 40, in expected_verdict
+    if not url.startswith("https://"):
+           ^^^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'startswith'
+
+======================================================================
+FAIL: test_invalid_virtual_folder_name (test_u1_fixture_boundary.U1FixtureBoundary.test_invalid_virtual_folder_name) (value='.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u1_fixture_boundary.py", line 25, in test_invalid_virtual_folder_name
+    with self.assertRaises(folder.FolderError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: FolderError not raised
+
+======================================================================
+FAIL: test_invalid_virtual_folder_name (test_u1_fixture_boundary.U1FixtureBoundary.test_invalid_virtual_folder_name) (value='..')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u1_fixture_boundary.py", line 25, in test_invalid_virtual_folder_name
+    with self.assertRaises(folder.FolderError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: FolderError not raised
+
+======================================================================
+FAIL: test_plan_review_must_be_final (test_u1_fixture_boundary.U1FixtureBoundary.test_plan_review_must_be_final)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u1_fixture_boundary.py", line 31, in test_plan_review_must_be_final
+    with self.assertRaises(plan.PlanError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: PlanError not raised
+
+======================================================================
+FAIL: test_unknown_suffix_is_not_proof_of_trust (test_u1_fixture_boundary.U1FixtureBoundary.test_unknown_suffix_is_not_proof_of_trust)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/a834919e6bbe/kidsCoding-restored/examples/blockly/s0/test_u1_fixture_boundary.py", line 8, in test_unknown_suffix_is_not_proof_of_trust
+    self.assertEqual(url.expected_verdict("https://unverified-classroom-fixture.edu.cn"), "unreliable")
+AssertionError: 'reliable' != 'unreliable'
+- reliable
++ unreliable
+? ++
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (failures=4, errors=3)

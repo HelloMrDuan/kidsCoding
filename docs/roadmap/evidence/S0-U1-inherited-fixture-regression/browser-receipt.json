@@ -1,0 +1,267 @@
+{
+  "scope": "fixed digital literacy models only; no actual file operations, URL navigation, accounts, personal data, arbitrary student source, classroom or release",
+  "browser": "145.0.7632.6",
+  "pyodide": "0.27.7",
+  "unitTests": {
+    "run": 62,
+    "failures": 0,
+    "errors": 0,
+    "log": "test_correct_comparison (test_browser_executor.TestS0U1L04.test_correct_comparison) ... ok\ntest_duplicate_item_fails (test_browser_executor.TestS0U1L04.test_duplicate_item_fails) ... ok\ntest_extension_fifth_item_passes (test_browser_executor.TestS0U1L04.test_extension_fifth_item_passes) ... ok\ntest_missing_start_fails (test_browser_executor.TestS0U1L04.test_missing_start_fails) ... ok\ntest_no_items_fails (test_browser_executor.TestS0U1L04.test_no_items_fails) ... ok\ntest_only_browsers_fails (test_browser_executor.TestS0U1L04.test_only_browsers_fails) ... ok\ntest_practice_b_different_items (test_browser_executor.TestS0U1L04.test_practice_b_different_items) ... ok\ntest_save_reopen_reruns_identically (test_browser_executor.TestS0U1L04.test_save_reopen_reruns_identically) ... ok\ntest_unknown_item_fails (test_browser_executor.TestS0U1L04.test_unknown_item_fails) ... ok\ntest_wrong_kind_fails (test_browser_executor.TestS0U1L04.test_wrong_kind_fails) ... ok\ntest_correct_folders (test_folder_executor.TestS0U1L02.test_correct_folders) ... ok\ntest_duplicate_folder_fails (test_folder_executor.TestS0U1L02.test_duplicate_folder_fails) ... ok\ntest_extension_fourth_folder_passes (test_folder_executor.TestS0U1L02.test_extension_fourth_folder_passes) ... ok\ntest_illegal_name_fails (test_folder_executor.TestS0U1L02.test_illegal_name_fails) ... ok\ntest_missing_start_fails (test_folder_executor.TestS0U1L02.test_missing_start_fails) ... ok\ntest_no_subfolder_fails (test_folder_executor.TestS0U1L02.test_no_subfolder_fails) ... ok\ntest_only_two_folders_fails (test_folder_executor.TestS0U1L02.test_only_two_folders_fails) ... ok\ntest_orphan_subfolder_fails (test_folder_executor.TestS0U1L02.test_orphan_subfolder_fails) ... ok\ntest_practice_b_different_names (test_folder_executor.TestS0U1L02.test_practice_b_different_names) ... ok\ntest_save_reopen_reruns_identically (test_folder_executor.TestS0U1L02.test_save_reopen_reruns_identically) ... ok\ntest_changed_content_fails (test_internet_executor.TestS0U1L03.test_changed_content_fails) ... ok\ntest_correct_journey (test_internet_executor.TestS0U1L03.test_correct_journey) ... ok\ntest_duplicate_step_fails (test_internet_executor.TestS0U1L03.test_duplicate_step_fails) ... ok\ntest_extension_packets_passes (test_internet_executor.TestS0U1L03.test_extension_packets_passes) ... ok\ntest_missing_final_content_fails (test_internet_executor.TestS0U1L03.test_missing_final_content_fails) ... ok\ntest_missing_start_fails (test_internet_executor.TestS0U1L03.test_missing_start_fails) ... ok\ntest_missing_step_fails (test_internet_executor.TestS0U1L03.test_missing_step_fails) ... ok\ntest_out_of_order_fails (test_internet_executor.TestS0U1L03.test_out_of_order_fails) ... ok\ntest_practice_b_different_message (test_internet_executor.TestS0U1L03.test_practice_b_different_message) ... ok\ntest_save_reopen_reruns_identically (test_internet_executor.TestS0U1L03.test_save_reopen_reruns_identically) ... ok\ntest_correct_parts (test_parts_executor.TestS0U1L01.test_correct_parts) ... ok\ntest_extension_extra_part_passes (test_parts_executor.TestS0U1L01.test_extension_extra_part_passes) ... ok\ntest_missing_part_fails (test_parts_executor.TestS0U1L01.test_missing_part_fails) ... ok\ntest_missing_start_fails (test_parts_executor.TestS0U1L01.test_missing_start_fails) ... ok\ntest_practice_b_different_order (test_parts_executor.TestS0U1L01.test_practice_b_different_order) ... ok\ntest_save_reopen_reruns_identically (test_parts_executor.TestS0U1L01.test_save_reopen_reruns_identically) ... ok\ntest_wrong_function_fails (test_parts_executor.TestS0U1L01.test_wrong_function_fails) ... ok\ntest_correct_plan (test_plan_executor.TestS0U1L06.test_correct_plan) ... ok\ntest_duplicate_category_fails (test_plan_executor.TestS0U1L06.test_duplicate_category_fails) ... ok\ntest_extension_fourth_category_passes (test_plan_executor.TestS0U1L06.test_extension_fourth_category_passes) ... ok\ntest_illegal_folder_fails (test_plan_executor.TestS0U1L06.test_illegal_folder_fails) ... ok\ntest_missing_review_fails (test_plan_executor.TestS0U1L06.test_missing_review_fails) ... ok\ntest_missing_start_fails (test_plan_executor.TestS0U1L06.test_missing_start_fails) ... ok\ntest_missing_title_fails (test_plan_executor.TestS0U1L06.test_missing_title_fails) ... ok\ntest_only_two_categories_fails (test_plan_executor.TestS0U1L06.test_only_two_categories_fails) ... ok\ntest_practice_b_different_plan (test_plan_executor.TestS0U1L06.test_practice_b_different_plan) ... ok\ntest_save_reopen_reruns_identically (test_plan_executor.TestS0U1L06.test_save_reopen_reruns_identically) ... ok\ntest_invalid_virtual_folder_name (test_u1_fixture_boundary.U1FixtureBoundary.test_invalid_virtual_folder_name) ... ok\ntest_plan_review_must_be_final (test_u1_fixture_boundary.U1FixtureBoundary.test_plan_review_must_be_final) ... ok\ntest_unknown_suffix_is_not_proof_of_trust (test_u1_fixture_boundary.U1FixtureBoundary.test_unknown_suffix_is_not_proof_of_trust) ... ok\ntest_url_model_has_no_general_reliability_claim (test_u1_fixture_boundary.U1FixtureBoundary.test_url_model_has_no_general_reliability_claim) ... ok\ntest_url_must_be_text (test_u1_fixture_boundary.U1FixtureBoundary.test_url_must_be_text) ... ok\ntest_correct_judgements (test_url_executor.TestS0U1L05.test_correct_judgements) ... ok\ntest_duplicate_url_fails (test_url_executor.TestS0U1L05.test_duplicate_url_fails) ... ok\ntest_extension_unknown_url_passes (test_url_executor.TestS0U1L05.test_extension_unknown_url_passes) ... ok\ntest_http_trusted_domain_fails_if_called_reliable (test_url_executor.TestS0U1L05.test_http_trusted_domain_fails_if_called_reliable) ... ok\ntest_missing_start_fails (test_url_executor.TestS0U1L05.test_missing_start_fails) ... ok\ntest_only_reliable_fails (test_url_executor.TestS0U1L05.test_only_reliable_fails) ... ok\ntest_practice_b_different_urls (test_url_executor.TestS0U1L05.test_practice_b_different_urls) ... ok\ntest_save_reopen_reruns_identically (test_url_executor.TestS0U1L05.test_save_reopen_reruns_identically) ... ok\ntest_too_few_checks_fails (test_url_executor.TestS0U1L05.test_too_few_checks_fails) ... ok\ntest_wrong_verdict_fails (test_url_executor.TestS0U1L05.test_wrong_verdict_fails) ... ok\n\n----------------------------------------------------------------------\nRan 62 tests in 0.005s\n\nOK\n"
+  },
+  "rows": [
+    {
+      "name": "parts",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "parts",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "folder",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "folder",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "internet",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "internet",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "browser",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "browser",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "url",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "url",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "plan",
+      "width": 375,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "plan",
+      "width": 375,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "parts",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "parts",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "folder",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "folder",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "internet",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "internet",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "browser",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "browser",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "url",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "url",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "plan",
+      "width": 768,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "plan",
+      "width": 768,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "parts",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "parts",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "folder",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "folder",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "internet",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "internet",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "browser",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "browser",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "url",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "url",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    },
+    {
+      "name": "plan",
+      "width": 1280,
+      "invalid": false,
+      "status": "success",
+      "layout": true
+    },
+    {
+      "name": "plan",
+      "width": 1280,
+      "invalid": true,
+      "status": "rejected",
+      "layout": true
+    }
+  ],
+  "externalRequests": [],
+  "localRequests": 6
+}
