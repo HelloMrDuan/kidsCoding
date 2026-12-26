@@ -1,0 +1,340 @@
+{
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "scope": "fixed trusted native samples only; NOT a validated arbitrary learner-code sandbox",
+  "cases": [
+    {
+      "sample": "l01-hello.cpp",
+      "stdin": "Hello\n",
+      "expected": "Hello, Hello!\n",
+      "actual": "Hello, Hello!\n",
+      "deliberateMutation": "Hello, world!\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-hello.cpp",
+      "stdin": "Coder Bee\n",
+      "expected": "Hello, Coder Bee!\n",
+      "actual": "Hello, Coder Bee!\n",
+      "deliberateMutation": "Hello, world!\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-hello.cpp",
+      "stdin": "晓晓示例\n",
+      "expected": "Hello, 晓晓示例!\n",
+      "actual": "Hello, 晓晓示例!\n",
+      "deliberateMutation": "Hello, world!\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l01-hello.cpp",
+      "stdin": "\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l01-hello.cpp",
+      "stdin": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-numbers.cpp",
+      "stdin": "7 2\n",
+      "expected": "整数商：3\n浮点商：3.50\n",
+      "actual": "整数商：3\n浮点商：3.50\n",
+      "deliberateMutation": "整数商：3\n浮点商：3.00\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-numbers.cpp",
+      "stdin": "-7 2\n",
+      "expected": "整数商：-3\n浮点商：-3.50\n",
+      "actual": "整数商：-3\n浮点商：-3.50\n",
+      "deliberateMutation": "整数商：-3\n浮点商：-3.00\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l02-numbers.cpp",
+      "stdin": "8 4\n",
+      "expected": "整数商：2\n浮点商：2.00\n",
+      "actual": "整数商：2\n浮点商：2.00\n",
+      "deliberateMutation": "整数商：2\n浮点商：2.00\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-numbers.cpp",
+      "stdin": "0 5\n",
+      "expected": "整数商：0\n浮点商：0.00\n",
+      "actual": "整数商：0\n浮点商：0.00\n",
+      "deliberateMutation": "整数商：0\n浮点商：0.00\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-numbers.cpp",
+      "stdin": "5 0\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l02-numbers.cpp",
+      "stdin": "x 3\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-circle.cpp",
+      "stdin": "2\n",
+      "expected": "面积：12.57\n",
+      "actual": "面积：12.57\n",
+      "deliberateMutation": "面积：12.57\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-circle.cpp",
+      "stdin": "1.5\n",
+      "expected": "面积：7.07\n",
+      "actual": "面积：7.07\n",
+      "deliberateMutation": "面积：9.42\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l03-circle.cpp",
+      "stdin": "0\n",
+      "expected": "面积：0.00\n",
+      "actual": "面积：0.00\n",
+      "deliberateMutation": "面积：0.00\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-circle.cpp",
+      "stdin": "10\n",
+      "expected": "面积：314.16\n",
+      "actual": "面积：314.16\n",
+      "deliberateMutation": "面积：62.83\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l03-circle.cpp",
+      "stdin": "-1\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l03-circle.cpp",
+      "stdin": "abc\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-bool.cpp",
+      "stdin": "5 5 10\n",
+      "expected": "等于下界：true\n大于上界：false\n在区间内：true\n",
+      "actual": "等于下界：true\n大于上界：false\n在区间内：true\n",
+      "deliberateMutation": "等于下界：true\n大于上界：false\n在区间内：true\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-bool.cpp",
+      "stdin": "10 5 10\n",
+      "expected": "等于下界：false\n大于上界：false\n在区间内：true\n",
+      "actual": "等于下界：false\n大于上界：false\n在区间内：true\n",
+      "deliberateMutation": "等于下界：false\n大于上界：false\n在区间内：true\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l04-bool.cpp",
+      "stdin": "11 5 10\n",
+      "expected": "等于下界：false\n大于上界：true\n在区间内：false\n",
+      "actual": "等于下界：false\n大于上界：true\n在区间内：false\n",
+      "deliberateMutation": "等于下界：false\n大于上界：true\n在区间内：true\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-bool.cpp",
+      "stdin": "4 5 10\n",
+      "expected": "等于下界：false\n大于上界：false\n在区间内：false\n",
+      "actual": "等于下界：false\n大于上界：false\n在区间内：false\n",
+      "deliberateMutation": "等于下界：false\n大于上界：false\n在区间内：true\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l04-bool.cpp",
+      "stdin": "5 10 5\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-string.cpp",
+      "stdin": "Ada\nA\n",
+      "expected": "小组：A\n昵称：Ada\n字符数：3\n",
+      "actual": "小组：A\n昵称：Ada\n字符数：3\n",
+      "deliberateMutation": "小组：A\n昵称：Ada\n字符数：4\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-string.cpp",
+      "stdin": "Coder Bee\nB\n",
+      "expected": "小组：B\n昵称：Coder Bee\n字符数：9\n",
+      "actual": "小组：B\n昵称：Coder Bee\n字符数：9\n",
+      "deliberateMutation": "小组：B\n昵称：Coder Bee\n字符数：10\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-string.cpp",
+      "stdin": "X\nZ\n",
+      "expected": "小组：Z\n昵称：X\n字符数：1\n",
+      "actual": "小组：Z\n昵称：X\n字符数：1\n",
+      "deliberateMutation": "小组：Z\n昵称：X\n字符数：2\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l05-string.cpp",
+      "stdin": "Name\nAB\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-string.cpp",
+      "stdin": "名字\nA\n",
+      "expected": "输入错误：本例仅ASCII昵称\n",
+      "actual": "输入错误：本例仅ASCII昵称\n",
+      "deliberateMutation": "输入错误：本例仅ASCII昵称\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l05-string.cpp",
+      "stdin": "\nA\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-toolbox.cpp",
+      "stdin": "area 3 2.5\n",
+      "expected": "矩形面积：7.50\n",
+      "actual": "矩形面积：7.50\n",
+      "deliberateMutation": "矩形面积：7.50\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-toolbox.cpp",
+      "stdin": "average 7 2\n",
+      "expected": "平均：4.50\n",
+      "actual": "平均：4.50\n",
+      "deliberateMutation": "平均：9.00\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "l06-toolbox.cpp",
+      "stdin": "compare 3 3\n",
+      "expected": "相等：true\n",
+      "actual": "相等：true\n",
+      "deliberateMutation": "相等：true\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-toolbox.cpp",
+      "stdin": "compare 3 4\n",
+      "expected": "相等：false\n",
+      "actual": "相等：false\n",
+      "deliberateMutation": "相等：false\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-toolbox.cpp",
+      "stdin": "unknown 3 4\n",
+      "expected": "未知功能\n",
+      "actual": "未知功能\n",
+      "deliberateMutation": "未知功能\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "l06-toolbox.cpp",
+      "stdin": "area -1 3\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-toolbox.cpp",
+      "stdin": "Demo A\n3 10 4 2.5\n",
+      "expected": "虚构方案：Demo A\n每组整数人数：3；余数：1\n每组平均：3.33\n场地面积：10.00\n恰好分组：false\n",
+      "actual": "虚构方案：Demo A\n每组整数人数：3；余数：1\n每组平均：3.33\n场地面积：10.00\n恰好分组：false\n",
+      "deliberateMutation": "虚构方案：Demo A\n每组整数人数：3；余数：1\n每组平均：3.00\n场地面积：10.00\n恰好分组：false\n",
+      "negativeDetected": true
+    },
+    {
+      "sample": "project-toolbox.cpp",
+      "stdin": "Demo B\n4 12 5 7\n",
+      "expected": "虚构方案：Demo B\n每组整数人数：3；余数：0\n每组平均：3.00\n场地面积：35.00\n恰好分组：true\n",
+      "actual": "虚构方案：Demo B\n每组整数人数：3；余数：0\n每组平均：3.00\n场地面积：35.00\n恰好分组：true\n",
+      "deliberateMutation": "虚构方案：Demo B\n每组整数人数：3；余数：0\n每组平均：3.00\n场地面积：35.00\n恰好分组：true\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-toolbox.cpp",
+      "stdin": "Zero\n5 0 0 2\n",
+      "expected": "虚构方案：Zero\n每组整数人数：0；余数：0\n每组平均：0.00\n场地面积：0.00\n恰好分组：true\n",
+      "actual": "虚构方案：Zero\n每组整数人数：0；余数：0\n每组平均：0.00\n场地面积：0.00\n恰好分组：true\n",
+      "deliberateMutation": "虚构方案：Zero\n每组整数人数：0；余数：0\n每组平均：0.00\n场地面积：0.00\n恰好分组：true\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-toolbox.cpp",
+      "stdin": "Bad\n0 10 3 4\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    },
+    {
+      "sample": "project-toolbox.cpp",
+      "stdin": "Bad\n4 -2 3 4\n",
+      "expected": "输入错误\n",
+      "actual": "输入错误\n",
+      "deliberateMutation": "输入错误\n",
+      "negativeDetected": false
+    }
+  ],
+  "compileNegative": {
+    "exitCode": 1,
+    "diagnostic": "[temporary]/syntax.cpp: In function ‘int main()’:\n[temporary]/syntax.cpp:2:32: error: expected ‘;’ before ‘return’\n    2 | int main(){std::cout << \"Hello\"\n      |                                ^\n      |                                ;\n    3 | return 0;}\n      | ~~~~~~                          \n"
+  },
+  "counts": {
+    "l01-hello.cpp": 5,
+    "l02-numbers.cpp": 6,
+    "l03-circle.cpp": 6,
+    "l04-bool.cpp": 5,
+    "l05-string.cpp": 6,
+    "l06-toolbox.cpp": 6,
+    "project-toolbox.cpp": 5
+  },
+  "detectedMutations": {
+    "l01-hello.cpp": 3,
+    "l02-numbers.cpp": 2,
+    "l03-circle.cpp": 2,
+    "l04-bool.cpp": 2,
+    "l05-string.cpp": 3,
+    "l06-toolbox.cpp": 1,
+    "project-toolbox.cpp": 1
+  }
+}
