@@ -1,8 +1,8 @@
 """Package a complete receipt-backed unit for the user's private review. Never writes public assets."""
 import argparse, json,pathlib,hashlib,zipfile
 p=argparse.ArgumentParser();p.add_argument('--queue',required=True);p.add_argument('--audio-dir',required=True);p.add_argument('--unit',required=True);p.add_argument('--output',required=True);a=p.parse_args()
-root=pathlib.Path(a.audio_dir);plan=json.loads(pathlib.Path(a.queue).read_text());assert a.unit in {'P0-U1','P0-U2','P0-U3','P0-U4','P1-U1','P1-U2','P1-U3','P1-U4'}
-want={k for j in plan['missingQueue'] for k in j['audioKeys'] if k.startswith(a.unit+'-')};assert want
+root=pathlib.Path(a.audio_dir);plan=json.loads(pathlib.Path(a.queue).read_text());assert a.unit in {'P0-U1','P0-U2','P0-U3','P0-U4','P1-U1','P1-U2','P1-U3','P1-U4','P0-P1'}
+want={k for j in plan['missingQueue'] for k in j['audioKeys'] if a.unit=='P0-P1' or k.startswith(a.unit+'-')};assert want
 rows=[json.loads(s) for s in (root/'receipts.jsonl').read_text().splitlines()]
 chosen=[r for r in rows if any(k in want for k in r['audioKeys'])]
 covered={k for r in chosen for k in r['audioKeys'] if k in want};assert covered==want,(len(covered),len(want))

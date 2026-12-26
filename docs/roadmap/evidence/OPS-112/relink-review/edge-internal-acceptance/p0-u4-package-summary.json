@@ -1,0 +1,12 @@
+{
+  "unit": "P0-U4",
+  "provider": "Microsoft Edge Read Aloud (edge-tts 7.3.1)",
+  "usage": "internal-acceptance-only",
+  "productionApproved": false,
+  "coveredAudioKeys": 105,
+  "uniqueAudioFiles": 105,
+  "durationSeconds": 1219.44,
+  "bytes": 7316640,
+  "zipBytes": 6808392,
+  "zipSha256": "45f6e190e6fb795d1d0b17a799f5f23df8586053b3b238902266580e59b62263"
+}
