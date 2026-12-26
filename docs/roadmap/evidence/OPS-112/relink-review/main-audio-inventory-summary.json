@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "54ca0f001cbb3bb52801d3080f86e59ecda3f956",
+  "indexSha256": "db56206c9abed7a001f8c3fbba5cb128cad6fb2e2b520da9403dbf5cf3795d0e",
+  "manifestSha256": "97a3101f2e5195ce69efd4f826b6e6f21220fb89b6a220a425e24d7ac823be00",
+  "provider": {
+    "id": "edge",
+    "engine": "Microsoft Edge Read Aloud (edge-tts 7.3.1)"
+  },
+  "productionApproved": false,
+  "usage": "internal-acceptance-only",
+  "indexOccurrences": 3870,
+  "manifestOccurrences": 3870,
+  "uniquePublicAudioFiles": 3440,
+  "uniqueBytes": 137590416,
+  "missing": 0,
+  "orphans": 0,
+  "sizeOrAvailabilityMismatch": 0,
+  "indexExactMatches": 3870,
+  "inventorySha256": "a21915efb6ac8caf80e528b1b3a8f919d79e01d15a96254341683264c2df8cb8",
+  "dockerRecipeCopiesAllPublic": true,
+  "dockerImageBuiltOrInspected": false,
+  "publishedOrGenerated": false
+}
